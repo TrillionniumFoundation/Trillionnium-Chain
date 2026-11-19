@@ -460,12 +460,11 @@ fn admit_packet(
         // Test-only cut is after the actual native COMMIT, before CPU settle.
         cut("admitted");
         let active = super::observe_submit_phase(observation, SubmitPhase::SubmitResult, || {
-            // Admission has released its Node guard and committed the complete
-            // native relation. Only that same operation's original completion
-            // marker may wait for its paid headroom before activation/settle.
-            // A failure here leaves the committed packet intact. Settlement
-            // releases this marker before the next packet reserves for itself.
-            progress.history_prepare_writer(&|| control.check())?;
+            // Controlled current-graph counterexample: restore the historical
+            // Shared-as-held mistake after this writer has actually been
+            // released. Keep current completion APIs and all current tests.
+            // This is deliberately not a deployable production successor.
+            progress.history_checkpoint(shared_owner, &|| control.check())?;
             activate
                 .map(|tip| activate_packet(owner, tip, clock, control, operation))
                 .transpose()
