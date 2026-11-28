@@ -1,0 +1,29 @@
+{
+  "base": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+  "base_tree": "27cd5cac1c2757d99fe2dbe3358d02d836e36419",
+  "changed_map_paths": [
+    "config/pon/pq-root-dependency-register-v3.json",
+    "scripts/ci/pq_root_dependency_register.py",
+    "config/pon/pq128-lifetime-composition-current-v3.json",
+    "scripts/ci/pq_lifetime_composition.py",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "scripts/ci/test_pq_root_dependency_register.py"
+  ],
+  "current_map_paths": 2642,
+  "frozen_input_bytes_unchanged": true,
+  "hash_uses": 18,
+  "new_lib_sha": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+  "new_root_sha": "c5cb497f4e5508182eb43429332fb8ae3b3104f337fecb0b56da1583e64a1dca",
+  "new_root_snapshot": "95f95580b47d188d5a4328cc910627e7d0f2888d3c4758956c85b1656d970c2b",
+  "old_lib_sha": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+  "old_root_sha": "22974a3dce32c94f29c6961aec48b2a10de6edcb5d0b68df6bb246147adef60e",
+  "old_root_snapshot": "b2d8f037a5f8da1812b8033e48779cb0191dbf7e7488d5d2f160bd157f978dd4",
+  "projection_removed_bytes": 447,
+  "roles": 6,
+  "root_source_count": 46,
+  "root_test_methods_count": 51,
+  "rust_workflows_dependencies_thresholds_unchanged": true,
+  "semantics_unchanged": true,
+  "test_changes": "current snapshot expectation; exact historical library pin reconstruction; additional rejection of immediate predecessor library pin",
+  "unchanged_source_count": 45
+}

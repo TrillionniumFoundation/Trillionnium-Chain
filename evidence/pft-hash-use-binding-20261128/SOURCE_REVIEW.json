@@ -1,0 +1,47 @@
+{
+  "base_remote_commit": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+  "base_tree": "27cd5cac1c2757d99fe2dbe3358d02d836e36419",
+  "changed_source_declaration": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+  "current_library_bytes": 38394,
+  "current_library_matches_base_git": true,
+  "current_library_sha256": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+  "declared_files": 31,
+  "declared_uses": 19,
+  "hash_use_semantics_unchanged": true,
+  "old_hash_use_semantics_sha256": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+  "production_rust_changed": false,
+  "projection_old_bytes": 37947,
+  "projection_old_sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+  "projection_removed_bytes": 447,
+  "projection_removed_utf8": "/// Strict pinned JSON preparation only; never native adoption or payment.\npub mod pft_native_loader_v1;\n/// Independent binary64 research preparation; no adoption or execution authority.\npub mod pft_readout_f64_v1;\n/// Selected catalog metadata inspection only; no executable handle or authority.\npub mod pft_selected_inspection_v1;\n\n/// Pinned research prediction under the original SQLite selected-owner fence.\npub mod pft_selected_readout_v1;\n",
+  "schema": "trnm-pft-hash-use-source-review-v1",
+  "source_changes": {
+    "config/pon/hash-use-contract-v1.json": {
+      "bytes": 72224,
+      "git_blob": "ca0bc35f98aa33839146e0bbe8687372e230cae3",
+      "sha256": "9d1340eb104c028bcca054c633480570dbcdef2465fd245acd394eeb3b802361"
+    },
+    "config/pon/pq-corpus-current-source-v2.json": {
+      "bytes": 24063,
+      "git_blob": "a49c531f0187bcd10707d06a96d8f99514ff05e9",
+      "sha256": "a80c30b377fd85c64edbcb39d38d4db42fac96f09ac7c755c2514b428f52a204"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1219669,
+      "git_blob": "6e25880fe2512db840c713975b5363b3755d662f",
+      "sha256": "d14420d0f2b2c8effcb61bef00295025f3ba7dd41f5592999d333b4745a3fedb"
+    },
+    "scripts/ci/hash_use_contract.py": {
+      "bytes": 18760,
+      "git_blob": "0ec1eeb7adb41ce2995e530f1addf08a36a7ec39",
+      "sha256": "64258e3b5f91d72f2732fe7ce7355bde85aed7f2832f13822b538dd11045f087"
+    },
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "bytes": 16193,
+      "git_blob": "4b0fe46338ed53dc2ea26fbbafa8c114ef4ffdbd",
+      "sha256": "5b669b7f027a273bda1807cb3ade9d4f98d04b43f872310eacafc12851d0d464"
+    }
+  },
+  "tests_changed": false,
+  "unchanged_original_source_files": 30
+}

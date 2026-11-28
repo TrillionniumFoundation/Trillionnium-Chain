@@ -1,3 +1,61 @@
+# 2026-11-28 — Retain root dependency semantics across existing PFT exports
+
+The exact selected-readout head also fails the original root dependency reader:
+hosted required repository-truth job `140963870759` reports four failures and
+one error in 51 unchanged controls. A local unchanged-source run reproduced the
+same result. The dependent original composition suite runs 60 controls with
+one failure and two errors, for the same stale library source declaration.
+
+Only the same existing 447-byte PFT module declaration block separates the
+38,394-byte library from its reviewed 37,947-byte predecessor. The other 45
+root inventory sources match. All six roles, 18 hash uses, refusal limits,
+security games, unknown bounds and qualification fields remain unchanged.
+The root source map and its frozen reader pin now bind the actual library.
+The current composition changes only its input root-manifest identity; its
+21 + 46 - 1 = 66 declared source union and original frozen inputs remain.
+The current corpus overlay follows these exact reviewed metadata bytes.
+No Rust, workflow, dependency, window, threshold or activation changes.
+The same 51 root-control methods retain every original historical snapshot
+identity and refusal assertion. Their expected current snapshot follows this
+review; reconstruction explicitly restores the pre-PFT library pin, and the
+superseded-pin rejection also covers that immediately preceding library.
+
+Original failures, source projection, semantic comparisons and execution
+receipts are retained in `evidence/pft-root-register-binding-20261128/`.
+HOLD, false qualification and null lifetime results are preserved. This source
+binding repair does not close the separate four-second confirmation failure,
+original Hepta FinalUse, useful-learning contribution or foundation-model goals.
+
+The complete preceding sole plan follows unchanged below.
+
+# 2026-11-28 — Bind existing hash-use inventory to the PFT module exports
+
+The current selected-readout candidate at
+`dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1` passes its declared-current-source
+reader but fails the original CPQ1 hash-purpose controls. Hosted job
+`140963870485` stops at that command. A local unchanged-source reproduction
+also runs all 33 original controls and records one error and one failure:
+the inventory still expects the previous `trnm-pon-node/src/lib.rs` bytes.
+
+Independent byte projection removes only the 447-byte block declaring the four
+public PFT modules and recovers the exact old 37,947-byte source with SHA-256
+`baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d`.
+The remaining 30 source files and all 19 purpose/game/encoding declarations
+match the previous inventory exactly. This update binds that same inventory
+to the actual 38,394-byte library source; it changes no existing hash purpose,
+Rust code, test, protocol, limit, frozen corpus or qualification predicate.
+The four newly exported PFT modules remain outside the declared 19-use scope.
+
+The current corpus overlay follows the reviewed manifest, reader and this plan
+without adding paths or changing the frozen input identities. The original
+failure, byte projection and exact execution receipts are retained in
+`evidence/pft-hash-use-binding-20261128/`. All HOLD, false qualification and
+null lifetime bounds remain. Source correspondence alone does not establish
+cross-user learning benefit, original Hepta FinalUse, useful-work rewards,
+four-second confirmation or whole-chain PQ qualification.
+
+The complete preceding sole plan follows unchanged below.
+
 # 2026-11-28 — Selected PFT research computation and current source repair
 
 This isolated candidate starts from #1028 at

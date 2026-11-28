@@ -1,0 +1,24 @@
+{
+  "reviewer": "chain_audit independent child",
+  "time_utc": "2026-11-28T23:36:46.315451+00:00",
+  "root_source_files": 46,
+  "changed_source_pin_paths": [
+    "trillionnium/crates/trnm-pon-node/src/lib.rs"
+  ],
+  "all_source_pins_match_actual_bytes": true,
+  "root_nonpin_semantics_identical": true,
+  "composition_changed_fields": [
+    "/input_manifests/root/sha256"
+  ],
+  "reader_changes_are_only_fixed_identity_constants": true,
+  "current_root_snapshot": "95f95580b47d188d5a4328cc910627e7d0f2888d3c4758956c85b1656d970c2b",
+  "previous_root_snapshot": "b2d8f037a5f8da1812b8033e48779cb0191dbf7e7488d5d2f160bd157f978dd4",
+  "historical_c636_reconstruction_verified": true,
+  "test_method_names_unchanged": true,
+  "test_method_count": 51,
+  "historical_refusal_assertions_retained": true,
+  "old_plan_with_previous_repair_preserved_verbatim": true,
+  "runtime_policy_thresholds_and_authority_flags_unchanged": true,
+  "own_optional_tests_rerun": false,
+  "reviewed_execution_receipts": "/dev/shm/decentralized-audit-481716a03823/pq-register/final-commands.json"
+}

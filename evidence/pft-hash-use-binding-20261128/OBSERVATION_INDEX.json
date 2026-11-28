@@ -1,0 +1,108 @@
+{
+  "decoded_json_bytes": 1105629,
+  "decoded_json_sha256": "28708a09652cc433fd852d8aa4ffe7224f317402f5df6aee085aee34c4cd55bf",
+  "encoded_file": "RAW_OBSERVATIONS.json.zlib.b64",
+  "encoded_file_bytes": 421861,
+  "encoded_file_sha256": "1e444e3227717fd3ffb046f4968e93607625d47221cd69f4aa41b43f255a02e0",
+  "records": {
+    "cpq-hosted-140963870485.log": {
+      "bytes": 51291,
+      "sha256": "18f9c62e8b396724d64b28cef5140428ae3cb862caf217e9062f6d6b877c4723"
+    },
+    "current-contract-controls.stderr": {
+      "bytes": 1416,
+      "sha256": "d417217050f2a5c72bede9988275eb5e997ea6402e705e0f08d994cbad0a14b3"
+    },
+    "current-contract-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-full-source-restored.receipt.json": {
+      "bytes": 539,
+      "sha256": "c1d801af781c0afb8567bfc0bfdd552033ea3cfe1fe1a030fe6cc75387e24607"
+    },
+    "current-full-source-restored.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-full-source-restored.stdout": {
+      "bytes": 6733,
+      "sha256": "73547534f85ca86dc9a199b90cd0c615d37b1f66692d60e013f79579f887a7f3"
+    },
+    "current-full-source.stderr": {
+      "bytes": 446,
+      "sha256": "c1098e23588866efa635bb07d66b3bd3934f3a82cb83a62909063f89a027b525"
+    },
+    "current-full-source.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-map-controls.stderr": {
+      "bytes": 2293,
+      "sha256": "ee59d18b3a1abbd6f43f8d9d39b9761dcd6e808ebe9cdd6783218dc69d58b4ce"
+    },
+    "current-map-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hash-purpose-controls.stderr": {
+      "bytes": 5406,
+      "sha256": "1b48c533625dcefd7cb2fd5e737b7e151a890efc0399f9a4e6f6eb98c420be5e"
+    },
+    "hash-purpose-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hash-purpose-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hash-purpose-source.stdout": {
+      "bytes": 6392,
+      "sha256": "683602d4361704b58abb54f4f092cd4c1a9048eda794aaf5ec3919b9d8a791c2"
+    },
+    "hash-use-baseline.stderr": {
+      "bytes": 2085,
+      "sha256": "a64d47e7cc5c1eeb929e31b9f840567bc9711856f9a28e7ff4085d1fb6a7a085"
+    },
+    "hash-use-baseline.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hash-use-before.receipt.json": {
+      "bytes": 573,
+      "sha256": "a834bc5935e3edddfa767d8dc9cf42f349defb137fbdf61469b9c9db0b595862"
+    },
+    "hash-use-before.stderr": {
+      "bytes": 7314,
+      "sha256": "0e4dff33261a588bd769fc882cce230c06ed0b7ebabbf35f345e1e9204cb755d"
+    },
+    "hash-use-before.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-inventory.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-inventory.stdout": {
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    "repair-observation.json": {
+      "bytes": 2983,
+      "sha256": "fcabe79a0d1a1410d88883e4e3ff89b796cfdbdd6e822fd91e17c66896b84ab8"
+    },
+    "source-before-tests.json": {
+      "bytes": 983718,
+      "sha256": "735f39ad7d1519331b8007dc962aca296bbee99b5d134e9a6679f4a20f8a23b0"
+    },
+    "source-review.json": {
+      "bytes": 2533,
+      "sha256": "2eb601d2e54a3c8ed2a237041a40a898f29ab70d7284ad979b9f6dd56b4b4054"
+    }
+  },
+  "schema": "trnm-pft-hash-use-observation-index-v1",
+  "zlib_bytes": 316395,
+  "zlib_sha256": "db1f5200c19d7478c7e09be4808631c3db9eb508cc2c81f7e1a7e40e0f5ea61b"
+}
