@@ -53,7 +53,11 @@ block route7(route7_r:readbuf,route7_s:mutbuf,route7_n:usize,route7_phase:u64)
 block route8(route8_r:readbuf,route8_s:mutbuf,route8_n:usize,route8_phase:u64)
   route8_tag:u64 = const() {"value":8}
   route8_hit:bool = compare.eq(route8_phase,route8_tag)
-  branch route8_hit column_count(route8_r,route8_s,route8_n) bad()
+  branch route8_hit column_count(route8_r,route8_s,route8_n) route9(route8_r,route8_s,route8_n,route8_phase)
+block route9(route9_r:readbuf,route9_s:mutbuf,route9_n:usize,route9_phase:u64)
+  route9_tag:u64 = const() {"value":9}
+  route9_hit:bool = compare.eq(route9_phase,route9_tag)
+  branch route9_hit interrupted_finalized(route9_r,route9_s,route9_n) bad()
 block init_size(init_size_r:readbuf,init_size_s:mutbuf,init_size_n:usize)
   init_size_eight:usize = const() {"value":8}
   init_size_fit:bool = compare.eq(init_size_n,init_size_eight)
@@ -171,7 +175,32 @@ block step_stmt(step_stmt_s:mutbuf)
 block stepped(stepped_r:readbuf,stepped_s:mutbuf,stepped_n:usize)
   stepped_want:u64 = const() {"value":101}
   stepped_done:bool = call(stepped_r,stepped_n,stepped_want) {"function":"sr_status"}
-  branch stepped_done finish_stmt(stepped_s) step_row(stepped_r,stepped_s,stepped_n)
+  branch stepped_done finish_stmt(stepped_s) interrupted_step(stepped_r,stepped_s,stepped_n)
+block interrupted_step(ir:readbuf,is:mutbuf,in_:usize)
+  interrupt:u64 = const() {"value":9}
+  interrupted:bool = call(ir,in_,interrupt) {"function":"sr_status"}
+  branch interrupted interrupted_finalize(is) step_row(ir,is,in_)
+block interrupted_finalize(if_s:mutbuf)
+  handle_at:u64 = const() {"value":40}
+  handle:u64 = call(if_s,handle_at) {"function":"cp_get"}
+  phase:u64 = const() {"value":9}
+  op:u64 = const() {"value":9}
+  issued:u32 = call(if_s,phase,op,handle) {"function":"sr_handle"}
+  ret(issued)
+block interrupted_finalized(fd_r:readbuf,fd_s:mutbuf,fd_n:usize)
+  ok_code:u64 = const() {"value":0}
+  interrupt_code:u64 = const() {"value":9}
+  ok:bool = call(fd_r,fd_n,ok_code) {"function":"sr_status"}
+  interrupted_again:bool = call(fd_r,fd_n,interrupt_code) {"function":"sr_status"}
+  released:bool = bool.or(ok,interrupted_again)
+  branch released interrupted_close(fd_s) bad()
+block interrupted_close(ic_s:mutbuf)
+  db_at:u64 = const() {"value":32}
+  db:u64 = call(ic_s,db_at) {"function":"cp_get"}
+  terminal_phase:u64 = const() {"value":10}
+  op_close:u64 = const() {"value":3}
+  close_scheduled:u32 = call(ic_s,terminal_phase,op_close,db) {"function":"sr_handle"}
+  ret(close_scheduled)
 block step_row(step_row_r:readbuf,step_row_s:mutbuf,step_row_n:usize)
   step_row_want:u64 = const() {"value":100}
   step_row_row:bool = call(step_row_r,step_row_n,step_row_want) {"function":"sr_status"}

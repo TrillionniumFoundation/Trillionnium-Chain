@@ -71,3 +71,22 @@ requalified on both stock backends. Neither profile changes provider
 rules, compiler limits, privileges or settings.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_acquire_64 hia.tests.test_node_history_cte_acquire
+
+## Interrupted step
+
+For both private acquisition profiles, an exact scalar `SQLITE_INTERRUPT`
+step reply now selects a separate native failure continuation. It finalizes
+the currently owned statement, accepts either normal finalization or the
+remembered interrupt result, and requests close on the owned database.
+Closing an open private SQLite transaction discards it. This path never
+schedules COMMIT or publishes any staged row. A bad finalization reply or a
+failed close still returns refusal; the host's process-local provider reset
+remains the safety net. Other provider errors retain their previous behavior.
+
+The deterministic transcript test drives both stock machine backends and
+both buffer profiles through interruption before and after a staged row,
+a close error, incomplete responses, and the normal empty-result path. It
+does not inject an interruption into a running SQLite engine or replace the
+independent locked-Rust parity tests above.
+
+    python3 -B -m unittest -v hia.tests.test_node_history_cte_interrupt
