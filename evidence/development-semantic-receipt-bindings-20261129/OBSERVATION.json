@@ -1,0 +1,96 @@
+{
+  "base_commit": "86a222a1934da230228b06388020ac9535e87c7a",
+  "input_pins": {
+    "evidence/cell-circuit-funded-evaluation-20261123/SOURCE.json": "3a7dcbb3dca4618fb8f1462dac2a9dc524e0356d987ec3426ca62625260223b6",
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/REQUEST.json": "f488e25f69ea6bc9ac3839c145451dacdd968f8fc3003e9b4801959da86d5028",
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0000.json": "fe38a72404fe948a767b87a4c89faf9b0b71fabd3c0b7c32500a4d172afca12e"
+  },
+  "original_observations": {
+    "different_source": {
+      "accepted": true,
+      "score": [
+        true,
+        true
+      ]
+    },
+    "extra_claim": {
+      "accepted": true,
+      "score": [
+        true,
+        true
+      ]
+    },
+    "production_eligible": {
+      "accepted": true,
+      "score": [
+        true,
+        true
+      ]
+    },
+    "student_execution_claimed": {
+      "accepted": true,
+      "score": [
+        true,
+        true
+      ]
+    }
+  },
+  "original_positive": [
+    true,
+    true
+  ],
+  "qualification": {
+    "consensus_credit_authorized": false,
+    "learning_reward_authorized": false,
+    "native_payment_verified": false,
+    "production_activation": false,
+    "real_cross_user_utility_verified": false
+  },
+  "repaired_observations": {
+    "different_source": {
+      "accepted": false,
+      "error": "JSON verifier source differs from registered implementation"
+    },
+    "extra_claim": {
+      "accepted": false,
+      "error": "semantic receipt fields or scope differ"
+    },
+    "production_eligible": {
+      "accepted": false,
+      "error": "semantic receipt fields or scope differ"
+    },
+    "student_execution_claimed": {
+      "accepted": false,
+      "error": "semantic receipt fields or scope differ"
+    }
+  },
+  "schema": "trnm-development-semantic-receipt-audit-v1",
+  "scope": "archived_reader_counterexamples_only",
+  "source_pins": {
+    "scripts/dev_circuit_evaluation.py": "4608f8b17cb1578d2e9c7127a4a65ed9ae710a31e6bf1f346d7c461413a3266a",
+    "scripts/test_dev_circuit_evaluation.py": "e8d96120503cda4236fa0938c8afe717418cf5c8efd637d8c0ead5ae02555fe5",
+    "scripts/test_dev_semantic_receipts.py": "b98ea06e15a85fd71628d9d875721a41bab164d32603ce9acfd4955aea110f03"
+  },
+  "validation": {
+    "added_methods": 7,
+    "command": "python -B -m unittest discover -s scripts -p test_dev*.py -v",
+    "live_transaction_dispatched": false,
+    "native_export_reader": {
+      "command": "python -B -m unittest discover -s scripts -p 'test_cell_*readback*.py' -v",
+      "initial_status": "setUpClass failed before any methods: sparse checkout lacked original fixture-manifest.json",
+      "native_execution_repeated": false,
+      "original_fixture_restored_from_commit": "86a222a1934da230228b06388020ac9535e87c7a",
+      "passed": 26,
+      "repeated_result": "PASS",
+      "reported_seconds": 0.079
+    },
+    "native_rust_tests_executed": false,
+    "passed": 79,
+    "prior_methods": 72,
+    "project_preflight_packages": 26,
+    "reported_seconds": 2.274,
+    "rust_sources_changed": false,
+    "rust_tools_available_in_execution_environment": false,
+    "stderr_resource_warning_preserved": true
+  }
+}

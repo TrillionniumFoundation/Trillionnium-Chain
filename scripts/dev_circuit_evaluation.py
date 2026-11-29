@@ -385,9 +385,38 @@ def execute(job, materials):
         cost_sha256=cost_hash, raw_evaluation_files=files))
 
 
-def score_receipt(task, prediction, outcome, source_hashes):
+def semantic_sources(listing):
+    """Keep source paths when binding a registered verifier implementation.
+
+    Membership in an unordered set of package hashes cannot distinguish the
+    registered verifier from a runner or test module in the same package.
+    """
+    require(type(listing) in (list, dict) and
+            (type(listing) is list or "package" in listing), "semantic source listing differs")
+    entries = listing if type(listing) is list else listing["package"]
+    require(type(entries) is list and entries, "semantic source listing differs")
+    sources = {}
+    for entry in entries:
+        require(type(entry) is dict and set(entry) == {"path", "sha256"}
+                and type(entry["path"]) is str and entry["path"] not in sources
+                and type(entry["sha256"]) is str and len(entry["sha256"]) == 64
+                and all(c in "0123456789abcdef" for c in entry["sha256"]),
+                "semantic source entry differs")
+        sources[entry["path"]] = entry["sha256"]
+    return sources
+
+
+def score_receipt(task, prediction, outcome, sources):
     from cell_adoption_readback import decode
 
+    fields = {"schema", "record_id", "input_sha256", "answer_sha256", "verifier",
+              "verifier_source_sha256", "parameters_sha256", "result",
+              "student_execution_claimed", "production_eligible", "receipt_sha256", "success"}
+    require(type(outcome) is dict and set(outcome) == fields
+            and outcome["student_execution_claimed"] is False
+            and outcome["production_eligible"] is False,
+            "semantic receipt fields or scope differ")
+    require(type(sources) is dict and sources, "semantic source mapping required")
     spec = task["task"]["verifier"]
     name = [spec["name"], spec["version"]]
     answer = prediction["answer"].encode()
@@ -395,13 +424,17 @@ def score_receipt(task, prediction, outcome, source_hashes):
     receipt = {key: value for key, value in outcome.items() if key not in ("success", "receipt_sha256")}
     require(outcome["schema"] == "hepta.cell-experiments.semantic-receipt.v1"
             and outcome["record_id"] == task["record_id"] and outcome["verifier"] == name
-            and outcome["verifier_source_sha256"] in source_hashes
+            and outcome["verifier_source_sha256"] in sources.values()
             and outcome["parameters_sha256"] == digest(spec["parameters"])
             and outcome["input_sha256"] == prediction["input_sha256"] == sha(task["task"]["input"].encode())
             and outcome["answer_sha256"] == sha(answer) and outcome["receipt_sha256"] == digest(receipt)
             and type(success) is bool and outcome["success"] is success, "semantic receipt differs from original task")
     if name != ["json_artifact", "1"]:
         return success, False
+    # data.register_verifier hashes the callback's source file. The built-in
+    # json_artifact/1 callback belongs to data.py, not an arbitrary package file.
+    require(sources.get("data.py") == outcome["verifier_source_sha256"],
+            "JSON verifier source differs from registered implementation")
     require(set(spec["parameters"]) == {"expected"} and len(answer) <= 65536, "invalid JSON task or answer")
     try:
         matched = canonical(decode(answer, 65536)) == canonical(spec["parameters"]["expected"])
@@ -418,7 +451,7 @@ def paired_performance(job, admission, request, result):
     models = dict(parent=admission["parent"], candidate=admission["pins"]["candidate"])
     output = job / "evaluation"
     listing = read(job / "SOURCE.json")
-    source_hashes = {entry["sha256"] for entry in (listing if isinstance(listing, list) else listing["package"])}
+    sources = semantic_sources(listing)
     tasks = [(panel, task) for panel in panels for task in request[panel]]
     receipts = [read(output / arm / "END.json") for arm in arms]
     require(result["schema"] == "hepta.paired-cold.result.v1" and result["evaluation_order"] == list(panels)
@@ -448,7 +481,7 @@ def paired_performance(job, admission, request, result):
                     and prediction["pid"] == receipt["pid"] and prediction["loaded_model_digest"] == models[arm]
                     and digest(row) == receipt["row_hashes"][index], "cold row differs from model, task, or receipt")
             inputs.append((row["input_ids_sha256"], prediction["rendered_input_sha256"], prediction["input_tokens"]))
-            score, independent = score_receipt(task, prediction, row["outcome"], source_hashes)
+            score, independent = score_receipt(task, prediction, row["outcome"], sources)
             scores.append(score)
             replayed.append(independent)
         require(inputs[0] == inputs[1], "paired effective inputs differ")
