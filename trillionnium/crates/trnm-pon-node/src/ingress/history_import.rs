@@ -351,26 +351,22 @@ fn admit_packet(
     if let Some(tip) = activate {
         ensure(tip == packet.id()?, "PAGE_COMPLETE")?;
     }
-    let shared_owner = matches!(owner, Owner::Shared(_));
+    let owns_node_mutex = matches!(owner, Owner::Shared(_));
     metered_observed(cpu, control, observation, attribution, |operation| {
         let progress = operation.checkpoint_handle();
         // history_checkpoint checks the original deadline and actual Host
         // before its CPU observation, then again throughout every refill wait.
         // Keep that check at every native progress boundary; a second adjacent
         // control.check() performed no ledger work and duplicated Host reads.
-        let held_check = || progress.history_checkpoint(shared_owner, &|| control.check());
-        // No mutex is held at the detached boundary. This does not qualify
-        // unfinished/replayed work: only the same operation's verified unique
-        // native completion may receive a wait from the original CPU sampler.
-        let detached_check = || progress.history_checkpoint(false, &|| control.check());
-        detached_check()?;
+        let check = || progress.history_checkpoint(owns_node_mutex, &|| control.check());
+        check()?;
         let (existing, permit) =
             super::observe_submit_phase(observation, SubmitPhase::Context, || {
                 owner.with(control, |node| {
                     let existing = node.precheck_public_admission_context_with_progress(
                         &packet,
                         clock,
-                        &mut |_| held_check(),
+                        &mut |_| check(),
                     )?;
                     let permit = if existing.is_none() {
                         node.begin_owner_work(&packet)?
@@ -391,14 +387,14 @@ fn admit_packet(
             return Ok((id, false, active));
         }
         let checked = super::observe_submit_phase(observation, SubmitPhase::Work, || {
-            verify_history_work(packet, &progress, false, control)
+            verify_history_work(packet, &progress, owns_node_mutex, control)
         })?;
         // Complete W1 alone cannot claim priority. The same original native
         // owner will signal full parent/task/M06/output validation through
         // this checkpoint; its packet codec and all commit fences stay local.
-        detached_check()?;
+        check()?;
         let execution_progress = |point| {
-            held_check()?;
+            check()?;
             if point == trnm_mvcc_fee::pon_executor::ExecutionProgress::AfterMandatory {
                 cut("m06");
             }
@@ -411,7 +407,7 @@ fn admit_packet(
         let id = match owner {
             Owner::Shared(node) => {
                 let detached_progress = |point| {
-                    detached_check()?;
+                    check()?;
                     if point == trnm_mvcc_fee::pon_executor::ExecutionProgress::AfterMandatory {
                         cut("m06");
                     }
@@ -421,11 +417,11 @@ fn admit_packet(
                     node,
                     checked,
                     permit,
-                    &mut |_| held_check(),
+                    &mut |_| check(),
                     super::SharedAdmissionExecution {
                         held: &execution,
                         detached_progress: &detached_progress,
-                        before_writer: &|| progress.history_prepare_writer(&|| control.check()),
+                        before_writer: &check,
                         activation_parent: None,
                     },
                     || Ok(clock),
@@ -461,12 +457,10 @@ fn admit_packet(
         // Test-only cut is after the actual native COMMIT, before CPU settle.
         cut("admitted");
         let active = super::observe_submit_phase(observation, SubmitPhase::SubmitResult, || {
-            // Admission has released its Node guard and committed the complete
-            // native relation. Only that same operation's original completion
-            // marker may wait for its paid headroom before activation/settle.
-            // A failure here leaves the committed packet intact. Settlement
-            // releases this marker before the next packet reserves for itself.
-            progress.history_prepare_writer(&|| control.check())?;
+            // Counterfactual: propagate the original shared-owner checkpoint
+            // through the current post-commit continuation as well. The caller's
+            // Node guard is already released; qualification remains unchanged.
+            check()?;
             activate
                 .map(|tip| activate_packet(owner, tip, clock, control, operation))
                 .transpose()
