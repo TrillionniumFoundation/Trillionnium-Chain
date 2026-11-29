@@ -1,0 +1,111 @@
+{
+  "purpose": "Read-only proposed identity calculations; no consumer, config, workflow or qualification field has been edited",
+  "base": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "production_source": {
+    "old_sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+    "new_sha256": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+    "old_bytes": 394623,
+    "new_bytes": 394856
+  },
+  "current_manifest_changes": [
+    {
+      "path": "config/pon/pq128-source-correspondence-current-v2.json",
+      "original_file_sha256": "fbbab5938c4fce1c1beea260076527f2f0882a3f3791f79cf17581d209535f31",
+      "proposed_file_sha256": "92457691050b3bb5f041b0dc47fb2b1462d8ae4016e082ec0205679da63343ef",
+      "original_bytes": 3782,
+      "proposed_bytes": 3782,
+      "field": "current_source_files_sha256",
+      "old_source_digest": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "new_source_digest": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "original_canonical_source_map_sha256": "50430302ca671d48b9ab6fd542bcac46f00d219d45d01a5fef0d9701d4c82394",
+      "proposed_canonical_source_map_sha256": "773c7198798709fd70ac76310b4dbfbd4145e49f9d970f950d1436e1127326af",
+      "all_non_source_fields_preserved": true
+    },
+    {
+      "path": "config/pon/joint-consensus-qualification-v1.json",
+      "original_file_sha256": "2e3496ec9445c7528a07223f045231ae65f70913af34b47b4d0eea1f5d57db70",
+      "proposed_file_sha256": "edc085a9612eeb11b5704f2360c0355d652b8979786d1ae33c6cab3f5e2608ea",
+      "original_bytes": 10339,
+      "proposed_bytes": 10339,
+      "field": "source_sha256",
+      "old_source_digest": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "new_source_digest": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "original_canonical_source_map_sha256": "17b74149b7173af1f6350f494aa87c763ebbca07144883aa75ac3a3fc97d2fc0",
+      "proposed_canonical_source_map_sha256": "18df2b64b0a89ae90e6be0d1317be70db6a4bc07fc7a07ba8a3452af5260cab7",
+      "all_non_source_fields_preserved": true
+    },
+    {
+      "path": "config/pon/pq-authority-effects-v1.json",
+      "original_file_sha256": "f7afab2ec467ca9cf468d9a74eba08308dc4b03acfc397f1a0bebfaad5458dae",
+      "proposed_file_sha256": "4a7cef2cb4fe35062d7d009a03133b7d205a31c66ce5da3757349c08adbd9d28",
+      "original_bytes": 14196,
+      "proposed_bytes": 14196,
+      "field": "source_files_sha256",
+      "old_source_digest": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "new_source_digest": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "original_canonical_source_map_sha256": "3f2f2c8e07f5bbb1db252e9611667da3aff7eccafb5ccd73d9407b90bddfeee3",
+      "proposed_canonical_source_map_sha256": "54ca733ef10895c6125d402904418cd90283fd86de49d4b70132d85f6d617f37",
+      "all_non_source_fields_preserved": true
+    },
+    {
+      "path": "config/pon/hash-use-contract-v1.json",
+      "original_file_sha256": "9d1340eb104c028bcca054c633480570dbcdef2465fd245acd394eeb3b802361",
+      "proposed_file_sha256": "085d0a2a20754d5a709a1ff5c778b3abe1512261aa0c6498d4808842f32f878b",
+      "original_bytes": 72224,
+      "proposed_bytes": 72224,
+      "field": "source_files",
+      "old_source_digest": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "new_source_digest": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "original_canonical_source_map_sha256": "0877abec9002b41c53ecfe703386249a27a96c2629bd89dbbdba33365dff8aa8",
+      "proposed_canonical_source_map_sha256": "4a76e03bd6493ccd78e85bc86e04a38f455f99edddf81415b261c9d5e8a81061",
+      "all_non_source_fields_preserved": true
+    },
+    {
+      "path": "config/pon/w1-lifetime-current-source-v2.json",
+      "original_file_sha256": "ba85c62a50417efbe2c698f65f1296c429af6a65f5bc846c464e5926458ed4b8",
+      "proposed_file_sha256": "1cab81227239ef7a11b0f7fbe6dc72734e24537b8a2132f3a913f24df1d261f7",
+      "original_bytes": 6997,
+      "proposed_bytes": 6997,
+      "field": "sources",
+      "old_source_digest": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "new_source_digest": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "original_canonical_source_map_sha256": null,
+      "proposed_canonical_source_map_sha256": null,
+      "all_non_source_fields_preserved": true
+    },
+    {
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "field": "current_lifetime_correspondence",
+      "old": {
+        "path": "config/pon/pq128-source-correspondence-current-v2.json",
+        "sha256": "fbbab5938c4fce1c1beea260076527f2f0882a3f3791f79cf17581d209535f31",
+        "source_snapshot_sha256": "50430302ca671d48b9ab6fd542bcac46f00d219d45d01a5fef0d9701d4c82394"
+      },
+      "proposed": {
+        "path": "config/pon/pq128-source-correspondence-current-v2.json",
+        "sha256": "92457691050b3bb5f041b0dc47fb2b1462d8ae4016e082ec0205679da63343ef",
+        "source_snapshot_sha256": "773c7198798709fd70ac76310b4dbfbd4145e49f9d970f950d1436e1127326af"
+      },
+      "original_file_sha256": "d1c8dfd0c005823fe721f3a157863a175ed211313a7f59703ac51808fb9f4987",
+      "proposed_file_sha256": "dbf88dde4be83c2be4c9ea5059a45e71ecc8af947ea7c32ddbe19b4307d795fa",
+      "all_other_fields_preserved": true
+    }
+  ],
+  "current_overlay": {
+    "frozen_map_field": "pinned_blobs",
+    "frozen_pin_count_preserved": 2613,
+    "existing_replacements": 53,
+    "proposed_replacements": 57,
+    "added_paths_preserved": 34,
+    "declared_union_preserved": 2647,
+    "new_replacements": {
+      ".github/workflows/pon-recent-batch-acceptance.yml": "217249fb98ba5169984414e06f4c8d7658a35faf",
+      "scripts/ci/test_w1_lifetime_current_observation.py": "3f465c161e90cf5793c5df4f5a7655e709fbc69c",
+      "trillionnium/crates/trnm-pon-node/src/store.rs": "7942a89b4395834183741df95a43872fa4db002c",
+      "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs": "a4a7f64b1d6dcb64ab14d7165121e9514a2d8ad4"
+    },
+    "final_overlay_digest": "Must be derived only after root reviews/fixes complete metadata, plan and source bytes; no placeholder accepted"
+  },
+  "native_inventory": "Existing include_bytes path roster already contains both Rust files; no new path under generator source roots",
+  "pending_review": "Metadata plan is not applied and has not passed consumer controls"
+}

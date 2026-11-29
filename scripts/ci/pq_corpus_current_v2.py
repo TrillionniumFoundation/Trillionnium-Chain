@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "ee059c0abe2400ae0152b05b78782e89010ab8825acd5db5afcd032a7af13969"
-EXPECTED_CURRENT_BLOBS_SHA256 = "e8bed6449256973a37146f04f2fe8385166d9e3f1336aa08b74b232f6f1c8b08"
+EXPECTED_MAP_SHA256 = "ecfb66d739d170e59d92f6566929f5e00fbff83bdc0ad00a729121a8e69b321b"
+EXPECTED_CURRENT_BLOBS_SHA256 = "e2c215e484197f1c09be1649bb0875c0d48164c703ebfba2e931d84fe14b7498"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -38,6 +38,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     ".github/workflows/chain-hepta-closure-candidate.yml",
     ".github/workflows/cpq1-full-content.yml",
     ".github/workflows/pon-pq-system-continuation.yml",
+    ".github/workflows/pon-recent-batch-acceptance.yml",
     "config/pon/hash-use-contract-v1.json",
     "config/pon/joint-consensus-qualification-v1.json",
     "config/pon/pq-authority-effects-v1.json",
@@ -62,6 +63,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/ci/test_pq_proof_profile_binding.py",
     "scripts/ci/test_pq_root_dependency_register.py",
     "scripts/ci/test_run_from_zero_native.py",
+    "scripts/ci/test_w1_lifetime_current_observation.py",
     "scripts/ci/test_w1_qrom_current_ci.py",
     "scripts/ci/test_w1_qrom_current_implementation_audit.py",
     "scripts/pon_public_v3_phase_read.py",
@@ -82,6 +84,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs",
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli.rs",
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli_witness.rs",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs",
     "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs",
     "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
     "trillionnium/crates/trnm-pon-node/tests/pq_tls_refusal_diagnostics.rs",

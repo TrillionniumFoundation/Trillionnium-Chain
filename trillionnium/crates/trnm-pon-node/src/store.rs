@@ -5178,15 +5178,20 @@ impl Node {
             h.state == output.root && h.receipts == sequence_root("receipts", &output.receipts),
             "ROOT",
         )?;
-        if self.state_backend == StateBackend::AuthenticatedV1 {
+        if self.state_backend == StateBackend::AuthenticatedV1
+            || self.legacy_persisted_root_arithmetic().is_some()
+        {
             // Pure successor tree material is already available from M06. Offer
-            // it to the existing bounded historical cache before SQL readback;
-            // state_at still reads, canonically encodes and compares ALL actual
-            // stored State, then checks the resulting root and account graph.
+            // it to the existing bounded historical cache before SQL readback.
+            // Standard Legacy and authenticated state_at still read, canonically
+            // encode and compare ALL actual State and check the fresh stored root.
+            // The original backend's account/history checks remain unchanged.
             // Rollback may leave optional arithmetic, never an admitted fact.
             self.historical_commitment_cache
                 .borrow_mut()
                 .retain(id, commitment.snapshot.as_ref());
+        }
+        if self.state_backend == StateBackend::AuthenticatedV1 {
             self.authenticated_arithmetic
                 .offer_root_material(&self.settings, commitment.snapshot.as_ref());
         }

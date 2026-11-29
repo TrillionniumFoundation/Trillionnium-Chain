@@ -1,0 +1,363 @@
+{
+  "schema": "trnm-legacy-successor-final-command-observations-v1",
+  "collected_utc": "2026-11-29T18:40:37.508430+00:00",
+  "parent": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "working_directory": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/repo",
+  "changed_existing_source_paths": 21,
+  "original_control_methods_passed": 319,
+  "real_current_readers_passed": 7,
+  "inline_source_literal_guards_checked": 26,
+  "native_inventory_paths_checked": 1767,
+  "canonical_plan_shell_passed": false,
+  "canonical_plan_failure_classification": "sparse-input missing original M00 module specification; not a parent source defect",
+  "canonical_plan_unexecuted_later_commands": [
+    "python3 scripts/ci/test_repository.py",
+    "python3 formal/pon-nakamoto-v1/test_reference.py"
+  ],
+  "records": [
+    {
+      "name": "pq-lifetime-current",
+      "argv": [
+        "python3",
+        "scripts/ci/test_pq_lifetime_current_v2.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:29.468024+00:00",
+      "ended_utc": "2026-11-29T18:32:29.682605+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        25
+      ],
+      "log": "binding-after-controls/pq-lifetime-current.log",
+      "log_sha256": "7716a050efdb42c11d320809c6003a0b6a43cfcecc067a3ae7e61a9b05d74d11",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "authority-register",
+      "argv": [
+        "python3",
+        "scripts/ci/test_pq_authority_effect_register.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:29.682774+00:00",
+      "ended_utc": "2026-11-29T18:32:30.047953+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        18
+      ],
+      "log": "binding-after-controls/authority-register.log",
+      "log_sha256": "44094f4a9102c409abea425061a4190a6e210090d84413a38f29e70ae06d5c4f",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "w1-lifetime",
+      "argv": [
+        "python3",
+        "scripts/ci/test_w1_lifetime_current_observation.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:30.048092+00:00",
+      "ended_utc": "2026-11-29T18:32:30.419020+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        14
+      ],
+      "log": "binding-after-controls/w1-lifetime.log",
+      "log_sha256": "1d8521f6a5dd73c6d722437d629a9ab63c449e0f6174e175cc6ac378b587c9b5",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "hash-use",
+      "argv": [
+        "python3",
+        "scripts/ci/test_hash_use_contract.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:30.419154+00:00",
+      "ended_utc": "2026-11-29T18:32:30.564712+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        33
+      ],
+      "log": "binding-after-controls/hash-use.log",
+      "log_sha256": "f8182041ba558972e670dbb8f4862d6161c876fb6ccea96e9ea2f03c38dd13e5",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "pq-lifetime-composition",
+      "argv": [
+        "python3",
+        "scripts/ci/test_pq_lifetime_composition.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:30.564841+00:00",
+      "ended_utc": "2026-11-29T18:32:31.214612+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        60
+      ],
+      "log": "binding-after-controls/pq-lifetime-composition.log",
+      "log_sha256": "6c44fda7b48ce188152f3245f06aca7054442d71b072a963909c4d067fd62a4e",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "joint-consensus",
+      "argv": [
+        "python3",
+        "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:32:31.215028+00:00",
+      "ended_utc": "2026-11-29T18:32:31.507016+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        35
+      ],
+      "log": "binding-after-controls/joint-consensus.log",
+      "log_sha256": "9d838329452381e1dff02a79d18f19951ec2bca58e890899c3c7126d5b446c02",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "current-corpus-fixed-roster",
+      "argv": [
+        "python3",
+        "scripts/ci/run_pq_corpus_current_controls_v2.py",
+        "--output",
+        "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/binding-after-controls/current-corpus-named-receipt.json"
+      ],
+      "started_utc": "2026-11-29T18:32:31.507161+00:00",
+      "ended_utc": "2026-11-29T18:36:36.090170+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        18,
+        113
+      ],
+      "log": "binding-after-controls/current-corpus-fixed-roster.log",
+      "log_sha256": "75300681d274e8e5384c0aa1b3c027ad39a8b8b4bf8d171d34871cea3e6ce668",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "inline-source-pins",
+      "argv": [
+        "python3",
+        "scripts/ci/test_ci_contract.py",
+        "InlineSourcePinTests",
+        "-v"
+      ],
+      "started_utc": "2026-11-29T18:36:36.090569+00:00",
+      "ended_utc": "2026-11-29T18:36:36.211095+00:00",
+      "exit_code": 0,
+      "observed_unittest_counts": [
+        3
+      ],
+      "log": "binding-after-controls/inline-source-pins.log",
+      "log_sha256": "71500de329a1150d141e345a9d4289c20fe232cd33890246f551dd395a1894fa",
+      "category": "original-control-suite",
+      "origin_receipt": "binding-after-controls-receipt.json"
+    },
+    {
+      "name": "pq-lifetime-current",
+      "argv": [
+        "python3",
+        "scripts/ci/pq_lifetime_current_v2.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.468782+00:00",
+      "ended_utc": "2026-11-29T18:32:29.520997+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/pq-lifetime-current.log",
+      "log_sha256": "a363b8fe2d509c7b79f00df3beedff4a4f7247b6846cb8d185baa25f6fff8b4f",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "pq-lifetime-composition",
+      "argv": [
+        "python3",
+        "scripts/ci/pq_lifetime_composition.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.521175+00:00",
+      "ended_utc": "2026-11-29T18:32:29.675168+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/pq-lifetime-composition.log",
+      "log_sha256": "e399ae45657af50757e0d74c24553ffba432096bd9f2400cfd56d88ad13d735e",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "authority-register",
+      "argv": [
+        "python3",
+        "scripts/ci/pq_authority_effect_register.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.675332+00:00",
+      "ended_utc": "2026-11-29T18:32:29.750843+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/authority-register.log",
+      "log_sha256": "48c911c45de80fd961b24710e22b6cfdcf9656fe0b301b4fe3ef661b0bfd1d66",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "hash-use",
+      "argv": [
+        "python3",
+        "scripts/ci/hash_use_contract.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.751010+00:00",
+      "ended_utc": "2026-11-29T18:32:29.793802+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/hash-use.log",
+      "log_sha256": "3ab7c403e16e83959c6dff8a98e82bf332ceb811bef130ef92f89b4fb9144f62",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "w1-lifetime",
+      "argv": [
+        "python3",
+        "scripts/w1_lifetime_current_observation.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.793959+00:00",
+      "ended_utc": "2026-11-29T18:32:29.847822+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/w1-lifetime.log",
+      "log_sha256": "0db4e8d825438bd169289f23c176d45b2e6a57f0afddeaa0a68236eddd314e77",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "joint-consensus",
+      "argv": [
+        "python3",
+        "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+        "--check"
+      ],
+      "started_utc": "2026-11-29T18:32:29.848196+00:00",
+      "ended_utc": "2026-11-29T18:32:29.931092+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/joint-consensus.log",
+      "log_sha256": "9987fa407d792d584e6c87ca89a6a299a8afd3f7b89d79ab722b5bd24dd1b7cf",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "current-corpus",
+      "argv": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "started_utc": "2026-11-29T18:32:29.931376+00:00",
+      "ended_utc": "2026-11-29T18:32:30.450488+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/current-corpus.log",
+      "log_sha256": "7fe8532319c57f44bc82412934222cbf2dc0c1af9c16c1599d098137bfae4e54",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "inline-source-pins",
+      "argv": [
+        "python3",
+        "-c",
+        "import sys; from pathlib import Path; sys.path.insert(0,'scripts/ci'); import check_ci_contract as c; print(c.check_inline_source_pins(Path.cwd()))"
+      ],
+      "started_utc": "2026-11-29T18:32:30.450624+00:00",
+      "ended_utc": "2026-11-29T18:32:30.509582+00:00",
+      "exit_code": 1,
+      "log": "binding-after-readers/inline-source-pins.log",
+      "log_sha256": "ad7e770d5ead82c3c51a3175470c75b62653525b8a77dbd5dfe75cc84c410dda",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "native-inventory",
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "started_utc": "2026-11-29T18:32:30.509735+00:00",
+      "ended_utc": "2026-11-29T18:32:30.563923+00:00",
+      "exit_code": 0,
+      "log": "binding-after-readers/native-inventory.log",
+      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "name": "canonical-plan",
+      "argv": [
+        "bash",
+        "scripts/ci/check_canonical_development_plan.sh"
+      ],
+      "started_utc": "2026-11-29T18:32:30.564244+00:00",
+      "ended_utc": "2026-11-29T18:32:31.136805+00:00",
+      "exit_code": 2,
+      "log": "binding-after-readers/canonical-plan.log",
+      "log_sha256": "f228c0cb008927a139a64dcea6395d7bffc48af79bfe8032b20d60e9d66fe6f1",
+      "category": "original-reader-or-repository-check",
+      "origin_receipt": "binding-after-readers-receipt.json"
+    },
+    {
+      "ended_utc": "2026-11-29T18:34:42.767013+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "import sys; from pathlib import Path; sys.path.insert(0,'scripts/ci'); import check_ci_contract as c; print(c.check_inline_source_pins(Path.cwd()))"
+      ],
+      "exit_code": 0,
+      "log": "binding-after-inline-complete-originals.log",
+      "log_sha256": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302",
+      "category": "complete-original-inline-guard",
+      "origin_receipt": "binding-after-inline-complete-originals.json"
+    },
+    {
+      "name": "current-dev",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "ended_utc": "2026-11-29T18:35:31.736018+00:00",
+      "exit_code": 0,
+      "log": "binding-final-current-dev.log",
+      "sha256": "3b535cd4744fd3274dd46db5a659b75493f1777ed63e6bfb2c1f478af0f9acb3",
+      "category": "final-original-preflight",
+      "origin_receipt": "binding-final-preflight-receipt.json"
+    },
+    {
+      "name": "current-audit",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "ended_utc": "2026-11-29T18:35:31.775754+00:00",
+      "exit_code": 0,
+      "log": "binding-final-current-audit.log",
+      "sha256": "1f87209ca4263d614ee4a642dde64c4dd2e36a17dc910a4291feca7daf01597e",
+      "category": "final-original-preflight",
+      "origin_receipt": "binding-final-preflight-receipt.json"
+    },
+    {
+      "name": "current-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "ended_utc": "2026-11-29T18:35:31.835373+00:00",
+      "exit_code": 0,
+      "log": "binding-final-current-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "final-original-preflight",
+      "origin_receipt": "binding-final-preflight-receipt.json"
+    }
+  ]
+}

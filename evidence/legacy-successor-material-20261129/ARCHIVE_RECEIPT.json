@@ -1,0 +1,35 @@
+{
+  "archive_path": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/legacy-successor-component-evidence-20261129.tar.gz",
+  "encoding": "binary gzip-compressed POSIX tar",
+  "archive_size": 309539,
+  "archive_sha256": "1a218c087448ca303860918572f34007f03099526548fbdf24d08ac1aa3efd0f",
+  "archive_git_blob": "3484301de77ae922666a0ad93e0f004e21a6622c",
+  "manifest_sha256": "2cfa135e746a35cd3345407a12131a590191001b3f9d4c0aec027ba3ec75768f",
+  "entry_count_including_manifest": 92,
+  "uncompressed_file_bytes_including_manifest": 2119650,
+  "verification": "Every decompressed member byte-count and SHA256 matched MANIFEST.json; no binary executables included",
+  "source_files": [
+    {
+      "repository_path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "local_final_source": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/repo/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "git_blob": "895a4a41f365496b2b9ff19f78702894208407fc",
+      "sha256": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "size": 394856,
+      "original_git_blob": "7942a89b4395834183741df95a43872fa4db002c"
+    },
+    {
+      "repository_path": "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs",
+      "local_final_source": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/repo/trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs",
+      "git_blob": "3fb919ec4e391220a44138c013b56923f0158f4e",
+      "sha256": "ba4638ccf0bdc70c56ff516212520d4db46f69801916a98fd1dcbf8797968197",
+      "size": 43854,
+      "original_git_blob": "a4a7f64b1d6dcb64ab14d7165121e9514a2d8ad4"
+    }
+  ],
+  "review_report": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/LEGACY_SUCCESSOR_REVIEW.md",
+  "formal_entry_report": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/FORMAL_ENTRY_READBACK.md",
+  "component_outcomes_sha256": "86c56199fe9fca9f919780b1555fad5111e75c585fd4c7de6c826c4cf660b6f8",
+  "original_arm_artifact_id": 15314595435,
+  "original_arm_zip_sha256": "fd2782d3062accb8ec455f81e940677883df6bd0aa01c4277e5902a4819259dc",
+  "publication_status": "Not published by this agent; exact candidate handed to root for review and original CI"
+}
