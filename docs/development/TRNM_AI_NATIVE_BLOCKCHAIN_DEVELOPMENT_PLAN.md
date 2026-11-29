@@ -1,3 +1,38 @@
+## 2026-11-29 — Cookie borrowed wire and immutable-stage id reuse
+
+Continue the existing #1031 source at parent 7b84a9b008bd8f2237b8b1edb086b88cbb14e050
+on a separate stacked candidate. The only production runtime delta is in
+public_v3.rs: serialize the existing twenty Cookie fields through a borrowed
+view and reuse one id calculation at three direct uses of the same immutable
+Solution Cookie. unsigned still omits MAC and signature; server_message omits
+only signature and retains MAC. Both signing domains, exact wire ordering,
+magic short-circuit refusal and original caller verification remain unchanged.
+There is no cross-request cache, queue privilege or Host/checkpoint removal.
+
+The baseline implementation with the new independent clone oracle and the
+candidate both passed the same 289 PublicV3 controls; two original explicit cost
+experiments remain ignored. Strict Clippy and rustfmt passed. The single suite
+times 19.68/19.71 seconds are functional observations, not evidence of speedup.
+The retained native snapshot was bounded and its SQLite loader-set remained
+UNQUALIFIED; the committed-source required workflow remains the next gate.
+
+The latest retained 244aa head and prospective-merge original/fresh pressure
+reports all submitted seven honest blocks but confirmed zero transactions.
+Host errors were empty; independent replay hit PUBLIC_REQUEST_DEADLINE. Initial
+cold reserve waits do not explain subsequent already-granted replay failures.
+Shared-parent cpu.stat intervals recorded throttling, not per-thread causal
+delay attribution. The original four seconds, 25000/100000 CPU quota, sixteen
+attack clients, cold credit and all guard/FinalUse refusals remain unchanged.
+
+Only derived current lifetime/composition/corpus byte bindings are refreshed.
+The frozen model, source locks, tests, path rosters and qualification fields are
+unchanged. No actual confirmation improvement, useful-work reward, security
+qualification, model efficacy or production activation is claimed.
+
+See [the complete Cookie evidence](../../evidence/cookie-wire-cost-20261129/README.md)
+for both native source versions, raw outputs, the independent oracle review,
+current failure artifacts and explicit execution/source limitations.
+
 ## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
 
 在244aa2d764b18e895d21bffceea033dcd2cde248上继续，仅为n8-s17011历史合成来源研究样本关闭原始任务输入→selected父模型因果前向→原归一化/时间身份→原native adoption owner→独立冷进程selected readout。原25项HCSN源码与原CPython3.12.3/NumPy2.5.4/Torch2.8.0+cpu/CPU1thread守卫执行；重新生成TRAIN_FEATURES.npz恢复原a78c3d54…文件摘要，192×41 FP64输入全bit同原缓存。

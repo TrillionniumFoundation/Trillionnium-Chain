@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "ed9b87bf98db06cc55ba06461f647d70b420d68a596485462280329eb6ff5a33",
+  "archive_bytes": 499342,
+  "archive_members_verified": 61,
+  "manifest_sha256": "9481a2809c9a60cb8dd33cccdee827adff03741fc8370cad27ece427c9ec616f",
+  "all_member_hashes_verified": true,
+  "functional_equivalence_controls_passed": true,
+  "baseline_summary": {
+    "failed": 0,
+    "filtered_out": 1353,
+    "ignored": 2,
+    "measured": 0,
+    "passed": 289,
+    "status": "ok",
+    "test_seconds": 19.68
+  },
+  "candidate_summary": {
+    "failed": 0,
+    "filtered_out": 1353,
+    "ignored": 2,
+    "measured": 0,
+    "passed": 289,
+    "status": "ok",
+    "test_seconds": 19.71
+  },
+  "strict_clippy_exit": 0,
+  "candidate_source_sha256": "be1eb61720877f37e2ca9ad056966683887e4988a4d1c696a4faad464da6e3eb",
+  "candidate_git_blob": "3cdaaeed37ee6bd7169ec49327fb609039cd300d",
+  "native_snapshot_is_complete_remote_tree": false,
+  "confirmation_gate_closed": false,
+  "full_required_ci_pass": false,
+  "source_published": false
+}

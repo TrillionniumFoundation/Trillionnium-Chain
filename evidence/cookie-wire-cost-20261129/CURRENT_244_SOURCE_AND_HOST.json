@@ -1,0 +1,414 @@
+{
+  "head": {
+    "fresh-service-host/child-result.json": {
+      "command_argv": [
+        "python3",
+        "scripts/ci/run_w1_fresh_service_v1.py",
+        "--out",
+        "/home/runner/work/_temp/w1-fresh-service-head-46205395932-1/fresh-service"
+      ],
+      "consensus_or_model_authority": false,
+      "host_errors": [],
+      "host_readiness_only": true,
+      "native_child_exit": 1,
+      "schema": "trnm-ci-original-public-host-child-v1"
+    },
+    "fresh-service/manifest.json": {
+      "all_named_tests_passed": false,
+      "attack_workers": 16,
+      "binary_sha256_after": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe",
+      "binary_sha256_before": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe",
+      "build": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "public_v3_from_zero",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+        "elapsed_ns": 30286682891,
+        "executed": true,
+        "exit_code": 0,
+        "expected_source": "244aa2d764b18e895d21bffceea033dcd2cde248",
+        "log": "build.log",
+        "process_exit_code": 0,
+        "source_after_verified": true,
+        "source_before_verified": true,
+        "source_verified": true,
+        "timed_out": false
+      },
+      "execution_finished": true,
+      "failures": [
+        "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline: CONFIRMATION_TARGET",
+        "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget: FRESH_NATIVE_TEST_FAILED"
+      ],
+      "files": {
+        "build.log": "69fbf9a7388bb4ce3da161f5af1ed3d4f12bb139a25342979b6bfa5ea74c72de",
+        "fresh.log": "44a8c0997b8d84db9e358ee8256bcbf79337c6562d758a8a377d7bef18048ed1",
+        "fresh/baseline/independent-client/native.sqlite": "d8c60f54e624924aa9eb3270efb01ce2496e261abca525a72b2e740c3ae0a654",
+        "fresh/baseline/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/baseline/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "fresh/baseline/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/pressure/independent-client/native.sqlite": "a846841d88f8bdacaada088fdd6be570f5da218a4ae8ae93822a4ddbb3ec42bb",
+        "fresh/pressure/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/pressure/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "fresh/pressure/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/producer/native.sqlite": "9a85c75d850bd8d8c400ddee48c8f9281c1ae14dd65c1ce7910b03f00800dcfa",
+        "fresh/producer/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/report.json": "09323a1eb65daeb02072bbdd7b5b4bce2915dc83cc0a45fa469616d5ae17ce43",
+        "original.log": "4dad3294117e6141368d5a35e1906830721af695c35b43698aa4e923cab430b6",
+        "original/baseline/independent-client/native.sqlite": "d8c60f54e624924aa9eb3270efb01ce2496e261abca525a72b2e740c3ae0a654",
+        "original/baseline/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/baseline/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "original/baseline/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/pressure/independent-client/native.sqlite": "d41e07e52eedeace236be46e7542e1e00b1405dd153b4110c7c4daf1e1eb23ef",
+        "original/pressure/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/pressure/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "original/pressure/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/producer/native.sqlite": "9a85c75d850bd8d8c400ddee48c8f9281c1ae14dd65c1ce7910b03f00800dcfa",
+        "original/producer/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/report.json": "eae8c7189c681ec4f1631b2822c3a272c3551e31c9a85087849fdce693bb2e35",
+        "public_v3_from_zero": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe"
+      },
+      "independent_wan_accepted": false,
+      "passed": false,
+      "production_activation": false,
+      "requested_window_ns": 4000000000,
+      "runs": [
+        {
+          "failure": "CONFIRMATION_TARGET",
+          "failure_diagnostic": {
+            "acceptance_authority": false,
+            "finite_target_met": false,
+            "last_history_replay": {
+              "history_call_index": 5,
+              "phase": "from-zero-pressure",
+              "replay_accepted": false,
+              "replay_error": "PUBLIC_REQUEST_DEADLINE"
+            },
+            "native_returncode": 0,
+            "schema": "trnm-w1-fresh-failure-diagnostic-v1"
+          },
+          "log_sha256": "4dad3294117e6141368d5a35e1906830721af695c35b43698aa4e923cab430b6",
+          "name": "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline",
+          "passed": false,
+          "process": {
+            "command": [
+              "/home/runner/work/_temp/target-w1-fresh/release/deps/public_v3_from_zero-e1ce94b852e44392",
+              "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline",
+              "--exact",
+              "--nocapture",
+              "--test-threads=1"
+            ],
+            "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+            "elapsed_ns": 38990223068,
+            "executed": true,
+            "exit_code": 0,
+            "expected_source": "244aa2d764b18e895d21bffceea033dcd2cde248",
+            "log": "original.log",
+            "process_exit_code": 0,
+            "source_after_verified": true,
+            "source_before_verified": true,
+            "source_verified": true,
+            "timed_out": false
+          },
+          "report_path": "original/report.json"
+        },
+        {
+          "failure": "FRESH_NATIVE_TEST_FAILED",
+          "failure_diagnostic": {
+            "acceptance_authority": false,
+            "finite_target_met": false,
+            "last_history_replay": {
+              "history_call_index": 1,
+              "phase": "from-zero-pressure",
+              "replay_accepted": false,
+              "replay_error": "PUBLIC_REQUEST_DEADLINE"
+            },
+            "native_returncode": 101,
+            "schema": "trnm-w1-fresh-failure-diagnostic-v1"
+          },
+          "log_sha256": "44a8c0997b8d84db9e358ee8256bcbf79337c6562d758a8a377d7bef18048ed1",
+          "name": "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget",
+          "passed": false,
+          "process": {
+            "command": [
+              "/home/runner/work/_temp/target-w1-fresh/release/deps/public_v3_from_zero-e1ce94b852e44392",
+              "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget",
+              "--exact",
+              "--nocapture",
+              "--test-threads=1",
+              "--ignored"
+            ],
+            "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+            "elapsed_ns": 38599496675,
+            "executed": true,
+            "exit_code": 101,
+            "expected_source": "244aa2d764b18e895d21bffceea033dcd2cde248",
+            "log": "fresh.log",
+            "process_exit_code": 101,
+            "source_after_verified": true,
+            "source_before_verified": true,
+            "source_verified": true,
+            "timed_out": false
+          },
+          "report_path": "fresh/report.json"
+        }
+      ],
+      "schema": "trnm-w1-fresh-service-execution-v1",
+      "source_after": {
+        "commit": "244aa2d764b18e895d21bffceea033dcd2cde248",
+        "test_sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c",
+        "tracked_source_identity": {
+          "base": null,
+          "candidate": "244aa2d764b18e895d21bffceea033dcd2cde248",
+          "kind": "head",
+          "prospective_merge": null,
+          "schema": "trnm-ci-source-v1",
+          "tested_commit": "244aa2d764b18e895d21bffceea033dcd2cde248",
+          "tested_tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b",
+          "tests_executed_by_identity_check": false,
+          "tracked_bytes": 4010294339,
+          "tracked_entries": 42178,
+          "tracked_worktree_verified": true
+        },
+        "tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b"
+      },
+      "source_before": {
+        "commit": "244aa2d764b18e895d21bffceea033dcd2cde248",
+        "test_sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c",
+        "tracked_source_identity": {
+          "base": null,
+          "candidate": "244aa2d764b18e895d21bffceea033dcd2cde248",
+          "kind": "head",
+          "prospective_merge": null,
+          "schema": "trnm-ci-source-v1",
+          "tested_commit": "244aa2d764b18e895d21bffceea033dcd2cde248",
+          "tested_tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b",
+          "tests_executed_by_identity_check": false,
+          "tracked_bytes": 4010294339,
+          "tracked_entries": 42178,
+          "tracked_worktree_verified": true
+        },
+        "tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b"
+      },
+      "source_expected": "244aa2d764b18e895d21bffceea033dcd2cde248",
+      "source_recompiled": true,
+      "work_hardness_accepted": false
+    }
+  },
+  "merge": {
+    "fresh-service-host/child-result.json": {
+      "command_argv": [
+        "python3",
+        "scripts/ci/run_w1_fresh_service_v1.py",
+        "--out",
+        "/home/runner/work/_temp/w1-fresh-service-prospective-merge-46205395932-1/fresh-service"
+      ],
+      "consensus_or_model_authority": false,
+      "host_errors": [],
+      "host_readiness_only": true,
+      "native_child_exit": 1,
+      "schema": "trnm-ci-original-public-host-child-v1"
+    },
+    "fresh-service/manifest.json": {
+      "all_named_tests_passed": false,
+      "attack_workers": 16,
+      "binary_sha256_after": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe",
+      "binary_sha256_before": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe",
+      "build": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "public_v3_from_zero",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+        "elapsed_ns": 34806598410,
+        "executed": true,
+        "exit_code": 0,
+        "expected_source": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+        "log": "build.log",
+        "process_exit_code": 0,
+        "source_after_verified": true,
+        "source_before_verified": true,
+        "source_verified": true,
+        "timed_out": false
+      },
+      "execution_finished": true,
+      "failures": [
+        "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline: CONFIRMATION_TARGET",
+        "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget: FRESH_NATIVE_TEST_FAILED"
+      ],
+      "files": {
+        "build.log": "18c75836b1e3328d11d1cf38ffe0f78b34a6cea40830e7f237637e7a8add3555",
+        "fresh.log": "90540c39c16f74d4a2d1cad487d00ea774d9ebdcf314233def85008a5a68e2dc",
+        "fresh/baseline/independent-client/native.sqlite": "d8c60f54e624924aa9eb3270efb01ce2496e261abca525a72b2e740c3ae0a654",
+        "fresh/baseline/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/baseline/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "fresh/baseline/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/pressure/independent-client/native.sqlite": "a846841d88f8bdacaada088fdd6be570f5da218a4ae8ae93822a4ddbb3ec42bb",
+        "fresh/pressure/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/pressure/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "fresh/pressure/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/producer/native.sqlite": "9a85c75d850bd8d8c400ddee48c8f9281c1ae14dd65c1ce7910b03f00800dcfa",
+        "fresh/producer/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh/report.json": "52e4ba0a29eeeb5df17a9dc3b86226c8f64806d94370a4dbb00f870821054dd3",
+        "original.log": "739878633e371f0b295b242bd785d76989214042e2c733a631da9a3268635f4b",
+        "original/baseline/independent-client/native.sqlite": "d8c60f54e624924aa9eb3270efb01ce2496e261abca525a72b2e740c3ae0a654",
+        "original/baseline/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/baseline/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "original/baseline/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/pressure/independent-client/native.sqlite": "1f8a61011e254cc3031402731080e4551eb58e4eb8f61186609ca7e028bdc4bf",
+        "original/pressure/independent-client/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/pressure/receiver/native.sqlite": "f6ae647e2783452a48d62b26413a235b34c4eba2d08db0a317ce6614a6a8f659",
+        "original/pressure/receiver/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/producer/native.sqlite": "9a85c75d850bd8d8c400ddee48c8f9281c1ae14dd65c1ce7910b03f00800dcfa",
+        "original/producer/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original/report.json": "067d4a6128237e3e97ad6a078a1670dd2fb9c6f51417aaa7903b5c5b247fea86",
+        "public_v3_from_zero": "e13cb82bfb22f454146a0ccc416b9c4a30b8f403cc8dd06366e77062bcddb9fe"
+      },
+      "independent_wan_accepted": false,
+      "passed": false,
+      "production_activation": false,
+      "requested_window_ns": 4000000000,
+      "runs": [
+        {
+          "failure": "CONFIRMATION_TARGET",
+          "failure_diagnostic": {
+            "acceptance_authority": false,
+            "finite_target_met": false,
+            "last_history_replay": {
+              "history_call_index": 1,
+              "phase": "from-zero-pressure",
+              "replay_accepted": false,
+              "replay_error": "PUBLIC_REQUEST_DEADLINE"
+            },
+            "native_returncode": 0,
+            "schema": "trnm-w1-fresh-failure-diagnostic-v1"
+          },
+          "log_sha256": "739878633e371f0b295b242bd785d76989214042e2c733a631da9a3268635f4b",
+          "name": "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline",
+          "passed": false,
+          "process": {
+            "command": [
+              "/home/runner/work/_temp/target-w1-fresh/release/deps/public_v3_from_zero-e1ce94b852e44392",
+              "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline",
+              "--exact",
+              "--nocapture",
+              "--test-threads=1"
+            ],
+            "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+            "elapsed_ns": 43596092733,
+            "executed": true,
+            "exit_code": 0,
+            "expected_source": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+            "log": "original.log",
+            "process_exit_code": 0,
+            "source_after_verified": true,
+            "source_before_verified": true,
+            "source_verified": true,
+            "timed_out": false
+          },
+          "report_path": "original/report.json"
+        },
+        {
+          "failure": "FRESH_NATIVE_TEST_FAILED",
+          "failure_diagnostic": {
+            "acceptance_authority": false,
+            "finite_target_met": false,
+            "last_history_replay": {
+              "history_call_index": 1,
+              "phase": "from-zero-pressure",
+              "replay_accepted": false,
+              "replay_error": "PUBLIC_REQUEST_DEADLINE"
+            },
+            "native_returncode": 101,
+            "schema": "trnm-w1-fresh-failure-diagnostic-v1"
+          },
+          "log_sha256": "90540c39c16f74d4a2d1cad487d00ea774d9ebdcf314233def85008a5a68e2dc",
+          "name": "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget",
+          "passed": false,
+          "process": {
+            "command": [
+              "/home/runner/work/_temp/target-w1-fresh/release/deps/public_v3_from_zero-e1ce94b852e44392",
+              "fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget",
+              "--exact",
+              "--nocapture",
+              "--test-threads=1",
+              "--ignored"
+            ],
+            "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+            "elapsed_ns": 43116204936,
+            "executed": true,
+            "exit_code": 101,
+            "expected_source": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+            "log": "fresh.log",
+            "process_exit_code": 101,
+            "source_after_verified": true,
+            "source_before_verified": true,
+            "source_verified": true,
+            "timed_out": false
+          },
+          "report_path": "fresh/report.json"
+        }
+      ],
+      "schema": "trnm-w1-fresh-service-execution-v1",
+      "source_after": {
+        "commit": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+        "test_sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c",
+        "tracked_source_identity": {
+          "base": null,
+          "candidate": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+          "kind": "head",
+          "prospective_merge": null,
+          "schema": "trnm-ci-source-v1",
+          "tested_commit": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+          "tested_tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b",
+          "tests_executed_by_identity_check": false,
+          "tracked_bytes": 4010294339,
+          "tracked_entries": 42178,
+          "tracked_worktree_verified": true
+        },
+        "tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b"
+      },
+      "source_before": {
+        "commit": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+        "test_sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c",
+        "tracked_source_identity": {
+          "base": null,
+          "candidate": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+          "kind": "head",
+          "prospective_merge": null,
+          "schema": "trnm-ci-source-v1",
+          "tested_commit": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+          "tested_tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b",
+          "tests_executed_by_identity_check": false,
+          "tracked_bytes": 4010294339,
+          "tracked_entries": 42178,
+          "tracked_worktree_verified": true
+        },
+        "tree": "f3fe732356affc3c1d05eb68ed73bec23ebe3c7b"
+      },
+      "source_expected": "6073c90c5d70e63c6684e144fc9a620358ebb49e",
+      "source_recompiled": true,
+      "work_hardness_accepted": false
+    }
+  }
+}

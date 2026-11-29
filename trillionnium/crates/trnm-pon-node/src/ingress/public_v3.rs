@@ -604,32 +604,31 @@ struct Cookie {
     mac: String,
     signature: String,
 }
+#[derive(Serialize)]
+struct CookieWire<'a> {
+    schema: &'a str,
+    profile: &'a str,
+    network: &'a str,
+    parameters: &'a str,
+    genesis: &'a str,
+    server: &'a str,
+    epoch: &'a str,
+    connection_nonce: &'a str,
+    peer_binding: &'a str,
+    caller: &'a str,
+    client_nonce: &'a str,
+    op: u8,
+    body_len: u32,
+    body_digest: &'a str,
+    bits: u8,
+    lifetime_ms: u64,
+    issued_tick_ms: u64,
+    expires_tick_ms: u64,
+    mac: &'a str,
+    signature: &'a str,
+}
 impl Cookie {
-    fn unsigned(&self) -> Result<Vec<u8>> {
-        // Keep Cookie's ordered JSON representation without cloning its strings.
-        #[derive(Serialize)]
-        struct UnsignedCookie<'a> {
-            schema: &'a str,
-            profile: &'a str,
-            network: &'a str,
-            parameters: &'a str,
-            genesis: &'a str,
-            server: &'a str,
-            epoch: &'a str,
-            connection_nonce: &'a str,
-            peer_binding: &'a str,
-            caller: &'a str,
-            client_nonce: &'a str,
-            op: u8,
-            body_len: u32,
-            body_digest: &'a str,
-            bits: u8,
-            lifetime_ms: u64,
-            issued_tick_ms: u64,
-            expires_tick_ms: u64,
-            mac: &'a str,
-            signature: &'a str,
-        }
+    fn wire(&self) -> CookieWire<'_> {
         // No "..": adding a Cookie field must also revisit this wire view.
         let Self {
             schema,
@@ -650,10 +649,10 @@ impl Cookie {
             lifetime_ms,
             issued_tick_ms,
             expires_tick_ms,
-            mac: _,
-            signature: _,
+            mac,
+            signature,
         } = self;
-        Ok(serde_json::to_vec(&UnsignedCookie {
+        CookieWire {
             schema,
             profile,
             network,
@@ -672,14 +671,20 @@ impl Cookie {
             lifetime_ms: *lifetime_ms,
             issued_tick_ms: *issued_tick_ms,
             expires_tick_ms: *expires_tick_ms,
-            mac: "",
-            signature: "",
-        })?)
+            mac,
+            signature,
+        }
+    }
+    fn unsigned(&self) -> Result<Vec<u8>> {
+        let mut wire = self.wire();
+        wire.mac = "";
+        wire.signature = "";
+        Ok(serde_json::to_vec(&wire)?)
     }
     fn server_message(&self) -> Result<Vec<u8>> {
-        let mut c = self.clone();
-        c.signature.clear();
-        let raw = serde_json::to_vec(&c)?;
+        let mut wire = self.wire();
+        wire.signature = "";
+        let raw = serde_json::to_vec(&wire)?;
         if self.schema == "public-resource-cookie-pq-v4" {
             let mut out = b"TRNM/PoN/PaidHistory/Cookie/PQ/v4\0".to_vec();
             out.extend_from_slice(&sha2::Sha384::digest(&raw));
@@ -3160,14 +3165,17 @@ fn serve_public_protected_v3_inner(
                                 server.validate(&cookie, &settings, true)?;
                                 ensure(
                                     bytes[..4]
-                                        == *pq_identity::solution_magic(server.identity.is_pq())
-                                        && bytes[4..36] == cookie.id()?,
+                                        == *pq_identity::solution_magic(server.identity.is_pq()),
                                     "PUBLIC_SOLUTION",
                                 )?;
+                                // The owned Cookie is immutable for this validation stage.
+                                // Keep the original magic refusal before serializing its id.
+                                let cookie_id = cookie.id()?;
+                                ensure(bytes[4..36] == cookie_id, "PUBLIC_SOLUTION")?;
                                 let nonce = u64::from_le_bytes(
                                     bytes[36..44].try_into().map_err(|_| "PUBLIC_SOLUTION")?,
                                 );
-                                if !winner(cookie.id()?, nonce, server.policy.bits) {
+                                if !winner(cookie_id, nonce, server.policy.bits) {
                                     metrics
                                         .lock()
                                         .map_err(|_| "PUBLIC_METRICS")?
@@ -3184,11 +3192,9 @@ fn serve_public_protected_v3_inner(
                                 if let Some(observation) = &conn.observation {
                                     observation.authenticated_caller(&cookie.caller);
                                 }
-                                if let Err(e) = spent.reserve(
-                                    cookie.id()?,
-                                    cookie.expires_tick_ms,
-                                    server.tick()?,
-                                ) {
+                                if let Err(e) =
+                                    spent.reserve(cookie_id, cookie.expires_tick_ms, server.tick()?)
+                                {
                                     let mut m = metrics.lock().map_err(|_| "PUBLIC_METRICS")?;
                                     if e.is(crate::ErrorCode::PublicTicketReplay) {
                                         m.replay_refusals += 1;
@@ -4394,6 +4400,83 @@ mod tests {
         c.mac.clear();
         c.signature.clear();
         Ok(serde_json::to_vec(&c)?)
+    }
+
+    // The former production server-message body remains an independent oracle.
+    // It serializes Cookie's own derive, not the borrowed view under review.
+    fn original_cookie_server_message_clone_oracle(cookie: &Cookie) -> Result<Vec<u8>> {
+        let mut c = cookie.clone();
+        c.signature.clear();
+        let raw = serde_json::to_vec(&c)?;
+        if cookie.schema == "public-resource-cookie-pq-v4" {
+            let mut out = b"TRNM/PoN/PaidHistory/Cookie/PQ/v4\0".to_vec();
+            out.extend_from_slice(&sha2::Sha384::digest(&raw));
+            Ok(out)
+        } else {
+            Ok(hash(b"public-cookie-server-sign-v3", &[&raw]).to_vec())
+        }
+    }
+
+    fn assert_cookie_server_message_matches_clone_oracle(cookie: &Cookie) -> Vec<u8> {
+        let before = serde_json::to_vec(cookie).unwrap();
+        let id_before = cookie.id().unwrap();
+        let expected = original_cookie_server_message_clone_oracle(cookie).unwrap();
+        let actual = cookie.server_message().unwrap();
+        assert_eq!(actual, expected);
+        assert_eq!(serde_json::to_vec(cookie).unwrap(), before);
+        assert_eq!(cookie.id().unwrap(), id_before);
+        actual
+    }
+
+    #[test]
+    fn cookie_server_message_matches_original_clone_and_authenticator_domains() {
+        for schema in ["public-resource-cookie-v3", "public-resource-cookie-pq-v4"] {
+            let mut cookie = cookie_unsigned_encoding_fixture();
+            cookie.schema = schema.to_owned();
+            let baseline = assert_cookie_server_message_matches_clone_oracle(&cookie);
+            let original = serde_json::to_value(&cookie).unwrap();
+            let fields = original.as_object().unwrap();
+            assert_eq!(fields.len(), 20);
+            for (name, value) in fields {
+                let replacements = if value.is_string() {
+                    vec![
+                        json!(""),
+                        json!("\"\\/\n\r\t\u{0}\u{8}\u{c}\u{e9}\u{6f22}\u{1f642}"),
+                        json!("a different nonempty value"),
+                    ]
+                } else {
+                    let max = match name.as_str() {
+                        "op" | "bits" => u64::from(u8::MAX),
+                        "body_len" => u64::from(u32::MAX),
+                        "lifetime_ms" | "issued_tick_ms" | "expires_tick_ms" => u64::MAX,
+                        _ => panic!("unreviewed Cookie scalar field: {name}"),
+                    };
+                    vec![json!(0), json!(max)]
+                };
+                for replacement in replacements {
+                    assert_ne!(&replacement, value, "{name}: control must change the field");
+                    let mut changed = original.clone();
+                    changed[name.as_str()] = replacement;
+                    let changed: Cookie = serde_json::from_value(changed).unwrap();
+                    let actual = assert_cookie_server_message_matches_clone_oracle(&changed);
+                    if name == "signature" {
+                        assert_eq!(actual, baseline, "only signature is omitted");
+                    } else {
+                        assert_ne!(actual, baseline, "{name}: field must remain committed");
+                    }
+                }
+            }
+            for maximum in [false, true] {
+                let mut boundary = cookie.clone();
+                boundary.op = if maximum { u8::MAX } else { 0 };
+                boundary.body_len = if maximum { u32::MAX } else { 0 };
+                boundary.bits = if maximum { u8::MAX } else { 0 };
+                boundary.lifetime_ms = if maximum { u64::MAX } else { 0 };
+                boundary.issued_tick_ms = if maximum { u64::MAX } else { 0 };
+                boundary.expires_tick_ms = if maximum { u64::MAX } else { 0 };
+                assert_cookie_server_message_matches_clone_oracle(&boundary);
+            }
+        }
     }
 
     fn cookie_unsigned_encoding_fixture() -> Cookie {
