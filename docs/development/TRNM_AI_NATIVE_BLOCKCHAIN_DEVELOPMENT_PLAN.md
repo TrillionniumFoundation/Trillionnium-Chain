@@ -1,3 +1,40 @@
+# 2026-11-29 — Bind archived development payment claims to signed wire contents
+
+The exact selected-readout source at `7b84a9b008bd8f2237b8b1edb086b88cbb14e050`
+contains a readback inconsistency. In an isolated copy of its original Circuit
+capture, changing only reservation/current JSON fee statements and their
+ordinary delivery hashes changes the reader result from 2,000 to 1,000,000
+native development ledger units. All three signed transaction bytes remain
+unchanged. The old public summary still claims a verified native fee. This is
+an archived-reader counterexample; no transaction is submitted and no live
+ledger is changed.
+
+A bounded PNX1 reader now compares the original reservation, delivery and
+arbitration contents with the claimed task, contract, sender, beneficiary,
+amount, output and resolution. It reuses existing contract identities and
+producer domains, keeps target-operation identity distinct from reservation
+transaction identity, and checks the existing economics observation, scope,
+strict integer and payment/delivery anchor relationships. The original wire
+schemas, signatures, native owners, consensus and monetary rules are unchanged.
+
+The public summary has a fresh v2 namespace and reports structural consistency
+only. Signature verification, native transition replay, authenticated current
+membership, actual consumer use, settlement and consensus-credit authority
+remain false. Full signature or chain verification still belongs to the native
+owners; this Python reader does not manufacture independent expectations from
+its submitted JSON.
+
+The three original paid captures continue to pass. Twelve new payment control
+methods cover the unchanged-wire fee counterexample and other inconsistent
+statements, including a control proving that matching signature-shaped bytes
+never confer signature verification. The original development discovery entry
+runs all 72 methods successfully, including the 60 retained methods. Evidence
+and exact source identities are retained in
+`evidence/development-payment-wire-bindings-20261129/`. No real-user improvement,
+production training, useful-work reward or foundation-model claim is qualified.
+
+The complete preceding sole plan follows unchanged below.
+
 ## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
 
 在244aa2d764b18e895d21bffceea033dcd2cde248上继续，仅为n8-s17011历史合成来源研究样本关闭原始任务输入→selected父模型因果前向→原归一化/时间身份→原native adoption owner→独立冷进程selected readout。原25项HCSN源码与原CPython3.12.3/NumPy2.5.4/Torch2.8.0+cpu/CPU1thread守卫执行；重新生成TRAIN_FEATURES.npz恢复原a78c3d54…文件摘要，192×41 FP64输入全bit同原缓存。

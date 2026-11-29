@@ -27,10 +27,13 @@ class DevelopmentEvaluationTests(unittest.TestCase):
                                         capture_output=True, text=True, timeout=15, check=True)
                 self.assertEqual(result.stderr, "")
                 self.assertEqual(json.loads(result.stdout), dict(
-                    schema="trnm.development-evaluation-public-summary.v1",
-                    status="VERIFIED", scope="archived_development_evaluation",
+                    schema="trnm.development-evaluation-public-summary.v2",
+                    status="CONSISTENT_ARCHIVED_STATEMENTS", scope="archived_development_evaluation",
                     evaluation_mode=mode, checked_evaluation_files=count,
-                    native_development_fee_verified=True, actual_consumer_use_verified=False,
+                    signed_development_payment_bindings_consistent=True,
+                    native_development_fee_verified=False,
+                    payment_signatures_verified=False, native_transition_replayed=False,
+                    current_branch_membership_authenticated=False, actual_consumer_use_verified=False,
                     learning_improvement_bonus=False, settlement_authorized=False,
                     consensus_credit_authorized=False))
                 private = evaluation.verify(capture)
