@@ -1,0 +1,72 @@
+{
+  "evidence_only": true,
+  "files": [
+    {
+      "bytes": 2007,
+      "path": "ARCHIVE_SOURCE.json",
+      "sha256": "aeb8060bfcba59d829370508a1b2afc3d0c399529b8bbd894d34e9c20c4106d5"
+    },
+    {
+      "bytes": 1178,
+      "path": "MEASUREMENT_PLAN.json",
+      "sha256": "99acc0217597a48f4c307518785e9e2f20dfe90439afeaaa29f1476cdec8b74f"
+    },
+    {
+      "bytes": 4963,
+      "path": "OBSERVATION.json",
+      "sha256": "4ebd476cb896aad198646e6d27c09c48cdf721827b86907181a18f59342f73a9"
+    },
+    {
+      "bytes": 10374,
+      "path": "README.md",
+      "sha256": "298b12c8ae88bf79ad537ab24242915c5037cbc1a71bbf54c264a217445570b5"
+    },
+    {
+      "bytes": 8523,
+      "path": "SOURCE_INPUTS.json",
+      "sha256": "7eb2a8ba7446a39bdb9688ddfca09b812fff98eb88745c4bca3e8df71ddcf729"
+    },
+    {
+      "bytes": 3214,
+      "path": "STATIC_FOLLOWUP.md",
+      "sha256": "60bbb7e5a8f6cf1e1e2cf4662fa77b0320d46f11acf631ea7fdb7588bf078d02"
+    },
+    {
+      "bytes": 1605,
+      "path": "SUMMARY.json",
+      "sha256": "28dc9e62b65e4d91611d8177c8d14b5e0ba4af71622d3fa5a97de03504b3e42f"
+    },
+    {
+      "bytes": 12652,
+      "path": "historical_cost.rs",
+      "sha256": "f7e41010303eab00c1f9ae8c9eb5e4afdd86c36e0fc86c5c516c15f7185bef29"
+    },
+    {
+      "bytes": 10262,
+      "path": "implementation.patch.b64",
+      "sha256": "a350419648cf3b8857b2f12513517cd1e5bde83d583a7ad8ae25eba0cc2d1e74"
+    },
+    {
+      "bytes": 188,
+      "path": "isolated_modules.rs",
+      "sha256": "85fd0261f5baa76c9befe2132e13213fea760154ff026f29e164132c20f34097"
+    },
+    {
+      "bytes": 8356,
+      "path": "measure_cost.py",
+      "sha256": "fc913e91078e7792d045fceca9fc5a687af2388543ece64fb87000aed8457464"
+    },
+    {
+      "bytes": 296997,
+      "path": "raw-observations.tar.gz",
+      "sha256": "737950e715de29b51b2efc378204e4a85917d3dd1b3b3b593fb00ecab6d99804"
+    },
+    {
+      "bytes": 7034,
+      "path": "regression-tests.patch",
+      "sha256": "38bad5d32ba24fc2fcee6e011c62ef1c08773a6ebd81c9a802b802e6a0cf2920"
+    }
+  ],
+  "production_patch_applied": false,
+  "schema": "trnm-pft-experimental-evidence-package-v1"
+}

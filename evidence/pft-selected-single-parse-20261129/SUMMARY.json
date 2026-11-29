@@ -1,0 +1,60 @@
+{
+  "all_predictions_equal": true,
+  "full_node_crate_tested": false,
+  "metrics": {
+    "child_cpu_seconds": {
+      "baseline": {
+        "maximum": 0.3375869999999992,
+        "median": 0.2920499999999997,
+        "minimum": 0.27521700000000004,
+        "sum": 6.242840999999999
+      },
+      "fixed": {
+        "maximum": 0.3413569999999999,
+        "median": 0.2970589999999998,
+        "minimum": 0.2705619999999991,
+        "sum": 6.237405
+      },
+      "fixed_faster_pairs": 14,
+      "median_paired_fixed_over_baseline": 0.9830953598628834,
+      "pairs": 21
+    },
+    "readout_loop_nanoseconds": {
+      "baseline": {
+        "maximum": 207920825,
+        "median": 186301542,
+        "minimum": 179378928,
+        "sum": 3940139952
+      },
+      "fixed": {
+        "maximum": 210294764,
+        "median": 183411800,
+        "minimum": 171786939,
+        "sum": 3890322987
+      },
+      "fixed_faster_pairs": 14,
+      "median_paired_fixed_over_baseline": 0.9776291199021764,
+      "pairs": 21
+    },
+    "wall_nanoseconds": {
+      "baseline": {
+        "maximum": 338584530,
+        "median": 292581597,
+        "minimum": 275504187,
+        "sum": 6265266033
+      },
+      "fixed": {
+        "maximum": 341598890,
+        "median": 297392481,
+        "minimum": 270935784,
+        "sum": 6276934364
+      },
+      "fixed_faster_pairs": 13,
+      "median_paired_fixed_over_baseline": 0.9831243833552129,
+      "pairs": 21
+    }
+  },
+  "scope": "one machine; exact historical synthetic-source readout only",
+  "service_pressure_gate_validated": false,
+  "training_time_measured": false
+}

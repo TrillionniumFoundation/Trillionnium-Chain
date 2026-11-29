@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "baseline_harness_sha256": "4fe8c1ccdbeb8e7138889ca3fb56f37ab845d063e1e57f4668fa525bbc69dd03",
+  "candidate_bytes": 6330,
+  "candidate_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+  "cooperative_batch_deadline_seconds": 30,
+  "cost_source_sha256": "f7e41010303eab00c1f9ae8c9eb5e4afdd86c36e0fc86c5c516c15f7185bef29",
+  "feature_bytes": 160095,
+  "feature_shape": [
+    192,
+    41
+  ],
+  "features_sha256": "2b9114a30d26f36ce6b20eea8e9f7ed3bae0b8926920b50325334e1524b1e6d1",
+  "full_node_crate_tested": false,
+  "historical_archive_sha256": "f82a4f8d93ee940dff82c2c06a5c9492348bf6f589ae594d538aa40d42f79b28",
+  "metrics": [
+    "same-input readout loop nanoseconds",
+    "whole cold child wall nanoseconds",
+    "serial owned child user+system CPU seconds"
+  ],
+  "order": "baseline,fixed on even pair; fixed,baseline on odd pair",
+  "pairs": 21,
+  "parent_child_timeout_seconds": 35,
+  "prediction_shape": [
+    192,
+    3
+  ],
+  "repetitions_per_child": 64,
+  "schema": "trnm-pft-selected-readout-cost-plan-v1",
+  "training_time_measured": false,
+  "warmups_per_variant": 2
+}
