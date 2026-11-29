@@ -15,6 +15,7 @@ from hia.platform.transport_request.rust_oracle import command
 from hia.platform.thread_cpu.rust_oracle import original_manifest,locked_clock_dependency
 from .build import ROOT,HERE,need,digest,identity,read_json,write_json,source_manifest,unique
 from .qualify import validate_bundle
+from .cases import boundary_cases, original_boundary_scope
 from .dependency import captured_std,environment,bound_build_environment,executable_interpreter
 from .fault_oracle import compare_original_faults
 
@@ -187,9 +188,9 @@ def original_comparison(repository,bundle,output,target_dir=None):
    "actual-original-arithmetic-boundaries",90,runtime)
   observed=records(raw);need([r["name"] for r in observed]==[r["name"] for r in native["boundaries"]],"Original boundary corpus missing/reordered")
   boundaries=[]
-  for actual,expected in zip(observed,native["boundaries"],strict=True):
-   need(actual["kind"]=="private-boundary" and actual["original_complete_methods_executed"] is True
-        and actual["production_runtime_counter_abi"] is False,"Private arithmetic fixture was relabeled runtime authority")
+  for actual,expected,case in zip(observed,native["boundaries"],boundary_cases(),strict=True):
+   need(actual["kind"]=="private-boundary" and actual["name"]==case["name"]
+        and original_boundary_scope(case,actual),"Private arithmetic fixture was relabeled runtime authority")
    boundaries.append({"name":actual["name"],"status":"PASS" if actual["comparison"]==expected["comparison"] else "FAIL",
     "actual_original":actual,"actual_native":expected["comparison"]})
   write_json(output/"boundary-comparison.json",{"cases":boundaries});report["boundary_comparisons"]=boundaries

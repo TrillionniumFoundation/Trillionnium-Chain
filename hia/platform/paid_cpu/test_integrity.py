@@ -11,7 +11,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from .build import ROOT,HERE,source_manifest,validate_source_bindings,validate_layout,read_json
-from .cases import owner_cases,boundary_cases,fault_cases,original_fault_cases
+from .cases import (BOUNDARY_COUNT, owner_cases, boundary_cases, fault_cases,
+                    original_fault_cases, original_boundary_scope, startup_expected)
 from .native_io import frame,plan_from_frame
 from .dependency import environment,FORBIDDEN
 from .rust_oracle import target_directory
@@ -82,14 +83,32 @@ class PaidCpuIntegrity(unittest.TestCase):
 
  def test_private_and_production_corpora_remain_distinct_and_complete(self):
   owners=owner_cases();boundaries=boundary_cases();faults=fault_cases();original=original_fault_cases()
-  self.assertEqual(len(owners),6);self.assertEqual(len(boundaries),67);self.assertEqual(len(faults),13)
+  self.assertEqual(len(owners),6);self.assertEqual(len(boundaries),BOUNDARY_COUNT);self.assertEqual(len(faults),13)
   self.assertEqual([c["name"] for c in faults],[c["name"] for c in original])
-  self.assertEqual(len({c["name"] for c in boundaries}),67)
+  self.assertEqual(len({c["name"] for c in boundaries}),BOUNDARY_COUNT)
   for case in boundaries:
    raw=bytes.fromhex(case["frame_hex"]);self.assertEqual(len(raw),512)
    self.assertTrue(case["qualification_only_caller_counters"])
    with self.assertRaises(ValueError):plan_from_frame(raw)
   for case in owners:self.assertEqual(len(frame(case["plan"])),192)
+
+ def test_startup_probe_receipt_cannot_claim_original_wait_or_caller_authority(self):
+  cases={c["name"]:c for c in boundary_cases()}
+  expired=cases["startup-expired-before-unavailable"]
+  ready=cases["startup-cold-ready"]
+  scope={"original_complete_methods_executed":False,"private_startup_probe":True,
+         "original_startup_refill_executed":False,"original_startup_wait_executed":False,
+         "production_runtime_counter_abi":False}
+  self.assertTrue(original_boundary_scope(expired,scope))
+  self.assertFalse(original_boundary_scope(ready,scope))
+  self.assertTrue(original_boundary_scope(ready,{**scope,"original_startup_refill_executed":True}))
+  for key in ("original_complete_methods_executed","original_startup_wait_executed",
+              "production_runtime_counter_abi"):
+   self.assertFalse(original_boundary_scope(expired,{**scope,key:True}))
+  output={"result":3,"credit_ns":"0","updated_seconds_bits":100,"updated_nanos":500_000_000}
+  self.assertTrue(startup_expected(expired,output))
+  self.assertFalse(startup_expected(expired,{**output,"result":2}))
+  self.assertFalse(startup_expected(expired,{**output,"updated_seconds_bits":110}))
 
  def test_actual_v2_private_field_overlap_cannot_return(self):
   layout=read_json(HERE/"private_layout.json");validate_layout(layout)

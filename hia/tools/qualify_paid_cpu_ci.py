@@ -7,6 +7,7 @@ import stat
 import struct
 
 from hia.tools import qualify_foundation_ci as base
+from hia.platform.paid_cpu.cases import BOUNDARY_COUNT, boundary_cases, original_boundary_scope, startup_expected
 
 require = base.require
 read = base.read
@@ -278,14 +279,14 @@ def paid_binding(root, expected, repository=base.ROOT):
             "Original repository was modified")
     operation_count = budget_operations(native)
     for field, count in (("native_owner_histories", 6), ("actual_original_budget_calls", operation_count),
-                         ("actual_original_boundary_cases", 67),
+                         ("actual_original_boundary_cases", BOUNDARY_COUNT),
                          ("actual_original_owner_profiles", 5),
                          ("actual_original_fault_histories", 13),
                          ("retained_original_passed", 23)):
         require(type(original.get(field)) is int and original[field] == count,
                 "Actual original PaidCPU coverage differs: " + field)
     require(len(native["owners"]) == 6 and native["actual_budget_operations"] == operation_count
-            and len(native["boundaries"]) == 67 and len(native["faults"]) == 13
+            and len(native["boundaries"]) == BOUNDARY_COUNT and len(native["faults"]) == 13
             and len(native["protocol_controls"]) == 40
             and len(native["trace_negative_controls"]) == 10,
             "Complete actual native PaidCPU coverage required")
@@ -401,10 +402,10 @@ def paid_binding(root, expected, repository=base.ROOT):
     boundaries = []
     require([row["name"] for row in outputs[labels[6]]] ==
             [row["name"] for row in native["boundaries"]], "Actual original boundary order differs")
-    for actual, native_row in zip(outputs[labels[6]], native["boundaries"], strict=True):
-        require(actual["kind"] == "private-boundary"
-                and actual["original_complete_methods_executed"] is True
-                and actual["production_runtime_counter_abi"] is False
+    for actual, native_row, case in zip(outputs[labels[6]], native["boundaries"], boundary_cases(), strict=True):
+        require(actual["kind"] == "private-boundary" and actual["name"] == case["name"]
+                and original_boundary_scope(case, actual)
+                and startup_expected(case, native_row["comparison"])
                 and actual["comparison"] == native_row["comparison"],
                 "Actual original private arithmetic boundary differs")
         boundaries.append({"name": actual["name"], "status": "PASS", "actual_original": actual,
@@ -512,9 +513,9 @@ def paid_binding(root, expected, repository=base.ROOT):
         "native_images": {name: {k: row[k] for k in ("bytes", "sha256")}
                           for name, row in native["build"]["images"].items()},
         "native_owner_histories": 6, "native_budget_operations": operation_count,
-        "native_arithmetic_boundaries": 67, "native_fault_histories": 13,
+        "native_arithmetic_boundaries": BOUNDARY_COUNT, "native_fault_histories": 13,
         "native_protocol_refusals": 40, "native_trace_refusals": 10,
-        "actual_original_budget_calls": operation_count, "actual_original_boundary_cases": 67,
+        "actual_original_budget_calls": operation_count, "actual_original_boundary_cases": BOUNDARY_COUNT,
         "actual_original_owner_profiles": 5, "actual_original_fault_histories": 13,
         "retained_original_passed": 23, "mandatory_original_linux_clock": True,
         "original_executable": {k: executable[k] for k in ("bytes", "sha256")},

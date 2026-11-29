@@ -109,10 +109,25 @@ and HIA emitters. No development Python author, assembler, or ISA generator
 runs during build or qualification.
 
 Native qualification retains complete real traces and raw input/output for six
-work profiles, 67 arithmetic cases, thirteen actual fault histories, protocol
+work profiles, 74 arithmetic cases, thirteen actual fault histories, protocol
 refusals, and altered-trace controls. The cold profile can legitimately earn the
 original refill before its actual reserve if scheduling is delayed; it does
 not assume that process startup itself guarantees a refusal.
+
+Private arithmetic method 9 models one iteration of the retained
+`ServiceMutationCpuDomain::await_startup_credit` decision: deadline first,
+then the original refill, then unavailable/idle/full-credit checks. The
+method reads logical first-check and deadline offsets from input words
+24 and 25, and keeps the separate refill sample at words 22 and 23.
+It returns 0 ready, 1 wait, 2 unavailable or 3 deadline, with the full
+post-step accounting diagnostics. Seven fixed cases cover the 8-second
+credit edge, equality at the deadline before unavailable/refill, refilling
+an unavailable account, signed debt, stale watermark, and reserved credit.
+The retained Rust hook calls the complete refill where that branch is
+reached; it does not call the startup wait loop. This is a private policy
+decision, not a sleep, mutex, shutdown, scheduler, or production startup
+implementation. The production plan, owner executable and limits do not
+change.
 
 The original negative oracle uses a separate controlled platform fixture:
 before the new private process's unmodified loader executes, an owned ptrace

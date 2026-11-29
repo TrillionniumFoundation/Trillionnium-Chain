@@ -17,7 +17,7 @@ from hia.platform.build import new_output, run_native, require_success, sealed_e
 from hia.platform.thread_cpu.rust_oracle import original_manifest
 from hia.platform.thread_cpu.trace_audit import complete_calls
 from .build import ROOT, HERE, Build, need, digest, identity, read_json, write_json, source_manifest, validate_source_bindings
-from .cases import owner_cases, boundary_cases, fault_cases
+from .cases import BOUNDARY_COUNT, owner_cases, boundary_cases, fault_cases, startup_expected
 from .native_io import frame, plan_from_frame, positive_receipt, decode_boundary
 from .trace_audit import audit as audit_positive
 from .fault_audit import audit as audit_fault
@@ -139,7 +139,9 @@ def qualify(output,original_root):
    need(len(payload)==512 and list(struct.unpack("<64Q",payload))==case["seed_words"],"Boundary frame differs")
    stdout,physical=run_native(images["arithmetic"],payload,rawroot/"boundaries",case["name"],timeout=10)
    require_success(physical);folder=rawroot/"boundaries"/case["name"]
-   report["boundaries"].append({"name":case["name"],"status":"PASS","comparison":decode_boundary(stdout),
+   comparison=decode_boundary(stdout)
+   need(startup_expected(case,comparison),"Startup readiness boundary differs: "+case["name"])
+   report["boundaries"].append({"name":case["name"],"status":"PASS","comparison":comparison,
     "physical":physical,"raw_inputs":raw_inputs(folder,("stdin.raw","stdout.raw","stderr.raw","receipt.json"))})
   for case in data["faults"]:
    plan={"cold":0,"requests":1,"profiles":[{"workers":case["workers"],"txs":case["txs"],"units":1000,"seed":19},
@@ -163,10 +165,10 @@ def qualify(output,original_root):
    report["protocol_controls"].append({"name":name,"status":"REJECTED","physical":physical,
     "raw_inputs":raw_inputs(rawroot/"protocol"/name,("stdin.raw","stdout.raw","stderr.raw","receipt.json"))})
   report["trace_negative_controls"]=negative_traces(baselines,output/"negative-traces")
-  need(len(report["owners"])==6 and len(report["boundaries"])==67 and len(report["faults"])==13
+  need(len(report["owners"])==6 and len(report["boundaries"])==BOUNDARY_COUNT and len(report["faults"])==13
        and len(report["trace_negative_controls"])==10,"Mandatory native corpus incomplete")
   build.check_pin()
-  report.update(status="NATIVE_PASS_ORIGINAL_NOT_RUN",native_owner_histories=6,native_boundary_cases=67,native_fault_histories=13,
+  report.update(status="NATIVE_PASS_ORIGINAL_NOT_RUN",native_owner_histories=6,native_boundary_cases=BOUNDARY_COUNT,native_fault_histories=13,
     actual_budget_operations=sum(len(r["trace"]["replay"]["operations"]) for r in report["owners"]),
     mandatory_actual_trace=True,production_counter_abi=False)
  except BaseException as error:report.update(failure=repr(error),traceback=traceback.format_exc())
@@ -221,7 +223,8 @@ def validate_bundle(bundle,original_root):
  for case,row in zip(data["boundaries"],native["boundaries"],strict=True):
   folder=bundle/"raw/boundaries"/case["name"]
   ins,outs,physical=check_raw(folder,row,("stdin.raw","stdout.raw","stderr.raw","receipt.json"),"receipt.json")
-  need(ins.hex()==case["frame_hex"] and row["status"]=="PASS" and decode_boundary(outs)==row["comparison"],"Boundary frame or raw comparison differs")
+  need(ins.hex()==case["frame_hex"] and row["status"]=="PASS" and decode_boundary(outs)==row["comparison"]
+       and startup_expected(case,row["comparison"]),"Boundary frame or raw comparison differs")
   need(physical["executable_sha256"]==abi["images"]["arithmetic"]["executable"]["sha256"],"Boundary used another image");require_success(physical)
  need([r["name"] for r in native["faults"]]==[r["name"] for r in data["faults"]],"Native fault corpus missing/reordered")
  for case,row in zip(data["faults"],native["faults"],strict=True):

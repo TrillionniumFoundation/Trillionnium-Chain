@@ -124,7 +124,8 @@
       "record_final_live",
       "settle_observed",
       "flow_snapshot",
-      "freshness_projection"
+      "freshness_projection",
+      "startup_credit_probe"
     ]
   },
   "shared_budget_functions": [
@@ -162,8 +163,8 @@
       "adapter_bytes": 248,
       "adapter_sha256": "1069b7a9576a60258fafa02d7bf2ec30e20930952ec8aa626b5ffed8a603e33d",
       "executable": {
-        "bytes": 88069,
-        "sha256": "53ae41d90c033c2ba46c81c920f3c787c66615ae5373582f6aa1fbfcddfcd65f"
+        "bytes": 90351,
+        "sha256": "598efa3da99ce24068e112d97583ca7e76a405c63a94b580d7554c5ab6e0417c"
       }
     }
   },

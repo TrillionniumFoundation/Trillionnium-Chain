@@ -33,7 +33,7 @@ block b3(v29:readbuf,v30:mutbuf,v31:mutbuf)
 block b4(v32:readbuf,v33:mutbuf,v34:mutbuf)
   v37:u64 = const() {"value":8}
   v38:u64 = call(v32,v37) {"function":"cpu_read"}
-  v39:u64 = const() {"value":8}
+  v39:u64 = const() {"value":9}
   v40:bool = compare.gt(v38,v39)
   branch v40 b5(v32,v33,v34) b6(v32,v33,v34,v38)
 block b5(v41:readbuf,v42:mutbuf,v43:mutbuf)
@@ -261,10 +261,21 @@ block b47(v410:readbuf,v411:mutbuf,v412:mutbuf,v413:u64)
 block b49(v423:readbuf,v424:mutbuf,v425:mutbuf,v426:u64,v428:u64)
   v429:u64 = const() {"value":8}
   v430:bool = compare.eq(v426,v429)
-  branch v430 b50(v423,v424,v425) b52(v423,v424,v425,v428)
+  branch v430 b50(v423,v424,v425) b90(v423,v424,v425,v426,v428)
 block b50(v431:readbuf,v432:mutbuf,v433:mutbuf)
   v443:u64 = call(v433,v432) {"function":"pc_freshness"}
   jump b52(v431,v432,v433,v443)
+block b90(v912:readbuf,v913:mutbuf,v914:mutbuf,v915:u64,v916:u64)
+  v917:u64 = const() {"value":9}
+  v918:bool = compare.eq(v915,v917)
+  branch v918 b91(v912,v913,v914) b52(v912,v913,v914,v916)
+block b91(v904:readbuf,v905:mutbuf,v906:mutbuf)
+  v907:u64 = const() {"value":192}
+  v908:u64 = call(v904,v907) {"function":"cpu_read"}
+  v909:u64 = const() {"value":200}
+  v910:u64 = call(v904,v909) {"function":"cpu_read"}
+  v911:u64 = call(v906,v905,v908,v910) {"function":"pc_startup_probe"}
+  jump b52(v904,v905,v906,v911)
 block b52(v444:readbuf,v445:mutbuf,v446:mutbuf,v449:u64)
   v450:u64 = call(v446,v445) {"function":"pc_flow_snapshot"}
   v451:u64 = call(v446,v445) {"function":"pc_freshness"}
@@ -1655,4 +1666,44 @@ block b2(v10:mutbuf,v11:u64,v12:u64,v13:u64)
 block b3(v14:mutbuf)
   v27:u64 = const() {"value":0}
   ret(v27)
+end
+fn pc_startup_probe(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
+  v4:bool = compare.ge(v2,v3)
+  branch v4 b1() b2(v0,v1)
+block b1()
+  v5:u64 = const() {"value":3}
+  ret(v5)
+block b2(v6:mutbuf,v7:mutbuf)
+  v8:u64 = call(v6,v7) {"function":"pc_refill"}
+  v9:u64 = const() {"value":0}
+  v10:bool = compare.ne(v8,v9)
+  v11:u64 = const() {"value":8}
+  v12:u64 = call(v7,v11) {"function":"cpu_get"}
+  v13:bool = compare.ne(v12,v9)
+  v14:bool = bool.or(v10,v13)
+  branch v14 b3() b4(v7)
+block b3()
+  v15:u64 = const() {"value":2}
+  ret(v15)
+block b4(v16:mutbuf)
+  v17:u64 = const() {"value":0}
+  v18:u64 = const() {"value":48}
+  v19:u64 = call(v16,v18) {"function":"cpu_get"}
+  v20:bool = compare.ne(v19,v17)
+  v21:u64 = const() {"value":16}
+  v22:u64 = call(v16,v21) {"function":"cpu_get"}
+  v23:u64 = const() {"value":24}
+  v24:u64 = call(v16,v23) {"function":"cpu_get"}
+  v25:u64 = const() {"value":2000000000}
+  v26:u64 = call(v22,v24,v25,v17) {"function":"pc_ilt"}
+  v27:bool = compare.ne(v26,v17)
+  v28:bool = bool.or(v20,v27)
+  branch v28 b5() b6()
+block b5()
+  v29:u64 = const() {"value":1}
+  ret(v29)
+block b6()
+  v30:u64 = const() {"value":0}
+  ret(v30)
 end

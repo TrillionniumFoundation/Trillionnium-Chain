@@ -290,7 +290,7 @@ fn observation_value(flow:ServiceMutationCpuFlowObservation)->Value{
 #[test]
 fn original_private_arithmetic_boundaries(){
     let input=inputs();let cases=input["boundaries"].as_array().expect("complete private boundary corpus");
-    assert_eq!(cases.len(),67);
+    assert_eq!(cases.len(),74);
     for case in cases{
         let words=case["seed_words"].as_array().unwrap().iter()
             .map(|v|v.as_u64().expect("complete u64 boundary word")).collect::<Vec<_>>();
@@ -323,6 +323,17 @@ fn original_private_arithmetic_boundaries(){
             7=>u64::from(budget.flow.as_ref().and_then(|flow|flow.snapshot(
                 budget.credit_ns,budget.in_flight,budget.termination_reserved_ns)).is_some()),
             8=>u64::from(budget.credit_freshness_at(now).is_some()),
+            // One seeded iteration only: original pre-lock deadline order and
+            // original complete refill, without acquiring a mutex or sleeping.
+            9=>{
+                if words[24]>=words[25] {3}
+                else {
+                    budget.refill(now);
+                    if budget.unavailable {2}
+                    else if budget.in_flight==0 && budget.credit_ns>=i128::from(MUTATION_CPU_BURST_NS) {0}
+                    else {1}
+                }
+            },
             _=>panic!("invalid method")
         };
         let(updated_seconds_bits,updated_nanos)=if budget.updated==now{(words[22],words[23])}
@@ -344,7 +355,10 @@ fn original_private_arithmetic_boundaries(){
             "flow":budget.flow.as_ref().map(flow_value),
             "flow_snapshot":flow_snapshot,"freshness":freshness});
         println!("{MARKER}{}",json!({"kind":"private-boundary","name":case["name"],
-            "comparison":comparison,"original_complete_methods_executed":true,
+            "comparison":comparison,"original_complete_methods_executed":method!=9,
+            "private_startup_probe":method==9,
+            "original_startup_refill_executed":method==9 && words[24]<words[25],
+            "original_startup_wait_executed":false,
             "private_seeded_account_and_relative_clock_fixture":true,
             "production_runtime_counter_abi":false}));
     }

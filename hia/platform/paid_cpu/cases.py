@@ -2,6 +2,33 @@
 import struct,json
 U64=(1<<64)-1;I128_MIN=-(1<<127);I128_MAX=(1<<127)-1;I64_MIN=-(1<<63);I64_MAX=(1<<63)-1
 BURST=2_000_000_000;RESERVE=100_000_000;MAGIC=0x3130303055504350
+BASE_BOUNDARY_COUNT=67
+STARTUP_PROBE_METHOD=9
+STARTUP_EXPECTED={
+ "startup-cold-short":(1,1_999_999_999,108,499_999_999),
+ "startup-cold-ready":(0,2_000_000_000,108,500_000_000),
+ "startup-expired-before-unavailable":(3,0,100,500_000_000),
+ "startup-unavailable-after-refill":(2,125_000_000,101,0),
+ "startup-debt-remains":(1,-4,100,500_000_004),
+ "startup-stale-watermark":(1,400_000_000,100,500_000_000),
+ "startup-in-flight-ceiling":(1,1_800_000_000,101,500_000_000),
+}
+BOUNDARY_COUNT=BASE_BOUNDARY_COUNT+len(STARTUP_EXPECTED)
+
+def startup_expected(case, receipt):
+ if case["method"]!=STARTUP_PROBE_METHOD:return True
+ actual=(receipt["result"],int(receipt["credit_ns"]),receipt["updated_seconds_bits"],receipt["updated_nanos"])
+ return actual==STARTUP_EXPECTED[case["name"]]
+
+def original_boundary_scope(case, receipt):
+ startup=case["method"]==STARTUP_PROBE_METHOD
+ expired=case["seed_words"][24]>=case["seed_words"][25]
+ return (receipt.get("original_complete_methods_executed") is (not startup)
+         and receipt.get("private_startup_probe") is startup
+         and receipt.get("original_startup_refill_executed") is (startup and not expired)
+         and receipt.get("original_startup_wait_executed") is False
+         and receipt.get("production_runtime_counter_abi") is False)
+
 def halves(value):
  value%=1<<128;return value&U64,value>>64
 def boundary_cases():
@@ -90,6 +117,14 @@ def boundary_cases():
  add('freshness-age-not-u64-nanoseconds',8,credit=0,old=(-1_000_000_000_000,0),now=(0,0))
  add('freshness-offered-i128-overflow',8,credit=I128_MAX,now=(100,500_000_004))
  add('freshness-telemetry-overflow',8,credit=0,now=(100,500_000_004),changes={12:U64})
+ # Method 9 uses the existing private words 24/25 for logical deadline offsets.
+ add('startup-cold-short',9,credit=0,now=(108,499_999_999),measured=7_999_999_998,total=9_000_000_000)
+ add('startup-cold-ready',9,credit=0,now=(108,500_000_000),measured=7_999_999_999,total=9_000_000_000)
+ add('startup-expired-before-unavailable',9,credit=0,unavailable=1,now=(110,0),measured=9_500_000_000,total=9_500_000_000)
+ add('startup-unavailable-after-refill',9,credit=0,unavailable=1,now=(101,0),measured=499_999_999,total=9_000_000_000)
+ add('startup-debt-remains',9,credit=-5,now=(100,500_000_004),measured=2,total=5)
+ add('startup-stale-watermark',9,credit=400_000_000,now=(99,999_999_999),measured=1,total=2)
+ add('startup-in-flight-ceiling',9,credit=1_700_000_000,count=2,now=(101,500_000_000),measured=999_999_999,total=9_000_000_000)
  if len({r['name'] for r in result})!=len(result):raise ValueError('Duplicate private arithmetic case')
  return result
 
