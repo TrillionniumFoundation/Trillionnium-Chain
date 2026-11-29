@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "9e556831bc0a273793e03969d7393b5065222df6ea76fd82b66aa4c7a9f3e197"
-EXPECTED_CURRENT_BLOBS_SHA256 = "e7c7cad26a23fbb7379227f499eda71b836529d47f1d3c47b3a5a3f40627f1bd"
+EXPECTED_MAP_SHA256 = "f59c6fdc49b9cb8d488bd2c9a61a17f21d08900a8e3d76e6e0e826fa977baaf2"
+EXPECTED_CURRENT_BLOBS_SHA256 = "f0694541d01fbcd86b619438ac37381f3ca8e229cb255458d592da761e7685ef"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -90,6 +90,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
 ))
 EXPECTED_ADDED_PATHS = frozenset((
+    ".github/workflows/pon-budget-controls.yml",
+    ".github/workflows/pon-budget-counterfactuals-v3.yml",
     ".github/workflows/pon-throughput-evidence.yml",
     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
     "evidence/pft-causal-feature-readout-20261129/replay_original_features.py",
@@ -102,8 +104,15 @@ EXPECTED_ADDED_PATHS = frozenset((
     "evidence/pft-selected-owner-controls-20261128/SYNTHETIC_OWNER_FIXTURE.json",
     "evidence/pft-selected-readout-20261128/SYNTHETIC_OWNER_FIXTURE.json",
     "evidence/pft-selected-readout-20261128/build_fixture.py",
+    "scripts/ci/check_required_native_test.py",
     "scripts/ci/cpq1_current_gate.py",
+    "scripts/ci/replay_pinned_native.py",
+    "scripts/ci/run_pon_budget_controls.py",
+    "scripts/ci/run_pon_budget_counterfactuals_v3.py",
     "scripts/ci/test_cpq1_current_gate.py",
+    "scripts/ci/test_pon_budget_controls.py",
+    "scripts/ci/test_pon_budget_counterfactuals_v3.py",
+    "scripts/ci/verify_ci_source.py",
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
@@ -125,6 +134,7 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/development_observation.rs",
     "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs",
 ))
+
 QUALIFICATION = {
     "frozen_source_accepted": False,
     "native_cryptography_qualified": False,

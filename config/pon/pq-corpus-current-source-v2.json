@@ -1,5 +1,13 @@
 {
   "additions": {
+    ".github/workflows/pon-budget-controls.yml": {
+      "current_git_blob": "34c3cc234a14147056ea47b35b2b01187fa2ad72",
+      "current_sha256": "ff74a5ea069691889665ae9b0c415d383824cead8cad16f964d188814140f9cc"
+    },
+    ".github/workflows/pon-budget-counterfactuals-v3.yml": {
+      "current_git_blob": "715b03dc654e25bd59fd96b1844403b835a2c452",
+      "current_sha256": "8597289709a9e4972c4f95a1cd66f2d69be7a5e237f00f4293fab595bb7992f9"
+    },
     ".github/workflows/pon-throughput-evidence.yml": {
       "current_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
       "current_sha256": "a3dfdaac60a0687b1eb4529df957ddd85f37791bfc766a0f60647308d88bbff4"
@@ -48,13 +56,41 @@
       "current_git_blob": "54916f0481804cf890768fffe77ed206afec868f",
       "current_sha256": "6cfed7be8703d484747893e5f667b3e5f7773c24647a453fa0036054d12f5bcb"
     },
+    "scripts/ci/check_required_native_test.py": {
+      "current_git_blob": "277137b9e6ced74e9ec81061040ebfbb3949ffaf",
+      "current_sha256": "6f211d1a23521e9960df94ebd6de63c6c9733489d795eb7d2d4eaac1b790db28"
+    },
     "scripts/ci/cpq1_current_gate.py": {
       "current_git_blob": "0a0f0bb036aa329613cc1761a97ec6ff4801ee43",
       "current_sha256": "e65f5ed81577e311c1525f567aa38553a8597a11862a77082ff91b9fb4a05d75"
     },
+    "scripts/ci/replay_pinned_native.py": {
+      "current_git_blob": "2e633556e2b6f5cc4278491d5c4c8edf437fab81",
+      "current_sha256": "d14d2f61ab98bb30b5932530437064dce5d3a330c05a9530988fe776cefea44a"
+    },
+    "scripts/ci/run_pon_budget_controls.py": {
+      "current_git_blob": "64e29f974ae60d2a688d9a19d4320827e7feadaa",
+      "current_sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629"
+    },
+    "scripts/ci/run_pon_budget_counterfactuals_v3.py": {
+      "current_git_blob": "c4860e5e07ef7fbbb3640c69ee01a50ffc275d00",
+      "current_sha256": "b9ee6b6c9b03e8d50d65b25d85845d34d8018564326ede00c10fda2728d4b943"
+    },
     "scripts/ci/test_cpq1_current_gate.py": {
       "current_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
       "current_sha256": "cc1919286ec56532089024f0ac95017fffcb79e4540b4bc8105dd7adcabd9b3c"
+    },
+    "scripts/ci/test_pon_budget_controls.py": {
+      "current_git_blob": "0f436b85a6ce1225bf53c1780d32f4f7490adb69",
+      "current_sha256": "c42796bf774546e31ec7475829cc5f4bb214e5e611a1a368e83337d575c25c9d"
+    },
+    "scripts/ci/test_pon_budget_counterfactuals_v3.py": {
+      "current_git_blob": "4238d9fb79addd0244fa73a853c23a7eaf8d7431",
+      "current_sha256": "ba8552a2624648d6e1fd4ec9c63b97072cbdfab258fb492c224b27b32969fc2e"
+    },
+    "scripts/ci/verify_ci_source.py": {
+      "current_git_blob": "c775290c138c3b41a32e654f56ed5cbe9acec3ee",
+      "current_sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
     },
     "scripts/test_pon_history_kernel_cpu_observation.py": {
       "current_git_blob": "01ab8e6cd88d90790ab80b01902c5302c19a8dda",
@@ -137,7 +173,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "e7c7cad26a23fbb7379227f499eda71b836529d47f1d3c47b3a5a3f40627f1bd",
+  "current_git_blob_map_sha256": "f0694541d01fbcd86b619438ac37381f3ca8e229cb255458d592da761e7685ef",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -226,8 +262,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "f10da3cc143ef1516605602454a9a61caa0c170f",
-      "current_sha256": "50a646d4207b4c9217ae7171adf026c24c0fb1988337b428de6b779b88fe1ec8",
+      "current_git_blob": "4c07874bfe339a78aa6776a7767c7d719718662d",
+      "current_sha256": "b43bf8570afea9357c761cddd55921c36e441e87aa923740ab9fa8aad539a290",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {

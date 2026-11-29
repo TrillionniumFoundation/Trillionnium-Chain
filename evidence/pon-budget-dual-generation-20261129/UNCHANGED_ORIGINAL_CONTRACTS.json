@@ -1,0 +1,96 @@
+{
+  "files": [
+    {
+      "bytes": 72224,
+      "path": "config/pon/hash-use-contract-v1.json",
+      "same_as_7b_tree_index": true,
+      "sha256": "9d1340eb104c028bcca054c633480570dbcdef2465fd245acd394eeb3b802361"
+    },
+    {
+      "bytes": 18760,
+      "path": "scripts/ci/hash_use_contract.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "64258e3b5f91d72f2732fe7ce7355bde85aed7f2832f13822b538dd11045f087"
+    },
+    {
+      "bytes": 54959,
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "same_as_7b_tree_index": true,
+      "sha256": "c5cb497f4e5508182eb43429332fb8ae3b3104f337fecb0b56da1583e64a1dca"
+    },
+    {
+      "bytes": 25957,
+      "path": "scripts/ci/pq_root_dependency_register.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "fef863dd8a5fc7ce057f5b4b117b3c3b3b88cdad7e58620a6e7866803e06225b"
+    },
+    {
+      "bytes": 13647,
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "same_as_7b_tree_index": true,
+      "sha256": "d1c8dfd0c005823fe721f3a157863a175ed211313a7f59703ac51808fb9f4987"
+    },
+    {
+      "bytes": 28724,
+      "path": "scripts/ci/pq_lifetime_composition.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "529eea495367751dac6cc8e32785c32535d2cc4bc6702d77e077bbf9963d8167"
+    },
+    {
+      "bytes": 10339,
+      "path": "config/pon/joint-consensus-qualification-v1.json",
+      "same_as_7b_tree_index": true,
+      "sha256": "2e3496ec9445c7528a07223f045231ae65f70913af34b47b4d0eea1f5d57db70"
+    },
+    {
+      "bytes": 20206,
+      "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "87e5a9e1c8d0d5efb275f555687afe22fd1e5a9516635cb305392f6b2eafce68"
+    },
+    {
+      "bytes": 19886,
+      "path": "scripts/ci/test_hash_use_contract.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "6f70a7335ae33f0f5adcaf14fcc6fb783da16c59e945eab2fd637ed25cee881f"
+    },
+    {
+      "bytes": 41799,
+      "path": "scripts/ci/test_pq_root_dependency_register.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "7601b6ebeb0548060791f83a4d1c020792c9af2a0962a35f8ce2f9904b3b6d1a"
+    },
+    {
+      "bytes": 42830,
+      "path": "scripts/ci/test_pq_lifetime_composition.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "9070208a62c0152bd52e651e164711945abe1ab7d887403e55ff568ed5b5ed08"
+    },
+    {
+      "bytes": 15652,
+      "path": "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "b91c318b3a5edf49a0db8392eb71b50b9740791148b043027796cb168c3e82e0"
+    },
+    {
+      "bytes": 47276,
+      "path": "scripts/ci/run_pon_budget_controls.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629"
+    },
+    {
+      "bytes": 59699,
+      "path": "scripts/ci/test_pon_budget_controls.py",
+      "same_as_7b_tree_index": true,
+      "sha256": "c42796bf774546e31ec7475829cc5f4bb214e5e611a1a368e83337d575c25c9d"
+    },
+    {
+      "bytes": 491693,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "same_as_7b_tree_index": true,
+      "sha256": "62a241e0cd3414c0daa8a5fdd109ed779a54ade2287975a1197a22d0904efc1e"
+    }
+  ],
+  "original_map_preserved_except_plan_and_exact_nine_additions": true,
+  "schema": "pon-dual-generation-unchanged-original-contracts-v1"
+}

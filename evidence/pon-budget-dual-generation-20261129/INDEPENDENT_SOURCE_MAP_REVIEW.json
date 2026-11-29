@@ -1,0 +1,63 @@
+{
+  "scope": "independent read-only source/AST comparison, no tests or compile",
+  "reader_changed_assignments": [
+    "EXPECTED_MAP_SHA256",
+    "EXPECTED_CURRENT_BLOBS_SHA256",
+    "EXPECTED_ADDED_PATHS"
+  ],
+  "reader_other_ast_unchanged": true,
+  "map_changed_keys": [
+    "additions",
+    "current_git_blob_map_sha256",
+    "replacements"
+  ],
+  "added_paths": {
+    ".github/workflows/pon-budget-controls.yml": {
+      "current_git_blob": "34c3cc234a14147056ea47b35b2b01187fa2ad72",
+      "current_sha256": "ff74a5ea069691889665ae9b0c415d383824cead8cad16f964d188814140f9cc"
+    },
+    ".github/workflows/pon-budget-counterfactuals-v3.yml": {
+      "current_git_blob": "715b03dc654e25bd59fd96b1844403b835a2c452",
+      "current_sha256": "8597289709a9e4972c4f95a1cd66f2d69be7a5e237f00f4293fab595bb7992f9"
+    },
+    "scripts/ci/check_required_native_test.py": {
+      "current_git_blob": "277137b9e6ced74e9ec81061040ebfbb3949ffaf",
+      "current_sha256": "6f211d1a23521e9960df94ebd6de63c6c9733489d795eb7d2d4eaac1b790db28"
+    },
+    "scripts/ci/replay_pinned_native.py": {
+      "current_git_blob": "2e633556e2b6f5cc4278491d5c4c8edf437fab81",
+      "current_sha256": "d14d2f61ab98bb30b5932530437064dce5d3a330c05a9530988fe776cefea44a"
+    },
+    "scripts/ci/run_pon_budget_controls.py": {
+      "current_git_blob": "64e29f974ae60d2a688d9a19d4320827e7feadaa",
+      "current_sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629"
+    },
+    "scripts/ci/run_pon_budget_counterfactuals_v3.py": {
+      "current_git_blob": "c4860e5e07ef7fbbb3640c69ee01a50ffc275d00",
+      "current_sha256": "b9ee6b6c9b03e8d50d65b25d85845d34d8018564326ede00c10fda2728d4b943"
+    },
+    "scripts/ci/test_pon_budget_controls.py": {
+      "current_git_blob": "0f436b85a6ce1225bf53c1780d32f4f7490adb69",
+      "current_sha256": "c42796bf774546e31ec7475829cc5f4bb214e5e611a1a368e83337d575c25c9d"
+    },
+    "scripts/ci/test_pon_budget_counterfactuals_v3.py": {
+      "current_git_blob": "4238d9fb79addd0244fa73a853c23a7eaf8d7431",
+      "current_sha256": "ba8552a2624648d6e1fd4ec9c63b97072cbdfab258fb492c224b27b32969fc2e"
+    },
+    "scripts/ci/verify_ci_source.py": {
+      "current_git_blob": "c775290c138c3b41a32e654f56ed5cbe9acec3ee",
+      "current_sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    }
+  },
+  "original_additions_preserved": true,
+  "frozen_and_qualification_fields_unchanged": true,
+  "replacement_path_set_unchanged": true,
+  "sole_replacement_changed": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "plan_original_bytes_retained_as_suffix": true,
+  "frozen_count": 2613,
+  "replacement_count": 53,
+  "addition_count": 43,
+  "qualification_still_hold": true
+}

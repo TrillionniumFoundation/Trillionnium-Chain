@@ -1,0 +1,38 @@
+{
+  "schema": "pon-dual-generation-driver-review-v1",
+  "created_utc": "2026-11-29T02:06:08.863364+00:00",
+  "base_commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+  "base_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+  "github_writes_performed": false,
+  "original_v2_driver_changed": false,
+  "original_43_method_suite_changed": false,
+  "run_engine_ast_identical_after_only_mode_names_and_two_reporting_fields": true,
+  "main_ast_identical": true,
+  "files": [
+    {
+      "path": "scripts/ci/run_pon_budget_counterfactuals_v3.py",
+      "bytes": 24147,
+      "sha256": "b9ee6b6c9b03e8d50d65b25d85845d34d8018564326ede00c10fda2728d4b943",
+      "git_blob": "c4860e5e07ef7fbbb3640c69ee01a50ffc275d00"
+    },
+    {
+      "path": "scripts/ci/test_pon_budget_counterfactuals_v3.py",
+      "bytes": 16091,
+      "sha256": "ba8552a2624648d6e1fd4ec9c63b97072cbdfab258fb492c224b27b32969fc2e",
+      "git_blob": "4238d9fb79addd0244fa73a853c23a7eaf8d7431"
+    },
+    {
+      "path": ".github/workflows/pon-budget-controls.yml",
+      "bytes": 4654,
+      "sha256": "ff74a5ea069691889665ae9b0c415d383824cead8cad16f964d188814140f9cc",
+      "git_blob": "34c3cc234a14147056ea47b35b2b01187fa2ad72",
+      "before_sha256": "c680082edf1bdb53bf8e9e8c5c4157fb4ea794ec33b3e60453a586bd8be25bad"
+    },
+    {
+      "path": ".github/workflows/pon-budget-counterfactuals-v3.yml",
+      "bytes": 4458,
+      "sha256": "8597289709a9e4972c4f95a1cd66f2d69be7a5e237f00f4293fab595bb7992f9",
+      "git_blob": "715b03dc654e25bd59fd96b1844403b835a2c452"
+    }
+  ]
+}

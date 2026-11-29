@@ -1,0 +1,467 @@
+{
+  "all_actual_native_files_match_frozen_current_or_exact_declared_fault_patch": true,
+  "cases": [
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool",
+      "pid": 3525987,
+      "stderr_sha256": "03f1dc648aff017d91045e5906a8f09005ba1833d3573231e1201d3216bdd410",
+      "stdout_sha256": "13dadd33a8c6ba089ac0cde7b43030a8b0c8b7d24cdb47bb2680a85b4dc41080",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_batch_parent_scan"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool",
+      "pid": 3526037,
+      "stderr_sha256": "8d632cf4764d5a9ec2ceb753927c0a48b84affaa377985188bfce4fdbd752322",
+      "stdout_sha256": "77e446e5dc129fc6e53234cc45a3be9f39cf4b91d14db34001ccbf5819919f1a",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_registered_and_legacy_prepare"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool",
+      "pid": 3526073,
+      "stderr_sha256": "6f1ba01950d42ace1cca184f56ea96c63770af5e1f94808a6397fbdb22a347eb",
+      "stdout_sha256": "435990c288b1f7770970b5ce17c7b92f2e2ea513ea7bcf557a435e86e98c8339",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_post_search_revalidation"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool",
+      "pid": 3526127,
+      "stderr_sha256": "61df75896d18be0c79388d61b4b80817a21e9a03c11a0d9f366418c559e48c0e",
+      "stdout_sha256": "765f149fce9791544f0ec12c3b37c36857bada7f98a2c06326b054e3fd159853",
+      "test": "mining::pool_run_control_tests::pool_run_original_deadline_interrupts_parent_scan"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool",
+      "pid": 3527286,
+      "stderr_sha256": "7bf2ee5ad8b830ef066e0e8ff461ea2a7b1e0f7c6050a67b2249ef9f53f90213",
+      "stdout_sha256": "f5f15db9593e5c6791bae315d7825db6f4dc0ba42f187df0438a51e4826b62d0",
+      "test": "mining::pool_run_control_tests::pool_run_cancelled_preview_keeps_queue_without_completed_m06"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "pool",
+      "pid": 3527291,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "07ac553fac23be1daa647b7a55656b983267605fefe0644cd9b4f1f68688d821",
+      "test": "mining::pool_run_control_tests::pool_run_native_and_sql_failures_survive_concurrent_stop"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "pool",
+      "pid": 3527297,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3819b594c76daae3f37bcaa3ad73bdc8e123fa1122070b807074996a215b885e",
+      "test": "mining::pool_run_control_tests::pool_run_completed_packet_and_reconcile_failure_remain_durable"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool-scan",
+      "pid": 3749409,
+      "stderr_sha256": "6f1a649d14a701593e80bcb32287dbf55d75cf105b7e0745e635fc3784e7961d",
+      "stdout_sha256": "5e5d49f6818f36785097913301598d49bfc53e678866db1a3f3e652bbda28856",
+      "test": "mining::pool_reconcile_control_tests::pool_run_stop_interrupts_reconciliation_pool_rows"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "pool-scan",
+      "pid": 3749411,
+      "stderr_sha256": "70d67fafeb085ebc99a0eb301ccf3276a7736f7ee2f5014e392e93fa40fd9172",
+      "stdout_sha256": "ad067a73d972ea009ce80f54a656a1cb1ef116ff6d70d80562a9d0ba0b8d431c",
+      "test": "mining::pool_reconcile_control_tests::pool_run_deadline_interrupts_reconciliation_pool_rows"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787580,
+      "stderr_sha256": "d07625cc339a5ff2187b8202eba2d229f071d1b33a96c65f59cb66491dae228e",
+      "stdout_sha256": "19e2edfcb0dddd450cb9c89d491bdf62878043a8b9c9ae5a91915b280d691971",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_continues_from_real_deficit_without_new_credit"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787584,
+      "stderr_sha256": "b82401beaf2f66b9463dc3b7ccefb3e2ac91d6a6e8400a163017f4627be31be8",
+      "stdout_sha256": "128e5b0d24c36b9c2511f925d0897c91baa043a06e94b1a495279533145d2072",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_keeps_original_resource_cancellation"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787592,
+      "stderr_sha256": "efdd9b6aef4b2cb3c8c7ffbce7cd22b4c19dae41ae6f976558735909b1944cee",
+      "stdout_sha256": "f9c36564311c2f75ff4e3d47979a1d8dfd259fc576109bb11892c58de254df0a",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_cannot_renew_original_deadline"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787603,
+      "stderr_sha256": "2150946345d1660148e4f89c8fc11b44770ced80053786b3adbae19e9942e84f",
+      "stdout_sha256": "bdaf95682d84ebb6eeeead428fe2ac40c890e7fd377de5f9cea62db8c72ddab3",
+      "test": "mining::prepare_control_tests::registered_prepare_pre_cancel_keeps_error_before_material_or_parent_io"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787605,
+      "stderr_sha256": "ba10304c6c337615257c98470fc6ad8860fb07a48592a096c182621cee9178a1",
+      "stdout_sha256": "8ef72e922db9ad944cc9b90932b66e0f7c728a225aad905e66b8af2aeffbeeca",
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_inside_active_row_scan_before_execution"
+    },
+    {
+      "exit_code": 101,
+      "expected": "fail",
+      "group": "budget",
+      "pid": 3787610,
+      "stderr_sha256": "bf95e42a4fc83406f1c578393551f60d58358cbaf1557db8d54db785efa5ea4d",
+      "stdout_sha256": "d14765e0e318c64d0c80aa3a9d464c513e2853bd9904786eb0fcd007eb530d90",
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_during_inactive_ancestry_read_and_retries"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "budget",
+      "pid": 3787612,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b5be1967d579a4c727f4159580b91b8f27117b817468cd7cc405f0821c2ebad2",
+      "test": "mining::prepare_control_tests::registered_prepare_control_preserves_packets_errors_and_cold_commit"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4050680,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c51dcc2786fa9b9e8eb76f056e6f6d871d7bc5d88738c80bff65bd00bc591787",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_continues_from_real_deficit_without_new_credit"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4050699,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5b2c2828768256217c58b8593dc995de76fb2faf513ec0784d6c2c3af9290641",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_keeps_original_resource_cancellation"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4050739,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "bfa1f01d7e7f3453466f560f3e38abecfaca7e93348f9f03bc5fa19f66c33318",
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_cannot_renew_original_deadline"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051041,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "851a8096d572fe1319dc21eb5b5654a21c547cfdf8f25c7a57ffff8a028252d1",
+      "test": "mining::prepare_control_tests::registered_prepare_pre_cancel_keeps_error_before_material_or_parent_io"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051043,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2ec57834699733d10a41bce8278d7714f0b9c0cd6989d6eec840dfea6dca96cd",
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_inside_active_row_scan_before_execution"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051105,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "513c28d0998ae63062624ebb345575ae6642408ad5e4fa97f6668354fb3d2d41",
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_during_inactive_ancestry_read_and_retries"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051107,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ae762479a7a078d32feec2bf0fb429ffb1f4f5fb6ae9680814f596e8a59b5dce",
+      "test": "mining::prepare_control_tests::registered_prepare_control_preserves_packets_errors_and_cold_commit"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051110,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8633944a2992fc51b89586cbe6f3bfd6d0769a1565994ba4b9ab1cbcf1d34cd9",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_batch_parent_scan"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051159,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f6c3d84776b1954aa2e1015c906023ec10e52513c880ba941913e90a70fe6f6b",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_registered_and_legacy_prepare"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051232,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6e37375c9f6981dcd32a0bd75fd13d2f39ac463db5de273361d4e41609fe5a99",
+      "test": "mining::pool_run_control_tests::pool_run_stop_interrupts_post_search_revalidation"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4051250,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e5fcdf02a1dcc97c0c6526f94352e3f0c0ef6d643c04ac4874e36c1b62af4419",
+      "test": "mining::pool_run_control_tests::pool_run_original_deadline_interrupts_parent_scan"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4052875,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5aa3b4a14f5c272cb531127ec51ee58fc7b44a64d4fe7e5a9795944fa2f4916b",
+      "test": "mining::pool_run_control_tests::pool_run_cancelled_preview_keeps_queue_without_completed_m06"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4052894,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "07ac553fac23be1daa647b7a55656b983267605fefe0644cd9b4f1f68688d821",
+      "test": "mining::pool_run_control_tests::pool_run_native_and_sql_failures_survive_concurrent_stop"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4052911,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3819b594c76daae3f37bcaa3ad73bdc8e123fa1122070b807074996a215b885e",
+      "test": "mining::pool_run_control_tests::pool_run_completed_packet_and_reconcile_failure_remain_durable"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4052930,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e0ee88eee22bf533a660c783dfb08e42b987f5f7a417861d6eb1883f740c1fa7",
+      "test": "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_waits_for_original_free_credit_and_preserves_other_reserve"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4053077,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "908c89701102610b601d5c8a4821414936a93cf0212c2a32f5d706f35a93e498",
+      "test": "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_preserves_original_resource_and_deadline"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4053991,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f23a8107c3f2535331934acd5e7155f6427e0da148ab75e17c5df0c9304919d9",
+      "test": "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_denies_wait_to_unqualified_and_replayed_work"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4054008,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e7eedfbb1f9f51a031b1cd67f9dcdecc5ae43f98819f336651aa93ba5c51002c",
+      "test": "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_never_revives_refused_or_unknown_operation"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4054012,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a00d325eed77703ad5a3ee35d3793c6fb6d760a334b465618be55de76a1a1bf2",
+      "test": "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_keeps_funded_unqualified_path_without_wait"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4054014,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0c7e582adf83c5ea76b9129971fd078c5415c46480a08e5ba7fa90619080423e",
+      "test": "mining::pool_reconcile_control_tests::pool_run_stop_interrupts_reconciliation_pool_rows"
+    },
+    {
+      "exit_code": 0,
+      "expected": "pass",
+      "group": "fixed",
+      "pid": 4054022,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "badb451f5e79973c2a8a3853ab0bffe42c9ee4473c8b033ea4cd076f1dce4abb",
+      "test": "mining::pool_reconcile_control_tests::pool_run_deadline_interrupts_reconciliation_pool_rows"
+    }
+  ],
+  "entrypoints": [
+    "run_pon_budget_counterfactuals_v3.validate_control",
+    "run_pon_budget_controls.validate_pool_integration"
+  ],
+  "expected_failure_outcomes": 13,
+  "full_run_wrapper_invoked": false,
+  "groups": [
+    {
+      "binary_roles": {
+        "libtest": {
+          "bytes": 117725912,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/pool/trnm-pon-node-libtest",
+          "sha256": "34d0784893c206172ace80f174be933cad9d2a2cc794fb69d533b3911e9ae062"
+        }
+      },
+      "group": "pool",
+      "report_sha256": "6a491f0afa603c1bde59facbeec3fb89301c8bf17640aeda5fc86dd37475f71c",
+      "shared_inputs_checked": 8,
+      "source_before_after_equal": true,
+      "source_files_checked": 1721
+    },
+    {
+      "binary_roles": {
+        "libtest": {
+          "bytes": 117767344,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/pool-scan/trnm-pon-node-libtest",
+          "sha256": "37e9099ebc6f26f2fd9815e02678bf22e9e4f1563828ef141e096057752d7800"
+        }
+      },
+      "group": "pool-scan",
+      "report_sha256": "0cd0dba70a603266208d5e55355a5db6289f4e8c0110b6cb5ab628e7521b3d88",
+      "shared_inputs_checked": 8,
+      "source_before_after_equal": true,
+      "source_files_checked": 1721
+    },
+    {
+      "binary_roles": {
+        "libtest": {
+          "bytes": 117766136,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/budget/trnm-pon-node-libtest",
+          "sha256": "f20bcf521dd87f65b2cada9601c352605cedf4bcd0861e6454d7d080c92a3ab0"
+        }
+      },
+      "group": "budget",
+      "report_sha256": "e63240440eadd956d07a84e2643f1e4e28412bb56a4e3ef659f0d160b0de0550",
+      "shared_inputs_checked": 8,
+      "source_before_after_equal": true,
+      "source_files_checked": 1721
+    },
+    {
+      "binary_roles": {
+        "cli": {
+          "bytes": 17897768,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-cli",
+          "sha256": "7a7f5ec3eb853244c381718d36fc2815eb5f03c3e8c0d328f81c847d121e23c1"
+        },
+        "libtest": {
+          "bytes": 117770176,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-libtest",
+          "sha256": "d40c42390c4ad22c1eae0a7bf689168911a2cc4c65fc8bcd3925dff7446f7185"
+        },
+        "pool-integration": {
+          "bytes": 10611472,
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-pool-integration",
+          "sha256": "79303cd7369269fa8d29defb12bdcae25c249e8086a1cbbdf3dc66557610952d"
+        }
+      },
+      "group": "fixed",
+      "report_sha256": "4561f2a07c8d86b75517c197918315662ff5f8d15b4e4ea3b5a5e1d581ae9385",
+      "shared_inputs_checked": 8,
+      "source_before_after_equal": true,
+      "source_files_checked": 1721
+    }
+  ],
+  "historical_v2_subjects_executed": false,
+  "native_executions_added": 0,
+  "original_reader_sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629",
+  "pool_integration": {
+    "process": {
+      "cleanup_errors": [],
+      "command": [
+        "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-pool-integration",
+        "--test-threads=1",
+        "--format=pretty"
+      ],
+      "cwd": "/home/qian-qi/work/chain-budget-v3-481716a03823/current",
+      "elapsed_wall_ns": 5117556917,
+      "exit_code": 0,
+      "failure": null,
+      "pid": 4055247,
+      "started": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/pool-integration.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 981,
+        "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/pool-integration.stdout",
+        "sha256": "674484af58c4634ba9216eb2c06f5a98b35de9708907a6e85b06109c371b1a12"
+      }
+    },
+    "validation": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 10,
+      "required_tests": [
+        "wall_clock_loop_executes_funding_dependencies_then_reopens_exact_queue_and_chain",
+        "reconciliation_failure_reports_the_already_activated_durable_block",
+        "next_block_uses_current_authenticated_statement_after_atomic_renewal",
+        "bounded_stop_runtime_and_invalid_material_do_not_mine_or_consume_pending_transactions",
+        "completed_sqlite_blocked_batch_observes_stop_before_revalidation_or_preparation",
+        "actual_cli_retains_signed_group_then_mines_with_wall_clock_and_refuses_logical_clock",
+        "failed_pool_batch_retains_elapsed_before_any_search_or_admission",
+        "failed_post_search_revalidation_retains_elapsed_without_admission",
+        "wall_clock_miner_extends_admissible_future_tip_without_advancing_its_clock",
+        "wall_clock_miner_waits_when_native_median_itself_is_still_in_the_future"
+      ]
+    }
+  },
+  "positive_integration_tests": 10,
+  "positive_library_outcomes": 24,
+  "reader_sha256": "b9ee6b6c9b03e8d50d65b25d85845d34d8018564326ede00c10fda2728d4b943",
+  "result": "PASS",
+  "retained_integration_processes": 1,
+  "retained_native_library_processes": 37,
+  "schema": "pon-actual-all-native-records-strict-current-readback-v1",
+  "utc": "2026-11-29T02:50:53.070863+00:00",
+  "whole_repository_git_gate_executed": false
+}

@@ -5,6 +5,8 @@ on:
       - trillionnium/**
       - scripts/ci/run_pon_budget_controls.py
       - scripts/ci/test_pon_budget_controls.py
+      - scripts/ci/run_pon_budget_counterfactuals_v3.py
+      - scripts/ci/test_pon_budget_counterfactuals_v3.py
       - scripts/ci/check_required_native_test.py
       - scripts/ci/replay_pinned_native.py
       - scripts/ci/verify_ci_source.py
@@ -12,6 +14,7 @@ on:
       - scripts/ci/project_boundary.py
       - rust-toolchain.toml
       - .github/workflows/pon-budget-controls.yml
+      - .github/workflows/pon-budget-counterfactuals-v3.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,7 +38,11 @@ jobs:
       matrix:
         source: [budget-before-v2, pool-before-v2, pool-scan-before, fixed]
     env:
-      DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      COMPARISON_GENERATION: ${{ matrix.source == 'fixed' && 'current-fixed' || 'historical-v2' }}
+      # The original V2 subjects retain their exact historical build inputs.
+      # Their immutable comparison driver is not the workflow event head.
+      DRIVER_SHA: ${{ matrix.source == 'fixed' && (github.event.pull_request.head.sha || github.sha) || '5c9f04b048f05d2fb913c4c2a00d0049e752e481' }}
       SUBJECT_SHA: ${{ matrix.source == 'budget-before-v2' && '89fb2269b0dd306fbd32c36f464842c3d7daee2b' || matrix.source == 'pool-before-v2' && '84e68b4f7a9b2f48f9c47ed05c9a44229d186e30' || matrix.source == 'pool-scan-before' && 'ae657e262278ae4a058220f66a6a0495721eb9ad' || github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Reserve fresh component observations
@@ -49,9 +56,11 @@ jobs:
           printf 'OUT=%s\n' "$out" >> "$GITHUB_ENV"
           printf 'CARGO_HOME=%s/cargo-budget-controls-%s\n' "$RUNNER_TEMP" "$SOURCE_MODE" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/target-budget-controls-%s\n' "$RUNNER_TEMP" "$SOURCE_MODE" >> "$GITHUB_ENV"
-          printf 'driver=%s\nsubject=%s\nmode=%s\nscope=component-controls-only\n' \
-            "$DRIVER_SHA" "$SUBJECT_SHA" "$SOURCE_MODE" > "$out/request.txt"
-      - name: Checkout exact current control driver
+          printf 'event_head=%s\nworkflow_sha=%s\ndriver=%s\nsubject=%s\nmode=%s\ngeneration=%s\nscope=component-controls-only\n' \
+            "$EVENT_HEAD_SHA" "$GITHUB_SHA" "$DRIVER_SHA" "$SUBJECT_SHA" "$SOURCE_MODE" \
+            "$COMPARISON_GENERATION" > "$out/request.txt"
+          cp "$GITHUB_EVENT_PATH" "$out/github-event.json"
+      - name: Checkout exact assigned comparison driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.DRIVER_SHA }}
