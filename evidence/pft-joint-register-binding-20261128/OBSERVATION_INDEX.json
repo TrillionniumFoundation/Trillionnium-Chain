@@ -1,0 +1,104 @@
+{
+  "schema": "trnm.pft-joint-observation-index.v1",
+  "encoding": "base64(zlib(UTF-8 JSON))",
+  "decoded_bytes": 1209502,
+  "decoded_sha256": "8151442666b71d349697faa80b7045a820b69c2d3d38dc0feceed21ea101d093",
+  "retained_record_count": 17,
+  "immutable_source_references": [
+    {
+      "source_commit": "6cd44e9e2b4c544ebbbb40934a2296c28595c150",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1221551,
+      "sha256": "d9482503c470a451e56158bce0e54639a04099493ccbb0afec78df32ac8866f0",
+      "git_blob": "0115546f293cd8d0c8c6b466ac2c7be5d46cbc68",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd44e9e2b4c544ebbbb40934a2296c28595c150/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    }
+  ],
+  "records": [
+    {
+      "name": "after-00.json",
+      "bytes": 325,
+      "sha256": "5f5e08d21697dfdec50adbc86eeebfbbff0cd9945697bfb50cb9f81c8782f41c"
+    },
+    {
+      "name": "after-01.json",
+      "bytes": 10223,
+      "sha256": "f9644a06858143112d7d2da0b31b7a1758ef39da79816227dd8f3b3da6956207"
+    },
+    {
+      "name": "after-02.json",
+      "bytes": 287,
+      "sha256": "4624b55f4a90f8dcf84abeeeee2ca728dfe5643d7315dcdb5b476e845beb5165"
+    },
+    {
+      "name": "after-03.json",
+      "bytes": 7090,
+      "sha256": "d79306f459e4132eec1a84e49b254920bd555d5407878a4b56218e91c487ed16"
+    },
+    {
+      "name": "after-04.json",
+      "bytes": 271,
+      "sha256": "31771e2db50be0cb56bfb3a68d85d3c4cdb8869d9fb219c853cbe04d8ca44fe3"
+    },
+    {
+      "name": "baseline-controls-complete-originals.json",
+      "bytes": 70513,
+      "sha256": "3233b4a745b44c92e9528fb59a7e6fa660fb048d69648f2aa8b8d00c833d0db0"
+    },
+    {
+      "name": "baseline-controls.json",
+      "bytes": 41776,
+      "sha256": "c608ccbb274f19e60be9a6cb05f84785ce9f2720900d0272b462238d19d7bc8d"
+    },
+    {
+      "name": "baseline-reader.json",
+      "bytes": 432,
+      "sha256": "cb44bb792029288658e88dd565000f3900755875f58bc6df373ba94f2852ad4d"
+    },
+    {
+      "name": "final-current-reader.json",
+      "bytes": 7090,
+      "sha256": "b3fc1397ac8756571ebee91f369f6f32de3c85690eaa5c4e3f30e8e853566bde"
+    },
+    {
+      "name": "hosted-head-repository-truth.log",
+      "bytes": 678341,
+      "sha256": "90908442d007745d5830f063f24e4986bda5d24b41b150df22295d708f8e7a25"
+    },
+    {
+      "name": "joint-consensus-qualification-v1.json.before",
+      "bytes": 10339,
+      "sha256": "3a13b8f0c8ec84a4753e8230ff20341a2043b2d77c421d67998b2551c7ced1e1"
+    },
+    {
+      "name": "joint_consensus_qualification.py.before",
+      "bytes": 20206,
+      "sha256": "4093899036bd905062d569c5eea5052c966bc2254f2fb0eacfd11b32e6962e73"
+    },
+    {
+      "name": "original-obligation-restoration.json",
+      "bytes": 242,
+      "sha256": "72ca48e5bef749fdd57bcdec1a3ae3b4c67fece54fa732c772dfe1b1ea6efdb0"
+    },
+    {
+      "name": "pq-corpus-current-source-v2.json.before",
+      "bytes": 24063,
+      "sha256": "7997a4c6625c33f365d0c385c4437f15944b2bb84e35f2f3e4af647f3e463304"
+    },
+    {
+      "name": "pq_corpus_current_v2.py.before",
+      "bytes": 16193,
+      "sha256": "6a6ff98c78dbb0f114f6fe9712fa44b7d00f6361e615b87e46a1fe2f6b2e2159"
+    },
+    {
+      "name": "source-review.json",
+      "bytes": 1859,
+      "sha256": "7e7a3201f4b95f0db998b7bc0a456690eb1f1416fe2d672c200ab6ad8499bf91"
+    },
+    {
+      "name": "test_joint_consensus_qualification.py.before",
+      "bytes": 15652,
+      "sha256": "b91c318b3a5edf49a0db8392eb71b50b9740791148b043027796cb168c3e82e0"
+    }
+  ]
+}

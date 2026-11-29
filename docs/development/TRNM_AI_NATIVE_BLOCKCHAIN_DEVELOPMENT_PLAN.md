@@ -1,3 +1,74 @@
+# 2026-11-29 — Preserve original trained PFT bytes through native selected readout
+
+An exact retained Hepta HCSN-PFT training candidate exposes a concrete loader
+obstruction: the default JSON float conversion changes 15 of its 123 IEEE
+binary64 weights by one adjacent representable value. The actual original
+content cache and adoption owner accept the pinned version; an independent
+cold process then refuses the unchanged candidate with Loader(Pin). With three
+new boundary controls, the original parser retains 35 passes and two failures,
+including the original candidate's complete weight-byte digest. All 34 prior
+PFT controls continue to pass. The failed owner run and controls are retained.
+
+The narrow parser repair preserves JSON syntax checks, integer classification,
+all bounds and all existing pins, and converts floating tokens from their
+original decimal text through Rust f64 parsing. No Cargo feature, raw candidate,
+wire schema, arithmetic profile or authority boundary changes. The repaired
+37-control PFT suite passes on Rust 1.95.0; changed Rust formatting and strict
+library/example Clippy also pass. Other workspace tests remain separate gates.
+
+The new research example uses the original TCV1 content cache, adoption owner,
+independently retained recovery floor and selected-manifest writer fence.
+An init process and a distinct cold prediction process consume the original
+6,330-byte candidate and the original 192 by 41 feature rows. All 576 output
+values match the rounded-products/exact-sum reference bytes. The NumPy BLAS
+reference still differs in 501 low-bit values (maximum 8.881784197001252e-16),
+with zero sign-decision differences; these numerical profiles are not aliases.
+
+Evidence and exact source/command/byte identities are retained in
+evidence/pft-historical-selected-readout-20261128/. The data are historical
+synthetic-source HCSN training caches, not live user traces or independent
+holdout utility evidence. Original causal feature execution, Hepta permission
+and FinalUse, external effects, payment reconciliation and a useful-work proof
+for this FP64 relation remain open. Runtime/host qualification, production
+activation and foundation-model claims remain false. Existing joint-consensus
+obligations and the four-second confirmation failure remain unchanged.
+
+The current source inventory adds only this example (1,766 to 1,767 paths).
+The reviewed current corpus adds its example, preparation script and exact
+historical candidate (2,642 to 2,645 paths); frozen inputs and qualification
+fields remain unchanged. The same 53 existing replacements are retained.
+
+The complete preceding sole plan follows unchanged below.
+
+# 2026-11-28 — Preserve joint consensus obligations across PFT exports
+
+The exact published source-binding head 6cd44e9e2b4c544ebbbb40934a2296c28595c150
+advances the original repository-truth lane past the repaired root inventories,
+then refuses its stale joint-consensus lib.rs pin. Hosted original jobs
+141159001843 and 141159001912 retain that SOURCE_DIGEST_MISMATCH. The original
+local reader reproduces it. After restoring one exact original Markdown blob
+omitted by the sparse checkout, all 35 unchanged controls execute and retain
+58 failed subtests plus three errors caused by the stale source identity.
+The initial missing-original-file failure remains evidence, not a source defect.
+
+Review changes only the same existing lib.rs pin in the 23-source joint map;
+the other 22 original source hashes match. The reviewed canonical map becomes
+17b74149b7173af1f6350f494aa87c763ebbca07144883aa75ac3a3fc97d2fc0. The original
+historical anchor, scope, parameter values, native semantics, eighteen unknown
+environment parameters, thirteen open obligations, sixteen unproved cost
+points and every qualification field remain unchanged. The original 35 tests
+are byte-identical and now pass. All 18 current-map and eight CPQ gate controls
+also pass; the full current reader retains its 2,642-source HOLD result.
+
+Only the current overlay follows the reviewed joint manifest, reader and this
+plan. Frozen source and historical documentation remain untouched. This is not
+a proof of joint consensus, neural learning, native FinalUse or reward. The
+original four-second confirmation failure remains open. Complete original
+hosted and local observations and semantic comparisons are retained in
+evidence/pft-joint-register-binding-20261128/.
+
+The complete preceding sole plan follows unchanged below.
+
 # 2026-11-28 — Retain root dependency semantics across existing PFT exports
 
 The exact selected-readout head also fails the original root dependency reader:

@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "7997a4c6625c33f365d0c385c4437f15944b2bb84e35f2f3e4af647f3e463304"
-EXPECTED_CURRENT_BLOBS_SHA256 = "3bff7d0f484e00cc17a707f7e3f1ac8f5b2009eb26dea3c12618a78658377490"
+EXPECTED_MAP_SHA256 = "68444e6c9ac72670475b8b1477805a8b4dbe3e4b525d239db07d627ba168d010"
+EXPECTED_CURRENT_BLOBS_SHA256 = "1e2650f22a91dd827d4092fde1ebefaa2c5d6f3c924dcf5a4d8f12e43577fdba"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -92,6 +92,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
 EXPECTED_ADDED_PATHS = frozenset((
     ".github/workflows/pon-throughput-evidence.yml",
     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
+    "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json",
+    "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py",
     "evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json",
     "evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json",
     "evidence/pft-selected-inspection-20261128/SYNTHETIC_BINDING_EXPECTED.json",
@@ -103,6 +105,7 @@ EXPECTED_ADDED_PATHS = frozenset((
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+    "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs",
     "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",

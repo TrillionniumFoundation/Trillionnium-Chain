@@ -1,0 +1,15 @@
+{
+  "schema": "trnm.pft.historical-root-independent-review.v1",
+  "oracle": "Python Fraction exact rational sum of individually rounded binary64 products, followed by binary64 rounding; independent of retained math.fsum oracle",
+  "outputs": 576,
+  "outputs_byte_equal": true,
+  "output_sha256": "16e2be9cede5e71b63e17a06baa8201a078c9128e5fd0bbdf6f163131750f001",
+  "numpy_blas_distinct_fp64_values": 501,
+  "candidate_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+  "feature_packet_sha256": "2b9114a30d26f36ce6b20eea8e9f7ed3bae0b8926920b50325334e1524b1e6d1",
+  "original_test_prefix_unchanged": true,
+  "native_tests_rerun_by_this_review": false,
+  "native_program_executed_by_this_review": false,
+  "production_qualification": false,
+  "review_seconds": 0.0369987240046612
+}

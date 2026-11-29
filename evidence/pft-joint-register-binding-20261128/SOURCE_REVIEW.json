@@ -1,0 +1,38 @@
+{
+  "old_pin": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+  "new_pin": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+  "source_map_old": "a69f17781ad128e79634f37825764b60a8346bb2d68a21cc3450d1eccdf1746c",
+  "source_map_new": "17b74149b7173af1f6350f494aa87c763ebbca07144883aa75ac3a3fc97d2fc0",
+  "unchanged_sources": [
+    "PROJECT_BOUNDARY.json",
+    "config/consensus-mainline.json",
+    "config/pon-nakamoto-v1.json",
+    "config/pon/devnet-v1.json",
+    "config/pon/work-profile-v1.json",
+    "formal/pon-nakamoto-v1/contract_wire.py",
+    "formal/pon-nakamoto-v1/fixed_probability_contract.py",
+    "formal/pon-nakamoto-v1/fixed_probability_contract_v1.json",
+    "formal/pon-nakamoto-v1/mandatory_units_relation.py",
+    "formal/pon-nakamoto-v1/work_oracle.py",
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/profile.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/recovery.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/work_checked.rs",
+    "trillionnium/crates/trnm-protocol/src/pon_growth.rs",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs"
+  ],
+  "all_other_manifest_fields_unchanged": true,
+  "all_35_test_methods_unchanged": true,
+  "corpus_replacement_changes": [
+    "config/pon/joint-consensus-qualification-v1.json",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py"
+  ],
+  "corpus_roster_unchanged": true,
+  "qualification_unchanged": true
+}

@@ -8,6 +8,14 @@
       "current_git_blob": "cb9e6d67babddf50d1ab5c38662e80d15fbe97a9",
       "current_sha256": "8604161da990568566993ed0acd2f2421c03e845b8832e1faf20d977a46aa61a"
     },
+    "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json": {
+      "current_git_blob": "70a73fbf831b2cbe5b5a67956f017a921c6ee637",
+      "current_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae"
+    },
+    "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py": {
+      "current_git_blob": "b1bc14142e25fc8640cd372940d7c00b5768657f",
+      "current_sha256": "758128274a643548abb78ac6b82c1931ccfbe85185990b3c3c4f623ac2719855"
+    },
     "evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json": {
       "current_git_blob": "17a6658c05e4f9f76c871777e0304f48d2299fa6",
       "current_sha256": "d02191dce9613b9c01a4d3b24cab76311170b1930b8c710bd376a4a46a2c167a"
@@ -52,6 +60,10 @@
       "current_git_blob": "694e02c4021b2c8fd4a55723174ed32d869f0815",
       "current_sha256": "4f05a817e0731e6681c0239cf7779d5de187e0c2a3c1203440715903e5c8ff5a"
     },
+    "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs": {
+      "current_git_blob": "9be0eb189cdd32a1c13938e0a017e727796b6c9e",
+      "current_sha256": "9e2343fa480779426b668f7dbee1a1a44e48a5813b44255a57bf85699eb2ced4"
+    },
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs": {
       "current_git_blob": "7003cde98f6d2e6fed7ff592419317acf483ebfb",
       "current_sha256": "61f4dff2333adaa8183e5778b295d84774d4758859f27eab3a3c88522e02ba9a"
@@ -69,12 +81,12 @@
       "current_sha256": "999cdd16f441c7e9454f5497481ffde629387c99e2ccabfcd0a0123f9b125c62"
     },
     "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs": {
-      "current_git_blob": "d094a56f2512296e41841e10b94156265457338a",
-      "current_sha256": "76765d9966196de21a046e1515d6708e43c63bb4cfb7577b0ea7bb3ed4c93251"
+      "current_git_blob": "b39e0536cdbc4b5d3867836f0a9ae9572da4b026",
+      "current_sha256": "12e25c2ba322bb74c8876a98100820c8da8b6976c1fe259b29a9c5de4616a719"
     },
     "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs": {
-      "current_git_blob": "595e9fc8f94b02bc4b5f45786c5396492aede1b8",
-      "current_sha256": "809b7fc7b9dabb4e2524f96209169226a9776b3d87bff8a9bd49baa833d05de4"
+      "current_git_blob": "84d9d87ad4b1e9050754b5764c504abe8fb33021",
+      "current_sha256": "4bf14f9368618cc4355fcf2d23b5ebc7207a4c3074dfc357e0a42e419edc5ecc"
     },
     "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs": {
       "current_git_blob": "d813e5a5917751ae9c77283ad5ed82a2b206523d",
@@ -117,7 +129,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "3bff7d0f484e00cc17a707f7e3f1ac8f5b2009eb26dea3c12618a78658377490",
+  "current_git_blob_map_sha256": "1e2650f22a91dd827d4092fde1ebefaa2c5d6f3c924dcf5a4d8f12e43577fdba",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -156,8 +168,8 @@
       "frozen_git_blob": "20edf2ad65dd2e2b1feb0e8eb3b9bce197d8cebd"
     },
     "config/pon/joint-consensus-qualification-v1.json": {
-      "current_git_blob": "7b01ef46852207238cf9830ee83b0e95049f4728",
-      "current_sha256": "3a13b8f0c8ec84a4753e8230ff20341a2043b2d77c421d67998b2551c7ced1e1",
+      "current_git_blob": "8d179c8117559df39bbc3a379886ced2e3113cb6",
+      "current_sha256": "2e3496ec9445c7528a07223f045231ae65f70913af34b47b4d0eea1f5d57db70",
       "frozen_git_blob": "96ce001f29a6f3028b8d50a3517c28c8346d2beb"
     },
     "config/pon/pq-authority-effects-v1.json": {
@@ -206,8 +218,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "0115546f293cd8d0c8c6b466ac2c7be5d46cbc68",
-      "current_sha256": "d9482503c470a451e56158bce0e54639a04099493ccbb0afec78df32ac8866f0",
+      "current_git_blob": "8d3ac5ffca6946dc31b43e1035fe40f5164063cf",
+      "current_sha256": "3f1891339c68d08e6f28fdd38b39d492d2be8f7c183c89f30175fb9fa36b984d",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
@@ -216,8 +228,8 @@
       "frozen_git_blob": "94a921086fd5136ae12e3308b7017d6bfc226a40"
     },
     "formal/pon-nakamoto-v1/joint_consensus_qualification.py": {
-      "current_git_blob": "f02fe18c690a6c2417ea457417fac0c22181033b",
-      "current_sha256": "4093899036bd905062d569c5eea5052c966bc2254f2fb0eacfd11b32e6962e73",
+      "current_git_blob": "6a2ae4a0e80f9f888a758d91eb108b7bdad4e903",
+      "current_sha256": "87e5a9e1c8d0d5efb275f555687afe22fd1e5a9516635cb305392f6b2eafce68",
       "frozen_git_blob": "8c4526887aeb2d731ae76035b3fa13e380505b05"
     },
     "scripts/ci/hash_use_contract.py": {
@@ -311,8 +323,8 @@
       "frozen_git_blob": "b89112abb32b692c83cf94a3e85fce58c5798628"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
-      "current_git_blob": "277cce6f5d8037b99b47d534d7bbf8707295439d",
-      "current_sha256": "9c265616b2a873af6b72c4f0819d97e4db1f480f082f6155569763a5d3243a52",
+      "current_git_blob": "3f493944afc80c7b04cb556868ab302844023324",
+      "current_sha256": "62a241e0cd3414c0daa8a5fdd109ed779a54ade2287975a1197a22d0904efc1e",
       "frozen_git_blob": "2fcc8124549bc94a237f4d84194b5e44d28a0182"
     },
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
