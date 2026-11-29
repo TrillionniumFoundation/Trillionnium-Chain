@@ -1,0 +1,21 @@
+setUpClass (test_cell_adoption_readback.NativeReadbackTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_cell_adoption_readback.NativeReadbackTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/c157b0961ca8-chain/repo/scripts/test_cell_adoption_readback.py", line 44, in setUpClass
+    cls.manifest = json.loads((FIXTURES / "fixture-manifest.json").read_bytes())
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/c157b0961ca8-chain/repo/evidence/cell-adoption-20261108/native-readbacks/fixture-manifest.json'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)

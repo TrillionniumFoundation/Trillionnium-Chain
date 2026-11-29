@@ -110,7 +110,8 @@ class DevelopmentEvaluationTests(unittest.TestCase):
         outcome["receipt_sha256"] = evaluation.digest({k: v for k, v in outcome.items()
                                                         if k not in ("success", "receipt_sha256")})
         with self.assertRaisesRegex(ValueError, "semantic answer replay differs"):
-            evaluation.score_receipt(task, row["prediction"], outcome, {outcome["verifier_source_sha256"]})
+            evaluation.score_receipt(task, row["prediction"], outcome,
+                                     {"data.py": outcome["verifier_source_sha256"]})
 
     def test_raw_candidate_prediction_cannot_be_replaced_by_parents(self):
         with tempfile.TemporaryDirectory() as raw:
