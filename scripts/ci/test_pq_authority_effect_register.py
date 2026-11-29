@@ -69,7 +69,7 @@ class AuthorityEffectTests(unittest.TestCase):
         self.assertEqual(result['curated_routes_checked'], 7)
         self.assertEqual(len(result['source_files_sha256']), 44)
         self.assertEqual(result['reviewed_source_lock_sha256'],
-                         '3f2f2c8e07f5bbb1db252e9611667da3aff7eccafb5ccd73d9407b90bddfeee3')
+                         '54ca733ef10895c6125d402904418cd90283fd86de49d4b70132d85f6d617f37')
         self.assertEqual({row['id']: row['effect_scope'] for row in result['routes']},
                          EXPECTED_SCOPES)
         self.assertEqual(result['source_revision'],

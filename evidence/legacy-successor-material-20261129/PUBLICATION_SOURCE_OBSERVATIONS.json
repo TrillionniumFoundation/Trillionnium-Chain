@@ -1,0 +1,691 @@
+{
+  "pr": {
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1035",
+    "number": 1035,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Problem\n\nThe archived paired-evaluation reader accepts receipt statements that contradict the original semantic producer. On the retained Circuit capture, recomputing the ordinary receipt hash is enough to replace the JSON verifier's source identity with another package module, set either original scope flag to true, or add a consensus-credit claim. All four variants return `(success=True, answers_regraded=True)` from `score_receipt`.\n\nThis is a reader-consistency defect. The reproduction does not demonstrate a native payment or settlement attack; the public report's monetary and production flags remain false.\n\n## Changes\n\n- Retain evaluator source paths alongside their hashes. Require the existing `json_artifact/1` callback to match its registered `data.py` source.\n- Enforce the original semantic receipt's closed field set and exact false scope flags.\n- Reject duplicate source paths and avoid reporting unsupported custom verifiers as independently regraded.\n- Add seven regression methods and retain original and repaired observations, exact source/input identities, and complete validation logs.\n\n## Validation\n\n- Existing development discovery: **79/79**, including all 72 prior methods and seven new methods; 2.274 seconds.\n- Existing native-export reader suite: **26/26**, 0.079 seconds, after restoring the exact original fixture files omitted from the compact checkout. The initial missing-fixture setup failure is preserved.\n- Project preflight and staged preflight: **26 packages PASS**; diff whitespace check PASS.\n- Published tree `ae7a7d3148f32920c6b9e470925b0c0b364b4863` exactly matches the locally reviewed tree.\n- Rust sources and Cargo graph are unchanged; this execution environment has no Rust toolchain, so no new native Rust execution or full workspace gate is claimed.\n\nExact parent: `86a222a1934da230228b06388020ac9535e87c7a` (#1034). This draft targets that existing development branch for a narrow review. It does not move main, activate consensus, authorize a reward, or qualify real-user learning gains.",
+    "title": "Bind semantic receipts to registered verifier source and original scope",
+    "base": "fix/chain-development-payment-bindings-20261129-255f",
+    "base_sha": "86a222a1934da230228b06388020ac9535e87c7a",
+    "head": "fix/chain-semantic-receipt-bindings-20261129-c157",
+    "head_sha": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+    "head_repo_id": 1323087357,
+    "head_repo_full_name": "TrillionniumFoundation/Trillionnium-Chain",
+    "merge_commit_sha": "2b99beb80445a3a73b7a0dd586ec36fcfeab6f5d",
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-29T13:58:10Z",
+    "updated_at": "2026-11-29T13:58:10Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 8,
+    "additions": 411,
+    "deletions": 5,
+    "display_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1035",
+    "display_title": "Bind semantic receipts to registered verifier source and original scope"
+  },
+  "workflow_scan": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/archived-consumer-ledger-readback.yml",
+        "isError": false,
+        "sha": "13f6f02483c5ba9ef98192df52291ffdb9c9a8d6",
+        "characters": 2253,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/cell-learning-business-readback.yml",
+        "isError": false,
+        "sha": "df1868da3fddd27335e8230be106a2e00b15620b",
+        "characters": 3424,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/cell-learning-local-decision-readback.yml",
+        "isError": false,
+        "sha": "a75e1609ff0a07e8dea5b83990e22d08035f0769",
+        "characters": 3133,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+        "isError": false,
+        "sha": "d482f4d0087f02f33e733833d100da52c8624a84",
+        "characters": 3953,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/chain-paired-acceptance.yml",
+        "isError": false,
+        "sha": "6d8aa6150e59f7e98f35a9c7fa29f816be6c0887",
+        "characters": 3536,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/codeql-analysis-export.yml",
+        "isError": false,
+        "sha": "6ff6dcc7adcb9005d1570e1dcf4064f2e1e05edc",
+        "characters": 3293,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/codeql-real-exact-source.yml",
+        "isError": false,
+        "sha": "9cea88c15ec764ed5627c70dcab73416e96d6b6d",
+        "characters": 10546,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/cpq1-full-content.yml",
+        "isError": false,
+        "sha": "b43d8861a4fd38e9f0ed0f78bcfebd8e2bf0a715",
+        "characters": 6018,
+        "matches": [
+          {
+            "line": 12,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store.rs"
+          },
+          {
+            "line": 13,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/migration_history_v2.rs"
+          },
+          {
+            "line": 14,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/migration_history_v2/**"
+          },
+          {
+            "line": 26,
+            "text": "      - scripts/ci/pq_corpus_current_v2.py"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+        "isError": false,
+        "sha": "c758f5d0e10be8972e9b9fcc250e07d3a852877d",
+        "characters": 26186,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+        "isError": false,
+        "sha": "45b9594701a408974303c0e4d135e1c7231f51d6",
+        "characters": 15665,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-budget-controls.yml",
+        "isError": false,
+        "sha": "d9e7e2141ef26833deba030cb8b70d80c22274b6",
+        "characters": 3896,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-cloud-build-inputs.yml",
+        "isError": false,
+        "sha": "36d0cdef797a21aca7e6884082ffb2a8d861b8a6",
+        "characters": 3991,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-credit-envelope.yml",
+        "isError": false,
+        "sha": "a54e2492abbef92685af3ea9c654bb6720511e95",
+        "characters": 5669,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-fixed-host-root-f0.yml",
+        "isError": false,
+        "sha": "19979c73dea632842eb8edf5c7098703e4387e8a",
+        "characters": 16082,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-history-stage-diagnostic.yml",
+        "isError": false,
+        "sha": "88b0ed45d65aff17d5cf5e0e14f7516efee24746",
+        "characters": 4214,
+        "matches": [
+          {
+            "line": 12,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store.rs"
+          },
+          {
+            "line": 13,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/**"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-learning-outcome-composition.yml",
+        "isError": false,
+        "sha": "6a183a6add41884730b202a402a934c9dbbcca65",
+        "characters": 3431,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+        "isError": false,
+        "sha": "c58bf49b7be97e747314e2814fa5c4cc9295e891",
+        "characters": 30537,
+        "matches": [
+          {
+            "line": 51,
+            "text": "          module = Path(\"trillionnium/crates/trnm-pon-node/src/store/legacy_reorg_observation_tests.rs\")"
+          },
+          {
+            "line": 54,
+            "text": "          store = Path(\"trillionnium/crates/trnm-pon-node/src/store.rs\").read_text(encoding=\"utf-8\")"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-model-parent-acceptance.yml",
+        "isError": false,
+        "sha": "9305c93f54dfee7d8ad6fd88df6df5e881ca7d0c",
+        "characters": 3948,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-native-campaign-qualification.yml",
+        "isError": false,
+        "sha": "a11dbcd8476d149fa89aeac7979c5ddefad9108c",
+        "characters": 22404,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-native-fullpath.yml",
+        "isError": false,
+        "sha": "5cbaa77004a802bbbbc040d71a3bd42bd2dacfc0",
+        "characters": 6798,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-next-architecture-security.yml",
+        "isError": false,
+        "sha": "a2c1d0fc734b10b50fd3a71b0644e24898f35c06",
+        "characters": 30885,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-original-large-state-cpu.yml",
+        "isError": false,
+        "sha": "b304444ad20e6341fae8f977fac8536da78c7eca",
+        "characters": 11401,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-original-quarter-core-feasibility.yml",
+        "isError": false,
+        "sha": "3167d5b6a04a72bc7b5b0b8b9bc2e07ccbf55567",
+        "characters": 2415,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+        "isError": false,
+        "sha": "5092acc212fd3429d607276a53f0b7d7097e774e",
+        "characters": 29900,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-owned-process-cleanup.yml",
+        "isError": false,
+        "sha": "3ed5bff6e3ec2a9451cd3834289a5d83b59eb4f5",
+        "characters": 12058,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-pq-system-continuation.yml",
+        "isError": false,
+        "sha": "44b7631f543a9f90c29ef55fa369995acabc608a",
+        "characters": 53798,
+        "matches": [
+          {
+            "line": 30,
+            "text": "      - scripts/ci/pq_corpus_current_v2.py"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-priority-acceptance.yml",
+        "isError": false,
+        "sha": "d44a2288c0ee0a20778df24cd69e9cc300fd8a75",
+        "characters": 24989,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+        "isError": false,
+        "sha": "217249fb98ba5169984414e06f4c8d7658a35faf",
+        "characters": 37371,
+        "matches": [
+          {
+            "line": 5,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store.rs"
+          },
+          {
+            "line": 6,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/history_page.rs"
+          },
+          {
+            "line": 7,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/history_page_inline_tests.rs"
+          },
+          {
+            "line": 10,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs"
+          },
+          {
+            "line": 11,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/current_accounts_tests.rs"
+          },
+          {
+            "line": 12,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs"
+          },
+          {
+            "line": 13,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic/tests.rs"
+          },
+          {
+            "line": 14,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache.rs"
+          },
+          {
+            "line": 15,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic.rs"
+          },
+          {
+            "line": 16,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic/tests.rs"
+          },
+          {
+            "line": 19,
+            "text": "      - trillionnium/crates/trnm-pon-node/src/store/native_fixed_blob_tests.rs"
+          },
+          {
+            "line": 75,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/operator_mining_owner.rs)\" = ec3a2be0530eb23ea596474ba057ed172759f777"
+          },
+          {
+            "line": 76,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs)\" = d94f27a764a2788e90352881b52fc9017a32ab67"
+          },
+          {
+            "line": 77,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner_tests.rs)\" = 6119f98bb45fda6399d2528db9f61a69751e397f"
+          },
+          {
+            "line": 81,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)\" = 7942a89b4395834183741df95a43872fa4db002c"
+          },
+          {
+            "line": 82,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)\" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9"
+          },
+          {
+            "line": 84,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)\" = babaade9c1b7d7e8fceac68655f99efc8bd78cc4"
+          },
+          {
+            "line": 85,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/task_observation.rs)\" = 9f830268d71fcea84ceca7dc2469b9861f654d86"
+          },
+          {
+            "line": 86,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_fixed_blob_tests.rs)\" = 5e3769d3186026a7bac012be534f0d6cad5e362a"
+          },
+          {
+            "line": 91,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache.rs)\" = 79a7c0ab6812d5a536f551241cee9a12ebdfb494"
+          },
+          {
+            "line": 92,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic.rs)\" = 3fcbc873fcc89de208922e6ffd74361442797bed"
+          },
+          {
+            "line": 93,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic/tests.rs)\" = 74af81e2e181f6639dd1719a65d91c0ba5323c9b"
+          },
+          {
+            "line": 95,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs)\" = 7c84174e62b4611fe20e9d2622cf585b1b2ce087"
+          },
+          {
+            "line": 96,
+            "text": "          test \"$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic/tests.rs)\" = 27b6342619ee051c57944de88b4bbab33ff4627c"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-smollm-hosted-once.yml",
+        "isError": false,
+        "sha": "15638b7be5eb2448f56a434fd99fe944febb71aa",
+        "characters": 1988,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-throughput-evidence.yml",
+        "isError": false,
+        "sha": "91fe3f694376dca8161615a96d98d99d74894b31",
+        "characters": 9135,
+        "matches": [
+          {
+            "line": 8,
+            "text": "      - scripts/ci/pq_corpus_current_v2.py"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-w1-qrom-closure.yml",
+        "isError": false,
+        "sha": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
+        "characters": 22579,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+        "isError": false,
+        "sha": "eca8b1d4733f452a685894e8e942461f64f74a1e",
+        "characters": 70342,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-w1-qrom-proof-chain.yml",
+        "isError": false,
+        "sha": "11db1f8c113d24d711531b4340972af79da0f186",
+        "characters": 18199,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-w1-transparent-profile.yml",
+        "isError": false,
+        "sha": "6b0ea0fcceb61c245cb516ba4a8bb2e9c0570ad8",
+        "characters": 36890,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-w1-work-security.yml",
+        "isError": false,
+        "sha": "ce94e0a5423d91840849d91579ec541081117274",
+        "characters": 40413,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pon-work-time-contract-v1.yml",
+        "isError": false,
+        "sha": "edf52aa66d2b46cd8795420ef7c508ea0a3357e9",
+        "characters": 3515,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/pq-corpus-current-source-v2.yml",
+        "isError": false,
+        "sha": "961d39cf4d66cc0cc8a0d54ef9ce3013e3b020e2",
+        "characters": 7054,
+        "matches": [
+          {
+            "line": 81,
+            "text": "          python3 scripts/ci/pq_corpus_current_v2.py --root \"$GITHUB_WORKSPACE\" \\"
+          },
+          {
+            "line": 111,
+            "text": "          import pq_corpus_current_v2 as current"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/release-finality-reference.yml",
+        "isError": false,
+        "sha": "53be8e4d1ee721831662e64d483a1a958d5de041",
+        "characters": 9375,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/rust-attribute-owner-engineering-v1.yml",
+        "isError": false,
+        "sha": "6f5eabb866297760dfd9a074d1f57bcf6ee2578b",
+        "characters": 3790,
+        "matches": []
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": ".github/workflows/trnm-required-baseline.yml",
+        "isError": false,
+        "sha": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+        "characters": 35462,
+        "matches": []
+      }
+    }
+  ],
+  "reader_sources": [
+    {
+      "path": "scripts/ci/ci_job.sh",
+      "git_blob": "5867dfea3f3fc61145902c3a09783926aff1c3bf",
+      "characters": 46670
+    },
+    {
+      "path": "scripts/ci/pq_lifetime_current_v2.py",
+      "git_blob": "342abefdc301ee4afafcd16e0459af66c496c3b1",
+      "characters": 10522
+    },
+    {
+      "path": "scripts/ci/hash_use_contract.py",
+      "git_blob": "0ec1eeb7adb41ce2995e530f1addf08a36a7ec39",
+      "characters": 18760
+    },
+    {
+      "path": "scripts/ci/pq_authority_effect_register.py",
+      "git_blob": "b1b1e54bfa4e444f6304f78d4869da8800cfab2a",
+      "characters": 11453
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "git_blob": "370d72c985bfad2117a9f618971c3b08a6189147",
+      "characters": 16589
+    },
+    {
+      "path": "scripts/ci/check_canonical_development_plan.sh",
+      "git_blob": "89fa4f13904171c227b8bf303de20436910a40ec",
+      "characters": 191
+    },
+    {
+      "path": "scripts/refresh_distributed_source_inventory.py",
+      "git_blob": "2db9c6a754d8f0d9a65aa329455856f35274fa8f",
+      "characters": 2758
+    },
+    {
+      "path": "scripts/w1_lifetime_current_observation.py",
+      "git_blob": "44ee5d9c401588ddd042448b977d7c6c54b42695",
+      "characters": 9776
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "git_blob": "6a2ae4a0e80f9f888a758d91eb108b7bdad4e903",
+      "characters": 20206
+    },
+    {
+      "path": "scripts/ci/pq_lifetime_composition.py",
+      "git_blob": "86ee70e68dfe06ae9d565a2856c7ab334a5e0e37",
+      "characters": 28724
+    },
+    {
+      "path": "scripts/ci/test_pq_lifetime_current_v2.py",
+      "git_blob": "9137a72b6871346959fc6b6243d58f42f5c9fffb",
+      "characters": 13912
+    },
+    {
+      "path": "scripts/ci/test_hash_use_contract.py",
+      "git_blob": "25dd6d15a910ffe8900cfc4f167d96d8df86de55",
+      "characters": 19886
+    },
+    {
+      "path": "scripts/ci/test_pq_authority_effect_register.py",
+      "git_blob": "875ff81d8890234049b841502b0c5a9f60ea73b2",
+      "characters": 16751
+    },
+    {
+      "path": "scripts/ci/test_pq_lifetime_composition.py",
+      "git_blob": "dfc384a37ec3da774ab77936cfe474858869cc0e",
+      "characters": 42830
+    },
+    {
+      "path": "scripts/ci/test_w1_lifetime_current_observation.py",
+      "git_blob": "3f465c161e90cf5793c5df4f5a7655e709fbc69c",
+      "characters": 10621
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+      "git_blob": "7983a260ff6cfb91c4f2f8ab4b128f0769fa166c",
+      "characters": 15652
+    },
+    {
+      "path": "scripts/ci/check_repository.py",
+      "git_blob": "7e7fd7d10d2063d490d8c8bea8e96e26a196ac21",
+      "characters": 14135
+    },
+    {
+      "path": "scripts/w1_current_source_observation.py",
+      "git_blob": "bfe98a30155bfeb2e8ad209f8ed6ffcfc71f2a6e",
+      "characters": 12868
+    },
+    {
+      "path": "scripts/ci/test_pq_corpus_current_v2.py",
+      "git_blob": "783033945b7249dbf9d4a9cd664f4c3cf050feca",
+      "characters": 13481
+    }
+  ],
+  "saved_utc": "2026-11-29T18:16:46.677897+00:00"
+}

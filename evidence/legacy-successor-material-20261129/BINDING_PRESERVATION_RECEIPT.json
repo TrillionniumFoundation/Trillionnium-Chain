@@ -1,0 +1,276 @@
+{
+  "schema": "trnm-legacy-successor-current-binding-preservation-v1",
+  "result": "PASS",
+  "parent": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "changed_existing_paths": [
+    ".github/workflows/pon-recent-batch-acceptance.yml",
+    "config/pon/hash-use-contract-v1.json",
+    "config/pon/joint-consensus-qualification-v1.json",
+    "config/pon/pq-authority-effects-v1.json",
+    "config/pon/pq-corpus-current-source-v2.json",
+    "config/pon/pq128-lifetime-composition-current-v3.json",
+    "config/pon/pq128-source-correspondence-current-v2.json",
+    "config/pon/w1-lifetime-current-source-v2.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "scripts/ci/hash_use_contract.py",
+    "scripts/ci/pq_authority_effect_register.py",
+    "scripts/ci/pq_corpus_current_v2.py",
+    "scripts/ci/pq_lifetime_composition.py",
+    "scripts/ci/pq_lifetime_current_v2.py",
+    "scripts/ci/test_pq_authority_effect_register.py",
+    "scripts/ci/test_w1_lifetime_current_observation.py",
+    "scripts/w1_lifetime_current_observation.py",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs"
+  ],
+  "proofs": [
+    {
+      "path": "config/pon/pq128-source-correspondence-current-v2.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "current_source_files_sha256",
+          "trillionnium/crates/trnm-pon-node/src/store.rs"
+        ],
+        [
+          "current_source_snapshot_sha256"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "config/pon/joint-consensus-qualification-v1.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "source_sha256",
+          "trillionnium/crates/trnm-pon-node/src/store.rs"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "config/pon/pq-authority-effects-v1.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "source_files_sha256",
+          "trillionnium/crates/trnm-pon-node/src/store.rs"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "config/pon/hash-use-contract-v1.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "source_files",
+          "trillionnium/crates/trnm-pon-node/src/store.rs",
+          "bytes"
+        ],
+        [
+          "source_files",
+          "trillionnium/crates/trnm-pon-node/src/store.rs",
+          "sha256"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "config/pon/w1-lifetime-current-source-v2.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "sources",
+          7,
+          "bytes"
+        ],
+        [
+          "sources",
+          7,
+          "current_sha256"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "kind": "only reviewed current identity fields differ",
+      "changed_json_paths": [
+        [
+          "current_lifetime_correspondence",
+          "sha256"
+        ],
+        [
+          "current_lifetime_correspondence",
+          "source_snapshot_sha256"
+        ]
+      ],
+      "all_other_semantic_historical_and_qualification_fields_identical": true
+    },
+    {
+      "path": "scripts/ci/pq_lifetime_current_v2.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/ci/pq_lifetime_composition.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/ci/pq_authority_effect_register.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/ci/test_pq_authority_effect_register.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/ci/hash_use_contract.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/w1_lifetime_current_observation.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "scripts/ci/test_w1_lifetime_current_observation.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+      "kind": "entire original bytes recovered by reversing reviewed identity literals",
+      "unchanged_original_predicates_assertions_branches_and_limits": true
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "kind": "new dated record only; complete original document bytes retained"
+    },
+    {
+      "path": "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "kind": "new dated record only; complete original document bytes retained"
+    },
+    {
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "kind": "current projection only",
+      "frozen_pins": 2613,
+      "replacements_before": 53,
+      "replacements_after": 57,
+      "existing_replacements_rebound": [
+        "config/pon/hash-use-contract-v1.json",
+        "config/pon/joint-consensus-qualification-v1.json",
+        "config/pon/pq-authority-effects-v1.json",
+        "config/pon/pq128-lifetime-composition-current-v3.json",
+        "config/pon/pq128-source-correspondence-current-v2.json",
+        "config/pon/w1-lifetime-current-source-v2.json",
+        "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+        "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+        "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+        "scripts/ci/hash_use_contract.py",
+        "scripts/ci/pq_authority_effect_register.py",
+        "scripts/ci/pq_lifetime_composition.py",
+        "scripts/ci/pq_lifetime_current_v2.py",
+        "scripts/ci/test_pq_authority_effect_register.py",
+        "scripts/w1_lifetime_current_observation.py"
+      ],
+      "new_replacements": [
+        ".github/workflows/pon-recent-batch-acceptance.yml",
+        "scripts/ci/test_w1_lifetime_current_observation.py",
+        "trillionnium/crates/trnm-pon-node/src/store.rs",
+        "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs"
+      ],
+      "unchanged_additions": 34,
+      "declared_union": 2647,
+      "all_original_frozen_rows_scope_status_and_qualification_unchanged": true
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "kind": "entire original bytes recovered after four reviewed roster additions and two identity constants",
+      "all_original_limits_predicates_and_qualification_identical": true
+    }
+  ],
+  "byte_identical_retained_inputs": [
+    {
+      "path": "config/pon/pq-cross-branch-corpus-v1.json",
+      "git_blob": "b90978c1461d4f4ba2bedd750b12ded8718ead8b",
+      "sha256": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176"
+    },
+    {
+      "path": "scripts/ci/check_pq_research_integration.py",
+      "git_blob": "af9c246b57f363f79f8cb699060094a638fafc61",
+      "sha256": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f"
+    },
+    {
+      "path": "scripts/ci/pq_source_reader.py",
+      "git_blob": "a35092e9d3d4457d8e9a9f30b73ca65a34359546",
+      "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+    },
+    {
+      "path": "scripts/ci/test_pq_research_integration.py",
+      "git_blob": "b43c38008095eff5ab7a5cac35c00beddd2803d0",
+      "sha256": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_required_controls_v2.json",
+      "git_blob": "d28d409603a4416591a1b8913f0f0491b6b02817",
+      "sha256": "f9ff508f211fd8e6e14c80428ec8d06eb1ccf56c4715f9d3b9c88cb9ce62f899"
+    },
+    {
+      "path": "scripts/ci/run_pq_corpus_current_controls_v2.py",
+      "git_blob": "2fbac458bc3afb3bfe3b8367e4dbfe9cbb5b3207",
+      "sha256": "be852b050a205c107858d49610993491d989731038d5338cfe75d1ae3cddd0cd"
+    },
+    {
+      "path": "scripts/ci/test_pq_corpus_current_v2.py",
+      "git_blob": "783033945b7249dbf9d4a9cd664f4c3cf050feca",
+      "sha256": "057af8fca8a6acf4f8f52516e5f2c160df7db03054b235624910e6e2fa0b32e1"
+    },
+    {
+      "path": "config/pon/w1-qrom-current-source-observation-v1.json",
+      "git_blob": "beee95742c378a2ef19ea6ded59f58fb712f6b02",
+      "sha256": "7eac13d310d91177dfbdbfd1adc70af4ccfe5eddb64821558e3fa4a109b43353"
+    },
+    {
+      "path": "scripts/w1_current_source_observation.py",
+      "git_blob": "bfe98a30155bfeb2e8ad209f8ed6ffcfc71f2a6e",
+      "sha256": "2860dc4d16c642cc57e94964e1e5c23fda5cc71d52ea1d83f6cf1ef87c323567"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "git_blob": "3f493944afc80c7b04cb556868ab302844023324",
+      "sha256": "62a241e0cd3414c0daa8a5fdd109ed779a54ade2287975a1197a22d0904efc1e"
+    },
+    {
+      "path": "scripts/ci/check_ci_contract.py",
+      "git_blob": "d8fe8fca29a33e0c67c5450a00d5d9fefb4d10d2",
+      "sha256": "b1555b92c897c38756da7605acf328fe388273644ac4a2a0525abc427e4193ba"
+    },
+    {
+      "path": "scripts/ci/test_ci_contract.py",
+      "git_blob": "d183d7656d1febaaa6c4da17abd7e1a384378df2",
+      "sha256": "cb5a15021101442350c32a69a8ec2dc655d1caff30d07ff8f63b10814e34b5f6"
+    }
+  ],
+  "fixed_component_source_blobs": {
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "895a4a41f365496b2b9ff19f78702894208407fc",
+    "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs": "3fb919ec4e391220a44138c013b56923f0158f4e"
+  },
+  "fixed_component_archive_sha256": "1a218c087448ca303860918572f34007f03099526548fbdf24d08ac1aa3efd0f",
+  "whole_tree_ci_qualification": false,
+  "native_host_qualification": false,
+  "four_second_confirmation_gate_closed": false
+}

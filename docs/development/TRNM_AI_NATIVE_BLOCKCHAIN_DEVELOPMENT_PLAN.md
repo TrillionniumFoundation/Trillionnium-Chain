@@ -1,3 +1,51 @@
+# 2026-11-29 — Retain checked Legacy successor commitment material
+
+The component candidate is based on exact source
+`9c1d9e310caf7ce859b374965f4debcd83d78938`. Standard Legacy persisted-root
+arithmetic can retain the same immutable successor material already used by
+the existing readback path. The AuthenticatedV1-only root-material offer stays
+in its original branch. PQ and Growth remain excluded by the existing profile
+guard. SQL reads, key/value and root comparisons, callback order, transaction
+fences, error precedence and cache limits are unchanged.
+
+The original production source with the first two added fixtures reports
+zero passes and two failures. The same fixtures with the production change
+report one pass and one failure: the cancellation case reaches its final cold
+recovery assertion, which incorrectly expected the old live head after reopen.
+An unchanged original cold-publication control passes and confirms the existing
+recovery contract. The new fixture's final assertion is corrected to that
+contract, while its cancellation, unpublished state, UnknownParent and complete
+W1 assertions remain unchanged. Both final fixtures and 25 distinct original
+component controls pass. The final fixture bytes were not rerun against the
+original production source; this is not a byte-identical final-fixture
+two-failure to two-pass comparison. All earlier failures remain in the evidence.
+
+Local native execution still reports the original SQLite loader-directory
+boundary as UNQUALIFIED. The initial compiler SIGKILL is retained as a build
+failure without an established OOM cause. Component passes do not qualify the
+complete NativeIoOwner, a host, consensus throughput or deployment. The earlier
+official ARM64 pressure gate still has zero confirmations in its original
+four-second window; six-successor confirmation, seven original inputs,
+permissions, withdrawal/resource gates and all checkpoints remain unchanged.
+
+Current identity bookkeeping updates the six existing manifest projections,
+their reader constants, two independent literal assertions and the existing
+recent-batch workflow source guard. The current corpus preserves 2,613 frozen
+pins and 34 additions, with 57 reviewed replacements across the same 2,647
+declared paths. The generated 1,767-path native inventory needs no path change.
+Historical source anchors, frozen evidence and every false/null qualification
+field are retained. The complete new source tree requires its own original CI;
+current correspondence checks cannot transfer older qualification.
+
+Exact source, failed attempts, final controls and scope limits are retained in
+`evidence/legacy-successor-material-20261129/`. The original 309,539-byte
+component archive remains fixed at SHA256
+`1a218c087448ca303860918572f34007f03099526548fbdf24d08ac1aa3efd0f`.
+No new training, pressure campaign, production activation or useful-work reward
+is claimed by this change.
+
+The complete preceding sole plan follows unchanged below.
+
 # 2026-11-29 — Bind archived development payment claims to signed wire contents
 
 The exact selected-readout source at `7b84a9b008bd8f2237b8b1edb086b88cbb14e050`

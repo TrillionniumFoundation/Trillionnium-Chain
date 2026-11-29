@@ -2,6 +2,33 @@
 
 **HOLD. Curated source consistency only; incomplete authority coverage.**
 
+## Legacy successor current binding, 2026-11-29
+
+This current-byte update is based on exact parent
+`9c1d9e310caf7ce859b374965f4debcd83d78938`. Within the existing 44-source
+register, 43 source digests are unchanged. Only
+`trillionnium/crates/trnm-pon-node/src/store.rs` changes from 394,623 bytes /
+`9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820` to
+394,856 bytes /
+`0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2`.
+The reviewed revision-plus-files lock is
+`54ca733ef10895c6125d402904418cd90283fd86de49d4b70132d85f6d617f37`.
+
+The delta retains optional immutable successor arithmetic for the existing
+standard Legacy profile, while keeping the AuthenticatedV1-only offer separate.
+The existing guard still excludes PQ and Growth. It changes no signed statement,
+hash domain, route, owner, callback order, SQL validation or authority gate.
+All seven route descriptions, effect scopes, source paths and qualification
+predicates remain unchanged. The retained `source_revision` is a historical
+review anchor, not a claim that the new bytes existed in that older revision.
+
+Component evidence in `evidence/legacy-successor-material-20261129/` preserves
+the original failures, the corrected final fixture's comparison limit and
+27 distinct passing component controls. Local SQLite I/O qualification remains
+UNQUALIFIED, and the original four-second confirmation failure remains open.
+This register only binds current curated source consistency; it does not grant
+cryptographic, native host, production, reward or whole-chain qualification.
+
 ## Reviewed current observation binding, 2026-11-26
 
 The current 44-file byte review uses source commit

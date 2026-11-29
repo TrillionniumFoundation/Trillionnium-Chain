@@ -1,0 +1,646 @@
+{
+  "schema": "trnm-legacy-successor-current-binding-evidence-manifest-v1",
+  "parent": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "scope": "Original current-source controls and identity preservation; no native host or confirmation qualification",
+  "files": [
+    {
+      "path": "records/BINDING_VALIDATION.md",
+      "bytes": 12811,
+      "sha256": "886dd3d574464e1eee86ec1519df3cecd4655840a859522d33ce4d01419849ec"
+    },
+    {
+      "path": "records/apply-reviewed-current-bindings.py",
+      "bytes": 13431,
+      "sha256": "011438140918a88cca3547fd30ac443d5dba2964d148afcbd80facee2748fc45"
+    },
+    {
+      "path": "records/binding-additional-fetch-round1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-additional-restoration-round1.json",
+      "bytes": 6731,
+      "sha256": "70526f229291d7815b998a23a96c260646920a6dfb53dc50dba8e3ed9db18ae0"
+    },
+    {
+      "path": "records/binding-after-controls/authority-register.log",
+      "bytes": 3019,
+      "sha256": "44094f4a9102c409abea425061a4190a6e210090d84413a38f29e70ae06d5c4f"
+    },
+    {
+      "path": "records/binding-after-controls/current-corpus-fixed-roster.log",
+      "bytes": 21782,
+      "sha256": "75300681d274e8e5384c0aa1b3c027ad39a8b8b4bf8d171d34871cea3e6ce668"
+    },
+    {
+      "path": "records/binding-after-controls/current-corpus-named-receipt.json",
+      "bytes": 59653,
+      "sha256": "5d36776115d2c9a1998b6ab9edb55d3028c2d3d5b42a526ca38a360c91dce579"
+    },
+    {
+      "path": "records/binding-after-controls/hash-use.log",
+      "bytes": 5406,
+      "sha256": "f8182041ba558972e670dbb8f4862d6161c876fb6ccea96e9ea2f03c38dd13e5"
+    },
+    {
+      "path": "records/binding-after-controls/inline-source-pins.log",
+      "bytes": 551,
+      "sha256": "71500de329a1150d141e345a9d4289c20fe232cd33890246f551dd395a1894fa"
+    },
+    {
+      "path": "records/binding-after-controls/joint-consensus.log",
+      "bytes": 5123,
+      "sha256": "9d838329452381e1dff02a79d18f19951ec2bca58e890899c3c7126d5b446c02"
+    },
+    {
+      "path": "records/binding-after-controls/pq-lifetime-composition.log",
+      "bytes": 9997,
+      "sha256": "6c44fda7b48ce188152f3245f06aca7054442d71b072a963909c4d067fd62a4e"
+    },
+    {
+      "path": "records/binding-after-controls/pq-lifetime-current.log",
+      "bytes": 3708,
+      "sha256": "7716a050efdb42c11d320809c6003a0b6a43cfcecc067a3ae7e61a9b05d74d11"
+    },
+    {
+      "path": "records/binding-after-controls/w1-lifetime.log",
+      "bytes": 2395,
+      "sha256": "1d8521f6a5dd73c6d722437d629a9ab63c449e0f6174e175cc6ac378b587c9b5"
+    },
+    {
+      "path": "records/binding-after-controls-receipt.json",
+      "bytes": 4298,
+      "sha256": "e254752122eda9d4ced1c5a15e485b7ffd6f262d0d26c3de57b5c0830dcc5a9c"
+    },
+    {
+      "path": "records/binding-after-inline-complete-originals.json",
+      "bytes": 408,
+      "sha256": "03bdc6d0ba8a7e83e32d765667580b7dcb38c726d853677c1838145f8d8e89e3"
+    },
+    {
+      "path": "records/binding-after-inline-complete-originals.log",
+      "bytes": 3,
+      "sha256": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302"
+    },
+    {
+      "path": "records/binding-after-readers/authority-register.log",
+      "bytes": 13223,
+      "sha256": "48c911c45de80fd961b24710e22b6cfdcf9656fe0b301b4fe3ef661b0bfd1d66"
+    },
+    {
+      "path": "records/binding-after-readers/canonical-plan.log",
+      "bytes": 105,
+      "sha256": "f228c0cb008927a139a64dcea6395d7bffc48af79bfe8032b20d60e9d66fe6f1"
+    },
+    {
+      "path": "records/binding-after-readers/current-corpus.log",
+      "bytes": 7307,
+      "sha256": "7fe8532319c57f44bc82412934222cbf2dc0c1af9c16c1599d098137bfae4e54"
+    },
+    {
+      "path": "records/binding-after-readers/hash-use.log",
+      "bytes": 6392,
+      "sha256": "3ab7c403e16e83959c6dff8a98e82bf332ceb811bef130ef92f89b4fb9144f62"
+    },
+    {
+      "path": "records/binding-after-readers/inline-source-pins.log",
+      "bytes": 562,
+      "sha256": "ad7e770d5ead82c3c51a3175470c75b62653525b8a77dbd5dfe75cc84c410dda"
+    },
+    {
+      "path": "records/binding-after-readers/joint-consensus.log",
+      "bytes": 9301,
+      "sha256": "9987fa407d792d584e6c87ca89a6a299a8afd3f7b89d79ab722b5bd24dd1b7cf"
+    },
+    {
+      "path": "records/binding-after-readers/native-inventory.log",
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "path": "records/binding-after-readers/pq-lifetime-composition.log",
+      "bytes": 25763,
+      "sha256": "e399ae45657af50757e0d74c24553ffba432096bd9f2400cfd56d88ad13d735e"
+    },
+    {
+      "path": "records/binding-after-readers/pq-lifetime-current.log",
+      "bytes": 16212,
+      "sha256": "a363b8fe2d509c7b79f00df3beedff4a4f7247b6846cb8d185baa25f6fff8b4f"
+    },
+    {
+      "path": "records/binding-after-readers/w1-lifetime.log",
+      "bytes": 32860,
+      "sha256": "0db4e8d825438bd169289f23c176d45b2e6a57f0afddeaa0a68236eddd314e77"
+    },
+    {
+      "path": "records/binding-after-readers-receipt.json",
+      "bytes": 4567,
+      "sha256": "f22b8e85330ee9c5e2d85094a429c5d086fdd215e7eb3757b2968174484f9017"
+    },
+    {
+      "path": "records/binding-applied-identities.json",
+      "bytes": 9232,
+      "sha256": "44ac0bb4a8c519c9f0a6f00042bcf41a3e0446eaeeb504139c1fd3f85f1ae3af"
+    },
+    {
+      "path": "records/binding-blob-channel-observation.json",
+      "bytes": 464,
+      "sha256": "1d9c840d373656ce333d211cd682243b8f6a7883e77eb82e2002c73c754ca46f"
+    },
+    {
+      "path": "records/binding-exact-helpers-fetch.json",
+      "bytes": 909,
+      "sha256": "b452e4d1195f6855536d9226e0a63852beb9bb50552b7e5aeeeb9791c318193f"
+    },
+    {
+      "path": "records/binding-exact-helpers-fetch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-final-command-observations.json",
+      "bytes": 13339,
+      "sha256": "38b2659b145e79d743eb2f62d7a9ebdf12ffa6590cb29c2e66f655edde937cf8"
+    },
+    {
+      "path": "records/binding-final-current-audit.log",
+      "bytes": 182,
+      "sha256": "1f87209ca4263d614ee4a642dde64c4dd2e36a17dc910a4291feca7daf01597e"
+    },
+    {
+      "path": "records/binding-final-current-dev.log",
+      "bytes": 180,
+      "sha256": "3b535cd4744fd3274dd46db5a659b75493f1777ed63e6bfb2c1f478af0f9acb3"
+    },
+    {
+      "path": "records/binding-final-current-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-final-preflight-receipt.json",
+      "bytes": 1093,
+      "sha256": "02e1bd52f6f3abb4886a64228d9922d831431b890b75ef2c683c4b27e47e1345"
+    },
+    {
+      "path": "records/binding-final-source-manifest.json",
+      "bytes": 7217,
+      "sha256": "d311450b5799ab222429b66fbef728827c85cd1b16d0e1bd3e24e887f2fb635d"
+    },
+    {
+      "path": "records/binding-independent-preservation-receipt.json",
+      "bytes": 11338,
+      "sha256": "c235f50bd3a622e67faed123734e5ed8ef8e6e36697de30f50cb799e72d3721c"
+    },
+    {
+      "path": "records/binding-inline-missing-originals.json",
+      "bytes": 7485,
+      "sha256": "875aaf8e49e37ecb4841d1cff7773f982c0b03688ffb3814d5eb40401c3ceabf"
+    },
+    {
+      "path": "records/binding-inline-original-fetch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-inline-original-restoration.json",
+      "bytes": 286,
+      "sha256": "a79347292a177124ae8728fd046cf7c65707c3b469e46cc7c0c1ee1b48fd941a"
+    },
+    {
+      "path": "records/binding-original-restoration-receipt.json",
+      "bytes": 430,
+      "sha256": "7f432097f471528011976a9868c704565856eb430325d7dbbfc4cdaed3b27c91"
+    },
+    {
+      "path": "records/binding-original-restoration.jsonl",
+      "bytes": 481145,
+      "sha256": "af77229e08269f1f15514645a97c3b5a78461d091b5affe8c47df3e3588e66f7"
+    },
+    {
+      "path": "records/binding-preflight-before-edit.json",
+      "bytes": 266,
+      "sha256": "ae3dcafe15bc31239f8a2417b261179e3a109c77f8e3c373036379017a4763d0"
+    },
+    {
+      "path": "records/binding-preflight-before-edit.log",
+      "bytes": 180,
+      "sha256": "3b535cd4744fd3274dd46db5a659b75493f1777ed63e6bfb2c1f478af0f9acb3"
+    },
+    {
+      "path": "records/binding-preflight-before-restore.json",
+      "bytes": 267,
+      "sha256": "c77de58d4a420433ab4e5aa55bf5946e8a9b9707a44bd1fe6358790fc8f00f2e"
+    },
+    {
+      "path": "records/binding-preflight-before-restore.log",
+      "bytes": 180,
+      "sha256": "3b535cd4744fd3274dd46db5a659b75493f1777ed63e6bfb2c1f478af0f9acb3"
+    },
+    {
+      "path": "records/binding-publication-pr-observation.json",
+      "bytes": 436,
+      "sha256": "d073b2c6506759208207de7c708d811040b16b07a9e38ad5984c47924a49e045"
+    },
+    {
+      "path": "records/binding-restored-original-copies.json",
+      "bytes": 5709,
+      "sha256": "473b20ecfb5b015780c56dd2405d2252916393ae2426eccd3b76f02ba5dfc2b7"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/03.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/04.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/05.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/06.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/07.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/08.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/09.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/10.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/11.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/12.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/13.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/14.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/15.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/17.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-source-fetch-logs/18.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/binding-unbound-before/authority-register.log",
+      "bytes": 142,
+      "sha256": "c0398015a485c9c292ffa7f6a7be28a0a5c69943688d1759e95119c9fa046b3c"
+    },
+    {
+      "path": "records/binding-unbound-before/current-corpus.log",
+      "bytes": 473,
+      "sha256": "6a17368c098772b2d6011b20aad39e21d26b5c938bd2959ed3174b7563f37e38"
+    },
+    {
+      "path": "records/binding-unbound-before/hash-use.log",
+      "bytes": 367,
+      "sha256": "25b80959be38e1332e17d880a272ae7bf63e6f1e977a956ff6346e598774987b"
+    },
+    {
+      "path": "records/binding-unbound-before/inline-source-pins.log",
+      "bytes": 354,
+      "sha256": "a30dabfa2fc39c95857c243a72d873c82cdfc3a47c77e31e20628307af67882d"
+    },
+    {
+      "path": "records/binding-unbound-before/joint-consensus.log",
+      "bytes": 513,
+      "sha256": "929c45996db23a9b97dfd9f046bf60e498bb99c471a63aa8a981c4fd27cd3c21"
+    },
+    {
+      "path": "records/binding-unbound-before/pq-lifetime-composition.log",
+      "bytes": 294,
+      "sha256": "b5d48ce257898a093d76cfb9e200d5a8ce983807499b80d7a46391c9e26fecce"
+    },
+    {
+      "path": "records/binding-unbound-before/pq-lifetime-current.log",
+      "bytes": 389,
+      "sha256": "187a474a4eb71f2baac472721140bfbc6ac8a431ab15b44772683d7c47148904"
+    },
+    {
+      "path": "records/binding-unbound-before/w1-lifetime.log",
+      "bytes": 413,
+      "sha256": "958f33800677db7fa0002a78fcf96eec134e20c763700981e50b9c725062b948"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/authority-register.log",
+      "bytes": 157,
+      "sha256": "049d3536b5d1e7563349a3b97b3816eb57a5af466552decfd39017159c31845b"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/current-corpus.log",
+      "bytes": 473,
+      "sha256": "6a17368c098772b2d6011b20aad39e21d26b5c938bd2959ed3174b7563f37e38"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/hash-use.log",
+      "bytes": 369,
+      "sha256": "614f267075d5c3a4b21a779de37c7cac921769ce056d7450a308fe6789202210"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/inline-source-pins.log",
+      "bytes": 732,
+      "sha256": "03c5080fea3ca418168af29f12c82b340b11dfa3f6fa80b4d93f5e555bf07fb9"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/joint-consensus.log",
+      "bytes": 177,
+      "sha256": "ded9de6581da0a68e99b4a2d6882a3c4c19bd95a578aee1fdf765d64760a3474"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/pq-lifetime-composition.log",
+      "bytes": 294,
+      "sha256": "b5d48ce257898a093d76cfb9e200d5a8ce983807499b80d7a46391c9e26fecce"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/pq-lifetime-current.log",
+      "bytes": 389,
+      "sha256": "187a474a4eb71f2baac472721140bfbc6ac8a431ab15b44772683d7c47148904"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers/w1-lifetime.log",
+      "bytes": 413,
+      "sha256": "958f33800677db7fa0002a78fcf96eec134e20c763700981e50b9c725062b948"
+    },
+    {
+      "path": "records/binding-unbound-before-complete-readers-receipt.json",
+      "bytes": 3864,
+      "sha256": "413747e8dc7afa93d02ac2da6e008378f971132c2778a9a45f48375a7483a76f"
+    },
+    {
+      "path": "records/binding-unbound-before-receipt.json",
+      "bytes": 3728,
+      "sha256": "e917b2512b614e1418be2592ae0e17f2c23ac83627f6b31640a4017fd20853ab"
+    },
+    {
+      "path": "records/candidate-current-bindings.patch",
+      "bytes": 41682,
+      "sha256": "a39a230bbab9d5c2542ecf0cb1017227cd9d9aca90335487b17514071827e8be"
+    },
+    {
+      "path": "records/root-current-binding-projection-verification.json",
+      "bytes": 1496,
+      "sha256": "5e2eb97262d43e5fc91acd87b1606f855d5733696d368c52d6577fea1cb46025"
+    },
+    {
+      "path": "records/verify-current-binding-preservation.py",
+      "bytes": 10464,
+      "sha256": "78f2f4b25e4c9eb4874e41ee77a348ba0b0678deaecee836715ddbe17cd9affb"
+    },
+    {
+      "path": "sources/final/.github/workflows/pon-recent-batch-acceptance.yml",
+      "bytes": 37371,
+      "sha256": "9f7d8316034c013e78f8c4b0105c8c75ecf9c642ac57a827a7f8e4f57a0e77b7"
+    },
+    {
+      "path": "sources/final/config/pon/hash-use-contract-v1.json",
+      "bytes": 72224,
+      "sha256": "085d0a2a20754d5a709a1ff5c778b3abe1512261aa0c6498d4808842f32f878b"
+    },
+    {
+      "path": "sources/final/config/pon/joint-consensus-qualification-v1.json",
+      "bytes": 10339,
+      "sha256": "edc085a9612eeb11b5704f2360c0355d652b8979786d1ae33c6cab3f5e2608ea"
+    },
+    {
+      "path": "sources/final/config/pon/pq-authority-effects-v1.json",
+      "bytes": 14196,
+      "sha256": "4a7cef2cb4fe35062d7d009a03133b7d205a31c66ce5da3757349c08adbd9d28"
+    },
+    {
+      "path": "sources/final/config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 26516,
+      "sha256": "ecfb66d739d170e59d92f6566929f5e00fbff83bdc0ad00a729121a8e69b321b"
+    },
+    {
+      "path": "sources/final/config/pon/pq128-lifetime-composition-current-v3.json",
+      "bytes": 13647,
+      "sha256": "dbf88dde4be83c2be4c9ea5059a45e71ecc8af947ea7c32ddbe19b4307d795fa"
+    },
+    {
+      "path": "sources/final/config/pon/pq128-source-correspondence-current-v2.json",
+      "bytes": 3782,
+      "sha256": "92457691050b3bb5f041b0dc47fb2b1462d8ae4016e082ec0205679da63343ef"
+    },
+    {
+      "path": "sources/final/config/pon/w1-lifetime-current-source-v2.json",
+      "bytes": 6997,
+      "sha256": "1cab81227239ef7a11b0f7fbe6dc72734e24537b8a2132f3a913f24df1d261f7"
+    },
+    {
+      "path": "sources/final/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1232855,
+      "sha256": "826ba3c9349dc154c59d0e273010f60b2f95b67ff58bdfb2a9fe4af70e40b34e"
+    },
+    {
+      "path": "sources/final/docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "bytes": 45628,
+      "sha256": "69fea7240083ea8431973db1946085b787b4425f334923118dff8e6a1b0df851"
+    },
+    {
+      "path": "sources/final/formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "bytes": 20206,
+      "sha256": "6ecfc36ed53c9432f99068aa20be46332df9e9010441cabe02ab819354ee5a14"
+    },
+    {
+      "path": "sources/final/scripts/ci/hash_use_contract.py",
+      "bytes": 18760,
+      "sha256": "2d6e08b05baaaf4389f204b0dfefcbd78da601c63762cf65bf2529c5faec423b"
+    },
+    {
+      "path": "sources/final/scripts/ci/pq_authority_effect_register.py",
+      "bytes": 11453,
+      "sha256": "d9619ccd557984ef8633e8320561e70b68a2eea8bba6f4c3fc1c15243f3f4634"
+    },
+    {
+      "path": "sources/final/scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 16840,
+      "sha256": "27c8bbd53d41f77d796d1a536ef31ac2b7c75beaa528dae0ecec7e864b24e474"
+    },
+    {
+      "path": "sources/final/scripts/ci/pq_lifetime_composition.py",
+      "bytes": 28724,
+      "sha256": "55ad611a867972996da01334fdf3e587daf09bec7ffc10dd63a0a21dfde5efe4"
+    },
+    {
+      "path": "sources/final/scripts/ci/pq_lifetime_current_v2.py",
+      "bytes": 10522,
+      "sha256": "142531a915343ed9a5db3a73d4925bb73ab4abac704af87f193291e5e39a731c"
+    },
+    {
+      "path": "sources/final/scripts/ci/test_pq_authority_effect_register.py",
+      "bytes": 16751,
+      "sha256": "5d39ff1bfa8ab7bbd8bc603b8c7e1abeb5b7e541b4a5dabccda7fe28054da1b8"
+    },
+    {
+      "path": "sources/final/scripts/ci/test_w1_lifetime_current_observation.py",
+      "bytes": 10621,
+      "sha256": "bd6969db7c1771a7f2c00f030189891776315043f8518e5a162d648202fb9cba"
+    },
+    {
+      "path": "sources/final/scripts/w1_lifetime_current_observation.py",
+      "bytes": 9776,
+      "sha256": "b1ef21fda0104b2087edc3f1ee789e1d9ccbdfd8928c4403daabb6900a890d94"
+    },
+    {
+      "path": "sources/original/.github/workflows/pon-recent-batch-acceptance.yml",
+      "bytes": 37371,
+      "sha256": "1b779ec937567eda42060477a664965602dbbfbcee0759614fb5369b569f5f65"
+    },
+    {
+      "path": "sources/original/config/pon/hash-use-contract-v1.json",
+      "bytes": 72224,
+      "sha256": "9d1340eb104c028bcca054c633480570dbcdef2465fd245acd394eeb3b802361"
+    },
+    {
+      "path": "sources/original/config/pon/joint-consensus-qualification-v1.json",
+      "bytes": 10339,
+      "sha256": "2e3496ec9445c7528a07223f045231ae65f70913af34b47b4d0eea1f5d57db70"
+    },
+    {
+      "path": "sources/original/config/pon/pq-authority-effects-v1.json",
+      "bytes": 14196,
+      "sha256": "f7afab2ec467ca9cf468d9a74eba08308dc4b03acfc397f1a0bebfaad5458dae"
+    },
+    {
+      "path": "sources/original/config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 25309,
+      "sha256": "ee059c0abe2400ae0152b05b78782e89010ab8825acd5db5afcd032a7af13969"
+    },
+    {
+      "path": "sources/original/config/pon/pq128-lifetime-composition-current-v3.json",
+      "bytes": 13647,
+      "sha256": "d1c8dfd0c005823fe721f3a157863a175ed211313a7f59703ac51808fb9f4987"
+    },
+    {
+      "path": "sources/original/config/pon/pq128-source-correspondence-current-v2.json",
+      "bytes": 3782,
+      "sha256": "fbbab5938c4fce1c1beea260076527f2f0882a3f3791f79cf17581d209535f31"
+    },
+    {
+      "path": "sources/original/config/pon/w1-lifetime-current-source-v2.json",
+      "bytes": 6997,
+      "sha256": "ba85c62a50417efbe2c698f65f1296c429af6a65f5bc846c464e5926458ed4b8"
+    },
+    {
+      "path": "sources/original/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1229875,
+      "sha256": "f8148bd90d47bec584ec02ad7ad985abcd9f7f5c13876dd27730a4a3b627eddc"
+    },
+    {
+      "path": "sources/original/docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "bytes": 44055,
+      "sha256": "9dd2e271c566bbc8e385f448be92a49247ee0cb4d64ee390557b98671706a48d"
+    },
+    {
+      "path": "sources/original/formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "bytes": 20206,
+      "sha256": "87e5a9e1c8d0d5efb275f555687afe22fd1e5a9516635cb305392f6b2eafce68"
+    },
+    {
+      "path": "sources/original/scripts/ci/hash_use_contract.py",
+      "bytes": 18760,
+      "sha256": "64258e3b5f91d72f2732fe7ce7355bde85aed7f2832f13822b538dd11045f087"
+    },
+    {
+      "path": "sources/original/scripts/ci/pq_authority_effect_register.py",
+      "bytes": 11453,
+      "sha256": "d23a409e56b8976b8ec3b40bd2eef6ce85b1685dae870b259ca33e73083b365d"
+    },
+    {
+      "path": "sources/original/scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 16589,
+      "sha256": "0029a379f893a2c672808acadc3ac48be75cfd3f23f6a75c8d09282fd056897a"
+    },
+    {
+      "path": "sources/original/scripts/ci/pq_lifetime_composition.py",
+      "bytes": 28724,
+      "sha256": "529eea495367751dac6cc8e32785c32535d2cc4bc6702d77e077bbf9963d8167"
+    },
+    {
+      "path": "sources/original/scripts/ci/pq_lifetime_current_v2.py",
+      "bytes": 10522,
+      "sha256": "c9eb1e93ced257e8ec1dfa043ba8033b4cf4e723f1551b2a7df5a45dc96282cf"
+    },
+    {
+      "path": "sources/original/scripts/ci/test_pq_authority_effect_register.py",
+      "bytes": 16751,
+      "sha256": "b91f3ad441cf178c6bfb4f64ae8d2e01bbd6ae2e102e7dc8b4f71fba3e7e53f3"
+    },
+    {
+      "path": "sources/original/scripts/ci/test_w1_lifetime_current_observation.py",
+      "bytes": 10621,
+      "sha256": "164f4e15dc93d14db16d86374b14fc433697953797c1148652aa1dc06f6535ef"
+    },
+    {
+      "path": "sources/original/scripts/w1_lifetime_current_observation.py",
+      "bytes": 9776,
+      "sha256": "a73bfd46f8cb9a88cecb616ad81d397955fa697d9aa90e6295d83b4c9496ca47"
+    }
+  ],
+  "component_archive_not_repacked": true,
+  "component_archive_sha256": "1a218c087448ca303860918572f34007f03099526548fbdf24d08ac1aa3efd0f",
+  "archive_revision": 2,
+  "supersedes_prepublication_v1_reason": "Clarify actual authorized GitHub connector versus local-channel guideline; add final command completion times and bounded actor observation. Source21 and original component archive unchanged."
+}
