@@ -61,7 +61,9 @@ class HistoryCteAcquire64(unittest.TestCase):
                     ROOT/"hia/src/node/history_cte_frame.hepta",byte_exports=("f0",),backend=backend,
                 ) as frame, NativeModule(
                     ROOT/"hia/src/node/history_page_fold.hepta",byte_exports=("f0",),backend=backend,
-                ) as fold:
+                ) as fold, NativeModule(
+                    ROOT/"hia/src/node/history_cte_fold.hepta",byte_exports=("f0",),backend=backend,
+                ) as fused:
                     # Keep the old 8 KiB owner separate at the entry itself.
                     mode=bytes(8)
                     old_owner=bytes(8192)
@@ -85,7 +87,7 @@ class HistoryCteAcquire64(unittest.TestCase):
                             self.assertEqual(result["status"],0)
                             projection=bytes.fromhex(result["result"])
                             self.assertEqual(projection,expected[i])
-                            self.check_fold(frame,fold,projection,i)
+                            self.check_fold(frame,fold,fused,projection,i)
                             self.assertEqual(result["sql"],list(SQL))
                             wanted=[2]+[5,7,9]*4+[5,13]+[6]*4
                             wanted+=([7]+[8]*11)*(64,3,0)[i]+[7,9,5,7,9,3]
@@ -101,7 +103,7 @@ class HistoryCteAcquire64(unittest.TestCase):
                     indent=2,sort_keys=True)+"\n")
 
 
-    def check_fold(self, frame, fold, projection, mode):
+    def check_fold(self, frame, fold, fused, projection, mode):
         def identity(value):
             return struct.pack("<Q", value) + b"W" * 24
 
@@ -118,6 +120,9 @@ class HistoryCteAcquire64(unittest.TestCase):
         folded = fold.call("f0", [framed.arguments[1][8:exact],
                                  canary * 584, canary * 519]).require_returned()
         self.assertEqual(folded.arguments[2][512:], canary * 7)
+        joined = fused.call("f0", [incoming, canary * 584, canary * (exact + 11)]).require_returned()
+        self.assertEqual((joined.abi_status, joined.value), (0, folded.value))
+        self.assertEqual(joined.arguments, [incoming, folded.arguments[1], framed.arguments[1][:exact] + canary * 11])
         if not count:
             self.assertEqual((folded.value, folded.arguments[1]), (40, canary * 584))
             return

@@ -1731,6 +1731,17 @@
       ]
     },
     {
+      "id": "node/history-cte-fold",
+      "node_integration_complete": false,
+      "scope": "Single private native call reframes an immutable original SQLite projection, takes an explicit scoped read loan, and invokes the existing ancestry fold over exact logical bytes with separate native-owned 512-byte scratch. No held database transaction, live Node, durable I/O or authority.",
+      "source": "hia/src/node/history_cte_fold.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_cte_fold.py",
+        "hia/tests/test_node_history_cte_acquire_64.py"
+      ]
+    },
+    {
       "id": "node/history-inline-record",
       "node_integration_complete": false,
       "scope": "Private original fixed-column SQLite storage-class and width projection of immutable already-held synthetic values. No Node database, history traversal, custody or authority.",

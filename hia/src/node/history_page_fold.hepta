@@ -2,23 +2,39 @@ hia-asm.v1 hepta.hia.program.v8 trnm_node_history_page_fold
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
   size:usize = buffer.len(r)
-  min:usize = const() {"value":128}
-  max:usize = const() {"value":1048576}
-  minimum:bool = compare.ge(size,min)
-  hi:bool = compare.le(size,max)
+  end:u64 = int.cast(size) {"mode":"wrap"}
+  origin:u64 = const() {"value":0}
+  result:u32 = call(r,o,w,origin,end) {"function":"hpf_fold"}
+  ret(result)
+end
+
+fn hpf_fold(r:readbuf,o:mutbuf,w:mutbuf,base:u64,end:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,base:u64,end:u64)
+  arena:usize = buffer.len(r)
+  available:u64 = int.cast(arena) {"mode":"wrap"}
+  min:u64 = const() {"value":128}
+  max:u64 = const() {"value":1048576}
+  width:u64 = int.sub.wrap(end,base)
+  minimum:bool = compare.ge(width,min)
+  hi:bool = compare.le(width,max)
   fit:bool = bool.and(minimum,hi)
-  nr:u64 = int.cast(size) {"mode":"wrap"}
-  branch fit header(r,o,w,nr) bad()
-block header(hr:readbuf,ho:mutbuf,hw:mutbuf,hn:u64)
-  z:u64 = const() {"value":0}
+  contained:bool = compare.le(end,available)
+  ordered:bool = compare.le(base,end)
+  safe_frame:bool = bool.and(ordered,contained)
+  safe:bool = bool.and(fit,safe_frame)
+  branch safe header(r,o,w,end,base) bad()
+block header(hr:readbuf,ho:mutbuf,hw:mutbuf,hn:u64,hb:u64)
   a:u64 = const() {"value":8}
   b:u64 = const() {"value":16}
   c:u64 = const() {"value":24}
-  tag:u64 = call(hr,z) {"function":"tr_read"}
+  na:u64 = int.add.wrap(hb,a)
+  lim_at:u64 = int.add.wrap(hb,b)
+  seed_at:u64 = int.add.wrap(hb,c)
+  tag:u64 = call(hr,hb) {"function":"tr_read"}
   expected:u64 = const() {"value":3544385890267058248}
-  n:u64 = call(hr,a) {"function":"tr_read"}
-  lim:u64 = call(hr,b) {"function":"tr_read"}
-  seed:u64 = call(hr,c) {"function":"tr_read"}
+  n:u64 = call(hr,na) {"function":"tr_read"}
+  lim:u64 = call(hr,lim_at) {"function":"tr_read"}
+  seed:u64 = call(hr,seed_at) {"function":"tr_read"}
   cap:u64 = const() {"value":64}
   one:u64 = const() {"value":1}
   tag_ok:bool = compare.eq(tag,expected)
@@ -30,51 +46,55 @@ block header(hr:readbuf,ho:mutbuf,hw:mutbuf,hn:u64)
   cap_ok:bool = bool.and(seed_ok,lim_ok)
   prefix_ok:bool = bool.and(tag_ok,n_ok)
   good:bool = bool.and(cap_ok,prefix_ok)
-  branch good extent(hr,ho,hw,hn,n,lim,seed) bad()
-block extent(er:readbuf,eo:mutbuf,ew:mutbuf,en:u64,ec:u64,el:u64,es:u64)
+  branch good extent(hr,ho,hw,hn,n,lim,seed,hb) bad()
+block extent(er:readbuf,eo:mutbuf,ew:mutbuf,en:u64,ec:u64,el:u64,es:u64,eb:u64)
   stride:u64 = const() {"value":32}
   off:u64 = const() {"value":128}
+  seed_start:u64 = int.add.wrap(eb,off)
   seed_bytes:u64 = int.mul.wrap(es,stride)
-  rows:u64 = int.add.wrap(off,seed_bytes)
+  rows:u64 = int.add.wrap(seed_start,seed_bytes)
   legal:bool = compare.le(rows,en)
-  branch legal has(er,eo,ew,en,ec,el,es,off,seed_bytes,rows) bad()
-block has(ar:readbuf,ao:mutbuf,aw:mutbuf,an:u64,ac:u64,al:u64,as_:u64,af:u64,ab:u64,ap:u64)
+  branch legal has(er,eo,ew,en,ec,el,es,seed_start,seed_bytes,rows,eb) bad()
+block has(ar:readbuf,ao:mutbuf,aw:mutbuf,an:u64,ac:u64,al:u64,as_:u64,af:u64,ab:u64,ap:u64,abase:u64)
   zero:u64 = const() {"value":0}
   no_rows:bool = compare.eq(ac,zero)
-  branch no_rows empty(ar,an,ap) scratch(ar,ao,aw,an,ac,al,as_,af,ab,ap)
-block empty(eir:readbuf,ein:u64,eip:u64)
+  branch no_rows empty(an,ap) scratch(ar,ao,aw,an,ac,al,as_,af,ab,ap,abase)
+block empty(ein:u64,eip:u64)
   no_tail:bool = compare.eq(ein,eip)
   branch no_tail unknown_initial() bad()
-block scratch(sr:readbuf,so:mutbuf,sw:mutbuf,sn:u64,sc:u64,sl:u64,ss:u64,sf:u64,sb:u64,sp:u64)
+block scratch(sr:readbuf,so:mutbuf,sw:mutbuf,sn:u64,sc:u64,sl:u64,ss:u64,sf:u64,sb:u64,sp:u64,sbase:u64)
   arena_len:usize = buffer.len(sw)
   required:usize = const() {"value":512}
-  safe:bool = compare.le(required,arena_len)
-  branch safe seed_it(sr,so,sw,sn,sc,sl,ss,sf,sb,sp) short()
-block seed_it(ir:readbuf,io:mutbuf,iw:mutbuf,in_:u64,ic:u64,il:u64,is:u64,if_:u64,ib:u64,ip:u64)
-  start_id:u64 = const() {"value":32}
+  have_scratch:bool = compare.le(required,arena_len)
+  branch have_scratch seed_it(sr,so,sw,sn,sc,sl,ss,sf,sb,sp,sbase) short()
+block seed_it(ir:readbuf,io:mutbuf,iw:mutbuf,in_:u64,ic:u64,il:u64,is:u64,if_:u64,ib:u64,ip:u64,ibase:u64)
+  start_rel:u64 = const() {"value":32}
+  start_id:u64 = int.add.wrap(ibase,start_rel)
   z0:u64 = const() {"value":0}
   _init:u64 = call(ir,if_,iw,z0,ib) {"function":"cp_copy"}
-  jump rows_loop(ir,io,iw,in_,ic,il,is,ip,z0,start_id)
-block rows_loop(lr:readbuf,lo:mutbuf,lw:mutbuf,ln:u64,lc:u64,ll:u64,ls:u64,lp:u64,lordinal:u64,lcur:u64)
-  status:u64,new_row:u64,parent_at:u64 = call(lr,ln,lp,lordinal,lcur) {"function":"hp_edge"}
+  jump rows_loop(ir,io,iw,in_,ic,il,is,ip,z0,start_id,ibase)
+block rows_loop(lr:readbuf,lo:mutbuf,lw:mutbuf,ln:u64,lc:u64,ll:u64,ls:u64,lp:u64,lordinal:u64,lcur:u64,lbase:u64)
+  status:u64,new_row:u64,parent_at:u64 = call(lr,ln,lp,lordinal,lcur,lbase) {"function":"hp_edge_at"}
   pass:u64 = const() {"value":0}
   good_edge:bool = compare.eq(status,pass)
-  branch good_edge retain(lr,lo,lw,ln,lc,ll,ls,lp,lordinal,new_row,parent_at) refusal(status)
-block retain(rr:readbuf,ro:mutbuf,rw:mutbuf,rn:u64,rc:u64,rl:u64,rs:u64,rp:u64,rold:u64,rnext:u64,rparent:u64)
+  branch good_edge retain(lr,lo,lw,ln,lc,ll,ls,lp,lordinal,new_row,parent_at,lbase) refusal(status)
+block retain(rr:readbuf,ro:mutbuf,rw:mutbuf,rn:u64,rc:u64,rl:u64,rs:u64,rp:u64,rold:u64,rnext:u64,rparent:u64,rbase:u64)
   kept:u64 = call(rr,rw,rp,rs,rl) {"function":"hp_append"}
   plus:u64 = const() {"value":1}
   links:u64 = int.add.wrap(rold,plus)
   last:bool = compare.eq(links,rc)
-  branch last close(rr,ro,rw,rn,links,kept,rnext,rparent) rows_loop(rr,ro,rw,rn,rc,rl,kept,rnext,links,rparent)
-block close(cr:readbuf,co:mutbuf,cw:mutbuf,cn:u64,cc:u64,cs:u64,cp:u64,cid:u64)
+  branch last close(rr,ro,rw,rn,links,kept,rnext,rparent,rbase) rows_loop(rr,ro,rw,rn,rc,rl,kept,rnext,links,rparent,rbase)
+block close(cr:readbuf,co:mutbuf,cw:mutbuf,cn:u64,cc:u64,cs:u64,cp:u64,cid:u64,cbase:u64)
   complete:bool = compare.eq(cn,cp)
-  branch complete stop(cr,co,cw,cc,cs,cid) bad()
-block stop(fr:readbuf,fo:mutbuf,fw:mutbuf,fc:u64,fs:u64,fid:u64)
+  branch complete stop(cr,co,cw,cc,cs,cid,cbase) bad()
+block stop(fr:readbuf,fo:mutbuf,fw:mutbuf,fc:u64,fs:u64,fid:u64,fbase:u64)
   f64:u64 = const() {"value":64}
   g96:u64 = const() {"value":96}
+  after_at:u64 = int.add.wrap(fbase,f64)
+  genesis_at:u64 = int.add.wrap(fbase,g96)
   full:bool = compare.eq(fc,f64)
-  after:bool = call(fr,fid,f64) {"function":"hp_same"}
-  genesis:bool = call(fr,fid,g96) {"function":"hp_same"}
+  after:bool = call(fr,fid,after_at) {"function":"hp_same"}
+  genesis:bool = call(fr,fid,genesis_at) {"function":"hp_same"}
   known:bool = bool.or(after,genesis)
   done:bool = bool.or(full,known)
   branch done size_out(fr,fo,fw,fc,fs,fid) unknown_internal()
@@ -124,18 +144,25 @@ end
 
 fn hp_edge(r:readbuf,n:u64,p:u64,ordinal:u64,current:u64) -> (u64,u64,u64) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,n:u64,p:u64,ordinal:u64,current:u64)
+  origin:u64 = const() {"value":0}
+  status:u64,next:u64,parent:u64 = call(r,n,p,ordinal,current,origin) {"function":"hp_edge_at"}
+  ret(status,next,parent)
+end
+
+fn hp_edge_at(r:readbuf,n:u64,p:u64,ordinal:u64,current:u64,base:u64) -> (u64,u64,u64) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,n:u64,p:u64,ordinal:u64,current:u64,base:u64)
   width:u64 = const() {"value":64}
   payload:u64 = int.add.wrap(p,width)
   fits:bool = compare.le(payload,n)
-  branch fits id(r,n,p,ordinal,current,payload) bad()
-block id(ir:readbuf,in_:u64,ip:u64,io:u64,ic:u64,ih:u64)
+  branch fits id(r,n,p,ordinal,current,payload,base) bad()
+block id(ir:readbuf,in_:u64,ip:u64,io:u64,ic:u64,ih:u64,ib:u64)
   tag:u64,ilen:u64,id_end:u64 = call(ir,in_,ih,ip) {"function":"hir_span"}
   blob:u64 = const() {"value":4}
   id_size:u64 = const() {"value":32}
   typed:bool = compare.eq(tag,blob)
   canonical:bool = compare.eq(ilen,id_size)
   okay:bool = bool.and(typed,canonical)
-  branch okay ordinal_shape(ir,in_,ip,io,ic,ih,id_end) id_check(tag,id_end,ilen)
+  branch okay ordinal_shape(ir,in_,ip,io,ic,ih,id_end,ib) id_check(tag,id_end,ilen)
 block id_check(it:u64,ie:u64,iw:u64)
   nul:u64 = const() {"value":0}
   framed:bool = compare.ne(ie,nul)
@@ -144,30 +171,32 @@ block id_origin(idtag:u64)
   idblob:u64 = const() {"value":4}
   is_blob:bool = compare.eq(idtag,idblob)
   branch is_blob id_width() id_type()
-block ordinal_shape(ar:readbuf,an:u64,ap:u64,ao:u64,ac:u64,ah:u64,ai:u64)
+block ordinal_shape(ar:readbuf,an:u64,ap:u64,ao:u64,ac:u64,ah:u64,ai:u64,ab:u64)
   step:u64 = const() {"value":16}
   oi:u64 = int.add.wrap(ap,step)
   ot:u64,ol:u64,oe:u64 = call(ar,an,ai,oi) {"function":"hir_span"}
   z0:u64 = const() {"value":0}
   framed_ord:bool = compare.ne(oe,z0)
-  branch framed_ord ordinal_type(ar,an,ap,ao,ac,ah,ai,ot,oe) bad()
-block ordinal_type(or_:readbuf,on:u64,op:u64,oo:u64,oc:u64,oh:u64,oi_:u64,ot_:u64,oe_:u64)
+  branch framed_ord ordinal_type(ar,an,ap,ao,ac,ah,ai,ot,oe,ab) bad()
+block ordinal_type(or_:readbuf,on:u64,op:u64,oo:u64,oc:u64,oh:u64,oi_:u64,ot_:u64,oe_:u64,ob:u64)
   one:u64 = const() {"value":1}
   good_ordinal:bool = compare.eq(ot_,one)
-  branch good_ordinal ordinal_value(or_,on,op,oo,oc,oh,oi_,oe_) ordinal_kind()
-block ordinal_value(nr:readbuf,nn:u64,np:u64,no:u64,nc:u64,nh:u64,ni:u64,ne:u64)
+  branch good_ordinal ordinal_value(or_,on,op,oo,oc,oh,oi_,oe_,ob) ordinal_kind()
+block ordinal_value(nr:readbuf,nn:u64,np:u64,no:u64,nc:u64,nh:u64,ni:u64,ne:u64,nb:u64)
   got:u64 = call(nr,ni) {"function":"tr_read"}
   bound:u64 = const() {"value":9223372036854775807}
   range:bool = compare.le(got,bound)
-  branch range chain(nr,nn,np,no,nc,nh,got,ne) ordinal_sign()
-block chain(t_r:readbuf,t_n:u64,t_p:u64,t_o:u64,t_c:u64,t_h:u64,t_g:u64,t_e:u64)
+  branch range chain(nr,nn,np,no,nc,nh,got,ne,nb) ordinal_sign()
+block chain(t_r:readbuf,t_n:u64,t_p:u64,t_o:u64,t_c:u64,t_h:u64,t_g:u64,t_e:u64,t_b:u64)
   ord_eq:bool = compare.eq(t_g,t_o)
   id_eq:bool = call(t_r,t_c,t_h) {"function":"hp_same"}
   chain_ok:bool = bool.and(ord_eq,id_eq)
-  branch chain_ok excluded(t_r,t_n,t_p,t_h,t_e) height()
-block excluded(xr:readbuf,xn:u64,xp:u64,xid:u64,xe:u64)
-  stop_at:u64 = const() {"value":64}
-  genesis_at:u64 = const() {"value":96}
+  branch chain_ok excluded(t_r,t_n,t_p,t_h,t_e,t_b) height()
+block excluded(xr:readbuf,xn:u64,xp:u64,xid:u64,xe:u64,xb:u64)
+  stop_rel:u64 = const() {"value":64}
+  stop_at:u64 = int.add.wrap(xb,stop_rel)
+  genesis_rel:u64 = const() {"value":96}
+  genesis_at:u64 = int.add.wrap(xb,genesis_rel)
   stop_id:bool = call(xr,xid,stop_at) {"function":"hp_same"}
   genesis_id:bool = call(xr,xid,genesis_at) {"function":"hp_same"}
   prohibited:bool = bool.or(stop_id,genesis_id)

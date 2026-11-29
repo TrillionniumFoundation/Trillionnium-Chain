@@ -1,18 +1,28 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_private_history_cte_frame
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
-  length:usize = buffer.len(r)
   scratch:usize = buffer.len(w)
   zero:usize = const() {"value":0}
+  exact_scratch:bool = compare.eq(scratch,zero)
+  branch exact_scratch frame(r,o) bad()
+block frame(fr:readbuf,fo:mutbuf)
+  rc:u32 = call(fr,fo) {"function":"hca_frame"}
+  ret(rc)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn hca_frame(r:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf)
+  length:usize = buffer.len(r)
   min:usize = const() {"value":136}
   max:usize = const() {"value":65536}
   enough:bool = compare.le(min,length)
   bounded:bool = compare.le(length,max)
-  exact_scratch:bool = compare.eq(scratch,zero)
   extent_ok:bool = bool.and(enough,bounded)
-  ok:bool = bool.and(extent_ok,exact_scratch)
   n:u64 = int.cast(length) {"mode":"wrap"}
-  branch ok header(r,o,n) bad()
+  branch extent_ok header(r,o,n) bad()
 block header(hr:readbuf,ho:mutbuf,hn:u64)
   z:u64 = const() {"value":0}
   at_reserved:u64 = const() {"value":8}

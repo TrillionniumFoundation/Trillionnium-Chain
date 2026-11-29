@@ -116,3 +116,30 @@ stages from the actual provider projection without host reconstruction of
 the typed columns. It does not bring live Node or SQL paths into HIA.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_frame
+
+
+## Single native frame and fold call
+
+`history_cte_fold.hepta` accepts the same immutable `HCA00001` input.
+The final result uses the original fold's cursor, window, counts and status;
+the caller supplies a distinct private frame work buffer of at least
+`input bytes + 32 × rows`. After framing, HIA takes an explicit read-only
+loan of that work buffer. The shared fold receives the exact logical extent
+`[8, 8 + framed length)`, irrespective of spare work capacity. Separate
+512-byte scratch is allocated and released inside HIA, and both loans end
+before return. The ancestry validation and output writes are the
+same named routines reached by the standalone frame and fold entries.
+Malformed data, short final output, or scratch allocation refusal cannot
+publish a partial result. Private work may already contain an intermediate
+frame when a later fold fails.
+
+Both stock backends compare success and refusal bytes with the existing
+separate fold, including full and short walks, seed windows, exact/spare
+work, and short output. The locked-provider 64-row acquisition comparison
+also exercises the single frame/fold call on the actual SQLite projection.
+Acquisition is still a separate continuation: this is not a claim that the
+fold executes while the provider holds the original read transaction,
+and it brings no active Node, arbitrary paths or commit authority into
+the private entry.
+
+    python3 -B -m unittest -v hia.tests.test_node_history_cte_fold
