@@ -57,7 +57,11 @@ class HistoryCteAcquire64(unittest.TestCase):
             for backend in ("direct","selfhost"):
                 with self.subTest(backend=backend), NativeModule(
                     ROOT/"hia/src/node/history_cte_acquire_64.hepta",byte_exports=("f0",),backend=backend,
-                ) as native:
+                ) as native, NativeModule(
+                    ROOT/"hia/src/node/history_cte_frame.hepta",byte_exports=("f0",),backend=backend,
+                ) as frame, NativeModule(
+                    ROOT/"hia/src/node/history_page_fold.hepta",byte_exports=("f0",),backend=backend,
+                ) as fold:
                     # Keep the old 8 KiB owner separate at the entry itself.
                     mode=bytes(8)
                     old_owner=bytes(8192)
@@ -79,7 +83,9 @@ class HistoryCteAcquire64(unittest.TestCase):
                                                  (100,[],[],None))
                                 continue
                             self.assertEqual(result["status"],0)
-                            self.assertEqual(bytes.fromhex(result["result"]),expected[i])
+                            projection=bytes.fromhex(result["result"])
+                            self.assertEqual(projection,expected[i])
+                            self.check_fold(frame,fold,projection,i)
                             self.assertEqual(result["sql"],list(SQL))
                             wanted=[2]+[5,7,9]*4+[5,13]+[6]*4
                             wanted+=([7]+[8]*11)*(64,3,0)[i]+[7,9,5,7,9,3]
@@ -93,3 +99,30 @@ class HistoryCteAcquire64(unittest.TestCase):
                 Path(proof).write_text(json.dumps(dict(original=pins,original_stream=sha256(raw).hexdigest(),
                     provider=provider_pin,projection_lengths=list(map(len,expected)),native=observations),
                     indent=2,sort_keys=True)+"\n")
+
+
+    def check_fold(self, frame, fold, projection, mode):
+        def identity(value):
+            return struct.pack("<Q", value) + b"W" * 24
+
+        count, after = (64, 3, 0)[mode], (0, 63, 66)[mode]
+        envelope = (b"HCA00001" + struct.pack("<3Q", 0, 16, 0)
+                    + identity(66) + identity(after) + identity(0))
+        incoming = envelope + projection
+        canary = b"\x5b"
+        exact = len(incoming) + count * 32
+        framed = frame.call("f0", [incoming, canary * (exact + 1), b""]).require_returned()
+        self.assertEqual(framed.value, 0)
+        self.assertEqual(framed.arguments[1][-1:], canary)
+        self.assertEqual(struct.unpack_from("<Q", framed.arguments[1])[0], exact - 8)
+        folded = fold.call("f0", [framed.arguments[1][8:exact],
+                                 canary * 584, canary * 519]).require_returned()
+        self.assertEqual(folded.arguments[2][512:], canary * 7)
+        if not count:
+            self.assertEqual((folded.value, folded.arguments[1]), (40, canary * 584))
+            return
+        retained = list(range(66, 66 - count, -1))[-16:]
+        result = (struct.pack("<Q", count) + identity(66 - count)
+                  + struct.pack("<4Q", len(retained), 1, count, len(retained))
+                  + b"".join(map(identity, retained)))
+        self.assertEqual((folded.value, folded.arguments[1]), (0, result + canary * (584-len(result))))

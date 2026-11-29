@@ -90,3 +90,28 @@ does not inject an interruption into a running SQLite engine or replace the
 independent locked-Rust parity tests above.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_interrupt
+
+## Separate read-only handoff to the private fold
+
+`history_cte_frame.hepta` takes an immutable `HCA00001` envelope: a
+reserved zero word, the existing HPF window limit and seed count, start,
+after and genesis IDs, the seed IDs, and the unchanged CTE stream including
+its row count. The input is at most 65,536 bytes with at most 64 rows;
+the work argument is empty. It checks all 11 cell extents per row and the
+append-only stream's exact end before writing. It preserves admitted NULL,
+INTEGER and BLOB bytes exactly; only the directory and payload order change.
+Column types, original ancestry error precedence and link semantics still
+belong to the existing fold, not this converter.
+
+On success, the converter writes an LE64 exact frame length followed by
+the complete `HPF00001` frame. Cost in output space is the input envelope
+length plus 32 bytes per row, including the length word. Invalid framing
+or short output leaves output untouched. An immutable slice of that framed
+output is passed to the fold in a **separate** call, with separate byte loans.
+There is no alias, borrowed mutable view, or single-call provider and fold.
+The test compares against independent fixed SQLite rows and the original
+field order; the locked-provider acquisition test also composes the three
+stages from the actual provider projection without host reconstruction of
+the typed columns. It does not bring live Node or SQL paths into HIA.
+
+    python3 -B -m unittest -v hia.tests.test_node_history_cte_frame

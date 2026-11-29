@@ -1720,6 +1720,17 @@
       ]
     },
     {
+      "id": "node/history-cte-frame",
+      "node_integration_complete": false,
+      "scope": "Reframes an immutable bounded original SQLite typed projection for the existing private ancestry fold, without host column reconstruction. Separate calls, no shared mutable loan, live Node, or authority.",
+      "source": "hia/src/node/history_cte_frame.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_cte_frame.py",
+        "hia/tests/test_node_history_cte_acquire_64.py"
+      ]
+    },
+    {
       "id": "node/history-inline-record",
       "node_integration_complete": false,
       "scope": "Private original fixed-column SQLite storage-class and width projection of immutable already-held synthetic values. No Node database, history traversal, custody or authority.",
