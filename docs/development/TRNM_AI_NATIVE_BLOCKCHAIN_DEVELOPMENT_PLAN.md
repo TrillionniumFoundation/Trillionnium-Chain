@@ -1,3 +1,36 @@
+## 2026-11-29 — 保留双代原生预算对照，修复历史共同输入失配
+
+原244aa2d的三条历史负对照通过原完整Git源码检查，但在共同输入检查处以
+`IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED`拒绝；三组均未编译、未启动原生测试。
+原43项Python拒绝控制通过不等于原生负对照完成。旧Cargo锁与node manifest的真实
+密码依赖版本、以及History原测试的观测代际均不同，原失败ZIP与逐文件身份矩阵完整保留。
+
+修复保留原四条lane与原历史subject。三条历史lane使用从原ae657完整树冻结的独立
+比较driver，只覆原严格V2 reader、原43项控制、原workflow fixture及原pool fixture
+清理，16组共同/测试输入逐字节匹配；历史生产源码与validator未改。workflow event
+head、真实GITHUB_SHA、实际driver与subject分列记录，不伪造环境身份。
+
+另加独立V3 workflow和reader，三个当前输入counterfactual以7b84为父，仅恢复已审
+生产控制流缺陷，沿用当前冻结测试/锁/crypto配置。History是当前held/detached API
+下旧ownership错误的重引入，不能冒称原V2执行。判据要求真实NativeCommitted、首包
+Commit完成、精确CPU/账本收束、0 refill、第二包未开始及原259行断言；编译失败、
+任意panic或缺字段不算命中。原21项fixed组件和10项integration仍在原lane中。
+三个缺陷快照与历史driver均为create-only nondeployable refs，不为故障生产树开合并PR。
+
+原43项reader控制原字节保留，新增14项严格解析控制单列。ROG四组工程native的实际
+进程/二进制/结果另行封存；工程capsule不授予全仓Git身份，也不授予历史V2执行结论。
+完整hosted两代工作流的实际结果仍须分别核验。当前source map只显式增加9项实际
+reader/helper/workflow，冻结2613项与53项替换集合不变，43项新增合计2656项且仍HOLD；
+native inventory仍1767项，root/hash/composition/joint原绑定不变。
+
+独立CodeQL调度配置修复已于2026-11-29 01:45:49 UTC完成：仅对两个本任务精确base
+分支加禁止force/delete和admin enforcement；原main规则/全部检查、default CodeQL
+及main/dd6/7b refs不变。配置回执不等于实际扫描通过，新run仍必须核对真实head/PR绑定。
+
+证据：[双代预算原生对照](../../evidence/pon-budget-dual-generation-20261129/README.md)。
+这些对照不关闭原4秒确认/服务时限，不授予生产激活、FinalUse、奖励、全链安全或模型效果。
+
+
 ## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
 
 在244aa2d764b18e895d21bffceea033dcd2cde248上继续，仅为n8-s17011历史合成来源研究样本关闭原始任务输入→selected父模型因果前向→原归一化/时间身份→原native adoption owner→独立冷进程selected readout。原25项HCSN源码与原CPython3.12.3/NumPy2.5.4/Torch2.8.0+cpu/CPU1thread守卫执行；重新生成TRAIN_FEATURES.npz恢复原a78c3d54…文件摘要，192×41 FP64输入全bit同原缓存。

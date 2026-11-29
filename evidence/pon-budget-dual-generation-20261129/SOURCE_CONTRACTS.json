@@ -1,0 +1,312 @@
+{
+  "base_commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+  "base_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+  "current_input_counterfactuals": [
+    {
+      "changed_paths": [
+        "trillionnium/crates/trnm-pon-node/src/mining.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs"
+      ],
+      "create_only_ref": "refs/heads/test/chain-nondeployable-budget-v3-20261129-481716",
+      "deployable": false,
+      "expected_commit": "5a3543fdb332f0c5d6c54f58968ab1227ca4fb24",
+      "parent": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "parent_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+      "patch_sha256": "3308fe0f72b16a47796e72fda0156d0394cc41aeeea4e205a9f01b4a318e6ff7",
+      "subject": "budget",
+      "tree": "8aaedd754add07c6c10668cbac0a4c16f0925315"
+    },
+    {
+      "changed_paths": [
+        "trillionnium/crates/trnm-pon-node/src/mining.rs"
+      ],
+      "create_only_ref": "refs/heads/test/chain-nondeployable-pool-v3-20261129-481716",
+      "deployable": false,
+      "expected_commit": "a6125015af22c43b0883e07783889cf119c35803",
+      "parent": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "parent_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+      "patch_sha256": "f23800d6fff7568e2652fd7d03b168a4fd99e9a5daa9c96f3bac0ae66d2287af",
+      "subject": "pool",
+      "tree": "619160c1d6f320532fe641c574d295dee3fc2d10"
+    },
+    {
+      "changed_paths": [
+        "trillionnium/crates/trnm-pon-node/src/store/mempool.rs"
+      ],
+      "create_only_ref": "refs/heads/test/chain-nondeployable-pool-scan-v3-20261129-481716",
+      "deployable": false,
+      "expected_commit": "dfeb13521a88ba6d01794e2a96360c66450c6e46",
+      "parent": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "parent_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+      "patch_sha256": "f88d4d0eed3ff1e7f545a1c2bd585d954ead8138c8572405d0a65e7773eaf286",
+      "subject": "pool-scan",
+      "tree": "5e22043264cf22e9b6dac0744e683f9d41d3fd58"
+    }
+  ],
+  "current_native_engineering_observations": "OBSERVED_NATIVE_RESULTS.json",
+  "current_shared_inputs": {
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42127,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2845,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 2357,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import_detached_budget_tests.rs": {
+      "bytes": 16321,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "cf02b6c7426626c0bd56a91e0ff515dc6053083c",
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import_detached_budget_tests.rs",
+      "sha256": "9753eb12cc1e6b5f7864bf2a8082ee0d964343a19382e102524f3d6fe879c208"
+    },
+    "trillionnium/crates/trnm-pon-node/src/mining_prepare_control_tests.rs": {
+      "bytes": 12211,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "3a1a67380768b0c6e5a29ac7cc5d6d963600c2a1",
+      "path": "trillionnium/crates/trnm-pon-node/src/mining_prepare_control_tests.rs",
+      "sha256": "007b286214ac7554e67fa0fb40c99f6eefa58a1e505f4a441a5bf73b045c1ecc"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs": {
+      "bytes": 8536,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "2a41c8cf8e1cd781a604f6fcaf43ade17c42e2cc",
+      "path": "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
+      "sha256": "b732a3c613f6da0d73f84c7e345d390bfaa357fa337af001d2c4ed68afd6a197"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs": {
+      "bytes": 19292,
+      "commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "git_blob": "e2c8f8224270449587907a0a5607efaab147eb70",
+      "path": "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs",
+      "sha256": "ca6009352e67fe8fe20719102a95b3714b8d9946e30d3cc53266b621df9c1d2e"
+    }
+  },
+  "definition_status": "FROZEN_COMPARISON_INPUT_CONTRACT",
+  "final_use_authority_granted": false,
+  "historical_and_current_generations_equated": false,
+  "historical_comparison_driver": {
+    "base_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad",
+    "base_tree": "def5ae894d06b787222b6b2b2b2d97bf8be59366",
+    "changes": [
+      {
+        "after_git_blob": "64e29f974ae60d2a688d9a19d4320827e7feadaa",
+        "before_git_blob": "636f1adc1dcd9da0c0c9b4a447d1a479cfb70f68",
+        "bytes": 47276,
+        "mode": "100644",
+        "path": "scripts/ci/run_pon_budget_controls.py",
+        "sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629"
+      },
+      {
+        "after_git_blob": "0f436b85a6ce1225bf53c1780d32f4f7490adb69",
+        "before_git_blob": "0f871b6ba542177b83b0d537c425ba77c8706b18",
+        "bytes": 59699,
+        "mode": "100644",
+        "path": "scripts/ci/test_pon_budget_controls.py",
+        "sha256": "c42796bf774546e31ec7475829cc5f4bb214e5e611a1a368e83337d575c25c9d"
+      },
+      {
+        "after_git_blob": "d9e7e2141ef26833deba030cb8b70d80c22274b6",
+        "before_git_blob": "b1150b7fac95f5ca43e7df70fbf95495d0f30bd8",
+        "bytes": 3896,
+        "mode": "100644",
+        "path": ".github/workflows/pon-budget-controls.yml",
+        "sha256": "c680082edf1bdb53bf8e9e8c5c4157fb4ea794ec33b3e60453a586bd8be25bad"
+      },
+      {
+        "after_git_blob": "e2c8f8224270449587907a0a5607efaab147eb70",
+        "before_git_blob": "424cfc5300252104ce25682cfc7197361af179a3",
+        "bytes": 19292,
+        "mode": "100644",
+        "path": "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs",
+        "sha256": "ca6009352e67fe8fe20719102a95b3714b8d9946e30d3cc53266b621df9c1d2e"
+      }
+    ],
+    "common_input_matrix": [
+      {
+        "driver_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "path": "trillionnium/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+        "subject": "budget",
+        "subject_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "path": "trillionnium/Cargo.lock",
+        "same_bytes": true,
+        "shared_sha256": "759c42c62d7b9a72d93c533039b5bf47f3508efabf1f1ee63f5eee59b9b9e55f",
+        "subject": "budget",
+        "subject_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "397ca6c01aec6227f95fa11c9e2ba19da180e953afa5a9cb1dec521d4a171e71",
+        "subject": "budget",
+        "subject_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "path": "rust-toolchain.toml",
+        "same_bytes": true,
+        "shared_sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+        "subject": "budget",
+        "subject_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "0c910637bb3644968adfc59d1a96724402c0530e",
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import_detached_budget_tests.rs",
+        "same_bytes": true,
+        "shared_sha256": "8481cd8ace6188f0d8874de62bebc7f887739a650e802dc695b04b330a2176fa",
+        "subject": "budget",
+        "subject_blob": "0c910637bb3644968adfc59d1a96724402c0530e",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "3a1a67380768b0c6e5a29ac7cc5d6d963600c2a1",
+        "path": "trillionnium/crates/trnm-pon-node/src/mining_prepare_control_tests.rs",
+        "same_bytes": true,
+        "shared_sha256": "007b286214ac7554e67fa0fb40c99f6eefa58a1e505f4a441a5bf73b045c1ecc",
+        "subject": "budget",
+        "subject_blob": "3a1a67380768b0c6e5a29ac7cc5d6d963600c2a1",
+        "subject_commit": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+      },
+      {
+        "driver_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "path": "trillionnium/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+        "subject": "pool",
+        "subject_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "subject_commit": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+      },
+      {
+        "driver_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "path": "trillionnium/Cargo.lock",
+        "same_bytes": true,
+        "shared_sha256": "759c42c62d7b9a72d93c533039b5bf47f3508efabf1f1ee63f5eee59b9b9e55f",
+        "subject": "pool",
+        "subject_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "subject_commit": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+      },
+      {
+        "driver_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "397ca6c01aec6227f95fa11c9e2ba19da180e953afa5a9cb1dec521d4a171e71",
+        "subject": "pool",
+        "subject_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "subject_commit": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+      },
+      {
+        "driver_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "path": "rust-toolchain.toml",
+        "same_bytes": true,
+        "shared_sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+        "subject": "pool",
+        "subject_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "subject_commit": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+      },
+      {
+        "driver_blob": "e2c8f8224270449587907a0a5607efaab147eb70",
+        "path": "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs",
+        "same_bytes": true,
+        "shared_sha256": "ca6009352e67fe8fe20719102a95b3714b8d9946e30d3cc53266b621df9c1d2e",
+        "subject": "pool",
+        "subject_blob": "e2c8f8224270449587907a0a5607efaab147eb70",
+        "subject_commit": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+      },
+      {
+        "driver_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "path": "trillionnium/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+        "subject": "scan",
+        "subject_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+        "subject_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+      },
+      {
+        "driver_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "path": "trillionnium/Cargo.lock",
+        "same_bytes": true,
+        "shared_sha256": "759c42c62d7b9a72d93c533039b5bf47f3508efabf1f1ee63f5eee59b9b9e55f",
+        "subject": "scan",
+        "subject_blob": "def80fa394ebb1ae6ce7d1d62ed77524152a2d04",
+        "subject_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+      },
+      {
+        "driver_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "same_bytes": true,
+        "shared_sha256": "397ca6c01aec6227f95fa11c9e2ba19da180e953afa5a9cb1dec521d4a171e71",
+        "subject": "scan",
+        "subject_blob": "f03902e8ee3d081e3ffc9d965be4fdd3b5786c5f",
+        "subject_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+      },
+      {
+        "driver_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "path": "rust-toolchain.toml",
+        "same_bytes": true,
+        "shared_sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+        "subject": "scan",
+        "subject_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "subject_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+      },
+      {
+        "driver_blob": "2a41c8cf8e1cd781a604f6fcaf43ade17c42e2cc",
+        "path": "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
+        "same_bytes": true,
+        "shared_sha256": "b732a3c613f6da0d73f84c7e345d390bfaa357fa337af001d2c4ed68afd6a197",
+        "subject": "scan",
+        "subject_blob": "2a41c8cf8e1cd781a604f6fcaf43ade17c42e2cc",
+        "subject_commit": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+      }
+    ],
+    "create_only_ref": "refs/heads/test/chain-nondeployable-budget-v2-driver-20261129-481716",
+    "current_build_environment": false,
+    "deployable": false,
+    "expected_commit": "5c9f04b048f05d2fb913c4c2a00d0049e752e481",
+    "historical_build_environment": true,
+    "old_subjects_modified": false,
+    "tree": "fabf47e992da991dc9534d3c68d5d730c6bc20db"
+  },
+  "historical_native_controls_executed_by_engineering_capsule": false,
+  "original_43_method_suite_changed": false,
+  "original_crypto_configuration_changed": false,
+  "original_deadlines_changed": false,
+  "original_native_assertions_changed": false,
+  "original_v2_driver_changed": false,
+  "production_activation": false,
+  "publication_operation_receipts_are_separate_from_this_frozen_contract": true,
+  "remote_create_only_refs_must_match_exact_expected_commits_before_ci": true,
+  "reward_authority_granted": false,
+  "schema": "pon-dual-generation-comparison-contracts-v1",
+  "scope": "historical-v2-and-current-input-v3-component-comparisons-only",
+  "whole_repository_identity_gate_executed_by_engineering_capsule": false
+}

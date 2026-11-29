@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_pon_budget_controls.py"
+  ],
+  "cwd": "/dev/shm/chain-budget-audit-481716a03823/legacy-driver-unit-capsule",
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T02:23:42.874787+00:00",
+  "native_executed": false,
+  "original_reader_suite_sha256": "c42796bf774546e31ec7475829cc5f4bb214e5e611a1a368e83337d575c25c9d",
+  "schema": "pon-historical-comparison-driver-local-unit-controls-v1",
+  "started_utc": "2026-11-29T02:23:42.451924+00:00",
+  "unchanged_helpers_checked_against_full_historical_tree": [
+    "scripts/ci/check_required_native_test.py",
+    "scripts/ci/replay_pinned_native.py",
+    "scripts/ci/verify_ci_source.py",
+    "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs"
+  ],
+  "whole_repository_identity_gate_executed": false
+}

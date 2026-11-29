@@ -1,0 +1,90 @@
+{
+  "archive_manifest": "PRODUCTION_PATCHES.json",
+  "followup_original_guard_result": "PASS",
+  "followup_original_process": {
+    "command": [
+      "git",
+      "-c",
+      "protocol.allow=never",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "cwd": "/dev/shm/chain-budget-source-481716a03823",
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T02:46:21.012504+00:00",
+    "started_utc": "2026-11-29T02:46:20.990460+00:00"
+  },
+  "original_process": {
+    "command": [
+      "git",
+      "-c",
+      "protocol.allow=never",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "cwd": "/dev/shm/chain-budget-source-481716a03823",
+    "exit_code": 2,
+    "finished_utc": "2026-11-29T02:43:56.878069+00:00",
+    "started_utc": "2026-11-29T02:43:56.843971+00:00"
+  },
+  "original_stderr": "",
+  "original_stdout": "evidence/pon-budget-dual-generation-20261129/patches/pool-production.patch:15: trailing whitespace.\n+ \nevidence/pon-budget-dual-generation-20261129/patches/pool-production.patch:45: trailing whitespace.\n+ \n",
+  "original_whitespace_guard_relaxed": false,
+  "preserved_restage_failures": [
+    {
+      "process": {
+        "command": [
+          "git",
+          "-c",
+          "protocol.allow=never",
+          "add",
+          "--sparse",
+          "--",
+          "evidence/pon-budget-dual-generation-20261129/patches/budget-production.patch",
+          "evidence/pon-budget-dual-generation-20261129/patches/pool-production.patch",
+          "evidence/pon-budget-dual-generation-20261129/patches/pool-scan-production.patch",
+          "evidence/pon-budget-dual-generation-20261129/README.md",
+          "evidence/pon-budget-dual-generation-20261129/PRODUCTION_PATCHES.tar.xz",
+          "evidence/pon-budget-dual-generation-20261129/PRODUCTION_PATCHES.json",
+          "evidence/pon-budget-dual-generation-20261129/PREPUBLICATION_FORMAT_OBSERVATION.json"
+        ],
+        "cwd": "/dev/shm/chain-budget-source-481716a03823",
+        "exit_code": 128,
+        "finished_utc": "2026-11-29T02:45:08.018315+00:00",
+        "started_utc": "2026-11-29T02:45:07.962967+00:00"
+      },
+      "stderr": "fatal: pathspec 'evidence/pon-budget-dual-generation-20261129/patches/budget-production.patch' did not match any files\n",
+      "stdout": ""
+    },
+    {
+      "process": {
+        "command": [
+          "git",
+          "-c",
+          "protocol.allow=never",
+          "add",
+          "--sparse",
+          "--update",
+          "--",
+          "evidence/pon-budget-dual-generation-20261129/patches/budget-production.patch",
+          "evidence/pon-budget-dual-generation-20261129/patches/pool-production.patch",
+          "evidence/pon-budget-dual-generation-20261129/patches/pool-scan-production.patch"
+        ],
+        "cwd": "/dev/shm/chain-budget-source-481716a03823",
+        "exit_code": 128,
+        "finished_utc": "2026-11-29T02:45:40.067646+00:00",
+        "started_utc": "2026-11-29T02:45:40.012825+00:00"
+      },
+      "stderr": "fatal: pathspec 'evidence/pon-budget-dual-generation-20261129/patches/budget-production.patch' did not match any files\n",
+      "stdout": ""
+    }
+  ],
+  "raw_patch_bytes_modified": false,
+  "resolution": "Archive the complete original raw patches and bind each member hash; keep the original format guard.",
+  "restage_resolution": "After proving the three entries were absent from HEAD and matched this task\u2019s retained original patch bytes, remove only those new index entries with Git index-info. Existing source, sparse configuration, checks and remote refs remain unchanged.",
+  "runtime_source_or_tests_changed": false,
+  "schema": "pon-prepublication-evidence-whitespace-observation-v1",
+  "scope": "raw unified-diff evidence only; two blank context lines contain required patch-space prefixes"
+}

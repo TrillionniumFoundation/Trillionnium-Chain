@@ -1,0 +1,110 @@
+{
+  "actual_build_profile": "cargo +1.95.0 test --locked --release; existing profile checks unchanged",
+  "current_root_manifest_sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+  "driver_source_sha256": "cdf44d64590f0dcacf1eee1198f7b81a0dbc80ef0b1716ccacc62520ef59c629",
+  "observations": [
+    {
+      "archive": "budget-before-v2.zip",
+      "archive_sha256": "f8162beecb50bd7cfdf3b2e6969aace5699961b1ac3fe74798e4fa65018f9fdf",
+      "commands": [
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ],
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ]
+      ],
+      "driver": "244aa2d764b18e895d21bffceea033dcd2cde248",
+      "errors": [
+        "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED"
+      ],
+      "executable_count": 0,
+      "expected_negative_controls": 6,
+      "expected_positive_controls": 1,
+      "matched_failure_controls": 0,
+      "matched_pass_controls": 0,
+      "mode": "budget-before-v2",
+      "native_processes_started": 0,
+      "production_activation": false,
+      "runner_unit_tests": 43,
+      "runner_units_ok": true,
+      "schema": "pon-original-budget-component-controls-v2",
+      "subject": "89fb2269b0dd306fbd32c36f464842c3d7daee2b"
+    },
+    {
+      "archive": "budget-pool-before.zip",
+      "archive_sha256": "44fc444774d96350102d7a446447a6d5eba37ce8a17183ea2ce7cb3fa34473fe",
+      "commands": [
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ],
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ]
+      ],
+      "driver": "244aa2d764b18e895d21bffceea033dcd2cde248",
+      "errors": [
+        "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED"
+      ],
+      "executable_count": 0,
+      "expected_negative_controls": 5,
+      "expected_positive_controls": 2,
+      "matched_failure_controls": 0,
+      "matched_pass_controls": 0,
+      "mode": "pool-before-v2",
+      "native_processes_started": 0,
+      "production_activation": false,
+      "runner_unit_tests": 43,
+      "runner_units_ok": true,
+      "schema": "pon-original-budget-component-controls-v2",
+      "subject": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30"
+    },
+    {
+      "archive": "budget-pool-scan-before.zip",
+      "archive_sha256": "4c9f525e25c1d4eb2eeb89209ff56860861e058e191aaaf692ebda0f37a2c415",
+      "commands": [
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ],
+        [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--audit"
+        ]
+      ],
+      "driver": "244aa2d764b18e895d21bffceea033dcd2cde248",
+      "errors": [
+        "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED"
+      ],
+      "executable_count": 0,
+      "expected_negative_controls": 2,
+      "expected_positive_controls": 0,
+      "matched_failure_controls": 0,
+      "matched_pass_controls": 0,
+      "mode": "pool-scan-before",
+      "native_processes_started": 0,
+      "production_activation": false,
+      "runner_unit_tests": 43,
+      "runner_units_ok": true,
+      "schema": "pon-original-budget-component-controls-v2",
+      "subject": "ae657e262278ae4a058220f66a6a0495721eb9ad"
+    }
+  ],
+  "observed_ci_source_commit": "244aa2d764b18e895d21bffceea033dcd2cde248",
+  "old_root_manifest_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+  "read_only_research": true,
+  "repository_source_commit_under_audit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+  "schema": "chain-original-budget-source-drift-observation-v1",
+  "source_or_tests_modified": false,
+  "utc": "2026-11-29T01:27:27.740033+00:00"
+}

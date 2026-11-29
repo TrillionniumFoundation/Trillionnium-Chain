@@ -1,0 +1,97 @@
+name: PoN current-input budget counterfactuals V3
+on:
+  pull_request:
+    paths:
+      - trillionnium/**
+      - scripts/ci/run_pon_budget_counterfactuals_v3.py
+      - scripts/ci/test_pon_budget_counterfactuals_v3.py
+      - scripts/ci/run_pon_budget_controls.py
+      - scripts/ci/test_pon_budget_controls.py
+      - scripts/ci/check_required_native_test.py
+      - scripts/ci/replay_pinned_native.py
+      - scripts/ci/verify_ci_source.py
+      - scripts/project-preflight.sh
+      - scripts/ci/project_boundary.py
+      - rust-toolchain.toml
+      - .github/workflows/pon-budget-controls.yml
+      - .github/workflows/pon-budget-counterfactuals-v3.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pon-budget-counterfactuals-v3-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+env:
+  CI: "true"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "1"
+  CARGO_TERM_COLOR: never
+  RUST_TEST_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  component-counterfactuals:
+    name: Current-input budget counterfactual (${{ matrix.source }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [budget-counterfactual-v3, pool-counterfactual-v3, pool-scan-counterfactual-v3]
+    env:
+      EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      SUBJECT_SHA: ${{ matrix.source == 'budget-counterfactual-v3' && '5a3543fdb332f0c5d6c54f58968ab1227ca4fb24' || matrix.source == 'pool-counterfactual-v3' && 'a6125015af22c43b0883e07783889cf119c35803' || 'dfeb13521a88ba6d01794e2a96360c66450c6e46' }}
+    steps:
+      - name: Reserve fresh current-input observations
+        env:
+          SOURCE_MODE: ${{ matrix.source }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pon-budget-current-$SOURCE_MODE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$out"
+          printf 'OUT=%s\n' "$out" >> "$GITHUB_ENV"
+          printf 'CARGO_HOME=%s/cargo-budget-current-%s\n' "$RUNNER_TEMP" "$SOURCE_MODE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/target-budget-current-%s\n' "$RUNNER_TEMP" "$SOURCE_MODE" >> "$GITHUB_ENV"
+          printf 'event_head=%s\nworkflow_sha=%s\ndriver=%s\nsubject=%s\nmode=%s\ngeneration=current-input-v3\nscope=component-controls-only\n' \
+            "$EVENT_HEAD_SHA" "$GITHUB_SHA" "$DRIVER_SHA" "$SUBJECT_SHA" "$SOURCE_MODE" > "$out/request.txt"
+          cp "$GITHUB_EVENT_PATH" "$out/github-event.json"
+      - name: Checkout exact current control driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.DRIVER_SHA }}
+          path: driver
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout exact independent counterfactual source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SUBJECT_SHA }}
+          path: subject
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the original pinned toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Require historical and current reader refusals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B driver/scripts/ci/test_pon_budget_controls.py > "$OUT/historical-reader.stdout" 2> "$OUT/historical-reader.stderr"
+          python3 -B driver/scripts/ci/test_pon_budget_counterfactuals_v3.py > "$OUT/current-reader.stdout" 2> "$OUT/current-reader.stderr"
+      - name: Build once and execute the exact assigned current controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B driver/scripts/ci/run_pon_budget_counterfactuals_v3.py \
+            --source "$GITHUB_WORKSPACE/subject" \
+            --driver-sha "$DRIVER_SHA" --source-sha "$SUBJECT_SHA" \
+            --mode "${{ matrix.source }}" --out "$OUT/native"
+      - name: Preserve actual binaries, source receipts and all failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pon-budget-current-${{ matrix.source }}-${{ env.SUBJECT_SHA }}-${{ github.run_attempt }}
+          path: ${{ env.OUT }}/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1

@@ -1,0 +1,65 @@
+{
+  "codeql_gate_closed": false,
+  "created": [
+    {
+      "allowsDeletions": false,
+      "allowsForcePushes": false,
+      "id": "BPR_kwDOTty1_c4FMEZD",
+      "isAdminEnforced": true,
+      "lockBranch": false,
+      "matchingRefs": {
+        "nodes": [
+          {
+            "name": "fix/chain-selected-readout-20261128-5bdf",
+            "target": {
+              "oid": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1"
+            }
+          }
+        ],
+        "totalCount": 1
+      },
+      "pattern": "fix/chain-selected-readout-20261128-5bdf",
+      "requiredApprovingReviewCount": null,
+      "requiredStatusCheckContexts": [],
+      "requiresApprovingReviews": false,
+      "requiresStatusChecks": false,
+      "restrictsPushes": false
+    },
+    {
+      "allowsDeletions": false,
+      "allowsForcePushes": false,
+      "id": "BPR_kwDOTty1_c4FMEZE",
+      "isAdminEnforced": true,
+      "lockBranch": false,
+      "matchingRefs": {
+        "nodes": [
+          {
+            "name": "fix/chain-pft-source-bindings-20261128-481716",
+            "target": {
+              "oid": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050"
+            }
+          }
+        ],
+        "totalCount": 1
+      },
+      "pattern": "fix/chain-pft-source-bindings-20261128-481716",
+      "requiredApprovingReviewCount": null,
+      "requiredStatusCheckContexts": [],
+      "requiresApprovingReviews": false,
+      "requiresStatusChecks": false,
+      "restrictsPushes": false
+    }
+  ],
+  "default_codeql_unchanged": true,
+  "existing_rules_unchanged": true,
+  "finished_utc": "2026-11-29T01:45:49.464732+00:00",
+  "main_ref_unchanged": true,
+  "new_codeql_scan_observed": false,
+  "required_check_conditions_relaxed": false,
+  "runner_sha256": "1afc0617ca65ad52c7500165d0821f98f45ca86cf6398e53f6610e99d2246c8a",
+  "schema": "trnm-task-base-codeql-scheduling-protection-v1",
+  "source_or_workflow_mutated": false,
+  "status": "COMPLETE",
+  "task_source_refs_unchanged": true,
+  "trigger_scope": "Subsequent normal pushes and PR updates targeting the exact protected task bases"
+}

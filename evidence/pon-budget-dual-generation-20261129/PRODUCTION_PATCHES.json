@@ -1,0 +1,26 @@
+{
+  "archive": "PRODUCTION_PATCHES.tar.xz",
+  "bytes": 4600,
+  "members": [
+    {
+      "bytes": 6051,
+      "path": "budget-production.patch",
+      "sha256": "3308fe0f72b16a47796e72fda0156d0394cc41aeeea4e205a9f01b4a318e6ff7"
+    },
+    {
+      "bytes": 7704,
+      "path": "pool-production.patch",
+      "sha256": "f23800d6fff7568e2652fd7d03b168a4fd99e9a5daa9c96f3bac0ae66d2287af"
+    },
+    {
+      "bytes": 760,
+      "path": "pool-scan-production.patch",
+      "sha256": "f88d4d0eed3ff1e7f545a1c2bd585d954ead8138c8572405d0a65e7773eaf286"
+    }
+  ],
+  "production_source_or_tests_changed": false,
+  "raw_patch_bytes_modified": false,
+  "schema": "pon-exact-reviewed-counterfactual-patch-archive-v1",
+  "sha256": "c0f2f338ec299a67fe2370568b70586562be6ba5b92e78766b2ff3668918a677",
+  "whitespace_gate_relaxed": false
+}

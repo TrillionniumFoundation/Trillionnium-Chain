@@ -1,0 +1,203 @@
+{
+  "all_four_groups_observed": true,
+  "expected_negative_outcomes": 13,
+  "groups": [
+    {
+      "errors": [],
+      "executables": {
+        "libtest": {
+          "before_after_equal": true,
+          "bytes": 117725912,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": true
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/pool/trnm-pon-node-libtest",
+          "sha256": "34d0784893c206172ace80f174be933cad9d2a2cc794fb69d533b3911e9ae062"
+        }
+      },
+      "finished_utc": "2026-11-29T01:59:49.743169+00:00",
+      "group": "pool",
+      "matched_failure_controls": 5,
+      "matched_pass_controls": 2,
+      "native_control_processes_started": 7,
+      "original_native_source_count": 1721,
+      "original_shared_count": 8,
+      "pid": 3423400,
+      "report_sha256": "6a491f0afa603c1bde59facbeec3fb89301c8bf17640aeda5fc86dd37475f71c",
+      "result": "PASS",
+      "source_before_after_equal": true,
+      "started_utc": "2026-11-29T01:47:59.015979+00:00"
+    },
+    {
+      "errors": [],
+      "executables": {
+        "libtest": {
+          "before_after_equal": true,
+          "bytes": 117767344,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": true
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/pool-scan/trnm-pon-node-libtest",
+          "sha256": "37e9099ebc6f26f2fd9815e02678bf22e9e4f1563828ef141e096057752d7800"
+        }
+      },
+      "finished_utc": "2026-11-29T02:20:19.005563+00:00",
+      "group": "pool-scan",
+      "matched_failure_controls": 2,
+      "matched_pass_controls": 0,
+      "native_control_processes_started": 2,
+      "original_native_source_count": 1721,
+      "original_shared_count": 8,
+      "pid": 3423400,
+      "report_sha256": "0cd0dba70a603266208d5e55355a5db6289f4e8c0110b6cb5ab628e7521b3d88",
+      "result": "PASS",
+      "source_before_after_equal": true,
+      "started_utc": "2026-11-29T01:59:49.753142+00:00"
+    },
+    {
+      "errors": [],
+      "executables": {
+        "libtest": {
+          "before_after_equal": true,
+          "bytes": 117766136,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": true
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/budget/trnm-pon-node-libtest",
+          "sha256": "f20bcf521dd87f65b2cada9601c352605cedf4bcd0861e6454d7d080c92a3ab0"
+        }
+      },
+      "finished_utc": "2026-11-29T02:31:53.031586+00:00",
+      "group": "budget",
+      "matched_failure_controls": 6,
+      "matched_pass_controls": 1,
+      "native_control_processes_started": 7,
+      "original_native_source_count": 1721,
+      "original_shared_count": 8,
+      "pid": 3423400,
+      "report_sha256": "e63240440eadd956d07a84e2643f1e4e28412bb56a4e3ef659f0d160b0de0550",
+      "result": "PASS",
+      "source_before_after_equal": true,
+      "started_utc": "2026-11-29T02:20:19.013684+00:00"
+    },
+    {
+      "errors": [],
+      "executables": {
+        "cli": {
+          "before_after_equal": true,
+          "bytes": 17897768,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": false
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-cli",
+          "sha256": "7a7f5ec3eb853244c381718d36fc2815eb5f03c3e8c0d328f81c847d121e23c1"
+        },
+        "libtest": {
+          "before_after_equal": true,
+          "bytes": 117770176,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": true
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-libtest",
+          "sha256": "d40c42390c4ad22c1eae0a7bf689168911a2cc4c65fc8bcd3925dff7446f7185"
+        },
+        "pool-integration": {
+          "before_after_equal": true,
+          "bytes": 10611472,
+          "compiler_profile": {
+            "debug_assertions": false,
+            "debuginfo": 0,
+            "opt_level": "3",
+            "overflow_checks": false,
+            "test": true
+          },
+          "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-pool-integration",
+          "sha256": "79303cd7369269fa8d29defb12bdcae25c249e8086a1cbbdf3dc66557610952d"
+        }
+      },
+      "finished_utc": "2026-11-29T02:46:21.119584+00:00",
+      "group": "fixed",
+      "matched_failure_controls": 0,
+      "matched_pass_controls": 21,
+      "native_control_processes_started": 21,
+      "original_native_source_count": 1721,
+      "original_shared_count": 8,
+      "pid": 3423400,
+      "pool_integration": {
+        "expected_outcome_observed": true,
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10,
+        "process": {
+          "cleanup_errors": [],
+          "command": [
+            "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/trnm-pon-node-pool-integration",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/work/chain-budget-v3-481716a03823/current",
+          "elapsed_wall_ns": 5117556917,
+          "exit_code": 0,
+          "failure": null,
+          "pid": 4055247,
+          "started": true,
+          "stderr": {
+            "bytes": 0,
+            "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/pool-integration.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 981,
+            "path": "/home/qian-qi/work/chain-budget-v3-481716a03823/observations/fixed/pool-integration.stdout",
+            "sha256": "674484af58c4634ba9216eb2c06f5a98b35de9708907a6e85b06109c371b1a12"
+          }
+        },
+        "required_tests": [
+          "wall_clock_loop_executes_funding_dependencies_then_reopens_exact_queue_and_chain",
+          "reconciliation_failure_reports_the_already_activated_durable_block",
+          "next_block_uses_current_authenticated_statement_after_atomic_renewal",
+          "bounded_stop_runtime_and_invalid_material_do_not_mine_or_consume_pending_transactions",
+          "completed_sqlite_blocked_batch_observes_stop_before_revalidation_or_preparation",
+          "actual_cli_retains_signed_group_then_mines_with_wall_clock_and_refuses_logical_clock",
+          "failed_pool_batch_retains_elapsed_before_any_search_or_admission",
+          "failed_post_search_revalidation_retains_elapsed_without_admission",
+          "wall_clock_miner_extends_admissible_future_tip_without_advancing_its_clock",
+          "wall_clock_miner_waits_when_native_median_itself_is_still_in_the_future"
+        ]
+      },
+      "report_sha256": "4561f2a07c8d86b75517c197918315662ff5f8d15b4e4ea3b5a5e1d581ae9385",
+      "result": "PASS",
+      "source_before_after_equal": true,
+      "started_utc": "2026-11-29T02:31:53.035888+00:00"
+    }
+  ],
+  "historical_v2_subjects_executed": false,
+  "integration_processes": 1,
+  "native_library_control_processes": 37,
+  "positive_integration_tests": 10,
+  "positive_library_outcomes": 24,
+  "qualification_transferred": false,
+  "schema": "pon-current-input-all-engineering-readback-v1",
+  "utc": "2026-11-29T02:47:50.441095+00:00",
+  "whole_repository_identity_gate_executed": false
+}
