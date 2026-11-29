@@ -928,14 +928,13 @@ impl Node {
             }
         };
         let guarded_control = ExecutionControl::new(&progress, control.worker_accounting);
-        self.pool_reconcile_parent_with_read_control(
+        self.pool_reconcile_parent_with_control(
             &limits,
             &actual,
             &guarded_control,
             owner_permit.as_ref(),
-            control,
         )?;
-        self.pool_status_snapshot_with_control(control)
+        self.pool_status_snapshot()
     }
     fn pool_parent(&self) -> Result<PoolParent> {
         self.pool_parent_with_control(&ExecutionControl::new(&|_| Ok(()), &()))
