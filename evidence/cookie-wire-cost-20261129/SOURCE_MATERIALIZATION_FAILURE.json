@@ -1,0 +1,15 @@
+{
+  "schema": "cookie-source-materialization-failure-v1",
+  "kind": "full current-tree archive failed before checkout creation",
+  "tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+  "failed_path": "/dev/shm/cookie-publication-base-4a3c18.tar",
+  "partial_bytes": 2255482880,
+  "observed_exit": 128,
+  "stderr": "fatal: write error: No space left on device",
+  "cause": "Full repository historical payloads exceed remaining tmpfs; archive stopped with ENOSPC before checkout creation.",
+  "partial_archive_is_not_deliverable": true,
+  "cleanup_scope": "only this agent exact failed partial tar",
+  "source_checkout_created": false,
+  "observed_base_tree_entries": 42187,
+  "other_source_object_store_side_effect": "Git lazy-fetch enlarged source audit object cache from observed 204 MiB to 2.0 GiB; tracked files and index were not changed by this read command."
+}
