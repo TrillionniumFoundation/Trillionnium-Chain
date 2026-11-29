@@ -66,7 +66,9 @@ def closure(ctx, payload, name, role, profile, chunks):
     return closed, (mid, wire)
 
 
-def prepare(archive, executable, output):
+def prepare(archive, executable, output, *, causal_replay=None, causal_replay_result_sha256=None):
+    if (causal_replay is None) != (causal_replay_result_sha256 is None):
+        raise ValueError("causal replay directory and external result pin are both required")
     archive_raw = archive.read_bytes()
     if sha(archive_raw).hex() != ARCHIVE_SHA256:
         raise ValueError("exact historical archive changed")
@@ -99,6 +101,62 @@ def prepare(archive, executable, output):
             sources.append(dict(member=member, sha256=sha(raw).hex(), rows=len(x), row_ids=row_ids))
             (output / f"source-shard-{i}.npz").write_bytes(raw)
     x, y = np.vstack(xs), np.vstack(ys)
+    replay_files = {}
+    replay_lineage = None
+    if causal_replay is not None:
+        result_raw = (causal_replay / "RESULT.json").read_bytes()
+        if sha(result_raw).hex() != causal_replay_result_sha256:
+            raise ValueError("causal replay result differs from external pin")
+        result = json.loads(result_raw)
+        if (
+            result["schema"] != "hcsn-causal-feature-replay-observation-v1"
+            or result["status"] != "completed"
+            or result["constructed_splits"] != ["train"]
+            or any(result[name] is not True for name in (
+                "feature_program_executed", "original_training_cache_replayed",
+                "native_input_ready", "parent_unchanged",
+            ))
+            or any(result[name] is not False for name in (
+                "training_reexecuted", "candidate_replaced", "live_user_trajectory",
+                "final_use_verified", "consensus_credit_authorized",
+            ))
+            or result["raw_train_input_digest"] != result["original_raw_train_input_digest"]
+            or result["original_train_cache_sha256"] != binding["train_sha256"]
+            or result["original_parent_digest"] != contract["parent_model_sha256"]
+            or any(result[name] != contract[name] for name in (
+                "feature_program_sha256", "normalization_sha256", "time_semantics_sha256",
+            ))
+        ):
+            raise ValueError("causal replay identity or scope differs")
+        for name in ("NATIVE_INPUT.npz", "NATIVE_FEATURES.f64le", "RAW_TRAIN_INPUTS.npz", "RAW_TRAIN_IDS.json", "REPLAY_TRAIN_FEATURES.npz"):
+            raw = (causal_replay / name).read_bytes()
+            if len(raw) != result["files"][name]["bytes"] or sha(raw).hex() != result["files"][name]["sha256"]:
+                raise ValueError("causal replay artifact changed: " + name)
+            replay_files["causal-replay-" + name] = raw
+        with np.load(io.BytesIO(replay_files["causal-replay-NATIVE_INPUT.npz"]), allow_pickle=False) as data:
+            actual_x, actual_y = data["x"], data["y"]
+        if (
+            actual_x.dtype != x.dtype or actual_x.shape != x.shape
+            or actual_y.dtype != y.dtype or actual_y.shape != y.shape
+            or actual_x.tobytes(order="C") != x.tobytes(order="C")
+            or actual_y.tobytes(order="C") != y.tobytes(order="C")
+            or np.asarray(actual_x, dtype="<f8").tobytes(order="C") != replay_files["causal-replay-NATIVE_FEATURES.f64le"]
+        ):
+            raise ValueError("causal replay features differ from the sealed candidate's original inputs")
+        # The consumed arrays come from this actual forward execution artifact.
+        x, y = actual_x, actual_y
+        replay_files["causal-replay-RESULT.json"] = result_raw
+        replay_lineage = dict(
+            result_sha256=causal_replay_result_sha256,
+            runner_sha256=result["runner_sha256"], runtime=result["runtime"],
+            source_receipt_sha256=result["source_receipt_sha256"],
+            parent_checkpoint_sha256=result["parent_identity"]["input_sha256"]["checkpoint.pt"],
+            original_program_protocol_sha256=result["original_program_protocol_sha256"],
+            raw_train_input_digest=result["raw_train_input_digest"],
+            time_execution=result["time_execution"],
+            artifacts={name: sha(raw).hex() for name, raw in replay_files.items()},
+            execution_receipt_is_cryptographic_attestation=False,
+        )
     w = np.asarray(candidate["weight"], dtype=np.float64)
     if x.shape != (192, 41) or w.shape != (41, 3):
         raise ValueError("historical dimensions changed")
@@ -117,6 +175,12 @@ def prepare(archive, executable, output):
         order="shard index ascending, original row order within each shard",
         original_raw_training_cache_replayed=False, live_user_trajectory=False,
     )
+    if replay_lineage is not None:
+        source.update(
+            original_raw_training_cache_replayed=True,
+            feature_payload_origin="actual causal replay NATIVE_INPUT.npz",
+            causal_feature_execution=replay_lineage,
+        )
     source_raw = canonical(source)
     request = digest(["pft-historical-selected-readout-v1", CANDIDATE_SHA256, sha(source_raw).hex()])
     features = dict(
@@ -148,6 +212,8 @@ def prepare(archive, executable, output):
         real_user_adoption=False, final_use_verified=False, consensus_credit_authorized=False,
         decision="operator requests bounded historical research readout only",
     )
+    if replay_lineage is not None:
+        review.update(feature_program_executed=True, causal_replay_result_sha256=causal_replay_result_sha256)
     review_raw = canonical(review)
     binary_sha = sha(executable.read_bytes())
     environment = canonical(dict(
@@ -195,6 +261,7 @@ def prepare(archive, executable, output):
         "version.tcv1":version, "expectations.json":canonical(expectations),
         "reference-exact-sum.f64le":np.asarray(exact,dtype="<f8").tobytes(order="C"),
         "reference-blas.f64le":np.asarray(blas,dtype="<f8").tobytes(order="C"),
+        **replay_files,
     }
     for name, raw in files.items():
         (output/name).write_bytes(raw)
@@ -209,6 +276,8 @@ def prepare(archive, executable, output):
         source_scope="historical synthetic-source HCSN training caches",
         native_executed=False, final_use_verified=False, consensus_credit_authorized=False,
     )
+    if replay_lineage is not None:
+        report.update(feature_program_executed=True, causal_replay_result_sha256=causal_replay_result_sha256)
     (output/"PREPARED.json").write_bytes(canonical(report)+b"\n")
     print(json.dumps(report,indent=2))
 
@@ -217,5 +286,8 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("archive","executable","output"):
         parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--causal-replay", type=Path)
+    parser.add_argument("--causal-replay-result-sha256")
     args=parser.parse_args()
-    prepare(args.archive,args.executable,args.output)
+    prepare(args.archive,args.executable,args.output, causal_replay=args.causal_replay,
+            causal_replay_result_sha256=args.causal_replay_result_sha256)

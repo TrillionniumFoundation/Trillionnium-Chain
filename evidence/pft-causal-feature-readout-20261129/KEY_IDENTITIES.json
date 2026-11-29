@@ -1,0 +1,49 @@
+{
+  "actual_native_features_f64le_sha256": "eab7f6e780ac1b24c5e35427a974e056ba21d1213289306e9c77276c74ce66ec",
+  "actual_native_input_npz_sha256": "65ecb3509f18dc086c3484a39630aaf9d6626b73e4ea35689a7b7b66bd5baf30",
+  "candidate_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+  "contract_sha256": "c9312e832c0cbbe661a83f382ab02b210e703e9fa4db9be45067958e36f26a53",
+  "feature_program_sha256": "c369c1393db613ff64b4b5e219e637d512e52d0841201bfb972f485cec9dfd1a",
+  "native_binary_sha256": "eda58540fc248a9bce9eca3374345d08d8483a6bdf04f5f69cac0cc629b2ea95",
+  "native_cold_pid": 2942243,
+  "native_expectations_sha256": "a53f606e470e0cd8322016440b631bead740ea31560818413d091e1e13897d57",
+  "native_feature_packet_sha256": "46bbf9cca6b024611458dadd66d7f2660ddb1f13ba0f85175c0ffc9121935601",
+  "native_initial_pid": 2942240,
+  "native_output_f64le_sha256": "16e2be9cede5e71b63e17a06baa8201a078c9128e5fd0bbdf6f163131750f001",
+  "native_request_id": "473b1578356f3f269f2634c73c2a823f765d8999c33dc8cbe9ad151608c83846",
+  "native_source_manifest_sha256": "1e947afaf37636d1d2cf6500259276527578f802be770cdc1ac6419901d8ebfa",
+  "normalization_sha256": "3ef7898bda42b3a6bfbcfe2271cfe0435099a19da16d72978328f6ab3ef95a06",
+  "original_and_replayed_train_cache_sha256": "a78c3d54b53a9acb79e5394d7147894cffb1015f85eee0c06e35b100ce37362b",
+  "parent_checkpoint_sha256": "e3837d1f0e3ad9b3510eb2533588baf0e4e1b8d397a106de13265a756839e639",
+  "parent_id": "n8-s17011",
+  "parent_tensor_digest": "44532502094f9623841e0278f4e449f93bd235f28f8ceb3c26f6e7b526b92ec6",
+  "producer_pid": 1235242,
+  "producer_result_sha256": "56ae6fe8e03f298dc3f7950e41499b6759d860477940e6650ace11640a6b1c07",
+  "raw_train_input_digest": "3d19204abf9975fe1cb7c97b4a6c3a44a1fee11948ccfd54164c4db1e5e868b6",
+  "schema": "pft-causal-feature-native-key-identities-v1",
+  "source_shapes": {
+    "features_a": [
+      192,
+      20
+    ],
+    "features_b": [
+      192,
+      20
+    ],
+    "native_input": [
+      192,
+      41
+    ],
+    "native_output": [
+      192,
+      3
+    ],
+    "raw_lane_inputs": [
+      12,
+      192,
+      6
+    ]
+  },
+  "time_semantics_sha256": "b069120ba03b60034c3a437bbc4ccfef5e42ae79251a90ff47528caa67a903ca",
+  "weight_sha256": "3ec311f81f5323c74e114e6433813b5dbc8ea90a3dc3d191bde48f42fa42f022"
+}

@@ -1,3 +1,13 @@
+## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
+
+在244aa2d764b18e895d21bffceea033dcd2cde248上继续，仅为n8-s17011历史合成来源研究样本关闭原始任务输入→selected父模型因果前向→原归一化/时间身份→原native adoption owner→独立冷进程selected readout。原25项HCSN源码与原CPython3.12.3/NumPy2.5.4/Torch2.8.0+cpu/CPU1thread守卫执行；重新生成TRAIN_FEATURES.npz恢复原a78c3d54…文件摘要，192×41 FP64输入全bit同原缓存。
+
+新builder直接消费本次实际forward产物NATIVE_INPUT.npz，使用外部RESULT摘要和新source/request身份绑定；错pin在owner调用前拒绝。ROG原二进制init PID2942240、cold PID2942243，576输出符合原rounded-products exact-sum profile；NumPy BLAS仍501低位不同、0符号决策差异。原native feature_program_executed=false保留，desktop实际执行有独立provenance。
+
+本次仅更新研究builder、新增两个实际执行runner与独立证据；不改原Rust owner、numeric profile、candidate、权重、norm/time、既有失败或native inventory。当前源登记需显式增加两项新源、更新既有builder与本sole-plan摘要；冻结语料和qualification=false保持。
+
+证据：[原因果特征与native readout](../../evidence/pft-causal-feature-readout-20261129/README.md)、[完整关键身份](../../evidence/pft-causal-feature-readout-20261129/KEY_IDENTITIES.json)。live-user采集/同意、独立下一用效果、生产feature owner、runtime、FinalUse与奖励仍未闭合；不以单次前向时间声称替代backbone BP。
+
 # 2026-11-29 — Preserve original trained PFT bytes through native selected readout
 
 An exact retained Hepta HCSN-PFT training candidate exposes a concrete loader

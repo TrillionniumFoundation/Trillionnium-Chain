@@ -8,13 +8,21 @@
       "current_git_blob": "cb9e6d67babddf50d1ab5c38662e80d15fbe97a9",
       "current_sha256": "8604161da990568566993ed0acd2f2421c03e845b8832e1faf20d977a46aa61a"
     },
+    "evidence/pft-causal-feature-readout-20261129/replay_original_features.py": {
+      "current_git_blob": "877aa4b713590e6f41c0c79f0e312eeff20bb8f6",
+      "current_sha256": "1fcbf18fe28bf82efea4e6fa54b249d9a8bbf7cceaa8d2bb019b32686639d7f0"
+    },
+    "evidence/pft-causal-feature-readout-20261129/run_causal_native.py": {
+      "current_git_blob": "2fa04d84c6f789db6e8e559575ffe684826159a8",
+      "current_sha256": "7a5ee1aab56a21a4a7c92698b24087195129bc924ef4f1c5302137da786eb165"
+    },
     "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json": {
       "current_git_blob": "70a73fbf831b2cbe5b5a67956f017a921c6ee637",
       "current_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae"
     },
     "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py": {
-      "current_git_blob": "b1bc14142e25fc8640cd372940d7c00b5768657f",
-      "current_sha256": "758128274a643548abb78ac6b82c1931ccfbe85185990b3c3c4f623ac2719855"
+      "current_git_blob": "841549491ea31cb07a921719096a08cbce829a87",
+      "current_sha256": "d577e27b65314479cd58bbf5c863a0bd444fc69a9c14c6e2779107ba65eae8ed"
     },
     "evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json": {
       "current_git_blob": "17a6658c05e4f9f76c871777e0304f48d2299fa6",
@@ -129,7 +137,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "1e2650f22a91dd827d4092fde1ebefaa2c5d6f3c924dcf5a4d8f12e43577fdba",
+  "current_git_blob_map_sha256": "e7c7cad26a23fbb7379227f499eda71b836529d47f1d3c47b3a5a3f40627f1bd",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -218,8 +226,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "8d3ac5ffca6946dc31b43e1035fe40f5164063cf",
-      "current_sha256": "3f1891339c68d08e6f28fdd38b39d492d2be8f7c183c89f30175fb9fa36b984d",
+      "current_git_blob": "f10da3cc143ef1516605602454a9a61caa0c170f",
+      "current_sha256": "50a646d4207b4c9217ae7171adf026c24c0fb1988337b428de6b779b88fe1ec8",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
