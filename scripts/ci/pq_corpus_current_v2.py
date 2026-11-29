@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "ecfb66d739d170e59d92f6566929f5e00fbff83bdc0ad00a729121a8e69b321b"
-EXPECTED_CURRENT_BLOBS_SHA256 = "e2c215e484197f1c09be1649bb0875c0d48164c703ebfba2e931d84fe14b7498"
+EXPECTED_MAP_SHA256 = "a7e8372efae8f3c6ea07102da27e5bb945dacaa93632cb45021292b769398d9e"
+EXPECTED_CURRENT_BLOBS_SHA256 = "be94ec70ab5bc76b620cb4d7c5c4d9de584344e3fa8892623fc5bcca0ed8794f"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -59,6 +59,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/ci/pq_lifetime_current_v2.py",
     "scripts/ci/pq_root_dependency_register.py",
     "scripts/ci/run_from_zero_native.py",
+    "scripts/ci/test_legacy_activation_tail_diagnostic.py",
     "scripts/ci/test_pq_authority_effect_register.py",
     "scripts/ci/test_pq_proof_profile_binding.py",
     "scripts/ci/test_pq_root_dependency_register.py",

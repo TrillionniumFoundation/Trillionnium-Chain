@@ -16634,3 +16634,39 @@ admission over existing weights and an unchanged registered catalog. Original
 and source checks; no reservation was created. All 368 original files are
 preserved with hashes. This adds no training, model forward, human authorization,
 payment or qualification; the native funded v2 case remains a separate gate.
+
+### 2026-11-29 H5DF current source-control continuation — HOLD
+
+Official repository-truth head job 141455275430 ran commit
+`1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd`; prospective-merge job 141455275607
+ran `100615850b5d2cb4fc8ac2f33378b96f3369103f`. Both reported the same source
+tree `ee246e35de896f8388b55ed13d26228fdbab5430`, passed the original repository
+check, then failed one of the nine Legacy tail diagnostic source controls. The
+observer-erased store was still compared with its historical H5DF baseline
+after the separately reviewed Legacy successor-material production change.
+The independent local reproduction retains the same eight passes and one
+failure; the earlier canonical-plan result does not replace this failed gate.
+
+The three historical `BASE` hashes and every observer-erasure transformation
+remain byte-for-byte unchanged. A separate current baseline changes only the
+store digest to
+`d1ab5e00df2a34f5ad0ad63895190f71b2653ae55590294692ea92fe5c337d5c`.
+An independent control reverses exactly one complete reviewed production hunk
+and requires the original whole-store erased digest
+`5918270368c61b420d26910dc5934714e1423f71c686b2d01f8d2e3ccceb990c`.
+The production hunk is not an allowed observer erasure. Missing or duplicated
+hunks, broader Legacy scope, unguarded retain, Legacy use of authenticated-only
+material, changed ROOT-check order and unrelated progress removal are refused.
+
+All nine original test bodies and assertions remain unchanged, and the four
+added tests passed with them in one real 13-test Python run. This continuation
+changes no Rust source, native acceptance rule, Host checkpoint, authority,
+resource budget or four-second confirmation limit. It makes no new native,
+security, pressure-performance, learning or production qualification claim.
+
+The current correspondence adds the checker as the 58th explicit replacement
+and updates this plan's existing identity. The 2,613 frozen source pins,
+34 additions and 2,647-path union, all historical observations and all false/null
+qualification fields remain unchanged. The exact committed successor still
+requires its original hosted gates. See the
+[source-control review and retained failures](../../evidence/legacy-tail-source-control-20261129/README.md).
