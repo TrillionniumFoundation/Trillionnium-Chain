@@ -549,9 +549,13 @@ def verify(job, *, expected_release=None):
             r["reserved_units"] == r["terms"]["budget"] == payment["beneficiary_credit"] == payment["gross_escrow_debit"]
             and n["actual_consumer_use_verified"] is False and n["learning_improvement_bonus"] is False and
             n["chainwork_awarded"] == 0, "native development fee or scope mismatch")
+    from dev_evaluation_payment import payment_wire_bindings
+
+    payment_evidence = payment_wire_bindings(a, r, n, effects, output)
     verified = dict(task=n["task"], output=output, result=evidence, measurement_receipt=charge,
                     payment_operation=payment["operation"], development_units=payment["beneficiary_credit"],
-                    checked_evaluation_files=len(files), cost_scope=cost_scope)
+                    checked_evaluation_files=len(files), cost_scope=cost_scope,
+                    payment_evidence=payment_evidence)
     if not historical:
         verified["paired_performance"] = paired_performance(job, a, submitted, read(job / "evaluation/RESULT.json"))
     return verified
@@ -565,11 +569,14 @@ def public_verification_summary(job, *, expected_release=None):
     New internal fields do not automatically become public output fields.
     """
     verified = verify(job, expected_release=expected_release)
-    return dict(schema="trnm.development-evaluation-public-summary.v1",
-                status="VERIFIED", scope="archived_development_evaluation",
+    return dict(schema="trnm.development-evaluation-public-summary.v2",
+                status="CONSISTENT_ARCHIVED_STATEMENTS", scope="archived_development_evaluation",
                 evaluation_mode="paired" if "paired_performance" in verified else "historical",
                 checked_evaluation_files=verified["checked_evaluation_files"],
-                native_development_fee_verified=True,
+                signed_development_payment_bindings_consistent=True,
+                native_development_fee_verified=False,
+                payment_signatures_verified=False, native_transition_replayed=False,
+                current_branch_membership_authenticated=False,
                 actual_consumer_use_verified=False, learning_improvement_bonus=False,
                 settlement_authorized=False, consensus_credit_authorized=False)
 

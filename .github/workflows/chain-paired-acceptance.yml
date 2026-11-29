@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - scripts/dev_circuit_evaluation.py
+      - scripts/dev_evaluation_payment.py
+      - scripts/cell_learning_business_economics.py
+      - scripts/cell_adoption_readback.py
       - scripts/dev_historical_evaluation.py
       - scripts/dev_intake_evaluation.py
       - scripts/dev_loop_identity.py

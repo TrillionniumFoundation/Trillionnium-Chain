@@ -1,0 +1,62 @@
+{
+  "archive": {
+    "bytes": 481169,
+    "members": 20,
+    "path": "validation-v1.tar.gz",
+    "sha256": "70f30c943596196c1c3b52f330b1d6efa3b36342e307012c6007c3771d96136b"
+  },
+  "authority": {
+    "actual_consumer_use_verified": false,
+    "consensus_credit_authorized": false,
+    "current_branch_membership_authenticated": false,
+    "native_transition_replayed": false,
+    "production_activation": false,
+    "settlement_authorized": false,
+    "signatures_verified": false,
+    "transactions_dispatched": false
+  },
+  "counterexample": {
+    "changed_claimed_units": 1000000,
+    "original_public_native_development_fee_verified": true,
+    "original_public_status": "VERIFIED",
+    "original_units": 2000,
+    "parent_source": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+    "repaired_reader_refusal": "signed development contract or task identity differs",
+    "scope": "isolated copied archived statements only",
+    "signatures_checked": false,
+    "signed_effects_unchanged": true,
+    "signed_reservation_unchanged": true,
+    "transactions_dispatched": false
+  },
+  "parent_commit": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+  "preserved_observations": {
+    "initial_original_test_error": "missing original prospective-exposures.json in sparse materialization; restored exact original git blob, no source behavior changed",
+    "native_rust_tests_executed_this_patch": false,
+    "old_unknown_host_probes": "not rerun or reported as success",
+    "rust_sources_and_cargo_files_changed": false
+  },
+  "python": "3.12.14",
+  "schema": "trnm.development-payment-wire-binding-observation.v1",
+  "sources_sha256": {
+    ".github/workflows/chain-paired-acceptance.yml": "1b416a66a7693f6073d9172e944a7e24ff5bba67ed3b00a1e7438359a7c62755",
+    "config/pon/pq-corpus-current-source-v2.json": "ee059c0abe2400ae0152b05b78782e89010ab8825acd5db5afcd032a7af13969",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "f8148bd90d47bec584ec02ad7ad985abcd9f7f5c13876dd27730a4a3b627eddc",
+    "scripts/ci/pq_corpus_current_v2.py": "0029a379f893a2c672808acadc3ac48be75cfd3f23f6a75c8d09282fd056897a",
+    "scripts/dev_circuit_evaluation.py": "5f0b5e985cd4ab69a598c4911daa4859a4925cf8a91829366387c7e4785e8dad",
+    "scripts/dev_evaluation_payment.py": "7a65958125178c64e5e242fed58b80bfb613221d07cbafe5fe3737ddb691fba7",
+    "scripts/test_dev_circuit_evaluation.py": "a9ae222c635ae41187ae6803b968483be9da1f0a5631d866d99d0f1856418d1d",
+    "scripts/test_dev_evaluation_payment.py": "cfd94443a9f4d0b95be292c0a25c747ac7c5d854aa90d73ed0d02fd51497ec33"
+  },
+  "validation": {
+    "complete_development_exit_code": 0,
+    "complete_development_methods": 72,
+    "complete_development_wall_seconds": 2.2535914499894716,
+    "current_declared_source_paths": 2647,
+    "current_metadata_all_passed": true,
+    "current_metadata_methods": 131,
+    "current_source_status": "HOLD",
+    "new_payment_methods": 12,
+    "original_evaluation_methods": 12,
+    "preflight_packages": 26
+  }
+}
