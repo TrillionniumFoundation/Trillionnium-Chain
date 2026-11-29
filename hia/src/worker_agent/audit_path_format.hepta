@@ -1,0 +1,93 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_path_format_v1
+fn f0(path:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(path)
+  jump skip(path,n)
+block skip(si:readbuf,sn:usize)
+  zero:usize = const() {"value":0}
+  empty:bool = compare.eq(sn,zero)
+  branch empty jsonl() tail(si,sn)
+block tail(ti:readbuf,tn:usize)
+  one:usize = const() {"value":1}
+  end_at:usize = int.sub.wrap(tn,one)
+  last:u8 = buffer.load(ti,end_at)
+  sep:u8 = const() {"value":47}
+  trailing_slash:bool = compare.eq(last,sep)
+  branch trailing_slash skip(ti,end_at) component(ti,tn,tn)
+block component(ci:readbuf,ce:usize,cp:usize)
+  zero_at:usize = const() {"value":0}
+  begin:bool = compare.eq(cp,zero_at)
+  branch begin candidate(ci,zero_at,ce) segment_byte(ci,ce,cp)
+block segment_byte(bi:readbuf,be:usize,bp:usize)
+  one_back:usize = const() {"value":1}
+  previous:usize = int.sub.wrap(bp,one_back)
+  observed:u8 = buffer.load(bi,previous)
+  slash:u8 = const() {"value":47}
+  delimiter:bool = compare.eq(observed,slash)
+  branch delimiter candidate(bi,bp,be) component(bi,be,previous)
+block candidate(di:readbuf,ds:usize,de:usize)
+  extent:usize = int.sub.wrap(de,ds)
+  single:usize = const() {"value":1}
+  is_single:bool = compare.eq(extent,single)
+  branch is_single check_one(di,ds) short_check(di,ds,de,extent)
+block check_one(oi:readbuf,os:usize)
+  oc:u8 = buffer.load(oi,os)
+  dot:u8 = const() {"value":46}
+  is_dot:bool = compare.eq(oc,dot)
+  branch is_dot skip(oi,os) jsonl()
+block short_check(xi:readbuf,xs:usize,xe:usize,xn:usize)
+  min_size:usize = const() {"value":4}
+  too_small:bool = compare.lt(xn,min_size)
+  branch too_small jsonl() scan(xi,xs,xe,xe)
+block scan(ai:readbuf,as_:usize,ae:usize,ap:usize)
+  first:bool = compare.eq(ap,as_)
+  branch first jsonl() scan_byte(ai,as_,ae,ap)
+block scan_byte(ki:readbuf,ks:usize,ke:usize,kp:usize)
+  unit:usize = const() {"value":1}
+  ka:usize = int.sub.wrap(kp,unit)
+  kc:u8 = buffer.load(ki,ka)
+  period:u8 = const() {"value":46}
+  saw_dot:bool = compare.eq(kc,period)
+  branch saw_dot extension(ki,ks,ke,kp,ka) scan(ki,ks,ke,ka)
+block extension(ei:readbuf,es:usize,ee:usize,ep:usize,ea:usize)
+  leading:bool = compare.eq(ea,es)
+  branch leading jsonl() ext_length(ei,ee,ep)
+block ext_length(li:readbuf,le:usize,lp:usize)
+  ln:usize = int.sub.wrap(le,lp)
+  md_len:usize = const() {"value":2}
+  short_md:bool = compare.eq(ln,md_len)
+  branch short_md match_ext(li,lp,ln,md_len) long_length(li,lp,ln)
+block long_length(wi:readbuf,wp:usize,wn:usize)
+  markdown_len:usize = const() {"value":8}
+  long_md:bool = compare.eq(wn,markdown_len)
+  branch long_md match_ext(wi,wp,wn,markdown_len) jsonl()
+block match_ext(mi:readbuf,mp:usize,mn:usize,ml:usize)
+  letters:u64 = const() {"value":7959953343490711917}
+  short_letters:u64 = const() {"value":25709}
+  two:usize = const() {"value":2}
+  small:bool = compare.eq(ml,two)
+  chosen:u64 = select(small,short_letters,letters)
+  jump compare_letters(mi,mp,mn,chosen)
+block compare_letters(ri:readbuf,rp:usize,rn:usize,rword:u64)
+  none:usize = const() {"value":0}
+  finished:bool = compare.eq(rn,none)
+  branch finished markdown() compare_byte(ri,rp,rn,rword)
+block compare_byte(fi:readbuf,fp:usize,fn_:usize,fw:u64)
+  raw:u8 = buffer.load(fi,fp)
+  lower_bit:u8 = const() {"value":32}
+  folded:u8 = bit.or(raw,lower_bit)
+  expected:u8 = int.cast(fw) {"mode":"wrap"}
+  same:bool = compare.eq(folded,expected)
+  one_advance:usize = const() {"value":1}
+  next:usize = int.add.wrap(fp,one_advance)
+  remaining:usize = int.sub.wrap(fn_,one_advance)
+  bits:u64 = const() {"value":8}
+  rest:u64 = int.shr.checked(fw,bits)
+  branch same compare_letters(fi,next,remaining,rest) jsonl()
+block jsonl()
+  j:u32 = const() {"value":0}
+  ret(j)
+block markdown()
+  m:u32 = const() {"value":1}
+  ret(m)
+end

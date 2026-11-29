@@ -3883,6 +3883,16 @@
       ]
     },
     {
+      "id": "worker-agent/audit-path-format",
+      "node_integration_complete": false,
+      "scope": "Worker Unix output-format classification from raw path bytes, including active Rust filename/extension behavior and ASCII-insensitive Markdown matching. Filesystem, index path, active CLI routing and retirement remain original.",
+      "source": "hia/src/worker_agent/audit_path_format.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_audit_path_format.py"
+      ]
+    },
+    {
       "id": "worker-agent/audit-active-table-tokens",
       "node_integration_complete": false,
       "scope": "Active 18-column Worker audit Markdown header, divider, row delimiters and unsigned decimal task token only. Complete row/report emission, CLI/file ownership, production dispatch and Rust package retirement remain open.",
@@ -4237,6 +4247,7 @@
     {
       "components": [
         "worker-agent/audit-text",
+        "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",
         "worker-agent/audit-index-wire",

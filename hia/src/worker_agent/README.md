@@ -103,3 +103,7 @@ The [active table tokens](audit_active_table_tokens.md) provide the exact
 18-column header and divider plus row delimiters and unsigned decimal task
 IDs. This bounded building block does not take ownership of row composition,
 output files, CLI dispatch or the Rust package.
+
+The [output-format classifier](audit_path_format.md) matches the original
+Worker's Markdown/JSONL selection from raw Unix path bytes on both pinned
+native backends. The original CLI does not yet dispatch through it.
