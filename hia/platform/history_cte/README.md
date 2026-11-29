@@ -72,22 +72,23 @@ rules, compiler limits, privileges or settings.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_acquire_64 hia.tests.test_node_history_cte_acquire
 
-## Interrupted step
+## Failed step
 
-For both private acquisition profiles, an exact scalar `SQLITE_INTERRUPT`
-step reply now selects a separate native failure continuation. It finalizes
-the currently owned statement, accepts either normal finalization or the
-remembered interrupt result, and requests close on the owned database.
-Closing an open private SQLite transaction discards it. This path never
-schedules COMMIT or publishes any staged row. A bad finalization reply or a
-failed close still returns refusal; the host's process-local provider reset
-remains the safety net. Other provider errors retain their previous behavior.
+For both private acquisition profiles, an exact scalar `SQLITE_INTERRUPT`,
+`SQLITE_BUSY` or `SQLITE_LOCKED` step reply selects a native failure
+continuation. It finalizes the currently owned statement, accepts normal
+finalization or the same remembered failure status, and closes the owned
+database. Closing an open private SQLite transaction discards it. This
+path neither retries nor schedules COMMIT and never publishes staged
+rows. A malformed or mismatched finalization reply or a failed close
+still returns refusal; the host's process-local reset remains the safety
+net. Other provider errors retain their previous behavior.
 
-The deterministic transcript test drives both stock machine backends and
-both buffer profiles through interruption before and after a staged row,
-a close error, incomplete responses, and the normal empty-result path. It
-does not inject an interruption into a running SQLite engine or replace the
-independent locked-Rust parity tests above.
+The deterministic transcript test exercises both stock machine backends
+and both buffer profiles. It covers each recognized failure before and
+after a staged row, a close error, malformed and mismatched replies, and
+normal empty-result publication. It does not create real SQLite lock
+contention or replace the independent locked-Rust parity tests above.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_interrupt
 

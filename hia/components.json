@@ -13,7 +13,7 @@
     "src/node/history_cte_acquire_64.hepta": [
       {
         "source": "src/node/history_cte_acquire.hepta",
-        "functions": ["hct_read", "hct_prepare", "hct_column", "hct_bind"]
+        "functions": ["hct_read", "hct_failure_scalar", "hct_prepare", "hct_column", "hct_bind"]
       },
       {
         "source": "platform/state_import_sqlite/cold_read.hepta",

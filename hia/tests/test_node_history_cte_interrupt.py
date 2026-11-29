@@ -1,4 +1,4 @@
-"""Stock native interruption handling over inert provider response transcripts."""
+"""Stock native failure cleanup over inert provider response transcripts."""
 import struct
 import unittest
 from pathlib import Path
@@ -13,7 +13,7 @@ def words(*values):
 
 
 class HistoryCteInterrupt(unittest.TestCase):
-    def test_only_native_cleanup_after_sqlite_interrupt(self):
+    def test_only_native_cleanup_after_sqlite_step_failure(self):
         db, stmt = 601, 703  # Inert provider tokens; no foreign objects are opened.
         setup = [(1, 2, None, words(0, db, 0))]
         for stage in range(4):
@@ -27,30 +27,39 @@ class HistoryCteInterrupt(unittest.TestCase):
             for backend in ("direct", "selfhost"):
                 with NativeModule(SOURCE / f"history_cte_acquire{suffix}.hepta",
                                   backend=backend, byte_exports=("f0",)) as native:
-                    for label, prefix, interrupted, finalize, closed, ending in (
-                        ("before-row", [], words(9, 0, 0), words(9, 0, 0), words(0, 0, 0), 10),
-                        ("after-row", one_row, words(9, 0, 0), words(0, 0, 0), words(0, 0, 0), 10),
-                        ("close-error", [], words(9, 0, 0), words(9, 0, 0), words(5, 0, 0), 10),
-                        ("invalid-finalize-reply", [], words(9, 0, 0), words(9, 0), None, 9),
-                        ("truncated-step-reply", [], words(9, 0), None, None, 4),
-                    ):
-                        with self.subTest(profile=suffix, backend=backend, case=label):
-                            transcript = setup + prefix + [(4, 7, stmt, interrupted)]
-                            if finalize is not None:
-                                transcript += [(9, 9, stmt, finalize)]
-                            if closed is not None:
-                                transcript += [(10, 3, db, closed)]
-                            self.replay(native, size, transcript, ending, 100, 0)
-                    happy = setup + [(4, 7, stmt, words(101, 0, 0)),
+                    # All cases start from an immutable snapshot of the real native prefix.
+                    # Only the injected reply differs, so replaying setup per case adds no coverage.
+                    opened = self.drive(native, (words(0), bytes(size)), setup)
+                    after_row = self.drive(native, opened, one_row)
+                    for status in (9, 5, 6):  # SQLITE_INTERRUPT, BUSY, LOCKED
+                        other_status = 5 if status != 5 else 6
+                        for (label, prefix, step, finalize, closed, ending) in (
+                            ("before-row", opened, words(status, 0, 0), words(status, 0, 0), words(0, 0, 0), 10),
+                            ("after-row", after_row, words(status, 0, 0), words(0, 0, 0), words(0, 0, 0), 10),
+                            ("close-error", opened, words(status, 0, 0), words(status, 0, 0), words(5, 0, 0), 10),
+                            ("invalid-finalize-reply", opened, words(status, 0, 0), words(status, 0), None, 9),
+                            ("different-finalize-status", opened, words(status, 0, 0), words(other_status, 0, 0), None, 9),
+                            ("truncated-step-reply", opened, words(status, 0), None, None, 4),
+                            ("non-scalar-step-reply", opened, words(status, 1, 0), None, None, 4),
+                            ("non-scalar-finalize-reply", opened, words(status, 0, 0), words(0, 0, 1), None, 9),
+                        ):
+                            with self.subTest(profile=suffix, backend=backend, status=status, case=label):
+                                transcript = [(4, 7, stmt, step)]
+                                if finalize is not None:
+                                    transcript += [(9, 9, stmt, finalize)]
+                                if closed is not None:
+                                    transcript += [(10, 3, db, closed)]
+                                self.replay(native, prefix, transcript, ending, 100, 0)
+                    happy = [(4, 7, stmt, words(101, 0, 0)),
                                      (6, 9, stmt, words(0, 0, 0)),
                                      (2, 5, db, (0, stmt)),
                                      (4, 7, stmt, words(101, 0, 0)),
                                      (6, 9, stmt, words(0, 0, 0)),
                                      (7, 3, db, words(0, 0, 0))]
-                    self.replay(native, size, happy, 7, 0, 8)
+                    self.replay(native, opened, happy, 7, 0, 8)
 
-    def replay(self, native, size, transcript, terminal_phase, code, publication):
-        raw, state = words(0), bytes(size)
+    def drive(self, native, start, transcript):
+        raw, state = start
         for phase, op, token, reply in transcript:
             call = native.call("f0", [raw, state, b""]).require_returned()
             state = call.arguments[1]
@@ -63,6 +72,10 @@ class HistoryCteInterrupt(unittest.TestCase):
             if isinstance(reply, tuple):
                 reply = words(*reply, requested - 16)
             raw = reply
+        return raw, state
+
+    def replay(self, native, start, transcript, terminal_phase, code, publication):
+        raw, state = self.drive(native, start, transcript)
         final = native.call("f0", [raw, state, b""]).require_returned()
         self.assertEqual(final.value, code)
         self.assertEqual(struct.unpack_from("<Q", final.arguments[1])[0], terminal_phase)
