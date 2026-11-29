@@ -1,5 +1,76 @@
 {
   "includes": {
+    "src/node/history_cte_acquire_fold_64.hepta": [
+      {
+        "source": "src/node/history_cte_acquire.hepta",
+        "functions": [
+          "hct_read",
+          "hct_failure_scalar",
+          "hct_prepare",
+          "hct_column",
+          "hct_bind"
+        ]
+      },
+      {
+        "source": "platform/state_import_sqlite/cold_read.hepta",
+        "functions": [
+          "sr_issue",
+          "sr_handle",
+          "sr_col",
+          "sr_status"
+        ]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read",
+          "tr_put",
+          "tr_get"
+        ]
+      },
+      {
+        "source": "src/node/history_cte_fold.hepta",
+        "functions": [
+          "hcf_fold"
+        ]
+      },
+      {
+        "source": "src/node/history_cte_frame.hepta",
+        "functions": [
+          "hca_frame",
+          "hca_scan",
+          "hca_emit",
+          "hca_record",
+          "hca_copy_cells"
+        ]
+      },
+      {
+        "source": "src/node/history_page_fold.hepta",
+        "functions": [
+          "hpf_fold",
+          "hp_edge_at",
+          "hp_same",
+          "hp_append",
+          "hp_shift",
+          "hp_window_output",
+          "hp_record"
+        ]
+      },
+      {
+        "source": "src/node/history_inline_record.hepta",
+        "functions": [
+          "hir_span"
+        ]
+      }
+    ],
     "src/node/history_cte_fold.hepta": [
       {
         "source": "src/node/history_cte_frame.hepta",

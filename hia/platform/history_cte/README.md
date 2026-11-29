@@ -143,3 +143,42 @@ and it brings no active Node, arbitrary paths or commit authority into
 the private entry.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_fold
+
+## Private held 64-row acquisition and fold
+
+`history_cte_acquire_fold_64.hepta` is a separate finite continuation. It
+uses the existing three borrowed spans: an unchanged provider reply (initially
+one fixed fixture mode), the exact 65,536-byte operation-local continuation,
+and an empty spare. No caller-provided SQL, IDs, handle, or extra provider
+operation is accepted. The earlier four- and 64-row acquisition entries remain
+separate and publish their original projection format.
+
+After the provider confirms successful SELECT FINALIZE, but before HIA
+requests COMMIT, the continuation frames its staged typed bytes with its own
+fixed fixture IDs and invokes the existing HCA-to-HPF fold. Three bounded
+internal Owners hold the envelope, frame and returned fold; the reused fold
+has its own bounded 512-byte scratch. Scoped loans end and Owners drop before
+a provider command is returned. The fold result (72–584 bytes) remains
+private at continuation bytes 2,048 onward; the publication length stays zero.
+On successful COMMIT and exact successful CLOSE, HIA moves the exact result
+to byte 4,096 and writes the publication length last. The host forwards only
+the frozen provider operations and observes release; it does not fold, parse
+or reorder projected columns. “Private” here means the carrier does not send
+the bytes as a result; the isolated carrier owns its continuation memory.
+
+An empty query returns the original fold status 40 only after an exact
+successful CLOSE, without COMMIT, and with no published bytes. Other fold
+errors return refusal 100 after CLOSE. Close errors, refused or malformed
+COMMIT replies, malformed SELECT completion, and the original lock-error
+cleanup cannot publish. The existing process-local reset remains a safety net
+for provider failures without a clean terminal continuation. This fixture
+does not migrate a persistent database, active Node, case-general caller,
+scheduler, or production history endpoint.
+
+The stock transcript test witnesses pre-COMMIT staging, post-CLOSE exact
+publication, and malformed/failing lifecycle edges. The separate original
+test uses the workspace-checksum-locked Rust fixture and provider to compare
+full 64-row/3-row folded outputs plus the empty refusal. It must pass in
+qualification; system SQLite smoke results do not replace it.
+
+    python3 -B -m unittest -v hia.tests.test_node_history_cte_held_fold_64
