@@ -1,0 +1,180 @@
+{
+  "actual_toolchain": "1.96.0",
+  "architecture": "x86_64",
+  "baseline_commit": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "codegen_flags": [
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "debuginfo=2",
+    "-C",
+    "debug-assertions=on",
+    "-C",
+    "overflow-checks=on"
+  ],
+  "compiled_artifacts": [
+    {
+      "bytes": 72081744,
+      "path": "/tmp/c157b0961ca8-chain/pft-baseline-harness",
+      "sha256": "d0fb5f1ba5222af3641826c05bad2b952df3094a81bd5f17f3330106c0d39913"
+    },
+    {
+      "bytes": 72428568,
+      "path": "/tmp/c157b0961ca8-chain/pft-fixed-harness",
+      "sha256": "d8ecaf7c66f55dc826865e047fa7c115d8d08921a75358f5855c157ed52dafff"
+    },
+    {
+      "bytes": 7569198,
+      "path": "/tmp/c157b0961ca8-chain/libtrnm_pon_node_baseline.rlib",
+      "sha256": "4f9a079d05afda1bc28c4d7f7e1c7362dddf970851ea6db1516c647ba823db67"
+    },
+    {
+      "bytes": 7615592,
+      "path": "/tmp/c157b0961ca8-chain/libtrnm_pon_node_fixed.rlib",
+      "sha256": "bad3ba4bd96950d3795e06f8c9daa6d2aa8d4bbf049b61eae151f39eb4e2252a"
+    },
+    {
+      "bytes": 68251192,
+      "path": "/tmp/c157b0961ca8-chain/pft-baseline-cost",
+      "sha256": "4fe8c1ccdbeb8e7138889ca3fb56f37ab845d063e1e57f4668fa525bbc69dd03"
+    },
+    {
+      "bytes": 68266464,
+      "path": "/tmp/c157b0961ca8-chain/pft-fixed-cost",
+      "sha256": "c2bf321bf116e43787fb17b9d11e1dc6797f0a43af716854b7ecfd17ea9380b0"
+    }
+  ],
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "direct_extern_artifacts": [
+    {
+      "bytes": 111841164,
+      "path": "/tmp/c157b0961ca8-chain/target/debug/deps/libtrnm_data_availability-8a9c52d9e46d85fd.rlib",
+      "sha256": "16d82e46f8e81cca68ec1bea102ede629804a7d052a1de98f3dabc38136b83fd"
+    },
+    {
+      "bytes": 878296,
+      "path": "/tmp/c157b0961ca8-chain/target/debug/deps/libsha2-48d4001916eae621.rlib",
+      "sha256": "e4105e852cc99a6c4852c22d793a89a66fe4eb17dd7365bf92023a35a0c9061d"
+    },
+    {
+      "bytes": 396210,
+      "path": "/tmp/c157b0961ca8-chain/target/debug/deps/libhex-37c69d260b94eb5f.rlib",
+      "sha256": "c819843ce2942930cf8f22add7a5b11807ca30fa6edd2f66c56aa47287204144"
+    },
+    {
+      "bytes": 4435446,
+      "path": "/tmp/c157b0961ca8-chain/target/debug/deps/libserde_json-11540587c1639dae.rlib",
+      "sha256": "23b3f476c5c8f0078a1c12b2c4fe0723762b5e3d9b009e9d3f87b47991745688"
+    },
+    {
+      "bytes": 1506770,
+      "path": "/tmp/c157b0961ca8-chain/target/debug/deps/libtempfile-ff5b748243b199a4.rlib",
+      "sha256": "1834a47b29cd7557435e7294774bc2eb84de860c9a9c657bc5f9a2c26dee53dd"
+    }
+  ],
+  "excluded_scope": "All non-PFT trnm-pon-node modules and Node integration tests; dependency crates are actual original linked Cargo artifacts, not stand-ins.",
+  "full_node_compilation_completed": false,
+  "historical_archive": {
+    "bytes": 5588877,
+    "commit": "605e833a62bfe39a517a05113c2919097e5f44e7",
+    "copied_into_this_archive": false,
+    "git_blob": "502d7e3a75b979c7396aafecf1624ab0355fb577",
+    "path": "qualification/hcsn_closure_20261124/pft_online_statistics/historical/historical-evidence-compact.tar.gz",
+    "pr": 7200,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "sha256": "f82a4f8d93ee940dff82c2c06a5c9492348bf6f589ae594d538aa40d42f79b28"
+  },
+  "isolated_entrypoint": "isolated_modules.rs",
+  "pft_sources": [
+    {
+      "after_sha256": "58f8311ddb8020b92f0b04f27e3e863ceeda5da4bea314a00168e51215caa644",
+      "before_sha256": "74340424e797965ebf6ac334160e8f0e9fb61a28a7ea6c9f5af10c68213b23d2",
+      "git_blob_before": "04063e122347a8fc18c11f2ed436fa188da327c2",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs"
+    },
+    {
+      "after_sha256": "999cdd16f441c7e9454f5497481ffde629387c99e2ccabfcd0a0123f9b125c62",
+      "before_sha256": "999cdd16f441c7e9454f5497481ffde629387c99e2ccabfcd0a0123f9b125c62",
+      "git_blob_before": "3ea414f7be9a5aae5063ec103bf8f9b1f25804d5",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/adversarial_tests.rs"
+    },
+    {
+      "after_sha256": "12e25c2ba322bb74c8876a98100820c8da8b6976c1fe259b29a9c5de4616a719",
+      "before_sha256": "12e25c2ba322bb74c8876a98100820c8da8b6976c1fe259b29a9c5de4616a719",
+      "git_blob_before": "b39e0536cdbc4b5d3867836f0a9ae9572da4b026",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs"
+    },
+    {
+      "after_sha256": "4bf14f9368618cc4355fcf2d23b5ebc7207a4c3074dfc357e0a42e419edc5ecc",
+      "before_sha256": "4bf14f9368618cc4355fcf2d23b5ebc7207a4c3074dfc357e0a42e419edc5ecc",
+      "git_blob_before": "84d9d87ad4b1e9050754b5764c504abe8fb33021",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs"
+    },
+    {
+      "after_sha256": "2a70cda762f07103bf44a355941dde052c60908382747d6676dc2d983a555e35",
+      "before_sha256": "2a70cda762f07103bf44a355941dde052c60908382747d6676dc2d983a555e35",
+      "git_blob_before": "d813e5a5917751ae9c77283ad5ed82a2b206523d",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs"
+    },
+    {
+      "after_sha256": "d130c661d74bef1ccabd2d1a67d6cc245cd9add4dab80ea8921b3468e74fce32",
+      "before_sha256": "d130c661d74bef1ccabd2d1a67d6cc245cd9add4dab80ea8921b3468e74fce32",
+      "git_blob_before": "2e355429095e39a61c017edc886656935682ce74",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1/tests.rs"
+    },
+    {
+      "after_sha256": "d1204dbc87dcd3451fac6de0ad8ea75cd87353659f1aff4c40f2c802c51d6850",
+      "before_sha256": "d1204dbc87dcd3451fac6de0ad8ea75cd87353659f1aff4c40f2c802c51d6850",
+      "git_blob_before": "7d5249d400dcbdf08047d95552beb078872000d6",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs"
+    },
+    {
+      "after_sha256": "6ad5a83ed7f8da936eaf82463a226512e573275ed91511b11a8e9a4e06886976",
+      "before_sha256": "6ad5a83ed7f8da936eaf82463a226512e573275ed91511b11a8e9a4e06886976",
+      "git_blob_before": "bf2a315bcfdbc4513a8c16d973536c9cec5a6492",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs"
+    },
+    {
+      "after_sha256": "92fff1a93a8baa71343a19a58e79eea88d21f2301da511e3f1bbd9debd0cebbc",
+      "before_sha256": "92fff1a93a8baa71343a19a58e79eea88d21f2301da511e3f1bbd9debd0cebbc",
+      "git_blob_before": "558ead1b9dfa27a3a65e27c271feda68b4bccc8b",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs"
+    },
+    {
+      "after_sha256": "ddb37fa5a7658914488fdd640016698ac6e8c71cdf314f3d962c59e477aaf57c",
+      "before_sha256": "ddb37fa5a7658914488fdd640016698ac6e8c71cdf314f3d962c59e477aaf57c",
+      "git_blob_before": "c5784b3fa33f679bc927f95ad2b47dceb619f8c4",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/owner_tests.rs"
+    },
+    {
+      "after_sha256": "75cc3700853563e7641338e6e26029659172b6d3b111b8fd29cbb3f5c3894635",
+      "before_sha256": "263ccef18d8a87c699c03a129a0898d5a9d1c835b85218f10d73429e461bd4e2",
+      "git_blob_before": "7f5827e6a487ffa43c64c027e34c2c48d3ad7922",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs"
+    },
+    {
+      "after_sha256": "3761c2a6eae783b547a39e334814c71cceccee501800d795ff6ac4cef8cb221e",
+      "before_sha256": "14cd53df44e1e013c70a764b8fd19691bfe999963db8136615e9f91db185c9f7",
+      "git_blob_before": "83f6171243898fdd91da847d9aea07b8fee8d9ff",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs"
+    },
+    {
+      "after_sha256": "58166219c745c126be4c007bf7e3d4d9547a30d6875a27438784b3215708c86d",
+      "before_sha256": null,
+      "git_blob_before": null,
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/reuse_tests.rs"
+    }
+  ],
+  "production_files_to_change": [
+    "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",
+    "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "repository_pinned_toolchain": "1.95.0",
+  "schema": "trnm-pft-single-parse-experimental-inputs-v1",
+  "test_modules_changed": [
+    "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs",
+    "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/reuse_tests.rs"
+  ]
+}

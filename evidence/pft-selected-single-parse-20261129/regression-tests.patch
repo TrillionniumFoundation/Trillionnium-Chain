@@ -1,0 +1,171 @@
+diff --git a/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs b/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs
+index 83f6171243898fdd91da847d9aea07b8fee8d9ff..2bb67c087158f6a79839d8e4aabbdbfa2135998a 100644
+--- a/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs
++++ b/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs
+@@ -383,3 +383,6 @@ fn caller_refusal_during_and_after_arithmetic_releases_fence_without_prediction(
+             .is_ok());
+     }
+ }
++
++#[path = "reuse_tests.rs"]
++mod reuse_tests;
+diff --git a/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/reuse_tests.rs b/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/reuse_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a726901f1702842c5bd61eec7aae7fce195f33a2
+--- /dev/null
++++ b/trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/reuse_tests.rs
+@@ -0,0 +1,154 @@
++//! Candidate reuse must preserve the selected owner's refusal order and all
++//! separately supplied caller pins. The public loader remains the comparison.
++use super::*;
++
++fn observe(
++    fixture: &mut Fixture,
++    candidate: &[u8],
++    features: &[u8],
++    expected: &loader::PftNativeExpectationsV1,
++    refusal_at: usize,
++) -> (
++    Result<PftSelectedReadoutV1, PftSelectedReadoutErrorV1>,
++    usize,
++) {
++    let mut checks = 0;
++    let result = predict_selected_pft(
++        CellAdoptionUseV1 {
++            owner: &mut fixture.owner,
++            snapshot: &fixture.selected,
++            execution: &execution(),
++        },
++        candidate,
++        features,
++        expected,
++        || {
++            checks += 1;
++            checks != refusal_at
++        },
++    );
++    assert_eq!(fixture.owner.snapshot().unwrap(), fixture.selected);
++    (result, checks)
++}
++
++#[test]
++fn selected_reuse_keeps_every_independent_caller_pin_and_profile() {
++    let mut fixture = setup("selected");
++    for index in 0..32 {
++        let mut e = expected();
++        match index {
++            0..=19 => {
++                let p = match index {
++                    0 => &mut e.model.candidate_sha256,
++                    1 => &mut e.model.contract_sha256,
++                    2 => &mut e.model.head,
++                    3 => &mut e.model.weight_sha256,
++                    4 => &mut e.model.feature_program_sha256,
++                    5 => &mut e.model.normalization_sha256,
++                    6 => &mut e.model.time_semantics_sha256,
++                    7 => &mut e.input.candidate_sha256,
++                    8 => &mut e.input.weight_sha256,
++                    9 => &mut e.input.contract_sha256,
++                    10 => &mut e.input.feature_program_sha256,
++                    11 => &mut e.input.normalization_sha256,
++                    12 => &mut e.input.time_semantics_sha256,
++                    13 => &mut e.input.request_id,
++                    14 => &mut e.input.source_sha256,
++                    15 => &mut e.input.row_ids_sha256,
++                    16 => &mut e.input.feature_packet_sha256,
++                    17 => &mut e.parent_model_sha256,
++                    18 => &mut e.objective_sha256,
++                    _ => &mut e.feature_binary_sha256,
++                };
++                *p = [7; 32];
++            }
++            20 => e.profile.push('x'),
++            21 => e.model.schema.push('x'),
++            22 => e.model.family.push('x'),
++            23 => e.model.numeric_profile.push('x'),
++            24 => e.model.dimension += 1,
++            25 => e.model.outputs += 1,
++            26 => e.input.schema.push('x'),
++            27 => e.input.rows += 1,
++            28 => e.input.dimension += 1,
++            29 => e.parent_model_sha256 = [0; 32],
++            30 => e.objective_sha256 = [0; 32],
++            _ => e.feature_binary_sha256 = [0; 32],
++        }
++        let (result, checks) = observe(&mut fixture, CANDIDATE, FEATURES, &e, usize::MAX);
++        if e.model != expected().model {
++            assert!(matches!(
++                result,
++                Err(PftSelectedReadoutErrorV1::ModelIdentity)
++            ));
++            assert_eq!(
++                checks, 1,
++                "model mismatch {index} precedes the second checkpoint"
++            );
++        } else {
++            let reference = loader::load_pinned_pft(CANDIDATE, FEATURES, &e)
++                .err()
++                .expect("the separately pinned public loader must refuse");
++            assert!(
++                matches!(result, Err(PftSelectedReadoutErrorV1::Loader(error)) if error == reference),
++                "caller input {index} must keep the original loader refusal"
++            );
++            assert_eq!(
++                checks, 2,
++                "caller input {index} follows the second checkpoint"
++            );
++        }
++    }
++}
++
++#[test]
++fn selected_reuse_keeps_checkpoint_limit_json_and_objective_refusal_order() {
++    use loader::NativePftErrorV1 as LoadError;
++    use PftSelectedReadoutErrorV1 as Error;
++    let mut fixture = setup("selected");
++    let mut candidate = CANDIDATE.to_vec();
++    candidate[0] ^= 1;
++    let (result, checks) = observe(&mut fixture, &candidate, b"{", &expected(), 1);
++    assert!(matches!(
++        result,
++        Err(Error::Numeric(core::PftErrorV1::ResourceBoundary))
++    ));
++    assert_eq!(checks, 1);
++
++    let mut e = expected();
++    e.model.head = [7; 32];
++    let (result, checks) = observe(&mut fixture, CANDIDATE, b"{", &e, 2);
++    assert!(matches!(result, Err(Error::ModelIdentity)));
++    assert_eq!(checks, 1);
++
++    let oversized = vec![b' '; 16 * 1024 * 1024 + 1];
++    let mut e = expected();
++    e.profile.push('x');
++    let (result, checks) = observe(&mut fixture, CANDIDATE, &oversized, &e, 2);
++    assert!(matches!(
++        result,
++        Err(Error::Numeric(core::PftErrorV1::ResourceBoundary))
++    ));
++    assert_eq!(checks, 2);
++    let (result, _) = observe(&mut fixture, CANDIDATE, &oversized, &e, usize::MAX);
++    assert!(matches!(result, Err(Error::Loader(LoadError::Limit))));
++    let (result, _) = observe(&mut fixture, CANDIDATE, FEATURES, &e, usize::MAX);
++    assert!(matches!(result, Err(Error::Loader(LoadError::Contract))));
++
++    for (features, objective, error) in [
++        (b"{".as_slice(), [0; 32], LoadError::Pin),
++        (b"{".as_slice(), [7; 32], LoadError::Json),
++        (b"{}".as_slice(), [7; 32], LoadError::Pin),
++    ] {
++        let mut e = expected();
++        e.objective_sha256 = objective;
++        e.input.feature_packet_sha256 = Sha256::digest(features).into();
++        let reference = loader::load_pinned_pft(CANDIDATE, features, &e)
++            .err()
++            .unwrap();
++        assert_eq!(reference, error);
++        let (result, checks) = observe(&mut fixture, CANDIDATE, features, &e, usize::MAX);
++        assert!(matches!(result, Err(Error::Loader(actual)) if actual == reference));
++        assert_eq!(checks, 2);
++    }
++}

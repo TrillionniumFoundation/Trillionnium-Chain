@@ -1,0 +1,130 @@
+{
+  "actual_rustc": "1.96.0",
+  "all_predictions_byte_equal_to_retained_reference": true,
+  "baseline_commit": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "baseline_original_tests": {
+    "failed": 0,
+    "passed": 37,
+    "skipped": 0
+  },
+  "calls_per_child": 64,
+  "candidate_tests": {
+    "added_test_methods": 2,
+    "failed": 0,
+    "independent_caller_field_controls": 32,
+    "original_passed": 37,
+    "passed": 39,
+    "skipped": 0
+  },
+  "changed_rustfmt_passed": true,
+  "clippy_scope": "same isolated PFT module closure with tests and warnings denied",
+  "consensus_credit_authorized": false,
+  "cooperative_checks_per_child": 49408,
+  "decision": "Do not submit the experimental Rust change as a production repair: complete cold-process cost reduction was not demonstrated.",
+  "experimental_source_only_in_retained_patches": true,
+  "full_cost_improvement_demonstrated": false,
+  "implementation_applied_to_checkout": false,
+  "implementation_patch_sha256": "91419b21408a8a966c05eb81a268dd1993d38e482fac8f2911fa6cda6c603a35",
+  "implementation_patch_storage": {
+    "decoded_bytes": 7595,
+    "decoded_sha256": "91419b21408a8a966c05eb81a268dd1993d38e482fac8f2911fa6cda6c603a35",
+    "encoding": "RFC4648 base64, wrapped at 76 characters with LF",
+    "path": "implementation.patch.b64"
+  },
+  "measured_children": 42,
+  "measured_pairs": 21,
+  "measurement_plan_sha256": "99acc0217597a48f4c307518785e9e2f20dfe90439afeaaa29f1476cdec8b74f",
+  "median_change_percent": {
+    "child_cpu_seconds": 1.7151172744393373,
+    "readout_loop_nanoseconds": -1.551110081525786,
+    "wall_nanoseconds": 1.6442879693489454
+  },
+  "model_quality_evaluated": false,
+  "prediction_bytes_sha256": "16e2be9cede5e71b63e17a06baa8201a078c9128e5fd0bbdf6f163131750f001",
+  "prediction_elements_per_call": 576,
+  "production_activation": false,
+  "raw_archive": {
+    "bytes": 296997,
+    "indexed_members_verified": 203,
+    "members": 204,
+    "path": "raw-observations.tar.gz",
+    "sha256": "737950e715de29b51b2efc378204e4a85917d3dd1b3b3b593fb00ecab6d99804"
+  },
+  "regression_tests_patch_sha256": "38bad5d32ba24fc2fcee6e011c62ef1c08773a6ebd81c9a802b802e6a0cf2920",
+  "repository_pinned_rustc": "1.95.0",
+  "result": {
+    "all_predictions_equal": true,
+    "full_node_crate_tested": false,
+    "metrics": {
+      "child_cpu_seconds": {
+        "baseline": {
+          "maximum": 0.3375869999999992,
+          "median": 0.2920499999999997,
+          "minimum": 0.27521700000000004,
+          "sum": 6.242840999999999
+        },
+        "fixed": {
+          "maximum": 0.3413569999999999,
+          "median": 0.2970589999999998,
+          "minimum": 0.2705619999999991,
+          "sum": 6.237405
+        },
+        "fixed_faster_pairs": 14,
+        "median_paired_fixed_over_baseline": 0.9830953598628834,
+        "pairs": 21
+      },
+      "readout_loop_nanoseconds": {
+        "baseline": {
+          "maximum": 207920825,
+          "median": 186301542,
+          "minimum": 179378928,
+          "sum": 3940139952
+        },
+        "fixed": {
+          "maximum": 210294764,
+          "median": 183411800,
+          "minimum": 171786939,
+          "sum": 3890322987
+        },
+        "fixed_faster_pairs": 14,
+        "median_paired_fixed_over_baseline": 0.9776291199021764,
+        "pairs": 21
+      },
+      "wall_nanoseconds": {
+        "baseline": {
+          "maximum": 338584530,
+          "median": 292581597,
+          "minimum": 275504187,
+          "sum": 6265266033
+        },
+        "fixed": {
+          "maximum": 341598890,
+          "median": 297392481,
+          "minimum": 270935784,
+          "sum": 6276934364
+        },
+        "fixed_faster_pairs": 13,
+        "median_paired_fixed_over_baseline": 0.9831243833552129,
+        "pairs": 21
+      }
+    },
+    "scope": "one machine; exact historical synthetic-source readout only",
+    "service_pressure_gate_validated": false,
+    "training_time_measured": false
+  },
+  "retained_failures": [
+    "Original sparse Node build missing original include files",
+    "Full unchanged Node lib-test rustc terminated by SIGKILL; Cargo exit101, no tests executed",
+    "First isolated absolute-path entrypoint failed nested-module lookup",
+    "Original SQLite gate refusals for nonabsolute RUSTC, missing installed/lib loader path and missing original C witness"
+  ],
+  "schema": "trnm-pft-selected-single-parse-qualification-v1",
+  "service_pressure_blocker_closed": false,
+  "source_patch_roundtrip_byte_equal": true,
+  "sqlite_gate_scope": "Exact existing build.rs with real absolute RUSTC, installed/lib loader path and restored original C witness; no modified gate/flags or production host claim.",
+  "sqlite_original_build_gate_completed": true,
+  "strict_clippy_passed": true,
+  "training_speedup_demonstrated": false,
+  "validation_scope": "Isolated four-module PFT compilation linked to the actual original DA/SQLite owner; full Node compilation failed before tests.",
+  "warmup_children": 4
+}
