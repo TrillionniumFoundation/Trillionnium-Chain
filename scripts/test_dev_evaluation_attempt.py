@@ -358,5 +358,87 @@ class EvaluationAttemptTests(unittest.TestCase):
         self.assertEqual(attempt["error_type"], "ChildProcessError")
 
 
+class EvaluationDeadlineTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.job = Path(self.temp.name)
+        evaluation.record(self.job / "ADMISSION.json", {"engineering_control": True})
+        self.command = [sys.executable, "-B", "-c", "pass"]
+
+    def cost(self, cpu, wall):
+        return dict(schema="trnm-isolated-plain-paired-evaluation-cost-v3",
+                    cpu_ns=cpu, wall_ns=wall, **evaluation.attempt_cost_fields(self.job))
+
+    def rewrite_wall(self, cost, wall):
+        path = self.job / evaluation.ATTEMPT_FILE
+        attempt = evaluation.read(path)
+        attempt["wall_ns"] = wall
+        path.write_bytes(evaluation.canonical(attempt))
+        return dict(cost, wall_ns=wall, evaluation_attempt_sha256=evaluation.sha(path.read_bytes()))
+
+    def test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins(self):
+        cpu, wall = evaluation.measure(self.job, self.command, dict(os.environ), timeout_seconds=10)
+        cost = self.rewrite_wall(self.cost(cpu, wall), 10_000_000_001)
+        with self.assertRaisesRegex(ValueError, "wall timeout exceeded"):
+            evaluation.verify_attempt_cost(self.job, cost)
+
+    def test_readback_accepts_exact_boundary_without_authentication_upgrade(self):
+        cpu, wall = evaluation.measure(self.job, self.command, dict(os.environ), timeout_seconds=10)
+        cost = self.rewrite_wall(self.cost(cpu, wall), 10_000_000_000)
+        checked = evaluation.verify_attempt_cost(self.job, cost)
+        self.assertTrue(checked["attempt_receipt_bound"])
+        self.assertFalse(checked["execution_authenticated"])
+        self.assertFalse(checked["cost_completeness_verified"])
+
+    def test_late_final_clock_records_failure_without_signalling_reaped_pid(self):
+        original_wait = evaluation._wait_owned
+        def reap(child, deadline=None):
+            return original_wait(child, None)
+        with patch.object(evaluation, "_wait_owned", side_effect=reap), \
+             patch.object(evaluation.time, "monotonic_ns", side_effect=[0, 1, 1_000_000_001]), \
+             patch.object(evaluation.os, "killpg") as kill:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                evaluation.measure(self.job, self.command, dict(os.environ), timeout_seconds=1)
+            kill.assert_not_called()
+        attempt = evaluation.read(self.job / evaluation.ATTEMPT_FILE)
+        self.assertEqual((attempt["child_status"], attempt["returncode"], attempt["error_type"]),
+                         ("failed", 0, "TimeoutExpired"))
+        self.assertEqual(attempt["wall_ns"], 1_000_000_001)
+        self.assertFalse((self.job / "COST.json").exists())
+        self.assertFalse((self.job / "DELIVERY.json").exists())
+
+    def test_late_post_reap_check_keeps_exit_code_and_marks_failed(self):
+        original_wait = evaluation._wait_owned
+        def reap(child, deadline=None):
+            return original_wait(child, None)
+        with patch.object(evaluation, "_wait_owned", side_effect=reap), \
+             patch.object(evaluation.time, "monotonic_ns", side_effect=[0, 1_000_000_001, 1_000_000_002]), \
+             patch.object(evaluation.os, "killpg") as kill:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                evaluation.measure(self.job, self.command, dict(os.environ), timeout_seconds=1)
+            kill.assert_not_called()
+        attempt = evaluation.read(self.job / evaluation.ATTEMPT_FILE)
+        self.assertEqual((attempt["child_status"], attempt["returncode"], attempt["error_type"]),
+                         ("failed", 0, "TimeoutExpired"))
+
+    def test_late_timeout_preserves_failure_when_terminal_recording_also_fails(self):
+        original_wait, original_record = evaluation._wait_owned, evaluation.record
+        def reap(child, deadline=None):
+            return original_wait(child, None)
+        def fail_receipt(path, value):
+            if path.name == evaluation.ATTEMPT_FILE:
+                raise OSError("test-only terminal write failure")
+            return original_record(path, value)
+        with patch.object(evaluation, "_wait_owned", side_effect=reap), \
+             patch.object(evaluation.time, "monotonic_ns", side_effect=[0, 1, 1_000_000_001]), \
+             patch.object(evaluation, "record", side_effect=fail_receipt):
+            with self.assertRaises(subprocess.TimeoutExpired) as failure:
+                evaluation.measure(self.job, self.command, dict(os.environ), timeout_seconds=1)
+        self.assertIn("could not be persisted", failure.exception.__notes__[0])
+        self.assertTrue((self.job / evaluation.INTENT_FILE).exists())
+        self.assertFalse((self.job / evaluation.ATTEMPT_FILE).exists())
+
+
 if __name__ == "__main__":
     unittest.main()
