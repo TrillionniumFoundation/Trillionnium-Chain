@@ -1,0 +1,131 @@
+{
+  "candidate_phase": "v2-documentation-corrected",
+  "parent": "1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd",
+  "parent_tree": "ee246e35de896f8388b55ed13d26228fdbab5430",
+  "schema": "legacy-tail-source-control-publication-content-v1",
+  "scope": "four-source diagnostic-control continuation; no Rust/native/qualification changes",
+  "source_and_evidence_entries_excluding_this_manifest": [
+    {
+      "blob_type": "blob",
+      "bytes": 12957,
+      "create_blob_encoding": "base64",
+      "git_blob": "22b3e470e8a4fa39d345ec39de25d024eac340ba",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/scripts/ci/test_legacy_activation_tail_diagnostic.py",
+      "mode": "100644",
+      "repository_path": "scripts/ci/test_legacy_activation_tail_diagnostic.py",
+      "role": "reviewed-existing-source",
+      "sha256": "69438c8d2bc3efcc603ecbef6848e07562eb8b8cb4f76d1b9e61fac32c697ea5"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 1235116,
+      "create_blob_encoding": "base64",
+      "git_blob": "66de7a06af0c4d3e040360471e3c77f209c7e11a",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "mode": "100644",
+      "repository_path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "role": "reviewed-existing-source",
+      "sha256": "27c715c09986f9c28c95ea8447d940bc3010d24a56335c7005f12de678596e12"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 26815,
+      "create_blob_encoding": "base64",
+      "git_blob": "eae0c93a000627fe8d80c24f31866d601e287f85",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/config/pon/pq-corpus-current-source-v2.json",
+      "mode": "100644",
+      "repository_path": "config/pon/pq-corpus-current-source-v2.json",
+      "role": "reviewed-existing-source",
+      "sha256": "a7e8372efae8f3c6ea07102da27e5bb945dacaa93632cb45021292b769398d9e"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 16900,
+      "create_blob_encoding": "base64",
+      "git_blob": "f5f0689af36136e9affb938bf2111b132c6ad679",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/scripts/ci/pq_corpus_current_v2.py",
+      "mode": "100644",
+      "repository_path": "scripts/ci/pq_corpus_current_v2.py",
+      "role": "reviewed-existing-source",
+      "sha256": "eeadc3a8c4fdac21dc46c7a38d769bc29f9c51d58773430ee26ebf806fe806bb"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 10899,
+      "create_blob_encoding": "base64",
+      "git_blob": "56d9b50dcec5a6f994dac40c130590d55db099c9",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/ARCHIVE_MANIFEST.json",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/ARCHIVE_MANIFEST.json",
+      "role": "new-source-control-evidence",
+      "sha256": "732b74bd379c11dc507cbf9429d53f76bb1a3f77aa8101773d87d8515c49d599"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 1624,
+      "create_blob_encoding": "base64",
+      "git_blob": "ec6d26b911569c2988579b3e6e7fb547535535b1",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/ARCHIVE_RECEIPT.json",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/ARCHIVE_RECEIPT.json",
+      "role": "new-source-control-evidence",
+      "sha256": "891404bc03c3e31e945344914555d75f790d7e26d45ce2444e590e17a0a3bad5"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 10303,
+      "create_blob_encoding": "base64",
+      "git_blob": "962d3edee3aa93caa4dbaf6c6bacc051a619e908",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/README.md",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/README.md",
+      "role": "new-source-control-evidence",
+      "sha256": "bfe3350eefd81ab3d2646f91056aaf93592fb11ded509dcc49ad67aec1d72851"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 450000,
+      "create_blob_encoding": "base64",
+      "git_blob": "cacca41e5f4cddbf99ab97791a2ccc7cfc74a752",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/evidence.part-000.bin",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/evidence.part-000.bin",
+      "role": "new-source-control-evidence",
+      "sha256": "ba7d4cfe036b17e8e0eedc65c6f8b6049b217c779c46f68d9d4e4fbedc05fbe2"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 450000,
+      "create_blob_encoding": "base64",
+      "git_blob": "a8c7c8a0af7b22646cab42159ebebaeefacfeb86",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/evidence.part-001.bin",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/evidence.part-001.bin",
+      "role": "new-source-control-evidence",
+      "sha256": "6b15d0cb5080c1e88fdb76bfc1e1959dd3829d186975b98f819f114293b1f6fc"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 450000,
+      "create_blob_encoding": "base64",
+      "git_blob": "91248fc51c4816b80173aad30ed76a1ca459339a",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/evidence.part-002.bin",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/evidence.part-002.bin",
+      "role": "new-source-control-evidence",
+      "sha256": "dde3887eae9a007c594c868e628794038393de286483ef0e43d5d29ad8c12628"
+    },
+    {
+      "blob_type": "blob",
+      "bytes": 51017,
+      "create_blob_encoding": "base64",
+      "git_blob": "fb079453fc3d70f8f30407a37c877b8745e7f767",
+      "local_source": "/tmp/c157b0961ca8-activation-tail-review/repo/evidence/legacy-tail-source-control-20261129/evidence.part-003.bin",
+      "mode": "100644",
+      "repository_path": "evidence/legacy-tail-source-control-20261129/evidence.part-003.bin",
+      "role": "new-source-control-evidence",
+      "sha256": "159f6b95b973872df5e967a98f5def4ec2a4613e1d39c9fbb4c61599f0f0f50b"
+    }
+  ],
+  "source_patch_sha256": "acca078661709381e203abc55505cab2d8b50a7382c5de6e1033709625d896ea"
+}
