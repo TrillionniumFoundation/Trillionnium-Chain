@@ -1,0 +1,22 @@
+{
+  "base_commit": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "validation_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "scripts.test_dev_evaluation_attempt",
+    "scripts.test_dev_loop_identity",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 38,
+  "original_attempt_test_methods_preserved": 25,
+  "new_deadline_test_methods": 5,
+  "files": {
+    "scripts/dev_circuit_evaluation.py": "fc3560d5452816094a3e4fad7059c5699b476b1b0ee8c70f1e89fa0db9159821",
+    "scripts/test_dev_evaluation_attempt.py": "6d5cf37ff428b71a8a1c275658b8ef095f6deb4d2a032222ec51deec0d8a9b13"
+  },
+  "scope": "resource receipt consistency and terminal deadline only; no model/ledger/production qualification",
+  "existing_warning": "original foreign-reaper control may emit Popen ResourceWarning after externally reaping the child; retained unmodified"
+}

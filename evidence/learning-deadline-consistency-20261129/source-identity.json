@@ -1,0 +1,40 @@
+{
+  "base": "1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd",
+  "branch": "fix/chain-evaluation-deadline-audit-3346",
+  "git_no_lazy_fetch": true,
+  "all_transport_protocols_disabled": true,
+  "source_objects_read_only_alternate": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/repo/.git/objects",
+  "missing_blobs_materialized_from_previously_exact_GitHub_source": {
+    "dev_intake_evaluation.py": [
+      "scripts/dev_intake_evaluation.py",
+      "791ac9ffaef9e848bbd0f90a706429ced14e81ea"
+    ],
+    "dev_loop_identity.py": [
+      "scripts/dev_loop_identity.py",
+      "b47296d44a2e35639c18de28015dc21dc3b8e1ee"
+    ],
+    "dev_runtime_artifacts.py": [
+      "scripts/dev_runtime_artifacts.py",
+      "8d8786a9cd98b3a7745c4274337cba3c47787831"
+    ],
+    "test_dev_evaluation_attempt.py": [
+      "evidence/original_test_dev_evaluation_attempt.py",
+      "f2524716128cb89de0e9693b21c24485ebeab47a"
+    ],
+    "test_dev_loop_identity.py": [
+      "scripts/test_dev_loop_identity.py",
+      "d2a268d64348ac1f51567671bca6d0a6ef8b850d"
+    ]
+  },
+  "scope": "sparse source boundary and focused original regression; not full repository build",
+  "sources": {
+    "scripts/dev_circuit_evaluation.py": {
+      "git_blob": "630f02b1668a7c4883d483b70631d5c04a48b017",
+      "sha256": "4608f8b17cb1578d2e9c7127a4a65ed9ae710a31e6bf1f346d7c461413a3266a"
+    },
+    "scripts/test_dev_evaluation_attempt.py": {
+      "git_blob": "f2524716128cb89de0e9693b21c24485ebeab47a",
+      "sha256": "c70bd8adad06696983386b7d8e99790e68d5f23b91d78f8263ee73cda521dbea"
+    }
+  }
+}

@@ -212,6 +212,8 @@ def _measure_owned(job, command, env, request, intent, stdout, stderr, timeout_s
     except BaseException as error:
         error_type = type(error).__name__
         failure = error
+        if isinstance(error, subprocess.TimeoutExpired) and child is not None and child.returncode is not None:
+            status = "failed"
         if child is not None and child.returncode is None and not isinstance(error, ChildProcessError):
             try:
                 # The unreaped session leader still owns this process-group ID.
@@ -228,6 +230,14 @@ def _measure_owned(job, command, env, request, intent, stdout, stderr, timeout_s
         raise
     finally:
         wall_ns = time.monotonic_ns() - start
+        late_timeout = None
+        if error_type is None and deadline is not None and wall_ns > deadline - start:
+            # Scheduling can cross the original deadline after the post-wait
+            # check. The retained terminal clock is the cost we actually claim.
+            # The child is already reaped; its zero exit remains an observation,
+            # and its possibly reused PID must never be signalled again.
+            late_timeout = subprocess.TimeoutExpired(command, timeout_seconds)
+            failure, error_type, status = late_timeout, "TimeoutExpired", "failed"
         cpu_ns = None if usage is None else round((usage.ru_utime + usage.ru_stime) * 1_000_000_000)
         try:
             require(sha((job / INTENT_FILE).read_bytes()) == intent, "evaluation launch intent changed")
@@ -246,6 +256,8 @@ def _measure_owned(job, command, env, request, intent, stdout, stderr, timeout_s
             if error_type is None:
                 raise
             failure.add_note("evaluation attempt receipt could not be persisted: " + type(receipt_error).__name__)
+        if late_timeout is not None:
+            raise late_timeout
     return cpu_ns, wall_ns
 
 
@@ -315,6 +327,9 @@ def verify_attempt_cost(job, cost, *, admission=None):
             and intent["command_sha256"] == attempt["command_sha256"]
             and isinstance(intent["attempt_nonce"], str) and len(intent["attempt_nonce"]) == 32
             and all(c in "0123456789abcdef" for c in intent["attempt_nonce"]), "evaluation launch intent differs")
+    if isolated and intent["wall_timeout_seconds"] is not None:
+        require(attempt["wall_ns"] <= int(intent["wall_timeout_seconds"] * 1_000_000_000),
+                "evaluation wall timeout exceeded")
     logs = {name: sha((job / name).read_bytes()) for name in ("evaluation.stdout", "evaluation.stderr")}
     require(attempt["logs"] == logs, "evaluation attempt logs differ")
     return dict(scope="owned_child_and_reaped_descendants" if isolated else "historical_process_children_delta",

@@ -1,0 +1,46 @@
+test_late_final_clock_records_failure_without_signalling_reaped_pid (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_late_final_clock_records_failure_without_signalling_reaped_pid) ... FAIL
+test_late_post_reap_check_keeps_exit_code_and_marks_failed (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_late_post_reap_check_keeps_exit_code_and_marks_failed) ... FAIL
+test_readback_accepts_exact_boundary_without_authentication_upgrade (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_readback_accepts_exact_boundary_without_authentication_upgrade) ... ok
+test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins) ... FAIL
+
+======================================================================
+FAIL: test_late_final_clock_records_failure_without_signalling_reaped_pid (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_late_final_clock_records_failure_without_signalling_reaped_pid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/chain-audit-3346/scripts/test_dev_evaluation_deadline.py", line 57, in test_late_final_clock_records_failure_without_signalling_reaped_pid
+    with self.assertRaises(subprocess.TimeoutExpired):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TimeoutExpired not raised
+
+======================================================================
+FAIL: test_late_post_reap_check_keeps_exit_code_and_marks_failed (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_late_post_reap_check_keeps_exit_code_and_marks_failed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/chain-audit-3346/scripts/test_dev_evaluation_deadline.py", line 78, in test_late_post_reap_check_keeps_exit_code_and_marks_failed
+    self.assertEqual((attempt["child_status"], attempt["returncode"], attempt["error_type"]),
+AssertionError: Tuples differ: ('succeeded', 0, 'TimeoutExpired') != ('failed', 0, 'TimeoutExpired')
+
+First differing element 0:
+'succeeded'
+'failed'
+
+- ('succeeded', 0, 'TimeoutExpired')
+?   ^^^^^^^
+
++ ('failed', 0, 'TimeoutExpired')
+?   ^^^^
+
+
+======================================================================
+FAIL: test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins (scripts.test_dev_evaluation_deadline.EvaluationDeadlineTests.test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/chain-audit-3346/scripts/test_dev_evaluation_deadline.py", line 39, in test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins
+    with self.assertRaisesRegex(ValueError, "wall timeout exceeded"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.046s
+
+FAILED (failures=3)
