@@ -17,10 +17,10 @@ from hia.tools.toolchain import HIA_ROOT, build_native
 
 FRAGMENT=Path(__file__).with_name("rust_history_page_two_batch_held_link.rs")
 DRIVER_SHA="e2878519b43b047c5457b904bc9914efcf0eb4163d3efa92c181ea7646bee2cb"
-OBJECT_SHA="5916de14d9c496c4f2e9f1f2e98f6db03e9117a022615195dcae774e4c91474e"
-TEXT_SHA="749b565726d3a6be996376160c1ad0e39cccb85c90e1fb429f33aa70ba297c16"
-WIRE_SHA="9c8374ccf674086ec9d17f5c946f74808d81d3ff989021602745cb02e3b0b971"
-SCOPE_SHA="dbf8c686bae9f162c3d758d593b2954f122482fa233eb9ff8f0c2f0e3b9525a1"
+OBJECT_SHA="c74d0a5eec3bf0a3377a66ec2f670a0d037ee0e97a14f9561ec71370a4b9534b"
+TEXT_SHA="f33d0030c7e4b926c55c6f8af34a7d3aadb6c0cbd33573601c37deeaa105e094"
+WIRE_SHA="6ca2c45e88ed3d1a58e65d3ec6488c69b7f1b6225e83ee03811c0c76c288f997"
+SCOPE_SHA="9795b83c4ad0e80fe29864b3ed71e5ada578549a246941f5c75183c31a96a6d0"
 OBS_SHA="3188651f311498de4b38103003d690e6913ded7cc2089792ada170e50c83df39"
 OBJECT="trnm_history_two_batch.o"
 ARCHIVE="libtrnm_history_two_batch_fixture.a"
@@ -63,7 +63,7 @@ def prepare(folder):
     if (len(binary),sha(binary),receipt["artifact_sha256"],len(code),sha(code),
             receipt["compiler_wire_sha256"],receipt["chain_migration"]["composed_source_sha256"],
             receipt["claims"]["fallback_used"])!=(
-            38232,OBJECT_SHA,OBJECT_SHA,37655,TEXT_SHA,WIRE_SHA,SCOPE_SHA,False):
+            38824,OBJECT_SHA,OBJECT_SHA,38243,TEXT_SHA,WIRE_SHA,SCOPE_SHA,False):
         raise ValueError("Exact resolved stock HPT object differs")
     archive=folder/ARCHIVE
     run(["ar","crsD",archive,obj])

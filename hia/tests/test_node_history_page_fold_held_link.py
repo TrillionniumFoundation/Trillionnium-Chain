@@ -17,10 +17,10 @@ from hia.tools.toolchain import HIA_ROOT, build_native
 
 FRAGMENT=Path(__file__).with_name("rust_history_page_fold_held_link.rs")
 DRIVER_SHA="5007e478d56e04e1b816354f0e59560a0aba15ca66969c64c9dc0c835349f657"
-OBJECT_SHA="88c4a67eb81d8b6ddda9b52e9a3776afb421203b056dbf1b44da041eba5b6a61"
-TEXT_SHA="bd45ca58875ac264a83788ed152ec49757a2908cf9741f16cc5b3fbd63924e7c"
-WIRE_SHA="43fa8f4bf084a15fdee6b3896409d71ed045b0c88d1a826c508fc49671468473"
-SCOPE_SHA="31a8719e5392cf8da2cebb72d5905eb0ee00c9c628e78ec8aafae039a79bed72"
+OBJECT_SHA="6237b78ba315120d0da3badd25d33716e7aa3b0767e2df2e10d7dbf53f180477"
+TEXT_SHA="62e77f06234d68776853b92ff5f6301f02c2dffbb47fec9a21d4ef05ed105dd9"
+WIRE_SHA="71aa22726bb1adb723967996b603b3c4d92b0516ff9bd25406433e28934c2780"
+SCOPE_SHA="7a9d9a948a7bd57db21755b1515aae30cd53b62fcf13c096cea13801cf53578b"
 OBS_SHA="6d40e75feccfc3204d3cb935f564f18b9bb1359a24032d886f6d3536a4422fd1"
 OBJECT="trnm_history_page_fold.o"
 ARCHIVE="libtrnm_history_page_fold_fixture.a"
@@ -71,7 +71,7 @@ def prepare(where):
     if (len(data),sha(data),meta["artifact_sha256"],len(code),sha(code),
             meta["compiler_wire_sha256"],meta["chain_migration"]["composed_source_sha256"],
             meta["claims"]["fallback_used"])!=(
-            32768,OBJECT_SHA,OBJECT_SHA,32186,TEXT_SHA,WIRE_SHA,SCOPE_SHA,False):
+            34232,OBJECT_SHA,OBJECT_SHA,33650,TEXT_SHA,WIRE_SHA,SCOPE_SHA,False):
         raise ValueError("Exact resolved Selfhost HPF archive changed")
     archive=where/ARCHIVE
     run(["ar","crsD",archive,obj])
