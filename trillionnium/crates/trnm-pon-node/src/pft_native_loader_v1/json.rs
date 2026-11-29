@@ -132,8 +132,21 @@ impl Parser<'_> {
                         return Err(Error::Limit);
                     }
                 }
-                let number = serde_json::from_slice(&self.raw[start..self.position])
-                    .map_err(|_| Error::Json)?;
+                let token = &self.raw[start..self.position];
+                let number: serde_json::Number =
+                    serde_json::from_slice(token).map_err(|_| Error::Json)?;
+                // Keep JSON grammar and integer classification, but recover the
+                // exact binary64 value from the original decimal token. The
+                // default serde_json float path need not round-trip IEEE bits.
+                let number = if number.is_f64() {
+                    let value = std::str::from_utf8(token)
+                        .map_err(|_| Error::Json)?
+                        .parse::<f64>()
+                        .map_err(|_| Error::Json)?;
+                    serde_json::Number::from_f64(value).ok_or(Error::Json)?
+                } else {
+                    number
+                };
                 Ok(Value::Number(number))
             }
             _ => {

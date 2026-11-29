@@ -34,11 +34,14 @@ REVIEWED_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa6
 # The reviewed map binds current candidate bytes, including uncommitted changes.
 # It does not establish exact git-show identity at an anchor or a candidate commit.
 # Source consistency does not authenticate provenance or grant qualification.
-# The 2026-11-25 review rebinds only pon_work.rs and its selected-profile map.
+# The 2026-11-28 review additionally binds the four public PFT module exports
+# in lib.rs. Removing their exact 447-byte declaration block recovers the
+# previously reviewed lib.rs hash; every prior hash-use implementation remains
+# unchanged. The new PFT modules are outside this 19-use semantic inventory.
 # This literal binds the same 31-path map; inspect never regenerates it.
 # New exported APIs remain outside these declared uses and do not acquire
 # whole-callgraph coverage. The selected upstream profile remains withdrawn.
-REVIEWED_SOURCE_MAP_SHA256 = "3a35d2a99315a66bdc7f66cb405d990b2829c502e3ca85556c412cda28491c1d"
+REVIEWED_SOURCE_MAP_SHA256 = "0877abec9002b41c53ecfe703386249a27a96c2629bd89dbbdba33365dff8aa8"
 
 USES = {
     "model-legacy-root": "model",

@@ -1,3 +1,142 @@
+## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
+
+在244aa2d764b18e895d21bffceea033dcd2cde248上继续，仅为n8-s17011历史合成来源研究样本关闭原始任务输入→selected父模型因果前向→原归一化/时间身份→原native adoption owner→独立冷进程selected readout。原25项HCSN源码与原CPython3.12.3/NumPy2.5.4/Torch2.8.0+cpu/CPU1thread守卫执行；重新生成TRAIN_FEATURES.npz恢复原a78c3d54…文件摘要，192×41 FP64输入全bit同原缓存。
+
+新builder直接消费本次实际forward产物NATIVE_INPUT.npz，使用外部RESULT摘要和新source/request身份绑定；错pin在owner调用前拒绝。ROG原二进制init PID2942240、cold PID2942243，576输出符合原rounded-products exact-sum profile；NumPy BLAS仍501低位不同、0符号决策差异。原native feature_program_executed=false保留，desktop实际执行有独立provenance。
+
+本次仅更新研究builder、新增两个实际执行runner与独立证据；不改原Rust owner、numeric profile、candidate、权重、norm/time、既有失败或native inventory。当前源登记需显式增加两项新源、更新既有builder与本sole-plan摘要；冻结语料和qualification=false保持。
+
+证据：[原因果特征与native readout](../../evidence/pft-causal-feature-readout-20261129/README.md)、[完整关键身份](../../evidence/pft-causal-feature-readout-20261129/KEY_IDENTITIES.json)。live-user采集/同意、独立下一用效果、生产feature owner、runtime、FinalUse与奖励仍未闭合；不以单次前向时间声称替代backbone BP。
+
+# 2026-11-29 — Preserve original trained PFT bytes through native selected readout
+
+An exact retained Hepta HCSN-PFT training candidate exposes a concrete loader
+obstruction: the default JSON float conversion changes 15 of its 123 IEEE
+binary64 weights by one adjacent representable value. The actual original
+content cache and adoption owner accept the pinned version; an independent
+cold process then refuses the unchanged candidate with Loader(Pin). With three
+new boundary controls, the original parser retains 35 passes and two failures,
+including the original candidate's complete weight-byte digest. All 34 prior
+PFT controls continue to pass. The failed owner run and controls are retained.
+
+The narrow parser repair preserves JSON syntax checks, integer classification,
+all bounds and all existing pins, and converts floating tokens from their
+original decimal text through Rust f64 parsing. No Cargo feature, raw candidate,
+wire schema, arithmetic profile or authority boundary changes. The repaired
+37-control PFT suite passes on Rust 1.95.0; changed Rust formatting and strict
+library/example Clippy also pass. Other workspace tests remain separate gates.
+
+The new research example uses the original TCV1 content cache, adoption owner,
+independently retained recovery floor and selected-manifest writer fence.
+An init process and a distinct cold prediction process consume the original
+6,330-byte candidate and the original 192 by 41 feature rows. All 576 output
+values match the rounded-products/exact-sum reference bytes. The NumPy BLAS
+reference still differs in 501 low-bit values (maximum 8.881784197001252e-16),
+with zero sign-decision differences; these numerical profiles are not aliases.
+
+Evidence and exact source/command/byte identities are retained in
+evidence/pft-historical-selected-readout-20261128/. The data are historical
+synthetic-source HCSN training caches, not live user traces or independent
+holdout utility evidence. Original causal feature execution, Hepta permission
+and FinalUse, external effects, payment reconciliation and a useful-work proof
+for this FP64 relation remain open. Runtime/host qualification, production
+activation and foundation-model claims remain false. Existing joint-consensus
+obligations and the four-second confirmation failure remain unchanged.
+
+The current source inventory adds only this example (1,766 to 1,767 paths).
+The reviewed current corpus adds its example, preparation script and exact
+historical candidate (2,642 to 2,645 paths); frozen inputs and qualification
+fields remain unchanged. The same 53 existing replacements are retained.
+
+The complete preceding sole plan follows unchanged below.
+
+# 2026-11-28 — Preserve joint consensus obligations across PFT exports
+
+The exact published source-binding head 6cd44e9e2b4c544ebbbb40934a2296c28595c150
+advances the original repository-truth lane past the repaired root inventories,
+then refuses its stale joint-consensus lib.rs pin. Hosted original jobs
+141159001843 and 141159001912 retain that SOURCE_DIGEST_MISMATCH. The original
+local reader reproduces it. After restoring one exact original Markdown blob
+omitted by the sparse checkout, all 35 unchanged controls execute and retain
+58 failed subtests plus three errors caused by the stale source identity.
+The initial missing-original-file failure remains evidence, not a source defect.
+
+Review changes only the same existing lib.rs pin in the 23-source joint map;
+the other 22 original source hashes match. The reviewed canonical map becomes
+17b74149b7173af1f6350f494aa87c763ebbca07144883aa75ac3a3fc97d2fc0. The original
+historical anchor, scope, parameter values, native semantics, eighteen unknown
+environment parameters, thirteen open obligations, sixteen unproved cost
+points and every qualification field remain unchanged. The original 35 tests
+are byte-identical and now pass. All 18 current-map and eight CPQ gate controls
+also pass; the full current reader retains its 2,642-source HOLD result.
+
+Only the current overlay follows the reviewed joint manifest, reader and this
+plan. Frozen source and historical documentation remain untouched. This is not
+a proof of joint consensus, neural learning, native FinalUse or reward. The
+original four-second confirmation failure remains open. Complete original
+hosted and local observations and semantic comparisons are retained in
+evidence/pft-joint-register-binding-20261128/.
+
+The complete preceding sole plan follows unchanged below.
+
+# 2026-11-28 — Retain root dependency semantics across existing PFT exports
+
+The exact selected-readout head also fails the original root dependency reader:
+hosted required repository-truth job `140963870759` reports four failures and
+one error in 51 unchanged controls. A local unchanged-source run reproduced the
+same result. The dependent original composition suite runs 60 controls with
+one failure and two errors, for the same stale library source declaration.
+
+Only the same existing 447-byte PFT module declaration block separates the
+38,394-byte library from its reviewed 37,947-byte predecessor. The other 45
+root inventory sources match. All six roles, 18 hash uses, refusal limits,
+security games, unknown bounds and qualification fields remain unchanged.
+The root source map and its frozen reader pin now bind the actual library.
+The current composition changes only its input root-manifest identity; its
+21 + 46 - 1 = 66 declared source union and original frozen inputs remain.
+The current corpus overlay follows these exact reviewed metadata bytes.
+No Rust, workflow, dependency, window, threshold or activation changes.
+The same 51 root-control methods retain every original historical snapshot
+identity and refusal assertion. Their expected current snapshot follows this
+review; reconstruction explicitly restores the pre-PFT library pin, and the
+superseded-pin rejection also covers that immediately preceding library.
+
+Original failures, source projection, semantic comparisons and execution
+receipts are retained in `evidence/pft-root-register-binding-20261128/`.
+HOLD, false qualification and null lifetime results are preserved. This source
+binding repair does not close the separate four-second confirmation failure,
+original Hepta FinalUse, useful-learning contribution or foundation-model goals.
+
+The complete preceding sole plan follows unchanged below.
+
+# 2026-11-28 — Bind existing hash-use inventory to the PFT module exports
+
+The current selected-readout candidate at
+`dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1` passes its declared-current-source
+reader but fails the original CPQ1 hash-purpose controls. Hosted job
+`140963870485` stops at that command. A local unchanged-source reproduction
+also runs all 33 original controls and records one error and one failure:
+the inventory still expects the previous `trnm-pon-node/src/lib.rs` bytes.
+
+Independent byte projection removes only the 447-byte block declaring the four
+public PFT modules and recovers the exact old 37,947-byte source with SHA-256
+`baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d`.
+The remaining 30 source files and all 19 purpose/game/encoding declarations
+match the previous inventory exactly. This update binds that same inventory
+to the actual 38,394-byte library source; it changes no existing hash purpose,
+Rust code, test, protocol, limit, frozen corpus or qualification predicate.
+The four newly exported PFT modules remain outside the declared 19-use scope.
+
+The current corpus overlay follows the reviewed manifest, reader and this plan
+without adding paths or changing the frozen input identities. The original
+failure, byte projection and exact execution receipts are retained in
+`evidence/pft-hash-use-binding-20261128/`. All HOLD, false qualification and
+null lifetime bounds remain. Source correspondence alone does not establish
+cross-user learning benefit, original Hepta FinalUse, useful-work rewards,
+four-second confirmation or whole-chain PQ qualification.
+
+The complete preceding sole plan follows unchanged below.
+
 # 2026-11-28 — Selected PFT research computation and current source repair
 
 This isolated candidate starts from #1028 at

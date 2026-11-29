@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "a9c24994d101245c9244da474a49afebb1ab4541ca640e78b75921fd6f6c7a2b"
-EXPECTED_CURRENT_BLOBS_SHA256 = "526183c5f25fc633573c4f45422456cea788d2e2d7a3f862fdc36e775efecc64"
+EXPECTED_MAP_SHA256 = "9e556831bc0a273793e03969d7393b5065222df6ea76fd82b66aa4c7a9f3e197"
+EXPECTED_CURRENT_BLOBS_SHA256 = "e7c7cad26a23fbb7379227f499eda71b836529d47f1d3c47b3a5a3f40627f1bd"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -92,6 +92,10 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
 EXPECTED_ADDED_PATHS = frozenset((
     ".github/workflows/pon-throughput-evidence.yml",
     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
+    "evidence/pft-causal-feature-readout-20261129/replay_original_features.py",
+    "evidence/pft-causal-feature-readout-20261129/run_causal_native.py",
+    "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json",
+    "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py",
     "evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json",
     "evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json",
     "evidence/pft-selected-inspection-20261128/SYNTHETIC_BINDING_EXPECTED.json",
@@ -103,6 +107,7 @@ EXPECTED_ADDED_PATHS = frozenset((
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+    "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs",
     "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",

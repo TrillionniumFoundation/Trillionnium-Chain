@@ -1,0 +1,560 @@
+{
+  "baseline": {
+    "candidate_bytes_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+    "cold_refusal": "original selected readout refused: Loader(Pin)",
+    "component_weight_decimal_count": 123,
+    "component_weight_decimal_mismatches": 15,
+    "failed": [
+      "pft_native_loader_v1::tests::decimal_tokens_preserve_independently_retained_binary64_bits",
+      "pft_native_loader_v1::tests::exact_historical_candidate_keeps_all_123_weight_bytes"
+    ],
+    "full_owner_cold_readout_exit": 2,
+    "full_owner_init_exit": 0,
+    "original_controls_passed": 34,
+    "passed": 35,
+    "pft_controls": 37
+  },
+  "command_receipts": {
+    "evidence": [
+      {
+        "command": [
+          "/usr/bin/git",
+          "init",
+          "-q",
+          "-b",
+          "fix/chain-pft-historical-readout-481716a03823"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:48.906911+00:00",
+        "label": "git-init",
+        "seconds": 0.002173991990275681,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/usr/bin/git",
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:48.908091+00:00",
+        "label": "git-origin",
+        "seconds": 0.0010282959847245365,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/usr/bin/bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:48.936989+00:00",
+        "label": "preflight",
+        "seconds": 0.028663169010542333,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fcef82d6bf4740a6bc4e479445c316988d8d8554e7f18720c3b116ed91c056c2"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--version"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:49.025882+00:00",
+        "label": "rustc-version",
+        "seconds": 0.08743396299541928,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "--version"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:49.066098+00:00",
+        "label": "cargo-version",
+        "seconds": 0.039826689986512065,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import numpy,sys;print(sys.version);print(numpy.__version__)"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:49.230879+00:00",
+        "label": "numpy-version",
+        "seconds": 0.16420097602531314,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "faf716cd0600a24fb1e985021e9bf6fa484b9e6ada6d2ec2a6e577b2ba9114dc"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "fetch",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:43:58.249102+00:00",
+        "label": "fetch-missing-locked",
+        "seconds": 8.057785612996668,
+        "stderr_sha256": "bc37b87d88b322a40556bd4528fd3fd497763401cb400f33cfb902937e508e6a",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--example",
+          "pft_historical_selected_readout",
+          "-j",
+          "2"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:44:59.700054+00:00",
+        "label": "native-build",
+        "seconds": 61.44998714202666,
+        "stderr_sha256": "130cfc25cd1b036493671e05ee7e332978915707454de3e6cdf774d8fa14e454",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/source/evidence/pft-historical-selected-readout-20261128/prepare_bundle.py",
+          "--archive",
+          "/home/qian-qi/chain-pft-historical-481716a03823.tar.gz",
+          "--executable",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "--output",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:44:59.918061+00:00",
+        "label": "prepare-bundle",
+        "seconds": 0.2088665189803578,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "416dfbd28cd7719cb8b654f2862946b6b7eee1bfd3b53fd43be70438f463ef01"
+      },
+      {
+        "command": [
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "init",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/state",
+          "0bcdd3c95cb93bb32902e86a635d405600a31eb18c6d1372e9ceb13af67c1244"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:45:00.179116+00:00",
+        "label": "native-init",
+        "seconds": 0.26061452500289306,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b88cf55222d07b8e8db1eeabd2d17f70e673e91f2e6c9e24640cdb1cabbf8901"
+      },
+      {
+        "command": [
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "predict",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/state",
+          "0bcdd3c95cb93bb32902e86a635d405600a31eb18c6d1372e9ceb13af67c1244",
+          "54415331446a5199eb504b1170e290a3d59130207fcc280285c93fead738d317b42a3486e526e0f7d2cd4d90b4755e504fc0c0e382875a99a49c0d3614b06eb014bcf863000000000000000101147b82c8fc93a1603ee5529df54bf2d85943048010b31855aff9a5c5c39d83bf1608d4432d4aa6733cfac3166d6a15f4326a9be1eaff33cb2167203353d1e346827dca2bf0e886ed3ccae9f741dd8bf313971d214d68d339c781709bd2e647ae92159b58f09a8f817348e12f35d69169d0056bdf083f5e562dd6a219f78f7785"
+        ],
+        "exit_code": 2,
+        "finished_utc": "2026-11-28T23:45:00.325997+00:00",
+        "label": "native-cold-predict",
+        "seconds": 0.14640338200842962,
+        "stderr_sha256": "2ebfa27fb242edf7eaca16f31bd87a478d7a4168e50cac827348b191e7545782",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "evidence-decimal-v1": [
+      {
+        "command": [
+          "/usr/bin/bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:51:53.768520+00:00",
+        "label": "preflight-before-edits",
+        "seconds": 0.05713128900970332,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fcef82d6bf4740a6bc4e479445c316988d8d8554e7f18720c3b116ed91c056c2"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "pft_",
+          "-j",
+          "2",
+          "--",
+          "--test-threads=2"
+        ],
+        "exit_code": 101,
+        "finished_utc": "2026-11-28T23:57:35.017097+00:00",
+        "label": "baseline-with-new-decimal-controls",
+        "seconds": 341.23219970500213,
+        "stderr_sha256": "3c74e4cacbcf4170d0bac5c6b9f1dd53b0ea47f2826d58b7f442e623045b8362",
+        "stdout_sha256": "811c73f580957b545d7b86084428f8d8d66d2058eced0d00fbb95e14a7d72c42"
+      },
+      {
+        "command": [
+          "/usr/bin/bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:57:35.054749+00:00",
+        "label": "preflight-after-edits",
+        "seconds": 0.03500600898405537,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fcef82d6bf4740a6bc4e479445c316988d8d8554e7f18720c3b116ed91c056c2"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+          "--edition",
+          "2021",
+          "--check",
+          "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs",
+          "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs",
+          "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-28T23:57:35.123126+00:00",
+        "label": "changed-rust-format",
+        "seconds": 0.06785509799374267,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "pft_",
+          "-j",
+          "2",
+          "--",
+          "--test-threads=2"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:02:46.563460+00:00",
+        "label": "fixed-original-and-decimal-controls",
+        "seconds": 311.4398581190035,
+        "stderr_sha256": "01fcd8e0a7117107a01954077be953771fcd900545369db820a79427fe5f7ce0",
+        "stdout_sha256": "1ee17a2d2c7d1e373716b5b3846d22b71f2f6c51f0b3512937757a39cc61d045"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--example",
+          "pft_historical_selected_readout",
+          "-j",
+          "2"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:03:14.143012+00:00",
+        "label": "fixed-native-build",
+        "seconds": 27.57865108997794,
+        "stderr_sha256": "ed4aca55b90914009a3a4202fabaabbd57496ff986d84178af27d8e37e4d4795",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/source/evidence/pft-historical-selected-readout-20261128/prepare_bundle.py",
+          "--archive",
+          "/home/qian-qi/chain-pft-historical-481716a03823.tar.gz",
+          "--executable",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "--output",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle-decimal-v1"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:03:14.373535+00:00",
+        "label": "prepare-exact-historical-bundle",
+        "seconds": 0.21817125100642443,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "013f472d492ae22baac34b7ecd1d11700b8dbcbdbfc1eff6f6f7d4bace2b52fa"
+      },
+      {
+        "command": [
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "init",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle-decimal-v1",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/state-decimal-v1",
+          "b24b9a7fb7d9391a1f7eee9d6847baef615434ecdf370881473f75f7e04c5232"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:03:14.631336+00:00",
+        "label": "fixed-native-init",
+        "seconds": 0.2559808969963342,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "70ef7ae646d692a6fefdd4736d189f4c3d42515592865bb8ec612ffa499f6194"
+      },
+      {
+        "command": [
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+          "predict",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/bundle-decimal-v1",
+          "/home/qian-qi/work/chain-pft-bridge-481716a03823/state-decimal-v1",
+          "b24b9a7fb7d9391a1f7eee9d6847baef615434ecdf370881473f75f7e04c5232",
+          "544153319775b3eff23b2ed066398f35e443dbda8d730037efa4127626d90a6c56e4d4f1337bd618a2f6bdba71ee536c81cc2865b5c2d950496f836a78cdf547b5660ee500000000000000010132c4c27e811c533f0eba82c2f0995a236fdeec23ee00285112fa8508a4f3a6bb16ca52049e01c1ce357f58c594683ea301c6f6d2e05b4889bd7d854a830053fdc4f9b2cbd837525109d7467002ff692a81017d41b5ab0fdcc261c9a7e1a7a309426df2ccec8b907e9aaae59a9ca698606f708f3c47cc83f24d5ac179ea213eda"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:03:14.767462+00:00",
+        "label": "fixed-native-cold-predict",
+        "seconds": 0.1354947359941434,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "24abb030d2797f82b5794de11e7adf009530faea2eba1552272bc1262515f63e"
+      },
+      {
+        "command": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--example",
+          "pft_historical_selected_readout",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-11-29T00:03:42.656257+00:00",
+        "label": "strict-clippy",
+        "seconds": 27.76051033101976,
+        "stderr_sha256": "68973c201d469efdb6e8dcb7259788e1950e7c3cfa1523dfc2efaedb7f8428ff",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "data": {
+    "archive_sha256": "f82a4f8d93ee940dff82c2c06a5c9492348bf6f589ae594d538aa40d42f79b28",
+    "candidate_bytes": 6330,
+    "candidate_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+    "contract_sha256": "c9312e832c0cbbe661a83f382ab02b210e703e9fa4db9be45067958e36f26a53",
+    "feature_packet_sha256": "2b9114a30d26f36ce6b20eea8e9f7ed3bae0b8926920b50325334e1524b1e6d1",
+    "feature_program_sha256": "c369c1393db613ff64b4b5e219e637d512e52d0841201bfb972f485cec9dfd1a",
+    "feature_shape": [
+      192,
+      41
+    ],
+    "normal_equation_reference": {
+      "candidate_sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae",
+      "consensus_credit_authorized": false,
+      "decision": "operator requests bounded historical research readout only",
+      "final_use_verified": false,
+      "independent_augmented_lstsq_atol": 1e-07,
+      "independent_augmented_lstsq_rtol": 1e-07,
+      "independent_efficacy_evaluation": false,
+      "max_weight_difference": 5.366818101038007e-13,
+      "numeric_profile": "trnm.pft.binary64-rounded-products-exact-sum-rne.v1",
+      "numpy_blas_bitwise_equal_to_exact_sum": false,
+      "numpy_blas_decisions_differ": 0,
+      "numpy_blas_max_abs_difference": 8.881784197001252e-16,
+      "numpy_version": "2.3.5",
+      "real_user_adoption": false,
+      "schema": "pft-historical-research-readout-review-v1",
+      "source_manifest_sha256": "d112e6770e0d85b4eb83319cdc9b8bd4818bc14deab2bccc67cfc6160c583d3a",
+      "training_reexecuted": false
+    },
+    "normalization_sha256": "3ef7898bda42b3a6bfbcfe2271cfe0435099a19da16d72978328f6ab3ef95a06",
+    "original_candidate_and_feature_packet_bytes_unchanged": true,
+    "request_id": "f8f052a00d0baec8e35324b3223116613d17190f1faccde4910d26d9c8632a6d",
+    "row_ids_sha256": "ac9f009399be53799982906be9688966c8cabdf87d00fd8900081216bfffffb1",
+    "source": "historical synthetic-source HCSN training caches; not real user trajectories",
+    "source_sha256": "d112e6770e0d85b4eb83319cdc9b8bd4818bc14deab2bccc67cfc6160c583d3a",
+    "time_semantics_sha256": "b069120ba03b60034c3a437bbc4ccfef5e42ae79251a90ff47528caa67a903ca",
+    "weight_sha256": "3ec311f81f5323c74e114e6433813b5dbc8ea90a3dc3d191bde48f42fa42f022",
+    "weights_shape": [
+      41,
+      3
+    ]
+  },
+  "limitations": [
+    "The prediction rows are from the retained training cache, not an independent holdout.",
+    "The native arithmetic profile intentionally differs from BLAS accumulation; 501 low-bit differences remain explicit.",
+    "The original feature program and raw neuronal state are not replayed.",
+    "The original Hepta request/permission/FinalUse and payment owners are not connected by this example.",
+    "No int257 proof is relabeled as an FP64 PFT proof.",
+    "The private SQLite I/O qualification profile remains unqualified; original PFT owner/content-cache guards are exercised.",
+    "Local Rust1.96 attempts ended in rustc SIGKILL before full native execution; separate ROG Rust1.95 observed runs are retained."
+  ],
+  "numeric_comparison": {
+    "elements": 576,
+    "execution_host_numpy_blas_bitwise_different_values": 501,
+    "execution_host_numpy_blas_max_abs_difference": 8.881784197001252e-16,
+    "execution_host_numpy_blas_reference_bytes_equal": false,
+    "execution_host_numpy_blas_sign_decisions_differ": 0,
+    "historical_training_host_blas_output_replayed": false,
+    "max_abs_difference_exact_sum": 0.0,
+    "profile": "trnm.pft.binary64-rounded-products-exact-sum-rne.v1",
+    "rounded_products_exact_sum_reference_bytes_equal": true
+  },
+  "original_native_json_sha256": "76765d9966196de21a046e1515d6708e43c63bb4cfb7577b0ea7bb3ed4c93251",
+  "original_test_prefix_byte_identical": true,
+  "preceding_local_attempts": {
+    "bytes": 31130,
+    "files": 15,
+    "path": "LOCAL_ATTEMPTS.json",
+    "sha256": "1452f45a31e741a2e24bbf51d58a7f7edd94fb226d5cc8751b5a9039e02a4b7f"
+  },
+  "profile": {
+    "environment": {
+      "CARGO_HOME": "/home/qian-qi/work/chain-pft-bridge-481716a03823/cargo",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/chain-pft-bridge-481716a03823/target",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTFLAGS": "-D warnings"
+    },
+    "exact_original_ci_profile": false,
+    "production_qualified": false,
+    "source_base_commit": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+    "sqlite_private_io_profile_qualified": false
+  },
+  "qualification": {
+    "bp_training_speedup_measured": false,
+    "consensus_credit_authorized": false,
+    "feature_program_executed": false,
+    "foundation_model_claim": false,
+    "full_runtime_dependency_closure_qualified": false,
+    "host_authorization_verified": false,
+    "independent_usefulness_evaluation": false,
+    "live_user_trajectory": false,
+    "native_sqlite_private_io_profile_qualified": false,
+    "original_hepta_final_use_integrated": false,
+    "payment_reconciled": false,
+    "production_activation": false,
+    "retained_historical_candidate_native_selected_readout_executed": true,
+    "whole_workspace_clippy_passed": false,
+    "whole_workspace_tests_passed": false
+  },
+  "raw_observation_archive": {
+    "baseline_directory": "evidence",
+    "bytes": 562477,
+    "includes_full_commands_stdout_stderr": true,
+    "includes_original_and_fixed_bundles": true,
+    "includes_original_failed_numeric_controls": true,
+    "includes_original_failed_owner_run": true,
+    "path": "native-observation-decimal-v1.tar.gz",
+    "repaired_directory": "evidence-decimal-v1",
+    "sha256": "6c7790ee20c844c8c96ab7015fe0aeafa532c1dcbab4363f09038dc40723bdfe"
+  },
+  "recorded_utc": "2026-11-29T00:06:29.255016+00:00",
+  "repaired": {
+    "changed_rustfmt_exit": 0,
+    "cold_predict_pid": 2841870,
+    "cold_process_wall_seconds": 0.1354947359941434,
+    "cooperative_deadline_checks": 772,
+    "initial_pid": 2841866,
+    "model_generation": 1,
+    "native_build_seconds": 27.57865108997794,
+    "native_executable": {
+      "bytes": 8102976,
+      "path": "/home/qian-qi/work/chain-pft-bridge-481716a03823/target/debug/examples/pft_historical_selected_readout",
+      "sha256": "eda58540fc248a9bce9eca3374345d08d8483a6bdf04f5f69cac0cc629b2ea95"
+    },
+    "other_library_tests_filtered": 1606,
+    "pft_controls_passed": 37,
+    "prediction_bytes_sha256": "16e2be9cede5e71b63e17a06baa8201a078c9128e5fd0bbdf6f163131750f001",
+    "prediction_shape": [
+      192,
+      3
+    ],
+    "reference_bytes_equal": true,
+    "selection_revision": 1,
+    "strict_clippy_exit": 0,
+    "strict_clippy_scope": [
+      "lib",
+      "pft_historical_selected_readout example"
+    ],
+    "strict_clippy_seconds": 27.76051033101976,
+    "test_body_seconds": 0.06,
+    "test_build_and_run_seconds": 311.4398581190035
+  },
+  "schema": "chain-historical-pft-decimal-native-observation-v1",
+  "source_base_commit": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+  "source_delta": [
+    {
+      "bytes": 5789,
+      "git_blob": "b39e0536cdbc4b5d3867836f0a9ae9572da4b026",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs",
+      "sha256": "12e25c2ba322bb74c8876a98100820c8da8b6976c1fe259b29a9c5de4616a719"
+    },
+    {
+      "bytes": 9347,
+      "git_blob": "84d9d87ad4b1e9050754b5764c504abe8fb33021",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs",
+      "sha256": "4bf14f9368618cc4355fcf2d23b5ebc7207a4c3074dfc357e0a42e419edc5ecc"
+    },
+    {
+      "bytes": 11771,
+      "git_blob": "9be0eb189cdd32a1c13938e0a017e727796b6c9e",
+      "path": "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
+      "sha256": "9e2343fa480779426b668f7dbee1a1a44e48a5813b44255a57bf85699eb2ced4"
+    },
+    {
+      "bytes": 6330,
+      "git_blob": "70a73fbf831b2cbe5b5a67956f017a921c6ee637",
+      "path": "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json",
+      "sha256": "001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae"
+    },
+    {
+      "bytes": 11933,
+      "git_blob": "b1bc14142e25fc8640cd372940d7c00b5768657f",
+      "path": "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py",
+      "sha256": "758128274a643548abb78ac6b82c1931ccfbe85185990b3c3c4f623ac2719855"
+    }
+  ],
+  "source_scope": "exact five source/fixture bytes on the selected-readout base; later documentation/source-map envelopes are outside the executed tree",
+  "toolchain": {
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "python_numpy": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\n2.3.5",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+  }
+}

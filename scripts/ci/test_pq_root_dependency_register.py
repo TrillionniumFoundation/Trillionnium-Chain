@@ -537,7 +537,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "b2d8f037a5f8da1812b8033e48779cb0191dbf7e7488d5d2f160bd157f978dd4")
+                         "95f95580b47d188d5a4328cc910627e7d0f2888d3c4758956c85b1656d970c2b")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -630,6 +630,8 @@ class ReviewedSourceTests(ContractCase):
         previous = deepcopy(current)
         previous["source_files_sha256"]["trillionnium/Cargo.toml"] = (
             PREVIOUS_SOURCE_PINS["trillionnium/Cargo.toml"])
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/src/lib.rs"] = (
+            "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d")
         canonical = json.dumps({
             "review_base_revision": previous["review_base_revision"],
             "source_files_sha256": previous["source_files_sha256"],
@@ -641,6 +643,10 @@ class ReviewedSourceTests(ContractCase):
         self.write()
         self.inspect_refuses("frozen reviewed snapshot")
         superseded = list(PREVIOUS_SOURCE_PINS.items())
+        superseded.append((
+            "trillionnium/crates/trnm-pon-node/src/lib.rs",
+            "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+        ))
         superseded.append((
             "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
             "4dc3fd4c60ee7548adb5b50f8658a8ff9529dcbbeae98bb590f03458a707f0a6",

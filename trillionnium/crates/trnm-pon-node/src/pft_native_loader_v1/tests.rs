@@ -170,3 +170,81 @@ fn parser_and_packet_allocation_limits_are_checked() {
 
 #[path = "adversarial_tests.rs"]
 mod adversarial_tests;
+
+#[test]
+fn decimal_tokens_preserve_independently_retained_binary64_bits() {
+    // The first four tokens include actual historical trained weights. The
+    // remaining controls exercise signed zero, ties-to-even and normal bounds.
+    for (raw, bits) in [
+        ("-0.049923862734365276", 0xbfa9_8f9e_db77_dae8),
+        ("1.2341369357799903", 0x3ff3_bf06_5f1f_5f12),
+        ("-4.9923862734365276e-2", 0xbfa9_8f9e_db77_dae8),
+        ("1.2341369357799903E+0", 0x3ff3_bf06_5f1f_5f12),
+        ("-0.0", 0x8000_0000_0000_0000),
+        ("0e0", 0x0000_0000_0000_0000),
+        (
+            "1.00000000000000011102230246251565404236316680908203125",
+            0x3ff0_0000_0000_0000,
+        ),
+        (
+            "1.00000000000000033306690738754696212708950042724609375",
+            0x3ff0_0000_0000_0002,
+        ),
+        ("2.2250738585072014e-308", 0x0010_0000_0000_0000),
+        ("1.7976931348623157e308", 0x7fef_ffff_ffff_ffff),
+    ] {
+        let value = json::parse(raw.as_bytes()).unwrap();
+        assert_eq!(real(&value).unwrap().to_bits(), bits, "{raw}");
+    }
+}
+
+#[test]
+fn decimal_fix_retains_integer_classification_and_strict_grammar() {
+    for (raw, value) in [
+        ("0", 0),
+        ("9007199254740993", 9_007_199_254_740_993),
+        ("18446744073709551615", u64::MAX),
+    ] {
+        assert_eq!(json::parse(raw.as_bytes()).unwrap().as_u64(), Some(value));
+    }
+    assert_eq!(
+        json::parse(b"-9223372036854775808").unwrap().as_i64(),
+        Some(i64::MIN)
+    );
+    for raw in ["1.0", "1e0", "-1", "18446744073709551616"] {
+        assert_eq!(json::parse(raw.as_bytes()).unwrap().as_u64(), None, "{raw}");
+    }
+    for raw in ["+1", "01", "-01", "1.", "1e", "1e+", "1e--1", "1_0"] {
+        assert_eq!(
+            json::parse(raw.as_bytes()),
+            Err(NativePftErrorV1::Json),
+            "{raw}"
+        );
+    }
+    assert_eq!(
+        real(&json::parse(b"2.225073858507201e-308").unwrap()),
+        Err(NativePftErrorV1::Numeric)
+    );
+}
+
+#[test]
+fn exact_historical_candidate_keeps_all_123_weight_bytes() {
+    // Exact retained training output: synthetic-source HCSN n8/seed17011,
+    // four original shards and 192 rows. This is not a live-user or utility claim.
+    const HISTORICAL: &[u8] = include_bytes!(
+        "../../../../../evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json"
+    );
+    let pin_literal = |value: &str| pin(&Value::String(value.into())).unwrap();
+    let candidate = pin_literal("001f322da2ac470f83a9e502971b79e47c0dca3baa9211fc4abd10ba10b115ae");
+    let contract = pin_literal("c9312e832c0cbbe661a83f382ab02b210e703e9fa4db9be45067958e36f26a53");
+    let parent = pin_literal("44532502094f9623841e0278f4e449f93bd235f28f8ceb3c26f6e7b526b92ec6");
+    let weights = pin_literal("3ec311f81f5323c74e114e6433813b5dbc8ea90a3dc3d191bde48f42fa42f022");
+    assert_eq!(hash(HISTORICAL), candidate);
+    let descriptor = inspect_selected_candidate(HISTORICAL, candidate, contract, parent).unwrap();
+    assert_eq!((descriptor.dimension, descriptor.outputs), (41, 3));
+    assert_eq!(descriptor.weight_sha256, weights);
+    let value = json::parse(HISTORICAL).unwrap();
+    let bytes = matrix(&value["weight"], 41, 3).unwrap();
+    assert_eq!(bytes.len(), 123 * 8);
+    assert_eq!(hash(&bytes), weights);
+}

@@ -1,0 +1,198 @@
+{
+  "decoded_sha256": "bfa7d7ac4219749a9c8e672f3ea3476a89c4628821ea083f1b4d3af122b1d940",
+  "envelope_sha256": "0111666594bd34067c5a532c9dd41ede9530e4917a152d5e6cdaa401ab8986c2",
+  "records": [
+    {
+      "bytes": 1937,
+      "name": "after-00.stderr",
+      "sha256": "62875bdeb86f733ab07155f22ca47aff9735545790a1141732416d9b42fa37c6"
+    },
+    {
+      "bytes": 0,
+      "name": "after-00.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 159,
+      "name": "after-01.stderr",
+      "sha256": "1560aebd9cf5ef78bc7aae3d7f056252386fe6f616277988d33373a8c6c8813f"
+    },
+    {
+      "bytes": 0,
+      "name": "after-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 132,
+      "name": "after-02.stderr",
+      "sha256": "a8011de86be4a4fe4ff68b8f81f2aef6804e776ebd85f77ea003096bac017305"
+    },
+    {
+      "bytes": 0,
+      "name": "after-02.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 117,
+      "name": "after-03.stderr",
+      "sha256": "0e22437086fa1a942c2ffc32ce883fd42084501353d5ae490237bb55c07aae84"
+    },
+    {
+      "bytes": 0,
+      "name": "after-03.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 106,
+      "name": "after-04.stderr",
+      "sha256": "bc884d6812cc1e24f5fd1a7a8b04cc06665af06ea00dc4a25bd189907de9917e"
+    },
+    {
+      "bytes": 0,
+      "name": "after-04.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "after-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6696,
+      "name": "after-05.stdout",
+      "sha256": "9820e2e11a891c81027408902f15ad2fcabb787271d8cea6d67dbf6ef8eb415c"
+    },
+    {
+      "bytes": 0,
+      "name": "after-06.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 25763,
+      "name": "after-06.stdout",
+      "sha256": "cdd0f638831d1721305fe907a6f0f9860a0aa1be19ee1ba55edcc7cf6ba3b3dc"
+    },
+    {
+      "bytes": 0,
+      "name": "after-07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8661,
+      "name": "after-07.stdout",
+      "sha256": "de35927b944711b7a95a934b385278848e04ec2ae8723dcc4ecf00c207235874"
+    },
+    {
+      "bytes": 2972,
+      "name": "after-commands.json",
+      "sha256": "0387bcb7a602d0469c9d62c7e41c698d97c260e50f3b6e07148d48d87808d571"
+    },
+    {
+      "bytes": 309,
+      "name": "before.json",
+      "sha256": "904e8cf617902dfbf847dc46273d89c5820a3378c14af89f5a8189513849052f"
+    },
+    {
+      "bytes": 5222,
+      "name": "before.stderr",
+      "sha256": "51095dc531004b168ed1098ff206d3ffea11f8d0cb06b3d73d088e1092b34d7c"
+    },
+    {
+      "bytes": 0,
+      "name": "before.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 304,
+      "name": "composition-before.json",
+      "sha256": "dc0622b660d3ed56bf7041d887ad0536fbf5e731af88df7b4c2336c6adddf0da"
+    },
+    {
+      "bytes": 3957,
+      "name": "composition-before.stderr",
+      "sha256": "fcc18229ddff3f63d2c6fe9c2ea630ee9a7d2c4b8e1f58893c184226b42c2e9a"
+    },
+    {
+      "bytes": 0,
+      "name": "composition-before.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 150,
+      "name": "final-00.stderr",
+      "sha256": "41c79c7d1897cc8088fc000ef305ce1c4ae8c27330dac03826fae5c0dd471c7a"
+    },
+    {
+      "bytes": 0,
+      "name": "final-00.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 117,
+      "name": "final-01.stderr",
+      "sha256": "f947494f2256dcd2e0e6cc7f669bf1d2b5b42471407f58fed3c9c3223d50aefb"
+    },
+    {
+      "bytes": 0,
+      "name": "final-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "final-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6696,
+      "name": "final-02.stdout",
+      "sha256": "a03912e8d2f4944a32e3b626937341c8ac7a772e570ad531dbbd75f74df64ed0"
+    },
+    {
+      "bytes": 0,
+      "name": "final-03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 175,
+      "name": "final-03.stdout",
+      "sha256": "09d0748e88c6baea790f3b46a525ba481d1de71d77b89f91221905f98284ca01"
+    },
+    {
+      "bytes": 0,
+      "name": "final-04.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "final-04.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1820,
+      "name": "final-commands.json",
+      "sha256": "348d06b38ac89986556171ecc2a154c8e5813836b6bfa1301d60de4ba3433c3d"
+    },
+    {
+      "bytes": 175,
+      "name": "preflight-before-edit.stdout",
+      "sha256": "09d0748e88c6baea790f3b46a525ba481d1de71d77b89f91221905f98284ca01"
+    },
+    {
+      "bytes": 1476,
+      "name": "source-review.json",
+      "sha256": "7ec0708440dd3164c27a6c049119fa015907dbf19e0f6acdc8b2d846fff3ed98"
+    },
+    {
+      "bytes": 213509,
+      "name": "sparse-original-restoration.json",
+      "sha256": "083a8ebfe3587f220aa7bc8d44b414014a0f9db8325a58d5b73c4b32e17b4864"
+    },
+    {
+      "bytes": 154001,
+      "name": "hosted-original-job-140963870759.log",
+      "sha256": "826fcaac616870b1158bd57d57b4f6ff8eabfc772e58a7e738a0e86c94821864"
+    }
+  ],
+  "schema": "trnm-pft-root-register-observation-index-v1",
+  "scope": "original local failures, intermediate failures, exact-source restoration, final controls, and original hosted repository-truth failure; no performance or security qualification"
+}

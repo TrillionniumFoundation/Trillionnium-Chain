@@ -1,0 +1,11 @@
+# Joint source inventory repair after existing PFT exports
+
+The published #1031 head preserves the original root/hash inventory fixes, then the real hosted repository-truth lane refuses the next joint-consensus stale lib.rs pin. Hosted jobs 141159001843 and 141159001912 report the same refusal. The complete head job log is retained here.
+
+Exactly one pin changes in the existing 23-source manifest. Removing the previously present 447-byte PFT declaration block recovers the original library; the other 22 source bytes match. The reader changes only its reviewed map literal. All original 35 test methods are byte-identical. Historical anchor, source scope, thresholds, 18 unknown environment inputs, 13 open obligations, 16 unproved cost points, HOLD/false/null qualification fields and the full frozen corpus remain.
+
+Baseline local reader: exit 2, SOURCE_DIGEST_MISMATCH. The first local control execution fails because a sparse checkout omitted one original Markdown file; that failure is retained. The exact original Git blob 440ee24b4095b240e346e4b320f82c7bad2dade7 was then restored. All 35 methods execute against the unchanged source: 58 failed subtests and three errors, caused by the old pin. This is not a count of 61 independent test methods.
+
+After the repair: 35/35 joint methods, 18/18 current-map controls and 8/8 CPQ controls pass. The full 2,642-path current reader passes with HOLD. The current overlay follows only the joint manifest, joint reader and sole plan; its path roster, frozen input hashes and qualification fields are unchanged. Independent review recomputes the canonical map and all source identities without rerunning tests.
+
+The raw archive reconstructs all retained original observations, including failures and the frozen before files. The 1.22 MB prior sole plan is referenced by its verified immutable Git commit/blob and SHA-256 instead of being duplicated. The index lists independent SHA-256 identities. These observations do not attest later modifications or a later complete hosted run. No Rust, Cargo graph, four-second window, CPU quota, attack population, threshold, original FinalUse or reward policy changes here. The separate pressure confirmation failure remains open.
