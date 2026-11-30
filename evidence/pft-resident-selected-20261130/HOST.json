@@ -1,0 +1,9 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "cpu_count": 9,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "resource_scope": "shared container; other team CPU experiments paused for fixed observation window; no CPU affinity, dedicated host or network/product qualification claimed",
+  "numpy_version": "2.3.5"
+}

@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "f34b0d80f13d584efbd72a0f301fbbf57d3c4704cadbe7c19da10d72e0e69035"
-EXPECTED_CURRENT_BLOBS_SHA256 = "288cce410be941c4417db55ea33efe92c7e373ae33c2addf79b11dfbf0708a1e"
+EXPECTED_MAP_SHA256 = "acddb123b57e66f4b6b9809433ab6778dd2695347e1597cd0d7880a4939d30a0"
+EXPECTED_CURRENT_BLOBS_SHA256 = "d75111296243426a5c36e670e21cc227e7b6ad2f8cf1297bb5fd953465c409a4"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -53,12 +53,15 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
     "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "scripts/ci/check_ci_contract.py",
+    "scripts/ci/ci_job.sh",
     "scripts/ci/hash_use_contract.py",
     "scripts/ci/pq_authority_effect_register.py",
     "scripts/ci/pq_lifetime_composition.py",
     "scripts/ci/pq_lifetime_current_v2.py",
     "scripts/ci/pq_root_dependency_register.py",
     "scripts/ci/run_from_zero_native.py",
+    "scripts/ci/test_ci_contract.py",
     "scripts/ci/test_legacy_activation_tail_diagnostic.py",
     "scripts/ci/test_pq_authority_effect_register.py",
     "scripts/ci/test_pq_proof_profile_binding.py",

@@ -1,0 +1,74 @@
+{
+  "complete_ci_source_contract": {
+    "exit_code": 0,
+    "receipt": "ci-count/full-ci-contract.json"
+  },
+  "complete_repository_checker": {
+    "exit_code": 0,
+    "receipt": "work/repository-final2.json"
+  },
+  "current_correspondence": {
+    "checked_paths": 2647,
+    "disposition": "HOLD",
+    "exit_code": 0,
+    "receipt": "work/current-final.json"
+  },
+  "final_example_build": {
+    "exit_code": 0,
+    "receipt": "work/example-final-debug0.json"
+  },
+  "final_native_tests": {
+    "failed": 0,
+    "filtered_out": 1608,
+    "ignored": 0,
+    "passed": 41,
+    "receipt": "work/native-final-retry2-debug0.json"
+  },
+  "final_strict_clippy": {
+    "effective_node_test_command_has_incremental": false,
+    "effective_node_test_command_has_strip_debuginfo": true,
+    "exit_code": 0,
+    "receipt": "work/clippy-final-env-debug0.json"
+  },
+  "final_use_verified": false,
+  "format": {
+    "exit_code": 0,
+    "receipt": "work/format-final.json"
+  },
+  "independent_efficacy_evaluation": false,
+  "lane_contract_methods": {
+    "passed": 16,
+    "receipt": "ci-count/lane-controls.json",
+    "skipped": 0
+  },
+  "live_user_trajectory": false,
+  "measurement": {
+    "checkpoints_per_call": 772,
+    "exact_output_elements": 576,
+    "failures": 0,
+    "measured_children": 84,
+    "source_scope": "retained historical synthetic-source training features",
+    "warmup_children": 8
+  },
+  "native_source_inventory": {
+    "exit_code": 0,
+    "receipt": "work/inventory-final.json"
+  },
+  "native_training_executed": false,
+  "original_collector_methods": {
+    "passed": 18,
+    "receipt": "ci-count/collector-original.json",
+    "skipped": 0
+  },
+  "original_metadata_controls": {
+    "disposition": "PASS_METADATA_ONLY",
+    "passed": 131,
+    "receipt": "work/metadata-final.json",
+    "skipped": 0
+  },
+  "original_profile_qualification": false,
+  "production_activation": false,
+  "schema": "pft-resident-selected-validation-observation-v1",
+  "useful_work_reward_authorized": false,
+  "whole_node_suite_executed": false
+}

@@ -17,7 +17,9 @@ use trnm_data_availability::cell::{
 };
 use trnm_pon_node::{
     pft_native_loader_v1 as loader, pft_readout_f64_v1 as core,
-    pft_selected_readout_v1::predict_selected_pft,
+    pft_selected_readout_v1::{
+        predict_selected_pft, PftResidentSelectedReadoutV1, MAX_RESIDENT_PFT_WEIGHT_BYTES,
+    },
 };
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -100,12 +102,34 @@ fn expectations(document: &Value) -> Result<loader::PftNativeExpectationsV1> {
 
 fn run() -> Result<Value> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() < 5 || !matches!(args[1].as_str(), "init" | "predict") {
-        return Err("usage: pft_historical_selected_readout init|predict BUNDLE STATE EXPECTED_SHA256 [EXTERNAL_FLOOR_HEX]".into());
+    if args.len() < 5
+        || !matches!(
+            args[1].as_str(),
+            "init" | "predict" | "predict-repeat" | "predict-resident"
+        )
+    {
+        return Err("usage: pft_historical_selected_readout init|predict|predict-repeat|predict-resident BUNDLE STATE EXPECTED_SHA256 [EXTERNAL_FLOOR_HEX] [REPETITIONS]".into());
     }
     let initialize = args[1] == "init";
-    if args.len() != if initialize { 5 } else { 6 } {
+    let repeated = matches!(args[1].as_str(), "predict-repeat" | "predict-resident");
+    if args.len()
+        != if initialize {
+            5
+        } else if repeated {
+            7
+        } else {
+            6
+        }
+    {
         return Err("exact mode arguments required".into());
+    }
+    let repetitions = if repeated {
+        args[6].parse::<usize>()?
+    } else {
+        1
+    };
+    if !(1..=256).contains(&repetitions) {
+        return Err("research repetition bound exceeded".into());
     }
     let bundle = PathBuf::from(&args[2]);
     let state = PathBuf::from(&args[3]);
@@ -246,25 +270,41 @@ fn run() -> Result<Value> {
     let features = read(&bundle.join("features.json"), 16 * 1024 * 1024)?;
     let deadline = Instant::now() + Duration::from_secs(30);
     let mut checks = 0_u64;
-    let output = predict_selected_pft(
-        CellAdoptionUseV1 {
+    let resident = args[1] == "predict-resident";
+    let mut cache = PftResidentSelectedReadoutV1::new(MAX_RESIDENT_PFT_WEIGHT_BYTES)
+        .map_err(|error| format!("resident configuration refused: {error:?}"))?;
+    let started = Instant::now();
+    let mut last = None;
+    let mut original_bytes = None;
+    for _ in 0..repetitions {
+        let choice = CellAdoptionUseV1 {
             owner: &mut owner,
             snapshot: &floor,
             execution: &execution,
-        },
-        &candidate,
-        &features,
-        &expected,
-        || {
+        };
+        let check_current = || {
             checks += 1;
             Instant::now() < deadline
-        },
-    )
-    .map_err(|error| format!("original selected readout refused: {error:?}"))?;
+        };
+        let output = if resident {
+            cache.predict_selected(choice, &candidate, &features, &expected, check_current)
+        } else {
+            predict_selected_pft(choice, &candidate, &features, &expected, check_current)
+        }
+        .map_err(|error| format!("original selected readout refused: {error:?}"))?;
+        let bytes = output.prediction().to_le_bytes();
+        if original_bytes.as_ref().is_some_and(|first| first != &bytes) {
+            return Err("repeated immutable research output changed".into());
+        }
+        original_bytes.get_or_insert(bytes);
+        last = Some(output);
+    }
+    let readout_wall_ns = started.elapsed().as_nanos();
+    let output = last.ok_or("missing bounded readout")?;
     if owner.snapshot()? != floor {
         return Err("selection changed during research call".into());
     }
-    Ok(json!({
+    let mut result = json!({
         "phase":"cold-predict", "pid":std::process::id(),
         "version_commitment_sha512":hex::encode(output.version_commitment()),
         "selection_revision":output.selection_revision(),
@@ -282,7 +322,21 @@ fn run() -> Result<Value> {
         "feature_program_executed":false, "live_user_trajectory":false,
         "runtime_closure_complete":false, "host_authorization_verified":false,
         "consensus_credit_authorized":false, "production_activation":false
-    }))
+    });
+    if repeated {
+        result["schema"] = "trnm-pft-repeated-selected-observation-v1".into();
+        result["phase"] = "repeated-predict".into();
+        result["readout_mode"] = if resident {
+            "resident-model-v1"
+        } else {
+            "original-v1"
+        }
+        .into();
+        result["readout_repetitions"] = repetitions.into();
+        result["readout_wall_ns"] = serde_json::to_value(readout_wall_ns)?;
+        result["resident_weight_bytes"] = cache.retained_weight_bytes().into();
+    }
+    Ok(result)
 }
 
 fn main() {
