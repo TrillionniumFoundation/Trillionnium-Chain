@@ -1733,13 +1733,14 @@
     {
       "id": "node/history-cte-held-acquire-fold-64",
       "node_integration_complete": false,
-      "scope": "Separate fixed private 64-row continuation composes the original typed SQLite projection and HIA fold after SELECT finalize and before COMMIT. Delays bounded result publication until acknowledged CLOSE; fixed provider authority and prior interfaces unchanged. No live Node or package retirement.",
+      "scope": "Separate fixed private 64-row continuation composes the original typed SQLite projection and HIA fold after SELECT finalize and before COMMIT. Delays bounded result publication until acknowledged CLOSE; fixed provider authority and prior interfaces unchanged. Separate disposable WAL test observes real lock cleanup and continued read ownership after SELECT finalization. No live Node or package retirement.",
       "source": "hia/src/node/history_cte_acquire_fold_64.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_node_history_cte_held_fold_64.py",
         "hia/tests/rust_history_cte_held_fold_reference.rs",
-        "hia/platform/history_cte/fixture_host_fold_64.py"
+        "hia/platform/history_cte/fixture_host_fold_64.py",
+        "hia/platform/history_cte/fixture_host_fold_file.py"
       ]
     },
     {

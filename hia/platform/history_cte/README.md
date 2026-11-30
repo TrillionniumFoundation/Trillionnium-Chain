@@ -182,3 +182,20 @@ full 64-row/3-row folded outputs plus the empty refusal. It must pass in
 qualification; system SQLite smoke results do not replace it.
 
     python3 -B -m unittest -v hia.tests.test_node_history_cte_held_fold_64
+
+The same locked-provider test separately runs the unchanged native fold
+against a single disposable WAL file. Its fixture carrier maps only the
+verified synthetic open request to its own fresh file and sets the Node's
+5-second busy timeout using the existing provider ABI; it forwards every
+native SQL request and SQLite reply. A distinct peer process holds an
+ordinary write transaction. Real `SQLITE_BUSY` on the fixture's first write
+returns no fold and native FINALIZE/CLOSE leave zero handles for reset.
+After the peer rolls back, a fresh continuation retries on the same inode.
+
+Once HIA has finalized SELECT but before it sends COMMIT, the peer commits
+an unrelated marker. A TRUNCATE checkpoint reports a busy held snapshot and
+uncopied frames. After acknowledged COMMIT and CLOSE, the exact folded bytes
+match the retained three-row result and the checkpoint succeeds. The test
+reopens the file and confirms the peer's committed marker. The witness does
+not open a Node database, add provider operations, or move the retry policy
+to production.

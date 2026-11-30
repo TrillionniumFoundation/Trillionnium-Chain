@@ -22,6 +22,7 @@ from hia.tests import test_node_history_cte_interrupt as protocol
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "hia/src/node/history_cte_acquire_fold_64.hepta"
 HOST = ROOT / "hia/platform/history_cte/fixture_host_fold_64.py"
+FILE_HOST = HOST.with_name("fixture_host_fold_file.py")
 REFERENCE = Path(__file__).with_name("rust_history_cte_held_fold_reference.rs")
 MODE = {0: (64, 0), 1: (3, 63), 2: (0, 66)}
 DB, STMT = 601, 703
@@ -186,3 +187,28 @@ class HeldHistoryCte(unittest.TestCase):
                         ops += [3] if status else [5, 7, 9, 3]
                         self.assertEqual([row[1] for row in actual["log"]], ops)
                         self.assertEqual(actual["log"][-1], [11 if status else 7, 3, 24, 0])
+                    request = dict(reader=[str(native.library), native.artifact_sha256],
+                                   provider=[str(provider), provider_pin])
+                    got = subprocess.run([sys.executable, "-I", "-S", "-B", str(FILE_HOST)],
+                                         input=json.dumps(request), capture_output=True,
+                                         text=True, timeout=30)
+                    self.assertEqual((got.returncode, got.stderr), (0, ""))
+                    self.assert_file_observation(json.loads(got.stdout), expected[1][1])
+
+    def assert_file_observation(self, file, exact_output):
+        self.assertEqual(file["refused"], dict(status=100, released=0, sql=[SQL[0]], result=None,
+            log=[[1, 2, 24, 0], [2, 5, 24, 0], [4, 7, 24, 5], [9, 9, 24, 5], [10, 3, 24, 0]]))
+        recovered = file["recovered"]
+        self.assertEqual((recovered["status"], recovered["released"], recovered["result"]),
+                         (0, 0, exact_output.hex()))
+        self.assertEqual(recovered["sql"], list(SQL))
+        self.assertEqual(recovered["log"][-6:], [[4, 7, 24, 101], [6, 9, 24, 0],
+            [2, 5, 24, 0], [4, 7, 24, 101], [6, 9, 24, 0], [7, 3, 24, 0]])
+        [held] = file["checkpoint_held"]
+        busy, frames, copied = held
+        self.assertEqual(busy, 1)
+        self.assertGreater(frames, copied)
+        self.assertGreaterEqual(copied, 0)
+        self.assertEqual(file["checkpoint_after"], [0, 0, 0])
+        self.assertEqual((file["timeout_controls"], file["durable"], file["journal"]),
+                         ([5000, 5000], [1], ["wal"]))

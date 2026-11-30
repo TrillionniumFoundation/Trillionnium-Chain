@@ -14,7 +14,7 @@ base = module_from_spec(spec)
 spec.loader.exec_module(base)
 
 
-def drive(reader, provider, mode):
+def drive(reader, provider, mode, *, fixture_dispatch=None):
     transport = base.fixture.transport
     ptr, u64 = ctypes.c_void_p, ctypes.c_uint64
     step = transport.bind(reader, "f0", u64, ptr, u64, ptr, u64, ptr, u64)
@@ -58,7 +58,13 @@ def drive(reader, provider, mode):
                 if len(statements) >= len(base.SQL) or pin != base.SQL[len(statements)]:
                     raise ValueError("Outside the six existing SQL literals")
                 statements.append(pin)
-            length = fetch(owner, op, addr + 256, size, response, len(response))
+            if fixture_dispatch is None:
+                length = fetch(owner, op, addr + 256, size, response, len(response))
+            else:
+                # The isolated file witness replaces only the verified synthetic
+                # open target; it cannot supply SQL or a successful reply.
+                request = ctypes.string_at(addr + 256, size)
+                length = fixture_dispatch(owner, fetch, phase, op, request, response)
             if not 24 <= length <= len(response):
                 raise ValueError("Unrecognized mechanical provider response")
             raw = ctypes.string_at(response, length)
