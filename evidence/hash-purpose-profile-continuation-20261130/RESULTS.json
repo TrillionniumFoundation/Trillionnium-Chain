@@ -1,0 +1,69 @@
+{
+  "parent_commit": "84391b147bca0b183a1108f2a7439c7e8b910fc3",
+  "parent_tree": "ffe604c2e1fee6e64b0597b94549c95b54451e88",
+  "scope": "reviewed_source_identity_continuation_only",
+  "original_hosted": {
+    "head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+    "tree": "d52b633e616e02dd61d7ef61588fb47e6810ef32",
+    "run": 46346496454,
+    "jobs": [
+      141609879222,
+      141609879659
+    ],
+    "hash_test_methods_each": 33,
+    "failures_each": 1,
+    "errors_each": 1,
+    "both_full_artifacts_retained": true
+  },
+  "before_local": {
+    "hash_test_methods": 33,
+    "failures": 1,
+    "errors": 1
+  },
+  "after": {
+    "hash_test_methods_passed": 33,
+    "cpq_current_guard_methods_passed": 8,
+    "named_metadata_methods_passed": 131,
+    "named_current_methods_passed": 18,
+    "named_frozen_methods_passed": 113,
+    "named_test_failures": 0,
+    "named_test_errors": 0,
+    "named_test_skips": 0,
+    "current_source_paths_checked": 2647,
+    "cpq_original_profile_contracts_checked": true,
+    "current_source_status": "HOLD",
+    "hash_source_status": "HOLD_NO_GO",
+    "preflight_packages": 26,
+    "patch_check": "PASS"
+  },
+  "preservation": {
+    "validators_ast_identical_except_reviewed_pins": true,
+    "33_original_test_methods_unchanged": true,
+    "hash_use_semantics_unchanged": true,
+    "source_count": 31,
+    "changed_source_row": [
+      "config/pon/pq-proof-profile-binding-v1.json"
+    ],
+    "corpus_changed_existing_rows": [
+      "config/pon/hash-use-contract-v1.json",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "scripts/ci/hash_use_contract.py"
+    ],
+    "frozen_inputs_unchanged": true,
+    "corpus_additions_unchanged": true,
+    "qualification_unchanged": true,
+    "sole_plan_old_bytes_exact_suffix": true
+  },
+  "local_partial_checkout_observation": "The first full CPQ current-reader call failed on an absent historical README; both historical evidence README blobs were then hydrated at exact #1043 and the unchanged reader passed. The failed local stream remains retained.",
+  "limitations": {
+    "native_tests_executed": false,
+    "strict_clippy_executed": false,
+    "new_commit_hosted_ci_required": true,
+    "whole_chain_pq_qualified": false,
+    "useful_learning_verified": false,
+    "hepta_final_use_verified": false,
+    "reward_authorized": false,
+    "consensus_credit_authorized": false,
+    "production_activation": false
+  }
+}
