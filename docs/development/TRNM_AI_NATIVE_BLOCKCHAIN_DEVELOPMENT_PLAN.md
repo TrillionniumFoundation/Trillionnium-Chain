@@ -16670,3 +16670,56 @@ and updates this plan's existing identity. The 2,613 frozen source pins,
 qualification fields remain unchanged. The exact committed successor still
 requires its original hosted gates. See the
 [source-control review and retained failures](../../evidence/legacy-tail-source-control-20261129/README.md).
+
+## 2026-11-29: curve25519-dalek security dependency continuation
+
+The original quality artifact at `1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd`
+refused both native and fuzz dependency graphs for `RUSTSEC-2026-0620` in
+`curve25519-dalek 5.0.0`. The [upstream advisory](https://github.com/dalek-cryptography/curve25519-dalek/issues/934)
+describes incorrect AVX-512 scalar-multiplication outputs and the fixed 5.1.0
+release. This evidence does not establish that this Chain build selected the
+affected backend or that an unrelated Hepta policy failure has the same cause.
+
+Normal Cargo resolution updates only the version and registry checksum of that
+package in `trillionnium/Cargo.lock` and `tests/fuzz/Cargo.lock`. The downloaded
+366,637-byte 5.1.0 archive matches SHA256
+`94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f`
+and upstream VCS `d0d2dd7863decd4db8e05d7c575c16cdca94b83b`. Its minimum Rust
+version remains 1.85.0; this repository retains its pinned Rust 1.95.0, manifests,
+dependency features, backend selection, profiles and dependency policy. The first
+offline fuzz update lacked the existing libfuzzer-sys index entry and failed;
+the subsequent normal registry resolution and locked fetch completed. Preserve
+that original refusal and both successful normal resolution logs.
+
+Current source mappings rebind the reviewed lock bytes through the existing
+root/composition, joint, W1 lifetime and W1 implementation readers. The current
+corpus records both lockfiles as replacements of existing frozen paths: 59
+replacements, 2,613 frozen pins and 34 additions retain the 2,647-path union.
+The historical maps, readers, observations, deadlines, proof obligations and all
+HOLD/false/null qualification values retain their semantics. Add an independent
+dalek rollback refusal alongside the retained rustix refusal. Original source
+guards, signature compatibility tests and both dependency-policy graphs remain
+required on the exact final candidate. No pressure, useful-work, learning or
+whole-chain security qualification follows from this dependency update.
+
+## 2026-11-29: integrate security and legacy-tail source controls
+
+This candidate combines the reviewed dependency update from PR #1038
+(`09fe1af870afc847875e25b6cf0090c7912fb946`) with the exact source-control
+tests in #1039 and the truthful deadline completion semantics in #1040
+(`d774428c05efc56d4a7e9e22b432e1a02077e60d`). The two Cargo lockfiles retain
+the normal resolved 5.1.0 bytes from #1038. No dependency is newly resolved,
+no original assertion is removed, and the #1039 legacy-tail test bytes remain
+unchanged. Both preceding plan entries remain historical observations;
+their per-stage replacement counts are not rewritten.
+
+The combined current corpus has 60 replacements: #1039's 58 plus both original
+lockfile paths. Its 2,613 frozen pins, 34 additions and 2,647-path union remain
+unchanged. Only reviewed current bytes and their independent readers are
+rebound. Historical maps, proof obligations, activation, source custody,
+native pressure thresholds and the four-second confirmation target retain
+their meanings. Full original controls and current dependency policy remain
+required on this exact combined candidate. The separate execution record
+under `evidence/security-tail-integration-20261129` preserves actual passes,
+failures and source identities. This source continuation does not certify
+model usefulness, confirmation performance or production activation.
