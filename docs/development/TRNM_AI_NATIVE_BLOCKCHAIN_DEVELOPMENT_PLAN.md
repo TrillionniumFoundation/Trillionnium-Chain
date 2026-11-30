@@ -1,3 +1,33 @@
+# 2026-11-30 — Preserve hash-purpose inspection after the selected-profile mapping continuation
+
+The exact #1042 source `fac333f1ba9c0c376a0987f65bb2a8181a437130`
+reaches the original CPQ1 hash-purpose control suite on both hosted architectures,
+then stops with one error and one failed assertion among 33 methods. The retained
+run is `46346496454`; jobs `141609879222` (ARM64) and `141609879659`
+(X64) identify the same stale declared source:
+`config/pon/pq-proof-profile-binding-v1.json`. Both original workflow artifacts,
+their archive digests, exact-source receipts and unedited command streams are
+retained in `evidence/hash-purpose-profile-continuation-20261130/`.
+
+The existing profile JSON changed only its mapping-contract byte count and
+SHA-256, from 51,950 bytes / `cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939`
+to 52,806 bytes / `d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176`.
+Its actual profile, image, FRI parameters, exclusions and theorem limitations
+remain identical. The other 30 declared sources match their existing pins.
+The reviewed 31-path source map now records that one existing JSON identity;
+the independent literal is updated after this explicit source review. The
+19-use semantic digest and every original validator and test remain unchanged.
+This does not enable automatic repinning or transfer any security qualification.
+
+The current corpus correspondence follows only the three changed existing source
+rows: the hash-purpose manifest, its reader and this sole plan. It preserves the
+2,613 frozen pins, 60 replacement paths, 34 additions, 2,647-path union and all
+original authority and qualification values. The hash-purpose controls, current
+source reader and mandatory named metadata controls are recorded in this evidence;
+new native hosted CI must still complete on the resulting commit. Passing these
+source checks cannot qualify cryptography, useful-learning rewards, Hepta FinalUse,
+consensus credit, production activation, or the unchanged native performance gates.
+
 # 2026-11-29 — Replay original frozen inputs and CPU cap in archived evaluation readback
 
 At exact source `fac333f1ba9c0c376a0987f65bb2a8181a437130`, the archived paired

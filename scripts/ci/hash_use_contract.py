@@ -38,10 +38,14 @@ REVIEWED_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa6
 # in lib.rs. Removing their exact 447-byte declaration block recovers the
 # previously reviewed lib.rs hash; every prior hash-use implementation remains
 # unchanged. The new PFT modules are outside this 19-use semantic inventory.
+# The 2026-11-30 continuation binds the existing selected-profile mapping
+# reference after its already-reviewed mapping source changed. Only that JSON
+# pin changes; its other fields and the remaining 30 source inputs are identical.
+# The 19-use semantic identity is unchanged; inspect never regenerates pins.
 # This literal binds the same 31-path map; inspect never regenerates it.
 # New exported APIs remain outside these declared uses and do not acquire
 # whole-callgraph coverage. The selected upstream profile remains withdrawn.
-REVIEWED_SOURCE_MAP_SHA256 = "4a76e03bd6493ccd78e85bc86e04a38f455f99edddf81415b261c9d5e8a81061"
+REVIEWED_SOURCE_MAP_SHA256 = "9bc3c36e87e10fccdea567f3cefdafb74c2f9cc827d49ff6aa798f2c2c3346e4"
 
 USES = {
     "model-legacy-root": "model",
