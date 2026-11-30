@@ -42,7 +42,6 @@ jobs:
     timeout-minutes: 5
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      TRNM_DEV_FUNDED_CONTROL_ROOT: ${{ runner.temp }}/funded-owned-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -66,11 +65,15 @@ jobs:
       - name: Check unchanged project boundary
         run: bash scripts/project-preflight.sh --audit
       - name: Retain the original namespace boundary before controls
+        env:
+          TRNM_DEV_FUNDED_CONTROL_ROOT: ${{ runner.temp }}/funded-owned-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           python3 -B - <<'PY'
           import json, os, pathlib, subprocess
           out = pathlib.Path(os.environ["TRNM_DEV_FUNDED_CONTROL_ROOT"])
           out.mkdir(exist_ok=False)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"TRNM_DEV_FUNDED_CONTROL_ROOT={out}\n")
           command = ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"]
           observed = subprocess.run(command, capture_output=True, text=True, timeout=10)
           record = {"schema": "trnm-funded-owned-kernel-observation-v1",

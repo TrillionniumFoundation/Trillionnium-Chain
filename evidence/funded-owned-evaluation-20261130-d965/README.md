@@ -113,3 +113,13 @@ or production. No learning reward, consensus credit, monetary authority or
 automatic redispatch flag is enabled. Positive execution remains blocked on
 the observed local hosts; a matching structural archive is never promoted to
 live authority.
+
+## First published workflow observation
+
+Commit `2ce2de1d0ef412755bd5e3dd07ea2195b2a6a2ce` produced workflow run
+`46539688794` with conclusion failure and zero jobs. The capture path expression
+used the runner context at job-level env, where that context is unavailable.
+The same path is now defined at step-level env and exported through GITHUB_ENV
+for subsequent controls and artifact retention. No test, isolation flag, budget
+or assertion changes. This configuration failure observed no funded payload and
+cannot qualify either positive execution or a process-level refusal.

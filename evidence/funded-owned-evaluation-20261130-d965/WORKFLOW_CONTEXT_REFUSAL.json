@@ -1,0 +1,14 @@
+{
+  "schema": "trnm-funded-owned-workflow-refusal-v1",
+  "commit": "2ce2de1d0ef412755bd5e3dd07ea2195b2a6a2ce",
+  "run_id": 46539688794,
+  "event": "push",
+  "conclusion": "failure",
+  "total_jobs": 0,
+  "diagnosis": "runner context was placed in job-level env; moved unchanged capture path to step-level env and GITHUB_ENV",
+  "payload_executed": false,
+  "process_accounting_qualified": false,
+  "original_tests_changed": false,
+  "original_namespace_changed": false,
+  "original_budgets_changed": false
+}
