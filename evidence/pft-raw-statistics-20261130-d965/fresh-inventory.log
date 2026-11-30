@@ -1,0 +1,23 @@
+distributed source inventory: PASS
+distributed source inventory: PASS
+ .../trnm-pon-node/examples/support/distributed_source_inventory.rs | 7 +++++++
+ 1 file changed, 7 insertions(+)
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+index 3f49394..d3fc4f7 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+@@ -238,6 +238,13 @@ pub const FILES: &[(&str, &[u8])] = &[
+             "/../../../config/pon/performance-six-axis-v1.json"
+         )),
+     ),
++    (
++        "config/pon/pft-raw-statistics-profile-v1.json",
++        include_bytes!(concat!(
++            env!("CARGO_MANIFEST_DIR"),
++            "/../../../config/pon/pft-raw-statistics-profile-v1.json"
++        )),
++    ),
+     (
+         "config/pon/post-quantum-transition-v1.json",
+         include_bytes!(concat!(
+db64ebc2299567f144f6303689732df056aea62a7abb8bd5c3ab2684ec43c232  trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs

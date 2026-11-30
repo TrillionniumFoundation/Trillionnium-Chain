@@ -1,0 +1,39 @@
+{
+  "schema": "trnm-pft-recovery-github-ci-observations-v1",
+  "scope": "observed GitHub job logs and metadata at the named earlier commit; later commits require their own CI",
+  "head_sha": "a95502fad6101ea4b4097f65ec4085c61725489c",
+  "paired": {
+    "run_id": 46531323813,
+    "job_id": 142245694376,
+    "conclusion": "success",
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46531323813/job/142245694376",
+    "raw_log_sha256": "83feac47fffa7812aeb9d9020bdef60b2d18e552a74f82bee034efe11f30b86c",
+    "development_methods": 110,
+    "pft_method_counts": [
+      15,
+      16,
+      17,
+      7,
+      12
+    ],
+    "pft_methods": 67,
+    "project_preflight_passed": true,
+    "source_unchanged_checks_passed": true
+  },
+  "current_source": {
+    "run_id": 46531323807,
+    "job_id": 142245693939,
+    "conclusion": "failure",
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46531323807/job/142245693939",
+    "raw_log_sha256": "9c450524dad4ba4e1f25af72a8d630553b673a18fc41ce2579da8897e01fadfd",
+    "named_controls": 131,
+    "named_controls_passed": true,
+    "current_declared_paths": 2647,
+    "declared_correspondence_passed": true,
+    "qualification_status": "HOLD",
+    "failed_stage": "unchanged generated-inventory policy",
+    "failure": "distributed native source inventory differs; refresh before freezing source",
+    "subsequent_fix": "regenerate the inventory to include config/pon/pft-raw-statistics-profile-v1.json and update its current-source binding"
+  },
+  "production_activation": false
+}

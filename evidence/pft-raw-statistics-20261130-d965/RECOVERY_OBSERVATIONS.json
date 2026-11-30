@@ -37,11 +37,23 @@
     "idempotency_key": "chain-d965-recovery-complete-fixtures-and-retest-20261130-v1",
     "job_id": null,
     "state": "UNKNOWN_AFTER_MCP_TIMEOUT",
-    "automatic_replay": false
+    "automatic_replay": false,
+    "artifact_readback": {
+      "results_sha256": "874796e8233b37b07e958e7f936fc81c0a4c4effdd20c863d48b5a78b82ac445",
+      "pft_methods": 67,
+      "pft_exit_code": 0,
+      "development_methods": 110,
+      "development_exit_code": 1,
+      "development_errors": 11,
+      "error_scope": "retained historical, released-pair and inline-source fixture directories absent from sparse checkout",
+      "controller_job_identity_recovered": false,
+      "raw_logs_retained": "recovery-tests-v2/"
+    }
   },
   "later_access": {
-    "ssh_reads": "connection closed",
-    "durable_inventory": "source entry bound exceeded"
+    "intermittent_ssh_reads_recovered": true,
+    "durable_inventory": "source entry bound exceeded",
+    "unknown_job_replayed": false
   },
   "source_sha256": {
     "reader": "209f53dfe0a62292601f158150ce77d45b35b11f96a779a219bcec80206d4301",
@@ -49,5 +61,27 @@
     "profile": "4696492b296826750d874b20f5bbe77023ecb3f0440a96918e232fbabeb51600",
     "runner": "15cec4902c43efce891166d6f12a907fe9b1bfd91d09d7d91f679c12136fe880"
   },
-  "production_activation": false
+  "production_activation": false,
+  "historical_readback": {
+    "job_id": "1a22eacab95-4d5a-205",
+    "state": "succeeded",
+    "exit_code": 0,
+    "receipt": "recovered-historical-run-v1/HISTORICAL_RAW_OBSERVATIONS.json",
+    "receipt_sha256": "c6168898b9544fcf07c91e0541deb99b7069c1c62c3fecfeb8a2c84e1b7dd93e",
+    "cases": 7,
+    "expected_outcomes_observed": 7,
+    "source_stable": true,
+    "raw_receipts_retained": true,
+    "training_rerun": false,
+    "original_forward_rerun": false
+  },
+  "generated_inventory": {
+    "job_id": "1a22eb0ebef-4d5a-207",
+    "state": "succeeded",
+    "exit_code": 0,
+    "sha256": "db64ebc2299567f144f6303689732df056aea62a7abb8bd5c3ab2684ec43c232",
+    "change": "one seven-line include entry for the new raw-statistics profile",
+    "generator_and_check_unmodified": true,
+    "log": "fresh-inventory.log"
+  }
 }
