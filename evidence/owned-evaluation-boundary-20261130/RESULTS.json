@@ -1,0 +1,75 @@
+{
+  "after": {
+    "collector_controls_passed": 18,
+    "current_metadata_controls_passed": 18,
+    "current_source_paths_checked": 2647,
+    "current_source_status": "HOLD",
+    "development_controls_passed": 110,
+    "errors": 0,
+    "exact_parent_preimages": 6,
+    "expected_failures": 0,
+    "failures": 0,
+    "frozen_metadata_controls_passed": 113,
+    "original_collector_methods_unchanged": 16,
+    "original_development_controls_passed": 89,
+    "owned_controls_passed": 21,
+    "passing_receipt_labels": [
+      "final-preflight",
+      "final-development-controls-hydrated",
+      "new-collector-controls",
+      "final-current-corpus",
+      "final-cpq-current-source",
+      "final-metadata-controls",
+      "new-legacy-escape"
+    ],
+    "patch_applied_source_files_match": 8,
+    "preflight_packages": 26,
+    "required_named_metadata_controls_passed": 131,
+    "skips": 0
+  },
+  "before": {
+    "historical_successful_and_timed_out_leaders_left_detached_children": true,
+    "operator_ambient_startup_and_missing_identity_failure_count": 2,
+    "original_collector_deadline_first_strict_reader_error_count": 1,
+    "probe_reaped_only_its_owned_adopted_children": true
+  },
+  "limits": {
+    "consensus_credit_authorized": false,
+    "cost_completeness_verified": false,
+    "cpu_budget_enforced": false,
+    "execution_authenticated": false,
+    "final_use_authorized": false,
+    "funded_contract_bound": false,
+    "learning_gain_verified": false,
+    "local_native_rust_tests_run": false,
+    "local_strict_clippy_run": false,
+    "may_dispatch_again": false,
+    "new_exact_commit_hosted_ci_required": true,
+    "payment_authorized": false,
+    "production_activation": false
+  },
+  "parent_commit": "8f96d96f9269476ebd47d6bdcf294eaef82295d1",
+  "parent_tree": "6c4a7a643210e2584d1f32875dc4efb857d817c9",
+  "preservation": {
+    "collector_changed_functions": [
+      "finish"
+    ],
+    "frozen_inputs_unchanged": true,
+    "legacy_development_modules_unchanged": 6,
+    "parent_development_test_files_unchanged": 7,
+    "prior_additions_unchanged": true,
+    "qualification_unchanged": true,
+    "strict_read_result_ast_identical": true
+  },
+  "recovery": {
+    "core_files_recovered_byte_for_byte": 4,
+    "initial_unpublished_volatile_raw_evidence_available": false,
+    "parent_fixture_blobs_restored_and_verified": 64,
+    "partial_checkout_failures_retained": true,
+    "qualification_uses_only_new_after_recovery_runs": true,
+    "raw_logs_reconstructed": false,
+    "unqualified_checkpoint": "00c9afee30543d2ad3f995b1948c25d2f10292a4"
+  },
+  "schema": "trnm-owned-evaluation-review-result-v2",
+  "scope": "local_operator_owned_wait_domain_only"
+}
