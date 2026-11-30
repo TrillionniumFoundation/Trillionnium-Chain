@@ -1,0 +1,471 @@
+{
+  "schema": "trnm-profile-mapping-continuation-evidence-v1",
+  "source": {
+    "parent": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+    "map_sha256": "3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f",
+    "union_sha256": "17e38411dcaa8c1760ae3f0739a0f90d76f41cc78b0b2857ce1f53465d27e176",
+    "descriptor_sha256": "ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1",
+    "route_source_set_sha256": "a3c0e1d013e2b5675c9b0f8bad11512b90b43adc217540c6b345788608fbadba",
+    "frozen": 2613,
+    "replacements": 60,
+    "additions": 34,
+    "union": 2647,
+    "files": [
+      {
+        "path": "config/pon/pq-proof-profile-binding-v1.json",
+        "original_git_blob": "37d3436a1bef051a88aadd913a903c4dc81ddc8a",
+        "git_blob": "0743e06e16348fc1e8f4c086bb7738db88c53b38",
+        "sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546",
+        "bytes": 2378
+      },
+      {
+        "path": "config/pon/w1-upstream-security-v1.json",
+        "original_git_blob": "6ea89141c7261ba501823bab9d0d7dd03ea29bbb",
+        "git_blob": "1b83320e90a0c88714a1e136be077f9a87ad7f0c",
+        "sha256": "6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5",
+        "bytes": 1366
+      },
+      {
+        "path": "config/pon/w1-stark-route-registry-v1.json",
+        "original_git_blob": "f3f4d33942f97015bed2f582ee38dfd5b4a86025",
+        "git_blob": "7bc223ec60f2794d28dc2647d6187f51d795b6bc",
+        "sha256": "78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e",
+        "bytes": 25703
+      },
+      {
+        "path": "scripts/ci/test_pq_proof_profile_binding.py",
+        "original_git_blob": "a4be4ba2e6770ad19935fcec02c4ef8b85bddb34",
+        "git_blob": "913034a5468ce1933d9ebe6ec3afdc6007753222",
+        "sha256": "6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64",
+        "bytes": 22431
+      },
+      {
+        "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+        "original_git_blob": "d482f4d0087f02f33e733833d100da52c8624a84",
+        "git_blob": "a50276c15d213219e1617fc2a78a0d2c4c7149d5",
+        "sha256": "60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354",
+        "bytes": 3953
+      },
+      {
+        "path": "scripts/w1_stark_route_audit.py",
+        "original_git_blob": "f38b8ec47d26a57416525c0ac9ea2657cb9a11cd",
+        "git_blob": "420be62f4bd9a767fa3fb2f3789c2b8dd3b333d3",
+        "sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34",
+        "bytes": 35123
+      },
+      {
+        "path": "config/pon/pq-corpus-current-source-v2.json",
+        "git_blob": "6e53f11652fe96b82a64d4968fd99b081a2f8236",
+        "sha256": "3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f",
+        "bytes": 27353,
+        "original_git_blob": "71aa5a66b0158fb949c7ccd2dad35143af7d8acf"
+      },
+      {
+        "path": "scripts/ci/pq_corpus_current_v2.py",
+        "git_blob": "20397b88330a8df9c40cbdf84b60514c683b74a2",
+        "sha256": "e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86",
+        "bytes": 16960,
+        "original_git_blob": "83ef67bb85ece964573e0bec86af0b29e1509275"
+      }
+    ]
+  },
+  "before": {
+    "started_unix": 1796006589.708036,
+    "parent": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+    "commands": [
+      {
+        "label": "profile-before-v1",
+        "argv": [
+          "/usr/bin/python3",
+          "scripts/ci/test_pq_proof_profile_binding.py",
+          "-v"
+        ],
+        "exit_code": 1,
+        "expected_exit": 1,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 48424,
+          "sha256": "84651b531d44639572e367abc82d2b000356c05c48e101a0b1c2341e70b3f91b"
+        },
+        "summary": [
+          "    with self.assertRaisesRegex(binding.SourceReadError, 'missing source'):",
+          "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "AssertionError: \"missing source\" does not match \"nonregular/oversize source: config/pon/w1-qrom-implementation-current-v2.json\"",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 39 tests in 0.114s",
+          "",
+          "FAILED (failures=6, errors=26)"
+        ]
+      }
+    ],
+    "preflight": {
+      "exit_code": 0,
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-profile-mapping-continuation-20261129-3346\", \"remote_policy_mutated\": false}\n",
+      "stderr": ""
+    },
+    "route_hydration": {
+      "paths": [
+        "evidence/pon-w1-qrom-proof-chain-20261108/manuscript-pdf-manifest.json",
+        "evidence/pon-w1-qrom-proof-chain-20261108/proof-chain-status.json",
+        "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/SECURITY_CONTRACT.md",
+        "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/BINDING_REDUCTION.md",
+        "formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "formal/pon-nakamoto-v1/w1_public_stark_research/examples/tagged_sha3_backend.rs",
+        "formal/pon-nakamoto-v1/w1_public_stark_research/security_model_audit/vendor_primary/p3-goldilocks-0.8.0.crate",
+        "formal/pon-nakamoto-v1/w1_public_stark_research/src/tagged_sha3_wire.rs",
+        "scripts/ci/test_w1_stark_route_audit.py",
+        "scripts/w1_stark_field_certificates.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "after": {
+    "schema": "trnm-profile-continuation-actual-gates-v3",
+    "parent": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+    "started_unix": 1796008366.957545,
+    "source_before": [
+      {
+        "path": "config/pon/pq-proof-profile-binding-v1.json",
+        "sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546",
+        "bytes": 2378,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/w1-upstream-security-v1.json",
+        "sha256": "6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5",
+        "bytes": 1366,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/w1-stark-route-registry-v1.json",
+        "sha256": "78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e",
+        "bytes": 25703,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/ci/test_pq_proof_profile_binding.py",
+        "sha256": "6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64",
+        "bytes": 22431,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+        "sha256": "60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354",
+        "bytes": 3953,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/w1_stark_route_audit.py",
+        "sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34",
+        "bytes": 35123,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/pq-corpus-current-source-v2.json",
+        "sha256": "3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f",
+        "bytes": 27353,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/ci/pq_corpus_current_v2.py",
+        "sha256": "e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86",
+        "bytes": 16960,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      }
+    ],
+    "commands": [
+      {
+        "label": "preflight-gates-v3",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.06393313407897949,
+        "stdout": {
+          "bytes": 183,
+          "sha256": "61e2df5f0d62ecacd11a6b921c61427669321614a313a97d7abc6cd5a7982a45"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "summary": []
+      },
+      {
+        "label": "profile-after-v3",
+        "argv": [
+          "/usr/bin/python3",
+          "scripts/ci/test_pq_proof_profile_binding.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.8153586387634277,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 6132,
+          "sha256": "c4137eac5af04d82cc75c26e754960fea86708ce3b01840015531997e5c4ba02"
+        },
+        "summary": [
+          "test_unknown_activation_field_is_refused (__main__.ProofProfileBindingTests.test_unknown_activation_field_is_refused) ... ok",
+          "test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes (__main__.ProofProfileBindingTests.test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes) ... ok",
+          "test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 39 tests in 0.715s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "label": "upstream-after-v3",
+        "argv": [
+          "/usr/bin/python3",
+          "scripts/ci/test_w1_upstream_security.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.21420526504516602,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 2413,
+          "sha256": "d6f7f18ffcc26e87ae9068786b2a086f64e26191189e50d41e8b7a71bf97869b"
+        },
+        "summary": [
+          "test_retained_receipt_tamper_is_not_accepted_as_historical_evidence (__main__.UpstreamSecurityTests.test_retained_receipt_tamper_is_not_accepted_as_historical_evidence) ... ok",
+          "test_source_bound_diagnostic_keeps_historical_replay_separate (__main__.UpstreamSecurityTests.test_source_bound_diagnostic_keeps_historical_replay_separate) ... ok",
+          "test_source_tamper_is_refused_even_with_the_original_version_label (__main__.UpstreamSecurityTests.test_source_tamper_is_refused_even_with_the_original_version_label) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 14 tests in 0.121s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "label": "route-after-v3",
+        "argv": [
+          "/usr/bin/python3",
+          "scripts/ci/test_w1_stark_route_audit.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.9158134460449219,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 4039,
+          "sha256": "aba0a7cf5d8a20bce1f4d0669e6e52e00631023cd5a699ef3b2798d7def7926d"
+        },
+        "summary": [
+          "test_route_domain_certificates_keep_other_proximity_results_open (__main__.RouteAuditTests.test_route_domain_certificates_keep_other_proximity_results_open) ... ok",
+          "test_strict_parser_rejects_duplicates_floats_and_nonfinite (__main__.RouteAuditTests.test_strict_parser_rejects_duplicates_floats_and_nonfinite) ... ok",
+          "test_tagged_frames_do_not_promote_transcript_history (__main__.RouteAuditTests.test_tagged_frames_do_not_promote_transcript_history) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 28 tests in 0.814s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "label": "profile-reader-after-v3",
+        "argv": [
+          "/usr/bin/python3",
+          "scripts/ci/pq_proof_profile_binding.py",
+          "--root",
+          "/home/qian-qi/work/chain-profile-binding-followup-3346/repo",
+          "--expected-profile-descriptor-sha256",
+          "ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.11432361602783203,
+        "stdout": {
+          "bytes": 24237,
+          "sha256": "02b22e4d168ca1b5d94b8bdb2b31c8e9298b52afdca3c032157b21809601ff04"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "summary": []
+      },
+      {
+        "label": "scoped-diff-check-v3",
+        "argv": [
+          "git",
+          "-c",
+          "protocol.allow=never",
+          "diff",
+          "--no-renames",
+          "--check",
+          "--",
+          "config/pon/pq-proof-profile-binding-v1.json",
+          "config/pon/w1-upstream-security-v1.json",
+          "config/pon/w1-stark-route-registry-v1.json",
+          "scripts/ci/test_pq_proof_profile_binding.py",
+          ".github/workflows/chain-hepta-closure-candidate.yml",
+          "scripts/w1_stark_route_audit.py",
+          "config/pon/pq-corpus-current-source-v2.json",
+          "scripts/ci/pq_corpus_current_v2.py"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.015911102294921875,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "summary": []
+      }
+    ],
+    "full_worktree_verified": false,
+    "whole_repository_build_or_behavior_verified": false,
+    "production_activation": false,
+    "actual_head": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+    "scoped_patch": {
+      "exit_code": 0,
+      "paths": [
+        "config/pon/pq-proof-profile-binding-v1.json",
+        "config/pon/w1-upstream-security-v1.json",
+        "config/pon/w1-stark-route-registry-v1.json",
+        "scripts/ci/test_pq_proof_profile_binding.py",
+        ".github/workflows/chain-hepta-closure-candidate.yml",
+        "scripts/w1_stark_route_audit.py",
+        "config/pon/pq-corpus-current-source-v2.json",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "bytes": 11309,
+      "sha256": "202cd9de9b45ff92517dbb290c8481f1bf23017c6c61e22c8ed3155e2ac280d9",
+      "stderr": ""
+    },
+    "reader_flags": {
+      "current_proof_use_eligible": false,
+      "production_activation": false,
+      "selected_profile_descriptor_sha256": "ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1",
+      "status": "PROFILE_BOUND_UPSTREAM_REVOKED_HOLD",
+      "whole_chain_pq_qualified": false
+    },
+    "source_after": [
+      {
+        "path": "config/pon/pq-proof-profile-binding-v1.json",
+        "sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546",
+        "bytes": 2378,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/w1-upstream-security-v1.json",
+        "sha256": "6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5",
+        "bytes": 1366,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/w1-stark-route-registry-v1.json",
+        "sha256": "78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e",
+        "bytes": 25703,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/ci/test_pq_proof_profile_binding.py",
+        "sha256": "6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64",
+        "bytes": 22431,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+        "sha256": "60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354",
+        "bytes": 3953,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/w1_stark_route_audit.py",
+        "sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34",
+        "bytes": 35123,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "config/pon/pq-corpus-current-source-v2.json",
+        "sha256": "3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f",
+        "bytes": 27353,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      },
+      {
+        "path": "scripts/ci/pq_corpus_current_v2.py",
+        "sha256": "e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86",
+        "bytes": 16960,
+        "posix_mode": 384,
+        "git_mode": "100644"
+      }
+    ],
+    "source_unchanged": true,
+    "ended_unix": 1796008369.1341906,
+    "all_commands_expected": true
+  },
+  "counts": {
+    "before_executed": 39,
+    "before_failures": 6,
+    "before_errors": 26,
+    "after_profile_passed": 39,
+    "after_upstream_passed": 14,
+    "after_route_passed": 28
+  },
+  "source_unchanged": true,
+  "full_local_corpus_materialized": false,
+  "hosted_new_commit_gates": "PENDING",
+  "production_activation": false,
+  "publication_preflight": {
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-profile-mapping-continuation-20261129-3346\", \"remote_policy_mutated\": false}\n",
+    "stderr": ""
+  },
+  "archive": {
+    "path": "EVIDENCE.tar.xz",
+    "bytes": 45896,
+    "sha256": "c490e0f2acf75980de262279c2073915548c15bd4e485bcdae6b87af5183c02e"
+  }
+}
