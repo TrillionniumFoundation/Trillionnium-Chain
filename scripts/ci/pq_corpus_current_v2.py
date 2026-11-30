@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "a7e8372efae8f3c6ea07102da27e5bb945dacaa93632cb45021292b769398d9e"
-EXPECTED_CURRENT_BLOBS_SHA256 = "be94ec70ab5bc76b620cb4d7c5c4d9de584344e3fa8892623fc5bcca0ed8794f"
+EXPECTED_MAP_SHA256 = "605ed130e9fa3d0367d3abe192e22f28940bca3185f335dbc6d784c3403ff258"
+EXPECTED_CURRENT_BLOBS_SHA256 = "4b9d8901f6d0da8560f7269fa48fd77cd445c0b5d345814abe5d82e71e20714c"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -71,6 +71,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/w1_lifetime_current_observation.py",
     "scripts/w1_qrom_current_implementation_audit.py",
     "scripts/w1_stark_route_audit.py",
+    "tests/fuzz/Cargo.lock",
+    "trillionnium/Cargo.lock",
     "trillionnium/Cargo.toml",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
