@@ -1,3 +1,50 @@
+# 2026-11-30 — Explicit operator ownership with isolated supervisor startup
+
+The historical development evaluation measures its direct child and descendants
+that child reaps. Real bounded success/timeout controls retain detached `setsid`
+descendants; the probe's isolated supervisor then reaps only its own descendants.
+The fresh `dev_owned_evaluation.py` entry supplies a separate owned wait-domain
+boundary, without changing historical v1-v3 COST, DELIVERY, admission or payment.
+
+The original collector had a real terminal-order contradiction: deadline first,
+then TERM during cleanup retained `original-deadline` but overwrote 124 with 143.
+Its unchanged strict reader refused the record. One guard now preserves the first
+cause. Both real orders are tested: deadline→TERM remains 124; TERM→original
+deadline-crossing cleanup remains 143. Original clocks, cleanup thresholds, the
+strict reader and all 16 existing collector methods are unchanged.
+
+Independent review found two additional launch gaps in the initial unqualified
+operator candidate. Real controls reproduce inherited Python `sitecustomize`
+execution and an unwaited direct collector after birth-identity lookup fails.
+The fresh v2 operator profile explicitly fixes supervisor environment and
+`-I -S -B` flags, passed directly to Popen, separately from the target environment.
+When identity is unavailable, the caller still waits only for its already owned
+PID within the original deadline/cleanup allowance; it sends no guessed-PID
+signal. An observed exit may retain CPU, but the tree remains UNKNOWN.
+
+The v2 profile binds request/command/source/ELF identities, original absolute
+deadline, working directory, both environments, cleanup, process and log bounds.
+Surviving terminal evidence, PID birth identity, ECHILD and timely actual caller
+handoff are required for success; final evidence-reading time is included.
+Old unqualified operator v1 records are not silently upgraded. The existing
+Linux head/prospective-merge job adds all 21 operator and 18 collector controls,
+with exact counts and no skips or expected failures; its original gates remain.
+
+Volatile runtime directories were lost before publication. Four source files
+were recovered byte-for-byte and saved in the explicitly UNQUALIFIED checkpoint
+`00c9afee30543d2ad3f995b1948c25d2f10292a4`. Earlier raw logs and the unpublished
+archive are unavailable. `evidence/owned-evaluation-boundary-20261130/` therefore
+uses only new runs after recovery; no old log was reconstructed or backdated.
+Reviewed current correspondence changes only the two collector replacements and
+this sole plan: 2,613 frozen pins, 62 replacements, 34 additions, 2,647 paths.
+
+This local profile grants no funded-contract commitment, payment, FinalUse,
+consensus credit, learning gain, production, hard total-CPU quota or complete
+physical-cost accounting. CPU covers wait4 of the collector and descendants it
+reaped, excluding caller preparation and GPU. Fresh live paired execution and
+independent funded-v4/native-reader integration remain separate work, requiring
+existing real authority rather than fixture signatures or a new trusted issuer.
+
 # 2026-11-30 — Preserve hash-purpose inspection after the selected-profile mapping continuation
 
 The exact #1042 source `fac333f1ba9c0c376a0987f65bb2a8181a437130`

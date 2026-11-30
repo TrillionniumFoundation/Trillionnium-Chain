@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "5dbb8770d224e9ce65b793ac95cf53eed75d60799b7c1d03f3a717dde319fe3d"
-EXPECTED_CURRENT_BLOBS_SHA256 = "52183fa588a0f5f360f3b749b58f36a035689bb0f8d77a30f13ac6c53f33752f"
+EXPECTED_MAP_SHA256 = "f34b0d80f13d584efbd72a0f301fbbf57d3c4704cadbe7c19da10d72e0e69035"
+EXPECTED_CURRENT_BLOBS_SHA256 = "288cce410be941c4417db55ea33efe92c7e373ae33c2addf79b11dfbf0708a1e"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -68,7 +68,9 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/ci/test_w1_qrom_current_ci.py",
     "scripts/ci/test_w1_qrom_current_implementation_audit.py",
     "scripts/pon_public_v3_phase_read.py",
+    "scripts/test_w1_owned_process_collector_v1.py",
     "scripts/w1_lifetime_current_observation.py",
+    "scripts/w1_owned_process_collector_v1.py",
     "scripts/w1_qrom_current_implementation_audit.py",
     "scripts/w1_stark_route_audit.py",
     "tests/fuzz/Cargo.lock",

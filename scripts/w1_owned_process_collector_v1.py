@@ -591,7 +591,11 @@ class Collector:
         os.fsync(self.events.fileno())
         if self.signal_received is not None:
             self.stop("cancelled")
-            wrapper_code = 128 + self.signal_received["signal"]
+            # Preserve the same first-deadline priority as the earlier result
+            # decision and the unchanged strict reader. A later cancellation
+            # remains recorded, but cannot retype that terminal code as 143.
+            if self.cause != "original-deadline":
+                wrapper_code = 128 + self.signal_received["signal"]
         if time.monotonic_ns() >= self.deadline and self.cause is None:
             self.stop("original-deadline")
             wrapper_code = 124

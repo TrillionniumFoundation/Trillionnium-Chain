@@ -137,7 +137,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "52183fa588a0f5f360f3b749b58f36a035689bb0f8d77a30f13ac6c53f33752f",
+  "current_git_blob_map_sha256": "288cce410be941c4417db55ea33efe92c7e373ae33c2addf79b11dfbf0708a1e",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -231,8 +231,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "ca67dc68f90126d6dcbf57fdcb5f2e09982a3e02",
-      "current_sha256": "f1d94fde86e5e3545d6ee6032b2a48960d7d173423c8972565667acdfe6d0580",
+      "current_git_blob": "8f70a48364e00b6b3b43302a3bb8861a0f0e0043",
+      "current_sha256": "8e619730e2e71b2ff88630d7f4f5bddce8be27419d2ee5030cdace361b69b23b",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
@@ -320,10 +320,20 @@
       "current_sha256": "13716cafe28a6ecda2eafe0173566f38841e2da890bb68dfe67a0ef14f482e8d",
       "frozen_git_blob": "4bb2f24c599f4a4fc64248f24fc2066753ddb966"
     },
+    "scripts/test_w1_owned_process_collector_v1.py": {
+      "current_git_blob": "0708b52b20808a84ed2a0d0ac4615d8a2221d6c3",
+      "current_sha256": "3ca5eb4d86d9a92f92882245887decd5b8e204142ad3421a8e4d5976fdf12379",
+      "frozen_git_blob": "530169ab9de7079958ada8f2f4d66702ea54cca0"
+    },
     "scripts/w1_lifetime_current_observation.py": {
       "current_git_blob": "24f000edafcbab90f8d4c6af3eb13716a78a0e96",
       "current_sha256": "daa88c24d6d68c6c44e87fb05d1c23bd81db9ea8ab35ddbc53530e08ae0133e5",
       "frozen_git_blob": "b7f0125d9736b30d3c4d420780435845dc85ad11"
+    },
+    "scripts/w1_owned_process_collector_v1.py": {
+      "current_git_blob": "ab08314f46f218667faf0ccfaa4b8cf5c79ec338",
+      "current_sha256": "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf",
+      "frozen_git_blob": "7049001ace23192d6d32e4f438ca85e4b0ac16cc"
     },
     "scripts/w1_qrom_current_implementation_audit.py": {
       "current_git_blob": "04d760c3519354f547dfed3a7943e7c3553fdeb9",
