@@ -1,0 +1,110 @@
+test_actual_execute_accounts_for_detached_unreaped_descendant (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_execute_accounts_for_detached_unreaped_descendant) ... ERROR
+test_actual_failed_execution_is_retained_without_legacy_fallback (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_failed_execution_is_retained_without_legacy_fallback) ... ok
+test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling) ... ERROR
+test_detached_cpu_above_original_cap_refuses_cost_and_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_detached_cpu_above_original_cap_refuses_cost_and_delivery) ... FAIL
+test_model_evaluation_source_and_contract_wire_must_match_reservation (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_model_evaluation_source_and_contract_wire_must_match_reservation) ... ok
+test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request) ... ok
+test_original_wall_deadline_reaps_only_owned_detached_processes (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_original_wall_deadline_reaps_only_owned_detached_processes) ... FAIL
+test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request) ... ERROR
+test_reserved_admission_and_policy_changes_refuse_before_any_launch (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_reserved_admission_and_policy_changes_refuse_before_any_launch) ... ok
+test_source_changed_during_execution_keeps_failure_and_no_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_source_changed_during_execution_keeps_failure_and_no_delivery) ... FAIL
+
+======================================================================
+ERROR: test_actual_execute_accounts_for_detached_unreaped_descendant (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_execute_accounts_for_detached_unreaped_descendant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 166, in test_actual_execute_accounts_for_detached_unreaped_descendant
+    evaluation.execute(job, materials)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_circuit_evaluation.py", line 384, in execute
+    cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
+                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_funded_owned_evaluation.py", line 291, in measure_funded
+    require(state == "COMPLETED", "funded owned execution refused: " + state)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_owned_evaluation.py", line 51, in require
+    raise ValueError(message)
+ValueError: funded owned execution refused: FAILED
+
+======================================================================
+ERROR: test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 216, in test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling
+    future.result(timeout=12)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_circuit_evaluation.py", line 384, in execute
+    cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
+                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_funded_owned_evaluation.py", line 291, in measure_funded
+    require(state == "COMPLETED", "funded owned execution refused: " + state)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_owned_evaluation.py", line 51, in require
+    raise ValueError(message)
+ValueError: funded owned execution refused: FAILED
+
+======================================================================
+ERROR: test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 278, in test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request
+    evaluation.execute(job, materials)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_circuit_evaluation.py", line 384, in execute
+    cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
+                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_funded_owned_evaluation.py", line 291, in measure_funded
+    require(state == "COMPLETED", "funded owned execution refused: " + state)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/dev_owned_evaluation.py", line 51, in require
+    raise ValueError(message)
+ValueError: funded owned execution refused: FAILED
+
+======================================================================
+FAIL: test_detached_cpu_above_original_cap_refuses_cost_and_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_detached_cpu_above_original_cap_refuses_cost_and_delivery)
+----------------------------------------------------------------------
+ValueError: funded owned execution refused: FAILED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 181, in test_detached_cpu_above_original_cap_refuses_cost_and_delivery
+    with self.assertRaisesRegex(ValueError, "CPU_BUDGET_EXCEEDED"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "CPU_BUDGET_EXCEEDED" does not match "funded owned execution refused: FAILED"
+
+======================================================================
+FAIL: test_original_wall_deadline_reaps_only_owned_detached_processes (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_original_wall_deadline_reaps_only_owned_detached_processes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 203, in test_original_wall_deadline_reaps_only_owned_detached_processes
+    self.assertTrue(any(row["returncode"] < 0 for row in collector["wait4_records"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_source_changed_during_execution_keeps_failure_and_no_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_source_changed_during_execution_keeps_failure_and_no_delivery)
+----------------------------------------------------------------------
+ValueError: funded owned execution refused: FAILED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 223, in test_source_changed_during_execution_keeps_failure_and_no_delivery
+    with self.assertRaisesRegex(ValueError, "funded owned execution refused: UNKNOWN"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "funded owned execution refused: UNKNOWN" does not match "funded owned execution refused: FAILED"
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.405s
+
+FAILED (failures=3, errors=3)

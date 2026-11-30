@@ -80,12 +80,12 @@ impl EvaluationCase {
 fn bound_evaluation_schemas(identity: &Value) -> Option<(&'static str, &'static str)> {
     match identity["schema"].as_str() {
         Some("hepta.paired-learning.loop-identity.v1") => Some((
-            "trnm-isolated-bound-paired-evaluation-request-v2",
-            "trnm-isolated-bound-paired-evaluation-delivery-v2",
+            "trnm-isolated-bound-paired-evaluation-request-v4",
+            "trnm-isolated-bound-paired-evaluation-delivery-v4",
         )),
         Some("hepta.paired-learning.loop-identity.v2") => Some((
-            "trnm-isolated-bound-paired-evaluation-request-v3",
-            "trnm-isolated-bound-paired-evaluation-delivery-v3",
+            "trnm-isolated-bound-paired-evaluation-request-v5",
+            "trnm-isolated-bound-paired-evaluation-delivery-v5",
         )),
         _ => None,
     }
@@ -93,7 +93,7 @@ fn bound_evaluation_schemas(identity: &Value) -> Option<(&'static str, &'static 
 
 #[test]
 fn bound_identity_versions_select_exact_request_and_delivery_namespaces() {
-    for (version, request_version) in [("v1", "v2"), ("v2", "v3")] {
+    for (version, request_version) in [("v1", "v4"), ("v2", "v5")] {
         let identity = json!({"schema": format!("hepta.paired-learning.loop-identity.{version}")});
         let (request, delivery) = bound_evaluation_schemas(&identity).unwrap();
         assert_eq!(

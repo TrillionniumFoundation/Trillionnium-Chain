@@ -1,0 +1,328 @@
+"""Exercise the actual funded execute with explicit process-control fixtures.
+
+The evaluator package below implements only the retained paired-output protocol
+needed to reach COST/DELIVERY. It is a synthetic CPU/ownership control, not a
+learned model, authenticated user, native signature or paid-chain execution.
+No test replaces measure_funded, the collector, unshare, wait4 or pidfd calls.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+from copy import deepcopy
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import cell_learning_business_economics as economics
+import dev_circuit_evaluation as evaluation
+import dev_evaluation_payment as payment
+import dev_funded_owned_evaluation as funded
+import dev_owned_evaluation as owned
+
+ROOT = Path(__file__).resolve().parents[1]
+CAPTURE = ROOT / "evidence/cell-circuit-funded-evaluation-20261123"
+PAYLOAD = r"""
+import hashlib,json,os,pathlib,sys,time
+request_path,pin,materials,out=sys.argv[1:]
+request=json.loads(pathlib.Path(request_path).read_bytes())
+out=pathlib.Path(out);out.mkdir()
+if request['engineering_process_control']['mode']=='exit':
+    raise SystemExit(7)
+def digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+def child(arm):
+    pid=os.fork()
+    if pid:
+        return pid
+    if arm=='candidate':
+        mode=request['engineering_process_control']['mode']
+        if mode in ('detached','timeout','mutate-source'):
+            descendant=os.fork()
+            if descendant==0:
+                os.setsid()
+                pathlib.Path('detached-pid.json').write_text(json.dumps({'pid':os.getpid()}))
+                if mode=='timeout':
+                    time.sleep(20)
+                else:
+                    start=time.process_time_ns()
+                    while time.process_time_ns()-start<request['engineering_process_control']['cpu_ns']:
+                        pass
+                    pathlib.Path('detached-cpu.json').write_text(json.dumps(
+                        {'pid':os.getpid(),'cpu_ns':time.process_time_ns()-start}))
+                    if mode=='mutate-source':
+                        pathlib.Path('SOURCE.json').write_text('{}')
+                os._exit(0)
+        elif mode=='idle':
+            time.sleep(.4)
+    os._exit(0)
+pids=[child(arm) for arm in ('parent','candidate')]
+for pid in pids:
+    os.waitpid(pid,0)
+rows=[digest(row) for panel in ('future','retention') for row in request[panel]]
+result={'schema':'hepta.paired-cold.result.v1','circuit_loaded':True,
+        'external_teacher_calls_by_runner':0,'request_sha256':pin,
+        'cold_receipts':[{'arm':arm,'pid':pid,'model_digest':digest(request[arm]),
+                         'request_sha256':pin,'row_hashes':rows}
+                        for arm,pid in zip(('parent','candidate'),pids)],
+        'measured_circuit_work':{'scope':'engineering-process-control-only','actual_model_executed':False}}
+(out/'REQUEST.json').write_text(json.dumps(request,sort_keys=True))
+(out/'RESULT.json').write_text(json.dumps(result,sort_keys=True))
+"""
+
+
+class FundedOwnedExecutionTests(unittest.TestCase):
+    def setUp(self):
+        kept = os.environ.get("TRNM_DEV_FUNDED_CONTROL_ROOT")
+        if kept:
+            self.root = Path(kept) / self._testMethodName
+            self.root.mkdir(parents=True, exist_ok=False)
+        else:
+            temporary = tempfile.TemporaryDirectory()
+            self.addCleanup(temporary.cleanup)
+            self.root = Path(temporary.name)
+
+    @staticmethod
+    def save(path, value):
+        path.write_bytes(evaluation.canonical(value) + b"\n")
+
+    def fixture(self, name="job", *, mode="detached", cpu_ns=250_000_000,
+                cpu_cap=1_000_000_000_000, wall_ns=None):
+        root = self.root / name
+        job, materials, source = root / "job", root / "materials", root / "source"
+        job.mkdir(parents=True)
+        materials.mkdir()
+        package = source / "scripts/cell_experiments"
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text("")
+        (package / "paired_cold.py").write_text(PAYLOAD)
+        parent = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="parent")
+        candidate = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="candidate")
+        frozen = dict(schema="hepta.paired-cold.freeze.v1", parent=parent, candidate=candidate,
+                      retention=[{"fixture": "retention"}], timeout_seconds=2)
+        request = dict(frozen, schema="hepta.paired-cold.request.v1", future=[{"fixture": "future"}],
+                       engineering_process_control=dict(mode=mode, cpu_ns=cpu_ns))
+        self.save(materials / "FROZEN.json", frozen)
+        self.save(materials / "paired.json", request)
+        pins = dict(freeze=evaluation.digest(frozen), candidate=evaluation.digest(candidate),
+                    request=evaluation.digest(request))
+        # There is deliberately no Torch/model execution in a process accounting
+        # fixture; only the installed-version labels are fixture metadata.
+        with patch.object(importlib.metadata, "version", return_value="engineering-control"):
+            evaluation.prepare(job, materials, source, pins)
+        admission = evaluation.read(job / "ADMISSION.json")
+        admission["cpu_limit_ns"] = cpu_cap
+        if wall_ns is not None:
+            admission["owned_execution_policy"]["wall_limit_ns"] = wall_ns
+            admission["owned_execution_policy_sha256"] = evaluation.digest(admission["owned_execution_policy"])
+        self.save(job / "ADMISSION.json", admission)
+        reservation = deepcopy(evaluation.read(CAPTURE / "RESERVATION.json"))
+        current = evaluation.read(CAPTURE / "CURRENT.json")
+        terms = economics._terms(reservation["terms"], wire=True)
+        namespace = payment.NAMESPACES[admission["schema"]]
+        terms.update(request=evaluation.sha((job / "ADMISSION.json").read_bytes()),
+                     model=pins["candidate"], input=pins["request"],
+                     evaluation_protocol=admission["source_listing_sha256"],
+                     output_spec=economics._native_hash(namespace + b"-output-spec", admission["output_schema"].encode()))
+        original_contract = current["original_full_contract"]
+        context = {key: bytes(original_contract[key]).hex() for key in ("network", "parameters")}
+        payer = bytes(original_contract["payer"]).hex()
+        unused_contract, task = economics._contract_identities(
+            terms, context, payer, original_contract["reservation_nonce"])
+        reservation["terms"] = {**{key: list(bytes.fromhex(terms[key])) for key in economics.TERM_DIGESTS},
+                                **{key: terms[key] for key in economics.TERM_NUMBERS}}
+        reservation.update(request=terms["request"], task=task,
+                           claim=economics._native_hash(namespace + b"-claim", bytes.fromhex(task)),
+                           operation=economics._native_hash(namespace + b"-operation",
+                               bytes.fromhex(task), bytes.fromhex(terms["request"])))
+        encoded = b"".join(bytes.fromhex(terms[key]) for key in economics.TERM_DIGESTS)
+        encoded += b"".join(terms[key].to_bytes(8, "little") for key in economics.TERM_NUMBERS)
+        wire = bytes.fromhex(reservation["signed_reservation"])
+        # Original signature bytes are deliberately unchanged. This synthetic
+        # reservation tests wire/identity comparison and never authenticates a
+        # native reservation or authorizes a payment.
+        reservation["signed_reservation"] = (wire[:95] + b"TSC1" + bytes.fromhex(task) + encoded + wire[-64:]).hex()
+        self.save(job / "RESERVATION.json", reservation)
+        return job, materials, admission
+
+    def check_cost(self, job, admission):
+        cost = evaluation.read(job / "COST.json")
+        self.assertEqual(cost["schema"], "trnm-isolated-circuit-evaluation-cost-v4")
+        readback = evaluation.verify_attempt_cost(job, cost, admission=admission)
+        self.assertTrue(readback["admission_and_reservation_identity_bound"])
+        self.assertTrue(readback["owned_wait_domain_reaped"])
+        for flag in funded.FALSE_FLAGS:
+            self.assertIs(readback[flag], False)
+        return cost
+
+    def test_policy_preserves_real_venv_invocation_and_configuration(self):
+        import venv
+
+        environment = self.root / "venv"
+        venv.EnvBuilder(with_pip=False, symlinks=True).create(environment)
+        python = environment / "bin/python"
+        control = self.root / "venv-control"
+        control.mkdir()
+        code = (
+            "import json,pathlib,sys;"
+            "sys.path.insert(0,sys.argv[1]);"
+            "from test_dev_funded_owned_evaluation import FundedOwnedExecutionTests;"
+            "test=FundedOwnedExecutionTests();test.root=pathlib.Path(sys.argv[2]);"
+            "job,materials,admission=test.fixture();"
+            "print(json.dumps(admission['owned_execution_policy'],sort_keys=True))"
+        )
+        observed = subprocess.run([str(python), "-I", "-B", "-c", code, str(ROOT / "scripts"), str(control)],
+                                  capture_output=True, text=True, check=True, timeout=15)
+        policy = json.loads(observed.stdout)
+        self.assertEqual(policy["python_executable"], str(python))
+        self.assertEqual(policy["python_elf"], str(python.resolve()))
+        self.assertNotEqual(policy["python_executable"], policy["python_elf"])
+        self.assertEqual(policy["pyvenv_config_sha256"], evaluation.sha((environment / "pyvenv.cfg").read_bytes()))
+        self.assertIn(str(python), policy["command"])
+
+    def test_actual_execute_accounts_for_detached_unreaped_descendant(self):
+        job, materials, admission = self.fixture()
+        evaluation.execute(job, materials)
+        cost = self.check_cost(job, admission)
+        descendant = evaluation.read(job / "detached-cpu.json")
+        self.assertGreaterEqual(cost["cpu_ns"], descendant["cpu_ns"] * 0.98)
+        self.assertGreaterEqual(descendant["cpu_ns"], 250_000_000)
+        collector = evaluation.read(job / funded.DIRECTORY / "collector/result.json")
+        self.assertTrue(any(row["identity"]["pid"] == descendant["pid"] for row in collector["wait4_records"]))
+        self.assertEqual(collector["final_echild"]["errno"], 10)
+        delivery = evaluation.read(job / "DELIVERY.json")
+        self.assertEqual(delivery["model"], admission["pins"]["candidate"])
+        self.assertEqual(delivery["paired_request"], admission["pins"]["request"])
+        self.assertEqual(evaluation.read(job / "RESERVATION.json")["reserved_units"], 2000)
+
+    def test_detached_cpu_above_original_cap_refuses_cost_and_delivery(self):
+        job, materials, admission = self.fixture(cpu_cap=100_000_000, cpu_ns=300_000_000)
+        with self.assertRaisesRegex(ValueError, "CPU_BUDGET_EXCEEDED"):
+            evaluation.execute(job, materials)
+        attempt = evaluation.read(job / funded.ATTEMPT_FILE)
+        self.assertGreater(attempt["cpu_ns"], admission["cpu_limit_ns"])
+        self.assertTrue(attempt["collector_wait_domain_reaped"])
+        self.assertEqual(attempt["status"], "CPU_BUDGET_EXCEEDED")
+        self.assertFalse((job / "COST.json").exists())
+        self.assertFalse((job / "DELIVERY.json").exists())
+
+    def test_original_wall_deadline_reaps_only_owned_detached_processes(self):
+        job, materials, unused = self.fixture(mode="timeout", wall_ns=900_000_000)
+        sibling = subprocess.Popen([str(Path(sys.executable).resolve()), "-I", "-B", "-c",
+                                    "import time;time.sleep(2);raise SystemExit(19)"])
+        self.addCleanup(lambda: sibling.wait(timeout=6))
+        with self.assertRaisesRegex(ValueError, "funded owned execution refused"):
+            evaluation.execute(job, materials)
+        self.assertEqual(sibling.wait(timeout=6), 19)
+        attempt = evaluation.read(job / funded.ATTEMPT_FILE)
+        self.assertEqual(attempt["status"], "FAILED")
+        self.assertTrue(attempt["collector_wait_domain_reaped"])
+        self.assertFalse((job / "COST.json").exists())
+        collector = evaluation.read(job / funded.DIRECTORY / "collector/result.json")
+        self.assertTrue(any(row["returncode"] < 0 for row in collector["wait4_records"]))
+        intent = evaluation.read(job / funded.DIRECTORY / "OPERATOR_INTENT.json")
+        self.assertEqual(intent["deadline_monotonic_ns"] - intent["started_monotonic_ns"], 900_000_000)
+
+    def test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling(self):
+        idle = self.fixture("idle", mode="idle")
+        busy = self.fixture("busy", cpu_ns=450_000_000)
+        sibling = subprocess.Popen([str(Path(sys.executable).resolve()), "-I", "-B", "-c",
+                                    "import time;time.sleep(.6);raise SystemExit(23)"])
+        self.addCleanup(lambda: sibling.wait(timeout=6))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(evaluation.execute, job, materials) for job, materials, _ in (idle, busy)]
+            for future in futures:
+                future.result(timeout=12)
+        self.assertEqual(sibling.wait(timeout=6), 23)
+        idle_cost, busy_cost = [self.check_cost(job, admission) for job, _, admission in (idle, busy)]
+        self.assertGreater(busy_cost["cpu_ns"] - idle_cost["cpu_ns"], 250_000_000)
+
+    def test_source_changed_during_execution_keeps_failure_and_no_delivery(self):
+        job, materials, unused = self.fixture(mode="mutate-source")
+        with self.assertRaisesRegex(ValueError, "funded owned execution refused: UNKNOWN"):
+            evaluation.execute(job, materials)
+        self.assertFalse((job / "COST.json").exists())
+        self.assertFalse((job / "DELIVERY.json").exists())
+        self.assertFalse(evaluation.read(job / funded.ATTEMPT_FILE)["input_and_source_stable"])
+
+    def test_reserved_admission_and_policy_changes_refuse_before_any_launch(self):
+        for field in ("cpu_limit_ns", "candidate", "source", "command"):
+            job, materials, admission = self.fixture(field)
+            if field == "cpu_limit_ns":
+                admission[field] += 1
+            elif field == "candidate":
+                admission["pins"][field] = "1" * 64
+            elif field == "source":
+                (job / funded.SOURCES / "dev_owned_evaluation.py").write_text("# changed source\n")
+            else:
+                admission["owned_execution_policy"]["command"][1] = "--help"
+                admission["owned_execution_policy_sha256"] = evaluation.digest(admission["owned_execution_policy"])
+            if field != "source":
+                self.save(job / "ADMISSION.json", admission)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                evaluation.execute(job, materials)
+            self.assertFalse((job / funded.INTENT_FILE).exists())
+            self.assertFalse((job / funded.DIRECTORY).exists())
+
+    def test_model_evaluation_source_and_contract_wire_must_match_reservation(self):
+        for field in ("model", "input", "evaluation_protocol", "output_spec", "budget", "wire", "claim"):
+            job, materials, unused = self.fixture(field)
+            reservation = evaluation.read(job / "RESERVATION.json")
+            if field == "wire":
+                reservation["signed_reservation"] = reservation["signed_reservation"][:-2] + "gg"
+            elif field == "claim":
+                reservation["claim"] = "3" * 64
+            elif field == "budget":
+                reservation["reserved_units"] += 1
+            else:
+                reservation["terms"][field] = [4] * 32
+            self.save(job / "RESERVATION.json", reservation)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                evaluation.execute(job, materials)
+            self.assertFalse((job / funded.INTENT_FILE).exists())
+
+    def test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request(self):
+        job, materials, admission = self.fixture()
+        with self.assertRaisesRegex(ValueError, "requires cost v4"):
+            evaluation.verify_attempt_cost(job, {"schema": "trnm-isolated-circuit-evaluation-cost-v3"},
+                                           admission=admission)
+        admission["schema"] = "trnm-isolated-circuit-evaluation-request-v1"
+        self.save(job / "ADMISSION.json", admission)
+        with self.assertRaisesRegex(ValueError, "historical admissions are read-only"):
+            evaluation.execute(job, materials)
+        self.assertFalse((job / funded.INTENT_FILE).exists())
+
+    def test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request(self):
+        job, materials, admission = self.fixture(cpu_ns=150_000_000)
+        evaluation.execute(job, materials)
+        cost = self.check_cost(job, admission)
+        for key in ("cpu_ns", "wall_ns"):
+            changed = dict(cost)
+            changed[key] += 1
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "counters"):
+                evaluation.verify_attempt_cost(job, changed, admission=admission)
+        other, _, _ = self.fixture("other")
+        shutil.copyfile(other / "RESERVATION.json", job / "RESERVATION.json")
+        with self.assertRaisesRegex(ValueError, "funded model, evaluation, source or request identity differs"):
+            evaluation.verify_attempt_cost(job, cost, admission=admission)
+
+    def test_actual_failed_execution_is_retained_without_legacy_fallback(self):
+        job, materials, unused = self.fixture(mode="exit")
+        with self.assertRaisesRegex(ValueError, "funded owned execution refused: FAILED"):
+            evaluation.execute(job, materials)
+        attempt = evaluation.read(job / funded.ATTEMPT_FILE)
+        self.assertEqual(attempt["status"], "FAILED")
+        self.assertTrue(attempt["collector_wait_domain_reaped"])
+        self.assertIsInstance(attempt["cpu_ns"], int)
+        self.assertFalse((job / "COST.json").exists())
+        self.assertFalse((job / "DELIVERY.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

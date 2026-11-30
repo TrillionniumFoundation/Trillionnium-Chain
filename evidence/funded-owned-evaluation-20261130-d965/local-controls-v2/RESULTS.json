@@ -1,0 +1,59 @@
+{
+  "observations": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_policy_preserves_real_venv_invocation_and_configuration",
+        "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_failed_execution_is_retained_without_legacy_fallback"
+      ],
+      "exit_code": 0,
+      "log": "check-0.log",
+      "sha256": "7ebfb6c2d75d4f9c4cd601169949f4910c28864f8f477e0438298aed0e68ade9",
+      "tail": [
+        "test_policy_preserves_real_venv_invocation_and_configuration (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_policy_preserves_real_venv_invocation_and_configuration) ... ok",
+        "test_actual_failed_execution_is_retained_without_legacy_fallback (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_failed_execution_is_retained_without_legacy_fallback) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 0.266s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "log": "check-1.log",
+      "sha256": "b8b9473053e0c71c7b71dad09f544b247f1d5d7833ac3cad364e595e461a6b6b",
+      "tail": [
+        "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-funded-owned-cost-20261130-d965\", \"remote_policy_mutated\": false}"
+      ]
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "check-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    }
+  ],
+  "schema": "funded-owned-refusal-and-venv-controls-v1",
+  "source_sha256": {
+    "scripts/dev_circuit_evaluation.py": "eba3a993f77b7e08ce0391090d5db20115fb8949f71dc5c319a81cb2048e15a6",
+    "scripts/dev_evaluation_payment.py": "1bf4f74d84e9b52da371026563da1ee4050f9d9c403226e34deef42ba6e4baba",
+    "scripts/dev_funded_owned_evaluation.py": "2257feae04a89ef9b479ba9dd5691bb224923035cf76ffa31c026336bd7dbaf9",
+    "scripts/dev_intake_evaluation.py": "60616962b77deebe4bd3f3cc3b0c06925fdb7fabe258f03641e1fdd8520c82d7",
+    "scripts/dev_loop_identity.py": "b30ef024055d1019365c854c188e9fa5b6a77bc9994862c94ca23397351acf12",
+    "scripts/test_dev_funded_owned_evaluation.py": "e4567ce4f6003238c9246fea3cbb9dd7836467764eaf6b881a8e95176e7cd81d"
+  }
+}

@@ -1,3 +1,44 @@
+# 2026-11-30 — Prospective funded paired owned accounting; positive execution unqualified
+
+The continuation at parent `d193a080ebb98e170a2ecbee329d53e6957d1114` connects
+the existing surviving collector to the actual paired funded `execute` entry.
+Fresh prepare fixes policy/source/ELF/command and exact input bytes before the
+native reservation commits ADMISSION.json. Circuit/plain admissions advance to
+v2; bound loop/artifact admissions advance to v4/v5. Old archives retain their
+v1-v3 meanings; live paired execution refuses those old admissions. New COST v4
+requires the same admission, reservation, model, evaluation and source context,
+the actual owned collector result and the original CPU cap. Existing monetary
+rules and the default 1,000,000,000,000 ns allowance are unchanged. Unknown,
+failed, late or over-budget runs retain failures and create no COST/DELIVERY.
+
+The original `unshare -Urn`, offline settings, per-arm timeouts and unchanged
+collector remain. The caller never becomes a subreaper. CPU is one wait4 result
+for the collector and descendants it reaped; full pipeline/physical/GPU cost
+and hard total-CPU enforcement remain unproved. The new measurement wall envelope
+is committed before reservation and does not include the whole settlement
+pipeline. A real venv control preserves the invocation path and pyvenv.cfg while
+binding its base ELF separately; secondary payload exec is revalidated, not
+claimed to be descriptor-bound.
+
+The first local source ran 110 retained development controls successfully and
+4 of 10 new direct execute controls. Six new outcomes failed before the payload:
+rog, desktop and ai395 all refuse original UID mapping with
+`unshare: write failed /proc/self/uid_map: Operation not permitted`. No isolation
+flag, privilege setting, original budget or positive assertion was weakened.
+After preserving venv identity, two targeted real venv/refusal controls passed,
+with original failed collector receipts, preflight and diff-check retained in
+`evidence/funded-owned-evaluation-20261130-d965/`. These results do not qualify
+positive detached accounting or native payment. The eleven-control implementation
+and unchanged retained suites require exact-source CI on an environment that can
+execute the original isolation primitive.
+
+All execution/signature/current-membership/payment/learning-reward/consensus/
+production authority flags remain false. Historical-A execution remains outside
+this continuation. The process-control payload and unsigned reservation variants
+are explicitly synthetic accounting controls, not trained models or paid-chain
+observations. The corresponding P0 remains open until the real positive controls
+and independent review succeed.
+
 # 2026-11-30 — Bounded model residency under each original selected-owner guard
 
 At candidate parent `1bed30a590cfd3b73a0bfb5b731d38cbba355bdd`, repeated PFT
