@@ -27,41 +27,6 @@ const ROOT_NETWORK: [u8; 32] = [0xa1; 32];
 const ROOT_EXPIRY: u64 = 100;
 const NOW: u64 = 9;
 
-fn blank() -> ReleaseBundleV0 {
-    let z = Digest32V0([0; 32]);
-    ReleaseBundleV0 {
-        bundle_name: vec![],
-        release_version: vec![],
-        protocol_digest: z,
-        exact_source: ExactSourceV0 {
-            repository_digest: z,
-            commit_digest: z,
-            tree_digest: z,
-            cargo_lock_digest: z,
-            toolchain_digest: z,
-            production_closure_digest: z,
-            dirty: false,
-        },
-        artifacts: vec![],
-        sbom_packages: vec![],
-        provenance: BuilderProvenanceV0 {
-            builder_identity_digest: z,
-            workflow_digest: z,
-            run_identity_digest: z,
-            isolated_environment_digest: z,
-            exact_source_digest: z,
-            artifact_set_digest: z,
-            sbom_digest: z,
-            provenance_digest: z,
-            build_inputs: vec![],
-        },
-        previous_bundle_digest: None,
-        signer_identity_digest: z,
-        signature_digest: z,
-        bundle_digest: z,
-    }
-}
-
 fn ephemeral(random: &mut File) -> PqNativeSigningKey {
     let mut seed = Zeroizing::new([0; 32]);
     random.read_exact(seed.as_mut()).unwrap();

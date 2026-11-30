@@ -50,10 +50,17 @@ CASES = (
 def bound_original(out):
     parser = UNSIGNED_ADAPTER.read_bytes()
     helpers = parser[parser.index(b"fn le16("):parser.index(b"fn main(")]
-    decode = parser[parser.index(b"        let art_begin ="):parser.index(b"        let code =")]
-    old = b"let mut release = bundle(20, 7);"
-    require(decode.count(old) == 1, "unexpected prior typed fixture initialization")
-    decode = decode.replace(old, b"let mut release = blank();")
+    # Reuse the complete typed constructor, but not the unsigned fixture's
+    # StopAtSignature boundary. The callback exercises a real signed owner.
+    start = b"        let art_begin ="
+    boundary = b"        let boundary = StopAtSignature::default();"
+    require(parser.count(start) == parser.count(boundary) == 1,
+            "unexpected shared unsigned fixture parser boundaries")
+    begin, end = parser.index(start), parser.index(boundary)
+    require(begin < end, "unordered shared unsigned fixture parser boundaries")
+    decode = parser[begin:end]
+    require(decode.count(b"let release = ReleaseBundleV0 {") == 1,
+            "unexpected shared typed fixture constructor")
     source = out / "release_callback_locked_fixture.rs"
     source.write_bytes(ADAPTER.read_bytes() + helpers
         + b"\nfn decode(frame: &[u8]) -> (ReleaseBundleV0, Vec<(Vec<u8>, Vec<u8>)>, usize) {\n"
