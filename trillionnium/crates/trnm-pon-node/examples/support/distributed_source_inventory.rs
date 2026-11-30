@@ -239,6 +239,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/pft-raw-statistics-profile-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pft-raw-statistics-profile-v1.json"
+        )),
+    ),
+    (
         "config/pon/post-quantum-transition-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),

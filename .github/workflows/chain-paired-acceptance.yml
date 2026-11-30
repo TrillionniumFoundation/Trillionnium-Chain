@@ -17,6 +17,9 @@ on:
       - scripts/pft_normal_equation_readback.py
       - scripts/pft_normal_equation_historical_readback.py
       - scripts/test_pft_normal_equation_readback.py
+      - scripts/pft_raw_statistics_readback.py
+      - scripts/test_pft_raw_statistics_readback.py
+      - config/pon/pft-raw-statistics-profile-v1.json
       - scripts/test_pft_file_inputs.py
       - scripts/pft_reference_consumption.py
       - scripts/pft_reference_historical_readback.py
@@ -69,6 +72,10 @@ jobs:
       - name: Check conditional PFT normal-equation consistency
         run: python3 -B -m unittest discover -s scripts -p 'test_pft_normal_equation_readback.py' -v
       - name: Check source stayed unchanged after numerical controls
+        run: git diff --exit-code
+      - name: Check supplied PFT feature and target statistics
+        run: python3 -B -m unittest discover -s scripts -p 'test_pft_raw_statistics_readback.py' -v
+      - name: Check source stayed unchanged after raw statistics controls
         run: git diff --exit-code
       - name: Check PFT regular-file input boundaries
         run: python3 -B -m unittest discover -s scripts -p 'test_pft_file_inputs.py' -v

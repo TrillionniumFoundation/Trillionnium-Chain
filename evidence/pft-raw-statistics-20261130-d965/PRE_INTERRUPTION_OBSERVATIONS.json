@@ -1,0 +1,54 @@
+{
+  "schema": "trnm-recorded-pre-interruption-observations-v1",
+  "scope": "summary of observed tool outputs; original raw logs unavailable and not reconstructed",
+  "original_source_base": "65ab5d608a259b3f51c0e06f868d76dd067e5a09",
+  "raw_protocol_sha256": "4696492b296826750d874b20f5bbe77023ecb3f0440a96918e232fbabeb51600",
+  "tests": {
+    "new_raw": 17,
+    "combined_pft": 67,
+    "development": 110,
+    "current_binding_security": 171,
+    "joint_source": 35
+  },
+  "current_source": {
+    "checked": 2647,
+    "correspondence": true,
+    "qualification": "HOLD",
+    "map_sha256": "34e48b64582314c16d9f287e0331b189d5cd7139344875ade6bf76642b19be39"
+  },
+  "repository_integrity": {
+    "result": "PASS",
+    "packages": 26,
+    "rust_files": 1642,
+    "normal_dependency_edges": 27,
+    "local_links": 6647,
+    "hydrated_files": 2886,
+    "hydrated_bytes": 270871267,
+    "checker_modified": false
+  },
+  "rust_format_exit_code": 0,
+  "native_rust_project_tests_executed": false,
+  "historical": {
+    "rows": 192,
+    "features": 41,
+    "targets": 3,
+    "cases": 7,
+    "expected_outcomes": 7,
+    "gram_entries": 6724,
+    "rhs_entries": 492,
+    "yty_entries": 36,
+    "dots": 3960,
+    "multiply_terms": 190080,
+    "normal_backward_error": 2.6017614920815547e-17,
+    "original_raw_sha256": "7218564c822db142335c2e3dfd67b385cb9b9ca8367df0d8ccc42147143791dc",
+    "combined_reader_wall_ns": 127124305,
+    "target_only_reverse_rhs_mismatches": 120,
+    "one_feature_gram_mismatches": 81,
+    "one_feature_rhs_mismatches": 3,
+    "forged_rhs_resolved_normal_backward_error": 3.260649142673792e-17,
+    "forged_rhs_mismatches": 1,
+    "paired_permutation_accepted": true
+  },
+  "training_or_forward_rerun": false,
+  "production_activation": false
+}

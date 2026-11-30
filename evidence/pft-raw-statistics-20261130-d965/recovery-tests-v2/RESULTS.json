@@ -1,0 +1,57 @@
+{
+  "observations": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_pft_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "suite-0.log",
+      "sha256": "1d466f66f1a395fdaee9f4f8beb8ee8226c8f30af3a9dd08a78e4d34f5a430b6",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 67 tests in 0.701s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log": "suite-1.log",
+      "sha256": "701d117cd2e11aefa17635a15a3a33b64d218a233b858a010f12c90b77c87560",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 110 tests in 5.651s",
+        "",
+        "FAILED (errors=11)"
+      ]
+    }
+  ],
+  "restored_fixture_folders": [
+    "/evidence/cell-circuit-funded-evaluation-20261123/",
+    "/evidence/pft-reference-consumption-20261128/"
+  ],
+  "schema": "pft-restored-controls-v1"
+}
