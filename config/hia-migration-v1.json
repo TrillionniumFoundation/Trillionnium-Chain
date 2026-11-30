@@ -1669,6 +1669,18 @@
       ]
     },
     {
+      "id": "node/history-import-page-admission",
+      "node_integration_complete": false,
+      "scope": "Pure bounded projection of original History import context, cursor, empty page and packet text byte-limit admission. Exact hex comparisons and semantic refusal order, with no parsing of packet bodies, live Node or authority.",
+      "source": "hia/src/node/history_import_page_admission.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_import_page_admission.py",
+        "hia/tests/history_import_page_original.py",
+        "hia/tests/rust_history_import_page_reference.rs"
+      ]
+    },
+    {
       "id": "node/history-held-page-fold",
       "node_integration_complete": false,
       "scope": "Private bounded one-query history ancestor fold over immutable held SQLite row projections, exact node record dimensions and child/parent heights, result window and original local/missing error order. No live database, active State, packets or authority.",

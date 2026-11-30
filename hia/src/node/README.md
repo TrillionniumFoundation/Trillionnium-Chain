@@ -197,3 +197,9 @@ by an HIA command owner. A thin native dispatcher may pass exclusively owned
 borrowed regions; it must not contain business algorithms or accept caller
 booleans as authority. This constructor establishes its complete pure call
 boundary; it does not claim that the larger owner composition is implemented.
+
+## History import
+
+[Private page admission](HISTORY_IMPORT_PAGE_ADMISSION.md) checks the exact
+original context, cursors, empty-terminal rule and bounded packet-text
+lengths without transfers, cryptography, or live Node authority.
