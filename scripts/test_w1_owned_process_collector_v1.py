@@ -165,6 +165,51 @@ class CollectorControls(unittest.TestCase):
         self.assertFalse(result["command_success"])
         self.assertGreaterEqual(result["result"]["completed_monotonic_ns"], deadline)
 
+    def test_actual_cancel_after_original_deadline_keeps_original_terminal_priority(self):
+        command, marker = self.long_tree()
+        proc, out, deadline = self.start("collector", command, seconds=.6)
+        until_file(marker, proc)
+        # The payload ignores TERM, leaving the original bounded KILL window
+        # open while a real later owner cancellation reaches the collector.
+        until = time.monotonic() + 3
+        while True:
+            raw = (out / "events.jsonl").read_bytes()
+            events = [json.loads(line) for line in raw.splitlines(keepends=True) if line.endswith(b"\n")]
+            if any(event["kind"] == "cleanup-started"
+                   and event["value"]["cause"] == "original-deadline" for event in events):
+                break
+            self.assertLess(time.monotonic(), until, "original deadline event was not observed")
+            time.sleep(.005)
+        proc.send_signal(signal.SIGTERM)
+        result = self.finish(proc, out)
+        self.assertEqual(proc.returncode, 124)
+        self.assertEqual(result["result"]["cause"], "original-deadline")
+        self.assertEqual(result["result"]["original_deadline_monotonic_ns"], deadline)
+        self.assertEqual(result["result"]["cancellation"]["signal"], signal.SIGTERM)
+        self.assertTrue(result["collector_wait_domain_reaped"])
+        self.assertFalse(result["deadline_qualified"])
+        self.assertFalse(result["command_success"])
+
+    def test_actual_cancel_before_deadline_keeps_priority_when_cleanup_crosses_it(self):
+        command, marker = self.long_tree()
+        proc, out, deadline = self.start("collector", command, seconds=.7)
+        until_file(marker, proc)
+        # The original TERM-ignoring tree requires the existing 250 ms KILL
+        # escalation. Send cancellation first, then let that same cleanup
+        # interval cross the unchanged original execution deadline.
+        while time.monotonic_ns() < deadline - 150_000_000:
+            time.sleep(.005)
+        proc.send_signal(signal.SIGTERM)
+        result = self.finish(proc, out)
+        self.assertEqual(proc.returncode, 128 + signal.SIGTERM)
+        self.assertEqual(result["result"]["cause"], "cancelled")
+        self.assertLess(result["result"]["cancellation"]["monotonic_ns"], deadline)
+        self.assertGreaterEqual(result["result"]["completed_monotonic_ns"], deadline)
+        self.assertEqual(result["result"]["original_deadline_monotonic_ns"], deadline)
+        self.assertTrue(result["collector_wait_domain_reaped"])
+        self.assertFalse(result["deadline_qualified"])
+        self.assertFalse(result["command_success"])
+
     def guarded(self, mode):
         marker = self.root / "payload-identity.json"
         command = self.script("import os,time,signal,json\nfrom pathlib import Path\n"
