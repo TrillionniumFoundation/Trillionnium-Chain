@@ -1,0 +1,229 @@
+{
+  "archive": {
+    "path": "EVIDENCE.tar.xz",
+    "bytes": 45896,
+    "sha256": "c490e0f2acf75980de262279c2073915548c15bd4e485bcdae6b87af5183c02e"
+  },
+  "members": [
+    {
+      "path": "CANDIDATE_PATCH_SCOPED_v3.patch",
+      "bytes": 11309,
+      "sha256": "202cd9de9b45ff92517dbb290c8481f1bf23017c6c61e22c8ed3155e2ac280d9"
+    },
+    {
+      "path": "CANDIDATE_SOURCE_IDENTITIES.json",
+      "bytes": 2985,
+      "sha256": "21155891700b7a471b90698cce018b8e33256a09ae8f81e6abe2a14c5d944349"
+    },
+    {
+      "path": "CANDIDATE_SOURCE_v2.json",
+      "bytes": 2551,
+      "sha256": "0e23743015077387b078cc4fc2d8daddb9fc30c1f1edb8fa54c4a6ec6409bf1a"
+    },
+    {
+      "path": "HOSTED_FAILURE_CONTEXT.json",
+      "bytes": 5053,
+      "sha256": "e0b6e1ed9020c2f34458fb3ff5b94e2c2df931c9e5d284c22ee0a7e390729c68"
+    },
+    {
+      "path": "PARENT_FILE_MODES.json",
+      "bytes": 1369,
+      "sha256": "d0e05e88ac48f624590bb64d18b8bbe7719451d1c2cea0a6eaf0512a6d1560a5"
+    },
+    {
+      "path": "candidate/.github/workflows/chain-hepta-closure-candidate.yml",
+      "bytes": 3953,
+      "sha256": "60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354"
+    },
+    {
+      "path": "candidate/config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 27353,
+      "sha256": "3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f"
+    },
+    {
+      "path": "candidate/config/pon/pq-proof-profile-binding-v1.json",
+      "bytes": 2378,
+      "sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546"
+    },
+    {
+      "path": "candidate/config/pon/w1-stark-route-registry-v1.json",
+      "bytes": 25703,
+      "sha256": "78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e"
+    },
+    {
+      "path": "candidate/config/pon/w1-upstream-security-v1.json",
+      "bytes": 1366,
+      "sha256": "6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5"
+    },
+    {
+      "path": "candidate/scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 16960,
+      "sha256": "e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86"
+    },
+    {
+      "path": "candidate/scripts/ci/test_pq_proof_profile_binding.py",
+      "bytes": 22431,
+      "sha256": "6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64"
+    },
+    {
+      "path": "candidate/scripts/w1_stark_route_audit.py",
+      "bytes": 35123,
+      "sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34"
+    },
+    {
+      "path": "parent/.github/workflows/chain-hepta-closure-candidate.yml",
+      "bytes": 3953,
+      "sha256": "a2fac8c327d2730e1db3f59834f65a66fd0ddacdd78da1e7bd8bf2aa7f9e2866"
+    },
+    {
+      "path": "parent/config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 27353,
+      "sha256": "605ed130e9fa3d0367d3abe192e22f28940bca3185f335dbc6d784c3403ff258"
+    },
+    {
+      "path": "parent/config/pon/pq-proof-profile-binding-v1.json",
+      "bytes": 2378,
+      "sha256": "08d2072f3c926499291297280a8baa2e7d2fb33af843201d83aa2c30a72a4d2c"
+    },
+    {
+      "path": "parent/config/pon/w1-stark-route-registry-v1.json",
+      "bytes": 25703,
+      "sha256": "296bbd3b504ec71bc25710cddf10a1cd556d4e94115c32de1c7f9ebf99dc5bfc"
+    },
+    {
+      "path": "parent/config/pon/w1-upstream-security-v1.json",
+      "bytes": 1366,
+      "sha256": "cc09be9e4f238a56b99016630944c132758588c52f1e1477a034bb00bc4ba7e4"
+    },
+    {
+      "path": "parent/scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 16960,
+      "sha256": "0b9143d2244d5daa5d878a4323a848308d8dbebaa45bcc36990b507ab573b949"
+    },
+    {
+      "path": "parent/scripts/ci/test_pq_proof_profile_binding.py",
+      "bytes": 22450,
+      "sha256": "5b511de0fb524ed0bbecbdb6d66cbfa55f6cfe90fea34cbef921a8c8df70955c"
+    },
+    {
+      "path": "parent/scripts/w1_stark_route_audit.py",
+      "bytes": 35128,
+      "sha256": "0f96bc7d9dc61d2592b9bbfe858f13de03225bed3f0103d19e5bf61f2bf762b1"
+    },
+    {
+      "path": "patch-export-failure-v1.stderr",
+      "bytes": 152,
+      "sha256": "bbccc59e7957c23aa8655e35e82595b3ee963f208fd5ec0af474f70ee9619b35"
+    },
+    {
+      "path": "patch-export-scoped-v3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preflight-gates-v3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preflight-gates-v3.stdout",
+      "bytes": 183,
+      "sha256": "61e2df5f0d62ecacd11a6b921c61427669321614a313a97d7abc6cd5a7982a45"
+    },
+    {
+      "path": "profile-after-v3.stderr",
+      "bytes": 6132,
+      "sha256": "c4137eac5af04d82cc75c26e754960fea86708ce3b01840015531997e5c4ba02"
+    },
+    {
+      "path": "profile-after-v3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile-before-v1.stderr",
+      "bytes": 48424,
+      "sha256": "84651b531d44639572e367abc82d2b000356c05c48e101a0b1c2341e70b3f91b"
+    },
+    {
+      "path": "profile-before-v1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile-gates-v1-result.json",
+      "bytes": 2374,
+      "sha256": "6f88454bf73e8d1b52caae8b43c98edfb02c45cb359d514f843bbc5741fed025"
+    },
+    {
+      "path": "profile-gates-v3-result.json",
+      "bytes": 11141,
+      "sha256": "192a3a277c9a5cb667b029575387e6af791c3fc3dde3cd10d9a3fb052bb94256"
+    },
+    {
+      "path": "profile-reader-after-v3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile-reader-after-v3.stdout",
+      "bytes": 24237,
+      "sha256": "02b22e4d168ca1b5d94b8bdb2b31c8e9298b52afdca3c032157b21809601ff04"
+    },
+    {
+      "path": "publication-preflight.json",
+      "bytes": 257,
+      "sha256": "a6b040171d4f9e1b141720ae7ef7bf62148540566b4a1fc5e1cc1f2a85b58154"
+    },
+    {
+      "path": "raw-diff-diagnostic-v1.txt",
+      "bytes": 160,
+      "sha256": "e3fbfb12ec74c59aec8bc82bc6663f5be95a8712a41959bafc09bc096fc23ff8"
+    },
+    {
+      "path": "route-after-v3.stderr",
+      "bytes": 4039,
+      "sha256": "aba0a7cf5d8a20bce1f4d0669e6e52e00631023cd5a699ef3b2798d7def7926d"
+    },
+    {
+      "path": "route-after-v3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scoped-diff-check-v3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scoped-diff-check-v3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scoped-gates-runner.py",
+      "bytes": 4529,
+      "sha256": "2b85ee48d032fba21555d88f6e8c0fe39f6af2e9fb54773efb55f65a46106f53"
+    },
+    {
+      "path": "selected-inputs-hydration-v1.json",
+      "bytes": 8564,
+      "sha256": "76cb27c78dc803f8885c2bb8e5a352a2899dcbf645bf6682da0e5154c2dca55e"
+    },
+    {
+      "path": "setup-v1.json",
+      "bytes": 6003,
+      "sha256": "e1fcf863cb33670f185cceab273f0679721146cc3eec75e70459a4452f18ce57"
+    },
+    {
+      "path": "upstream-after-v3.stderr",
+      "bytes": 2413,
+      "sha256": "d6f7f18ffcc26e87ae9068786b2a086f64e26191189e50d41e8b7a71bf97869b"
+    },
+    {
+      "path": "upstream-after-v3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
