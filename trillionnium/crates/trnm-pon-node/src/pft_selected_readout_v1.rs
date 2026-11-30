@@ -19,6 +19,157 @@ pub enum PftSelectedReadoutErrorV1 {
     Numeric(core::PftErrorV1),
 }
 
+/// Maximum retained weight payload, excluding fixed-size descriptor metadata.
+/// Parsing and per-request tensors retain the original loader bounds.
+pub const MAX_RESIDENT_PFT_WEIGHT_BYTES: usize = 1024 * 32 * 8;
+
+/// A single immutable parsed model for repeated selected-owner calls.
+/// No input, request, owner snapshot, execution identity or live check is cached.
+/// Every refusal clears the entry; switching models drops the old entry before
+/// loading its replacement. This is a memory optimization, never permission.
+pub struct PftResidentSelectedReadoutV1 {
+    maximum_weight_bytes: usize,
+    model: Option<loader::ResidentPftModelV1>,
+}
+
+impl PftResidentSelectedReadoutV1 {
+    pub fn new(maximum_weight_bytes: usize) -> Result<Self, PftSelectedReadoutErrorV1> {
+        if !(8..=MAX_RESIDENT_PFT_WEIGHT_BYTES).contains(&maximum_weight_bytes) {
+            return Err(PftSelectedReadoutErrorV1::Numeric(
+                core::PftErrorV1::Capacity,
+            ));
+        }
+        Ok(Self {
+            maximum_weight_bytes,
+            model: None,
+        })
+    }
+
+    pub fn retained_weight_bytes(&self) -> usize {
+        self.model.as_ref().map_or(0, |model| model.weight_bytes())
+    }
+
+    pub fn clear(&mut self) {
+        self.model = None;
+    }
+
+    /// Compute with fresh actual selected metadata under the original SQLite
+    /// writer reservation. Complete candidate bytes are hashed on every call;
+    /// paths, file times and caller-owned labels cannot create a cache hit.
+    /// Every feature packet is parsed and checked against this call's complete
+    /// expectations, and every original arithmetic checkpoint remains live.
+    pub fn predict_selected(
+        &mut self,
+        choice: CellAdoptionUseV1<'_>,
+        candidate: &[u8],
+        features: &[u8],
+        expected: &loader::PftNativeExpectationsV1,
+        mut check_current: impl FnMut() -> bool,
+    ) -> Result<PftSelectedReadoutV1, PftSelectedReadoutErrorV1> {
+        use PftSelectedReadoutErrorV1 as Error;
+        let result = (|| {
+            let commitment =
+                choice
+                    .snapshot
+                    .selected()
+                    .ok_or(Error::Owner(CellErrorV1::Invalid(
+                        "PFT no selected version",
+                    )))?;
+            let revision = choice.snapshot.revision();
+            choice
+                .owner
+                .with_selected_manifest_guard(
+                    choice.snapshot,
+                    commitment,
+                    choice.execution,
+                    |selected| {
+                        let mut compute = || -> Result<PftSelectedReadoutV1, Error> {
+                            if !check_current() {
+                                return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
+                            }
+                            let closure = selected.model().closure();
+                            let context = closure.release().context();
+                            let files = closure.files();
+                            if context.family != core::FAMILY
+                                || closure.loader_profile() != loader_profile_digest()
+                                || context.tokenizer
+                                    != crate::pft_selected_inspection_v1::no_tokenizer_digest()
+                                || files.len() != 1
+                                || closure.roots() != [0]
+                                || files[0].path != CANDIDATE_PATH
+                                || files[0].role != CellFileRoleV1::Base
+                                || !files[0].dependencies.is_empty()
+                            {
+                                return Err(Error::Profile);
+                            }
+                            let file = &files[0];
+                            if candidate.is_empty()
+                                || candidate.len() > MAX_CANDIDATE_BYTES
+                                || candidate.len() as u64 != file.payload_bytes
+                            {
+                                return Err(Error::Payload);
+                            }
+                            if <[u8; 32]>::from(Sha256::digest(candidate)) != file.payload_sha256 {
+                                return Err(Error::Loader(loader::NativePftErrorV1::Pin));
+                            }
+                            if expected.model.candidate_sha256 != file.payload_sha256
+                                || expected.model.contract_sha256 != context.layout
+                                || expected.parent_model_sha256 != context.base
+                            {
+                                return Err(Error::ModelIdentity);
+                            }
+                            if !(1..=1024).contains(&expected.model.dimension)
+                                || !(1..=32).contains(&expected.model.outputs)
+                                || expected.model.dimension as usize
+                                    * expected.model.outputs as usize
+                                    * 8
+                                    > self.maximum_weight_bytes
+                            {
+                                return Err(Error::Numeric(core::PftErrorV1::Capacity));
+                            }
+                            if !self
+                                .model
+                                .as_ref()
+                                .is_some_and(|model| model.matches(expected))
+                            {
+                                // At most one resident allocation: no old/new overlap.
+                                self.model = None;
+                                self.model = Some(
+                                    loader::load_resident_pft_model(candidate, expected)
+                                        .map_err(Error::Loader)?,
+                                );
+                            }
+                            if !check_current() {
+                                return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
+                            }
+                            let model = self.model.as_ref().ok_or(Error::ModelIdentity)?;
+                            let input = model
+                                .prepare_input(features, expected)
+                                .map_err(Error::Loader)?;
+                            let prediction = model
+                                .predict_checked(&input, &mut check_current)
+                                .map_err(Error::Numeric)?;
+                            Ok(PftSelectedReadoutV1 {
+                                version: selected.commitment(),
+                                revision,
+                                generation: closure.selected_generation(),
+                                model: expected.model.clone(),
+                                input: expected.input.clone(),
+                                prediction,
+                            })
+                        };
+                        Ok(compute())
+                    },
+                )
+                .map_err(Error::Owner)?
+        })();
+        if result.is_err() {
+            self.clear();
+        }
+        result
+    }
+}
+
 /// Numerical observation bound to one current selection and one pinned input.
 /// This value carries no model handle, current permission or settlement right.
 pub struct PftSelectedReadoutV1 {

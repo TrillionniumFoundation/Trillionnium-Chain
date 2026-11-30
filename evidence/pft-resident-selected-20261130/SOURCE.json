@@ -1,0 +1,90 @@
+{
+  "branch": "fix/chain-pft-resident-selected-20261130-6b5e",
+  "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "cargo_manifest_sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+  "changed_existing_files": [
+    {
+      "bytes": 28754,
+      "parent_bytes": 27932,
+      "parent_sha256": "f34b0d80f13d584efbd72a0f301fbbf57d3c4704cadbe7c19da10d72e0e69035",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "acddb123b57e66f4b6b9809433ab6778dd2695347e1597cd0d7880a4939d30a0"
+    },
+    {
+      "bytes": 1250142,
+      "parent_bytes": 1246057,
+      "parent_sha256": "8e619730e2e71b2ff88630d7f4f5bddce8be27419d2ee5030cdace361b69b23b",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "64409c6dd4b2755044a0f09250a76ca72cbe95ec5c21517850ecead9303b7d35"
+    },
+    {
+      "bytes": 201323,
+      "parent_bytes": 201323,
+      "parent_sha256": "b1555b92c897c38756da7605acf328fe388273644ac4a2a0525abc427e4193ba",
+      "path": "scripts/ci/check_ci_contract.py",
+      "sha256": "8d33b15735eb02bf575c1f8c3290fa68aa032e6c71b88451c177f60f9dcab04f"
+    },
+    {
+      "bytes": 46670,
+      "parent_bytes": 46670,
+      "parent_sha256": "174abda80ce99938549f9063dabcdca41f81f49b479076bf39b5cfc4cb77a27f",
+      "path": "scripts/ci/ci_job.sh",
+      "sha256": "8e2b041dcd467bc53c43854a18afb780ca8c7b5eefdad449cbe63b977740751e"
+    },
+    {
+      "bytes": 17166,
+      "parent_bytes": 17061,
+      "parent_sha256": "f240855e661111d5b9269118c76ce5bc1bd281cdb17a03d2346a503c4585f52b",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "46b572a44ec5a8a5c28e915b878cce586fb4d3c2ef814a54e1bfa94039d1b7bc"
+    },
+    {
+      "bytes": 249214,
+      "parent_bytes": 249046,
+      "parent_sha256": "cb5a15021101442350c32a69a8ec2dc655d1caff30d07ff8f63b10814e34b5f6",
+      "path": "scripts/ci/test_ci_contract.py",
+      "sha256": "92e3f17c2bb80ad3b6f3ebdb2b146806bc6f95183d8806769c13f3bb179de14a"
+    },
+    {
+      "bytes": 13853,
+      "parent_bytes": 11771,
+      "parent_sha256": "9e2343fa480779426b668f7dbee1a1a44e48a5813b44255a57bf85699eb2ced4",
+      "path": "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
+      "sha256": "43c31b769ef9b97f920c84f5197e42bf8e8e8c1f8de33a90bf8d6cf15a7888a3"
+    },
+    {
+      "bytes": 17526,
+      "parent_bytes": 14489,
+      "parent_sha256": "74340424e797965ebf6ac334160e8f0e9fb61a28a7ea6c9f5af10c68213b23d2",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",
+      "sha256": "2a9014ad8fccd99aa99c8f2af7f69f87cd85669f5fbffded0fda00f9b24bd242"
+    },
+    {
+      "bytes": 13164,
+      "parent_bytes": 5920,
+      "parent_sha256": "263ccef18d8a87c699c03a129a0898d5a9d1c835b85218f10d73429e461bd4e2",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs",
+      "sha256": "7231bc4bbb10cf82c4dbefb90553c75c1bb701ae01d60e754da0ff2d413b7e3d"
+    },
+    {
+      "bytes": 25600,
+      "parent_bytes": 12495,
+      "parent_sha256": "14cd53df44e1e013c70a764b8fd19691bfe999963db8136615e9f91db185c9f7",
+      "path": "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs",
+      "sha256": "ecf4e9462e8f51cbca73246b3d23af44aaaa72e034a2ce130b5d957c28b424de"
+    }
+  ],
+  "current_map_sha256": "acddb123b57e66f4b6b9809433ab6778dd2695347e1597cd0d7880a4939d30a0",
+  "current_union_sha256": "d75111296243426a5c36e670e21cc227e7b6ad2f8cf1297bb5fd953465c409a4",
+  "full_runtime_dependency_graph_qualification": false,
+  "measurement_elf_sha256": "72f13f82161e8ba82591c86485eda13817bb134c445e144f3ade7bda0f98547f",
+  "measurement_script_sha256": "abf964c639ab0594a2d601da4548916013bd6c778e8838a17a3fc80498edc5bf",
+  "native_test_elf_sha256": "4babd333c6236e450e4643497320e11300866dac7d6b452fbf3c59ddb23356c5",
+  "original_37_pft_test_methods_retained": true,
+  "original_public_error_enum_unchanged": true,
+  "original_v1_function_unchanged": true,
+  "parent_commit": "1bed30a590cfd3b73a0bfb5b731d38cbba355bdd",
+  "production_activation": false,
+  "schema": "pft-resident-selected-source-observation-v1",
+  "source_state": "dirty-candidate"
+}

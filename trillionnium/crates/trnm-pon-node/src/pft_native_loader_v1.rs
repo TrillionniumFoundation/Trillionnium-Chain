@@ -44,6 +44,85 @@ pub struct LoadedPftReadoutV1 {
     expectations: PftNativeExpectationsV1,
 }
 
+/// Only immutable checked model material is retained. Requests, input tensors,
+/// execution identities and owner decisions are deliberately absent.
+pub(crate) struct ResidentPftModelV1 {
+    model: core::PreparedPftReadoutV1,
+    parent_model_sha256: Pin,
+    objective_sha256: Pin,
+}
+
+impl ResidentPftModelV1 {
+    pub(crate) fn matches(&self, expected: &PftNativeExpectationsV1) -> bool {
+        expected.profile == PROFILE
+            && self.model.descriptor() == &expected.model
+            && self.parent_model_sha256 == expected.parent_model_sha256
+            && self.objective_sha256 == expected.objective_sha256
+    }
+
+    pub(crate) fn weight_bytes(&self) -> usize {
+        self.model.descriptor().dimension as usize * self.model.descriptor().outputs as usize * 8
+    }
+
+    pub(crate) fn prepare_input(
+        &self,
+        features: &[u8],
+        expected: &PftNativeExpectationsV1,
+    ) -> Result<core::PreparedPftInputV1> {
+        require(features.len() <= MAX_BYTES, NativePftErrorV1::Limit)?;
+        require(self.matches(expected), NativePftErrorV1::Contract)?;
+        require(
+            expected.feature_binary_sha256 != [0; 32]
+                && hash(features) == expected.input.feature_packet_sha256,
+            NativePftErrorV1::Pin,
+        )?;
+        let features = json::parse(features)?;
+        let (descriptor, bytes) = feature_bytes(&features, self.model.descriptor(), expected)?;
+        self.model
+            .prepare_input(&descriptor, &bytes, &expected.input, &bytes)
+            .map_err(NativePftErrorV1::Core)
+    }
+
+    pub(crate) fn predict_checked(
+        &self,
+        input: &core::PreparedPftInputV1,
+        check_current: impl FnMut() -> bool,
+    ) -> std::result::Result<core::PftPredictionV1, core::PftErrorV1> {
+        self.model.predict_checked(input, check_current)
+    }
+}
+
+/// Prepare one bounded immutable model without retaining any input or permission.
+/// The selected consumer separately binds these bytes to its actual catalog.
+pub(crate) fn load_resident_pft_model(
+    candidate: &[u8],
+    expected: &PftNativeExpectationsV1,
+) -> Result<ResidentPftModelV1> {
+    require(candidate.len() <= MAX_BYTES, NativePftErrorV1::Limit)?;
+    require(expected.profile == PROFILE, NativePftErrorV1::Contract)?;
+    require(
+        expected.parent_model_sha256 != [0; 32]
+            && expected.objective_sha256 != [0; 32]
+            && hash(candidate) == expected.model.candidate_sha256,
+        NativePftErrorV1::Pin,
+    )?;
+    let candidate = json::parse(candidate)?;
+    let (descriptor, weights) = model_bytes(
+        &candidate,
+        &expected.model,
+        expected.parent_model_sha256,
+        expected.objective_sha256,
+    )?;
+    let model =
+        core::PreparedPftReadoutV1::prepare(&descriptor, &weights, &expected.model, &weights)
+            .map_err(NativePftErrorV1::Core)?;
+    Ok(ResidentPftModelV1 {
+        model,
+        parent_model_sha256: expected.parent_model_sha256,
+        objective_sha256: expected.objective_sha256,
+    })
+}
+
 impl LoadedPftReadoutV1 {
     pub fn expectations(&self) -> &PftNativeExpectationsV1 {
         &self.expectations

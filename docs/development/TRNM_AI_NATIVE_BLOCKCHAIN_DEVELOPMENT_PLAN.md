@@ -1,3 +1,64 @@
+# 2026-11-30 — Bounded model residency under each original selected-owner guard
+
+At candidate parent `1bed30a590cfd3b73a0bfb5b731d38cbba355bdd`, repeated PFT
+readout reparses the selected immutable candidate on every request. The additive
+`PftResidentSelectedReadoutV1` retains one checked model, with an explicit limit
+of 256 KiB for its weight payload. The descriptor has fixed validated fields;
+this payload cap is not a claim about total process RSS. Inputs, requests,
+selection snapshots, permissions, execution identities and live decisions are
+never retained by the resident object. The existing V1 function and its public
+error enum remain byte-for-byte unchanged; capacity refusal uses the existing
+numeric capacity error.
+
+Every call enters the actual SQLite selected-owner reservation, audits current
+catalog/CAS and execution identity, hashes the complete candidate bytes against
+the actual selected manifest, parses fresh feature bytes and checks all input
+pins. The original arithmetic checkpoints remain active. A failed call clears
+the resident slot; a different selected model drops the old allocation before
+loading its replacement. Four added native controls exercise fresh requests
+after owner reopen, all model/input pin families, the retained payload bound,
+each live refusal, competing real SQLite adoption, different model selection
+and rollback. The original 37 PFT controls remain intact. No new permission,
+FinalUse operation, source signature or product feature producer is supplied.
+
+The actual historical selected-owner example adds explicit repeated-original
+and repeated-resident observations. Both paths use one ELF, the same retained
+192-by-41 feature packet and 41-by-3 weights, all 576 exact output elements and
+772 live checkpoints per call. The fixed experiment retains two warmups per arm
+and condition, then 21 paired cold-process predictions at one and 64 readouts.
+Whole child CPU/wall and the complete readout loop are retained, including slower
+observations. The common initialization has its own receipt; Python bundle
+preparation and compilation are outside prediction cost. Initial observations
+and the later public-error-compatibility revision are recorded separately in
+`evidence/pft-resident-selected-20261130/`; earlier ELF results cannot qualify a
+later source. A cold call also removes duplicate candidate parsing, so an
+observed saving cannot all be attributed to residency or to model training.
+
+The original-profile compilation first exposed an absent sparse fixture and,
+after exact restoration, ended in rustc SIGKILL without a source diagnostic.
+Both failures remain recorded. The alternative validation explicitly disables
+debug information and incremental compilation while retaining the pinned Rust
+1.95 toolchain, locked dependency graph, original per-package optimization,
+overflow checks, debug assertions and all test bodies. Its observations are
+separate from qualification under the unchanged original profile.
+
+The same parent has a distinct required-lane mismatch: hosted
+`repository-truth` job `141643555080` observes all 18 original collector methods
+passing, then its old 16-method gate refuses. The required lane and independent
+contract literal now require exactly 18; the existing negative controls retain
+0/13/14/15 refusals and additionally refuse 16 and 17. The unmodified collector
+executes 18 methods, the postwin contract suite executes 16 methods, and the
+full source-contract checker passes. These observations do not repair other
+failed native, service, performance or hosted checks. Current correspondence
+keeps all 2,613 frozen pins and 34 additions, adds these three explicitly
+reviewed CI replacements (62 to 65), and retains the 2,647-path union and every
+HOLD/false qualification value.
+
+Live-user capture and authorization, independent efficacy, original Hepta
+consumer/FinalUse integration, settlement, useful-learning rewards, global
+resource ownership and production remain separate unclosed obligations. This
+bounded selected-readout optimization is not a new trained foundation model.
+
 # 2026-11-30 — Explicit operator ownership with isolated supervisor startup
 
 The historical development evaluation measures its direct child and descendants
