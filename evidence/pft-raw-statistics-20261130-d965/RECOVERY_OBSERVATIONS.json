@@ -1,0 +1,53 @@
+{
+  "schema": "trnm-pft-recovery-observations-v1",
+  "scope": "observed durable job/tool summaries; not reconstructed raw logs",
+  "host": "rog",
+  "workdir": "/tmp/chain-training-audit-20261130-d965-recovery",
+  "source_preflight": {
+    "job_id": "1a22e99032e-4d5a-1ef",
+    "state": "succeeded",
+    "exit_code": 0
+  },
+  "first_controls": {
+    "job_id": "1a22e9d87c0-4d5a-1f9",
+    "state": "failed",
+    "exit_code": 2,
+    "pft_methods": 67,
+    "pft_errors": 12,
+    "pft_raw_methods_passed": 17,
+    "pft_error_scope": "missing retained reference-consumption fixture",
+    "development_methods": 110,
+    "development_errors": 69,
+    "development_inspected_failure_scope": "missing retained circuit evaluation fixture",
+    "logs": {
+      "pft_sha256": "a1e2465324da256a28f9569b75d903846da7a1e07a863729c7b2091e2ecc1a7d",
+      "development_sha256": "ef822ce7adfffed947b33c5a44aa832436d42c263579cc1144d264ec1c4ffd2f"
+    }
+  },
+  "original_materials": {
+    "job_id": "1a22e9dbb75-4d5a-1fb",
+    "state": "succeeded",
+    "exit_code": 0,
+    "causal_archive_pin_matched": true,
+    "contribution_pin_matched": true,
+    "contribution_bytes": 237851,
+    "numpy": "2.3.5"
+  },
+  "fixture_retest": {
+    "idempotency_key": "chain-d965-recovery-complete-fixtures-and-retest-20261130-v1",
+    "job_id": null,
+    "state": "UNKNOWN_AFTER_MCP_TIMEOUT",
+    "automatic_replay": false
+  },
+  "later_access": {
+    "ssh_reads": "connection closed",
+    "durable_inventory": "source entry bound exceeded"
+  },
+  "source_sha256": {
+    "reader": "209f53dfe0a62292601f158150ce77d45b35b11f96a779a219bcec80206d4301",
+    "tests": "48f07917e9934e0ffb156856899544a5646f84f76184166e34efbb26a3686044",
+    "profile": "4696492b296826750d874b20f5bbe77023ecb3f0440a96918e232fbabeb51600",
+    "runner": "15cec4902c43efce891166d6f12a907fe9b1bfd91d09d7d91f679c12136fe880"
+  },
+  "production_activation": false
+}

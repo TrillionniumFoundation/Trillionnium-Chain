@@ -16898,3 +16898,57 @@ required on this exact combined candidate. The separate execution record
 under `evidence/security-tail-integration-20261129` preserves actual passes,
 failures and source identities. This source continuation does not certify
 model usefulness, confirmation performance or production activation.
+
+## 2026-11-30: independently relate PFT statistics to numerical rows
+
+Continue the existing #1047 selected-readout integration candidate. Preserve the
+original PFT model family, candidate/normal-equation contracts, native loading
+and selected-owner fences. Add an explicit raw-statistics input/report profile
+that independently recomputes Gram, RHS and yTy from supplied pinned feature
+and target rows and joins that relation to the same candidate's original
+normal-equation result. Every original packet, sample ID, source label and
+feature/normalization/time identity remains bound. The new 32-million multiply
+limit covers only raw-dot verification; existing normal-equation verification
+keeps its separate original bounds.
+
+The fixed binary64 profile uses rounded products, fsum and an outward-relative
+comparison allowance without an absolute zero-norm floor. Reject malformed or
+ambiguous JSON, booleans, changed pins, incomplete heads and unsupported numeric
+or work ranges. Retain the fabricated-consistent-statistics counterexample and
+the exact-rational synthetic controls. Add the new suite to existing paired CI
+without replacing prior tests or changing job permissions, action pins or time.
+
+Local controls passed 17 new methods, 67 combined PFT methods and the unchanged
+110 development methods. Actual replay of the original four historical HCSN
+shards and exact 237,851-byte contribution bundle observed all seven fixed
+control outcomes. For 192 rows, 41 features and three outputs, all 7,252
+original matrix entries match; a re-solved forged RHS passes the original
+conditional normal equations but fails the raw relation. Paired row permutations
+preserve the statistics, so row authenticity remains explicitly unproved. This
+is current numerical verification, not new training or a forward-speed result.
+The 171 current-binding/security and 35 joint-source tests pass. Actual readback
+of all 2,647 declared current sources remains HOLD. The unchanged repository
+integrity checker passes for 26 packages, 1,642 Rust files and 6,647 local links
+after actual dependency hydration (2,886 Git files, 270,871,267 bytes). Preserve
+the initial sparse-checkout failures and all hydration/source metadata.
+Preserve the 42,271-path structural inventory and all M00-M17 open obligations. Update
+only this plan's current-source binding; frozen source and qualification fields
+remain unchanged. See [the relation and audit evidence](../../evidence/pft-raw-statistics-20261130-d965/README.md).
+
+The accepted statement is numerical consistency with supplied raw rows. Source
+execution/authentication, permission, independent cross-user utility, retention,
+Cold/Adopt/FinalUse, complete cost and useful-work settlement still require their
+original end-to-end evidence. Public consensus/security obligations retain HOLD.
+
+### 2026-11-30: preserve the continuation after the execution environment failed
+
+The original scratch execution environment became unavailable after the above
+checks and before branch publication. Restore source from complete tool records
+and the pinned #1047 Git tree, then validate again in a new operator-owned work
+directory. The recovered pre-interruption plan has Git blob
+81f82423269bed0e8424e44a288b1b99c61926f3, exactly matching the observed original.
+The original local logs are not reconstructed from summaries or represented as
+new receipts. Retain fresh recovery attempts, including missing-fixture failures,
+and distinguish their results from the pre-interruption observations in the
+same evidence README. Numerical profiles, historical candidate/statistics pins,
+source ownership and every unqualified system boundary remain unchanged.
