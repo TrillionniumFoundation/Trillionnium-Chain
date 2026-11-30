@@ -1,0 +1,100 @@
+{
+  "schema": "e099-pressure-retained-audit-v1",
+  "source": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+  "tree": "0c46be992070170f9f40d12832287591eceeb163",
+  "archive_members_rehashed": 11,
+  "architectures": [
+    {
+      "arch": "x64",
+      "report_sha256": "68014b47323d415de8cf5ec58392bc3b457f8c66cd10978f8fedf3c46ded2a63",
+      "baseline_confirmed": 1,
+      "pressure_confirmed": 0,
+      "accepted_pages": 1,
+      "cached_refusals": 386,
+      "failed_phase": "work",
+      "failed_commit_not_entered": true,
+      "work_and_nested_host": [
+        {
+          "history_call_index": 0,
+          "accepted": true,
+          "work_wall_ns": 1497339483,
+          "work_calling_thread_cpu_ns": 83439631,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 79471557
+        },
+        {
+          "history_call_index": 1,
+          "accepted": false,
+          "work_wall_ns": 300229674,
+          "work_calling_thread_cpu_ns": 16004929,
+          "nested_host_calls": 219,
+          "nested_host_calling_thread_cpu_ns": 15102606
+        }
+      ]
+    },
+    {
+      "arch": "arm64",
+      "report_sha256": "b85870c7e1d9291a88088e1a8a65a4087ba137631717fb1fb070446285ccac07",
+      "baseline_confirmed": 1,
+      "pressure_confirmed": 0,
+      "accepted_pages": 5,
+      "cached_refusals": 461,
+      "failed_phase": "work",
+      "failed_commit_not_entered": true,
+      "work_and_nested_host": [
+        {
+          "history_call_index": 0,
+          "accepted": true,
+          "work_wall_ns": 199893061,
+          "work_calling_thread_cpu_ns": 31592640,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 29766992
+        },
+        {
+          "history_call_index": 1,
+          "accepted": true,
+          "work_wall_ns": 396401623,
+          "work_calling_thread_cpu_ns": 32429536,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 30548544
+        },
+        {
+          "history_call_index": 2,
+          "accepted": true,
+          "work_wall_ns": 404481069,
+          "work_calling_thread_cpu_ns": 32546024,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 30658216
+        },
+        {
+          "history_call_index": 3,
+          "accepted": true,
+          "work_wall_ns": 399623763,
+          "work_calling_thread_cpu_ns": 32665392,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 30765432
+        },
+        {
+          "history_call_index": 4,
+          "accepted": true,
+          "work_wall_ns": 302029466,
+          "work_calling_thread_cpu_ns": 32128848,
+          "nested_host_calls": 1099,
+          "nested_host_calling_thread_cpu_ns": 30294208
+        },
+        {
+          "history_call_index": 5,
+          "accepted": false,
+          "work_wall_ns": 198515858,
+          "work_calling_thread_cpu_ns": 18012200,
+          "nested_host_calls": 609,
+          "nested_host_calling_thread_cpu_ns": 16923776
+        }
+      ]
+    }
+  ],
+  "native_gate_reexecuted": false,
+  "original_pressure_gate_closed": false,
+  "remote_execution_authenticated_by_this_parser": false,
+  "cpu_scope_note": "Work/Host intervals are nested; parent kernel counters and client CPU are separate scopes, never summed here."
+}

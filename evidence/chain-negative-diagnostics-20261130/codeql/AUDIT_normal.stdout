@@ -1,0 +1,20 @@
+{
+  "schema": "codeql-retained-empty-api-audit-v1",
+  "archive_sha256": "a9dcdb968e6184c88ce30b88c90cb7220fc4568375caeddb648a79cae0658525",
+  "archive_bytes": 200145,
+  "member_count": 210,
+  "members_rehashed": 210,
+  "member_roster_sha256": "366ac7da8ec938aff9e7df78fd7301526890861507eddea740664ead6fbc6d40",
+  "uncompressed_bytes": 977456,
+  "source_head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+  "source_base": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+  "source_merge": "ce905b39d9e75064ef7196d0a05769b026f30273",
+  "empty_exact_source_polls": 39,
+  "configuration_observation": "UNKNOWN_HTTP_403",
+  "original_export_complete": false,
+  "security_gate_authenticated": false,
+  "security_gate_verdict": null,
+  "new_analysis_executed": false,
+  "security_policy_changed": false,
+  "scope": "Integrity and retained observations only; API absence is not a no-vulnerability finding."
+}

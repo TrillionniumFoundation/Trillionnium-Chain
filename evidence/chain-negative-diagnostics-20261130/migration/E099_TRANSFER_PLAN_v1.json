@@ -1,0 +1,15 @@
+{
+  "schema": "chain-negative-evidence-durable-chunk-transfer-v1",
+  "source_host": "ai395",
+  "source_path": "/home/qq/work/chain-e099-artifact-analysis-3346/e099_publication/e099_pressure_raw_v1.tar.gz",
+  "source_version": "66306:59942581:1373009:1796011630618282591:1796011630618282591",
+  "source_bytes": 1373009,
+  "source_sha256": "18f9229062334c03d809baf12903d3d118c1db49e7f4b86af1e127b8dc834482",
+  "chunk_size": 65536,
+  "chunk_count": 21,
+  "target_parts": "parts-e099",
+  "part_filename": "10-digit decimal offset + '-' + independent binary_read chunk_sha256 + '.part'",
+  "write_mode": "create-only; unknown results reconciled by exact path/size/hash before any retry",
+  "assembly": "strict unique offsets, individual size/SHA then total source size/SHA; no extraction before archive validation",
+  "github_mutation": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "context-archive-new-read-only-replay-v1",
+  "started": 1796023680.535563,
+  "native_gate_reexecuted": false,
+  "production_patch_published": false,
+  "commands": [
+    {
+      "label": "PREFLIGHT",
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/repo",
+      "exit": 0,
+      "wall_ns": 72232541,
+      "stdout_bytes": 175,
+      "stdout_sha256": "cd1d2b2045f9dd94678bbb13093a05f21d78cdf4c2eecf9ddbe62e0367a6405a",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "REPLAY_normal",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context",
+      "exit": 1,
+      "wall_ns": 66518083,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 296,
+      "stderr_sha256": "dcdb8a680f15ac3fe81fbfbf47a86b11eebb6334fdda7538bb1a2cc71354dc8e"
+    }
+  ],
+  "complete": false,
+  "error": "RuntimeError: unexpected exit",
+  "ended": 1796023680.677428
+}
