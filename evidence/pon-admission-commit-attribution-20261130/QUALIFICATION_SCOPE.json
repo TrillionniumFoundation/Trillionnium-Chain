@@ -1,0 +1,113 @@
+{
+  "schema": "admission-diagnostic-evidence-scope-v1",
+  "current_parent": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+  "current_source_manifest_sha256": "3cf4a3317951f13dd5e2ef4516e92a3afad3a9f642cec7faa3d06446fe87b7b3",
+  "original_native_lock": "curve25519-dalek5.0",
+  "current_native_lock": "curve25519-dalek5.1",
+  "old_native_gate_results": {
+    "history_pass": 82,
+    "history_original_ignore": 1,
+    "scalar_cpu_pass": 72,
+    "strict_clippy": true
+  },
+  "current_source_controls": {
+    "legacy": 19,
+    "hash_use": 33,
+    "authority": 18,
+    "w1": 14
+  },
+  "serialization_capture": {
+    "schema": "actual-admission-capture-final-readback-v1",
+    "raw_sha256": "45e5045f1eb0ff2b30562be5dbdff1d1adb4c3d241eb95872b562d07c4a14b48",
+    "native_receipt_sha256": "44d50cd02f8f22b1cc7e51f6e541756c0346c58c1dcd4a19e6645a9f37172508",
+    "actual_elf_identity_sha256": "a17f2383ec5938deb87788ab0672b349f119596959389f2d4b3c269e2056448b",
+    "v2_helper_sha256": "29d940e3753f923ddc2f67d7b689a687d0e26ceaf45ebe4e876ba82d295edb49",
+    "original_11_controls_retained_plus_1_pointer_control": true,
+    "source_28_unchanged": true,
+    "native_rerun_for_v2": false,
+    "records": [
+      {
+        "pointer": "/captures/0/snapshot",
+        "packet_index": 0,
+        "status": [
+          "CPU_WALL_RELATION_UNQUALIFIED"
+        ],
+        "cost_summary_is_null": true,
+        "substeps": [
+          {
+            "substep": "begin_immediate",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 12824,
+            "thread_cpu_ns": 12874,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          },
+          {
+            "substep": "transaction_body_readback",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 1050586,
+            "thread_cpu_ns": 1050811,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          },
+          {
+            "substep": "native_completion",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 25638,
+            "thread_cpu_ns": 25708,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          },
+          {
+            "substep": "sqlite_commit",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 66885,
+            "thread_cpu_ns": 66916,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          }
+        ]
+      },
+      {
+        "pointer": "/captures/1/snapshot",
+        "packet_index": 0,
+        "status": [
+          "CPU_WALL_RELATION_UNQUALIFIED"
+        ],
+        "cost_summary_is_null": true,
+        "substeps": [
+          {
+            "substep": "begin_immediate",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 7263,
+            "thread_cpu_ns": 7284,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          },
+          {
+            "substep": "transaction_body_readback",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 1001584,
+            "thread_cpu_ns": 1001669,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          },
+          {
+            "substep": "native_completion",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 22132,
+            "thread_cpu_ns": 22121,
+            "cpu_wall_relation": "OBSERVED_CPU_NOT_ABOVE_WALL"
+          },
+          {
+            "substep": "sqlite_commit",
+            "state": "RETURNED_ACCEPTED",
+            "wall_ns": 60493,
+            "thread_cpu_ns": 60524,
+            "cpu_wall_relation": "CPU_WALL_RELATION_UNQUALIFIED"
+          }
+        ]
+      }
+    ],
+    "original_cost_gate_executed": false
+  },
+  "original_pressure_gate_closed": false,
+  "five_one_native_test_result_transferred": false,
+  "new_foundation_model_or_scientific_advantage_claimed": false,
+  "source_context": "e099 exact pressure failure occurs in Work; Commit diagnostic addresses previous unclassified Commit stop, not a proved current performance repair",
+  "cpq_root_failure": "same original profile/hash-use pin; new commit CI required"
+}

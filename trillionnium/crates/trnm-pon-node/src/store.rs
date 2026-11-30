@@ -5159,6 +5159,7 @@ impl Node {
         detached_fence: Option<detached_admission::CommitFence>,
         completion_cpu: Option<&crate::ingress::public_v3::ServiceMutationCpuCheckpoint>,
     ) -> Result<Hash> {
+        use crate::ingress::history_import::HistoryAdmissionSubstep;
         let AdmissionPersistence {
             packet,
             bytes,
@@ -5200,10 +5201,16 @@ impl Node {
             .checked_add(consensus::required_work(h.target)?)?;
         let index_context = self.ancestry_context()?;
         progress(ExecutionProgress::BeforePersistence)?;
-        let tx = rusqlite::Transaction::new_unchecked(
+        let begin_observation = completion_cpu
+            .and_then(|cpu| cpu.admission_observation(HistoryAdmissionSubstep::BeginImmediate));
+        let tx_result = rusqlite::Transaction::new_unchecked(
             &self.db,
             rusqlite::TransactionBehavior::Immediate,
-        )?;
+        );
+        if let Some(observation) = begin_observation {
+            observation.finish_sql_result(&tx_result);
+        }
+        let tx = tx_result?;
         let legacy_readback_schema = match self.legacy_admission_readback_schema() {
             // An active-parent read comes from KV, while its child's original
             // path still reads historical snapshots/deltas. Those obligations
@@ -5224,6 +5231,9 @@ impl Node {
                     .map_err(native_authenticated::readback_scope_error)
             })
             .transpose()?;
+        let body_observation = completion_cpu.and_then(|cpu| {
+            cpu.admission_observation(HistoryAdmissionSubstep::TransactionBodyReadback)
+        });
         let transaction_result: Result<()> = (|| {
             if let Some(fence) = detached_fence {
                 // BEGIN IMMEDIATE excludes foreign SQLite writers before the last
@@ -5403,6 +5413,9 @@ impl Node {
                 Err(first) => Error::local_replay_source("NATIVE_POST_WRITE_SCOPE", first),
             }),
         };
+        if let Some(observation) = body_observation {
+            observation.finish(&transaction_result);
+        }
         transaction_result?;
         if let Some(cpu) = completion_cpu {
             // The original BEGIN IMMEDIATE transaction still protects every
@@ -5417,8 +5430,16 @@ impl Node {
                 },
                 packet: &bytes,
             };
-            cpu.native_admission_complete(&complete)?;
+            let completion_observation =
+                cpu.admission_observation(HistoryAdmissionSubstep::NativeCompletion);
+            let completion_result = cpu.native_admission_complete(&complete);
+            if let Some(observation) = completion_observation {
+                observation.finish(&completion_result);
+            }
+            completion_result?;
         }
+        let persistence_commit_observation = completion_cpu
+            .and_then(|cpu| cpu.admission_observation(HistoryAdmissionSubstep::SqliteCommit));
         let commit_observation = (self.state_backend == StateBackend::AuthenticatedV1).then(|| {
             self.authenticated_arithmetic
                 .history
@@ -5426,6 +5447,9 @@ impl Node {
         });
         let commit_result = tx.commit();
         if let Some(observation) = commit_observation {
+            observation.finish_sql_result(&commit_result);
+        }
+        if let Some(observation) = persistence_commit_observation {
             observation.finish_sql_result(&commit_result);
         }
         commit_result?;

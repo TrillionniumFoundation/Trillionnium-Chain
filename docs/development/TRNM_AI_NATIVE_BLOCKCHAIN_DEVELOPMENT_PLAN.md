@@ -16723,3 +16723,28 @@ required on this exact combined candidate. The separate execution record
 under `evidence/security-tail-integration-20261129` preserves actual passes,
 failures and source identities. This source continuation does not certify
 model usefulness, confirmation performance or production activation.
+
+### 2026-11-30：Admission 持久化 Commit 四处只读归因候选
+
+原 from-zero 压力资格仍按 4 秒、16 个攻击 worker、共享 0.25 CPU 与原确认判定执行；
+d774 的 x64 / arm64 压力确认均为 0。本候选只给原 History Commit 增加
+BEGIN IMMEDIATE、事务体及原 writer-snapshot 回读 fence、native completion、
+SQLite commit 四个有界 entered/returned/outcome/同线程 CPU/墙钟观察。原 19 phase、
+Host/CPU checkpoint 顺序、SQL、取消、回滚、lease、耐久及截止参数保持原语义。
+未进入或未返回保持未知；记录没有控制、资源或共识 authority。
+
+独立 d774 / curve25519-dalek 5.0 工程对照中，原四边界反例在真实 receive 成功后失败；
+候选的 History 82 项及 scalar CPU 72 项通过，1 项原有 History 测试继续跳过，
+严格 Clippy 通过。四 guard/result/snapshot 的独立调试构建观测增量中位
+同线程 CPU 约 1.140 微秒；两臂均分配同一记录，未计 Arc 迁移、完整 page observer、
+Host、SQLite 或真实 admission，不能外推原窗口资格。共享 Cargo target 实际误复用旧
+binary 的一次运行已拒绝并保存，后续使用新 target 与真实新增测试执行证据。
+
+安全层 17 源的 5.1 锁与上述 9 源在新目录组合。当前源码对应使用 62 replacements、
+39 additions、2652 项 union，原 2613 冻结 pins、历史模型、未证明与 HOLD 标记不变；
+5 个新声明模块另有完整字节 SHA 绑定。原 Legacy observer 擦除函数与历史 BASE 保持，
+新增当前诊断基线及七段逐字投影仅检查源码关系，原 13 项控制与 6 项新增拒绝控制均保留。
+5.0 原生结果和历史成本资格均不转移到此 5.1 组合；完整当前 corpus、原 hosted CI
+和四处实际压力归因仍须在精确候选上取得，确认性能 blocker 保持 OPEN。
+
+[本轮工程证据](../../evidence/pon-admission-commit-attribution-20261130/README.md)。

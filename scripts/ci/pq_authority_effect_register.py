@@ -31,7 +31,7 @@ MAX_BYTES = 1024 * 1024
 # It does not establish exact git-show identity at an anchor or a candidate commit.
 # Source consistency does not authenticate provenance or grant qualification.
 # SOURCE_REVISION is the retained anchor; the lock also covers the current map.
-REVIEWED_SOURCE_LOCK_SHA256 = "54ca733ef10895c6125d402904418cd90283fd86de49d4b70132d85f6d617f37"
+REVIEWED_SOURCE_LOCK_SHA256 = "4b6ab57fc7f1dc0b2459799cffbc8434e6bd58e107ea5701ab057802570e68f3"
 
 CRATES = 'trillionnium/crates/'
 TRANSFER = CRATES + 'trnm-types/src/transfer.rs'
