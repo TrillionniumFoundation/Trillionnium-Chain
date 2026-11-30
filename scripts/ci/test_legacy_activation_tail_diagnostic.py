@@ -24,12 +24,100 @@ BASE = {
 }
 
 # BASE is the frozen H5DF observer-erased control. The current production
-# baseline has one independently reviewed Legacy successor-material change.
-# These are separate controls: production changes are never observer erasures.
-CURRENT_BASE = {
+# pre-admission baseline has one independently reviewed Legacy successor-material
+# change. Admission instrumentation has a separate current source epoch below.
+# These are separate controls: current changes are never frozen executions.
+PRE_ADMISSION_CURRENT_BASE = {
     **BASE,
     STORE: "d1ab5e00df2a34f5ad0ad63895190f71b2653ae55590294692ea92fe5c337d5c",
 }
+# Admission persistence observation is a new current diagnostic source epoch.
+# The original observer-erasure function and frozen H5DF source stay unchanged.
+# Its explicit source projection supplies no native execution, time, durability,
+# security or cost qualification for the new instrumentation.
+CURRENT_BASE = {
+    **PRE_ADMISSION_CURRENT_BASE,
+    STORE: "65fdacce30cb487712914084e0f7ce8faaae0a75e7908997a578228e63a98795",
+}
+# Independent complete-byte bindings for the five reviewed corpus additions.
+ADMISSION_CURRENT_SOURCE_SHA256 = {
+    'trillionnium/crates/trnm-pon-node/src/ingress/history_admission_attribution_tests.rs':
+        'b8db16360275b78da1e17725d1a54053f5f8322d5d6ae6e48babc36f9c2af5d5',
+    'trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution.rs':
+        'c48c0453c2c4625cf19b39de25db5406c3ed07bef890bc7a30789d0914b262ae',
+    'trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission.rs':
+        '8201abc9fe93c80158fe7aa471d10dc52991b4c75916947752054866585b99de',
+    'trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission/tests.rs':
+        '33773578528d8c4e126f7310679cbb26a00ae6d7f0a93b68e7914cee29faac12',
+    'trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/tests.rs':
+        '91c8a9b45eb806a45d6a6723b30e76195c3b5feb82a780d4dd9f6755313e733b',
+}
+
+ADMISSION_OBSERVER_REVIEWED_HUNKS = (
+    (
+        "",
+        """        use crate::ingress::history_import::HistoryAdmissionSubstep;
+""",
+    ),
+    (
+        """        let tx = rusqlite::Transaction::new_unchecked(
+            &self.db,
+            rusqlite::TransactionBehavior::Immediate,
+        )?;
+""",
+        """        let begin_observation = completion_cpu
+            .and_then(|cpu| cpu.admission_observation(HistoryAdmissionSubstep::BeginImmediate));
+        let tx_result = rusqlite::Transaction::new_unchecked(
+            &self.db,
+            rusqlite::TransactionBehavior::Immediate,
+        );
+        if let Some(observation) = begin_observation {
+            observation.finish_sql_result(&tx_result);
+        }
+        let tx = tx_result?;
+""",
+    ),
+    (
+        "",
+        """        let body_observation = completion_cpu.and_then(|cpu| {
+            cpu.admission_observation(HistoryAdmissionSubstep::TransactionBodyReadback)
+        });
+""",
+    ),
+    (
+        "",
+        """        if let Some(observation) = body_observation {
+            observation.finish(&transaction_result);
+        }
+""",
+    ),
+    (
+        """            cpu.native_admission_complete(&complete)?;
+""",
+        """            let completion_observation =
+                cpu.admission_observation(HistoryAdmissionSubstep::NativeCompletion);
+            let completion_result = cpu.native_admission_complete(&complete);
+            if let Some(observation) = completion_observation {
+                observation.finish(&completion_result);
+            }
+            completion_result?;
+""",
+    ),
+    (
+        "",
+        """        let persistence_commit_observation = completion_cpu
+            .and_then(|cpu| cpu.admission_observation(HistoryAdmissionSubstep::SqliteCommit));
+""",
+    ),
+    (
+        "",
+        """        if let Some(observation) = persistence_commit_observation {
+            observation.finish_sql_result(&commit_result);
+        }
+""",
+    ),
+)
+
 LEGACY_SUCCESSOR_BEFORE = """        ensure(
             h.state == output.root && h.receipts == sequence_root("receipts", &output.receipts),
             "ROOT",
@@ -137,8 +225,30 @@ def legacy_successor_historical_projection(text):
     return text.replace(LEGACY_SUCCESSOR_AFTER, LEGACY_SUCCESSOR_BEFORE, 1)
 
 
+def current_admission_source(path, raw):
+    """Bind every reviewed added module's complete bytes, independently of corpus."""
+    return (type(raw) is bytes and path in ADMISSION_CURRENT_SOURCE_SHA256
+            and hashlib.sha256(raw).hexdigest() == ADMISSION_CURRENT_SOURCE_SHA256[path])
+
+
+def admission_observer_historical_projection(text):
+    """Check a source relationship; transfer no native execution or cost result."""
+    if observer_erased_sha256(STORE, text) != CURRENT_BASE[STORE]:
+        return None
+    for before, after in ADMISSION_OBSERVER_REVIEWED_HUNKS:
+        if text.count(after) != 1:
+            return None
+        text = text.replace(after, before, 1)
+    if observer_erased_sha256(STORE, text) != PRE_ADMISSION_CURRENT_BASE[STORE]:
+        return None
+    return text
+
+
 def historical_control(path, text):
     if path == STORE:
+        text = admission_observer_historical_projection(text)
+        if text is None:
+            return False
         text = legacy_successor_historical_projection(text)
         if text is None:
             return False
@@ -209,7 +319,10 @@ class ReviewedProductionControl(unittest.TestCase):
         for path in BASE:
             with self.subTest(path=path):
                 self.assertTrue(historical_control(path, (ROOT / path).read_text()))
-        projected = legacy_successor_historical_projection((ROOT / STORE).read_text())
+        admission_projected = admission_observer_historical_projection(
+            (ROOT / STORE).read_text())
+        self.assertIsNotNone(admission_projected)
+        projected = legacy_successor_historical_projection(admission_projected)
         self.assertIsNotNone(projected)
         self.assertEqual(observer_erased_sha256(STORE, projected), BASE[STORE])
         self.assertFalse(original(STORE, projected))
@@ -253,6 +366,85 @@ class ReviewedProductionControl(unittest.TestCase):
         self.assertIsNotNone(legacy_successor_historical_projection(changed))
         self.assertFalse(historical_control(STORE, changed))
         self.assertFalse(original(STORE, changed))
+
+
+class ReviewedAdmissionObservationControl(unittest.TestCase):
+    def test_all_added_modules_have_independent_complete_byte_bindings(self):
+        self.assertEqual(len(ADMISSION_CURRENT_SOURCE_SHA256), 5)
+        for path in ADMISSION_CURRENT_SOURCE_SHA256:
+            with self.subTest(path=path):
+                self.assertTrue(current_admission_source(path, (ROOT / path).read_bytes()))
+
+    def test_added_module_mutation_or_unknown_bytes_are_refused(self):
+        for path in ADMISSION_CURRENT_SOURCE_SHA256:
+            raw = (ROOT / path).read_bytes()
+            with self.subTest(path=path):
+                self.assertFalse(current_admission_source(path, raw + b"\n"))
+                self.assertFalse(current_admission_source(path, raw[:-1]))
+                self.assertFalse(current_admission_source(path, raw.decode()))
+                self.assertFalse(current_admission_source(path, None))
+        self.assertFalse(current_admission_source("undeclared.rs", b""))
+
+    def test_exact_projection_preserves_distinct_current_and_historical_sources(self):
+        text = (ROOT / STORE).read_text()
+        projected = admission_observer_historical_projection(text)
+        self.assertIsNotNone(projected)
+        self.assertEqual(observer_erased_sha256(STORE, text), CURRENT_BASE[STORE])
+        self.assertEqual(observer_erased_sha256(STORE, projected),
+                         PRE_ADMISSION_CURRENT_BASE[STORE])
+        self.assertNotEqual(CURRENT_BASE[STORE], PRE_ADMISSION_CURRENT_BASE[STORE])
+        self.assertNotEqual(PRE_ADMISSION_CURRENT_BASE[STORE], BASE[STORE])
+        self.assertFalse(original(STORE, projected))
+        self.assertIsNone(admission_observer_historical_projection(projected))
+
+    def test_each_admission_projection_hunk_must_occur_exactly_once(self):
+        text = (ROOT / STORE).read_text()
+        for index, (_, after) in enumerate(ADMISSION_OBSERVER_REVIEWED_HUNKS):
+            self.assertEqual(text.count(after), 1)
+            for label, changed in (("missing", text.replace(after, "", 1)),
+                                   ("duplicated", text + after)):
+                with self.subTest(hunk=index, mutation=label):
+                    self.assertNotEqual(changed, text)
+                    self.assertIsNone(admission_observer_historical_projection(changed))
+                    self.assertFalse(original(STORE, changed))
+                    self.assertFalse(historical_control(STORE, changed))
+
+    def test_observation_order_changes_are_refused(self):
+        text = (ROOT / STORE).read_text()
+        begin = ADMISSION_OBSERVER_REVIEWED_HUNKS[1][1]
+        progress = "        progress(ExecutionProgress::BeforePersistence)?;\n"
+        body_finish = ADMISSION_OBSERVER_REVIEWED_HUNKS[3][1]
+        body_result = "        transaction_result?;\n"
+        variants = (
+            ("before_original_progress", text.replace(progress + begin,
+                                                       begin + progress, 1)),
+            ("after_early_return", text.replace(body_finish + body_result,
+                                                body_result + body_finish, 1)),
+        )
+        for label, changed in variants:
+            with self.subTest(mutation=label):
+                self.assertNotEqual(changed, text)
+                self.assertIsNone(admission_observer_historical_projection(changed))
+                self.assertFalse(original(STORE, changed))
+                self.assertFalse(historical_control(STORE, changed))
+
+    def test_original_sql_progress_completion_and_commit_changes_are_refused(self):
+        text = (ROOT / STORE).read_text()
+        replacements = (
+            ("        progress(ExecutionProgress::BeforePersistence)?;\n", ""),
+            ("rusqlite::TransactionBehavior::Immediate",
+             "rusqlite::TransactionBehavior::Deferred"),
+            ("let completion_result = cpu.native_admission_complete(&complete);",
+             "let completion_result = Ok(());"),
+            ("let commit_result = tx.commit();", "let commit_result = Ok(());"),
+        )
+        for before, after in replacements:
+            with self.subTest(mutation=before):
+                changed = text.replace(before, after, 1)
+                self.assertNotEqual(changed, text)
+                self.assertIsNone(admission_observer_historical_projection(changed))
+                self.assertFalse(original(STORE, changed))
+                self.assertFalse(historical_control(STORE, changed))
 
 
 if __name__ == "__main__":

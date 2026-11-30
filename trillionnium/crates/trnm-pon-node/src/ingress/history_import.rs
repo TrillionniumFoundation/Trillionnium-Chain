@@ -8,7 +8,8 @@ use super::{
 };
 use public_v3::{request_observation::TaskObservation, SubmitPhase};
 mod attribution;
-use attribution::{observe_epoch, CpuWaitGuard, HistoryEpochSubstep, NativeAttribution};
+use attribution::{observe_epoch, CpuWaitGuard, HistoryEpochSubstep};
+pub(crate) use attribution::{AdmissionGuard, HistoryAdmissionSubstep, NativeAttribution};
 mod kernel_cpu_observation;
 mod observation;
 pub(super) use observation::{observe_host, HistoryHostPhase};
@@ -258,6 +259,9 @@ fn metered_observed<T>(
             Some(record) => begin_cpu_observed(cpu, control, Some(record)),
             None => begin_cpu(cpu, control),
         })?;
+    if let Some(record) = attribution {
+        operation.bind_history_attribution(record);
+    }
     let result = operation
         .bind_history_request(control.deadline)
         .and_then(|()| native(&operation));

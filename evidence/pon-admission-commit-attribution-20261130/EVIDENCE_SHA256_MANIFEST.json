@@ -1,0 +1,65 @@
+{
+  "schema": "admission-diagnostic-evidence-file-manifest-v1",
+  "files": [
+    {
+      "path": "ADMISSION_AFTER_FAC333_SOURCE_v2.json",
+      "bytes": 21135,
+      "sha256": "3cf4a3317951f13dd5e2ef4516e92a3afad3a9f642cec7faa3d06446fe87b7b3"
+    },
+    {
+      "path": "CPQ_SOURCE_FAILURE_v1.json",
+      "bytes": 12181,
+      "sha256": "58f1d9e5cb593669a5fe75efbed2cc1c8a304001146181a88f036f7c93abc574"
+    },
+    {
+      "path": "QUALIFICATION_SCOPE.json",
+      "bytes": 4060,
+      "sha256": "30438c7943e46d549e0669feccf9b2dfa3742547571391c3975051253fd72b7a"
+    },
+    {
+      "path": "RAW_ARCHIVE_MANIFEST.json",
+      "bytes": 39228,
+      "sha256": "19ea71c2d669248016ee245f617cc0ba162f18f2f7c37759a11a52ae26cea29e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8276,
+      "sha256": "561db36707cd4a3e8dd56302c82bb1d9bb465385f09ff39a4f31991ea67ba7cf"
+    },
+    {
+      "path": "audit_admission_spans.py",
+      "bytes": 18428,
+      "sha256": "29d940e3753f923ddc2f67d7b689a687d0e26ceaf45ebe4e876ba82d295edb49"
+    },
+    {
+      "path": "audit_retained_records.py",
+      "bytes": 6750,
+      "sha256": "c713fb26b0bf724afa5f082836434411bf9fdadbc0fc07317844d83d18e4e9d4"
+    },
+    {
+      "path": "current_binding_raw_v1.tar.gz",
+      "bytes": 314662,
+      "sha256": "c329659202a7f6c756190a18088c8c814853b61e5a1742498cd30fb1a9f6d534"
+    },
+    {
+      "path": "native_old_lock_raw_v1.tar.gz",
+      "bytes": 540279,
+      "sha256": "4bdfd5c274b0601645d18606b870ea67c9f96530dd3be22dddd80ded48a931a4"
+    },
+    {
+      "path": "serialization_capture_raw_v1.tar.gz",
+      "bytes": 86331,
+      "sha256": "c6795777e993b7891bb1246286f1f800564e93decd5b244db84d18101781d57c"
+    },
+    {
+      "path": "test_audit_admission_spans.py",
+      "bytes": 9722,
+      "sha256": "3ff9458a844d584e3bf0daac3c41e2d1b706f3c7aad12af3618ba8a6479260db"
+    }
+  ],
+  "source_28_manifest_sha256": "3cf4a3317951f13dd5e2ef4516e92a3afad3a9f642cec7faa3d06446fe87b7b3",
+  "all_original_native_raw_retained": true,
+  "source_28_after_unchanged": true,
+  "capture_parse_completed": true,
+  "qualifies_original_pressure_gate": false
+}

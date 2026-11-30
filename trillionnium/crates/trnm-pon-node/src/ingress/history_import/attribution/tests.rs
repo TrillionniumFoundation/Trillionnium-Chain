@@ -58,7 +58,7 @@ fn epoch_unwind_and_capture_contention_cannot_turn_into_success() {
     let row = recorder.snapshot().0.unwrap().epoch_substeps[0];
     assert!(row.span.unwound && !row.span.completed);
     assert_eq!(row.span.accepted, None);
-    let lock = recorder.slots.lock().unwrap();
+    let lock = recorder.shared.slots.lock().unwrap();
     let result = observe_epoch(Some(&recorder), HistoryEpochSubstep::DomainLookup, || {
         Err::<(), _>("PUBLIC_REQUEST_CANCELLED".into())
     });
