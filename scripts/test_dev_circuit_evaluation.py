@@ -1,5 +1,6 @@
 """Check that independently retained evaluation and payment bytes cannot be swapped."""
 from pathlib import Path
+from copy import deepcopy
 import json
 import shutil
 import subprocess
@@ -12,6 +13,114 @@ import dev_circuit_evaluation as evaluation
 
 
 CAPTURE = Path(__file__).resolve().parents[1] / "evidence" / "cell-circuit-funded-evaluation-20261123"
+
+
+def rehash_admission_statements(capture, change):
+    """Change untrusted archive statements without dispatching or signing.
+
+    The original signature bytes remain unchanged, so these synthetic archives
+    are structural counterexamples, never valid native transactions.
+    """
+    import cell_learning_business_economics as economics
+    import dev_evaluation_payment as payment
+
+    def load(name):
+        return evaluation.read(capture / (name + ".json"))
+
+    def save(name, value):
+        (capture / (name + ".json")).write_bytes(evaluation.canonical(value))
+
+    admission, reservation, current, effects, delivery = map(load,
+        ("ADMISSION", "RESERVATION", "CURRENT", "SIGNED_EFFECTS", "DELIVERY"))
+    change(capture, admission)
+    save("ADMISSION", admission)
+    request = evaluation.sha((capture / "ADMISSION.json").read_bytes())
+    reservation["request"] = request
+    reservation["terms"]["request"] = list(bytes.fromhex(request))
+    record = current["original_full_contract"]
+    record["terms"] = deepcopy(reservation["terms"])
+    terms = economics._terms(reservation["terms"], wire=True)
+    context = {name: bytes(record[name]).hex() for name in ("network", "parameters")}
+    payer = bytes(record["payer"]).hex()
+    contract, task = economics._contract_identities(terms, context, payer, record["reservation_nonce"])
+    record["contract_digest"] = list(bytes.fromhex(contract))
+    reservation["task"] = current["task"] = task
+    namespace = payment.NAMESPACES[admission["schema"]]
+    reservation["claim"] = current["claim"] = economics._native_hash(namespace + b"-claim", bytes.fromhex(task))
+    reservation["operation"] = current["operation"] = economics._native_hash(
+        namespace + b"-operation", bytes.fromhex(task), bytes.fromhex(request))
+    encoded = b"".join(bytes.fromhex(terms[key]) for key in economics.TERM_DIGESTS)
+    encoded += b"".join(terms[key].to_bytes(8, "little") for key in economics.TERM_NUMBERS)
+    original = bytes.fromhex(reservation["signed_reservation"])
+    reservation["signed_reservation"] = (original[:95] + b"TSC1" + bytes.fromhex(task) + encoded + original[-64:]).hex()
+    save("RESERVATION", reservation)
+    delivery.update(request=request, task=task,
+                    reservation_sha256=evaluation.sha((capture / "RESERVATION.json").read_bytes()))
+    save("DELIVERY", delivery)
+    output = evaluation.sha((capture / "DELIVERY.json").read_bytes())
+    current["output"] = output
+    record["delivered_output"] = list(bytes.fromhex(output))
+    for key, payload in (
+        ("signed_delivery", bytes.fromhex(task + output)),
+        ("signed_arbitration", b"TSD1" + bytes.fromhex(task + contract + output + current["target_receipt_commitment"]) + b"\x01"),
+    ):
+        original = bytes.fromhex(effects[key])
+        effects[key] = (original[:95] + payload + original[-64:]).hex()
+    save("SIGNED_EFFECTS", effects)
+    current["original_delivery_operation"] = economics._native_hash(b"tx-id", bytes.fromhex(effects["signed_delivery"]))
+    for key in ("historical_payment", "current_payment"):
+        current[key].update(source="task:" + task, subject=output,
+                            operation=economics._native_hash(b"tx-id", bytes.fromhex(effects["signed_arbitration"])))
+    save("CURRENT", current)
+
+
+class ArchivedAdmissionConsistencyTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.capture = Path(temporary.name) / "capture"
+        shutil.copytree(CAPTURE, self.capture, ignore=shutil.ignore_patterns("node", "*.sqlite"))
+
+    def change_frozen(self, field, value):
+        def change(capture, admission):
+            path = capture / "FROZEN.json"
+            frozen = evaluation.read(path)
+            frozen[field] = value
+            path.write_bytes(evaluation.canonical(frozen))
+            admission["freeze_file_sha256"] = evaluation.sha(path.read_bytes())
+            admission["pins"]["freeze"] = evaluation.digest(frozen)
+        rehash_admission_statements(self.capture, change)
+
+    def test_rehashed_retention_cannot_differ_from_original_paired_request(self):
+        self.change_frozen("retention", [])
+        with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+            evaluation.verify(self.capture)
+
+    def test_rehashed_timeout_cannot_differ_from_original_paired_request(self):
+        original = evaluation.read(self.capture / "FROZEN.json")["timeout_seconds"]
+        self.change_frozen("timeout_seconds", original + 1)
+        with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+            evaluation.verify(self.capture)
+
+    def test_measured_cpu_cannot_exceed_the_rehashed_admission_cap(self):
+        rehash_admission_statements(self.capture, lambda capture, admission: admission.update(cpu_limit_ns=1))
+        with self.assertRaisesRegex(ValueError, "evaluation CPU cap exceeded or invalid"):
+            evaluation.verify(self.capture)
+
+    def test_admission_cpu_cap_is_an_exact_positive_integer(self):
+        for value in (False, True, 0, -1, 1e12, "1000000000000", 2**64):
+            with self.subTest(value=value):
+                rehash_admission_statements(self.capture, lambda capture, admission: admission.update(cpu_limit_ns=value))
+                with self.assertRaisesRegex(ValueError, "evaluation CPU cap exceeded or invalid"):
+                    evaluation.verify(self.capture)
+
+    def test_exact_cpu_cap_boundary_preserves_structural_scope(self):
+        cpu = evaluation.read(self.capture / "COST.json")["cpu_ns"]
+        rehash_admission_statements(self.capture, lambda capture, admission: admission.update(cpu_limit_ns=cpu))
+        result = evaluation.verify(self.capture)
+        self.assertFalse(result["payment_evidence"]["signatures_verified"])
+        self.assertFalse(result["payment_evidence"]["native_payment_verified"])
+        self.assertFalse(result["paired_performance"]["actual_consumer_use_verified"])
 
 
 class DevelopmentEvaluationTests(unittest.TestCase):
