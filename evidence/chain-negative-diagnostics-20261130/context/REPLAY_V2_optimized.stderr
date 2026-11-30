@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py", line 14, in <module>
+    raise RuntimeError("optimized mode is unsupported")
+RuntimeError: optimized mode is unsupported

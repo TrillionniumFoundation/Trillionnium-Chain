@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py", line 104, in <module>
+    positive_integer(row["calling_thread_cpu_ns"], "CPU clock sample")
+    ^^^^^^^^^^^^^^^^
+NameError: name 'positive_integer' is not defined

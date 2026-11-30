@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py", line 28, in <module>
+    need(len(archive_raw) == 365582 and digest(archive_raw) ==
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "781f1efec7797411a192fcb7daa59958323e8af9d1733f2a4c486094e20799dd",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "original archive identity")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py", line 18, in need
+    raise RuntimeError(message)
+RuntimeError: original archive identity

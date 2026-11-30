@@ -1,0 +1,93 @@
+{
+  "schema": "codeql-independent-original-evidence-audit-controls-v1",
+  "started": 1796021007.806714,
+  "python": "/opt/homebrew/bin/python3",
+  "github_mutation": false,
+  "native_gate_reexecuted": false,
+  "runs": [
+    {
+      "case": "normal",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_ns": 51583542,
+      "stdout_bytes": 896,
+      "stderr_bytes": 0,
+      "stdout_sha256": "82965139930379d9cea04e496712be7db755ff2fecea6b21eb8097b294394a33",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "optimized_refusal",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_ns": 53581458,
+      "stdout_bytes": 0,
+      "stderr_bytes": 250,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "279b58f64a9a3021579649e8f872eddc8a27e18096e8d468f64d414745ecb139"
+    },
+    {
+      "case": "tampered_archive_refusal",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py",
+        "--archive",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql-invalid-control.zip"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_ns": 36003250,
+      "stdout_bytes": 0,
+      "stderr_bytes": 848,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "67536301e069db996176773546d72d699cf1aa2e8634ead226078c53673c979e"
+    }
+  ],
+  "preflight": {
+    "exit": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-negative-diagnostics-20261130-3346\", \"remote_policy_mutated\": false}\n",
+    "stderr": ""
+  },
+  "source_files": [
+    {
+      "path": "audit_codeql_export.py",
+      "bytes": 5774,
+      "sha256": "890a9156dfdb5c88b15e3fad05aed4952693f2b4a06662bfac994fa3f40407a7"
+    },
+    {
+      "path": "LOCAL_SARIF_OBSERVATION_v1.json",
+      "bytes": 19272,
+      "sha256": "5f37ef8633dbf4f58e74939fc262c4633d59f99cdcc8ec1d5fbc33b5aa89eb71"
+    },
+    {
+      "path": "SOURCE_WORKFLOW.yml",
+      "bytes": 10546,
+      "sha256": "9d65b79ee632c3490a84bb55e7015a78d468b6b5ff6ed74d01f2179831c00c32"
+    }
+  ],
+  "ended": 1796021008.0141299,
+  "original_archive_unchanged": true,
+  "tampered_control": {
+    "bytes": 200145,
+    "sha256": "8c777276fd806b9051856da304b012417b262d502c03a08a52ebd823215bd368",
+    "recipe": "xor byte 0 by 1; every other byte unchanged"
+  },
+  "complete": true
+}

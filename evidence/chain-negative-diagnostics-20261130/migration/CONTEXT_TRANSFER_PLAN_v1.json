@@ -1,0 +1,15 @@
+{
+  "schema": "chain-negative-evidence-durable-chunk-transfer-v1",
+  "source_host": "rog",
+  "source_path": "/home/qian-qi/work/chain-commit-attribution-3346/context-query-probe-v1/context_query_prepare_raw_v1.tar.gz",
+  "source_version": "66306:34524470:365582:1796016203790600433:1796016203790600433",
+  "source_bytes": 365582,
+  "source_sha256": "781f1efec7797411a192fcb7daa59958323e8af9d1733f2a4c486094e20799dd",
+  "chunk_size": 65536,
+  "chunk_count": 6,
+  "target_parts": "parts-context",
+  "part_filename": "10-digit decimal offset + '-' + independent binary_read chunk_sha256 + '.part'",
+  "write_mode": "create-only; unknown results reconciled by exact path/size/hash before any retry",
+  "assembly": "strict unique offsets, individual size/SHA then total source size/SHA; no extraction before archive validation",
+  "github_mutation": false
+}

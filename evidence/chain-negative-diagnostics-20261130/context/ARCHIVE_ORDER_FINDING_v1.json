@@ -1,0 +1,24 @@
+{
+  "schema": "context-evidence-archive-order-diagnostic-v1",
+  "archive_bytes": 365582,
+  "archive_sha256": "781f1efec7797411a192fcb7daa59958323e8af9d1733f2a4c486094e20799dd",
+  "manifest_sha256": "4f737f23e6c13be1c930a0e617f10405c72d196f995194a070b6610900908c55",
+  "members": 35,
+  "unique_paths": true,
+  "all_contents_and_roster_match": true,
+  "list_order_matches": false,
+  "first_order_differences": [
+    {
+      "index": 33,
+      "actual": "source/trillionnium/crates/trnm-pon-node/src/store/admission_header_tests.rs",
+      "expected": "source/trillionnium/crates/trnm-pon-node/src/store.rs"
+    },
+    {
+      "index": 34,
+      "actual": "source/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "expected": "source/trillionnium/crates/trnm-pon-node/src/store/admission_header_tests.rs"
+    }
+  ],
+  "failure_scope": "packaging checker compared pathlib component order with path-string order; original native result and files untouched",
+  "archive_rewritten": false
+}

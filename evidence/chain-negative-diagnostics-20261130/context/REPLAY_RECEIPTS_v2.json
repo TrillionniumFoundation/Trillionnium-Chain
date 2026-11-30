@@ -1,0 +1,85 @@
+{
+  "schema": "context-archive-new-read-only-replay-v2",
+  "started": 1796023784.2467132,
+  "native_gate_reexecuted": false,
+  "production_patch_published": false,
+  "commands": [
+    {
+      "label": "PREFLIGHT_V2",
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/repo",
+      "exit": 0,
+      "wall_ns": 71804459,
+      "stdout_bytes": 175,
+      "stdout_sha256": "cd1d2b2045f9dd94678bbb13093a05f21d78cdf4c2eecf9ddbe62e0367a6405a",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "REPLAY_V2_normal",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context",
+      "exit": 0,
+      "wall_ns": 81702209,
+      "stdout_bytes": 3857,
+      "stdout_sha256": "1bd19654b8a22ca1f440dd2a600264fa57464a338356b3a96700f27c3c8ed0b6",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "REPLAY_V2_optimized",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context",
+      "exit": 1,
+      "wall_ns": 121280708,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 253,
+      "stderr_sha256": "d5adaff38f3d26478b219e40eed1c64e1835d6868978adad8157daefc4981938"
+    },
+    {
+      "label": "REPLAY_V2_tampered",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context/audit_context_archive.py",
+        "--archive",
+        "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context-invalid-control.tar.gz"
+      ],
+      "cwd": "/Users/qianqi/work/chain-audit-evidence-20261130-3346/context",
+      "exit": 1,
+      "wall_ns": 47999791,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 695,
+      "stderr_sha256": "650c07de94f3114fb9a41bda75f1524cf90a5fa8d0d119e35b24d5c0b8496fcf"
+    }
+  ],
+  "complete": true,
+  "original_archive_bytes": 365582,
+  "original_archive_sha256": "781f1efec7797411a192fcb7daa59958323e8af9d1733f2a4c486094e20799dd",
+  "helper_sha256": "8a26bada7d5157ab6050e6135f53aea6da0e14c4392be76ccb06c42c64fef723",
+  "original_arithmetic_body_preserved": true,
+  "tamper_recipe": "same length; byte zero XOR 1",
+  "tampered_sha256": "26e3eba34548cb67511b442816aa6b66c56b193565012bdfc371f2e023512841",
+  "source_epoch": "old Dalek 5.0 component observation; current 5.1 and original hosted gate remain unqualified",
+  "ended": 1796023784.579752
+}

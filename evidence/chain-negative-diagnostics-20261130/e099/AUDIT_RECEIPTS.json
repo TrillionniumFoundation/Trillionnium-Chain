@@ -1,0 +1,26 @@
+[
+  {
+    "label": "normal",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/qq/work/chain-e099-artifact-analysis-3346/e099_publication/audit_e099_pressure.py"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b52f2cff53439f0b56bc0e924735a1818575f0ad427eaea51dd611682c05b9b0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "optimized",
+    "command": [
+      "/usr/bin/python3",
+      "-O",
+      "-B",
+      "/home/qq/work/chain-e099-artifact-analysis-3346/e099_publication/audit_e099_pressure.py",
+      "--help"
+    ],
+    "exit_code": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "3e1af0770c8d023013b40babc95ee79282f1b6490495de15e3985abded23f6a3"
+  }
+]

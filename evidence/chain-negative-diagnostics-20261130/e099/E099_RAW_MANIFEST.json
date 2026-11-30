@@ -1,0 +1,84 @@
+{
+  "schema": "e099-pressure-retained-raw-v1",
+  "source_commit": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+  "source_tree": "0c46be992070170f9f40d12832287591eceeb163",
+  "run": 46338978154,
+  "archive": {
+    "path": "e099_pressure_raw_v1.tar.gz",
+    "bytes": 1373009,
+    "sha256": "18f9229062334c03d809baf12903d3d118c1db49e7f4b86af1e127b8dc834482",
+    "members": [
+      {
+        "path": "E099_ARTIFACT_INSPECTION_v1.json",
+        "bytes": 24801,
+        "sha256": "8e7f4d131d34d4056913b8941760c754895229131c0c516233aa4e843e01c93e"
+      },
+      {
+        "path": "E099_PRESSURE_DIAGNOSIS_TABLE_v1.json",
+        "bytes": 23832,
+        "sha256": "f1bb89a7d43a6b969f5b83952b0adaaa0b5e98885406755622a79bbac9bf43b7"
+      },
+      {
+        "path": "E099_PRESSURE_DIAGNOSIS_TABLE_v2.json",
+        "bytes": 27056,
+        "sha256": "57f61630d6dae206e5c965ea360dd54726d497978cb52234e8c1a62ecf9c9475"
+      },
+      {
+        "path": "E099_RECEIVER_GROUP_ATTRIBUTION_v1.json",
+        "bytes": 39081,
+        "sha256": "4b6510b8e51c0162847bcb3e913aeefc1c671509f4a1bd9602bca84bbb66ada8"
+      },
+      {
+        "path": "PAGE_TIMELINE_SUMMARY_v1.json",
+        "bytes": 60629,
+        "sha256": "01de9b724fc29a3b19c6fa84bd6171c3e0c332907a546d4d32a76ec3ea813998"
+      },
+      {
+        "path": "arm64_PAGE_TIMELINE_v1.json",
+        "bytes": 452266,
+        "sha256": "f0ac81fc35d2002f13152fe6885e155fc9adb8d05afb28e827611c8569efc887"
+      },
+      {
+        "path": "arm64_confirmation_report.json",
+        "bytes": 16737860,
+        "sha256": "b85870c7e1d9291a88088e1a8a65a4087ba137631717fb1fb070446285ccac07"
+      },
+      {
+        "path": "arm64_manifest.json",
+        "bytes": 80510,
+        "sha256": "31834b49aa7449ce7bb3dea8457ab8f8f3be88469b7158b40fb1e0b964be1458"
+      },
+      {
+        "path": "x64_PAGE_TIMELINE_v1.json",
+        "bytes": 312547,
+        "sha256": "af2a1df1dc95cbab3b073ec7ec2f5f1ffe5d16ffb332a98e41c9bdaa6c3933da"
+      },
+      {
+        "path": "x64_confirmation_report.json",
+        "bytes": 13958046,
+        "sha256": "68014b47323d415de8cf5ec58392bc3b457f8c66cd10978f8fedf3c46ded2a63"
+      },
+      {
+        "path": "x64_manifest.json",
+        "bytes": 79469,
+        "sha256": "85b6ebc8074d72c8e39bec10a896e52737bedf0ec27fad50c02e3731c83e49d2"
+      }
+    ]
+  },
+  "original_zip_artifacts": [
+    {
+      "arch": "x64",
+      "id": 15341596639,
+      "bytes": 10217297,
+      "sha256": "73f1c20731d1c75edcde4cccbcd94286d1b96a1409a9091ed645f5328c690a8a"
+    },
+    {
+      "arch": "arm64",
+      "id": 15341536930,
+      "bytes": 10031952,
+      "sha256": "dfa4bae732945f4b6e8ae3d9f1eaba9db25e191c04be76c504ae669d96b80276"
+    }
+  ],
+  "gate_reexecuted": false,
+  "source_epochs_combined": false
+}

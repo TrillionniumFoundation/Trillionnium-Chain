@@ -1,0 +1,1320 @@
+{
+  "artifact_id": 15346441706,
+  "attempt": 2,
+  "bytes": 200145,
+  "complete": true,
+  "ended_unix": 1796014993.03087,
+  "members": [
+    {
+      "bytes": 4697,
+      "name": "analysis/default-setup-availability/base-branch.json"
+    },
+    {
+      "bytes": 660,
+      "name": "analysis/default-setup-availability/observation.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/default-setup-availability/pr.json"
+    },
+    {
+      "bytes": 7635,
+      "name": "analysis/default-setup-availability/repository.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/initial-pr.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-001/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-001/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-001/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-001/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-001/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-002/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-002/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-002/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-002/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-002/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-003/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-003/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-003/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-003/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-003/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-004/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-004/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-004/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-004/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-004/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-005/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-005/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-005/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-005/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-005/selection.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-006/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-006/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-006/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-006/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-006/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-007/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-007/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-007/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-007/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-007/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-008/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-008/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-008/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-008/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-008/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-009/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-009/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-009/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-009/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-009/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-010/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-010/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-010/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-010/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-010/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-011/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-011/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-011/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-011/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-011/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-012/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-012/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-012/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-012/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-012/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-013/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-013/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-013/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-013/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-013/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-014/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-014/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-014/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-014/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-014/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-015/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-015/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-015/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-015/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-015/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-016/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-016/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-016/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-016/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-016/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-017/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-017/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-017/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-017/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-017/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-018/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-018/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-018/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-018/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-018/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-019/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-019/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-019/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-019/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-019/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-020/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-020/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-020/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-020/pr.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-021/analyses-1.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-020/selection.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-021/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-021/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-021/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-021/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-022/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-022/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-022/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-022/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-022/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-023/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-023/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-023/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-023/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-023/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-024/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-024/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-024/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-024/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-024/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-025/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-025/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-025/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-025/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-025/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-026/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-026/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-026/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-026/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-027/analyses-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-026/pr.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-027/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-027/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-027/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-027/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-028/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-028/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-028/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-028/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-028/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-029/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-029/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-029/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-029/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-029/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-030/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-030/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-030/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-030/selection.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-030/pr.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-031/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-031/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-031/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-031/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-031/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-032/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-032/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-032/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-032/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-032/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-033/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-033/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-033/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-033/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-033/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-034/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-034/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-034/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-034/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-034/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-035/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-035/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-035/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-035/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-035/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-036/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-036/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-036/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-036/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-036/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-037/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-037/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-037/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-037/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-037/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-038/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-038/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-038/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-038/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-038/selection.json"
+    },
+    {
+      "bytes": 2,
+      "name": "analysis/poll-039/analyses-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-039/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json"
+    },
+    {
+      "bytes": 33,
+      "name": "analysis/poll-039/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json"
+    },
+    {
+      "bytes": 21966,
+      "name": "analysis/poll-039/pr.json"
+    },
+    {
+      "bytes": 55,
+      "name": "analysis/poll-039/selection.json"
+    },
+    {
+      "bytes": 2812,
+      "name": "analysis/prospective-merge.json"
+    },
+    {
+      "bytes": 582,
+      "name": "analysis/request-failures/000010.json"
+    },
+    {
+      "bytes": 1812,
+      "name": "analysis/result.json"
+    },
+    {
+      "bytes": 22719,
+      "name": "analysis/sha256.json"
+    },
+    {
+      "bytes": 277,
+      "name": "analysis/target.json"
+    },
+    {
+      "bytes": 4937,
+      "name": "exporter-offline-tests.log"
+    },
+    {
+      "bytes": 423,
+      "name": "exporter-source-after.json"
+    },
+    {
+      "bytes": 423,
+      "name": "exporter-source-before.json"
+    },
+    {
+      "bytes": 133,
+      "name": "preflight.log"
+    },
+    {
+      "bytes": 24943,
+      "name": "sha256.json"
+    }
+  ],
+  "read_only": true,
+  "run_id": 46346496235,
+  "schema": "chain-codeql-export-attempt2-inspection-v1",
+  "selected": {
+    "analysis/default-setup-availability/observation.json": {
+      "base": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+      "base_protected": false,
+      "base_ref": "fix/chain-security-integration-20261129-3346",
+      "configuration_http_status": 403,
+      "configuration_observation": "unknown",
+      "default_branch": "main",
+      "default_setup_state": null,
+      "default_setup_trigger_covered": null,
+      "head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "pr": 1042,
+      "schema": "codeql-default-setup-availability-v1",
+      "scope": "Current default-setup PR trigger configuration after an empty exact-source API snapshot; not historical scheduling proof, local SARIF acceptance or a security verdict.",
+      "security_gate_changed": false
+    },
+    "analysis/initial-pr.json": {
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/1042/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042/commits"
+        },
+        "html": {
+          "href": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1042"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/1042"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/comments{/number}"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042/comments"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/statuses/fac333f1ba9c0c376a0987f65bb2a8181a437130"
+        }
+      },
+      "active_lock_reason": null,
+      "additions": 781,
+      "assignees": [],
+      "author_association": "CONTRIBUTOR",
+      "auto_merge": null,
+      "base": {
+        "label": "TrillionniumFoundation:fix/chain-security-integration-20261129-3346",
+        "ref": "fix/chain-security-integration-20261129-3346",
+        "repo": {
+          "allow_forking": true,
+          "archive_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches{/branch}",
+          "clone_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+          "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/comments{/number}",
+          "commits_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contributors",
+          "created_at": "2026-08-04T15:13:36Z",
+          "default_branch": "main",
+          "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/deployments",
+          "description": "Trillionnium consensus, canonical runtime/state, proofs, finality, and operator tooling.",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/downloads",
+          "events_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/events",
+          "fork": false,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/forks",
+          "full_name": "TrillionniumFoundation/Trillionnium-Chain",
+          "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/tags{/sha}",
+          "git_url": "git://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+          "has_discussions": false,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": null,
+          "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/hooks",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+          "id": 1323087357,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues{/number}",
+          "keys_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/labels{/name}",
+          "language": "Rust",
+          "languages_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merges_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/merges",
+          "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/milestones{/number}",
+          "mirror_url": null,
+          "name": "Trillionnium-Chain",
+          "node_id": "R_kgDOTty1_Q",
+          "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/notifications{?since,all,participating}",
+          "open_issues": 112,
+          "open_issues_count": 112,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+            "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+            "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+            "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+            "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/TrillionniumFoundation",
+            "id": 262513357,
+            "login": "TrillionniumFoundation",
+            "node_id": "O_kgDOD6WizQ",
+            "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+            "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+            "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/TrillionniumFoundation",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls{/number}",
+          "pushed_at": "2026-11-30T03:49:24Z",
+          "releases_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/releases{/id}",
+          "size": 4632563,
+          "ssh_url": "git@github.com:TrillionniumFoundation/Trillionnium-Chain.git",
+          "stargazers_count": 0,
+          "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/stargazers",
+          "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/subscribers",
+          "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/subscription",
+          "svn_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+          "tags_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/tags",
+          "teams_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/teams",
+          "topics": [
+            "blockchain",
+            "rust",
+            "trillionnium"
+          ],
+          "trees_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees{/sha}",
+          "updated_at": "2026-10-30T01:22:21Z",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain",
+          "visibility": "public",
+          "watchers": 0,
+          "watchers_count": 0,
+          "web_commit_signoff_required": true
+        },
+        "sha": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+          "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+          "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+          "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+          "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/TrillionniumFoundation",
+          "id": 262513357,
+          "login": "TrillionniumFoundation",
+          "node_id": "O_kgDOD6WizQ",
+          "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+          "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+          "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/TrillionniumFoundation",
+          "user_view_type": "public"
+        }
+      },
+      "body": "## Problem\n\nAfter #1041 updated the retained current QROM mapping, three downstream consumers still pinned its old 51,950-byte identity. The actual mapping is 52,806 bytes. The bounded source reader correctly refused it, so the original proof-profile gate reported six failures / 26 errors across 39 tests, and repository-truth's upstream-security suite reported one error across 14 tests.\n\n## Changes\n\n- Bind the proof-profile contract, upstream-security register and route registry to the exact current mapping.\n- Update the independently pinned profile descriptor, route source-set digest, six current-corpus replacement rows and the current-corpus reader's exact map/union identities.\n- Preserve the original 2,613 frozen entries, the 60 replacement / 34 addition / 2,647 current-entry counts, and all original file modes.\n- Include the original before failure, complete after logs, exact source bytes, scoped patch and provenance in a 44-member hash-indexed evidence archive.\n\nThe eight source/config files change 30 added and 30 removed lines. The other four files are validation evidence.\n\n## Validation\n\nExact parent: e0991042067e775e90ad9604a4bf1890b8cdc754 (#1041).\nCanonical commit: fac333f1ba9c0c376a0987f65bb2a8181a437130.\nCanonical tree: d52b633e616e02dd61d7ef61588fb47e6810ef32.\n\n- Before: original 39-test proof-profile suite reproduced failures=6/errors=26, exit 1.\n- After: original proof-profile 39/39, upstream-security 14/14 and route audit 28/28; all 81 tests pass.\n- Exact-descriptor reader, project-preflight and scoped diff check pass.\n- The eight candidate source hashes remained unchanged across the successful gates.\n- Every one of the 12 published source/evidence blobs was read back in full from GitHub and verified by Git blob identity and SHA256, including the binary archive.\n- Two failed full sparse-worktree patch exports are retained. They did not execute the after suites. The successful command checks only the eight changed paths and runs the original suites against actual hydrated inputs.\n- Full hosted source/corpus and other CI gates on this new commit are separate and pending; no parent result is inherited.\n\nSee evidence/profile-mapping-continuation-20261130/REPORT.md, RESULTS.json and FILES.json.\nArchive SHA256: c490e0f2acf75980de262279c2073915548c15bd4e485bcdae6b87af5183c02e.\n\n## Result and limits\n\nThe exact reader still returns PROFILE_BOUND_UPSTREAM_REVOKED_HOLD. current_proof_use_eligible, whole_chain_pq_qualified and production_activation remain false. The approved-current-profile list stays empty. No byte cap, refusal check, historical proof fixture, legacy BASE, proof parameter, pressure-test budget or activation policy changes.\n\nThis fixes current-source correspondence; it does not qualify the withdrawn upstream proof system or solve the independent four-second native pressure failure. The requested HeptaRuntime publication channel did not return, so the session's authorized GitHub connector is used. No merge or protected-branch change is performed.",
+      "changed_files": 12,
+      "closed_at": null,
+      "comments": 0,
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/1042/comments",
+      "commits": 1,
+      "commits_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042/commits",
+      "created_at": "2026-11-30T03:20:51Z",
+      "deletions": 30,
+      "diff_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1042.diff",
+      "draft": true,
+      "head": {
+        "label": "TrillionniumFoundation:fix/chain-profile-mapping-continuation-20261129-3346",
+        "ref": "fix/chain-profile-mapping-continuation-20261129-3346",
+        "repo": {
+          "allow_forking": true,
+          "archive_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches{/branch}",
+          "clone_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+          "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/comments{/number}",
+          "commits_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contributors",
+          "created_at": "2026-08-04T15:13:36Z",
+          "default_branch": "main",
+          "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/deployments",
+          "description": "Trillionnium consensus, canonical runtime/state, proofs, finality, and operator tooling.",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/downloads",
+          "events_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/events",
+          "fork": false,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/forks",
+          "full_name": "TrillionniumFoundation/Trillionnium-Chain",
+          "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/tags{/sha}",
+          "git_url": "git://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+          "has_discussions": false,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": null,
+          "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/hooks",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+          "id": 1323087357,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues{/number}",
+          "keys_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/labels{/name}",
+          "language": "Rust",
+          "languages_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merges_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/merges",
+          "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/milestones{/number}",
+          "mirror_url": null,
+          "name": "Trillionnium-Chain",
+          "node_id": "R_kgDOTty1_Q",
+          "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/notifications{?since,all,participating}",
+          "open_issues": 112,
+          "open_issues_count": 112,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+            "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+            "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+            "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+            "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/TrillionniumFoundation",
+            "id": 262513357,
+            "login": "TrillionniumFoundation",
+            "node_id": "O_kgDOD6WizQ",
+            "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+            "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+            "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/TrillionniumFoundation",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls{/number}",
+          "pushed_at": "2026-11-30T03:49:24Z",
+          "releases_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/releases{/id}",
+          "size": 4632563,
+          "ssh_url": "git@github.com:TrillionniumFoundation/Trillionnium-Chain.git",
+          "stargazers_count": 0,
+          "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/stargazers",
+          "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/subscribers",
+          "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/subscription",
+          "svn_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+          "tags_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/tags",
+          "teams_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/teams",
+          "topics": [
+            "blockchain",
+            "rust",
+            "trillionnium"
+          ],
+          "trees_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees{/sha}",
+          "updated_at": "2026-10-30T01:22:21Z",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain",
+          "visibility": "public",
+          "watchers": 0,
+          "watchers_count": 0,
+          "web_commit_signoff_required": true
+        },
+        "sha": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+          "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+          "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+          "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+          "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/TrillionniumFoundation",
+          "id": 262513357,
+          "login": "TrillionniumFoundation",
+          "node_id": "O_kgDOD6WizQ",
+          "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+          "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+          "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/TrillionniumFoundation",
+          "user_view_type": "public"
+        }
+      },
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1042",
+      "id": 5558372014,
+      "issue_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/issues/1042",
+      "labels": [],
+      "locked": false,
+      "maintainer_can_modify": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "merged": false,
+      "merged_at": null,
+      "merged_by": null,
+      "milestone": null,
+      "node_id": "PR_kwDOTty1_c8AAAABS04Grg",
+      "number": 1042,
+      "patch_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1042.patch",
+      "rebaseable": true,
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "review_comment_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/comments{/number}",
+      "review_comments": 0,
+      "review_comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042/comments",
+      "state": "open",
+      "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/statuses/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "title": "fix(audit): continue proof-profile pins after current mapping update",
+      "updated_at": "2026-11-30T03:20:51Z",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1042",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/ProfHepta",
+        "id": 102159240,
+        "login": "ProfHepta",
+        "node_id": "U_kgDOBhbTiA",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/ProfHepta",
+        "user_view_type": "public"
+      }
+    },
+    "analysis/poll-001/selection.json": {
+      "analyses": [],
+      "checks": [],
+      "ready": false
+    },
+    "analysis/poll-038/analyses-1.json": [],
+    "analysis/poll-038/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json": {
+      "check_runs": [],
+      "total_count": 0
+    },
+    "analysis/poll-038/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json": {
+      "check_runs": [],
+      "total_count": 0
+    },
+    "analysis/poll-038/selection.json": {
+      "analyses": [],
+      "checks": [],
+      "ready": false
+    },
+    "analysis/poll-039/analyses-1.json": [],
+    "analysis/poll-039/checks-ce905b39d9e75064ef7196d0a05769b026f30273-1.json": {
+      "check_runs": [],
+      "total_count": 0
+    },
+    "analysis/poll-039/checks-fac333f1ba9c0c376a0987f65bb2a8181a437130-1.json": {
+      "check_runs": [],
+      "total_count": 0
+    },
+    "analysis/poll-039/selection.json": {
+      "analyses": [],
+      "checks": [],
+      "ready": false
+    },
+    "analysis/result.json": {
+      "all_branch_historical_alerts": false,
+      "analyses": [],
+      "check_annotations": [],
+      "complete": false,
+      "default_setup_availability": {
+        "base": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+        "base_protected": false,
+        "base_ref": "fix/chain-security-integration-20261129-3346",
+        "configuration_http_status": 403,
+        "configuration_observation": "unknown",
+        "default_branch": "main",
+        "default_setup_state": null,
+        "default_setup_trigger_covered": null,
+        "head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "pr": 1042,
+        "schema": "codeql-default-setup-availability-v1",
+        "scope": "Current default-setup PR trigger configuration after an empty exact-source API snapshot; not historical scheduling proof, local SARIF acceptance or a security verdict.",
+        "security_gate_changed": false
+      },
+      "error": "CodeQL analyses/checks did not complete and stabilize before the deadline",
+      "finished_utc": "2026-11-30T04:10:45.034613+00:00",
+      "full_original_sarif_upload": false,
+      "last_checks": [],
+      "schema": "codeql-exact-source-analysis-export-v2",
+      "scope": "All API-available exact PR source analyses/categories after the existing CodeQL check completes; SARIF is the API-provided subset. Source-only check annotations may lack a PR association; complete export does not qualify the PR security gate.",
+      "security_gate_changed": false,
+      "started_utc": "2026-11-30T03:50:58.037295+00:00",
+      "target": {
+        "base": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+        "event": "pull_request",
+        "head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "head_ref": "refs/pull/1042/head",
+        "merge": "ce905b39d9e75064ef7196d0a05769b026f30273",
+        "pr": 1042,
+        "ref": "refs/pull/1042/merge"
+      },
+      "target_pr_gate_authenticated": false,
+      "target_pr_gate_verdict": null
+    },
+    "analysis/target.json": {
+      "base": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+      "event": "pull_request",
+      "head": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "head_ref": "refs/pull/1042/head",
+      "merge": "ce905b39d9e75064ef7196d0a05769b026f30273",
+      "pr": 1042,
+      "ref": "refs/pull/1042/merge"
+    }
+  },
+  "sha256": "a9dcdb968e6184c88ce30b88c90cb7220fc4568375caeddb648a79cae0658525",
+  "started_unix": 1796014986.737798
+}

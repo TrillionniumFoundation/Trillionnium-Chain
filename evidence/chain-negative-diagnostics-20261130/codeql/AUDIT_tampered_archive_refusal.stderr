@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py", line 111, in main
+    print(json.dumps(audit(args.archive), indent=2))
+                     ~~~~~^^^^^^^^^^^^^^
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py", line 27, in audit
+    need(len(raw) == 200145 and sha(raw) == ARCHIVE_SHA256, "original archive identity")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/qianqi/work/chain-audit-evidence-20261130-3346/codeql/audit_codeql_export.py", line 20, in need
+    raise ValueError(message)
+ValueError: original archive identity
