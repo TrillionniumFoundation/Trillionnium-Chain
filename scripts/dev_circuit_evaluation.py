@@ -527,6 +527,9 @@ def verify(job, *, expected_release=None):
     evidence = sha((job / "evaluation/RESULT.json").read_bytes())
     charge = sha((job / "COST.json").read_bytes())
     cost_scope = verify_attempt_cost(job, c, admission=a)
+    require(type(a.get("cpu_limit_ns")) is int and 0 < a["cpu_limit_ns"] < 2**64
+            and type(c.get("cpu_ns")) is int and 0 < c["cpu_ns"] <= a["cpu_limit_ns"],
+            "evaluation CPU cap exceeded or invalid")
     historical = a["schema"] == "trnm-isolated-historical-evaluation-request-v1"
     if expected_release is not None:
         require(a["schema"] in plain.ADMISSIONS and a["intake_release_sha256"] == expected_release,
@@ -573,8 +576,12 @@ def verify(job, *, expected_release=None):
                     history["arms"][arm]["raw_file_sha256"] for arm in ("parent", "candidate")),
                 "historical replay scope differs")
     else:
-        require(digest(submitted["candidate"]) == a["pins"]["candidate"] and
-                digest(submitted["parent"]) == a["parent"], "paired input mismatch")
+        # Replay the original admission relation, including retained tasks and
+        # timeout. Separate self-consistent hashes cannot establish that these
+        # request fields agree with the frozen paired contract.
+        checked = check_inputs(job, a["pins"], request_path=job / "evaluation/REQUEST.json",
+                               frozen_path=job / "FROZEN.json", circuit=a["schema"] not in plain.ADMISSIONS)
+        require(checked == submitted and digest(submitted["parent"]) == a["parent"], "paired input mismatch")
     require(r["terms"] == n["original_full_contract"]["terms"] and
             r["request"] == request == d["request"] == bytes(r["terms"]["request"]).hex() and
             bytes(r["terms"]["model"]).hex() == a["pins"]["candidate"] == d["model"] and

@@ -1,0 +1,44 @@
+{
+  "parent_commit": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+  "parent_tree": "d52b633e616e02dd61d7ef61588fb47e6810ef32",
+  "scope": "archived_development_evaluation_consistency_only",
+  "before": {
+    "focused_test_methods": 17,
+    "failed_assertions": 10,
+    "failing_new_methods": 4,
+    "original_methods_preserved": 12,
+    "counterexamples_accepted": 3
+  },
+  "after": {
+    "focused_test_methods_passed": 17,
+    "development_discovery_passed": 89,
+    "metadata_required_passed": 131,
+    "metadata_current_passed": 18,
+    "metadata_frozen_passed": 113,
+    "full_current_source_paths_checked": 2647,
+    "current_source_qualification": "HOLD",
+    "project_preflight_packages": 26,
+    "patch_check": "PASS"
+  },
+  "preservation": {
+    "original_tests_ast": true,
+    "reader_ast_except_two_pins": true,
+    "sole_plan_old_bytes_suffix": true,
+    "frozen_pins": 2613,
+    "replacement_paths": 60,
+    "addition_paths": 34,
+    "qualification_unchanged": true
+  },
+  "limitations": {
+    "native_tests_executed": false,
+    "full_cargo_clippy_executed": false,
+    "independent_user_transfer_verified": false,
+    "hepta_final_use_verified": false,
+    "learning_reward_authorized": false,
+    "consensus_credit_authorized": false,
+    "production_activation": false,
+    "new_commit_hosted_ci_required": true
+  },
+  "retained_setup_observation": "The first metadata-runner invocation omitted its required --output argument and exited 2 before testing; both streams are retained. The corrected exact original runner completed all 131 named tests.",
+  "local_source_scope": "Local Git index began at #1035; every five-file parent preimage was fetched and Git-blob verified at #1042. All 2,647 current declared sources were hydrated by the exact #1042 map. Publish only the five manifest source postimages on the stated #1042 parent, plus this evidence, not the broader local Git diff."
+}

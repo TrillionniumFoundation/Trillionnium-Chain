@@ -1,3 +1,40 @@
+# 2026-11-29 — Replay original frozen inputs and CPU cap in archived evaluation readback
+
+At exact source `fac333f1ba9c0c376a0987f65bb2a8181a437130`, the archived paired
+reader accepts self-consistent declarations that the original prepare/execute
+path refuses: the frozen retention panel or timeout can differ from the paired
+request, and an admission can declare a one-nanosecond CPU cap while retaining
+21,212,086,000 nanoseconds of observed evaluation CPU. The counterexamples
+rehash local archive statements and wire payloads while retaining the original
+signature bytes. They are reader-consistency probes, not valid transactions;
+no signing, dispatch, payment or production permission occurs.
+
+The reader now reuses the existing `check_inputs` admission relation for paired
+captures and checks the original CPU cap against the retained cost. Historical
+work keeps its separate input schema. Exact-limit CPU remains eligible for
+structural readback, while boolean, zero, negative, floating, textual and
+out-of-range caps are refused. Public schemas and all authority flags remain
+unchanged.
+
+Five new regression methods preserve the original twelve evaluation-test
+methods. The exact new methods on the original reader produce ten failed
+assertions across four methods; the patched source passes all seventeen
+methods. Complete original development discovery passes 89 methods, including
+the existing deadline, payment, semantic-receipt and runtime-artifact controls.
+The source correspondence retains 2,613 frozen pins, 60 replacements, 34
+additions and 2,647 union paths; only this plan's existing replacement and the
+independent map/union identities advance. No Rust source, Cargo graph, workflow,
+threshold, retry policy or original assertion is changed.
+
+Original and repaired observations, raw test logs and exact source identities
+are retained in `evidence/archived-evaluation-admission-20261130/`. These checks
+establish an archived-reader consistency repair. Live-user data collection,
+independent transfer, native FinalUse, useful-learning rewards and full runtime
+qualification remain separate unclosed obligations. Full original hosted gates
+must run on the new committed source.
+
+The complete preceding sole plan follows unchanged below.
+
 # 2026-11-29 — Retain checked Legacy successor commitment material
 
 The component candidate is based on exact source
