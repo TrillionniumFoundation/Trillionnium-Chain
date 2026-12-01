@@ -3971,6 +3971,16 @@
       ]
     },
     {
+      "id": "worker-agent/audit-fingerprint-key",
+      "node_integration_complete": false,
+      "scope": "Private bounded normalization of Worker audit provenance fingerprint filter text into a display-index lookup key. Both native emitters match the exact original Rust function. No authentication, index or record access, filesystem handling, CLI dispatch, or production activation.",
+      "source": "hia/src/worker_agent/audit_fingerprint_key.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_audit_fingerprint_key.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-retry-policy",
       "node_integration_complete": false,
       "scope": "Worker transaction/LLM full-width saturating exponential backoff and LLM retry-limit decision. Adapter execution, timers, retry configuration and production dispatch remain original.",
@@ -4347,6 +4357,7 @@
         "worker-agent/audit-text",
         "worker-agent/adapter-retry-config",
         "worker-agent/audit-metadata-normalize",
+        "worker-agent/audit-fingerprint-key",
         "worker-agent/adapter-error-truncate",
         "worker-agent/adapter-retry-policy",
         "worker-agent/audit-path-format",

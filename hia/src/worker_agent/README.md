@@ -178,3 +178,28 @@ authority.
 
 `hia.tests.test_worker_audit_metadata_normalize` compares both pinned
 native backends against the unchanged, digest-pinned Worker Rust modules.
+
+## Audit fingerprint filter key
+
+`audit_fingerprint_key.hepta` is the private in-memory text projection used
+before the legacy audit query's provenance fingerprint index lookup. It trims
+exactly the Rust boundary union (Unicode whitespace, C0/C1 controls, and the
+original listed invisible fillers), removes at most 16 matching ordinary or
+backslash-escaped ASCII quote pairs, and trims boundaries again after each
+pair. The retained value must be 1–128 printable ASCII bytes; output folds
+ASCII uppercase only. A key is an audit index selector, not authentication
+material. This unit does not read an index or records, mutate audit state, or
+change the legacy query CLI.
+
+`f0(input: readbuf, output: mutbuf, scratch: mutbuf) -> u32` accepts at most
+4,096 input bytes, independent of the 128-byte normalized-key bound. Return
+values `1..128` indicate the exact bytes written; `0` means no valid key, `256`
+rejects an over-extent input, and `257` means a valid key did not fit the
+destination. The input and scratch spans never change, and the destination
+remains untouched on refusal. Only `f0` is exported in either build.
+
+The differential test compiles the original function byte-for-byte from
+hash-bound `audit_query.rs` with its two original normalization helper
+modules and pinned Rust. Matching native Direct and Selfhost calls are
+exercised over quote depth, Unicode edges, invalid UTF-8, the key length
+limit, and output capacity. Original Rust still owns all production paths.
