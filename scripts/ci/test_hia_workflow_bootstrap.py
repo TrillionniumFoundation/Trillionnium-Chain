@@ -31,11 +31,13 @@ ORIGINAL_RUST_PREP_JOBS = {
     "native-components-general-cell-values",
     "native-components-general-da-cell-cache",
     "native-components-general-c",
+    "native-components-general-release-sqlite",
     "native-components-general-settlement",
     "native-components-general-state-import",
     "native-components-general-worker",
     "native-components-bench",
 }
+LOCKED_RUST_FETCH = "scripts/ci/fetch_original_rust_component_inputs.sh"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
 BOOTSTRAP = re.compile(
@@ -63,6 +65,7 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-components-general-cell-values",
     "native-components-general-da-cell-cache",
     "native-components-general-c",
+    "native-components-general-release-sqlite",
     "native-components-general-settlement",
     "native-components-general-state-import",
     "native-components-general-worker",
@@ -188,6 +191,46 @@ class BootstrapGuards(unittest.TestCase):
         self.assertEqual(+observed, Counter(ORIGINAL_RUST_PREP_JOBS))
         self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_PREP), len(ORIGINAL_RUST_PREP_JOBS))
         subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_PREP)], check=True, timeout=8)
+
+    def test_same_exact_locked_rust_fetch_after_reference_preparation(self):
+        jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
+        observed = Counter()
+        step = f"        run: bash {LOCKED_RUST_FETCH}\n"
+        for index, job in enumerate(jobs):
+            end = jobs[index + 1].start() if index + 1 < len(jobs) else len(self.workflow_text)
+            body = self.workflow_text[job.end():end]
+            observed[job.group("job")] += body.count(step)
+            if step in body:
+                self.assertLess(body.index(ORIGINAL_RUST_PREP), body.index(step))
+                self.assertNotIn("continue-on-error:", body)
+        self.assertEqual(+observed, Counter(ORIGINAL_RUST_PREP_JOBS))
+        self.assertEqual(self.workflow_text.count(LOCKED_RUST_FETCH), len(ORIGINAL_RUST_PREP_JOBS))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_cargo = root / "cargo"
+            fake_cargo.write_text(
+                "#!/bin/bash\n"
+                "[[ \"$#\" == 4 && \"$1\" == fetch && \"$2\" == --locked "
+                "&& \"$3\" == --manifest-path && \"$4\" == trillionnium/Cargo.toml ]] || exit 92\n"
+                "printf 'locked stdout\\n'\n"
+                "printf 'locked stderr\\n' >&2\n"
+                "exit \"$FETCH_RESULT\"\n"
+            )
+            fake_cargo.chmod(0o700)
+            for native_status in (0, 17):
+                with self.subTest(native_status=native_status):
+                    result = subprocess.run(
+                        ["bash", str(ROOT / LOCKED_RUST_FETCH)], cwd=ROOT,
+                        env={**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
+                             "RUNNER_TEMP": str(root), "FETCH_RESULT": str(native_status)},
+                        capture_output=True, text=True, check=False, timeout=8,
+                    )
+                    self.assertEqual(result.returncode, int(bool(native_status)))
+                    self.assertEqual(result.stdout, "locked stdout\n" if native_status else "")
+                    self.assertEqual(result.stderr, "locked stderr\n" if native_status else "")
+                    for stream in ("stdout", "stderr"):
+                        path = root / f"hia-bench-observations/general-cargo-fetch.{stream}.raw"
+                        self.assertEqual(path.read_text(), f"locked {stream}\n")
 
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))

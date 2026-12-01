@@ -28,8 +28,9 @@ WORKER_PLAN = "split-general-worker-v1"
 HEAVY_COMPONENT_PLAN = "split-heavy-components-v1"
 TENSOR_READBACK_PLAN = "split-da-tensor-readback-v1"
 REPEAT_TIMEOUT_PLAN = "split-repeat-timeout-v1"
+RELEASE_SQLITE_PLAN = "split-general-release-sqlite-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
-         DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN)
+         DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN, RELEASE_SQLITE_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -63,6 +64,10 @@ REPEAT_TIMEOUT_MOVES = (
 REPEAT_TIMEOUT_SHARDS = (*TENSOR_READBACK_SHARDS, *(new for new, _ in REPEAT_TIMEOUT_MOVES))
 REPEAT_TIMEOUT_GROUPS = (*REPEAT_TIMEOUT_SHARDS, *SPLIT_GROUPS[1:])
 REPEAT_TIMEOUT_SCHEMA = "trnm.hia.component-test-partition.v14"
+RELEASE_SQLITE_SHARD = "general-release-sqlite"
+RELEASE_SQLITE_SHARDS = (*REPEAT_TIMEOUT_SHARDS, RELEASE_SQLITE_SHARD)
+RELEASE_SQLITE_GROUPS = (*RELEASE_SQLITE_SHARDS, *SPLIT_GROUPS[1:])
+RELEASE_SQLITE_SCHEMA = "trnm.hia.component-test-partition.v15"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -73,6 +78,7 @@ WORKER_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {WORKER_PLAN}"
 HEAVY_COMPONENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {HEAVY_COMPONENT_PLAN}"
 TENSOR_READBACK_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {TENSOR_READBACK_PLAN}"
 REPEAT_TIMEOUT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {REPEAT_TIMEOUT_PLAN}"
+RELEASE_SQLITE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RELEASE_SQLITE_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -116,7 +122,7 @@ def groups_for(plan):
             STATE_IMPORT_PLAN: STATE_IMPORT_GROUPS, DA_PLAN: DA_GROUPS,
             WORKER_PLAN: WORKER_GROUPS, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_GROUPS,
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
-            REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS}[plan]
+            REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -127,7 +133,8 @@ def source_plan(root):
              if line.strip().startswith(PLAN_TRACKED_PREFIX)]
     need(lines in ([], [PLAN_TRACKED_LINE], [GENERAL_TRACKED_LINE], [SETTLEMENT_TRACKED_LINE],
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
-                   [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE], [REPEAT_TIMEOUT_TRACKED_LINE]),
+                   [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
+                   [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -137,7 +144,8 @@ def source_plan(root):
             (WORKER_TRACKED_LINE,): WORKER_PLAN,
             (HEAVY_COMPONENT_TRACKED_LINE,): HEAVY_COMPONENT_PLAN,
             (TENSOR_READBACK_TRACKED_LINE,): TENSOR_READBACK_PLAN,
-            (REPEAT_TIMEOUT_TRACKED_LINE,): REPEAT_TIMEOUT_PLAN}[tuple(lines)]
+            (REPEAT_TIMEOUT_TRACKED_LINE,): REPEAT_TIMEOUT_PLAN,
+            (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -181,6 +189,14 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == RELEASE_SQLITE_PLAN:
+        # Paired exact-source hosted runs 46675641504 and 46675690144 put
+        # ~372–405 s in these General C families. Keep all module fixtures
+        # together and keep the Task Archive and SHA evidence owners on C.
+        previous = group_for(identifier, REPEAT_TIMEOUT_PLAN)
+        if previous == "general-c" and module.startswith(("test_release_", "test_sqlite_")):
+            return RELEASE_SQLITE_SHARD
+        return previous
     if plan == REPEAT_TIMEOUT_PLAN:
         previous = group_for(identifier, TENSOR_READBACK_PLAN)
         if previous == "general-a" and module.startswith("test_checkpoint_tile_activation_"):
@@ -241,7 +257,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        STATE_IMPORT_PLAN: STATE_IMPORT_SCHEMA, DA_PLAN: DA_SCHEMA,
                        WORKER_PLAN: WORKER_SCHEMA, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_SCHEMA,
                        TENSOR_READBACK_PLAN: TENSOR_READBACK_SCHEMA,
-                       REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA}[plan],
+                       REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA,
+                       RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}
