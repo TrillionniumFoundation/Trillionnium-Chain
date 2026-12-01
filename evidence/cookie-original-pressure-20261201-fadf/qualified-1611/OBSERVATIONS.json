@@ -1,0 +1,127 @@
+{
+  "artifact_bytes": 7504498,
+  "artifact_id": 15461447922,
+  "artifact_sha256": "99508e04d6f0c965ca0df75d01e77ebed1768958fc5dc7bbefb608a8b1f50d8e",
+  "commit": "1611ff6a29023bedd8d9ba6d1a090ff86a133b59",
+  "complete_original_job_log_retained": true,
+  "complete_provider_zip_retained": true,
+  "cookie_causal_speedup_established": false,
+  "failures": [
+    "CONFIRMATION_TARGET"
+  ],
+  "five_named_native_tests_passed": true,
+  "full_job_log": {
+    "bytes": 179685,
+    "sha256": "1900f9c992744f3410cd11ff98981baafb60e9a388ff3644d4baadb5241ad93a"
+  },
+  "independent_operators": false,
+  "invariant_target_met": true,
+  "job_id": 142456836165,
+  "native_binary_sha256": "ca0f2d0a12aafb97e17ea53aa4023485822e2faa2a3c6aeb58d45d41b33ff15a",
+  "native_binary_unchanged": true,
+  "original_gate_passed": false,
+  "original_host_errors": [],
+  "original_host_limits": {
+    "cpu.max": "25000 100000",
+    "cpu.max.burst": "0",
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "pids.max": "256"
+  },
+  "original_member_identities": {
+    "clippy.log": {
+      "bytes": 7208,
+      "sha256": "6bbf6d4bfbf587c435f235961304c8e6d72443308e78c54c6c8e9884f206c113"
+    },
+    "format.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "from-zero-native-host/controller-result.json": {
+      "bytes": 9366,
+      "sha256": "ebd24450dda3c0e92b77df7a130865dabe24e67be3fc04b88dd80714b549610e"
+    },
+    "from-zero-native/confirmation/report.json": {
+      "bytes": 15539034,
+      "sha256": "c954195162185476b57f10da8fb2454bf1af7af5fd5ec28e6561047dd871c184"
+    },
+    "from-zero-native/manifest.json": {
+      "bytes": 79754,
+      "sha256": "47a2e8c0142fd375a5b5c01319972d5dfc00cd127b42752c9b3a3c930d899e7a"
+    },
+    "public-v3-controls.log": {
+      "bytes": 36632,
+      "sha256": "e9c84a8c35946f0923915736c4820d2313c7f85564ba4a14d5d964f156dba702"
+    },
+    "source-after.json": {
+      "bytes": 423,
+      "sha256": "de5afecfdbc3004da06fa01dfe0003f82a1c90ce00f4803360773f2bf1f3a381"
+    },
+    "source.json": {
+      "bytes": 423,
+      "sha256": "de5afecfdbc3004da06fa01dfe0003f82a1c90ce00f4803360773f2bf1f3a381"
+    }
+  },
+  "phases": [
+    {
+      "attack_calls": 0,
+      "attack_statuses": {
+        "error": 0,
+        "ok": 0,
+        "refused": 0
+      },
+      "confirmation_latency_ns": 3075960277,
+      "confirmed_transactions": 1,
+      "independent_page_attempts": 7,
+      "independent_pages_accepted_in_window": 7,
+      "independent_pages_failed_or_late": 0,
+      "mode": "attack-free-baseline",
+      "verification_errors": [],
+      "window_ns": 4000000000,
+      "workers": 0
+    },
+    {
+      "attack_calls": 472,
+      "attack_statuses": {
+        "error": 16,
+        "ok": 0,
+        "refused": 456
+      },
+      "confirmation_latency_ns": null,
+      "confirmed_transactions": 0,
+      "independent_page_attempts": 3,
+      "independent_pages_accepted_in_window": 2,
+      "independent_pages_failed_or_late": 1,
+      "mode": "from-zero-pressure",
+      "verification_errors": [
+        "PUBLIC_REQUEST_DEADLINE"
+      ],
+      "window_ns": 4000000000,
+      "workers": 16
+    }
+  ],
+  "pinned_rust_1_95_full_workspace_format_passed": true,
+  "production_activation": false,
+  "public_network_ready": false,
+  "public_v3_controls": {
+    "failed": 0,
+    "filtered": 1359,
+    "original_ignored": 2,
+    "passed": 289
+  },
+  "python_original_control_counts": {
+    "composition-controls": 60,
+    "corpus-controls": 18,
+    "host-controls": 89,
+    "lifetime-controls": 25,
+    "native-reader-controls": 184
+  },
+  "run_id": 46593497097,
+  "same_packet_sequence_in_both_runs": true,
+  "schema": "trnm-cookie-original-pressure-qualification-v1",
+  "signed_honest_packets": 7,
+  "source_before_equals_after": true,
+  "strict_workspace_clippy_passed": true,
+  "tree": "49b8d439c09b9600f20f4e3bf369ed21c8bc3e9b",
+  "work_profile_qualified": false
+}
