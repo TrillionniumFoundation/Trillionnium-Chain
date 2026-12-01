@@ -3941,6 +3941,16 @@
       ]
     },
     {
+      "id": "worker-agent/adapter-error-truncate",
+      "node_integration_complete": false,
+      "scope": "Private pure typed UTF-8 diagnostic truncation of retained Worker adapter text by Unicode scalar count, exact original suffix bytes. No subprocess, shell, policy, environment or log destination.",
+      "source": "hia/src/worker_agent/adapter_error_truncate.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_error_truncate.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-retry-config",
       "node_integration_complete": false,
       "scope": "Worker private numeric retry option resolution: CLI before environment before default, exact minimum, uint limits, and original Unicode edge trim. No environment acquisition or production dispatch.",
@@ -4326,6 +4336,7 @@
       "components": [
         "worker-agent/audit-text",
         "worker-agent/adapter-retry-config",
+        "worker-agent/adapter-error-truncate",
         "worker-agent/adapter-retry-policy",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
