@@ -72,21 +72,19 @@ fn signed(settings: &Settings, nonce: u64, reservation: FundedServiceReservation
     tx.encode().unwrap()
 }
 
-fn mine(node: &mut Node, transactions: Vec<Vec<u8>>) -> Hash {
-    let parent = node.active().unwrap().0;
+fn mine_at(node: &mut Node, parent: Hash, transactions: Vec<Vec<u8>>, beneficiary: Hash) -> Hash {
     let timestamp = 1 + 10 * (node.parent_height(parent).unwrap() + 1);
     let packet = node
-        .make_consensus_maintenance(
-            parent,
-            transactions,
-            development_public(3).unwrap(),
-            timestamp,
-            4096,
-        )
+        .make_consensus_maintenance(parent, transactions, beneficiary, timestamp, 4096)
         .unwrap();
     let id = node.admit(&packet, 100_000).unwrap();
     node.activate(id).unwrap();
     id
+}
+
+fn mine(node: &mut Node, transactions: Vec<Vec<u8>>) -> Hash {
+    let parent = node.active().unwrap().0;
+    mine_at(node, parent, transactions, development_public(3).unwrap())
 }
 
 struct Fixture {
@@ -481,16 +479,56 @@ fn changed_parent_or_generation_never_rebinds_original_begin() {
     for authenticated in [false, true] {
         let mut fixture = Fixture::new(authenticated, vec![live_owner()], true, |_, _| {});
         let expected = fixture.expected(0);
-        let original = fixture.node.active().unwrap().0;
+        let original = fixture.node.active().unwrap();
+        let original_pins = fixture.node.task_operation_pins_v1().unwrap();
+        let original_begin = original_pins[&fixture.bindings[0].task]
+            .started_at
+            .clone()
+            .unwrap();
+        assert_eq!((original_begin.block, original_begin.generation), original);
         let raw = cell::prove_reference(&expected, 1).unwrap();
-        mine(&mut fixture.node, vec![]);
+        let later = mine(&mut fixture.node, vec![]);
+        let advanced = fixture.node.active().unwrap();
+        assert_eq!(advanced.0, later);
+        assert!(advanced.1 > original.1);
         cell::verify_historical(&expected, &raw).unwrap();
         refusal(
             fixture.observe(0, &raw),
             "CELL_TASK_ORIGINAL_BEGIN_NOT_CURRENT",
         );
-        fixture.node.activate(original).unwrap();
-        assert_eq!(fixture.node.active().unwrap().0, original);
+        // Activation only selects strictly greater cumulative work. Requesting
+        // the lighter original tip cannot roll back the real owner generation.
+        assert_eq!(fixture.node.activate(original.0).unwrap(), later);
+        assert_eq!(fixture.node.active().unwrap(), advanced);
+        let equal_work = mine_at(
+            &mut fixture.node,
+            original.0,
+            vec![],
+            development_public(2).unwrap(),
+        );
+        assert_ne!(equal_work, later);
+        assert_eq!(
+            fixture.node.record(equal_work).unwrap().work,
+            fixture.node.record(later).unwrap().work,
+        );
+        assert_eq!(fixture.node.active().unwrap(), advanced);
+        let heavier = mine_at(
+            &mut fixture.node,
+            equal_work,
+            vec![],
+            development_public(2).unwrap(),
+        );
+        assert!(
+            fixture.node.record(heavier).unwrap().work > fixture.node.record(later).unwrap().work
+        );
+        let reorganized = fixture.node.active().unwrap();
+        assert_eq!(reorganized.0, heavier);
+        assert!(reorganized.1 > advanced.1);
+        assert_eq!(
+            fixture.node.task_operation_pins_v1().unwrap(),
+            original_pins
+        );
+        cell::verify_historical(&expected, &raw).unwrap();
         refusal(
             fixture.observe(0, &raw),
             "CELL_TASK_ORIGINAL_BEGIN_NOT_CURRENT",

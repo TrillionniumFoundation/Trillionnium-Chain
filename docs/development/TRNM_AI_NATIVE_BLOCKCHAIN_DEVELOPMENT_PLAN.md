@@ -15846,3 +15846,43 @@ this new immutable source runs. ELF identities are retained; ELF bytes are not
 claimed archived. Original failures and complete command logs remain required.
 This scope performs no pressure/traffic/scheduling experiment and grants no
 worker, cost, quality, payment, FinalUse or production authority.
+
+### 2026-12-01 native Cell/Task qualification: real fork fixture correction
+
+The first immutable runner at
+`43353489487166866e3fd9cdcaf46c104f33c865` compiled with Rust 1.95 and
+passed its full tracked-source, formatting, project, source-negative,
+runner-negative, sole-plan, embedded-inventory, independent encoding and
+locked Cargo graph gates. Its [original run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46647326863)
+then executed nine bridge controls successfully and failed one authored
+fork fixture. The remaining 28 native controls, private-type rustdoc and
+strict Clippy were not executed. The original report's zero completed-group
+count does not replace the actual nine-pass/one-fail log. The complete
+141,895-byte [original failure artifact](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46647326863/artifacts/15488453529)
+is retained with SHA256
+`87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d`.
+
+Correct only the existing fixture: activating the lighter original tip is
+a no-op; a distinct equal-work fork also leaves the active tuple unchanged;
+a genuinely heavier fork changes the selected tip and advances generation.
+Keep the original retained begin, complete pin map, historical verification,
+both original-begin-current refusals, both backends and all ten test names.
+No production fork choice, live parent, expiry, epoch or fence rule changes.
+
+Preparation used a genuine shallow sparse checkout: all original tree
+metadata and index identities were verified, with 44 files materialized and
+41,799 tracked paths omitted. This is not full source-byte or native
+qualification. The actual original project preflight passed. The pinned
+Rust 1.95 formatter's initial failure, format write and final passing check
+for the one edited module are retained. An earlier preparation guard
+incorrectly expected a literal package edition; its failure is retained,
+and the successful continuation reads the original inherited workspace
+edition without reapplying the patch.
+
+Freeze this fixture source separately from the runner's source-epoch update.
+The existing isolated push-only workflow, 90-minute budget, 38 actual native
+controls, one compile-fail rustdoc, strict Clippy and all original full-source
+gates remain required on the new immutable head. At this source stage those
+new hosted results remain NOT_RUN. Original failures are not overwritten.
+Pressure/scheduling remains paused. No execution, physical-cost, useful-work,
+payment, FinalUse or production authority is granted.
