@@ -16,3 +16,10 @@ real SQLite commit and marker removal. The original directory identity,
 marker bytes, cold recovery and subsequent warm reopen match the
 unmodified path. No production, arbitrary directory access, power-loss
 or cross-platform guarantee follows.
+
+A separate composed original-run check arms the existing HIA canonical
+encoder, original-description write/sync, bounded marker reader, and
+directory sync together. The actual writer and the two later readers have
+their original separate open descriptions, bound to the same marker inode.
+An ordinary different genesis context is rejected before SQLite exists;
+the original can still recover and reopen under the correct context.

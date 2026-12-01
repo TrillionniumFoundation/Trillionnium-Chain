@@ -36,7 +36,7 @@ def expected(raw):
     return json.dumps(row,sort_keys=True,separators=(",",":")).encode()
 
 
-def verify(test, workspace, binary, clean_env):
+def verify(test, workspace, binary, clean_env, composed):
     guard = b"\xa5" * 241
     scratch = b"\xc7\xc7"
     cases = [(bytes((base+i)%256 for i in range(96)),guard,scratch)
@@ -76,6 +76,7 @@ def verify(test, workspace, binary, clean_env):
             test.assertEqual(tags[0],tags[1])
             test.assertEqual(tags[3],tags[4])
             test.assertNotEqual(tags[0],tags[3])
+            composed(stock,env)
             test.assertEqual(hashlib.sha256(native.library.read_bytes()).hexdigest(),native.artifact_sha256)
             print(f"Original Node initialization marker encode {stock}: {len(cases)} direct cases and both original storage profiles",
                   flush=True)

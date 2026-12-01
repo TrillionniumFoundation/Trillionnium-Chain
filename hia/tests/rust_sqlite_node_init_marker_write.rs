@@ -14,6 +14,7 @@ pub(super) fn private_write_original_init_marker(
     assert_eq!(expected.len(), 234);
     let executable = std::env::var_os("TRNM_TEST_INIT_WRITE_IMAGE").unwrap();
     let identity = |m: std::fs::Metadata| (m.dev(), m.ino(), m.nlink(), m.mode(), m.len());
+    composed_marker_inode(true,intent.metadata()?);
     let before = identity(intent.metadata()?);
     assert_eq!((before.2, before.3, before.4), (1, 0o100600, 0));
     let mut position = intent;

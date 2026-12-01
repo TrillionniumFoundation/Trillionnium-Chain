@@ -5577,6 +5577,8 @@
         "hia/tests/test_sqlite_node_lock_handoff.py",
         "hia/tests/sqlite_node_init_dir_sync_probe.py",
         "hia/tests/rust_sqlite_node_init_dir_sync.rs",
+        "hia/tests/sqlite_node_init_composition_probe.py",
+        "hia/tests/rust_sqlite_node_init_composition.rs",
         "hia/platform/sqlite_node_init_dir_sync/fixture_linux_x64.S"
       ]
     },

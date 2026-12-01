@@ -14,6 +14,7 @@ pub(super) fn observe_original_marker_prefix(file: &std::fs::File, expected_len:
     let image = std::env::var_os("TRNM_TEST_NODE_INIT_MARKER_IMAGE").unwrap();
     assert_eq!(expected_len, 234);
     let identity = |m: std::fs::Metadata| (m.dev(), m.ino(), m.nlink(), m.len());
+    composed_marker_inode(false,file.metadata().unwrap());
     let before = identity(file.metadata().unwrap());
     let mut original = file;
     assert_eq!(original.stream_position().unwrap(), 0);
