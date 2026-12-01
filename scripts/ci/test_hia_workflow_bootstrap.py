@@ -345,6 +345,37 @@ class BootstrapGuards(unittest.TestCase):
                 self.assertEqual(packed[1:], arguments)
                 self.assertTrue(packed[0].startswith("observations="))
 
+    def test_m05_streamed_pack_binds_exact_tar_bytes(self):
+        import hashlib
+        import io
+        import tarfile
+        from hia.tools import qualify_node_pool_ci as pack
+
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "nested").mkdir()
+            (root / "empty").touch()
+            files = {"empty": b"", "nested/large": bytes(range(256)) * 8193 + b"tail"}
+            (root / "nested/large").write_bytes(files["nested/large"])
+            (root / "alias").symlink_to(root / "empty")
+            rows = {"root/" + name: row for name, row in pack.object_inventory(root).items()}
+            reference = io.BytesIO()
+            with tarfile.open(fileobj=reference, mode="w|", format=tarfile.GNU_FORMAT) as archive:
+                for name, raw in sorted(files.items()):
+                    member = tarfile.TarInfo("root/" + name)
+                    member.size, member.mode = len(raw), 0o600
+                    archive.addfile(member, io.BytesIO(raw))
+            stream = io.BytesIO()
+            expect = reference.getvalue()
+            observed = pack.write_canonical_tar(pack.HashSink(stream), {"root": root}, rows)
+            self.assertEqual(stream.getvalue(), expect)
+            self.assertEqual(observed, {"bytes": len(expect),
+                                       "sha256": hashlib.sha256(expect).hexdigest()})
+            altered = files["nested/large"][:-1] + b"z"
+            (root / "nested/large").write_bytes(altered)
+            with self.assertRaisesRegex(ValueError, "Archived artifact changed"):
+                pack.write_canonical_tar(pack.HashSink(), {"root": root}, rows)
+
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
         index = next(i for i, header in enumerate(jobs) if header.group("job") == "native-components-bench")

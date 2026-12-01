@@ -813,13 +813,26 @@ class HashSink:
 class DescriptorReader:
     def __init__(self, fd):
         self.fd = fd
+        self.bytes = 0
+        self.sha = hashlib.sha256()
+
     def read(self, size=-1):
         need(type(size) is int and size >= 0, "Bounded archive read required")
-        return os.read(self.fd, size)
+        block = os.read(self.fd, size)
+        self.bytes += len(block)
+        self.sha.update(block)
+        return block
+
+    def identity(self):
+        return {"bytes": self.bytes, "sha256": self.sha.hexdigest()}
 
 
 def write_canonical_tar(sink, roots, entries):
-    with tarfile.open(fileobj=sink, mode="w|", format=tarfile.GNU_FORMAT) as archive:
+    # Larger bounded chunks do not change the canonical stream. Hash the
+    # same descriptor bytes sent to tar instead of reopening each source.
+    chunk = 1 << 20
+    with tarfile.open(fileobj=sink, mode="w|", format=tarfile.GNU_FORMAT,
+                      bufsize=chunk, copybufsize=chunk) as archive:
         for name, row in sorted(entries.items()):
             if row["type"] != "file":
                 continue
@@ -833,10 +846,10 @@ def write_canonical_tar(sink, roots, entries):
             info.uid = info.gid = 0
             with regular(root, relative_name) as (fd, before):
                 need(before.st_size == row["bytes"], "Artifact size changed before archive")
-                archive.addfile(info, DescriptorReader(fd))
-            need(same(file_identity(root, relative_name),
-                      {k: row[k] for k in ("bytes", "sha256")}),
-                 "Archived artifact changed")
+                reader = DescriptorReader(fd)
+                archive.addfile(info, reader)
+                need(same(reader.identity(), {k: row[k] for k in ("bytes", "sha256")}),
+                     "Archived artifact changed")
     return sink.identity()
 
 
