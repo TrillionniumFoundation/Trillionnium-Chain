@@ -5360,6 +5360,20 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-lock-acquire",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Separate fixed Linux x86-64 existing owner.lock nonblocking flock with bounded hold and release. Both stock emitters test contention against a real original Node and original cold reacquisition. No file creation, write or production owner routing.",
+      "sources": [
+        "hia/platform/sqlite_node_lock_acquire/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_acquire.py",
+        "hia/tests/rust_sqlite_node_lock_acquire.rs",
+        "hia/platform/sqlite_node_lock_acquire/fixture_linux_x64.S"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,

@@ -528,7 +528,12 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(metadata, [
             "hia.tests.test_sqlite_node_metadata.SqliteNodeMetadata.test_fixed_metadata_live_and_cold_original_node"
         ])
-        self.assertEqual(len(sqlite) - len(metadata), 21)  # Original measured cohort remains intact.
+        acquire = [value for value in sqlite if ".test_sqlite_node_lock_acquire." in value]
+        self.assertEqual(acquire, [
+            "hia.tests.test_sqlite_node_lock_acquire.SqliteNodeLockAcquire."
+            "test_native_nonblocking_lock_and_same_original_node"
+        ])
+        self.assertEqual(len(sqlite) - len(metadata) - len(acquire), 21)
         self.assertTrue(any(".test_release_file_descriptor." in value for value in active["general-b"]))
         self.assertTrue(any(".test_task_archive_" in value for value in active["general-c"]))
         self.assertTrue(any(".test_sha256_words." in value for value in active["general-c"]))
