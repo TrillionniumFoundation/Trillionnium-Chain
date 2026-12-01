@@ -2517,6 +2517,17 @@
       ]
     },
     {
+      "id": "data-availability/cell-adoption-receipt",
+      "node_integration_complete": false,
+      "scope": "Pure local adoption evidence SHA-512 and exact TAS1 receipt reconstruction against original audited commits and cold readback. No selection or production authority.",
+      "source": "hia/src/data_availability/cell_adoption_receipt.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_adoption_transition.py",
+        "hia/tests/rust_da_cell_adoption_transition_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-adoption-transition",
       "node_integration_complete": false,
       "scope": "Pure local adoption transition for audited typed catalog and selected-history facts; frozen original decision and recovery comparison, no production authority.",
@@ -4554,6 +4565,7 @@
         "data-availability/cell-retention-contract-value",
         "data-availability/cell-release-manifest",
         "data-availability/cell-closure-declared-context-relation",
+        "data-availability/cell-adoption-receipt",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
         "data-availability/cell-version-retention-canonical",

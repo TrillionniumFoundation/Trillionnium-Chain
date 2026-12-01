@@ -14,6 +14,8 @@ from hia.tests.native_support import NativeModule
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/data_availability/cell_adoption_transition.hepta"
+RECEIPT = SOURCE.with_name("cell_adoption_receipt.hepta")
+RECEIPT_WORK = 132128
 PROBE = Path(__file__).with_name("rust_da_cell_adoption_transition_probe.rs")
 RUST_TREE = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
 OWNER = Path("trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs")
@@ -32,6 +34,12 @@ BUILD_INPUTS = (
 )
 HOOKS = ((1, b"        let selected = transition(&decision, &audit.catalog, &audit.selected_history)?;"),
          (2, b"        let selected = transition(&decision, &catalog, &history)?;"))
+RECEIPT_HOOKS = (
+    (1, b"        let receipt = CellAdoptionReceiptV1::new(decision, selected, evidence_set)?;",
+        b"        let receipt = native_receipt_observe(1, decision, selected, &evidence, evidence_set)?;"),
+    (2, b"        let receipt = CellAdoptionReceiptV1::new(decision, selected, evidence_commitment)?;",
+        b"        let receipt = native_receipt_observe(2, decision, selected, &evidence, evidence_commitment)?;"),
+)
 INCLUDE = b'\n#[cfg(test)]\ninclude!("cad1_test_probe.rs");\n'
 
 
@@ -69,6 +77,12 @@ def prepare(root):
                  + before.replace(b"transition(", b"native_adoption_observe(" + str(stage).encode() + b", ", 1))
         if overlay.count(before) != 1:
             raise ValueError("original adoption transition call site changed")
+        overlay = overlay.replace(before, after)
+        substitutions.append((after, before))
+    for _, before, observed in RECEIPT_HOOKS:
+        after = b"        #[cfg(not(test))]\n" + before + b"\n        #[cfg(test)]\n" + observed
+        if overlay.count(before) != 1:
+            raise ValueError("original adoption receipt call site changed")
         overlay = overlay.replace(before, after)
         substitutions.append((after, before))
     overlay += INCLUDE
@@ -124,6 +138,7 @@ class CellAdoptionTransition(unittest.TestCase):
             binary = compile_original(root)
             binary_digest = digest(binary.read_bytes())
             observations = []
+            receipts = []
             for name in ("cell::adoption::store::native_adoption_transition_original_relations",
                          "cell::adoption::tests::all_four_actions_rollback_with_a_new_revision_and_exact_cold_readback",
                          "cell::adoption::tests::lost_reply_reconciles_the_original_request_and_precommit_cut_rolls_back"):
@@ -132,14 +147,21 @@ class CellAdoptionTransition(unittest.TestCase):
                 self.assertIn(b"1 passed; 0 failed", observed.stdout)
                 self.assertFalse(observed.stderr)
                 rows = []
+                receipt_rows = []
                 for line in observed.stdout.splitlines():
                     if b"HIA_ADOPTION_TRANSITION " in line:
                         phase, status, data = line.split(b"HIA_ADOPTION_TRANSITION ", 1)[1].split()
                         frame = bytes.fromhex(data.decode("ascii"))
                         self.assertEqual((len(frame), frame[:4]), (201, b"CAD1"))
                         rows.append((int(phase), int(status), frame))
+                    if b"HIA_ADOPTION_RECEIPT " in line:
+                        phase, frame, output = line.split(b"HIA_ADOPTION_RECEIPT ", 1)[1].split()
+                        receipt_rows.append((int(phase), bytes.fromhex(frame.decode("ascii")),
+                                             bytes.fromhex(output.decode("ascii"))))
                 self.assertTrue(rows, name)
                 observations.append(rows)
+                self.assertTrue(receipt_rows, name)
+                receipts.extend(receipt_rows)
             self.assertEqual((root / OWNER).read_bytes(), overlay)
             self.assertEqual(leaf.read_bytes(), PROBE.read_bytes())
             self.assertEqual(digest(binary.read_bytes()), binary_digest)
@@ -173,3 +195,55 @@ class CellAdoptionTransition(unittest.TestCase):
                           "phase_counts": Counter(phase for run in observations for phase, _, _ in run),
                           "native_cases_per_backend": len(rows), "roster_sha256": raw_digest},
                          sort_keys=True), flush=True)
+
+        self.compare_receipts(receipts)
+
+    def compare_receipts(self, receipts):
+        phases = Counter(phase for phase, _, _ in receipts)
+        self.assertEqual(phases[0], 8)
+        self.assertGreater(phases[1], 0)
+        self.assertGreater(phases[2], 0)
+        self.assertEqual({wire[6] for phase, wire, _ in receipts if phase == 0}, {1, 16})
+        self.assertEqual({len(expected) for _, _, expected in receipts}, {205, 269})
+        self.assertEqual({wire[7] for _, wire, _ in receipts}, {0, 1})
+        actual_live = {wire for phase, wire, _ in receipts if phase == 1}
+        self.assertTrue({wire for phase, wire, _ in receipts if phase == 2} & actual_live)
+        work = b"\x93" * RECEIPT_WORK
+        canary = b"\xaa" * 276
+        calls = [(wire, canary, work, 0, expected + canary[len(expected):])
+                 for _, wire, expected in receipts]
+        _, full, expected = max(receipts, key=lambda row: len(row[1]))
+        self.assertEqual(len(full), 1468)
+        self.assertEqual(len(expected), 269)
+        def mutate(raw, at, value):
+            return raw[:at] + value + raw[at+len(value):]
+        for raw in (
+            full[:-1], full + b"!", b"BAD!" + full[4:],
+            mutate(full, 4, (371).to_bytes(2, "big")),
+            mutate(full, 6, b"\0"), mutate(full, 6, b"\x11"),
+            mutate(full, 7, b"\2"), mutate(full, 8, b"BAD!"),
+            mutate(full, 44, b"\0\0"), mutate(full, 46, b"BAD!"),
+            mutate(full, 122, b"\0"), mutate(full, 251, b"\x05"),
+        ):
+            calls.append((raw, canary, work, 256, canary))
+        calls.append((mutate(full, 114, b"\xff" * 8), canary, work, 257, canary))
+        for out, scratch in ((canary[:268], work), (canary, work[:-1])):
+            calls.append((full, out, scratch, 102, out))
+        for backend in ("direct", "selfhost"):
+            with NativeModule(RECEIPT, byte_exports=("f0",), backend=backend) as native:
+                # Direct exports the existing SHA-512 rotate support entry.
+                exports = {"f0", "sha512_rotr64"} if backend == "direct" else {"f0"}
+                self.assertEqual(native.exports, frozenset(exports))
+                for start in range(0, len(calls), 8):
+                    batch = calls[start:start + 8]
+                    results = native.call_many([("f0", (raw, out, scratch))
+                                                for raw, out, scratch, _, _ in batch])
+                    for actual, (raw, _, scratch, status, expected_out) in zip(results, batch, strict=True):
+                        self.assertEqual(actual.require_returned().value, status)
+                        self.assertEqual(tuple(actual.arguments[:2]), (raw, expected_out))
+                        if status != 0:
+                            self.assertEqual(actual.arguments[2], scratch)
+        receipt_digest = digest(b"".join(bytes([phase]) + raw + output for phase, raw, output in receipts))
+        print(json.dumps({"receipt_native_cases_per_backend": len(calls),
+                          "receipt_phase_counts": phases,
+                          "receipt_roster_sha256": receipt_digest}, sort_keys=True), flush=True)
