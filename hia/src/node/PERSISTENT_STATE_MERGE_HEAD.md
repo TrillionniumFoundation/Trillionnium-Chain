@@ -81,3 +81,15 @@ matches the original cancellation result and cold reopen. All ordinary
 owner readback, capability, and commit authority remain in original Rust.
 This proves live co-execution only for the bounded Linux x86_64 test; it is
 not a whole-State, worker-authority, or production path cutover.
+
+The same finite receipt exchange also runs with the original
+`Node::open_with_authenticated_state`. Observation remains after the original
+authenticated publication has staged its account archive and successor
+commitment, not at the earlier callbacks used while preparing or verifying
+those writes. Typed whole-table observations add `archive_nodes` and
+`native_state_commitments` to the ten ordinary tables. The positive receipt
+must match the original authenticated commit and cold activation; a wrong
+receipt must match the original rollback across all twelve tables, active State,
+and nonce, including after a fresh authenticated reopen. Archive images are
+checked by the original Rust observer; the worker still receives only the
+same bounded head and typed delta-row frames and does not own the archive.

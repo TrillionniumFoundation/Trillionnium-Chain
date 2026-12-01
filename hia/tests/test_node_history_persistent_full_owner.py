@@ -168,6 +168,42 @@ class NodeHistoryPersistentFullOwner(unittest.TestCase):
                     self.assertEqual(live["cases"], [cases[1] if mode == "ok" else cases[0]])
                 print(f"Live original owner {backend}: {calls} staged native receipts, "
                       f"mismatch/EOF/deadline each rolled back; pair SHA256={pair}", flush=True)
+            authenticated_env = {**clean_env, "TRNM_TEST_OWNER_STORAGE": "authenticated-v1"}
+            [authenticated] = run(OBSERVED, authenticated_env)
+            rollback, commit = authenticated["cases"]
+            self.assertEqual((rollback["status"], commit["status"]), ("rolled-back", "committed"))
+            self.assertEqual(rollback["staged"], commit["staged"])
+            self.assertEqual(rollback["before"], rollback["after_admission"])
+            self.assertEqual(rollback["before"], rollback["reopened"])
+            self.assertEqual(rollback["reopened_changed_tables"], [])
+            self.assertEqual(commit["staged"], commit["after_admission"])
+            self.assertEqual(commit["reopened_changed_tables"], ["active", "events", "kv"])
+            self.assertEqual(commit["nonce_cold"], commit["nonce_online"] + 1)
+            self.assertEqual(commit["cold_rows_sha256"], commit["expected_rows_sha256"])
+            self.assertEqual(set(commit["staged"]), set(cases[1]["staged"])
+                             | {"archive_nodes", "native_state_commitments"})
+            for table in ("archive_nodes", "native_state_commitments"):
+                self.assertGreater(commit["staged"][table][0], commit["before"][table][0])
+                self.assertEqual(commit["reopened"][table], commit["staged"][table])
+            for backend in ("direct", "selfhost"):
+                calls = commit["heads"] + 1 + commit["rows"]
+                receipt_pair = None
+                for mode, expected in (("ok", commit), ("wrong", rollback)):
+                    [live] = run(OBSERVED, {**authenticated_env, "TRNM_TEST_OWNER_MODE": mode,
+                                            "TRNM_TEST_OWNER_BACKEND": backend,
+                                            "TRNM_TEST_OWNER_ROOT": str(ROOT),
+                                            "TRNM_TEST_OWNER_PYTHON": sys.executable})
+                    [[selected, outcome, identity]] = live["live_receipts"]
+                    self.assertEqual(selected, mode)
+                    self.assertRegex(identity, "^[0-9a-f]{64}$")
+                    if receipt_pair is not None:
+                        self.assertEqual(identity, receipt_pair)
+                    receipt_pair = identity
+                    self.assertEqual(outcome, {"Ok": calls} if mode == "ok" else {"Err": mode})
+                    self.assertEqual(live["cases"], [expected])
+                print(f"Live AuthenticatedV1 {backend}: {calls} staged native receipts, "
+                      f"12 typed tables and authenticated archive rollback/reopen; pair SHA256={receipt_pair}",
+                      flush=True)
             self.assertEqual((workspace / CARGO).read_bytes(), (ROOT / CARGO).read_bytes())
             for path, raw in overlay:
                 self.assertEqual(path.read_bytes(), raw)

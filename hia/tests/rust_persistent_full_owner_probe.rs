@@ -9,12 +9,14 @@ fn owner_hash<T:serde::Serialize>(value:&T) -> String {
 
 // Whole typed SQL rows, not just counts. Stable complete order includes
 // all columns, including the ancestry table without ordinary rowids.
-fn owner_publication_tables(db:&Connection) -> BTreeMap<&'static str,(usize,String)> {
+fn owner_publication_tables(db:&Connection, authenticated:bool) -> BTreeMap<&'static str,(usize,String)> {
     const TABLES:&[&str]= &[
         "active","ancestry_jump","blocks","deltas","events","kv","reorg",
         "reorg_lifecycle_v1","snapshots","steps",
     ];
-    TABLES.iter().copied().map(|table| {
+    TABLES.iter().copied().chain(authenticated.then_some([
+        "archive_nodes","native_state_commitments",
+    ]).into_iter().flatten()).map(|table| {
         let select = format!("SELECT * FROM {table}");
         let width = db.prepare(&select).unwrap().column_count();
         let order = (1..=width).map(|column|column.to_string()).collect::<Vec<_>>().join(",");
@@ -58,6 +60,7 @@ struct OwnerWitness {
 struct ArmedOwner {
     selected:Hash,
     observation:Option<OwnerWitness>,
+    authenticated:bool,
     exchange:Option<OwnerExchange>,
 }
 const OWNER_FRAME_LIMIT:usize=65536;
@@ -255,7 +258,8 @@ pub(super) fn observe_private_hia_full_owner(db:&Connection,id:Hash,before:&Stat
 
     let staged_rows=native_authenticated::deltas(db,id).unwrap();
     assert_eq!(staged_rows,expected_rows);
-    let staged=owner_publication_tables(db);
+    let authenticated=FULL_OWNER.with(|active|active.borrow().as_ref().unwrap().authenticated);
+    let staged=owner_publication_tables(db,authenticated);
     let witness=OwnerWitness {id,verified_before:before.clone(),verified_after:after.clone(),
                             expected_rows,staged_rows,staged,heads:keys.len(),head_trace};
     FULL_OWNER.with(|active| {
@@ -272,28 +276,43 @@ pub(super) fn observe_private_hia_full_owner(db:&Connection,id:Hash,before:&Stat
 fn private_hia_full_owner_observes_commit_and_original_rollback() {
     let mut reports=Vec::new();
     let mut receipts=Vec::new();
+    let authenticated=match std::env::var("TRNM_TEST_OWNER_STORAGE").ok().as_deref() {
+        None=>false,
+        Some("authenticated-v1")=>true,
+        _=>panic!("unexpected fixture storage mode"),
+    };
+    let open=|path:&std::path::Path,settings| {
+        if authenticated {Node::open_with_authenticated_state(path,settings,2)}
+        else {Node::open(path,settings,2)}
+    };
     let live_mode=std::env::var("TRNM_TEST_OWNER_MODE").ok();
     let modes=if let Some(mode)=live_mode.as_deref() { vec![mode] } else { vec!["cancel","ok"] };
     for mode in modes {
         let cancel=mode!="ok";
         let dir=tempfile::tempdir().unwrap();
         let settings=Settings::development(Some(1)).unwrap();
-        let mut node=Node::open(dir.path(),settings.clone(),2).unwrap();
+        let mut node=open(dir.path(),settings.clone()).unwrap();
         let packet=make(&node,settings.genesis(),1,0,vec![transfer(&node)]);
         let checked=WorkCheckedPacket::verify(packet.clone()).unwrap();
         let id=packet.id().unwrap();
         let sender=development_public(0).unwrap();
         let before=node.read_active().unwrap();
         let nonce=node.next_nonce(sender).unwrap();
-        let table_before=owner_publication_tables(&node.db);
+        let table_before=owner_publication_tables(&node.db,authenticated);
         let exchange=live_mode.as_ref().map(|_|OwnerExchange::start(mode));
         FULL_OWNER.with(|active| {
-            assert!(active.borrow_mut().replace(ArmedOwner {selected:id,observation:None,exchange}).is_none());
+            assert!(active.borrow_mut().replace(ArmedOwner {selected:id,observation:None,authenticated,exchange}).is_none());
         });
         let reached=std::sync::atomic::AtomicBool::new(false);
         let result=node.admit_work_checked_with_progress(checked,1000,&|point| {
-            let reject=FULL_OWNER.with(|active| active.borrow().as_ref().unwrap()
-                .exchange.as_ref().map_or(cancel,|worker|matches!(worker.outcome,Some(Err(_)))));
+            // AuthenticatedV1 also calls BeforeDurableCommit while building and
+            // verifying its archive; don't cancel until the real staged observation.
+            let reject=FULL_OWNER.with(|active| {
+                let armed=active.borrow();
+                let armed=armed.as_ref().unwrap();
+                armed.observation.is_some() && armed.exchange.as_ref()
+                    .map_or(cancel,|worker|matches!(worker.outcome,Some(Err(_))))
+            });
             if reject && point==ExecutionProgress::BeforeDurableCommit {
                 reached.store(true,Ordering::Release);
                 Err("PUBLIC_REQUEST_CANCELLED".into())
@@ -316,7 +335,13 @@ fn private_hia_full_owner_observes_commit_and_original_rollback() {
         assert_eq!(observed.staged["blocks"].0,table_before["blocks"].0+1);
         assert_eq!(observed.staged["deltas"].0,table_before["deltas"].0+observed.expected_rows.len());
         assert!(observed.staged["ancestry_jump"].0>table_before["ancestry_jump"].0);
-        let online=owner_publication_tables(&node.db);
+        assert_eq!(table_before.len(),if authenticated {12} else {10});
+        if authenticated {
+            assert!(observed.staged["archive_nodes"].0>table_before["archive_nodes"].0);
+            assert_eq!(observed.staged["native_state_commitments"].0,
+                       table_before["native_state_commitments"].0+1);
+        }
+        let online=owner_publication_tables(&node.db,authenticated);
         let status = if cancel {
             let error=result.unwrap_err();
             assert_eq!(error.to_string(),"PUBLIC_REQUEST_CANCELLED");
@@ -335,8 +360,8 @@ fn private_hia_full_owner_observes_commit_and_original_rollback() {
         let active_online=node.read_active().unwrap();
         let nonce_online=node.next_nonce(sender).unwrap();
         drop(node);
-        let reopened=Node::open(dir.path(),settings,2).unwrap();
-        let cold=owner_publication_tables(&reopened.db);
+        let reopened=open(dir.path(),settings).unwrap();
+        let cold=owner_publication_tables(&reopened.db,authenticated);
         let active_cold=reopened.read_active().unwrap();
         let nonce_cold=reopened.next_nonce(sender).unwrap();
         let cold_rows=native_authenticated::deltas(&reopened.db,id).unwrap();
