@@ -3,11 +3,11 @@
   "batch_parent": "408d35eec10d0818ebbde4639459753c270ec7e7445156c59d4178418aa6681d",
   "expected_emitted_prefix": {
     "bytes": 13224,
-    "sha256": "83eaf08b2225304722db7bfd060329d20a953d5c36b82ee497654adfe0a04ad3"
+    "sha256": "4d482092b4bef6857a045f2c45afe0b80d7579a50dfc73b0f527c51b8684629b"
   },
   "expected_executable": {
-    "bytes": 9421691,
-    "sha256": "146b525000cd45579b721272548f401a4e3ab11d30aad1e52ae046ffea6cd3c5"
+    "bytes": 9427631,
+    "sha256": "0612708c6aaeef4d14cdcd716d6e64fa62c70639db5e5e01ea286a164f8d8779"
   },
   "expected_images": {
     "application_claim": {
@@ -43,8 +43,8 @@
       "sha256": "bb34a922da12cecc675d000aa027ec2a2e3475f3be5b176339e91205d62d0095"
     },
     "ed": {
-      "bytes": 116830,
-      "sha256": "c0c1c6218c29afc8cc362625a4b7cff64ac9795f9fbed8c5ec32fb12502c211b"
+      "bytes": 123240,
+      "sha256": "6200cd34b0ae150db1a71bdebda9f8b6e22538377360da4bd72abaf9911d490a"
     },
     "genesis": {
       "bytes": 268603,
@@ -99,8 +99,8 @@
       "sha256": "65c30f68e2d514d28898f10ece6cf36ca9edcc0b02e910b19f0251dc628ddb59"
     },
     "settings": {
-      "bytes": 424886,
-      "sha256": "56af124ad7aaa227714190f4672a877f9a80263f4c98aa4b1016407af48f3218"
+      "bytes": 424416,
+      "sha256": "b81cb13909e25489f1d8dcb3c311083aa820a70363dff665c1db796dc1d7f2fc"
     },
     "sha": {
       "bytes": 28938,
@@ -5595,8 +5595,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_load64",
           "identity": {
-            "bytes": 1908,
-            "sha256": "b4961a4c4034cd99cd5d6bba4d5b116464a54ca76781ec7bff38698f8b6fcb50"
+            "bytes": 1467,
+            "sha256": "00c209475ed63f0f89f84dbdc74e02c166a45341a35ababc95446636c44e1158"
           },
           "prefix_hex": ""
         },
@@ -5604,8 +5604,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_store64",
           "identity": {
-            "bytes": 1866,
-            "sha256": "bd1c1604b285268a89e0e4f6b1c33d9ad4f56d8fb5297a17ea91671307377fa5"
+            "bytes": 1304,
+            "sha256": "921f11862fd9c2e320873149abff0262e7f54a99d54462625f00e6d1c76b6ede"
           },
           "prefix_hex": ""
         },
@@ -5640,8 +5640,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_compare",
           "identity": {
-            "bytes": 1278,
-            "sha256": "6bbe3b886d145351a4f5655eaad69df5ac60d710e9e723b32cbae08752a5e095"
+            "bytes": 1207,
+            "sha256": "24138c594d84d00b866e72e36ae1ef501ee424f04bab4371c61872ba142ba08b"
           },
           "prefix_hex": ""
         },
@@ -5649,8 +5649,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_normalize",
           "identity": {
-            "bytes": 3601,
-            "sha256": "1a15e7de20b486352d029c188c77b457b07cf56c47539d6ab58948d5ba9e196f"
+            "bytes": 3521,
+            "sha256": "1363f7e966cf46261b3fb8264f243b006f6d247c751bcb6cd9e7a4215b7d0d64"
           },
           "prefix_hex": ""
         },
@@ -5658,8 +5658,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_fe_add",
           "identity": {
-            "bytes": 1535,
-            "sha256": "348fdb167ef3064ba000facb596587f5332b73656a8741d4891cc4f88a29efb0"
+            "bytes": 1346,
+            "sha256": "3cbaade5d1efeaa2f51d9b7d6d12c14c21298822ddf09fb3af7a06f35132d41c"
           },
           "prefix_hex": ""
         },
@@ -5667,8 +5667,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_fe_sub",
           "identity": {
-            "bytes": 1849,
-            "sha256": "861463f22b4d64af6999594985d53cd30eb1c5e3648f9cc3f17b13d3f49c6109"
+            "bytes": 1583,
+            "sha256": "7b6684927ac181551460a56cc4523a47822969185f0e5ecabc0ef14baa192e25"
           },
           "prefix_hex": ""
         },
@@ -5676,8 +5676,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_fe_mul",
           "identity": {
-            "bytes": 24504,
-            "sha256": "e52076a98c1055bf00170e3b3b819f28a76a01ba18f5b8b4e833ee241b7cf2c1"
+            "bytes": 25218,
+            "sha256": "7785d01c87fa526004a687e22bd2b03fdab6041f07a90cb1b6a969fe2c92ece1"
           },
           "prefix_hex": ""
         },
@@ -5685,8 +5685,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_fe_pow",
           "identity": {
-            "bytes": 2856,
-            "sha256": "060606c87f7224b8a070ce287e7d7edb2e4ca6e9cc87165745deba5c4bc8abc3"
+            "bytes": 7706,
+            "sha256": "ad8172aaf98ab0d7c200b61869db5186eca1463c6a0b241107b76c85417c23b4"
           },
           "prefix_hex": ""
         },
@@ -5703,8 +5703,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_pack",
           "identity": {
-            "bytes": 1182,
-            "sha256": "17179f516c750d827a87257a6d4982a38cf5e19d65d141ccc61a24c6341e79ed"
+            "bytes": 1148,
+            "sha256": "6655b5f9489bc481a084dcc31a5cfcc30d58f43da63b6da0af2381aabbae69d8"
           },
           "prefix_hex": ""
         },
@@ -5712,8 +5712,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_point_add",
           "identity": {
-            "bytes": 2399,
-            "sha256": "c8542acedc4bd7824b07a0d2795efc7ca3d38b76a2842e34d9bfcbe008763224"
+            "bytes": 1998,
+            "sha256": "a090c73c21dac6ae829963a1d1eaae3268df68b7019988482f4d4032e61e7713"
           },
           "prefix_hex": ""
         },
@@ -5721,8 +5721,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_point_decode",
           "identity": {
-            "bytes": 3926,
-            "sha256": "d93c929725e3a459a3897aa21d252b678da86aff2f07d3b2fcc0f422ccff1e78"
+            "bytes": 3780,
+            "sha256": "e7a13db1f00802fbffb3ace4b2504ded5fe974d1734609b9aab8997d401c30cc"
           },
           "prefix_hex": ""
         },
@@ -5730,8 +5730,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_point_encode",
           "identity": {
-            "bytes": 1075,
-            "sha256": "2247a149caf7ce6b852d828709f0b9a66bc36794b863cc9e6fbbe702650a302d"
+            "bytes": 1042,
+            "sha256": "3b214f7378d4f9c155a3c180b840d7fea24f7b2c5679f86937c381f324f3d7e8"
           },
           "prefix_hex": ""
         },
@@ -5757,8 +5757,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_is_weak",
           "identity": {
-            "bytes": 875,
-            "sha256": "3635a7068cb156f03e0647951f405528e505eff4cd2b574f962da08092f523cd"
+            "bytes": 843,
+            "sha256": "6ffbf4a981f3802d95c8d66caebb4f1341b0cec626b1555d7c69ee02138ed551"
           },
           "prefix_hex": ""
         },
@@ -5881,8 +5881,8 @@
         }
       ],
       "source": {
-        "bytes": 128503,
-        "sha256": "36dd9815c550a9e34afff6ab03f550223f371c97c7ecf9c239da521788b89176"
+        "bytes": 131812,
+        "sha256": "cdd59b681cd9d54b902c95280bbef3b075bf02355d2d7aeb0952afe60234a0fe"
       },
       "suffix_hex": ""
     },
@@ -13146,8 +13146,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_load64",
           "identity": {
-            "bytes": 1908,
-            "sha256": "b4961a4c4034cd99cd5d6bba4d5b116464a54ca76781ec7bff38698f8b6fcb50"
+            "bytes": 1467,
+            "sha256": "00c209475ed63f0f89f84dbdc74e02c166a45341a35ababc95446636c44e1158"
           },
           "prefix_hex": ""
         },
@@ -13155,8 +13155,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_store64",
           "identity": {
-            "bytes": 1866,
-            "sha256": "bd1c1604b285268a89e0e4f6b1c33d9ad4f56d8fb5297a17ea91671307377fa5"
+            "bytes": 1304,
+            "sha256": "921f11862fd9c2e320873149abff0262e7f54a99d54462625f00e6d1c76b6ede"
           },
           "prefix_hex": ""
         },
@@ -13191,8 +13191,8 @@
           "file": "hia/src/crypto/ed25519_group.hepta",
           "function": "ed_pack",
           "identity": {
-            "bytes": 1182,
-            "sha256": "17179f516c750d827a87257a6d4982a38cf5e19d65d141ccc61a24c6341e79ed"
+            "bytes": 1148,
+            "sha256": "6655b5f9489bc481a084dcc31a5cfcc30d58f43da63b6da0af2381aabbae69d8"
           },
           "prefix_hex": ""
         },
@@ -13459,8 +13459,8 @@
         }
       ],
       "source": {
-        "bytes": 406618,
-        "sha256": "c873024dfda40b5a6f601305f661d4c218d97252fd111ec818e3674cc11d35bc"
+        "bytes": 405581,
+        "sha256": "820337dcd1330e869e58df00d0a457db718d6847b67839bf011113817e3a874d"
       },
       "suffix_hex": ""
     },
