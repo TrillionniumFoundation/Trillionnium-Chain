@@ -1,0 +1,45 @@
+test_copied_future_pair_cannot_inflate_the_gain_denominator (test_dev_circuit_evaluation.PairedDenominatorTests.test_copied_future_pair_cannot_inflate_the_gain_denominator) ... FAIL
+test_future_and_retention_share_one_effective_input_set (test_dev_circuit_evaluation.PairedDenominatorTests.test_future_and_retention_share_one_effective_input_set) ... FAIL
+test_future_and_retention_share_one_task_identity_set (test_dev_circuit_evaluation.PairedDenominatorTests.test_future_and_retention_share_one_task_identity_set) ... FAIL
+test_relabelled_copy_still_repeats_the_effective_input (test_dev_circuit_evaluation.PairedDenominatorTests.test_relabelled_copy_still_repeats_the_effective_input) ... FAIL
+
+======================================================================
+FAIL: test_copied_future_pair_cannot_inflate_the_gain_denominator (test_dev_circuit_evaluation.PairedDenominatorTests.test_copied_future_pair_cannot_inflate_the_gain_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-fadf42de35d0/scripts/test_dev_circuit_evaluation.py", line 179, in test_copied_future_pair_cannot_inflate_the_gain_denominator
+    with self.assertRaisesRegex(ValueError, "repeated task identity"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_future_and_retention_share_one_effective_input_set (test_dev_circuit_evaluation.PairedDenominatorTests.test_future_and_retention_share_one_effective_input_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-fadf42de35d0/scripts/test_dev_circuit_evaluation.py", line 192, in test_future_and_retention_share_one_effective_input_set
+    with self.assertRaisesRegex(ValueError, "repeated model input token IDs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_future_and_retention_share_one_task_identity_set (test_dev_circuit_evaluation.PairedDenominatorTests.test_future_and_retention_share_one_task_identity_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-fadf42de35d0/scripts/test_dev_circuit_evaluation.py", line 188, in test_future_and_retention_share_one_task_identity_set
+    with self.assertRaisesRegex(ValueError, "repeated task identity"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_relabelled_copy_still_repeats_the_effective_input (test_dev_circuit_evaluation.PairedDenominatorTests.test_relabelled_copy_still_repeats_the_effective_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-fadf42de35d0/scripts/test_dev_circuit_evaluation.py", line 183, in test_relabelled_copy_still_repeats_the_effective_input
+    with self.assertRaisesRegex(ValueError, "repeated model input token IDs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+FAILED (failures=4)
