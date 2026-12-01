@@ -146,6 +146,20 @@ def cases():
     for i in range(64):
         add(f"random-{i}", xlimbs=[rng.randrange(65536) for _ in range(16)],
             ylimbs=[rng.randrange(65536) for _ in range(16)], oracle=True)
+    # Same-offset square fast path: retain frozen full-memory comparator
+    # and independently verify the reduced output against arbitrary integers.
+    for i, limbs in enumerate(([0]*16, [1]*16, [65535]*16,
+                                *([rng.randrange(65536) for _ in range(16)]
+                                  for _ in range(12)))):
+        add(f"same-offset-square-{i}", x=128, y=128,
+            xlimbs=limbs, ylimbs=limbs, oracle=True)
+    add("same-offset-square-output-alias", x=128, y=128, out=128,
+        xlimbs=[65535]*16, ylimbs=[65535]*16, oracle=True)
+    for value in (65536, (1 << 32), (1 << 63), (1 << 64)-1):
+        wide = [1]*16
+        wide[7] = value
+        add(f"same-offset-wide-fallback-{value}", x=128, y=128,
+            xlimbs=wide, ylimbs=wide)
     for out in (128, 384, 129, 383, 133760, 139640, 139648, 139649, 139768):
         add(f"output-alias-{out}", out=out)
     for offset in (139520, 139521, 139640, 139647, 139648, 139649, 139656, 139775, 139776):
@@ -270,3 +284,133 @@ class Ed25519FieldWordTests(unittest.TestCase):
                           "cases": len(rows), "native_calls": 2*len(rows),
                           "baseline_function_sha256": ORIGINAL_MUL_SHA256,
                           "production_sha256": hashlib.sha256(current).hexdigest()}, sort_keys=True), flush=True)
+
+class Ed25519ExponentChainTests(unittest.TestCase):
+    def test_fixed_chain_preserves_frozen_exponent_output_and_complete_arena(self):
+        from hia.tools import toolchain
+
+        current = SOURCE.read_bytes()
+        match = re.search(rb"(?ms)^fn ed_fe_pow\([^\n]*\n.*?^end\n", current)
+        self.assertIsNotNone(match)
+        body = match.group()
+        first = body.index(b"  bit_count:usize")
+        remaining = body.index(b"\nblock loop(", first)
+        old = (body[:first] +
+               b"  branch v8 loop(a,out,kind,v9) loop(a,out,kind,v10)" +
+               body[remaining:])
+        self.assertEqual(hashlib.sha256(old).hexdigest(),
+                         "060606c87f7224b8a070ce287e7d7edb2e4ca6e9cc87165745deba5c4bc8abc3")
+        frozen = current[:match.start()] + old + current[match.end():]
+        entry = b'''hia-asm.v1 hepta.hia.program.v8 ed_exponent_chain_boundary
+fn f0(input:readbuf,output:mutbuf,arena:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,arena:mutbuf)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  tag:u8 = buffer.load(input,zero)
+  flag:u8 = buffer.load(input,one)
+  kind:u32 = int.cast(tag) {"mode":"wrap"}
+  iz:u8 = const() {"value":0}
+  inv:bool = compare.eq(tag,iz)
+  source_i:usize = const() {"value":139008}
+  source_s:usize = const() {"value":138752}
+  target_i:usize = const() {"value":139136}
+  target_s:usize = const() {"value":134912}
+  alternate:usize = const() {"value":134400}
+  source:usize = select(inv,source_i,source_s)
+  fixed:usize = select(inv,target_i,target_s)
+  alt:u8 = const() {"value":1}
+  different:bool = compare.eq(flag,alt)
+  target:usize = select(different,alternate,fixed)
+  n:usize = const() {"value":32}
+  encoded:usize = const() {"value":140160}
+  initialized:u32 = call(arena) {"function":"ed_init"}
+  _ = buffer.copy_range(arena,input,encoded,two,n)
+  field:bool = const() {"value":false}
+  loaded:u32 = call(arena,source,encoded,field) {"function":"ed_unpack"}
+  wide_tag:u8 = const() {"value":2}
+  wide:bool = compare.eq(flag,wide_tag)
+  branch wide widen(arena,output,source,target,kind,zero) detect_constant(arena,output,source,target,kind,zero,flag)
+block detect_constant(cw:mutbuf,co:mutbuf,cs:usize,ct:usize,ck:u32,cz:usize,cf:u8)
+  one_tag:u8 = const() {"value":3}
+  p_tag:u8 = const() {"value":4}
+  bad_one:bool = compare.eq(cf,one_tag)
+  bad_prime:bool = compare.eq(cf,p_tag)
+  corrupt:bool = bool.or(bad_one,bad_prime)
+  branch corrupt alter_constant(cw,co,cs,ct,ck,cz,bad_one) run(cw,co,cs,ct,ck,cz)
+block alter_constant(am:mutbuf,ao:mutbuf,asrc:usize,atarget:usize,ak:u32,az:usize,a_bad_one:bool)
+  field_one:usize = const() {"value":133248}
+  modulus:usize = const() {"value":133760}
+  patch_at:usize = select(a_bad_one,field_one,modulus)
+  two_word:u64 = const() {"value":2}
+  shifted_prime_word:u64 = const() {"value":65519}
+  patch_word:u64 = select(a_bad_one,two_word,shifted_prime_word)
+  altered:u32 = call(am,patch_at,patch_word) {"function":"ed_store64"}
+  jump run(am,ao,asrc,atarget,ak,az)
+block widen(w:mutbuf,o:mutbuf,s:usize,t:usize,k:u32,z:usize)
+  above:u64 = const() {"value":65536}
+  written:u32 = call(w,s,above) {"function":"ed_store64"}
+  jump run(w,o,s,t,k,z)
+block run(wr:mutbuf,ro:mutbuf,rs:usize,rt:usize,rk:u32,rz:usize)
+  code:u32 = call(wr,rt,rs,rk) {"function":"ed_fe_pow"}
+  width:usize = const() {"value":128}
+  bytes:readbuf = borrow.read(wr)
+  _ = buffer.copy_range(ro,bytes,rz,rt,width)
+  _ = loan.end(bytes)
+  ret(code)
+end
+'''
+        def prefix(target):
+            n = value = 1
+            for mask in (64, 32, 16, 8, 4, 2, 1):
+                value = (value << n) + value
+                n *= 2
+                if target & mask:
+                    value = 2 * value + 1
+                    n += 1
+                self.assertEqual(value, (1 << n) - 1)
+            self.assertEqual(n, target)
+            return value
+
+        self.assertEqual((prefix(244) << 11) + 0x7eb, P - 2)
+        self.assertEqual((prefix(248) << 4) + 0xe, (P + 3) // 8)
+        values = (0, 1, 2, 19, 1 << 127, P - 2, P - 1, P, P + 1, (1 << 256) - 1)
+        cases = [(kind, 0, 140823, x) for kind in (0, 1) for x in values]
+        cases += [(kind, flag, length, 19) for kind in (0, 1, 2)
+                  for flag, length in ((1, 140823), (2, 140823), (3, 140823),
+                                       (4, 140823), (0, 140799))]
+        out = b"\x91" * 133
+        prepared = [(bytes((kind, flag)) + x.to_bytes(32, "little"), out, b"\xa5" * n)
+                    for kind, flag, n, x in cases]
+        for backend in ("direct", "selfhost"):
+            with self.subTest(backend=backend), tempfile.TemporaryDirectory(
+                    prefix="trnm-ed-exponent-") as temporary:
+                root = Path(temporary)
+                (root / "components.json").write_text(
+                    '{"schema":"trnm.hia.component-includes.v1","includes":{}}')
+                (root / "src").mkdir()
+                outcomes = []
+                for name, source in (("frozen", frozen), ("chain", current)):
+                    module = root / "src" / (name + ".hepta")
+                    module.write_bytes(entry + source[source.index(b"fn ed_load64("):])
+                    with patch.object(toolchain, "HIA_ROOT", root):
+                        native = NativeModule(module, byte_exports=("f0",),
+                                              backend=backend, fixture_owner=Path(__file__))
+                    with native:
+                        observed = native.call_many(
+                            [("f0", list(buffers)) for buffers in prepared], timeout=60)
+                    complete = []
+                    for (kind, flag, _, x), before, result in zip(cases, prepared, observed, strict=True):
+                        result.require_returned()
+                        self.assertEqual(result.value, 0)
+                        self.assertEqual(result.arguments[0], before[0])
+                        self.assertEqual(result.arguments[1][128:], before[1][128:])
+                        self.assertEqual(result.arguments[2][140800:], before[2][140800:])
+                        if flag in (0, 1):
+                            expected = pow(x, P - 2 if kind == 0 else (P + 3) // 8, P)
+                            want = b"".join(((expected >> (16*i)) & 65535).to_bytes(8, "little")
+                                            for i in range(16))
+                            self.assertEqual(result.arguments[1][:128], want)
+                        complete.append(result.arguments)
+                    outcomes.append(complete)
+                self.assertEqual(outcomes[0], outcomes[1])

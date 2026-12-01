@@ -184,111 +184,83 @@ block propagate(propagate_code:u32)
 end
 fn ed_load64(a:mutbuf,p:usize) -> (u64) effects(read,write,trap) entry(entry)
 block entry(a:mutbuf,p:usize)
-  v3:u8 = buffer.load(a,p)
-  v7:u64 = int.cast(v3) {"mode":"wrap"}
-  v8:usize = const() {"value":1}
-  v9:usize = int.add.checked(p,v8)
-  v10:u8 = buffer.load(a,v9)
-  v11:u64 = int.cast(v10) {"mode":"wrap"}
-  v12:u64 = const() {"value":256}
-  v13:u64 = int.mul.wrap(v11,v12)
-  v14:u64 = bit.or(v7,v13)
-  v15:usize = const() {"value":2}
-  v16:usize = int.add.checked(p,v15)
-  v17:u8 = buffer.load(a,v16)
-  v18:u64 = int.cast(v17) {"mode":"wrap"}
-  v19:u64 = const() {"value":65536}
-  v20:u64 = int.mul.wrap(v18,v19)
-  v21:u64 = bit.or(v14,v20)
-  v22:usize = const() {"value":3}
-  v23:usize = int.add.checked(p,v22)
-  v24:u8 = buffer.load(a,v23)
-  v25:u64 = int.cast(v24) {"mode":"wrap"}
-  v26:u64 = const() {"value":16777216}
-  v27:u64 = int.mul.wrap(v25,v26)
-  v28:u64 = bit.or(v21,v27)
-  v29:usize = const() {"value":4}
-  v30:usize = int.add.checked(p,v29)
-  v31:u8 = buffer.load(a,v30)
-  v32:u64 = int.cast(v31) {"mode":"wrap"}
-  v33:u64 = const() {"value":4294967296}
-  v34:u64 = int.mul.wrap(v32,v33)
-  v35:u64 = bit.or(v28,v34)
-  v36:usize = const() {"value":5}
-  v37:usize = int.add.checked(p,v36)
-  v38:u8 = buffer.load(a,v37)
-  v39:u64 = int.cast(v38) {"mode":"wrap"}
-  v40:u64 = const() {"value":1099511627776}
-  v41:u64 = int.mul.wrap(v39,v40)
-  v42:u64 = bit.or(v35,v41)
-  v43:usize = const() {"value":6}
-  v44:usize = int.add.checked(p,v43)
-  v45:u8 = buffer.load(a,v44)
-  v46:u64 = int.cast(v45) {"mode":"wrap"}
-  v47:u64 = const() {"value":281474976710656}
-  v48:u64 = int.mul.wrap(v46,v47)
-  v49:u64 = bit.or(v42,v48)
-  v50:usize = const() {"value":7}
-  v51:usize = int.add.checked(p,v50)
-  v52:u8 = buffer.load(a,v51)
-  v53:u64 = int.cast(v52) {"mode":"wrap"}
-  v54:u64 = const() {"value":72057594037927936}
-  v55:u64 = int.mul.wrap(v53,v54)
-  v56:u64 = bit.or(v49,v55)
-  ret(v56)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  b0:u8 = buffer.load(a,p)
+  w0:u64 = int.cast(b0) {"mode":"wrap"}
+  p1:usize = int.add.checked(p,one)
+  b1:u8 = buffer.load(a,p1)
+  w1:u64 = int.cast(b1) {"mode":"wrap"}
+  p2:usize = int.add.checked(p1,one)
+  b2:u8 = buffer.load(a,p2)
+  w2:u64 = int.cast(b2) {"mode":"wrap"}
+  p3:usize = int.add.checked(p2,one)
+  b3:u8 = buffer.load(a,p3)
+  w3:u64 = int.cast(b3) {"mode":"wrap"}
+  p4:usize = int.add.checked(p3,one)
+  b4:u8 = buffer.load(a,p4)
+  w4:u64 = int.cast(b4) {"mode":"wrap"}
+  p5:usize = int.add.checked(p4,one)
+  b5:u8 = buffer.load(a,p5)
+  w5:u64 = int.cast(b5) {"mode":"wrap"}
+  p6:usize = int.add.checked(p5,one)
+  b6:u8 = buffer.load(a,p6)
+  w6:u64 = int.cast(b6) {"mode":"wrap"}
+  p7:usize = int.add.checked(p6,one)
+  b7:u8 = buffer.load(a,p7)
+  w7:u64 = int.cast(b7) {"mode":"wrap"}
+  hi6:u64 = int.shl.checked(w7,eight)
+  res6:u64 = bit.or(hi6,w6)
+  hi5:u64 = int.shl.checked(res6,eight)
+  res5:u64 = bit.or(hi5,w5)
+  hi4:u64 = int.shl.checked(res5,eight)
+  res4:u64 = bit.or(hi4,w4)
+  hi3:u64 = int.shl.checked(res4,eight)
+  res3:u64 = bit.or(hi3,w3)
+  hi2:u64 = int.shl.checked(res3,eight)
+  res2:u64 = bit.or(hi2,w2)
+  hi1:u64 = int.shl.checked(res2,eight)
+  res1:u64 = bit.or(hi1,w1)
+  hi0:u64 = int.shl.checked(res1,eight)
+  res0:u64 = bit.or(hi0,w0)
+  ret(res0)
 end
 fn ed_store64(a:mutbuf,p:usize,value:u64) -> (u32) effects(read,write,trap) entry(entry)
 block entry(a:mutbuf,p:usize,value:u64)
-  v0:usize = const() {"value":0}
-  v1:usize = int.add.checked(p,v0)
-  v2:u64 = const() {"value":0}
-  v3:u64 = int.shr.checked(value,v2)
-  v4:u8 = int.cast(v3) {"mode":"wrap"}
-  _ = buffer.store(a,v1,v4)
-  v5:usize = const() {"value":1}
-  v6:usize = int.add.checked(p,v5)
-  v7:u64 = const() {"value":8}
-  v8:u64 = int.shr.checked(value,v7)
-  v9:u8 = int.cast(v8) {"mode":"wrap"}
-  _ = buffer.store(a,v6,v9)
-  v10:usize = const() {"value":2}
-  v11:usize = int.add.checked(p,v10)
-  v12:u64 = const() {"value":16}
-  v13:u64 = int.shr.checked(value,v12)
-  v14:u8 = int.cast(v13) {"mode":"wrap"}
-  _ = buffer.store(a,v11,v14)
-  v15:usize = const() {"value":3}
-  v16:usize = int.add.checked(p,v15)
-  v17:u64 = const() {"value":24}
-  v18:u64 = int.shr.checked(value,v17)
-  v19:u8 = int.cast(v18) {"mode":"wrap"}
-  _ = buffer.store(a,v16,v19)
-  v20:usize = const() {"value":4}
-  v21:usize = int.add.checked(p,v20)
-  v22:u64 = const() {"value":32}
-  v23:u64 = int.shr.checked(value,v22)
-  v24:u8 = int.cast(v23) {"mode":"wrap"}
-  _ = buffer.store(a,v21,v24)
-  v25:usize = const() {"value":5}
-  v26:usize = int.add.checked(p,v25)
-  v27:u64 = const() {"value":40}
-  v28:u64 = int.shr.checked(value,v27)
-  v29:u8 = int.cast(v28) {"mode":"wrap"}
-  _ = buffer.store(a,v26,v29)
-  v30:usize = const() {"value":6}
-  v31:usize = int.add.checked(p,v30)
-  v32:u64 = const() {"value":48}
-  v33:u64 = int.shr.checked(value,v32)
-  v34:u8 = int.cast(v33) {"mode":"wrap"}
-  _ = buffer.store(a,v31,v34)
-  v35:usize = const() {"value":7}
-  v36:usize = int.add.checked(p,v35)
-  v37:u64 = const() {"value":56}
-  v38:u64 = int.shr.checked(value,v37)
-  v39:u8 = int.cast(v38) {"mode":"wrap"}
-  _ = buffer.store(a,v36,v39)
-  v40:u32 = const() {"value":0}
-  ret(v40)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  b0:u8 = int.cast(value) {"mode":"wrap"}
+  _ = buffer.store(a,p,b0)
+  p1:usize = int.add.checked(p,one)
+  r1:u64 = int.shr.checked(value,eight)
+  b1:u8 = int.cast(r1) {"mode":"wrap"}
+  _ = buffer.store(a,p1,b1)
+  p2:usize = int.add.checked(p1,one)
+  r2:u64 = int.shr.checked(r1,eight)
+  b2:u8 = int.cast(r2) {"mode":"wrap"}
+  _ = buffer.store(a,p2,b2)
+  p3:usize = int.add.checked(p2,one)
+  r3:u64 = int.shr.checked(r2,eight)
+  b3:u8 = int.cast(r3) {"mode":"wrap"}
+  _ = buffer.store(a,p3,b3)
+  p4:usize = int.add.checked(p3,one)
+  r4:u64 = int.shr.checked(r3,eight)
+  b4:u8 = int.cast(r4) {"mode":"wrap"}
+  _ = buffer.store(a,p4,b4)
+  p5:usize = int.add.checked(p4,one)
+  r5:u64 = int.shr.checked(r4,eight)
+  b5:u8 = int.cast(r5) {"mode":"wrap"}
+  _ = buffer.store(a,p5,b5)
+  p6:usize = int.add.checked(p5,one)
+  r6:u64 = int.shr.checked(r5,eight)
+  b6:u8 = int.cast(r6) {"mode":"wrap"}
+  _ = buffer.store(a,p6,b6)
+  p7:usize = int.add.checked(p6,one)
+  r7:u64 = int.shr.checked(r6,eight)
+  b7:u8 = int.cast(r7) {"mode":"wrap"}
+  _ = buffer.store(a,p7,b7)
+  zero:u32 = const() {"value":0}
+  ret(zero)
 end
 fn ed_copy(checked_a:mutbuf,checked_out:usize,checked_src:usize,checked_n:usize) -> (u32) effects(read,write,trap) entry(checked)
 block checked(checked_a:mutbuf,checked_out:usize,checked_src:usize,checked_n:usize)
@@ -954,9 +926,7 @@ block read(read_a:mutbuf,read_x:usize,read_y:usize,read_i:usize)
   v6:usize = int.mul.checked(v4,v5)
   v7:usize = int.add.checked(read_x,v6)
   v8:u64 = call(read_a,v7) {"function":"ed_load64"}
-  v9:usize = const() {"value":8}
-  v10:usize = int.mul.checked(v4,v9)
-  v11:usize = int.add.checked(read_y,v10)
+  v11:usize = int.add.checked(read_y,v6)
   v12:u64 = call(read_a,v11) {"function":"ed_load64"}
   v13:bool = compare.lt(v8,v12)
   branch v13 less() more(read_a,read_x,read_y,v4,v8,v12)
@@ -1038,9 +1008,7 @@ block sub_limb(sub_limb_a:mutbuf,sub_limb_o:usize,sub_limb_i:usize,sub_limb_borr
   v46:u64 = const() {"value":65536}
   v47:u64 = int.add.checked(v45,v46)
   v48:usize = const() {"value":133760}
-  v49:usize = const() {"value":8}
-  v50:usize = int.mul.checked(sub_limb_i,v49)
-  v51:usize = int.add.checked(v48,v50)
+  v51:usize = int.add.checked(v48,v43)
   v52:u64 = call(sub_limb_a,v51) {"function":"ed_load64"}
   v53:u64 = int.sub.checked(v47,v52)
   v54:u64 = int.sub.checked(v53,sub_limb_borrow)
@@ -1071,15 +1039,11 @@ block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize)
   v4:usize = int.mul.checked(limb_i,v3)
   v5:usize = int.add.checked(limb_x,v4)
   v6:u64 = call(limb_a,v5) {"function":"ed_load64"}
-  v7:usize = const() {"value":8}
-  v8:usize = int.mul.checked(limb_i,v7)
-  v9:usize = int.add.checked(limb_y,v8)
+  v9:usize = int.add.checked(limb_y,v4)
   v10:u64 = call(limb_a,v9) {"function":"ed_load64"}
   v11:u64 = int.add.checked(v6,v10)
   v12:usize = const() {"value":139648}
-  v13:usize = const() {"value":8}
-  v14:usize = int.mul.checked(limb_i,v13)
-  v15:usize = int.add.checked(v12,v14)
+  v15:usize = int.add.checked(v12,v4)
   v16:u32 = call(limb_a,v15,v11) {"function":"ed_store64"}
   v17:usize = const() {"value":1}
   v18:usize = int.add.checked(limb_i,v17)
@@ -1087,9 +1051,8 @@ block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize)
 block finish(finish_a:mutbuf,finish_o:usize)
   v19:usize = const() {"value":139648}
   v20:u32 = call(finish_a,v19) {"function":"ed_normalize"}
-  v21:usize = const() {"value":139648}
   v22:usize = const() {"value":128}
-  v23:u32 = call(finish_a,finish_o,v21,v22) {"function":"ed_copy"}
+  v23:u32 = call(finish_a,finish_o,v19,v22) {"function":"ed_copy"}
   v24:u32 = const() {"value":0}
   ret(v24)
 end
@@ -1106,23 +1069,17 @@ block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize)
   v4:usize = int.mul.checked(limb_i,v3)
   v5:usize = int.add.checked(limb_x,v4)
   v6:u64 = call(limb_a,v5) {"function":"ed_load64"}
-  v7:usize = const() {"value":8}
-  v8:usize = int.mul.checked(limb_i,v7)
-  v9:usize = int.add.checked(limb_y,v8)
+  v9:usize = int.add.checked(limb_y,v4)
   v10:u64 = call(limb_a,v9) {"function":"ed_load64"}
   v11:usize = const() {"value":133760}
-  v12:usize = const() {"value":8}
-  v13:usize = int.mul.checked(limb_i,v12)
-  v14:usize = int.add.checked(v11,v13)
+  v14:usize = int.add.checked(v11,v4)
   v15:u64 = call(limb_a,v14) {"function":"ed_load64"}
   v16:u64 = const() {"value":2}
   v17:u64 = int.mul.checked(v15,v16)
   v18:u64 = int.add.checked(v6,v17)
   v19:u64 = int.sub.checked(v18,v10)
   v20:usize = const() {"value":139648}
-  v21:usize = const() {"value":8}
-  v22:usize = int.mul.checked(limb_i,v21)
-  v23:usize = int.add.checked(v20,v22)
+  v23:usize = int.add.checked(v20,v4)
   v24:u32 = call(limb_a,v23,v19) {"function":"ed_store64"}
   v25:usize = const() {"value":1}
   v26:usize = int.add.checked(limb_i,v25)
@@ -1130,9 +1087,8 @@ block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize)
 block finish(finish_a:mutbuf,finish_o:usize)
   v27:usize = const() {"value":139648}
   v28:u32 = call(finish_a,v27) {"function":"ed_normalize"}
-  v29:usize = const() {"value":139648}
   v30:usize = const() {"value":128}
-  v31:u32 = call(finish_a,finish_o,v29,v30) {"function":"ed_copy"}
+  v31:u32 = call(finish_a,finish_o,v27,v30) {"function":"ed_copy"}
   v32:u32 = const() {"value":0}
   ret(v32)
 end
@@ -1199,9 +1155,11 @@ block n_outer(no_a:mutbuf,no_o:usize,no_x:usize,no_y:usize,no_k:usize)
   no_more:bool = compare.lt(no_k,no_count)
   branch no_more n_choice(no_a,no_o,no_x,no_y,no_k) n_finish(no_a,no_o)
 block n_choice(choice_a:mutbuf,choice_o:usize,choice_x:usize,choice_y:usize,choice_k:usize)
-  final_diagonal:usize = const() {"value":30}
-  has_pair:bool = compare.lt(choice_k,final_diagonal)
-  branch has_pair n_pair_setup(choice_a,choice_o,choice_x,choice_y,choice_k) n_start(choice_a,choice_o,choice_x,choice_y,choice_k)
+  square:bool = compare.eq(choice_x,choice_y)
+  last:usize = const() {"value":30}
+  single:bool = compare.eq(choice_k,last)
+  short:bool = bool.or(square,single)
+  branch short n_short_setup(choice_a,choice_o,choice_x,choice_y,choice_k) n_pair_setup(choice_a,choice_o,choice_x,choice_y,choice_k)
 block n_pair_setup(ps_a:mutbuf,ps_o:usize,ps_x:usize,ps_y:usize,ps_k:usize)
   ps_sixteen:usize = const() {"value":16}
   ps_is_low:bool = compare.lt(ps_k,ps_sixteen)
@@ -1306,48 +1264,48 @@ block n_pair_commit(pc_a:mutbuf,pc_o:usize,pc_k:usize,pc_sum0:u64,pc_sum1:u64,pc
   pc_two:usize = const() {"value":2}
   pc_next:usize = int.add.wrap(pc_k,pc_two)
   jump n_outer(pc_a,pc_o,pc_base_x,pc_base_y,pc_next)
-block n_start(ns_a:mutbuf,ns_o:usize,ns_x:usize,ns_y:usize,ns_k:usize)
-  ns_count:usize = const() {"value":16}
-  ns_low:bool = compare.lt(ns_k,ns_count)
-  ns_fifteen:usize = const() {"value":15}
-  ns_high_start:usize = int.sub.wrap(ns_k,ns_fifteen)
-  ns_zero:usize = const() {"value":0}
-  ns_start:usize = select(ns_low,ns_zero,ns_high_start)
-  ns_one:usize = const() {"value":1}
-  ns_low_end:usize = int.add.wrap(ns_k,ns_one)
-  ns_end:usize = select(ns_low,ns_low_end,ns_count)
-  ns_sum:u64 = const() {"value":0}
-  jump n_inner(ns_a,ns_o,ns_x,ns_y,ns_k,ns_start,ns_end,ns_sum)
-block n_inner(ni_a:mutbuf,ni_o:usize,ni_x:usize,ni_y:usize,ni_k:usize,ni_i:usize,ni_end:usize,ni_sum:u64)
-  ni_more:bool = compare.lt(ni_i,ni_end)
-  branch ni_more n_term(ni_a,ni_o,ni_x,ni_y,ni_k,ni_i,ni_end,ni_sum) n_commit(ni_a,ni_o,ni_x,ni_y,ni_k,ni_sum)
-block n_term(nt_a:mutbuf,nt_o:usize,nt_x:usize,nt_y:usize,nt_k:usize,nt_i:usize,nt_end:usize,nt_sum:u64)
-  nt_j:usize = int.sub.wrap(nt_k,nt_i)
-  nt_stride:usize = const() {"value":8}
-  nt_dx:usize = int.mul.wrap(nt_i,nt_stride)
-  nt_dy:usize = int.mul.wrap(nt_j,nt_stride)
-  nt_px:usize = int.add.wrap(nt_x,nt_dx)
-  nt_py:usize = int.add.wrap(nt_y,nt_dy)
-  nt_one:usize = const() {"value":1}
-  nt_px1:usize = int.add.wrap(nt_px,nt_one)
-  nt_py1:usize = int.add.wrap(nt_py,nt_one)
-  nt_x0:u8 = buffer.load(nt_a,nt_px)
-  nt_x1:u8 = buffer.load(nt_a,nt_px1)
-  nt_y0:u8 = buffer.load(nt_a,nt_py)
-  nt_y1:u8 = buffer.load(nt_a,nt_py1)
-  nt_xlow:u64 = int.cast(nt_x0) {"mode":"wrap"}
-  nt_xhigh:u64 = int.cast(nt_x1) {"mode":"wrap"}
-  nt_ylow:u64 = int.cast(nt_y0) {"mode":"wrap"}
-  nt_yhigh:u64 = int.cast(nt_y1) {"mode":"wrap"}
-  nt_shift:u64 = const() {"value":8}
-  nt_xupper:u64 = int.shl.checked(nt_xhigh,nt_shift)
-  nt_yupper:u64 = int.shl.checked(nt_yhigh,nt_shift)
-  nt_vx:u64 = bit.or(nt_xlow,nt_xupper)
-  nt_vy:u64 = bit.or(nt_ylow,nt_yupper)
-  nt_product:u64 = int.mul.wrap(nt_vx,nt_vy)
-  nt_total:u64 = int.add.wrap(nt_sum,nt_product)
-  nt_next:usize = int.add.wrap(nt_i,nt_one)
-  jump n_inner(nt_a,nt_o,nt_x,nt_y,nt_k,nt_next,nt_end,nt_total)
+block n_short_setup(st_a:mutbuf,st_o:usize,st_x:usize,st_y:usize,st_k:usize)
+  st_fifteen:usize = const() {"value":15}
+  st_zero:usize = const() {"value":0}
+  st_low:bool = compare.le(st_k,st_fifteen)
+  st_shifted:usize = int.sub.wrap(st_k,st_fifteen)
+  st_i:usize = select(st_low,st_zero,st_shifted)
+  st_j:usize = int.sub.wrap(st_k,st_i)
+  st_sum:u64 = const() {"value":0}
+  jump n_short_loop(st_a,st_o,st_x,st_y,st_k,st_i,st_j,st_sum)
+block n_short_loop(sl_a:mutbuf,sl_o:usize,sl_x:usize,sl_y:usize,sl_k:usize,sl_i:usize,sl_j:usize,sl_sum:u64)
+  sl_left:bool = compare.le(sl_i,sl_j)
+  branch sl_left n_short_term(sl_a,sl_o,sl_x,sl_y,sl_k,sl_i,sl_j,sl_sum) n_commit(sl_a,sl_o,sl_x,sl_y,sl_k,sl_sum)
+block n_short_term(s_a:mutbuf,s_o:usize,s_x:usize,s_y:usize,s_k:usize,s_i:usize,s_j:usize,s_sum:u64)
+  sterm_width:usize = const() {"value":8}
+  sterm_one:usize = const() {"value":1}
+  sterm_base:u64 = const() {"value":256}
+  sterm_dx:usize = int.mul.wrap(s_i,sterm_width)
+  sterm_dy:usize = int.mul.wrap(s_j,sterm_width)
+  sterm_px:usize = int.add.wrap(s_x,sterm_dx)
+  sterm_py:usize = int.add.wrap(s_y,sterm_dy)
+  sterm_pxh:usize = int.add.wrap(sterm_px,sterm_one)
+  sterm_pyh:usize = int.add.wrap(sterm_py,sterm_one)
+  sterm_x0:u8 = buffer.load(s_a,sterm_px)
+  sterm_x1:u8 = buffer.load(s_a,sterm_pxh)
+  sterm_y0:u8 = buffer.load(s_a,sterm_py)
+  sterm_y1:u8 = buffer.load(s_a,sterm_pyh)
+  sterm_xlo:u64 = int.cast(sterm_x0) {"mode":"wrap"}
+  sterm_xhi:u64 = int.cast(sterm_x1) {"mode":"wrap"}
+  sterm_ylo:u64 = int.cast(sterm_y0) {"mode":"wrap"}
+  sterm_yhi:u64 = int.cast(sterm_y1) {"mode":"wrap"}
+  sterm_xup:u64 = int.mul.wrap(sterm_xhi,sterm_base)
+  sterm_yup:u64 = int.mul.wrap(sterm_yhi,sterm_base)
+  sterm_x:u64 = bit.or(sterm_xlo,sterm_xup)
+  sterm_y:u64 = bit.or(sterm_ylo,sterm_yup)
+  sterm_product:u64 = int.mul.wrap(sterm_x,sterm_y)
+  sterm_double:u64 = int.add.wrap(sterm_product,sterm_product)
+  sterm_same:bool = compare.eq(s_i,s_j)
+  sterm_scaled:u64 = select(sterm_same,sterm_product,sterm_double)
+  sterm_sum:u64 = int.add.wrap(s_sum,sterm_scaled)
+  sterm_next_i:usize = int.add.wrap(s_i,sterm_one)
+  sterm_next_j:usize = int.sub.wrap(s_j,sterm_one)
+  branch sterm_same n_commit(s_a,s_o,s_x,s_y,s_k,sterm_sum) n_short_loop(s_a,s_o,s_x,s_y,s_k,sterm_next_i,sterm_next_j,sterm_sum)
 block n_commit(nc_a:mutbuf,nc_o:usize,nc_x:usize,nc_y:usize,nc_k:usize,nc_sum:u64)
   nc_count:usize = const() {"value":16}
   nc_low:bool = compare.lt(nc_k,nc_count)
@@ -1576,7 +1534,94 @@ block entry(a:mutbuf,out:usize,src:usize,kind:u32)
   v8:bool = compare.eq(kind,v7)
   v9:usize = const() {"value":255}
   v10:usize = const() {"value":252}
-  branch v8 loop(a,out,kind,v9) loop(a,out,kind,v10)
+  bit_count:usize = select(v8,v9,v10)
+  in_src:usize = const() {"value":139008}
+  in_out:usize = const() {"value":139136}
+  sq_src:usize = const() {"value":138752}
+  sq_out:usize = const() {"value":134912}
+  expected_src:usize = select(v8,in_src,sq_src)
+  expected_out:usize = select(v8,in_out,sq_out)
+  src_fixed:bool = compare.eq(src,expected_src)
+  out_fixed:bool = compare.eq(out,expected_out)
+  fixed:bool = bool.and(src_fixed,out_fixed)
+  extent:usize = const() {"value":140800}
+  actual_extent:usize = buffer.len(a)
+  fits:bool = compare.le(extent,actual_extent)
+  fast_span:bool = bool.and(fixed,fits)
+  max_kind:u32 = const() {"value":1}
+  valid_kind:bool = compare.le(kind,max_kind)
+  fast:bool = bool.and(fast_span,valid_kind)
+  branch fast window_check(a,out,kind,bit_count,v0,v3,v4,v5,v8,v0) loop(a,out,kind,bit_count)
+block window_check(ca:mutbuf,co:usize,ck:u32,cb:usize,cbase:usize,cacc:usize,cone:usize,clen:usize,cinv:bool,cp:usize)
+  remaining:bool = compare.lt(cp,cacc)
+  branch remaining window_limb(ca,co,ck,cb,cbase,cacc,cone,clen,cinv,cp) window_init(ca,co,ck,cb,cbase,cacc,cone,clen,cinv)
+block window_limb(la:mutbuf,lo:usize,lk:u32,lb:usize,lbase:usize,lacc:usize,lone:usize,llen:usize,linv:bool,lp:usize)
+  limb:u64 = call(la,lp) {"function":"ed_load64"}
+  limit:u64 = const() {"value":65535}
+  narrow:bool = compare.le(limb,limit)
+  stride:usize = const() {"value":8}
+  next:usize = int.add.wrap(lp,stride)
+  offset:usize = int.sub.wrap(lp,lbase)
+  one_at:usize = int.add.wrap(lone,offset)
+  prime_at0:usize = const() {"value":133760}
+  prime_at:usize = int.add.wrap(prime_at0,offset)
+  read_one:u64 = call(la,one_at) {"function":"ed_load64"}
+  read_prime:u64 = call(la,prime_at) {"function":"ed_load64"}
+  low_limb:bool = compare.eq(lp,lbase)
+  high_limb:bool = compare.eq(next,lacc)
+  one_word:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  expected_one:u64 = select(low_limb,one_word,zero_word)
+  prime_low:u64 = const() {"value":65517}
+  prime_high:u64 = const() {"value":32767}
+  prime_mid:u64 = select(high_limb,prime_high,limit)
+  expected_prime:u64 = select(low_limb,prime_low,prime_mid)
+  one_valid:bool = compare.eq(read_one,expected_one)
+  prime_valid:bool = compare.eq(read_prime,expected_prime)
+  constants_valid:bool = bool.and(one_valid,prime_valid)
+  limb_valid:bool = bool.and(narrow,constants_valid)
+  branch limb_valid window_check(la,lo,lk,lb,lbase,lacc,lone,llen,linv,next) loop(la,lo,lk,lb)
+block window_init(ia:mutbuf,io:usize,ik:u32,ib:usize,ibase:usize,iacc:usize,ione:usize,ilen:usize,is_inv:bool)
+  first:u32 = call(ia,iacc,ibase,ilen) {"function":"ed_copy"}
+  inv_tail:usize = const() {"value":11}
+  sqrt_tail:usize = const() {"value":4}
+  tail:usize = select(is_inv,inv_tail,sqrt_tail)
+  target:usize = int.sub.wrap(ib,tail)
+  bit:usize = const() {"value":64}
+  prefix:usize = const() {"value":1}
+  jump chain(ia,io,ik,iacc,ibase,tail,target,prefix,bit)
+block chain(cw:mutbuf,co2:usize,ck2:u32,ca2:usize,cb2:usize,ct:usize,cgoal:usize,cn:usize,cm:usize)
+  no_bits:usize = const() {"value":0}
+  more:bool = compare.ne(cm,no_bits)
+  branch more save_prefix(cw,co2,ck2,ca2,cb2,ct,cgoal,cn,cm) loop(cw,co2,ck2,ct)
+block save_prefix(sw:mutbuf,so:usize,sk:u32,sa:usize,sbase:usize,st:usize,sg:usize,sn:usize,sm:usize)
+  length:usize = const() {"value":128}
+  saved:u32 = call(sw,so,sa,length) {"function":"ed_copy"}
+  jump prefix_squares(sw,so,sk,sa,sbase,st,sg,sn,sm,sn)
+block prefix_squares(pw:mutbuf,po:usize,pk:u32,pa:usize,pbase:usize,pt:usize,pg:usize,pn:usize,pm:usize,pr:usize)
+  pzero:usize = const() {"value":0}
+  any_square:bool = compare.ne(pr,pzero)
+  branch any_square prefix_square(pw,po,pk,pa,pbase,pt,pg,pn,pm,pr) combine_prefix(pw,po,pk,pa,pbase,pt,pg,pn,pm)
+block prefix_square(qw:mutbuf,qo:usize,qk:u32,qa:usize,qbase:usize,qt:usize,qg:usize,qn:usize,qm:usize,qr:usize)
+  sq:u32 = call(qw,qa,qa,qa) {"function":"ed_fe_mul"}
+  qone:usize = const() {"value":1}
+  left:usize = int.sub.wrap(qr,qone)
+  jump prefix_squares(qw,qo,qk,qa,qbase,qt,qg,qn,qm,left)
+block combine_prefix(mw:mutbuf,mo:usize,mk:u32,ma:usize,mbase:usize,mt:usize,mg:usize,mn:usize,mm:usize)
+  combine:u32 = call(mw,ma,ma,mo) {"function":"ed_fe_mul"}
+  twice:usize = int.add.wrap(mn,mn)
+  want:usize = bit.and(mg,mm)
+  szero:usize = const() {"value":0}
+  extend:bool = compare.ne(want,szero)
+  some:usize = const() {"value":1}
+  next_mask:usize = int.shr.checked(mm,some)
+  branch extend extra_one(mw,mo,mk,ma,mbase,mt,mg,twice,next_mask) chain(mw,mo,mk,ma,mbase,mt,mg,twice,next_mask)
+block extra_one(ew:mutbuf,eo:usize,ek:u32,ea:usize,ebase:usize,et:usize,eg:usize,en:usize,em:usize)
+  extra_square:u32 = call(ew,ea,ea,ea) {"function":"ed_fe_mul"}
+  extra_product:u32 = call(ew,ea,ea,ebase) {"function":"ed_fe_mul"}
+  eone:usize = const() {"value":1}
+  increment:usize = int.add.wrap(en,eone)
+  jump chain(ew,eo,ek,ea,ebase,et,eg,increment,em)
 block loop(loop_a:mutbuf,loop_o:usize,loop_kind:u32,loop_i:usize)
   v11:usize = const() {"value":0}
   v12:bool = compare.eq(loop_i,v11)
@@ -1695,8 +1740,7 @@ block limb(limb_a:mutbuf,limb_o:usize,limb_s:usize,limb_i:usize)
   v14:u64 = int.shr.checked(v6,v13)
   v15:u8 = int.cast(v14) {"mode":"wrap"}
   _ = buffer.store(limb_a,v12,v15)
-  v16:usize = const() {"value":1}
-  v17:usize = int.add.checked(limb_i,v16)
+  v17:usize = int.add.checked(limb_i,v11)
   jump loop(limb_a,limb_o,limb_s,v17)
 block done()
   v18:u32 = const() {"value":0}
@@ -1713,25 +1757,19 @@ block entry(a:mutbuf,out:usize,p:usize,q:usize)
   v6:usize = const() {"value":138240}
   v7:usize = const() {"value":138368}
   v8:usize = const() {"value":0}
-  v9:usize = int.add.checked(p,v8)
   v10:usize = const() {"value":128}
   v11:usize = int.add.checked(p,v10)
   v12:usize = const() {"value":256}
   v13:usize = int.add.checked(p,v12)
   v14:usize = const() {"value":384}
   v15:usize = int.add.checked(p,v14)
-  v16:usize = const() {"value":0}
-  v17:usize = int.add.checked(q,v16)
-  v18:usize = const() {"value":128}
-  v19:usize = int.add.checked(q,v18)
-  v20:usize = const() {"value":256}
-  v21:usize = int.add.checked(q,v20)
-  v22:usize = const() {"value":384}
-  v23:usize = int.add.checked(q,v22)
-  v24:u32 = call(a,v0,v11,v9) {"function":"ed_fe_sub"}
-  v25:u32 = call(a,v1,v11,v9) {"function":"ed_fe_add"}
-  v26:u32 = call(a,v2,v19,v17) {"function":"ed_fe_sub"}
-  v27:u32 = call(a,v3,v19,v17) {"function":"ed_fe_add"}
+  v19:usize = int.add.checked(q,v10)
+  v21:usize = int.add.checked(q,v12)
+  v23:usize = int.add.checked(q,v14)
+  v24:u32 = call(a,v0,v11,p) {"function":"ed_fe_sub"}
+  v25:u32 = call(a,v1,v11,p) {"function":"ed_fe_add"}
+  v26:u32 = call(a,v2,v19,q) {"function":"ed_fe_sub"}
+  v27:u32 = call(a,v3,v19,q) {"function":"ed_fe_add"}
   v28:u32 = call(a,v0,v0,v2) {"function":"ed_fe_mul"}
   v29:u32 = call(a,v1,v1,v3) {"function":"ed_fe_mul"}
   v30:u32 = call(a,v2,v15,v23) {"function":"ed_fe_mul"}
@@ -1743,17 +1781,12 @@ block entry(a:mutbuf,out:usize,p:usize,q:usize)
   v36:u32 = call(a,v5,v3,v2) {"function":"ed_fe_sub"}
   v37:u32 = call(a,v6,v3,v2) {"function":"ed_fe_add"}
   v38:u32 = call(a,v7,v1,v0) {"function":"ed_fe_add"}
-  v39:usize = const() {"value":0}
-  v40:usize = int.add.checked(out,v39)
-  v41:u32 = call(a,v40,v4,v5) {"function":"ed_fe_mul"}
-  v42:usize = const() {"value":128}
-  v43:usize = int.add.checked(out,v42)
+  v41:u32 = call(a,out,v4,v5) {"function":"ed_fe_mul"}
+  v43:usize = int.add.checked(out,v10)
   v44:u32 = call(a,v43,v6,v7) {"function":"ed_fe_mul"}
-  v45:usize = const() {"value":256}
-  v46:usize = int.add.checked(out,v45)
+  v46:usize = int.add.checked(out,v12)
   v47:u32 = call(a,v46,v5,v6) {"function":"ed_fe_mul"}
-  v48:usize = const() {"value":384}
-  v49:usize = int.add.checked(out,v48)
+  v49:usize = int.add.checked(out,v14)
   v50:u32 = call(a,v49,v4,v7) {"function":"ed_fe_mul"}
   v51:u32 = const() {"value":0}
   ret(v51)
@@ -1780,8 +1813,7 @@ block root(root_a:mutbuf,root_o:usize,root_e:usize)
   v15:u32 = call(root_a,v7,v6,v14) {"function":"ed_fe_sub"}
   v16:usize = const() {"value":133376}
   v17:u32 = call(root_a,v8,v6,v16) {"function":"ed_fe_mul"}
-  v18:usize = const() {"value":133248}
-  v19:u32 = call(root_a,v8,v8,v18) {"function":"ed_fe_add"}
+  v19:u32 = call(root_a,v8,v8,v14) {"function":"ed_fe_add"}
   v20:u32 = const() {"value":0}
   v21:u32 = call(root_a,v9,v8,v20) {"function":"ed_fe_pow"}
   v22:u32 = call(root_a,v6,v7,v9) {"function":"ed_fe_mul"}
@@ -1789,17 +1821,15 @@ block root(root_a:mutbuf,root_o:usize,root_e:usize)
   v24:u32 = call(root_a,root_o,v6,v23) {"function":"ed_fe_pow"}
   v25:u32 = call(root_a,v7,root_o,root_o) {"function":"ed_fe_mul"}
   v26:u32 = call(root_a,v7,v6) {"function":"ed_compare"}
-  v27:u32 = const() {"value":0}
-  v28:bool = compare.eq(v26,v27)
+  v28:bool = compare.eq(v26,v20)
   branch v28 sign(root_a,root_o,root_e) alternate(root_a,root_o,root_e)
 block alternate(alternate_a:mutbuf,alternate_o:usize,alternate_e:usize)
   v29:usize = const() {"value":133632}
   v30:u32 = call(alternate_a,alternate_o,alternate_o,v29) {"function":"ed_fe_mul"}
   v31:usize = const() {"value":138880}
   v32:u32 = call(alternate_a,v31,alternate_o,alternate_o) {"function":"ed_fe_mul"}
-  v33:usize = const() {"value":138880}
   v34:usize = const() {"value":138752}
-  v35:u32 = call(alternate_a,v33,v34) {"function":"ed_compare"}
+  v35:u32 = call(alternate_a,v31,v34) {"function":"ed_compare"}
   v36:u32 = const() {"value":0}
   v37:bool = compare.eq(v35,v36)
   branch v37 sign(alternate_a,alternate_o,alternate_e) invalid()
@@ -1836,8 +1866,7 @@ block finish(finish_a:mutbuf,finish_o:usize)
   v61:u32 = call(finish_a,v58,v59,v60) {"function":"ed_copy"}
   v62:usize = const() {"value":384}
   v63:usize = int.add.checked(finish_o,v62)
-  v64:usize = const() {"value":128}
-  v65:usize = int.add.checked(finish_o,v64)
+  v65:usize = int.add.checked(finish_o,v60)
   v66:u32 = call(finish_a,v63,finish_o,v65) {"function":"ed_fe_mul"}
   v67:u32 = const() {"value":0}
   ret(v67)
@@ -1873,8 +1902,7 @@ block entry(a:mutbuf,out:usize,point:usize)
   v20:u8 = int.cast(v16) {"mode":"wrap"}
   v21:u8 = bit.or(v19,v20)
   _ = buffer.store(a,v18,v21)
-  v22:u32 = const() {"value":0}
-  ret(v22)
+  ret(v5)
 end
 fn ed_point_identity(a:mutbuf,out:usize) -> (u32) effects(read,write,trap) entry(entry)
 block entry(a:mutbuf,out:usize)
@@ -1952,8 +1980,7 @@ block entry(a:mutbuf,point:usize)
   v12:u32 = call(a,v9,v11) {"function":"ed_compare"}
   v13:u32 = const() {"value":0}
   v14:bool = compare.eq(v7,v13)
-  v15:u32 = const() {"value":0}
-  v16:bool = compare.eq(v12,v15)
+  v16:bool = compare.eq(v12,v13)
   v17:bool = bool.and(v14,v16)
   ret(v17)
 end
