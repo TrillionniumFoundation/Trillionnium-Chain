@@ -59,11 +59,20 @@ TENSOR_READBACK_IDS = HEAVY_COMPONENT_IDS + [
     for module in sorted(part.DA_TENSOR_READBACK_MODULES)
     for method in ("frozen_original", "physical_bounds")
 ]
+REPEAT_TIMEOUT_IDS = TENSOR_READBACK_IDS + [
+    "hia.tests.test_da_cell_version_catalog_anchor_value.Example.test_retained",
+    "hia.tests.test_checkpoint_tile_activation_full.Example.test_original",
+    "hia.tests.test_node_history_page_fold.Example.test_original",
+    "hia.tests.test_cell_model_artifact.Example.test_original",
+    "hia.tests.test_da_cell_cache_payload_windowed.Example.test_original",
+    "hia.tests.test_da_cell_complete_version_content.Example.test_original",
+]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
                  part.STATE_IMPORT_PLAN: STATE_IMPORT_IDS, part.DA_PLAN: DA_IDS,
                  part.WORKER_PLAN: WORKER_IDS, part.HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_IDS,
-                 part.TENSOR_READBACK_PLAN: TENSOR_READBACK_IDS}
+                 part.TENSOR_READBACK_PLAN: TENSOR_READBACK_IDS,
+                 part.REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -329,7 +338,7 @@ class ComponentPartitions(unittest.TestCase):
         jobs = {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
                 for index, match in enumerate(headers)}
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.TENSOR_READBACK_GROUPS}
+                    for group in part.REPEAT_TIMEOUT_GROUPS}
         for group, name in expected.items():
             job = jobs[name]
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
@@ -389,7 +398,8 @@ class ComponentPartitions(unittest.TestCase):
         body = re.sub(r"(?ms)(^      - name: Execute every assigned native HIA[^\n]*\n)"
                       r"^        env:\n.*?(?=^        run:)", r"\1", body)
         self.assertEqual(body.replace("general-b", "general-da"), da)
-        for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD):
+        for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD,
+                      *(new for new, _ in part.REPEAT_TIMEOUT_MOVES)):
             self.assertEqual(da.replace("general-da", group), jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
@@ -411,12 +421,12 @@ class ComponentPartitions(unittest.TestCase):
         reader = jobs["native-components-readback"]
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(len(needs), 17)
-        self.assertIn(" --partition-plan split-da-tensor-readback-v1 ", reader)
-        self.assertEqual(part.source_plan(root), part.TENSOR_READBACK_PLAN)
+        self.assertEqual(len(needs), 21)
+        self.assertIn(" --partition-plan split-repeat-timeout-v1 ", reader)
+        self.assertEqual(part.source_plan(root), part.REPEAT_TIMEOUT_PLAN)
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
                            part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
-                           part.HEAVY_COMPONENT_PLAN):
+                           part.HEAVY_COMPONENT_PLAN, part.TENSOR_READBACK_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -432,7 +442,7 @@ class ComponentPartitions(unittest.TestCase):
         suite = unittest.defaultTestLoader.discover(str(root / "hia/tests"),
                     pattern="test_*.py", top_level_dir=str(root))
         ids = [case.id() for case in part.flatten(suite)]
-        plan = part.source_bound_plan(root, part.TENSOR_READBACK_PLAN)
+        plan = part.TENSOR_READBACK_PLAN
         active = {g: part.descriptor(ids, g, plan)["selected_tests"]
                   for g in part.groups_for(plan)}
         old = {g: part.descriptor(ids, g, part.HEAVY_COMPONENT_PLAN)["selected_tests"]
@@ -448,6 +458,36 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(sorted(active["general-da-tensor"] + moved), old.pop("general-da-tensor"))
         self.assertTrue(active.pop("general-da-tensor"))
         self.assertEqual(active, old)
+
+    def test_live_repeat_timeout_moves_only_the_exact_four_module_families(self):
+        root = Path(__file__).resolve().parents[2]
+        suite = unittest.defaultTestLoader.discover(str(root / "hia/tests"),
+                    pattern="test_*.py", top_level_dir=str(root))
+        ids = [case.id() for case in part.flatten(suite)]
+        old = {g: part.descriptor(ids, g, part.TENSOR_READBACK_PLAN)["selected_tests"]
+               for g in part.TENSOR_READBACK_GROUPS}
+        plan = part.source_bound_plan(root, part.REPEAT_TIMEOUT_PLAN)
+        active = {g: part.descriptor(ids, g, plan)["selected_tests"]
+                  for g in part.groups_for(plan)}
+        cells = {"test_cell_model_artifact", "test_cell_model_canonical", "test_cell_policy_value",
+                 "test_cell_source_snippet", "test_cell_state_optimizer", "test_cell_state_value"}
+        selectors = {
+            "general-checkpoint-activation": lambda name: name.startswith("test_checkpoint_tile_activation_"),
+            "general-node-history": lambda name: name.startswith("test_node_history_"),
+            "general-cell-values": lambda name: name in cells,
+            "general-da-cell-cache": lambda name: name.startswith("test_da_cell_cache_payload_")
+                                                or name == "test_da_cell_complete_version_content",
+        }
+        for new, former in part.REPEAT_TIMEOUT_MOVES:
+            expected = [value for value in old[former] if selectors[new](value.split(".")[2])]
+            moved = active.pop(new)
+            self.assertTrue(moved)
+            self.assertEqual(moved, expected)
+            old[former] = [value for value in old[former] if value not in moved]
+            self.assertTrue(old[former])
+        self.assertEqual(active, old)
+        self.assertEqual(sorted(ids), sorted(value for g in part.groups_for(plan)
+                         for value in part.descriptor(ids, g, plan)["selected_tests"]))
 
     def test_complete_ml_dsa_and_its_integrity_roster_have_one_explicit_partition(self):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",
@@ -1164,6 +1204,34 @@ class ComponentReadback(unittest.TestCase):
             for status in ("cancelled", "failure", "skipped", ""):
                 with self.assertRaisesRegex(ValueError, "must succeed: " + key):
                     ci.validate_job_results({**statuses, var: status}, plan)
+
+    def test_repeat_timeout_partitions_are_all_mandatory_in_the_same_run_reader(self):
+        plan = part.REPEAT_TIMEOUT_PLAN
+        groups = part.groups_for(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = {g: self.make_bundle(root / "new", g, plan) for g in groups}
+            historical = self.make_bundle(root / "old", "general-da-tensor", part.TENSOR_READBACK_PLAN)
+            def verify(bundles):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, REPEAT_TIMEOUT_IDS,
+                                     COMPILER, "f" * 40, plan)
+            result = verify(paths)
+            self.assertEqual(result["schema"], ci.REPEAT_TIMEOUT_SCHEMA)
+            statuses = {"TRNM_COMPONENT_" + g.upper().replace("-", "_") + "_RESULT": "success"
+                        for g in groups}
+            ci.validate_job_results(statuses, plan)
+            for new, former in part.REPEAT_TIMEOUT_MOVES:
+                self.assertEqual(result["partitions"][new]["selected_tests"],
+                                 part.descriptor(REPEAT_TIMEOUT_IDS, new, plan)["selected_tests"])
+                for bad in ({g: p for g, p in paths.items() if g != new},
+                            {**paths, new: paths[former]},
+                            {**paths, new: historical}):
+                    with self.assertRaises(ValueError):
+                        verify(bad)
+                var = "TRNM_COMPONENT_" + new.upper().replace("-", "_") + "_RESULT"
+                for status in ("cancelled", "failure", "skipped", ""):
+                    with self.assertRaisesRegex(ValueError, "must succeed: " + new):
+                        ci.validate_job_results({**statuses, var: status}, plan)
 
     def test_coherent_wrong_producer_trees_cannot_replace_consumer_tree(self):
         with tempfile.TemporaryDirectory() as tmp:
