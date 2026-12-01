@@ -2552,6 +2552,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-parser-native-spout",
+      "node_integration_complete": false,
+      "scope": "Exact original tensor parser consumes full bytes delivered by the fixed stock-emitted Linux sealed positional reader in the existing Rust fixture, comparing the original accepted result and actual metadata refusal.",
+      "source": "hia/src/data_availability/cell_sealed_parser_spout_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_parser_spout_probe.py",
+        "hia/tests/rust_da_cell_sealed_parser_spout_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-physical-pread",
       "node_integration_complete": false,
       "scope": "Dual-stock-emitted fixed Linux x86-64 positional reads on the actual borrowed frozen-original sealed loader member across a cache chunk, near EOF, and at EOF. No general syscall or production dispatch.",
@@ -4664,6 +4676,7 @@
         "data-availability/cell-sealed-member-cursor",
         "data-availability/cell-sealed-member-metadata",
         "data-availability/cell-sealed-member-physical-pread",
+        "data-availability/cell-sealed-parser-native-spout",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
