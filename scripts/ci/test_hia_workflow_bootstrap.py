@@ -11,6 +11,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/hia-native-migration.yml"
@@ -375,6 +376,34 @@ class BootstrapGuards(unittest.TestCase):
             (root / "nested/large").write_bytes(altered)
             with self.assertRaisesRegex(ValueError, "Archived artifact changed"):
                 pack.write_canonical_tar(pack.HashSink(), {"root": root}, rows)
+
+    def test_m05_success_only_uses_fast_xz_with_strict_readback(self):
+        from hia.tools import qualify_node_pool_ci as pack
+
+        with tempfile.TemporaryDirectory() as t:
+            parent = Path(t)
+            root, observation = parent / "original", parent / "observations"
+            root.mkdir()
+            observation.mkdir()
+            data = bytes(range(256)) * 8193 + b"tail"
+            (root / "one").write_bytes(data)
+            env = {"TRNM_EXPECTED_SOURCE_SHA": "a" * 40, "GITHUB_RUN_ID": "42",
+                   "GITHUB_RUN_ATTEMPT": "1"}
+            with mock.patch.dict(os.environ, env):
+                identity = pack.lineage()
+                pack.write(observation / "binding.json", {
+                    "schema": pack.SCHEMA, "kind": "original-m05", "status": "PASS",
+                    "lineage": identity, **pack.SCOPE})
+                for kind in pack.KINDS:
+                    for status in ("success", "failure", "cancelled", "skipped", "unknown"):
+                        expected = 1 if (kind, status) == ("original-m05", "success") else 3
+                        self.assertEqual(pack.compression_preset(kind, status), expected)
+                out = parent / "artifact"
+                manifest = pack.pack({"original": root}, out, "original-m05", observation, "success")
+                self.assertTrue(manifest["special_objects_are_metadata_only"])
+                extracted = parent / "extracted"
+                pack.verify_archive(out, extracted)
+                self.assertEqual((extracted / "original/one").read_bytes(), data)
 
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))

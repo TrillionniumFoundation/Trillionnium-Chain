@@ -854,6 +854,13 @@ def write_canonical_tar(sink, roots, entries):
 
 
 
+def compression_preset(kind, stage_status):
+    # Successful M05 keeps both the already-compressed predecessors and
+    # their full logical receipts. Optimize XZ encoding effort only: the
+    # canonical tar, bytes ledger, readback and all failure paths are fixed.
+    return 1 if (kind, stage_status) == ("original-m05", "success") else 3
+
+
 def pack(roots,destination,kind,observations,stage_status):
     need(kind in KINDS and type(roots) is dict and roots,"Exact stage/roots required")
     roots={name:Path(path).absolute() for name,path in roots.items()}
@@ -877,7 +884,8 @@ def pack(roots,destination,kind,observations,stage_status):
     entries=inventory();need(len(entries)<=100000,"Archive roster limit")
     destination.mkdir(mode=0o700)
     with (destination/"evidence.tar.xz").open("xb") as encoded:
-        with lzma.LZMAFile(encoded,"w",format=lzma.FORMAT_XZ,preset=3) as compressed:
+        with lzma.LZMAFile(encoded, "w", format=lzma.FORMAT_XZ,
+                           preset=compression_preset(kind, stage_status)) as compressed:
             tar_identity=write_canonical_tar(HashSink(compressed),roots,entries)
     need(same(entries,inventory()),"Actual artifact changed while archiving")
     result={"schema":ARCHIVE_SCHEMA,"status":"PACKED_COMPLETE","kind":kind,"stage_status":stage_status,
