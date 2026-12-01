@@ -26,6 +26,22 @@ cancellation and an original SQLite uniqueness refusal roll back atomically.
 A separate read-only connection sees no staged rows. No value, DB connection,
 transaction object, or authority crosses the HIA ABI.
 
-Production Node, prior validation, result publication, consensus, and durable
-owner activation remain unchanged. This fixture is not a full Node write
-qualification or a legacy package retirement witness.
+The fixture also pairs this writer with the same backend's
+`native_delta_row.hepta` reader. The original SQL projection, types, canonical
+JSON checks, and row iteration execute once inside the still-open writer
+transaction and once through an outside read. After commit or rollback and
+closing all owner handles, another read-only transaction walks the retained
+rows again. An additional fresh process opens the same database with only the
+matching reader ELF, verifying final committed and rolled-back state. Per-case
+correlation hashes bind row order and bytes, visibility, writer checkpoints,
+and final outcomes. The fixture verifies a common trace across Rust, Direct
+and Selfhost, then binds the two exact ELFs to that trace separately for each
+native backend. These are fixture observations, not commit or custody proofs.
+
+Production still requires the full original owner sequence: staging the block,
+ancestry index, and deltas together and doing the original precommit readback.
+Keys longer than 160 bytes must continue through the unrestricted original Rust
+iterator unless production validation is independently shown to exclude them.
+Production dispatch, prior validation, result publication, consensus, and
+durable owner activation remain unchanged. This fixture is not a full Node
+write qualification or a legacy package retirement witness.

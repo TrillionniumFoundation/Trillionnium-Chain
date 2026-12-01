@@ -1,4 +1,4 @@
-"""Held persistent State head union under the exact original SQLite INSERT loop."""
+"""Same-backend persistent HIA write/read parity under the original SQLite owner."""
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -25,7 +25,15 @@ PAD, SCRATCH = b"\x9a" * 7, b"\xce" * 11
 
 
 def exact_writer_sources():
-    retained.exact_sources()  # Check entire legacy Git tree and exact Node dependencies.
+    # Reuse the exact qualified original SQL/row/canonical decoder and its
+    # single predicate replacement. The original write fence stays separate.
+    reader = retained.exact_sources()
+    reader_body = reader[reader.index(b"fn local<T>("):]
+    reader_abi = retained.DRIVER.read_bytes()
+    if sha256(reader_abi).hexdigest() != "828e06f4ba5081696d4bb162a53c94816595f9c45d0dbb3a4524475d4302cbd7":
+        raise ValueError("Frozen retained-reader fixture ABI differs")
+    abi_at = reader_abi.index(b"fn native_row_gate(")
+    gate = reader_abi[abi_at:reader_abi.index(b"fn main() ->", abi_at)]
     for path, digest in EXTRA_PINS.items():
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Frozen persistent delta source differs: {path.name}")
@@ -77,7 +85,7 @@ def exact_writer_sources():
             + b"}\nfn write_original" + wrapper + loop + b"    Ok(expected_deltas)\n}\n"
             + b"fn write_candidate" + wrapper
             + loop.replace(b"state_merge::entries(", b"state_merge::entries_with_native_head(", 1)
-            + b"    Ok(expected_deltas)\n}\n")
+            + b"    Ok(expected_deltas)\n}\n" + reader_body + gate)
 
 
 def head_frame(left, right):
@@ -86,7 +94,7 @@ def head_frame(left, right):
 
 
 class NodeHistoryPersistentStateMergeHead(unittest.TestCase):
-    def test_original_delta_writer_commit_rollback_and_fresh_reopen(self):
+    def test_original_delta_writer_reader_commit_rollback_and_cold_reopen(self):
         with tempfile.TemporaryDirectory(prefix="trnm-persistent-head-") as temp:
             root = Path(temp)
             original = retained.compile_original(root, extract_sources=exact_writer_sources, driver_path=DRIVER)
@@ -108,15 +116,23 @@ class NodeHistoryPersistentStateMergeHead(unittest.TestCase):
                      (1, {}, {"A-first": 7, "a-add": "duplicate"}, None),
                      (5, {}, {"z": 1}, 0), (2, prior, after, None)]
             req = json.dumps(cases).encode()
-            def run(name, library=None):
+            markers = sorted({case[0] for case in cases})
+
+            def run(name, libraries=(), *, cold=False):
                 cmd = [original, root / f"{name}.sqlite"]
-                if library is not None:
-                    cmd.append(library)
-                p = subprocess.run(cmd, input=req, capture_output=True, check=True, timeout=45)
+                payload = req
+                if cold:
+                    cmd.append("--cold-read")
+                    payload = json.dumps(markers).encode()
+                cmd.extend(libraries)
+                p = subprocess.run(cmd, input=payload, capture_output=True, timeout=45)
+                self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace"))
                 self.assertFalse(p.stderr)
                 return json.loads(p.stdout)
 
             expected = run("original")
+            cold_original = run("original", cold=True)
+            self.assertEqual(cold_original["native_reads"], 0)
             self.assertEqual(len(expected), len(cases))
             self.assertEqual(expected[0]["fresh"], [])
             self.assertGreater(len(expected[1]["fresh"]), 5)
@@ -132,22 +148,50 @@ class NodeHistoryPersistentStateMergeHead(unittest.TestCase):
             self.assertIn("A-first", [row[0] for row in expected[5]["staged"]])
             self.assertEqual(expected[6]["before"], expected[6]["staged"])
             self.assertEqual(expected[7]["fresh"], expected[1]["fresh"])
-            self.assertTrue(all(row.pop("native_calls") == 0 for row in expected))
-            native_count = 0
+            self.assertTrue(all(row.pop("native_calls") == row.pop("native_reads") == 0
+                                for row in expected))
+            by_block = {row["block"]: row["reopened_readback"] for row in expected}
+            self.assertEqual(cold_original["observed"],
+                             [{"block": block, "receipt": by_block[block]} for block in markers])
+            self.assertGreater(expected[4]["staged_readback"]["count"], 0)
+            self.assertEqual(by_block[4]["count"], 0)  # Staged row vanished after rollback cold close.
+            self.assertGreater(expected[5]["staged_readback"]["count"], by_block[1]["count"])
+            self.assertEqual(len({row["correlation_sha256"] for row in expected}), len(cases))
+            trace = sha256(json.dumps(
+                [row["correlation_sha256"] for row in expected], separators=(",", ":")
+            ).encode()).hexdigest()
+
+            total_writes = total_reads = 0
             for backend in ("direct", "selfhost"):
-                with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
-                    self.assertEqual(native.exports, frozenset({"f0"}))
-                    self.assertEqual(sha256(native.library.read_bytes()).hexdigest(), native.artifact_sha256)
+                with (NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native,
+                      NativeModule(retained.SOURCE, backend=backend, byte_exports=("f0",)) as reader):
+                    for module in (native, reader):
+                        self.assertEqual(module.exports, frozenset({"f0"}))
+                        self.assertEqual(module.receipt["chain_migration"]["backend"], backend)
+                        self.assertEqual(sha256(module.library.read_bytes()).hexdigest(), module.artifact_sha256)
                     self.check_head_controls(native)
-                    observed = run(backend, native.library)
-                    calls = [row.pop("native_calls") for row in observed]
-                    self.assertEqual(calls, [len(row["progress"]) + ("inserted" in row["status"])
+                    observed = run(backend, (native.library, reader.library))
+                    writes = [row.pop("native_calls") for row in observed]
+                    reads = [row.pop("native_reads") for row in observed]
+                    self.assertEqual(writes, [len(row["progress"]) + ("inserted" in row["status"])
+                                              for row in expected])
+                    self.assertEqual(reads, [sum(len(row[field]) for field in ("before", "staged", "fresh"))
                                              for row in expected])
                     self.assertEqual(observed, expected)
-                    self.assertEqual(sha256(native.library.read_bytes()).hexdigest(), native.artifact_sha256)
-                    native_count += sum(calls)
-            print(f"Persistent state writer: {len(cases)} commit/rollback/fresh-read cases per backend, "
-                  f"{native_count} linked native head calls", flush=True)
+                    cold = run(backend, (reader.library,), cold=True)
+                    self.assertEqual(cold["native_reads"], sum(by_block[block]["count"] for block in markers))
+                    self.assertEqual(cold["observed"], cold_original["observed"])
+                    for module in (native, reader):
+                        self.assertEqual(sha256(module.library.read_bytes()).hexdigest(), module.artifact_sha256)
+                    binds = sha256(bytes.fromhex(native.artifact_sha256) +
+                                   bytes.fromhex(reader.artifact_sha256) + bytes.fromhex(trace)).hexdigest()
+                    print(f"Persistent WAL bridge {backend} pair/trace receipt SHA256={binds}", flush=True)
+                    total_writes += sum(writes)
+                    total_reads += sum(reads) + cold["native_reads"]
+            print(f"Persistent WAL bridge: {len(cases)} correlated real transactions and "
+                  f"{len(markers)} fresh-process cold readbacks per backend, "
+                  f"{total_writes} linked writer and {total_reads} linked reader calls, "
+                  f"common trace SHA256={trace}", flush=True)
         exact_writer_sources()
 
     def check_head_controls(self, native):
