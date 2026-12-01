@@ -1,3 +1,24 @@
+# 2026-12-01 — Preserve Cookie first-run setup failures and restore original CI preparation
+
+The isolated Cookie merge `0f762e5cca8e7388e9b674fe49a02e305626cd5b`
+ran in hosted job 142447097233. Its controller stopped before the original
+native pressure execution: the new workflow wrote `source-before.json` while
+the existing controller requires `source.json`. PublicV3 actually passed
+289 controls with two original explicit experiments ignored; the five original
+Python entries passed all 376 controls, and pinned Rust 1.95 formatting and
+before/after full source checks passed. Complete workspace Clippy could not
+compile PQ tests because the workflow omitted the existing pinned OpenSSL
+3.5.9 preparation. Preserve the entire original ZIP and full job log under
+`evidence/cookie-original-pressure-20261201-fadf/initial/`.
+
+Correct only the workflow receipt filename and invoke the original unmodified
+`prepare_pq_provider.sh`. Keep the Cookie production source, original Host and
+native runners, four-second/six-successor target, sixteen hostile workers,
+quarter-core budget and every refusal assertion unchanged. Rebind only this
+existing plan path in the current corpus. A new exact-source run is required;
+the first execution has no pressure-business result and is not a speedup or
+qualification. No scheduling change, useful-work reward or activation occurs.
+
 # 2026-12-01 — Isolated Cookie candidate against the original pressure gate
 
 Merge the original Cookie-only commit

@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Record exact source before execution
-        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/ci-observations/source-before.json"
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/ci-observations/source.json"
       - name: Check original repository boundary
         run: bash scripts/project-preflight.sh --audit
       - name: Set isolated build and observation paths
@@ -42,6 +42,9 @@ jobs:
           printf 'TRNM_CI_RECEIPT_DIR=%s/ci-observations\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install original compiler and strict checks
         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+      - name: Prepare original pinned OpenSSL 3.5.9 PQ provider
+        shell: bash
+        run: bash scripts/ci/prepare_pq_provider.sh
       - name: Record the unchanged locked Cargo graph
         shell: bash
         run: |

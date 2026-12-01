@@ -1,0 +1,103 @@
+{
+  "artifact_bytes": 90737,
+  "artifact_id": 15459886761,
+  "artifact_sha256": "9899b027cfe16ad3dda765f4c983998f1c09677c9a7ccadb8b1cf5b1b0a959c0",
+  "job_id": 142447097233,
+  "original_artifact_retained_in_full": true,
+  "original_members": {
+    "cargo-lock.sha256": {
+      "bytes": 90,
+      "sha256": "d99b22bc27ca5f51d1f8bb630ed1639acdffe944712fd1de036f0104c42ba20b"
+    },
+    "cargo-metadata.json": {
+      "bytes": 890055,
+      "sha256": "b6b7ff9c26c0dbdf30541c14639fc141dc3099abda49556d8bfbeb1b9b7df075"
+    },
+    "ci-contract.log": {
+      "bytes": 852,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    },
+    "clippy.log": {
+      "bytes": 23853,
+      "sha256": "abd62a4b58e2dc320fd38ad7710d3af7241dc1ff3632535d86cd42d17ee6de6f"
+    },
+    "composition-controls.log": {
+      "bytes": 159,
+      "sha256": "7b869ebed1cec9f2e77cd42976ced2d31dfe7e180d5e25aaefc6fcab231b26e8"
+    },
+    "corpus-controls.log": {
+      "bytes": 117,
+      "sha256": "9dd2445c6c5e547b81936ba81d02b0c1737e604bd6ef00c1fd2a4f3e99c71157"
+    },
+    "format.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "host-controls.log": {
+      "bytes": 188,
+      "sha256": "510331bfcf1b0d15d1dc3b9af2dc3e8349b541fc2f0dbb56d1918f323eb082ff"
+    },
+    "lifetime-controls.log": {
+      "bytes": 124,
+      "sha256": "0824f0b03dd4bb0e711b73ada8d089cb93836e1803eb5b90c6ffb57a27eab7ca"
+    },
+    "native-reader-controls.log": {
+      "bytes": 30710,
+      "sha256": "7ca27db0e70615676cdacd31f20c5c44260069796b26c1c937913431005cded9"
+    },
+    "native-source-inventory.log": {
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    "public-v3-controls.log": {
+      "bytes": 40775,
+      "sha256": "69e5fadb49fb0b12239ec2813c783b45974877fd94189c165f3de5bf4774cd66"
+    },
+    "repository-and-links.log": {
+      "bytes": 307,
+      "sha256": "4634850300929f7d55e77dd297beb4fbcc36b0f617fca7c1a44492b03c281bba"
+    },
+    "source-after.json": {
+      "bytes": 423,
+      "sha256": "75ebf1826eed8a0126b93cd31172d5ae2919e819f93a72fa62ea80f39a0d877c"
+    },
+    "source-before.json": {
+      "bytes": 423,
+      "sha256": "75ebf1826eed8a0126b93cd31172d5ae2919e819f93a72fa62ea80f39a0d877c"
+    }
+  },
+  "original_targets_budgets_and_refusals_changed": false,
+  "pressure_business_result": null,
+  "pressure_native_execution": false,
+  "pressure_setup_failure": "workflow wrote source-before.json; original controller requires source.json",
+  "production_activation": false,
+  "production_runtime_changed_in_followup": false,
+  "public_v3_original_ignored": 2,
+  "public_v3_passed": 289,
+  "python_controls": {
+    "composition-controls.log": 60,
+    "corpus-controls.log": 18,
+    "host-controls.log": 89,
+    "lifetime-controls.log": 25,
+    "native-reader-controls.log": 184
+  },
+  "run_id": 46590565598,
+  "rustfmt_1_95_exit": 0,
+  "schema": "trnm-cookie-first-workflow-failure-v1",
+  "source": {
+    "base": null,
+    "candidate": "0f762e5cca8e7388e9b674fe49a02e305626cd5b",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "0f762e5cca8e7388e9b674fe49a02e305626cd5b",
+    "tested_tree": "55aec9044b3bbbcf04233afceec809be305ba4ee",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 4035099434,
+    "tracked_entries": 42512,
+    "tracked_worktree_verified": true
+  },
+  "source_before_equals_after": true,
+  "workspace_clippy_exit": 101,
+  "workspace_clippy_failure": "original pinned PQ provider preparation omitted; system OpenSSL lacks private_key_from_seed"
+}
