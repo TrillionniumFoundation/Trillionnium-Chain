@@ -25,7 +25,9 @@ SETTLEMENT_PLAN = "split-general-settlement-v1"
 STATE_IMPORT_PLAN = "split-general-state-import-v1"
 DA_PLAN = "split-general-da-v1"
 WORKER_PLAN = "split-general-worker-v1"
-PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN)
+HEAVY_COMPONENT_PLAN = "split-heavy-components-v1"
+PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
+         DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -43,6 +45,9 @@ DA_SCHEMA = "trnm.hia.component-test-partition.v10"
 WORKER_SHARDS = (*DA_SHARDS, "general-worker")
 WORKER_GROUPS = (*WORKER_SHARDS, *SPLIT_GROUPS[1:])
 WORKER_SCHEMA = "trnm.hia.component-test-partition.v11"
+HEAVY_COMPONENT_SHARDS = (*WORKER_SHARDS, "general-cell-model", "general-da-cell", "general-da-tensor")
+HEAVY_COMPONENT_GROUPS = (*HEAVY_COMPONENT_SHARDS, *SPLIT_GROUPS[1:])
+HEAVY_COMPONENT_SCHEMA = "trnm.hia.component-test-partition.v12"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -50,6 +55,7 @@ SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SETTLEMENT_PLAN}"
 STATE_IMPORT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {STATE_IMPORT_PLAN}"
 DA_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_PLAN}"
 WORKER_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {WORKER_PLAN}"
+HEAVY_COMPONENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {HEAVY_COMPONENT_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -64,6 +70,12 @@ STATE_IMPORT_PREFIX = "test_state_import_"
 DA_PREFIX = "test_da_"
 # Complete late General C Worker audit family; Task/SHA evidence stays on C.
 WORKER_PREFIX = "test_worker_"
+# Isolate the timed Cell model/release sequence; other A owners keep their
+# existing jobs. DA tensor and other Cell data suites retain complete modules.
+CELL_MODEL_FIRST = "test_cell_model_"
+CELL_PREFIX = "test_cell_"
+DA_CELL_PREFIX = "test_da_cell_"
+DA_TENSOR_PREFIX = "test_da_cell_tensor_"
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -72,7 +84,7 @@ def groups_for(plan):
     return {LEGACY_PLAN: GROUPS, SPLIT_PLAN: SPLIT_GROUPS,
             GENERAL_PLAN: GENERAL_GROUPS, SETTLEMENT_PLAN: SETTLEMENT_GROUPS,
             STATE_IMPORT_PLAN: STATE_IMPORT_GROUPS, DA_PLAN: DA_GROUPS,
-            WORKER_PLAN: WORKER_GROUPS}[plan]
+            WORKER_PLAN: WORKER_GROUPS, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -82,14 +94,16 @@ def source_plan(root):
     lines = [line.strip() for line in path.read_text().splitlines()
              if line.strip().startswith(PLAN_TRACKED_PREFIX)]
     need(lines in ([], [PLAN_TRACKED_LINE], [GENERAL_TRACKED_LINE], [SETTLEMENT_TRACKED_LINE],
-                   [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE]),
+                   [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
+                   [HEAVY_COMPONENT_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
             (SETTLEMENT_TRACKED_LINE,): SETTLEMENT_PLAN,
             (STATE_IMPORT_TRACKED_LINE,): STATE_IMPORT_PLAN,
             (DA_TRACKED_LINE,): DA_PLAN,
-            (WORKER_TRACKED_LINE,): WORKER_PLAN}[tuple(lines)]
+            (WORKER_TRACKED_LINE,): WORKER_PLAN,
+            (HEAVY_COMPONENT_TRACKED_LINE,): HEAVY_COMPONENT_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -135,19 +149,27 @@ def group_for(identifier, plan=LEGACY_PLAN):
     module = identifier.split(".")[2]
     if plan != LEGACY_PLAN and module.startswith("test_bench_"):
         return "bench"
-    if plan in (GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN):
-        if plan in (DA_PLAN, WORKER_PLAN) and module.startswith(DA_PREFIX):
+    if plan == HEAVY_COMPONENT_PLAN:
+        if module.startswith(DA_TENSOR_PREFIX):
+            return "general-da-tensor"
+        if module.startswith(DA_CELL_PREFIX):
+            return "general-da-cell"
+        if module.startswith(CELL_PREFIX) and module >= CELL_MODEL_FIRST:
+            return "general-cell-model"
+    if plan in (GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN):
+        if plan in (DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN) and module.startswith(DA_PREFIX):
             return "general-da"
         if module <= GENERAL_A_LAST:
             return "general-a"
         if module <= GENERAL_B_LAST:
             return "general-b"
-        if (plan in (SETTLEMENT_PLAN, STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN)
+        if (plan in (SETTLEMENT_PLAN, STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN)
                 and module.startswith(SETTLEMENT_PREFIX) and module <= SETTLEMENT_LAST):
             return "general-settlement"
-        if plan in (STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN) and module.startswith(STATE_IMPORT_PREFIX):
+        if (plan in (STATE_IMPORT_PLAN, DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN)
+                and module.startswith(STATE_IMPORT_PREFIX)):
             return "general-state-import"
-        if plan == WORKER_PLAN and module.startswith(WORKER_PREFIX):
+        if plan in (WORKER_PLAN, HEAVY_COMPONENT_PLAN) and module.startswith(WORKER_PREFIX):
             return "general-worker"
         return "general-c"
     return "general"
@@ -168,7 +190,7 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
     return {"schema": {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                        GENERAL_PLAN: GENERAL_SCHEMA, SETTLEMENT_PLAN: SETTLEMENT_SCHEMA,
                        STATE_IMPORT_PLAN: STATE_IMPORT_SCHEMA, DA_PLAN: DA_SCHEMA,
-                       WORKER_PLAN: WORKER_SCHEMA}[plan],
+                       WORKER_PLAN: WORKER_SCHEMA, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

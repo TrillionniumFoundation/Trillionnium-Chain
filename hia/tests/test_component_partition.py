@@ -49,10 +49,15 @@ WORKER_IDS = DA_IDS + [
     "hia.tests.test_worker_audit_jsonl_row.Example.test_native_rows",
     "hia.tests.test_worker_audit_select.Example.test_actual_rust_selection",
 ]
+HEAVY_COMPONENT_IDS = WORKER_IDS + [
+    "hia.tests.test_cell_release_manifest.Example.test_native_model",
+    "hia.tests.test_da_cell_cache_payload_cursor.Example.test_original_cursor",
+    "hia.tests.test_da_cell_tensor_header_json.Example.test_original_tensor",
+]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
                  part.STATE_IMPORT_PLAN: STATE_IMPORT_IDS, part.DA_PLAN: DA_IDS,
-                 part.WORKER_PLAN: WORKER_IDS}
+                 part.WORKER_PLAN: WORKER_IDS, part.HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -263,14 +268,14 @@ class ComponentPartitions(unittest.TestCase):
         ):
             self.assertIn("hia.tests." + identity, general)
 
-    def test_workflow_wires_ten_exact_jobs_with_unchanged_deadlines(self):
+    def test_workflow_wires_every_exact_job_with_unchanged_deadlines(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text().split("jobs:\n", 1)[1]
         headers = list(re.finditer(r"(?m)^  ([a-z][a-z0-9-]*):\n", text))
         jobs = {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
                 for index, match in enumerate(headers)}
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.WORKER_GROUPS}
+                    for group in part.HEAVY_COMPONENT_GROUPS}
         for group, name in expected.items():
             job = jobs[name]
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
@@ -330,6 +335,8 @@ class ComponentPartitions(unittest.TestCase):
         body = re.sub(r"(?ms)(^      - name: Execute every assigned native HIA[^\n]*\n)"
                       r"^        env:\n.*?(?=^        run:)", r"\1", body)
         self.assertEqual(body.replace("general-b", "general-da"), da)
+        for group in ("general-cell-model", "general-da-cell", "general-da-tensor"):
+            self.assertEqual(da.replace("general-da", group), jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
                          "TRNM_HIA_GOVERNANCE_OUTPUT", "HIA_PEER_LEASE_OUTPUT"):
@@ -350,11 +357,11 @@ class ComponentPartitions(unittest.TestCase):
         reader = jobs["native-components-readback"]
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(len(needs), 13)
-        self.assertIn(" --partition-plan split-general-worker-v1 ", reader)
-        self.assertEqual(part.source_plan(root), part.WORKER_PLAN)
+        self.assertEqual(len(needs), 16)
+        self.assertIn(" --partition-plan split-heavy-components-v1 ", reader)
+        self.assertEqual(part.source_plan(root), part.HEAVY_COMPONENT_PLAN)
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
-                           part.STATE_IMPORT_PLAN, part.DA_PLAN):
+                           part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -773,6 +780,21 @@ class ComponentReadback(unittest.TestCase):
         self.assertTrue({"test_task_metadata_initializer", "test_sha256_word_evidence"} <=
                         {i.split(".")[2] for i in latest["general-c"]})
 
+        next_plan = part.HEAVY_COMPONENT_PLAN
+        balanced = {g: part.descriptor(ids, g, next_plan)["selected_tests"]
+                    for g in part.HEAVY_COMPONENT_GROUPS}
+        moved = ("general-cell-model", "general-da-cell", "general-da-tensor")
+        self.assertEqual(sorted(balanced["general-a"] + balanced[moved[0]]), latest["general-a"])
+        self.assertEqual(sorted(balanced["general-da"] + balanced[moved[1]] + balanced[moved[2]]),
+                         latest["general-da"])
+        for group in set(latest) - {"general-a", "general-da"}:
+            self.assertEqual(balanced[group], latest[group])
+        for group in moved:
+            self.assertTrue(balanced[group])
+            self.assertEqual(qualify.rust_oracle_names(group), qualify.rust_oracle_names("general-da"))
+            self.assertNotIn(group, part.SHA_WORD_GROUPS)
+        self.assertEqual(sorted(i for group in balanced.values() for i in group), sorted(ids))
+
         # Traditional plans are still selected only by their own tracked
         # source, not a same-run artifact self-declaring a historical schema.
         with tempfile.TemporaryDirectory() as tmp:
@@ -780,13 +802,14 @@ class ComponentReadback(unittest.TestCase):
             wf = historical / ".github/workflows/hia-native-migration.yml"
             wf.parent.mkdir(parents=True)
             for history in (part.LEGACY_PLAN, part.SPLIT_PLAN, part.GENERAL_PLAN,
-                            part.SETTLEMENT_PLAN, part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN):
+                            part.SETTLEMENT_PLAN, part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
+                            part.HEAVY_COMPONENT_PLAN):
                 line = "" if history == part.LEGACY_PLAN else f"{part.PLAN_TRACKED_PREFIX} {history}\n"
                 wf.write_text(line)
                 self.assertEqual(part.source_bound_plan(historical, history), history)
-                if history != part.WORKER_PLAN:
+                if history != part.HEAVY_COMPONENT_PLAN:
                     with self.assertRaisesRegex(ValueError, "differs from tracked source"):
-                        part.source_bound_plan(historical, part.WORKER_PLAN)
+                        part.source_bound_plan(historical, part.HEAVY_COMPONENT_PLAN)
 
     def test_ten_way_readback_refuses_missing_duplicate_stale_and_nine_way_source(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1002,6 +1025,40 @@ class ComponentReadback(unittest.TestCase):
             del status[key]
             with self.assertRaisesRegex(ValueError, "must succeed: general-worker"):
                 ci.validate_job_results(status, plan)
+
+    def test_sixteen_way_refuses_missing_cross_shard_and_cancelled(self):
+        plan = part.HEAVY_COMPONENT_PLAN
+        groups = part.groups_for(plan)
+        extra = ("general-cell-model", "general-da-cell", "general-da-tensor")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundles = {g: self.make_bundle(root / "new", g, plan) for g in groups}
+            mapped = {g: part.descriptor(HEAVY_COMPONENT_IDS, g, plan)["selected_tests"]
+                      for g in groups}
+            def verify(paths):
+                return ci.verify_all(paths, LINEAGE, SOURCES, HEAVY_COMPONENT_IDS,
+                                     COMPILER, "f" * 40, plan)
+            result = verify(bundles)
+            self.assertEqual((result["schema"], result["tests"]),
+                             (ci.HEAVY_COMPONENT_SCHEMA, len(HEAVY_COMPONENT_IDS)))
+            self.assertEqual(result["discovered_tests"], sorted(HEAVY_COMPONENT_IDS))
+            original = self.make_bundle(root / "old", "general-da", part.WORKER_PLAN)
+            statuses = {"TRNM_COMPONENT_" + g.upper().replace("-", "_") + "_RESULT": "success"
+                        for g in groups}
+            ci.validate_job_results(statuses, plan)
+            for group in extra:
+                with self.subTest(group=group):
+                    self.assertEqual(result["partitions"][group]["selected_tests"], mapped[group])
+                    self.assertIsNone(result["partitions"][group]["sha256_word_evidence"])
+                    for rejected in ({g: p for g, p in bundles.items() if g != group},
+                                     {**bundles, group: bundles["general-da"]},
+                                     {**bundles, group: original}):
+                        with self.assertRaises(ValueError):
+                            verify(rejected)
+                    key = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+                    for state in ("cancelled", "failure", "skipped", ""):
+                        with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                            ci.validate_job_results({**statuses, key: state}, plan)
 
     def test_coherent_wrong_producer_trees_cannot_replace_consumer_tree(self):
         with tempfile.TemporaryDirectory() as tmp:
