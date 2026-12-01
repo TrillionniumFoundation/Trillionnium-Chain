@@ -30,7 +30,7 @@ fn run_node_meta<const N:usize>(dir:&std::path::Path,image:&std::ffi::OsStr,word
     assert_eq!(descriptors(),before);
 }
 
-fn node_sidecars(dir:&std::path::Path,image:Option<&std::ffi::OsStr>,present:bool) {
+fn node_sidecars(dir:&std::path::Path,image:Option<&std::ffi::OsStr>,present:bool)->[u64;8] {
     let before=node_meta_files(dir);
     let d=std::fs::symlink_metadata(dir).unwrap();
     let mut words=[0;8];
@@ -50,11 +50,35 @@ fn node_sidecars(dir:&std::path::Path,image:Option<&std::ffi::OsStr>,present:boo
     }
     if let Some(image)=image {run_node_meta(dir,image,words);}
     assert_eq!(node_meta_files(dir),before);
+    words
+}
+
+fn node_full_namespace(
+    dir:&std::path::Path,image:Option<&std::ffi::OsStr>,db:[u64;4],lock:[u64;4],sidecars:[u64;8],
+) {
+    assert_eq!(db[..2],lock[..2]);
+    assert_eq!(db[..2],sidecars[..2]);
+    let mut expected=[0;12];
+    expected[..4].copy_from_slice(&db);
+    expected[4..6].copy_from_slice(&lock[2..4]);
+    expected[6..12].copy_from_slice(&sidecars[2..8]);
+    let before=node_meta_files(dir);
+    if let Some(image)=image {run_node_meta(dir,image,expected);}
+    assert_eq!(node_meta_files(dir),before);
+}
+
+fn node_closed_fixed_leaf(dir:&std::path::Path,name:&str)->[u64;4] {
+    let path=dir.join(name);
+    plain(&path).unwrap();
+    let leaf=std::fs::symlink_metadata(path).unwrap();
+    let parent=std::fs::symlink_metadata(dir).unwrap();
+    assert!(leaf.is_file() && leaf.nlink()==1);
+    [parent.dev(),parent.ino(),leaf.dev(),leaf.ino()]
 }
 
 fn node_meta_observe(
     node:&Node,image:Option<&std::ffi::OsStr>,lock_image:Option<&std::ffi::OsStr>,
-    sidecar_image:Option<&std::ffi::OsStr>
+    sidecar_image:Option<&std::ffi::OsStr>,namespace_image:Option<&std::ffi::OsStr>
 )->([u64;4],[u64;4]) {
     node.namespace().unwrap();
     let active=node.read_active().unwrap();
@@ -87,7 +111,8 @@ fn node_meta_observe(
         run_node_meta(&node.directory,candidate,expected);
         assert_eq!(owner_flock_record(&node.owner),flock);
     }
-    node_sidecars(&node.directory,sidecar_image,true);
+    let sidecars=node_sidecars(&node.directory,sidecar_image,true);
+    node_full_namespace(&node.directory,namespace_image,fields,lock_fields,sidecars);
     assert_eq!(metadata(&node.owner.metadata().unwrap()),metadata(&held_owner));
     assert_eq!(owner_flock_record(&node.owner),flock);
     assert_eq!(metadata(&held_dir.metadata().unwrap()),node.directory_id);
@@ -107,7 +132,9 @@ fn private_fixed_sqlite_node_metadata_live_and_cold() {
     let lock_image=std::env::var_os("TRNM_TEST_SQLITE_NODE_OWNER_IMAGE");
     let sidecar_image=std::env::var_os("TRNM_TEST_SQLITE_NODE_SIDECAR_IMAGE");
     assert_eq!(image.is_some(),lock_image.is_some());
+    let namespace_image=std::env::var_os("TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE");
     assert_eq!(image.is_some(),sidecar_image.is_some());
+    assert_eq!(image.is_some(),namespace_image.is_some());
     let node=Node::open(root.path(),settings.clone(),2).unwrap();
     let active=node.read_active().unwrap();
     // Fixture setup: flush the real schema/pages to the SQLite main leaf, so
@@ -116,13 +143,16 @@ fn private_fixed_sqlite_node_metadata_live_and_cold() {
        Ok((row.get::<_,i64>(0)?,row.get::<_,i64>(1)?,row.get::<_,i64>(2)?))).unwrap();
     assert_eq!(checkpoint.0,0);
     assert_eq!(checkpoint.1,checkpoint.2);
-    let live=node_meta_observe(&node,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref());
+    let live=node_meta_observe(&node,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref());
     let directory=node.directory.clone();
     drop(node);
-    node_sidecars(&directory,sidecar_image.as_deref(),false);
+    let sidecars=node_sidecars(&directory,sidecar_image.as_deref(),false);
+    node_full_namespace(&directory,namespace_image.as_deref(),
+        node_closed_fixed_leaf(&directory,"native.sqlite"),
+        node_closed_fixed_leaf(&directory,"owner.lock"),sidecars);
     let reopened=Node::open(root.path(),settings,2).unwrap();
     assert_eq!(reopened.read_active().unwrap(),active);
-    let cold=node_meta_observe(&reopened,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref());
+    let cold=node_meta_observe(&reopened,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref());
     assert_eq!(live,cold);
-    println!("HIA_NODE_METADATA {}",if image.is_some() {"live+closed+cold-paired-db+owner+sidecars"} else {"original-live+closed+cold-db+owner+sidecars"});
+    println!("HIA_NODE_METADATA {}",if image.is_some() {"live+closed+cold-paired-db+owner+sidecars+namespace"} else {"original-live+closed+cold-db+owner+sidecars+namespace"});
 }

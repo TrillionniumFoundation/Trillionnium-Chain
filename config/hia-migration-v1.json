@@ -5227,6 +5227,19 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-namespace",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "One fixed Linux x86-64 metadata relay with one held directory for both mandatory file identities and independently optional WAL/SHM. Both stock emitters match the original warm and cold Node-owned namespace and normal last-close evidence. No atomic snapshot, original error precedence, routing or authority.",
+      "sources": [
+        "hia/platform/sqlite_node_namespace/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_metadata.py",
+        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
