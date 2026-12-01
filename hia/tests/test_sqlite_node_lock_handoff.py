@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from hia.tests import sqlite_node_init_marker_probe as marker
 from hia.tests import test_sqlite_node_lock_acquire as fixed
 from hia.tests.test_node_history_persistent_full_owner import retained
 
@@ -53,16 +54,18 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                                          capture_output=True)
                 self.assertEqual((unbound.returncode, unbound.stdout, unbound.stderr), (70, b"", b""))
 
+            marker_image, marker_images = marker.prepare(self, t)
             workspace, pinned = fixed.metadata.make_overlay(t)
             [(store, stable), (helper, old_probe)] = pinned
-            include = b"\n" + DRIVER.read_bytes()
+            include = b"\n" + DRIVER.read_bytes() + b"\n" + marker.DRIVER.read_bytes()
             changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
             if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
                 raise ValueError("Original exact owner open/lock boundary changed")
+            changed = marker.instrument(changed)
             store.write_bytes(changed)
             helper.write_bytes(old_probe + include)
             binary = fixed.metadata.compile_owner(t, workspace)
-            base_env = {k: v for k, v in os.environ.items() if k != "TRNM_TEST_NODE_INHERITED_LOCK_IMAGE"}
+            base_env = {k: v for k, v in os.environ.items() if k not in {"TRNM_TEST_NODE_INHERITED_LOCK_IMAGE", marker.KEY}}
             for backend, image in images.items():
                 env = {**base_env, "TRNM_TEST_NODE_INHERITED_LOCK_IMAGE": str(image)}
                 result = subprocess.run([binary, "--exact", SELECT, "--nocapture", "--test-threads=1"],
@@ -85,6 +88,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                 print(f"Original Node inherited flock {backend}: warm/cold real hold, "
                       "both original SQLite init cuts refused distinct descriptions and recovered",
                       flush=True)
+            marker.verify(self, workspace, binary, marker_images, marker_image, base_env)
             self.assertEqual(store.read_bytes(), changed)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()

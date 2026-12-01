@@ -5466,6 +5466,21 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-init-marker-prefix",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private fixed Linux x86-64 HIA positional read of at most 235 bytes from the same regular initialization marker description retained by the unchanged original Node. Both stock emitters match the exact Rust read and physical data during original legacy and authenticated SQLite initialization. Rust retains all context checks and recovery authority.",
+      "sources": [
+        "hia/platform/sqlite_node_init_marker/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/sqlite_node_init_marker_probe.py",
+        "hia/tests/rust_sqlite_node_init_marker.rs",
+        "hia/platform/sqlite_node_init_marker/fixture_linux_x64.S"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
