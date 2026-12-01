@@ -99,6 +99,7 @@ def sources():
         "hia/platform/sqlite_node_lock_acquire/fixture_linux_x64.S",
         "hia/platform/sqlite_node_lock_handoff/fixture_linux_x64.S",
         "hia/platform/sqlite_node_init_marker/fixture_linux_x64.S",
+        "hia/platform/sqlite_node_init_marker_write/fixture_linux_x64.S",
         "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c",
         "trillionnium/crates/trnm-state-import/Cargo.toml",
         "trillionnium/crates/trnm-state-import/src/lib.rs",

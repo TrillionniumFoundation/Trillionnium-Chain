@@ -5524,6 +5524,21 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-init-marker-write",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private Linux x86-64 HIA write and fsync of one exact 234-byte original initialization marker through the same exclusive file description opened by the original Node. Both stock drivers verify original bytes and shared offset, and match actual frozen original legacy/authenticated writing and cold recovery. Original directory sync and all authority stay in Rust.",
+      "sources": [
+        "hia/platform/sqlite_node_init_marker_write/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/sqlite_node_init_marker_write_probe.py",
+        "hia/tests/rust_sqlite_node_init_marker_write.rs",
+        "hia/platform/sqlite_node_init_marker_write/fixture_linux_x64.S"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
