@@ -2552,6 +2552,17 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-copy",
+      "node_integration_complete": false,
+      "scope": "Bounded ordered full member copy compared to actual sealed original model/environment descriptors inside cold-selected subsequent task, no package activation.",
+      "source": "hia/src/data_availability/cell_sealed_member_copy.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/rust_da_cell_sealed_member_copy_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-resident-task-usage",
       "node_integration_complete": false,
       "scope": "Finite actual cold-selected model/environment working-set deduplication and resource accounting compared to original task admission, no execution or authority.",
@@ -4613,6 +4624,7 @@
         "data-availability/cell-closure-declared-context-relation",
         "data-availability/cell-adoption-receipt",
         "data-availability/cell-selected-cold-guard",
+        "data-availability/cell-sealed-member-copy",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",

@@ -1,0 +1,132 @@
+"""Compare native member assembly to the original complete sealed memfd bytes."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import struct
+import tarfile
+import tempfile
+import unittest
+
+from hia.tests.native_support import NativeModule
+from hia.tests.test_da_cell_adoption_transition import BUILD_INPUTS, ROOT, RUST_TREE, compile_original, run
+from hia.tests.test_da_cell_resident_task_usage import REOPEN, COLD, SELECTED
+
+SOURCE = ROOT / "hia/src/data_availability/cell_sealed_member_copy.hepta"
+PROBE = Path(__file__).with_name("rust_da_cell_sealed_member_copy_probe.rs")
+LOADER = SELECTED.with_name("sealed_loader.rs")
+LOADER_PIN = "5aa3eb47e0f1e380a89e785b6e4f42745a4f3e55d0f7618c52735d47d410889d"
+SELECTED_PIN = "c5a10da16623bd916356f6fcf1253c3052f932dbfc235cf104bc46ce95eed72c"
+SEAL = b"            let payload_sha512 = verify_sealed_member(&file, declared, deadline, cancelled)?;\n"
+OBSERVE = SEAL + b'''            #[cfg(test)]
+            observe_hia_sealed_copy(&file, declared.payload_bytes, &source.chunks);
+'''
+CALLBACK = b"                    assert_eq!(view.commitment(), version.commitment());\n"
+AFTER_CALLBACK = CALLBACK + b'''                    let model = pool.seal_declared_loader(current.model, crate::cell::CellSealedLoaderLimitsV1 {
+                        max_snapshot_bytes: limits().max_resident_bytes, max_files: 16,
+                    }, deadline(), &cancelled).unwrap();
+                    let environment = pool.seal_declared_loader(current.environment, crate::cell::CellSealedLoaderLimitsV1 {
+                        max_snapshot_bytes: limits().max_resident_bytes, max_files: 16,
+                    }, deadline(), &cancelled).unwrap();
+                    assert_eq!(model.closure_id(), version.model().closure().id());
+                    assert_eq!(environment.closure_id(), version.environment().id());
+                    assert_eq!(model.file_count(), view.model().files().len());
+                    assert_eq!(environment.file_count(), view.environment().files().len());
+'''
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def prepare(root):
+    git = ["git", "-C", ROOT]
+    if run([*git, "rev-parse", "HEAD:trillionnium"]).stdout.decode().strip() != RUST_TREE:
+        raise ValueError("retained Rust workspace differs")
+    run([*git, "diff", "--quiet", "HEAD", "--", "trillionnium"])
+    raw = run([*git, "archive", "--format=tar", RUST_TREE], timeout=45).stdout
+    (root / "trillionnium").mkdir()
+    with tarfile.open(fileobj=BytesIO(raw), mode="r:") as archive:
+        archive.extractall(root / "trillionnium", filter="data")
+    for name in BUILD_INPUTS:
+        dst = root / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(run([*git, "show", "HEAD:" + name]).stdout)
+    original = (root / LOADER).read_bytes()
+    if digest(original) != LOADER_PIN or original != (ROOT / LOADER).read_bytes() or original.count(SEAL) != 1:
+        raise ValueError("retained sealed memory owner differs")
+    selected = (root / SELECTED).read_bytes()
+    if digest(selected) != SELECTED_PIN or selected != (ROOT / SELECTED).read_bytes():
+        raise ValueError("retained selected fixture differs")
+    begin = selected.index(b"fn two_nodes_consume_different_actual_bytes_after_adopt_and_defer")
+    end = selected.index(b"\n#[test]", begin)
+    raw_test = selected[begin:end]
+    if raw_test.count(COLD) != 1 or raw_test.count(CALLBACK) != 1:
+        raise ValueError("unexpected selected callback hooks")
+    cold = raw_test.replace(COLD, REOPEN + COLD).replace(CALLBACK, AFTER_CALLBACK)
+    if cold.replace(REOPEN, b"").replace(AFTER_CALLBACK, CALLBACK) != raw_test:
+        raise ValueError("unexpected test-only changes to existing selected fixture")
+    observed = {
+        root / LOADER: original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes(),
+        root / SELECTED: selected[:begin] + cold + selected[end:],
+    }
+    for path, blob in observed.items():
+        path.write_bytes(blob)
+    return observed
+
+
+def run_original(root, binary, case):
+    result = run([binary, "--exact", case, "--nocapture", "--test-threads=1"], cwd=root, timeout=50)
+    if b"1 passed; 0 failed" not in result.stdout or result.stderr:
+        raise ValueError(f"untested original actual sealed descriptor: {case}")
+    records = []
+    for line in result.stdout.splitlines():
+        if b"HIA_CSC1 " in line:
+            frame, payload = line.split(b"HIA_CSC1 ", 1)[1].split()
+            records.append((bytes.fromhex(frame.decode("ascii")), bytes.fromhex(payload.decode("ascii"))))
+    return records
+
+
+class CellSealedMemberCopy(unittest.TestCase):
+    def test_actual_cold_selected_and_ordered_original_sealed_members_both_stock(self):
+        with tempfile.TemporaryDirectory(prefix="trnm-csc1-") as tmp:
+            root = Path(tmp)
+            overlay = prepare(root)
+            binary = compile_original(root)
+            original_binary = digest(binary.read_bytes())
+            selected = run_original(root, binary,
+                "cell::residency::version::selected_tests::two_nodes_consume_different_actual_bytes_after_adopt_and_defer")
+            original = run_original(root, binary,
+                "cell::residency::sealed_loader::tests::complete_bundle_binds_declaration_and_real_kernel_seals")
+            self.assertEqual(digest(binary.read_bytes()), original_binary)
+            self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
+        self.assertGreaterEqual(len(selected), 4)
+        self.assertEqual(len(original), 3)
+        self.assertTrue(any(frame[8] > 1 for frame, _ in original))
+        # The same subsequent task actually consumes candidate and predecessor
+        # bytes after reopening the two owner databases independently.
+        self.assertTrue({21, 81} <= {raw[0] for _, raw in selected})
+        self.assertTrue(all(len(raw) == struct.unpack_from("<I", frame, 4)[0]
+                            for frame, raw in selected + original))
+        checks = [(f, b"\xa5"*(len(v)+7), 0, v+b"\xa5"*7) for f, v in selected+original]
+        f, original_data = max(original, key=lambda row: len(row[1]))
+        canary = b"\xa5"*(len(original_data)+7)
+        for raw, status in ((f[:-1], 10), (f + b"x", 10), (b"BAD!" + f[4:], 256),
+                            (f[:8] + b"\0" + f[9:], 256),
+                            (f[:9] + b"\xff"*4 + f[13:], 10),
+                            (f[:9] + b"\0"*4 + f[13:], 10)):
+            checks.append((raw, canary, status, canary))
+        checks.append((f, canary[:len(original_data)-1], 102, canary[:len(original_data)-1]))
+        for backend in ("direct", "selfhost"):
+            with NativeModule(SOURCE, byte_exports=("f0",), backend=backend) as native:
+                self.assertEqual(native.exports, frozenset({"f0"}))
+                for frame, out, status, expected in checks:
+                    actual = native.call("f0", (frame,out,b"guard")).require_returned()
+                    self.assertEqual(actual.value, status)
+                    self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
+        print(json.dumps({"original_cli_test_sha256":original_binary,
+                          "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
+                          "native_cases_per_backend":len(checks),
+                          "sealed_payload_bytes":sum(len(v) for _,v in selected+original),
+                          "sealed_payload_roster_sha256":digest(b"".join(v for _, v in selected + original))},
+                         sort_keys=True), flush=True)
