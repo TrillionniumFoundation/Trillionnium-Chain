@@ -5201,6 +5201,19 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-owner-lock",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Fixed metadata-only Linux x86-64 owner.lock relay. Both stock images match the original Node's live held owner descriptor and current regular named file on warm and cold paths, with the original advisory flock unchanged and no new lock or write capability.",
+      "sources": [
+        "hia/platform/sqlite_node_owner_lock/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_metadata.py",
+        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
