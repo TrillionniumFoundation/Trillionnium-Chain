@@ -153,7 +153,12 @@ def sources():
               ROOT / "hia/src/node/NATIVE_DELTA_ROW.md"]
     # Bind the exact original stored-delta writer's ordered merge.
     paths += [cell_owner / "store/state_merge.rs",
-              ROOT / "hia/src/node/PERSISTENT_STATE_MERGE_HEAD.md"]
+              ROOT / "hia/src/node/PERSISTENT_STATE_MERGE_HEAD.md",
+              ROOT / "config/systemd/trnmponpublic.slice",
+              *(ROOT / f"config/{name}" for name in (
+                  "consensus-mainline.json", "finality-profile-v1.json",
+                  "pon-nakamoto-v1.json", "release-finality-v2.json",
+                  "repository-policy-v1.json"))]
     # Bind the exact original continuous receiver gate and its private ABI contract.
     paths += [cell_owner / "store/operator_continuous_owner.rs",
               ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]

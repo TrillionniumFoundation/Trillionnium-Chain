@@ -45,3 +45,30 @@ iterator unless production validation is independently shown to exclude them.
 Production dispatch, prior validation, result publication, consensus, and
 durable owner activation remain unchanged. This fixture is not a full Node
 write qualification or a legacy package retirement witness.
+
+## Original full-owner observation
+
+The separate full-owner fixture archives the exact retained legacy Rust tree
+into a disposable workspace. It adds two anchored test-only insertions:
+one read-only observation point after block, ancestry, and delta staging and
+before the original precommit readback, and one include inside the original
+Node rollback-test module. The tracked legacy source is unchanged.
+
+The oracle builds an independent sorted key union from the original owner's
+verified prior and executed output States; it does not read the write loop's
+expected deltas. Before commit, it compares that union's exact encoded
+changed rows against the original typed decoder reading actual rows in the
+writer transaction. That owner emits the typed heads and retained rows, then
+a separate native runner process checks them with each same-backend HIA pair.
+The original Node crate retains its forbid-unsafe policy. Neither observation
+nor replay can select a production delta set or intervene in commit.
+
+The fixture executes the original six-fence cancellation test with its
+observer unarmed, then observes the ordinary development owner at its actual
+`BeforeDurableCommit` fence and at a successful commit. It compares the
+typed contents of ten publication tables, nonce and active state, independent
+row membership, and original Node cold reopen. A cancelled admission reopens
+unchanged; a committed one follows the original recovery activation, changing
+only active/kv/events with the independently executed State and next nonce.
+This is a private bounded
+observer for the tested mode, not a whole-State or production path cutover.
