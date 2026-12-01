@@ -1125,25 +1125,30 @@ block guard(guard_a:mutbuf,guard_o:usize,guard_x:usize,guard_y:usize)
   guard_a7:bool = bool.and(guard_a6,guard_x_apart)
   guard_ok:bool = bool.and(guard_a7,guard_y_apart)
   guard_zero:usize = const() {"value":0}
-  branch guard_ok scan(guard_a,guard_o,guard_x,guard_y,guard_zero) entry(guard_a,guard_o,guard_x,guard_y)
-block scan(scan_a:mutbuf,scan_o:usize,scan_x:usize,scan_y:usize,scan_i:usize)
+  guard_same:bool = compare.eq(guard_x,guard_y)
+  branch guard_ok scan(guard_a,guard_o,guard_x,guard_y,guard_zero,guard_same) entry(guard_a,guard_o,guard_x,guard_y)
+block scan(scan_a:mutbuf,scan_o:usize,scan_x:usize,scan_y:usize,scan_i:usize,scan_same:bool)
   scan_count:usize = const() {"value":16}
   scan_more:bool = compare.lt(scan_i,scan_count)
-  branch scan_more limb(scan_a,scan_o,scan_x,scan_y,scan_i) n_entry(scan_a,scan_o,scan_x,scan_y)
-block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize)
+  branch scan_more limb(scan_a,scan_o,scan_x,scan_y,scan_i,scan_same) n_entry(scan_a,scan_o,scan_x,scan_y)
+block limb(limb_a:mutbuf,limb_o:usize,limb_x:usize,limb_y:usize,limb_i:usize,limb_same:bool)
   limb_stride:usize = const() {"value":8}
   limb_offset:usize = int.mul.checked(limb_i,limb_stride)
   limb_px:usize = int.add.checked(limb_x,limb_offset)
-  limb_py:usize = int.add.checked(limb_y,limb_offset)
   limb_vx:u64 = call(limb_a,limb_px) {"function":"ed_load64"}
-  limb_vy:u64 = call(limb_a,limb_py) {"function":"ed_load64"}
   limb_max:u64 = const() {"value":65535}
   limb_x_small:bool = compare.le(limb_vx,limb_max)
-  limb_y_small:bool = compare.le(limb_vy,limb_max)
-  limb_small:bool = bool.and(limb_x_small,limb_y_small)
   limb_one:usize = const() {"value":1}
   limb_next:usize = int.add.checked(limb_i,limb_one)
-  branch limb_small scan(limb_a,limb_o,limb_x,limb_y,limb_next) entry(limb_a,limb_o,limb_x,limb_y)
+  branch limb_same checked_limb(limb_a,limb_o,limb_x,limb_y,limb_next,limb_same,limb_x_small) paired_read(limb_a,limb_o,limb_x,limb_y,limb_offset,limb_next,limb_same,limb_x_small,limb_max)
+block paired_read(ra:mutbuf,ro:usize,rx:usize,ry:usize,rk:usize,rn:usize,rs:bool,rxok:bool,rmax:u64)
+  rhs_offset:usize = int.add.checked(ry,rk)
+  rhs:u64 = call(ra,rhs_offset) {"function":"ed_load64"}
+  rhs_ok:bool = compare.le(rhs,rmax)
+  both_small:bool = bool.and(rxok,rhs_ok)
+  jump checked_limb(ra,ro,rx,ry,rn,rs,both_small)
+block checked_limb(ca:mutbuf,co:usize,cx:usize,cy:usize,cn:usize,cs:bool,ci:bool)
+  branch ci scan(ca,co,cx,cy,cn,cs) entry(ca,co,cx,cy)
 block n_entry(n_a:mutbuf,n_o:usize,n_x:usize,n_y:usize)
   n_acc:usize = const() {"value":139648}
   n_width:usize = const() {"value":128}

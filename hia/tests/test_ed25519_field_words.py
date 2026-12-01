@@ -160,6 +160,13 @@ def cases():
         wide[7] = value
         add(f"same-offset-wide-fallback-{value}", x=128, y=128,
             xlimbs=wide, ylimbs=wide)
+    exact_end = 140800 - 128
+    add("same-offset-complete-span-at-end", x=exact_end, y=exact_end, out=exact_end,
+        xlimbs=[65535]*16, ylimbs=[65535]*16, oracle=True)
+    for value in (65536, (1 << 64)-1):
+        end_wide = [1]*15 + [value]
+        add(f"same-offset-final-wide-limb-{value}", x=exact_end, y=exact_end,
+            out=exact_end, xlimbs=end_wide, ylimbs=end_wide)
     for out in (128, 384, 129, 383, 133760, 139640, 139648, 139649, 139768):
         add(f"output-alias-{out}", out=out)
     for offset in (139520, 139521, 139640, 139647, 139648, 139649, 139656, 139775, 139776):
