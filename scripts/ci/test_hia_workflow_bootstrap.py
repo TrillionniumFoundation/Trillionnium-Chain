@@ -298,6 +298,53 @@ class BootstrapGuards(unittest.TestCase):
                                         cwd=ROOT, env=env, capture_output=True, text=True, timeout=8)
                 self.assertEqual(result.returncode, int(mode != "exact"), result.stderr)
 
+    def test_m05_pack_keeps_exact_downloads_and_unpacked_evidence(self):
+        headers = list(JOB_HEADER.finditer(self.workflow_text))
+        index = next(i for i, header in enumerate(headers)
+                     if header.group("job") == "native-node-pool-original-m05")
+        job = self.workflow_text[headers[index].end():headers[index + 1].start()]
+        anchor = "- name: Preserve full regular evidence and special-file metadata"
+        begin = job.index("        run: |\n", job.index(anchor)) + len("        run: |\n")
+        end = job.index("      - name: Keep packaging diagnostics", begin)
+        actual = "\n".join(line[10:] for line in job[begin:end].splitlines())
+        function = ('python3() { printf "%s\\n" "$@" >"$CAPTURE"; }\n')
+        roles = ("smoke", "boundaries", "capacity", "cross")
+        for mode in ("complete", "partial-failure", "missing-download", "missing-prior",
+                     "linked-download"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                base = root / "hia-node-pool-original-m05-download"
+                arguments = []
+                for role in roles:
+                    download = base / f"hia-node-pool-{role}-{'a' * 40}-42-1"
+                    prior = root / f"hia-node-pool-original-m05-prior-{role}"
+                    if role != "cross" or mode not in ("partial-failure", "missing-download"):
+                        if role == "cross" and mode == "linked-download":
+                            download.symlink_to(root, target_is_directory=True)
+                        else:
+                            (download / "artifact").mkdir(parents=True)
+                            (download / "package.log").write_text(role)
+                            arguments += [f"download-{role}={download}"]
+                    if role != "cross" or mode != "missing-prior":
+                        prior.mkdir()
+                        arguments += [f"prior-{role}={prior}"]
+                capture = root / "pack-args"
+                env = {**os.environ, "RUNNER_TEMP": tmp, "TRNM_EXPECTED_SOURCE_SHA": "a" * 40,
+                       "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1", "CAPTURE": str(capture),
+                       "STAGE_STATUS": "failure" if mode == "partial-failure" else "success"}
+                proc = subprocess.run(["bash", "-c", function + actual], env=env, timeout=8,
+                                      capture_output=True, text=True)
+                if mode not in ("complete", "partial-failure"):
+                    self.assertNotEqual(proc.returncode, 0)
+                    self.assertFalse(capture.exists())
+                    self.assertIn("Missing exact", proc.stderr)
+                    continue
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                args = capture.read_text().splitlines()
+                packed = [args[i+1] for i, token in enumerate(args) if token == "--root"]
+                self.assertEqual(packed[1:], arguments)
+                self.assertTrue(packed[0].startswith("observations="))
+
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
         index = next(i for i, header in enumerate(jobs) if header.group("job") == "native-components-bench")

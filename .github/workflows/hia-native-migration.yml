@@ -7345,14 +7345,23 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hia-node-pool-original-m05-observations" "$RUNNER_TEMP/hia-node-pool-original-m05-artifact"
           roots=(--root "observations=$RUNNER_TEMP/hia-node-pool-original-m05-observations")
           if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-original"; then roots+=(--root "original=$RUNNER_TEMP/hia-node-pool-original-m05-original"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-download-smoke"; then roots+=(--root "download-smoke=$RUNNER_TEMP/hia-node-pool-original-m05-download-smoke"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-prior-smoke"; then roots+=(--root "prior-smoke=$RUNNER_TEMP/hia-node-pool-original-m05-prior-smoke"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-download-boundaries"; then roots+=(--root "download-boundaries=$RUNNER_TEMP/hia-node-pool-original-m05-download-boundaries"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-prior-boundaries"; then roots+=(--root "prior-boundaries=$RUNNER_TEMP/hia-node-pool-original-m05-prior-boundaries"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-download-capacity"; then roots+=(--root "download-capacity=$RUNNER_TEMP/hia-node-pool-original-m05-download-capacity"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-prior-capacity"; then roots+=(--root "prior-capacity=$RUNNER_TEMP/hia-node-pool-original-m05-prior-capacity"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-download-cross"; then roots+=(--root "download-cross=$RUNNER_TEMP/hia-node-pool-original-m05-download-cross"); fi
-          if test -d "$RUNNER_TEMP/hia-node-pool-original-m05-prior-cross"; then roots+=(--root "prior-cross=$RUNNER_TEMP/hia-node-pool-original-m05-prior-cross"); fi
+          download_root="$RUNNER_TEMP/hia-node-pool-original-m05-download"
+          for role in smoke boundaries capacity cross; do
+            download="$download_root/hia-node-pool-$role-${TRNM_EXPECTED_SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            prior="$RUNNER_TEMP/hia-node-pool-original-m05-prior-$role"
+            if [[ -d "$download" && ! -L "$download" && ! -L "$download_root" ]]; then
+              roots+=(--root "download-$role=$download")
+            elif [[ "$STAGE_STATUS" == success ]]; then
+              printf 'Missing exact downloaded M05 role: %s\n' "$role" >&2
+              exit 1
+            fi
+            if [[ -d "$prior" && ! -L "$prior" ]]; then
+              roots+=(--root "prior-$role=$prior")
+            elif [[ "$STAGE_STATUS" == success ]]; then
+              printf 'Missing exact unpacked M05 role: %s\n' "$role" >&2
+              exit 1
+            fi
+          done
           python3 -B -m hia.tools.qualify_node_pool_ci pack --kind original-m05 "${roots[@]}" --observations "$RUNNER_TEMP/hia-node-pool-original-m05-observations" --output "$RUNNER_TEMP/hia-node-pool-original-m05-artifact/artifact" --stage-status "$STAGE_STATUS" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-package.log"
       - name: Keep packaging diagnostics beside the sealed container
         if: always()
