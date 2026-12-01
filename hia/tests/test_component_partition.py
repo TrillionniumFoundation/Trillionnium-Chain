@@ -83,7 +83,8 @@ PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.TENSOR_READBACK_PLAN: TENSOR_READBACK_IDS,
                  part.REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_IDS,
                  part.RELEASE_SQLITE_PLAN: RELEASE_SQLITE_IDS,
-                 part.MARGIN_PLAN: MARGIN_IDS}
+                 part.MARGIN_PLAN: MARGIN_IDS,
+                 part.LATE_SETTLEMENT_PLAN: MARGIN_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -440,12 +441,12 @@ class ComponentPartitions(unittest.TestCase):
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
         self.assertEqual(len(needs), 24)
-        self.assertIn(" --partition-plan split-da-settlement-margin-v1 ", reader)
-        self.assertEqual(part.source_plan(root), part.MARGIN_PLAN)
+        self.assertIn(" --partition-plan split-late-settlement-margin-v1 ", reader)
+        self.assertEqual(part.source_plan(root), part.LATE_SETTLEMENT_PLAN)
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
                            part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
                            part.HEAVY_COMPONENT_PLAN, part.TENSOR_READBACK_PLAN, part.REPEAT_TIMEOUT_PLAN,
-                           part.RELEASE_SQLITE_PLAN):
+                           part.RELEASE_SQLITE_PLAN, part.MARGIN_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -536,7 +537,7 @@ class ComponentPartitions(unittest.TestCase):
         ids = [case.id() for case in part.flatten(suite)]
         previous = {group: part.descriptor(ids, group, part.RELEASE_SQLITE_PLAN)["selected_tests"]
                     for group in part.RELEASE_SQLITE_GROUPS}
-        plan = part.source_bound_plan(root, part.MARGIN_PLAN)
+        plan = part.MARGIN_PLAN
         current = {group: part.descriptor(ids, group, plan)["selected_tests"]
                    for group in part.groups_for(plan)}
         targets = {
@@ -565,6 +566,26 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(current, previous)
         self.assertEqual(sorted(ids), sorted(case for group in part.groups_for(plan)
                          for case in part.descriptor(ids, group, plan)["selected_tests"]))
+
+    def test_live_late_settlement_transfers_only_complete_c_modules_to_existing_settlement(self):
+        root = Path(__file__).resolve().parents[2]
+        suite = unittest.defaultTestLoader.discover(str(root / "hia/tests"),
+                    pattern="test_*.py", top_level_dir=str(root))
+        ids = [case.id() for case in part.flatten(suite)]
+        plan = part.source_bound_plan(root, part.LATE_SETTLEMENT_PLAN)
+        self.assertEqual(part.groups_for(plan), part.groups_for(part.MARGIN_PLAN))
+        old = {g: part.descriptor(ids, g, part.MARGIN_PLAN)["selected_tests"] for g in part.MARGIN_GROUPS}
+        current = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.MARGIN_GROUPS}
+        selected = [case for case in old["general-c"] if case.split(".")[2].startswith("test_settlement_")]
+        modules = {case.split(".")[2] for case in selected}
+        self.assertEqual((len(modules), len(selected)), (17, 19))
+        self.assertEqual(modules, part.LATE_SETTLEMENT_MODULES)
+        self.assertEqual(set(selected), {case for case in ids if case.split(".")[2] in modules})
+        old["general-c"] = [case for case in old["general-c"] if case not in selected]
+        old["general-settlement"] = sorted(old["general-settlement"] + selected)
+        self.assertEqual(current, old)
+        self.assertTrue(any(".test_task_archive_" in case for case in current["general-c"]))
+        self.assertTrue(any(".test_sha256_words." in case for case in current["general-c"]))
 
     def test_complete_ml_dsa_and_its_integrity_roster_have_one_explicit_partition(self):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",
@@ -1374,6 +1395,34 @@ class ComponentReadback(unittest.TestCase):
                     for status in ("cancelled", "failure", "skipped", ""):
                         with self.assertRaisesRegex(ValueError, "must succeed: " + new):
                             ci.validate_job_results({**statuses, var: status}, plan)
+
+    def test_late_settlement_requires_rebalanced_partitions_in_same_attempt(self):
+        plan = part.LATE_SETTLEMENT_PLAN
+        groups = part.groups_for(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = {g: self.make_bundle(root / "new", g, plan) for g in groups}
+            def verify(bundles):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, MARGIN_IDS,
+                                     COMPILER, "f" * 40, plan)
+            result = verify(paths)
+            self.assertEqual(result["schema"], ci.LATE_SETTLEMENT_SCHEMA)
+            self.assertTrue(any(".test_settlement_read_only_uri." in case
+                                for case in result["partitions"]["general-settlement"]["selected_tests"]))
+            self.assertFalse(any(".test_settlement_read_only_uri." in case
+                                 for case in result["partitions"]["general-c"]["selected_tests"]))
+            statuses = {"TRNM_COMPONENT_" + g.upper().replace("-", "_") + "_RESULT": "success"
+                        for g in groups}
+            ci.validate_job_results(statuses, plan)
+            for group in ("general-c", "general-settlement"):
+                historical = self.make_bundle(root / "old", group, part.MARGIN_PLAN)
+                for bad in ({g: p for g, p in paths.items() if g != group}, {**paths, group: historical}):
+                    with self.assertRaises(ValueError):
+                        verify(bad)
+                key = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+                for status in ("cancelled", "failure", "skipped", ""):
+                    with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                        ci.validate_job_results({**statuses, key: status}, plan)
 
     def test_coherent_wrong_producer_trees_cannot_replace_consumer_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

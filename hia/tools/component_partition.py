@@ -30,9 +30,10 @@ TENSOR_READBACK_PLAN = "split-da-tensor-readback-v1"
 REPEAT_TIMEOUT_PLAN = "split-repeat-timeout-v1"
 RELEASE_SQLITE_PLAN = "split-general-release-sqlite-v1"
 MARGIN_PLAN = "split-da-settlement-margin-v1"
+LATE_SETTLEMENT_PLAN = "split-late-settlement-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
-         RELEASE_SQLITE_PLAN, MARGIN_PLAN)
+         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -75,6 +76,7 @@ SETTLEMENT_HELD_SHARD = "general-settlement-held-replay"
 MARGIN_SHARDS = (*RELEASE_SQLITE_SHARDS, DA_BEP52_SHARD, SETTLEMENT_HELD_SHARD)
 MARGIN_GROUPS = (*MARGIN_SHARDS, *SPLIT_GROUPS[1:])
 MARGIN_SCHEMA = "trnm.hia.component-test-partition.v16"
+LATE_SETTLEMENT_SCHEMA = "trnm.hia.component-test-partition.v17"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -87,6 +89,7 @@ TENSOR_READBACK_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {TENSOR_READBACK_PLAN}"
 REPEAT_TIMEOUT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {REPEAT_TIMEOUT_PLAN}"
 RELEASE_SQLITE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RELEASE_SQLITE_PLAN}"
 MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {MARGIN_PLAN}"
+LATE_SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {LATE_SETTLEMENT_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -141,6 +144,29 @@ SETTLEMENT_HELD_MODULES = frozenset((
     "test_settlement_held_variable_first_replay",
     "test_settlement_held_variable_linear_replay",
 ))
+# Paired General C runs on 7f4edeb completed this exact module group in
+# roughly 272 s (push job 142821875578) and 219 s (PR job 142822041026).
+# Keep these existing suites together with the now smaller Settlement job,
+# without moving the independent held-replay, SHA, or Task metadata owners.
+LATE_SETTLEMENT_MODULES = frozenset((
+    "test_settlement_identity_journal_read",
+    "test_settlement_journal_prefix_hashes",
+    "test_settlement_journal_read",
+    "test_settlement_kernel_state_shape",
+    "test_settlement_marker_read",
+    "test_settlement_metadata_read",
+    "test_settlement_operation_read",
+    "test_settlement_read_only_uri",
+    "test_settlement_receipt_command_id",
+    "test_settlement_rollup_command_id",
+    "test_settlement_schema_read",
+    "test_settlement_settle_command_id",
+    "test_settlement_state_id",
+    "test_settlement_state_root_read",
+    "test_settlement_store_path_preflight",
+    "test_settlement_terminal_join",
+    "test_settlement_transition_receipt_decode",
+))
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -152,7 +178,7 @@ def groups_for(plan):
             WORKER_PLAN: WORKER_GROUPS, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_GROUPS,
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
-            MARGIN_PLAN: MARGIN_GROUPS}[plan]
+            MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -164,7 +190,8 @@ def source_plan(root):
     need(lines in ([], [PLAN_TRACKED_LINE], [GENERAL_TRACKED_LINE], [SETTLEMENT_TRACKED_LINE],
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
-                   [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE]),
+                   [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
+                   [LATE_SETTLEMENT_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -176,7 +203,8 @@ def source_plan(root):
             (TENSOR_READBACK_TRACKED_LINE,): TENSOR_READBACK_PLAN,
             (REPEAT_TIMEOUT_TRACKED_LINE,): REPEAT_TIMEOUT_PLAN,
             (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN,
-            (MARGIN_TRACKED_LINE,): MARGIN_PLAN}[tuple(lines)]
+            (MARGIN_TRACKED_LINE,): MARGIN_PLAN,
+            (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -220,6 +248,11 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == LATE_SETTLEMENT_PLAN:
+        previous = group_for(identifier, MARGIN_PLAN)
+        if previous == "general-c" and module in LATE_SETTLEMENT_MODULES:
+            return "general-settlement"
+        return previous
     if plan == MARGIN_PLAN:
         previous = group_for(identifier, RELEASE_SQLITE_PLAN)
         if previous == "general-da" and module in DA_BEP52_MODULES:
@@ -297,7 +330,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        TENSOR_READBACK_PLAN: TENSOR_READBACK_SCHEMA,
                        REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA,
                        RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA,
-                       MARGIN_PLAN: MARGIN_SCHEMA}[plan],
+                       MARGIN_PLAN: MARGIN_SCHEMA,
+                       LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}
