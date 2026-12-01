@@ -47,9 +47,11 @@ def exact_canonical(directory, raw):
     assert source_ids()==PINS
     reference=CANON_REF.read_bytes()
     rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")
-    version=checked([rustc,"--version"],cwd=directory).stdout
+    # Resolve a rustup proxy under the repository's rust-toolchain.toml;
+    # the isolated build directory may resolve to the runner's default.
+    version=checked([rustc,"--version"],cwd=ROOT).stdout
     assert version.startswith(b"rustc 1.95.0 (59807616e ")
-    sr=Path(checked([rustc,"--print","sysroot"],cwd=directory).stdout.decode().strip())
+    sr=Path(checked([rustc,"--print","sysroot"],cwd=ROOT).stdout.decode().strip())
     rustc,cargo=sr/"bin/rustc",sr/"bin/cargo"
     assert checked([rustc,"--version"],cwd=directory).stdout==version
     target=directory/"target"
