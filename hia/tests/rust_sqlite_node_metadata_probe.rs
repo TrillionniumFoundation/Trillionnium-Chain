@@ -53,15 +53,20 @@ fn node_sidecars(dir:&std::path::Path,image:Option<&std::ffi::OsStr>,present:boo
     words
 }
 
-fn node_full_namespace(
-    dir:&std::path::Path,image:Option<&std::ffi::OsStr>,db:[u64;4],lock:[u64;4],sidecars:[u64;8],
-) {
+fn node_namespace_words(db:[u64;4],lock:[u64;4],sidecars:[u64;8])->[u64;12] {
     assert_eq!(db[..2],lock[..2]);
     assert_eq!(db[..2],sidecars[..2]);
     let mut expected=[0;12];
     expected[..4].copy_from_slice(&db);
     expected[4..6].copy_from_slice(&lock[2..4]);
     expected[6..12].copy_from_slice(&sidecars[2..8]);
+    expected
+}
+
+fn node_full_namespace(
+    dir:&std::path::Path,image:Option<&std::ffi::OsStr>,db:[u64;4],lock:[u64;4],sidecars:[u64;8],
+) {
+    let expected=node_namespace_words(db,lock,sidecars);
     let before=node_meta_files(dir);
     if let Some(image)=image {run_node_meta(dir,image,expected);}
     assert_eq!(node_meta_files(dir),before);
@@ -76,9 +81,47 @@ fn node_closed_fixed_leaf(dir:&std::path::Path,name:&str)->[u64;4] {
     [parent.dev(),parent.ino(),leaf.dev(),leaf.ino()]
 }
 
+fn node_namespace_dirfd(
+    node:&Node,unrelated:&std::path::Path,image:&std::ffi::OsStr,words:[u64;12],
+) {
+    node.namespace().unwrap();
+    let identity=|m:&std::fs::Metadata| (m.dev(),m.ino());
+    let mut options=std::fs::OpenOptions::new();
+    options.read(true);
+    std::os::unix::fs::OpenOptionsExt::custom_flags(
+        &mut options,libc::O_DIRECTORY|libc::O_NOFOLLOW|libc::O_CLOEXEC,
+    );
+    let held=options.open(&node.directory).unwrap();
+    let before=held.metadata().unwrap();
+    assert!(before.is_dir());
+    assert_eq!(identity(&before),node.directory_id);
+    assert_eq!(identity(&std::fs::symlink_metadata(&node.directory).unwrap()),node.directory_id);
+    assert_ne!(identity(&std::fs::symlink_metadata(unrelated).unwrap()),node.directory_id);
+    assert!(std::fs::read_dir(unrelated).unwrap().next().is_none());
+    let fdinfo=|| std::fs::read_to_string(format!("/proc/self/fdinfo/{}",held.as_raw_fd())).unwrap();
+    let before_fd=fdinfo();
+    let descriptors=|| std::fs::read_dir("/proc/self/fd").unwrap().count();
+    let before_count=descriptors();
+    node.namespace().unwrap();
+    // Original Node holds an identity and a path, not this fd. The test
+    // opens and binds an independent read-only handle and moves only one
+    // standard duplicate to the child's fd 0. No owner or SQLite handle.
+    let result=std::process::Command::new(image).current_dir(unrelated).env_clear()
+        .stdin(std::process::Stdio::from(held.try_clone().unwrap())).output().unwrap();
+    assert!(result.status.success() && result.stderr.is_empty(),"{result:?}");
+    assert_eq!(result.stdout,words.into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+    assert_eq!(descriptors(),before_count);
+    assert_eq!(fdinfo(),before_fd);
+    assert_eq!(identity(&held.metadata().unwrap()),node.directory_id);
+    assert_eq!(identity(&std::fs::symlink_metadata(&node.directory).unwrap()),node.directory_id);
+    assert!(std::fs::read_dir(unrelated).unwrap().next().is_none());
+    node.namespace().unwrap();
+}
+
 fn node_meta_observe(
     node:&Node,image:Option<&std::ffi::OsStr>,lock_image:Option<&std::ffi::OsStr>,
-    sidecar_image:Option<&std::ffi::OsStr>,namespace_image:Option<&std::ffi::OsStr>
+    sidecar_image:Option<&std::ffi::OsStr>,namespace_image:Option<&std::ffi::OsStr>,
+    inherited:Option<(&std::ffi::OsStr,&std::path::Path)>,
 )->([u64;4],[u64;4]) {
     node.namespace().unwrap();
     let active=node.read_active().unwrap();
@@ -113,6 +156,9 @@ fn node_meta_observe(
     }
     let sidecars=node_sidecars(&node.directory,sidecar_image,true);
     node_full_namespace(&node.directory,namespace_image,fields,lock_fields,sidecars);
+    if let Some((image,cwd))=inherited {
+        node_namespace_dirfd(node,cwd,image,node_namespace_words(fields,lock_fields,sidecars));
+    }
     assert_eq!(metadata(&node.owner.metadata().unwrap()),metadata(&held_owner));
     assert_eq!(owner_flock_record(&node.owner),flock);
     assert_eq!(metadata(&held_dir.metadata().unwrap()),node.directory_id);
@@ -134,7 +180,11 @@ fn private_fixed_sqlite_node_metadata_live_and_cold() {
     assert_eq!(image.is_some(),lock_image.is_some());
     let namespace_image=std::env::var_os("TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE");
     assert_eq!(image.is_some(),sidecar_image.is_some());
+    let inherited_image=std::env::var_os("TRNM_TEST_SQLITE_NODE_DIRFD_IMAGE");
+    let unrelated=tempfile::tempdir().unwrap();
+    let inherited=inherited_image.as_deref().map(|image|(image,unrelated.path()));
     assert_eq!(image.is_some(),namespace_image.is_some());
+    assert_eq!(image.is_some(),inherited.is_some());
     let node=Node::open(root.path(),settings.clone(),2).unwrap();
     let active=node.read_active().unwrap();
     // Fixture setup: flush the real schema/pages to the SQLite main leaf, so
@@ -143,7 +193,7 @@ fn private_fixed_sqlite_node_metadata_live_and_cold() {
        Ok((row.get::<_,i64>(0)?,row.get::<_,i64>(1)?,row.get::<_,i64>(2)?))).unwrap();
     assert_eq!(checkpoint.0,0);
     assert_eq!(checkpoint.1,checkpoint.2);
-    let live=node_meta_observe(&node,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref());
+    let live=node_meta_observe(&node,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref(),inherited);
     let directory=node.directory.clone();
     drop(node);
     let sidecars=node_sidecars(&directory,sidecar_image.as_deref(),false);
@@ -152,7 +202,7 @@ fn private_fixed_sqlite_node_metadata_live_and_cold() {
         node_closed_fixed_leaf(&directory,"owner.lock"),sidecars);
     let reopened=Node::open(root.path(),settings,2).unwrap();
     assert_eq!(reopened.read_active().unwrap(),active);
-    let cold=node_meta_observe(&reopened,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref());
+    let cold=node_meta_observe(&reopened,image.as_deref(),lock_image.as_deref(),sidecar_image.as_deref(),namespace_image.as_deref(),inherited);
     assert_eq!(live,cold);
-    println!("HIA_NODE_METADATA {}",if image.is_some() {"live+closed+cold-paired-db+owner+sidecars+namespace"} else {"original-live+closed+cold-db+owner+sidecars+namespace"});
+    println!("HIA_NODE_METADATA {}",if image.is_some() {"live+closed+cold-paired-db+owner+sidecars+namespace+dirfd"} else {"original-live+closed+cold-db+owner+sidecars+namespace+dirfd"});
 }

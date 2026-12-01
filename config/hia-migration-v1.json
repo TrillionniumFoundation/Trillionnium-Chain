@@ -5240,6 +5240,19 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-dirfd",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Separate fixed Linux x86-64 inherited read-only directory descriptor ABI. Exact original test opens and binds it to original Node retained path/device/inode, passes only its standard-stdio duplicate and compares both stock namespace images warm and cold from unrelated cwd. Node does not already own a dirfd. No production routing, original authority or atomic snapshot.",
+      "sources": [
+        "hia/platform/sqlite_node_dirfd/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_metadata.py",
+        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,

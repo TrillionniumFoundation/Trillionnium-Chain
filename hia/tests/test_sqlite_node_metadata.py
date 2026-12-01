@@ -31,6 +31,11 @@ NAMESPACE_SOURCE_SHA = "899b4047e1aa19edcc8aeb5528e62a2e902624b9f2f21b785eb48e69
 NAMESPACE_IMAGE_SHA = "0d40ee4d515af34f4abade30f568116bfd765c1417c85d1a18dd9e8ac1968c2f"
 NAMESPACE_TAIL = b".\0native.sqlite\0native.sqlite-wal\0native.sqlite-shm\0owner.lock\0"
 NAMESPACE_EXTENT = 829
+DIRFD_SOURCE = ROOT / "hia/platform/sqlite_node_dirfd/emit.hepta"
+DIRFD_SOURCE_SHA = "412a4883d5cfaf920872517b47e162f0452c1c0e5054e3763ed7764c5fa678f1"
+DIRFD_IMAGE_SHA = "e540354ae7f6b89b808cf1b66baefa78c34751ce13ce9c085afc87eff2c9cfc1"
+DIRFD_TAIL = b"native.sqlite\0native.sqlite-wal\0native.sqlite-shm\0owner.lock\0"
+DIRFD_EXTENT = 827
 FILTER = "store::native_ancestry_tests::private_fixed_sqlite_node_metadata_live_and_cold"
 
 
@@ -71,6 +76,8 @@ class SqliteNodeMetadata(unittest.TestCase):
                                        SIDECAR_TAIL, SIDECAR_EXTENT)
             namespace_images = self.emit(root, NAMESPACE_SOURCE, NAMESPACE_SOURCE_SHA,
                                          NAMESPACE_IMAGE_SHA, NAMESPACE_TAIL, NAMESPACE_EXTENT)
+            dirfd_images = self.emit(root, DIRFD_SOURCE, DIRFD_SOURCE_SHA, DIRFD_IMAGE_SHA,
+                                     DIRFD_TAIL, DIRFD_EXTENT)
             for backend, image in images.items():
                 self.assertEqual(image.read_bytes()[:-len(DB_TAIL)],
                                  lock_images[backend].read_bytes()[:-len(LOCK_TAIL)])
@@ -142,6 +149,17 @@ class SqliteNodeMetadata(unittest.TestCase):
                                              capture_output=True, timeout=3)
                     self.assertEqual((refused.returncode, refused.stdout, refused.stderr), (70, b"", b""))
                     self.assertEqual([x.name for x in only.iterdir()], [leaf])
+            # Identical valid-looking CWD is not enough: the separate
+            # inherited ABI must reject an unbound stream or ordinary file.
+            valid_cwd = root / "optional-3"
+            for image in dirfd_images.values():
+                unbound = subprocess.run([image], cwd=valid_cwd, env={},
+                                         input=b"", capture_output=True, timeout=3)
+                self.assertEqual((unbound.returncode, unbound.stdout, unbound.stderr), (70, b"", b""))
+                with (valid_cwd / "owner.lock").open("rb") as regular:
+                    not_dir = subprocess.run([image], cwd=valid_cwd, env={}, stdin=regular,
+                                             capture_output=True, timeout=3)
+                self.assertEqual((not_dir.returncode, not_dir.stdout, not_dir.stderr), (70, b"", b""))
             workspace, overlay = make_overlay(root)
             [(store, raw), (shared, witness)] = overlay
             probe = PROBE.read_bytes()
@@ -149,18 +167,20 @@ class SqliteNodeMetadata(unittest.TestCase):
             shared.write_bytes(witness + b"\n" + probe)
             binary = compile_owner(root, workspace)
             env = {k: v for k, v in os.environ.items() if k not in {"TRNM_TEST_SQLITE_NODE_META_IMAGE", "TRNM_TEST_SQLITE_NODE_OWNER_IMAGE",
-                    "TRNM_TEST_SQLITE_NODE_SIDECAR_IMAGE", "TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE"}}
+                    "TRNM_TEST_SQLITE_NODE_SIDECAR_IMAGE", "TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE",
+                    "TRNM_TEST_SQLITE_NODE_DIRFD_IMAGE"}}
             for label, image in [("original", None), *images.items()]:
                 selected = env if image is None else {**env, "TRNM_TEST_SQLITE_NODE_META_IMAGE": str(image),
                                                      "TRNM_TEST_SQLITE_NODE_OWNER_IMAGE": str(lock_images[label]),
                                                      "TRNM_TEST_SQLITE_NODE_SIDECAR_IMAGE": str(sidecar_images[label]),
-                                                     "TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE": str(namespace_images[label])}
+                                                     "TRNM_TEST_SQLITE_NODE_NAMESPACE_IMAGE": str(namespace_images[label]),
+                                                     "TRNM_TEST_SQLITE_NODE_DIRFD_IMAGE": str(dirfd_images[label])}
                 result = subprocess.run([binary, "--exact", FILTER, "--nocapture", "--test-threads=1"],
                                         cwd=workspace, env=selected, timeout=30, capture_output=True)
                 self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode())
                 self.assertEqual(result.stderr, b"")
                 self.assertIn(b"1 passed; 0 failed", result.stdout)
-                status = b"original-live+closed+cold-db+owner+sidecars+namespace" if image is None else b"live+closed+cold-paired-db+owner+sidecars+namespace"
+                status = b"original-live+closed+cold-db+owner+sidecars+namespace+dirfd" if image is None else b"live+closed+cold-paired-db+owner+sidecars+namespace+dirfd"
                 self.assertEqual(result.stdout.count(b"HIA_NODE_METADATA " + status), 1)
                 print(f"Original Node metadata {label}: {status.decode()}", flush=True)
             self.assertEqual(store.read_bytes(), raw)
@@ -170,5 +190,6 @@ class SqliteNodeMetadata(unittest.TestCase):
             self.assertEqual(sha256(LOCK_SOURCE.read_bytes()).hexdigest(), LOCK_SOURCE_SHA)
             self.assertEqual(sha256(SIDECAR_SOURCE.read_bytes()).hexdigest(), SIDECAR_SOURCE_SHA)
             self.assertEqual(sha256(NAMESPACE_SOURCE.read_bytes()).hexdigest(), NAMESPACE_SOURCE_SHA)
-            print(f"Fixed original Node metadata: DB/owner/sidecars/namespace image SHA256s="
-                  f"{IMAGE_SHA}/{LOCK_IMAGE_SHA}/{SIDECAR_IMAGE_SHA}/{NAMESPACE_IMAGE_SHA}", flush=True)
+            self.assertEqual(sha256(DIRFD_SOURCE.read_bytes()).hexdigest(), DIRFD_SOURCE_SHA)
+            print(f"Fixed original Node metadata: DB/owner/sidecars/namespace/dirfd image SHA256s="
+                  f"{IMAGE_SHA}/{LOCK_IMAGE_SHA}/{SIDECAR_IMAGE_SHA}/{NAMESPACE_IMAGE_SHA}/{DIRFD_IMAGE_SHA}", flush=True)
