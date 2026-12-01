@@ -112,6 +112,54 @@ def log_for(value):
 
 
 class ComponentPartitions(unittest.TestCase):
+    def test_diagnostics_flush_before_later_tests_without_marking_a_pass(self):
+        snapshots = []
+
+        class Captured(io.StringIO):
+            def flush(self):
+                snapshots.append(self.getvalue())
+                super().flush()
+
+        class Cases(unittest.TestCase):
+            def test_1_assertion(self):
+                self.fail("first assertion details")
+
+            def test_2_error(self):
+                raise RuntimeError("ordinary exception details")
+
+            def test_3_subtests(self):
+                with self.subTest(case="assertion"):
+                    self.fail("subtest assertion details")
+                with self.subTest(case="error"):
+                    raise ValueError("subtest exception details")
+                with self.subTest(case="success"):
+                    pass
+
+            def test_4_verify_stream_is_already_flushed(self):
+                log = snapshots[-1]
+                markers = (
+                    ("failure", "test_1_assertion", "first assertion details"),
+                    ("error", "test_2_error", "ordinary exception details"),
+                    ("failure", "test_3_subtests (case='assertion')", "subtest assertion details"),
+                    ("error", "test_3_subtests (case='error')", "subtest exception details"),
+                )
+                for kind, identifier, detail in markers:
+                    self.assertRegex(log, rf"Immediate component {kind}: .*{re.escape(identifier)}")
+                    self.assertIn(detail, log)
+                self.assertEqual(log.count("Immediate component "), 4)
+                self.assertNotIn("Ran 4 tests", log)
+
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(Cases)
+        ids = sorted(case.id() for case in suite)
+        stream = Captured()
+        result = unittest.TextTestRunner(stream=stream, verbosity=2,
+                                        resultclass=part.ObservedResult).run(suite)
+        self.assertFalse(result.wasSuccessful())
+        self.assertEqual(len(result.failures), 2)
+        self.assertEqual(len(result.errors), 2)
+        self.assertTrue(part.record_completion({"selected_tests": ids}, result)["all_selected_completed"])
+        self.assertIn("FAILED (failures=2, errors=2)", stream.getvalue())
+
     def test_finite_worker_cache_and_executor_oracles_bind_exact_original_sources(self):
         sources = ci.qualify.sources()
         for name in (

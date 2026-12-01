@@ -215,7 +215,7 @@ def select_suite(suite, group="all", plan=LEGACY_PLAN):
 
 
 class ObservedResult(unittest.TextTestResult):
-    """Record actual start/finish callbacks, including unsuccessful tests."""
+    """Record actual execution and flush failure details before a job can time out."""
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.started_tests = []
@@ -228,6 +228,29 @@ class ObservedResult(unittest.TextTestResult):
     def stopTest(self, test):
         self.finished_tests.append(test.id())
         super().stopTest(test)
+
+    def _emit_diagnostic(self, kind, entry):
+        test, traceback = entry
+        self.stream.writeln(f"Immediate component {kind}: {test.id()}")
+        self.stream.write(traceback)
+        if not traceback.endswith("\n"):
+            self.stream.writeln()
+        self.stream.flush()
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self._emit_diagnostic("failure", self.failures[-1])
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self._emit_diagnostic("error", self.errors[-1])
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is not None:
+            failure = issubclass(err[0], test.failureException)
+            self._emit_diagnostic("failure" if failure else "error",
+                                  (self.failures if failure else self.errors)[-1])
 
 
 def record_completion(partition, result):
