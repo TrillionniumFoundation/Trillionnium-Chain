@@ -2538,6 +2538,17 @@
       ]
     },
     {
+      "id": "data-availability/cell-resident-task-usage",
+      "node_integration_complete": false,
+      "scope": "Finite actual cold-selected model/environment working-set deduplication and resource accounting compared to original task admission, no execution or authority.",
+      "source": "hia/src/data_availability/cell_resident_task_usage.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_resident_task_usage.py",
+        "hia/tests/rust_da_cell_resident_task_usage_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-adoption-transition",
       "node_integration_complete": false,
       "scope": "Pure local adoption transition for audited typed catalog and selected-history facts; frozen original decision and recovery comparison, no production authority.",
@@ -4588,6 +4599,7 @@
         "data-availability/cell-closure-declared-context-relation",
         "data-availability/cell-adoption-receipt",
         "data-availability/cell-selected-cold-guard",
+        "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
         "data-availability/cell-version-retention-canonical",
