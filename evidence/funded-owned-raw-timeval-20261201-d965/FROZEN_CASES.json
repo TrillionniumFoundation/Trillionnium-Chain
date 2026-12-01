@@ -1,0 +1,39 @@
+{
+  "schema": "trnm-raw-owned-timeval-frozen-native-cases-v1",
+  "source_parent": "14997643ec5ff13a0e7b77f2dffb34e038ec8ea5",
+  "raw_helper_sha256": "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998",
+  "producer_commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4",
+  "pins": {
+    "freeze": "269d9ef760fec2feb1c75cd0b08ebfd3dc77e302a148929568c500861de0cdad",
+    "request": "7d60577d12d49a10a6896cdef6c9762f7dd40e8d831cdeaf0597c3d626d50276",
+    "candidate": "32ee053d020918d0a694c8b9a3a3bcaec3dfd93eed5bb7f98e0b33e46352dac4"
+  },
+  "cases": [
+    {
+      "name": "paid",
+      "expected": "native paid 2000; NoGain; consumer false; chainwork zero"
+    },
+    {
+      "name": "model-refusal",
+      "expected": "wrong genuinely signed model refuses before owned dispatch; 2000 still reserved"
+    },
+    {
+      "name": "cost-refusal",
+      "mutation": "COST cpu +1 ns and rehash DELIVERY",
+      "expected": "OWNED_COST_COUNTERS; no native costs/payment/refund; 2000 still reserved"
+    },
+    {
+      "name": "raw-refusal",
+      "mutation": "COST/attempt/measurement cpu +1000 ns and every dependent hash; retain original caller_wait4",
+      "expected": "OWNED_COST_RAW_TIMEVAL_CPU; no native costs/payment/refund; 2000 still reserved"
+    }
+  ],
+  "source_math_scope": "exact integer relation to supplied single caller wait4 rusage bytes",
+  "actual_new_epoch_paid_observed": false,
+  "raw_wait4_provenance_authenticated": false,
+  "execution_authenticated": false,
+  "consumer_use_verified": false,
+  "learning_reward_authorized": false,
+  "consensus_credit_authorized": false,
+  "production_activation": false
+}

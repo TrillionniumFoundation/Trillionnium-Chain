@@ -1,0 +1,71 @@
+{
+  "schema": "trnm-controller-observations-v1",
+  "original_args": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "/tmp/chain-raw-wait4-20261201-d965/build_native_v2.py"
+    ],
+    "cwd": "/tmp/chain-raw-owned-cost-20261201-d965",
+    "timeout_seconds": 1800,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 17179869184,
+    "idempotency_key": "chain-raw-timeval-readonly-domain-fixed-native-build-d965-v2"
+  },
+  "initial_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "same_key_first_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "legacy_inventory": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Durable job inventory exceeds the 1 MiB response budget; narrow using the configured host filter. No partial inventory returned."
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "paged_inventory": {
+    "content": [
+      {
+        "type": "text",
+        "text": "durable inventory source entry bound exceeded"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "bounded_own_key_search": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"credential_metadata_resume\":true,\"metadata_resume_after_restart\":true,\"ownership_scope\":\"authenticated_private_operator_credential\",\"search\":{\"created_unix_ms\":1796095307851,\"host\":\"rog\",\"kind\":\"content\",\"reason\":\"time_limit\",\"root\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs\",\"search_id\":\"d1784638bc5749694609d34520baf0cf248fdb4f649b9d5faf2dbb3227923c4f\",\"state\":\"limited\"},\"session_resume_after_restart\":false,\"snapshot\":{\"action\":\"results\",\"backend\":\"native_search_worker\",\"committed_result_bytes\":0,\"committed_results\":0,\"next_cursor\":null,\"progressive\":false,\"reason\":\"time_limit\",\"results\":[],\"search_id\":\"d1784638bc5749694609d34520baf0cf248fdb4f649b9d5faf2dbb3227923c4f\",\"snapshot_ready\":true,\"state\":\"limited\",\"statistics\":{\"bytes\":2688930,\"coverage_complete\":false,\"coverage_reasons\":[\"time_limit\"],\"coverage_scope\":\"selected_authorized_regular_single_link_files\",\"entries\":7952,\"extracted_documents\":0,\"files\":4211,\"results\":0,\"skipped_binary_or_non_utf8\":0,\"skipped_document_invalid\":0,\"skipped_document_limited\":0,\"skipped_document_unavailable\":0,\"skipped_hardlinks\":0,\"skipped_large\":0,\"skipped_protected\":0,\"skipped_special\":0,\"skipped_symlinks\":0,\"traversal_complete\":false,\"unreadable\":0}},\"unfinished_search_after_controller_restart\":\"interrupted_without_relaunch\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "later_exact_reconciliation": "CONTROLLER_RECONCILIATION.json",
+  "unknown_did_not_authorize_reexecution": true
+}

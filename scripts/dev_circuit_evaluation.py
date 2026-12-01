@@ -19,6 +19,7 @@ INTENT_SCHEMA_V1 = "trnm-evaluation-child-intent-v1"
 INTENT_SCHEMA = "trnm-evaluation-child-intent-v2"
 CPU_SCOPE_V1 = "getrusage RUSAGE_CHILDREN delta; concurrent children are not isolated"
 CPU_SCOPE = "wait4 owned PID; child plus descendants it reaped; excludes detached or unreaped descendants"
+COST_SCHEMAS_V5 = {f"trnm-isolated-{kind}-evaluation-cost-v5" for kind in ("circuit", "plain-paired")}
 COST_SCHEMAS_V4 = {f"trnm-isolated-{kind}-evaluation-cost-v4" for kind in ("circuit", "plain-paired")}
 COST_SCHEMAS_V3 = {f"trnm-isolated-{kind}-evaluation-cost-v3" for kind in
                    ("circuit", "plain-paired", "historical")}
@@ -278,12 +279,14 @@ def attempt_cost_fields(job):
 def verify_attempt_cost(job, cost, *, admission=None):
     """Verify retained child-cost statements; this is not execution authentication."""
     schema = cost.get("schema")
-    require(schema in COST_SCHEMAS_V1 | COST_SCHEMAS_V2 | COST_SCHEMAS_V3 | COST_SCHEMAS_V4, "unknown evaluation cost schema")
+    require(schema in COST_SCHEMAS_V1 | COST_SCHEMAS_V2 | COST_SCHEMAS_V3 | COST_SCHEMAS_V4 | COST_SCHEMAS_V5, "unknown evaluation cost schema")
     import dev_funded_owned_evaluation as funded
 
-    owned_admission = admission is not None and admission.get("schema") in funded.ADMISSIONS
-    require((schema in COST_SCHEMAS_V4) == owned_admission,
-            "owned funded admission requires cost v4; historical admissions cannot upgrade")
+    owned_admission = admission is not None and admission.get("schema") in funded.LEGACY_ADMISSIONS
+    raw_admission = admission is not None and admission.get("schema") in funded.LIVE_ADMISSIONS
+    require((schema in COST_SCHEMAS_V4) == owned_admission
+            and (schema in COST_SCHEMAS_V5) == raw_admission,
+            "funded admission requires its exact cost epoch; historical admissions cannot upgrade")
     if admission is not None:
         import dev_intake_evaluation as plain
 
@@ -294,13 +297,14 @@ def verify_attempt_cost(job, cost, *, admission=None):
             family = "plain-paired"
         else:
             require(request_schema in ("trnm-isolated-circuit-evaluation-request-v1",
-                                       "trnm-isolated-circuit-evaluation-request-v2"), "unknown cost admission schema")
+                                       "trnm-isolated-circuit-evaluation-request-v2",
+                                       "trnm-isolated-circuit-evaluation-request-v3"), "unknown cost admission schema")
             family = "circuit"
-        version = "v4" if schema in COST_SCHEMAS_V4 else "v3" if schema in COST_SCHEMAS_V3 else "v2" if schema in COST_SCHEMAS_V2 else "v1"
+        version = "v5" if schema in COST_SCHEMAS_V5 else "v4" if schema in COST_SCHEMAS_V4 else "v3" if schema in COST_SCHEMAS_V3 else "v2" if schema in COST_SCHEMAS_V2 else "v1"
         require(schema == f"trnm-isolated-{family}-evaluation-cost-{version}", "cost family differs from admission")
         if request_schema == plain.ARTIFACT_ADMISSION:
             require(schema in COST_SCHEMAS_V2 | COST_SCHEMAS_V3, "artifact-bound admission requires cost v2 or v3")
-    if schema in COST_SCHEMAS_V4:
+    if schema in COST_SCHEMAS_V4 | COST_SCHEMAS_V5:
         return funded.verify_cost(job, cost, admission)
     if schema in COST_SCHEMAS_V1:
         require("evaluation_attempt_sha256" not in cost, "attempt pin requires cost v2 or v3")
@@ -401,10 +405,10 @@ def execute(job, materials):
             "wrong reloaded model or request")
     evaluated = sum(len(r["row_hashes"]) for r in receipts)
     require(evaluated == terms["evaluated_examples"], "incomplete paired rows")
-    cost = dict(schema="trnm-isolated-circuit-evaluation-cost-v4", evaluated_examples=evaluated,
+    cost = dict(schema="trnm-isolated-circuit-evaluation-cost-v5", evaluated_examples=evaluated,
                 cpu_ns=cpu_ns, wall_ns=wall_ns, **funded.cost_fields(job))
     if plain_model:
-        cost.update(schema="trnm-isolated-plain-paired-evaluation-cost-v4")
+        cost.update(schema="trnm-isolated-plain-paired-evaluation-cost-v5")
     else:
         cost["circuit_work"] = result["measured_circuit_work"]
     cost_hash = record(job / "COST.json", cost)
@@ -566,11 +570,10 @@ def verify(job, *, expected_release=None):
         spec = "trnm-isolated-historical-evaluation-delivery-v1"
         input_key = "retrospective_request"
     else:
-        require(a["schema"] in ("trnm-isolated-circuit-evaluation-request-v1",
-                                "trnm-isolated-circuit-evaluation-request-v2"), "wrong admission schema")
-        spec = ("trnm-isolated-circuit-evaluation-delivery-v2" if
-                a["schema"] == "trnm-isolated-circuit-evaluation-request-v2" else
-                "trnm-isolated-circuit-evaluation-delivery-v1")
+        circuit_schemas = {f"trnm-isolated-circuit-evaluation-request-v{version}":
+                           f"trnm-isolated-circuit-evaluation-delivery-v{version}" for version in (1, 2, 3)}
+        require(a["schema"] in circuit_schemas, "wrong admission schema")
+        spec = circuit_schemas[a["schema"]]
         input_key = "paired_request"
     require(d["schema"] == a["output_schema"] == spec and n["schema"] == "pon-native-task-operation-current-v3",
             "wrong capture schema")

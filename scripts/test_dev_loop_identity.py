@@ -95,7 +95,7 @@ class LoopIdentityTests(unittest.TestCase):
             (folder / "ADMISSION.json").write_text(json.dumps({"schema": intake.ADMISSION}))
             readback = dict(schema="hepta.paired-learning.loop-readback.v1", loop_sha256=self.pin,
                             loop_identity=self.identity)
-            with self.assertRaisesRegex(ValueError, "bound v2"):
+            with self.assertRaisesRegex(ValueError, "explicit bound request and owned measurement epoch"):
                 loop.join_readback(folder, readback, digest(readback))
 
     def test_complete_inputs_with_runtime_mismatch_refuse_before_model_preflight(self):

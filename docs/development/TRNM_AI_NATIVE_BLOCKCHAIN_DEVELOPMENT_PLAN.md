@@ -1,3 +1,45 @@
+# 2026-12-01 — Raw caller wait4 epoch implemented; actual paid qualification pending
+
+The fresh raw-timeval epoch now captures original libc wait4 integers and
+returned rusage bytes, freezes the eleventh reviewed helper and ABI before
+reservation, and independently decodes/checks their integer CPU relation in the
+controlled native Rust consumer before record_costs. New policy/attempt v2,
+owned measurement v3, Circuit/plain v3, bound v6/v7, COST v5 and native
+operation domains prevent silent reuse of old funded contracts.
+
+Actual source controls: rog 27 owned plus seven non-dispatch funded/archive
+controls pass. Original Rust build v1 succeeds and four new guard controls pass,
+but two retained readers fail from an incorrectly reused fresh domain. Preserve
+the failed source, logs and original ELF. Fixed v2 explicitly selects each old
+domain only in retained reobserve: job 1a22f9a8f71-4d5a-43f, four guard plus
+four retained/schema controls pass, original Rust1.95 incremental build
+3,880,388,706 ns, ELF SHA256 506d0ceece45ade8d5707f1fed7cdaf8828de71306a9c7d053b6f54852e3356c.
+Its earlier UNKNOWN launch is reconciled with reused=true/retried_launch=false,
+not replayed. C-header ABI probe actually matches. Seven other development
+modules: preserve two stale epoch-expectation failures, then 89/89 pass after
+correcting those expectations only.
+
+The original paid/NoGain, signed-model refusal, COST+1/rehashed DELIVERY and a
+new COST/attempt/measurement+1000/rehashed-all/raw-bytes-unchanged refusal are
+fixed before new supported Ubuntu22 paid execution. They are still pending at
+this entry; old f311/6248884 paid archives do not qualify COST v5. Keep original
+unshare, model/runtime/source, CPU/funds and time limits. Retain 2000 as reserved,
+not refunded, on refusal. Do not add already-inclusive descendant CPU.
+
+Correct a discovered stale existing current-source replacement for the native
+test root: actual blob 69a00080746722f5e0b69149f3c2beddfb4c1a6d was still mapped
+to 3993823ae2632b3a5cbd654fd26ef7cbada29ce1 at base 14997643. A Git-object comparison
+of all 2,647 declared paths found only that mismatch. Rebind that existing path
+and this plan, preserving frozen 2,613 / additions 34 / HOLD. Source metadata and
+local tests do not establish the full required CI gate.
+
+Read [raw epoch evidence](../../evidence/funded-owned-raw-timeval-20261201-d965/README.md).
+CPU math is conditional on supplied bytes; physical measurement provenance,
+execution/dependency startup authenticity, actual user/consumer benefit,
+learning reward, public consensus/generic M12 authority and production remain
+unqualified. This controlled guard is under tests; it does not create a new
+model family or a useful-work proof.
+
 # 2026-12-01 — Native COST binding guard actually qualified at 6248884
 
 At exact source `6248884db094d913694a8e3a535730a773a2b961` / tree

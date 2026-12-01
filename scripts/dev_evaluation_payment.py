@@ -22,6 +22,10 @@ NAMESPACES = {
     "trnm-isolated-plain-paired-evaluation-request-v2": b"dev-plain-paired-intake-evaluation",
     "trnm-isolated-bound-paired-evaluation-request-v4": b"dev-bound-paired-loop-evaluation-v2",
     "trnm-isolated-bound-paired-evaluation-request-v5": b"dev-bound-paired-loop-evaluation-v2",
+    "trnm-isolated-circuit-evaluation-request-v3": b"dev-circuit-owned-timeval-v1",
+    "trnm-isolated-plain-paired-evaluation-request-v3": b"dev-plain-paired-owned-timeval-v1",
+    "trnm-isolated-bound-paired-evaluation-request-v6": b"dev-bound-paired-owned-timeval-v1",
+    "trnm-isolated-bound-paired-evaluation-request-v7": b"dev-bound-paired-owned-timeval-v1",
 }
 
 

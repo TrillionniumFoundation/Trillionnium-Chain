@@ -160,10 +160,12 @@ class FundedOwnedExecutionTests(unittest.TestCase):
 
     def check_cost(self, job, admission):
         cost = evaluation.read(job / "COST.json")
-        self.assertEqual(cost["schema"], "trnm-isolated-circuit-evaluation-cost-v4")
+        self.assertEqual(cost["schema"], "trnm-isolated-circuit-evaluation-cost-v5")
         readback = evaluation.verify_attempt_cost(job, cost, admission=admission)
         self.assertTrue(readback["admission_and_reservation_identity_bound"])
         self.assertTrue(readback["owned_wait_domain_reaped"])
+        self.assertTrue(readback["caller_wait4_integer_math_verified"])
+        self.assertFalse(readback["raw_cpu_provenance_authenticated"])
         for flag in funded.FALSE_FLAGS:
             self.assertIs(readback[flag], False)
         return cost
@@ -342,9 +344,10 @@ class FundedOwnedExecutionTests(unittest.TestCase):
 
     def test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request(self):
         job, materials, admission = self.fixture()
-        with self.assertRaisesRegex(ValueError, "requires cost v4"):
-            evaluation.verify_attempt_cost(job, {"schema": "trnm-isolated-circuit-evaluation-cost-v3"},
-                                           admission=admission)
+        for version in (1, 2, 3, 4):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "exact cost epoch"):
+                evaluation.verify_attempt_cost(job, {"schema": f"trnm-isolated-circuit-evaluation-cost-v{version}"},
+                                               admission=admission)
         admission["schema"] = "trnm-isolated-circuit-evaluation-request-v1"
         self.save(job / "ADMISSION.json", admission)
         with self.assertRaisesRegex(ValueError, "historical admissions are read-only"):
@@ -375,6 +378,60 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         self.assertIsInstance(attempt["cpu_ns"], int)
         self.assertFalse((job / "COST.json").exists())
         self.assertFalse((job / "DELIVERY.json").exists())
+
+    def test_old_owned_admission_cannot_reuse_the_fresh_raw_policy_live(self):
+        job, materials, admission = self.fixture()
+        admission["schema"] = "trnm-isolated-circuit-evaluation-request-v2"
+        admission["output_schema"] = "trnm-isolated-circuit-evaluation-delivery-v2"
+        self.save(job / "ADMISSION.json", admission)
+        with self.assertRaisesRegex(ValueError, "legacy funded owned admissions are read-only"):
+            evaluation.execute(job, materials)
+        self.assertFalse((job / funded.INTENT_FILE).exists())
+        self.assertFalse((job / funded.DIRECTORY).exists())
+
+    def test_original_f311_cost_v4_archive_remains_read_only_without_raw_cpu_scope(self):
+        import stat
+        import zipfile
+        archive = ROOT / "evidence/funded-owned-evaluation-20261130-d965/ci-f311e000/GITHUB_RUN_46548517991.zip"
+        self.assertEqual(evaluation.sha(archive.read_bytes()),
+                         "b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb")
+        extracted = self.root / "legacy-archive"
+        extracted.mkdir()
+        names, expanded, files = set(), 0, 0
+        with zipfile.ZipFile(archive) as source:
+            for info in source.infolist():
+                from pathlib import PurePosixPath
+                path = PurePosixPath(info.filename)
+                self.assertFalse(path.is_absolute())
+                self.assertTrue(all(part not in ("..", ".", "") for part in path.parts))
+                self.assertNotIn(chr(92), info.filename)
+                self.assertNotIn(info.filename, names)
+                names.add(info.filename)
+                self.assertIn(stat.S_IFMT(info.external_attr >> 16), (0, stat.S_IFREG, stat.S_IFDIR))
+                self.assertFalse(info.flag_bits & 1)
+                target = extracted / path
+                if info.is_dir():
+                    target.mkdir(parents=True, exist_ok=True)
+                    continue
+                files += 1
+                expanded += info.file_size
+                self.assertLessEqual(files, 1500)
+                self.assertLessEqual(info.file_size, 64 * 1024 * 1024)
+                self.assertLessEqual(expanded, 256 * 1024 * 1024)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("xb") as output:
+                    output.write(source.read(info))
+        self.assertEqual(files, 1231)
+        job = extracted / "native/paid"
+        cost_before = (job / "COST.json").read_bytes()
+        report = evaluation.verify(job)
+        self.assertEqual(report["development_units"], 2000)
+        self.assertFalse(report["cost_scope"]["caller_wait4_integer_math_verified"])
+        self.assertFalse(report["cost_scope"]["raw_cpu_provenance_authenticated"])
+        self.assertFalse(report["cost_scope"]["execution_authenticated"])
+        with self.assertRaisesRegex(ValueError, "legacy funded owned admissions are read-only"):
+            evaluation.execute(job, extracted)
+        self.assertEqual((job / "COST.json").read_bytes(), cost_before)
 
 
 if __name__ == "__main__":

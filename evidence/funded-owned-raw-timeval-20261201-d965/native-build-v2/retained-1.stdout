@@ -1,0 +1,7 @@
+
+running 1 test
+{"actual_consumer_use_verified": false, "checked_evaluation_files": 12, "consensus_credit_authorized": false, "current_branch_membership_authenticated": false, "evaluation_mode": "paired", "learning_improvement_bonus": false, "native_development_fee_verified": false, "native_transition_replayed": false, "payment_signatures_verified": false, "schema": "trnm.development-evaluation-public-summary.v2", "scope": "archived_development_evaluation", "settlement_authorized": false, "signed_development_payment_bindings_consistent": true, "status": "CONSISTENT_ARCHIVED_STATEMENTS"}
+test circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.20s
+

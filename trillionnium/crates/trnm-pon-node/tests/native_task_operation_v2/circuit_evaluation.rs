@@ -29,6 +29,7 @@ fn digest(value: &Value) -> Hash {
 fn var(name: &str) -> String {
     env::var(name).unwrap_or_else(|_| panic!("missing {name}"))
 }
+#[derive(Clone, Copy)]
 struct EvaluationCase {
     test_script: &'static str,
     prepare_mode: &'static str,
@@ -43,7 +44,7 @@ const CIRCUIT: EvaluationCase = EvaluationCase {
     prepare_mode: "prepare",
     input_environment: "TRNM_DEV_PAIRED_REQUEST_SHA256",
     model_environment: "TRNM_DEV_CIRCUIT_SHA256",
-    namespace: "dev-circuit-evaluation",
+    namespace: "dev-circuit-owned-timeval-v1",
     work: b"paired offline inference",
     delivered_input: "paired_request",
 };
@@ -61,13 +62,13 @@ const PAIRED: EvaluationCase = EvaluationCase {
     prepare_mode: "prepare",
     input_environment: "TRNM_DEV_PAIRED_REQUEST_SHA256",
     model_environment: "TRNM_DEV_PAIRED_MODEL_SHA256",
-    namespace: "dev-plain-paired-intake-evaluation",
+    namespace: "dev-plain-paired-owned-timeval-v1",
     work: b"one released plain-model request and frozen retention",
     delivered_input: "paired_request",
 };
 const BOUND_PAIRED: EvaluationCase = EvaluationCase {
     prepare_mode: "prepare-bound",
-    namespace: "dev-bound-paired-loop-evaluation-v2",
+    namespace: "dev-bound-paired-owned-timeval-v1",
     work: b"one identity-bound released plain-model request and frozen retention",
     ..PAIRED
 };
@@ -80,12 +81,12 @@ impl EvaluationCase {
 fn bound_evaluation_schemas(identity: &Value) -> Option<(&'static str, &'static str)> {
     match identity["schema"].as_str() {
         Some("hepta.paired-learning.loop-identity.v1") => Some((
-            "trnm-isolated-bound-paired-evaluation-request-v4",
-            "trnm-isolated-bound-paired-evaluation-delivery-v4",
+            "trnm-isolated-bound-paired-evaluation-request-v6",
+            "trnm-isolated-bound-paired-evaluation-delivery-v6",
         )),
         Some("hepta.paired-learning.loop-identity.v2") => Some((
-            "trnm-isolated-bound-paired-evaluation-request-v5",
-            "trnm-isolated-bound-paired-evaluation-delivery-v5",
+            "trnm-isolated-bound-paired-evaluation-request-v7",
+            "trnm-isolated-bound-paired-evaluation-delivery-v7",
         )),
         _ => None,
     }
@@ -93,7 +94,7 @@ fn bound_evaluation_schemas(identity: &Value) -> Option<(&'static str, &'static 
 
 #[test]
 fn bound_identity_versions_select_exact_request_and_delivery_namespaces() {
-    for (version, request_version) in [("v1", "v4"), ("v2", "v5")] {
+    for (version, request_version) in [("v1", "v6"), ("v2", "v7")] {
         let identity = json!({"schema": format!("hepta.paired-learning.loop-identity.{version}")});
         let (request, delivery) = bound_evaluation_schemas(&identity).unwrap();
         assert_eq!(
@@ -213,20 +214,41 @@ fn funded_evaluation(case: &EvaluationCase) {
 }
 
 fn funded_evaluation_with_model_control(case: &EvaluationCase, reject_model_mismatch: bool) {
-    funded_evaluation_controls(case, reject_model_mismatch, false);
+    funded_evaluation_controls(case, reject_model_mismatch, CostTamper::None);
 }
 
 #[test]
 #[ignore = "requires the original pinned Circuit and offline Python; performs evaluation then forges only the untrusted COST and delivery hash"]
 fn funded_circuit_rehashed_cost_refuses_before_native_charge() {
-    funded_evaluation_controls(&CIRCUIT, false, true);
+    funded_evaluation_controls(&CIRCUIT, false, CostTamper::CostOnly);
+}
+
+#[test]
+#[ignore = "requires the original pinned Circuit and offline Python; actually runs then rehashes all counters while preserving original raw timeval bytes"]
+fn funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge() {
+    funded_evaluation_controls(&CIRCUIT, false, CostTamper::Coordinated);
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum CostTamper {
+    None,
+    CostOnly,
+    Coordinated,
+}
+
+fn replace_control_json(path: &Path, value: &Value) {
+    let mut raw = serde_json::to_vec(value).unwrap();
+    raw.push(b'\n');
+    fs::write(path, raw).unwrap();
 }
 
 fn funded_evaluation_controls(
     case: &EvaluationCase,
     reject_model_mismatch: bool,
-    tamper_cost_after_execution: bool,
+    cost_tamper: CostTamper,
 ) {
+    let tamper_cost_after_execution = cost_tamper != CostTamper::None;
+    let coordinated = cost_tamper == CostTamper::Coordinated;
     assert!(!(reject_model_mismatch && tamper_cost_after_execution));
     let job = PathBuf::from(var("TRNM_DEV_EVAL_JOB"));
     assert!(job.is_absolute(), "supply a fresh absolute output path");
@@ -387,20 +409,33 @@ fn funded_evaluation_controls(
     let original_cost_hash = file_digest(&job.join("COST.json"));
     let original_cpu = read(&job.join("COST.json"))["cpu_ns"].as_u64().unwrap();
     if tamper_cost_after_execution {
-        // The existing Python process has exited successfully. Rehashing both
-        // caller-controlled files satisfies the prior Rust hash checks, but
-        // cannot replace the bound original attempt and collector statements.
+        // Python completed the genuine original evaluation. These mutations
+        // affect only its retained untrusted statements after actual execution.
         assert_eq!(case.test_script, CIRCUIT.test_script);
+        let forged = original_cpu
+            .checked_add(if coordinated { 1_000 } else { 1 })
+            .unwrap();
         let mut changed = read(&job.join("COST.json"));
-        changed["cpu_ns"] = json!(original_cpu.checked_add(1).unwrap());
-        let mut raw = serde_json::to_vec(&changed).unwrap();
-        raw.push(b'\n');
-        fs::write(job.join("COST.json"), raw).unwrap();
+        changed["cpu_ns"] = json!(forged);
+        if coordinated {
+            let measurement_path = job.join("owned-evaluation/MEASUREMENT_RESULT.json");
+            let mut measurement = read(&measurement_path);
+            let original_wait4 = measurement["caller_wait4"].clone();
+            measurement["cpu_ns"] = json!(forged);
+            replace_control_json(&measurement_path, &measurement);
+            assert_eq!(read(&measurement_path)["caller_wait4"], original_wait4);
+            let attempt_path = job.join("EVALUATION_ATTEMPT.json");
+            let mut attempt = read(&attempt_path);
+            attempt["cpu_ns"] = json!(forged);
+            attempt["measurement_result_sha256"] =
+                json!(hex::encode(file_digest(&measurement_path)));
+            replace_control_json(&attempt_path, &attempt);
+            changed["evaluation_attempt_sha256"] = json!(hex::encode(file_digest(&attempt_path)));
+        }
+        replace_control_json(&job.join("COST.json"), &changed);
         let mut delivered = read(&job.join("DELIVERY.json"));
         delivered["cost_sha256"] = json!(hex::encode(file_digest(&job.join("COST.json"))));
-        let mut raw = serde_json::to_vec(&delivered).unwrap();
-        raw.push(b'\n');
-        fs::write(job.join("DELIVERY.json"), raw).unwrap();
+        replace_control_json(&job.join("DELIVERY.json"), &delivered);
     }
     let delivery_path = job.join("DELIVERY.json");
     let delivered = read(&delivery_path);
@@ -420,7 +455,7 @@ fn funded_evaluation_controls(
     assert_eq!(metered["evaluated_examples"], examples);
     let used = if case.test_script == HISTORY.test_script {
         // The separate historical-A family retains its original explicit path.
-        // It cannot enter or acquire the new paired COST v4 validation scope.
+        // It cannot enter or acquire the new paired COST v5 validation scope.
         assert!(!tamper_cost_after_execution);
         reported
     } else {
@@ -431,7 +466,14 @@ fn funded_evaluation_controls(
                 Ok(_) => panic!("rehashing an untrusted CPU claim must not authorize native costs"),
                 Err(reason) => reason,
             };
-            assert_eq!(reason, "OWNED_COST_COUNTERS");
+            assert_eq!(
+                reason,
+                if coordinated {
+                    "OWNED_COST_RAW_TIMEVAL_CPU"
+                } else {
+                    "OWNED_COST_COUNTERS"
+                }
+            );
             let unchanged = store.snapshot(claim).unwrap();
             assert!(unchanged.costs.is_none());
             assert!(unchanged.completion.is_none());
@@ -466,7 +508,10 @@ fn funded_evaluation_controls(
             write(
                 &job.join("NATIVE_COST_REFUSAL.json"),
                 json!({
-                    "schema":"trnm-native-owned-cost-counter-refusal-v1",
+                    "schema":if coordinated { "trnm-native-owned-raw-timeval-refusal-v1" }
+                             else { "trnm-native-owned-cost-counter-refusal-v1" },
+                    "all_high_level_counters_rehashed":coordinated,
+                    "original_caller_wait4_bytes_preserved":coordinated,
                     "request":hex::encode(request),"task":hex::encode(task),"claim":hex::encode(claim),
                     "operation":hex::encode(operation),"candidate":hex::encode(terms.model),
                     "reason":reason,"original_cost_sha256":hex::encode(original_cost_hash),
@@ -582,7 +627,23 @@ fn reobserve(case: &EvaluationCase, directory_name: &str) {
         serde_json::from_value(reservation["terms"].clone()).unwrap();
     assert_eq!(terms.request, file_digest(&root.join("ADMISSION.json")));
     let cfg = settings();
-    let bind = evaluation_binding(case, &cfg, &terms, &admission);
+    // These fixed archives are read-only observations of their original signed
+    // domains. Fresh raw-timeval calls keep their distinct live namespaces.
+    let mut retained_case = *case;
+    retained_case.namespace = match (case.test_script, admission["schema"].as_str()) {
+        ("dev_circuit_evaluation.py", Some("trnm-isolated-circuit-evaluation-request-v1")) => {
+            "dev-circuit-evaluation"
+        }
+        (
+            "dev_historical_evaluation.py",
+            Some("trnm-isolated-historical-evaluation-request-v1"),
+        ) => "dev-historical-evaluation",
+        ("dev_intake_evaluation.py", Some("trnm-isolated-plain-paired-evaluation-request-v1")) => {
+            "dev-plain-paired-intake-evaluation"
+        }
+        _ => panic!("unsupported read-only retained native evaluation namespace"),
+    };
+    let bind = evaluation_binding(&retained_case, &cfg, &terms, &admission);
     let directory = tempfile::tempdir().unwrap();
     let node_path = directory.path().join("node");
     fs::create_dir(&node_path).unwrap();

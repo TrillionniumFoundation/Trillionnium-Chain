@@ -7,6 +7,7 @@ on:
       - scripts/dev_circuit_evaluation.py
       - scripts/dev_funded_owned_evaluation.py
       - scripts/dev_owned_evaluation.py
+      - scripts/dev_owned_wait4_timeval.py
       - scripts/w1_owned_process_collector_v1.py
       - scripts/dev_loop_identity.py
       - scripts/dev_intake_evaluation.py
@@ -20,6 +21,7 @@ on:
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs
       - evidence/funded-owned-evaluation-20261130-d965/**
+      - evidence/funded-owned-raw-timeval-20261201-d965/**
 
 permissions:
   contents: read
@@ -93,6 +95,7 @@ jobs:
             config
             trillionnium
             evidence/funded-owned-evaluation-20261130-d965
+            evidence/funded-owned-raw-timeval-20261201-d965
             evidence/cell-circuit-funded-evaluation-20261123
             evidence/cell-released-pair-funded-evaluation-20261123
             evidence/cell-historical-funded-evaluation-20261123
@@ -115,6 +118,7 @@ jobs:
           for name in ("controls", "install"):
               (out / name).mkdir()
           values = dict(WORK_ROOT=str(out), TRNM_DEV_FUNDED_CONTROL_ROOT=str(out / "controls"),
+                        TRNM_DEV_OWNED_CONTROL_ROOT=str(out / "owned-controls"),
                         CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"))
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
               for key, value in values.items():
@@ -129,6 +133,8 @@ jobs:
           print(json.dumps(record, sort_keys=True))
           raise SystemExit(result.returncode)
           PY
+      - name: Verify the exact C header and raw wait4 ABI
+        run: python3 -I -B evidence/funded-owned-raw-timeval-20261201-d965/run_abi_probe.py "$WORK_ROOT/raw-abi"
       - name: Check the original project and full development contracts
         run: |
           bash scripts/project-preflight.sh --audit
@@ -146,7 +152,7 @@ jobs:
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"
       - name: Install the original pinned Rust toolchain
         run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
-      - name: Execute native binding controls, original fee, and both native refusals
+      - name: Execute original fee, raw integer binding, and all native refusals
         run: |
           python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
           git diff --exit-code
@@ -158,6 +164,10 @@ jobs:
           path: |
             ${{ env.WORK_ROOT }}/ENVIRONMENT.json
             ${{ env.WORK_ROOT }}/controls/
+            ${{ env.WORK_ROOT }}/raw-abi/
+            ${{ env.WORK_ROOT }}/owned-controls/test_raw_epoch_uses_real_libc_wait_and_includes_waited_grandchild/out/
+            ${{ env.WORK_ROOT }}/owned-controls/test_raw_epoch_adopts_detached_unreaped_cpu_once/out/
+            ${{ env.WORK_ROOT }}/owned-controls/test_raw_failed_exit_retains_real_integer_usage_without_success/out/
             ${{ env.WORK_ROOT }}/restored/
             ${{ env.WORK_ROOT }}/install/
             ${{ env.WORK_ROOT }}/native/

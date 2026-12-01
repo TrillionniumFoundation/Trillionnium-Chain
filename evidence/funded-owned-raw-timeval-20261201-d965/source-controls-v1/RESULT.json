@@ -1,0 +1,56 @@
+[
+  {
+    "command": [
+      "/usr/bin/bash",
+      "scripts/project-preflight.sh",
+      "--audit"
+    ],
+    "cwd": "/tmp/chain-raw-owned-cost-20261201-d965",
+    "name": "preflight",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "85a74edff86b82bea25a68a294f74ce9fdf1e38f2c8f235d7ca83f4a8677b0c9",
+    "timed_out": false,
+    "wall_ns": 31864865
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_dev_owned_evaluation",
+      "-v"
+    ],
+    "cwd": "/tmp/chain-raw-owned-cost-20261201-d965/scripts",
+    "name": "owned",
+    "returncode": 0,
+    "stderr_sha256": "8207f3ac0f27b4769520d43de8c8bd23cefa6351e264a6e475fc7dc3cd48f17d",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "wall_ns": 5172195950
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_policy_preserves_real_venv_invocation_and_configuration",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_isolated_payload_still_runs_unbound_installed_site_startup",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_reserved_admission_and_policy_changes_refuse_before_any_launch",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_model_evaluation_source_and_contract_wire_must_match_reservation",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_old_owned_admission_cannot_reuse_the_fresh_raw_policy_live",
+      "test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_original_f311_cost_v4_archive_remains_read_only_without_raw_cpu_scope",
+      "-v"
+    ],
+    "cwd": "/tmp/chain-raw-owned-cost-20261201-d965/scripts",
+    "name": "funded-nodispatch",
+    "returncode": 0,
+    "stderr_sha256": "6035adb78644fee10c7f62f5054a6c368e3f912ecd883a09aec2a95b9e368299",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "wall_ns": 614987373
+  }
+]
