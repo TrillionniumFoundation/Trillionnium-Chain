@@ -1,0 +1,117 @@
+[
+  {
+    "command": [
+      "/home/qian-qi/.cargo/bin/rustfmt",
+      "+1.95.0",
+      "--edition",
+      "2021",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs"
+    ],
+    "returncode": 0,
+    "stage": "format",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wall_ns": 31668245
+  },
+  {
+    "command": [
+      "/usr/bin/bash",
+      "scripts/project-preflight.sh",
+      "--audit"
+    ],
+    "returncode": 0,
+    "stage": "preflight",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+    "wall_ns": 31752683
+  },
+  {
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/tmp/chain-native-cost-validation-20261201-d965/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stage": "build",
+    "stderr_sha256": "1ec9819991a0bb0ec8892e77deb845ba30b5ffe1344a275a977c4e3b4af46ab4",
+    "stdout_sha256": "2408a391a90fd010346f06c592ba5816dc7e01b0294085a4099483e6bebfbe9c",
+    "wall_ns": 179349043471
+  },
+  {
+    "command": [
+      "/tmp/chain-native-cost-validation-build-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "funded_owned_cost::",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "native-controls",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1a2def5648ce3b63ff92ff74648c4b667f325ce8c0fccdc72fc8f809fb0535eb",
+    "wall_ns": 3731517
+  },
+  {
+    "command": [
+      "/tmp/chain-native-cost-validation-build-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::bound_identity_versions_select_exact_request_and_delivery_namespaces",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6b83ba401a508bf42aac24c78d383ed7f657c05b2798e4434feafa2e283acd0e",
+    "wall_ns": 3480579
+  },
+  {
+    "command": [
+      "/tmp/chain-native-cost-validation-build-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7ac0a7fabc17d127e2a7f2fc9541d435c78d697e00d023e9aaed5fd1eb65bdde",
+    "wall_ns": 214008832
+  },
+  {
+    "command": [
+      "/tmp/chain-native-cost-validation-build-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_historical_a_reopens_the_same_native_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "2b96f543c8f65df9f37cac115b40f7d1dc4f0e04fdba8d71528ca9b794b03373",
+    "wall_ns": 214379244
+  },
+  {
+    "command": [
+      "/tmp/chain-native-cost-validation-build-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "371b2496843838159458dbd47804574d20f4807c9cc52218f5d29ffd4ff9b0ad",
+    "wall_ns": 214533754
+  }
+]

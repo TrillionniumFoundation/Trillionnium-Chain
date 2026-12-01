@@ -16,7 +16,9 @@ on:
       - scripts/cell_adoption_readback.py
       - scripts/test_dev_*.py
       - scripts/test_dev_funded_owned_evaluation.py
+      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
+      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs
       - evidence/funded-owned-evaluation-20261130-d965/**
 
 permissions:
@@ -130,6 +132,7 @@ jobs:
       - name: Check the original project and full development contracts
         run: |
           bash scripts/project-preflight.sh --audit
+          python3 -B scripts/refresh_distributed_source_inventory.py --check
           python3 -B -m unittest discover -s scripts -p 'test_dev_*.py' -v
           python3 -B -m unittest discover -s scripts -p 'test_pft_*.py' -v
           git diff --exit-code
@@ -143,7 +146,7 @@ jobs:
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"
       - name: Install the original pinned Rust toolchain
         run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
-      - name: Execute the original native fee and signed-reservation refusal
+      - name: Execute native binding controls, original fee, and both native refusals
         run: |
           python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
           git diff --exit-code

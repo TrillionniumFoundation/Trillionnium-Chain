@@ -8877,6 +8877,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/learning_contract.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),

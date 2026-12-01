@@ -1,3 +1,58 @@
+# 2026-12-01 — Prospective native funded COST v4 binding guard
+
+Continue from exact #1050 head `2584d44e1c71d5bdb664ba9c793265c642540c6a`
+(tree `64834b2c592d32eae39fa640e012d2243be0d08c`). That head's native
+full lane 46551137950, paired-contract lane 46551137662 and current declared
+source lane 46551137788 actually completed success. Preserve the separate
+original f311 payment and its exact artifact; neither result qualifies this
+new source.
+
+Insert independent bounded Rust validation in the actual existing development
+native funded consumer before record_costs. Bind signed admission/native terms,
+candidate, paired request, source, task/claim/operation, frozen manifests/family,
+compiled evaluator sources and original policy/caps to COST v4, funded attempt,
+measurement profile, operator and collector records, owned identities, ECHILD,
+events/streams, cold-arm result and delivery. Strict JSON and unsigned costs
+refuse duplicate/nonfinite/bool/float ambiguity. The actual Rust-spawned Python
+PID is expected, not adopted from an archive. Active paired families reject old
+namespaces; the separate historical family keeps only its original explicit
+path. No public consensus or generic M12 acceptance rule is changed.
+
+Predeclare a genuine post-execution native refusal: after the original Python
+model succeeds, change CPU by one and rehash DELIVERY. Existing outer checks
+must pass, but the new guard must refuse before costs. Cold-reopened Node/M12
+must retain its original checkpoint/funding row and all 2,000 reserved units,
+with no costs, completion, delivery or payment. No refund is claimed. Require
+a new real paid/NoGain case and signed-model refusal at this stage's exact
+source. Existing successes are not substituted for those executions.
+
+Use fresh sidecar epoch trnm-funded-owned-native-cost-validation-v1. Original
+measurement v2 lacks the caller's raw wait4 timeval integers, so charged CPU
+is cross-checked but not independently reconstructed. Do not add collector
+wait rows to the already inclusive charged total or relabel binary64-derived
+microseconds as original kernel integers. Execution provenance, installed
+site/dependency closure, physical/full-pipeline cost, authenticated users,
+actual consumer use, useful learning, consensus and production authority stay
+unqualified. The original tiny Circuit is not the Q24 Cell family.
+
+Local controller start and exact same-key reconciliation timed out; subsequently
+the same intended job's fresh output showed rustfmt and preflight exit 0 and
+the original-profile build in progress. The later complete RESULT recorded
+build exit 0 in 179,349,043,471 ns, three new ordinary controls passing and four
+original namespace/archive compatibility cases passing. The guard at that
+build was SHA-256 74c37b634b6662cc878b8d5d9454f87aaaf272b1dfa2f86a15e62407cd5c4a21.
+Controller terminal state remains UNKNOWN; no new key replayed that work. The
+subsequent frozen-manifest/family raw-member check is a distinct source change
+and needs the current exact-head execution. Preserve actual logs and source
+hashes without assigning the earlier controls to the later bytes.
+The new paid/refusal qualification is pending at this prospective publication.
+
+Refresh the unchanged native source inventory for the added Rust module and
+rebind only that already-declared inventory path and this existing plan. Frozen
+2,613 pins, 34 additions, 2,647 union paths and HOLD qualifications stay intact.
+Details and scope are in
+[evidence](../../evidence/funded-owned-native-binding-20261201-d965/README.md).
+
 # 2026-12-01 — Original funded owned execution and native development fee observed
 
 Exact source `f311e0006304a63498d601d3b62fd541c8004c0d`, tree

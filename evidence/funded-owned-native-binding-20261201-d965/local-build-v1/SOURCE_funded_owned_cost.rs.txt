@@ -1,0 +1,976 @@
+//! Independent native validation of retained funded COST v4 bindings.
+//!
+//! This guard runs before native record_costs in the controlled development
+//! consumer. It validates bounded statements, not physical execution provenance.
+//! V2 measurement does not retain the caller's raw wait4 timeval. Consequently
+//! charged CPU is cross-checked, never claimed to be independently reconstructed.
+use super::*;
+use serde::de::{self, MapAccess, SeqAccess, Visitor};
+use serde::{Deserialize, Deserializer};
+use serde_json::{json, Map, Number, Value};
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+use std::fs::{self, OpenOptions};
+use std::io::Read;
+#[cfg(unix)]
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+
+const MAX_JSON: usize = 4 * 1024 * 1024;
+const MAX_TOTAL: usize = 128 * 1024 * 1024;
+const CPU_SCOPE: &str =
+    "wait4 owned collector PID plus descendants it reaped; excludes caller preparation and GPU";
+const OWNED_FALSE: &str = "execution_authenticated funded_contract_bound cpu_budget_enforced cost_completeness_verified payment_authorized final_use_authorized production_activation may_dispatch_again";
+const FUNDED_FALSE: &str = "execution_authenticated payment_signatures_verified native_transition_replayed current_branch_membership_authenticated native_payment_verified settlement_authorized learning_reward_authorized consensus_credit_authorized cost_completeness_verified hard_cpu_quota_enforced production_activation may_dispatch_again";
+const BOOTSTRAP: &str = "import os,runpy,sys;os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1');sys.path.insert(0,sys.argv[1]);os.environ['PYTHONPATH']=sys.argv[1];sys.argv=['paired_cold',*sys.argv[2:]];runpy.run_module('cell_experiments.paired_cold',run_name='__main__')";
+const RECEIPT: &str = "trnm-funded-owned-native-cost-validation-v1";
+type Checked<T> = Result<T, String>;
+
+fn need(ok: bool, code: &str) -> Checked<()> {
+    if ok {
+        Ok(())
+    } else {
+        Err(code.to_owned())
+    }
+}
+fn sha(raw: &[u8]) -> String {
+    hex::encode(Sha256::digest(raw))
+}
+fn object(value: &Value) -> Checked<&Map<String, Value>> {
+    value
+        .as_object()
+        .ok_or_else(|| "OWNED_COST_OBJECT".to_owned())
+}
+fn string(value: &Value) -> Checked<&str> {
+    value.as_str().ok_or_else(|| "OWNED_COST_STRING".to_owned())
+}
+fn uint(value: &Value) -> Checked<u64> {
+    value
+        .as_u64()
+        .ok_or_else(|| "OWNED_COST_INTEGER".to_owned())
+}
+fn pin(value: &Value) -> Checked<&str> {
+    let s = string(value)?;
+    need(
+        s.len() == 64
+            && s != "0".repeat(64)
+            && s.bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
+        "OWNED_COST_PIN",
+    )?;
+    Ok(s)
+}
+fn fields(value: &Value, expected: &str) -> Checked<()> {
+    let actual: BTreeSet<&str> = object(value)?.keys().map(String::as_str).collect();
+    let expected: BTreeSet<&str> = expected.split_whitespace().collect();
+    need(actual == expected, "OWNED_COST_FIELDS")
+}
+fn false_fields(value: &Value, names: &str) -> Checked<()> {
+    for name in names.split_whitespace() {
+        need(value[name].as_bool() == Some(false), "OWNED_COST_AUTHORITY")?;
+    }
+    Ok(())
+}
+fn bounded(value: &Value, low: u64, high: u64) -> Checked<u64> {
+    let number = uint(value)?;
+    need((low..=high).contains(&number), "OWNED_COST_RANGE")?;
+    Ok(number)
+}
+
+struct Strict(Value);
+impl<'de> Deserialize<'de> for Strict {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct StrictVisitor;
+        impl<'de> Visitor<'de> for StrictVisitor {
+            type Value = Strict;
+            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                f.write_str("finite JSON without duplicate object keys")
+            }
+            fn visit_bool<E: de::Error>(self, v: bool) -> Result<Strict, E> {
+                Ok(Strict(Value::Bool(v)))
+            }
+            fn visit_i64<E: de::Error>(self, v: i64) -> Result<Strict, E> {
+                Ok(Strict(v.into()))
+            }
+            fn visit_u64<E: de::Error>(self, v: u64) -> Result<Strict, E> {
+                Ok(Strict(v.into()))
+            }
+            fn visit_f64<E: de::Error>(self, v: f64) -> Result<Strict, E> {
+                Number::from_f64(v)
+                    .map(|n| Strict(Value::Number(n)))
+                    .ok_or_else(|| E::custom("nonfinite number"))
+            }
+            fn visit_str<E: de::Error>(self, v: &str) -> Result<Strict, E> {
+                Ok(Strict(Value::String(v.to_owned())))
+            }
+            fn visit_string<E: de::Error>(self, v: String) -> Result<Strict, E> {
+                Ok(Strict(Value::String(v)))
+            }
+            fn visit_unit<E: de::Error>(self) -> Result<Strict, E> {
+                Ok(Strict(Value::Null))
+            }
+            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Strict, A::Error> {
+                let mut values = Vec::new();
+                while let Some(Strict(value)) = seq.next_element()? {
+                    if values.len() >= 65_536 {
+                        return Err(de::Error::custom("array limit"));
+                    }
+                    values.push(value);
+                }
+                Ok(Strict(Value::Array(values)))
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Strict, A::Error> {
+                let mut values = Map::new();
+                while let Some(key) = map.next_key::<String>()? {
+                    if values.len() >= 8192 || values.contains_key(&key) {
+                        return Err(de::Error::custom("duplicate key or object limit"));
+                    }
+                    let Strict(value) = map.next_value()?;
+                    values.insert(key, value);
+                }
+                Ok(Strict(Value::Object(values)))
+            }
+        }
+        deserializer.deserialize_any(StrictVisitor)
+    }
+}
+fn parse(raw: &[u8]) -> Checked<Value> {
+    serde_json::from_slice::<Strict>(raw)
+        .map(|v| v.0)
+        .map_err(|_| "OWNED_COST_JSON".to_owned())
+}
+
+// Extract an already strictly parsed top-level value without reformatting its
+// float spelling. Existing Python policy hashes cover those exact canonical
+// bytes; no binary64-to-decimal equivalence or new JSON numeric domain is assumed.
+fn whitespace(raw: &[u8], cursor: &mut usize) {
+    while *cursor < raw.len() && raw[*cursor].is_ascii_whitespace() {
+        *cursor += 1;
+    }
+}
+fn string_end(raw: &[u8], start: usize) -> Checked<usize> {
+    need(raw.get(start) == Some(&b'"'), "OWNED_COST_JSON_SPAN")?;
+    let mut i = start + 1;
+    while i < raw.len() {
+        match raw[i] {
+            b'"' => return Ok(i + 1),
+            b'\\' => i += 2,
+            _ => i += 1,
+        }
+    }
+    Err("OWNED_COST_JSON_SPAN".to_owned())
+}
+fn value_end(raw: &[u8], start: usize) -> Checked<usize> {
+    match raw.get(start) {
+        Some(b'"') => string_end(raw, start),
+        Some(b'{') | Some(b'[') => {
+            let mut depth = 1usize;
+            let mut i = start + 1;
+            while i < raw.len() {
+                match raw[i] {
+                    b'"' => {
+                        i = string_end(raw, i)?;
+                        continue;
+                    }
+                    b'{' | b'[' => depth += 1,
+                    b'}' | b']' => {
+                        depth -= 1;
+                        if depth == 0 {
+                            return Ok(i + 1);
+                        }
+                    }
+                    _ => {}
+                }
+                i += 1;
+            }
+            Err("OWNED_COST_JSON_SPAN".to_owned())
+        }
+        Some(_) => {
+            let mut i = start;
+            while i < raw.len() && !raw[i].is_ascii_whitespace() && !b",}]".contains(&raw[i]) {
+                i += 1;
+            }
+            need(i > start, "OWNED_COST_JSON_SPAN")?;
+            Ok(i)
+        }
+        None => Err("OWNED_COST_JSON_SPAN".to_owned()),
+    }
+}
+fn member<'a>(raw: &'a [u8], name: &str) -> Checked<&'a [u8]> {
+    let mut i = 0;
+    whitespace(raw, &mut i);
+    need(raw.get(i) == Some(&b'{'), "OWNED_COST_JSON_SPAN")?;
+    i += 1;
+    loop {
+        whitespace(raw, &mut i);
+        let end = string_end(raw, i)?;
+        let key: String =
+            serde_json::from_slice(&raw[i..end]).map_err(|_| "OWNED_COST_JSON_SPAN".to_owned())?;
+        i = end;
+        whitespace(raw, &mut i);
+        need(raw.get(i) == Some(&b':'), "OWNED_COST_JSON_SPAN")?;
+        i += 1;
+        whitespace(raw, &mut i);
+        let start = i;
+        i = value_end(raw, i)?;
+        if key == name {
+            return Ok(&raw[start..i]);
+        }
+        whitespace(raw, &mut i);
+        need(raw.get(i) == Some(&b','), "OWNED_COST_JSON_MEMBER")?;
+        i += 1;
+    }
+}
+
+struct Inputs {
+    root: std::path::PathBuf,
+    total: usize,
+    pins: BTreeMap<String, String>,
+}
+impl Inputs {
+    fn read(&mut self, relative: &str, limit: usize, empty: bool) -> Checked<Vec<u8>> {
+        let relative_path = Path::new(relative);
+        need(
+            !relative_path.is_absolute()
+                && relative_path
+                    .components()
+                    .all(|c| matches!(c, std::path::Component::Normal(_))),
+            "OWNED_COST_PATH",
+        )?;
+        let mut path = self.root.clone();
+        for component in relative_path.components() {
+            path.push(component.as_os_str());
+            let meta = fs::symlink_metadata(&path).map_err(|_| "OWNED_COST_FILE".to_owned())?;
+            need(!meta.file_type().is_symlink(), "OWNED_COST_FILE")?;
+        }
+        let mut options = OpenOptions::new();
+        options.read(true);
+        #[cfg(unix)]
+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC);
+        #[cfg(not(unix))]
+        return Err("OWNED_COST_UNSUPPORTED_FILE_PROFILE".to_owned());
+        let mut file = options
+            .open(&path)
+            .map_err(|_| "OWNED_COST_FILE".to_owned())?;
+        let before = file.metadata().map_err(|_| "OWNED_COST_FILE".to_owned())?;
+        need(
+            before.is_file() && (empty || before.len() > 0) && before.len() <= limit as u64,
+            "OWNED_COST_FILE_LIMIT",
+        )?;
+        #[cfg(unix)]
+        need(before.nlink() == 1, "OWNED_COST_FILE")?;
+        let mut raw = Vec::new();
+        file.by_ref()
+            .take(limit as u64 + 1)
+            .read_to_end(&mut raw)
+            .map_err(|_| "OWNED_COST_FILE".to_owned())?;
+        let after = file.metadata().map_err(|_| "OWNED_COST_FILE".to_owned())?;
+        let named = fs::symlink_metadata(&path).map_err(|_| "OWNED_COST_FILE".to_owned())?;
+        need(
+            raw.len() as u64 == before.len() && raw.len() <= limit && named.is_file(),
+            "OWNED_COST_FILE_CHANGED",
+        )?;
+        #[cfg(unix)]
+        {
+            let identity = |m: &fs::Metadata| {
+                (
+                    m.dev(),
+                    m.ino(),
+                    m.len(),
+                    m.mtime(),
+                    m.mtime_nsec(),
+                    m.ctime(),
+                    m.ctime_nsec(),
+                    m.nlink(),
+                )
+            };
+            need(
+                identity(&before) == identity(&after) && identity(&before) == identity(&named),
+                "OWNED_COST_FILE_CHANGED",
+            )?;
+        }
+        self.total = self
+            .total
+            .checked_add(raw.len())
+            .ok_or("OWNED_COST_TOTAL")?;
+        need(self.total <= MAX_TOTAL, "OWNED_COST_TOTAL")?;
+        self.pins.insert(relative.to_owned(), sha(&raw));
+        Ok(raw)
+    }
+    fn json(&mut self, name: &str, limit: usize) -> Checked<(Vec<u8>, Value)> {
+        let raw = self.read(name, limit, false)?;
+        let value = parse(&raw)?;
+        Ok((raw, value))
+    }
+}
+
+fn source_bytes() -> [(&'static str, &'static [u8]); 10] {
+    macro_rules! source {
+        ($name:literal) => {
+            (
+                $name,
+                include_bytes!(concat!(
+                    env!("CARGO_MANIFEST_DIR"),
+                    "/../../../scripts/",
+                    $name
+                ))
+                .as_slice(),
+            )
+        };
+    }
+    [
+        source!("dev_circuit_evaluation.py"),
+        source!("dev_intake_evaluation.py"),
+        source!("dev_loop_identity.py"),
+        source!("dev_runtime_artifacts.py"),
+        source!("dev_evaluation_payment.py"),
+        source!("cell_learning_business_economics.py"),
+        source!("cell_adoption_readback.py"),
+        source!("dev_funded_owned_evaluation.py"),
+        source!("dev_owned_evaluation.py"),
+        source!("w1_owned_process_collector_v1.py"),
+    ]
+}
+fn schemas(admission: &Value) -> Checked<(&'static str, &'static str)> {
+    match admission["schema"].as_str() {
+        Some("trnm-isolated-circuit-evaluation-request-v2") => Ok((
+            "trnm-isolated-circuit-evaluation-delivery-v2",
+            "trnm-isolated-circuit-evaluation-cost-v4",
+        )),
+        Some("trnm-isolated-plain-paired-evaluation-request-v2") => Ok((
+            "trnm-isolated-plain-paired-evaluation-delivery-v2",
+            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        )),
+        Some("trnm-isolated-bound-paired-evaluation-request-v4") => Ok((
+            "trnm-isolated-bound-paired-evaluation-delivery-v4",
+            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        )),
+        Some("trnm-isolated-bound-paired-evaluation-request-v5") => Ok((
+            "trnm-isolated-bound-paired-evaluation-delivery-v5",
+            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        )),
+        _ => Err("OWNED_COST_ACTIVE_FAMILY".to_owned()),
+    }
+}
+fn birth(value: &Value, boot: &str) -> Checked<(u64, u64)> {
+    fields(value, "boot_id parent pid start_ticks state")?;
+    need(value["boot_id"] == boot, "OWNED_COST_BOOT")?;
+    let pid = bounded(&value["pid"], 1, i32::MAX as u64)?;
+    bounded(&value["parent"], 0, i32::MAX as u64)?;
+    let ticks = bounded(&value["start_ticks"], 1, i64::MAX as u64)?;
+    need(
+        matches!(
+            string(&value["state"])?,
+            "R" | "S" | "D" | "Z" | "X" | "T" | "t" | "I" | "W" | "P"
+        ),
+        "OWNED_COST_BIRTH",
+    )?;
+    Ok((pid, ticks))
+}
+
+pub(super) struct Verified {
+    pub cpu_ns: u64,
+    pub receipt: Value,
+}
+pub(super) fn validate(
+    job: &Path,
+    admission_before: &Value,
+    terms: &FundedServiceContractV1,
+    binding: &NativeTaskOperationBindingV2,
+    evaluator_pid: u32,
+) -> Checked<Verified> {
+    let mut inputs = Inputs {
+        root: job.to_path_buf(),
+        total: 0,
+        pins: BTreeMap::new(),
+    };
+    let (admission_raw, admission) = inputs.json("ADMISSION.json", MAX_JSON)?;
+    need(
+        admission == *admission_before && sha(&admission_raw) == hex::encode(terms.request),
+        "OWNED_COST_SIGNED_ADMISSION",
+    )?;
+    let (delivery_schema, cost_schema) = schemas(&admission)?;
+    need(
+        admission["output_schema"] == delivery_schema
+            && admission["pins"]["candidate"] == hex::encode(terms.model)
+            && admission["pins"]["request"] == hex::encode(terms.input)
+            && admission["source_listing_sha256"] == hex::encode(terms.evaluation_protocol),
+        "OWNED_COST_NATIVE_IDENTITY",
+    )?;
+    let cpu_cap = bounded(&admission["cpu_limit_ns"], 1, u64::MAX)?;
+    let examples = bounded(&admission["evaluated_examples"], 1, u64::MAX)?;
+    need(
+        binding.target_scope == terms.evaluation_protocol
+            && binding.resource_cap
+                == NativeBudgetResourcesV1::Evaluation {
+                    evaluation_cpu_ns: cpu_cap,
+                    evaluated_examples: examples,
+                },
+        "OWNED_COST_NATIVE_BUDGET",
+    )?;
+    for (name, field) in [
+        ("SOURCE.json", "source_listing_sha256"),
+        ("FROZEN.json", "freeze_file_sha256"),
+        ("PAIRED_INPUT.json", "request_file_sha256"),
+    ] {
+        need(
+            sha(&inputs.read(name, 16 * 1024 * 1024, false)?) == pin(&admission[field])?,
+            "OWNED_COST_INPUT_PIN",
+        )?;
+    }
+    let policy = &admission["owned_execution_policy"];
+    fields(policy, "schema command cwd materials request_path python_executable python_elf pyvenv_config_sha256 payload_interpreter_binding unshare_executable wall_limit_ns cleanup_grace_ms max_processes max_log_bytes source_sha256 executable_sha256 supervisor_executable_sha256 original_per_arm_timeout_seconds")?;
+    let policy_raw = member(&admission_raw, "owned_execution_policy")?;
+    need(
+        policy["schema"] == "trnm-funded-paired-owned-policy-v1"
+            && sha(policy_raw) == pin(&admission["owned_execution_policy_sha256"])?,
+        "OWNED_COST_POLICY",
+    )?;
+    let cwd = string(&policy["cwd"])?;
+    need(
+        Path::new(cwd).is_absolute()
+            && !Path::new(cwd)
+                .components()
+                .any(|c| c == std::path::Component::ParentDir),
+        "OWNED_COST_PATH",
+    )?;
+    let wall_cap = bounded(&policy["wall_limit_ns"], 1, 86_400_000_000_000)?;
+    let max_processes = bounded(&policy["max_processes"], 4, 4096)?;
+    let max_log = bounded(&policy["max_log_bytes"], 1024, 16 * 1024 * 1024)? as usize;
+    let cleanup = bounded(&policy["cleanup_grace_ms"], 100, 30_000)?;
+    let sources = object(&policy["source_sha256"])?;
+    need(sources.len() == 10, "OWNED_COST_SOURCE_ROSTER")?;
+    for (name, compiled) in source_bytes() {
+        let expected = sha(compiled);
+        need(
+            policy["source_sha256"][name] == expected
+                && sha(&inputs.read(
+                    &format!("funded-evaluator-sources/{name}"),
+                    MAX_JSON,
+                    false,
+                )?) == expected,
+            "OWNED_COST_COMPILED_SOURCE",
+        )?;
+    }
+    if !policy["pyvenv_config_sha256"].is_null() {
+        need(
+            sha(&inputs.read(
+                "funded-evaluator-sources/payload-pyvenv.cfg",
+                1024 * 1024,
+                false,
+            )?) == pin(&policy["pyvenv_config_sha256"])?,
+            "OWNED_COST_VENV_PIN",
+        )?;
+    }
+    for name in [
+        "python_elf",
+        "python_executable",
+        "materials",
+        "request_path",
+        "unshare_executable",
+    ] {
+        let path = Path::new(string(&policy[name])?);
+        need(
+            path.is_absolute()
+                && !path
+                    .components()
+                    .any(|c| c == std::path::Component::ParentDir),
+            "OWNED_COST_PATH",
+        )?;
+    }
+    for name in ["executable_sha256", "supervisor_executable_sha256"] {
+        pin(&policy[name])?;
+    }
+    let frozen_raw = inputs.read("FROZEN.json", 16 * 1024 * 1024, false)?;
+    need(
+        sha(&frozen_raw) == pin(&admission["freeze_file_sha256"])?,
+        "OWNED_COST_INPUT_PIN",
+    )?;
+    let frozen = parse(&frozen_raw)?;
+    let arm_timeout = policy["original_per_arm_timeout_seconds"]
+        .as_f64()
+        .ok_or("OWNED_COST_ARM_TIMEOUT")?;
+    need(
+        arm_timeout.is_finite()
+            && arm_timeout > 0.0
+            && arm_timeout <= 86400.0
+            && policy["original_per_arm_timeout_seconds"] == frozen["timeout_seconds"],
+        "OWNED_COST_ARM_TIMEOUT",
+    )?;
+    let command = json!([
+        policy["unshare_executable"],
+        "-Urn",
+        "--",
+        policy["python_executable"],
+        "-I",
+        "-B",
+        "-c",
+        BOOTSTRAP,
+        format!("{cwd}/runtime"),
+        format!("{cwd}/PAIRED_INPUT.json"),
+        hex::encode(terms.input),
+        policy["materials"],
+        format!("{cwd}/evaluation")
+    ]);
+    need(
+        policy["command"] == command
+            && policy["request_path"] == format!("{cwd}/PAIRED_INPUT.json")
+            && policy["payload_interpreter_binding"]
+                == "invocation path and ELF revalidated; secondary exec is not descriptor-bound",
+        "OWNED_COST_COMMAND",
+    )?;
+    let command_pin = sha(member(policy_raw, "command")?);
+    let (reservation_raw, reservation) = inputs.json("RESERVATION.json", MAX_JSON)?;
+    need(
+        reservation["terms"] == serde_json::to_value(terms).map_err(|_| "OWNED_COST_TERMS")?
+            && reservation["request"] == hex::encode(terms.request)
+            && reservation["task"] == hex::encode(binding.task)
+            && reservation["claim"] == hex::encode(binding.claim)
+            && reservation["operation"] == hex::encode(binding.operation)
+            && uint(&reservation["reserved_units"])? == terms.budget,
+        "OWNED_COST_RESERVATION",
+    )?;
+    let contract = json!({
+        "admission_sha256": hex::encode(terms.request), "reservation_sha256": sha(&reservation_raw),
+        "native_terms_sha256": sha(member(&reservation_raw, "terms")?),
+        "task":hex::encode(binding.task), "claim":hex::encode(binding.claim),
+        "operation":hex::encode(binding.operation), "candidate_sha256":hex::encode(terms.model),
+        "paired_request_sha256":hex::encode(terms.input), "source_listing_sha256":hex::encode(terms.evaluation_protocol),
+        "freeze_file_sha256":admission["freeze_file_sha256"], "request_file_sha256":admission["request_file_sha256"],
+        "cpu_limit_ns":cpu_cap, "evaluated_examples":examples, "reserved_units":terms.budget });
+    let (cost_raw, cost) = inputs.json("COST.json", 64 * 1024)?;
+    let cost_fields = if cost_schema.contains("-circuit-") {
+        "schema cpu_ns wall_ns cpu_scope evaluated_examples evaluation_attempt_sha256 cost_completeness_verified circuit_work"
+    } else {
+        "schema cpu_ns wall_ns cpu_scope evaluated_examples evaluation_attempt_sha256 cost_completeness_verified"
+    };
+    fields(&cost, cost_fields)?;
+    need(
+        cost["schema"] == cost_schema
+            && cost["cpu_scope"] == CPU_SCOPE
+            && cost["cost_completeness_verified"] == false
+            && uint(&cost["evaluated_examples"])? == examples,
+        "OWNED_COST_COST_SCHEMA",
+    )?;
+    let cpu_ns = bounded(&cost["cpu_ns"], 1, cpu_cap)?;
+    let wall_ns = bounded(&cost["wall_ns"], 1, wall_cap - 1)?;
+    let (funded_intent_raw, funded_intent) = inputs.json("EVALUATION_STARTED.json", MAX_JSON)?;
+    fields(&funded_intent, &format!("schema contract policy_sha256 measurement_profile measurement_profile_sha256 {FUNDED_FALSE}"))?;
+    false_fields(&funded_intent, FUNDED_FALSE)?;
+    need(
+        funded_intent["schema"] == "trnm-funded-paired-owned-intent-v1"
+            && funded_intent["contract"] == contract
+            && funded_intent["policy_sha256"] == admission["owned_execution_policy_sha256"],
+        "OWNED_COST_FUNDED_INTENT",
+    )?;
+    let expected_env =
+        json!({"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C","PYTHONDONTWRITEBYTECODE":"1"});
+    let profile = json!({
+        "schema":"trnm-development-owned-evaluation-profile-v2","scope":"local-operator-execution-only",
+        "request_sha256":hex::encode(terms.request),"wall_limit_ns":wall_cap,"cleanup_grace_ms":cleanup,
+        "max_processes":max_processes,"max_log_bytes":max_log,"command_sha256":command_pin,"cwd":cwd,"environment":{},
+        "executable_sha256":policy["executable_sha256"],"supervisor_executable_sha256":policy["supervisor_executable_sha256"],
+        "collector_source_sha256":policy["source_sha256"]["w1_owned_process_collector_v1.py"],
+        "measurement_source_sha256":policy["source_sha256"]["dev_owned_evaluation.py"],
+        "supervisor_environment":expected_env,"supervisor_isolation_flags":["-I","-S","-B"]});
+    let profile_pin = sha(member(&funded_intent_raw, "measurement_profile")?);
+    need(
+        funded_intent["measurement_profile"] == profile
+            && funded_intent["measurement_profile_sha256"] == profile_pin,
+        "OWNED_COST_PROFILE",
+    )?;
+    let (attempt_raw, attempt) = inputs.json("EVALUATION_ATTEMPT.json", MAX_JSON)?;
+    fields(&attempt, &format!("schema intent_sha256 contract measurement_profile_sha256 measurement_result_sha256 status error_type cpu_ns wall_ns cpu_scope live_handoff_observed collector_wait_domain_reaped original_cpu_cap_satisfied input_and_source_stable {FUNDED_FALSE}"))?;
+    false_fields(&attempt, FUNDED_FALSE)?;
+    need(
+        cost["evaluation_attempt_sha256"] == sha(&attempt_raw)
+            && attempt["schema"] == "trnm-funded-paired-owned-attempt-v1"
+            && attempt["intent_sha256"] == sha(&funded_intent_raw)
+            && attempt["contract"] == contract
+            && attempt["measurement_profile_sha256"] == profile_pin
+            && attempt["status"] == "COMPLETED"
+            && attempt["error_type"].is_null()
+            && attempt["cpu_scope"] == CPU_SCOPE,
+        "OWNED_COST_ATTEMPT",
+    )?;
+    for name in [
+        "live_handoff_observed",
+        "collector_wait_domain_reaped",
+        "original_cpu_cap_satisfied",
+        "input_and_source_stable",
+    ] {
+        need(attempt[name] == true, "OWNED_COST_TERMINAL")?;
+    }
+    need(
+        uint(&attempt["cpu_ns"])? == cpu_ns && uint(&attempt["wall_ns"])? == wall_ns,
+        "OWNED_COST_COUNTERS",
+    )?;
+    let (operator_raw, operator) =
+        inputs.json("owned-evaluation/OPERATOR_INTENT.json", MAX_JSON)?;
+    fields(&operator, &format!("schema scope profile profile_sha256 command started_monotonic_ns deadline_monotonic_ns boot_id owner_identity {OWNED_FALSE}"))?;
+    false_fields(&operator, OWNED_FALSE)?;
+    need(
+        operator["schema"] == "trnm-development-owned-evaluation-intent-v2"
+            && operator["scope"] == "local-operator-execution-only"
+            && operator["profile"] == profile
+            && operator["profile_sha256"] == profile_pin
+            && operator["command"] == command,
+        "OWNED_COST_OPERATOR",
+    )?;
+    let boot = string(&operator["boot_id"])?;
+    let owner = birth(&operator["owner_identity"], boot)?;
+    need(
+        owner.0 == u64::from(evaluator_pid)
+            && uint(&operator["owner_identity"]["parent"])? == u64::from(std::process::id()),
+        "OWNED_COST_ACTUAL_CALLER_PID",
+    )?;
+    let started = bounded(&operator["started_monotonic_ns"], 1, i64::MAX as u64)?;
+    let deadline = started.checked_add(wall_cap).ok_or("OWNED_COST_CLOCK")?;
+    need(
+        uint(&operator["deadline_monotonic_ns"])? == deadline,
+        "OWNED_COST_CLOCK",
+    )?;
+    let (measurement_raw, measurement) =
+        inputs.json("owned-evaluation/MEASUREMENT_RESULT.json", MAX_JSON)?;
+    fields(&measurement, &format!("schema scope status profile_sha256 operator_intent_sha256 collector_returncode collector_pid collector_identity caller_completed_monotonic_ns error_type cpu_ns wall_ns cpu_scope collector_wait_domain_reaped collector_command_success collector_result_sha256 gpu_ns result_is_pre_handoff_snapshot {OWNED_FALSE}"))?;
+    false_fields(&measurement, OWNED_FALSE)?;
+    let completed = uint(&measurement["caller_completed_monotonic_ns"])?;
+    need(
+        attempt["measurement_result_sha256"] == sha(&measurement_raw)
+            && measurement["schema"] == "trnm-development-owned-evaluation-result-v2"
+            && measurement["scope"] == "local-operator-execution-only"
+            && measurement["status"] == "COMPLETED"
+            && measurement["profile_sha256"] == profile_pin
+            && measurement["operator_intent_sha256"] == sha(&operator_raw)
+            && measurement["collector_returncode"] == 0
+            && measurement["error_type"].is_null()
+            && measurement["gpu_ns"].is_null()
+            && measurement["result_is_pre_handoff_snapshot"] == true
+            && measurement["collector_wait_domain_reaped"] == true
+            && measurement["collector_command_success"] == true
+            && measurement["cpu_scope"] == CPU_SCOPE,
+        "OWNED_COST_MEASUREMENT",
+    )?;
+    need(
+        uint(&measurement["cpu_ns"])? == cpu_ns && uint(&measurement["wall_ns"])? == wall_ns,
+        "OWNED_COST_COUNTERS",
+    )?;
+    need(
+        completed >= started && completed < deadline && completed - started == wall_ns,
+        "OWNED_COST_CLOCK",
+    )?;
+    need(
+        !job.join("owned-evaluation/LATE_HANDOFF.json").exists(),
+        "OWNED_COST_LATE_HANDOFF",
+    )?;
+    let collector_birth = birth(&measurement["collector_identity"], boot)?;
+    need(
+        uint(&measurement["collector_pid"])? == collector_birth.0
+            && uint(&measurement["collector_identity"]["parent"])? == owner.0,
+        "OWNED_COST_COLLECTOR_IDENTITY",
+    )?;
+    let (collector_raw, collector) =
+        inputs.json("owned-evaluation/collector/result.json", MAX_JSON)?;
+    let (collector_intent_raw, collector_intent) =
+        inputs.json("owned-evaluation/collector/intent.json", MAX_JSON)?;
+    fields(&collector, "all_historical_descendant_identities_enumerated can_authorize_payment cancellation cause cgroup_after cgroup_before collector_identity collector_wait_domain_reaped command_success_before_handoff completed_monotonic_ns error events final_echild gpu_ns historical_process_tree_reaping_established intent limitations may_dispatch_again original_boot_id original_deadline_monotonic_ns owner_identity process_discovery_mode process_observations records_truncated resource_billing_complete resource_scope result_is_pre_handoff_snapshot root_exec_released root_identity root_returncode schema scope streams wait4_records wrapper_returncode")?;
+    fields(&collector_intent, "can_authorize_payment cgroup_before cleanup_grace_seconds collector_identity command cwd environment executable_sha256 executable_stat gpu_ns initial_wait_domain_empty max_log_bytes_per_stream max_process_records original_boot_id original_deadline_monotonic_ns owner_identity process_discovery_mode schema started_monotonic_ns subreaper_readback")?;
+    need(collector["scope"] == "only children owned/adopted by this surviving single-threaded subreaper in this invocation"
+        && collector["resource_scope"] == "wait4 records include descendants reaped by each waited child; shared cgroup counters are separate and must not be added"
+        && collector["process_discovery_mode"] == "task-children"
+        && collector_intent["process_discovery_mode"] == "task-children",
+        "OWNED_COST_COLLECTOR_SCOPE")?;
+    for group in [&collector["cgroup_before"], &collector["cgroup_after"]] {
+        if group.is_object() {
+            need(
+                group["billing_qualified"] == false,
+                "OWNED_COST_CGROUP_AUTHORITY",
+            )?;
+        }
+    }
+    need(
+        measurement["collector_result_sha256"] == sha(&collector_raw)
+            && collector["schema"] == "TRNM-W1-OWNED-PROCESS-COLLECTOR1/result"
+            && collector_intent["schema"] == "TRNM-W1-OWNED-PROCESS-COLLECTOR1/intent"
+            && collector["intent"]["sha256"] == sha(&collector_intent_raw)
+            && uint(&collector["intent"]["bytes"])? == collector_intent_raw.len() as u64,
+        "OWNED_COST_COLLECTOR_PIN",
+    )?;
+    need(
+        birth(&collector["collector_identity"], boot)? == collector_birth
+            && birth(&collector_intent["collector_identity"], boot)? == collector_birth
+            && birth(&collector["owner_identity"], boot)? == owner
+            && birth(&collector_intent["owner_identity"], boot)? == owner,
+        "OWNED_COST_COLLECTOR_IDENTITY",
+    )?;
+    let collector_started = uint(&collector_intent["started_monotonic_ns"])?;
+    let collector_completed = uint(&collector["completed_monotonic_ns"])?;
+    need(
+        started <= collector_started
+            && collector_started <= collector_completed
+            && collector_completed <= completed
+            && collector_completed < deadline
+            && collector["original_boot_id"] == boot
+            && collector_intent["original_boot_id"] == boot
+            && uint(&collector["original_deadline_monotonic_ns"])? == deadline
+            && uint(&collector_intent["original_deadline_monotonic_ns"])? == deadline,
+        "OWNED_COST_COLLECTOR_CLOCK",
+    )?;
+    need(
+        collector_intent["command"] == command
+            && collector_intent["cwd"] == cwd
+            && collector_intent["environment"] == expected_env
+            && collector_intent["executable_sha256"] == policy["executable_sha256"]
+            && uint(&collector_intent["max_process_records"])? == max_processes
+            && uint(&collector_intent["max_log_bytes_per_stream"])? == max_log as u64
+            && collector_intent["cleanup_grace_seconds"].as_f64() == Some(cleanup as f64 / 1000.0)
+            && collector_intent["subreaper_readback"] == true
+            && collector_intent["initial_wait_domain_empty"] == true,
+        "OWNED_COST_COLLECTOR_POLICY",
+    )?;
+    false_fields(&collector, "can_authorize_payment may_dispatch_again resource_billing_complete historical_process_tree_reaping_established all_historical_descendant_identities_enumerated records_truncated")?;
+    false_fields(&collector_intent, "can_authorize_payment")?;
+    need(
+        collector["root_returncode"] == 0
+            && collector["wrapper_returncode"] == 0
+            && collector["root_exec_released"] == true
+            && collector["collector_wait_domain_reaped"] == true
+            && collector["command_success_before_handoff"] == true
+            && collector["result_is_pre_handoff_snapshot"] == true
+            && collector["error"].is_null()
+            && collector["cause"].is_null()
+            && collector["cancellation"].is_null()
+            && collector["gpu_ns"].is_null()
+            && collector_intent["gpu_ns"].is_null(),
+        "OWNED_COST_COLLECTOR_TERMINAL",
+    )?;
+    let root = birth(&collector["root_identity"], boot)?;
+    need(
+        uint(&collector["root_identity"]["parent"])? == collector_birth.0,
+        "OWNED_COST_ROOT",
+    )?;
+    let rows = collector["wait4_records"]
+        .as_array()
+        .ok_or("OWNED_COST_WAIT_ROWS")?;
+    need(
+        !rows.is_empty() && rows.len() as u64 <= max_processes,
+        "OWNED_COST_WAIT_ROWS",
+    )?;
+    let mut seen = BTreeSet::new();
+    let mut root_rows = 0usize;
+    let mut last_reaped = collector_started;
+    for row in rows {
+        fields(row, "identity_before_reap reaped_monotonic_ns returncode rusage wait4_status waitid_si_code waitid_si_status")?;
+        let who = birth(&row["identity_before_reap"], boot)?;
+        let at = uint(&row["reaped_monotonic_ns"])?;
+        need(
+            seen.insert(who)
+                && uint(&row["identity_before_reap"]["parent"])? == collector_birth.0
+                && matches!(
+                    row["identity_before_reap"]["state"].as_str(),
+                    Some("Z" | "X")
+                )
+                && at >= last_reaped
+                && at <= collector_completed
+                && row["returncode"] == 0
+                && row["wait4_status"] == 0
+                && row["waitid_si_code"] == 1
+                && row["waitid_si_status"] == 0,
+            "OWNED_COST_WAIT_ROWS",
+        )?;
+        last_reaped = at;
+        if who == root {
+            root_rows += 1;
+        }
+        fields(
+            &row["rusage"],
+            "max_single_process_rss_bytes system_seconds user_seconds",
+        )?;
+        uint(&row["rusage"]["max_single_process_rss_bytes"])?;
+        for name in ["user_seconds", "system_seconds"] {
+            let seconds = row["rusage"][name].as_f64().ok_or("OWNED_COST_RUSAGE")?;
+            need(seconds.is_finite() && seconds >= 0.0, "OWNED_COST_RUSAGE")?;
+        }
+    }
+    need(root_rows == 1, "OWNED_COST_ROOT_WAIT")?;
+    let echild = &collector["final_echild"];
+    fields(echild, "boot_id errno monotonic_ns syscall")?;
+    let echild_at = uint(&echild["monotonic_ns"])?;
+    need(
+        echild["boot_id"] == boot
+            && echild["errno"] == 10
+            && echild["syscall"] == "wait4(-1, WNOHANG | __WALL)"
+            && echild_at >= last_reaped
+            && echild_at <= collector_completed,
+        "OWNED_COST_ECHILD",
+    )?;
+    let events_raw = inputs.read("owned-evaluation/collector/events.jsonl", MAX_JSON, false)?;
+    need(
+        collector["events"]["sha256"] == sha(&events_raw)
+            && uint(&collector["events"]["bytes"])? == events_raw.len() as u64,
+        "OWNED_COST_EVENTS",
+    )?;
+    let mut events = Vec::new();
+    for line in events_raw
+        .split(|b| *b == b'\n')
+        .filter(|line| !line.is_empty())
+    {
+        need(events.len() < 65_536, "OWNED_COST_EVENTS")?;
+        events.push(parse(line)?);
+    }
+    need(
+        uint(&collector["events"]["count"])? == events.len() as u64,
+        "OWNED_COST_EVENTS",
+    )?;
+    let mut last_event = collector_started;
+    for (i, event) in events.iter().enumerate() {
+        fields(event, "kind monotonic_ns sequence value")?;
+        let at = uint(&event["monotonic_ns"])?;
+        need(
+            uint(&event["sequence"])? == i as u64 && at >= last_event && at <= collector_completed,
+            "OWNED_COST_EVENTS",
+        )?;
+        last_event = at;
+    }
+    let selected = |kind: &str| {
+        events
+            .iter()
+            .filter(|v| v["kind"] == kind)
+            .map(|v| v["value"].clone())
+            .collect::<Vec<_>>()
+    };
+    need(
+        selected("child-reaped") == *rows
+            && selected("root-created") == vec![collector["root_identity"].clone()]
+            && selected("wait-domain-empty") == vec![echild.clone()]
+            && selected("root-exec-released").len() == 1,
+        "OWNED_COST_EVENT_RELATION",
+    )?;
+    for stream in ["stdout", "stderr"] {
+        let value = &collector["streams"][stream];
+        fields(value, "eof seen_bytes sha256 stored_bytes truncated")?;
+        let bytes = inputs.read(
+            &format!("owned-evaluation/collector/{stream}.log"),
+            max_log,
+            true,
+        )?;
+        need(
+            value["eof"] == true
+                && value["truncated"] == false
+                && uint(&value["seen_bytes"])? == bytes.len() as u64
+                && uint(&value["stored_bytes"])? == bytes.len() as u64
+                && value["sha256"] == sha(&bytes),
+            "OWNED_COST_STREAM",
+        )?;
+    }
+    let (_, delivery) = inputs.json("DELIVERY.json", MAX_JSON)?;
+    need(
+        delivery["schema"] == delivery_schema
+            && delivery["request"] == hex::encode(terms.request)
+            && delivery["task"] == hex::encode(binding.task)
+            && delivery["model"] == hex::encode(terms.model)
+            && delivery["paired_request"] == hex::encode(terms.input)
+            && delivery["reservation_sha256"] == sha(&reservation_raw)
+            && delivery["cost_sha256"] == sha(&cost_raw),
+        "OWNED_COST_DELIVERY",
+    )?;
+    let result_raw = inputs.read("evaluation/RESULT.json", MAX_JSON, false)?;
+    need(
+        delivery["result_sha256"] == sha(&result_raw),
+        "OWNED_COST_RESULT",
+    )?;
+    let result = parse(&result_raw)?;
+    need(
+        result["schema"] == "hepta.paired-cold.result.v1"
+            && result["request_sha256"] == hex::encode(terms.input)
+            && result["external_teacher_calls_by_runner"] == 0
+            && result["circuit_loaded"] == cost_schema.contains("-circuit-"),
+        "OWNED_COST_RESULT_IDENTITY",
+    )?;
+    let cold = result["cold_receipts"]
+        .as_array()
+        .ok_or("OWNED_COST_COLD")?;
+    need(
+        cold.len() == 2
+            && cold[0]["arm"] == "parent"
+            && cold[1]["arm"] == "candidate"
+            && cold[0]["model_digest"] == admission["parent"]
+            && cold[1]["model_digest"] == hex::encode(terms.model)
+            && bounded(&cold[0]["pid"], 1, i32::MAX as u64)?
+                != bounded(&cold[1]["pid"], 1, i32::MAX as u64)?,
+        "OWNED_COST_COLD",
+    )?;
+    let mut rows = 0u64;
+    for receipt in cold {
+        need(
+            receipt["request_sha256"] == hex::encode(terms.input),
+            "OWNED_COST_COLD",
+        )?;
+        rows = rows
+            .checked_add(
+                receipt["row_hashes"]
+                    .as_array()
+                    .ok_or("OWNED_COST_COLD")?
+                    .len() as u64,
+            )
+            .ok_or("OWNED_COST_COLD")?;
+    }
+    need(rows == examples, "OWNED_COST_COLD")?;
+    if cost_schema.contains("-circuit-") {
+        need(
+            cost["circuit_work"] == result["measured_circuit_work"],
+            "OWNED_COST_CIRCUIT_WORK",
+        )?;
+    }
+    let receipt = json!({
+        "schema":RECEIPT,"contract":contract,"cost_sha256":sha(&cost_raw),"profile_sha256":profile_pin,
+        "collector_result_sha256":sha(&collector_raw),"cpu_ns":cpu_ns,"wall_ns":wall_ns,
+        "cpu_limit_ns":cpu_cap,"wall_limit_ns":wall_cap,"evaluated_examples":examples,
+        "validated_input_bytes":inputs.total,"validated_input_sha256":inputs.pins,
+        "native_binding_and_owned_statements_checked":true,
+        "raw_caller_wait4_timeval_available":false,"charged_cpu_independently_reconstructed":false,
+        "execution_authenticated":false,"payment_signatures_verified_by_this_reader":false,
+        "dependency_runtime_closure_verified":false,"payload_site_startup_authenticated":false,
+        "physical_costs_verified":false,"cost_completeness_verified":false,
+        "actual_consumer_use_verified":false,"learning_reward_authorized":false,
+        "consensus_credit_authorized":false,"production_activation":false});
+    Ok(Verified { cpu_ns, receipt })
+}
+
+#[test]
+fn strict_json_and_integer_control_refuse_ambiguous_costs() {
+    for raw in [
+        br#"{"x":1,"x":2}"#.as_slice(),
+        br#"{"a":{"x":1,"x":2}}"#,
+        br#"{"x":NaN}"#,
+        br#"{"x":1e999}"#,
+    ] {
+        assert!(parse(raw).is_err());
+    }
+    for value in [json!(true), json!(-1), json!(1.0), json!("1")] {
+        assert!(uint(&value).is_err());
+    }
+    assert_eq!(uint(&json!(u64::MAX)).unwrap(), u64::MAX);
+}
+#[test]
+fn raw_policy_member_keeps_original_float_and_escaped_string_bytes() {
+    let raw = br#"{"first":{"quoted":"\"}"},"policy":{"t":1e-07,"x":[1,{"k":"v"}]},"z":0}"#;
+    parse(raw).unwrap();
+    assert_eq!(
+        member(raw, "policy").unwrap(),
+        br#"{"t":1e-07,"x":[1,{"k":"v"}]}"#
+    );
+    assert!(member(raw, "missing").is_err());
+}
+#[test]
+fn active_cost_guard_has_no_historical_namespace_fallback() {
+    for schema in [
+        "trnm-isolated-circuit-evaluation-request-v1",
+        "trnm-isolated-bound-paired-evaluation-request-v2",
+        "trnm-isolated-historical-evaluation-request-v1",
+        "unknown",
+    ] {
+        assert!(schemas(&json!({"schema":schema})).is_err());
+    }
+    assert!(schemas(&json!({"schema":"trnm-isolated-circuit-evaluation-request-v2"})).is_ok());
+}

@@ -1247,3 +1247,6 @@ mod learning_contract;
 
 #[path = "native_task_operation_v2/circuit_evaluation.rs"]
 mod circuit_evaluation;
+
+#[path = "native_task_operation_v2/funded_owned_cost.rs"]
+mod funded_owned_cost;
