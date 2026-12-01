@@ -10,6 +10,7 @@ import unittest
 
 from hia.tests.native_support import NativeModule
 from hia.tests import sealed_member_cursor_probe as cursor
+from hia.tests import sealed_member_metadata_probe as metadata
 from hia.tests.test_da_cell_adoption_transition import BUILD_INPUTS, ROOT, RUST_TREE, compile_original, run
 from hia.tests.test_da_cell_resident_task_usage import REOPEN, COLD, SELECTED
 
@@ -68,7 +69,7 @@ def prepare(root):
     if cold.replace(REOPEN, b"").replace(AFTER_CALLBACK, CALLBACK) != raw_test:
         raise ValueError("unexpected test-only changes to existing selected fixture")
     observed = {
-        root / LOADER: cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes()),
+        root / LOADER: metadata.instrument(cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes())),
         root / SELECTED: selected[:begin] + cold + selected[end:],
     }
     for path, blob in observed.items():
@@ -76,8 +77,8 @@ def prepare(root):
     return observed
 
 
-def run_original(root, binary, case):
-    result = run([binary, "--exact", case, "--nocapture", "--test-threads=1"], cwd=root, timeout=50)
+def run_original(root, binary, case, *, env=None):
+    result = run([binary, "--exact", case, "--nocapture", "--test-threads=1"], cwd=root, env=env, timeout=50)
     if b"1 passed; 0 failed" not in result.stdout or result.stderr:
         raise ValueError(f"untested original actual sealed descriptor: {case}")
     records = []
@@ -85,7 +86,7 @@ def run_original(root, binary, case):
         if b"HIA_CSC1 " in line:
             frame, payload = line.split(b"HIA_CSC1 ", 1)[1].split()
             records.append((bytes.fromhex(frame.decode("ascii")), bytes.fromhex(payload.decode("ascii"))))
-    return records
+    return records, result.stdout
 
 
 class CellSealedMemberCopy(unittest.TestCase):
@@ -95,10 +96,13 @@ class CellSealedMemberCopy(unittest.TestCase):
             overlay = prepare(root)
             binary = compile_original(root)
             original_binary = digest(binary.read_bytes())
-            selected = run_original(root, binary,
+            selected, _ = run_original(root, binary,
                 "cell::residency::version::selected_tests::two_nodes_consume_different_actual_bytes_after_adopt_and_defer")
-            original = run_original(root, binary,
-                "cell::residency::sealed_loader::tests::complete_bundle_binds_declaration_and_real_kernel_seals")
+            owner_env, images = metadata.build(self, root)
+            original, raw_metadata = run_original(root, binary,
+                "cell::residency::sealed_loader::tests::complete_bundle_binds_declaration_and_real_kernel_seals",
+                env=owner_env)
+            metadata_evidence = metadata.verify(self, raw_metadata, images)
             positions = cursor.collect(self, root, binary)
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
@@ -127,7 +131,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),

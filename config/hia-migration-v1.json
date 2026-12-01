@@ -2552,6 +2552,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-metadata",
+      "node_integration_complete": false,
+      "scope": "Fixed Linux x86-64 dual-stock-emitted fstat and F_GET_SEALS observation on the actual original loader member descriptors before and after sealing; original owner retains validation and production dispatch.",
+      "source": "hia/src/data_availability/cell_sealed_member_metadata_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_metadata_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-cursor",
       "node_integration_complete": false,
       "scope": "Original sealed Linux member logical seek, bounded positional I/O request and actual-count progress, including the original tensor reader on the sealed descriptors; no native syscall or production dispatch.",
@@ -4638,6 +4650,7 @@
         "data-availability/cell-selected-cold-guard",
         "data-availability/cell-sealed-member-copy",
         "data-availability/cell-sealed-member-cursor",
+        "data-availability/cell-sealed-member-metadata",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
