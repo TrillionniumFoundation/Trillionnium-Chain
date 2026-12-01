@@ -1,0 +1,350 @@
+{
+  "artifact_bytes": 48537,
+  "artifact_id": 15473705613,
+  "artifact_sha256": "c222171de7ae870f6ed05b0b4a0bb0d1623a952ac2cee85dc457e728e358d19f",
+  "complete_zip_downloaded": true,
+  "job_log_bytes": 80537,
+  "job_log_sha256": "781db96ff51dca314d8dc6a90c2f3aa0372a7050912b9807e720df0b955f981b",
+  "zip_members": [
+    {
+      "bytes": 852,
+      "compressed_bytes": 381,
+      "name": "ci-contract.log"
+    },
+    {
+      "bytes": 117,
+      "compressed_bytes": 37,
+      "name": "corpus-controls.log"
+    },
+    {
+      "bytes": 7735,
+      "compressed_bytes": 1652,
+      "name": "clippy.log"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "format.log"
+    },
+    {
+      "bytes": 35,
+      "compressed_bytes": 37,
+      "name": "inventory.log"
+    },
+    {
+      "bytes": 553,
+      "compressed_bytes": 347,
+      "name": "native/BASELINE_DIAGNOSTIC.json"
+    },
+    {
+      "bytes": 766,
+      "compressed_bytes": 334,
+      "name": "native/RESULT.json"
+    },
+    {
+      "bytes": 1896,
+      "compressed_bytes": 733,
+      "name": "native/SCOPE.json"
+    },
+    {
+      "bytes": 577,
+      "compressed_bytes": 279,
+      "name": "native/baseline-build.intent.json"
+    },
+    {
+      "bytes": 822,
+      "compressed_bytes": 422,
+      "name": "native/baseline-build.result.json"
+    },
+    {
+      "bytes": 7847,
+      "compressed_bytes": 1616,
+      "name": "native/baseline-build.stderr.log"
+    },
+    {
+      "bytes": 131565,
+      "compressed_bytes": 8322,
+      "name": "native/baseline-build.stdout.log"
+    },
+    {
+      "bytes": 1588,
+      "compressed_bytes": 581,
+      "name": "native/baseline-compiled-identity.json"
+    },
+    {
+      "bytes": 350,
+      "compressed_bytes": 203,
+      "name": "native/baseline-list.intent.json"
+    },
+    {
+      "bytes": 590,
+      "compressed_bytes": 341,
+      "name": "native/baseline-list.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/baseline-list.stderr.log"
+    },
+    {
+      "bytes": 1938,
+      "compressed_bytes": 612,
+      "name": "native/baseline-list.stdout.log"
+    },
+    {
+      "bytes": 475,
+      "compressed_bytes": 271,
+      "name": "native/baseline-original-control.intent.json"
+    },
+    {
+      "bytes": 717,
+      "compressed_bytes": 413,
+      "name": "native/baseline-original-control.result.json"
+    },
+    {
+      "bytes": 302,
+      "compressed_bytes": 228,
+      "name": "native/baseline-original-control.stderr.log"
+    },
+    {
+      "bytes": 307,
+      "compressed_bytes": 167,
+      "name": "native/baseline-original-control.stdout.log"
+    },
+    {
+      "bytes": 231,
+      "compressed_bytes": 181,
+      "name": "native/baseline-preflight.intent.json"
+    },
+    {
+      "bytes": 472,
+      "compressed_bytes": 316,
+      "name": "native/baseline-preflight.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/baseline-preflight.stderr.log"
+    },
+    {
+      "bytes": 133,
+      "compressed_bytes": 114,
+      "name": "native/baseline-preflight.stdout.log"
+    },
+    {
+      "bytes": 422,
+      "compressed_bytes": 237,
+      "name": "native/baseline-source-after.intent.json"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 241,
+      "name": "native/baseline-source-after.json"
+    },
+    {
+      "bytes": 665,
+      "compressed_bytes": 377,
+      "name": "native/baseline-source-after.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/baseline-source-after.stderr.log"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 241,
+      "name": "native/baseline-source-after.stdout.log"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 238,
+      "name": "native/baseline-source-before.intent.json"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 241,
+      "name": "native/baseline-source-before.json"
+    },
+    {
+      "bytes": 666,
+      "compressed_bytes": 378,
+      "name": "native/baseline-source-before.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/baseline-source-before.stderr.log"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 241,
+      "name": "native/baseline-source-before.stdout.log"
+    },
+    {
+      "bytes": 333,
+      "compressed_bytes": 198,
+      "name": "native/baseline-worktree.intent.json"
+    },
+    {
+      "bytes": 577,
+      "compressed_bytes": 338,
+      "name": "native/baseline-worktree.result.json"
+    },
+    {
+      "bytes": 3574,
+      "compressed_bytes": 639,
+      "name": "native/baseline-worktree.stderr.log"
+    },
+    {
+      "bytes": 84,
+      "compressed_bytes": 78,
+      "name": "native/baseline-worktree.stdout.log"
+    },
+    {
+      "bytes": 327,
+      "compressed_bytes": 229,
+      "name": "native/candidate-all-controls.intent.json"
+    },
+    {
+      "bytes": 571,
+      "compressed_bytes": 368,
+      "name": "native/candidate-all-controls.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/candidate-all-controls.stderr.log"
+    },
+    {
+      "bytes": 5153,
+      "compressed_bytes": 1355,
+      "name": "native/candidate-all-controls.stdout.log"
+    },
+    {
+      "bytes": 525,
+      "compressed_bytes": 285,
+      "name": "native/candidate-build.intent.json"
+    },
+    {
+      "bytes": 770,
+      "compressed_bytes": 430,
+      "name": "native/candidate-build.result.json"
+    },
+    {
+      "bytes": 4343,
+      "compressed_bytes": 1088,
+      "name": "native/candidate-build.stderr.log"
+    },
+    {
+      "bytes": 129173,
+      "compressed_bytes": 8289,
+      "name": "native/candidate-build.stdout.log"
+    },
+    {
+      "bytes": 1484,
+      "compressed_bytes": 586,
+      "name": "native/candidate-compiled-identity.json"
+    },
+    {
+      "bytes": 298,
+      "compressed_bytes": 211,
+      "name": "native/candidate-list.intent.json"
+    },
+    {
+      "bytes": 538,
+      "compressed_bytes": 351,
+      "name": "native/candidate-list.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/candidate-list.stderr.log"
+    },
+    {
+      "bytes": 2286,
+      "compressed_bytes": 714,
+      "name": "native/candidate-list.stdout.log"
+    },
+    {
+      "bytes": 371,
+      "compressed_bytes": 236,
+      "name": "native/candidate-source-after.intent.json"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 239,
+      "name": "native/candidate-source-after.json"
+    },
+    {
+      "bytes": 614,
+      "compressed_bytes": 376,
+      "name": "native/candidate-source-after.result.json"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 239,
+      "name": "native/candidate-source-after.stdout.log"
+    },
+    {
+      "bytes": 163,
+      "compressed_bytes": 118,
+      "name": "native/cargo.intent.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/candidate-source-after.stderr.log"
+    },
+    {
+      "bytes": 404,
+      "compressed_bytes": 263,
+      "name": "native/cargo.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/cargo.stderr.log"
+    },
+    {
+      "bytes": 336,
+      "compressed_bytes": 236,
+      "name": "native/cargo.stdout.log"
+    },
+    {
+      "bytes": 163,
+      "compressed_bytes": 117,
+      "name": "native/rustc.intent.json"
+    },
+    {
+      "bytes": 404,
+      "compressed_bytes": 263,
+      "name": "native/rustc.result.json"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "name": "native/rustc.stderr.log"
+    },
+    {
+      "bytes": 196,
+      "compressed_bytes": 151,
+      "name": "native/rustc.stdout.log"
+    },
+    {
+      "bytes": 307,
+      "compressed_bytes": 223,
+      "name": "repository-links.log"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 239,
+      "name": "source-after.json"
+    },
+    {
+      "bytes": 423,
+      "compressed_bytes": 239,
+      "name": "source-before.json"
+    }
+  ]
+}

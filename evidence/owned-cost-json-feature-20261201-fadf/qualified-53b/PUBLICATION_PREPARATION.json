@@ -1,0 +1,42 @@
+{
+  "addition_roster_unchanged": true,
+  "branch": "docs/chain-cost-json-qualification-20261201-fadf",
+  "checks": {
+    "ci-contract": {
+      "bytes": 852,
+      "complete_output": "{\"artifact_comparison_jobs\": 1, \"head_jobs\": 5, \"inline_source_pins\": 26, \"merge_lanes\": 5, \"native_cost_architectures\": 2, \"pq_release_authority_controls\": {\"complete_release\": 55, \"groups\": {\"cch1_content_binding\": 3, \"initial_root_material\": 6, \"original_release\": 37, \"quorum_preflight\": 9}, \"platform_scope\": \"unix\", \"python_test_doubles\": 18, \"tests_executed\": false}, \"pq_system_controls\": {\"retained_meaningful_controls\": 52, \"selected_meaningful_controls\": 63, \"supplemental_meaningful_controls\": 11, \"tests_executed\": false}, \"tests_executed\": false, \"typed_pending_worker_controls\": {\"original_controls\": {\"test_llm_runtime_exit_binding_pending\": 10, \"test_llm_runtime_exit_initial_pending\": 14, \"test_llm_runtime_exit_post_binding_retirement\": 12}, \"selected_original_controls\": 36, \"tests_executed\": false}, \"w1_actual_reuse_v3_cells\": 4}\n",
+      "exit_code": 0,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    },
+    "corpus-controls": {
+      "bytes": 117,
+      "complete_output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.057s\n\nOK\n",
+      "exit_code": 0,
+      "sha256": "81fc78e335b27d4a66a37aab1b89a3a8ae6f3707fd905c6d13cffa1b07fa1c68"
+    },
+    "repository-links": {
+      "bytes": 307,
+      "complete_output": "{\"activation\": false, \"head\": \"53b82cb0bf1b56b433e751fcfc8f180acd68f925\", \"local_links\": 8815, \"normal_dependency_edges\": 27, \"result\": \"PASS\", \"runtime_implemented\": false, \"rust_files\": 1643, \"source_state\": \"dirty-candidate\", \"tree\": \"c9a6b8df1b1f5a3c1c3801a96303565eca8e0fa1\", \"workspace_packages\": 26}\n",
+      "exit_code": 0,
+      "sha256": "fad8c1fcd1fd5e8b97dcc67fee167712d97f15d95bf51a997c9ccef078c7d399"
+    },
+    "source-inventory": {
+      "bytes": 35,
+      "complete_output": "distributed source inventory: PASS\n",
+      "exit_code": 0,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    }
+  },
+  "current_map_sha256": "e3ce58421c64894f4853e465bd541cec38aa04a01d07ffe278dd29d780952492",
+  "frozen_input_hashes_unchanged": true,
+  "local_full_tracked_byte_gate_qualified": false,
+  "native_source_changed": false,
+  "new_native_workflow_requested": false,
+  "only_rebound_existing_source_path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+  "qualification_flags_unchanged": true,
+  "qualification_runner_changed": false,
+  "qualified_source": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+  "replacement_roster_unchanged": true,
+  "scope": "evidence publication preparation; no new native qualification",
+  "workflow_changed": false
+}

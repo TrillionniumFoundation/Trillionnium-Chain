@@ -1,0 +1,393 @@
+{
+  "local_native_execution": false,
+  "modes": {
+    "arbitrary-precision": {
+      "actual_added_successes": [
+        "funded_owned_cost::strict_json_retains_original_container_and_input_bounds",
+        "funded_owned_cost::strict_numeric_overflow_and_framing_are_refused_at_every_depth",
+        "funded_owned_cost::strict_numeric_private_objects_and_strings_cannot_impersonate_costs",
+        "funded_owned_cost::strict_numeric_tokens_keep_their_types_with_unified_features"
+      ],
+      "artifact_id": 15473705613,
+      "baseline_source": {
+        "base": null,
+        "candidate": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "tested_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4034152997,
+        "tracked_entries": 42485,
+        "tracked_worktree_verified": true
+      },
+      "candidate_list_sha256": "bb0384627096de73565823110455c9a14b4e463c44ad3fb496189c05ecd7a218",
+      "candidate_source": {
+        "base": null,
+        "candidate": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "tested_tree": "c9a6b8df1b1f5a3c1c3801a96303565eca8e0fa1",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4036327921,
+        "tracked_entries": 42522,
+        "tracked_worktree_verified": true
+      },
+      "compiled_identities": {
+        "baseline": {
+          "executable": "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/native_task_operation_v2-0534e865dff50805",
+          "executable_sha256": "cd0a1f062aa687672c03fb83857acd5b6971854d4a5aba67e1d38aef7dc98c83",
+          "guard_sha256": "3973462fc66d55a95218cb4bcc69340a7248760764f7da5f1cb229313df1926f",
+          "isolated_target_directory": "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/ad2732aac49280915bf4745cf0b392c1682d77a6",
+          "lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+          "native_compiler_artifact": {
+            "fresh": false,
+            "package_id": "path+file:///home/runner/work/_temp/cost-json-work/arbitrary-precision/sources/ad2732aac49280915bf4745cf0b392c1682d77a6/trillionnium/crates/trnm-pon-node#0.1.0",
+            "source": "/home/runner/work/_temp/cost-json-work/arbitrary-precision/sources/ad2732aac49280915bf4745cf0b392c1682d77a6/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+          },
+          "serde_json_compiler_artifact": {
+            "features": [
+              "arbitrary_precision",
+              "default",
+              "std"
+            ],
+            "filenames": [
+              "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/libserde_json-4686482741e21386.rlib",
+              "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/libserde_json-4686482741e21386.rmeta"
+            ],
+            "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149"
+          }
+        },
+        "candidate": {
+          "executable": "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/native_task_operation_v2-0534e865dff50805",
+          "executable_sha256": "730730bd271306c89782fef1e1acab3a5bf8d2fbca22db215bd5c3d581285702",
+          "guard_sha256": "e878cb17c783563e23c1838bdba1a76a2d63ec02f65748a4390ae4f33ff371a6",
+          "isolated_target_directory": "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+          "lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+          "native_compiler_artifact": {
+            "fresh": false,
+            "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+            "source": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+          },
+          "serde_json_compiler_artifact": {
+            "features": [
+              "arbitrary_precision",
+              "default",
+              "std"
+            ],
+            "filenames": [
+              "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/libserde_json-4686482741e21386.rlib",
+              "/home/runner/work/_temp/cost-json-work/arbitrary-precision/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/libserde_json-4686482741e21386.rmeta"
+            ],
+            "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149"
+          }
+        }
+      },
+      "complete_zip_bytes": 48537,
+      "complete_zip_sha256": "c222171de7ae870f6ed05b0b4a0bb0d1623a952ac2cee85dc457e728e358d19f",
+      "executable_bytes_present_in_archive": false,
+      "full_job_log_bytes": 80537,
+      "full_job_log_sha256": "781db96ff51dca314d8dc6a90c2f3aa0372a7050912b9807e720df0b955f981b",
+      "job_id": 142543892003,
+      "member_sha256": {
+        "ci-contract.log": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55",
+        "clippy.log": "283556c9e8c063ed8256c3fe912b2a0f3f85a2056ea576101e9062dbdfd85935",
+        "corpus-controls.log": "ed6f49626f379add41183c0ebb40db6acda217629b7ee61a7c39b07cee9d2f7b",
+        "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inventory.log": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+        "native/BASELINE_DIAGNOSTIC.json": "7a7f2810278d4b2750750e6aacf21f63682511ac56ae6bac2b8ef25e0cdd0b3a",
+        "native/RESULT.json": "32c12ba8895224100847b677f50899369cc6a6e2c1b5cde636bab4f330109478",
+        "native/SCOPE.json": "87b74cdda517997d3cade50b127d931a6432caaea80cfb37cfd35e5ca48c5d19",
+        "native/baseline-build.intent.json": "2d1da54c9b02a881bd9db0e02a9c7da7691386d826ca6fd53d56557e16771ecb",
+        "native/baseline-build.result.json": "2edd92a18482423ae95985b06856f301e0381f0e46c625303b881d545dcefcb1",
+        "native/baseline-build.stderr.log": "07dacd542d8a55556485413b3ab7e24746808b149efa40f533e137a4e6edc59c",
+        "native/baseline-build.stdout.log": "9a539cd6d850e237e9f9c8120b69c664d76e2e72dd87cb041133f9139b76c5b8",
+        "native/baseline-compiled-identity.json": "21edf53bb4c9bbcb27540c23a18d69f3c88cf8cc7ab5d0323493aaf956fa6333",
+        "native/baseline-list.intent.json": "9b09383ae3c13323ada539b151facf1908be64b08ee78a6a8c6cc744abd5e7e8",
+        "native/baseline-list.result.json": "45cc3b26857c19a1515996e592c528668352850a5a49163570d6c2af6cea7743",
+        "native/baseline-list.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-list.stdout.log": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+        "native/baseline-original-control.intent.json": "0e19976dbe9870076bbec0e7459f677611cd5ba968ea7425b0ccfa90b71b011a",
+        "native/baseline-original-control.result.json": "0a19ecbc44bdf8dba8864bc83287bea39cb2e56eab9107d2a585e702e1e19289",
+        "native/baseline-original-control.stderr.log": "65706f8e228a1a1f6d5bb855f049d998e03c2540fc79c096ddbd987cd3306f66",
+        "native/baseline-original-control.stdout.log": "a63171b45fa3435c31f1ef8c433f27316bcd347a5da96b2cc71e2af5a6cef2de",
+        "native/baseline-preflight.intent.json": "c12c4e83afe6fe684d9f4d9221c8587b2167db8b956b467979a98615e674c5fa",
+        "native/baseline-preflight.result.json": "1d8ae509ccc00640dadfdbd521a5e4e711a55bb23e17afad673c81685a996d81",
+        "native/baseline-preflight.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-preflight.stdout.log": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+        "native/baseline-source-after.intent.json": "ed3d2191524dff2c5e481c6534738ee452f15cbdeff32b485bf5c34e6ea8eeef",
+        "native/baseline-source-after.json": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-after.result.json": "aa7f2aeda2b9d76207ee1dc9cf51a17cafb922c3056a03c8efd46c72769eacc3",
+        "native/baseline-source-after.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-source-after.stdout.log": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-before.intent.json": "71208c0d9708d872b2956c3fa3660408ad1d6c89ddf03941675fe5a1ce11de9b",
+        "native/baseline-source-before.json": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-before.result.json": "4e2f536be5800f46eb2dc03fbdd5521cd581b033de0d1b2f034d20ccae00d6d8",
+        "native/baseline-source-before.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-source-before.stdout.log": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-worktree.intent.json": "ac12762b851557f533af91d321f472065b37d698cc8e4e1b6248ac98096ed4a9",
+        "native/baseline-worktree.result.json": "410bc0a6b5e8dfafe626f3c6ee73efd57d0eb096c9fde92961b38212fa23e3df",
+        "native/baseline-worktree.stderr.log": "ecb3323b3985021ca67d630d7be377b5f31170952bbb5eafa8d54d3410d0ad63",
+        "native/baseline-worktree.stdout.log": "b8d0280bf73e39d29dc92d4de103beb874354f44e617792c6cca71d47441bbb7",
+        "native/candidate-all-controls.intent.json": "3060072a2d349d0cd5463ebd604fce1ce061747acc679b280783801e3d698e49",
+        "native/candidate-all-controls.result.json": "24757d94915d50e9f68aaa52c4386ebdfdf3c5b260d88eeabc8e31d2761fd171",
+        "native/candidate-all-controls.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-all-controls.stdout.log": "b0e9ef9c4b8108d54628ce80a1e33ad45fc47c94ac0b9ff9ec84f67c4a2bc126",
+        "native/candidate-build.intent.json": "6b818be0333429b8e930a14e29db5a95d7e3a16386eb6042906a5dd319e9e0da",
+        "native/candidate-build.result.json": "98d6b47e50d048f5148b6bcd10a995e2c5dee81ed4179139a7f7e38640493aeb",
+        "native/candidate-build.stderr.log": "7c188d69b154f7d6db7eb0511cd777d088b996b78c0fa218f5c5519aaaab7af4",
+        "native/candidate-build.stdout.log": "9c060ecdcc6dd502e425f40c932fec6243144f8a5df1b880a4649ed0583c6b04",
+        "native/candidate-compiled-identity.json": "028b563ec5f4f531b135dd42e8440f91ad6d3e8d05b98e57aeb5c4fb70b896b3",
+        "native/candidate-list.intent.json": "cd841b1ad6bbdcb8b24c36ad40d2e927e9bd636b1bb66d2fa3ab6eaa071403aa",
+        "native/candidate-list.result.json": "391824933bbb3cf016c46eefcb2e0a5015fb28ae8561a7e192a6fc2807d17956",
+        "native/candidate-list.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-list.stdout.log": "bb0384627096de73565823110455c9a14b4e463c44ad3fb496189c05ecd7a218",
+        "native/candidate-source-after.intent.json": "4ed9f7401e2de08db7d883206d5c472746ff1a193b12aa13e3b718d93a905496",
+        "native/candidate-source-after.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "native/candidate-source-after.result.json": "87831219bbf6eafceca1d2542a0a4151a4be370c06714da8a39865d3c6696956",
+        "native/candidate-source-after.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-source-after.stdout.log": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "native/cargo.intent.json": "bab186442b35d0612b8f33cb37bb8319ac90a414aa8e581627a612be71804cae",
+        "native/cargo.result.json": "4cf7757c9bd06139ccfb6909d133ea95288f42757b1787e1436799b3637432a1",
+        "native/cargo.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/cargo.stdout.log": "bfd735e736b354adabe72cea24bc1b393488223889b6ab95e974fd8fb963552e",
+        "native/rustc.intent.json": "eb991bc687e1829e32f0d00bf7c284aec1bd50bff286bba42f984f24c66c5027",
+        "native/rustc.result.json": "449b26f7a8a72c9388e690fa3f426ca467c3deced7fcd4703c5b0524f7c4319e",
+        "native/rustc.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/rustc.stdout.log": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "repository-links.log": "1162682a7bb27de5d40844201248d2f18d3d117e2b73959cb66868fa31ca5a80",
+        "source-after.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "source-before.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262"
+      },
+      "original_command_records_checked": 13,
+      "original_list_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+      "result": {
+        "baseline_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "baseline_expected_failure_observed": true,
+        "baseline_failed": 1,
+        "baseline_filtered_out": 21,
+        "baseline_ignored": 0,
+        "baseline_passed": 0,
+        "baseline_returncode": 101,
+        "baseline_serde_features": [
+          "arbitrary_precision",
+          "default",
+          "std"
+        ],
+        "candidate_commit": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "candidate_failed": 0,
+        "candidate_filtered_out": 0,
+        "candidate_original_ignored": 8,
+        "candidate_passed": 18,
+        "candidate_serde_features": [
+          "arbitrary_precision",
+          "default",
+          "std"
+        ],
+        "mode": "arbitrary-precision",
+        "paid_execution_qualified": false,
+        "production_activation": false,
+        "schema": "trnm-owned-cost-json-feature-result-v1"
+      },
+      "zip_members": 68
+    },
+    "default": {
+      "actual_added_successes": [
+        "funded_owned_cost::strict_json_retains_original_container_and_input_bounds",
+        "funded_owned_cost::strict_numeric_overflow_and_framing_are_refused_at_every_depth",
+        "funded_owned_cost::strict_numeric_private_objects_and_strings_cannot_impersonate_costs",
+        "funded_owned_cost::strict_numeric_tokens_keep_their_types_with_unified_features"
+      ],
+      "artifact_id": 15471049382,
+      "baseline_source": {
+        "base": null,
+        "candidate": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "tested_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4034152997,
+        "tracked_entries": 42485,
+        "tracked_worktree_verified": true
+      },
+      "candidate_list_sha256": "bb0384627096de73565823110455c9a14b4e463c44ad3fb496189c05ecd7a218",
+      "candidate_source": {
+        "base": null,
+        "candidate": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "tested_tree": "c9a6b8df1b1f5a3c1c3801a96303565eca8e0fa1",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4036327921,
+        "tracked_entries": 42522,
+        "tracked_worktree_verified": true
+      },
+      "compiled_identities": {
+        "baseline": {
+          "executable": "/home/runner/work/_temp/cost-json-work/default/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/native_task_operation_v2-b6849c8230584347",
+          "executable_sha256": "06ab5a1b1e7504dc5f2e3ea2e1c4dd9540f14904a54b4bd20480a43ceb906707",
+          "guard_sha256": "3973462fc66d55a95218cb4bcc69340a7248760764f7da5f1cb229313df1926f",
+          "isolated_target_directory": "/home/runner/work/_temp/cost-json-work/default/targets/ad2732aac49280915bf4745cf0b392c1682d77a6",
+          "lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+          "native_compiler_artifact": {
+            "fresh": false,
+            "package_id": "path+file:///home/runner/work/_temp/cost-json-work/default/sources/ad2732aac49280915bf4745cf0b392c1682d77a6/trillionnium/crates/trnm-pon-node#0.1.0",
+            "source": "/home/runner/work/_temp/cost-json-work/default/sources/ad2732aac49280915bf4745cf0b392c1682d77a6/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+          },
+          "serde_json_compiler_artifact": {
+            "features": [
+              "default",
+              "std"
+            ],
+            "filenames": [
+              "/home/runner/work/_temp/cost-json-work/default/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/libserde_json-a91b3599af627e6f.rlib",
+              "/home/runner/work/_temp/cost-json-work/default/targets/ad2732aac49280915bf4745cf0b392c1682d77a6/debug/deps/libserde_json-a91b3599af627e6f.rmeta"
+            ],
+            "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149"
+          }
+        },
+        "candidate": {
+          "executable": "/home/runner/work/_temp/cost-json-work/default/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/native_task_operation_v2-b6849c8230584347",
+          "executable_sha256": "98cb928eae44d17f9d69bcfb65e35bc6dfee54bf77bdbca87e4852fd95423598",
+          "guard_sha256": "e878cb17c783563e23c1838bdba1a76a2d63ec02f65748a4390ae4f33ff371a6",
+          "isolated_target_directory": "/home/runner/work/_temp/cost-json-work/default/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+          "lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+          "native_compiler_artifact": {
+            "fresh": false,
+            "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+            "source": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+          },
+          "serde_json_compiler_artifact": {
+            "features": [
+              "default",
+              "std"
+            ],
+            "filenames": [
+              "/home/runner/work/_temp/cost-json-work/default/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/libserde_json-a91b3599af627e6f.rlib",
+              "/home/runner/work/_temp/cost-json-work/default/targets/53b82cb0bf1b56b433e751fcfc8f180acd68f925/debug/deps/libserde_json-a91b3599af627e6f.rmeta"
+            ],
+            "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149"
+          }
+        }
+      },
+      "complete_zip_bytes": 46085,
+      "complete_zip_sha256": "b8eb876e9dae58cdbae57e93ba9fe9128855701ee299ded3ce40264092e8bc9b",
+      "executable_bytes_present_in_archive": false,
+      "full_job_log_bytes": 62614,
+      "full_job_log_sha256": "d9436a7401c63fc63981129aa076a265323fbc5343d07f19b663045f47c966fb",
+      "job_id": 142543892592,
+      "member_sha256": {
+        "ci-contract.log": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55",
+        "corpus-controls.log": "92d2ba6237976cd3d6ca1a4864220df7c2fea2a8b40a781ba71805b6abb9a262",
+        "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inventory.log": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+        "native/BASELINE_DIAGNOSTIC.json": "7a7f2810278d4b2750750e6aacf21f63682511ac56ae6bac2b8ef25e0cdd0b3a",
+        "native/RESULT.json": "1b5d7c60268812b5720948253162c69b84ac620dbf3d9f6348e7d275db893979",
+        "native/SCOPE.json": "dada2a944b1eb6921d075c31fc35d51b3fe6afefff1083407b936f19582f515c",
+        "native/baseline-build.intent.json": "60349d7198fca26e45ce1ad129baaf24797c854a4bb860c2f1e8712aa6c41ae7",
+        "native/baseline-build.result.json": "87eed3c37471fed86643633fa4d5f9a8d1868e8d4e6d03d4a565b70a816a240e",
+        "native/baseline-build.stderr.log": "1b06b1e8f89e8a1f17ebdea0eb11db9007e051d080d22d4d03fc1d41ee47de4c",
+        "native/baseline-build.stdout.log": "82bcba3dc70e05ae0a97aa6d1faca36789e7c31179cbbd4160f3d917b10f4fb8",
+        "native/baseline-compiled-identity.json": "959ad8b1778f5c8783edfdb2e8fc260a9150bb4d57241feb1fe6dd97dda00a85",
+        "native/baseline-list.intent.json": "46bd26f72d99f9a146160e3874b2a71835aef636cb7e4364251b977dac25d09f",
+        "native/baseline-list.result.json": "4d687dffd21fba9650bdd572ac6394d47158c8e8709c05e71965fcbd86dacc8b",
+        "native/baseline-list.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-list.stdout.log": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+        "native/baseline-original-control.intent.json": "63511ac731fcffc89220b25594cf8ec26a2ec3803064f8726c86e1a50a9c3543",
+        "native/baseline-original-control.result.json": "59795b28463f114b82bf74a45efee2a9f548d104896673a8b6d579f22cf405ca",
+        "native/baseline-original-control.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-original-control.stdout.log": "878922be3ad71d2456ce58340fe731569fdf5c84df788c7fa166e60ff1a5d7fb",
+        "native/baseline-preflight.intent.json": "48308ceb261462596312d254d8d2bf70d535f50e375778c1b5528c72df2a53fe",
+        "native/baseline-preflight.result.json": "1023b9e2b42bbf3c7d147200a80f90ccf8dab77fec679a612a38760c5544aa35",
+        "native/baseline-preflight.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-preflight.stdout.log": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+        "native/baseline-source-after.intent.json": "18295910f91ad65ad2acae1cfd0c88b3a0677d972dad456b3315fe65d276d1ad",
+        "native/baseline-source-after.json": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-after.result.json": "ccaf2903b2359efd6a958fadfe42c3b4d9add0f0aa4ef10cdcf71d6797edd7dc",
+        "native/baseline-source-after.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-source-after.stdout.log": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-before.intent.json": "ad2db97a65123af4e594299886dad2306fe8615c717c6bb9059de69e7d6698b1",
+        "native/baseline-source-before.json": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-source-before.result.json": "72b46d95ee4282b715af14f49ee8253db7d439060dadd45a86fefe70d9862f0d",
+        "native/baseline-source-before.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/baseline-source-before.stdout.log": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+        "native/baseline-worktree.intent.json": "7515738281de9f2975078a2452cc60206a2869030c4966edec60dda4a7c92252",
+        "native/baseline-worktree.result.json": "5996ba3051a46408c12721fde5d25826fc4b0a1a35f34a969bcb64f34501456e",
+        "native/baseline-worktree.stderr.log": "0109297ac798488b8059086e171e14774f7b6695e2aa2c4eeda38681aa976e07",
+        "native/baseline-worktree.stdout.log": "b8d0280bf73e39d29dc92d4de103beb874354f44e617792c6cca71d47441bbb7",
+        "native/candidate-all-controls.intent.json": "d23fae6a90a59c56ee51459aac4d328332730832278af4879b2fa53bb92f9dd3",
+        "native/candidate-all-controls.result.json": "bd2fb18c8f32db446c7a27cfecf268ad95a68686c5140eb5bd34dad612ba47db",
+        "native/candidate-all-controls.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-all-controls.stdout.log": "eb7a7d5ddcf996c7ddfd7f3ca076be9112644a36692852d1043e0285bfdedfc4",
+        "native/candidate-build.intent.json": "1ae3b7a3a7dbbf0f0e7bc9d48a70f73cffb0bdb8433f76221dcfe8a0f2838d25",
+        "native/candidate-build.result.json": "5ca87a902284e96e587dfaa090175e49d4ed0ff0b0791a900880525af4e34059",
+        "native/candidate-build.stderr.log": "b7e7ef0c12ddad9cd6c2b22f07aeaa1f3e6a67a3abb92979dab9198bfdb34976",
+        "native/candidate-build.stdout.log": "70875611301788fdd18d48e0d33d90ba2903be5c442196755b849335ed96bb4b",
+        "native/candidate-compiled-identity.json": "863516a93b6f3aca18b92f7a42a93e7ac0238d0e37c5f719d684a2f3cd6a98bd",
+        "native/candidate-list.intent.json": "23f61331880378086021e92d08c04800d0bd1dc8c93ce96529bb1bc88b88788c",
+        "native/candidate-list.result.json": "45dab61553ad58b3579ea53a7f5355d5c1452a08f6f1688d6b2bf32a6e379645",
+        "native/candidate-list.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-list.stdout.log": "bb0384627096de73565823110455c9a14b4e463c44ad3fb496189c05ecd7a218",
+        "native/candidate-source-after.intent.json": "4ed9f7401e2de08db7d883206d5c472746ff1a193b12aa13e3b718d93a905496",
+        "native/candidate-source-after.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "native/candidate-source-after.result.json": "ab1b1ace60dbae96a9d5bf48eca5551e76e7c122310b364c4b7e585fbc64a33b",
+        "native/candidate-source-after.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/candidate-source-after.stdout.log": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "native/cargo.intent.json": "bab186442b35d0612b8f33cb37bb8319ac90a414aa8e581627a612be71804cae",
+        "native/cargo.result.json": "bfd574f06bce660166351bd3693a7ff204eaab0c772b52c2710c34df9996e909",
+        "native/cargo.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/cargo.stdout.log": "bfd735e736b354adabe72cea24bc1b393488223889b6ab95e974fd8fb963552e",
+        "native/rustc.intent.json": "eb991bc687e1829e32f0d00bf7c284aec1bd50bff286bba42f984f24c66c5027",
+        "native/rustc.result.json": "53e271b157f8460356c262dcb34d89f0ca1dc85dec272f13deec2a091b322571",
+        "native/rustc.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/rustc.stdout.log": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "repository-links.log": "1162682a7bb27de5d40844201248d2f18d3d117e2b73959cb66868fa31ca5a80",
+        "source-after.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262",
+        "source-before.json": "4cafc39efa7269c0c52c14d31c3d3ef137a128e648d67cf9821fb65e08e38262"
+      },
+      "original_command_records_checked": 13,
+      "original_list_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+      "result": {
+        "baseline_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "baseline_expected_failure_observed": false,
+        "baseline_failed": 0,
+        "baseline_filtered_out": 21,
+        "baseline_ignored": 0,
+        "baseline_passed": 1,
+        "baseline_returncode": 0,
+        "baseline_serde_features": [
+          "default",
+          "std"
+        ],
+        "candidate_commit": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+        "candidate_failed": 0,
+        "candidate_filtered_out": 0,
+        "candidate_original_ignored": 8,
+        "candidate_passed": 18,
+        "candidate_serde_features": [
+          "default",
+          "std"
+        ],
+        "mode": "default",
+        "paid_execution_qualified": false,
+        "production_activation": false,
+        "schema": "trnm-owned-cost-json-feature-result-v1"
+      },
+      "zip_members": 67
+    }
+  },
+  "previous_oversized_archives_recovered": false,
+  "production_activation": false,
+  "readback": "PASS",
+  "run_id": 46619122002,
+  "source_commit": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+  "source_tree": "c9a6b8df1b1f5a3c1c3801a96303565eca8e0fa1",
+  "useful_work_reward_authorized": false
+}

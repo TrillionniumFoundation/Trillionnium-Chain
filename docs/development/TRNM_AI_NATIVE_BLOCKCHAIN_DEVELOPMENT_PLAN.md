@@ -1,3 +1,33 @@
+# 2026-12-01 — Exact-source native COST guard qualifies under both original feature modes
+
+Run 46619122002, attempt 1, completed successfully on source
+53b82cb0bf1b56b433e751fcfc8f180acd68f925 and tree
+c9a6b8df1b1f5a3c1c3801a96303565eca8e0fa1. Both default and arbitrary_precision
+candidate executables contain the exact 26-name integration target and actually
+complete 18 passes, no failures, the same eight original ignored identities and
+no filtered tests. All four added parser controls actually report success.
+The original ad2732 baseline still demonstrates its exact feature contrast:
+one default pass; one arbitrary-precision failure accepting {"x":1e999}, with
+21 other cases filtered in each baseline observation.
+
+Separate source/feature target directories produced distinct newly compiled
+baseline and candidate executables. The candidate parser remains byte-identical
+to d64. Original Rust 1.95, strict workspace all-target/all-feature Clippy,
+formatting, 18 source-integrity controls, inventory, repository and CI checks
+passed. Hosted before/after checks verified all 42,522 candidate tracked entries
+and 4,036,327,921 bytes; the original baseline source was separately restored.
+
+[The complete qualification evidence](../../evidence/owned-cost-json-feature-20261201-fadf/qualified-53b/README.md)
+retains both complete provider ZIPs, full decoded logs, all 135 member hashes,
+actual compiler/test/source records and an independent successful readback.
+Runtime executable digests are retained; executable bytes are not archived.
+The first failed run and its unrecovered oversized ZIPs remain explicitly
+unrecovered. These are candidate-source COST guard results, not current-main
+integration, execution of the eight ignored external-input tests, authenticated
+physical costs, useful-work rewards, the original pressure gate, or production
+acceptance. All relevant production and paid-execution qualification flags stay
+false. This evidence update starts no new native or pressure run.
+
 # 2026-12-01 — COST qualification retains the wrong executable roster; isolate source and feature builds
 
 The first independent COST candidate d64c2dc9a0e846d02fbd7c4d55823dbad82f596b
