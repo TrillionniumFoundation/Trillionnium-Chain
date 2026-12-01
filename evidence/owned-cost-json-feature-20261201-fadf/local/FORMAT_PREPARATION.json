@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+    },
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "only_local_rustfmt_1_96_preparation": true,
+  "pinned_rust_1_95_checked": false
+}

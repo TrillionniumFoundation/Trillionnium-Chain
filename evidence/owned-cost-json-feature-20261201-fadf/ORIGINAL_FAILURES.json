@@ -1,0 +1,43 @@
+{
+  "baseline_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "candidate_native_qualification": "pending",
+  "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "failed_test": "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs",
+  "full_original_decoded_job_logs_retained": true,
+  "full_provider_artifact_zips_in_this_directory": false,
+  "log_identities": {
+    "original-job-142400471953.log": {
+      "bytes": 941933,
+      "sha256": "97e0b76b31b7b86369e5d4a9f711707d1a9e225bcd1a51ceb63f8ef8024716bf"
+    },
+    "original-job-142400472218.log": {
+      "bytes": 945978,
+      "sha256": "791bc54bd2f9102dc3a5380ffa4f9d7a30e9aef201e5b67885dc3295adebe571"
+    }
+  },
+  "observed_failures": [
+    {
+      "artifact_bytes": 11442272,
+      "artifact_id": 15457546202,
+      "artifact_sha256": "28e522eadb8cf36a8b27918f20b9b007b0e1dd8e595021bc5d51b8fc746e4b0a",
+      "job_id": 142400471953
+    },
+    {
+      "artifact_bytes": 11443198,
+      "artifact_id": 15457882627,
+      "artifact_sha256": "a9b510538fd8d0996f5e0b134e5dacaac6406e6ff5c08fa979209f064a878df0",
+      "job_id": 142400472218
+    }
+  ],
+  "original_source_guard_sha256": "03788c88c86200f1dbb04594e44a74ce422060d208a45b75f98e8fc110b9580e",
+  "per_execution": {
+    "failed": 1,
+    "ignored": 8,
+    "native_test_exit_code": 101,
+    "passed": 13
+  },
+  "production_activation": false,
+  "prospective_merge": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+  "run_id": 46576584061,
+  "schema": "trnm-original-cost-json-feature-failures-v1"
+}

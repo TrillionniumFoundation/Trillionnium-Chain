@@ -5,12 +5,9 @@
 //! V2 measurement does not retain the caller's raw wait4 timeval. Consequently
 //! charged CPU is cross-checked, never claimed to be independently reconstructed.
 use super::*;
-use serde::de::{self, MapAccess, SeqAccess, Visitor};
-use serde::{Deserialize, Deserializer};
 use serde_json::{json, Map, Number, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
 use std::fs::{self, OpenOptions};
 use std::io::Read;
 #[cfg(unix)]
@@ -77,67 +74,147 @@ fn bounded(value: &Value, low: u64, high: u64) -> Checked<u64> {
     Ok(number)
 }
 
-struct Strict(Value);
-impl<'de> Deserialize<'de> for Strict {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        struct StrictVisitor;
-        impl<'de> Visitor<'de> for StrictVisitor {
-            type Value = Strict;
-            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                f.write_str("finite JSON without duplicate object keys")
-            }
-            fn visit_bool<E: de::Error>(self, v: bool) -> Result<Strict, E> {
-                Ok(Strict(Value::Bool(v)))
-            }
-            fn visit_i64<E: de::Error>(self, v: i64) -> Result<Strict, E> {
-                Ok(Strict(v.into()))
-            }
-            fn visit_u64<E: de::Error>(self, v: u64) -> Result<Strict, E> {
-                Ok(Strict(v.into()))
-            }
-            fn visit_f64<E: de::Error>(self, v: f64) -> Result<Strict, E> {
-                Number::from_f64(v)
-                    .map(|n| Strict(Value::Number(n)))
-                    .ok_or_else(|| E::custom("nonfinite number"))
-            }
-            fn visit_str<E: de::Error>(self, v: &str) -> Result<Strict, E> {
-                Ok(Strict(Value::String(v.to_owned())))
-            }
-            fn visit_string<E: de::Error>(self, v: String) -> Result<Strict, E> {
-                Ok(Strict(Value::String(v)))
-            }
-            fn visit_unit<E: de::Error>(self) -> Result<Strict, E> {
-                Ok(Strict(Value::Null))
-            }
-            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Strict, A::Error> {
-                let mut values = Vec::new();
-                while let Some(Strict(value)) = seq.next_element()? {
-                    if values.len() >= 65_536 {
-                        return Err(de::Error::custom("array limit"));
-                    }
-                    values.push(value);
-                }
-                Ok(Strict(Value::Array(values)))
-            }
-            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Strict, A::Error> {
-                let mut values = Map::new();
-                while let Some(key) = map.next_key::<String>()? {
-                    if values.len() >= 8192 || values.contains_key(&key) {
-                        return Err(de::Error::custom("duplicate key or object limit"));
-                    }
-                    let Strict(value) = map.next_value()?;
-                    values.insert(key, value);
-                }
-                Ok(Strict(Value::Object(values)))
+fn parse(raw: &[u8]) -> Checked<Value> {
+    let mut parser = StrictJson { raw, position: 0 };
+    let value = parser.value(0)?;
+    parser.space();
+    need(parser.position == raw.len(), "OWNED_COST_JSON")?;
+    Ok(value)
+}
+
+// Frame actual JSON containers before decoding scalars. Under serde_json's
+// workspace-unified arbitrary_precision feature, deserialize_any reports some
+// numeric tokens through a private map visitor. Treating that callback as a
+// real object hides nonfinite numbers; treating a matching object key as a
+// number would let supplied JSON objects impersonate numeric COST fields.
+struct StrictJson<'a> {
+    raw: &'a [u8],
+    position: usize,
+}
+impl StrictJson<'_> {
+    fn space(&mut self) {
+        while self
+            .raw
+            .get(self.position)
+            .is_some_and(|byte| b" \t\r\n".contains(byte))
+        {
+            self.position += 1;
+        }
+    }
+    fn take(&mut self, byte: u8) -> Checked<()> {
+        self.space();
+        need(
+            self.raw.get(self.position) == Some(&byte),
+            "OWNED_COST_JSON",
+        )?;
+        self.position += 1;
+        Ok(())
+    }
+    fn string(&mut self) -> Checked<String> {
+        self.space();
+        let end = string_end(self.raw, self.position).map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        let text = serde_json::from_slice(&self.raw[self.position..end])
+            .map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        self.position = end;
+        Ok(text)
+    }
+    fn number(&mut self) -> Checked<Value> {
+        let start = self.position;
+        while self
+            .raw
+            .get(self.position)
+            .is_some_and(|byte| !b" \t\r\n,]}".contains(byte))
+        {
+            self.position += 1;
+        }
+        let token = &self.raw[start..self.position];
+        // Number owns the original JSON numeric grammar. This invocation sees
+        // only a literal numeric token, never a caller-supplied object.
+        let grammar: Number =
+            serde_json::from_slice(token).map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        need(grammar.as_f64().is_some(), "OWNED_COST_JSON")?;
+        let text = std::str::from_utf8(token).map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        if let Ok(value) = text.parse::<u64>() {
+            return Ok(Value::Number(value.into()));
+        }
+        if text != "-0" {
+            if let Ok(value) = text.parse::<i64>() {
+                return Ok(Value::Number(value.into()));
             }
         }
-        deserializer.deserialize_any(StrictVisitor)
+        // Decimal/exponent tokens and negative zero must remain non-integer
+        // values, so uint cannot accept them after Cargo feature unification.
+        let value = text
+            .parse::<f64>()
+            .map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        Number::from_f64(value)
+            .map(Value::Number)
+            .ok_or_else(|| "OWNED_COST_JSON".to_owned())
     }
-}
-fn parse(raw: &[u8]) -> Checked<Value> {
-    serde_json::from_slice::<Strict>(raw)
-        .map(|v| v.0)
-        .map_err(|_| "OWNED_COST_JSON".to_owned())
+    fn value(&mut self, depth: usize) -> Checked<Value> {
+        self.space();
+        match self.raw.get(self.position) {
+            Some(b'"') => self.string().map(Value::String),
+            Some(b'{') => {
+                // Retain serde_json's original maximum of 127 nested containers.
+                need(depth < 127, "OWNED_COST_JSON")?;
+                self.position += 1;
+                let mut values = Map::new();
+                self.space();
+                if self.raw.get(self.position) == Some(&b'}') {
+                    self.position += 1;
+                    return Ok(Value::Object(values));
+                }
+                loop {
+                    need(values.len() < 8192, "OWNED_COST_JSON")?;
+                    let key = self.string()?;
+                    need(!values.contains_key(&key), "OWNED_COST_JSON")?;
+                    self.take(b':')?;
+                    values.insert(key, self.value(depth + 1)?);
+                    self.space();
+                    if self.raw.get(self.position) == Some(&b'}') {
+                        self.position += 1;
+                        return Ok(Value::Object(values));
+                    }
+                    self.take(b',')?;
+                }
+            }
+            Some(b'[') => {
+                need(depth < 127, "OWNED_COST_JSON")?;
+                self.position += 1;
+                let mut values = Vec::new();
+                self.space();
+                if self.raw.get(self.position) == Some(&b']') {
+                    self.position += 1;
+                    return Ok(Value::Array(values));
+                }
+                loop {
+                    need(values.len() < 65_536, "OWNED_COST_JSON")?;
+                    values.push(self.value(depth + 1)?);
+                    self.space();
+                    if self.raw.get(self.position) == Some(&b']') {
+                        self.position += 1;
+                        return Ok(Value::Array(values));
+                    }
+                    self.take(b',')?;
+                }
+            }
+            Some(b'-' | b'0'..=b'9') => self.number(),
+            _ => {
+                for (literal, value) in [
+                    (b"true".as_slice(), Value::Bool(true)),
+                    (b"false".as_slice(), Value::Bool(false)),
+                    (b"null".as_slice(), Value::Null),
+                ] {
+                    if self.raw[self.position..].starts_with(literal) {
+                        self.position += literal.len();
+                        return Ok(value);
+                    }
+                }
+                Err("OWNED_COST_JSON".to_owned())
+            }
+        }
+    }
 }
 
 // Extract an already strictly parsed top-level value without reformatting its
@@ -1115,12 +1192,137 @@ fn strict_json_and_integer_control_refuse_ambiguous_costs() {
         br#"{"x":NaN}"#,
         br#"{"x":1e999}"#,
     ] {
-        assert!(parse(raw).is_err());
+        assert!(
+            parse(raw).is_err(),
+            "accepted {:?}",
+            String::from_utf8_lossy(raw)
+        );
     }
     for value in [json!(true), json!(-1), json!(1.0), json!("1")] {
         assert!(uint(&value).is_err());
     }
     assert_eq!(uint(&json!(u64::MAX)).unwrap(), u64::MAX);
+}
+
+#[test]
+fn strict_numeric_tokens_keep_their_types_with_unified_features() {
+    for raw in [b"1.0".as_slice(), b"1e0", b"-0", b"0.0", b"-0.0"] {
+        let value = parse(raw).unwrap();
+        assert!(value.is_number(), "numeric token became an object: {raw:?}");
+        assert!(
+            uint(&value).is_err(),
+            "non-unsigned token became a cost: {raw:?}"
+        );
+    }
+    for (raw, expected) in [(b"0".as_slice(), 0), (b"18446744073709551615", u64::MAX)] {
+        assert_eq!(uint(&parse(raw).unwrap()).unwrap(), expected);
+    }
+    for raw in [
+        b"18446744073709551616".as_slice(),
+        b"-1",
+        b"-9223372036854775809",
+    ] {
+        assert!(
+            uint(&parse(raw).unwrap()).is_err(),
+            "out-of-range cost: {raw:?}"
+        );
+    }
+    assert_eq!(parse(b"1e-07").unwrap().as_f64(), Some(1e-7));
+}
+
+#[test]
+fn strict_numeric_private_objects_and_strings_cannot_impersonate_costs() {
+    for raw in [
+        br#"{"$serde_json::private::Number":"1"}"#.as_slice(),
+        br#"{"$serde_json::private::Number":"1e999"}"#,
+        br#"{"$serde_json::private::Number":"1","ordinary":2}"#,
+    ] {
+        let value = parse(raw).unwrap();
+        assert!(value.is_object());
+        assert!(uint(&value).is_err());
+    }
+    let value = parse(br#"{"quoted":"1e999","array":["-Infinity",1.25]}"#).unwrap();
+    assert_eq!(value["quoted"].as_str(), Some("1e999"));
+    assert_eq!(value["array"][0].as_str(), Some("-Infinity"));
+    assert_eq!(value["array"][1].as_f64(), Some(1.25));
+    assert!(uint(&value["quoted"]).is_err());
+}
+
+#[test]
+fn strict_numeric_overflow_and_framing_are_refused_at_every_depth() {
+    for raw in [
+        b"1e999".as_slice(),
+        b"-1e999",
+        b"[0,{\"x\":1e999}]",
+        br#"{"x":1,"\u0078":2}"#,
+        br#"{"a":[{"x":1,"x":2}]}"#,
+        b"[1,]",
+        b"{\"x\":1,}",
+        b"{\"x\":1]",
+        b"01",
+        b"-",
+        b"true false",
+        b"1true",
+        b"1.2.3",
+        b"\x0b0",
+        b"0\x0c",
+        br#""\ud800""#,
+        b"\"\xff\"",
+    ] {
+        assert!(parse(raw).is_err(), "accepted malformed JSON: {raw:?}");
+    }
+    assert!(parse("9".repeat(400).as_bytes()).is_err());
+}
+
+#[test]
+fn strict_json_retains_original_container_and_input_bounds() {
+    let array = |count| format!("[{}]", vec!["0"; count].join(","));
+    assert_eq!(
+        parse(array(65_536).as_bytes())
+            .unwrap()
+            .as_array()
+            .unwrap()
+            .len(),
+        65_536
+    );
+    assert!(parse(array(65_537).as_bytes()).is_err());
+    let object = |count| {
+        format!(
+            "{{{}}}",
+            (0..count)
+                .map(|i| format!("\"k{i}\":0"))
+                .collect::<Vec<_>>()
+                .join(",")
+        )
+    };
+    assert_eq!(
+        parse(object(8192).as_bytes())
+            .unwrap()
+            .as_object()
+            .unwrap()
+            .len(),
+        8192
+    );
+    assert!(parse(object(8193).as_bytes()).is_err());
+    let nested = |count| format!("{}0{}", "[".repeat(count), "]".repeat(count));
+    assert!(parse(nested(127).as_bytes()).is_ok());
+    assert!(parse(nested(128).as_bytes()).is_err());
+    // File limits belong to Inputs::read: FROZEN and PAIRED_INPUT retain their
+    // original 16 MiB allowance, while ordinary COST JSON remains at 4 MiB.
+    let root = tempfile::tempdir().unwrap();
+    let bytes = format!("{}0", " ".repeat(MAX_JSON));
+    fs::write(root.path().join("FROZEN.json"), bytes).unwrap();
+    let mut inputs = Inputs {
+        root: root.path().to_owned(),
+        total: 0,
+        pins: BTreeMap::new(),
+    };
+    assert_eq!(
+        inputs.read("FROZEN.json", MAX_JSON, false).unwrap_err(),
+        "OWNED_COST_FILE_LIMIT"
+    );
+    let raw = inputs.read("FROZEN.json", 16 * 1024 * 1024, false).unwrap();
+    assert_eq!(parse(&raw).unwrap(), json!(0));
 }
 #[test]
 fn raw_policy_member_keeps_original_float_and_escaped_string_bytes() {

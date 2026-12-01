@@ -1,0 +1,20 @@
+{
+  "all_other_staged_paths_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)evidence/owned-cost-json-feature-20261201-fadf/original-job-142400471953.log",
+    ":(exclude)evidence/owned-cost-json-feature-20261201-fadf/original-job-142400472218.log"
+  ],
+  "all_other_staged_paths_returncode": 0,
+  "paths": [
+    "evidence/owned-cost-json-feature-20261201-fadf/original-job-142400471953.log",
+    "evidence/owned-cost-json-feature-20261201-fadf/original-job-142400472218.log"
+  ],
+  "unmodified_provider_logs_preserved": true,
+  "warnings": 2036,
+  "whole_staged_patch_returncode": 2
+}

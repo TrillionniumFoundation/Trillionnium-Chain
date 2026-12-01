@@ -1,0 +1,82 @@
+name: chain-owned-cost-json-features
+on:
+  push:
+    branches: [fix/chain-cost-json-feature-20261201-fadf]
+permissions:
+  contents: read
+concurrency:
+  group: owned-cost-json-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  CI: "true"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  RUST_TEST_THREADS: "1"
+  CARGO_TERM_COLOR: never
+  RUSTUP_TOOLCHAIN: "1.95.0"
+  PYTHONDONTWRITEBYTECODE: "1"
+  TRNM_EXPECTED_SOURCE_SHA: ${{ github.sha }}
+jobs:
+  native-feature-controls:
+    name: Original native COST guard (${{ matrix.mode }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [default, arbitrary-precision]
+    steps:
+      - name: Checkout exact isolated COST candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record exact candidate source before execution
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cost-json-observations/source-before.json"
+      - name: Check original repository boundary and create isolated build paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/project-preflight.sh --audit
+          printf 'CARGO_HOME=%s/cargo-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/target-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Install original Rust 1.95 and strict checks
+        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+      - name: Execute original native baseline and all fixed controls
+        run: python3 -B scripts/ci/qualify_owned_cost_json_features.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/cost-json-observations/native"
+      - name: Prepare the original pinned PQ provider for full Clippy
+        if: always() && matrix.mode == 'arbitrary-precision'
+        run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Execute complete workspace strict Clippy
+        if: always() && matrix.mode == 'arbitrary-precision'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/clippy.log"
+      - name: Check complete workspace formatting with original Rust 1.95
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path trillionnium/Cargo.toml --all -- --check 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/format.log"
+      - name: Check source integrity and repository links
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/test_pq_corpus_current_v2.py 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/corpus-controls.log"
+          python3 scripts/refresh_distributed_source_inventory.py --check 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/inventory.log"
+          python3 scripts/ci/check_repository.py 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/repository-links.log"
+          python3 scripts/ci/check_ci_contract.py 2>&1 | tee "$RUNNER_TEMP/cost-json-observations/ci-contract.log"
+      - name: Record exact candidate source after execution
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cost-json-observations/source-after.json"
+      - name: Retain actual native successes and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: owned-cost-json-${{ matrix.mode }}-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cost-json-observations/
+          if-no-files-found: error
+          retention-days: 30

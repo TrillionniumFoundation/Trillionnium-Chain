@@ -1,3 +1,36 @@
+# 2026-12-01 — Original COST JSON feature-unification failure; isolated correction pending native qualification
+
+The original full native runtime lanes at exact ad2732 (job 142400471953) and
+its prospective merge 0f4d654 (job 142400472218) both retain the same failure:
+`funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs`,
+13 passed / 1 failed / 8 originally ignored. The workspace test dependency
+unifies serde_json 1.0.149 `arbitrary_precision`; its internal number visitor
+uses a private map which the original generic visitor accepted as an object.
+The correction frames actual JSON containers first and decodes only literal
+numeric tokens through the existing locked Number grammar. Nonfinite numbers,
+decoded duplicate keys, and object-to-number impersonation remain refused.
+Finite decimal/exponent tokens and negative zero remain non-unsigned values.
+Existing per-file limits remain at their original call sites, including the
+16 MiB FROZEN/PAIRED_INPUT allowances; an independent source review caught and
+removed an inappropriate proposed global 4 MiB parser limit before publication.
+
+A separate own branch records the two original complete job logs, provider
+artifact identities, four new native controls, and a branch-scoped original
+crate qualification for default and arbitrary_precision. The baseline receives
+only an assertion diagnostic message, with exact before/after source identities;
+its parse implementation, inputs and condition remain byte-for-byte original.
+Actual compiler-artifact features, the original failing raw, all retained tests,
+lockfile, Rust 1.95 formatting and full workspace strict Clippy are required.
+At this entry native results remain pending; local rustfmt 1.96 is preparation
+only. No Cargo graph, lockfile, signed domain, stored schema, production parser,
+Cookie optimization, original paid command, CPU/funds budget or authority is
+changed. This guard lives under tests and does not authenticate physical costs.
+
+See [the bounded correction and original failures](../../evidence/owned-cost-json-feature-20261201-fadf/README.md).
+Useful-work reward, real consumer benefit, physical execution provenance and
+production activation remain unqualified. No old scoped pass cancels these two
+full-runtime failures, and no parser-only pass qualifies a new paid execution.
+
 # 2026-12-01 — Raw caller wait4 epoch implemented; actual paid qualification pending
 
 The fresh raw-timeval epoch now captures original libc wait4 integers and

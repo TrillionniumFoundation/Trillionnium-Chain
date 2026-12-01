@@ -1,0 +1,18 @@
+{
+  "additional_driver_issue": "Default baseline exit zero alone would permit accidental zero-test selection",
+  "additional_driver_resolution": "Require unique original test case result and exact one-control summary; 21 other original controls filtered only in baseline",
+  "candidate_native_qualification": "pending",
+  "identified_issue": "Proposed global 4MiB parse bound incorrectly excluded original up-to-16MiB FROZEN and PAIRED_INPUT",
+  "resolution": "Removed global parser bound; actual Inputs::read fixture retains both original limits",
+  "review_type": "read-only source review",
+  "reviewed_semantics": [
+    "serde_json1.0.149 private number visitor",
+    "actual-object type preservation",
+    "u64, floating token and negative-zero classification",
+    "decoded Unicode duplicate keys",
+    "original127-container depth",
+    "unchanged raw policy hashing"
+  ],
+  "reviewer": "parallel learning_audit agent",
+  "rust_executed": false
+}

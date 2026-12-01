@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "bytes": 172,
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "name": "preflight",
+      "returncode": 0,
+      "sha256": "735e464b6e2e3eb5e135585fc1741ac47fd0b83a31ed815ca77a69446f1a1f94"
+    },
+    {
+      "bytes": 117,
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_corpus_current_v2.py"
+      ],
+      "name": "current-corpus",
+      "returncode": 0,
+      "sha256": "154228f70084f61658a645732f5095c45d529f2622e464ebf90e3c4d6239aa95"
+    },
+    {
+      "bytes": 35,
+      "command": [
+        "python3",
+        "-B",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "name": "source-inventory",
+      "returncode": 0,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "bytes": 852,
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/check_ci_contract.py"
+      ],
+      "name": "ci-contract-after-materialization",
+      "returncode": 0,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    },
+    {
+      "bytes": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "name": "patch-whitespace",
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "exact_original_formal_bytes_materialized": 125465121,
+  "exact_original_formal_files_materialized": 2396,
+  "full_repository_links_checked": false,
+  "initial_ci_contract_reason": "sparse worktree lacked original formal files; no source defect established",
+  "initial_ci_contract_returncode": 1,
+  "native_rust_executed": false,
+  "pinned_rust_1_95_format_executed": false,
+  "production_activation": false,
+  "schema": "trnm-cost-json-local-preparation-v1"
+}

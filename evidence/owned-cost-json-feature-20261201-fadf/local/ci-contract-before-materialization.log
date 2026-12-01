@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fadf42de35d0/chain-cost-json-worktree-fadf/scripts/ci/check_ci_contract.py", line 2755, in <module>
+    print(json.dumps(validate(), sort_keys=True))
+                     ^^^^^^^^^^
+  File "/workspace/scratch/fadf42de35d0/chain-cost-json-worktree-fadf/scripts/ci/check_ci_contract.py", line 2461, in validate
+    require(source.is_file() and not source.is_symlink(),
+  File "/workspace/scratch/fadf42de35d0/chain-cost-json-worktree-fadf/scripts/ci/check_ci_contract.py", line 1784, in require
+    raise ValueError('CI contract: ' + message)
+ValueError: CI contract: required useful Cell test source is missing: test_useful_cell_numeric_v1.py
