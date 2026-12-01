@@ -3961,6 +3961,16 @@
       ]
     },
     {
+      "id": "worker-agent/audit-metadata-normalize",
+      "node_integration_complete": false,
+      "scope": "Private typed Worker audit metadata: bounded provenance display labels and compliance profile normalization with original Unicode boundary trimming. No production dispatch or authority.",
+      "source": "hia/src/worker_agent/audit_metadata_normalize.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_audit_metadata_normalize.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-retry-policy",
       "node_integration_complete": false,
       "scope": "Worker transaction/LLM full-width saturating exponential backoff and LLM retry-limit decision. Adapter execution, timers, retry configuration and production dispatch remain original.",
@@ -4336,6 +4346,7 @@
       "components": [
         "worker-agent/audit-text",
         "worker-agent/adapter-retry-config",
+        "worker-agent/audit-metadata-normalize",
         "worker-agent/adapter-error-truncate",
         "worker-agent/adapter-retry-policy",
         "worker-agent/audit-path-format",

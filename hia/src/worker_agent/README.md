@@ -153,3 +153,28 @@ receives an 8-byte little-endian result on status `0`. Malformed ABI
 headers return `1`; capacity below eight output bytes returns `2`. Both
 refusals leave output and scratch unchanged. This kernel does not acquire
 process environment variables, route adapter calls or change any setting.
+
+## Audit provenance labels and compliance profiles
+
+`audit_metadata_normalize.hepta` exposes one private typed `f0` for the
+ordinary diagnostic value operations in the original Worker
+`adapter_parse_normalization/{common,compliance}.rs`. Input is three bytes
+`mode, option_tag, max_len` followed by at most 4096 UTF-8 bytes. Mode 0
+is a case-preserving provenance label, with a maximum from 0 through 128
+(the original in-tree 64/128 boundaries and smaller values). Mode 1 is a
+compliance profile with a fixed maximum of 64. The tag is 0 for absent
+(no payload) or 1 for present.
+
+The original Rust Unicode whitespace repertoire is trimmed at both
+boundaries. A nonempty label must contain only printable ASCII; profile
+mode additionally enforces the original first/last and separator rules,
+lowercases ASCII, and maps space and `_./\\` to hyphen. Invalid UTF-8
+cannot yield a value. `f0` returns 0 for no value, a positive byte count
+for a normalized byte prefix (without a terminator), 256 for malformed
+framing, or 257 for insufficient output. Output is unchanged except for
+a returned prefix; scratch is untouched. The single-file entry needs no
+component includes. It makes no audit decision and grants no production
+authority.
+
+`hia.tests.test_worker_audit_metadata_normalize` compares both pinned
+native backends against the unchanged, digest-pinned Worker Rust modules.
