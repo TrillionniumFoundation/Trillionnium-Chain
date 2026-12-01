@@ -149,6 +149,8 @@ def sources():
     # Bind the exact original continuous receiver gate and its private ABI contract.
     paths += [cell_owner / "store/operator_continuous_owner.rs",
               ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]
+    # store.rs/lib.rs above and below also bind the admission readback oracle.
+    paths += [ROOT / "hia/src/node/ADMISSION_READBACK.md"]
     # Local resource metadata oracle compiles the exact original public methods.
     paths += [ROOT / "trillionnium/crates/trnm-pon-node/src/resource_owner_v1.rs",
               ROOT / "hia/src/node/RESOURCE_PROFILE.md"]

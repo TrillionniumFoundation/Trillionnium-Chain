@@ -1681,6 +1681,17 @@
       ]
     },
     {
+      "id": "node/admission-readback",
+      "node_integration_complete": false,
+      "scope": "Private Legacy admission equality over ordered delta rows and exact re-encoded packet bytes, with live SQLite WAL commit/rollback qualification in a disposable owner. Production Node decoding, full state validation and transaction ownership remain original.",
+      "source": "hia/src/node/admission_readback.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_admission_readback.py",
+        "hia/tests/rust_admission_readback_reference.rs"
+      ]
+    },
+    {
       "id": "node/history-receiver-pair",
       "node_integration_complete": false,
       "scope": "Private bounded equality gate over active continuous History parent/generation and two caller-verified claim projections. No signature checking, ingress authorization, transactional admission or Node activation.",
@@ -4704,6 +4715,7 @@
         "node/resource-request-value",
         "node/resource-vector-value",
         "node/resource-snapshot-projection",
+        "node/admission-readback",
         "node/history-receiver-pair",
         "node/history-held-page-fold",
         "node/history-two-batch-cutoff",
