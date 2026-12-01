@@ -107,3 +107,29 @@ output files, CLI dispatch or the Rust package.
 The [output-format classifier](audit_path_format.md) matches the original
 Worker's Markdown/JSONL selection from raw Unix path bytes on both pinned
 native backends. The original CLI does not yet dispatch through it.
+
+## Adapter retry decision
+
+[`adapter_retry_policy.hepta`](adapter_retry_policy.hepta) ports the original
+Worker's saturating exponential delay (transaction and LLM) and the LLM
+loop's retry decision for a failed attempt. A zero base is always zero,
+including for exponents at least 64; nonzero overflow saturates at
+`u64::MAX`. A failure is retried only when marked retriable and the current
+zero-based attempt is strictly below the configured limit.
+
+The private borrowed-buffer ABI takes exactly 17 bytes: little-endian
+`u64` base in milliseconds, `u32` attempt, `u32` retry limit, and
+one byte (`0` or `1`) indicating a retriable failure. On success it
+writes the candidate delay in eight little-endian bytes and the one-byte
+LLM decision. A false decision means the delay is not used. For true LLM
+retries the original invokes its sleeper even for zero delay; the
+transaction caller independently skips a zero-duration sleep. The immutable
+input, output tail and scratch remain unchanged. Returns `0` on success,
+`1` for malformed input, or `2` for insufficient output capacity, with no
+writes on refusal. Buffers must be disjoint. The test executes the original
+Rust backoff functions and LLM retry loop with an injected operation and
+sleeper, then compares both native backends.
+
+This is a private policy kernel, not an adapter launcher. Runtime
+configuration, exit-code classification, process execution, sleeping and the
+production CLI still use the retained implementation.

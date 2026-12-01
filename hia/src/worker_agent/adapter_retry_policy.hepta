@@ -1,0 +1,91 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_retry_policy_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(input)
+  frame:usize = const() {"value":17}
+  exact:bool = compare.eq(size,frame)
+  branch exact decode_tag(input,output) bad_frame()
+block decode_tag(ti:readbuf,to:mutbuf)
+  tag_at:usize = const() {"value":16}
+  tag:u8 = buffer.load(ti,tag_at)
+  one_tag:u8 = const() {"value":1}
+  valid:bool = compare.le(tag,one_tag)
+  branch valid capacity(ti,to,tag) bad_frame()
+block capacity(ci:readbuf,co:mutbuf,ct:u8)
+  extent:usize = buffer.len(co)
+  required:usize = const() {"value":9}
+  fits:bool = compare.ge(extent,required)
+  branch fits calculate(ci,co,ct) no_capacity()
+block calculate(ai:readbuf,ao:mutbuf,at:u8)
+  base_at:usize = const() {"value":0}
+  attempt_at:usize = const() {"value":8}
+  max_at:usize = const() {"value":12}
+  eight:usize = const() {"value":8}
+  four:usize = const() {"value":4}
+  base:u64 = call(ai,base_at,eight) {"function":"worker_retry_read_le"}
+  attempt:u64 = call(ai,attempt_at,four) {"function":"worker_retry_read_le"}
+  limit:u64 = call(ai,max_at,four) {"function":"worker_retry_read_le"}
+  one:u8 = const() {"value":1}
+  retriable:bool = compare.eq(at,one)
+  available:bool = compare.lt(attempt,limit)
+  retry:bool = bool.and(retriable,available)
+  zero:u8 = const() {"value":0}
+  flag:u8 = select(retry,one,zero)
+  zero_base:u64 = const() {"value":0}
+  disabled:bool = compare.eq(base,zero_base)
+  branch disabled output_delay(ao,base,flag) check_exponent(ao,base,attempt,flag)
+block check_exponent(xo:mutbuf,xb:u64,xa:u64,xf:u8)
+  max:u64 = const() {"value":18446744073709551615}
+  bits_limit:u64 = const() {"value":64}
+  outside:bool = compare.ge(xa,bits_limit)
+  branch outside output_delay(xo,max,xf) check_product(xo,xb,xa,max,xf)
+block check_product(po:mutbuf,pb:u64,pa:u64,pm:u64,pf:u8)
+  largest:u64 = int.shr.checked(pm,pa)
+  overflow:bool = compare.gt(pb,largest)
+  branch overflow output_delay(po,pm,pf) multiply(po,pb,pa,pf)
+block multiply(mo:mutbuf,mb:u64,ma:u64,mf:u8)
+  delay:u64 = int.shl.checked(mb,ma)
+  jump output_delay(mo,delay,mf)
+block output_delay(do_:mutbuf,dv:u64,df:u8)
+  output_at:usize = const() {"value":0}
+  jump write_delay(do_,output_at,dv,df)
+block write_delay(wo:mutbuf,wp:usize,wv:u64,wf:u8)
+  byte:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,wp,byte)
+  one_forward:usize = const() {"value":1}
+  next:usize = int.add.wrap(wp,one_forward)
+  end:usize = const() {"value":8}
+  done:bool = compare.eq(next,end)
+  bits:u64 = const() {"value":8}
+  rest:u64 = int.shr.checked(wv,bits)
+  branch done write_flag(wo,end,wf) write_delay(wo,next,rest,wf)
+block write_flag(fo:mutbuf,fp:usize,ff:u8)
+  _ = buffer.store(fo,fp,ff)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad_frame()
+  invalid:u32 = const() {"value":1}
+  ret(invalid)
+block no_capacity()
+  insufficient:u32 = const() {"value":2}
+  ret(insufficient)
+end
+
+fn worker_retry_read_le(bytes:readbuf,start:usize,count:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(bytes:readbuf,start:usize,count:usize)
+  right:usize = int.add.wrap(start,count)
+  init:u64 = const() {"value":0}
+  jump read_byte(bytes,start,right,init)
+block read_byte(ri:readbuf,rs:usize,rp:usize,rv:u64)
+  one_byte:usize = const() {"value":1}
+  previous:usize = int.sub.wrap(rp,one_byte)
+  raw:u8 = buffer.load(ri,previous)
+  low:u64 = int.cast(raw) {"mode":"wrap"}
+  width:u64 = const() {"value":8}
+  moved:u64 = int.shl.checked(rv,width)
+  value:u64 = bit.or(moved,low)
+  done:bool = compare.eq(rs,previous)
+  branch done finish(value) read_byte(ri,rs,previous,value)
+block finish(result:u64)
+  ret(result)
+end

@@ -3919,6 +3919,16 @@
       ]
     },
     {
+      "id": "worker-agent/adapter-retry-policy",
+      "node_integration_complete": false,
+      "scope": "Worker transaction/LLM full-width saturating exponential backoff and LLM retry-limit decision. Adapter execution, timers, retry configuration and production dispatch remain original.",
+      "source": "hia/src/worker_agent/adapter_retry_policy.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py"
+      ]
+    },
+    {
       "id": "worker-agent/audit-path-format",
       "node_integration_complete": false,
       "scope": "Worker Unix output-format classification from raw path bytes, including active Rust filename/extension behavior and ASCII-insensitive Markdown matching. Filesystem, index path, active CLI routing and retirement remain original.",
@@ -4283,6 +4293,7 @@
     {
       "components": [
         "worker-agent/audit-text",
+        "worker-agent/adapter-retry-policy",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",
