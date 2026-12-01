@@ -1,0 +1,125 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_member_digest_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  o:usize = buffer.len(output)
+  s:usize = buffer.len(scratch)
+  nine:usize = const() {"value":9}
+  max:usize = const() {"value":65544}
+  outmin:usize = const() {"value":96}
+  workmin:usize = const() {"value":131264}
+  a:bool = compare.ge(o,outmin)
+  b:bool = compare.ge(s,workmin)
+  c:bool = compare.ge(n,nine)
+  d:bool = compare.le(n,max)
+  enough:bool = bool.and(a,b)
+  framed:bool = bool.and(c,d)
+  branch enough shape(input,output,scratch,n,framed) short()
+block shape(si:readbuf,so:mutbuf,sw:mutbuf,sn:usize,sf:bool)
+  branch sf length(si,so,sw,sn) malformed()
+block length(li:readbuf,lo:mutbuf,lw:mutbuf,ln:usize)
+  lzero:u64 = const() {"value":0}
+  start:u64 = const() {"value":8}
+  wide:u64 = int.cast(ln) {"mode":"wrap"}
+  size:u64 = int.sub.wrap(wide,start)
+  declared:u64 = call(li,lzero) {"function":"tr_read"}
+  exact:bool = compare.eq(size,declared)
+  branch exact hash256(li,lo,lw,start,size,lzero) malformed()
+block hash256(p:readbuf,q:mutbuf,r:mutbuf,at:u64,count:u64,z:u64)
+  init:u64 = call(r) {"function":"tr_sha_init"}
+  valid_init:bool = compare.eq(init,z)
+  branch valid_init feed256(p,q,r,at,count,z) internal()
+block feed256(a1:readbuf,a2:mutbuf,a3:mutbuf,a4:u64,a5:u64,a6:u64)
+  fed:u64 = call(a1,a4,a5,a3) {"function":"tr_sha_update_full"}
+  fed_ok:bool = compare.eq(fed,a6)
+  branch fed_ok final256(a1,a2,a3,a4,a5,a6) internal()
+block final256(b1:readbuf,b2:mutbuf,b3:mutbuf,b4:u64,b5:u64,b6:u64)
+  finalized:u64 = call(b3) {"function":"tr_sha_final_full"}
+  hash_ok:bool = compare.eq(finalized,b6)
+  zero_i:usize = const() {"value":0}
+  branch hash_ok preserve(b1,b2,b3,b4,b5,b6,zero_i) internal()
+block preserve(c1:readbuf,c2:mutbuf,c3:mutbuf,c4:u64,c5:u64,c6:u64,j:usize)
+  old:usize = const() {"value":1168}
+  hidden:usize = const() {"value":131232}
+  jold:usize = int.add.wrap(old,j)
+  jnew:usize = int.add.wrap(hidden,j)
+  byte:u8 = buffer.load(c3,jold)
+  _ = buffer.store(c3,jnew,byte)
+  inc:usize = const() {"value":1}
+  end256:usize = const() {"value":32}
+  jnext:usize = int.add.wrap(j,inc)
+  filled:bool = compare.eq(jnext,end256)
+  branch filled hash512(c1,c2,c3,c4,c5,c6) preserve(c1,c2,c3,c4,c5,c6,jnext)
+block hash512(d1:readbuf,d2:mutbuf,d3:mutbuf,d4:u64,d5:u64,d6:u64)
+  boot:u64 = call(d3) {"function":"s512_init"}
+  ok_boot:bool = compare.eq(boot,d6)
+  branch ok_boot header(d1,d2,d3,d4,d5,d6) internal()
+block header(h1:readbuf,h2:mutbuf,h3:mutbuf,h4:u64,h5:u64,h6:u64)
+  off1:u64 = const() {"value":1512}
+  off2:u64 = const() {"value":1520}
+  off3:u64 = const() {"value":1528}
+  off4:u64 = const() {"value":1536}
+  dom1:u64 = const() {"value":7810722999183495764}
+  dom2:u64 = const() {"value":7020949612673380204}
+  dom3:u64 = const() {"value":8389754706581209956}
+  dom4:u64 = const() {"value":3307055}
+  _h01:u64 = call(h3,h6,off1,dom1) {"function":"sha512_store64"}
+  _h02:u64 = call(h3,h6,off2,dom2) {"function":"sha512_store64"}
+  _h03:u64 = call(h3,h6,off3,dom3) {"function":"sha512_store64"}
+  _h04:u64 = call(h3,h6,off4,dom4) {"function":"sha512_store64"}
+  begin:usize = const() {"value":1547}
+  eight:usize = const() {"value":8}
+  jump be_length(h1,h2,h3,h4,h5,h6,begin,eight,h5)
+block be_length(e1:readbuf,e2:mutbuf,e3:mutbuf,e4:u64,e5:u64,e6:u64,dst:usize,left:usize,value:u64)
+  octet:u8 = int.cast(value) {"mode":"wrap"}
+  _ = buffer.store(e3,dst,octet)
+  one:usize = const() {"value":1}
+  eight_bits:u64 = const() {"value":8}
+  z_i:usize = const() {"value":0}
+  headless:u64 = int.shr.checked(value,eight_bits)
+  prior:usize = int.sub.wrap(dst,one)
+  fewer:usize = int.sub.wrap(left,one)
+  is_last:bool = compare.eq(fewer,z_i)
+  branch is_last feed_header(e1,e2,e3,e4,e5,e6) be_length(e1,e2,e3,e4,e5,e6,prior,fewer,headless)
+block feed_header(f1:readbuf,f2:mutbuf,f3:mutbuf,f4:u64,f5:u64,f6:u64)
+  prefix:u64 = const() {"value":1512}
+  extent:u64 = const() {"value":36}
+  header_status:u64 = call(f3,prefix,extent) {"function":"s512_update_work"}
+  good_header:bool = compare.eq(header_status,f6)
+  branch good_header feed512(f1,f2,f3,f4,f5,f6) internal()
+block feed512(g1:readbuf,g2:mutbuf,g3:mutbuf,g4:u64,g5:u64,g6:u64)
+  input_status:u64 = call(g1,g4,g5,g3) {"function":"s512_update"}
+  good_input:bool = compare.eq(input_status,g6)
+  branch good_input final512(g2,g3,g6) internal()
+block final512(kout:mutbuf,ks:mutbuf,kz:u64)
+  digest_status:u64 = call(ks) {"function":"s512_final"}
+  good_digest:bool = compare.eq(digest_status,kz)
+  iz:usize = const() {"value":0}
+  branch good_digest publish(kout,ks,iz) internal()
+block publish(pout:mutbuf,ps:mutbuf,index:usize)
+  split:usize = const() {"value":32}
+  s256:usize = const() {"value":131232}
+  s512:usize = const() {"value":131136}
+  first:bool = compare.lt(index,split)
+  bias:usize = select(first,s256,s512)
+  source:usize = int.add.wrap(index,bias)
+  item:u8 = buffer.load(ps,source)
+  _ = buffer.store(pout,index,item)
+  step:usize = const() {"value":1}
+  stop:usize = const() {"value":96}
+  next:usize = int.add.wrap(index,step)
+  done:bool = compare.eq(next,stop)
+  branch done success() publish(pout,ps,next)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block short()
+  bad_cap:u32 = const() {"value":100}
+  ret(bad_cap)
+block malformed()
+  bad_frame:u32 = const() {"value":101}
+  ret(bad_frame)
+block internal()
+  bad_hash:u32 = const() {"value":102}
+  ret(bad_hash)
+end

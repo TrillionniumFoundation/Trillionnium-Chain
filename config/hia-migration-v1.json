@@ -2552,6 +2552,19 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-dual-digest",
+      "node_integration_complete": false,
+      "scope": "Bounded dual digest replaces only the digest calculation under test in the exact original sealed loader. Original FD metadata, positional reads, checksum refusal, rollback and authority remain unchanged.",
+      "source": "hia/src/data_availability/cell_sealed_member_digest.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_digest_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_digest_probe.rs",
+        "hia/tests/sealed_member_digest_worker.py"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-native-creator",
       "node_integration_complete": false,
       "scope": "Fixed stock-emitted Linux x86-64 image creates and seals the exact original held member, then passes the same open description to the unchanged original verifier and original bounded-on-demand tensor parser; the existing mandatory test also binds the original same-FD digest refusal and exact physical input gates.",
@@ -4703,6 +4716,7 @@
         "data-availability/cell-sealed-parser-native-spout",
         "data-availability/cell-sealed-parser-on-demand",
         "data-availability/cell-sealed-member-native-creator",
+        "data-availability/cell-sealed-member-dual-digest",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
