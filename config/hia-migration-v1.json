@@ -1827,6 +1827,17 @@
       ]
     },
     {
+      "id": "node/reorg-lifecycle-selection",
+      "node_integration_complete": false,
+      "scope": "Private original reorganization reservation versus typed SQLite lifecycle readback equivalence, including cursor presence and exact reason bytes. No SQL queries, publish or cancel authority, CPU reservation, or production owner.",
+      "source": "hia/src/node/reorg_lifecycle_selection.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_reorg_lifecycle_selection.py",
+        "hia/tests/rust_reorg_lifecycle_probe.rs"
+      ]
+    },
+    {
       "id": "node/legacy-kv-delta-projection",
       "node_integration_complete": false,
       "scope": "Private bounded HIA attachment/detachment value projection from already typed original legacy KV and delta bytes. Exact original locked SQLite WAL differential includes forward/inverse commit, preimage or cancellation refusal after staging, and cold reopen. No production Node authority or retirement.",
@@ -4863,6 +4874,7 @@
         "node/native-delta-row",
         "node/persistent-state-merge-head",
         "node/legacy-kv-delta-projection",
+        "node/reorg-lifecycle-selection",
         "node/resource-profile-value",
         "node/resource-request-value",
         "node/resource-vector-value",

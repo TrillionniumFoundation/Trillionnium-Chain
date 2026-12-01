@@ -1,5 +1,11 @@
 {
   "includes": {
+    "src/node/reorg_lifecycle_selection.hepta": [
+      {
+        "source": "src/release_bundle/artifact_header.hepta",
+        "functions": ["rac_read_le"]
+      }
+    ],
     "src/release_bundle/m15_clock_interval.hepta": [
       {
         "source": "src/release_bundle/artifact_header.hepta",
