@@ -3834,6 +3834,17 @@
       ]
     },
     {
+      "id": "release-bundle/m15-protected-owner-binding",
+      "node_integration_complete": false,
+      "scope": "Private exact original M15 protected-owner public tuple serialization, explicit clock contract rate profile and literal-domain SHA-256 binding value. No key operations, trust authority, provisioning, client or endpoint action, or original routing.",
+      "source": "hia/src/release_bundle/m15_protected_owner_binding.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_m15_protected_owner_binding.py",
+        "hia/tests/rust_m15_protected_owner_binding.rs"
+      ]
+    },
+    {
       "id": "release-bundle/root-recovery-checkpoint-v3",
       "node_integration_complete": false,
       "scope": "Read-only typed RootRecovery V3 canonical dual-family roster/DER shape and original SHA-512 public identities/order, policy commitment and empty-only bootstrap checkpoint for generated fixture scope/time. No signatures, key expansion, operation admission, storage or authority.",
