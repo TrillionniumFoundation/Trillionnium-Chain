@@ -1826,6 +1826,17 @@
       ]
     },
     {
+      "id": "node/legacy-kv-delta-projection",
+      "node_integration_complete": false,
+      "scope": "Private bounded HIA attachment/detachment value projection from already typed original legacy KV and delta bytes. Exact original locked SQLite WAL differential includes forward/inverse commit, preimage or cancellation refusal after staging, and cold reopen. No production Node authority or retirement.",
+      "source": "hia/src/node/legacy_kv_delta_projection.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_legacy_kv_delta_projection.py",
+        "hia/tests/rust_legacy_kv_delta_projection_reference.rs"
+      ]
+    },
+    {
       "id": "node/history-page-cutoff",
       "node_integration_complete": false,
       "scope": "Immutable retained-window ID and already-bounded wire-length cutoff against exact old history packet loop; no packets, ancestry, requester, authority or I/O",
@@ -4770,6 +4781,7 @@
         "node/history-page-cutoff",
         "node/native-delta-row",
         "node/persistent-state-merge-head",
+        "node/legacy-kv-delta-projection",
         "node/resource-profile-value",
         "node/resource-request-value",
         "node/resource-vector-value",

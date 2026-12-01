@@ -159,6 +159,7 @@ def sources():
                   "consensus-mainline.json", "finality-profile-v1.json",
                   "pon-nakamoto-v1.json", "release-finality-v2.json",
                   "repository-policy-v1.json"))]
+    paths.append(ROOT / "hia/src/node/LEGACY_KV_DELTA_PROJECTION.md")
     # Bind the exact original continuous receiver gate and its private ABI contract.
     paths += [cell_owner / "store/operator_continuous_owner.rs",
               ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]
