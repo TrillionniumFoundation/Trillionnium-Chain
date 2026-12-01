@@ -3834,6 +3834,17 @@
       ]
     },
     {
+      "id": "release-bundle/m15-checked-reply",
+      "node_integration_complete": false,
+      "scope": "Private deterministic M15 original post-verifier predicates over typed public reply and exact request-digest input, bounded to 8192 opaque bytes. No signatures, endpoint transport, time source, authority or owner-state changes.",
+      "source": "hia/src/release_bundle/m15_checked_reply.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_m15_checked_reply.py",
+        "hia/tests/rust_m15_checked_reply.rs"
+      ]
+    },
+    {
       "id": "release-bundle/m15-protected-owner-binding",
       "node_integration_complete": false,
       "scope": "Private exact original M15 protected-owner public tuple serialization, explicit clock contract rate profile and literal-domain SHA-256 binding value. No key operations, trust authority, provisioning, client or endpoint action, or original routing.",

@@ -228,6 +228,7 @@ def sources():
         "trillionnium/crates/trnm-pon-node/src/release_owner/frontier.rs",
         "trillionnium/crates/trnm-pon-node/src/release_owner/clock_contract.rs",
         "hia/src/release_bundle/M15_PROTECTED_OWNER_BINDING.md",
+        "hia/src/release_bundle/M15_CHECKED_REPLY.md",
         "hia/src/release_bundle/ARTIFACT_HEADER.md",
         "hia/src/release_bundle/CONTENT_CLAIM_FRAME.md",
         "hia/src/release_bundle/RAW_ARTIFACT_SHA256.md",

@@ -68,8 +68,8 @@ def oracle_source():
             + expr + b"Ok((binding," + body + b"?))\n}\n" + DRIVER.read_bytes())
 
 
-def locked_oracle(work):
-    captured = oracle_source()
+def locked_oracle(work, capture=oracle_source):
+    captured = capture()
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
     requested = os.environ.get("TRNM_HIA_RUSTC", os.environ.get("RUSTC", "rustc"))
     version = execute([requested, "--version"]).stdout
@@ -105,7 +105,7 @@ def locked_oracle(work):
              "-L", f"dependency={target / 'debug/deps'}", *extern, "-o", binary],
             env=env, timeout=30)
     data = execute([binary], env=env, timeout=10).stdout
-    if path.read_bytes() != captured or oracle_source() != captured:
+    if path.read_bytes() != captured or capture() != captured:
         raise ValueError("Original witness changed during build")
     return data
 
