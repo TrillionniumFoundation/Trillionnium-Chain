@@ -21,6 +21,39 @@ fn creator_hex(raw: &[u8]) -> String {
     raw.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+fn creator_parser_contracts(closure: &CellReleaseClosureV1)
+    -> (CellModelReleaseRootV1, CellTensorContractV1, CellTensorContractV1)
+{
+    let root = CellModelReleaseRootV1::new(closure.clone(), vec![]).unwrap();
+    let good = CellTensorContractV1::new(root.id(), [(0, 3), (1, ELEMENTS)].into_iter()
+        .map(|(file_index, count)| CellTensorFileV1 {
+            file_index, tensors: vec![CellTensorSpecV1 {
+                name: "weights".into(), dtype: CellTensorDTypeV1::F32, shape: vec![count as u64],
+            }],
+        }).collect()).unwrap();
+    let mut bad_files = good.files().to_vec();
+    bad_files[1].tensors[0].shape[0] += 1;
+    let bad = CellTensorContractV1::new(root.id(), bad_files).unwrap();
+    (root, good, bad)
+}
+
+fn creator_parser_check<R: Read + Seek>(
+    root: &CellModelReleaseRootV1, good: &CellTensorContractV1, bad: &CellTensorContractV1,
+    accepted: &mut R, rejected: &mut R,
+) -> (CellTensorReadbackV1, u64) {
+    let readback = good.verify_reader(root, good.id(), 1, accepted, deadline()).unwrap();
+    assert!(matches!(bad.verify_reader(root, bad.id(), 1, rejected, deadline()),
+                     Err(CellErrorV1::Invalid("tensor roster metadata"))));
+    (readback, rejected.stream_position().unwrap())
+}
+
+fn creator_parser_record(accepted: CellTensorReadbackV1, rejected: u64) -> String {
+    format!("{} {} {} {} {} {} {}",
+            creator_hex(&accepted.contract_id), creator_hex(&accepted.model_root),
+            accepted.file_index, accepted.tensor_count, accepted.payload_bytes,
+            creator_hex(&accepted.payload_sha256), rejected)
+}
+
 #[test]
 fn hia_creator_original_verifier() {
     // fd0 is the open description passed by the native child across exec.
@@ -43,6 +76,35 @@ fn hia_creator_original_verifier() {
     let credentials = creator_principal();
     let r = credentials.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
     println!("HIA_CREATOR_VERIFY {} {} {}", creator_hex(&before),r,creator_hex(&observed));
+    let (root, good, bad) = creator_parser_contracts(&fixture.closure);
+    for (stock, image) in [
+        ("direct", env!("TRNM_TEST_M09_CREATOR_READER_DIRECT")),
+        ("selfhost", env!("TRNM_TEST_M09_CREATOR_READER_SELFHOST")),
+    ] {
+        let loan = || HiaDemandReader {
+            image: std::ffi::OsStr::new(image), file: &file, extent: declared.payload_bytes,
+            position: 0, reads: Vec::new(),
+        };
+        let mut accepted = loan();
+        let mut rejected = loan();
+        let (readback, refusal_position) = creator_parser_check(
+            &root, &good, &bad, &mut accepted, &mut rejected);
+        let mut expected = vec![(0,8,8,8), (8,67,67,67)];
+        let mut remaining = 32847usize - 75;
+        while remaining > 0 {
+            let result = remaining.min(4096);
+            expected.push(((32847-remaining) as u64, remaining, result, result));
+            remaining -= result;
+        }
+        expected.push((32847,1,1,0));
+        assert_eq!(accepted.reads, expected);
+        assert_eq!(rejected.reads, expected[..2]);
+        assert_eq!(refusal_position,75);
+        assert_eq!(offset(),0);
+        assert_eq!(creator_description(&file),before);
+        assert_eq!(creator_principal(),credentials);
+        println!("HIA_CREATOR_TENSOR {stock} {}", creator_parser_record(readback, refusal_position));
+    }
 }
 
 fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
@@ -54,6 +116,12 @@ fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
         let original = creator_description(&file);
         let original_offset = || rustix::fs::seek(&file, rustix::fs::SeekFrom::Current(0)).unwrap();
         assert_eq!(original_offset(),0);
+        let (tensor_root, good, bad) = creator_parser_contracts(bundle.closure());
+        let mut accepted = bundle.file("base/model.safetensors", CellFileRoleV1::Base).unwrap();
+        let mut rejected = bundle.file("base/model.safetensors", CellFileRoleV1::Base).unwrap();
+        let (readback, refusal_position) = creator_parser_check(
+            &tensor_root, &good, &bad, &mut accepted, &mut rejected);
+        let expected_tensor = creator_parser_record(readback, refusal_position);
         let executable = File::open(std::env::current_exe().unwrap()).unwrap();
         let target = executable.metadata().unwrap();
         assert!(target.is_file() && target.mode() & 0o6000 == 0);
@@ -71,9 +139,14 @@ fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
             .collect::<Vec<_>>().try_into().unwrap();
         let principal = before.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
         assert_eq!(line,format!("{} {} {}",creator_hex(receipt),principal,creator_hex(&source.payload_sha512())));
+        let tensor_rows = text.lines()
+            .filter_map(|x| x.split_once("HIA_CREATOR_TENSOR ").map(|(_, body)| body))
+            .collect::<Vec<_>>();
+        assert_eq!(tensor_rows, [format!("direct {expected_tensor}"), format!("selfhost {expected_tensor}")]);
         assert_eq!(creator_principal(),before);
         assert_eq!(original_offset(),0);
         assert_eq!(creator_description(&file),original);
         println!("HIA_CREATOR_CASE {stock} {} {}",source.payload_bytes(),creator_hex(&source.payload_sha512()));
+        println!("HIA_CREATOR_TENSOR_CASE {stock} {expected_tensor}");
     }
 }

@@ -2,11 +2,13 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import struct
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from hia.tests.native_support import NativeModule
 from hia.tests import sealed_member_cursor_probe as cursor
@@ -99,7 +101,12 @@ class CellSealedMemberCopy(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="trnm-csc1-") as tmp:
             root = Path(tmp)
             overlay = prepare(root)
-            binary = compile_original(root)
+            demand_images = demand.build(self, root)
+            _, readers = demand_images
+            reader_bindings = {"TRNM_TEST_M09_CREATOR_READER_" + stock.upper(): str(path)
+                               for stock, path in readers.items()}
+            with patch.dict(os.environ, reader_bindings):
+                binary = compile_original(root)
             original_binary = digest(binary.read_bytes())
             selected, _ = run_original(root, binary,
                 "cell::residency::version::selected_tests::two_nodes_consume_different_actual_bytes_after_adopt_and_defer")
@@ -111,8 +118,9 @@ class CellSealedMemberCopy(unittest.TestCase):
             positions = cursor.collect(self, root, binary)
             pread_evidence = pread.verify(self, root, binary)
             spout_evidence = spout.verify(self, root, binary)
-            demand_evidence = demand.verify(self, root, binary)
+            demand_evidence = demand.verify(self, root, binary, demand_images)
             creator_evidence = creator.verify(self, root, binary)
+            self.assertTrue(all(digest(path.read_bytes()) == demand.IMAGE for path in readers.values()))
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
         self.assertGreaterEqual(len(selected), 4)

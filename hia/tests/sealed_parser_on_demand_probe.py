@@ -27,7 +27,7 @@ def instrument(raw):
     return result
 
 
-def verify(test, root, binary):
+def build(test, root):
     env, images = os.environ.copy(), {}
     for stock, var in STOCKS.items():
         guard = b"\xa5"*(SIZE+7)
@@ -46,6 +46,11 @@ def verify(test, root, binary):
         env[var], images[stock] = str(p), p
         wrong = subprocess.run([p],stdin=subprocess.DEVNULL,env={},capture_output=True,timeout=4)
         test.assertEqual((wrong.returncode,wrong.stdout,wrong.stderr),(74,b"",b""))
+    return env, images
+
+
+def verify(test, root, binary, prepared):
+    env, images = prepared
     result = run([binary,"--exact","cell::residency::sealed_loader::tests::"+TEST,
                   "--nocapture","--test-threads=1"],cwd=root,env=env,timeout=45)
     test.assertIn(b"1 passed; 0 failed",result.stdout)

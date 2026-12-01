@@ -53,7 +53,7 @@ def verify(test, root, binary):
                   "--nocapture","--test-threads=1"],cwd=root,env=env,timeout=45)
     test.assertIn(b"1 passed; 0 failed",observed.stdout)
     test.assertEqual(observed.stderr,b"")
-    rows={}
+    rows, tensors = {}, {}
     for line in observed.stdout.splitlines():
         if b"HIA_CREATOR_CASE " in line:
             stock,extent,digest=line.split(b"HIA_CREATOR_CASE ",1)[1].split()
@@ -63,6 +63,19 @@ def verify(test, root, binary):
             test.assertEqual(extent,b"32847")
             test.assertRegex(digest,rb"^[0-9a-f]{128}$")
             rows[key]=digest
+        if b"HIA_CREATOR_TENSOR_CASE " in line:
+            stock, contract, model, index, count, extent, sha, refusal = line.split(
+                b"HIA_CREATOR_TENSOR_CASE ",1)[1].split()
+            key = stock.decode("ascii")
+            test.assertIn(key, STOCKS)
+            test.assertNotIn(key, tensors)
+            for identity in (contract, model, sha):
+                test.assertRegex(identity,rb"^[0-9a-f]{64}$")
+            test.assertEqual((index,count,extent,refusal),(b"1",b"1",b"32847",b"75"))
+            tensors[key] = [value.decode("ascii") for value in
+                            (contract,model,index,count,extent,sha,refusal)]
+    test.assertEqual(set(tensors),set(STOCKS))
+    test.assertEqual(tensors["direct"],tensors["selfhost"])
     test.assertEqual(set(rows),set(STOCKS))
     test.assertEqual(rows["direct"],rows["selfhost"])
     for p in images.values():
@@ -70,4 +83,6 @@ def verify(test, root, binary):
     test.assertEqual(binary.read_bytes(),original)
     return {"original_raw_fd_verifier_bytes_per_stock":32847,
             "original_memfd_creator_content_sha512":rows["direct"].decode("ascii"),
-            "sealed_member_creator_image_sha256":IMAGE}
+            "sealed_member_creator_image_sha256":IMAGE,
+            "created_memfd_original_tensor_stock_crossings":4,
+            "created_memfd_original_tensor_exact_readback":tensors["direct"]}

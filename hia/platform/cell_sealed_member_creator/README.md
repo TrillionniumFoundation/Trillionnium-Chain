@@ -26,3 +26,17 @@ credentials match the original process and no socket or production
 ownership/capability change is used. Both stock cases and all prior
 checks use the one existing locked Rust build. The helper is uninstalled,
 not a general command or production verifier.
+
+After original verification, the same inherited open description is
+borrowed by the existing bounded on-demand reader. Both byte-pinned
+stock reader images are built before the one frozen Rust compilation
+and that exact test binary binds their private fixture paths. The actual
+unchanged original tensor parser reads from the newly created descriptor,
+not from a full file buffer, re-opened path or refetched input. The four
+creator/reader stock crossings cover the complete accepted original
+readback and the original incompatible-shape refusal after the same
+75 header bytes. Each runs the original 12 accepted and two refused
+bounded requests; successful parsing exercises real kernel EOF. The
+older original borrowed reader on the source provides the independent
+accepted/rejected reference, and the new descriptor's identity, seals,
+kernel offset and real/effective process credentials remain unchanged.
