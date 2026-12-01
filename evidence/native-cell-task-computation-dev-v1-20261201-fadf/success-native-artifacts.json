@@ -1,0 +1,116 @@
+{
+  "cell_native_v1": {
+    "compiler_artifact": {
+      "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4",
+      "features": [
+        "default"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "cell_native_v1",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/cell_native_v1.rs",
+        "test": true
+      }
+    },
+    "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4",
+    "sha256": "de4611261bf61ca0d1f4b48c18e5eceaafe4994534b5c66b4ddb6b2e9ca669ca"
+  },
+  "native_task_operation_v2": {
+    "compiler_artifact": {
+      "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f",
+      "features": [
+        "default"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "native_task_operation_v2",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+        "test": true
+      }
+    },
+    "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f",
+    "sha256": "0274260c68590f9fa75101cac2f5315238465e92784fd5f4db596c8fd5372ef5"
+  },
+  "trnm_pon_node": {
+    "compiler_artifact": {
+      "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5",
+      "features": [
+        "default"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_pon_node",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "test": true
+      }
+    },
+    "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5",
+    "sha256": "6ad055f04e33827adcd5f6439d854eb63228a5eeea8c996956b2fd847ff36279"
+  }
+}

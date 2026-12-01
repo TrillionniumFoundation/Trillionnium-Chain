@@ -1,0 +1,361 @@
+{
+  "automatic_retry": false,
+  "auxiliary": {
+    "runner-negative": {
+      "original_test_groups": [
+        3
+      ],
+      "sha256": "743264fca79dee5e88d2f926f6d81e159ff13eafd7c86313afe42b9654cbf041"
+    },
+    "sole-plan": {
+      "original_test_groups": [
+        58,
+        29
+      ],
+      "sha256": "71e96df4da24832a789205adb642273462ef0c089466dbc15d6127b95b8d8973"
+    },
+    "source-negative": {
+      "original_test_groups": [
+        43
+      ],
+      "sha256": "371dcf2f570e1f2261bff70543d1a30962d9959e5cd278e512b1963a9c2ec067"
+    }
+  },
+  "cases": {
+    "bridge": {
+      "cases": [
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::changed_parent_or_generation_never_rebinds_original_begin",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::computed_task_observation_is_read_only_on_both_backends",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::every_frozen_commitment_and_foreign_owner_are_checked_before_computation",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::expired_live_window_does_not_rewrite_historical_computation",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::native_epoch_change_after_full_replay_refuses_the_exact_postcheck",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::prior_commitments_and_native_context_match_independent_golden_vectors",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::recovered_pending_cannot_supply_a_later_parent",
+        "store::task_operation_v2::reconciliation::cell_task_computation::tests::same_input_other_task_and_unbound_claim_do_not_cross_namespaces"
+      ],
+      "failed": 0,
+      "filtered_out": 1575,
+      "ignored": 0,
+      "measured": 0,
+      "original_log_sha256": "11cb7a8cac4b36ecedaa03ee4372cdab219c1fcc6155062d5f3e3704e39a3d7c",
+      "passed": 10
+    },
+    "cell": {
+      "cases": [
+        "a_following_native_task_really_consumes_the_verified_successor_model_and_state",
+        "every_w1_tile_requires_full_material_product_transcript_and_challenge",
+        "historical_is_repeatable_after_expiry_but_live_checks_both_clock_cuts",
+        "malformed_owner_schema_numbers_masks_and_utf8_fail_before_any_proof",
+        "maximum_batch_and_raw_source_token_cap_replay_all_columns_and_reject_one_more",
+        "native_cli_refuses_writable_symlinked_missing_owner_inputs_and_new_store_creation",
+        "ordinary_native_cli_uses_separate_owner_input_and_real_node_parent_for_cold_historical_replay",
+        "owner_pin_and_foreign_task_never_come_from_the_claim",
+        "rehashed_intermediate_tensor_and_checkpoint_substitution_fail_after_valid_w1",
+        "seven_python_v2_controls_match_native_complete_values_and_all_five_w1_tiles",
+        "state_counter_weight_and_action_rules_refuse_instead_of_saturation_or_fallback",
+        "two_real_node_stores_and_cold_recovery_agree_on_history_after_active_tip_changes"
+      ],
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "original_log_sha256": "f2190c58f4a8df65fe890a3f532143052477610674086d4482e6d37decc311ef",
+      "passed": 12
+    },
+    "funding": {
+      "cases": [
+        "store::funding::tests::native_budget_bridge_signed_escrow_anchor_reorg_and_unknown_effect_replay",
+        "store::funding::tests::native_funding_authenticated_rejects_late_generation_commit",
+        "store::funding::tests::native_funding_legacy_rejects_late_generation_commit",
+        "store::funding::tests::native_funding_rejects_late_context_replacement",
+        "store::funding::tests::native_no_gain_research_fee_preserves_escrow_source_and_chainwork",
+        "store::funding::tests::native_payment_authenticated_rejects_late_generation_commit",
+        "store::funding::tests::native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity",
+        "store::funding::tests::native_payment_bridge_quota_exact_consumer_authorized_operations_and_native_fees",
+        "store::funding::tests::native_payment_bridge_reference_task_requires_confirmed_gsc2_transition",
+        "store::funding::tests::native_payment_bridge_task_exact_signed_transition_net_balance_and_reorg",
+        "store::funding::tests::native_payment_legacy_rejects_late_generation_commit",
+        "store::funding::tests::native_payment_rejects_late_context_replacement"
+      ],
+      "failed": 0,
+      "filtered_out": 1573,
+      "ignored": 0,
+      "measured": 0,
+      "original_log_sha256": "56631957ab010543276ae37f24d6ece95ac91eaf677f7e7368b6e950d1469abf",
+      "passed": 12
+    },
+    "task": {
+      "cases": [
+        "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends",
+        "ordinary_task_cannot_claim_full_contract_v2_admission",
+        "real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation",
+        "unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends"
+      ],
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "original_log_sha256": "7b36a1daff3ad40b40629924ce860c616c33d1249e10a633495c85243d9fbc99",
+      "passed": 4
+    }
+  },
+  "complete_failed_zip": {
+    "bytes": 141895,
+    "files": 51,
+    "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d"
+  },
+  "complete_success_zip": {
+    "bytes": 153280,
+    "files": 75,
+    "sha256": "2e855c8b2e590aaa3ee8caac4db777e59d3164f785884b14aa01e49af8614a39",
+    "uncompressed_bytes": 1267933
+  },
+  "elf_bytes_archived": false,
+  "executed_new_native_tests": false,
+  "full_workspace_all_targets_all_features_clippy_exit": 0,
+  "job": 142749079024,
+  "native_artifacts": {
+    "cell_native_v1": {
+      "compiler_artifact": {
+        "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4",
+        "features": [
+          "default"
+        ],
+        "filenames": [
+          "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4"
+        ],
+        "fresh": false,
+        "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": true
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": false,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "test"
+          ],
+          "name": "cell_native_v1",
+          "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/cell_native_v1.rs",
+          "test": true
+        }
+      },
+      "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4",
+      "sha256": "de4611261bf61ca0d1f4b48c18e5eceaafe4994534b5c66b4ddb6b2e9ca669ca"
+    },
+    "native_task_operation_v2": {
+      "compiler_artifact": {
+        "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f",
+        "features": [
+          "default"
+        ],
+        "filenames": [
+          "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f"
+        ],
+        "fresh": false,
+        "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": true
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": false,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "test"
+          ],
+          "name": "native_task_operation_v2",
+          "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+          "test": true
+        }
+      },
+      "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f",
+      "sha256": "0274260c68590f9fa75101cac2f5315238465e92784fd5f4db596c8fd5372ef5"
+    },
+    "trnm_pon_node": {
+      "compiler_artifact": {
+        "executable": "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5",
+        "features": [
+          "default"
+        ],
+        "filenames": [
+          "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5"
+        ],
+        "fresh": false,
+        "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": true
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "trnm_pon_node",
+          "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/src/lib.rs",
+          "test": true
+        }
+      },
+      "path": "/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5",
+      "sha256": "6ad055f04e33827adcd5f6439d854eb63228a5eeea8c996956b2fd847ff36279"
+    }
+  },
+  "native_failed": 0,
+  "native_ignored": 0,
+  "native_passed": 38,
+  "new_m12_existing_only_tests": "NOT_RUN",
+  "original_failed_run": {
+    "head": "43353489487166866e3fd9cdcaf46c104f33c865",
+    "job": 142641923285,
+    "original_report_native_cases_passed": 0,
+    "raw_bridge_failed": 1,
+    "raw_bridge_ignored": 0,
+    "raw_bridge_passed": 9,
+    "remaining_28_native_rustdoc_and_clippy": "NOT_RUN",
+    "run": 46647326863
+  },
+  "payment_authority": false,
+  "physical_costs_verified": false,
+  "pressure_execution": false,
+  "private_account_fields_published": false,
+  "private_type_rustdoc": {
+    "failed": 0,
+    "filtered_out": 5,
+    "ignored": 0,
+    "passed": 1
+  },
+  "production_activation": false,
+  "run": 46677431698,
+  "run_attempt": 1,
+  "source_epoch": "dad8dd0f3c000ef935cd30368dee5400478b3a57",
+  "source_records": {
+    "clippy/source-after.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    },
+    "clippy/source-before.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    },
+    "native/source-after.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    },
+    "native/source-before.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    },
+    "source-after.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    },
+    "source-before.json": {
+      "base": null,
+      "bytes": 423,
+      "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "kind": "head",
+      "prospective_merge": null,
+      "schema": "trnm-ci-source-v1",
+      "sha256": "5cc8704be755c070861b8851b66afbaba9869e592dd3f044f3b4282ada65732c",
+      "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+      "tests_executed_by_identity_check": false,
+      "tracked_bytes": 3999651803,
+      "tracked_entries": 41843,
+      "tracked_worktree_verified": true
+    }
+  },
+  "status": "PASS_INDEPENDENT_ORIGINAL_READBACK",
+  "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+  "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+  "useful_work_qualified": false,
+  "whole_workspace_tests_executed": false,
+  "worker_execution_verified": false
+}

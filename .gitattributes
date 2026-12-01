@@ -57,3 +57,6 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 /evidence/pon-problem-one-20261108/metering/fixed_packet_identity_probe.py -text -whitespace
 /evidence/pon-problem-one-20261108/metering/metering-final.diff -text -whitespace
 /evidence/pon-problem-one-20261108/validation/native/pon-work-retained.stdout -text -whitespace
+
+# Preserve exact successful and failed native bridge command logs.
+/evidence/native-cell-task-computation-dev-v1-20261201-fadf/*.log -text -whitespace

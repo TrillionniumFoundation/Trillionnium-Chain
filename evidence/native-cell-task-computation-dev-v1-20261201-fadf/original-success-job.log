@@ -1,0 +1,602 @@
+﻿2026-12-01T15:18:36.5736737Z Current runner version: '2.338.2'
+2026-12-01T15:18:36.5765850Z ##[group]Runner Image Provisioner
+2026-12-01T15:18:36.5766867Z Hosted Compute Agent
+2026-12-01T15:18:36.5767618Z Version: 20261111.635
+2026-12-01T15:18:36.5768382Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T15:18:36.5769323Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T15:18:36.5770212Z Worker ID: {5931fac1-3b33-4579-ade6-c77381c2fa2f}
+2026-12-01T15:18:36.5771092Z Region: eastus2
+2026-12-01T15:18:36.5771794Z Cloud: Azure
+2026-12-01T15:18:36.5772443Z ##[endgroup]
+2026-12-01T15:18:36.5774360Z ##[group]Operating System
+2026-12-01T15:18:36.5775275Z Ubuntu
+2026-12-01T15:18:36.5775891Z 24.04.5
+2026-12-01T15:18:36.5776667Z LTS
+2026-12-01T15:18:36.5777325Z ##[endgroup]
+2026-12-01T15:18:36.5778047Z ##[group]Runner Image
+2026-12-01T15:18:36.5778868Z Image: ubuntu-24.04
+2026-12-01T15:18:36.5779493Z Version: 20261122.23.1
+2026-12-01T15:18:36.5781112Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T15:18:36.5783046Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T15:18:36.5784403Z ##[endgroup]
+2026-12-01T15:18:36.5786019Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T15:18:36.5788485Z Contents: read
+2026-12-01T15:18:36.5789187Z Metadata: read
+2026-12-01T15:18:36.5789997Z ##[endgroup]
+2026-12-01T15:18:36.5792171Z Secret source: Actions
+2026-12-01T15:18:36.5793458Z Cache mode: write
+2026-12-01T15:18:36.5794556Z Prepare workflow directory
+2026-12-01T15:18:36.6349576Z Prepare all required actions
+2026-12-01T15:18:36.6406737Z Getting action download info
+2026-12-01T15:18:36.7918582Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T15:18:36.8798524Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T15:18:37.1149183Z Complete job name: Offline native Task-bound Cell correctness
+2026-12-01T15:18:37.1849689Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-01T15:18:37.1850572Z with:
+2026-12-01T15:18:37.1851000Z   ref: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:18:37.1851593Z   fetch-depth: 0
+2026-12-01T15:18:37.1852227Z   persist-credentials: false
+2026-12-01T15:18:37.1853070Z   repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T15:18:37.1857174Z   token: ***
+2026-12-01T15:18:37.1857561Z   ssh-strict: true
+2026-12-01T15:18:37.1857956Z   ssh-user: git
+2026-12-01T15:18:37.1858333Z   clean: true
+2026-12-01T15:18:37.1858731Z   sparse-checkout-cone-mode: true
+2026-12-01T15:18:37.1859192Z   fetch-tags: false
+2026-12-01T15:18:37.1859591Z   show-progress: true
+2026-12-01T15:18:37.1859992Z   lfs: false
+2026-12-01T15:18:37.1860370Z   submodules: false
+2026-12-01T15:18:37.1860810Z   set-safe-directory: true
+2026-12-01T15:18:37.1861252Z   allow-unsafe-pr-checkout: false
+2026-12-01T15:18:37.1862028Z env:
+2026-12-01T15:18:37.1862426Z   CI: true
+2026-12-01T15:18:37.1862794Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:18:37.1863190Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:18:37.1863580Z   RUST_TEST_THREADS: 1
+2026-12-01T15:18:37.1863977Z   CARGO_TERM_COLOR: never
+2026-12-01T15:18:37.1864386Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:18:37.1864942Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:18:37.1865508Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:18:37.1866112Z ##[endgroup]
+2026-12-01T15:18:37.4091664Z Syncing repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T15:18:37.4094659Z ##[group]Getting Git version info
+2026-12-01T15:18:37.4095936Z Working directory is '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-01T15:18:37.4097305Z [command]/usr/bin/git version
+2026-12-01T15:18:37.4148599Z git version 2.56.1
+2026-12-01T15:18:37.4167632Z ##[endgroup]
+2026-12-01T15:18:37.4181361Z Temporarily overriding HOME='/home/runner/work/_temp/837ab7aa-4d50-4a06-9b72-c9343de7d542' before making global git config changes
+2026-12-01T15:18:37.4183855Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T15:18:37.4189714Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T15:18:37.4234559Z Deleting the contents of '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-01T15:18:37.4237723Z ##[group]Initializing the repository
+2026-12-01T15:18:37.4241752Z [command]/usr/bin/git init /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T15:18:37.4325545Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T15:18:37.4328067Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T15:18:37.4330658Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T15:18:37.4332770Z hint: call:
+2026-12-01T15:18:37.4333963Z hint:
+2026-12-01T15:18:37.4335362Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T15:18:37.4336578Z hint:
+2026-12-01T15:18:37.4337664Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T15:18:37.4339578Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T15:18:37.4341111Z hint:
+2026-12-01T15:18:37.4341883Z hint: 	git branch -m <name>
+2026-12-01T15:18:37.4342892Z hint:
+2026-12-01T15:18:37.4344203Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T15:18:37.4346539Z Initialized empty Git repository in /home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/
+2026-12-01T15:18:37.4352378Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T15:18:37.4403525Z ##[endgroup]
+2026-12-01T15:18:37.4405717Z ##[group]Disabling automatic garbage collection
+2026-12-01T15:18:37.4407735Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T15:18:37.4439392Z ##[endgroup]
+2026-12-01T15:18:37.4441314Z ##[group]Setting up auth
+2026-12-01T15:18:37.4444982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:18:37.4513744Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:18:37.4864296Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:18:37.4909865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:18:37.5121982Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:18:37.5160704Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:18:37.5368784Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T15:18:37.5413823Z ##[endgroup]
+2026-12-01T15:18:37.5415676Z ##[group]Fetching the repository
+2026-12-01T15:18:37.5426529Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-01T15:19:30.9860362Z From https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T15:19:30.9863340Z  * [new branch]          audit/chain-paired-qualification-20261201-fadf -> origin/audit/chain-paired-qualification-20261201-fadf
+2026-12-01T15:19:30.9864161Z  * [new branch]          audit/chain-pressure-readback-20261201-fadf -> origin/audit/chain-pressure-readback-20261201-fadf
+2026-12-01T15:19:30.9865109Z  * [new branch]          audit/chain-selected-readout-20261128-5bdf -> origin/audit/chain-selected-readout-20261128-5bdf
+2026-12-01T15:19:30.9866211Z  * [new branch]          checkpoint/chain-owned-recovery-20261130-f84b -> origin/checkpoint/chain-owned-recovery-20261130-f84b
+2026-12-01T15:19:30.9867736Z  * [new branch]          chore/chain-rust-unify-20261117 -> origin/chore/chain-rust-unify-20261117
+2026-12-01T15:19:30.9868575Z  * [new branch]          dependabot/cargo/trillionnium/cc-1.11.2 -> origin/dependabot/cargo/trillionnium/cc-1.11.2
+2026-12-01T15:19:30.9869530Z  * [new branch]          dependabot/cargo/trillionnium/clap-4.6.8 -> origin/dependabot/cargo/trillionnium/clap-4.6.8
+2026-12-01T15:19:30.9870466Z  * [new branch]          dependabot/cargo/trillionnium/thiserror-2.0.21 -> origin/dependabot/cargo/trillionnium/thiserror-2.0.21
+2026-12-01T15:19:30.9871647Z  * [new branch]          dependabot/github_actions/actions/download-artifact-8.0.2 -> origin/dependabot/github_actions/actions/download-artifact-8.0.2
+2026-12-01T15:19:30.9872931Z  * [new branch]          dependabot/github_actions/actions/setup-python-7.1.0 -> origin/dependabot/github_actions/actions/setup-python-7.1.0
+2026-12-01T15:19:30.9874284Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7.0.2 -> origin/dependabot/github_actions/actions/upload-artifact-7.0.2
+2026-12-01T15:19:30.9875787Z  * [new branch]          dependabot/github_actions/github/codeql-action/analyze-4.39.3 -> origin/dependabot/github_actions/github/codeql-action/analyze-4.39.3
+2026-12-01T15:19:30.9877134Z  * [new branch]          dependabot/github_actions/github/codeql-action/init-4.39.3 -> origin/dependabot/github_actions/github/codeql-action/init-4.39.3
+2026-12-01T15:19:30.9878421Z  * [new branch]          docs/chain-cookie-observation-20261201-fadf -> origin/docs/chain-cookie-observation-20261201-fadf
+2026-12-01T15:19:30.9879652Z  * [new branch]          docs/chain-cost-json-qualification-20261201-fadf -> origin/docs/chain-cost-json-qualification-20261201-fadf
+2026-12-01T15:19:30.9880565Z  * [new branch]          docs/chain-executed-deltas-f0-20261118-2e9b -> origin/docs/chain-executed-deltas-f0-20261118-2e9b
+2026-12-01T15:19:30.9881839Z  * [new branch]          docs/chain-native-cohort-20261201-fadf -> origin/docs/chain-native-cohort-20261201-fadf
+2026-12-01T15:19:30.9883262Z  * [new branch]          docs/chain-native-operation-readback-f0-20261119-2e9b -> origin/docs/chain-native-operation-readback-f0-20261119-2e9b
+2026-12-01T15:19:30.9884471Z  * [new branch]          docs/chain-native-owned-append-f0-20261119-2e9b -> origin/docs/chain-native-owned-append-f0-20261119-2e9b
+2026-12-01T15:19:30.9885846Z  * [new branch]          docs/chain-native-root-body-delay-f0-20261119-2e9b -> origin/docs/chain-native-root-body-delay-f0-20261119-2e9b
+2026-12-01T15:19:30.9886987Z  * [new branch]          docs/chain-pft-negative-cost-20261129-c157 -> origin/docs/chain-pft-negative-cost-20261129-c157
+2026-12-01T15:19:30.9888053Z  * [new branch]          docs/chain-real-owner-gate-evidence-20261128 -> origin/docs/chain-real-owner-gate-evidence-20261128
+2026-12-01T15:19:30.9888891Z  * [new branch]          docs/chain-record-frontier-f0-20261118-2e9b -> origin/docs/chain-record-frontier-f0-20261118-2e9b
+2026-12-01T15:19:30.9889521Z  * [new branch]          docs/chain-record-graph-f0-20261118-2e9b -> origin/docs/chain-record-graph-f0-20261118-2e9b
+2026-12-01T15:19:30.9890242Z  * [new branch]          docs/chain-selected-owner-validation-records-20261128 -> origin/docs/chain-selected-owner-validation-records-20261128
+2026-12-01T15:19:30.9890964Z  * [new branch]          dot/chain-hia-bench-original-path-carrier -> origin/dot/chain-hia-bench-original-path-carrier
+2026-12-01T15:19:30.9891608Z  * [new branch]          dot/chain-hia-component-artifact-boundary -> origin/dot/chain-hia-component-artifact-boundary
+2026-12-01T15:19:30.9892223Z  * [new branch]          dot/chain-payload-metadata-inventory -> origin/dot/chain-payload-metadata-inventory
+2026-12-01T15:19:30.9892986Z  * [new branch]          evidence/chain-original-records-20261118-392934 -> origin/evidence/chain-original-records-20261118-392934
+2026-12-01T15:19:30.9894681Z  * [new branch]          feature/chain-hia-native -> origin/feature/chain-hia-native
+2026-12-01T15:19:30.9895989Z  * [new branch]          feature/chain-hia-optimized-storage-qualifier-20261116-v8 -> origin/feature/chain-hia-optimized-storage-qualifier-20261116-v8
+2026-12-01T15:19:30.9897261Z  * [new branch]          feature/chain-inline-trained-source-exposure -> origin/feature/chain-inline-trained-source-exposure
+2026-12-01T15:19:30.9898281Z  * [new branch]          feature/chain-native-learning-contract -> origin/feature/chain-native-learning-contract
+2026-12-01T15:19:30.9899323Z  * [new branch]          feature/chain-offline-circuit-evaluation -> origin/feature/chain-offline-circuit-evaluation
+2026-12-01T15:19:30.9900336Z  * [new branch]          feature/chain-paired-intake-evaluation -> origin/feature/chain-paired-intake-evaluation
+2026-12-01T15:19:30.9901346Z  * [new branch]          feature/chain-paired-score-readback -> origin/feature/chain-paired-score-readback
+2026-12-01T15:19:30.9902303Z  * [new branch]          feature/chain-prepare-learning-request -> origin/feature/chain-prepare-learning-request
+2026-12-01T15:19:30.9903364Z  * [new branch]          feature/chain-public-history-evaluation -> origin/feature/chain-public-history-evaluation
+2026-12-01T15:19:30.9904588Z  * [new branch]          fix/chain-admission-commit-attribution-20261130-3346 -> origin/fix/chain-admission-commit-attribution-20261130-3346
+2026-12-01T15:19:30.9905996Z  * [new branch]          fix/chain-archived-admission-20261130-f84b -> origin/fix/chain-archived-admission-20261130-f84b
+2026-12-01T15:19:30.9907044Z  * [new branch]          fix/chain-artifact-identity-20261125-7c9e -> origin/fix/chain-artifact-identity-20261125-7c9e
+2026-12-01T15:19:30.9908461Z  * [new branch]          fix/chain-authority-current-source-register-20261126-7c9e -> origin/fix/chain-authority-current-source-register-20261126-7c9e
+2026-12-01T15:19:30.9909290Z  * [new branch]          fix/chain-backpressure-source-bindings-20261118 -> origin/fix/chain-backpressure-source-bindings-20261118
+2026-12-01T15:19:30.9910164Z  * [new branch]          fix/chain-bound-learning-loop-20261124 -> origin/fix/chain-bound-learning-loop-20261124
+2026-12-01T15:19:30.9910824Z  * [new branch]          fix/chain-budget-dual-generation-481716 -> origin/fix/chain-budget-dual-generation-481716
+2026-12-01T15:19:30.9911535Z  * [new branch]          fix/chain-cell-task-computation-ci-20261201-fadf -> origin/fix/chain-cell-task-computation-ci-20261201-fadf
+2026-12-01T15:19:30.9912258Z  * [new branch]          fix/chain-codeql-default-scope-20261125-7c9e -> origin/fix/chain-codeql-default-scope-20261125-7c9e
+2026-12-01T15:19:30.9912968Z  * [new branch]          fix/chain-composition-corpus-20261125-7c9e -> origin/fix/chain-composition-corpus-20261125-7c9e
+2026-12-01T15:19:30.9913697Z  * [new branch]          fix/chain-cookie-original-pressure-20261201-fadf -> origin/fix/chain-cookie-original-pressure-20261201-fadf
+2026-12-01T15:19:30.9914419Z  * [new branch]          fix/chain-cookie-wire-cost-20261129-481716 -> origin/fix/chain-cookie-wire-cost-20261129-481716
+2026-12-01T15:19:30.9915318Z  * [new branch]          fix/chain-cost-json-feature-20261201-fadf -> origin/fix/chain-cost-json-feature-20261201-fadf
+2026-12-01T15:19:30.9916010Z  * [new branch]          fix/chain-current-composition-20261125-7c9e -> origin/fix/chain-current-composition-20261125-7c9e
+2026-12-01T15:19:30.9916728Z  * [new branch]          fix/chain-current-contract-gates-20261126-7c9e -> origin/fix/chain-current-contract-gates-20261126-7c9e
+2026-12-01T15:19:30.9917409Z  * [new branch]          fix/chain-dalek-security-20261129-c157 -> origin/fix/chain-dalek-security-20261129-c157
+2026-12-01T15:19:30.9918138Z  * [new branch]          fix/chain-development-payment-bindings-20261129-255f -> origin/fix/chain-development-payment-bindings-20261129-255f
+2026-12-01T15:19:30.9919336Z  * [new branch]          fix/chain-early-engineering-controls-20261125-7c9e -> origin/fix/chain-early-engineering-controls-20261125-7c9e
+2026-12-01T15:19:30.9920804Z  * [new branch]          fix/chain-evaluation-attempt-cost-20261125-7c9e -> origin/fix/chain-evaluation-attempt-cost-20261125-7c9e
+2026-12-01T15:19:30.9921535Z  * [new branch]          fix/chain-evaluation-deadline-20261129-3346 -> origin/fix/chain-evaluation-deadline-20261129-3346
+2026-12-01T15:19:30.9922188Z  * [new branch]          fix/chain-executed-deltas-20261118-2e9b -> origin/fix/chain-executed-deltas-20261118-2e9b
+2026-12-01T15:19:30.9922838Z  * [new branch]          fix/chain-funded-owned-cost-20261130-d965 -> origin/fix/chain-funded-owned-cost-20261130-d965
+2026-12-01T15:19:30.9923552Z  * [new branch]          fix/chain-hash-purpose-continuation-20261130-f84b -> origin/fix/chain-hash-purpose-continuation-20261130-f84b
+2026-12-01T15:19:30.9924199Z  * [new branch]          fix/chain-host-stat-20261118-2e9b -> origin/fix/chain-host-stat-20261118-2e9b
+2026-12-01T15:19:30.9925009Z  * [new branch]          fix/chain-joint-lifetime-service-20261117-8e76 -> origin/fix/chain-joint-lifetime-service-20261117-8e76
+2026-12-01T15:19:30.9925772Z  * [new branch]          fix/chain-kernel-core-sched-counter-20261126-7c9e -> origin/fix/chain-kernel-core-sched-counter-20261126-7c9e
+2026-12-01T15:19:30.9926531Z  * [new branch]          fix/chain-kernel-cpu-observation-20261126-7c9e -> origin/fix/chain-kernel-cpu-observation-20261126-7c9e
+2026-12-01T15:19:30.9927310Z  * [new branch]          fix/chain-known-invalid-backpressure-20261118 -> origin/fix/chain-known-invalid-backpressure-20261118
+2026-12-01T15:19:30.9928036Z  * [new branch]          fix/chain-legacy-successor-material-20261129-c157 -> origin/fix/chain-legacy-successor-material-20261129-c157
+2026-12-01T15:19:30.9928853Z  * [new branch]          fix/chain-legacy-tail-source-control-20261129-c157 -> origin/fix/chain-legacy-tail-source-control-20261129-c157
+2026-12-01T15:19:30.9929586Z  * [new branch]          fix/chain-linear-test-attribution-20261125-7c9e -> origin/fix/chain-linear-test-attribution-20261125-7c9e
+2026-12-01T15:19:30.9930511Z  * [new branch]          fix/chain-liveness-e1e6-20261118 -> origin/fix/chain-liveness-e1e6-20261118
+2026-12-01T15:19:30.9931372Z  * [new branch]          fix/chain-measured-window-20261118-2e9b -> origin/fix/chain-measured-window-20261118-2e9b
+2026-12-01T15:19:30.9932177Z  * [new branch]          fix/chain-ml-dsa-test-profile-20261126-7c9e -> origin/fix/chain-ml-dsa-test-profile-20261126-7c9e
+2026-12-01T15:19:30.9933383Z  * [new branch]          fix/chain-native-operation-readback-20261119-2e9b -> origin/fix/chain-native-operation-readback-20261119-2e9b
+2026-12-01T15:19:30.9934532Z  * [new branch]          fix/chain-native-owned-append-20261119-2e9b -> origin/fix/chain-native-owned-append-20261119-2e9b
+2026-12-01T15:19:30.9935859Z  * [new branch]          fix/chain-native-owned-cost-validation-20261201-d965 -> origin/fix/chain-native-owned-cost-validation-20261201-d965
+2026-12-01T15:19:30.9937135Z  * [new branch]          fix/chain-native-record-frontier-20261118-2e9b -> origin/fix/chain-native-record-frontier-20261118-2e9b
+2026-12-01T15:19:30.9938340Z  * [new branch]          fix/chain-native-record-graph-20261118-2e9b -> origin/fix/chain-native-record-graph-20261118-2e9b
+2026-12-01T15:19:30.9939564Z  * [new branch]          fix/chain-native-root-body-delay-20261119-2e9b -> origin/fix/chain-native-root-body-delay-20261119-2e9b
+2026-12-01T15:19:30.9940731Z  * [new branch]          fix/chain-negative-diagnostics-20261130-3346 -> origin/fix/chain-negative-diagnostics-20261130-3346
+2026-12-01T15:19:30.9941871Z  * [new branch]          fix/chain-owned-ci-inputs-20261201-fadf -> origin/fix/chain-owned-ci-inputs-20261201-fadf
+2026-12-01T15:19:30.9942950Z  * [new branch]          fix/chain-owned-evaluation-cpu-20261128 -> origin/fix/chain-owned-evaluation-cpu-20261128
+2026-12-01T15:19:30.9944043Z  * [new branch]          fix/chain-owned-evaluation-v2-20261130-f84b -> origin/fix/chain-owned-evaluation-v2-20261130-f84b
+2026-12-01T15:19:30.9945488Z  * [new branch]          fix/chain-paired-denominator-20261201-fadf -> origin/fix/chain-paired-denominator-20261201-fadf
+2026-12-01T15:19:30.9946842Z  * [new branch]          fix/chain-pft-file-input-boundary-20261128 -> origin/fix/chain-pft-file-input-boundary-20261128
+2026-12-01T15:19:30.9947797Z  * [new branch]          fix/chain-pft-native-loader-20261128 -> origin/fix/chain-pft-native-loader-20261128
+2026-12-01T15:19:30.9948795Z  * [new branch]          fix/chain-pft-native-loader-controls-20261128 -> origin/fix/chain-pft-native-loader-controls-20261128
+2026-12-01T15:19:30.9949925Z  * [new branch]          fix/chain-pft-normal-equation-readback-20261128 -> origin/fix/chain-pft-normal-equation-readback-20261128
+2026-12-01T15:19:30.9951116Z  * [new branch]          fix/chain-pft-raw-recovery-20261130-d965 -> origin/fix/chain-pft-raw-recovery-20261130-d965
+2026-12-01T15:19:30.9951802Z  * [new branch]          fix/chain-pft-reference-consumption-20261128 -> origin/fix/chain-pft-reference-consumption-20261128
+2026-12-01T15:19:30.9952547Z  * [new branch]          fix/chain-pft-research-candidate-readback-20261128 -> origin/fix/chain-pft-research-candidate-readback-20261128
+2026-12-01T15:19:30.9953295Z  * [new branch]          fix/chain-pft-resident-selected-20261130-6b5e -> origin/fix/chain-pft-resident-selected-20261130-6b5e
+2026-12-01T15:19:30.9953995Z  * [new branch]          fix/chain-pft-source-bindings-20261128-481716 -> origin/fix/chain-pft-source-bindings-20261128-481716
+2026-12-01T15:19:30.9954683Z  * [new branch]          fix/chain-pft-typed-f64-historical-20261128 -> origin/fix/chain-pft-typed-f64-historical-20261128
+2026-12-01T15:19:30.9955790Z  * [new branch]          fix/chain-pft-typed-f64-preparation-20261128 -> origin/fix/chain-pft-typed-f64-preparation-20261128
+2026-12-01T15:19:30.9956531Z  * [new branch]          fix/chain-pq-current-map-refresh-20261125-7c9e -> origin/fix/chain-pq-current-map-refresh-20261125-7c9e
+2026-12-01T15:19:30.9957213Z  * [new branch]          fix/chain-pq-current-source-20261125-7c9e -> origin/fix/chain-pq-current-source-20261125-7c9e
+2026-12-01T15:19:30.9958104Z  * [new branch]          fix/chain-pq-owned-two-process-controls-20261126-7c9e -> origin/fix/chain-pq-owned-two-process-controls-20261126-7c9e
+2026-12-01T15:19:30.9958843Z  * [new branch]          fix/chain-pq-private-tmpfs-20261125-7c9e -> origin/fix/chain-pq-private-tmpfs-20261125-7c9e
+2026-12-01T15:19:30.9959486Z  * [new branch]          fix/chain-pq-workflow-context-20261125-7c9e -> origin/fix/chain-pq-workflow-context-20261125-7c9e
+2026-12-01T15:19:30.9960118Z  * [new branch]          fix/chain-pressure-overlap-20261125-7c9e -> origin/fix/chain-pressure-overlap-20261125-7c9e
+2026-12-01T15:19:30.9960847Z  * [new branch]          fix/chain-profile-mapping-continuation-20261129-3346 -> origin/fix/chain-profile-mapping-continuation-20261129-3346
+2026-12-01T15:19:30.9961548Z  * [new branch]          fix/chain-public-cpu-fairness-20261118 -> origin/fix/chain-public-cpu-fairness-20261118
+2026-12-01T15:19:30.9962173Z  * [new branch]          fix/chain-raw-owned-timeval-20261201-d965 -> origin/fix/chain-raw-owned-timeval-20261201-d965
+2026-12-01T15:19:30.9962815Z  * [new branch]          fix/chain-response-signing-20261125-7c9e -> origin/fix/chain-response-signing-20261125-7c9e
+2026-12-01T15:19:30.9963471Z  * [new branch]          fix/chain-security-integration-20261129-3346 -> origin/fix/chain-security-integration-20261129-3346
+2026-12-01T15:19:30.9964143Z  * [new branch]          fix/chain-selected-manifest-guard-20261128 -> origin/fix/chain-selected-manifest-guard-20261128
+2026-12-01T15:19:30.9964799Z  * [new branch]          fix/chain-selected-pft-inspection-20261128 -> origin/fix/chain-selected-pft-inspection-20261128
+2026-12-01T15:19:30.9965677Z  * [new branch]          fix/chain-selected-readout-20261128-5bdf -> origin/fix/chain-selected-readout-20261128-5bdf
+2026-12-01T15:19:30.9966462Z  * [new branch]          fix/chain-semantic-receipt-bindings-20261129-c157 -> origin/fix/chain-semantic-receipt-bindings-20261129-c157
+2026-12-01T15:19:30.9967138Z  * [new branch]          fix/chain-w1-noise-frame-20261125-7c9e -> origin/fix/chain-w1-noise-frame-20261125-7c9e
+2026-12-01T15:19:30.9967872Z  * [new branch]          fix/chain-w1-provenance-bridge-20261117 -> origin/fix/chain-w1-provenance-bridge-20261117
+2026-12-01T15:19:30.9968574Z  * [new branch]          fix/chain-witness-boundary-w1-current-20261125-7c9e -> origin/fix/chain-witness-boundary-w1-current-20261125-7c9e
+2026-12-01T15:19:30.9969334Z  * [new branch]          fix/chain-witness-phase-diagnostics-20261125-7c9e -> origin/fix/chain-witness-phase-diagnostics-20261125-7c9e
+2026-12-01T15:19:30.9969858Z  * [new branch]          main       -> origin/main
+2026-12-01T15:19:31.0053928Z  * [new branch]          research/chain-source-security-review-20261125-7c9e -> origin/research/chain-source-security-review-20261125-7c9e
+2026-12-01T15:19:31.0055597Z  * [new branch]          research/consumer-ledger-cross-readback-20261123 -> origin/research/consumer-ledger-cross-readback-20261123
+2026-12-01T15:19:31.0056952Z  * [new branch]          test/chain-nondeployable-budget-v2-driver-20261129-481716 -> origin/test/chain-nondeployable-budget-v2-driver-20261129-481716
+2026-12-01T15:19:31.0057799Z  * [new branch]          test/chain-nondeployable-budget-v3-20261129-481716 -> origin/test/chain-nondeployable-budget-v3-20261129-481716
+2026-12-01T15:19:31.0058601Z  * [new branch]          test/chain-nondeployable-pool-scan-v3-20261129-481716 -> origin/test/chain-nondeployable-pool-scan-v3-20261129-481716
+2026-12-01T15:19:31.0059591Z  * [new branch]          test/chain-nondeployable-pool-v3-20261129-481716 -> origin/test/chain-nondeployable-pool-v3-20261129-481716
+2026-12-01T15:19:31.0060327Z  * [new branch]          test/chain-selected-pft-owner-controls-20261128 -> origin/test/chain-selected-pft-owner-controls-20261128
+2026-12-01T15:19:31.0060997Z  * [new tag]             archive/all-branches-20261115-32989461a183 -> archive/all-branches-20261115-32989461a183
+2026-12-01T15:19:31.0061599Z  * [new tag]             archive/all-branches-20261115-3ae705ab542b -> archive/all-branches-20261115-3ae705ab542b
+2026-12-01T15:19:31.0062371Z  * [new tag]             archive/all-branches-20261115-c3e53d2ff55d -> archive/all-branches-20261115-c3e53d2ff55d
+2026-12-01T15:19:31.0063038Z  * [new tag]             archive/branches-before-consolidation-20261113-5954 -> archive/branches-before-consolidation-20261113-5954
+2026-12-01T15:19:31.0063863Z  * [new tag]             archive/branches-before-consolidation-20261114-dc42ce4df5cf-v2 -> archive/branches-before-consolidation-20261114-dc42ce4df5cf-v2
+2026-12-01T15:19:31.0064559Z  * [new tag]             archive/chain-rust-cleanup-20261116 -> archive/chain-rust-cleanup-20261116
+2026-12-01T15:19:31.0065405Z  * [new tag]             archive/execution-receipts-20261114-2a86462a1ab2-v1 -> archive/execution-receipts-20261114-2a86462a1ab2-v1
+2026-12-01T15:19:31.0066052Z  * [new tag]             archive/h5df-followup-audit-20261114-v1 -> archive/h5df-followup-audit-20261114-v1
+2026-12-01T15:19:31.0067222Z  * [new tag]             archive/post-publication-diagnostics-20261114-2a86462a1ab2-v1 -> archive/post-publication-diagnostics-20261114-2a86462a1ab2-v1
+2026-12-01T15:19:31.0068481Z  * [new tag]             audit/branch-consolidation-review-20261115-e0098 -> audit/branch-consolidation-review-20261115-e0098
+2026-12-01T15:19:31.0069623Z  * [new tag]             audit/chain-consolidation-source-f0f13d8f4388 -> audit/chain-consolidation-source-f0f13d8f4388
+2026-12-01T15:19:31.0070739Z  * [new tag]             diagnostic/h5df-native-stage2-tracepoint-20261114-v1 -> diagnostic/h5df-native-stage2-tracepoint-20261114-v1
+2026-12-01T15:19:31.0071786Z  * [new tag]             diagnostic/h5df-native-stage2-tracepoint-capacity-20261114-v2 -> diagnostic/h5df-native-stage2-tracepoint-capacity-20261114-v2
+2026-12-01T15:19:31.0072628Z  * [new tag]             diagnostic/h5df-owned-capability-fork-errno-20261114-v1 -> diagnostic/h5df-owned-capability-fork-errno-20261114-v1
+2026-12-01T15:19:31.0073398Z  * [new tag]             diagnostic/h5df-owned-tracepoint-capability-20261114-v1 -> diagnostic/h5df-owned-tracepoint-capability-20261114-v1
+2026-12-01T15:19:31.0074308Z  * [new tag]             diagnostic/h5df-pq-witness-phases-20261114-v1 -> diagnostic/h5df-pq-witness-phases-20261114-v1
+2026-12-01T15:19:31.0075136Z  * [new tag]             diagnostic/h5df-pq-witness-phases-d2-20261114-v1 -> diagnostic/h5df-pq-witness-phases-d2-20261114-v1
+2026-12-01T15:19:31.0075771Z  * [new tag]             diagnostic/r1-native-stage1-20261114-r1-v3 -> diagnostic/r1-native-stage1-20261114-r1-v3
+2026-12-01T15:19:31.0077092Z [command]/usr/bin/git rev-parse --verify --quiet 28a76e469272ee091aae31efdaae87f9e83fcad6^{object}
+2026-12-01T15:19:31.0077742Z 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:31.0078546Z ##[endgroup]
+2026-12-01T15:19:31.0078962Z ##[group]Determining the checkout info
+2026-12-01T15:19:31.0079376Z ##[endgroup]
+2026-12-01T15:19:31.0079618Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T15:19:31.0080391Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T15:19:31.0081367Z ##[group]Checking out the ref
+2026-12-01T15:19:31.0081838Z [command]/usr/bin/git checkout --progress --force 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:32.0621193Z Updating files:  15% (6489/41843)
+2026-12-01T15:19:32.0823652Z Updating files:  16% (6695/41843)
+2026-12-01T15:19:32.1094077Z Updating files:  17% (7114/41843)
+2026-12-01T15:19:32.1255770Z Updating files:  18% (7532/41843)
+2026-12-01T15:19:32.1517248Z Updating files:  19% (7951/41843)
+2026-12-01T15:19:32.1888955Z Updating files:  20% (8369/41843)
+2026-12-01T15:19:32.2150905Z Updating files:  21% (8788/41843)
+2026-12-01T15:19:32.2380392Z Updating files:  22% (9206/41843)
+2026-12-01T15:19:33.2210758Z Updating files:  23% (9624/41843)
+2026-12-01T15:19:33.2419251Z Updating files:  23% (9897/41843)
+2026-12-01T15:19:33.2680225Z Updating files:  24% (10043/41843)
+2026-12-01T15:19:33.2990135Z Updating files:  25% (10461/41843)
+2026-12-01T15:19:33.3515610Z Updating files:  26% (10880/41843)
+2026-12-01T15:19:33.4313133Z Updating files:  27% (11298/41843)
+2026-12-01T15:19:34.0494515Z Updating files:  28% (11717/41843)
+2026-12-01T15:19:34.0760407Z Updating files:  28% (12019/41843)
+2026-12-01T15:19:34.1154811Z Updating files:  29% (12135/41843)
+2026-12-01T15:19:34.1830759Z Updating files:  30% (12553/41843)
+2026-12-01T15:19:34.2403413Z Updating files:  31% (12972/41843)
+2026-12-01T15:19:34.2771575Z Updating files:  32% (13390/41843)
+2026-12-01T15:19:34.3525862Z Updating files:  33% (13809/41843)
+2026-12-01T15:19:34.3666319Z Updating files:  34% (14227/41843)
+2026-12-01T15:19:34.3865810Z Updating files:  35% (14646/41843)
+2026-12-01T15:19:34.4283641Z Updating files:  36% (15064/41843)
+2026-12-01T15:19:34.4876143Z Updating files:  37% (15482/41843)
+2026-12-01T15:19:34.5088051Z Updating files:  38% (15901/41843)
+2026-12-01T15:19:34.5294709Z Updating files:  39% (16319/41843)
+2026-12-01T15:19:34.5496106Z Updating files:  40% (16738/41843)
+2026-12-01T15:19:34.6301241Z Updating files:  41% (17156/41843)
+2026-12-01T15:19:35.0419308Z Updating files:  42% (17575/41843)
+2026-12-01T15:19:35.0527497Z Updating files:  43% (17993/41843)
+2026-12-01T15:19:35.1660509Z Updating files:  43% (18050/41843)
+2026-12-01T15:19:35.2574037Z Updating files:  44% (18411/41843)
+2026-12-01T15:19:35.2999998Z Updating files:  45% (18830/41843)
+2026-12-01T15:19:35.3832094Z Updating files:  46% (19248/41843)
+2026-12-01T15:19:35.4508919Z Updating files:  47% (19667/41843)
+2026-12-01T15:19:35.4816439Z Updating files:  48% (20085/41843)
+2026-12-01T15:19:35.5060398Z Updating files:  49% (20504/41843)
+2026-12-01T15:19:35.5687997Z Updating files:  50% (20922/41843)
+2026-12-01T15:19:35.5819265Z Updating files:  51% (21340/41843)
+2026-12-01T15:19:35.6213162Z Updating files:  52% (21759/41843)
+2026-12-01T15:19:35.6720448Z Updating files:  53% (22177/41843)
+2026-12-01T15:19:35.7376818Z Updating files:  54% (22596/41843)
+2026-12-01T15:19:35.8506626Z Updating files:  55% (23014/41843)
+2026-12-01T15:19:35.9368217Z Updating files:  56% (23433/41843)
+2026-12-01T15:19:35.9607706Z Updating files:  57% (23851/41843)
+2026-12-01T15:19:36.0422159Z Updating files:  58% (24269/41843)
+2026-12-01T15:19:36.0571440Z Updating files:  59% (24688/41843)
+2026-12-01T15:19:36.2687148Z Updating files:  59% (24693/41843)
+2026-12-01T15:19:36.7117904Z Updating files:  60% (25106/41843)
+2026-12-01T15:19:36.9642978Z Updating files:  61% (25525/41843)
+2026-12-01T15:19:37.0282674Z Updating files:  62% (25943/41843)
+2026-12-01T15:19:37.0658962Z Updating files:  63% (26362/41843)
+2026-12-01T15:19:37.2221200Z Updating files:  63% (26454/41843)
+2026-12-01T15:19:37.2671011Z Updating files:  64% (26780/41843)
+2026-12-01T15:19:37.2882979Z Updating files:  65% (27198/41843)
+2026-12-01T15:19:37.3098477Z Updating files:  66% (27617/41843)
+2026-12-01T15:19:37.3501333Z Updating files:  67% (28035/41843)
+2026-12-01T15:19:37.4396424Z Updating files:  68% (28454/41843)
+2026-12-01T15:19:37.6527740Z Updating files:  69% (28872/41843)
+2026-12-01T15:19:37.7285286Z Updating files:  70% (29291/41843)
+2026-12-01T15:19:37.8318117Z Updating files:  71% (29709/41843)
+2026-12-01T15:19:37.9401863Z Updating files:  72% (30127/41843)
+2026-12-01T15:19:38.0925070Z Updating files:  73% (30546/41843)
+2026-12-01T15:19:39.0670051Z Updating files:  73% (30561/41843)
+2026-12-01T15:19:39.1424203Z Updating files:  73% (30859/41843)
+2026-12-01T15:19:39.3873751Z Updating files:  74% (30964/41843)
+2026-12-01T15:19:39.4486443Z Updating files:  75% (31383/41843)
+2026-12-01T15:19:39.5136852Z Updating files:  76% (31801/41843)
+2026-12-01T15:19:40.0618221Z Updating files:  77% (32220/41843)
+2026-12-01T15:19:40.1865432Z Updating files:  77% (32338/41843)
+2026-12-01T15:19:41.0548969Z Updating files:  78% (32638/41843)
+2026-12-01T15:19:41.5046967Z Updating files:  78% (32837/41843)
+2026-12-01T15:19:41.6781390Z Updating files:  79% (33056/41843)
+2026-12-01T15:19:42.2296938Z Updating files:  80% (33475/41843)
+2026-12-01T15:19:42.7498807Z Updating files:  80% (33519/41843)
+2026-12-01T15:19:42.8875759Z Updating files:  81% (33893/41843)
+2026-12-01T15:19:43.0540747Z Updating files:  82% (34312/41843)
+2026-12-01T15:19:43.3781975Z Updating files:  82% (34565/41843)
+2026-12-01T15:19:43.3979363Z Updating files:  83% (34730/41843)
+2026-12-01T15:19:43.4295775Z Updating files:  84% (35149/41843)
+2026-12-01T15:19:43.4898622Z Updating files:  85% (35567/41843)
+2026-12-01T15:19:43.5414194Z Updating files:  86% (35985/41843)
+2026-12-01T15:19:43.6242006Z Updating files:  87% (36404/41843)
+2026-12-01T15:19:43.8373346Z Updating files:  88% (36822/41843)
+2026-12-01T15:19:44.0493087Z Updating files:  89% (37241/41843)
+2026-12-01T15:19:44.0598141Z Updating files:  89% (37463/41843)
+2026-12-01T15:19:44.0841113Z Updating files:  90% (37659/41843)
+2026-12-01T15:19:44.1557086Z Updating files:  91% (38078/41843)
+2026-12-01T15:19:44.2365756Z Updating files:  92% (38496/41843)
+2026-12-01T15:19:44.4528783Z Updating files:  93% (38914/41843)
+2026-12-01T15:19:44.5105190Z Updating files:  94% (39333/41843)
+2026-12-01T15:19:44.5448379Z Updating files:  95% (39751/41843)
+2026-12-01T15:19:44.6008838Z Updating files:  96% (40170/41843)
+2026-12-01T15:19:44.6340503Z Updating files:  97% (40588/41843)
+2026-12-01T15:19:44.6711374Z Updating files:  98% (41007/41843)
+2026-12-01T15:19:44.6945289Z Updating files:  99% (41425/41843)
+2026-12-01T15:19:44.6945871Z Updating files: 100% (41843/41843)
+2026-12-01T15:19:44.6946234Z Updating files: 100% (41843/41843), done.
+2026-12-01T15:19:44.7483599Z Note: switching to '28a76e469272ee091aae31efdaae87f9e83fcad6'.
+2026-12-01T15:19:44.7484273Z 
+2026-12-01T15:19:44.7485021Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T15:19:44.7485540Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T15:19:44.7486051Z state without impacting any branches by switching back to a branch.
+2026-12-01T15:19:44.7486375Z 
+2026-12-01T15:19:44.7486570Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T15:19:44.7487033Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T15:19:44.7487615Z 
+2026-12-01T15:19:44.7487750Z   git switch -c <new-branch-name>
+2026-12-01T15:19:44.7487925Z 
+2026-12-01T15:19:44.7488030Z Or undo this operation with:
+2026-12-01T15:19:44.7488192Z 
+2026-12-01T15:19:44.7488279Z   git switch -
+2026-12-01T15:19:44.7488429Z 
+2026-12-01T15:19:44.7488649Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T15:19:44.7488883Z 
+2026-12-01T15:19:44.7489055Z HEAD is now at 28a76e469 ci(chain): qualify corrected Cell task fork fixture epoch
+2026-12-01T15:19:44.7825262Z ##[endgroup]
+2026-12-01T15:19:44.7871548Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T15:19:44.7906168Z 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:44.7915582Z ##[group]Removing auth
+2026-12-01T15:19:44.7918094Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:19:44.7952955Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:19:44.8215930Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:19:44.8244483Z http.https://github.com/.extraheader
+2026-12-01T15:19:44.8251153Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T15:19:44.8386409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:19:44.8650851Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:19:44.8685409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:19:44.8948282Z ##[endgroup]
+2026-12-01T15:19:44.9152127Z ##[group]Run python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-before.json"
+2026-12-01T15:19:44.9153122Z [36;1mpython3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-before.json"[0m
+2026-12-01T15:19:44.9199860Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:19:44.9200151Z env:
+2026-12-01T15:19:44.9200369Z   CI: true
+2026-12-01T15:19:44.9200596Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:19:44.9200857Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:19:44.9201111Z   RUST_TEST_THREADS: 1
+2026-12-01T15:19:44.9201349Z   CARGO_TERM_COLOR: never
+2026-12-01T15:19:44.9201636Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:19:44.9201924Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:19:44.9202334Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:44.9202770Z ##[endgroup]
+2026-12-01T15:19:49.4728277Z {
+2026-12-01T15:19:49.4728557Z   "base": null,
+2026-12-01T15:19:49.4728905Z   "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+2026-12-01T15:19:49.4729270Z   "kind": "head",
+2026-12-01T15:19:49.4729507Z   "prospective_merge": null,
+2026-12-01T15:19:49.4729784Z   "schema": "trnm-ci-source-v1",
+2026-12-01T15:19:49.4730132Z   "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+2026-12-01T15:19:49.4730549Z   "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+2026-12-01T15:19:49.4730939Z   "tests_executed_by_identity_check": false,
+2026-12-01T15:19:49.4731257Z   "tracked_bytes": 3999651803,
+2026-12-01T15:19:49.4731528Z   "tracked_entries": 41843,
+2026-12-01T15:19:49.4731804Z   "tracked_worktree_verified": true
+2026-12-01T15:19:49.4732076Z }
+2026-12-01T15:19:49.5123091Z ##[group]Run printf 'CARGO_HOME=%s/cargo-cell-task\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+2026-12-01T15:19:49.5123572Z [36;1mprintf 'CARGO_HOME=%s/cargo-cell-task\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"[0m
+2026-12-01T15:19:49.5161043Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:19:49.5161246Z env:
+2026-12-01T15:19:49.5161574Z   CI: true
+2026-12-01T15:19:49.5161735Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:19:49.5161917Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:19:49.5162092Z   RUST_TEST_THREADS: 1
+2026-12-01T15:19:49.5162271Z   CARGO_TERM_COLOR: never
+2026-12-01T15:19:49.5162469Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:19:49.5162681Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:19:49.5162955Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:49.5163236Z ##[endgroup]
+2026-12-01T15:19:49.5307539Z ##[group]Run rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+2026-12-01T15:19:49.5308108Z [36;1mrustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy[0m
+2026-12-01T15:19:49.5341817Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:19:49.5342016Z env:
+2026-12-01T15:19:49.5342166Z   CI: true
+2026-12-01T15:19:49.5342323Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:19:49.5342498Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:19:49.5342687Z   RUST_TEST_THREADS: 1
+2026-12-01T15:19:49.5342858Z   CARGO_TERM_COLOR: never
+2026-12-01T15:19:49.5343045Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:19:49.5343246Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:19:49.5343510Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:49.5343822Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:19:49.5344056Z ##[endgroup]
+2026-12-01T15:19:49.5790121Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-01T15:19:49.7942429Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-01T15:19:49.7942948Z info: downloading 5 components
+2026-12-01T15:19:58.3024494Z 
+2026-12-01T15:19:58.3089691Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-01T15:19:58.3090116Z 
+2026-12-01T15:19:58.3208892Z ##[group]Run python3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase native --out "$RUNNER_TEMP/cell-task-observations/native" --target "$RUNNER_TEMP/cell-task-target-native"
+2026-12-01T15:19:58.3209916Z [36;1mpython3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase native --out "$RUNNER_TEMP/cell-task-observations/native" --target "$RUNNER_TEMP/cell-task-target-native"[0m
+2026-12-01T15:19:58.3248225Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:19:58.3248425Z env:
+2026-12-01T15:19:58.3248585Z   CI: true
+2026-12-01T15:19:58.3248749Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:19:58.3248931Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:19:58.3249108Z   RUST_TEST_THREADS: 1
+2026-12-01T15:19:58.3249292Z   CARGO_TERM_COLOR: never
+2026-12-01T15:19:58.3249484Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:19:58.3249686Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:19:58.3249954Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:19:58.3250336Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:19:58.3250583Z ##[endgroup]
+2026-12-01T15:20:10.4845069Z {"command": ["rustc", "-Vv"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8057360644, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "compiler.log", "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "compiler", "timed_out": false}
+2026-12-01T15:20:18.5442587Z {"command": ["cargo", "-V"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8059379363, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "cargo.log", "log_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "cargo", "timed_out": false}
+2026-12-01T15:20:38.5963457Z {"command": ["cargo", "fmt", "--manifest-path", "trillionnium/Cargo.toml", "--all", "--", "--check"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 20051787250, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "format.log", "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "format", "timed_out": false}
+2026-12-01T15:20:46.6813544Z {"command": ["bash", "scripts/project-preflight.sh", "--audit"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8084573513, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "project-boundary.log", "log_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "project-boundary", "timed_out": false}
+2026-12-01T15:20:57.8760018Z {"command": ["python3", "-m", "unittest", "discover", "-s", "scripts/ci", "-p", "test_ci_source_integrity.py", "-v"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 11193094903, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "source-negative.log", "log_sha256": "371dcf2f570e1f2261bff70543d1a30962d9959e5cd278e512b1963a9c2ec067", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "source-negative", "timed_out": false}
+2026-12-01T15:21:05.9812331Z {"command": ["python3", "-m", "unittest", "discover", "-s", "scripts/ci", "-p", "test_qualify_native_cell_task_computation_dev_v1.py", "-v"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8104905323, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "runner-negative.log", "log_sha256": "743264fca79dee5e88d2f926f6d81e159ff13eafd7c86313afe42b9654cbf041", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "runner-negative", "timed_out": false}
+2026-12-01T15:25:16.4001756Z {"command": ["bash", "scripts/ci/check_canonical_development_plan.sh"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 250418537368, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "sole-plan.log", "log_sha256": "71e96df4da24832a789205adb642273462ef0c089466dbc15d6127b95b8d8973", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "sole-plan", "timed_out": false}
+2026-12-01T15:25:24.5019169Z {"command": ["python3", "scripts/refresh_distributed_source_inventory.py", "--check"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8101357421, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "embedded-inventory.log", "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "embedded-inventory", "timed_out": false}
+2026-12-01T15:25:32.5739915Z {"command": ["python3", "scripts/experiments/native_cell_task_computation_dev_v1/encoding_vectors.py"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8071700222, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "encoding-vectors.log", "log_sha256": "707f9036c68fdffe76b998afc9ef2ed8a35e40d0e66b5630b4d2fa5a5595f8f0", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "encoding-vectors", "timed_out": false}
+2026-12-01T15:25:42.3116363Z {"command": ["cargo", "metadata", "--locked", "--manifest-path", "trillionnium/Cargo.toml", "--format-version", "1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 9736586696, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "locked-graph.log", "log_sha256": "32c1c5b74d0102a3185bf7eb46fc0e7090510737144ab7bb12231ddb63dcf97f", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "locked-graph", "timed_out": false}
+2026-12-01T15:34:53.5381735Z {"command": ["cargo", "test", "--locked", "--manifest-path", "trillionnium/Cargo.toml", "-p", "trnm-pon-node", "--target-dir", "/home/runner/work/_temp/cell-task-target-native", "--lib", "--test", "cell_native_v1", "--test", "native_task_operation_v2", "--no-run", "--message-format=json"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 551224919953, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "build.log", "log_sha256": "67535e2e668cbc203522aed0bda306c057d6de5b937699bcdcfa9bc1185df383", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "build", "timed_out": false}
+2026-12-01T15:35:02.2558421Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f", "--list"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8025973130, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "native_task_operation_v2-list.log", "log_sha256": "5ec60c5b3db8d9e89741a83d387c068da1fe9ac99511aed99b163e2ab6b7f7dd", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "native_task_operation_v2-list", "timed_out": false}
+2026-12-01T15:35:10.2829545Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4", "--list"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8026569254, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "cell_native_v1-list.log", "log_sha256": "7a27a255662c4c53795651af5ca39c0716ac8757bdc3a3efd664b31b47dcc39c", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "cell_native_v1-list", "timed_out": false}
+2026-12-01T15:35:18.3000640Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5", "--list"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8016503403, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "trnm_pon_node-list.log", "log_sha256": "1fc381d2b643bf287c4cc3a38579fd671b88d15f45a0b0cdbffd14174f73e818", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "trnm_pon_node-list", "timed_out": false}
+2026-12-01T15:35:31.1805236Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5", "store::task_operation_v2::reconciliation::cell_task_computation::tests::", "--show-output", "--test-threads=1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 12877572931, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "bridge.log", "log_sha256": "11cb7a8cac4b36ecedaa03ee4372cdab219c1fcc6155062d5f3e3704e39a3d7c", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "bridge", "timed_out": false}
+2026-12-01T15:35:56.7865641Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/trnm_pon_node-9ea71e734394a8f5", "store::funding::tests::", "--show-output", "--test-threads=1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 25254322952, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "funding.log", "log_sha256": "56631957ab010543276ae37f24d6ece95ac91eaf677f7e7368b6e950d1469abf", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "funding", "timed_out": false}
+2026-12-01T15:36:06.8293555Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/cell_native_v1-7dfbb31cde0675d4", "--show-output", "--test-threads=1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 9690649476, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "cell.log", "log_sha256": "f2190c58f4a8df65fe890a3f532143052477610674086d4482e6d37decc311ef", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "cell", "timed_out": false}
+2026-12-01T15:36:28.2212868Z {"command": ["/home/runner/work/_temp/cell-task-target-native/debug/deps/native_task_operation_v2-c7e4fa38f8c60c7f", "--show-output", "--test-threads=1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 21225125655, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "task.log", "log_sha256": "7b36a1daff3ad40b40629924ce860c616c33d1249e10a633495c85243d9fbc99", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "task", "timed_out": false}
+2026-12-01T15:36:38.7686185Z {"command": ["cargo", "test", "--locked", "--manifest-path", "trillionnium/Cargo.toml", "-p", "trnm-pon-node", "--target-dir", "/home/runner/work/_temp/cell-task-target-native", "--doc", "NativeCellTaskComputationObservationV1"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 10380883890, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "private-type-rustdoc.log", "log_sha256": "841770b971ee843a0e440cd7073d7d83be45e95280d8414e9cc5bb461ca8b015", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "private-type-rustdoc", "timed_out": false}
+2026-12-01T15:36:42.8030434Z ##[group]Run bash scripts/ci/prepare_pq_provider.sh
+2026-12-01T15:36:42.8030766Z [36;1mbash scripts/ci/prepare_pq_provider.sh[0m
+2026-12-01T15:36:42.8124226Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:36:42.8124444Z env:
+2026-12-01T15:36:42.8124597Z   CI: true
+2026-12-01T15:36:42.8124756Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:36:42.8125142Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:36:42.8125309Z   RUST_TEST_THREADS: 1
+2026-12-01T15:36:42.8125477Z   CARGO_TERM_COLOR: never
+2026-12-01T15:36:42.8125677Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:36:42.8125885Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:36:42.8126156Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:36:42.8126504Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:36:42.8126741Z ##[endgroup]
+2026-12-01T15:36:42.8506480Z Downloading pinned OpenSSL 3.5.9; log: /home/runner/work/_temp/ci-observations/pq-provider/build-and-smoke.log
+2026-12-01T15:38:05.7010528Z Prepared isolated static OpenSSL 3.5.9 with verified ML-DSA-65
+2026-12-01T15:38:05.7748407Z ##[group]Run python3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase clippy --out "$RUNNER_TEMP/cell-task-observations/clippy" --target "$RUNNER_TEMP/cell-task-target-clippy"
+2026-12-01T15:38:05.7750175Z [36;1mpython3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase clippy --out "$RUNNER_TEMP/cell-task-observations/clippy" --target "$RUNNER_TEMP/cell-task-target-clippy"[0m
+2026-12-01T15:38:05.7801797Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:38:05.7802016Z env:
+2026-12-01T15:38:05.7802171Z   CI: true
+2026-12-01T15:38:05.7802327Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:38:05.7802511Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:38:05.7802872Z   RUST_TEST_THREADS: 1
+2026-12-01T15:38:05.7803051Z   CARGO_TERM_COLOR: never
+2026-12-01T15:38:05.7803267Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:38:05.7803465Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:38:05.7803737Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:38:05.7804227Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:38:05.7804754Z   OPENSSL_DIR: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install
+2026-12-01T15:38:05.7805400Z   OPENSSL_STATIC: 1
+2026-12-01T15:38:05.7805703Z   TRNM_PQ_OPENSSL: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/bin/openssl
+2026-12-01T15:38:05.7806169Z   TRNM_PQ_OPENSSL_SHA256: 778f2ed98d6f911eb44594de268bf72e24956d449ffb32570587b687404e8410
+2026-12-01T15:38:05.7806504Z   TRNM_PQ_OPENSSL_VERSION: 3.5.9
+2026-12-01T15:38:05.7806716Z   OPENSSL_CONF: /dev/null
+2026-12-01T15:38:05.7807043Z   OPENSSL_MODULES: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/lib/ossl-modules
+2026-12-01T15:38:05.7807407Z ##[endgroup]
+2026-12-01T15:38:17.9160625Z {"command": ["rustc", "-Vv"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8038663324, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "compiler.log", "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "compiler", "timed_out": false}
+2026-12-01T15:38:25.9707384Z {"command": ["cargo", "-V"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 8054311191, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "cargo.log", "log_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "cargo", "timed_out": false}
+2026-12-01T15:40:17.7877687Z {"command": ["cargo", "clippy", "--locked", "--manifest-path", "trillionnium/Cargo.toml", "--workspace", "--all-targets", "--all-features", "--target-dir", "/home/runner/work/_temp/cell-task-target-clippy", "--", "-D", "warnings"], "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain", "elapsed_ns": 111816439562, "executed": true, "exit_code": 0, "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6", "log": "strict-workspace-clippy.log", "log_sha256": "59fc9b57001dd232dbbc80e16312dbcd9d4e788e8451bfe743fa6d63f5488002", "process_exit_code": 0, "source_after_verified": true, "source_before_verified": true, "source_verified": true, "step": "strict-workspace-clippy", "timed_out": false}
+2026-12-01T15:40:21.8134544Z ##[group]Run python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-after.json"
+2026-12-01T15:40:21.8135712Z [36;1mpython3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-after.json"[0m
+2026-12-01T15:40:21.8172818Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:40:21.8173025Z env:
+2026-12-01T15:40:21.8173184Z   CI: true
+2026-12-01T15:40:21.8173348Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:40:21.8173530Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:40:21.8173704Z   RUST_TEST_THREADS: 1
+2026-12-01T15:40:21.8173880Z   CARGO_TERM_COLOR: never
+2026-12-01T15:40:21.8174073Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:40:21.8174269Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:40:21.8174540Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:40:21.8175069Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:40:21.8175419Z   OPENSSL_DIR: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install
+2026-12-01T15:40:21.8175729Z   OPENSSL_STATIC: 1
+2026-12-01T15:40:21.8176034Z   TRNM_PQ_OPENSSL: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/bin/openssl
+2026-12-01T15:40:21.8176661Z   TRNM_PQ_OPENSSL_SHA256: 778f2ed98d6f911eb44594de268bf72e24956d449ffb32570587b687404e8410
+2026-12-01T15:40:21.8176998Z   TRNM_PQ_OPENSSL_VERSION: 3.5.9
+2026-12-01T15:40:21.8177195Z   OPENSSL_CONF: /dev/null
+2026-12-01T15:40:21.8177527Z   OPENSSL_MODULES: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/lib/ossl-modules
+2026-12-01T15:40:21.8177878Z ##[endgroup]
+2026-12-01T15:40:25.8581080Z {
+2026-12-01T15:40:25.8581817Z   "base": null,
+2026-12-01T15:40:25.8582302Z   "candidate": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+2026-12-01T15:40:25.8582591Z   "kind": "head",
+2026-12-01T15:40:25.8582780Z   "prospective_merge": null,
+2026-12-01T15:40:25.8583026Z   "schema": "trnm-ci-source-v1",
+2026-12-01T15:40:25.8583294Z   "tested_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+2026-12-01T15:40:25.8583593Z   "tested_tree": "3388467378df7223188491891ebd55c6ca716971",
+2026-12-01T15:40:25.8583859Z   "tests_executed_by_identity_check": false,
+2026-12-01T15:40:25.8584098Z   "tracked_bytes": 3999651803,
+2026-12-01T15:40:25.8584293Z   "tracked_entries": 41843,
+2026-12-01T15:40:25.8584495Z   "tracked_worktree_verified": true
+2026-12-01T15:40:25.8584695Z }
+2026-12-01T15:40:25.8729601Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T15:40:25.8729920Z with:
+2026-12-01T15:40:25.8730164Z   name: native-cell-task-28a76e469272ee091aae31efdaae87f9e83fcad6-1
+2026-12-01T15:40:25.8730499Z   path: /home/runner/work/_temp/cell-task-observations/
+2026-12-01T15:40:25.8730760Z   if-no-files-found: error
+2026-12-01T15:40:25.8730954Z   retention-days: 30
+2026-12-01T15:40:25.8731142Z   compression-level: 6
+2026-12-01T15:40:25.8731320Z   overwrite: false
+2026-12-01T15:40:25.8731498Z   include-hidden-files: false
+2026-12-01T15:40:25.8731684Z env:
+2026-12-01T15:40:25.8731832Z   CI: true
+2026-12-01T15:40:25.8731988Z   CARGO_INCREMENTAL: 0
+2026-12-01T15:40:25.8732167Z   CARGO_BUILD_JOBS: 2
+2026-12-01T15:40:25.8732353Z   RUST_TEST_THREADS: 1
+2026-12-01T15:40:25.8732524Z   CARGO_TERM_COLOR: never
+2026-12-01T15:40:25.8732710Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-01T15:40:25.8732906Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T15:40:25.8733211Z   TRNM_EXPECTED_SOURCE_SHA: 28a76e469272ee091aae31efdaae87f9e83fcad6
+2026-12-01T15:40:25.8733530Z   CARGO_HOME: /home/runner/work/_temp/cargo-cell-task
+2026-12-01T15:40:25.8733865Z   OPENSSL_DIR: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install
+2026-12-01T15:40:25.8734159Z   OPENSSL_STATIC: 1
+2026-12-01T15:40:25.8734459Z   TRNM_PQ_OPENSSL: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/bin/openssl
+2026-12-01T15:40:25.8735135Z   TRNM_PQ_OPENSSL_SHA256: 778f2ed98d6f911eb44594de268bf72e24956d449ffb32570587b687404e8410
+2026-12-01T15:40:25.8735486Z   TRNM_PQ_OPENSSL_VERSION: 3.5.9
+2026-12-01T15:40:25.8735690Z   OPENSSL_CONF: /dev/null
+2026-12-01T15:40:25.8736016Z   OPENSSL_MODULES: /home/runner/work/_temp/trnm-pq-provider-3.5.9.Sx7ZHqlI/install/lib/ossl-modules
+2026-12-01T15:40:25.8736381Z ##[endgroup]
+2026-12-01T15:40:26.0201598Z (node:22867) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T15:40:26.0202541Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T15:40:26.0334642Z With the provided path, there will be 75 files uploaded
+2026-12-01T15:40:26.0339697Z Artifact name is valid!
+2026-12-01T15:40:26.0340111Z Root directory input is valid!
+2026-12-01T15:40:26.2835867Z Beginning upload of artifact content to blob storage
+2026-12-01T15:40:26.3586829Z (node:22867) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T15:40:26.4364176Z Uploaded bytes 153280
+2026-12-01T15:40:26.4545087Z Finished uploading artifact content to blob storage!
+2026-12-01T15:40:26.4545988Z SHA256 digest of uploaded artifact zip is 2e855c8b2e590aaa3ee8caac4db777e59d3164f785884b14aa01e49af8614a39
+2026-12-01T15:40:26.4547716Z Finalizing artifact upload
+2026-12-01T15:40:26.8597374Z Artifact native-cell-task-28a76e469272ee091aae31efdaae87f9e83fcad6-1.zip successfully finalized. Artifact ID 15504299973
+2026-12-01T15:40:26.8599052Z Artifact native-cell-task-28a76e469272ee091aae31efdaae87f9e83fcad6-1 has been successfully uploaded! Final size is 153280 bytes. Artifact ID is 15504299973
+2026-12-01T15:40:26.8603919Z Artifact download URL: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46677431698/artifacts/15504299973
+2026-12-01T15:40:26.8850508Z Post job cleanup.
+2026-12-01T15:40:26.9601387Z [command]/usr/bin/git version
+2026-12-01T15:40:26.9637963Z git version 2.56.1
+2026-12-01T15:40:26.9667078Z Temporarily overriding HOME='/home/runner/work/_temp/653bb565-09f2-4c3e-b79d-a74523ec5212' before making global git config changes
+2026-12-01T15:40:26.9668093Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T15:40:26.9671416Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T15:40:26.9709147Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:40:26.9742172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:40:27.0053981Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:40:27.0104132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:40:27.0402007Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:40:27.0450042Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:40:27.0881960Z Cleaning up orphan processes
+2026-12-01T15:40:27.1277143Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

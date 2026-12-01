@@ -15886,3 +15886,36 @@ gates remain required on the new immutable head. At this source stage those
 new hosted results remain NOT_RUN. Original failures are not overwritten.
 Pressure/scheduling remains paused. No execution, physical-cost, useful-work,
 payment, FinalUse or production authority is granted.
+
+
+### 2026-12-01: native Cell / Task bridge original qualification readback
+
+The [independent native bridge evidence](../../evidence/native-cell-task-computation-dev-v1-20261201-fadf/README.md)
+retains both original runs and complete original ZIPs. Initial source
+`43353489487166866e3fd9cdcaf46c104f33c865` actually passed nine bridge tests and
+failed one fork fixture; the following 28 native cases, private-type rustdoc and
+Clippy did not execute. That failure is not overwritten.
+
+The fixture-only source `dad8dd0f3c000ef935cd30368dee5400478b3a57`, with runner
+`28a76e469272ee091aae31efdaae87f9e83fcad6`, passed all original 10 bridge, 12
+funding, 12 Cell and four Task cases, plus one private-type compile-fail rustdoc.
+Run 46677431698 / job 142749079024 retained the original Rust 1.95, separate fresh
+native and Clippy targets, complete original scope and all strict workspace
+all-target/all-feature Clippy checks. Six full source fences agree on tree
+`3388467378df7223188491891ebd55c6ca716971`, 41843 tracked entries and 3999651803
+tracked bytes. These full hosted checks are distinct from the sparse Mac
+preparation checkout. Actual compiler/ELF identities are recorded; ELF bytes
+were not uploaded. The 1585 unit inventory was listed, but only the two stated
+unit groups were executed, so this is not all-workspace test qualification.
+
+The readback rechecks all 75 successful and 51 failed artifact member identities,
+actual case lines, exact filtered/ignored counts and original source-fenced
+command results. It executes no model, native test, pressure or scheduling job.
+The evidence branch has no matching inherited push workflow and creates no PR
+or dispatch. Original tests and scientific thresholds are unchanged.
+
+This closes only the stated development observation qualification. It does not
+supply fresh worker execution, physical total cost, independent information or
+utility, old-task retention, payment permission, atomic cross-owner FinalUse,
+production activation or main integration. A later additive M12 existing-only
+open and four new controls remain outside this tested commit and NOT_RUN here.
