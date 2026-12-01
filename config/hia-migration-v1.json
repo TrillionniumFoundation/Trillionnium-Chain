@@ -2517,6 +2517,17 @@
       ]
     },
     {
+      "id": "data-availability/cell-adoption-transition",
+      "node_integration_complete": false,
+      "scope": "Pure local adoption transition for audited typed catalog and selected-history facts; frozen original decision and recovery comparison, no production authority.",
+      "source": "hia/src/data_availability/cell_adoption_transition.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_adoption_transition.py",
+        "hia/tests/rust_da_cell_adoption_transition_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-version-declared-context-relation",
       "node_integration_complete": false,
       "scope": "Same-loan immutable TCV1 canonical validation, original version SHA-512 commitment, model and environment declared context comparisons, and each closure declared chunk cap. No actual loader, storage or authority.",
@@ -4521,6 +4532,7 @@
         "data-availability/cell-retention-contract-value",
         "data-availability/cell-release-manifest",
         "data-availability/cell-closure-declared-context-relation",
+        "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
         "data-availability/cell-version-retention-canonical",
         "data-availability/cell-release-retention-canonical",
