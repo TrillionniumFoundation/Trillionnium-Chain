@@ -31,6 +31,7 @@ on:
       - evidence/pft-normal-equation-readback-20261128/**
       - evidence/pft-file-input-boundary-20261128/**
       - evidence/pft-reference-consumption-20261128/**
+      - evidence/funded-owned-evaluation-20261130-d965/ci-f311e000/**
       - .github/workflows/chain-paired-acceptance.yml
 
 permissions:
@@ -59,6 +60,7 @@ jobs:
             evidence/pft-normal-equation-readback-20261128
             evidence/pft-file-input-boundary-20261128
             evidence/pft-reference-consumption-20261128
+            evidence/funded-owned-evaluation-20261130-d965/ci-f311e000
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'

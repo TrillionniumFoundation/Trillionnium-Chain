@@ -1,0 +1,57 @@
+{
+  "actual_collector_methods": 18,
+  "actual_engineering_methods": 135,
+  "actual_owned_methods": 27,
+  "added_paired_denominator_methods": 4,
+  "downloaded_job_logs_utf8": {
+    "BASE_OWNER_JOB.txt": {
+      "bytes": 120905,
+      "sha256": "dfeb2e3eee9dab4ef2109174b344a1176fefd20ed419b9857155bf57e45fab45"
+    },
+    "BASE_PAIRED_JOB.txt": {
+      "bytes": 63164,
+      "sha256": "ad223a98466ad0fa74b6c7c040e08311bc6fa3748a074f4ab4c9e092d44f6f62"
+    }
+  },
+  "expected_failures": 0,
+  "failed_source_commit": "ffc45b158ddca823c812ee214f751cdd09fecd0f",
+  "fresh_exact_head_hosted_ci_completed": false,
+  "hosted_owner_python": "3.12.3",
+  "local_python": "3.12.14",
+  "logs": {
+    "BASE_OWNER_JOB.json": {
+      "bytes": 123894,
+      "original_utf8_sha256": "dfeb2e3eee9dab4ef2109174b344a1176fefd20ed419b9857155bf57e45fab45",
+      "sha256": "cfad088e7793f9fdcde6d23c140959231d49767d6c29a4924fc17934a6f8cfae"
+    },
+    "BASE_PAIRED_JOB.json": {
+      "bytes": 64417,
+      "original_utf8_sha256": "ad223a98466ad0fa74b6c7c040e08311bc6fa3748a074f4ab4c9e092d44f6f62",
+      "sha256": "4d9e2024f78582b051fb733598848f4b75dbedde1aa6c1223612bcfede49166a"
+    },
+    "OWNED_CONTROLS.txt": {
+      "bytes": 9136,
+      "sha256": "fe265f9bf0ec94d34f77654236f63dc9fcfb5ddcbefd62d42ba171197c4a18a2"
+    },
+    "PAIRED_CONTROLS.txt": {
+      "bytes": 25323,
+      "sha256": "66be4f217f26a0d04010138ec255eee0c3804c02eafd7a2ecfd6e3235038cc15"
+    }
+  },
+  "new_native_paid_lane_executed": false,
+  "original_archive_sha256": "b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb",
+  "original_engineering_methods": 131,
+  "owner_count_failed_job": 142376129777,
+  "packaging_observation": "The first whitespace check rejected the original GitHub log lines with trailing spaces. The JSON containers preserve the exact original decoded UTF-8 streams; no bytes were stripped and no whitespace rule was disabled.",
+  "paired_failed_job": 142376129502,
+  "production_activation": false,
+  "schema": "trnm-owned-ci-input-controls-v1",
+  "skipped": 0,
+  "source_inventory_changed": false,
+  "unfixed_independent_observation": {
+    "exception": "PermissionError during os.killpg; source unchanged in this follow-up",
+    "job": 142376129752,
+    "path": "formal/pon-nakamoto-v1/bounded_process.py:153"
+  },
+  "validated_functional_tree": "9b2197c1d79aace007ffc410c16844e935f6b215"
+}

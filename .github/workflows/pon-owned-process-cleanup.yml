@@ -123,7 +123,7 @@ jobs:
           import importlib, json, sys, unittest
           sys.path.insert(0, 'scripts')
           rows = []
-          for name, expected in [('test_dev_owned_evaluation', 21), ('test_w1_owned_process_collector_v1', 18)]:
+          for name, expected in [('test_dev_owned_evaluation', 27), ('test_w1_owned_process_collector_v1', 18)]:
               suite = unittest.defaultTestLoader.loadTestsFromModule(importlib.import_module(name))
               if suite.countTestCases() != expected:
                   raise RuntimeError(f'{name}: expected {expected} controls, found {suite.countTestCases()}')
