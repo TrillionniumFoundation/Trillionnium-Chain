@@ -3866,6 +3866,17 @@
       ]
     },
     {
+      "id": "release-bundle/m15-clock-interval",
+      "node_integration_complete": false,
+      "scope": "Private exact M15 numerical validity and freshness verdict over typed external clock stamps and provisioned rate, including unsigned 128-bit scaling overflow and original error precedence. Does not sample, authenticate or persist time, make trust decisions, or change the original clock and owner.",
+      "source": "hia/src/release_bundle/m15_clock_interval.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_m15_clock_interval.py",
+        "hia/tests/rust_m15_clock_interval.rs"
+      ]
+    },
+    {
       "id": "release-bundle/m15-protected-owner-binding",
       "node_integration_complete": false,
       "scope": "Private exact original M15 protected-owner public tuple serialization, explicit clock contract rate profile and literal-domain SHA-256 binding value. No key operations, trust authority, provisioning, client or endpoint action, or original routing.",
