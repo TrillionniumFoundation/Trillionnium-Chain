@@ -40,16 +40,17 @@ jobs:
           set -euo pipefail
           bash scripts/project-preflight.sh --audit
           printf 'CARGO_HOME=%s/cargo-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'CARGO_TARGET_DIR=%s/target-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install original Rust 1.95 and strict checks
         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
       - name: Execute original native baseline and all fixed controls
-        run: python3 -B scripts/ci/qualify_owned_cost_json_features.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/cost-json-observations/native"
+        run: python3 -B scripts/ci/qualify_owned_cost_json_features.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/cost-json-observations/native" --work-root "$RUNNER_TEMP/cost-json-work"
       - name: Prepare the original pinned PQ provider for full Clippy
         if: always() && matrix.mode == 'arbitrary-precision'
         run: bash scripts/ci/prepare_pq_provider.sh
       - name: Execute complete workspace strict Clippy
         if: always() && matrix.mode == 'arbitrary-precision'
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target-cost-json-clippy
         shell: bash
         run: |
           set -euo pipefail

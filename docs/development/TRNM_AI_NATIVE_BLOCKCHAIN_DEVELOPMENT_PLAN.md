@@ -1,3 +1,35 @@
+# 2026-12-01 — COST qualification retains the wrong executable roster; isolate source and feature builds
+
+The first independent COST candidate d64c2dc9a0e846d02fbd7c4d55823dbad82f596b
+completed run 46599547730 with both jobs failing. Its default candidate process
+returned zero but the required complete-target count gate refused it; the
+arbitrary_precision candidate returned 101. Both candidate test-list hashes
+exactly match the original 22-name roster reconstructed from the retained
+original native job log. The four new parser controls did not enter the
+qualified executable. Do not describe these observations as a pass or failure
+of the new parser itself.
+
+The runner used one target directory for baseline and candidate worktrees;
+their executable paths matched and candidate builds took approximately 0.11 s.
+Give each source commit and feature mode a new explicit target directory,
+require a fresh compiler artifact with the correct source path and target
+containment, and verify the baseline's exact 22 names and candidate's exact
+26 names before execution. The full original integration target remains
+required: 18 passes, no failures, the same eight original ignored identities,
+no filtered cases, and an actual success result for each of the four new cases.
+Retain the original default/arbitrary_precision baseline contrast, diagnostic
+only edit, source identities, original Rust 1.95, locked dependencies, strict
+workspace Clippy, formatting and all negative source-integrity controls.
+
+The baseline worktree now belongs outside the artifact upload tree; Clippy
+uses a separate target. Complete decoded job logs and the independently
+reconstructed roster hash are retained in [the first native failure evidence](../../evidence/owned-cost-json-feature-20261201-fadf/first-native/README.md).
+The original approximately 2.386 GB provider ZIPs remain unread because the
+artifact reader refused its 512 MiB limit; their metadata hashes are not a
+claim of full-archive custody. Local reader fixtures are preparation only.
+The parser bytes remain identical to d64. No pressure execution or scheduling
+change belongs to this correction. New native results remain pending.
+
 # 2026-12-01 — Original COST JSON feature-unification failure; isolated correction pending native qualification
 
 The original full native runtime lanes at exact ad2732 (job 142400471953) and

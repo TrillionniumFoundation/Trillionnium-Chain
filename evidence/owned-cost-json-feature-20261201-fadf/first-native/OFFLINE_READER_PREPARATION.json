@@ -1,0 +1,43 @@
+{
+  "controls": [
+    {
+      "expected_refusal": false,
+      "name": "observed_old_22_roster_is_still_valid_only_for_baseline",
+      "observed": true
+    },
+    {
+      "expected_refusal": true,
+      "name": "observed_stale_22_roster_refused_for_candidate",
+      "observed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "declared_26_name_list_fixture_passes",
+      "observed": true
+    },
+    {
+      "expected_refusal": true,
+      "name": "26_lines_with_duplicate_instead_of_new_test_refused",
+      "observed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "synthetic_complete_result_retains_multiline_original_stdout",
+      "observed": true
+    },
+    {
+      "expected_refusal": true,
+      "name": "unchanged_counts_cannot_hide_ignored_new_test",
+      "observed": true
+    },
+    {
+      "expected_refusal": true,
+      "name": "zero_filtered_requirement_preserved",
+      "observed": true
+    }
+  ],
+  "native_tests_run": false,
+  "scope": "inert Python reader fixture checks only; not native crate/model/payment execution",
+  "source_code_published": false,
+  "workflow_started": false
+}

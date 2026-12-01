@@ -1,0 +1,38 @@
+{
+  "basis": "original module-maturity-v1 evidence_packages manifest and qualification paths read by unchanged report_module_evidence.validate_contract",
+  "materialized": [
+    {
+      "bytes": 19020,
+      "git_blob": "e040a798bd75c453af3d7df4b504b001c0aec2e0",
+      "path": "evidence/pon-native-node-v1/manifest.json",
+      "sha256": "47e85f19c611f03603da46e154fb9659e35b2d23a67d8808932c163adbdb4a9d"
+    },
+    {
+      "bytes": 138401,
+      "git_blob": "3788e3df4e6fbf297a8b7cb7e814df458a8d3cd8",
+      "path": "evidence/pon-native-node-v1/qualification.json",
+      "sha256": "3731cf8676f10ee3a7a3eabe4f5b838fb72f946ad6f0c7d0ed1e539c163056cc"
+    },
+    {
+      "bytes": 25244,
+      "git_blob": "9ff3a0040311a0afabef8084ad8bb801abc72b0b",
+      "path": "evidence/pon-native-session-v1/manifest.json",
+      "sha256": "eb44dba1760646e527a7dca011845e48eaa0ae6a7f88933dd889d36945ad4a51"
+    },
+    {
+      "bytes": 8008,
+      "git_blob": "bb11c22b649174b05aae83f5c79a393884041210",
+      "path": "evidence/pon-v3/manifest.json",
+      "sha256": "ae24a1be50ee493bcaa438ee1561f9321d996cae3912bb1ecc60c41aaaba6357"
+    },
+    {
+      "bytes": 4902,
+      "git_blob": "3563ad5ef0435a209e15caa8c4a26ac03f713294",
+      "path": "evidence/pon-v4/manifest.json",
+      "sha256": "2e3150087f03ca3d3903253c8a5a496110e9e370eb951d749f7306b0ec982537"
+    }
+  ],
+  "new_tests_run": false,
+  "source": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+  "whole_historical_campaign_validated": false
+}

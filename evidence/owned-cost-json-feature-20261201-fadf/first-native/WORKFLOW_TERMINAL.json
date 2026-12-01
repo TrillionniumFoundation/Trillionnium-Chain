@@ -1,0 +1,226 @@
+{
+  "jobs": [
+    {
+      "id": 142477016675,
+      "name": "Original native COST guard (arbitrary-precision)",
+      "head_sha": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-01T07:35:19Z",
+      "completed_at": "2026-12-01T07:45:40Z",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46599547730/job/142477016675",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact isolated COST candidate",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record exact candidate source before execution",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check original repository boundary and create isolated build paths",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install original Rust 1.95 and strict checks",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute original native baseline and all fixed controls",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Prepare the original pinned PQ provider for full Clippy",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute complete workspace strict Clippy",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check complete workspace formatting with original Rust 1.95",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check source integrity and repository links",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record exact candidate source after execution",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain actual native successes and failures",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout exact isolated COST candidate",
+          "number": 24,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 25,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142477017222,
+      "name": "Original native COST guard (default)",
+      "head_sha": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-01T07:35:33Z",
+      "completed_at": "2026-12-01T07:43:54Z",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46599547730/job/142477017222",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact isolated COST candidate",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record exact candidate source before execution",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check original repository boundary and create isolated build paths",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install original Rust 1.95 and strict checks",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute original native baseline and all fixed controls",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Prepare the original pinned PQ provider for full Clippy",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Execute complete workspace strict Clippy",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check complete workspace formatting with original Rust 1.95",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check source integrity and repository links",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record exact candidate source after execution",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain actual native successes and failures",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout exact isolated COST candidate",
+          "number": 24,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 25,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15463098328,
+      "name": "owned-cost-json-arbitrary-precision-d64c2dc9a0e846d02fbd7c4d55823dbad82f596b-1",
+      "size_in_bytes": 2386130312,
+      "digest": "sha256:b56e2423fd0c24391a76ee77c097b05a19ba34d94ce9d384300b61c400d39b09",
+      "expired": false,
+      "workflow_run": {
+        "id": 46599547730,
+        "repository_id": 1323087357,
+        "head_repository_id": 1323087357,
+        "head_branch": "fix/chain-cost-json-feature-20261201-fadf",
+        "head_sha": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b"
+      }
+    },
+    {
+      "id": 15462834153,
+      "name": "owned-cost-json-default-d64c2dc9a0e846d02fbd7c4d55823dbad82f596b-1",
+      "size_in_bytes": 2386128138,
+      "digest": "sha256:4005d22846c7a95656b06f3a5cce71d7fe1989b93a8107c2c87fe37af816d1b2",
+      "expired": false,
+      "workflow_run": {
+        "id": 46599547730,
+        "repository_id": 1323087357,
+        "head_repository_id": 1323087357,
+        "head_branch": "fix/chain-cost-json-feature-20261201-fadf",
+        "head_sha": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b"
+      }
+    }
+  ]
+}

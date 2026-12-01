@@ -1,0 +1,220 @@
+diff --git a/.github/workflows/chain-owned-cost-json-features.yml b/.github/workflows/chain-owned-cost-json-features.yml
+index abc3f4b11..982d512c5 100644
+--- a/.github/workflows/chain-owned-cost-json-features.yml
++++ b/.github/workflows/chain-owned-cost-json-features.yml
+@@ -40,16 +40,17 @@ jobs:
+           set -euo pipefail
+           bash scripts/project-preflight.sh --audit
+           printf 'CARGO_HOME=%s/cargo-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+-          printf 'CARGO_TARGET_DIR=%s/target-cost-json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+       - name: Install original Rust 1.95 and strict checks
+         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+       - name: Execute original native baseline and all fixed controls
+-        run: python3 -B scripts/ci/qualify_owned_cost_json_features.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/cost-json-observations/native"
++        run: python3 -B scripts/ci/qualify_owned_cost_json_features.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/cost-json-observations/native" --work-root "$RUNNER_TEMP/cost-json-work"
+       - name: Prepare the original pinned PQ provider for full Clippy
+         if: always() && matrix.mode == 'arbitrary-precision'
+         run: bash scripts/ci/prepare_pq_provider.sh
+       - name: Execute complete workspace strict Clippy
+         if: always() && matrix.mode == 'arbitrary-precision'
++        env:
++          CARGO_TARGET_DIR: ${{ runner.temp }}/target-cost-json-clippy
+         shell: bash
+         run: |
+           set -euo pipefail
+diff --git a/scripts/ci/qualify_owned_cost_json_features.py b/scripts/ci/qualify_owned_cost_json_features.py
+index c4487cb34..f1e2980dd 100644
+--- a/scripts/ci/qualify_owned_cost_json_features.py
++++ b/scripts/ci/qualify_owned_cost_json_features.py
+@@ -22,6 +22,47 @@ GUARD = "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded
+ BASE_GUARD_SHA256 = "03788c88c86200f1dbb04594e44a74ce422060d208a45b75f98e8fc110b9580e"
+ LOCK_SHA256 = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+ ORIGINAL_TEST = "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs"
++ADDED_TESTS = frozenset((
++    "funded_owned_cost::strict_json_retains_original_container_and_input_bounds",
++    "funded_owned_cost::strict_numeric_overflow_and_framing_are_refused_at_every_depth",
++    "funded_owned_cost::strict_numeric_private_objects_and_strings_cannot_impersonate_costs",
++    "funded_owned_cost::strict_numeric_tokens_keep_their_types_with_unified_features",
++))
++ORIGINAL_TESTS = frozenset((
++    "circuit_evaluation::bound_identity_versions_select_exact_request_and_delivery_namespaces",
++    "circuit_evaluation::funded_bound_paired_loop_reopens_paid_native_operation",
++    "circuit_evaluation::funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge",
++    "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
++    "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge",
++    "circuit_evaluation::funded_historical_a_replay_reopens_paid_native_operation",
++    "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
++    "circuit_evaluation::funded_plain_paired_intake_reopens_paid_native_operation",
++    "circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores",
++    "circuit_evaluation::retained_historical_a_reopens_the_same_native_payment_from_copied_stores",
++    "circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores",
++    "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends",
++    "funded_owned_cost::active_cost_guard_has_no_historical_namespace_fallback",
++    "funded_owned_cost::raw_policy_member_keeps_original_float_and_escaped_string_bytes",
++    "funded_owned_cost::raw_timeval_integer_math_refuses_malformed_and_coordinated_counters",
++    ORIGINAL_TEST,
++    "learning_contract::archived_no_update_binds_native_development_service_fee_after_reopen",
++    "learning_contract::archived_selection_binds_native_development_payment_after_reopen",
++    "learning_contract::supplied_learning_contract_replays_on_isolated_dev_ledger",
++    "ordinary_task_cannot_claim_full_contract_v2_admission",
++    "real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation",
++    "unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends",
++))
++ORIGINAL_IGNORED_TESTS = frozenset((
++    "circuit_evaluation::funded_bound_paired_loop_reopens_paid_native_operation",
++    "circuit_evaluation::funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge",
++    "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
++    "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge",
++    "circuit_evaluation::funded_historical_a_replay_reopens_paid_native_operation",
++    "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
++    "circuit_evaluation::funded_plain_paired_intake_reopens_paid_native_operation",
++    "learning_contract::supplied_learning_contract_replays_on_isolated_dev_ledger",
++))
++CANDIDATE_TESTS = ORIGINAL_TESTS | ADDED_TESTS
+ 
+ 
+ def require(ok: bool, message: str) -> None:
+@@ -69,12 +110,45 @@ def successful(out: Path, name: str, command: list[str], cwd: Path,
+     return record
+ 
+ 
+-def build(out: Path, prefix: str, cwd: Path, arbitrary: bool) -> dict:
++def check_listing(text: str, expected: frozenset[str]) -> None:
++    lines = [name + ": test" for name in sorted(expected)]
++    lines += ["", f"{len(expected)} tests, 0 benchmarks"]
++    require(text.splitlines() == lines, "native executable test roster differs")
++
++
++def check_candidate_results(text: str) -> None:
++    summaries = re.findall(r"test result: (\w+)\. (\d+) passed; (\d+) failed; "
++                           r"(\d+) ignored; (\d+) measured; (\d+) filtered out", text)
++    require(summaries == [("ok", "18", "0", "8", "0", "0")],
++            "candidate did not pass the original complete 26-control scope")
++    names = re.findall(r"^test ([A-Za-z_][A-Za-z0-9_:]*) \.\.\. ", text, re.MULTILINE)
++    require(len(names) == 26 and set(names) == CANDIDATE_TESTS,
++            "candidate completion identities differ from the exact 26 controls")
++    ignored = re.findall(r"^test ([A-Za-z_][A-Za-z0-9_:]*) \.\.\. ignored(?:,.*)?$",
++                         text, re.MULTILINE)
++    require(len(ignored) == 8 and set(ignored) == ORIGINAL_IGNORED_TESTS,
++            "candidate changed which original controls are ignored")
++    # Retained controls may print stdout before libtest prints their result.
++    # The four new controls do not; check each actual success independently of
++    # the complete-scope summary and the unchanged ignored-test identities.
++    for name in ADDED_TESTS:
++        require(len(re.findall(r"^test " + re.escape(name) + r" \.\.\. ok$",
++                               text, re.MULTILINE)) == 1,
++                "candidate did not execute added control: " + name)
++
++
++def build(out: Path, prefix: str, cwd: Path, arbitrary: bool, target: Path) -> dict:
+     require(digest(cwd / "trillionnium/Cargo.lock") == LOCK_SHA256,
+             prefix + " original lockfile differs")
++    # Each source commit and feature mode owns a new build directory. Sharing
++    # dependency downloads through CARGO_HOME does not share compiled artifacts.
++    require(not target.is_relative_to(ROOT) and not target.is_relative_to(out.parent),
++            prefix + " target overlaps source or retained observations")
++    target.mkdir(parents=True, exist_ok=False)
+     command = ["cargo", "test", "--locked", "--manifest-path",
+                "trillionnium/Cargo.toml", "-p", "trnm-pon-node", "--test",
+-               "native_task_operation_v2", "--no-run", "--message-format=json"]
++               "native_task_operation_v2", "--no-run", "--message-format=json",
++               "--target-dir", str(target)]
+     if arbitrary:
+         command += ["--features", "serde_json/arbitrary_precision"]
+     successful(out, prefix + "-build", command, cwd, 1800)
+@@ -89,13 +163,22 @@ def build(out: Path, prefix: str, cwd: Path, arbitrary: bool) -> dict:
+                               "features": item["features"],
+                               "filenames": item["filenames"]})
+         if item["target"]["name"] == "native_task_operation_v2" and item.get("executable"):
+-            executables.append(Path(item["executable"]))
++            source = Path(item["target"]["src_path"]).resolve()
++            require(source == (cwd / "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs").resolve(),
++                    prefix + " compiler test source differs")
++            require(item["fresh"] is False, prefix + " native executable was unexpectedly reused")
++            executable = Path(item["executable"]).resolve()
++            require(executable.is_relative_to(target), prefix + " executable escaped its isolated target")
++            executables.append((executable, {"package_id": item["package_id"],
++                                            "source": str(source), "fresh": item["fresh"]}))
+     require(len(artifacts) == 1 and len(executables) == 1,
+             prefix + " compiler artifact identity is ambiguous")
+     require(("arbitrary_precision" in artifacts[0]["features"]) == arbitrary,
+             prefix + " actual serde_json feature mode differs")
+-    executable = executables[0]
++    executable, native_artifact = executables[0]
+     result = {"serde_json_compiler_artifact": artifacts[0],
++              "native_compiler_artifact": native_artifact,
++              "isolated_target_directory": str(target),
+               "executable": str(executable), "executable_sha256": digest(executable),
+               "guard_sha256": digest(cwd / GUARD), "lock_sha256": LOCK_SHA256}
+     save(out / (prefix + "-compiled-identity.json"), result)
+@@ -106,13 +189,25 @@ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--mode", choices=("default", "arbitrary-precision"), required=True)
+     parser.add_argument("--out", type=Path, required=True)
++    parser.add_argument("--work-root", type=Path, required=True)
+     args = parser.parse_args()
+     out = args.out.resolve()
+     require(not out.is_relative_to(ROOT), "observations must be outside source")
++    work_root = args.work_root.resolve()
++    require(not work_root.is_relative_to(ROOT) and not work_root.is_relative_to(out.parent)
++            and not out.parent.is_relative_to(work_root),
++            "work directories must be outside source and the artifact upload tree")
++    require(len(ORIGINAL_TESTS) == 22 and len(ADDED_TESTS) == 4
++            and len(CANDIDATE_TESTS) == 26 and len(ORIGINAL_IGNORED_TESTS) == 8
++            and ORIGINAL_IGNORED_TESTS.issubset(ORIGINAL_TESTS),
++            "reviewed control roster differs")
+     out.mkdir(parents=True, exist_ok=False)
++    work_root.mkdir(parents=True, exist_ok=False)
+     arbitrary = args.mode == "arbitrary-precision"
+-    baseline = out.parent / (out.name + "-baseline-source")
++    feature_root = work_root / args.mode
++    baseline = feature_root / "sources" / BASE
+     require(not baseline.exists(), "baseline worktree already exists")
++    baseline.parent.mkdir(parents=True)
+     expected = os.environ["TRNM_EXPECTED_SOURCE_SHA"]
+     require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                     text=True).strip() == expected,
+@@ -124,6 +219,10 @@ def main() -> None:
+         "paid_execution_qualified": False, "physical_provenance_authenticated": False,
+         "useful_work_reward_authorized": False, "production_activation": False,
+         "baseline_diagnostic_only": "assertion panic text identifies the original failing raw",
++        "work_root": str(work_root), "baseline_worktree": str(baseline),
++        "compiled_outputs_shared_between_source_commits": False,
++        "original_ignored_tests": sorted(ORIGINAL_IGNORED_TESTS),
++        "required_added_tests": sorted(ADDED_TESTS),
+     })
+     successful(out, "rustc", ["rustc", "--version", "--verbose"], ROOT)
+     successful(out, "cargo", ["cargo", "--version", "--verbose"], ROOT)
+@@ -151,7 +250,9 @@ def main() -> None:
+     })
+     path.write_bytes(diagnostic)
+     try:
+-        old = build(out, "baseline", baseline, arbitrary)
++        old = build(out, "baseline", baseline, arbitrary, feature_root / "targets" / BASE)
++        successful(out, "baseline-list", [old["executable"], "--list"], baseline)
++        check_listing((out / "baseline-list.stdout.log").read_text(), ORIGINAL_TESTS)
+         observed = run(out, "baseline-original-control", [old["executable"],
+                        "--exact", ORIGINAL_TEST, "--nocapture", "--test-threads=1"],
+                        baseline, 120)
+@@ -176,15 +277,17 @@ def main() -> None:
+     successful(out, "baseline-source-after", ["python3", "scripts/ci/verify_ci_source.py",
+                "--kind", "head", "--expected-head", BASE, "--output",
+                str(out / "baseline-source-after.json")], baseline)
+-    fixed = build(out, "candidate", ROOT, arbitrary)
++    fixed = build(out, "candidate", ROOT, arbitrary, feature_root / "targets" / expected)
++    require(fixed["executable_sha256"] != old["executable_sha256"],
++            "candidate executable is identical to the instrumented baseline")
+     successful(out, "candidate-list", [fixed["executable"], "--list"], ROOT)
++    check_listing((out / "candidate-list.stdout.log").read_text(), CANDIDATE_TESTS)
+     tests = run(out, "candidate-all-controls", [fixed["executable"], "--nocapture",
+                 "--test-threads=1"], ROOT, 300)
+     text = (out / "candidate-all-controls.stdout.log").read_text()
+-    summaries = re.findall(r"test result: (\w+)\. (\d+) passed; (\d+) failed; "
+-                           r"(\d+) ignored; (\d+) measured; (\d+) filtered out", text)
+-    require(tests["returncode"] == 0 and summaries == [("ok", "18", "0", "8", "0", "0")],
++    require(tests["returncode"] == 0,
+             "candidate did not pass all retained and four new native controls")
++    check_candidate_results(text)
+     successful(out, "candidate-source-after", ["python3", "scripts/ci/verify_ci_source.py",
+                "--kind", "head", "--expected-head", expected, "--output",
+                str(out / "candidate-source-after.json")], ROOT)

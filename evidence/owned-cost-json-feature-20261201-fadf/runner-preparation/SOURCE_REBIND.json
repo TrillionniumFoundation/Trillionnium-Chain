@@ -1,0 +1,64 @@
+{
+  "addition_count": 34,
+  "base_commit": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+  "changed_mapped_path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+  "frozen_declared_count": 2613,
+  "frozen_inputs_unchanged": true,
+  "native_tests_run": false,
+  "new_current_git_blob_map_sha256": "4b50767e79b6390a71bdd8c6bee59eaba2cba4626e8a332990ac278c81f3bb96",
+  "new_identity": {
+    "current_git_blob": "0ec1486029ff2beadc6685854b93eaefbcd4b7b1",
+    "current_sha256": "a2993d7175371dd2be27bb10a1d057ed62fed6fe348d17f67c8fcaed43e4d82f",
+    "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+  },
+  "new_map_sha256": "87e92c4deef1e23a21f7c8478b282eda65acab8430489a1fe8a245881c2eeab6",
+  "old_identity": {
+    "current_git_blob": "34bf03ea0a36d0b3ae714abea6ab97994b2d1eb7",
+    "current_sha256": "532f6d0fafc38124627785b724f806271025e913585059a6e278c39f2336d599",
+    "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+  },
+  "parser_identical_to_d64": true,
+  "qualification_unchanged": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "replacement_count": 65,
+  "source_identities": {
+    ".github/workflows/chain-owned-cost-json-features.yml": {
+      "bytes": 4113,
+      "git_blob": "982d512c54d7aceb27acb46af43902105cc807d5",
+      "sha256": "8bba55ef78114869fa89f0b368d332bfbf798a3f98d3d464b80a52704d103044"
+    },
+    "config/pon/pq-corpus-current-source-v2.json": {
+      "bytes": 28754,
+      "git_blob": "1f8e9112a6f9662078351a66bc7b5d8076cf0718",
+      "sha256": "87e92c4deef1e23a21f7c8478b282eda65acab8430489a1fe8a245881c2eeab6"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1283029,
+      "git_blob": "0ec1486029ff2beadc6685854b93eaefbcd4b7b1",
+      "sha256": "a2993d7175371dd2be27bb10a1d057ed62fed6fe348d17f67c8fcaed43e4d82f"
+    },
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "bytes": 17166,
+      "git_blob": "0b4a603cccc6454094d5a543f31d57ed84bd9cbe",
+      "sha256": "49e7fffa275748fa2e6a6440ee437505201c2d392079f24be409b1357c2c97de"
+    },
+    "scripts/ci/qualify_owned_cost_json_features.py": {
+      "bytes": 17881,
+      "git_blob": "f1e2980dd1ff692f27c552a142dfeae158d01918",
+      "sha256": "f9df5511aa07e5f80003677b34fba20f95ce664301ea60e46b768de283b5e133"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs": {
+      "bytes": 59887,
+      "git_blob": "8216f27430557f5d6b49cee2dfe5eb96a221f5a0",
+      "sha256": "e878cb17c783563e23c1838bdba1a76a2d63ec02f65748a4390ae4f33ff371a6"
+    }
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "artifact_download_refusal": {
+    "attempted_artifact_id": 15463098328,
+    "verbatim": "InvalidInputException: Artifact exceeds max size of 536870912 bytes: 2386130312 bytes."
+  },
+  "both_candidate_list_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+  "candidate_four_added_tests_executed": false,
+  "candidate_list_is_exact_original_22_name_list": true,
+  "candidate_parser_native_qualification": false,
+  "full_provider_zip_downloaded": false,
+  "jobs": {
+    "142477016675": {
+      "driver_steps": [
+        {
+          "command": [
+            "rustc",
+            "--version",
+            "--verbose"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 15591528,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+          "step": "rustc",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "--version",
+            "--verbose"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 31707098,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "bfd735e736b354adabe72cea24bc1b393488223889b6ab95e974fd8fb963552e",
+          "step": "cargo",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "git",
+            "worktree",
+            "add",
+            "--detach",
+            "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 14503847136,
+          "returncode": 0,
+          "stderr_sha256": "949221f0d9062a8bac65f707ed74431034658b79598bc19fd88d923a5595cff9",
+          "stdout_sha256": "b8d0280bf73e39d29dc92d4de103beb874354f44e617792c6cca71d47441bbb7",
+          "step": "baseline-worktree",
+          "timed_out": false,
+          "timeout_seconds": 300
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--audit"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 64105742,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+          "step": "baseline-preflight",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6",
+            "--output",
+            "/home/runner/work/_temp/cost-json-observations/native/baseline-source-before.json"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 3729155907,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+          "step": "baseline-source-before",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--test",
+            "native_task_operation_v2",
+            "--no-run",
+            "--message-format=json",
+            "--features",
+            "serde_json/arbitrary_precision"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 186428526958,
+          "returncode": 0,
+          "stderr_sha256": "b9fa6433cc91148f5e2dcf803ec1b6bddd0d603ee818e7661c2a1f2771e0c1e2",
+          "stdout_sha256": "150b5d5476ac4b080115e5f5f48108a80b90097634d4c943e4fabf182d36707c",
+          "step": "baseline-build",
+          "timed_out": false,
+          "timeout_seconds": 1800
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-0534e865dff50805",
+            "--exact",
+            "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 3554933,
+          "returncode": 101,
+          "stderr_sha256": "1722195ae7479476f98b2d75280f3a3f6562f601cc17fa7b2b0943d25f40920f",
+          "stdout_sha256": "a63171b45fa3435c31f1ef8c433f27316bcd347a5da96b2cc71e2af5a6cef2de",
+          "step": "baseline-original-control",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6",
+            "--output",
+            "/home/runner/work/_temp/cost-json-observations/native/baseline-source-after.json"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 3627023695,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+          "step": "baseline-source-after",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--test",
+            "native_task_operation_v2",
+            "--no-run",
+            "--message-format=json",
+            "--features",
+            "serde_json/arbitrary_precision"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 115414811,
+          "returncode": 0,
+          "stderr_sha256": "359aa7ca4260c768ab7690082161644585b9ff2f5abba33854302f70cbae31ea",
+          "stdout_sha256": "a37fe815d263f669bec59c3414599f29ef319ef1dd02c34ebd862279f4af6914",
+          "step": "candidate-build",
+          "timed_out": false,
+          "timeout_seconds": 1800
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-0534e865dff50805",
+            "--list"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 3717734,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+          "step": "candidate-list",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-0534e865dff50805",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 11894654789,
+          "returncode": 101,
+          "stderr_sha256": "daf4faef1e4032366273738f272a614b2b9adb016559f09e385a2d0d6a205df2",
+          "stdout_sha256": "1f16e9941c6d9b4f2cd89a17d122dc0c330ce980b1769be4f3b80df674c3c149",
+          "step": "candidate-all-controls",
+          "timed_out": false,
+          "timeout_seconds": 300
+        }
+      ],
+      "full_log_bytes": 93549,
+      "full_log_sha256": "9194e810029c810b8ee4b2feadd0736cafc80b27607adadeedb3b9a9345ab192"
+    },
+    "142477017222": {
+      "driver_steps": [
+        {
+          "command": [
+            "rustc",
+            "--version",
+            "--verbose"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 15637030,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+          "step": "rustc",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "--version",
+            "--verbose"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 31761844,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "bfd735e736b354adabe72cea24bc1b393488223889b6ab95e974fd8fb963552e",
+          "step": "cargo",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "git",
+            "worktree",
+            "add",
+            "--detach",
+            "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 15598408370,
+          "returncode": 0,
+          "stderr_sha256": "215cdc6e38c324482b0f2aaa15d6af9cb38d6b9fda15e4e6d1a4ebeb483ba5b9",
+          "stdout_sha256": "b8d0280bf73e39d29dc92d4de103beb874354f44e617792c6cca71d47441bbb7",
+          "step": "baseline-worktree",
+          "timed_out": false,
+          "timeout_seconds": 300
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--audit"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 64022939,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+          "step": "baseline-preflight",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6",
+            "--output",
+            "/home/runner/work/_temp/cost-json-observations/native/baseline-source-before.json"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 4823997603,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+          "step": "baseline-source-before",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--test",
+            "native_task_operation_v2",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 207021930900,
+          "returncode": 0,
+          "stderr_sha256": "413bf27f15629960c25cb6cded070064182f50f50b66adddb15995edc924286d",
+          "stdout_sha256": "ba1bdca87d34e4f62472355e669def34595e95555caed98ddc6818a1731dd56b",
+          "step": "baseline-build",
+          "timed_out": false,
+          "timeout_seconds": 1800
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-b6849c8230584347",
+            "--exact",
+            "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 3612150,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "878922be3ad71d2456ce58340fe731569fdf5c84df788c7fa166e60ff1a5d7fb",
+          "step": "baseline-original-control",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "ad2732aac49280915bf4745cf0b392c1682d77a6",
+            "--output",
+            "/home/runner/work/_temp/cost-json-observations/native/baseline-source-after.json"
+          ],
+          "cwd": "/home/runner/work/_temp/cost-json-observations/native-baseline-source",
+          "elapsed_ns": 4375812474,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "95d48d8b77703cca114c2bf92404d491fcabd959e4f8cf89cc33e78594e8a4e2",
+          "step": "baseline-source-after",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--test",
+            "native_task_operation_v2",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 114128669,
+          "returncode": 0,
+          "stderr_sha256": "359aa7ca4260c768ab7690082161644585b9ff2f5abba33854302f70cbae31ea",
+          "stdout_sha256": "c0ce49ceabccc42e4dab8faa43e8b790a82574111abb76ff98fe8525e9ef67dc",
+          "step": "candidate-build",
+          "timed_out": false,
+          "timeout_seconds": 1800
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-b6849c8230584347",
+            "--list"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 3563486,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+          "step": "candidate-list",
+          "timed_out": false,
+          "timeout_seconds": 120
+        },
+        {
+          "command": [
+            "/home/runner/work/_temp/target-cost-json/debug/deps/native_task_operation_v2-b6849c8230584347",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+          "elapsed_ns": 14945345720,
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c7181d78f213540a4bdb003ce4631b7f6e26d00b6508393ea27dc9393c98dcb6",
+          "step": "candidate-all-controls",
+          "timed_out": false,
+          "timeout_seconds": 300
+        }
+      ],
+      "full_log_bytes": 77486,
+      "full_log_sha256": "c1a372420ef39d1a78be33c9448272f47f2d88ac6347a651296b6859860b4c54"
+    }
+  },
+  "native_quota_or_gate_changed": false,
+  "new_native_execution_started": false,
+  "original_ignored_tests": [
+    "circuit_evaluation::funded_bound_paired_loop_reopens_paid_native_operation",
+    "circuit_evaluation::funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge",
+    "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+    "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge",
+    "circuit_evaluation::funded_historical_a_replay_reopens_paid_native_operation",
+    "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+    "circuit_evaluation::funded_plain_paired_intake_reopens_paid_native_operation",
+    "learning_contract::supplied_learning_contract_replays_on_isolated_dev_ledger"
+  ],
+  "original_roster": [
+    "circuit_evaluation::bound_identity_versions_select_exact_request_and_delivery_namespaces",
+    "circuit_evaluation::funded_bound_paired_loop_reopens_paid_native_operation",
+    "circuit_evaluation::funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge",
+    "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+    "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge",
+    "circuit_evaluation::funded_historical_a_replay_reopens_paid_native_operation",
+    "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+    "circuit_evaluation::funded_plain_paired_intake_reopens_paid_native_operation",
+    "circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores",
+    "circuit_evaluation::retained_historical_a_reopens_the_same_native_payment_from_copied_stores",
+    "circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores",
+    "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends",
+    "funded_owned_cost::active_cost_guard_has_no_historical_namespace_fallback",
+    "funded_owned_cost::raw_policy_member_keeps_original_float_and_escaped_string_bytes",
+    "funded_owned_cost::raw_timeval_integer_math_refuses_malformed_and_coordinated_counters",
+    "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs",
+    "learning_contract::archived_no_update_binds_native_development_service_fee_after_reopen",
+    "learning_contract::archived_selection_binds_native_development_payment_after_reopen",
+    "learning_contract::supplied_learning_contract_replays_on_isolated_dev_ledger",
+    "ordinary_task_cannot_claim_full_contract_v2_admission",
+    "real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation",
+    "unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends"
+  ],
+  "original_roster_source_job": 142400471953,
+  "provider_artifacts": [
+    {
+      "bytes": 2386130312,
+      "id": 15463098328,
+      "sha256_from_provider_metadata": "b56e2423fd0c24391a76ee77c097b05a19ba34d94ce9d384300b61c400d39b09"
+    },
+    {
+      "bytes": 2386128138,
+      "id": 15462834153,
+      "sha256_from_provider_metadata": "4005d22846c7a95656b06f3a5cce71d7fe1989b93a8107c2c87fe37af816d1b2"
+    }
+  ],
+  "raw_candidate_stdout_archive_members_read": false,
+  "reconstructed_original_list_sha256": "a79fa2622510d6a0f00a530d80f4153ab3533a94ea58049a91ee5124089f57c8",
+  "run_conclusion": "failure",
+  "schema": "trnm-cost-native-roster-readback-v1",
+  "source_commit": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+  "tool_limit_bypassed": false,
+  "workflow_run": 46599547730
+}
