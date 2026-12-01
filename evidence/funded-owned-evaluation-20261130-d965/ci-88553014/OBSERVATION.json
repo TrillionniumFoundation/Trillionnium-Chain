@@ -1,0 +1,32 @@
+{
+  "schema": "trnm-funded-owned-ci-gate-observation-v1",
+  "source_commit": "88553014da2b2ac1a3146ae1ccf2f46a95c093d9",
+  "run_id": 46547665363,
+  "job_id": 142302887918,
+  "suite": {
+    "tests": 123,
+    "passed": 122,
+    "failures": 0,
+    "errors": 1
+  },
+  "failed_test": "test_actual_execute_accounts_for_detached_unreaped_descendant",
+  "error": "KeyError: identity; original collector row is identity_before_reap",
+  "actual_namespace_command_exit": 0,
+  "native_paid_step_executed": false,
+  "pft_step_executed": false,
+  "original_tests_unchanged": true,
+  "production_collector_unchanged": true,
+  "correction": "Read the original identity_before_reap PID in the existing detached assertion; no acceptance assertion removed or weakened",
+  "artifact": {
+    "id": 15438544785,
+    "bytes": 1908471,
+    "sha256": "7dc08b1531ee53a4eef7db9dfead5ebb54a8e0e5ca717dd030efe8adc3f284c6",
+    "files": 693,
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46547665363/artifacts/15438544785"
+  },
+  "job_log_sha256": "ef6aca7f8749cde56607b40d546eaf35cc52b051b563c05a3c666ceb182c55cd",
+  "positive_suite_qualified": false,
+  "native_development_fee_observed": false,
+  "useful_learning_reward_qualified": false,
+  "production_activation": false
+}

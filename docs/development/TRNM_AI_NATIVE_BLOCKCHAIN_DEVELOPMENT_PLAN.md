@@ -1,3 +1,25 @@
+# 2026-12-01 — Preserve the first compatible-run failure and correct its field reference
+
+Exact source `88553014da2b2ac1a3146ae1ccf2f46a95c093d9` reached the original
+isolated payloads on Ubuntu 22.04 in run `46547665363`, job `142302887918`.
+The actual 123-method development suite passed 122 methods and errored in one
+new detached-process assertion. That assertion incorrectly read `identity`;
+the unchanged original collector writes and validates `identity_before_reap`.
+Correct that one field reference while retaining the same PID equality, actual
+CPU lower bound, ECHILD, funding and delivery identity assertions. Production
+source, collector, original tests, namespace, deadlines and monetary limits do
+not change. The original failed log and 693-file artifact (1,908,471 bytes,
+SHA-256 `7dc08b1531ee53a4eef7db9dfead5ebb54a8e0e5ca717dd030efe8adc3f284c6`)
+remain retained. This first actual suite is failed, not retrospectively passed.
+
+All twelve other new controls passed, including real concurrent collector/sibling
+ownership, detached CPU above the committed cap, original-wall cleanup, source
+mutation refusal and original-style cold-arm imports. The PFT and native paid
+steps had not run when the suite stopped. The full corrected lane must execute
+at its own published source; no paid evaluation, learned utility or broader
+execution authentication is inferred. Rebind only this existing plan path in
+the unchanged declared-source domain.
+
 # 2026-12-01 — Actual native model refusal and original-namespace-compatible runner
 
 At clean exact source `3a813e30461df5e219dba98138647b564653e561`

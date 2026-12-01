@@ -247,7 +247,7 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         self.assertGreaterEqual(cost["cpu_ns"], descendant["cpu_ns"] * 0.98)
         self.assertGreaterEqual(descendant["cpu_ns"], 250_000_000)
         collector = evaluation.read(job / funded.DIRECTORY / "collector/result.json")
-        self.assertTrue(any(row["identity"]["pid"] == descendant["pid"] for row in collector["wait4_records"]))
+        self.assertTrue(any(row["identity_before_reap"]["pid"] == descendant["pid"] for row in collector["wait4_records"]))
         self.assertEqual(collector["final_echild"]["errno"], 10)
         delivery = evaluation.read(job / "DELIVERY.json")
         self.assertEqual(delivery["model"], admission["pins"]["candidate"])

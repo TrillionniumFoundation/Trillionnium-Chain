@@ -1,0 +1,55 @@
+{
+  "actual_reaped_descendant": {
+    "identity_before_reap": {
+      "boot_id": "4b1d3a5c-5e16-45e9-a2b3-9ed520281c55",
+      "parent": 2079,
+      "pid": 2083,
+      "start_ticks": 11434,
+      "state": "Z"
+    },
+    "reaped_monotonic_ns": 114595614353,
+    "returncode": 0,
+    "rusage": {
+      "max_single_process_rss_bytes": 14106624,
+      "system_seconds": 0.133049,
+      "user_seconds": 0.119044
+    },
+    "wait4_status": 0,
+    "waitid_si_code": 1,
+    "waitid_si_status": 0
+  },
+  "actual_suite": {
+    "errors": 1,
+    "failures": 0,
+    "passed": 122,
+    "tests": 123
+  },
+  "corrected_original_assertion_applied_to_existing_receipt": true,
+  "descendant_cpu_ns": 250038893,
+  "echild_errno": 10,
+  "error": "new assertion used identity, while original wait4 schema uses identity_before_reap",
+  "files": 693,
+  "job_id": 142302887918,
+  "learning_reward_authorized": false,
+  "model_payload_executed": false,
+  "native_paid_step_executed": false,
+  "new_suite_execution": false,
+  "original_collector_unchanged": true,
+  "original_cpu_budget": 1000000000000,
+  "owned_total_cpu_ns": 588166000,
+  "owned_wall_ns": 632369603,
+  "raw_artifact_bytes": 1908471,
+  "raw_artifact_sha256": "7dc08b1531ee53a4eef7db9dfead5ebb54a8e0e5ca717dd030efe8adc3f284c6",
+  "readback_v1_failed_before_observation": "selection matched five independent control descendants; v2 selects exact named control",
+  "record_pins": {
+    "ADMISSION.json": "9807b69f5bee54698055aadb662ad082efc9ec4dd9931d67526111d60bbc0f55",
+    "COST.json": "60d403a38ca2adfeb982ed6ff523c8504e6ba7deb2937e0f4116f217777d141c",
+    "DELIVERY.json": "99d2fb4cb4801a0d58df23809c802ef3e3c4bc773408e13c6f7be383e79c4194",
+    "EVALUATION_ATTEMPT.json": "b68f57bf7d2bf01f3894a015c11aaefa17df1368a0a4478e72318ee489c72b77",
+    "detached-cpu.json": "69b844ae0413a2b47f54b8e5f32742326621af77d06411d43da7d62d7c3b0e51",
+    "owned-evaluation/collector/result.json": "638f71c95ea207ae09e8c0a231d853f0ddf35130df0ba2f2a52dbbdff59df17e"
+  },
+  "run_id": 46547665363,
+  "schema": "trnm-funded-owned-ci-observation-v1",
+  "source_commit": "88553014da2b2ac1a3146ae1ccf2f46a95c093d9"
+}

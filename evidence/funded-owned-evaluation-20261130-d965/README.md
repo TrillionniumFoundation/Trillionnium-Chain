@@ -242,3 +242,20 @@ compiles the original Rust 1.95.0 test profile. The remaining transitive runtime
 bytes are observed, not claimed to be a fully pinned closure. The original
 Ubuntu 24.04 failed lane is unchanged. New lane execution is prospective in this
 commit; compatibility is not a payment result and no failed control is skipped.
+
+## First complete compatible control attempt
+
+At `88553014`, Ubuntu 22.04 run 46547665363, job 142302887918, actually
+reached the owned payload controls. **122 of 123 methods passed; one errored**
+after successful execute and CPU lower-bound checks because the new assertion
+read `identity` instead of the original collector field `identity_before_reap`.
+Correct only that field reference. Keep all original assertions, production code,
+collector, CPU/wall limits and isolation. The other twelve new methods actually
+passed, including concurrent sibling ownership, detached over-cap refusal,
+original deadline cleanup, source mutation refusal and cold-arm imports.
+
+The complete failed artifact is 693 files, 1,908,471 bytes, SHA-256
+`7dc08b1531ee53a4eef7db9dfead5ebb54a8e0e5ca717dd030efe8adc3f284c6`.
+The original log and metadata remain under ci-88553014/. The PFT/native paid
+steps were skipped after the failed suite. The corrected full run requires new
+execution; this observation remains a failed gate.
