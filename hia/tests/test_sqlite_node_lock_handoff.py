@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from hia.tests import sqlite_node_init_dir_sync_probe as dirsync
 from hia.tests import sqlite_node_init_marker_encode_probe as encoder
 from hia.tests import sqlite_node_init_marker_probe as marker
 from hia.tests import sqlite_node_init_marker_write_probe as writer
@@ -58,17 +59,18 @@ class SqliteNodeLockHandoff(unittest.TestCase):
 
             marker_image, marker_images = marker.prepare(self, t)
             writer_image, writer_images = writer.prepare(self, t)
+            dirsync_image, dirsync_images = dirsync.prepare(self, t)
             workspace, pinned = fixed.metadata.make_overlay(t)
             [(store, stable), (helper, old_probe)] = pinned
-            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes()])
+            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes()])
             changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
             if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
                 raise ValueError("Original exact owner open/lock boundary changed")
-            changed = writer.instrument(encoder.instrument(marker.instrument(changed)))
+            changed = dirsync.instrument(writer.instrument(encoder.instrument(marker.instrument(changed))))
             store.write_bytes(changed)
             helper.write_bytes(old_probe + include)
             binary = fixed.metadata.compile_owner(t, workspace)
-            base_env = {k: v for k, v in os.environ.items() if k not in {"TRNM_TEST_NODE_INHERITED_LOCK_IMAGE", marker.KEY, writer.KEY}
+            base_env = {k: v for k, v in os.environ.items() if k not in {"TRNM_TEST_NODE_INHERITED_LOCK_IMAGE", marker.KEY, writer.KEY, dirsync.KEY}
                         and not k.startswith("TRNM_TEST_INIT_ENCODE_")}
             for backend, image in images.items():
                 env = {**base_env, "TRNM_TEST_NODE_INHERITED_LOCK_IMAGE": str(image)}
@@ -95,6 +97,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             marker.verify(self, workspace, binary, marker_images, marker_image, base_env)
             encoder.verify(self, workspace, binary, base_env)
             writer.verify(self, workspace, binary, writer_images, writer_image, base_env)
+            dirsync.verify(self, workspace, binary, dirsync_images, dirsync_image, base_env)
             self.assertEqual(store.read_bytes(), changed)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()
