@@ -72,6 +72,10 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                 self.assertEqual(result.stderr, b"")
                 self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER held-before-original-flock"), 2)
                 self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER native-busy"), 1)
+                self.assertEqual(result.stdout.count(
+                    b"HIA_INHERITED_OWNER refused-receipt-with-real-held-lock"), 2)
+                self.assertEqual(result.stdout.count(
+                    b"HIA_INHERITED_OWNER refused-open-released-last-description"), 2)
                 self.assertEqual(image.read_bytes(), reference)
                 print(f"Original Node inherited flock {backend}: warm/cold real hold, "
                       "separate open refused, finally released", flush=True)

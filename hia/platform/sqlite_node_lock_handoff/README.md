@@ -20,3 +20,12 @@ identity and active state, and dropping the last original owner releases
 the lock. Both pinned x86 HIA backends emit the same machine artifact,
 independently reconstructed from the review listing and verified before
 execution. No portable or production filesystem/ownership claim follows.
+
+The missing and wrong receipt controls each wait for genuine successful
+HIA flock and observe its physical lock on the live original description.
+The disposable caller then refuses the receipt before executing the old
+flock or opening SQLite. The original early return drops the only
+remaining description. A separately opened descriptor reacquires the
+lock, and the closed SQLite main file remains byte-identical. These
+controls test the original ownership/lifetime effect, not a newly
+deployed receipt protocol.

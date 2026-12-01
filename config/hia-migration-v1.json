@@ -5377,7 +5377,7 @@
       "id": "platform/sqlite-node-lock-handoff",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Test-only fixed Linux x86-64 HIA native flock over the same open file description created and retained by the original Node before its existing lock call. Child exit, live contention and cold release verified without changing the original authority or routing.",
+      "scope": "Test-only fixed Linux x86-64 HIA native flock over the same open file description created and retained by the original Node before its existing lock call. Child exit, live contention, cold release and last-description cleanup after missing or wrong test-only receipt verified without changing the original authority or routing.",
       "sources": [
         "hia/platform/sqlite_node_lock_handoff/emit.hepta"
       ],

@@ -14,6 +14,13 @@ fn inherited_flock(file: &std::fs::File) -> bool {
     true
 }
 
+#[derive(Clone, Copy)]
+enum TestLockReceipt { Exact, Missing, Other }
+thread_local! {
+    static TEST_LOCK_RECEIPT: std::cell::Cell<TestLockReceipt> =
+        const { std::cell::Cell::new(TestLockReceipt::Exact) };
+}
+
 pub(super) fn compare_inherited_node_lock(file: &std::fs::File, directory: &std::path::Path) -> Result<()> {
     let Some(image) = std::env::var_os("TRNM_TEST_NODE_INHERITED_LOCK_IMAGE") else {
         return Ok(());
@@ -38,6 +45,15 @@ pub(super) fn compare_inherited_node_lock(file: &std::fs::File, directory: &std:
     assert!(inherited_flock(file));
     let unrelated = std::fs::File::open(directory.join("owner.lock")).unwrap();
     assert!(unrelated.try_lock_exclusive().is_err());
+    let observed = TEST_LOCK_RECEIPT.with(|mode| match mode.get() {
+        TestLockReceipt::Exact => result.stdout.as_slice(),
+        TestLockReceipt::Missing => &[],
+        TestLockReceipt::Other => b"OLF0",
+    });
+    if observed != b"OLF1" {
+        println!("HIA_INHERITED_OWNER refused-receipt-with-real-held-lock");
+        return Err(Error::from("PRIVATE_NATIVE_OWNER_RECEIPT"));
+    }
     println!("HIA_INHERITED_OWNER held-before-original-flock");
     Ok(())
 }
@@ -55,6 +71,24 @@ fn private_original_node_lock_uses_retained_hia_open_description() {
     assert_eq!(warm.read_active().unwrap(), active);
     let db_identity = warm.database_id;
     drop(warm);
+    let lock_path = root.path().join("owner.lock");
+    let db_path = root.path().join("native.sqlite");
+    let closed = std::fs::read(&db_path).unwrap();
+    assert!(!closed.is_empty());
+    for control in [TestLockReceipt::Missing, TestLockReceipt::Other] {
+        TEST_LOCK_RECEIPT.with(|mode| mode.set(control));
+        let error = Node::open(root.path(), settings.clone(), 2).err().unwrap();
+        TEST_LOCK_RECEIPT.with(|mode| mode.set(TestLockReceipt::Exact));
+        assert_eq!(error.to_string(), "PRIVATE_NATIVE_OWNER_RECEIPT");
+        let fresh = std::fs::File::open(&lock_path).unwrap();
+        assert!(!inherited_flock(&fresh));
+        // This is a different open description. It must be able to obtain
+        // the lock now, after the old Rust open failed before its own flock.
+        fresh.try_lock_exclusive().unwrap();
+        drop(fresh);
+        assert_eq!(std::fs::read(&db_path).unwrap(), closed);
+        println!("HIA_INHERITED_OWNER refused-open-released-last-description");
+    }
     let cold = Node::open(root.path(), settings, 2).unwrap();
     assert_eq!(cold.read_active().unwrap(), active);
     assert_eq!(cold.database_id, db_identity);
