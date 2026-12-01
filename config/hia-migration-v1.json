@@ -3882,7 +3882,7 @@
     {
       "id": "release-bundle/m15-checked-reply",
       "node_integration_complete": false,
-      "scope": "Private deterministic M15 original post-verifier predicates over typed public reply and exact request-digest input, bounded to 8192 opaque bytes. No signatures, endpoint transport, time source, authority or owner-state changes.",
+      "scope": "Private deterministic M15 original post-verifier predicates over typed public reply and exact request-digest input, bounded to 14782 opaque bytes, covering the finite canonical M15 signed-request shape. No signature operations, endpoint transport, time source, authority or owner-state changes.",
       "source": "hia/src/release_bundle/m15_checked_reply.hepta",
       "state": "native-kernel-implemented",
       "tests": [

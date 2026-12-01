@@ -225,6 +225,7 @@ def sources():
         "trillionnium/crates/trnm-release-bundle/src/content_v1.rs",
         "trillionnium/crates/trnm-pon-node/src/release_owner/trust_client.rs",
         "trillionnium/crates/trnm-pon-node/src/release_owner/trust_wire.rs",
+        "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/pq/tuf_tap21_mldsa65_v1.json",
         "trillionnium/crates/trnm-pon-node/src/release_owner/frontier.rs",
         "trillionnium/crates/trnm-pon-node/src/release_owner/clock_contract.rs",
         "hia/src/release_bundle/M15_PROTECTED_OWNER_BINDING.md",

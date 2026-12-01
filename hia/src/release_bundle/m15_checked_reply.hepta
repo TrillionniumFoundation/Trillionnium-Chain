@@ -3,7 +3,7 @@ fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry
 block entry(i:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(i)
   smallest:usize = const() {"value":406}
-  largest:usize = const() {"value":8597}
+  largest:usize = const() {"value":15187}
   lower:bool = compare.ge(n,smallest)
   upper:bool = compare.le(n,largest)
   length:bool = bool.and(lower,upper)
