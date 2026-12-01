@@ -15821,3 +15821,28 @@ new worker execution, independent information, measured total cost or useful
 learning. No cost/completion event, payment, worker authority, signing-key
 revocation, gain, adoption, consensus weight or production activation is added.
 Pressure/scheduling work remains paused and is outside this increment.
+
+### 2026-12-01 isolated native Cell/Task qualification runner
+
+Keep source epoch `f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1` (original
+source `d8392d15c6cca9a9270993ae9b138f8a8bd89849` plus the original embedded
+inventory refresh) separate from this runner. One exact CI branch push selects
+Ubuntu 24.04, original Rust 1.95, two Cargo build jobs, one test thread and a
+90-minute job limit. No pull-request, timer or workflow-run trigger is added.
+
+The runner requires actual executable names and success rows for 38 native
+controls: ten new bridge controls, all twelve original funding controls, the
+complete twelve-case native Cell target and complete four-case native Task
+target. It separately checks the private observation's compile-fail example,
+complete pinned formatting, Cargo graph/lock and full workspace all-target
+all-feature strict Clippy. Native and Clippy targets are fresh and outside the
+upload tree. Original source guards verify the full tracked bytes before and
+after commands; actual compiler source paths/freshness and ELF digests bind
+the binaries. No empty filter or cached smaller executable can supply a pass.
+
+The three qualification bookkeeping controls passed locally without compiling
+or executing Rust. Actual native results and pinned gates remain NOT_RUN until
+this new immutable source runs. ELF identities are retained; ELF bytes are not
+claimed archived. Original failures and complete command logs remain required.
+This scope performs no pressure/traffic/scheduling experiment and grants no
+worker, cost, quality, payment, FinalUse or production authority.
