@@ -147,6 +147,10 @@ def sources():
         "cell_native_v1/source.rs", "cell_native_v1/work.rs")]
     # Bind the exact full private inline history-row method and its Record.
     paths += [cell_owner / "store/history_page.rs", cell_owner / "store.rs"]
+    # The retained delta fixture substitutes only the exact relational predicate
+    # inside this complete original read loop and binds its SQL and error order.
+    paths += [cell_owner / "store/native_authenticated.rs",
+              ROOT / "hia/src/node/NATIVE_DELTA_ROW.md"]
     # Bind the exact original continuous receiver gate and its private ABI contract.
     paths += [cell_owner / "store/operator_continuous_owner.rs",
               ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]

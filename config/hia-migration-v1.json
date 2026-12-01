@@ -1802,6 +1802,17 @@
       ]
     },
     {
+      "id": "node/native-delta-row",
+      "node_integration_complete": false,
+      "scope": "Private HIA predicate for bounded retained authenticated-state delta rows. Both emitters are linked into a fixture with the original Rust SQLite query, type/extent ordering and canonical checks against real WAL read-only transactions, including the 131,072-row frontier. No production Node dispatch, authority or retirement.",
+      "source": "hia/src/node/native_delta_row.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_native_delta_row.py",
+        "hia/tests/rust_native_delta_row_reference.rs"
+      ]
+    },
+    {
       "id": "node/history-page-cutoff",
       "node_integration_complete": false,
       "scope": "Immutable retained-window ID and already-bounded wire-length cutoff against exact old history packet loop; no packets, ancestry, requester, authority or I/O",
@@ -4744,6 +4755,7 @@
         "transport/signed-response",
         "node/settings-development",
         "node/history-page-cutoff",
+        "node/native-delta-row",
         "node/resource-profile-value",
         "node/resource-request-value",
         "node/resource-vector-value",
