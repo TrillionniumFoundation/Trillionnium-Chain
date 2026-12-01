@@ -1681,6 +1681,17 @@
       ]
     },
     {
+      "id": "node/history-receiver-pair",
+      "node_integration_complete": false,
+      "scope": "Private bounded equality gate over active continuous History parent/generation and two caller-verified claim projections. No signature checking, ingress authorization, transactional admission or Node activation.",
+      "source": "hia/src/node/history_receiver_pair.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_receiver_pair.py",
+        "hia/tests/rust_history_receiver_pair_reference.rs"
+      ]
+    },
+    {
       "id": "node/history-held-page-fold",
       "node_integration_complete": false,
       "scope": "Private bounded one-query history ancestor fold over immutable held SQLite row projections, exact node record dimensions and child/parent heights, result window and original local/missing error order. No live database, active State, packets or authority.",
@@ -4682,6 +4693,7 @@
         "node/resource-request-value",
         "node/resource-vector-value",
         "node/resource-snapshot-projection",
+        "node/history-receiver-pair",
         "node/history-held-page-fold",
         "node/history-two-batch-cutoff",
         "node/history-cte-acquisition",

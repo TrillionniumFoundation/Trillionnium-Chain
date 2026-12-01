@@ -146,6 +146,9 @@ def sources():
         "cell_native_v1/source.rs", "cell_native_v1/work.rs")]
     # Bind the exact full private inline history-row method and its Record.
     paths += [cell_owner / "store/history_page.rs", cell_owner / "store.rs"]
+    # Bind the exact original continuous receiver gate and its private ABI contract.
+    paths += [cell_owner / "store/operator_continuous_owner.rs",
+              ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]
     # Local resource metadata oracle compiles the exact original public methods.
     paths += [ROOT / "trillionnium/crates/trnm-pon-node/src/resource_owner_v1.rs",
               ROOT / "hia/src/node/RESOURCE_PROFILE.md"]
