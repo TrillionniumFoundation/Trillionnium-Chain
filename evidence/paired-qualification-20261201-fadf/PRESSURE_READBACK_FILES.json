@@ -1,0 +1,29 @@
+{
+  "files": {
+    "evidence/paired-qualification-20261201-fadf/ORIGINAL_PRESSURE_DIAGNOSTIC.json": {
+      "bytes": 50066,
+      "git_blob": "d6be3dcf2cf816c51198e02d3ea661b9b0e1e4b5",
+      "sha256": "bd9e54e5ab2f8bad9cdeac04753215e7671f4603f876bcc7454b6e381239d856"
+    },
+    "evidence/paired-qualification-20261201-fadf/ORIGINAL_PRESSURE_READBACK.md": {
+      "bytes": 6396,
+      "git_blob": "5b24dd4ccdd2ece7eaf858df0d1d8da2b7d04428",
+      "sha256": "428cc19829d29f34c7014e7acf007789af4f434fe96b79c5ebdfcdc95a35d49b"
+    },
+    "evidence/paired-qualification-20261201-fadf/PRESSURE_REDUCER_VALIDATION.json": {
+      "bytes": 751,
+      "git_blob": "6fb69480b7d5c5d0edcc700a7ce3d923ba92e872",
+      "sha256": "47b71e5c425225cf5fd9d9c1ba9442a1291bc418fda753af09823d0d4c177af0"
+    },
+    "evidence/paired-qualification-20261201-fadf/reduce_original_pressure.py": {
+      "bytes": 11759,
+      "git_blob": "9df092f62523a74fe91bb6bfaf346ea48c54f400",
+      "sha256": "d2cf0e5e5c209bf3a0f15e12624798c98c9da415a28d322985f0de1e8a82265d"
+    }
+  },
+  "input_qualification_commit": "5e46d72b33532aada6623ab522f4d270c3c5082e",
+  "native_source_changed": false,
+  "new_native_execution": false,
+  "original_confirmation_qualified": false,
+  "schema": "trnm-original-pressure-readback-files-v1"
+}

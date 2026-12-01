@@ -1,0 +1,1417 @@
+{
+  "all_original_named_tests_passed": true,
+  "artifact_id": 15454121615,
+  "artifact_reconciliation_complete": true,
+  "artifact_sha256": "b93a8108f132c9fac302ded32ebf9b11e9f694615c49ac7ffbbd7f80b4055c31",
+  "cpu_scope": "Nested phase/Host/Work intervals are not added to containing intervals. Host CPU sums its actual invoking threads; phase CPU excludes scoped workers. Joined attacker thread CPU includes failed negotiations; call CPU is nested. Counts do not establish causal savings, fairness, WAN acceptance or a speedup.",
+  "failure": "CONFIRMATION_TARGET",
+  "host_errors": [],
+  "job_id": 142400472018,
+  "named_test_executions": [
+    {
+      "name": "caller_cpu_clock_keeps_missing_overflow_and_wrong_owner_distinct",
+      "passed": true
+    },
+    {
+      "name": "from_zero_search_preserves_misses_exhaustion_and_full_replay_rejection",
+      "passed": true
+    },
+    {
+      "name": "four_from_zero_w1_traces_keep_native_state_and_chainwork_unchanged",
+      "passed": true
+    },
+    {
+      "name": "from_zero_service_shares_cpu_with_honest_work_and_reopened_owner",
+      "passed": true
+    },
+    {
+      "name": "from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline",
+      "passed": true
+    }
+  ],
+  "new_native_execution": false,
+  "original_confirmation_qualified": false,
+  "phases": [
+    {
+      "attacker_joined_threads_cpu_ns_not_additive_to_call_cpu": 0,
+      "business_started_ns": 123488,
+      "client_confirmation_latency_ns": 2860813096,
+      "client_confirmed_transactions": 1,
+      "finite_business_target_met": true,
+      "first_refused_replay_page_index": null,
+      "full_native_state_equal": true,
+      "history_network_calls": 7,
+      "history_network_successes": 7,
+      "honest_submit_successes": 7,
+      "independent_replay_and_confirmation_cpu_ns": 521933416,
+      "invariant_target_met": true,
+      "last_honest_submit_ended_ns": 145223714,
+      "mode": "attack-free-baseline",
+      "mutation_groups": {
+        "native_verifier_started": {
+          "accepted_dispatches": 7,
+          "dispatch_thread_cpu_ns": 36765019,
+          "full_work_started": 7,
+          "nested_full_work_thread_cpu_ns": 9573057,
+          "requests": 7,
+          "top_level_named_phase_thread_cpu_ns_do_not_add_to_dispatch": {
+            "admission": 15758873,
+            "admission_owner_wait": 51636,
+            "body_decode": 565128,
+            "context": 2233844,
+            "context_owner_wait": 11726,
+            "cpu_settle": 23113,
+            "cpu_wait": 33561,
+            "decode": 576144,
+            "response_encoding": 279763,
+            "submit_result": 7452264,
+            "work": 9593958
+          },
+          "unique_request_body_digests": 7
+        }
+      },
+      "no_attack_accepted": true,
+      "receiver_cache_flags": {
+        "cached_rejection_returned": 0,
+        "exact_fact_found": 0,
+        "full_replay_started": 7,
+        "key_hashed": 7,
+        "lookup_contended": 0,
+        "lookup_poisoned": 0,
+        "native_verifier_returned": 7,
+        "native_verifier_started": 7,
+        "publication:none": 7
+      },
+      "receiver_matches_valid_honest_prefix": true,
+      "receiver_totals": {
+        "accepted_connections": 78,
+        "body_bytes_received": 695683,
+        "enqueued_after_backpressure": 0,
+        "issued_challenges": 78,
+        "mutation_cpu_charged_ns": 36765019,
+        "mutation_cpu_reservations": 7,
+        "mutation_full_work_cpu_ns": 9573057,
+        "queue_backpressure_events": 0,
+        "work_failed": 0,
+        "work_finished": 7,
+        "work_started": 7
+      },
+      "replay_pages": [
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 0,
+          "history_request_ended_ns": 149518547,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 400992296,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 788746,
+              "thread_cpu_ns": 14799462,
+              "wall_ns": 400203550
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 348968,
+                "wall_ns": 349080
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 59227178,
+                "wall_ns": 199778159
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 5133314,
+                "wall_ns": 5430185
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 1169063,
+                "wall_ns": 81312631
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 1371935,
+                "wall_ns": 1372191
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 807928,
+                "wall_ns": 808166
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 2896396,
+                "wall_ns": 3192611
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 378190,
+                "wall_ns": 2431557
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 66380085,
+                "wall_ns": 289425039
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 5738,
+                "wall_ns": 5979
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 204243,
+                "wall_ns": 204389
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 840889257,
+          "replay_error": null,
+          "replay_started_ns": 149534521,
+          "replay_thread_cpu_ns": 82366818,
+          "replay_wall_ns": 691354736,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 404275535,
+            "last_ended_ns": 603786890,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 56353165,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 56282601
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 1,
+          "history_request_ended_ns": 844708188,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1864868,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 1551422,
+              "thread_cpu_ns": 313245,
+              "wall_ns": 313446
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 657735,
+                "wall_ns": 657767
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 58193796,
+                "wall_ns": 210846854
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 5815804,
+                "wall_ns": 84574296
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 77565,
+                "wall_ns": 77778
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 1588286,
+                "wall_ns": 1588429
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 408797,
+                "wall_ns": 408990
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 3762849,
+                "wall_ns": 82520612
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 270431,
+                "wall_ns": 270660
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 65131674,
+                "wall_ns": 296543181
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 3895,
+                "wall_ns": 4016
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 126878,
+                "wall_ns": 126882
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 1148401111,
+          "replay_error": null,
+          "replay_started_ns": 844724283,
+          "replay_thread_cpu_ns": 66399233,
+          "replay_wall_ns": 303676828,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 3231360,
+            "last_ended_ns": 213815595,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 55445543,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 55378712
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 2,
+          "history_request_ended_ns": 1152668372,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1055661,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 758300,
+              "thread_cpu_ns": 297181,
+              "wall_ns": 297361
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 611707,
+                "wall_ns": 611657
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 59284108,
+                "wall_ns": 286810679
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 6065125,
+                "wall_ns": 6485484
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 67920,
+                "wall_ns": 68203
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 1968610,
+                "wall_ns": 1968656
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 448766,
+                "wall_ns": 448821
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 3591536,
+                "wall_ns": 4011172
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 287426,
+                "wall_ns": 287446
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 66439879,
+                "wall_ns": 294387078
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 3926,
+                "wall_ns": 4046
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 143573,
+                "wall_ns": 143707
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 1448783891,
+          "replay_error": null,
+          "replay_started_ns": 1152687541,
+          "replay_thread_cpu_ns": 67626420,
+          "replay_wall_ns": 296096350,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 2396745,
+            "last_ended_ns": 288945997,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 56462076,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 56348489
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 3,
+          "history_request_ended_ns": 1453187478,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1097895,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 781605,
+              "thread_cpu_ns": 316229,
+              "wall_ns": 316290
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 724815,
+                "wall_ns": 724990
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 58143562,
+                "wall_ns": 289828971
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 6827658,
+                "wall_ns": 8814747
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 69493,
+                "wall_ns": 69605
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 2310136,
+                "wall_ns": 2310313
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 427123,
+                "wall_ns": 427167
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 4035286,
+                "wall_ns": 6021671
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 270732,
+                "wall_ns": 270851
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 66152921,
+                "wall_ns": 299825549
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 4176,
+                "wall_ns": 4316
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 120719,
+                "wall_ns": 120863
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 1754848276,
+          "replay_error": null,
+          "replay_started_ns": 1453207809,
+          "replay_thread_cpu_ns": 67414872,
+          "replay_wall_ns": 301640467,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 2526882,
+            "last_ended_ns": 292097280,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 55386839,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 55324534
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 4,
+          "history_request_ended_ns": 1758998689,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1003542,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 713472,
+              "thread_cpu_ns": 289960,
+              "wall_ns": 290070
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 787368,
+                "wall_ns": 787524
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 58277400,
+                "wall_ns": 287570116
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 7656085,
+                "wall_ns": 8086161
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 67199,
+                "wall_ns": 67593
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 2748125,
+                "wall_ns": 2748147
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 427885,
+                "wall_ns": 427939
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 4423832,
+                "wall_ns": 4852969
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 287617,
+                "wall_ns": 287636
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 67200754,
+                "wall_ns": 296923418
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 4277,
+                "wall_ns": 4396
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 118125,
+                "wall_ns": 118259
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 2057633863,
+          "replay_error": null,
+          "replay_started_ns": 1759017137,
+          "replay_thread_cpu_ns": 68396819,
+          "replay_wall_ns": 298616726,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 2543437,
+            "last_ended_ns": 289844074,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 55492580,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 55426377
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 5,
+          "history_request_ended_ns": 2062427132,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1054309,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 746172,
+              "thread_cpu_ns": 308067,
+              "wall_ns": 308137
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 1150487,
+                "wall_ns": 76940601
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 65640890,
+                "wall_ns": 300697883
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 8366948,
+                "wall_ns": 8785572
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 69684,
+                "wall_ns": 69966
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 3096733,
+                "wall_ns": 3096816
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 453242,
+                "wall_ns": 453298
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 4760650,
+                "wall_ns": 5178482
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 271283,
+                "wall_ns": 271271
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 75615482,
+                "wall_ns": 386881479
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 4136,
+                "wall_ns": 4296
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 167989,
+                "wall_ns": 168265
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 2451030061,
+          "replay_error": null,
+          "replay_started_ns": 2062444678,
+          "replay_thread_cpu_ns": 76770697,
+          "replay_wall_ns": 388585383,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 78726950,
+            "last_ended_ns": 379133821,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 62662546,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 62651301
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 6,
+          "history_request_ended_ns": 2455542133,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 1002941,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 713041,
+              "thread_cpu_ns": 289780,
+              "wall_ns": 289900
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 898313,
+                "wall_ns": 898232
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 57891667,
+                "wall_ns": 287784520
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 9095550,
+                "wall_ns": 9469809
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 16213837,
+                "wall_ns": 104190197
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 3459591,
+                "wall_ns": 3459696
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 444749,
+                "wall_ns": 444824
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 5135387,
+                "wall_ns": 5508844
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 266576,
+                "wall_ns": 266594
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 84488955,
+                "wall_ns": 402732410
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 4366,
+                "wall_ns": 4707
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 161810,
+                "wall_ns": 161796
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 2859961640,
+          "replay_error": null,
+          "replay_started_ns": 2455557787,
+          "replay_thread_cpu_ns": 85617587,
+          "replay_wall_ns": 404403853,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 2616177,
+            "last_ended_ns": 290131659,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 55075891,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 54993745
+          }
+        }
+      ],
+      "requested_window_ns": 4000000000,
+      "verification_errors": [],
+      "workers": 0
+    },
+    {
+      "attacker_joined_threads_cpu_ns_not_additive_to_call_cpu": 331888585,
+      "business_started_ns": 76080539,
+      "client_confirmation_latency_ns": null,
+      "client_confirmed_transactions": 0,
+      "finite_business_target_met": false,
+      "first_refused_replay_page_index": 1,
+      "full_native_state_equal": false,
+      "history_network_calls": 2,
+      "history_network_successes": 2,
+      "honest_submit_successes": 7,
+      "independent_replay_and_confirmation_cpu_ns": 159661991,
+      "invariant_target_met": true,
+      "last_honest_submit_ended_ns": 1275094311,
+      "mode": "from-zero-pressure",
+      "mutation_groups": {
+        "exact_cached_refusal": {
+          "accepted_dispatches": 0,
+          "dispatch_thread_cpu_ns": 195042381,
+          "full_work_started": 455,
+          "nested_full_work_thread_cpu_ns": 24601849,
+          "requests": 455,
+          "top_level_named_phase_thread_cpu_ns_do_not_add_to_dispatch": {
+            "body_decode": 36471112,
+            "context": 63211436,
+            "context_owner_wait": 1691546,
+            "cpu_settle": 1380908,
+            "cpu_wait": 1347673,
+            "decode": 40208223,
+            "response_encoding": 17192417,
+            "work": 25931884
+          },
+          "unique_request_body_digests": 16
+        },
+        "native_verifier_started": {
+          "accepted_dispatches": 7,
+          "dispatch_thread_cpu_ns": 65652768,
+          "full_work_started": 23,
+          "nested_full_work_thread_cpu_ns": 29545596,
+          "requests": 23,
+          "top_level_named_phase_thread_cpu_ns_do_not_add_to_dispatch": {
+            "admission": 17318707,
+            "admission_owner_wait": 59437,
+            "body_decode": 1764717,
+            "context": 4461328,
+            "context_owner_wait": 56094,
+            "cpu_settle": 74780,
+            "cpu_wait": 66759,
+            "decode": 2025946,
+            "response_encoding": 866493,
+            "submit_result": 8924185,
+            "work": 29611227
+          },
+          "unique_request_body_digests": 23
+        },
+        "without_completed_cache_observation": {
+          "accepted_dispatches": 0,
+          "dispatch_thread_cpu_ns": 346054,
+          "full_work_started": 0,
+          "nested_full_work_thread_cpu_ns": 0,
+          "requests": 1,
+          "top_level_named_phase_thread_cpu_ns_do_not_add_to_dispatch": {
+            "body_decode": 82953,
+            "context": 128030,
+            "context_owner_wait": 2233,
+            "cpu_settle": 3485,
+            "cpu_wait": 2403,
+            "decode": 87370
+          },
+          "unique_request_body_digests": 1
+        }
+      },
+      "no_attack_accepted": true,
+      "receiver_cache_flags": {
+        "cached_rejection_returned": 455,
+        "exact_fact_found": 455,
+        "full_replay_started": 23,
+        "key_hashed": 478,
+        "lookup_contended": 0,
+        "lookup_poisoned": 0,
+        "native_verifier_returned": 23,
+        "native_verifier_started": 23,
+        "publication:none": 462,
+        "publication:retained": 16
+      },
+      "receiver_matches_valid_honest_prefix": true,
+      "receiver_totals": {
+        "accepted_connections": 520,
+        "body_bytes_received": 47442704,
+        "enqueued_after_backpressure": 356,
+        "issued_challenges": 520,
+        "mutation_cpu_charged_ns": 261041203,
+        "mutation_cpu_reservations": 479,
+        "mutation_full_work_cpu_ns": 54147445,
+        "queue_backpressure_events": 4302,
+        "work_failed": 471,
+        "work_finished": 478,
+        "work_started": 478
+      },
+      "replay_pages": [
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 0,
+          "history_request_ended_ns": 1281979262,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 402019215,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 934853,
+              "thread_cpu_ns": 7395524,
+              "wall_ns": 401084362
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 303731,
+                "wall_ns": 303889
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 65669485,
+                "wall_ns": 805556362
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 5324645,
+                "wall_ns": 96614602
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "submit_result",
+                "thread_cpu_ns": 97705,
+                "wall_ns": 97828
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 1213550,
+                "wall_ns": 1213585
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 784753,
+                "wall_ns": 785027
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 3268836,
+                "wall_ns": 94558394
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 451500,
+                "wall_ns": 451703
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 71981404,
+                "wall_ns": 903158418
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 4046,
+                "wall_ns": 4247
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 203392,
+                "wall_ns": 203507
+              }
+            ]
+          ],
+          "replay_accepted": true,
+          "replay_ended_ns": 2679668964,
+          "replay_error": null,
+          "replay_started_ns": 1281995045,
+          "replay_thread_cpu_ns": 80531530,
+          "replay_wall_ns": 1397673919,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 493801680,
+            "last_ended_ns": 1299062135,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 62431615,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 253469556
+          }
+        },
+        {
+          "cpu_scope": "one observer-local monotonic epoch; page import includes packet and checkpoint Host spans; phase CPU is importer thread only; Host CPU sums each actual invoking thread's Host intervals, not complete worker CPU; resolve/initial/final Host spans are outside native import but inside client replay; network fetch is outside client replay",
+          "history_call_index": 1,
+          "history_request_ended_ns": 2779751862,
+          "kernel_cpu_intervals_qualified": true,
+          "native_measurement_failures": 0,
+          "outer_cpu_wait": [
+            {
+              "accepted": true,
+              "completed": true,
+              "ended_ns": 97318057,
+              "error_code": null,
+              "parent_phase": null,
+              "phase": "cpu_wait",
+              "started": true,
+              "started_ns": 96883901,
+              "thread_cpu_ns": 434043,
+              "wall_ns": 434156
+            }
+          ],
+          "packet_phase_intervals_nested_not_additive": [
+            [
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "context",
+                "thread_cpu_ns": 728250,
+                "wall_ns": 728402
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "work",
+                "thread_cpu_ns": 68867566,
+                "wall_ns": 1098198192
+              },
+              {
+                "accepted": false,
+                "error_code": "PUBLIC_REQUEST_DEADLINE",
+                "parent_phase": null,
+                "phase": "admission",
+                "thread_cpu_ns": 5341071,
+                "wall_ns": 98745500
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "admission_prepare",
+                "thread_cpu_ns": 1716065,
+                "wall_ns": 2610334
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "admission",
+                "phase": "execution",
+                "thread_cpu_ns": 492069,
+                "wall_ns": 492103
+              },
+              {
+                "accepted": false,
+                "error_code": "PUBLIC_REQUEST_DEADLINE",
+                "parent_phase": "admission",
+                "phase": "commit",
+                "thread_cpu_ns": 3068040,
+                "wall_ns": 95577603
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_wait",
+                "thread_cpu_ns": 362788,
+                "wall_ns": 363049
+              },
+              {
+                "accepted": false,
+                "error_code": "PUBLIC_REQUEST_DEADLINE",
+                "parent_phase": null,
+                "phase": "history_import",
+                "thread_cpu_ns": 75442728,
+                "wall_ns": 1198177978
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": null,
+                "phase": "cpu_settle",
+                "thread_cpu_ns": 5298,
+                "wall_ns": 5538
+              },
+              {
+                "accepted": true,
+                "error_code": null,
+                "parent_phase": "execution",
+                "phase": "root_commitment",
+                "thread_cpu_ns": 137775,
+                "wall_ns": 137929
+              }
+            ]
+          ],
+          "replay_accepted": false,
+          "replay_ended_ns": 4078621125,
+          "replay_error": "PUBLIC_REQUEST_DEADLINE",
+          "replay_started_ns": 2779773074,
+          "replay_thread_cpu_ns": 77214528,
+          "replay_wall_ns": 1298848051,
+          "work_host_calls_all_invoking_threads": {
+            "calls_accepted": 1099,
+            "calls_completed": 1099,
+            "calls_rejected": 0,
+            "calls_started": 1099,
+            "calls_unfinished": 0,
+            "cpu_clock_unknown_calls": 0,
+            "first_started_ns": 99509851,
+            "last_ended_ns": 1197325224,
+            "last_error_code": null,
+            "phase": "checkpoint",
+            "thread_cpu_ns": 65382154,
+            "wall_clock_unknown_calls": 0,
+            "wall_ns": 164280821
+          }
+        }
+      ],
+      "requested_window_ns": 4000000000,
+      "verification_errors": [
+        "PUBLIC_REQUEST_DEADLINE"
+      ],
+      "workers": 16
+    }
+  ],
+  "production_activation": false,
+  "report_sha256": "bfef0c1245dc3ed0113fd53ebb7bd8afac27cc662ff060e4e1b312b0a73b9130",
+  "run_id": 46576584061,
+  "schema": "trnm-pinned-original-pressure-diagnostic-v1",
+  "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1"
+}

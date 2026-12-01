@@ -1,0 +1,18 @@
+{
+  "altered_archive_sha256": "e0ada6df871187d549560f7332115251229122781928eb8e67a97b39209a0abd",
+  "diagnostic_reconciled": true,
+  "negative_exit": 1,
+  "negative_stderr": {
+    "artifact_reconciliation_complete": false,
+    "error": "PINNED_ARTIFACT_SHA256"
+  },
+  "new_native_execution": false,
+  "original_artifact_sha256": "b93a8108f132c9fac302ded32ebf9b11e9f694615c49ac7ffbbd7f80b4055c31",
+  "original_confirmation_qualified": false,
+  "original_unchanged": true,
+  "output_sha256": "bd9e54e5ab2f8bad9cdeac04753215e7671f4603f876bcc7454b6e381239d856",
+  "positive_exit": 0,
+  "positive_stderr": "",
+  "schema": "trnm-pinned-pressure-reducer-validation-v1",
+  "script_sha256": "d2cf0e5e5c209bf3a0f15e12624798c98c9da415a28d322985f0de1e8a82265d"
+}
