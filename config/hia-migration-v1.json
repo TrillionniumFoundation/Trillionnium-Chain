@@ -2552,6 +2552,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-native-creator",
+      "node_integration_complete": false,
+      "scope": "Fixed stock-emitted Linux x86-64 image creates and seals the exact original held member, then passes the same open description to the unchanged original verifier by inherited FD in the existing mandatory test.",
+      "source": "hia/src/data_availability/cell_sealed_member_creator_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_creator_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_creator_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-parser-on-demand",
       "node_integration_complete": false,
       "scope": "Exact original tensor parser receives bounded native positional reads on demand from its original held sealed descriptor, without preloading the input or claiming production routing.",
@@ -4690,6 +4702,7 @@
         "data-availability/cell-sealed-member-physical-pread",
         "data-availability/cell-sealed-parser-native-spout",
         "data-availability/cell-sealed-parser-on-demand",
+        "data-availability/cell-sealed-member-native-creator",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
