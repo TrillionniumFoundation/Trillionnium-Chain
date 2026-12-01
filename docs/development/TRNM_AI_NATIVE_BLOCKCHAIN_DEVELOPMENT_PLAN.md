@@ -1,3 +1,52 @@
+# 2026-12-01 — Actual native model refusal and original-namespace-compatible runner
+
+At clean exact source `3a813e30461df5e219dba98138647b564653e561`
+(tree `dabe466caa35ecd660624fec192b5df9020554f2`), original-profile
+Rust 1.95.0 compilation completed with exit 0 in 245,685,865,862 ns wall time.
+The actual native ELF is 273,295,856 bytes with SHA-256
+`c85536fccc35c961a44989171dfb9ed6513ddd860394963f17cca3520d4049f2`.
+No profile, monetary or CPU-acceptance limit was changed. The existing native
+paid-Circuit case actually ran and exited 101: the original namespace again
+refused UID mapping on rog before its model payload. No COST, DELIVERY or fee
+payment was observed. Its failed attempt and original logs remain retained.
+
+The separate genuine signed model-mismatch native case passed exactly one
+ignored test. It reserved the original 2,000 units using a valid signed native
+request, then the real bridge refused the mismatched model before owned dispatch.
+Dropping and reopening the authenticated Node and M12 retained the same journal
+checkpoint, all reserved units and no output. This proves that specific native
+reservation/refusal path, not successful evaluation or learning payment.
+The overall original runner remains failed with `all_cases_passed=false` and
+`native_development_fee_observed=false`. Job `1a22f039e14-4d5a-25b`
+has an authoritative failed terminal state, exit 1. All 318 retained regular
+files, including real databases, source snapshots and logs, are copied into
+`NATIVE_RUN_3A813E.zip` (961,211 bytes; SHA-256
+`716a548a8ffae87e519f94eade5b06888446bfedd155bf459c0eb7262702fd1e`).
+The large ELF is identified by hash but is not included in that archive.
+
+The original read-only Ubuntu 22.04 job `142294553214` in run
+`46545364551` succeeded using the unchanged command
+`/usr/bin/unshare -Urn -- /usr/bin/true`, exit 0. Its observed kernel was
+6.8.0-1073-azure and UID 1001; no privilege, sysctl or launcher change occurred.
+The actual observation artifact is 648 bytes with SHA-256
+`4e929877d4dbe515dbce2f193e3bc6f388cdfbc6d8dd7a0beece3e999ff87548`.
+Compatibility alone qualifies no payload or payment. The workflow now follows
+that native compatibility gate with the unchanged full development/PFT controls,
+original pinned source/model restoration, Python 3.12.14 and the original three
+runtime package versions, original Rust 1.95.0 profile, and the actual native
+paid and signed-refusal cases. Every failed or successful observation is kept.
+These new full-lane outcomes must be read at their own exact published source;
+no future PASS is inferred here. Original Ubuntu 24.04 failures remain retained.
+
+The original candidate/freeze/request pins, 2,000-unit funding rule, namespace
+isolation and fixed CPU limit remain. The controlled Python-to-Rust COST/fee
+path exists, but Rust has not independently verified the collector proof; the
+native case does not perform the separate pinned-consumer join. Installed site
+startup and complete runtime bytes, authenticated users, full physical/pipeline
+cost, useful learning and all production/reward/consensus authority remain
+unqualified. Only this already listed plan changes in the declared current-source
+map; the frozen 2,613 pins, 34 additions and HOLD fields remain unchanged.
+
 # 2026-12-01 — Preserve actual namespace refusals and prepare original native fee replay
 
 At exact candidate `4100c0ac9f3c42a0df96d8898410e54a81366b02`,

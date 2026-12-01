@@ -1,0 +1,99 @@
+{
+  "all_cases_passed": false,
+  "build": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/tmp/chain-funded-native-3a813e-d965/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "0520e90e42333a1613201a585761611311f86e398017210daa0a182cfd9ee56b",
+    "stdout_sha256": "1f1065d5bb2c0d2270a2a5aca341e1c1811df5b448bbc0b80ecb460cb1b35d2d",
+    "timed_out": false,
+    "timeout_seconds": 1800,
+    "wall_ns": 245685865862
+  },
+  "cargo": "/home/qian-qi/.cargo/bin/cargo",
+  "cases": {
+    "model-refusal": {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "67032093692fd6cdb5bfb9a65791f74ee3655512ef2578283559513b66d522a0",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 314272292
+    },
+    "paid": {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": false,
+      "returncode": 101,
+      "stderr_sha256": "539485920b32d1ee40b877e21239960cceb8a6ed0e9ef6efce41aa2f240009ba",
+      "stdout_sha256": "8d12c64ab2ecff24b4bbaab58a43ec7884527d3897d1fd33aadf92345ba842a9",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 364639163
+    }
+  },
+  "consensus_credit_authorized": false,
+  "dependency_runtime_closure_verified": false,
+  "hard_cpu_quota_claimed": false,
+  "independently_authenticated_users": 0,
+  "model_family": "hepta-local-routed-circuit-v1",
+  "native_development_fee_observed": false,
+  "native_elf": {
+    "bytes": 273295856,
+    "path": "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+    "sha256": "c85536fccc35c961a44989171dfb9ed6513ddd860394963f17cca3520d4049f2"
+  },
+  "new_training_executed": false,
+  "original_namespace_probe": {
+    "command": [
+      "/usr/bin/unshare",
+      "-Urn",
+      "--",
+      "/usr/bin/true"
+    ],
+    "returncode": 1,
+    "stderr_sha256": "6b50086233b9e3c0f8f5ac5e8094da06d7a05f1c3be0b88baf49578943392a94",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "wall_ns": 7042345
+  },
+  "original_test_profile": true,
+  "payload_site_startup_authenticated": false,
+  "production_activation": false,
+  "python_elf": "/usr/bin/python3.12",
+  "python_elf_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+  "python_invocation": "/tmp/chain-funded-owned-20261130-d965/native-python-v1/bin/python",
+  "restoration_sha256": "3ccf5344d682c53a790c2437cb4ff91c090fc1339333cc90ab9d91cd1bcdfd45",
+  "schema": "trnm-funded-owned-native-run-v1",
+  "signed_model_mismatch_refused": true,
+  "source_commit": "3a813e30461df5e219dba98138647b564653e561",
+  "source_tree": "dabe466caa35ecd660624fec192b5df9020554f2",
+  "target": "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1",
+  "useful_learning_reward_qualified": false
+}

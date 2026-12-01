@@ -1,0 +1,48 @@
+{
+  "schema": "trnm-original-namespace-job-log-extract-v1",
+  "run_id": 46545364551,
+  "job_id": 142294553214,
+  "source": "actual GitHub job stdout; original uploaded observation remains in the linked artifact",
+  "observed": {
+    "command": [
+      "/usr/bin/unshare",
+      "-Urn",
+      "--",
+      "/usr/bin/true"
+    ],
+    "euid": 1001,
+    "funded_execution_qualified": false,
+    "host_policy_modified": false,
+    "kernel": "6.8.0-1073-azure",
+    "kernel_reads": {
+      "/proc/self/gid_map": "         0          0 4294967295\n",
+      "/proc/self/uid_map": "         0          0 4294967295\n",
+      "/proc/sys/kernel/apparmor_restrict_unprivileged_userns": "0\n",
+      "/proc/sys/kernel/unprivileged_userns_clone": "1\n",
+      "/proc/sys/user/max_user_namespaces": "63848\n"
+    },
+    "namespaces": {
+      "net": "net:[4026531840]",
+      "user": "user:[4026531837]"
+    },
+    "native_payment_qualified": false,
+    "process_status": [
+      "NoNewPrivs:\t0",
+      "Seccomp:\t0"
+    ],
+    "production_activation": false,
+    "requested_source_head": "3a813e30461df5e219dba98138647b564653e561",
+    "returncode": 0,
+    "schema": "trnm-original-funded-namespace-observation-v1",
+    "stderr": "",
+    "stdout": "",
+    "uid": 1001,
+    "workflow_commit": "ea88ca5b5c64331b1a7463478c0ab51dd9faca2f"
+  },
+  "artifact": {
+    "id": 15437893094,
+    "bytes": 648,
+    "sha256": "4e929877d4dbe515dbce2f193e3bc6f388cdfbc6d8dd7a0beece3e999ff87548",
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46545364551/artifacts/15437893094"
+  }
+}

@@ -1,10 +1,20 @@
-name: Original funded namespace compatibility
+name: Original funded namespace and native evaluation
 
 on:
   pull_request:
     paths:
       - .github/workflows/chain-funded-namespace-observation.yml
+      - scripts/dev_circuit_evaluation.py
       - scripts/dev_funded_owned_evaluation.py
+      - scripts/dev_owned_evaluation.py
+      - scripts/w1_owned_process_collector_v1.py
+      - scripts/dev_loop_identity.py
+      - scripts/dev_intake_evaluation.py
+      - scripts/dev_runtime_artifacts.py
+      - scripts/dev_evaluation_payment.py
+      - scripts/cell_learning_business_economics.py
+      - scripts/cell_adoption_readback.py
+      - scripts/test_dev_*.py
       - scripts/test_dev_funded_owned_evaluation.py
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
       - evidence/funded-owned-evaluation-20261130-d965/**
@@ -61,5 +71,92 @@ jobs:
         with:
           name: funded-namespace-ubuntu22-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
           path: ${{ env.NAMESPACE_OBSERVATION }}/
+          if-no-files-found: error
+          retention-days: 30
+
+  supported-funded-native:
+    needs: original-ubuntu22-namespace
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            config
+            trillionnium
+            evidence/funded-owned-evaluation-20261130-d965
+            evidence/cell-circuit-funded-evaluation-20261123
+            evidence/cell-released-pair-funded-evaluation-20261123
+            evidence/cell-historical-funded-evaluation-20261123
+            evidence/cell-inline-source-preflight-20261123
+            evidence/pft-candidate-readback-20261128
+            evidence/pft-normal-equation-readback-20261128
+            evidence/pft-file-input-boundary-20261128
+            evidence/pft-reference-consumption-20261128
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Freeze a fresh observation directory and original command
+        env:
+          WORK_ROOT: ${{ runner.temp }}/funded-native-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 -I -B - <<'PY'
+          import json, os, pathlib, platform, subprocess
+          out = pathlib.Path(os.environ["WORK_ROOT"])
+          out.mkdir(exist_ok=False)
+          for name in ("controls", "install"):
+              (out / name).mkdir()
+          values = dict(WORK_ROOT=str(out), TRNM_DEV_FUNDED_CONTROL_ROOT=str(out / "controls"),
+                        CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"))
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for key, value in values.items():
+                  stream.write(f"{key}={value}\n")
+          command = ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"]
+          result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+          record = dict(source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                        python=platform.python_version(), kernel=platform.release(),
+                        command=command, returncode=result.returncode, stdout=result.stdout, stderr=result.stderr,
+                        host_policy_modified=False, probe_qualifies_native_payment=False)
+          (out / "ENVIRONMENT.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+          print(json.dumps(record, sort_keys=True))
+          raise SystemExit(result.returncode)
+          PY
+      - name: Check the original project and full development contracts
+        run: |
+          bash scripts/project-preflight.sh --audit
+          python3 -B -m unittest discover -s scripts -p 'test_dev_*.py' -v
+          python3 -B -m unittest discover -s scripts -p 'test_pft_*.py' -v
+          git diff --exit-code
+      - name: Restore the independently pinned original source and model bytes
+        run: |
+          python3 -I -B evidence/funded-owned-evaluation-20261130-d965/prepare_original_circuit.py "$WORK_ROOT/restored"
+      - name: Install the three fixed historical runtime packages in a private environment
+        run: |
+          python3 -I -m venv "$WORK_ROOT/python"
+          "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu --report "$WORK_ROOT/install/TORCH.json"
+          "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"
+      - name: Install the original pinned Rust toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
+      - name: Execute the original native fee and signed-reservation refusal
+        run: |
+          python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
+          git diff --exit-code
+      - name: Retain every original funded observation including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: funded-native-ubuntu22-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.WORK_ROOT }}/ENVIRONMENT.json
+            ${{ env.WORK_ROOT }}/controls/
+            ${{ env.WORK_ROOT }}/restored/
+            ${{ env.WORK_ROOT }}/install/
+            ${{ env.WORK_ROOT }}/native/
           if-no-files-found: error
           retention-days: 30

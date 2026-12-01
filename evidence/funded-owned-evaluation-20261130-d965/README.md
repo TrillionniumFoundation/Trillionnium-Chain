@@ -197,3 +197,48 @@ It does not independently reverify collector proof or authenticate the entire
 payload runtime. The new native cases have not yet supplied an executed paid
 result. This work does not establish a native Q24 learning operation, authenticated
 cross-user use, retention or useful-work reward.
+
+## Executed native observation at 3a813e
+
+The clean original-profile run actually compiled at source
+`3a813e30461df5e219dba98138647b564653e561` and ran both native cases.
+The existing paid case failed with exit 101 because rog refused the unchanged
+user-namespace UID mapping. The signed model-mismatch case passed one native
+test: a genuine signed 2,000-unit reservation was rejected by the bridge before
+dispatch, then native Node/M12 reopen verified unchanged funding and journal.
+This is a successful specific refusal, not a paid evaluation. The overall
+runner job `1a22f039e14-4d5a-25b` remains failed, exit 1.
+
+[NATIVE_RUN_3A813E.zip](NATIVE_RUN_3A813E.zip) contains all 318 actual retained
+regular files from that run, including source snapshots, SQLite state and raw
+logs. It is 961,211 bytes, SHA-256
+`716a548a8ffae87e519f94eade5b06888446bfedd155bf459c0eb7262702fd1e`.
+The ELF is not included: its 273,295,856 bytes are identified by SHA-256
+`c85536fccc35c961a44989171dfb9ed6513ddd860394963f17cca3520d4049f2`.
+The original Cargo profile compiled in 245,685,865,862 ns wall time.
+Readable copies under [native-3a813e](native-3a813e/RESULT.json) retain the actual
+RESULT, signed refusal, failed attempt and paid stderr, unchanged from the
+archive. RESULT has SHA-256
+`954533529afb397ec6acca61dbd3c3b06a358ee8e5fb5a420626159981588078`.
+The real reserved-model refusal has SHA-256
+`d63e3d94fd8c9a02ce97259988f82a4063ff08eb610b3db6048f11a518d41e0d`.
+Full pipeline and native development fee observations remain false.
+
+## Original-compatible Ubuntu 22.04 continuation
+
+Read-only namespace run [46545364551](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46545364551),
+job 142294553214, actually passed the original `unshare -Urn -- /usr/bin/true`
+command with exit 0 on Ubuntu 22.04, kernel 6.8.0-1073-azure and UID 1001.
+No host policy was changed. The original artifact has 648 bytes, SHA-256
+`4e929877d4dbe515dbce2f193e3bc6f388cdfbc6d8dd7a0beece3e999ff87548`.
+The retained job log and labeled JSON extraction preserve this observation;
+they are not a reconstruction of the original artifact bytes.
+
+The extended lane runs the same primitive in its own fresh Ubuntu 22.04 VM,
+then the complete development/PFT controls and unchanged actual native paid and
+signed-refusal tests. It fixes Python 3.12.14, restores the independent original
+model/source pins, installs the three historical runtime package versions and
+compiles the original Rust 1.95.0 test profile. The remaining transitive runtime
+bytes are observed, not claimed to be a fully pinned closure. The original
+Ubuntu 24.04 failed lane is unchanged. New lane execution is prospective in this
+commit; compatibility is not a payment result and no failed control is skipped.

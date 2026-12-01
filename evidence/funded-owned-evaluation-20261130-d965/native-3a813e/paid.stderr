@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/tmp/chain-funded-native-3a813e-d965/trillionnium/crates/trnm-pon-node/../../../scripts/dev_circuit_evaluation.py", line 669, in <module>
+    execute(job, materials)
+  File "/tmp/chain-funded-native-3a813e-d965/trillionnium/crates/trnm-pon-node/../../../scripts/dev_circuit_evaluation.py", line 384, in execute
+    cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-funded-native-3a813e-d965/scripts/dev_funded_owned_evaluation.py", line 320, in measure_funded
+    require(state == "COMPLETED", "funded owned execution refused: " + state)
+  File "/tmp/chain-funded-native-3a813e-d965/scripts/dev_owned_evaluation.py", line 51, in require
+    raise ValueError(message)
+ValueError: funded owned execution refused: FAILED
+
+thread 'circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation' (2683466) panicked at crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs:148:5:
+paired evaluation execute failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
