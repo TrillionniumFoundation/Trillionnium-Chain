@@ -1,0 +1,151 @@
+{
+  "all_cases_passed": true,
+  "build": {
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "de7d2e57dda828c414478a2c63adc3f987a5418262a8340a1723945979b0b878",
+    "stdout_sha256": "4828f67268139008c4d5b30e7e505d01ca15a23d7277f53a22939f2411304261",
+    "timed_out": false,
+    "timeout_seconds": 1800,
+    "wall_ns": 276353951857
+  },
+  "cargo": "/home/runner/.cargo/bin/cargo",
+  "cases": {
+    "cost-refusal": {
+      "command": [
+        "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a8a03052e3e67c38f1ba4f0a6e3f4df72ea68b49361835115a3f88561985d2da",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 13847037504
+    },
+    "model-refusal": {
+      "command": [
+        "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "95f32d56ba317edf10ee6bf9db6c97dc32c7c69247c8aa48df08f17c34a78421",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 465213454
+    },
+    "paid": {
+      "command": [
+        "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "40e93b597eb2261677b0ebb1ae09cb7a24f38d83dfe07e2ce81e5cc8cc6cd18a",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 14202094635
+    }
+  },
+  "charged_cpu_independently_reconstructed": false,
+  "consensus_credit_authorized": false,
+  "dependency_runtime_closure_verified": false,
+  "hard_cpu_quota_claimed": false,
+  "independently_authenticated_users": 0,
+  "model_family": "hepta-local-routed-circuit-v1",
+  "native_binding_controls": {
+    "command": [
+      "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "funded_owned_cost::",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1a2def5648ce3b63ff92ff74648c4b667f325ce8c0fccdc72fc8f809fb0535eb",
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "wall_ns": 3933455
+  },
+  "native_binding_controls_passed": true,
+  "native_cost_validation_schema": "trnm-funded-owned-native-cost-validation-v1",
+  "native_development_fee_observed": true,
+  "native_elf": {
+    "bytes": 273577424,
+    "path": "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+    "sha256": "03368fd2b83987b788dee74794f67a01a8b271a2e0b55496847759b1707760fe"
+  },
+  "native_validation_receipt_sha256": "110fa4208650c20e2e129cb0aa982237c0934bbc2c1bb9fb77186beadce146e9",
+  "new_training_executed": false,
+  "original_namespace_probe": {
+    "command": [
+      "/usr/bin/unshare",
+      "-Urn",
+      "--",
+      "/usr/bin/true"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "wall_ns": 3856154
+  },
+  "original_test_profile": true,
+  "paid_readback": {
+    "command": [
+      "/home/runner/work/_temp/funded-native-46556124107-1/python/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,sys;sys.path.insert(0,sys.argv[1]);import dev_circuit_evaluation as e;import json;print(json.dumps(e.verify(pathlib.Path(sys.argv[2])),sort_keys=True))",
+      "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts",
+      "/home/runner/work/_temp/funded-native-46556124107-1/native/paid"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f0cbbdc91c08748c836511144c3011eafb924df4322431d8ec4517fef5e135b5",
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "wall_ns": 164502339
+  },
+  "payload_site_startup_authenticated": false,
+  "production_activation": false,
+  "python_elf": "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python3.12",
+  "python_elf_sha256": "d13074847cd54749b1189cd5a798fdbf32328ecfa297fd61ee457d767de3e6bd",
+  "python_invocation": "/home/runner/work/_temp/funded-native-46556124107-1/python/bin/python",
+  "raw_caller_wait4_timeval_available": false,
+  "rehashed_cost_refused_before_native_charge": true,
+  "restoration_sha256": "44352ce2d88e2823594a89f06ea01570882e39a96614253f00da190b354d2afa",
+  "schema": "trnm-funded-owned-native-binding-run-v1",
+  "signed_model_mismatch_refused": true,
+  "source_commit": "6248884db094d913694a8e3a535730a773a2b961",
+  "source_tree": "f84938e19933c4215b21d333ac5033e3f12e3385",
+  "target": "/home/runner/work/_temp/funded-native-46556124107-1/cargo-target",
+  "useful_learning_reward_qualified": false
+}

@@ -1,0 +1,83 @@
+{
+  "checked_evaluation_files": 12,
+  "cost_scope": {
+    "admission_and_reservation_identity_bound": true,
+    "attempt_receipt_bound": true,
+    "concurrent_child_cpu_isolation_declared": true,
+    "consensus_credit_authorized": false,
+    "cost_completeness_verified": false,
+    "current_branch_membership_authenticated": false,
+    "dependency_runtime_closure_verified": false,
+    "execution_authenticated": false,
+    "hard_cpu_quota_enforced": false,
+    "learning_reward_authorized": false,
+    "may_dispatch_again": false,
+    "native_payment_verified": false,
+    "native_transition_replayed": false,
+    "owned_wait_domain_reaped": true,
+    "payload_site_startup_authenticated": false,
+    "payload_startup_scope": "installed venv/system site initialization remains outside the byte binding",
+    "payment_signatures_verified": false,
+    "production_activation": false,
+    "scope": "surviving_collector_owned_and_adopted_wait_domain",
+    "settlement_authorized": false
+  },
+  "development_units": 2000,
+  "measurement_receipt": "0bdb702b8bf729d975707914a84695011aaed29fb95f6438eb5bcc8299125bb6",
+  "output": "5d3a37fa4a03641a3a4337e3cac8d701f2751ad5ab36464806eabc14728e50ed",
+  "paired_performance": {
+    "actual_consumer_use_verified": false,
+    "candidate_sha256": "32ee053d020918d0a694c8b9a3a3bcaec3dfd93eed5bb7f98e0b33e46352dac4",
+    "counts": {
+      "future": {
+        "both": 0,
+        "candidate_only": 1,
+        "neither": 0,
+        "parent_only": 0
+      },
+      "retention": {
+        "both": 1,
+        "candidate_only": 0,
+        "neither": 0,
+        "parent_only": 0
+      }
+    },
+    "future_success_count_delta": 1,
+    "learning_improvement_bonus": false,
+    "old_parent_successes_preserved": true,
+    "parent_sha256": "eb90a338d946fd46d36a0673a7fbf45b62c7617bb2c57251bb3cfffc733579b3",
+    "production_adoption": false,
+    "prospective_arrival_authenticated": false,
+    "request_sha256": "7d60577d12d49a10a6896cdef6c9762f7dd40e8d831cdeaf0597c3d626d50276",
+    "rows": [
+      {
+        "answers_regraded": true,
+        "outcome": "candidate_only",
+        "panel": "future",
+        "task_sha256": "c5a6955df5dbdcec8833f623e0df626ff4191719553a1304de04a2954bc645e9"
+      },
+      {
+        "answers_regraded": true,
+        "outcome": "both",
+        "panel": "retention",
+        "task_sha256": "1ba00d5d7671d65cc685f1014e95f1474049efcb58b272b8351e06e09d05e954"
+      }
+    ]
+  },
+  "payment_evidence": {
+    "consensus_credit_authorized": false,
+    "contract_and_task_recomputed": true,
+    "current_branch_membership_authenticated": false,
+    "historical_and_current_payment_terms_matched": true,
+    "native_payment_verified": false,
+    "native_transition_replayed": false,
+    "scope": "signed_development_wire_contents_and_export_consistency_only",
+    "settlement_authorized": false,
+    "signatures_verified": false,
+    "signed_delivery_and_arbitration_contents_matched": true,
+    "signed_reservation_terms_matched": true
+  },
+  "payment_operation": "9d8d2af14b24cec8ded7bd7165644980e92822ad755c7d0c708440f4f251712e",
+  "result": "f5bb5210346fb253d36509f84f945bbe2b73d365ef33436d10d5dab61c655179",
+  "task": "d3063071469ce714ae4872606b563cc3f03349ac8a303bb3c088bb1988062c20"
+}

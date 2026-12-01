@@ -1,3 +1,43 @@
+# 2026-12-01 — Native COST binding guard actually qualified at 6248884
+
+At exact source `6248884db094d913694a8e3a535730a773a2b961` / tree
+`f84938e19933c4215b21d333ac5033e3f12e3385`, original supported Ubuntu 22.04
+run 46556124107 native job 142333968358 completed success: 123 development
+controls, 67 PFT controls, original source inventory, original-profile Rust
+1.95.0 build, three strict native binding controls, actual paid Circuit,
+signed-model refusal and post-execution CPU+1/rehashed-delivery refusal.
+The positive passed the actual Rust guard before record_costs; its 28 retained
+input digests agree with the reopened Node/M12 COST commitment. Actual CPU
+14,539,055,000 ns, wall 13,356,978,074 ns; 2,000 development units paid,
+remaining escrow zero, NoGain, consumer-use false, bonus false, chainwork zero.
+The cost-negative model executed successfully before tampering; Rust refused
+OWNED_COST_COUNTERS and cold-reopened state retained all 2,000 reserved units
+without costs/output/payment or refund. This is not a fabricated fixture
+substituted for the native funded path.
+
+Preserve the entire unmodified 4,077,571-byte / 1,407-file CI ZIP, SHA-256
+3c2c921609a617e9d07b5e9ab67474026eceb261c44b50374f457f8a08d82948,
+full job log, readable original COST/guard/collector/Node/M12 records and the
+independent archive readback under
+[evidence](../../evidence/funded-owned-native-binding-20261201-d965/README.md).
+The earlier local controller UNKNOWN has now been reconciled to the original
+same-key job 1a22f43013f-4d5a-2d4 succeeded/exit 0, reused=true and
+retried_launch=false; retain its prior UNKNOWN record and subsequent exact
+reconciliation instead of replacing history. Also retain the first failed
+artifact-download timeout separately from the successful bounded recovery.
+
+This closes the development native COST v4 identity/relation acceptance seam
+at these tested bytes. It does not reconstruct raw CPU, authenticate execution
+or dependencies, verify real users/consumer usefulness, qualify a learning
+reward, change public consensus/generic M12 rules or activate production.
+Measurement v2 lacks original caller wait4 timeval integers; the next distinct
+epoch must capture those integers in the original single-owned-wait path,
+independently reconstruct them in Rust and rerun actual paid and rejection
+cases without changing limits or adding already-inclusive descendant costs.
+
+Rebind only this already-declared plan path in the current source map.
+Frozen 2,613 pins, 34 additions, 2,647 union paths and HOLD remain intact.
+
 # 2026-12-01 — Prospective native funded COST v4 binding guard
 
 Continue from exact #1050 head `2584d44e1c71d5bdb664ba9c793265c642540c6a`

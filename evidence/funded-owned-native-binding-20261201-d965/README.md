@@ -1,6 +1,6 @@
 # Native funded COST v4 validation — stage 1
 
-This prospective stage inserts an independent Rust guard into the existing
+This stage inserts an independent Rust guard into the existing
 controlled development native funded consumer, immediately before
 `NativeTaskOperationStoreV2::record_costs`. Its source starts at
 `2584d44e1c71d5bdb664ba9c793265c642540c6a` (PR #1050).
@@ -84,13 +84,59 @@ The initial local build actually compiled the original profile in
 native namespace/archive compatibility cases. Its guard SHA-256 was
 `74c37b634b6662cc878b8d5d9454f87aaaf272b1dfa2f86a15e62407cd5c4a21`.
 The subsequent explicit raw frozen-member/family binding is a different
-source change. Local controller status remains UNKNOWN despite the retained
-complete command results; its operation was not replayed with a new key.
+source change. At the initial publication the local controller status was UNKNOWN despite
+complete command results; the exact later reconciliation is recorded below.
 
-At the initial publication of this stage, the new native paid and refusal
-outcomes are **not yet qualified**. Existing f311/2584 successes are not relabeled
-as this stage's execution. Qualification records will be added after actual
-runs.
+## Actual qualification at source 6248884
+
+The original supported lane [run 46556124107](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46556124107),
+native job 142333968358, completed **success** at exact source
+`6248884db094d913694a8e3a535730a773a2b961`, tree
+`f84938e19933c4215b21d333ac5033e3f12e3385`. Its 123 development controls,
+67 PFT controls, unchanged native source-inventory check, original Rust 1.95.0
+profile build, three native binding controls, original paid Circuit,
+genuinely signed model mismatch, real post-execution CPU+1/rehashed-delivery
+refusal and original paid archive reader all completed successfully.
+The native build took 276,353,951,857 ns; no special low-debug profile was used.
+
+The paid execution reported CPU **14,539,055,000 ns** and wall
+**13,356,978,074 ns**. The Rust guard checked 28 input digests, and its COST
+digest agrees with the cold-reopened Node/M12 measurement commitment.
+The actual native state paid 2,000 development units, with zero remaining
+escrow, **NoGain**, consumer-use false, learning bonus false and chainwork zero.
+The cost negative actually ran the model first, then changed CPU from
+14,668,996,000 to 14,668,996,001 ns and rehashed DELIVERY. Rust refused
+`OWNED_COST_COUNTERS` before any costs or payment; all 2,000 units remain
+reserved, with no refund claimed. The separately signed model mismatch
+refused before owned dispatch.
+
+The unmodified original artifact is retained as
+[ci-6248884/GITHUB_RUN_46556124107.zip](ci-6248884/GITHUB_RUN_46556124107.zip):
+4,077,571 bytes, 1,407 files, SHA-256
+`3c2c921609a617e9d07b5e9ab67474026eceb261c44b50374f457f8a08d82948`.
+It includes the original Node/M12 material, model/material source records,
+measurement, collector, attempts, native refusals and commands/logs.
+Readable original records and the full CI job log accompany it.
+The native ELF identity is 273,577,424 bytes, SHA-256
+`03368fd2b83987b788dee74794f67a01a8b271a2e0b55496847759b1707760fe`;
+its executable bytes are not archived.
+
+An independent archive extraction/readback on rog rechecked all 28 guard
+input pins, paid COST/native linkage and both refusal receipts, then ran
+the existing Python read-only verifier. Its own measured reader CPU was
+21,186,068 ns, separate from the historical evaluation cost. No model,
+native transition or payment was replayed there. The first archive download
+failed with an SSL body-read timeout and is retained as a failed download;
+the later bounded stream download recovered exactly the fixed artifact bytes.
+
+The earlier local controller UNKNOWN observation is preserved. Exact same-key
+reconciliation subsequently returned the original job
+`1a22f43013f-4d5a-2d4`, reused=true, retried_launch=false, authoritative
+succeeded/exit 0 with complete durable logs. See
+[CONTROLLER_RECONCILIATION.json](local-build-v1/CONTROLLER_RECONCILIATION.json).
+This resolution belongs to its original guard bytes; the later 6248884
+qualification is the independent CI result above.
+
 
 ## Measurement and authority limits
 
