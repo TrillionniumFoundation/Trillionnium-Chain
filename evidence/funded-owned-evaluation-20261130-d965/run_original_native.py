@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Run the original native Circuit fee case and a signed-reservation refusal.
+"""Run the native Circuit fee plus signed-model and rehashed-cost refusals.
 
 The original Rust test performs real controlled development reserve, evaluation,
 delivery, payment and reopened-store readback. The companion refusal uses the
-same owner with a genuinely signed contract for a different model. This driver
-does not replace either native transition or the funded owned evaluator.
+same owner with a genuinely signed contract for a different model. A second
+refusal changes CPU after successful Python execution and rehashes the delivery.
+This driver does not replace either native transition or the funded owned evaluator.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CASES = (
     ("paid", "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation"),
     ("model-refusal", "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch"),
+    ("cost-refusal", "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge"),
 )
 PINS = {
     "freeze": "269d9ef760fec2feb1c75cd0b08ebfd3dc77e302a148929568c500861de0cdad",
@@ -88,11 +90,13 @@ def run(out, restored, python, cargo, target):
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
     require(subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=ROOT).returncode == 0,
             "native run requires a clean tracked source tree")
-    metadata = dict(schema="trnm-funded-owned-native-run-v1", source_commit=head, source_tree=tree,
+    metadata = dict(schema="trnm-funded-owned-native-binding-run-v1", source_commit=head, source_tree=tree,
                     restoration_sha256=sha_file(restoration_path),
                     python_invocation=str(python), python_elf=str(python.resolve()),
                     python_elf_sha256=sha_file(python.resolve()),
                     cargo=str(cargo), target=str(target), original_test_profile=True,
+                    native_cost_validation_schema="trnm-funded-owned-native-cost-validation-v1",
+                    charged_cpu_independently_reconstructed=False, raw_caller_wait4_timeval_available=False,
                     hard_cpu_quota_claimed=False, model_family="hepta-local-routed-circuit-v1",
                     payload_site_startup_authenticated=False, dependency_runtime_closure_verified=False,
                     new_training_executed=False, independently_authenticated_users=0,
@@ -119,6 +123,7 @@ def run(out, restored, python, cargo, target):
         "--no-run", "--message-format=json"], env, 1800)
     summary = dict(metadata, original_namespace_probe=probe, build=build, cases={},
                    native_development_fee_observed=False, signed_model_mismatch_refused=False,
+                   rehashed_cost_refused_before_native_charge=False, native_binding_controls_passed=False,
                    all_cases_passed=False)
     if build["returncode"] == 0:
         artifacts = []
@@ -133,6 +138,11 @@ def run(out, restored, python, cargo, target):
         require(len(artifacts) == 1, "exact native integration test ELF not found")
         binary = Path(artifacts[0])
         summary["native_elf"] = dict(path=str(binary), bytes=binary.stat().st_size, sha256=sha_file(binary))
+        controls = command(out, "native-binding-controls", [str(binary), "funded_owned_cost::", "--nocapture"], env, 60)
+        controls_log = (out / "native-binding-controls.stdout").read_text()
+        summary["native_binding_controls"] = controls
+        summary["native_binding_controls_passed"] = (controls["returncode"] == 0
+            and "running 3 tests" in controls_log and "3 passed; 0 failed" in controls_log)
         for name, test in CASES:
             env["TRNM_DEV_EVAL_JOB"] = str(out / name)
             result = command(out, name, [str(binary), test, "--exact", "--ignored", "--nocapture"], env, 300)
@@ -147,13 +157,23 @@ def run(out, restored, python, cargo, target):
                 "print(json.dumps(e.verify(pathlib.Path(sys.argv[2])),sort_keys=True))",
                 str(ROOT / "scripts"), str(out / "paid")], env, 60)
             summary["paid_readback"] = verified
+            validation = json.loads((out / "paid/RUST_COST_VALIDATION.json").read_bytes())
+            require(validation["schema"] == "trnm-funded-owned-native-cost-validation-v1"
+                    and validation["native_binding_and_owned_statements_checked"] is True
+                    and validation["charged_cpu_independently_reconstructed"] is False
+                    and validation["raw_caller_wait4_timeval_available"] is False,
+                    "native binding receipt has the wrong epoch or scope")
+            summary["native_validation_receipt_sha256"] = sha_file(out / "paid/RUST_COST_VALIDATION.json")
             summary["native_development_fee_observed"] = verified["returncode"] == 0
         summary["signed_model_mismatch_refused"] = summary["cases"]["model-refusal"]["one_original_test_passed"]
+        summary["rehashed_cost_refused_before_native_charge"] = summary["cases"]["cost-refusal"]["one_original_test_passed"]
         summary["all_cases_passed"] = (summary["native_development_fee_observed"]
-            and summary["signed_model_mismatch_refused"])
+            and summary["signed_model_mismatch_refused"] and summary["rehashed_cost_refused_before_native_charge"]
+            and summary["native_binding_controls_passed"])
     save(out / "RESULT.json", summary)
     print(json.dumps({key: summary[key] for key in ("source_commit", "native_development_fee_observed",
-        "signed_model_mismatch_refused", "all_cases_passed")}, sort_keys=True))
+        "signed_model_mismatch_refused", "rehashed_cost_refused_before_native_charge",
+        "native_binding_controls_passed", "all_cases_passed")}, sort_keys=True))
     return summary["all_cases_passed"]
 
 

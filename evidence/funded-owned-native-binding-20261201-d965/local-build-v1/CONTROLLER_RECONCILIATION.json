@@ -1,0 +1,47 @@
+{
+  "schema": "trnm-owned-job-reconciliation-v1",
+  "previous_observation_preserved": "CONTROLLER_OBSERVATION.json",
+  "idempotency_key": "chain-native-owned-cost-stage1-build-d965-v1",
+  "job_id": "1a22f43013f-4d5a-2d4",
+  "reused": true,
+  "retried_launch": false,
+  "status": {
+    "at_unix_ms": 1796089431188,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a22f43013f-4d5a-2d4",
+    "launch_nonce": "5c7bbcc11d2e90c47736b21a481f8c68",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3704,
+        "stored": 3704
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "earlier_compiled_guard_sha256": "74c37b634b6662cc878b8d5d9454f87aaaf272b1dfa2f86a15e62407cd5c4a21",
+  "qualifies_later_source": false
+}

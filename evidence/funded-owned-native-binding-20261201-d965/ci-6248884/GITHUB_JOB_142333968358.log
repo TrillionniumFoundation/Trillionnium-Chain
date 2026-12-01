@@ -1,0 +1,841 @@
+﻿2026-12-01T01:54:32.6306249Z Current runner version: '2.338.2'
+2026-12-01T01:54:32.6334057Z ##[group]Runner Image Provisioner
+2026-12-01T01:54:32.6335355Z Hosted Compute Agent
+2026-12-01T01:54:32.6336004Z Version: 20261111.635
+2026-12-01T01:54:32.6336810Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T01:54:32.6337598Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T01:54:32.6338362Z Worker ID: {30eeba0d-f09b-4b76-b8a7-9653503b4443}
+2026-12-01T01:54:32.6339311Z Region: westcentralus
+2026-12-01T01:54:32.6339978Z Cloud: Azure
+2026-12-01T01:54:32.6340643Z ##[endgroup]
+2026-12-01T01:54:32.6342167Z ##[group]Operating System
+2026-12-01T01:54:32.6342862Z Ubuntu
+2026-12-01T01:54:32.6343553Z 22.04.5
+2026-12-01T01:54:32.6344138Z LTS
+2026-12-01T01:54:32.6344741Z ##[endgroup]
+2026-12-01T01:54:32.6345557Z ##[group]Runner Image
+2026-12-01T01:54:32.6346231Z Image: ubuntu-22.04
+2026-12-01T01:54:32.6346982Z Version: 20261122.372.1
+2026-12-01T01:54:32.6348332Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261122.372/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-01T01:54:32.6350023Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261122.372
+2026-12-01T01:54:32.6351086Z ##[endgroup]
+2026-12-01T01:54:32.6352401Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T01:54:32.6354754Z Contents: read
+2026-12-01T01:54:32.6355693Z Metadata: read
+2026-12-01T01:54:32.6356339Z ##[endgroup]
+2026-12-01T01:54:32.6358673Z Secret source: Actions
+2026-12-01T01:54:32.6359768Z Cache mode: write
+2026-12-01T01:54:32.6360910Z Prepare workflow directory
+2026-12-01T01:54:32.6783695Z Prepare all required actions
+2026-12-01T01:54:32.6831993Z Getting action download info
+2026-12-01T01:54:33.1136302Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T01:54:33.3120107Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-01T01:54:33.4687177Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T01:54:33.9173680Z Complete job name: supported-funded-native
+2026-12-01T01:54:34.0155360Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T01:54:34.0156611Z with:
+2026-12-01T01:54:34.0157157Z   ref: 6248884db094d913694a8e3a535730a773a2b961
+2026-12-01T01:54:34.0157892Z   persist-credentials: false
+2026-12-01T01:54:34.0162315Z   sparse-checkout: scripts
+config
+trillionnium
+evidence/funded-owned-evaluation-20261130-d965
+evidence/cell-circuit-funded-evaluation-20261123
+evidence/cell-released-pair-funded-evaluation-20261123
+evidence/cell-historical-funded-evaluation-20261123
+evidence/cell-inline-source-preflight-20261123
+evidence/pft-candidate-readback-20261128
+evidence/pft-normal-equation-readback-20261128
+evidence/pft-file-input-boundary-20261128
+evidence/pft-reference-consumption-20261128
+
+2026-12-01T01:54:34.0167197Z   repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T01:54:34.0172547Z   token: ***
+2026-12-01T01:54:34.0173054Z   ssh-strict: true
+2026-12-01T01:54:34.0173573Z   ssh-user: git
+2026-12-01T01:54:34.0174129Z   clean: true
+2026-12-01T01:54:34.0174670Z   sparse-checkout-cone-mode: true
+2026-12-01T01:54:34.0175431Z   fetch-depth: 1
+2026-12-01T01:54:34.0175958Z   fetch-tags: false
+2026-12-01T01:54:34.0176480Z   show-progress: true
+2026-12-01T01:54:34.0177011Z   lfs: false
+2026-12-01T01:54:34.0177491Z   submodules: false
+2026-12-01T01:54:34.0178019Z   set-safe-directory: true
+2026-12-01T01:54:34.0178813Z env:
+2026-12-01T01:54:34.0179340Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:54:34.0179951Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:54:34.0180473Z ##[endgroup]
+2026-12-01T01:54:34.2356961Z Syncing repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T01:54:34.2360462Z ##[group]Getting Git version info
+2026-12-01T01:54:34.2362088Z Working directory is '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-01T01:54:34.2364673Z [command]/usr/bin/git version
+2026-12-01T01:54:34.2456752Z git version 2.56.1
+2026-12-01T01:54:34.2481463Z ##[endgroup]
+2026-12-01T01:54:34.2500629Z Temporarily overriding HOME='/home/runner/work/_temp/79ae8aae-f04e-46d1-b61d-f80431fc1e2d' before making global git config changes
+2026-12-01T01:54:34.2503214Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T01:54:34.2507475Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T01:54:34.2563086Z Deleting the contents of '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-01T01:54:34.2568851Z ##[group]Initializing the repository
+2026-12-01T01:54:34.2575313Z [command]/usr/bin/git init /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T01:54:34.2697711Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T01:54:34.2700402Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T01:54:34.2704154Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T01:54:34.2706289Z hint: call:
+2026-12-01T01:54:34.2707460Z hint:
+2026-12-01T01:54:34.2708196Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T01:54:34.2708979Z hint:
+2026-12-01T01:54:34.2709699Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T01:54:34.2710892Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T01:54:34.2711982Z hint:
+2026-12-01T01:54:34.2712711Z hint: 	git branch -m <name>
+2026-12-01T01:54:34.2713563Z hint:
+2026-12-01T01:54:34.2714704Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T01:54:34.2717114Z Initialized empty Git repository in /home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/
+2026-12-01T01:54:34.2720958Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T01:54:34.2754682Z ##[endgroup]
+2026-12-01T01:54:34.2756213Z ##[group]Disabling automatic garbage collection
+2026-12-01T01:54:34.2760554Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T01:54:34.2806915Z ##[endgroup]
+2026-12-01T01:54:34.2808232Z ##[group]Setting up auth
+2026-12-01T01:54:34.2809179Z Removing SSH command configuration
+2026-12-01T01:54:34.2811070Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:54:34.2862933Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:54:34.3306952Z Removing HTTP extra header
+2026-12-01T01:54:34.3314217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:54:34.3375442Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:54:34.3667619Z Removing includeIf entries pointing to credentials config files
+2026-12-01T01:54:34.3675977Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:54:34.3726328Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:54:34.4021160Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T01:54:34.4082208Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git.path /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:34.4125774Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:34.4166602Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:34.4207653Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:34.4246077Z ##[endgroup]
+2026-12-01T01:54:34.4246996Z ##[group]Fetching the repository
+2026-12-01T01:54:34.4255583Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6248884db094d913694a8e3a535730a773a2b961
+2026-12-01T01:54:35.0632627Z From https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-01T01:54:35.0635741Z  * branch            6248884db094d913694a8e3a535730a773a2b961 -> FETCH_HEAD
+2026-12-01T01:54:35.0648012Z [command]/usr/bin/git rev-parse --verify --quiet 6248884db094d913694a8e3a535730a773a2b961^{object}
+2026-12-01T01:54:35.0691072Z 6248884db094d913694a8e3a535730a773a2b961
+2026-12-01T01:54:35.0800145Z ##[endgroup]
+2026-12-01T01:54:35.0802238Z ##[group]Determining the checkout info
+2026-12-01T01:54:35.0804610Z ##[endgroup]
+2026-12-01T01:54:35.0807357Z ##[group]Setting up sparse checkout
+2026-12-01T01:54:35.0830196Z [command]/usr/bin/git sparse-checkout set scripts config trillionnium evidence/funded-owned-evaluation-20261130-d965 evidence/cell-circuit-funded-evaluation-20261123 evidence/cell-released-pair-funded-evaluation-20261123 evidence/cell-historical-funded-evaluation-20261123 evidence/cell-inline-source-preflight-20261123 evidence/pft-candidate-readback-20261128 evidence/pft-normal-equation-readback-20261128 evidence/pft-file-input-boundary-20261128 evidence/pft-reference-consumption-20261128
+2026-12-01T01:54:35.0844370Z ##[endgroup]
+2026-12-01T01:54:35.0846365Z ##[group]Checking out the ref
+2026-12-01T01:54:35.0848431Z [command]/usr/bin/git checkout --progress --force 6248884db094d913694a8e3a535730a773a2b961
+2026-12-01T01:54:38.2143037Z Updating files:   0% (1/2597)
+2026-12-01T01:54:38.2198606Z Updating files:   1% (26/2597)
+2026-12-01T01:54:38.2215841Z Updating files:   2% (52/2597)
+2026-12-01T01:54:38.2237888Z Updating files:   3% (78/2597)
+2026-12-01T01:54:38.2273968Z Updating files:   4% (104/2597)
+2026-12-01T01:54:38.2291435Z Updating files:   5% (130/2597)
+2026-12-01T01:54:38.2563377Z Updating files:   6% (156/2597)
+2026-12-01T01:54:38.2639482Z Updating files:   7% (182/2597)
+2026-12-01T01:54:38.2652641Z Updating files:   8% (208/2597)
+2026-12-01T01:54:38.2669421Z Updating files:   9% (234/2597)
+2026-12-01T01:54:38.2691586Z Updating files:  10% (260/2597)
+2026-12-01T01:54:38.2726030Z Updating files:  11% (286/2597)
+2026-12-01T01:54:38.2756148Z Updating files:  12% (312/2597)
+2026-12-01T01:54:38.2787772Z Updating files:  13% (338/2597)
+2026-12-01T01:54:38.2813568Z Updating files:  14% (364/2597)
+2026-12-01T01:54:38.2849161Z Updating files:  15% (390/2597)
+2026-12-01T01:54:38.2878928Z Updating files:  16% (416/2597)
+2026-12-01T01:54:38.2914741Z Updating files:  17% (442/2597)
+2026-12-01T01:54:38.2944269Z Updating files:  18% (468/2597)
+2026-12-01T01:54:38.2977501Z Updating files:  19% (494/2597)
+2026-12-01T01:54:38.3014723Z Updating files:  20% (520/2597)
+2026-12-01T01:54:38.3044012Z Updating files:  21% (546/2597)
+2026-12-01T01:54:38.3070060Z Updating files:  22% (572/2597)
+2026-12-01T01:54:38.3095938Z Updating files:  23% (598/2597)
+2026-12-01T01:54:38.3126903Z Updating files:  24% (624/2597)
+2026-12-01T01:54:38.3157843Z Updating files:  25% (650/2597)
+2026-12-01T01:54:38.3191428Z Updating files:  26% (676/2597)
+2026-12-01T01:54:38.3231634Z Updating files:  27% (702/2597)
+2026-12-01T01:54:38.3264477Z Updating files:  28% (728/2597)
+2026-12-01T01:54:38.3291270Z Updating files:  29% (754/2597)
+2026-12-01T01:54:38.3321836Z Updating files:  30% (780/2597)
+2026-12-01T01:54:38.3350121Z Updating files:  31% (806/2597)
+2026-12-01T01:54:38.3385239Z Updating files:  32% (832/2597)
+2026-12-01T01:54:38.3415416Z Updating files:  33% (858/2597)
+2026-12-01T01:54:38.3441935Z Updating files:  34% (883/2597)
+2026-12-01T01:54:38.3471400Z Updating files:  35% (909/2597)
+2026-12-01T01:54:38.3506614Z Updating files:  36% (935/2597)
+2026-12-01T01:54:38.3610418Z Updating files:  37% (961/2597)
+2026-12-01T01:54:38.3638196Z Updating files:  38% (987/2597)
+2026-12-01T01:54:38.3670957Z Updating files:  39% (1013/2597)
+2026-12-01T01:54:38.3702025Z Updating files:  40% (1039/2597)
+2026-12-01T01:54:38.3735462Z Updating files:  41% (1065/2597)
+2026-12-01T01:54:38.3763691Z Updating files:  42% (1091/2597)
+2026-12-01T01:54:38.3798785Z Updating files:  43% (1117/2597)
+2026-12-01T01:54:38.3831775Z Updating files:  44% (1143/2597)
+2026-12-01T01:54:38.3863912Z Updating files:  45% (1169/2597)
+2026-12-01T01:54:38.3893101Z Updating files:  46% (1195/2597)
+2026-12-01T01:54:38.3922516Z Updating files:  47% (1221/2597)
+2026-12-01T01:54:38.3945152Z Updating files:  48% (1247/2597)
+2026-12-01T01:54:38.3962752Z Updating files:  49% (1273/2597)
+2026-12-01T01:54:38.3976468Z Updating files:  50% (1299/2597)
+2026-12-01T01:54:38.3989242Z Updating files:  51% (1325/2597)
+2026-12-01T01:54:38.4001042Z Updating files:  52% (1351/2597)
+2026-12-01T01:54:38.4014300Z Updating files:  53% (1377/2597)
+2026-12-01T01:54:38.4027158Z Updating files:  54% (1403/2597)
+2026-12-01T01:54:38.4041154Z Updating files:  55% (1429/2597)
+2026-12-01T01:54:38.4070715Z Updating files:  56% (1455/2597)
+2026-12-01T01:54:38.4106776Z Updating files:  57% (1481/2597)
+2026-12-01T01:54:38.4136998Z Updating files:  58% (1507/2597)
+2026-12-01T01:54:38.4164231Z Updating files:  59% (1533/2597)
+2026-12-01T01:54:38.4195214Z Updating files:  60% (1559/2597)
+2026-12-01T01:54:38.4223346Z Updating files:  61% (1585/2597)
+2026-12-01T01:54:38.4265677Z Updating files:  62% (1611/2597)
+2026-12-01T01:54:38.4308985Z Updating files:  63% (1637/2597)
+2026-12-01T01:54:38.4342591Z Updating files:  64% (1663/2597)
+2026-12-01T01:54:38.4388357Z Updating files:  65% (1689/2597)
+2026-12-01T01:54:38.4426205Z Updating files:  66% (1715/2597)
+2026-12-01T01:54:38.4456635Z Updating files:  67% (1740/2597)
+2026-12-01T01:54:38.4483911Z Updating files:  68% (1766/2597)
+2026-12-01T01:54:38.4513385Z Updating files:  69% (1792/2597)
+2026-12-01T01:54:38.4532961Z Updating files:  70% (1818/2597)
+2026-12-01T01:54:38.4556429Z Updating files:  71% (1844/2597)
+2026-12-01T01:54:38.4602005Z Updating files:  72% (1870/2597)
+2026-12-01T01:54:38.4638246Z Updating files:  73% (1896/2597)
+2026-12-01T01:54:38.4671684Z Updating files:  74% (1922/2597)
+2026-12-01T01:54:38.4709617Z Updating files:  75% (1948/2597)
+2026-12-01T01:54:38.4740742Z Updating files:  76% (1974/2597)
+2026-12-01T01:54:38.4772971Z Updating files:  77% (2000/2597)
+2026-12-01T01:54:38.4810572Z Updating files:  78% (2026/2597)
+2026-12-01T01:54:38.4841782Z Updating files:  79% (2052/2597)
+2026-12-01T01:54:38.4870557Z Updating files:  80% (2078/2597)
+2026-12-01T01:54:38.4906431Z Updating files:  81% (2104/2597)
+2026-12-01T01:54:38.4937154Z Updating files:  82% (2130/2597)
+2026-12-01T01:54:38.4964666Z Updating files:  83% (2156/2597)
+2026-12-01T01:54:38.4986299Z Updating files:  84% (2182/2597)
+2026-12-01T01:54:38.5012246Z Updating files:  85% (2208/2597)
+2026-12-01T01:54:38.5055346Z Updating files:  86% (2234/2597)
+2026-12-01T01:54:38.5093691Z Updating files:  87% (2260/2597)
+2026-12-01T01:54:38.5116805Z Updating files:  88% (2286/2597)
+2026-12-01T01:54:38.5133837Z Updating files:  89% (2312/2597)
+2026-12-01T01:54:38.5150745Z Updating files:  90% (2338/2597)
+2026-12-01T01:54:38.5166944Z Updating files:  91% (2364/2597)
+2026-12-01T01:54:38.5183033Z Updating files:  92% (2390/2597)
+2026-12-01T01:54:38.5199864Z Updating files:  93% (2416/2597)
+2026-12-01T01:54:38.5216566Z Updating files:  94% (2442/2597)
+2026-12-01T01:54:38.5235770Z Updating files:  95% (2468/2597)
+2026-12-01T01:54:38.5248282Z Updating files:  96% (2494/2597)
+2026-12-01T01:54:38.5260599Z Updating files:  97% (2520/2597)
+2026-12-01T01:54:38.5273367Z Updating files:  98% (2546/2597)
+2026-12-01T01:54:38.5286867Z Updating files:  99% (2572/2597)
+2026-12-01T01:54:38.5287525Z Updating files: 100% (2597/2597)
+2026-12-01T01:54:38.5288255Z Updating files: 100% (2597/2597), done.
+2026-12-01T01:54:38.5778713Z Note: switching to '6248884db094d913694a8e3a535730a773a2b961'.
+2026-12-01T01:54:38.5779096Z 
+2026-12-01T01:54:38.5779359Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T01:54:38.5779927Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T01:54:38.5780461Z state without impacting any branches by switching back to a branch.
+2026-12-01T01:54:38.5780761Z 
+2026-12-01T01:54:38.5780982Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T01:54:38.5781484Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T01:54:38.5781769Z 
+2026-12-01T01:54:38.5781915Z   git switch -c <new-branch-name>
+2026-12-01T01:54:38.5782310Z 
+2026-12-01T01:54:38.5782453Z Or undo this operation with:
+2026-12-01T01:54:38.5782639Z 
+2026-12-01T01:54:38.5782762Z   git switch -
+2026-12-01T01:54:38.5782930Z 
+2026-12-01T01:54:38.5783182Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T01:54:38.5783515Z 
+2026-12-01T01:54:38.5802768Z HEAD is now at 6248884 feat(chain): validate owned cost bindings before native development charges
+2026-12-01T01:54:38.5804261Z ##[endgroup]
+2026-12-01T01:54:38.5860143Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T01:54:38.5899191Z 6248884db094d913694a8e3a535730a773a2b961
+2026-12-01T01:54:38.5911323Z ##[group]Removing auth
+2026-12-01T01:54:38.5911720Z Removing SSH command configuration
+2026-12-01T01:54:38.5916580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:54:38.5961652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:54:38.6344580Z Removing HTTP extra header
+2026-12-01T01:54:38.6350835Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:54:38.6399367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:54:38.6786796Z Removing includeIf entries pointing to credentials config files
+2026-12-01T01:54:38.6787739Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:54:38.6824103Z includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git.path
+2026-12-01T01:54:38.6825311Z includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/worktrees/*.path
+2026-12-01T01:54:38.6825844Z includeif.gitdir:/github/workspace/.git.path
+2026-12-01T01:54:38.6826279Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T01:54:38.6835599Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git.path
+2026-12-01T01:54:38.6870550Z /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.6881903Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git.path /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.6940234Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/worktrees/*.path
+2026-12-01T01:54:38.6973994Z /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.6983244Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.7038822Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-01T01:54:38.7076633Z /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.7085838Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.7131435Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T01:54:38.7165459Z /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.7174078Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config
+2026-12-01T01:54:38.7220324Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:54:38.7613906Z Removing credentials config '/home/runner/work/_temp/git-credentials-29349110-e51f-4c57-a67c-b0ee9b391aa7.config'
+2026-12-01T01:54:38.7615623Z ##[endgroup]
+2026-12-01T01:54:38.7917483Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-01T01:54:38.7917944Z with:
+2026-12-01T01:54:38.7918184Z   python-version: 3.12.14
+2026-12-01T01:54:38.7918453Z   check-latest: false
+2026-12-01T01:54:38.7921067Z   token: ***
+2026-12-01T01:54:38.7921431Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-01T01:54:38.7921853Z   update-environment: true
+2026-12-01T01:54:38.7922125Z   allow-prereleases: false
+2026-12-01T01:54:38.7922383Z   freethreaded: false
+2026-12-01T01:54:38.7922610Z env:
+2026-12-01T01:54:38.7922841Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:54:38.7923103Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:54:38.7923354Z ##[endgroup]
+2026-12-01T01:54:38.9241134Z ##[group]Installed versions
+2026-12-01T01:54:38.9259209Z Version 3.12.14 was not found in the local cache
+2026-12-01T01:54:40.1713500Z Version 3.12.14 is available for downloading
+2026-12-01T01:54:40.1714726Z Download from "https://github.com/actions/python-versions/releases/download/3.12.14-31661455385/python-3.12.14-linux-22.04-x64.tar.gz"
+2026-12-01T01:54:41.7964016Z Extract downloaded archive
+2026-12-01T01:54:41.8102221Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/98187377-0e36-4c10-b4d6-391e5e06db30 -f /home/runner/work/_temp/5a9c51de-4fcd-4a2b-a9b7-fc5b1537fdaa
+2026-12-01T01:54:43.9283889Z Execute installation script
+2026-12-01T01:54:43.9408367Z Check if Python hostedtoolcache folder exist...
+2026-12-01T01:54:43.9417305Z Create Python 3.12.14 folder
+2026-12-01T01:54:43.9429389Z Copy Python binaries to hostedtoolcache folder
+2026-12-01T01:54:44.5565279Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-01T01:54:44.5617395Z Upgrading pip...
+2026-12-01T01:54:46.8169245Z Collecting pip
+2026-12-01T01:54:46.8932061Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-01T01:54:46.9182117Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-01T01:54:47.0170417Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 31.9 MB/s eta 0:00:00
+2026-12-01T01:54:47.0171056Z 
+2026-12-01T01:54:47.0400121Z Installing collected packages: pip
+2026-12-01T01:54:47.0400862Z Attempting uninstall: pip
+2026-12-01T01:54:47.0427870Z Found existing installation: pip 25.0.1
+2026-12-01T01:54:47.0828782Z Uninstalling pip-25.0.1:
+2026-12-01T01:54:47.0906057Z Successfully uninstalled pip-25.0.1
+2026-12-01T01:54:48.2300096Z Successfully installed pip-26.3
+2026-12-01T01:54:48.2992866Z Create complete file
+2026-12-01T01:54:48.3034039Z Successfully set up CPython (3.12.14)
+2026-12-01T01:54:48.3035699Z ##[endgroup]
+2026-12-01T01:54:48.3251394Z ##[group]Run python3 -I -B - <<'PY'
+2026-12-01T01:54:48.3252053Z [36;1mpython3 -I -B - <<'PY'[0m
+2026-12-01T01:54:48.3252461Z [36;1mimport json, os, pathlib, platform, subprocess[0m
+2026-12-01T01:54:48.3252865Z [36;1mout = pathlib.Path(os.environ["WORK_ROOT"])[0m
+2026-12-01T01:54:48.3253221Z [36;1mout.mkdir(exist_ok=False)[0m
+2026-12-01T01:54:48.3253545Z [36;1mfor name in ("controls", "install"):[0m
+2026-12-01T01:54:48.3253869Z [36;1m    (out / name).mkdir()[0m
+2026-12-01T01:54:48.3254302Z [36;1mvalues = dict(WORK_ROOT=str(out), TRNM_DEV_FUNDED_CONTROL_ROOT=str(out / "controls"),[0m
+2026-12-01T01:54:48.3255162Z [36;1m              CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"))[0m
+2026-12-01T01:54:48.3255720Z [36;1mwith open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:[0m
+2026-12-01T01:54:48.3256146Z [36;1m    for key, value in values.items():[0m
+2026-12-01T01:54:48.3256512Z [36;1m        stream.write(f"{key}={value}\n")[0m
+2026-12-01T01:54:48.3256904Z [36;1mcommand = ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"][0m
+2026-12-01T01:54:48.3257408Z [36;1mresult = subprocess.run(command, capture_output=True, text=True, timeout=10)[0m
+2026-12-01T01:54:48.3258044Z [36;1mrecord = dict(source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),[0m
+2026-12-01T01:54:48.3258684Z [36;1m              python=platform.python_version(), kernel=platform.release(),[0m
+2026-12-01T01:54:48.3259299Z [36;1m              command=command, returncode=result.returncode, stdout=result.stdout, stderr=result.stderr,[0m
+2026-12-01T01:54:48.3259903Z [36;1m              host_policy_modified=False, probe_qualifies_native_payment=False)[0m
+2026-12-01T01:54:48.3260476Z [36;1m(out / "ENVIRONMENT.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")[0m
+2026-12-01T01:54:48.3260963Z [36;1mprint(json.dumps(record, sort_keys=True))[0m
+2026-12-01T01:54:48.3261306Z [36;1mraise SystemExit(result.returncode)[0m
+2026-12-01T01:54:48.3261606Z [36;1mPY[0m
+2026-12-01T01:54:48.3470537Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:54:48.3470864Z env:
+2026-12-01T01:54:48.3471160Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:54:48.3471434Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:54:48.3471744Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.3472213Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:54:48.3472653Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.3473085Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.3473493Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.3473889Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:54:48.3474321Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:54:48.3474682Z ##[endgroup]
+2026-12-01T01:54:48.5935732Z {"command": ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"], "host_policy_modified": false, "kernel": "6.8.0-1073-azure", "probe_qualifies_native_payment": false, "python": "3.12.14", "returncode": 0, "source_commit": "6248884db094d913694a8e3a535730a773a2b961", "stderr": "", "stdout": ""}
+2026-12-01T01:54:48.6047084Z ##[group]Run bash scripts/project-preflight.sh --audit
+2026-12-01T01:54:48.6047518Z [36;1mbash scripts/project-preflight.sh --audit[0m
+2026-12-01T01:54:48.6047965Z [36;1mpython3 -B scripts/refresh_distributed_source_inventory.py --check[0m
+2026-12-01T01:54:48.6048471Z [36;1mpython3 -B -m unittest discover -s scripts -p 'test_dev_*.py' -v[0m
+2026-12-01T01:54:48.6048944Z [36;1mpython3 -B -m unittest discover -s scripts -p 'test_pft_*.py' -v[0m
+2026-12-01T01:54:48.6049315Z [36;1mgit diff --exit-code[0m
+2026-12-01T01:54:48.6119406Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:54:48.6119708Z env:
+2026-12-01T01:54:48.6119941Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:54:48.6120217Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:54:48.6120518Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.6121192Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:54:48.6121638Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.6122114Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.6122504Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:54:48.6122893Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:54:48.6123305Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:54:48.6123815Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T01:54:48.6124359Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T01:54:48.6125099Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T01:54:48.6125510Z ##[endgroup]
+2026-12-01T01:54:48.8366323Z {"result": "PASS", "mode": "--audit", "project": "trillionnium-chain", "packages": 26, "branch": "", "remote_policy_mutated": false}
+2026-12-01T01:54:49.1361199Z distributed source inventory: PASS
+2026-12-01T01:54:49.8292258Z test_admission_cpu_cap_is_an_exact_positive_integer (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_admission_cpu_cap_is_an_exact_positive_integer) ... ok
+2026-12-01T01:54:49.8404047Z test_exact_cpu_cap_boundary_preserves_structural_scope (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_exact_cpu_cap_boundary_preserves_structural_scope) ... ok
+2026-12-01T01:54:49.8461007Z test_measured_cpu_cannot_exceed_the_rehashed_admission_cap (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_measured_cpu_cannot_exceed_the_rehashed_admission_cap) ... ok
+2026-12-01T01:54:49.8535589Z test_rehashed_retention_cannot_differ_from_original_paired_request (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_rehashed_retention_cannot_differ_from_original_paired_request) ... ok
+2026-12-01T01:54:49.8610906Z test_rehashed_timeout_cannot_differ_from_original_paired_request (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_rehashed_timeout_cannot_differ_from_original_paired_request) ... ok
+2026-12-01T01:54:49.8631276Z test_counts_and_delta_must_agree_with_original_rows (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_counts_and_delta_must_agree_with_original_rows) ... ok
+2026-12-01T01:54:49.8635753Z test_local_regrade_uses_answer_and_expected_structure (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_local_regrade_uses_answer_and_expected_structure) ... ok
+2026-12-01T01:54:50.7945813Z test_public_cli_excludes_ledger_material_in_both_modes (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_public_cli_excludes_ledger_material_in_both_modes) ... ok
+2026-12-01T01:54:51.2636161Z test_public_cli_still_rejects_a_tampered_fee_before_output (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_public_cli_still_rejects_a_tampered_fee_before_output) ... ok
+2026-12-01T01:54:51.2640499Z test_public_summary_does_not_inherit_nested_private_fields (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_public_summary_does_not_inherit_nested_private_fields) ... ok
+2026-12-01T01:54:51.2713516Z test_raw_candidate_prediction_cannot_be_replaced_by_parents (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_raw_candidate_prediction_cannot_be_replaced_by_parents) ... ok
+2026-12-01T01:54:51.2827852Z test_regrade_original_paid_engineering_pairs (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_regrade_original_paid_engineering_pairs) ... ok
+2026-12-01T01:54:51.2896950Z test_replacing_signed_arbitration_with_delivery_is_refused (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_replacing_signed_arbitration_with_delivery_is_refused) ... ok
+2026-12-01T01:54:51.2953048Z test_retained_evaluation_and_fee (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_retained_evaluation_and_fee) ... ok
+2026-12-01T01:54:51.2954982Z test_retained_no_update_preflight_has_no_paid_score (test_dev_circuit_evaluation.DevelopmentEvaluationTests.test_retained_no_update_preflight_has_no_paid_score) ... ok
+2026-12-01T01:54:51.2977681Z test_historical_fee_replays_with_zero_future_users (test_dev_circuit_evaluation.HistoricalServiceTests.test_historical_fee_replays_with_zero_future_users) ... ok
+2026-12-01T01:54:51.3012404Z test_seen_task_cannot_be_relabelled_future (test_dev_circuit_evaluation.HistoricalServiceTests.test_seen_task_cannot_be_relabelled_future) ... ok
+2026-12-01T01:54:51.3238196Z test_changed_logs_request_or_counters_are_refused (test_dev_evaluation_attempt.EvaluationAttemptTests.test_changed_logs_request_or_counters_are_refused) ... ok
+2026-12-01T01:54:51.3503745Z test_concurrent_loser_cannot_publish_the_active_owners_terminal_receipt (test_dev_evaluation_attempt.EvaluationAttemptTests.test_concurrent_loser_cannot_publish_the_active_owners_terminal_receipt) ... ok
+2026-12-01T01:54:51.3710782Z test_cost_family_must_match_original_admission_even_with_matching_receipt_pin (test_dev_evaluation_attempt.EvaluationAttemptTests.test_cost_family_must_match_original_admission_even_with_matching_receipt_pin) ... ok
+2026-12-01T01:54:51.8223525Z test_distinct_concurrent_jobs_do_not_share_cpu_cost (test_dev_evaluation_attempt.EvaluationAttemptTests.test_distinct_concurrent_jobs_do_not_share_cpu_cost) ... ok
+2026-12-01T01:54:51.8233149Z test_existing_intent_blocks_launch_without_fabricating_a_terminal_state (test_dev_evaluation_attempt.EvaluationAttemptTests.test_existing_intent_blocks_launch_without_fabricating_a_terminal_state) ... ok
+2026-12-01T01:54:51.8258440Z test_existing_logs_do_not_create_an_intent_or_terminal_receipt (test_dev_evaluation_attempt.EvaluationAttemptTests.test_existing_logs_do_not_create_an_intent_or_terminal_receipt) ... ok
+2026-12-01T01:54:51.8466357Z test_failed_child_retains_its_cost_and_original_exit (test_dev_evaluation_attempt.EvaluationAttemptTests.test_failed_child_retains_its_cost_and_original_exit) ... ok
+2026-12-01T01:54:51.8479756Z test_failed_launch_is_unknown_execution_not_success_or_zero_cost (test_dev_evaluation_attempt.EvaluationAttemptTests.test_failed_launch_is_unknown_execution_not_success_or_zero_cost) ... ok
+2026-12-01T01:54:51.8484650Z test_historical_cost_remains_incomplete_without_a_new_attempt (test_dev_evaluation_attempt.EvaluationAttemptTests.test_historical_cost_remains_incomplete_without_a_new_attempt) ... ok
+2026-12-01T01:54:51.8504584Z test_interrupted_wait_cleans_up_and_preserves_original_exception (test_dev_evaluation_attempt.EvaluationAttemptTests.test_interrupted_wait_cleans_up_and_preserves_original_exception) ... ok
+2026-12-01T01:54:51.8760860Z test_large_stdout_and_stderr_are_file_backed_without_pipe_deadlock (test_dev_evaluation_attempt.EvaluationAttemptTests.test_large_stdout_and_stderr_are_file_backed_without_pipe_deadlock) ... ok
+2026-12-01T01:54:51.8972798Z test_lost_wait_ownership_stays_unknown_and_never_signals_reusable_pid (test_dev_evaluation_attempt.EvaluationAttemptTests.test_lost_wait_ownership_stays_unknown_and_never_signals_reusable_pid) ... ok
+2026-12-01T01:54:51.9177665Z test_new_attempt_cannot_be_relabelled_as_cost_v2 (test_dev_evaluation_attempt.EvaluationAttemptTests.test_new_attempt_cannot_be_relabelled_as_cost_v2) ... ok
+2026-12-01T01:54:51.9387837Z test_original_v2_cost_reads_with_original_nonisolated_scope (test_dev_evaluation_attempt.EvaluationAttemptTests.test_original_v2_cost_reads_with_original_nonisolated_scope) ... ok
+2026-12-01T01:54:51.9402073Z test_output_collision_after_intent_does_not_write_terminal_receipt (test_dev_evaluation_attempt.EvaluationAttemptTests.test_output_collision_after_intent_does_not_write_terminal_receipt) ... ok
+2026-12-01T01:54:52.4433558Z test_real_wall_timeout_stops_owned_process_group_and_retains_failure (test_dev_evaluation_attempt.EvaluationAttemptTests.test_real_wall_timeout_stops_owned_process_group_and_retains_failure) ... ok
+2026-12-01T01:54:52.4642490Z test_recording_error_does_not_hide_original_child_failure (test_dev_evaluation_attempt.EvaluationAttemptTests.test_recording_error_does_not_hide_original_child_failure) ... ok
+2026-12-01T01:54:52.4865245Z test_scope_upgrades_boolean_exit_and_failed_receipts_are_refused (test_dev_evaluation_attempt.EvaluationAttemptTests.test_scope_upgrades_boolean_exit_and_failed_receipts_are_refused) ... ok
+2026-12-01T01:54:52.5071948Z test_second_attempt_cannot_overwrite_or_reexecute (test_dev_evaluation_attempt.EvaluationAttemptTests.test_second_attempt_cannot_overwrite_or_reexecute) ... ok
+2026-12-01T01:54:52.5293599Z test_success_cannot_continue_without_recorded_cost (test_dev_evaluation_attempt.EvaluationAttemptTests.test_success_cannot_continue_without_recorded_cost) ... /opt/hostedtoolcache/Python/3.12.14/x64/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 2270 is still running
+2026-12-01T01:54:52.5295772Z   _warn("subprocess %s is still running" % self.pid,
+2026-12-01T01:54:52.5501151Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-01T01:54:52.5501838Z ok
+2026-12-01T01:54:52.5708995Z test_success_records_actual_logs_and_scoped_counters (test_dev_evaluation_attempt.EvaluationAttemptTests.test_success_records_actual_logs_and_scoped_counters) ... ok
+2026-12-01T01:54:52.5715344Z test_unknown_cost_namespace_or_historical_completeness_cannot_bypass_attempt_gate (test_dev_evaluation_attempt.EvaluationAttemptTests.test_unknown_cost_namespace_or_historical_completeness_cannot_bypass_attempt_gate) ... ok
+2026-12-01T01:54:52.5731579Z test_unsupported_meter_and_invalid_timeout_do_not_launch (test_dev_evaluation_attempt.EvaluationAttemptTests.test_unsupported_meter_and_invalid_timeout_do_not_launch) ... ok
+2026-12-01T01:54:52.5939902Z test_v3_cannot_downgrade_to_v1_even_after_rehashing_untrusted_cost_bytes (test_dev_evaluation_attempt.EvaluationAttemptTests.test_v3_cannot_downgrade_to_v1_even_after_rehashing_untrusted_cost_bytes) ... ok
+2026-12-01T01:54:52.9440113Z test_waited_descendant_cpu_is_included_without_popen_double_reap (test_dev_evaluation_attempt.EvaluationAttemptTests.test_waited_descendant_cpu_is_included_without_popen_double_reap) ... ok
+2026-12-01T01:54:52.9644190Z test_late_final_clock_records_failure_without_signalling_reaped_pid (test_dev_evaluation_attempt.EvaluationDeadlineTests.test_late_final_clock_records_failure_without_signalling_reaped_pid) ... ok
+2026-12-01T01:54:52.9855985Z test_late_post_reap_check_keeps_exit_code_and_marks_failed (test_dev_evaluation_attempt.EvaluationDeadlineTests.test_late_post_reap_check_keeps_exit_code_and_marks_failed) ... ok
+2026-12-01T01:54:53.0064369Z test_late_timeout_preserves_failure_when_terminal_recording_also_fails (test_dev_evaluation_attempt.EvaluationDeadlineTests.test_late_timeout_preserves_failure_when_terminal_recording_also_fails) ... ok
+2026-12-01T01:54:53.0289322Z test_readback_accepts_exact_boundary_without_authentication_upgrade (test_dev_evaluation_attempt.EvaluationDeadlineTests.test_readback_accepts_exact_boundary_without_authentication_upgrade) ... ok
+2026-12-01T01:54:53.0514361Z test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins (test_dev_evaluation_attempt.EvaluationDeadlineTests.test_readback_rejects_over_deadline_success_even_with_consistent_rehashed_pins) ... ok
+2026-12-01T01:54:53.0589887Z test_both_payment_records_bind_beneficiary_amount_subject_and_source (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_both_payment_records_bind_beneficiary_amount_subject_and_source) ... ok
+2026-12-01T01:54:53.0611448Z test_delivery_and_arbitration_payloads_are_compared_not_just_hashed (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_delivery_and_arbitration_payloads_are_compared_not_just_hashed) ... ok
+2026-12-01T01:54:53.0625500Z test_exact_observation_structure_is_retained (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_exact_observation_structure_is_retained) ... ok
+2026-12-01T01:54:53.0631674Z test_matching_json_claims_still_require_the_original_producer_identity (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_matching_json_claims_still_require_the_original_producer_identity) ... ok
+2026-12-01T01:54:53.0637493Z test_owner_operation_is_not_reservation_transaction_identity (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_owner_operation_is_not_reservation_transaction_identity) ... ok
+2026-12-01T01:54:53.0642946Z test_payer_cannot_also_be_the_arbitrator (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_payer_cannot_also_be_the_arbitrator) ... ok
+2026-12-01T01:54:53.0698826Z test_payment_anchor_continuity_and_delivery_relationships (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_payment_anchor_continuity_and_delivery_relationships) ... ok
+2026-12-01T01:54:53.0785197Z test_rehashed_fee_claim_cannot_override_unchanged_signed_wire (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_rehashed_fee_claim_cannot_override_unchanged_signed_wire) ... ok
+2026-12-01T01:54:53.0879183Z test_reservation_wire_framing_context_and_bounds (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_reservation_wire_framing_context_and_bounds) ... ok
+2026-12-01T01:54:53.0916296Z test_strict_membership_zero_and_scope_statements (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_strict_membership_zero_and_scope_statements) ... ok
+2026-12-01T01:54:53.0925298Z test_structurally_matching_signature_bytes_never_claim_verification (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_structurally_matching_signature_bytes_never_claim_verification) ... ok
+2026-12-01T01:54:53.1056840Z test_three_original_captures_keep_structural_results_without_authority (test_dev_evaluation_payment.DevelopmentPaymentBindingsTests.test_three_original_captures_keep_structural_results_without_authority) ... ok
+2026-12-01T01:54:53.8198355Z test_actual_execute_accounts_for_detached_unreaped_descendant (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_execute_accounts_for_detached_unreaped_descendant) ... ok
+2026-12-01T01:54:54.2690687Z test_actual_failed_execution_is_retained_without_legacy_fallback (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_failed_execution_is_retained_without_legacy_fallback) ... ok
+2026-12-01T01:54:55.2351410Z test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_concurrent_funded_collectors_do_not_bill_or_reap_a_sibling) ... ok
+2026-12-01T01:54:55.9771205Z test_detached_cpu_above_original_cap_refuses_cost_and_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_detached_cpu_above_original_cap_refuses_cost_and_delivery) ... ok
+2026-12-01T01:54:56.2231841Z test_isolated_payload_still_runs_unbound_installed_site_startup (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_isolated_payload_still_runs_unbound_installed_site_startup) ... ok
+2026-12-01T01:54:56.3043779Z test_model_evaluation_source_and_contract_wire_must_match_reservation (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_model_evaluation_source_and_contract_wire_must_match_reservation) ... ok
+2026-12-01T01:54:56.3121581Z test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_new_admission_cannot_downgrade_cost_or_dispatch_legacy_request) ... ok
+2026-12-01T01:54:56.9486122Z test_original_style_cold_exec_imports_the_retained_package (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_original_style_cold_exec_imports_the_retained_package) ... ok
+2026-12-01T01:54:59.0247777Z test_original_wall_deadline_reaps_only_owned_detached_processes (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_original_wall_deadline_reaps_only_owned_detached_processes) ... ok
+2026-12-01T01:54:59.6863839Z test_policy_preserves_real_venv_invocation_and_configuration (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_policy_preserves_real_venv_invocation_and_configuration) ... ok
+2026-12-01T01:55:00.3505691Z test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_rehashed_cost_cannot_swap_collector_cpu_or_funded_request) ... ok
+2026-12-01T01:55:00.3841527Z test_reserved_admission_and_policy_changes_refuse_before_any_launch (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_reserved_admission_and_policy_changes_refuse_before_any_launch) ... ok
+2026-12-01T01:55:01.0766841Z test_source_changed_during_execution_keeps_failure_and_no_delivery (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_source_changed_during_execution_keeps_failure_and_no_delivery) ... ok
+2026-12-01T01:55:01.0774584Z test_missing_or_unbound_exposure_refuses (test_dev_intake_evaluation.CandidateManifestExposureTests.test_missing_or_unbound_exposure_refuses) ... ok
+2026-12-01T01:55:01.0787080Z test_private_inline_commitment_is_verified_without_exporting_training_records (test_dev_intake_evaluation.CandidateManifestExposureTests.test_private_inline_commitment_is_verified_without_exporting_training_records) ... ok
+2026-12-01T01:55:01.0794339Z test_no_update_and_changed_original_report_cannot_authorize_paid_work (test_dev_intake_evaluation.OriginalOwnerRetentionTests.test_no_update_and_changed_original_report_cannot_authorize_paid_work) ... ok
+2026-12-01T01:55:01.0799097Z test_only_new_owner_release_requires_the_witnessed_qualification_digest (test_dev_intake_evaluation.OriginalOwnerRetentionTests.test_only_new_owner_release_requires_the_witnessed_qualification_digest) ... ok
+2026-12-01T01:55:01.0864293Z test_mutated_scope_catalog_or_exact_request_bytes (test_dev_intake_evaluation.ReleasedEvaluationTests.test_mutated_scope_catalog_or_exact_request_bytes) ... ok
+2026-12-01T01:55:01.0922201Z test_same_release_request_after_reopen (test_dev_intake_evaluation.ReleasedEvaluationTests.test_same_release_request_after_reopen) ... ok
+2026-12-01T01:55:01.0928064Z test_wrong_external_reference_or_release_join (test_dev_intake_evaluation.ReleasedEvaluationTests.test_wrong_external_reference_or_release_join) ... ok
+2026-12-01T01:55:01.0966349Z test_complete_inputs_with_runtime_mismatch_refuse_before_model_preflight (test_dev_loop_identity.LoopIdentityTests.test_complete_inputs_with_runtime_mismatch_refuse_before_model_preflight) ... ok
+2026-12-01T01:55:01.0974637Z test_each_executable_component_must_match_observed_runtime (test_dev_loop_identity.LoopIdentityTests.test_each_executable_component_must_match_observed_runtime) ... ok
+2026-12-01T01:55:01.0981400Z test_historical_paid_evaluation_cannot_acquire_v2_consumer_authority (test_dev_loop_identity.LoopIdentityTests.test_historical_paid_evaluation_cannot_acquire_v2_consumer_authority) ... ok
+2026-12-01T01:55:01.0986829Z test_incomplete_bound_request_refused_before_snapshot_or_execution (test_dev_loop_identity.LoopIdentityTests.test_incomplete_bound_request_refused_before_snapshot_or_execution) ... ok
+2026-12-01T01:55:01.0990223Z test_matching_reader_and_actual_runtime (test_dev_loop_identity.LoopIdentityTests.test_matching_reader_and_actual_runtime) ... ok
+2026-12-01T01:55:01.1001273Z test_no_namespace_or_claim_upgrade (test_dev_loop_identity.LoopIdentityTests.test_no_namespace_or_claim_upgrade) ... ok
+2026-12-01T01:55:01.1012520Z test_retargeted_release_is_rejected_even_if_its_own_digest_is_recomputed (test_dev_loop_identity.LoopIdentityTests.test_retargeted_release_is_rejected_even_if_its_own_digest_is_recomputed) ... ok
+2026-12-01T01:55:01.1015476Z test_v1_study_guard_stays_fixed_and_v2_requires_explicit_study (test_dev_loop_identity.LoopIdentityTests.test_v1_study_guard_stays_fixed_and_v2_requires_explicit_study) ... ok
+2026-12-01T01:55:01.4100595Z test_actual_collector_identity_cannot_be_replaced_by_another_pid (test_dev_owned_evaluation.OwnedEvaluationTests.test_actual_collector_identity_cannot_be_replaced_by_another_pid) ... ok
+2026-12-01T01:55:01.7435233Z test_caller_status_clock_and_boot_cannot_be_omitted_or_substituted (test_dev_owned_evaluation.OwnedEvaluationTests.test_caller_status_clock_and_boot_cannot_be_omitted_or_substituted) ... ok
+2026-12-01T01:55:01.7691905Z test_cancellation_preserves_original_exception_and_never_completes (test_dev_owned_evaluation.OwnedEvaluationTests.test_cancellation_preserves_original_exception_and_never_completes) ... ok
+2026-12-01T01:55:02.5255633Z test_distinct_concurrent_collectors_preserve_sibling_wait_and_cpu_ownership (test_dev_owned_evaluation.OwnedEvaluationTests.test_distinct_concurrent_collectors_preserve_sibling_wait_and_cpu_ownership) ... ok
+2026-12-01T01:55:03.4769393Z test_explicit_wall_cap_reaps_detached_child_after_root_exits (test_dev_owned_evaluation.OwnedEvaluationTests.test_explicit_wall_cap_reaps_detached_child_after_root_exits) ... ok
+2026-12-01T01:55:03.4916796Z test_failed_launch_preserves_unknown_cost_and_original_error (test_dev_owned_evaluation.OwnedEvaluationTests.test_failed_launch_preserves_unknown_cost_and_original_error) ... ok
+2026-12-01T01:55:03.7630612Z test_failed_root_keeps_original_status_and_confirmed_reaping (test_dev_owned_evaluation.OwnedEvaluationTests.test_failed_root_keeps_original_status_and_confirmed_reaping) ... ok
+2026-12-01T01:55:04.0645510Z test_killed_collector_is_unknown_and_never_inferred_from_empty_processes (test_dev_owned_evaluation.OwnedEvaluationTests.test_killed_collector_is_unknown_and_never_inferred_from_empty_processes) ... ok
+2026-12-01T01:55:04.3485891Z test_late_publication_marker_refuses_handoff_without_altering_old_record (test_dev_owned_evaluation.OwnedEvaluationTests.test_late_publication_marker_refuses_handoff_without_altering_old_record) ... ok
+2026-12-01T01:55:04.7212245Z test_missing_post_launch_identity_reaps_owned_pid_but_keeps_unknown (test_dev_owned_evaluation.OwnedEvaluationTests.test_missing_post_launch_identity_reaps_owned_pid_but_keeps_unknown) ... ok
+2026-12-01T01:55:04.7230124Z test_missing_profile_limits_types_and_unknown_fields_refuse_before_launch (test_dev_owned_evaluation.OwnedEvaluationTests.test_missing_profile_limits_types_and_unknown_fields_refuse_before_launch) ... ok
+2026-12-01T01:55:04.7365471Z test_one_nanosecond_profile_expires_without_rebasing_or_dispatch (test_dev_owned_evaluation.OwnedEvaluationTests.test_one_nanosecond_profile_expires_without_rebasing_or_dispatch) ... ok
+2026-12-01T01:55:04.7369636Z test_profile_decoder_rejects_duplicate_keys_and_nonfinite_values (test_dev_owned_evaluation.OwnedEvaluationTests.test_profile_decoder_rejects_duplicate_keys_and_nonfinite_values) ... ok
+2026-12-01T01:55:04.7619103Z test_profile_request_command_and_source_pins_are_independently_frozen (test_dev_owned_evaluation.OwnedEvaluationTests.test_profile_request_command_and_source_pins_are_independently_frozen) ... ok
+2026-12-01T01:55:05.6948158Z test_readback_crossing_original_wall_cap_cannot_publish_success (test_dev_owned_evaluation.OwnedEvaluationTests.test_readback_crossing_original_wall_cap_cannot_publish_success) ... ok
+2026-12-01T01:55:05.9813228Z test_rehashed_collector_deadline_cannot_replace_original_operator_cap (test_dev_owned_evaluation.OwnedEvaluationTests.test_rehashed_collector_deadline_cannot_replace_original_operator_cap) ... ok
+2026-12-01T01:55:06.2661287Z test_repeated_output_cannot_overwrite_or_redispatch (test_dev_owned_evaluation.OwnedEvaluationTests.test_repeated_output_cannot_overwrite_or_redispatch) ... ok
+2026-12-01T01:55:06.7811060Z test_root_early_exit_waits_for_detached_adopted_descendant (test_dev_owned_evaluation.OwnedEvaluationTests.test_root_early_exit_waits_for_detached_adopted_descendant) ... ok
+2026-12-01T01:55:07.0660183Z test_success_has_actual_terminal_handoff_but_no_funded_or_final_use_right (test_dev_owned_evaluation.OwnedEvaluationTests.test_success_has_actual_terminal_handoff_but_no_funded_or_final_use_right) ... ok
+2026-12-01T01:55:07.3392997Z test_supervisor_refuses_ambient_python_sitecustomize (test_dev_owned_evaluation.OwnedEvaluationTests.test_supervisor_refuses_ambient_python_sitecustomize) ... ok
+2026-12-01T01:55:07.6134982Z test_unknown_fields_cost_relabel_and_authority_upgrades_are_refused (test_dev_owned_evaluation.OwnedEvaluationTests.test_unknown_fields_cost_relabel_and_authority_upgrades_are_refused) ... ok
+2026-12-01T01:55:07.6218690Z test_extra_unlisted_artifact_refuses_before_model_preflight (test_dev_runtime_artifacts.ArtifactBoundTests.test_extra_unlisted_artifact_refuses_before_model_preflight) ... ok
+2026-12-01T01:55:07.6275900Z test_manifest_rejects_traversal_symlink_size_bool_and_duplicate_path (test_dev_runtime_artifacts.ArtifactBoundTests.test_manifest_rejects_traversal_symlink_size_bool_and_duplicate_path) ... ok
+2026-12-01T01:55:07.6328158Z test_matching_artifact_identity_does_not_claim_complete_runtime (test_dev_runtime_artifacts.ArtifactBoundTests.test_matching_artifact_identity_does_not_claim_complete_runtime) ... ok
+2026-12-01T01:55:07.6385867Z test_missing_root_namespace_downgrade_and_claim_upgrade_refuse (test_dev_runtime_artifacts.ArtifactBoundTests.test_missing_root_namespace_downgrade_and_claim_upgrade_refuse) ... ok
+2026-12-01T01:55:07.6435993Z test_missing_safe_directory_operations_refuses_before_open (test_dev_runtime_artifacts.ArtifactBoundTests.test_missing_safe_directory_operations_refuses_before_open) ... ok
+2026-12-01T01:55:07.6492713Z test_parent_replaced_at_leaf_open_never_opens_external_file (test_dev_runtime_artifacts.ArtifactBoundTests.test_parent_replaced_at_leaf_open_never_opens_external_file) ... ok
+2026-12-01T01:55:07.6668653Z test_prepare_and_live_recheck_use_owned_v5_and_actual_bytes (test_dev_runtime_artifacts.ArtifactBoundTests.test_prepare_and_live_recheck_use_owned_v5_and_actual_bytes) ... ok
+2026-12-01T01:55:07.6739264Z test_unrelated_copied_material_cannot_substitute_installed_distribution (test_dev_runtime_artifacts.ArtifactBoundTests.test_unrelated_copied_material_cannot_substitute_installed_distribution) ... ok
+2026-12-01T01:55:07.6751841Z test_additional_authority_claims_and_omitted_scope_are_refused (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_additional_authority_claims_and_omitted_scope_are_refused) ... ok
+2026-12-01T01:55:07.6761371Z test_custom_receipt_is_never_reported_as_independently_regraded (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_custom_receipt_is_never_reported_as_independently_regraded) ... ok
+2026-12-01T01:55:07.6784278Z test_duplicate_source_paths_cannot_be_collapsed_into_a_mapping (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_duplicate_source_paths_cannot_be_collapsed_into_a_mapping) ... ok
+2026-12-01T01:55:07.6795221Z test_missing_source_or_an_unordered_hash_set_cannot_claim_bound_regrading (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_missing_source_or_an_unordered_hash_set_cannot_claim_bound_regrading) ... ok
+2026-12-01T01:55:07.6808353Z test_original_retained_answer_keeps_its_exact_source_and_score (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_original_retained_answer_keeps_its_exact_source_and_score) ... ok
+2026-12-01T01:55:07.6818612Z test_other_package_modules_cannot_replace_the_registered_json_verifier (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_other_package_modules_cannot_replace_the_registered_json_verifier) ... ok
+2026-12-01T01:55:07.6830673Z test_scope_flags_cannot_be_upgraded_even_with_a_recomputed_receipt (test_dev_semantic_receipts.SemanticReceiptBindingsTests.test_scope_flags_cannot_be_upgraded_even_with_a_recomputed_receipt) ... ok
+2026-12-01T01:55:07.6831419Z 
+2026-12-01T01:55:07.6831603Z ----------------------------------------------------------------------
+2026-12-01T01:55:07.6832001Z Ran 123 tests in 17.875s
+2026-12-01T01:55:07.6832163Z 
+2026-12-01T01:55:07.6832249Z OK
+2026-12-01T01:55:08.5582097Z test_bounded_input_and_explicit_cli_expectations (test_pft_candidate_readback.PftCandidateTests.test_bounded_input_and_explicit_cli_expectations) ... ok
+2026-12-01T01:55:08.5596284Z test_contract_epoch_or_feature_semantics_cannot_be_self_retargeted (test_pft_candidate_readback.PftCandidateTests.test_contract_epoch_or_feature_semantics_cannot_be_self_retargeted) ... ok
+2026-12-01T01:55:08.5600211Z test_contract_object_must_match_its_original_canonical_text (test_pft_candidate_readback.PftCandidateTests.test_contract_object_must_match_its_original_canonical_text) ... ok
+2026-12-01T01:55:08.5603161Z test_duplicate_root_key_is_not_silently_last_value_wins (test_pft_candidate_readback.PftCandidateTests.test_duplicate_root_key_is_not_silently_last_value_wins) ... ok
+2026-12-01T01:55:08.5610666Z test_each_independent_pin_is_required (test_pft_candidate_readback.PftCandidateTests.test_each_independent_pin_is_required) ... ok
+2026-12-01T01:55:08.5613367Z test_exact_candidate_bytes_do_not_accept_whitespace_rewrite (test_pft_candidate_readback.PftCandidateTests.test_exact_candidate_bytes_do_not_accept_whitespace_rewrite) ... ok
+2026-12-01T01:55:08.5617112Z test_exact_synthetic_candidate_matches_without_authority (test_pft_candidate_readback.PftCandidateTests.test_exact_synthetic_candidate_matches_without_authority) ... ok
+2026-12-01T01:55:08.5621994Z test_extra_authority_field_and_schema_or_encoding_upgrades_refuse (test_pft_candidate_readback.PftCandidateTests.test_extra_authority_field_and_schema_or_encoding_upgrades_refuse) ... ok
+2026-12-01T01:55:08.5628293Z test_fixed_ieee754_little_endian_row_order_and_signed_zero (test_pft_candidate_readback.PftCandidateTests.test_fixed_ieee754_little_endian_row_order_and_signed_zero) ... ok
+2026-12-01T01:55:08.5637016Z test_head_revision_order_duplicates_and_contract_are_checked (test_pft_candidate_readback.PftCandidateTests.test_head_revision_order_duplicates_and_contract_are_checked) ... ok
+2026-12-01T01:55:08.5640021Z test_noncanonical_or_duplicate_nested_contract_refuses (test_pft_candidate_readback.PftCandidateTests.test_noncanonical_or_duplicate_nested_contract_refuses) ... ok
+2026-12-01T01:55:08.5646982Z test_nonfinite_json_and_overflowed_real_refuse (test_pft_candidate_readback.PftCandidateTests.test_nonfinite_json_and_overflowed_real_refuse) ... ok
+2026-12-01T01:55:08.5650589Z test_recomputed_candidate_digest_cannot_hide_different_weight (test_pft_candidate_readback.PftCandidateTests.test_recomputed_candidate_digest_cannot_hide_different_weight) ... ok
+2026-12-01T01:55:08.5663811Z test_research_contract_limits_and_native_family_substitution_refuse (test_pft_candidate_readback.PftCandidateTests.test_research_contract_limits_and_native_family_substitution_refuse) ... ok
+2026-12-01T01:55:08.5678687Z test_strict_count_shape_and_weight_scalar_types (test_pft_candidate_readback.PftCandidateTests.test_strict_count_shape_and_weight_scalar_types) ... ok
+2026-12-01T01:55:08.5686621Z test_final_symlink_refuses_even_with_regular_target (test_pft_file_inputs.FileInputTests.test_final_symlink_refuses_even_with_regular_target) ... ok
+2026-12-01T01:55:08.5692301Z test_independent_candidate_digest_still_refuses_changed_bytes (test_pft_file_inputs.FileInputTests.test_independent_candidate_digest_still_refuses_changed_bytes) ... ok
+2026-12-01T01:55:08.5698921Z test_oversized_regular_file_refuses_before_data_read (test_pft_file_inputs.FileInputTests.test_oversized_regular_file_refuses_before_data_read) ... ok
+2026-12-01T01:55:08.5701759Z test_real_directory_refuses (test_pft_file_inputs.FileInputTests.test_real_directory_refuses) ... ok
+2026-12-01T01:55:08.6946715Z test_real_fifo_without_writer_refuses_in_owned_child (test_pft_file_inputs.FileInputTests.test_real_fifo_without_writer_refuses_in_owned_child) ... ok
+2026-12-01T01:55:08.6953431Z test_regular_exact_bound_and_empty_file (test_pft_file_inputs.FileInputTests.test_regular_exact_bound_and_empty_file) ... ok
+2026-12-01T01:55:08.6977117Z test_same_size_actual_rewrite_during_read_refuses (test_pft_file_inputs.FileInputTests.test_same_size_actual_rewrite_during_read_refuses) ... ok
+2026-12-01T01:55:08.7009179Z test_asymmetry_dimensions_boolean_and_count_refuse (test_pft_normal_equation_readback.NormalEquationTests.test_asymmetry_dimensions_boolean_and_count_refuse) ... ok
+2026-12-01T01:55:08.7975904Z test_byte_and_packet_bounds_refuse_before_matrix_work (test_pft_normal_equation_readback.NormalEquationTests.test_byte_and_packet_bounds_refuse_before_matrix_work) ... ok
+2026-12-01T01:55:09.3521705Z test_cli_retains_numeric_failure_and_refusal_without_overwrite (test_pft_normal_equation_readback.NormalEquationTests.test_cli_retains_numeric_failure_and_refusal_without_overwrite) ... ok
+2026-12-01T01:55:09.3529772Z test_conditional_equations_do_not_claim_psd_or_global_optimality (test_pft_normal_equation_readback.NormalEquationTests.test_conditional_equations_do_not_claim_psd_or_global_optimality) ... ok
+2026-12-01T01:55:09.3536213Z test_correct_supplied_statistics_and_one_regularizer (test_pft_normal_equation_readback.NormalEquationTests.test_correct_supplied_statistics_and_one_regularizer) ... ok
+2026-12-01T01:55:09.3551935Z test_duplicate_and_conflicting_batch_ids_both_refuse (test_pft_normal_equation_readback.NormalEquationTests.test_duplicate_and_conflicting_batch_ids_both_refuse) ... ok
+2026-12-01T01:55:09.3559242Z test_exact_zero_denominator_has_exact_zero_residual (test_pft_normal_equation_readback.NormalEquationTests.test_exact_zero_denominator_has_exact_zero_residual) ... ok
+2026-12-01T01:55:09.3572926Z test_fixed_threshold_preserves_small_error_and_rejects_larger_error (test_pft_normal_equation_readback.NormalEquationTests.test_fixed_threshold_preserves_small_error_and_rejects_larger_error) ... ok
+2026-12-01T01:55:09.3576659Z test_frozen_profile_digest_constants_and_limits_match (test_pft_normal_equation_readback.NormalEquationTests.test_frozen_profile_digest_constants_and_limits_match) ... ok
+2026-12-01T01:55:09.3584612Z test_fsum_retains_cancellation_term (test_pft_normal_equation_readback.NormalEquationTests.test_fsum_retains_cancellation_term) ... ok
+2026-12-01T01:55:09.3596778Z test_mixed_contract_and_incomplete_head_refuse (test_pft_normal_equation_readback.NormalEquationTests.test_mixed_contract_and_incomplete_head_refuse) ... ok
+2026-12-01T01:55:09.3614343Z test_nan_subnormal_underflow_and_overflow_refuse (test_pft_normal_equation_readback.NormalEquationTests.test_nan_subnormal_underflow_and_overflow_refuse) ... ok
+2026-12-01T01:55:09.3622462Z test_regularization_per_packet_is_not_the_aggregate_objective (test_pft_normal_equation_readback.NormalEquationTests.test_regularization_per_packet_is_not_the_aggregate_objective) ... ok
+2026-12-01T01:55:09.3630266Z test_rehashed_wrong_weight_is_numerically_refused (test_pft_normal_equation_readback.NormalEquationTests.test_rehashed_wrong_weight_is_numerically_refused) ... ok
+2026-12-01T01:55:09.3642937Z test_sample_reuse_within_and_across_batches_refuses (test_pft_normal_equation_readback.NormalEquationTests.test_sample_reuse_within_and_across_batches_refuses) ... ok
+2026-12-01T01:55:09.3651402Z test_wrong_bundle_payload_and_protocol_pins_refuse (test_pft_normal_equation_readback.NormalEquationTests.test_wrong_bundle_payload_and_protocol_pins_refuse) ... ok
+2026-12-01T01:55:09.3679415Z test_boolean_numeric_rows_and_wrong_dimensions_refuse (test_pft_raw_statistics_readback.RawStatisticsTests.test_boolean_numeric_rows_and_wrong_dimensions_refuse) ... ok
+2026-12-01T01:55:09.9726769Z test_cli_keeps_refusal_and_preserves_existing_receipt (test_pft_raw_statistics_readback.RawStatisticsTests.test_cli_keeps_refusal_and_preserves_existing_receipt) ... ok
+2026-12-01T01:55:09.9739882Z test_consistent_fabricated_equations_do_not_match_real_rows (test_pft_raw_statistics_readback.RawStatisticsTests.test_consistent_fabricated_equations_do_not_match_real_rows) ... ok
+2026-12-01T01:55:09.9747093Z test_duplicate_json_nonfinite_and_underflow_literals_refuse (test_pft_raw_statistics_readback.RawStatisticsTests.test_duplicate_json_nonfinite_and_underflow_literals_refuse) ... ok
+2026-12-01T01:55:09.9781136Z test_every_gram_rhs_and_yty_entry_is_independently_checked (test_pft_raw_statistics_readback.RawStatisticsTests.test_every_gram_rhs_and_yty_entry_is_independently_checked) ... ok
+2026-12-01T01:55:09.9797513Z test_exact_rational_rows_link_all_statistics_and_same_candidate (test_pft_raw_statistics_readback.RawStatisticsTests.test_exact_rational_rows_link_all_statistics_and_same_candidate) ... ok
+2026-12-01T01:55:09.9835728Z test_feature_contract_labels_and_raw_pin_cannot_be_substituted (test_pft_raw_statistics_readback.RawStatisticsTests.test_feature_contract_labels_and_raw_pin_cannot_be_substituted) ... ok
+2026-12-01T01:55:09.9859281Z test_fixed_rounding_allowance_accepts_one_ulp_but_refuses_larger_change (test_pft_raw_statistics_readback.RawStatisticsTests.test_fixed_rounding_allowance_accepts_one_ulp_but_refuses_larger_change) ... ok
+2026-12-01T01:55:09.9868348Z test_frozen_profile_identity_matches_constants (test_pft_raw_statistics_readback.RawStatisticsTests.test_frozen_profile_identity_matches_constants) ... ok
+2026-12-01T01:55:09.9891788Z test_limits_refuse_before_dot_work (test_pft_raw_statistics_readback.RawStatisticsTests.test_limits_refuse_before_dot_work) ... ok
+2026-12-01T01:55:09.9917534Z test_missing_extra_duplicate_and_foreign_shards_refuse (test_pft_raw_statistics_readback.RawStatisticsTests.test_missing_extra_duplicate_and_foreign_shards_refuse) ... ok
+2026-12-01T01:55:09.9924233Z test_product_range_and_cancellation_are_explicit (test_pft_raw_statistics_readback.RawStatisticsTests.test_product_range_and_cancellation_are_explicit) ... ok
+2026-12-01T01:55:09.9949062Z test_rehashing_feature_or_target_does_not_repair_stale_statistics (test_pft_raw_statistics_readback.RawStatisticsTests.test_rehashing_feature_or_target_does_not_repair_stale_statistics) ... ok
+2026-12-01T01:55:09.9970879Z test_sample_order_and_labels_are_bound_to_contributions (test_pft_raw_statistics_readback.RawStatisticsTests.test_sample_order_and_labels_are_bound_to_contributions) ... ok
+2026-12-01T01:55:09.9985845Z test_target_pairing_is_checked_even_when_yty_is_identical (test_pft_raw_statistics_readback.RawStatisticsTests.test_target_pairing_is_checked_even_when_yty_is_identical) ... ok
+2026-12-01T01:55:10.0000674Z test_unchanged_raw_relation_cannot_hide_a_wrong_solver_output (test_pft_raw_statistics_readback.RawStatisticsTests.test_unchanged_raw_relation_cannot_hide_a_wrong_solver_output) ... ok
+2026-12-01T01:55:10.0013225Z test_zero_norm_has_no_absolute_tolerance_floor (test_pft_raw_statistics_readback.RawStatisticsTests.test_zero_norm_has_no_absolute_tolerance_floor) ... ok
+2026-12-01T01:55:10.0043430Z test_dimensions_duplicate_rows_and_nonfinite_values_refuse (test_pft_reference_consumption.ReferenceTests.test_dimensions_duplicate_rows_and_nonfinite_values_refuse) ... ok
+2026-12-01T01:55:10.0052486Z test_exact_fields_duplicate_json_and_other_schemas_refuse (test_pft_reference_consumption.ReferenceTests.test_exact_fields_duplicate_json_and_other_schemas_refuse) ... ok
+2026-12-01T01:55:10.0065295Z test_fsum_keeps_a_real_cancellation_term (test_pft_reference_consumption.ReferenceTests.test_fsum_keeps_a_real_cancellation_term) ... ok
+2026-12-01T01:55:10.0074578Z test_hand_computed_outputs_and_false_authority (test_pft_reference_consumption.ReferenceTests.test_hand_computed_outputs_and_false_authority) ... ok
+2026-12-01T01:55:10.0081213Z test_independent_raw_pins_refuse_changed_inputs (test_pft_reference_consumption.ReferenceTests.test_independent_raw_pins_refuse_changed_inputs) ... ok
+2026-12-01T01:55:10.0092716Z test_nonzero_product_underflow_refuses (test_pft_reference_consumption.ReferenceTests.test_nonzero_product_underflow_refuses) ... ok
+2026-12-01T01:55:10.0116206Z test_other_contract_or_feature_semantics_refuse (test_pft_reference_consumption.ReferenceTests.test_other_contract_or_feature_semantics_refuse) ... ok
+2026-12-01T01:55:10.0121535Z test_profile_is_the_precommitted_exact_profile (test_pft_reference_consumption.ReferenceTests.test_profile_is_the_precommitted_exact_profile) ... ok
+2026-12-01T01:55:10.5798277Z test_real_cli_output_refusals_and_receipt_collision (test_pft_reference_consumption.ReferenceTests.test_real_cli_output_refusals_and_receipt_collision) ... ok
+2026-12-01T01:55:10.5809951Z test_rehashed_wrong_weight_retains_numeric_refusal_without_inference (test_pft_reference_consumption.ReferenceTests.test_rehashed_wrong_weight_retains_numeric_refusal_without_inference) ... ok
+2026-12-01T01:55:10.5817711Z test_request_id_hard_type_and_matching_scope (test_pft_reference_consumption.ReferenceTests.test_request_id_hard_type_and_matching_scope) ... ok
+2026-12-01T01:55:10.6061187Z test_row_and_byte_limits_refuse (test_pft_reference_consumption.ReferenceTests.test_row_and_byte_limits_refuse) ... ok
+2026-12-01T01:55:10.6061956Z 
+2026-12-01T01:55:10.6062143Z ----------------------------------------------------------------------
+2026-12-01T01:55:10.6062524Z Ran 67 tests in 2.353s
+2026-12-01T01:55:10.6062685Z 
+2026-12-01T01:55:10.6062775Z OK
+2026-12-01T01:55:10.8246242Z ##[group]Run python3 -I -B evidence/funded-owned-evaluation-20261130-d965/prepare_original_circuit.py "$WORK_ROOT/restored"
+2026-12-01T01:55:10.8247225Z [36;1mpython3 -I -B evidence/funded-owned-evaluation-20261130-d965/prepare_original_circuit.py "$WORK_ROOT/restored"[0m
+2026-12-01T01:55:10.8310732Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:10.8311008Z env:
+2026-12-01T01:55:10.8311237Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:55:10.8311503Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:55:10.8311805Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:10.8312266Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:55:10.8312742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:10.8313132Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:10.8313530Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:10.8313977Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:55:10.8314392Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:55:10.8315018Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T01:55:10.8315569Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T01:55:10.8316080Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T01:55:10.8316488Z ##[endgroup]
+2026-12-01T01:55:16.2705047Z {"archive_sha256": "9ca95174be3f7e24e55164cfc41df15c26a6d17f91357af8ae6d37f986d29aa6", "hepta_source": "/home/runner/work/_temp/funded-native-46556124107-1/restored/hepta-source", "materials": "/home/runner/work/_temp/funded-native-46556124107-1/restored/fixture", "pins": {"candidate": "32ee053d020918d0a694c8b9a3a3bcaec3dfd93eed5bb7f98e0b33e46352dac4", "freeze": "269d9ef760fec2feb1c75cd0b08ebfd3dc77e302a148929568c500861de0cdad", "request": "7d60577d12d49a10a6896cdef6c9762f7dd40e8d831cdeaf0597c3d626d50276"}, "producer_commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4", "schema": "trnm-original-circuit-restoration-v1"}
+2026-12-01T01:55:16.3028838Z ##[group]Run python3 -I -m venv "$WORK_ROOT/python"
+2026-12-01T01:55:16.3029291Z [36;1mpython3 -I -m venv "$WORK_ROOT/python"[0m
+2026-12-01T01:55:16.3031068Z [36;1m"$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu --report "$WORK_ROOT/install/TORCH.json"[0m
+2026-12-01T01:55:16.3034110Z [36;1m"$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"[0m
+2026-12-01T01:55:16.3118020Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:16.3118311Z env:
+2026-12-01T01:55:16.3118549Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:55:16.3118831Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:55:16.3119217Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:16.3119679Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:55:16.3120118Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:16.3120512Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:16.3120901Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:55:16.3121291Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:55:16.3121712Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:55:16.3122439Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T01:55:16.3122986Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T01:55:16.3123503Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T01:55:16.3123905Z ##[endgroup]
+2026-12-01T01:55:22.5517788Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-12-01T01:55:22.8971406Z Collecting torch==2.9.1+cpu
+2026-12-01T01:55:22.9739312Z   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+2026-12-01T01:55:23.0335650Z Collecting filelock (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.1002503Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-12-01T01:55:23.1395157Z Collecting typing-extensions>=4.10.0 (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.1597565Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-01T01:55:23.1892617Z Collecting setuptools (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.2098109Z   Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-01T01:55:23.2579049Z Collecting sympy>=1.13.3 (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.2781765Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-01T01:55:23.3317525Z Collecting networkx>=2.5.1 (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.3532024Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-12-01T01:55:23.3875377Z Collecting jinja2 (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.4079885Z   Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-01T01:55:23.4570354Z Collecting fsspec>=0.8.5 (from torch==2.9.1+cpu)
+2026-12-01T01:55:23.4786616Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-01T01:55:23.5671118Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.9.1+cpu)
+2026-12-01T01:55:23.5870892Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-01T01:55:23.6280903Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.9.1+cpu)
+2026-12-01T01:55:23.6489956Z   Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-01T01:55:23.6878231Z Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (184.4 MB)
+2026-12-01T01:55:24.9036980Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 184.4/184.4 MB 156.1 MB/s eta 0:00:00
+2026-12-01T01:55:24.9240008Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-01T01:55:24.9891529Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-12-01T01:55:25.0541540Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 40.6 MB/s eta 0:00:00
+2026-12-01T01:55:25.0741009Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-01T01:55:25.1248072Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 127.3 MB/s eta 0:00:00
+2026-12-01T01:55:25.1448681Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-01T01:55:25.1690613Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-12-01T01:55:25.1938032Z Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-01T01:55:25.2194636Z Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-12-01T01:55:25.2586026Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 32.1 MB/s eta 0:00:00
+2026-12-01T01:55:25.2793181Z Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-01T01:55:25.3021762Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-01T01:55:25.3091167Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 73.3 MB/s eta 0:00:00
+2026-12-01T01:55:25.8326134Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-12-01T01:55:48.4236800Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.9.1+cpu typing-extensions-4.16.0
+2026-12-01T01:55:49.6188160Z Collecting transformers==4.57.3
+2026-12-01T01:55:49.6865416Z   Downloading transformers-4.57.3-py3-none-any.whl.metadata (43 kB)
+2026-12-01T01:55:49.9564350Z Collecting peft==0.18.0
+2026-12-01T01:55:49.9807909Z   Downloading peft-0.18.0-py3-none-any.whl.metadata (14 kB)
+2026-12-01T01:55:49.9944431Z Requirement already satisfied: filelock in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from transformers==4.57.3) (4.2.4)
+2026-12-01T01:55:50.0917454Z Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.57.3)
+2026-12-01T01:55:50.1129400Z   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+2026-12-01T01:55:50.3857927Z Collecting numpy>=1.17 (from transformers==4.57.3)
+2026-12-01T01:55:50.4073401Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-01T01:55:50.4450847Z Collecting packaging>=20.0 (from transformers==4.57.3)
+2026-12-01T01:55:50.4655218Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-01T01:55:50.5207675Z Collecting pyyaml>=5.1 (from transformers==4.57.3)
+2026-12-01T01:55:50.5411154Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-01T01:55:51.0513099Z Collecting regex!=2019.12.17 (from transformers==4.57.3)
+2026-12-01T01:55:51.0715878Z   Downloading regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-01T01:55:51.1218578Z Collecting requests (from transformers==4.57.3)
+2026-12-01T01:55:51.1419133Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-01T01:55:51.3002120Z Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.3)
+2026-12-01T01:55:51.3201366Z   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-12-01T01:55:51.4732486Z Collecting safetensors>=0.4.3 (from transformers==4.57.3)
+2026-12-01T01:55:51.4945934Z   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-12-01T01:55:51.5573936Z Collecting tqdm>=4.27 (from transformers==4.57.3)
+2026-12-01T01:55:51.5771482Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-12-01T01:55:51.6739380Z Collecting psutil (from peft==0.18.0)
+2026-12-01T01:55:51.6971592Z   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-12-01T01:55:51.7067862Z Requirement already satisfied: torch>=1.13.0 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from peft==0.18.0) (2.9.1+cpu)
+2026-12-01T01:55:51.7447194Z Collecting accelerate>=0.21.0 (from peft==0.18.0)
+2026-12-01T01:55:51.7670071Z   Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+2026-12-01T01:55:51.8356624Z Requirement already satisfied: fsspec>=2023.5.0 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.3) (2026.9.0)
+2026-12-01T01:55:51.8968243Z Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.3)
+2026-12-01T01:55:51.9193469Z   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-12-01T01:55:51.9460153Z Requirement already satisfied: typing-extensions>=3.7.4.3 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.3) (4.16.0)
+2026-12-01T01:55:51.9951091Z Requirement already satisfied: setuptools in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from torch>=1.13.0->peft==0.18.0) (78.1.0)
+2026-12-01T01:55:51.9954679Z Requirement already satisfied: sympy>=1.13.3 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from torch>=1.13.0->peft==0.18.0) (1.14.0)
+2026-12-01T01:55:51.9959576Z Requirement already satisfied: networkx>=2.5.1 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from torch>=1.13.0->peft==0.18.0) (3.7)
+2026-12-01T01:55:51.9963918Z Requirement already satisfied: jinja2 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from torch>=1.13.0->peft==0.18.0) (3.1.6)
+2026-12-01T01:55:52.1520409Z Collecting charset_normalizer<4,>=2 (from requests->transformers==4.57.3)
+2026-12-01T01:55:52.1754675Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-01T01:55:52.2128019Z Collecting idna<4,>=2.5 (from requests->transformers==4.57.3)
+2026-12-01T01:55:52.2325913Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-01T01:55:52.3063869Z Collecting urllib3<3,>=1.26 (from requests->transformers==4.57.3)
+2026-12-01T01:55:52.3306463Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-01T01:55:52.3718178Z Collecting certifi>=2023.5.7 (from requests->transformers==4.57.3)
+2026-12-01T01:55:52.3929799Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-01T01:55:52.4176977Z Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=1.13.0->peft==0.18.0) (1.3.0)
+2026-12-01T01:55:52.4210459Z Requirement already satisfied: MarkupSafe>=2.0 in /home/runner/work/_temp/funded-native-46556124107-1/python/lib/python3.12/site-packages (from jinja2->torch>=1.13.0->peft==0.18.0) (3.0.3)
+2026-12-01T01:55:52.4554039Z Downloading transformers-4.57.3-py3-none-any.whl (12.0 MB)
+2026-12-01T01:55:52.6688482Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 62.7 MB/s eta 0:00:00
+2026-12-01T01:55:52.7009064Z Downloading peft-0.18.0-py3-none-any.whl (556 kB)
+2026-12-01T01:55:52.7078210Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 556.4/556.4 kB 75.7 MB/s eta 0:00:00
+2026-12-01T01:55:52.7281680Z Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
+2026-12-01T01:55:52.7520787Z Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+2026-12-01T01:55:52.7587253Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 81.6 MB/s eta 0:00:00
+2026-12-01T01:55:52.7791023Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-01T01:55:52.8727032Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 171.8 MB/s eta 0:00:00
+2026-12-01T01:55:52.8928819Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-01T01:55:52.9166628Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-12-01T01:55:52.9247277Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 120.3 MB/s eta 0:00:00
+2026-12-01T01:55:52.9456172Z Downloading regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+2026-12-01T01:55:52.9533851Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.0/821.0 kB 122.0 MB/s eta 0:00:00
+2026-12-01T01:55:52.9779396Z Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-12-01T01:55:53.0019973Z Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-12-01T01:55:53.0204096Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 195.9 MB/s eta 0:00:00
+2026-12-01T01:55:53.0406493Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-12-01T01:55:53.0645395Z Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-12-01T01:55:53.0867195Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-01T01:55:53.1085695Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-01T01:55:53.1319369Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-01T01:55:53.1552243Z Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-12-01T01:55:53.1779344Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 204.6 MB/s eta 0:00:00
+2026-12-01T01:55:53.1984680Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-01T01:55:53.2229273Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-01T01:55:53.4410458Z Installing collected packages: urllib3, tqdm, safetensors, regex, pyyaml, psutil, packaging, numpy, idna, hf-xet, charset_normalizer, certifi, requests, huggingface-hub, tokenizers, accelerate, transformers, peft
+2026-12-01T01:56:05.9342141Z Successfully installed accelerate-1.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 numpy-2.5.5 packaging-26.4 peft-0.18.0 psutil-7.2.2 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.3 urllib3-2.8.0
+2026-12-01T01:56:06.0877722Z ##[group]Run rustup toolchain install 1.95.0 --profile minimal --no-self-update
+2026-12-01T01:56:06.0878324Z [36;1mrustup toolchain install 1.95.0 --profile minimal --no-self-update[0m
+2026-12-01T01:56:06.0942275Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:56:06.0942549Z env:
+2026-12-01T01:56:06.0942781Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:56:06.0943051Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:56:06.0943356Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:06.0943805Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:56:06.0944251Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:06.0944647Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:06.0945286Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:06.0945681Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:56:06.0946150Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:56:06.0946667Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T01:56:06.0947206Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T01:56:06.0947714Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T01:56:06.0948120Z ##[endgroup]
+2026-12-01T01:56:06.1816952Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-01T01:56:06.4345688Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-01T01:56:06.4346448Z info: downloading 3 components
+2026-12-01T01:56:15.4573618Z 
+2026-12-01T01:56:15.4685680Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-01T01:56:15.4686592Z 
+2026-12-01T01:56:15.4929546Z ##[group]Run python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
+2026-12-01T01:56:15.4932062Z [36;1mpython3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"[0m
+2026-12-01T01:56:15.4933612Z [36;1mgit diff --exit-code[0m
+2026-12-01T01:56:15.5002457Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:56:15.5002760Z env:
+2026-12-01T01:56:15.5002998Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:56:15.5003275Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:56:15.5003593Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:15.5004056Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T01:56:15.5004577Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:15.5005195Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:15.5005590Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T01:56:15.5005975Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T01:56:15.5006393Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T01:56:15.5006899Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T01:56:15.5007452Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T01:56:15.5007980Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T01:56:15.5008387Z ##[endgroup]
+2026-12-01T01:56:15.8698175Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/python/bin/python", "-I", "-B", "-c", "import importlib.metadata,json,sys;print(json.dumps({'python':sys.version,'packages':{n:importlib.metadata.version(n) for n in ('torch','transformers','peft')}}))"], "returncode": 0, "stage": "python-runtime", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "d0c9ad73356e8bce33a849fc25b0f289742b6cdeb3fea1b3982413ce98eb36fd", "timed_out": false, "timeout_seconds": 30, "wall_ns": 114205723}
+2026-12-01T01:56:16.1849672Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/python/bin/python", "-I", "-m", "pip", "--isolated", "freeze", "--all"], "returncode": 0, "stage": "pip-freeze", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "ef4baa2afa461566271c005b9ba08ab1e008c638cccdeb7e4a679777151023f3", "timed_out": false, "timeout_seconds": 30, "wall_ns": 314732966}
+2026-12-01T01:56:16.1889085Z {"command": ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"], "returncode": 0, "stage": "original-namespace", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timed_out": false, "timeout_seconds": 10, "wall_ns": 3856154}
+2026-12-01T02:00:52.5438203Z {"command": ["/home/runner/.cargo/bin/cargo", "+1.95.0", "test", "--locked", "--manifest-path", "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/Cargo.toml", "-p", "trnm-pon-node", "--test", "native_task_operation_v2", "--no-run", "--message-format=json"], "returncode": 0, "stage": "build", "stderr_sha256": "de7d2e57dda828c414478a2c63adc3f987a5418262a8340a1723945979b0b878", "stdout_sha256": "4828f67268139008c4d5b30e7e505d01ca15a23d7277f53a22939f2411304261", "timed_out": false, "timeout_seconds": 1800, "wall_ns": 276353951857}
+2026-12-01T02:00:52.7760490Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472", "funded_owned_cost::", "--nocapture"], "returncode": 0, "stage": "native-binding-controls", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "1a2def5648ce3b63ff92ff74648c4b667f325ce8c0fccdc72fc8f809fb0535eb", "timed_out": false, "timeout_seconds": 60, "wall_ns": 3933455}
+2026-12-01T02:01:06.9786994Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472", "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation", "--exact", "--ignored", "--nocapture"], "returncode": 0, "stage": "paid", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "40e93b597eb2261677b0ebb1ae09cb7a24f38d83dfe07e2ce81e5cc8cc6cd18a", "timed_out": false, "timeout_seconds": 300, "wall_ns": 14202094635}
+2026-12-01T02:01:07.4444050Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472", "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch", "--exact", "--ignored", "--nocapture"], "returncode": 0, "stage": "model-refusal", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "95f32d56ba317edf10ee6bf9db6c97dc32c7c69247c8aa48df08f17c34a78421", "timed_out": false, "timeout_seconds": 300, "wall_ns": 465213454}
+2026-12-01T02:01:21.2918800Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472", "circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge", "--exact", "--ignored", "--nocapture"], "returncode": 0, "stage": "cost-refusal", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "a8a03052e3e67c38f1ba4f0a6e3f4df72ea68b49361835115a3f88561985d2da", "timed_out": false, "timeout_seconds": 300, "wall_ns": 13847037504}
+2026-12-01T02:01:21.4570639Z {"command": ["/home/runner/work/_temp/funded-native-46556124107-1/python/bin/python", "-I", "-B", "-c", "import pathlib,sys;sys.path.insert(0,sys.argv[1]);import dev_circuit_evaluation as e;import json;print(json.dumps(e.verify(pathlib.Path(sys.argv[2])),sort_keys=True))", "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts", "/home/runner/work/_temp/funded-native-46556124107-1/native/paid"], "returncode": 0, "stage": "paid-readback", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "f0cbbdc91c08748c836511144c3011eafb924df4322431d8ec4517fef5e135b5", "timed_out": false, "timeout_seconds": 60, "wall_ns": 164502339}
+2026-12-01T02:01:21.4575720Z {"all_cases_passed": true, "native_binding_controls_passed": true, "native_development_fee_observed": true, "rehashed_cost_refused_before_native_charge": true, "signed_model_mismatch_refused": true, "source_commit": "6248884db094d913694a8e3a535730a773a2b961"}
+2026-12-01T02:01:21.6646205Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T02:01:21.6646678Z with:
+2026-12-01T02:01:21.6647032Z   name: funded-native-ubuntu22-6248884db094d913694a8e3a535730a773a2b961-1
+2026-12-01T02:01:21.6648351Z   path: /home/runner/work/_temp/funded-native-46556124107-1/ENVIRONMENT.json
+/home/runner/work/_temp/funded-native-46556124107-1/controls/
+/home/runner/work/_temp/funded-native-46556124107-1/restored/
+/home/runner/work/_temp/funded-native-46556124107-1/install/
+/home/runner/work/_temp/funded-native-46556124107-1/native/
+
+2026-12-01T02:01:21.6649582Z   if-no-files-found: error
+2026-12-01T02:01:21.6649840Z   retention-days: 30
+2026-12-01T02:01:21.6650080Z   compression-level: 6
+2026-12-01T02:01:21.6650314Z   overwrite: false
+2026-12-01T02:01:21.6650548Z   include-hidden-files: false
+2026-12-01T02:01:21.6650807Z env:
+2026-12-01T02:01:21.6651026Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T02:01:21.6651281Z   CARGO_BUILD_JOBS: 2
+2026-12-01T02:01:21.6651627Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T02:01:21.6652068Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-12-01T02:01:21.6652719Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T02:01:21.6653108Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T02:01:21.6653482Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-12-01T02:01:21.6653864Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-12-01T02:01:21.6654284Z   WORK_ROOT: /home/runner/work/_temp/funded-native-46556124107-1
+2026-12-01T02:01:21.6654782Z   TRNM_DEV_FUNDED_CONTROL_ROOT: /home/runner/work/_temp/funded-native-46556124107-1/controls
+2026-12-01T02:01:21.6655674Z   CARGO_HOME: /home/runner/work/_temp/funded-native-46556124107-1/cargo-home
+2026-12-01T02:01:21.6656188Z   CARGO_TARGET_DIR: /home/runner/work/_temp/funded-native-46556124107-1/cargo-target
+2026-12-01T02:01:21.6656589Z ##[endgroup]
+2026-12-01T02:01:21.8508170Z (node:7083) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T02:01:21.8509207Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T02:01:22.1415844Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T02:01:22.1418470Z The least common ancestor is /home/runner/work/_temp/funded-native-46556124107-1. This will be the root directory of the artifact
+2026-12-01T02:01:22.1419526Z With the provided path, there will be 1407 files uploaded
+2026-12-01T02:01:22.1424027Z Artifact name is valid!
+2026-12-01T02:01:22.1424748Z Root directory input is valid!
+2026-12-01T02:01:22.5731575Z Beginning upload of artifact content to blob storage
+2026-12-01T02:01:23.4799308Z (node:7083) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T02:01:24.1679290Z Uploaded bytes 4077571
+2026-12-01T02:01:24.2330147Z Finished uploading artifact content to blob storage!
+2026-12-01T02:01:24.2331178Z SHA256 digest of uploaded artifact zip is 3c2c921609a617e9d07b5e9ab67474026eceb261c44b50374f457f8a08d82948
+2026-12-01T02:01:24.2332459Z Finalizing artifact upload
+2026-12-01T02:01:24.6015058Z Artifact funded-native-ubuntu22-6248884db094d913694a8e3a535730a773a2b961-1.zip successfully finalized. Artifact ID 15444925200
+2026-12-01T02:01:24.6016851Z Artifact funded-native-ubuntu22-6248884db094d913694a8e3a535730a773a2b961-1 has been successfully uploaded! Final size is 4077571 bytes. Artifact ID is 15444925200
+2026-12-01T02:01:24.6022531Z Artifact download URL: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46556124107/artifacts/15444925200
+2026-12-01T02:01:24.6383763Z Post job cleanup.
+2026-12-01T02:01:24.7799266Z Post job cleanup.
+2026-12-01T02:01:24.8926425Z [command]/usr/bin/git version
+2026-12-01T02:01:24.8969788Z git version 2.56.1
+2026-12-01T02:01:24.9019983Z Temporarily overriding HOME='/home/runner/work/_temp/90edd54d-63df-4382-8223-9a0e812fa6ad' before making global git config changes
+2026-12-01T02:01:24.9048472Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T02:01:24.9049907Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-01T02:01:24.9086900Z Removing SSH command configuration
+2026-12-01T02:01:24.9093063Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T02:01:24.9162175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T02:01:24.9711763Z Removing HTTP extra header
+2026-12-01T02:01:24.9719013Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T02:01:24.9771676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T02:01:25.0194036Z Removing includeIf entries pointing to credentials config files
+2026-12-01T02:01:25.0202054Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T02:01:25.0249565Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T02:01:25.0810424Z Cleaning up orphan processes
+2026-12-01T02:01:25.1202883Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,8 @@
+
+running 3 tests
+test funded_owned_cost::active_cost_guard_has_no_historical_namespace_fallback ... ok
+test funded_owned_cost::raw_policy_member_keeps_original_float_and_escaped_string_bytes ... ok
+test funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+

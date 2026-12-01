@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-native-cost-stage1-controller-observation-v1",
+  "base_commit": "2584d44e1c71d5bdb664ba9c793265c642540c6a",
+  "host": "rog",
+  "idempotency_key": "chain-native-owned-cost-stage1-build-d965-v1",
+  "start_rpc": "MCP request timed out",
+  "exact_reconciliation_rpc": "MCP request timed out",
+  "controller_job_id": null,
+  "controller_terminal_status": "UNKNOWN",
+  "observed_full_command_result": true,
+  "old_guard_sha256": "74c37b634b6662cc878b8d5d9454f87aaaf272b1dfa2f86a15e62407cd5c4a21",
+  "new_guard_sha256": "4d4cece54390a07ef9cecf0a8bb45d89665f4f496a5e7156e9ddb9aea044523a",
+  "build_exit_observed": 0,
+  "ordinary_controls_observed": 3,
+  "old_namespace_archive_controls_observed": 4,
+  "replayed_with_new_key": false,
+  "new_guard_paid_qualified": false,
+  "native_paid_qualified": false,
+  "execution_authenticated": false,
+  "production_activation": false
+}

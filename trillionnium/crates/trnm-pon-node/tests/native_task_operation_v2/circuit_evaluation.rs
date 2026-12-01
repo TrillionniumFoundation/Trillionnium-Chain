@@ -141,11 +141,14 @@ fn execute_service(
     job: &Path,
     materials: &Path,
     extra: &[String],
-) {
-    let status = service_command(case, mode, job, materials, extra)
-        .status()
+) -> u32 {
+    let mut child = service_command(case, mode, job, materials, extra)
+        .spawn()
         .unwrap();
+    let pid = child.id();
+    let status = child.wait().unwrap();
     assert!(status.success(), "paired evaluation {mode} failed");
+    pid
 }
 
 fn evaluation_binding(
@@ -210,6 +213,21 @@ fn funded_evaluation(case: &EvaluationCase) {
 }
 
 fn funded_evaluation_with_model_control(case: &EvaluationCase, reject_model_mismatch: bool) {
+    funded_evaluation_controls(case, reject_model_mismatch, false);
+}
+
+#[test]
+#[ignore = "requires the original pinned Circuit and offline Python; performs evaluation then forges only the untrusted COST and delivery hash"]
+fn funded_circuit_rehashed_cost_refuses_before_native_charge() {
+    funded_evaluation_controls(&CIRCUIT, false, true);
+}
+
+fn funded_evaluation_controls(
+    case: &EvaluationCase,
+    reject_model_mismatch: bool,
+    tamper_cost_after_execution: bool,
+) {
+    assert!(!(reject_model_mismatch && tamper_cost_after_execution));
     let job = PathBuf::from(var("TRNM_DEV_EVAL_JOB"));
     assert!(job.is_absolute(), "supply a fresh absolute output path");
     #[cfg(unix)]
@@ -365,7 +383,25 @@ fn funded_evaluation_with_model_control(case: &EvaluationCase, reject_model_mism
         drop(reopened);
         return;
     }
-    execute_service(case, "execute", &job, &materials, &[]);
+    let evaluator_pid = execute_service(case, "execute", &job, &materials, &[]);
+    let original_cost_hash = file_digest(&job.join("COST.json"));
+    let original_cpu = read(&job.join("COST.json"))["cpu_ns"].as_u64().unwrap();
+    if tamper_cost_after_execution {
+        // The existing Python process has exited successfully. Rehashing both
+        // caller-controlled files satisfies the prior Rust hash checks, but
+        // cannot replace the bound original attempt and collector statements.
+        assert_eq!(case.test_script, CIRCUIT.test_script);
+        let mut changed = read(&job.join("COST.json"));
+        changed["cpu_ns"] = json!(original_cpu.checked_add(1).unwrap());
+        let mut raw = serde_json::to_vec(&changed).unwrap();
+        raw.push(b'\n');
+        fs::write(job.join("COST.json"), raw).unwrap();
+        let mut delivered = read(&job.join("DELIVERY.json"));
+        delivered["cost_sha256"] = json!(hex::encode(file_digest(&job.join("COST.json"))));
+        let mut raw = serde_json::to_vec(&delivered).unwrap();
+        raw.push(b'\n');
+        fs::write(job.join("DELIVERY.json"), raw).unwrap();
+    }
     let delivery_path = job.join("DELIVERY.json");
     let delivered = read(&delivery_path);
     assert_eq!(delivered["schema"], admission["output_schema"]);
@@ -379,9 +415,77 @@ fn funded_evaluation_with_model_control(case: &EvaluationCase, reject_model_mism
     assert_eq!(digest(&delivered["result_sha256"]), result);
     assert_eq!(digest(&delivered["cost_sha256"]), cost);
     let metered = read(&job.join("COST.json"));
-    let used = metered["cpu_ns"].as_u64().unwrap();
-    assert!((1..=cpu_cap).contains(&used));
+    let reported = metered["cpu_ns"].as_u64().unwrap();
+    assert!((1..=cpu_cap).contains(&reported));
     assert_eq!(metered["evaluated_examples"], examples);
+    let used = if case.test_script == HISTORY.test_script {
+        // The separate historical-A family retains its original explicit path.
+        // It cannot enter or acquire the new paired COST v4 validation scope.
+        assert!(!tamper_cost_after_execution);
+        reported
+    } else {
+        let checked =
+            super::funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid);
+        if tamper_cost_after_execution {
+            let reason = match checked {
+                Ok(_) => panic!("rehashing an untrusted CPU claim must not authorize native costs"),
+                Err(reason) => reason,
+            };
+            assert_eq!(reason, "OWNED_COST_COUNTERS");
+            let unchanged = store.snapshot(claim).unwrap();
+            assert!(unchanged.costs.is_none());
+            assert!(unchanged.completion.is_none());
+            assert!(unchanged.delivery.is_none());
+            assert!(unchanged.payment.is_none());
+            assert_eq!(store.checkpoint().unwrap(), checkpoint);
+            let native_before = node
+                .native_funding_observation(NativeFundingSourceV1::Task(task))
+                .unwrap();
+            drop(store);
+            drop(node);
+            let reopened = open(&node_path, Backend::Authenticated).unwrap();
+            let retained = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+            let after = retained.snapshot(claim).unwrap();
+            let native_after = reopened
+                .native_funding_observation(NativeFundingSourceV1::Task(task))
+                .unwrap();
+            assert_eq!(native_before.anchor, native_after.anchor);
+            assert_eq!(native_before.row, native_after.row);
+            assert!(after.costs.is_none());
+            assert!(after.completion.is_none());
+            assert_eq!(after.reserved.output, None);
+            assert_eq!(after.reserved.remaining, AMOUNT);
+            assert_eq!(retained.checkpoint().unwrap(), checkpoint);
+            for name in [
+                "RUST_COST_VALIDATION.json",
+                "SIGNED_EFFECTS.json",
+                "CURRENT.json",
+            ] {
+                assert!(!job.join(name).exists());
+            }
+            write(
+                &job.join("NATIVE_COST_REFUSAL.json"),
+                json!({
+                    "schema":"trnm-native-owned-cost-counter-refusal-v1",
+                    "request":hex::encode(request),"task":hex::encode(task),"claim":hex::encode(claim),
+                    "operation":hex::encode(operation),"candidate":hex::encode(terms.model),
+                    "reason":reason,"original_cost_sha256":hex::encode(original_cost_hash),
+                    "tampered_cost_sha256":hex::encode(cost),"original_cpu_ns":original_cpu,
+                    "tampered_cpu_ns":reported,"untrusted_delivery_rehashed":true,
+                    "python_execute_succeeded":true,"costs_recorded":false,
+                    "native_fee_paid":false,"reserved_units":after.reserved.remaining,
+                    "journal_sequence":checkpoint.sequence,"journal_root":hex::encode(checkpoint.root),
+                    "refund_issued":false,"actual_consumer_use_verified":false,
+                    "learning_reward_authorized":false,"consensus_credit_authorized":false,
+                    "production_activation":false
+                }),
+            );
+            return;
+        }
+        let checked = checked.expect("native owned COST binding refused");
+        write(&job.join("RUST_COST_VALIDATION.json"), checked.receipt);
+        checked.cpu_ns
+    };
     store
         .record_costs(
             claim,
