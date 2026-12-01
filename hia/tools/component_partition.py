@@ -31,9 +31,10 @@ REPEAT_TIMEOUT_PLAN = "split-repeat-timeout-v1"
 RELEASE_SQLITE_PLAN = "split-general-release-sqlite-v1"
 MARGIN_PLAN = "split-da-settlement-margin-v1"
 LATE_SETTLEMENT_PLAN = "split-late-settlement-margin-v1"
+DA_CELL_CONTENT_PLAN = "split-da-cell-content-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
-         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN)
+         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -77,6 +78,7 @@ MARGIN_SHARDS = (*RELEASE_SQLITE_SHARDS, DA_BEP52_SHARD, SETTLEMENT_HELD_SHARD)
 MARGIN_GROUPS = (*MARGIN_SHARDS, *SPLIT_GROUPS[1:])
 MARGIN_SCHEMA = "trnm.hia.component-test-partition.v16"
 LATE_SETTLEMENT_SCHEMA = "trnm.hia.component-test-partition.v17"
+DA_CELL_CONTENT_SCHEMA = "trnm.hia.component-test-partition.v18"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -90,6 +92,7 @@ REPEAT_TIMEOUT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {REPEAT_TIMEOUT_PLAN}"
 RELEASE_SQLITE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RELEASE_SQLITE_PLAN}"
 MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {MARGIN_PLAN}"
 LATE_SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {LATE_SETTLEMENT_PLAN}"
+DA_CELL_CONTENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_CELL_CONTENT_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -167,6 +170,18 @@ LATE_SETTLEMENT_MODULES = frozenset((
     "test_settlement_terminal_join",
     "test_settlement_transition_receipt_decode",
 ))
+# Exact DA Cell job 143036347149 (push #329) timed out; these six
+# completed suites took about 244 s there and 256 s in PR job 142944280456.
+# Adjacent same-run DA Cell Cache completed in 381 s. Keep the measured
+# whole modules together; never assign future modules by prefix.
+DA_CELL_CONTENT_MODULES = frozenset((
+    "test_da_cell_content_claim_verify",
+    "test_da_cell_content_closure_observe",
+    "test_da_cell_content_closure_value",
+    "test_da_cell_content_manifest_construct",
+    "test_da_cell_content_manifest_observe",
+    "test_da_cell_content_manifest_value",
+))
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -178,7 +193,8 @@ def groups_for(plan):
             WORKER_PLAN: WORKER_GROUPS, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_GROUPS,
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
-            MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS}[plan]
+            MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
+            DA_CELL_CONTENT_PLAN: MARGIN_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -191,7 +207,7 @@ def source_plan(root):
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
-                   [LATE_SETTLEMENT_TRACKED_LINE]),
+                   [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -204,7 +220,8 @@ def source_plan(root):
             (REPEAT_TIMEOUT_TRACKED_LINE,): REPEAT_TIMEOUT_PLAN,
             (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN,
             (MARGIN_TRACKED_LINE,): MARGIN_PLAN,
-            (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN}[tuple(lines)]
+            (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN,
+            (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -248,6 +265,11 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == DA_CELL_CONTENT_PLAN:
+        previous = group_for(identifier, LATE_SETTLEMENT_PLAN)
+        if previous == "general-da-cell" and module in DA_CELL_CONTENT_MODULES:
+            return "general-da-cell-cache"
+        return previous
     if plan == LATE_SETTLEMENT_PLAN:
         previous = group_for(identifier, MARGIN_PLAN)
         if previous == "general-c" and module in LATE_SETTLEMENT_MODULES:
@@ -331,7 +353,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA,
                        RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA,
                        MARGIN_PLAN: MARGIN_SCHEMA,
-                       LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA}[plan],
+                       LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA,
+                       DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

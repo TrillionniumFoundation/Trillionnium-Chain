@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-late-settlement-margin-v1
+# HIA component coverage plan: split-da-cell-content-margin-v1
 on:
   pull_request:
   push:
@@ -2315,7 +2315,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-late-settlement-margin-v1 \
+            --partition-plan split-da-cell-content-margin-v1 \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
