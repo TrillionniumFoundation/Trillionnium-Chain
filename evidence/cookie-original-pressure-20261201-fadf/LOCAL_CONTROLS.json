@@ -1,0 +1,169 @@
+{
+  "base": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "ci_contract": {
+    "artifact_comparison_jobs": 1,
+    "head_jobs": 5,
+    "inline_source_pins": 26,
+    "merge_lanes": 5,
+    "native_cost_architectures": 2,
+    "pq_release_authority_controls": {
+      "complete_release": 55,
+      "groups": {
+        "cch1_content_binding": 3,
+        "initial_root_material": 6,
+        "original_release": 37,
+        "quorum_preflight": 9
+      },
+      "platform_scope": "unix",
+      "python_test_doubles": 18,
+      "tests_executed": false
+    },
+    "pq_system_controls": {
+      "retained_meaningful_controls": 52,
+      "selected_meaningful_controls": 63,
+      "supplemental_meaningful_controls": 11,
+      "tests_executed": false
+    },
+    "tests_executed": false,
+    "typed_pending_worker_controls": {
+      "original_controls": {
+        "test_llm_runtime_exit_binding_pending": 10,
+        "test_llm_runtime_exit_initial_pending": 14,
+        "test_llm_runtime_exit_post_binding_retirement": 12
+      },
+      "selected_original_controls": 36,
+      "tests_executed": false
+    },
+    "w1_actual_reuse_v3_cells": 4
+  },
+  "full_integration_matrix": "not run for this candidate",
+  "hosted_original_gate": "pending at preparation",
+  "inventory_check_passed": true,
+  "local_format": {
+    "error": "cargo: command not found",
+    "exit_code": 127,
+    "passed": false
+  },
+  "logs": {
+    "ci-contract.log": {
+      "bytes": 852,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    },
+    "composition.log": {
+      "bytes": 159,
+      "sha256": "b96a430b6b1e5284e082ab54de27fd7107c387e66f2155b067e71ad3297b7264"
+    },
+    "corpus.log": {
+      "bytes": 117,
+      "sha256": "b89dc1c8e77c79517bf58fa5eb96a4312b302061a6fb534c891332ca78ff2099"
+    },
+    "format.log": {
+      "bytes": 44,
+      "sha256": "a326558a932a2a67436a997ada30bbb04a637812287a7435cac205a7a51c6e71"
+    },
+    "host.log": {
+      "bytes": 188,
+      "sha256": "4e9e69413fb154aa27f202dfda486153e8bb933d367be97ac06ffda159625830"
+    },
+    "inventory.log": {
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    "lifetime.log": {
+      "bytes": 124,
+      "sha256": "b4619216bea8c6723bc76c6bfd6f3d6ac733d40971007fbe5ea0eb08f31fa329"
+    },
+    "native-reader.log": {
+      "bytes": 30710,
+      "sha256": "b1ea9f5e6d4d2efebb811ca304465c5134424d8fb232bf4363cb46f41487d70d"
+    },
+    "repository.log": {
+      "bytes": 307,
+      "sha256": "1a85067d864e6c80676feba9ba40b10fd0c052d202f625f4959d6ae5881666e3"
+    }
+  },
+  "native_build_or_execution": false,
+  "original_cookie_evidence_whitespace": {
+    "files": [
+      "evidence/cookie-wire-cost-20261129/DESIGN_REVIEW.md",
+      "evidence/cookie-wire-cost-20261129/INDEPENDENT_REVIEW.json",
+      "evidence/cookie-wire-cost-20261129/README.md"
+    ],
+    "finding": "original upstream evidence contains a final blank line; bytes preserved",
+    "full_staged_diff_check_exit": 2
+  },
+  "original_cookie_parent": "2c15f7b3b86ce69c0d2180a70d75442560230b61",
+  "preflight": {
+    "branch": "fix/chain-cookie-original-pressure-20261201-fadf",
+    "packages": 26,
+    "result": "PASS"
+  },
+  "production_activation": false,
+  "repository_check": {
+    "activation": false,
+    "head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+    "local_links": 8793,
+    "normal_dependency_edges": 27,
+    "result": "PASS",
+    "runtime_implemented": false,
+    "rust_files": 1643,
+    "source_state": "dirty-candidate",
+    "tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+    "workspace_packages": 26
+  },
+  "runtime_changes": [
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs"
+  ],
+  "schema": "trnm-cookie-isolated-local-controls-v1",
+  "source_bytes": {
+    ".github/workflows/chain-cookie-original-pressure.yml": {
+      "bytes": 4967,
+      "sha256": "743fbab7235f715d64b665664b516d10f8ce6af9b41b61ef18d0f6b7000258e0"
+    },
+    "config/pon/pq-corpus-current-source-v2.json": {
+      "bytes": 28754,
+      "sha256": "ca04311af124591f424ea715152bd068a5575e6b6ac243fdd4370a5b76fa42d9"
+    },
+    "config/pon/pq128-lifetime-composition-current-v3.json": {
+      "bytes": 13647,
+      "sha256": "9bfbcd03611c391f0ba82e0db6d510bd466563a01352e8664b9533157f6769f4"
+    },
+    "config/pon/pq128-source-correspondence-current-v2.json": {
+      "bytes": 3782,
+      "sha256": "b5ac97d4d8026f28b2b74bd42397de29fb75f0b3be71425bc083a3fe4d8ba5d2"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1282800,
+      "sha256": "03c5e3fcee4b8c435bf69c43e7f2bf61e03e3a4614d90fac972a0701729fc03b"
+    },
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "bytes": 17166,
+      "sha256": "ee74949b8e3b63f808312c4dd6a93b01f0ba89cb2cd9a86b230378baa74cf07b"
+    },
+    "scripts/ci/pq_lifetime_composition.py": {
+      "bytes": 28724,
+      "sha256": "472ab2f4259bc8d3b4fbedf3d8413d3329d465fb2249f326007998252457b784"
+    },
+    "scripts/ci/pq_lifetime_current_v2.py": {
+      "bytes": 10522,
+      "sha256": "44cec2c1ccd8afbfb6b21fbba6f4176aa2683bf07e1de566c28e6e2639862211"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "bytes": 451148,
+      "sha256": "be1eb61720877f37e2ca9ad056966683887e4988a4d1c696a4faad464da6e3eb"
+    }
+  },
+  "source_state": "uncommitted-combined-candidate",
+  "tests": {
+    "executed": 376,
+    "failed": 0,
+    "passed": 376,
+    "per_original_entry": {
+      "composition": 60,
+      "corpus": 18,
+      "host": 89,
+      "lifetime": 25,
+      "native-reader": 184
+    }
+  }
+}

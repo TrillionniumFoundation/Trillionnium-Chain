@@ -1,0 +1,95 @@
+name: chain-cookie-original-pressure
+on:
+  push:
+    branches: [fix/chain-cookie-original-pressure-20261201-fadf]
+permissions:
+  contents: read
+concurrency:
+  group: cookie-original-pressure-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  CI: "true"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  RUST_TEST_THREADS: "1"
+  CARGO_TERM_COLOR: never
+  RUSTUP_TOOLCHAIN: "1.95.0"
+  PYTHONDONTWRITEBYTECODE: "1"
+  TRNM_EXPECTED_SOURCE_SHA: ${{ github.sha }}
+  TRNM_COST_RUNNER_LABEL: ubuntu-24.04
+jobs:
+  original-pressure:
+    name: Cookie candidate original pressure and controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact isolated candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record exact source before execution
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/ci-observations/source-before.json"
+      - name: Check original repository boundary
+        run: bash scripts/project-preflight.sh --audit
+      - name: Set isolated build and observation paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'CARGO_HOME=%s/cargo-%s\n' "$RUNNER_TEMP" "$GITHUB_JOB" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/target-%s\n' "$RUNNER_TEMP" "$GITHUB_JOB" >> "$GITHUB_ENV"
+          printf 'TRNM_CI_RECEIPT_DIR=%s/ci-observations\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Install original compiler and strict checks
+        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+      - name: Record the unchanged locked Cargo graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo metadata --locked --format-version 1 --manifest-path trillionnium/Cargo.toml > "$TRNM_CI_RECEIPT_DIR/cargo-metadata.json"
+          sha256sum trillionnium/Cargo.lock > "$TRNM_CI_RECEIPT_DIR/cargo-lock.sha256"
+      - name: Execute the complete original from-zero Host gate
+        if: always()
+        run: python3 scripts/ci/run_from_zero_host.py -- python3 scripts/ci/run_from_zero_native.py --out "$TRNM_CI_RECEIPT_DIR/from-zero-native"
+      - name: Execute all retained PublicV3 library controls and Cookie oracle
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib ingress::public_v3:: -- --test-threads=1 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/public-v3-controls.log"
+      - name: Execute unchanged source and Host refusal controls
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/test_pq_lifetime_current_v2.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/lifetime-controls.log"
+          python3 scripts/ci/test_pq_lifetime_composition.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/composition-controls.log"
+          python3 scripts/ci/test_pq_corpus_current_v2.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/corpus-controls.log"
+          python3 scripts/ci/test_from_zero_host_ci.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/host-controls.log"
+          python3 scripts/ci/test_run_from_zero_native.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/native-reader-controls.log"
+          python3 scripts/refresh_distributed_source_inventory.py --check 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/native-source-inventory.log"
+          python3 scripts/ci/check_repository.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/repository-and-links.log"
+          python3 scripts/ci/check_ci_contract.py 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/ci-contract.log"
+      - name: Execute complete workspace strict Clippy
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/clippy.log"
+      - name: Check complete workspace formatting
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path trillionnium/Cargo.toml --all -- --check 2>&1 | tee "$TRNM_CI_RECEIPT_DIR/format.log"
+      - name: Record exact source after execution
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/ci-observations/source-after.json"
+      - name: Retain original successes and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cookie-original-pressure-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-observations/
+          if-no-files-found: error
+          retention-days: 30

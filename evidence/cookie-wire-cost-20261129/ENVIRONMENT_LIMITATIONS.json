@@ -1,0 +1,78 @@
+{
+  "schema": "trnm-cookie-wire-environment-limitations-v1",
+  "records": [
+    {
+      "kind": "local_clone_failed",
+      "command": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-hardlinks",
+        "/dev/shm/chain-audit-481716a03823",
+        "/dev/shm/cookie-wire-cost-481716a03823"
+      ],
+      "exit_code": 128,
+      "observed_reason": "git upload-pack unable to read fe4beecc9317e3a6e6137b0fabc7803a7de5cfff; source was a sparse audit snapshot",
+      "record_scope": "summary of retained tool output, not a replacement for full raw local stdout",
+      "source_snapshot_index_files": 42155,
+      "source_snapshot_materialized_files": 6552
+    },
+    {
+      "kind": "local_executor_unavailable",
+      "operation": "copy owned sparse snapshot, overlay known 38 source/evidence files and compare f3fe tree",
+      "exec_session": 51715,
+      "status": "UNKNOWN_AFTER_EXEC_SERVER_TRANSPORT_DISCONNECT",
+      "shared_source_modified": false,
+      "remote_publication_performed": false,
+      "blind_restart": false
+    },
+    {
+      "kind": "rog_read_transport_failures",
+      "observed_reason": "SSH remote helper intermittently returned Connection closed by 10.77.0.1 port 22",
+      "action": "resume same PTY byte cursor and pinned read-only file versions; no duplicate compilation startup",
+      "native_process_identity_preserved": true
+    },
+    {
+      "kind": "sqlite_io_unqualified",
+      "retained_in": [
+        "evidence/baseline-controls.stderr",
+        "evidence/candidate-controls.stderr",
+        "evidence/strict-clippy.stderr"
+      ],
+      "reason": "normal Cargo loader directory set incomplete; original build warning retained",
+      "production_qualified": false
+    },
+    {
+      "kind": "scope",
+      "native_snapshot_complete_remote_tree": false,
+      "original_four_second_pressure_rerun": false,
+      "baseline_binary_retained": false,
+      "all_original_ignored_cost_experiments_retained": true,
+      "changed_signed_domains": false,
+      "changed_resource_limits": false
+    },
+    {
+      "kind": "local_executor_recovered_with_tmpfs_loss",
+      "workspace_research_retained": true,
+      "original_tmpfs_snapshot_and_format_tools_absent": true,
+      "native_capsule_restored_from_pinned_remote_transfer": true,
+      "restored_members_verified": 61,
+      "archive_sha256": "ed9b87bf98db06cc55ba06461f647d70b420d68a596485462280329eb6ff5a33",
+      "unknown_local_operation_not_restarted": true
+    },
+    {
+      "kind": "mac_old_pty_lost",
+      "reason": "target_reboot",
+      "original_multiline_input_parse_failed_before_gh_execution": true,
+      "new_independent_operator_created": true,
+      "publication_mutation_replayed": false
+    },
+    {
+      "kind": "publication_full_archive_failed",
+      "receipt": "SOURCE_MATERIALIZATION_FAILURE.json",
+      "own_partial_archive_only_removed": true,
+      "bounded_materialized_source_fallback_exact_tree_bound": true,
+      "source_object_cache_lazy_fetch_side_effect_disclosed": true
+    }
+  ]
+}

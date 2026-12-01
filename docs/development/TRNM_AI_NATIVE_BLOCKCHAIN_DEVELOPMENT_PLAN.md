@@ -1,3 +1,36 @@
+# 2026-12-01 — Isolated Cookie candidate against the original pressure gate
+
+Merge the original Cookie-only commit
+`2c15f7b3b86ce69c0d2180a70d75442560230b61` (#1032) into exact integration
+base `ad2732aac49280915bf4745cf0b392c1682d77a6`, preserving both parents and
+all preceding development entries. The runtime delta keeps the twenty-field
+Cookie JSON bytes, MAC, classical/PQ server domains and rejection order intact.
+It avoids cloning immutable Cookie strings and computes the same Solution
+Cookie id once within that immutable stage. No Host observation, fresh admission,
+deadline, independent replay or refusal predicate is cached or removed.
+
+Resolve current-source manifest conflicts from the integration base, then bind
+the actual combined bytes. Preserve all frozen source inputs, original path
+rosters, false/null qualifications and existing owned-evaluation repairs. The
+older Cookie component passes and the base's original pressure failures remain
+separate evidence; neither qualifies this new merge.
+
+The one-off `chain-cookie-original-pressure` workflow is restricted to this
+owned continuation branch. It invokes the unchanged `run_from_zero_host.py`
+and `run_from_zero_native.py` with all five original native tests, the original
+four-second pressure window, six-successor rule, sixteen hostile workers and
+quarter-core Host contract. It also retains the complete PublicV3 library
+controls, independent Cookie oracle, current-source negative controls, complete
+workspace strict Clippy and formatting, locked Cargo graph and before/after
+source identity. Failures are retained. This narrow experiment is not the full
+head/merge/architecture integration matrix and does not replace any required CI.
+At this entry the new exact-source native execution is pending. The #956/#970
+signed scheduling revisions are not included in this first candidate.
+
+No native performance improvement, independent acceptance, useful-learning
+reward, model efficacy, consensus qualification or production activation is
+claimed by preparing this candidate.
+
 # 2026-12-01 — Raw caller wait4 epoch implemented; actual paid qualification pending
 
 The fresh raw-timeval epoch now captures original libc wait4 integers and
@@ -608,6 +641,40 @@ and exact source identities are retained in
 production training, useful-work reward or foundation-model claim is qualified.
 
 The complete preceding sole plan follows unchanged below.
+## 2026-11-29 — Cookie borrowed wire and immutable-stage id reuse
+
+Continue the existing #1031 source at parent 7b84a9b008bd8f2237b8b1edb086b88cbb14e050
+on a separate stacked candidate. The only production runtime delta is in
+public_v3.rs: serialize the existing twenty Cookie fields through a borrowed
+view and reuse one id calculation at three direct uses of the same immutable
+Solution Cookie. unsigned still omits MAC and signature; server_message omits
+only signature and retains MAC. Both signing domains, exact wire ordering,
+magic short-circuit refusal and original caller verification remain unchanged.
+There is no cross-request cache, queue privilege or Host/checkpoint removal.
+
+The baseline implementation with the new independent clone oracle and the
+candidate both passed the same 289 PublicV3 controls; two original explicit cost
+experiments remain ignored. Strict Clippy and rustfmt passed. The single suite
+times 19.68/19.71 seconds are functional observations, not evidence of speedup.
+The retained native snapshot was bounded and its SQLite loader-set remained
+UNQUALIFIED; the committed-source required workflow remains the next gate.
+
+The latest retained 244aa head and prospective-merge original/fresh pressure
+reports all submitted seven honest blocks but confirmed zero transactions.
+Host errors were empty; independent replay hit PUBLIC_REQUEST_DEADLINE. Initial
+cold reserve waits do not explain subsequent already-granted replay failures.
+Shared-parent cpu.stat intervals recorded throttling, not per-thread causal
+delay attribution. The original four seconds, 25000/100000 CPU quota, sixteen
+attack clients, cold credit and all guard/FinalUse refusals remain unchanged.
+
+Only derived current lifetime/composition/corpus byte bindings are refreshed.
+The frozen model, source locks, tests, path rosters and qualification fields are
+unchanged. No actual confirmation improvement, useful-work reward, security
+qualification, model efficacy or production activation is claimed.
+
+See [the complete Cookie evidence](../../evidence/cookie-wire-cost-20261129/README.md)
+for both native source versions, raw outputs, the independent oracle review,
+current failure artifacts and explicit execution/source limitations.
 
 ## 2026-11-29 — 原 HCSN 因果特征到 native selected readout 的实际闭包
 

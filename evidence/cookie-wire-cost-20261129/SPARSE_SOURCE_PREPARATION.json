@@ -1,0 +1,8 @@
+{
+  "schema": "cookie-publication-sparse-source-v1",
+  "remote_parent": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+  "base_tree": "4a3c18d7e5950a0b56bf9b2233436b45e22f42ae",
+  "snapshot_scope": "existing materialized current source only, historical full-tree payloads remain in immutable Git tree",
+  "preflight": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-cookie-wire-cost-20261129-481716\", \"remote_policy_mutated\": false}\n",
+  "files": 6584
+}
