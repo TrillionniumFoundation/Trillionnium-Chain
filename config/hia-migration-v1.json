@@ -2528,6 +2528,16 @@
       ]
     },
     {
+      "id": "data-availability/cell-selected-cold-guard",
+      "node_integration_complete": false,
+      "scope": "Finite selected snapshot and execution pin relations compared against original actual cold CLI, SQLite, and cache readback. No model-use or production authority.",
+      "source": "hia/src/data_availability/cell_selected_cold_guard.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_selected_cold_guard.py"
+      ]
+    },
+    {
       "id": "data-availability/cell-adoption-transition",
       "node_integration_complete": false,
       "scope": "Pure local adoption transition for audited typed catalog and selected-history facts; frozen original decision and recovery comparison, no production authority.",
@@ -4566,6 +4576,7 @@
         "data-availability/cell-release-manifest",
         "data-availability/cell-closure-declared-context-relation",
         "data-availability/cell-adoption-receipt",
+        "data-availability/cell-selected-cold-guard",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
         "data-availability/cell-version-retention-canonical",
