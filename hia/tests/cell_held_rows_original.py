@@ -87,15 +87,26 @@ sha2 = "=0.10.9"
 """)
     locked=tomllib.loads((ROOT/"trillionnium/Cargo.lock").read_text())["package"]
     allowed={(x["name"],x["version"],x.get("source"),x.get("checksum")) for x in locked}
-    rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")
-    cargo=os.environ.get("TRNM_HIA_CARGO","cargo")
+    requested_rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")
+    requested_cargo=os.environ.get("TRNM_HIA_CARGO","cargo")
     pin=tomllib.loads((ROOT/"rust-toolchain.toml").read_text())["toolchain"]["channel"]
-    tools=[run([cmd,"--version"]).decode().strip() for cmd in (cargo,rustc)]
+    # Select the pinned rustup toolchain inside the checkout. Do not call
+    # cwd-sensitive proxies once the original source fixture leaves it.
+    selected_tools=[run([cmd,"--version"],cwd=ROOT)
+                    for cmd in (requested_cargo,requested_rustc)]
+    tools=[version.decode().strip() for version in selected_tools]
     if [t.split()[:2] for t in tools]!=[["cargo",pin],["rustc",pin]]:
         raise ValueError("Frozen Cell execute requires both pinned Rust tools")
+    sysroot=Path(run([requested_rustc,"--print","sysroot"],cwd=ROOT).decode().strip())
+    if not sysroot.is_absolute():
+        raise ValueError("Original Cell compiler did not report an absolute sysroot")
+    sysroot=sysroot.resolve(strict=True)
+    cargo,rustc=sysroot/"bin/cargo",sysroot/"bin/rustc"
+    if [run([cmd,"--version"],cwd=directory) for cmd in (cargo,rustc)]!=selected_tools:
+        raise ValueError("Resolved Cell tools differ from the selected pinned Rust tools")
     # Only this tiny source-only projection builds, not any Node/workspace crate.
     target=directory/"target"
-    env={**os.environ,"RUSTC":rustc,"CARGO_TARGET_DIR":str(target),
+    env={**os.environ,"RUSTC":str(rustc),"CARGO_TARGET_DIR":str(target),
          "CARGO_INCREMENTAL":"0","CARGO_PROFILE_DEV_DEBUG":"0","CARGO_BUILD_JOBS":"2"}
     run([cargo,"generate-lockfile","--offline"],cwd=directory,env=env)
     lock=(directory/"Cargo.lock").read_bytes()
@@ -113,7 +124,7 @@ sha2 = "=0.10.9"
     if events[-1]!={"reason":"build-finished","success":True}:
         raise ValueError("Original tiny Cargo build did not succeed")
     artifacts=[e for e in events if e.get("reason")=="compiler-artifact"]
-    host=[line.removeprefix("host: ") for line in run([rustc,"-vV"]).decode().splitlines()
+    host=[line.removeprefix("host: ") for line in run([rustc,"-vV"],cwd=directory).decode().splitlines()
           if line.startswith("host: ")]
     if len(host)!=1:
         raise ValueError("Original compile target not uniquely reported")
