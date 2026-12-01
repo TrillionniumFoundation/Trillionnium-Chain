@@ -2578,6 +2578,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-native-write",
+      "node_integration_complete": false,
+      "scope": "Bounded native writing on the same original still-unsealed anonymous copy description under the exact archived Rust owner. Original file creation, deadlines, seals, verification, cleanup and publication remain Rust.",
+      "source": "hia/src/data_availability/cell_sealed_member_write_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_write_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_write_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-dual-digest",
       "node_integration_complete": false,
       "scope": "Bounded dual digest replaces only the digest calculation under test in the exact original sealed loader. Original FD metadata, positional reads, checksum refusal, rollback and authority remain unchanged.",
@@ -4743,6 +4755,7 @@
         "data-availability/cell-sealed-parser-on-demand",
         "data-availability/cell-sealed-member-native-creator",
         "data-availability/cell-sealed-member-dual-digest",
+        "data-availability/cell-sealed-member-native-write",
         "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-sealed-content-join",
         "data-availability/cell-resident-task-usage",
