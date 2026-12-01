@@ -123,6 +123,76 @@ class ArchivedAdmissionConsistencyTests(unittest.TestCase):
         self.assertFalse(result["paired_performance"]["actual_consumer_use_verified"])
 
 
+class PairedDenominatorTests(unittest.TestCase):
+    """Alter retained rows; these are not newly executed or signed evaluations."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.capture = Path(temporary.name) / "capture"
+        shutil.copytree(CAPTURE, self.capture, ignore=shutil.ignore_patterns("node", "*.sqlite"))
+        self.admission = evaluation.read(self.capture / "ADMISSION.json")
+        self.request = evaluation.read(self.capture / "evaluation/REQUEST.json")
+        self.result = evaluation.read(self.capture / "evaluation/RESULT.json")
+
+    def replay(self, *, duplicate_future=False, rename_duplicate=False, repeated_tokens=False):
+        """Rehash every row/request statement needed by the original score reader."""
+        if duplicate_future:
+            extra = deepcopy(self.request["future"][0])
+            if rename_duplicate:
+                extra["task_id"] += "-renamed"
+                extra["record_id"] += "-renamed"
+            self.request["future"].append(extra)
+            self.result["counts"]["future"]["candidate_only"] = 2
+            self.result["future_success_count_delta"] = 2
+        tasks = [(panel, task) for panel in ("future", "retention")
+                 for task in self.request[panel]]
+        request_hash = evaluation.digest(self.request)
+        self.admission["pins"]["request"] = request_hash
+        self.admission["evaluated_examples"] = 2 * len(tasks)
+        self.result["request_sha256"] = request_hash
+        receipts = []
+        for arm in ("parent", "candidate"):
+            directory = self.capture / "evaluation" / arm
+            original = [evaluation.read(directory / f"{index:04d}.json") for index in (0, 1)]
+            rows = []
+            for index, (panel, task) in enumerate(tasks):
+                row = deepcopy(original[0 if panel == "future" else 1])
+                row.update(task_id=task["task_id"], task_sha256=evaluation.digest(task))
+                outcome = row["outcome"]
+                outcome["record_id"] = task["record_id"]
+                outcome["receipt_sha256"] = evaluation.digest({key: value for key, value in outcome.items()
+                    if key not in ("success", "receipt_sha256")})
+                if repeated_tokens:
+                    row["input_ids_sha256"] = original[0]["input_ids_sha256"]
+                (directory / f"{index:04d}.json").write_bytes(evaluation.canonical(row))
+                rows.append(row)
+            receipt = evaluation.read(directory / "END.json")
+            receipt.update(request_sha256=request_hash,
+                           row_hashes=[evaluation.digest(row) for row in rows])
+            (directory / "END.json").write_bytes(evaluation.canonical(receipt))
+            receipts.append(receipt)
+        self.result["cold_receipts"] = receipts
+        return evaluation.paired_performance(self.capture, self.admission, self.request, self.result)
+
+    def test_copied_future_pair_cannot_inflate_the_gain_denominator(self):
+        with self.assertRaisesRegex(ValueError, "repeated task identity"):
+            self.replay(duplicate_future=True)
+
+    def test_relabelled_copy_still_repeats_the_effective_input(self):
+        with self.assertRaisesRegex(ValueError, "repeated model input token IDs"):
+            self.replay(duplicate_future=True, rename_duplicate=True)
+
+    def test_future_and_retention_share_one_task_identity_set(self):
+        self.request["retention"][0]["task_id"] = self.request["future"][0]["task_id"]
+        with self.assertRaisesRegex(ValueError, "repeated task identity"):
+            self.replay()
+
+    def test_future_and_retention_share_one_effective_input_set(self):
+        with self.assertRaisesRegex(ValueError, "repeated model input token IDs"):
+            self.replay(repeated_tokens=True)
+
+
 class DevelopmentEvaluationTests(unittest.TestCase):
     def test_retained_evaluation_and_fee(self):
         result = evaluation.verify(CAPTURE)

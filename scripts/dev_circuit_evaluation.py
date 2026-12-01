@@ -505,7 +505,14 @@ def paired_performance(job, admission, request, result):
                   (False, True): "candidate_only", (True, True): "both"}
     counts = {panel: dict.fromkeys(categories.values(), 0) for panel in panels}
     rows = []
+    seen_tasks, seen_inputs = set(), set()
     for index, (panel, task) in enumerate(tasks):
+        # The original paired runner checks both panels together. Rehashing a
+        # copied archived row must not turn one task into additional evidence.
+        task_id = task["task_id"]
+        require(type(task_id) is str and task_id and task_id not in seen_tasks,
+                "paired repeated task identity")
+        seen_tasks.add(task_id)
         task_hash = digest(task)
         inputs, scores, replayed = [], [], []
         for arm, receipt in zip(arms, receipts):
@@ -519,6 +526,12 @@ def paired_performance(job, admission, request, result):
             scores.append(score)
             replayed.append(independent)
         require(inputs[0] == inputs[1], "paired effective inputs differ")
+        token_hash = inputs[0][0]
+        require(type(token_hash) is str and len(token_hash) == 64
+                and all(char in "0123456789abcdef" for char in token_hash),
+                "paired model input token digest differs")
+        require(token_hash not in seen_inputs, "paired repeated model input token IDs")
+        seen_inputs.add(token_hash)
         category = categories[tuple(scores)]
         counts[panel][category] += 1
         rows.append(dict(panel=panel, task_sha256=task_hash, outcome=category, answers_regraded=all(replayed)))

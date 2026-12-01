@@ -1,0 +1,42 @@
+{
+  "actual_new_model_execution": false,
+  "actual_training_executed": false,
+  "archived_logs": {
+    "BASELINE.txt": "d4e8e1a7d1d05e74585bee7be97a4a52acd2157b8df386dd31e36010ac529651",
+    "COUNTEREXAMPLES_BEFORE.txt": "a11c81f0243b85a1f940044d9581aa75efb1bb5dc19c158d3ca6b12be8fa639b",
+    "REGRESSION_AFTER.txt": "efd5c016cec63ef8983ed593c79306c3ca5ca54e5062b7d07aadf9ac2773e3c9"
+  },
+  "base_commit": "ffc45b158ddca823c812ee214f751cdd09fecd0f",
+  "baseline_failures": 0,
+  "baseline_methods": 17,
+  "changed_sources": [
+    {
+      "after_git_blob": "2b29fc09690883be4669383634506af877f77979",
+      "after_sha256": "7040f7b470a50789c200259e10c57c316955d6133842061622d74feca7ad3424",
+      "before_sha256": "2117b5e57a5b46f2c117ea132199502653a1f997f078d48bfdbdc887551a784e",
+      "path": "scripts/dev_circuit_evaluation.py"
+    },
+    {
+      "after_git_blob": "a8ba2cd8245a8d7df6f7124f60226089226e4b75",
+      "after_sha256": "c55f926d03b84bbb2d6a58657f219673966b942d1fef4dd96306949001e48d59",
+      "before_sha256": "b067ece24ed1cb1737cc7c8ae01efa32bd7fe7789e3d11c57ebf831739f3851a",
+      "path": "scripts/test_dev_circuit_evaluation.py"
+    }
+  ],
+  "complete_holdout_authentication": false,
+  "counterexample_before_failures": 4,
+  "counterexample_methods": 4,
+  "current_signature_authentication": false,
+  "duplicate_row_count": 3,
+  "final_failures": 0,
+  "final_methods": 55,
+  "hepta_protocol_commit": "04d0581ca6e8e0730824f6e4d43e7fc489784889",
+  "independent_cross_user_gain_verified": false,
+  "mutated_future_delta_accepted_before_fix": 2,
+  "original_future_delta": 1,
+  "paid_native_execution_repeated": false,
+  "production_activation": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "remaining_validation": "fresh exact-source hosted CI and native funded integration; earlier native successes are not transferred",
+  "schema": "trnm-paired-denominator-validation-v1"
+}
