@@ -5495,6 +5495,21 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-init-marker-encode",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private pure HIA encoder for the exact 234-byte original Node initialization intent from three typed hashes. Both stock compilers supply its bytes to original synchronized creation and cold recovery in the actual legacy and authenticated Node fixtures. No production routing or changed authority.",
+      "sources": [
+        "hia/platform/sqlite_node_init_marker_encode/encode.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/sqlite_node_init_marker_encode_probe.py",
+        "hia/tests/sqlite_node_init_marker_encode_worker.py",
+        "hia/tests/rust_sqlite_node_init_marker_encode.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
