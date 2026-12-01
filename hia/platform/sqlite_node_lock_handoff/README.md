@@ -29,3 +29,11 @@ remaining description. A separately opened descriptor reacquires the
 lock, and the closed SQLite main file remains byte-identical. These
 controls test the original ownership/lifetime effect, not a newly
 deployed receipt protocol.
+
+At the unchanged original SQLite initialization cuts, a distinct native
+description refuses before and after the actual commit while the original
+owner remains live. The fixture then returns an ordinary test error. A
+fresh description reacquires the same lock inode after unwind. Read-only
+SQLite observes the precommit rollback versus the committed genesis before
+the original cold recovery clears the marker and reacquires the same lock.
+These are disposable error cuts, not a power-loss or production claim.

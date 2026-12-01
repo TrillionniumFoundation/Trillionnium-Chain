@@ -70,15 +70,21 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode())
                 self.assertIn(b"1 passed; 0 failed", result.stdout)
                 self.assertEqual(result.stderr, b"")
-                self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER held-before-original-flock"), 2)
+                self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER held-before-original-flock"), 6)
                 self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER native-busy"), 1)
                 self.assertEqual(result.stdout.count(
                     b"HIA_INHERITED_OWNER refused-receipt-with-real-held-lock"), 2)
                 self.assertEqual(result.stdout.count(
                     b"HIA_INHERITED_OWNER refused-open-released-last-description"), 2)
+                self.assertEqual(
+                    [line for line in result.stdout.splitlines()
+                     if line.startswith(b"HIA_INHERITED_OWNER init-lock-cut ")],
+                    [b"HIA_INHERITED_OWNER init-lock-cut init-before-commit release-and-recover",
+                     b"HIA_INHERITED_OWNER init-lock-cut init-committed release-and-recover"])
                 self.assertEqual(image.read_bytes(), reference)
                 print(f"Original Node inherited flock {backend}: warm/cold real hold, "
-                      "separate open refused, finally released", flush=True)
+                      "both original SQLite init cuts refused distinct descriptions and recovered",
+                      flush=True)
             self.assertEqual(store.read_bytes(), changed)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()
