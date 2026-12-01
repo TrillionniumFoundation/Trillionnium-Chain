@@ -29,8 +29,10 @@ HEAVY_COMPONENT_PLAN = "split-heavy-components-v1"
 TENSOR_READBACK_PLAN = "split-da-tensor-readback-v1"
 REPEAT_TIMEOUT_PLAN = "split-repeat-timeout-v1"
 RELEASE_SQLITE_PLAN = "split-general-release-sqlite-v1"
+MARGIN_PLAN = "split-da-settlement-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
-         DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN, RELEASE_SQLITE_PLAN)
+         DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
+         RELEASE_SQLITE_PLAN, MARGIN_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -68,6 +70,11 @@ RELEASE_SQLITE_SHARD = "general-release-sqlite"
 RELEASE_SQLITE_SHARDS = (*REPEAT_TIMEOUT_SHARDS, RELEASE_SQLITE_SHARD)
 RELEASE_SQLITE_GROUPS = (*RELEASE_SQLITE_SHARDS, *SPLIT_GROUPS[1:])
 RELEASE_SQLITE_SCHEMA = "trnm.hia.component-test-partition.v15"
+DA_BEP52_SHARD = "general-da-bep52"
+SETTLEMENT_HELD_SHARD = "general-settlement-held-replay"
+MARGIN_SHARDS = (*RELEASE_SQLITE_SHARDS, DA_BEP52_SHARD, SETTLEMENT_HELD_SHARD)
+MARGIN_GROUPS = (*MARGIN_SHARDS, *SPLIT_GROUPS[1:])
+MARGIN_SCHEMA = "trnm.hia.component-test-partition.v16"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -79,6 +86,7 @@ HEAVY_COMPONENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {HEAVY_COMPONENT_PLAN}"
 TENSOR_READBACK_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {TENSOR_READBACK_PLAN}"
 REPEAT_TIMEOUT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {REPEAT_TIMEOUT_PLAN}"
 RELEASE_SQLITE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RELEASE_SQLITE_PLAN}"
+MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {MARGIN_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -112,6 +120,27 @@ CELL_VALUE_MODULES = frozenset((
     "test_cell_model_artifact", "test_cell_model_canonical", "test_cell_policy_value",
     "test_cell_source_snippet", "test_cell_state_optimizer", "test_cell_state_value",
 ))
+# Paired exact-source run 46675641504 (push) and 46675690144 (PR):
+# 507/352 s across the DA prefix and 476/465 s in the held replay methods.
+# Keep complete module fixtures together; do not move new prefix matches.
+DA_BEP52_MODULES = frozenset((
+    "test_da_availability_certificate_verify",
+    "test_da_bep52_bencode_access",
+    "test_da_bep52_bencode_prefix",
+    "test_da_bep52_binding_value",
+    "test_da_bep52_chunk_proof",
+    "test_da_bep52_magnet_value",
+    "test_da_bep52_metainfo",
+    "test_da_bep52_piece_compare",
+    "test_da_chunk_bound_inclusion",
+    "test_da_chunk_inclusion_path",
+))
+SETTLEMENT_HELD_MODULES = frozenset((
+    "test_settlement_held_first_replay",
+    "test_settlement_held_variable_cursor_dispatch",
+    "test_settlement_held_variable_first_replay",
+    "test_settlement_held_variable_linear_replay",
+))
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -122,7 +151,8 @@ def groups_for(plan):
             STATE_IMPORT_PLAN: STATE_IMPORT_GROUPS, DA_PLAN: DA_GROUPS,
             WORKER_PLAN: WORKER_GROUPS, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_GROUPS,
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
-            REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS}[plan]
+            REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
+            MARGIN_PLAN: MARGIN_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -134,7 +164,7 @@ def source_plan(root):
     need(lines in ([], [PLAN_TRACKED_LINE], [GENERAL_TRACKED_LINE], [SETTLEMENT_TRACKED_LINE],
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
-                   [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE]),
+                   [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -145,7 +175,8 @@ def source_plan(root):
             (HEAVY_COMPONENT_TRACKED_LINE,): HEAVY_COMPONENT_PLAN,
             (TENSOR_READBACK_TRACKED_LINE,): TENSOR_READBACK_PLAN,
             (REPEAT_TIMEOUT_TRACKED_LINE,): REPEAT_TIMEOUT_PLAN,
-            (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN}[tuple(lines)]
+            (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN,
+            (MARGIN_TRACKED_LINE,): MARGIN_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -189,6 +220,13 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == MARGIN_PLAN:
+        previous = group_for(identifier, RELEASE_SQLITE_PLAN)
+        if previous == "general-da" and module in DA_BEP52_MODULES:
+            return DA_BEP52_SHARD
+        if previous == "general-settlement" and module in SETTLEMENT_HELD_MODULES:
+            return SETTLEMENT_HELD_SHARD
+        return previous
     if plan == RELEASE_SQLITE_PLAN:
         # Paired exact-source hosted runs 46675641504 and 46675690144 put
         # ~372–405 s in these General C families. Keep all module fixtures
@@ -258,7 +296,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        WORKER_PLAN: WORKER_SCHEMA, HEAVY_COMPONENT_PLAN: HEAVY_COMPONENT_SCHEMA,
                        TENSOR_READBACK_PLAN: TENSOR_READBACK_SCHEMA,
                        REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA,
-                       RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA}[plan],
+                       RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA,
+                       MARGIN_PLAN: MARGIN_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}
