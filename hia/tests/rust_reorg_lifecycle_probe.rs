@@ -10,14 +10,13 @@ fn reference_binding(
     __PINNED_ORIGINAL_PREDICATE__
 }
 
-fn report_binding(
+fn binding_frame(
     row: &Lifecycle,
     expected: &Reservation,
     outcome: u64,
     cursor: Option<u64>,
     reason: &str,
-    fixture: u8,
-) {
+) -> Vec<u8> {
     fn numbers(buf: &mut Vec<u8>, a: u64, b: u64) {
         buf.extend(a.to_le_bytes());
         buf.extend(b.to_le_bytes());
@@ -54,6 +53,18 @@ fn report_binding(
     numbers(&mut frame, row.outcome, row.cursor.unwrap_or(0x789a_bcde_f012_3456));
     string(&mut frame, &row.reason, 0x58);
     assert_eq!(frame.len(), 544);
+    frame
+}
+
+fn report_binding(
+    row: &Lifecycle,
+    expected: &Reservation,
+    outcome: u64,
+    cursor: Option<u64>,
+    reason: &str,
+    fixture: u8,
+) {
+    let frame = binding_frame(row, expected, outcome, cursor, reason);
     let verdict = if reference_binding(row, expected, outcome, cursor, reason) { 0 } else { 1 };
     let line: String = frame.iter().map(|b| format!("{b:02x}")).collect();
     println!("HIA_RCL1 {fixture} {verdict} {line}");

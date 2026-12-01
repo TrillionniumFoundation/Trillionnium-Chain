@@ -33,3 +33,22 @@ row comparisons cover actual pending, published and cancelled states,
 including the original Legacy and AuthenticatedV1 fixtures. Readbacks
 match the original predicate for 25 real rows, 257 typed comparison
 controls, and six malformed ABI cases on each pinned HIA backend.
+
+## Disposable coexecution at the original transaction boundary
+
+A separate test compiles the exact original bodies and invokes the same
+finite HIA predicate through a bounded child exchange. The Rust owner
+does both original cancellation writes first and compares the exact
+in-flight row before COMMIT. The test-only observer checks that SQLite
+is not in autocommit and that the selected row has the original outcome,
+cursor and reason. The child must return status 0 and echo the complete
+request; wrong identity, missing reply and deadline are independently
+refused. The uninstrumented Rust publication and owner routes are not
+modified.
+
+Legacy and AuthenticatedV1 runs compare pre/post active state and cold
+read-only database receipts. The accepted pair commits only the original
+cancellation; each refused pair rolls back both staged cancellation
+writes and preserves the preexisting pending evidence. The two-second
+test transport deadline is not a service-level budget, production
+timing result or runtime availability claim.

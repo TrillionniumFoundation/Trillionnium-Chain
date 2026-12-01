@@ -1829,12 +1829,15 @@
     {
       "id": "node/reorg-lifecycle-selection",
       "node_integration_complete": false,
-      "scope": "Private original reorganization reservation versus typed SQLite lifecycle readback equivalence, including cursor presence and exact reason bytes. No SQL queries, publish or cancel authority, CPU reservation, or production owner.",
+      "scope": "Private original reorganization reservation versus typed SQLite lifecycle readback equivalence, including cursor presence and exact reason bytes. Disposable same-transaction comparison after both original cancellation writes and before COMMIT; wrong, absent and timed-out replies roll back on both stores. No SQL queries, publish or cancel authority, CPU reservation, or production owner.",
       "source": "hia/src/node/reorg_lifecycle_selection.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_node_history_reorg_lifecycle_selection.py",
-        "hia/tests/rust_reorg_lifecycle_probe.rs"
+        "hia/tests/rust_reorg_lifecycle_probe.rs",
+        "hia/tests/test_node_history_reorg_lifecycle_live.py",
+        "hia/tests/rust_reorg_lifecycle_live.rs",
+        "hia/tests/reorg_lifecycle_worker.py"
       ]
     },
     {
