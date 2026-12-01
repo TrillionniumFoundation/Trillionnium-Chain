@@ -181,6 +181,7 @@ def sources():
         "hia/src/data_availability/CELL_PERIODIC_SNAPSHOT_POLICY.md",
         "hia/src/data_availability/CELL_CHUNK_DELTA_VALUE.md",
         "hia/src/data_availability/CELL_CLOSURE_DECLARED_CONTEXT_RELATION.md",
+        "hia/src/data_availability/CELL_SEALED_MEMBER_CURSOR.md",
         "hia/src/data_availability/CELL_VERSION_DECLARED_CONTEXT_RELATION.md",
         "hia/src/data_availability/CELL_VERSION_RETENTION_CANONICAL.md",
         "hia/src/data_availability/CELL_RELEASE_RETENTION_CANONICAL.md",

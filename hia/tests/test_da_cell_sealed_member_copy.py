@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from hia.tests.native_support import NativeModule
+from hia.tests import sealed_member_cursor_probe as cursor
 from hia.tests.test_da_cell_adoption_transition import BUILD_INPUTS, ROOT, RUST_TREE, compile_original, run
 from hia.tests.test_da_cell_resident_task_usage import REOPEN, COLD, SELECTED
 
@@ -67,7 +68,7 @@ def prepare(root):
     if cold.replace(REOPEN, b"").replace(AFTER_CALLBACK, CALLBACK) != raw_test:
         raise ValueError("unexpected test-only changes to existing selected fixture")
     observed = {
-        root / LOADER: original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes(),
+        root / LOADER: cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes()),
         root / SELECTED: selected[:begin] + cold + selected[end:],
     }
     for path, blob in observed.items():
@@ -98,6 +99,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                 "cell::residency::version::selected_tests::two_nodes_consume_different_actual_bytes_after_adopt_and_defer")
             original = run_original(root, binary,
                 "cell::residency::sealed_loader::tests::complete_bundle_binds_declaration_and_real_kernel_seals")
+            positions = cursor.collect(self, root, binary)
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
         self.assertGreaterEqual(len(selected), 4)
@@ -124,7 +126,8 @@ class CellSealedMemberCopy(unittest.TestCase):
                     actual = native.call("f0", (frame,out,b"guard")).require_returned()
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
-        print(json.dumps({"original_cli_test_sha256":original_binary,
+        cursor_evidence = cursor.verify(self, positions)
+        print(json.dumps({**cursor_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),
