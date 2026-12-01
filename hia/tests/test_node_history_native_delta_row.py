@@ -58,10 +58,10 @@ def exact_sources():
     return ensure + canonical + local + sql_and_visit + candidate
 
 
-def compile_original(out):
-    frozen = exact_sources()
+def compile_original(out, *, extract_sources=exact_sources, driver_path=DRIVER):
+    frozen = extract_sources()
     error = (NODE / "error.rs").read_bytes()
-    driver = DRIVER.read_bytes()
+    driver = driver_path.read_bytes()
     (out / "frozen_native_delta.rs").write_bytes(frozen)
     (out / "frozen_error.rs").write_bytes(error)
     (out / "reference.rs").write_bytes(driver)
@@ -125,9 +125,9 @@ def compile_original(out):
     output = out / "native-delta-original"
     execute([rustc, "--edition=2021", out / "reference.rs", *args, "-L", link,
              "-L", f"dependency={target / 'debug/deps'}", "-o", output], env=env, timeout=90)
-    if (exact_sources() != frozen or (out / "frozen_native_delta.rs").read_bytes() != frozen
+    if (extract_sources() != frozen or (out / "frozen_native_delta.rs").read_bytes() != frozen
             or (out / "frozen_error.rs").read_bytes() != error
-            or (out / "reference.rs").read_bytes() != driver or DRIVER.read_bytes() != driver):
+            or (out / "reference.rs").read_bytes() != driver or driver_path.read_bytes() != driver):
         raise ValueError("Frozen original changed while building native delta reference")
     return output
 

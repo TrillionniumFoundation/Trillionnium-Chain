@@ -151,6 +151,9 @@ def sources():
     # inside this complete original read loop and binds its SQL and error order.
     paths += [cell_owner / "store/native_authenticated.rs",
               ROOT / "hia/src/node/NATIVE_DELTA_ROW.md"]
+    # Bind the exact original stored-delta writer's ordered merge.
+    paths += [cell_owner / "store/state_merge.rs",
+              ROOT / "hia/src/node/PERSISTENT_STATE_MERGE_HEAD.md"]
     # Bind the exact original continuous receiver gate and its private ABI contract.
     paths += [cell_owner / "store/operator_continuous_owner.rs",
               ROOT / "hia/src/node/HISTORY_RECEIVER_PAIR.md"]
