@@ -18,6 +18,10 @@ NAMESPACES = {
     "trnm-isolated-plain-paired-evaluation-request-v1": b"dev-plain-paired-intake-evaluation",
     "trnm-isolated-bound-paired-evaluation-request-v2": b"dev-bound-paired-loop-evaluation-v2",
     "trnm-isolated-bound-paired-evaluation-request-v3": b"dev-bound-paired-loop-evaluation-v2",
+    "trnm-isolated-circuit-evaluation-request-v2": b"dev-circuit-evaluation",
+    "trnm-isolated-plain-paired-evaluation-request-v2": b"dev-plain-paired-intake-evaluation",
+    "trnm-isolated-bound-paired-evaluation-request-v4": b"dev-bound-paired-loop-evaluation-v2",
+    "trnm-isolated-bound-paired-evaluation-request-v5": b"dev-bound-paired-loop-evaluation-v2",
 }
 
 

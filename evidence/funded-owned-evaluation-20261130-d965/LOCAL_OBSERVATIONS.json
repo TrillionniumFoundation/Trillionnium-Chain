@@ -1,0 +1,97 @@
+{
+  "schema": "trnm-funded-owned-integration-observations-v1",
+  "scope": "local process-accounting and retained identity controls only",
+  "base_commit": "d193a080ebb98e170a2ecbee329d53e6957d1114",
+  "local_checkout": "/tmp/chain-funded-owned-20261130-d965",
+  "fresh_admission_required": true,
+  "old_paired_admissions_live_dispatch_refused": true,
+  "old_archive_readers_retained": true,
+  "first_local_controls": {
+    "job_id": "1a22ecc1b47-4d5a-223",
+    "state": "failed",
+    "exit_code": 2,
+    "new_methods": 10,
+    "new_passed": 4,
+    "new_failures": 3,
+    "new_errors": 3,
+    "retained_development_methods": 110,
+    "retained_development_passed": 110,
+    "reason": "six new positive or post-payload controls were blocked by original unshare UID mapping before payload execution",
+    "raw_results": "local-controls-v1/RESULTS.json",
+    "qualification": false
+  },
+  "revised_venv_and_refusal": {
+    "job_id": "1a22ed34bf5-4d5a-229",
+    "state": "succeeded",
+    "exit_code": 0,
+    "methods": 2,
+    "passed": 2,
+    "scope": "real venv invocation/configuration retained; original namespace failure remains failed with confirmed owned cleanup and no COST/DELIVERY",
+    "raw_results": "local-controls-v2/RESULTS.json",
+    "positive_funded_payload_executed": false
+  },
+  "kernel_probes": [
+    {
+      "host": "rog",
+      "job_id": "1a22ec3cd6e-4d5a-217",
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "/usr/bin/true"
+      ],
+      "exit_code": 1,
+      "stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a22ec738ec-4d5a-21c",
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "/usr/bin/true"
+      ],
+      "exit_code": 1,
+      "stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n"
+    },
+    {
+      "host": "ai395",
+      "job_id": "1a22ec78fef-4d5a-21e",
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "/usr/bin/true"
+      ],
+      "exit_code": 1,
+      "stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n"
+    }
+  ],
+  "source_sha256": {
+    "scripts/dev_circuit_evaluation.py": "eba3a993f77b7e08ce0391090d5db20115fb8949f71dc5c319a81cb2048e15a6",
+    "scripts/dev_loop_identity.py": "b30ef024055d1019365c854c188e9fa5b6a77bc9994862c94ca23397351acf12",
+    "scripts/dev_intake_evaluation.py": "60616962b77deebe4bd3f3cc3b0c06925fdb7fabe258f03641e1fdd8520c82d7",
+    "scripts/dev_evaluation_payment.py": "1bf4f74d84e9b52da371026563da1ee4050f9d9c403226e34deef42ba6e4baba",
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs": "c543820fcecce716261d1cb0b2b54fc1c31be8a80a9af3b17e96d6f1a9c68006",
+    "scripts/test_dev_runtime_artifacts.py": "a4f85de3acc74e7c76c502416735d53f97b6e5f21b4e3e382c3156c17f4dc7c2",
+    "scripts/dev_funded_owned_evaluation.py": "2257feae04a89ef9b479ba9dd5691bb224923035cf76ffa31c026336bd7dbaf9",
+    "scripts/test_dev_funded_owned_evaluation.py": "e4567ce4f6003238c9246fea3cbb9dd7836467764eaf6b881a8e95176e7cd81d",
+    ".github/workflows/chain-paired-acceptance.yml": "0279c4c652ea98cd39734dafdb3b39e1fefba1372ff1ad44ff6c5307f19b2f0d"
+  },
+  "funded_positive_accounting_qualification": false,
+  "live_native_payment_replayed": false,
+  "model_or_training_executed": false,
+  "original_historical_workload_modified": false,
+  "production_activation": false,
+  "format_and_inventory": {
+    "job_id": "1a22ed5a3c9-4d5a-22c",
+    "state": "succeeded",
+    "exit_code": 0,
+    "commands": [
+      "cargo +1.95.0 fmt --all --manifest-path trillionnium/Cargo.toml -- --check",
+      "python3 -B scripts/refresh_distributed_source_inventory.py --check"
+    ],
+    "native_project_tests_executed": false
+  }
+}

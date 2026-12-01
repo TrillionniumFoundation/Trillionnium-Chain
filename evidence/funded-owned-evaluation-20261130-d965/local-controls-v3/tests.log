@@ -1,0 +1,23 @@
+test_isolated_payload_still_runs_unbound_installed_site_startup (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_isolated_payload_still_runs_unbound_installed_site_startup) ... ERROR
+test_policy_preserves_real_venv_invocation_and_configuration (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_policy_preserves_real_venv_invocation_and_configuration) ... ok
+test_actual_failed_execution_is_retained_without_legacy_fallback (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_actual_failed_execution_is_retained_without_legacy_fallback) ... ok
+
+======================================================================
+ERROR: test_isolated_payload_still_runs_unbound_installed_site_startup (test_dev_funded_owned_evaluation.FundedOwnedExecutionTests.test_isolated_payload_still_runs_unbound_installed_site_startup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-funded-owned-20261130-d965/scripts/test_dev_funded_owned_evaluation.py", line 214, in test_isolated_payload_still_runs_unbound_installed_site_startup
+    self.assertEqual(sentinel.read_text(), "site-startup\n")
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-funded-owned-20261130-d965/evidence/funded-owned-evaluation-20261130-d965/local-controls-v3/controls/test_isolated_payload_still_runs_unbound_installed_site_startup/installed-site-startup.txt'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.257s
+
+FAILED (errors=1)

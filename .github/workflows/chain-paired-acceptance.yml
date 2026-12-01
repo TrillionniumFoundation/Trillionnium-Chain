@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - scripts/dev_circuit_evaluation.py
+      - scripts/dev_funded_owned_evaluation.py
+      - scripts/dev_owned_evaluation.py
+      - scripts/w1_owned_process_collector_v1.py
       - scripts/dev_evaluation_payment.py
       - scripts/cell_learning_business_economics.py
       - scripts/cell_adoption_readback.py
@@ -35,7 +38,7 @@ permissions:
 
 jobs:
   paired-contracts:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 5
     env:
       PYTHONDONTWRITEBYTECODE: '1'
@@ -61,6 +64,28 @@ jobs:
           python-version: '3.12'
       - name: Check unchanged project boundary
         run: bash scripts/project-preflight.sh --audit
+      - name: Retain the original namespace boundary before controls
+        env:
+          TRNM_DEV_FUNDED_CONTROL_ROOT: ${{ runner.temp }}/funded-owned-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess
+          out = pathlib.Path(os.environ["TRNM_DEV_FUNDED_CONTROL_ROOT"])
+          out.mkdir(exist_ok=False)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"TRNM_DEV_FUNDED_CONTROL_ROOT={out}\n")
+          command = ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"]
+          observed = subprocess.run(command, capture_output=True, text=True, timeout=10)
+          record = {"schema": "trnm-funded-owned-kernel-observation-v1",
+                    "command": command, "returncode": observed.returncode,
+                    "stdout": observed.stdout, "stderr": observed.stderr,
+                    "probe_does_not_qualify_funded_controls": True,
+                    "production_activation": False}
+          (out / "KERNEL.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+          (out / "SOURCE_HEAD.txt").write_text(subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True))
+          print(json.dumps(record, sort_keys=True))
+          PY
       - name: Check new and retained engineering contracts
         run: python3 -B -m unittest discover -s scripts -p 'test_dev_*.py' -v
       - name: Check source stayed unchanged
@@ -85,3 +110,11 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p 'test_pft_reference_consumption.py' -v
       - name: Check source stayed unchanged after reference controls
         run: git diff --exit-code
+      - name: Retain all actual funded owned controls including refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: funded-owned-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ env.TRNM_DEV_FUNDED_CONTROL_ROOT }}/
+          if-no-files-found: error
+          retention-days: 30

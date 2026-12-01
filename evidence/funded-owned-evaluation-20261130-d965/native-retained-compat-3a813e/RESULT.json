@@ -1,0 +1,67 @@
+{
+  "all_four_passed": true,
+  "cases": [
+    {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::bound_identity_versions_select_exact_request_and_delivery_namespaces",
+        "--exact",
+        "--nocapture"
+      ],
+      "one_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a77fd8b6cf2cff359e7baa79cfb7df76398d7def2292039e5c0a41d08cde916d",
+      "wall_ns": 2767507
+    },
+    {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores",
+        "--exact",
+        "--nocapture"
+      ],
+      "one_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "99650ad68e5350c6b81cbb84f0c850daa6259175181ae7fef817864a4aab7580",
+      "wall_ns": 166833458
+    },
+    {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::retained_historical_a_reopens_the_same_native_payment_from_copied_stores",
+        "--exact",
+        "--nocapture"
+      ],
+      "one_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e20fd0a76909c2ed5fb7a80e44839392d11537df150eec2b6c9d422f4cdba34a",
+      "wall_ns": 155040046
+    },
+    {
+      "command": [
+        "/tmp/chain-funded-owned-20261130-d965/native-target-original-v1/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores",
+        "--exact",
+        "--nocapture"
+      ],
+      "one_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2d26324d46706b15bc42d322bf29f3e2c1b3dac3efdae1488736ccc14d87d72a",
+      "wall_ns": 169905675
+    }
+  ],
+  "current_consumer_authority": false,
+  "elf_sha256": "c85536fccc35c961a44989171dfb9ed6513ddd860394963f17cca3520d4049f2",
+  "new_funded_execution": false,
+  "new_learning": false,
+  "new_payment": false,
+  "original_test_profile": true,
+  "production_activation": false,
+  "schema": "trnm-original-native-retained-compat-v1",
+  "source_commit": "3a813e30461df5e219dba98138647b564653e561",
+  "source_tree": "dabe466caa35ecd660624fec192b5df9020554f2"
+}

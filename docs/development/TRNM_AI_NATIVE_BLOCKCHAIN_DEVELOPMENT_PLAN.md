@@ -1,3 +1,217 @@
+# 2026-12-01 — Original funded owned execution and native development fee observed
+
+Exact source `f311e0006304a63498d601d3b62fd541c8004c0d`, tree
+`158cf442d5f10cbdd74d0712bba83e59e1ea1008`, completed Ubuntu 22.04 run
+`46548517991`, job `142306011440`. Actual logs record 123 development
+methods and 67 PFT methods passing. The unchanged Rust 1.95.0 test profile
+compiled in 242,710,646,777 ns wall time. The existing ignored native Circuit
+paid case passed in 12,943,712,987 ns; the genuinely signed model-mismatch case
+passed in 464,883,200 ns; the original archived reader passed afterward.
+No namespace, CPU/monetary cap, original assertion or host policy was weakened.
+
+The original native test reserved and paid 2,000 development units, completed
+its existing COST/record_costs/settlement path and reopened Node/M12. The retained
+state reports NoGain, zero remaining escrow, actual consumer use false, learning
+improvement bonus false and chainwork zero. Owned measured CPU is 13,400,504,000 ns
+and wall time 12,140,992,357 ns, under the original 1,000,000,000,000 ns CPU cap
+and committed 210,000,000,000 ns wall envelope. Four evaluations are the original
+authored two-task parent/candidate fixture, not authenticated user arrivals.
+The actual over-cap process control measured 682,280,000 ns against 100,000,000 ns
+and emitted neither COST nor DELIVERY. The signed refusal kept all 2,000 units
+and the original native journal checkpoint before owned dispatch.
+
+The complete original artifact has 1,231 files, 3,575,541 bytes, SHA-256
+`b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb`.
+It is retained without re-encoding its ZIP content, together with readable
+original RESULT/COST/ADMISSION/RESERVATION/DELIVERY/CURRENT/attempt/collector
+records and the complete GitHub job log. The original ELF is not inside that
+artifact: 271,457,088 bytes, SHA-256
+`8c867500b310d2189cfaca680cd40123d0f33cbcb70fe65064f39adda0e11317`.
+A separate real rog archive readback used the existing reader with all ten
+funded source hashes identical to the original f311 snapshots and passed in
+19,483,485 ns process CPU. It repeated no model forward or native transition.
+Four separate original-profile 3a813e native compatibility tests also passed:
+new bound namespace selection and original Circuit/historical/plain archived
+Node/M12 payment reopen. Those are original-archive compatibility, not new fees.
+
+Move only the paired-contracts runner from Ubuntu 24.04 to the demonstrated
+original-compatible Ubuntu 22.04 environment. Its five-minute limit, exact
+commands, actions, isolation and all acceptance assertions stay intact. Keep
+every original Ubuntu 24.04 and 88553014 failure as failed evidence. This
+successor still requires its own CI; f311's original observation is not relabeled
+as a later commit's execution.
+
+Rust currently consumes the controlled Python CPU/cost hash without its own
+complete owned-proof validation. Moreover the existing collector measurement
+stores the final charged CPU integer but not the caller's original wait4 timeval
+integers; descendant wait rows cannot simply be added to the charged total.
+A separate prospective native validation stage must address those limits and
+rerun the real paid/refusal path at its own receipt epoch. No CPU provenance,
+installed startup/dependency closure, independent user, physical/full pipeline
+cost, Q24-family learning, useful-work reward, consensus or production authority
+is inferred from the observed development fee. Rebind this existing plan only;
+frozen source pins and HOLD qualifications remain unchanged.
+
+# 2026-12-01 — Preserve the first compatible-run failure and correct its field reference
+
+Exact source `88553014da2b2ac1a3146ae1ccf2f46a95c093d9` reached the original
+isolated payloads on Ubuntu 22.04 in run `46547665363`, job `142302887918`.
+The actual 123-method development suite passed 122 methods and errored in one
+new detached-process assertion. That assertion incorrectly read `identity`;
+the unchanged original collector writes and validates `identity_before_reap`.
+Correct that one field reference while retaining the same PID equality, actual
+CPU lower bound, ECHILD, funding and delivery identity assertions. Production
+source, collector, original tests, namespace, deadlines and monetary limits do
+not change. The original failed log and 693-file artifact (1,908,471 bytes,
+SHA-256 `7dc08b1531ee53a4eef7db9dfead5ebb54a8e0e5ca717dd030efe8adc3f284c6`)
+remain retained. This first actual suite is failed, not retrospectively passed.
+
+All twelve other new controls passed, including real concurrent collector/sibling
+ownership, detached CPU above the committed cap, original-wall cleanup, source
+mutation refusal and original-style cold-arm imports. The PFT and native paid
+steps had not run when the suite stopped. The full corrected lane must execute
+at its own published source; no paid evaluation, learned utility or broader
+execution authentication is inferred. Rebind only this existing plan path in
+the unchanged declared-source domain.
+
+# 2026-12-01 — Actual native model refusal and original-namespace-compatible runner
+
+At clean exact source `3a813e30461df5e219dba98138647b564653e561`
+(tree `dabe466caa35ecd660624fec192b5df9020554f2`), original-profile
+Rust 1.95.0 compilation completed with exit 0 in 245,685,865,862 ns wall time.
+The actual native ELF is 273,295,856 bytes with SHA-256
+`c85536fccc35c961a44989171dfb9ed6513ddd860394963f17cca3520d4049f2`.
+No profile, monetary or CPU-acceptance limit was changed. The existing native
+paid-Circuit case actually ran and exited 101: the original namespace again
+refused UID mapping on rog before its model payload. No COST, DELIVERY or fee
+payment was observed. Its failed attempt and original logs remain retained.
+
+The separate genuine signed model-mismatch native case passed exactly one
+ignored test. It reserved the original 2,000 units using a valid signed native
+request, then the real bridge refused the mismatched model before owned dispatch.
+Dropping and reopening the authenticated Node and M12 retained the same journal
+checkpoint, all reserved units and no output. This proves that specific native
+reservation/refusal path, not successful evaluation or learning payment.
+The overall original runner remains failed with `all_cases_passed=false` and
+`native_development_fee_observed=false`. Job `1a22f039e14-4d5a-25b`
+has an authoritative failed terminal state, exit 1. All 318 retained regular
+files, including real databases, source snapshots and logs, are copied into
+`NATIVE_RUN_3A813E.zip` (961,211 bytes; SHA-256
+`716a548a8ffae87e519f94eade5b06888446bfedd155bf459c0eb7262702fd1e`).
+The large ELF is identified by hash but is not included in that archive.
+
+The original read-only Ubuntu 22.04 job `142294553214` in run
+`46545364551` succeeded using the unchanged command
+`/usr/bin/unshare -Urn -- /usr/bin/true`, exit 0. Its observed kernel was
+6.8.0-1073-azure and UID 1001; no privilege, sysctl or launcher change occurred.
+The actual observation artifact is 648 bytes with SHA-256
+`4e929877d4dbe515dbce2f193e3bc6f388cdfbc6d8dd7a0beece3e999ff87548`.
+Compatibility alone qualifies no payload or payment. The workflow now follows
+that native compatibility gate with the unchanged full development/PFT controls,
+original pinned source/model restoration, Python 3.12.14 and the original three
+runtime package versions, original Rust 1.95.0 profile, and the actual native
+paid and signed-refusal cases. Every failed or successful observation is kept.
+These new full-lane outcomes must be read at their own exact published source;
+no future PASS is inferred here. Original Ubuntu 24.04 failures remain retained.
+
+The original candidate/freeze/request pins, 2,000-unit funding rule, namespace
+isolation and fixed CPU limit remain. The controlled Python-to-Rust COST/fee
+path exists, but Rust has not independently verified the collector proof; the
+native case does not perform the separate pinned-consumer join. Installed site
+startup and complete runtime bytes, authenticated users, full physical/pipeline
+cost, useful learning and all production/reward/consensus authority remain
+unqualified. Only this already listed plan changes in the declared current-source
+map; the frozen 2,613 pins, 34 additions and HOLD fields remain unchanged.
+
+# 2026-12-01 — Preserve actual namespace refusals and prepare original native fee replay
+
+At exact candidate `4100c0ac9f3c42a0df96d8898410e54a81366b02`,
+paired CI run `46540967087`, job `142279210045`, executed 121 methods:
+the original 110 passed, five of eleven new controls passed, and six new
+positive/post-payload controls failed before payload execution. The unchanged
+`/usr/bin/unshare -Urn -- /usr/bin/true` returned the same UID-map EPERM on
+Ubuntu 24.04 as on all three observed operator hosts. The complete 540-file
+artifact is 1,664,518 bytes, SHA-256
+`1c9b131bd0458c0f6a237151fb8648deed1b5713901bdc858c2622f8762cc17d`.
+Retain the original job log and artifact identity; no positive accounting,
+native fee or skipped later PFT control is inferred from this failed lane.
+
+Reading the original Hepta producer exposed a separate real integration gap:
+its cold arms exec Python with `-m`. A parent-only sys.path insertion does not
+reach those processes. The bootstrap now passes only the fixed retained runtime
+path through PYTHONPATH to those arms. Add an actual original-style subprocess
+import control without weakening the original namespace or any time/CPU bound.
+The source now contains 13 direct controls, including a real installed-site
+startup boundary control. `-I -B` still executes installed venv/system .pth and
+sitecustomize; those bytes and the dependency closure are not authenticated.
+Keep the supervisor's existing `-I -S -B` boundary separate and record this
+limitation in the returned cost scope. The first same-name sitecustomize
+sentinel was shadowed by the actual system module and failed; preserve that
+observation. The revised .pth/specific-module control, venv identity control
+and actual failed-execution control passed 3/3 in rog job
+`1a22ef85a08-4d5a-245`. This is not positive funded workload execution.
+
+Restore the original Hepta e088eb8cded407557b7b22abbe4f7fabe72ef4a4 Circuit
+archive by its pre-existing independent SHA-256, including all 72 original
+files, ten unique model files and all 124 original evaluator sources
+(1,158,018 bytes). Original candidate, freeze and paired request pins are
+unchanged. This is the existing GPT-2/LoRA authored fixture family, not a Q24
+native Cell replacement or new learning result. Add a runner for the existing
+ignored native paid-Circuit case and a companion genuinely signed native
+reservation with a mismatched model. The latter must refuse before dispatch,
+retain the original 2,000-unit reservation and journal checkpoint, and emit no
+COST, DELIVERY or settlement. These native cases still require compilation and
+actual execution at the published source; their presence is not a passing run.
+
+A small Ubuntu 22.04 observation lane runs the exact original namespace command
+and retains kernel, UID and namespace state without sudo, sysctl changes or a
+replacement launcher. Only a real compatible result can justify running the
+unchanged full funded/native workload there. Original Ubuntu 24.04 failures,
+budgets, monetary rules, model identity and all authentication/reward/consensus
+false flags remain. The declared current-source map changes only this already
+listed plan; frozen source pins and qualification remain unchanged.
+
+# 2026-11-30 — Prospective funded paired owned accounting; positive execution unqualified
+
+The continuation at parent `d193a080ebb98e170a2ecbee329d53e6957d1114` connects
+the existing surviving collector to the actual paired funded `execute` entry.
+Fresh prepare fixes policy/source/ELF/command and exact input bytes before the
+native reservation commits ADMISSION.json. Circuit/plain admissions advance to
+v2; bound loop/artifact admissions advance to v4/v5. Old archives retain their
+v1-v3 meanings; live paired execution refuses those old admissions. New COST v4
+requires the same admission, reservation, model, evaluation and source context,
+the actual owned collector result and the original CPU cap. Existing monetary
+rules and the default 1,000,000,000,000 ns allowance are unchanged. Unknown,
+failed, late or over-budget runs retain failures and create no COST/DELIVERY.
+
+The original `unshare -Urn`, offline settings, per-arm timeouts and unchanged
+collector remain. The caller never becomes a subreaper. CPU is one wait4 result
+for the collector and descendants it reaped; full pipeline/physical/GPU cost
+and hard total-CPU enforcement remain unproved. The new measurement wall envelope
+is committed before reservation and does not include the whole settlement
+pipeline. A real venv control preserves the invocation path and pyvenv.cfg while
+binding its base ELF separately; secondary payload exec is revalidated, not
+claimed to be descriptor-bound.
+
+The first local source ran 110 retained development controls successfully and
+4 of 10 new direct execute controls. Six new outcomes failed before the payload:
+rog, desktop and ai395 all refuse original UID mapping with
+`unshare: write failed /proc/self/uid_map: Operation not permitted`. No isolation
+flag, privilege setting, original budget or positive assertion was weakened.
+After preserving venv identity, two targeted real venv/refusal controls passed,
+with original failed collector receipts, preflight and diff-check retained in
+`evidence/funded-owned-evaluation-20261130-d965/`. These results do not qualify
+positive detached accounting or native payment. The eleven-control implementation
+and unchanged retained suites require exact-source CI on an environment that can
+execute the original isolation primitive.
+
+All execution/signature/current-membership/payment/learning-reward/consensus/
+production authority flags remain false. Historical-A execution remains outside
+this continuation. The process-control payload and unsigned reservation variants
+are explicitly synthetic accounting controls, not trained models or paid-chain
+observations. The corresponding P0 remains open until the real positive controls
+and independent review succeed.
+
 # 2026-11-30 — Bounded model residency under each original selected-owner guard
 
 At candidate parent `1bed30a590cfd3b73a0bfb5b731d38cbba355bdd`, repeated PFT

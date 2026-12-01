@@ -1,0 +1,36 @@
+{
+  "schema": "trnm-funded-owned-ci-observation-v1",
+  "source_commit": "4100c0ac9f3c42a0df96d8898410e54a81366b02",
+  "run_id": 46540967087,
+  "job_id": 142279210045,
+  "conclusion": "failure",
+  "runner": "ubuntu-24.04",
+  "methods": 121,
+  "retained_methods_passed": 110,
+  "new_methods": 11,
+  "new_methods_passed": 5,
+  "new_failures": 3,
+  "new_errors": 3,
+  "positive_or_post_payload_controls_not_reached": 6,
+  "namespace_command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    "/usr/bin/true"
+  ],
+  "namespace_returncode": 1,
+  "namespace_stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n",
+  "artifact": {
+    "id": 15437401804,
+    "files": 540,
+    "bytes": 1664518,
+    "sha256": "1c9b131bd0458c0f6a237151fb8648deed1b5713901bdc858c2622f8762cc17d",
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46540967087/artifacts/15437401804",
+    "downloaded_file_id": "file_00000000df2081f792bdbe1993489689"
+  },
+  "job_log_sha256": "42b40ab51e22e73f293631111d94fb523e7716397e61b186870bd86f48d72f80",
+  "funded_positive_accounting_qualified": false,
+  "native_fee_observed": false,
+  "later_pft_steps_executed": false,
+  "isolation_changed": false
+}

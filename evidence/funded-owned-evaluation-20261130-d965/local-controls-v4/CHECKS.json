@@ -1,0 +1,53 @@
+{
+  "schema": "trnm-funded-owned-continuation-controls-v1",
+  "scope": "three actual startup/refusal controls and source preparation only",
+  "source_sha256": {
+    "chain_funded_helper_source_v3": "b891475721765499411889492310b76926fd75a8d11a3d4b7a0401a259a75e12",
+    "chain_funded_test_source_v4": "fcb66a5e3e399755609397d601d9bab9d667e17c43ef451b35f08f4f5c323897",
+    "chain_funded_native_source_v2": "b744e80dc7c2acd6084fd10eeb73aad70c8cb66abbe97e2ba9f25c2891806431",
+    "chain_funded_prepare_original_source": "9a258f5d009978cbdf373d8c3c436927efdbc5c293c458f1d893761893402adc",
+    "chain_funded_native_runner_source": "3a7590d0db5a3c7719d5a424ef55135d7eb271c60170f008396c6c931d8c7776",
+    "chain_funded_namespace_workflow_source": "d844a61df9dbe433d9a9d1c5db47bbe61be62dc22a6166e878f28b2fd10986e6"
+  },
+  "controls": {
+    "job_id": "1a22ef85a08-4d5a-245",
+    "exit_code": 0,
+    "methods": 3,
+    "passed": 3,
+    "log": "tests.log",
+    "startup_receipt": "STARTUP_SCOPE.json",
+    "funded_positive_payload_executed": false
+  },
+  "retained_failed_startup_control": {
+    "job_id": "1a22ef5b251-4d5a-240",
+    "exit_code": 1,
+    "methods": 3,
+    "passed": 2,
+    "errors": 1,
+    "reason": "system sitecustomize shadowed same-name venv sentinel; revised test records actual module and exercises installed .pth",
+    "log": "../local-controls-v3/tests.log"
+  },
+  "prepublication": {
+    "job_id": "1a22efda677-4d5a-254",
+    "exit_code": 0,
+    "project_packages": 26,
+    "distributed_inventory_check": true,
+    "diff_check": true,
+    "workflow_yaml_parsed": true,
+    "embedded_python_parsed": true,
+    "raw_stdout": "PREFLIGHT.stdout"
+  },
+  "original_material_restoration": {
+    "job_id": "1a22ee9c0fa-4d5a-238",
+    "exit_code": 0,
+    "files": 72,
+    "python_files": 124,
+    "python_bytes": 1158018,
+    "unique_model_files": 10,
+    "manifest_sha256": "3ccf5344d682c53a790c2437cb4ff91c090fc1339333cc90ab9d91cd1bcdfd45"
+  },
+  "native_source_compiled": false,
+  "native_fee_replayed": false,
+  "all_thirteen_controls_passed": false,
+  "production_activation": false
+}

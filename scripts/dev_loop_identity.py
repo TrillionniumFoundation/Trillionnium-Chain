@@ -18,6 +18,10 @@ ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v2"
 DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v2"
 ARTIFACT_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v3"
 ARTIFACT_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v3"
+OWNED_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v4"
+OWNED_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v4"
+OWNED_ARTIFACT_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v5"
+OWNED_ARTIFACT_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v5"
 LOOP_V1 = "hepta.paired-learning.loop-identity.v1"
 LOOP_V2 = "hepta.paired-learning.loop-identity.v2"
 PACKAGES = ("torch", "transformers", "peft", "tokenizers", "safetensors")
@@ -25,8 +29,11 @@ CHAIN_SOURCES = ("dev_circuit_evaluation.py", "dev_intake_evaluation.py", "dev_l
 ARTIFACT_CHAIN_SOURCES = (*CHAIN_SOURCES, "dev_runtime_artifacts.py")
 
 
-def schemas(identity):
+def schemas(identity, *, owned=False):
     require(identity.get("schema") in (LOOP_V1, LOOP_V2), "unknown loop identity")
+    if owned:
+        return ((OWNED_ARTIFACT_ADMISSION, OWNED_ARTIFACT_DELIVERY) if identity["schema"] == LOOP_V2
+                else (OWNED_ADMISSION, OWNED_DELIVERY))
     return (ARTIFACT_ADMISSION, ARTIFACT_DELIVERY) if identity["schema"] == LOOP_V2 else (ADMISSION, DELIVERY)
 
 
@@ -111,9 +118,12 @@ def validate(identity, expected, release, request, frozen, *, runtime=None):
 
 
 def check_terms(job, terms, *, live=False):
-    require(terms["schema"] in (ADMISSION, ARTIFACT_ADMISSION), "bound v2 or artifact-bound v3 request required")
+    require(terms["schema"] in (ADMISSION, ARTIFACT_ADMISSION, OWNED_ADMISSION, OWNED_ARTIFACT_ADMISSION),
+            "bound v2 or artifact-bound v3 request, or fresh owned v4/v5 request required")
     identity = terms["loop_identity"]
-    require((terms["schema"], terms["output_schema"]) == schemas(identity), "bound request and identity namespace differ")
+    owned = terms["schema"] in (OWNED_ADMISSION, OWNED_ARTIFACT_ADMISSION)
+    require((terms["schema"], terms["output_schema"]) == schemas(identity, owned=owned),
+            "bound request and identity namespace differ")
     value = validate(identity, terms["loop_identity_sha256"], terms["intake_release"],
                      read(job / "PAIRED_INPUT.json"), read(job / "FROZEN.json"),
                      runtime=observed_runtime(source_files(job / "runtime/cell_experiments"), identity) if live else None)

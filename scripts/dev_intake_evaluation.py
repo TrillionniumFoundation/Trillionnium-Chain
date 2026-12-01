@@ -9,11 +9,17 @@ from pathlib import Path
 from dev_circuit_evaluation import digest, execute, prepare, read, require, sha
 from dev_loop_identity import ADMISSION as BOUND_ADMISSION, DELIVERY as BOUND_DELIVERY
 from dev_loop_identity import ARTIFACT_ADMISSION, ARTIFACT_DELIVERY
+from dev_loop_identity import OWNED_ADMISSION as OWNED_BOUND_ADMISSION, OWNED_DELIVERY as OWNED_BOUND_DELIVERY
+from dev_loop_identity import OWNED_ARTIFACT_ADMISSION, OWNED_ARTIFACT_DELIVERY
 
 ADMISSION = "trnm-isolated-plain-paired-evaluation-request-v1"
 DELIVERY = "trnm-isolated-plain-paired-evaluation-delivery-v1"
-ADMISSIONS = {ADMISSION: DELIVERY, BOUND_ADMISSION: BOUND_DELIVERY, ARTIFACT_ADMISSION: ARTIFACT_DELIVERY}
-BOUND_ADMISSIONS = {BOUND_ADMISSION, ARTIFACT_ADMISSION}
+OWNED_ADMISSION = "trnm-isolated-plain-paired-evaluation-request-v2"
+OWNED_DELIVERY = "trnm-isolated-plain-paired-evaluation-delivery-v2"
+ADMISSIONS = {ADMISSION: DELIVERY, BOUND_ADMISSION: BOUND_DELIVERY, ARTIFACT_ADMISSION: ARTIFACT_DELIVERY,
+              OWNED_ADMISSION: OWNED_DELIVERY, OWNED_BOUND_ADMISSION: OWNED_BOUND_DELIVERY,
+              OWNED_ARTIFACT_ADMISSION: OWNED_ARTIFACT_DELIVERY}
+BOUND_ADMISSIONS = {BOUND_ADMISSION, ARTIFACT_ADMISSION, OWNED_BOUND_ADMISSION, OWNED_ARTIFACT_ADMISSION}
 STUDY = "00e43fc72bb1cc2545d6f1d13fa67c448f413343c5e0c3ce1fdd9de91086f5fa"
 FIELDS = {"study_sha256", "freeze_sha256", "candidate_sha256", "request_sha256", "admission_sha256"}
 

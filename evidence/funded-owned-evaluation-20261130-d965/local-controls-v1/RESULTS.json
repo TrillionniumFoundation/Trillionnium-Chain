@@ -1,0 +1,67 @@
+{
+  "observations": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_funded_owned_evaluation.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log": "suite-0.log",
+      "sha256": "6b1577862f475bf43fcfd6b656a4c346f0e99feba3957c4f7d1eb7147b07697e",
+      "tail": [
+        "    with self.assertRaisesRegex(ValueError, \"funded owned execution refused: UNKNOWN\"):",
+        "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: \"funded owned execution refused: UNKNOWN\" does not match \"funded owned execution refused: FAILED\"",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 10 tests in 3.405s",
+        "",
+        "FAILED (failures=3, errors=3)"
+      ]
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log": "suite-1.log",
+      "sha256": "705ca33ba8561942b3772913cbc4a093093313323ee75ce68c2e490553b984b9",
+      "tail": [
+        "    with self.assertRaisesRegex(ValueError, \"funded owned execution refused: UNKNOWN\"):",
+        "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: \"funded owned execution refused: UNKNOWN\" does not match \"funded owned execution refused: FAILED\"",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 120 tests in 8.988s",
+        "",
+        "FAILED (failures=3, errors=3)"
+      ]
+    }
+  ],
+  "schema": "funded-owned-controls-v1",
+  "source_sha256": {
+    "scripts/dev_circuit_evaluation.py": "eba3a993f77b7e08ce0391090d5db20115fb8949f71dc5c319a81cb2048e15a6",
+    "scripts/dev_evaluation_payment.py": "1bf4f74d84e9b52da371026563da1ee4050f9d9c403226e34deef42ba6e4baba",
+    "scripts/dev_funded_owned_evaluation.py": "00db3cfbbd7af27413be86b15ca509b3eff2612d1c920941aa9d66a34264b4cc",
+    "scripts/dev_intake_evaluation.py": "60616962b77deebe4bd3f3cc3b0c06925fdb7fabe258f03641e1fdd8520c82d7",
+    "scripts/dev_loop_identity.py": "b30ef024055d1019365c854c188e9fa5b6a77bc9994862c94ca23397351acf12",
+    "scripts/test_dev_funded_owned_evaluation.py": "85e679dbab5a67c0cf23bec956e873d4e049914ca2603ad62c41be8ed69f20e0"
+  }
+}
