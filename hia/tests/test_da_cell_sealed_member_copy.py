@@ -18,6 +18,7 @@ from hia.tests import sealed_parser_spout_probe as spout
 from hia.tests import sealed_parser_on_demand_probe as demand
 from hia.tests import sealed_member_creator_probe as creator
 from hia.tests import sealed_member_digest_probe as dual_digest
+from hia.tests import sealed_content_join_probe as sealed_join
 from hia.tests.test_da_cell_adoption_transition import BUILD_INPUTS, ROOT, RUST_TREE, compile_original, run
 from hia.tests.test_da_cell_resident_task_usage import REOPEN, COLD, SELECTED
 
@@ -79,6 +80,7 @@ def prepare(root):
         root / LOADER: dual_digest.instrument(metadata.instrument(cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes()))),
         root / SELECTED: selected[:begin] + cold + selected[end:],
         root / pread.TESTS: creator.instrument(demand.instrument(spout.instrument(pread.instrument(root)))),
+        root / sealed_join.VERSION: sealed_join.instrument(root),
     }
     for path, blob in observed.items():
         path.write_bytes(blob)
@@ -123,6 +125,7 @@ class CellSealedMemberCopy(unittest.TestCase):
             creator_evidence = creator.verify(self, root, binary)
             digest_evidence = dual_digest.verify(self, root, binary)
             stream_evidence = dual_digest.stream.verify(self, root, binary)
+            join_evidence = sealed_join.verify(self, root, binary)
             self.assertTrue(all(digest(path.read_bytes()) == demand.IMAGE for path in readers.values()))
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
@@ -151,7 +154,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),

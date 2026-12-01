@@ -2552,6 +2552,19 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-content-join",
+      "node_integration_complete": false,
+      "scope": "Bounded comparison of actual sealed member manifest, extent and post-seal SHA512 against independently pinned TCV2 rows, and original ordered model and environment scopes; original Rust retains closure lookup, deadlines, ownership and authorization.",
+      "source": "hia/src/data_availability/cell_sealed_content_join.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_content_join_probe.py",
+        "hia/tests/sealed_content_join_worker.py",
+        "hia/tests/rust_da_cell_sealed_content_join_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-content-incremental-sha512",
       "node_integration_complete": false,
       "scope": "Domain-separated native incremental state paired with existing bounded native SHA256 for actual multi-block sealed readback under original unchanged verifier checkpoints.",
@@ -4731,6 +4744,7 @@
         "data-availability/cell-sealed-member-native-creator",
         "data-availability/cell-sealed-member-dual-digest",
         "data-availability/cell-sealed-content-incremental-sha512",
+        "data-availability/cell-sealed-content-join",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
