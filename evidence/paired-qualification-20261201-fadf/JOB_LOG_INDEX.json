@@ -1,0 +1,265 @@
+{
+  "archive_bytes": 834968,
+  "archive_sha256": "1e3d62732bfe772fb901ed187eb2bff478dadaa8ca49446a8f9f91c26cc2eda8",
+  "jobs": [
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 68437,
+      "decoded_utf8_sha256": "a924f2317f1f90c2b34283b093521e4f3c0f34045a40042003d0eadd54274369",
+      "error_lines": [
+        "2026-12-01T03:39:02.0289200Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [],
+      "job_id": 142376129752,
+      "member": "jobs/142376129752.log",
+      "name": "original base mac process cleanup PermissionError",
+      "source_head": "ffc45b158ddca823c812ee214f751cdd09fecd0f",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46569302584/job/142376129752"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 121237,
+      "decoded_utf8_sha256": "8931859649876f0feb02fa06c717706832775caf36ca0f2f0fd055bc453928ca",
+      "error_lines": [
+        "2026-12-01T04:36:14.3264961Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [],
+      "job_id": 142399771543,
+      "member": "jobs/142399771543.log",
+      "name": "aggregate-owner-controls (prospective-merge)",
+      "source_head": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378133/job/142399771543"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 120783,
+      "decoded_utf8_sha256": "227e614b96461a9a98ef7207b8070dc0d2471adac011f4cd9c8bedbdee374a16",
+      "error_lines": [
+        "2026-12-01T04:34:52.2593381Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [],
+      "job_id": 142399771850,
+      "member": "jobs/142399771850.log",
+      "name": "aggregate-owner-controls (head)",
+      "source_head": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378133/job/142399771850"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 64014,
+      "decoded_utf8_sha256": "841552f01d060bb26d62c818c6cf6ffdb771966a445d8cb2e2227b0a53c58712",
+      "error_lines": [
+        "2026-12-01T04:32:04.3667599Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [],
+      "job_id": 142399772315,
+      "member": "jobs/142399772315.log",
+      "name": "paired-contracts",
+      "source_head": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378441/job/142399772315"
+    },
+    {
+      "conclusion": "success",
+      "decoded_utf8_bytes": 112135,
+      "decoded_utf8_sha256": "137b26d5c263bcb8ec55f83970322f74933c0d07d9e2c9a21188a3b7cfc0c414",
+      "error_lines": [],
+      "host_controller_observations": [],
+      "job_id": 142399824556,
+      "member": "jobs/142399824556.log",
+      "name": "supported-funded-native",
+      "source_head": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378227/job/142399824556"
+    },
+    {
+      "conclusion": "success",
+      "decoded_utf8_bytes": 131619,
+      "decoded_utf8_sha256": "6191e98ef8849c070eb428a69b2f1629ee367ed5d48c66cb12483ec6849b7040",
+      "error_lines": [],
+      "host_controller_observations": [],
+      "job_id": 142400470523,
+      "member": "jobs/142400470523.log",
+      "name": "aggregate-owner-controls (head)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470523"
+    },
+    {
+      "conclusion": "success",
+      "decoded_utf8_bytes": 132202,
+      "decoded_utf8_sha256": "c293ab5e6965803d072a1338543e2db64f5b087dc443542698721db03fb1275f",
+      "error_lines": [],
+      "host_controller_observations": [],
+      "job_id": 142400470915,
+      "member": "jobs/142400470915.log",
+      "name": "aggregate-owner-controls (prospective-merge)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470915"
+    },
+    {
+      "conclusion": "success",
+      "decoded_utf8_bytes": 87820,
+      "decoded_utf8_sha256": "825d6d855bc433ee248967cbee3cfd27c90e666762c7dad9c0856dbcf8fddc2e",
+      "error_lines": [],
+      "host_controller_observations": [],
+      "job_id": 142400471322,
+      "member": "jobs/142400471322.log",
+      "name": "paired-contracts",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584035/job/142400471322"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 4114,
+      "decoded_utf8_sha256": "699db7aaabd10761e16a9202838d723ffdfa13847ab216a1d9f747341ed579cc",
+      "error_lines": [
+        "2026-12-01T04:38:00.1138141Z ##[error]Unable to download artifact(s): None of the provided artifact IDs were found"
+      ],
+      "host_controller_observations": [],
+      "job_id": 142400471739,
+      "member": "jobs/142400471739.log",
+      "name": "retained-pressure-failure",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584058/job/142400471739"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 2113509,
+      "decoded_utf8_sha256": "fdd6fb4b4f2e8330635bb86ce82959505a43c113ab74a38f7a26920f686e8ec3",
+      "error_lines": [
+        "2026-12-01T04:42:00.5838390Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [
+        {
+          "cleanup": "already-collected",
+          "consensus_or_model_authority": false,
+          "failure": null,
+          "final_host_errors": [],
+          "host_readiness_only": true,
+          "passed": false,
+          "schema": "trnm-ci-original-public-host-controller-v2",
+          "systemd_run_exit": 1
+        }
+      ],
+      "job_id": 142400471778,
+      "member": "jobs/142400471778.log",
+      "name": "native priorities (ubuntu-24.04-arm, prospective-merge, service-model)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584058/job/142400471778"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 2112621,
+      "decoded_utf8_sha256": "e295ae693d355ff858585740a83c30a0f78e8b8118ce7535134a2969269be81c",
+      "error_lines": [
+        "2026-12-01T04:42:27.0302541Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [
+        {
+          "cleanup": "already-collected",
+          "consensus_or_model_authority": false,
+          "failure": null,
+          "final_host_errors": [],
+          "host_readiness_only": true,
+          "passed": false,
+          "schema": "trnm-ci-original-public-host-controller-v2",
+          "systemd_run_exit": 1
+        }
+      ],
+      "job_id": 142400471818,
+      "member": "jobs/142400471818.log",
+      "name": "native priorities (ubuntu-24.04-arm, head, service-model)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584058/job/142400471818"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 2112963,
+      "decoded_utf8_sha256": "5437670782b8e79bd6aa7f6a60b553d3a07a4085e003b95848eab572abf0f905",
+      "error_lines": [
+        "2026-12-01T04:43:31.2320052Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [
+        {
+          "cleanup": "already-collected",
+          "consensus_or_model_authority": false,
+          "failure": null,
+          "final_host_errors": [],
+          "host_readiness_only": true,
+          "passed": false,
+          "schema": "trnm-ci-original-public-host-controller-v2",
+          "systemd_run_exit": 1
+        }
+      ],
+      "job_id": 142400471949,
+      "member": "jobs/142400471949.log",
+      "name": "native priorities (ubuntu-24.04, head, service-model)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584058/job/142400471949"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 66493,
+      "decoded_utf8_sha256": "b4179a496f63f5c55375bbbf6c1ffe3d6f6ac1a134026dccdb6ea080601e5189",
+      "error_lines": [
+        "2026-12-01T04:48:00.2874522Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [
+        {
+          "cleanup": "already-collected",
+          "consensus_or_model_authority": false,
+          "failure": null,
+          "final_host_errors": [],
+          "host_readiness_only": true,
+          "passed": false,
+          "schema": "trnm-ci-original-public-host-controller-v2",
+          "systemd_run_exit": 1
+        }
+      ],
+      "job_id": 142400472018,
+      "member": "jobs/142400472018.log",
+      "name": "cross-arch-cost (x64)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584061/job/142400472018"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 57624,
+      "decoded_utf8_sha256": "bb17bf4d04f824d7673fc7bf24edff1186563efdea47466709486acb5fc4471b",
+      "error_lines": [
+        "2026-12-01T04:58:52.8867065Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [],
+      "job_id": 142400472031,
+      "member": "jobs/142400472031.log",
+      "name": "export",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584155/job/142400472031"
+    },
+    {
+      "conclusion": "failure",
+      "decoded_utf8_bytes": 66407,
+      "decoded_utf8_sha256": "8b63a3b1ec5af646930144fcc3c8e9b19fbb00a7638d4d34ce6a34e3a4153437",
+      "error_lines": [
+        "2026-12-01T04:48:24.1846604Z ##[error]Process completed with exit code 1."
+      ],
+      "host_controller_observations": [
+        {
+          "cleanup": "already-collected",
+          "consensus_or_model_authority": false,
+          "failure": null,
+          "final_host_errors": [],
+          "host_readiness_only": true,
+          "passed": false,
+          "schema": "trnm-ci-original-public-host-controller-v2",
+          "systemd_run_exit": 1
+        }
+      ],
+      "job_id": 142400472041,
+      "member": "jobs/142400472041.log",
+      "name": "cross-arch-cost (arm64)",
+      "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584061/job/142400472041"
+    }
+  ],
+  "schema": "trnm-ci-decoded-job-log-archive-v1",
+  "transport_note": "Complete decoded job logs returned by the GitHub connector, re-encoded as UTF-8 without trimming or normalization; not a claim to original compressed HTTP transport bytes."
+}

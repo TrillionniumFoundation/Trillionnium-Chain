@@ -1,0 +1,14 @@
+{
+  "applied_rules": [],
+  "branch_protected": false,
+  "repository_merge_settings": {
+    "allow_auto_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_squash_merge": true,
+    "delete_branch_on_merge": true
+  },
+  "review_note": "Unprotected candidate branch and empty applied rules do not make all CI successful or authorize main/release/activation. No merge or self-approval performed by this qualification publication.",
+  "target_branch": "fix/chain-paired-denominator-20261201-fadf",
+  "target_sha": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f"
+}

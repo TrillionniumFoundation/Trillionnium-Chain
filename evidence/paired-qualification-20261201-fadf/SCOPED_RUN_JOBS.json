@@ -1,0 +1,1309 @@
+{
+  "46576378227": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142399772024",
+        "completed_at": "2026-12-01T04:31:49Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:31:42Z",
+        "head_branch": "fix/chain-paired-denominator-20261201-fadf",
+        "head_sha": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378227/job/142399772024",
+        "id": 142399772024,
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "name": "original-ubuntu22-namespace",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7AVeA",
+        "run_attempt": 1,
+        "run_id": 46576378227,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378227",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452383,
+        "runner_name": "GitHub Actions 1000452383",
+        "started_at": "2026-12-01T04:31:45Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:31:46Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:31:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:31:46Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 2,
+            "started_at": "2026-12-01T04:31:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:31:46Z",
+            "conclusion": "success",
+            "name": "Observe the original primitive without changing host policy",
+            "number": 3,
+            "started_at": "2026-12-01T04:31:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:31:47Z",
+            "conclusion": "success",
+            "name": "Retain the original primitive observation",
+            "number": 4,
+            "started_at": "2026-12-01T04:31:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:31:47Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 8,
+            "started_at": "2026-12-01T04:31:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:31:47Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 9,
+            "started_at": "2026-12-01T04:31:47Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142399772024",
+        "workflow_name": "Original funded namespace and native evaluation"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142399824556",
+        "completed_at": "2026-12-01T04:37:12Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:31:49Z",
+        "head_branch": "fix/chain-paired-denominator-20261201-fadf",
+        "head_sha": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378227/job/142399824556",
+        "id": 142399824556,
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "name": "supported-funded-native",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7DirA",
+        "run_attempt": 1,
+        "run_id": 46576378227,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576378227",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452425,
+        "runner_name": "GitHub Actions 1000452425",
+        "started_at": "2026-12-01T04:31:58Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:32:00Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:31:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:04Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "number": 2,
+            "started_at": "2026-12-01T04:32:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:10Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 3,
+            "started_at": "2026-12-01T04:32:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:10Z",
+            "conclusion": "success",
+            "name": "Freeze a fresh observation directory and original command",
+            "number": 4,
+            "started_at": "2026-12-01T04:32:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:10Z",
+            "conclusion": "success",
+            "name": "Verify the exact C header and raw wait4 ABI",
+            "number": 5,
+            "started_at": "2026-12-01T04:32:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:29Z",
+            "conclusion": "success",
+            "name": "Check the original project and full development contracts",
+            "number": 6,
+            "started_at": "2026-12-01T04:32:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:32:34Z",
+            "conclusion": "success",
+            "name": "Restore the independently pinned original source and model bytes",
+            "number": 7,
+            "started_at": "2026-12-01T04:32:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:33:08Z",
+            "conclusion": "success",
+            "name": "Install the three fixed historical runtime packages in a private environment",
+            "number": 8,
+            "started_at": "2026-12-01T04:32:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:33:15Z",
+            "conclusion": "success",
+            "name": "Install the original pinned Rust toolchain",
+            "number": 9,
+            "started_at": "2026-12-01T04:33:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:05Z",
+            "conclusion": "success",
+            "name": "Execute original fee, raw integer binding, and all native refusals",
+            "number": 10,
+            "started_at": "2026-12-01T04:33:15Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:08Z",
+            "conclusion": "success",
+            "name": "Retain every original funded observation including failures",
+            "number": 11,
+            "started_at": "2026-12-01T04:37:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:08Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 21,
+            "started_at": "2026-12-01T04:37:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:08Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "number": 22,
+            "started_at": "2026-12-01T04:37:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:08Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "started_at": "2026-12-01T04:37:08Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142399824556",
+        "workflow_name": "Original funded namespace and native evaluation"
+      }
+    ],
+    "total_count": 2
+  },
+  "46576583996": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400470523",
+        "completed_at": "2026-12-01T04:38:34Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470523",
+        "id": 142400470523,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "aggregate-owner-controls (head)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7q9-w",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452461,
+        "runner_name": "GitHub Actions 1000452461",
+        "started_at": "2026-12-01T04:34:50Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:34:53Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:34:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:26Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:34:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:37Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "number": 3,
+            "started_at": "2026-12-01T04:36:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:37Z",
+            "conclusion": "success",
+            "name": "Verify actual source and original native ABI",
+            "number": 4,
+            "started_at": "2026-12-01T04:36:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:51Z",
+            "conclusion": "success",
+            "name": "Execute every original aggregate owner control and charge-wait regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:36:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:00Z",
+            "conclusion": "success",
+            "name": "Exercise fresh host namespace contract without creating a native scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:36:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:11Z",
+            "conclusion": "success",
+            "name": "Exercise same-owner child preparation without native cgroup effects",
+            "number": 7,
+            "started_at": "2026-12-01T04:37:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:11Z",
+            "conclusion": "success",
+            "name": "Exercise original native handoff and private host controller mechanics",
+            "number": 8,
+            "started_at": "2026-12-01T04:37:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:28Z",
+            "conclusion": "success",
+            "name": "Exercise explicit operator wall cap and original collector terminal ordering",
+            "number": 9,
+            "started_at": "2026-12-01T04:38:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:29Z",
+            "conclusion": "success",
+            "name": "Preserve exact source after controls",
+            "number": 10,
+            "started_at": "2026-12-01T04:38:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:31Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 11,
+            "started_at": "2026-12-01T04:38:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:31Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "number": 21,
+            "started_at": "2026-12-01T04:38:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:31Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 22,
+            "started_at": "2026-12-01T04:38:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:31Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "started_at": "2026-12-01T04:38:31Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400470523",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400470866",
+        "completed_at": "2026-12-01T04:37:28Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470866",
+        "id": 142400470866,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "cleanup (macos-15, prospective-merge)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7q_Ug",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452453,
+        "runner_name": "GitHub Actions 1000452453",
+        "started_at": "2026-12-01T04:34:19Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:34:21Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:34:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:07Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:34:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:07Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:37:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:14Z",
+            "conclusion": "success",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:37:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:21Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:37:14Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:23Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:37:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:24Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:37:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:25Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:37:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:26Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:37:25Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400470866",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400470871",
+        "completed_at": "2026-12-01T04:40:18Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470871",
+        "id": 142400470871,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "cleanup (macos-15, head)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7q_Vw",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452455,
+        "runner_name": "GitHub Actions 1000452455",
+        "started_at": "2026-12-01T04:34:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:34:29Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:34:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:39:54Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:34:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:39:54Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:39:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:02Z",
+            "conclusion": "success",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:39:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:09Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:40:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:11Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:40:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:13Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:40:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:40:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:40:17Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:40:13Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400470871",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400470915",
+        "completed_at": "2026-12-01T04:38:55Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470915",
+        "id": 142400470915,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "aggregate-owner-controls (prospective-merge)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7q_gw",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452478,
+        "runner_name": "GitHub Actions 1000452478",
+        "started_at": "2026-12-01T04:35:42Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:35:43Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:35:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:50Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:35:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:02Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "number": 3,
+            "started_at": "2026-12-01T04:36:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:02Z",
+            "conclusion": "success",
+            "name": "Verify actual source and original native ABI",
+            "number": 4,
+            "started_at": "2026-12-01T04:37:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:15Z",
+            "conclusion": "success",
+            "name": "Execute every original aggregate owner control and charge-wait regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:37:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:25Z",
+            "conclusion": "success",
+            "name": "Exercise fresh host namespace contract without creating a native scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:37:15Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:36Z",
+            "conclusion": "success",
+            "name": "Exercise same-owner child preparation without native cgroup effects",
+            "number": 7,
+            "started_at": "2026-12-01T04:37:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:34Z",
+            "conclusion": "success",
+            "name": "Exercise original native handoff and private host controller mechanics",
+            "number": 8,
+            "started_at": "2026-12-01T04:37:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:50Z",
+            "conclusion": "success",
+            "name": "Exercise explicit operator wall cap and original collector terminal ordering",
+            "number": 9,
+            "started_at": "2026-12-01T04:38:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:51Z",
+            "conclusion": "success",
+            "name": "Preserve exact source after controls",
+            "number": 10,
+            "started_at": "2026-12-01T04:38:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:52Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 11,
+            "started_at": "2026-12-01T04:38:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:52Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "number": 21,
+            "started_at": "2026-12-01T04:38:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:53Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 22,
+            "started_at": "2026-12-01T04:38:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:38:53Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "started_at": "2026-12-01T04:38:53Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400470915",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400470954",
+        "completed_at": "2026-12-01T04:36:44Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400470954",
+        "id": 142400470954,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "cleanup (ubuntu-24.04, head)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7q_qg",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452470,
+        "runner_name": "GitHub Actions 1000452470",
+        "started_at": "2026-12-01T04:35:16Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:35:17Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:35:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:33Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:35:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:33Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:36:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:33Z",
+            "conclusion": "skipped",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:36:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:40Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:36:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:41Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:36:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:42Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:36:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:42Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:36:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:42Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:36:42Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400470954",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400471090",
+        "completed_at": "2026-12-01T04:35:12Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400471090",
+        "id": 142400471090,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "cleanup (ubuntu-24.04-arm, prospective-merge)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7rAMg",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452449,
+        "runner_name": "GitHub Actions 1000452449",
+        "started_at": "2026-12-01T04:33:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:33:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:33:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:33:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "skipped",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:09Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:09Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:35:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:10Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:35:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:35:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:10Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:35:10Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400471090",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400471154",
+        "completed_at": "2026-12-01T04:37:57Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400471154",
+        "id": 142400471154,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "cleanup (ubuntu-24.04-arm, head)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7rAcg",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452469,
+        "runner_name": "GitHub Actions 1000452469",
+        "started_at": "2026-12-01T04:35:15Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:35:17Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:35:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:46Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:35:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:46Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:37:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:46Z",
+            "conclusion": "skipped",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:37:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:52Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:37:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:53Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:37:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:55Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:37:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:55Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:37:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:55Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:37:55Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400471154",
+        "workflow_name": "PoN owned process cleanup"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400471218",
+        "completed_at": "2026-12-01T04:37:04Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996/job/142400471218",
+        "id": 142400471218,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "cleanup (ubuntu-24.04, prospective-merge)",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7rAsg",
+        "run_attempt": 1,
+        "run_id": 46576583996,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576583996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452480,
+        "runner_name": "GitHub Actions 1000452480",
+        "started_at": "2026-12-01T04:35:51Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:35:53Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:35:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:55Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-01T04:35:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:55Z",
+            "conclusion": "success",
+            "name": "Verify actual source and ordered main merge",
+            "number": 3,
+            "started_at": "2026-12-01T04:36:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:36:55Z",
+            "conclusion": "skipped",
+            "name": "Select the real GNU time observer on macOS",
+            "number": 4,
+            "started_at": "2026-12-01T04:36:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:01Z",
+            "conclusion": "success",
+            "name": "Run complete original owners and every cleanup regression",
+            "number": 5,
+            "started_at": "2026-12-01T04:36:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:02Z",
+            "conclusion": "success",
+            "name": "Preserve unchanged source and precise scope",
+            "number": 6,
+            "started_at": "2026-12-01T04:37:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:03Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 7,
+            "started_at": "2026-12-01T04:37:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:03Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 14,
+            "started_at": "2026-12-01T04:37:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:37:03Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-01T04:37:03Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400471218",
+        "workflow_name": "PoN owned process cleanup"
+      }
+    ],
+    "total_count": 8
+  },
+  "46576584035": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/check-runs/142400471322",
+        "completed_at": "2026-12-01T04:35:10Z",
+        "conclusion": "success",
+        "created_at": "2026-12-01T04:33:27Z",
+        "head_branch": "fix/chain-owned-ci-inputs-20261201-fadf",
+        "head_sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584035/job/142400471322",
+        "id": 142400471322,
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "name": "paired-contracts",
+        "node_id": "CR_kwDOTty1_c8AAAAhJ7rBGg",
+        "run_attempt": 1,
+        "run_id": 46576584035,
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46576584035",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000452459,
+        "runner_name": "GitHub Actions 1000452459",
+        "started_at": "2026-12-01T04:34:40Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-01T04:34:42Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-01T04:34:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:34:47Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "number": 2,
+            "started_at": "2026-12-01T04:34:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:34:47Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 3,
+            "started_at": "2026-12-01T04:34:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:34:47Z",
+            "conclusion": "success",
+            "name": "Check unchanged project boundary",
+            "number": 4,
+            "started_at": "2026-12-01T04:34:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:34:47Z",
+            "conclusion": "success",
+            "name": "Retain the original namespace boundary before controls",
+            "number": 5,
+            "started_at": "2026-12-01T04:34:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:01Z",
+            "conclusion": "success",
+            "name": "Check new and retained engineering contracts",
+            "number": 6,
+            "started_at": "2026-12-01T04:34:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:01Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged",
+            "number": 7,
+            "started_at": "2026-12-01T04:35:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:01Z",
+            "conclusion": "success",
+            "name": "Check independent PFT research candidate identities",
+            "number": 8,
+            "started_at": "2026-12-01T04:35:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:01Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged after PFT controls",
+            "number": 9,
+            "started_at": "2026-12-01T04:35:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:02Z",
+            "conclusion": "success",
+            "name": "Check conditional PFT normal-equation consistency",
+            "number": 10,
+            "started_at": "2026-12-01T04:35:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:02Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged after numerical controls",
+            "number": 11,
+            "started_at": "2026-12-01T04:35:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:02Z",
+            "conclusion": "success",
+            "name": "Check supplied PFT feature and target statistics",
+            "number": 12,
+            "started_at": "2026-12-01T04:35:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:02Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged after raw statistics controls",
+            "number": 13,
+            "started_at": "2026-12-01T04:35:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Check PFT regular-file input boundaries",
+            "number": 14,
+            "started_at": "2026-12-01T04:35:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged after input controls",
+            "number": 15,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Check same-candidate PFT reference consumption",
+            "number": 16,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:03Z",
+            "conclusion": "success",
+            "name": "Check source stayed unchanged after reference controls",
+            "number": 17,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:07Z",
+            "conclusion": "success",
+            "name": "Retain all actual funded owned controls including refusals",
+            "number": 18,
+            "started_at": "2026-12-01T04:35:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "number": 35,
+            "started_at": "2026-12-01T04:35:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "number": 36,
+            "started_at": "2026-12-01T04:35:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-01T04:35:07Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 37,
+            "started_at": "2026-12-01T04:35:07Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/142400471322",
+        "workflow_name": "Bound paired identity and cost controls"
+      }
+    ],
+    "total_count": 1
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "additional_readback_observed_utc": "2026-12-01T05:16:00Z",
+  "checks_snapshot": {
+    "1053": {
+      "not_all_successful": true,
+      "states": {
+        "failure": 11,
+        "in_progress": 14,
+        "skipped": 1,
+        "success": 48
+      },
+      "total": 74
+    },
+    "1054": {
+      "not_all_successful": true,
+      "states": {
+        "failure": 7,
+        "in_progress": 16,
+        "skipped": 1,
+        "success": 46
+      },
+      "total": 70
+    }
+  },
+  "ci_followup_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "ci_followup_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+  "ci_prospective_merge_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+  "evidence_only_change": true,
+  "from_zero_x64_original_artifact_readback": "FROM_ZERO_X64_READBACK.json",
+  "functional_commit": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+  "functional_tree": "9b2197c1d79aace007ffc410c16844e935f6b215",
+  "remaining_failure_observations": [
+    {
+      "existing_unavailability_evidence": "evidence/pon-native-profile-closure-20261107/ci-source-pin-repair-v1/README.md",
+      "historical_run": 37730166589,
+      "historical_source": "560d44ac28fee7b073d1740e372839ab52f057b6",
+      "job": 142400471739,
+      "kind": "historical_artifact_missing",
+      "required_artifact_id": 11531476198,
+      "same_artifact_restored": false
+    },
+    {
+      "jobs": [
+        142400472041,
+        142400472018,
+        142400471949,
+        142400471818,
+        142400471778
+      ],
+      "kind": "from_zero_host_controller_exit_1",
+      "note": "The retained job logs show systemd_run_exit=1. Later service-model Rust checks include 288 passed, 0 failed, 2 ignored; expected panic fixtures are not relabelled as test failures.",
+      "original_x64_host_errors": [],
+      "original_x64_validation_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "root_cause_resolved": false
+    },
+    {
+      "job": 142400472031,
+      "kind": "codeql_export_deadline",
+      "message": "CodeQL analyses/checks did not complete and stabilize before the deadline",
+      "resolved": false
+    },
+    {
+      "job": 142376129752,
+      "kind": "original_mac_permission_error",
+      "location": "formal/pon-nakamoto-v1/bounded_process.py:153 os.killpg",
+      "resolved_by_new_successful_mac_runs": false,
+      "source": "ffc45b158ddca823c812ee214f751cdd09fecd0f"
+    }
+  ],
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "schema": "trnm-paired-scope-ci-qualification-v1",
+  "scope_boundaries": {
+    "actual_consumer_use_verified": false,
+    "chainwork_awarded": 0,
+    "complete_main_integration_accepted": false,
+    "historical_pressure_artifact_restored": false,
+    "learning_improvement_bonus": false,
+    "native_success_transferred_to_ci_or_evidence_only_head": false,
+    "new_training_executed": false,
+    "old_mac_permission_race_fixed_by_this_change": false,
+    "physical_execution_or_cost_authentication_claimed": false,
+    "production_activation": false,
+    "useful_learning_reward_qualified": false
+  },
+  "scoped_results": {
+    "aggregate_owner_methods_per_source": 240,
+    "collector_methods": 18,
+    "namespace_job": 142399772024,
+    "native_all_cases_passed": true,
+    "native_binding_controls_passed": true,
+    "native_build_wall_ns": 199042639565,
+    "native_cases": {
+      "cost-refusal": {
+        "one_original_test_passed": true,
+        "returncode": 0
+      },
+      "model-refusal": {
+        "one_original_test_passed": true,
+        "returncode": 0
+      },
+      "paid": {
+        "one_original_test_passed": true,
+        "returncode": 0
+      },
+      "raw-refusal": {
+        "one_original_test_passed": true,
+        "returncode": 0
+      }
+    },
+    "native_job": 142399824556,
+    "native_run": 46576378227,
+    "native_source_is_functional_head": true,
+    "owned_exact_count_and_no_skip_gates_preserved": true,
+    "owned_process_methods": 27,
+    "owner_head_job": 142400470523,
+    "owner_jobs_successful": 8,
+    "owner_merge_job": 142400470915,
+    "owner_run": 46576583996,
+    "paid_readback_returncode": 0,
+    "paired_development_methods": 135,
+    "paired_job": 142400471322,
+    "paired_pft_methods": 67,
+    "paired_run": 46576584035,
+    "paired_total_methods": 202
+  },
+  "snapshot_observed_utc": "2026-12-01T05:08:00Z",
+  "snapshot_time_precision": "minute; checks are an observation, not an assertion of a settled final CI state"
+}

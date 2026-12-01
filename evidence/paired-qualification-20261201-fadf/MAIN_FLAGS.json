@@ -1,0 +1,198 @@
+{
+  "files": [
+    {
+      "blob_sha": "06cc64fc6a3f7041d779e09fa73f5ef597ff528a",
+      "observed_values": {
+        "modules": [
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M00",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M01",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M02",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M03",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M04",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M05",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M06",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M07",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M08",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M09",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M10",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M11",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M12",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M13",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M14",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M15",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M16",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          },
+          {
+            "documented": true,
+            "has_executable_contract": true,
+            "has_native_component": true,
+            "id": "M17",
+            "independent_accepted": false,
+            "native_product_integrated": false
+          }
+        ],
+        "production_activation": false
+      },
+      "path": "config/pon/module-maturity-v1.json",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/config/pon/module-maturity-v1.json"
+    },
+    {
+      "blob_sha": "b193c404177350c5e1443104f02bb0ac114f6aeb",
+      "observed_values": {
+        "active_consensus_implementation": null,
+        "historical_consensus_sources_present": false,
+        "production_candidate": false,
+        "production_consensus_activation": false,
+        "public_testnet_ready": false,
+        "release_ready": false,
+        "runtime_implemented": false,
+        "schema": "trnm-consensus-mainline-truth-v2",
+        "work_profile_qualified": false
+      },
+      "path": "config/consensus-mainline.json",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/config/consensus-mainline.json"
+    },
+    {
+      "blob_sha": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+      "observed_values": {
+        "external_hardness_acceptance": false,
+        "production_eligible": false,
+        "schema": "pon-work-profile-v1"
+      },
+      "path": "config/pon/work-profile-v1.json",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/config/pon/work-profile-v1.json"
+    },
+    {
+      "blob_sha": "a60f403b2f0e7343aed61170ca2aef875a787790",
+      "observed_values": {
+        "not_mainnet": true,
+        "production_activation": false,
+        "schema": "pon-devnet-2"
+      },
+      "path": "config/pon/devnet-v1.json",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/config/pon/devnet-v1.json"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-main-acceptance-flags-readback-v1",
+  "source_branch": "main",
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+}
