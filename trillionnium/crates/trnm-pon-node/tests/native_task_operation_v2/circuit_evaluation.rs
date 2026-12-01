@@ -114,6 +114,27 @@ fn bound_identity_versions_select_exact_request_and_delivery_namespaces() {
     }
 }
 
+fn service_command(
+    case: &EvaluationCase,
+    mode: &str,
+    job: &Path,
+    materials: &Path,
+    extra: &[String],
+) -> Command {
+    let tool = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../scripts")
+        .join(case.test_script);
+    let mut command = Command::new(var("TRNM_DEV_HEPTA_PYTHON"));
+    command
+        .arg("-B")
+        .arg(tool)
+        .arg(mode)
+        .arg(job)
+        .arg(materials)
+        .args(extra);
+    command
+}
+
 fn execute_service(
     case: &EvaluationCase,
     mode: &str,
@@ -121,19 +142,10 @@ fn execute_service(
     materials: &Path,
     extra: &[String],
 ) {
-    let tool = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../scripts")
-        .join(case.test_script);
-    let s = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
-        .arg("-B")
-        .arg(tool)
-        .arg(mode)
-        .arg(job)
-        .arg(materials)
-        .args(extra)
+    let status = service_command(case, mode, job, materials, extra)
         .status()
         .unwrap();
-    assert!(s.success(), "paired evaluation {mode} failed");
+    assert!(status.success(), "paired evaluation {mode} failed");
 }
 
 fn evaluation_binding(
@@ -187,7 +199,17 @@ fn funded_bound_paired_loop_reopens_paid_native_operation() {
     funded_evaluation(&BOUND_PAIRED);
 }
 
+#[test]
+#[ignore = "requires the original pinned Circuit material and Python environment; creates a signed local development reservation"]
+fn funded_circuit_model_mismatch_refuses_before_owned_dispatch() {
+    funded_evaluation_with_model_control(&CIRCUIT, true);
+}
+
 fn funded_evaluation(case: &EvaluationCase) {
+    funded_evaluation_with_model_control(case, false);
+}
+
+fn funded_evaluation_with_model_control(case: &EvaluationCase, reject_model_mismatch: bool) {
     let job = PathBuf::from(var("TRNM_DEV_EVAL_JOB"));
     assert!(job.is_absolute(), "supply a fresh absolute output path");
     #[cfg(unix)]
@@ -232,7 +254,7 @@ fn funded_evaluation(case: &EvaluationCase) {
     }
     let request = file_digest(&admission_path);
     let cfg = settings();
-    let terms = FundedServiceContractV1 {
+    let mut terms = FundedServiceContractV1 {
         request,
         model: digest(&admission["pins"]["candidate"]),
         input: digest(&admission["pins"]["request"]),
@@ -246,6 +268,13 @@ fn funded_evaluation(case: &EvaluationCase) {
         dispute_policy: case.commitment("verdict", &[b"development arbitrator"]),
         ..contract(1).0
     };
+    if reject_model_mismatch {
+        // A genuinely signed development reservation may still describe a
+        // different model. The evaluator must refuse it before any dispatch.
+        assert_eq!(case.test_script, CIRCUIT.test_script);
+        terms.model = terms.input;
+        assert_ne!(terms.model, digest(&admission["pins"]["candidate"]));
+    }
     let bind = evaluation_binding(case, &cfg, &terms, &admission);
     let task = bind.task;
     let claim = bind.claim;
@@ -287,6 +316,55 @@ fn funded_evaluation(case: &EvaluationCase) {
         "signed_reservation":hex::encode(reserve),"m12_after_begin":{"sequence":checkpoint.sequence,"root":hex::encode(checkpoint.root)}}),
     );
     assert!(!job.join("evaluation").exists());
+    if reject_model_mismatch {
+        let refused = service_command(case, "execute", &job, &materials, &[])
+            .output()
+            .unwrap();
+        assert!(!refused.status.success());
+        assert!(String::from_utf8_lossy(&refused.stderr)
+            .contains("funded model, evaluation, source or request identity differs"));
+        for name in [
+            "EVALUATION_STARTED.json",
+            "owned-evaluation",
+            "evaluation",
+            "COST.json",
+            "DELIVERY.json",
+            "SIGNED_EFFECTS.json",
+            "CURRENT.json",
+        ] {
+            assert!(!job.join(name).exists(), "unexpected post-refusal {name}");
+        }
+        drop(store);
+        drop(node);
+        let reopened = open(&node_path, Backend::Authenticated).unwrap();
+        let retained = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+        let snapshot = retained.snapshot(claim).unwrap();
+        let after = retained.checkpoint().unwrap();
+        assert_eq!(snapshot.reserved.output, None);
+        assert_eq!(snapshot.reserved.remaining, AMOUNT);
+        assert_eq!(after.sequence, checkpoint.sequence);
+        assert_eq!(after.root, checkpoint.root);
+        write(
+            &job.join("REFUSAL.json"),
+            json!({
+                "schema": "trnm-owned-funded-native-model-refusal-v1",
+                "task": hex::encode(task), "claim": hex::encode(claim),
+                "request": hex::encode(request),
+                "admitted_model": admission["pins"]["candidate"],
+                "reserved_model": hex::encode(terms.model),
+                "returncode": refused.status.code(),
+                "stdout": String::from_utf8_lossy(&refused.stdout),
+                "stderr": String::from_utf8_lossy(&refused.stderr),
+                "journal_sequence": after.sequence, "journal_root": hex::encode(after.root),
+                "reserved_units": snapshot.reserved.remaining,
+                "owned_payload_dispatched": false, "native_fee_paid": false,
+                "learning_reward_authorized": false, "consensus_credit_authorized": false,
+                "production_activation": false
+            }),
+        );
+        drop(reopened);
+        return;
+    }
     execute_service(case, "execute", &job, &materials, &[]);
     let delivery_path = job.join("DELIVERY.json");
     let delivered = read(&delivery_path);

@@ -1,3 +1,51 @@
+# 2026-12-01 — Preserve actual namespace refusals and prepare original native fee replay
+
+At exact candidate `4100c0ac9f3c42a0df96d8898410e54a81366b02`,
+paired CI run `46540967087`, job `142279210045`, executed 121 methods:
+the original 110 passed, five of eleven new controls passed, and six new
+positive/post-payload controls failed before payload execution. The unchanged
+`/usr/bin/unshare -Urn -- /usr/bin/true` returned the same UID-map EPERM on
+Ubuntu 24.04 as on all three observed operator hosts. The complete 540-file
+artifact is 1,664,518 bytes, SHA-256
+`1c9b131bd0458c0f6a237151fb8648deed1b5713901bdc858c2622f8762cc17d`.
+Retain the original job log and artifact identity; no positive accounting,
+native fee or skipped later PFT control is inferred from this failed lane.
+
+Reading the original Hepta producer exposed a separate real integration gap:
+its cold arms exec Python with `-m`. A parent-only sys.path insertion does not
+reach those processes. The bootstrap now passes only the fixed retained runtime
+path through PYTHONPATH to those arms. Add an actual original-style subprocess
+import control without weakening the original namespace or any time/CPU bound.
+The source now contains 13 direct controls, including a real installed-site
+startup boundary control. `-I -B` still executes installed venv/system .pth and
+sitecustomize; those bytes and the dependency closure are not authenticated.
+Keep the supervisor's existing `-I -S -B` boundary separate and record this
+limitation in the returned cost scope. The first same-name sitecustomize
+sentinel was shadowed by the actual system module and failed; preserve that
+observation. The revised .pth/specific-module control, venv identity control
+and actual failed-execution control passed 3/3 in rog job
+`1a22ef85a08-4d5a-245`. This is not positive funded workload execution.
+
+Restore the original Hepta e088eb8cded407557b7b22abbe4f7fabe72ef4a4 Circuit
+archive by its pre-existing independent SHA-256, including all 72 original
+files, ten unique model files and all 124 original evaluator sources
+(1,158,018 bytes). Original candidate, freeze and paired request pins are
+unchanged. This is the existing GPT-2/LoRA authored fixture family, not a Q24
+native Cell replacement or new learning result. Add a runner for the existing
+ignored native paid-Circuit case and a companion genuinely signed native
+reservation with a mismatched model. The latter must refuse before dispatch,
+retain the original 2,000-unit reservation and journal checkpoint, and emit no
+COST, DELIVERY or settlement. These native cases still require compilation and
+actual execution at the published source; their presence is not a passing run.
+
+A small Ubuntu 22.04 observation lane runs the exact original namespace command
+and retains kernel, UID and namespace state without sudo, sysctl changes or a
+replacement launcher. Only a real compatible result can justify running the
+unchanged full funded/native workload there. Original Ubuntu 24.04 failures,
+budgets, monetary rules, model identity and all authentication/reward/consensus
+false flags remain. The declared current-source map changes only this already
+listed plan; frozen source pins and qualification remain unchanged.
+
 # 2026-11-30 — Prospective funded paired owned accounting; positive execution unqualified
 
 The continuation at parent `d193a080ebb98e170a2ecbee329d53e6957d1114` connects

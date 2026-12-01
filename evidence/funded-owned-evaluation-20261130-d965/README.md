@@ -70,7 +70,7 @@ and authenticated execution remain unproved.
 
 ## Controls and actual failures
 
-The source contains 11 direct execute controls. They cover detached/unreaped
+The source contains 13 direct execute controls. They cover detached/unreaped
 CPU, an over-budget refusal, original-deadline cleanup, concurrent funded
 collectors and an unrelated sibling, source mutation, reservation/model/input/
 source/wire substitutions, namespace downgrade, collector-cost substitution,
@@ -123,3 +123,77 @@ The same path is now defined at step-level env and exported through GITHUB_ENV
 for subsequent controls and artifact retention. No test, isolation flag, budget
 or assertion changes. This configuration failure observed no funded payload and
 cannot qualify either positive execution or a process-level refusal.
+
+## Actual Ubuntu 24.04 result and startup boundaries
+
+Exact head `4100c0ac9f3c42a0df96d8898410e54a81366b02` reached actual controls
+in run `46540967087`, job `142279210045`. All original 110 methods passed;
+five of eleven then-new methods passed; three failed and three errored because
+the unchanged namespace primitive refused UID mapping before payload execution.
+The complete artifact contains 540 files, 1,664,518 bytes, SHA-256
+`1c9b131bd0458c0f6a237151fb8648deed1b5713901bdc858c2622f8762cc17d`.
+The job log and CI_OBSERVATION.json retain this failed qualification. Later PFT
+steps did not execute in that lane.
+
+The actual Hepta evaluator launches each cold arm with a new Python `-m`
+process. The fixed bootstrap now also exports its one retained package path for
+those children; a parent-only sys.path insertion was insufficient. The new
+original-style exec/import control must run under the same original namespace.
+
+Payload `-I -B` ignores the caller's PYTHONPATH and user site, but installed
+venv/system .pth and sitecustomize still execute. Their byte identity and full
+dependency closure remain unproved. The supervisor's `-I -S -B` isolation does
+not establish the payload's startup closure. A real venv sentinel demonstrated
+installed .pth execution under the payload flags and no site execution under
+the supervisor flags. The first same-name sentinel was shadowed by the actual
+system sitecustomize; its failed raw log is preserved. The revised startup,
+venv identity and actual refusal controls passed 3/3 in job
+`1a22ef85a08-4d5a-245`; this does not establish a successful funded payload.
+
+## Original materials and native cases
+
+[prepare_original_circuit.py](prepare_original_circuit.py) restores the existing
+Hepta source commit e088eb8cded407557b7b22abbe4f7fabe72ef4a4 and archive
+`qualification/cell-cross-user-circuit-20261123/CIRCUIT_FIXTURE.zip`.
+Its independent archive pin is
+`9ca95174be3f7e24e55164cfc41df15c26a6d17f91357af8ae6d37f986d29aa6`.
+The actual restoration verified 72 original files, ten unique model files and
+124 original Python sources totaling 1,158,018 bytes. The full observed manifest
+is ORIGINAL_MATERIAL_RESTORATION.json. No model was trained or run during restoration.
+
+[run_original_native.py](run_original_native.py) requires a clean exact Git
+source, the restored original materials, an explicit Python environment with
+the original three named package versions, Rust 1.95.0 and the unchanged Cargo
+test profile. It retains actual ELF/source identities, complete commands and
+separate raw logs. It invokes the existing ignored funded-Circuit case, then the
+new genuinely signed mismatched-model reservation control. The rejection must
+match the original identity error before dispatch and reopen the unchanged
+2,000-unit reservation/journal. A failed positive case remains failed; a passing
+rejection cannot turn it into a paid observation. Compilation/execution results
+must be retained separately and are not supplied by this source addition.
+
+The read-only Ubuntu 22.04 lane observes the exact namespace primitive and host
+state. It does not modify privileges, host policy, isolation arguments or
+acceptance limits. Compatibility alone qualifies no funded execution.
+
+### Native identity and authority boundary
+
+The existing Rust path already consumes `execute → COST → record_costs →
+complete/settlement`. Before dispatch, the bridge compares the same admission,
+reservation wire, model, evaluation input, source listing, output specification,
+task, claim, operation and amount. Bound v4/v5 terms additionally check the same
+Hepta loop identity, implementation/runtime declaration and Chain evaluator
+sources before and after execution.
+
+Consumer comparison occurs only when the separate existing join_readback entry
+is explicitly called with the pinned consumer readback. The native funded test
+does not invoke that consumer join; CURRENT.actual_consumer_use_verified remains
+false. Actual Circuit model files are checked by the original Hepta cold worker;
+the Chain check_inputs entry itself checks frozen/request structure and pins.
+Neither source authentication nor independent user authority follows.
+
+Rust presently trusts the controlled Python exit, counters and cost-file hash.
+It does not independently reverify collector proof or authenticate the entire
+payload runtime. The new native cases have not yet supplied an executed paid
+result. This work does not establish a native Q24 learning operation, authenticated
+cross-user use, retention or useful-work reward.

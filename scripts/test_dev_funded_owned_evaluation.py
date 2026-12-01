@@ -29,12 +29,14 @@ import dev_owned_evaluation as owned
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "evidence/cell-circuit-funded-evaluation-20261123"
 PAYLOAD = r"""
-import hashlib,json,os,pathlib,sys,time
+import hashlib,json,os,pathlib,subprocess,sys,time
 request_path,pin,materials,out=sys.argv[1:]
 request=json.loads(pathlib.Path(request_path).read_bytes())
 out=pathlib.Path(out);out.mkdir()
 if request['engineering_process_control']['mode']=='exit':
     raise SystemExit(7)
+if request['engineering_process_control']['mode']=='spawn':
+    subprocess.run([sys.executable,'-m','cell_experiments.spawn_probe'],check=True,timeout=5)
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
 def child(arm):
@@ -102,6 +104,11 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         package.mkdir(parents=True)
         (package / "__init__.py").write_text("")
         (package / "paired_cold.py").write_text(PAYLOAD)
+        (package / "spawn_probe.py").write_text(
+            "import json,os,pathlib;"
+            "pathlib.Path('spawn-probe.json').write_text(json.dumps("
+            "{'file':str(pathlib.Path(__file__).resolve()),'pythonpath':os.environ.get('PYTHONPATH')}))"
+        )
         parent = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="parent")
         candidate = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="candidate")
         frozen = dict(schema="hepta.paired-cold.freeze.v1", parent=parent, candidate=candidate,
@@ -185,6 +192,52 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         self.assertNotEqual(policy["python_executable"], policy["python_elf"])
         self.assertEqual(policy["pyvenv_config_sha256"], evaluation.sha((environment / "pyvenv.cfg").read_bytes()))
         self.assertIn(str(python), policy["command"])
+
+    def test_isolated_payload_still_runs_unbound_installed_site_startup(self):
+        import venv
+
+        environment = self.root / "startup-venv"
+        venv.EnvBuilder(with_pip=False, symlinks=True).create(environment)
+        python = environment / "bin/python"
+        site = environment / "lib" / f"python{sys.version_info.major}.{sys.version_info.minor}" / "site-packages"
+        self.assertTrue(site.is_dir())
+        sentinel = self.root / "installed-site-startup.txt"
+        (site / "funded_startup_sentinel.py").write_text(
+            "from pathlib import Path\n"
+            f"with Path({str(sentinel)!r}).open('a') as stream: stream.write('site-startup\\n')\n"
+        )
+        (site / "funded-startup.pth").write_text("import funded_startup_sentinel\n")
+        (site / "sitecustomize.py").write_text("import funded_startup_sentinel\n")
+        env = dict(owned.SUPERVISOR_ENV)
+        observe = ("import json,sys;print(json.dumps({'isolated':sys.flags.isolated,"
+                   "'no_site':sys.flags.no_site,'sitecustomize':"
+                   "getattr(sys.modules.get('sitecustomize'),'__file__',None)}))")
+        payload = subprocess.run([str(python), "-I", "-B", "-c", observe],
+                                 env=env, capture_output=True, text=True, check=True, timeout=10)
+        payload_state = json.loads(payload.stdout)
+        self.assertEqual((payload_state["isolated"], payload_state["no_site"]), (1, 0))
+        self.assertEqual(sentinel.read_text(), "site-startup\n")
+        supervisor = subprocess.run([str(python), "-I", "-S", "-B", "-c", observe],
+                                    env=env, capture_output=True, text=True, check=True, timeout=10)
+        supervisor_state = json.loads(supervisor.stdout)
+        self.assertEqual((supervisor_state["isolated"], supervisor_state["no_site"]), (1, 1))
+        self.assertIsNone(supervisor_state["sitecustomize"])
+        self.assertEqual(sentinel.read_text(), "site-startup\n")
+        self.save(self.root / "STARTUP_SCOPE.json",
+                  dict(scope="real venv interpreter startup control only",
+                       payload_arguments=["-I", "-B"], installed_pth_executed=True,
+                       observed_sitecustomize_path=payload_state["sitecustomize"],
+                       no_site_supervisor_arguments=["-I", "-S", "-B"],
+                       supervisor_sitecustomize_executed=False, funded_payload_executed=False,
+                       payload_site_startup_authenticated=False, dependency_runtime_closure_verified=False))
+
+    def test_original_style_cold_exec_imports_the_retained_package(self):
+        job, materials, admission = self.fixture(mode="spawn")
+        evaluation.execute(job, materials)
+        self.check_cost(job, admission)
+        observed = evaluation.read(job / "spawn-probe.json")
+        self.assertEqual(observed["file"], str(job / "runtime/cell_experiments/spawn_probe.py"))
+        self.assertEqual(observed["pythonpath"], str(job / "runtime"))
 
     def test_actual_execute_accounts_for_detached_unreaped_descendant(self):
         job, materials, admission = self.fixture()

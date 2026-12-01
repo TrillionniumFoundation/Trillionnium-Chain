@@ -40,14 +40,19 @@ SOURCE_NAMES = (
     "cell_adoption_readback.py",
     "dev_funded_owned_evaluation.py", "dev_owned_evaluation.py", "w1_owned_process_collector_v1.py",
 )
-# Isolated Python startup prevents inherited PYTHONPATH/sitecustomize. Offline
+# -I ignores caller PYTHONPATH and user site. Installed venv/system site
+# initialization (.pth and sitecustomize) still runs and is not byte-bound here.
+# Dependency closure and startup authentication are not established. Offline
 # flags and the one retained package path are installed before importing Hepta.
+# The original cold arms exec Python with -m, so that same fixed path is also
+# passed to those children; no caller PYTHONPATH is inherited.
 # The original user+network namespace command and each arm's timeout remain.
 BOOTSTRAP = (
     "import os,runpy,sys;"
     "os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',"
     "TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1');"
     "sys.path.insert(0,sys.argv[1]);"
+    "os.environ['PYTHONPATH']=sys.argv[1];"
     "sys.argv=['paired_cold',*sys.argv[2:]];"
     "runpy.run_module('cell_experiments.paired_cold',run_name='__main__')"
 )
@@ -366,4 +371,7 @@ def verify_cost(job, cost, admission):
             and cost.get("cost_completeness_verified") is False, "funded owned cost scope or cap differs")
     return dict(scope="surviving_collector_owned_and_adopted_wait_domain",
                 admission_and_reservation_identity_bound=True, attempt_receipt_bound=True,
-                owned_wait_domain_reaped=True, concurrent_child_cpu_isolation_declared=True, **FALSE_FLAGS)
+                owned_wait_domain_reaped=True, concurrent_child_cpu_isolation_declared=True,
+                payload_site_startup_authenticated=False, dependency_runtime_closure_verified=False,
+                payload_startup_scope="installed venv/system site initialization remains outside the byte binding",
+                **FALSE_FLAGS)

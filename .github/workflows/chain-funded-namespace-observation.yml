@@ -1,0 +1,65 @@
+name: Original funded namespace compatibility
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/chain-funded-namespace-observation.yml
+      - scripts/dev_funded_owned_evaluation.py
+      - scripts/test_dev_funded_owned_evaluation.py
+      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
+      - evidence/funded-owned-evaluation-20261130-d965/**
+
+permissions:
+  contents: read
+
+jobs:
+  original-ubuntu22-namespace:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Observe the original primitive without changing host policy
+        env:
+          OUTPUT: ${{ runner.temp }}/funded-namespace-${{ github.run_id }}-${{ github.run_attempt }}
+          REQUESTED_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+          WORKFLOW_COMMIT: ${{ github.sha }}
+        run: |
+          python3 -I -B - <<'PY'
+          import json, os, pathlib, platform, subprocess
+          out = pathlib.Path(os.environ["OUTPUT"])
+          out.mkdir(exist_ok=False)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"NAMESPACE_OBSERVATION={out}\n")
+          command = ["/usr/bin/unshare", "-Urn", "--", "/usr/bin/true"]
+          observed = subprocess.run(command, capture_output=True, text=True, timeout=10)
+          files = ["/proc/self/uid_map", "/proc/self/gid_map",
+                   "/proc/sys/kernel/unprivileged_userns_clone",
+                   "/proc/sys/user/max_user_namespaces",
+                   "/proc/sys/kernel/apparmor_restrict_unprivileged_userns"]
+          status = pathlib.Path("/proc/self/status").read_text().splitlines()
+          record = dict(schema="trnm-original-funded-namespace-observation-v1",
+              requested_source_head=os.environ["REQUESTED_SOURCE_HEAD"],
+              workflow_commit=os.environ["WORKFLOW_COMMIT"],
+              kernel=platform.release(), uid=os.getuid(), euid=os.geteuid(),
+              namespaces={name: os.readlink("/proc/self/ns/" + name) for name in ("user", "net")},
+              process_status=[line for line in status if line.startswith(("NoNewPrivs:", "Seccomp:"))],
+              kernel_reads={name: pathlib.Path(name).read_text() if pathlib.Path(name).exists() else None
+                            for name in files},
+              command=command, returncode=observed.returncode,
+              stdout=observed.stdout, stderr=observed.stderr,
+              host_policy_modified=False, funded_execution_qualified=False,
+              native_payment_qualified=False, production_activation=False)
+          (out / "OBSERVATION.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+          print(json.dumps(record, sort_keys=True))
+          raise SystemExit(observed.returncode)
+          PY
+      - name: Retain the original primitive observation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: funded-namespace-ubuntu22-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ env.NAMESPACE_OBSERVATION }}/
+          if-no-files-found: error
+          retention-days: 30
