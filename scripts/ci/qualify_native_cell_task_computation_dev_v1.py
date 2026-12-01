@@ -14,7 +14,7 @@ from ci_observation import run
 from verify_ci_source import verify
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = 'f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1'
+SOURCE = 'dad8dd0f3c000ef935cd30368dee5400478b3a57'
 LOCK = '86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'
 BRIDGE_PREFIX = 'store::task_operation_v2::reconciliation::cell_task_computation::tests::'
 FUNDING_PREFIX = 'store::funding::tests::'
