@@ -15797,3 +15797,27 @@ own final gate and archive readbacks.
 See [the exact continuation evidence](../../evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md)
 for native receipts, per-call costs, independent review, failed/corrected binding
 observations, complete branch maps and source identities.
+
+### 2026-12-01 native Task-bound Cell computation: source candidate
+
+Add the explicit read-only [development observation](specs/pon/NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md)
+on current main `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`. Prior canonical
+owner/model/input/policy/work/output commitments contain no future native
+parent. After the original reservation/begin, the concrete Node injects the
+complete native binding and its original retained anchors into a fresh Cell
+claim namespace. It replays the actual computation and rechecks exact Node
+epoch/source/pins and M12 head. Original unbound Cell behavior stays intact.
+
+The existing applicability map records source symbols and ten authored controls;
+it grants no execution acceptance. Source, native runner and later evidence are
+separate stages. At this source stage native tests, pinned formatting and hosted
+qualification remain NOT_RUN. The complete original Cell and native Task targets
+remain required, alongside the new controls, private-type compile-fail check,
+Cargo graph/lock, strict Clippy and all original source/inventory/link gates.
+
+This is a bounded observation across two SQLite owners, not atomic FinalUse.
+A new task-bound claim can reuse calculation results; it is not evidence of
+new worker execution, independent information, measured total cost or useful
+learning. No cost/completion event, payment, worker authority, signing-key
+revocation, gain, adoption, consensus weight or production activation is added.
+Pressure/scheduling work remains paused and is outside this increment.

@@ -18,6 +18,26 @@ MODEL_EVOLUTION_PROFILE = 'model-evolution-v5'
 MODEL_TASK_WINDOWS_PROFILE = 'model-task-windows-v1'
 CELL_P2P_PROFILE = 'cell-p2p-v1'
 NATIVE_CONTINUATION_PROFILES = {
+    'native-cell-task-computation-dev-v1': {
+        'configuration': None, 'revision_pointer': None, 'consensus_revision': None,
+        'document': 'docs/development/specs/pon/NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md',
+        'entrypoint': {
+            'path': 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs',
+            'symbol': 'Node::observe_native_cell_task_computation_dev_v1'},
+        'modules': ['M06', 'M12', 'M15'],
+        'tests': ['trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::' + name
+                  for name in (
+                      'prior_commitments_and_native_context_match_independent_golden_vectors',
+                      'computed_task_observation_is_read_only_on_both_backends',
+                      'same_input_other_task_and_unbound_claim_do_not_cross_namespaces',
+                      'every_frozen_commitment_and_foreign_owner_are_checked_before_computation',
+                      'canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags',
+                      'expired_live_window_does_not_rewrite_historical_computation',
+                      'changed_parent_or_generation_never_rebinds_original_begin',
+                      'recovered_pending_cannot_supply_a_later_parent',
+                      'foreign_m12_append_after_full_replay_refuses_the_exact_postcheck',
+                      'native_epoch_change_after_full_replay_refuses_the_exact_postcheck')],
+    },
     'native-growth-reference-v2': {
         'configuration': 'config/pon/growth-reference-v2.json',
         'revision_pointer': 'consensus_revision', 'consensus_revision': 17,

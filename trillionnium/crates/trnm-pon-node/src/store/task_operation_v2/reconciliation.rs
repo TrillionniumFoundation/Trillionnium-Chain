@@ -1,5 +1,6 @@
 //! Node-retained V2 journal prefix floors. No monetary ledger is added.
 use super::*;
+pub mod cell_task_computation;
 use trnm_protocol::funded_service_task_v1::FundedServiceContractV1;
 use trnm_service_settlement::native_budget::task_operation_v2::{
     NativeTaskOperationCheckpointV2, NativeTaskOperationSnapshotV2, NativeTaskOperationStoreV2,

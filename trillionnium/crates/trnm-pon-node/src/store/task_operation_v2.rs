@@ -29,6 +29,7 @@ const MAX_BINDING_BYTES: usize = 512;
 const MAX_ANCESTORS: usize = 4096;
 
 mod reconciliation;
+pub use reconciliation::cell_task_computation::NativeCellTaskComputationObservationV1;
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

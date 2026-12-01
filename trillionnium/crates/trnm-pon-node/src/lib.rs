@@ -113,6 +113,7 @@ pub use store::storage_service::{
     NativeCellVersionRepairRequestV3, NativeCellVersionRetentionRequestV3,
     NativeCellVersionRetirementReadbackV3,
 };
+pub use store::task_operation_v2::NativeCellTaskComputationObservationV1;
 pub use store::{
     ConfirmationBatch, ContinuousSearchRequest, DerivedCommitmentStatus, MiningEpochCancellation,
     NativeAccountProofProgress, Node, Observation, OwnedContinuousLeaseResult,
