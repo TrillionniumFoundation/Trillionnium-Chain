@@ -1,0 +1,1118 @@
+{
+  "artifacts": [
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 10060666,
+      "artifact_id": 15453278608,
+      "artifact_sha256": "889b3b6d2545a87c29b63575f91c1a80fb0e9f1d028e2004ea1f5a98406b6e58",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "abb1f8e79d8c0fbf18c80a38b15a5b5b809f4357bdfc1f806cc9adf862efdbfe",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400472041,
+      "kind": "from-zero",
+      "name": "cost-arm64-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 213490,
+          "client_confirmation_latency_ns": 1981989119,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 6664673,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584061,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 333,
+          "sha256": "b624dd8f68fd721f45d9a3242294d04b80982ba4d060d61d55eaf1125394a321"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9054,
+          "sha256": "9ed4abe527236720b25a2e99fdebdf2fc64d1bc99932a861b364e7b256cbbb63"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6900,
+          "sha256": "715a2339fc9891fece0be2b81fa35b8fba711a8cea09ca16cfb827189c3e229e"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 80632,
+          "sha256": "00173f1ecaa2d5c3fa888e367fbf7d32bdc1b71e46b1033fcc1649e5160070a7"
+        }
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 9462213,
+      "artifact_id": 15454027986,
+      "artifact_sha256": "baaff4c5e084495543c8ce972eb4aa64eb0cb482557874c54b3c168b07e238be",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "96d5ff23ded4288b31f4730c456b888ff51030ea4cf89a038655917b2e52d131",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400471818,
+      "kind": "from-zero",
+      "name": "priority-ubuntu-24.04-arm-head-service-model-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 164518,
+          "client_confirmation_latency_ns": 1887286964,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 6963907,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 339,
+          "sha256": "65506802659d241946c0d8e17f0926e5cc25715a2f4a73c695fe84db934b6d03"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9054,
+          "sha256": "050038e7ec38c2ce9bd454568a3eb2b7f5230b5de3dd90d7975469eac0829e02"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6860,
+          "sha256": "667f93007bf7c7a34700bd193ad42122d4f6549c0a6c8031b682cabc9ef9aeaf"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 80608,
+          "sha256": "14c5b6ad79aab69940991ecbc9447ba7a4e2f1ef2dce94bc2a4a7130e926f358"
+        }
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 10310104,
+      "artifact_id": 15454121615,
+      "artifact_sha256": "b93a8108f132c9fac302ded32ebf9b11e9f694615c49ac7ffbbd7f80b4055c31",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "bfef0c1245dc3ed0113fd53ebb7bd8afac27cc662ff060e4e1b312b0a73b9130",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400472018,
+      "kind": "from-zero",
+      "name": "cost-x64-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 123488,
+          "client_confirmation_latency_ns": 2860813096,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 76080539,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584061,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 333,
+          "sha256": "b624dd8f68fd721f45d9a3242294d04b80982ba4d060d61d55eaf1125394a321"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9054,
+          "sha256": "f009a0ee665f01b8149624d599b343b21fdfa07be7231ef45c38f60279e62db9"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6902,
+          "sha256": "9850dff3d1b60616b43fe662ae5d61dbc3e3de5968b847e3662fd2565c90cf08"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 79495,
+          "sha256": "92a02d97311e3a4cae835aa54003cbb6d9d3790c4ce4c17168e77b574e83c6c2"
+        }
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 9462350,
+      "artifact_id": 15454790734,
+      "artifact_sha256": "5b45193a986fb2e2a4bd715a20eeb1ec1ce92dd4f118ec9c7f966a4282b9c7f1",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "56535f732df71e91b7d1f1a1af2c0f14a5afac8c7c500dd965d99743f9d40142",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400471778,
+      "kind": "from-zero",
+      "name": "priority-ubuntu-24.04-arm-prospective-merge-service-model-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 185038,
+          "client_confirmation_latency_ns": 1886065975,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 6343453,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 339,
+          "sha256": "65506802659d241946c0d8e17f0926e5cc25715a2f4a73c695fe84db934b6d03"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9054,
+          "sha256": "716740598c6e8fd3f5f497b6ea342efd7ac8791b3da10ec28daaf6613ca9b29f"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6867,
+          "sha256": "8365acd39efdcc86d6c48e6b7ec0ed03539d0d376e7e64cf95b048adc564aa12"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 80462,
+          "sha256": "cafbb0bd2ab75a36a460fc4495951ad8c8318aa6f5ca6977917b4f9b10c6e9c0"
+        }
+      },
+      "source_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 9663680,
+      "artifact_id": 15454911930,
+      "artifact_sha256": "db38f5bafc838e6c8ae8b20ce69d14392805dae049f4bc30c8dce8d07d08ee46",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "1c69498f0b7e2de1ca01fe0b117e15fe673f0bb54e63d9b857e53cc200b62fa8",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400472371,
+      "kind": "from-zero",
+      "name": "priority-ubuntu-24.04-prospective-merge-service-model-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 172398,
+          "client_confirmation_latency_ns": 1988783535,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 76587070,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 339,
+          "sha256": "65506802659d241946c0d8e17f0926e5cc25715a2f4a73c695fe84db934b6d03"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9054,
+          "sha256": "3c29a8a04c286381be71971ed5cf1f19e21fc357d90ce3018894ab24022713b3"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6873,
+          "sha256": "44fab0bc3b3214b8c0466bc88045d4b5f78bad062f21c757a3d1d15acf6e7b2f"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 79778,
+          "sha256": "a6ecee63a930b9665e9cbe124421533d78b56eb87d1e338e4a3d84e8111379c5"
+        }
+      },
+      "source_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 9585395,
+      "artifact_id": 15455040444,
+      "artifact_sha256": "a8e38c1b89289ac17630022b35ac58c2fb94d68f5922731330a61455114ecabe",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "99cf53ad55a7a8f783b211b56d208bf40d661b6a42550bcdefa1cdcecf3b73a6",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400471949,
+      "kind": "from-zero",
+      "name": "priority-ubuntu-24.04-head-service-model-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 162314,
+          "client_confirmation_latency_ns": 3198134586,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 90417662,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 339,
+          "sha256": "65506802659d241946c0d8e17f0926e5cc25715a2f4a73c695fe84db934b6d03"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9055,
+          "sha256": "734e78cc0b5c013624c139b44f3f6ede171fafb68bb3591b02df0c0da6b1ed9e"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6874,
+          "sha256": "6eca2820bb75a80ba158d10ab7cffc9efcb0c9ba0276033d8f9b9af13b9555ba"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 79521,
+          "sha256": "e74878e192c68753801632a5d324a021763d832c1bdda42182b9204d990b25a7"
+        }
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "artifact_bytes": 61335220,
+      "artifact_id": 15455094427,
+      "artifact_sha256": "cfbd9b832de26618e9953f83157746045e7ff3b7e5fa394edc8d6b58a2efeb21",
+      "failure_location": null,
+      "final_host_errors": [],
+      "host_errors": [],
+      "job_id": 142400471876,
+      "kind": "history",
+      "name": "priority-ubuntu-24.04-arm-head-history-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "native_child_exit": 0,
+      "native_failures": [],
+      "native_manifest_passed": true,
+      "native_process_exit": 0,
+      "original_summary": {
+        "blocks": 4105,
+        "confirmed_packets": 4105,
+        "corrupt_active_index_reopen_refused": true,
+        "elapsed_ns": 2930282428713,
+        "hardness_accepted": false,
+        "independent_accepted": false,
+        "packet_bytes": 203235096,
+        "passed": true,
+        "per_page_sql_hard_cap": 1024,
+        "pinned_tip": "59d15c42af0aad601242e69424e3cca1ced82349426a208eff94e2ef05155a1c",
+        "production_activation": false,
+        "proof_bytes": 201916740,
+        "public_metrics": {
+          "abandoned_tasks": 0,
+          "accepted_connections": 4106,
+          "body_bytes_received": 673233,
+          "capacity_refusals": 0,
+          "challenge_budget_refusals": 0,
+          "cleanup_scans": 64627,
+          "completed_read": 4106,
+          "completed_submit": 0,
+          "connections_closed_on_shutdown": 0,
+          "delivered_response_frames": 4106,
+          "disconnected_await_requests": 0,
+          "executor_refusals": 0,
+          "expired_connections": 0,
+          "expired_phase_counts": {},
+          "issued_challenges": 4106,
+          "lane_capacity_refusals": 0,
+          "loop_exit": {
+            "configured_lifetime_ns": 1800000000000,
+            "elapsed_ns": 1501194349095,
+            "lifetime_reached_before_shutdown": false,
+            "reason": "stop_requested",
+            "stop_requested_before_shutdown": true
+          },
+          "mutating_grants_after_shutdown": 0,
+          "output_reserved_bytes_after_shutdown": 0,
+          "output_serialization_failures": 0,
+          "paid_body_capacity_refusals": 0,
+          "paid_body_reserved_bytes_after_shutdown": 0,
+          "parse_refusals": 0,
+          "peak_connections": 1,
+          "peak_mutating_grants": 0,
+          "peak_output_reserved_bytes": 8404992,
+          "peak_paid_body_bytes": 492,
+          "peak_read_grants": 1,
+          "peak_spent": 12,
+          "preface_refusals": 0,
+          "queue_refusals": 0,
+          "read_grants_after_shutdown": 0,
+          "replay_refusals": 0,
+          "response_bytes_written": 411738357,
+          "response_write_failures": 0,
+          "retained_phase_errors": {},
+          "signature_refusals": 0,
+          "spent_capacity_refusals": 0,
+          "tasks_dequeued": 4106,
+          "tasks_enqueued": 4106,
+          "tasks_skipped_before_dispatch": 0,
+          "ticket_refusals": 0,
+          "unknown_caller_durable_rows": 0,
+          "work_failed": 0,
+          "work_finished": 0,
+          "work_ns": 0,
+          "work_started": 0
+        },
+        "public_network_ready": false,
+        "public_solver_ns": 122573157,
+        "public_solver_trials": 1087128,
+        "renewals": 4,
+        "schema": "native-ancestry-long-sync-observation-v1",
+        "scope": "actual PNW1/native ledger/V3 renewals and separate verifier over paid loopback public RPC; logical header time, development source keys, single host, no WAN or independent measurement claim"
+      },
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "history-native-host/child-result.json": {
+          "bytes": 335,
+          "sha256": "c431507c590379769087b7649d3a2de7b79708b7f0e79d323caa6c172d4f3c92"
+        },
+        "history-native-host/controller-result.json": {
+          "bytes": 8268,
+          "sha256": "293db8ddf0573f1d0e9bff2dbb63ba1cfa661a3ea83c15c31d172caaa1cf51ee"
+        },
+        "history-native-host/systemd-run.log": {
+          "bytes": 463,
+          "sha256": "fbd3b8bd050ed7c18e1e933a592ac576ed679a13034c2f64426aaa627e0645e6"
+        },
+        "history-native/history-resources.txt": {
+          "bytes": 930,
+          "sha256": "ae6170202c93e293d8b89d3595ff5be2c4602db3c89a52c301a5a9bde9e70d48"
+        },
+        "history-native/history.log": {
+          "bytes": 25441,
+          "sha256": "48ea5c3c0c0e4ff8fac13f5c686dcba377228b7632dc117800b2d890bdd52183"
+        },
+        "history-native/long-history/config.json": {
+          "bytes": 632,
+          "sha256": "a9a4a9a54ee652a67ca89661b664d9477c4a986e54e0725b0a45443f9e7734c3"
+        },
+        "history-native/long-history/source.json": {
+          "bytes": 514,
+          "sha256": "2d31937870bf0cdd70c5d9e9870706771f20a65c800feacf8eef2bfd4f58663b"
+        },
+        "history-native/long-history/summary.json": {
+          "bytes": 2527,
+          "sha256": "78f1afd3cbbf4ee227565018fdd4043bd3e77c0f21628591f4cb7bdf2d7ab836"
+        },
+        "history-native/manifest.json": {
+          "bytes": 7280,
+          "sha256": "a57fe73147d677a1ac690d2547f75dfdec31aaa2c6b347d9472265e76550e5fb"
+        },
+        "history-native/preparation.json": {
+          "bytes": 3472,
+          "sha256": "2cf6a63f93cf7acac46610a96d7277fa531fe49138c51afb124b99c147a81f43"
+        }
+      },
+      "server_exit": {
+        "configured_lifetime_seconds": 1800,
+        "loop_exit_before_internal_shutdown": {
+          "configured_lifetime_ns": 1800000000000,
+          "elapsed_ns": 1501194349095,
+          "lifetime_reached_before_shutdown": false,
+          "reason": "stop_requested",
+          "stop_requested_before_shutdown": true
+        },
+        "production_activation": false,
+        "schema": "native-ancestry-public-server-exit-evidence-v1",
+        "scope": "actual native loopback server; observation only, not a readiness or qualification verdict",
+        "server_exit_error": null,
+        "server_exit_ok": true,
+        "service_elapsed_ns": 1501195410183,
+        "stop_requested_when_exited": true
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "sync_error": null,
+      "systemd_run_exit": 0
+    },
+    {
+      "artifact_bytes": 61348704,
+      "artifact_id": 15455961510,
+      "artifact_sha256": "1fda9f75b82ac927dcb7e52c1cca19ebc5c1cdbf538f1a2f7a7317084abe0721",
+      "failure_location": null,
+      "final_host_errors": [],
+      "host_errors": [],
+      "job_id": 142400472329,
+      "kind": "history",
+      "name": "priority-ubuntu-24.04-arm-prospective-merge-history-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "native_child_exit": 0,
+      "native_failures": [],
+      "native_manifest_passed": true,
+      "native_process_exit": 0,
+      "original_summary": {
+        "blocks": 4105,
+        "confirmed_packets": 4105,
+        "corrupt_active_index_reopen_refused": true,
+        "elapsed_ns": 2921585229142,
+        "hardness_accepted": false,
+        "independent_accepted": false,
+        "packet_bytes": 203235096,
+        "passed": true,
+        "per_page_sql_hard_cap": 1024,
+        "pinned_tip": "f72e14b9abc1aa84e2f1da83f21819db61a6b8ac9706e90aa0b9f1304677cee0",
+        "production_activation": false,
+        "proof_bytes": 201916740,
+        "public_metrics": {
+          "abandoned_tasks": 0,
+          "accepted_connections": 4106,
+          "body_bytes_received": 673233,
+          "capacity_refusals": 0,
+          "challenge_budget_refusals": 0,
+          "cleanup_scans": 63924,
+          "completed_read": 4106,
+          "completed_submit": 0,
+          "connections_closed_on_shutdown": 0,
+          "delivered_response_frames": 4106,
+          "disconnected_await_requests": 0,
+          "executor_refusals": 0,
+          "expired_connections": 0,
+          "expired_phase_counts": {},
+          "issued_challenges": 4106,
+          "lane_capacity_refusals": 0,
+          "loop_exit": {
+            "configured_lifetime_ns": 1800000000000,
+            "elapsed_ns": 1498408378632,
+            "lifetime_reached_before_shutdown": false,
+            "reason": "stop_requested",
+            "stop_requested_before_shutdown": true
+          },
+          "mutating_grants_after_shutdown": 0,
+          "output_reserved_bytes_after_shutdown": 0,
+          "output_serialization_failures": 0,
+          "paid_body_capacity_refusals": 0,
+          "paid_body_reserved_bytes_after_shutdown": 0,
+          "parse_refusals": 0,
+          "peak_connections": 1,
+          "peak_mutating_grants": 0,
+          "peak_output_reserved_bytes": 8404992,
+          "peak_paid_body_bytes": 492,
+          "peak_read_grants": 1,
+          "peak_spent": 12,
+          "preface_refusals": 0,
+          "queue_refusals": 0,
+          "read_grants_after_shutdown": 0,
+          "replay_refusals": 0,
+          "response_bytes_written": 411738357,
+          "response_write_failures": 0,
+          "retained_phase_errors": {},
+          "signature_refusals": 0,
+          "spent_capacity_refusals": 0,
+          "tasks_dequeued": 4106,
+          "tasks_enqueued": 4106,
+          "tasks_skipped_before_dispatch": 0,
+          "ticket_refusals": 0,
+          "unknown_caller_durable_rows": 0,
+          "work_failed": 0,
+          "work_finished": 0,
+          "work_ns": 0,
+          "work_started": 0
+        },
+        "public_network_ready": false,
+        "public_solver_ns": 116751723,
+        "public_solver_trials": 1034044,
+        "renewals": 4,
+        "schema": "native-ancestry-long-sync-observation-v1",
+        "scope": "actual PNW1/native ledger/V3 renewals and separate verifier over paid loopback public RPC; logical header time, development source keys, single host, no WAN or independent measurement claim"
+      },
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "history-native-host/child-result.json": {
+          "bytes": 335,
+          "sha256": "c431507c590379769087b7649d3a2de7b79708b7f0e79d323caa6c172d4f3c92"
+        },
+        "history-native-host/controller-result.json": {
+          "bytes": 8446,
+          "sha256": "f8d30ac25c628409016e57e323fda1e6264fb886a31e72758787993596482e29"
+        },
+        "history-native-host/systemd-run.log": {
+          "bytes": 463,
+          "sha256": "67d9232f8c0c8adec1e173a76936fdb33ee47ff49f4d0819485ea87b3bbc1e0c"
+        },
+        "history-native/history-resources.txt": {
+          "bytes": 930,
+          "sha256": "31039e806c2f84ce5014154abea1ffd422effb76400520b62599b9b2cc2f8cd6"
+        },
+        "history-native/history.log": {
+          "bytes": 25437,
+          "sha256": "88d8aa3f06c830cf32993ff5b8add6ad3685ec1c37353835f0ad22fe897cfa6c"
+        },
+        "history-native/long-history/config.json": {
+          "bytes": 632,
+          "sha256": "92c68bd09fec10f4ce50b945e1a87dc511008baf4fbc57cfc6b6d595daf619ae"
+        },
+        "history-native/long-history/source.json": {
+          "bytes": 514,
+          "sha256": "2d31937870bf0cdd70c5d9e9870706771f20a65c800feacf8eef2bfd4f58663b"
+        },
+        "history-native/long-history/summary.json": {
+          "bytes": 2527,
+          "sha256": "e7c7157cf067f193b14432fd5c6d6ac34533ccb76f7db46d1842ef439318435d"
+        },
+        "history-native/manifest.json": {
+          "bytes": 7458,
+          "sha256": "01f448ebf7f992bd5c624559b4579cfb29e00840d2dbdaa4620b5bf54ada8876"
+        },
+        "history-native/preparation.json": {
+          "bytes": 3650,
+          "sha256": "4878eef9dc5aaf6eb40f3ceebb6fff2b9f1b96fb55b3e63f97361fd49eb28cf1"
+        }
+      },
+      "server_exit": {
+        "configured_lifetime_seconds": 1800,
+        "loop_exit_before_internal_shutdown": {
+          "configured_lifetime_ns": 1800000000000,
+          "elapsed_ns": 1498408378632,
+          "lifetime_reached_before_shutdown": false,
+          "reason": "stop_requested",
+          "stop_requested_before_shutdown": true
+        },
+        "production_activation": false,
+        "schema": "native-ancestry-public-server-exit-evidence-v1",
+        "scope": "actual native loopback server; observation only, not a readiness or qualification verdict",
+        "server_exit_error": null,
+        "server_exit_ok": true,
+        "service_elapsed_ns": 1498409110942,
+        "stop_requested_when_exited": true
+      },
+      "source_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "sync_error": null,
+      "systemd_run_exit": 0
+    },
+    {
+      "artifact_bytes": 53046803,
+      "artifact_id": 15456337577,
+      "artifact_sha256": "907ee68952a0c979260bb38b3e8850cbff1488e6754a8c043a5955b44529b369",
+      "failure_location": {
+        "activation_cursor": null,
+        "advertised_page_complete": null,
+        "completed_import_calls": 2702,
+        "durable_committed_blocks": null,
+        "head_rpc_elapsed_ns": 6312425,
+        "last_history_rpc_elapsed_ns": 108663,
+        "last_import_call_expression_elapsed_ns": null,
+        "last_requested_after": "c40172b8950423cb2cb872fa2d3bbbb9907a17c03582ddf5156064c0cd565974",
+        "last_successful_after": "c40172b8950423cb2cb872fa2d3bbbb9907a17c03582ddf5156064c0cd565974",
+        "pinned_tip": "570c6142ce1f76254feb309d71ac65f8ed995ef38db5d33014a8f250f69f6ac7",
+        "production_activation": false,
+        "schema": "native-ancestry-independent-sync-failure-location-v1",
+        "scope": "Original returning call expressions before confirmer cleanup; import includes existing clock argument preparation. Completed imports are successful returns, not durable commit counts. Page completion is the unvalidated reply value; unreturned call timing remains null.",
+        "stage": "history-rpc"
+      },
+      "final_host_errors": [],
+      "host_errors": [],
+      "job_id": 142400472476,
+      "kind": "history",
+      "name": "priority-ubuntu-24.04-head-history-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "native_child_exit": 1,
+      "native_failures": [
+        "ValueError:HISTORY_NATIVE_PROCESS_REQUIRED",
+        "ValueError:required-native-test: expected one passed, zero failed/ignored/measured",
+        "ValueError:HISTORY_NATIVE_COMPLETION_REQUIRED"
+      ],
+      "native_manifest_passed": false,
+      "native_process_exit": 101,
+      "original_summary": {
+        "error": "IO: Connection refused (os error 111)",
+        "hardness_accepted": false,
+        "independent_accepted": false,
+        "passed": false,
+        "production_activation": false,
+        "public_network_ready": false,
+        "schema": "native-ancestry-long-sync-observation-v1"
+      },
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "history-native-host/child-result.json": {
+          "bytes": 335,
+          "sha256": "bda83e0698da3c561fc87158d9afa0e91227bc5dd4c8cc4c05edd79b3277229a"
+        },
+        "history-native-host/controller-result.json": {
+          "bytes": 7730,
+          "sha256": "efd926dcca403f65c972cbc0a9c62c11d65bf8b45e3ccf359c09d17f0f205a1f"
+        },
+        "history-native-host/systemd-run.log": {
+          "bytes": 645,
+          "sha256": "b296b7480caf7309ee76d457ea62569f1d59f06630c08dac0afb76236ceb161e"
+        },
+        "history-native/history-resources.txt": {
+          "bytes": 972,
+          "sha256": "33749a3b04c8b8f1dd6c5eb60c9ba13a6dc21dc0d97750a2f0ea64c87c1f95f1"
+        },
+        "history-native/history.log": {
+          "bytes": 20485,
+          "sha256": "b5a6ca605cbb4eb8cac886603006f2447ac9324ad56609fea8f5bcb4ce700f2a"
+        },
+        "history-native/long-history/config.json": {
+          "bytes": 632,
+          "sha256": "5a0a9e49cfe49aa597a60754d158bf870f3af2b6cf9e17801afaa6dc31ad62d6"
+        },
+        "history-native/long-history/source.json": {
+          "bytes": 514,
+          "sha256": "2d31937870bf0cdd70c5d9e9870706771f20a65c800feacf8eef2bfd4f58663b"
+        },
+        "history-native/long-history/summary.json": {
+          "bytes": 259,
+          "sha256": "8dc451e058b8b3b2de85a1294f8b9e004befd330471c6387e31d5c0f037dff17"
+        },
+        "history-native/manifest.json": {
+          "bytes": 4901,
+          "sha256": "6ee65c24fec6cef49e3ef599bc58bbb53597c27cd7d0e5bfedbb1afcfd2f300d"
+        },
+        "history-native/preparation.json": {
+          "bytes": 3473,
+          "sha256": "a288d78b26200ee3d102c62929c0964f308734f0931ed5bc77a9178c14732898"
+        }
+      },
+      "server_exit": {
+        "configured_lifetime_seconds": 1800,
+        "loop_exit_before_internal_shutdown": {
+          "configured_lifetime_ns": 1800000000000,
+          "elapsed_ns": 1800000190360,
+          "lifetime_reached_before_shutdown": true,
+          "reason": "lifetime_expired",
+          "stop_requested_before_shutdown": false
+        },
+        "production_activation": false,
+        "schema": "native-ancestry-public-server-exit-evidence-v1",
+        "scope": "actual native loopback server; observation only, not a readiness or qualification verdict",
+        "server_exit_error": null,
+        "server_exit_ok": true,
+        "service_elapsed_ns": 1800001798494,
+        "stop_requested_when_exited": true
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "sync_error": "IO: Connection refused (os error 111)",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 7181275,
+      "artifact_id": 15456493527,
+      "artifact_sha256": "160c81f72e28e2cfadbf7038393521560cc9ebbed257899c90c8e979af75e4f7",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "964adbec012375022703c2397870f1bebf60970af589536f90b2e1806e87e1cc",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400471882,
+      "kind": "from-zero",
+      "name": "head-protocol-contract-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 181048,
+          "client_confirmation_latency_ns": 3391201293,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 87932673,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584061,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 333,
+          "sha256": "b624dd8f68fd721f45d9a3242294d04b80982ba4d060d61d55eaf1125394a321"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9363,
+          "sha256": "3366d2f336f5912293233f857a0bbb08c56b1485fb91228b0ad5335058d9cf45"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6921,
+          "sha256": "fcb946b88a3ede7ea35087f38d2fa4e63456fc414a9aca60d5f063d6b6c75f4b"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 79222,
+          "sha256": "a8f1871eb7c550d40061b0d42d06717e990ba71a40b8e3ec3d90baa0ae5cccc8"
+        }
+      },
+      "source_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    },
+    {
+      "artifact_bytes": 53731121,
+      "artifact_id": 15456855697,
+      "artifact_sha256": "a2577d746ecc30fe8b04f937f906932154f182e178dbcd2ac73a216c94d4cbb0",
+      "failure_location": {
+        "activation_cursor": null,
+        "advertised_page_complete": null,
+        "completed_import_calls": 2825,
+        "durable_committed_blocks": null,
+        "head_rpc_elapsed_ns": 6559831,
+        "last_history_rpc_elapsed_ns": 114824,
+        "last_import_call_expression_elapsed_ns": null,
+        "last_requested_after": "394aa0c698b0a6d0e42ba18006d3bc86978b6377c4a3652201d51e550c4afa49",
+        "last_successful_after": "394aa0c698b0a6d0e42ba18006d3bc86978b6377c4a3652201d51e550c4afa49",
+        "pinned_tip": "88be0c44f91b0f9daf06d9f7044e82b23f075d3f58e34082ecd3dddbb332a413",
+        "production_activation": false,
+        "schema": "native-ancestry-independent-sync-failure-location-v1",
+        "scope": "Original returning call expressions before confirmer cleanup; import includes existing clock argument preparation. Completed imports are successful returns, not durable commit counts. Page completion is the unvalidated reply value; unreturned call timing remains null.",
+        "stage": "history-rpc"
+      },
+      "final_host_errors": [],
+      "host_errors": [],
+      "job_id": 142400472335,
+      "kind": "history",
+      "name": "priority-ubuntu-24.04-prospective-merge-history-ad2732aac49280915bf4745cf0b392c1682d77a6-1",
+      "native_child_exit": 1,
+      "native_failures": [
+        "ValueError:HISTORY_NATIVE_PROCESS_REQUIRED",
+        "ValueError:required-native-test: expected one passed, zero failed/ignored/measured",
+        "ValueError:HISTORY_NATIVE_COMPLETION_REQUIRED"
+      ],
+      "native_manifest_passed": false,
+      "native_process_exit": 101,
+      "original_summary": {
+        "error": "IO: Connection refused (os error 111)",
+        "hardness_accepted": false,
+        "independent_accepted": false,
+        "passed": false,
+        "production_activation": false,
+        "public_network_ready": false,
+        "schema": "native-ancestry-long-sync-observation-v1"
+      },
+      "run_id": 46576584058,
+      "selected_original_members": {
+        "history-native-host/child-result.json": {
+          "bytes": 335,
+          "sha256": "bda83e0698da3c561fc87158d9afa0e91227bc5dd4c8cc4c05edd79b3277229a"
+        },
+        "history-native-host/controller-result.json": {
+          "bytes": 7908,
+          "sha256": "86f6631022973b6badf408d6b24e0d6bf4a90f3acc459757cbec58aacc04f827"
+        },
+        "history-native-host/systemd-run.log": {
+          "bytes": 645,
+          "sha256": "3281b90a242169c5ee4a1bc76e88780ce977587a360cf07118b18864c50570d5"
+        },
+        "history-native/history-resources.txt": {
+          "bytes": 974,
+          "sha256": "054352efe1645ad4e36c1cd615945265abedb0175dee715f89a1311a6219417f"
+        },
+        "history-native/history.log": {
+          "bytes": 20485,
+          "sha256": "d9437cb077bd5d5f3ce15f6ddafc95b8143e15f15f3fb8c673678ac08e8a4fa7"
+        },
+        "history-native/long-history/config.json": {
+          "bytes": 632,
+          "sha256": "c537fcddfb9ae8a95d467659216d35e71f1a082dc09e55f087aeaf7cec9daa69"
+        },
+        "history-native/long-history/source.json": {
+          "bytes": 514,
+          "sha256": "2d31937870bf0cdd70c5d9e9870706771f20a65c800feacf8eef2bfd4f58663b"
+        },
+        "history-native/long-history/summary.json": {
+          "bytes": 259,
+          "sha256": "8dc451e058b8b3b2de85a1294f8b9e004befd330471c6387e31d5c0f037dff17"
+        },
+        "history-native/manifest.json": {
+          "bytes": 5079,
+          "sha256": "8814c90cb37fef24b0569e4f14ff94a16868342e29ad38208df65666c18f6d40"
+        },
+        "history-native/preparation.json": {
+          "bytes": 3651,
+          "sha256": "775e844ee137fab4f3026e0b9db4fe28bbfa773c1c53c04b3ad335480bdbd269"
+        }
+      },
+      "server_exit": {
+        "configured_lifetime_seconds": 1800,
+        "loop_exit_before_internal_shutdown": {
+          "configured_lifetime_ns": 1800000000000,
+          "elapsed_ns": 1800001028670,
+          "lifetime_reached_before_shutdown": true,
+          "reason": "lifetime_expired",
+          "stop_requested_before_shutdown": false
+        },
+        "production_activation": false,
+        "schema": "native-ancestry-public-server-exit-evidence-v1",
+        "scope": "actual native loopback server; observation only, not a readiness or qualification verdict",
+        "server_exit_error": null,
+        "server_exit_ok": true,
+        "service_elapsed_ns": 1800001686898,
+        "stop_requested_when_exited": true
+      },
+      "source_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "sync_error": "IO: Connection refused (os error 111)",
+      "systemd_run_exit": 1
+    },
+    {
+      "all_named_tests_passed": true,
+      "artifact_bytes": 7249615,
+      "artifact_id": 15457112362,
+      "artifact_sha256": "e8f48f4fc6b05c355f055220d20257913d53671464dbb190834c63c93769bb1a",
+      "final_host_errors": [],
+      "finite_target_met": false,
+      "full_report_retained_in_cohort_bundle": false,
+      "full_report_sha256": "62f53c3f1ba5652e2c965bb05fd93a6cf5a0cca48793f8e422f477b51de735b5",
+      "host_errors": [],
+      "invariant_target_met": true,
+      "job_id": 142400471935,
+      "kind": "from-zero",
+      "name": "merge-protocol-contract-0f4d6548a99e925042fdff438e71dcd243c9dd95-1",
+      "named_test_count": 5,
+      "native_child_exit": 1,
+      "native_failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "native_manifest_passed": false,
+      "phases": [
+        {
+          "business_started_ns": 157214,
+          "client_confirmation_latency_ns": 3301796785,
+          "client_confirmed_transactions": 1,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "mode": "attack-free-baseline",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [],
+          "workers": 0
+        },
+        {
+          "business_started_ns": 90724773,
+          "client_confirmation_latency_ns": null,
+          "client_confirmed_transactions": 0,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "mode": "from-zero-pressure",
+          "no_attack_accepted": true,
+          "receiver_matches_valid_honest_prefix": true,
+          "requested_window_ns": 4000000000,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ],
+          "workers": 16
+        }
+      ],
+      "run_id": 46576584061,
+      "selected_original_members": {
+        "from-zero-native-host/child-result.json": {
+          "bytes": 333,
+          "sha256": "b624dd8f68fd721f45d9a3242294d04b80982ba4d060d61d55eaf1125394a321"
+        },
+        "from-zero-native-host/controller-result.json": {
+          "bytes": 9363,
+          "sha256": "bcf5fda11d922d373796b615884c6f68d0e0deb483de78cda7f510d1d491917b"
+        },
+        "from-zero-native-host/systemd-run.log": {
+          "bytes": 6924,
+          "sha256": "4a3585aa3c25ccddb48acbda1568490e4dc55dfc07bb9b850080182dac75ecb0"
+        },
+        "from-zero-native/manifest.json": {
+          "bytes": 79509,
+          "sha256": "ab9655615e14c007467c0cc2dc36ad3264604b7a3df6110a6e16589b6bd9a272"
+        }
+      },
+      "source_commit": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+      "source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+      "systemd_run_exit": 1
+    }
+  ],
+  "head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "native_source_tree": "8039b13098f3ae31446b95df487b328d466d63f1",
+  "new_native_execution": false,
+  "production_activation": false,
+  "prospective_merge": "0f4d6548a99e925042fdff438e71dcd243c9dd95",
+  "schema": "trnm-native-original-cohort-readback-v1",
+  "scope": "Twelve existing provider artifacts, fixed original predicates. Eight F0 lane failures share CONFIRMATION_TARGET. Two ARM64 history executions satisfy the native 4105-block gate; two x64 history executions reach the unchanged 1800-second server lifetime before completion. Same-operator loopback, not WAN or independently operated acceptance. No numerical speedup is inferred from architecture differences. Full ZIPs and seven other F0 full reports are not duplicated in this bundle; their exact identities and selected unmodified original members are retained.",
+  "source_commits_are_distinct": true
+}
