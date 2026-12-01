@@ -1,18 +1,17 @@
-"""Test-only original Node owner observation; no tracked legacy source changes."""
+"""Bounded live original Node owner co-execution; no tracked legacy source changes."""
 from hashlib import sha256
 from io import BytesIO
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
 import unittest
 
-from hia.tests.native_support import NativeModule
 from hia.tests import test_node_history_native_delta_row as retained
-from hia.tests import test_node_history_persistent_state_merge_head as writer
 
 ROOT = retained.ROOT
 PROBE = Path(__file__).with_name("rust_persistent_full_owner_probe.rs")
@@ -122,9 +121,12 @@ class NodeHistoryPersistentFullOwner(unittest.TestCase):
             directory = Path(temp)
             workspace, overlay = make_overlay(directory)
             binary = compile_owner(directory, workspace)
-            def run(name):
-                raw = retained.execute([binary, "--exact", name, "--nocapture", "--test-threads=1"],
-                                       cwd=workspace, timeout=90)
+            clean_env={key: value for key, value in os.environ.items()
+                       if not key.startswith("TRNM_TEST_OWNER_")}
+            def run(name, env=clean_env):
+                raw = subprocess.run([binary, "--exact", name, "--nocapture", "--test-threads=1"],
+                                     cwd=workspace, env=env, timeout=90, capture_output=True)
+                self.assertEqual(raw.returncode, 0, (raw.stdout + raw.stderr).decode(errors="replace"))
                 self.assertIn(b"1 passed; 0 failed", raw.stdout)
                 self.assertFalse(raw.stderr)
                 # The libtest harness may prefix a no-capture line with the
@@ -149,25 +151,23 @@ class NodeHistoryPersistentFullOwner(unittest.TestCase):
             evidence = sha256(json.dumps(cases, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
             for backend in ("direct", "selfhost"):
-                with (NativeModule(writer.SOURCE, backend=backend, byte_exports=("f0",)) as w,
-                      NativeModule(retained.SOURCE, backend=backend, byte_exports=("f0",)) as r):
-                    for m in (w, r):
-                        self.assertEqual(m.exports, frozenset({"f0"}))
-                        self.assertEqual(m.receipt["chain_migration"]["backend"], backend)
-                        self.assertEqual(m.artifact_sha256, sha256(m.library.read_bytes()).hexdigest())
-                    [observed] = run(OBSERVED)
-                    self.assertEqual(observed["cases"], cases)
-                    head_calls, row_calls = self.replay_observation(w, r, observed["cases"])
-                    self.assertEqual(head_calls, sum(case["heads"] + 1 for case in cases))
-                    self.assertEqual(row_calls, sum(case["rows"] for case in cases)
-                                     + cases[1]["rows"])
-                    for m in (w, r):
-                        self.assertEqual(m.artifact_sha256, sha256(m.library.read_bytes()).hexdigest())
-                    bound = sha256(bytes.fromhex(w.artifact_sha256)
-                                   + bytes.fromhex(r.artifact_sha256)
-                                   + bytes.fromhex(evidence)).hexdigest()
-                    print(f"Original owner {backend}: {head_calls} HIA writer choices, "
-                          f"{row_calls} HIA read rows, pair/trace SHA256={bound}", flush=True)
+                pair = None
+                calls = cases[1]["heads"] + 1 + cases[1]["rows"]
+                for mode in ("ok", "wrong", "missing", "timeout"):
+                    [live] = run(OBSERVED, {**clean_env, "TRNM_TEST_OWNER_MODE": mode,
+                                            "TRNM_TEST_OWNER_BACKEND": backend,
+                                            "TRNM_TEST_OWNER_ROOT": str(ROOT),
+                                            "TRNM_TEST_OWNER_PYTHON": sys.executable})
+                    [[selected, outcome, identity]] = live["live_receipts"]
+                    self.assertEqual(selected, mode)
+                    self.assertRegex(identity, "^[0-9a-f]{64}$")
+                    if pair is not None:
+                        self.assertEqual(identity, pair)
+                    pair = identity
+                    self.assertEqual(outcome, {"Ok": calls} if mode == "ok" else {"Err": mode})
+                    self.assertEqual(live["cases"], [cases[1] if mode == "ok" else cases[0]])
+                print(f"Live original owner {backend}: {calls} staged native receipts, "
+                      f"mismatch/EOF/deadline each rolled back; pair SHA256={pair}", flush=True)
             self.assertEqual((workspace / CARGO).read_bytes(), (ROOT / CARGO).read_bytes())
             for path, raw in overlay:
                 self.assertEqual(path.read_bytes(), raw)
@@ -175,28 +175,3 @@ class NodeHistoryPersistentFullOwner(unittest.TestCase):
             print(f"Original official six-fence test and full owner original/paired commit+rollback; "
                   f"{len(cases[0]['before'])} typed SQL table images and cold Node reopen, "
                   f"common trace SHA256={evidence}", flush=True)
-
-
-    def replay_observation(self, w, r, cases):
-        # Never weaken the original Node crate's forbid(unsafe_code). These
-        # actual owner observations are consumed by separate borrowed-byte
-        # HIA runner processes, not by a loader or write hook inside Node.
-        writer_cases, reader_cases = [], []
-        for case in cases:
-            for a, b, code in case["head_trace"]:
-                typed = lambda value: None if value is None else value.encode()
-                writer_cases.append((writer.head_frame(typed(a), typed(b)), code))
-            for rows in (case["staged_rows"], case["cold_rows"]):
-                previous = None
-                for ordinal, (key, before, after) in enumerate(rows):
-                    payload = lambda value: None if value is None else bytes(value)
-                    reader_cases.append((retained.frame(previous, key.encode(),
-                                                        payload(before), payload(after), ordinal), 0))
-                    previous = key.encode()
-        for module, probes in ((w, writer_cases), (r, reader_cases)):
-            calls = module.call_many([("f0", (value, writer.PAD, writer.SCRATCH)) for value, _ in probes])
-            for result, (value, code) in zip(calls, probes, strict=True):
-                result.require_returned()
-                self.assertEqual((result.value, tuple(result.arguments)),
-                                 (code, (value, writer.PAD, writer.SCRATCH)))
-        return len(writer_cases), len(reader_cases)

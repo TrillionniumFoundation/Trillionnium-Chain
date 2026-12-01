@@ -1815,14 +1815,15 @@
     {
       "id": "node/persistent-state-merge-head",
       "node_integration_complete": false,
-      "scope": "Private HIA ordered State head selection under the exact original Rust INSERT loop. Same-backend private writer-to-reader fixture invokes the original retained SQL decoder inside the writer transaction, outside it, and after commit/rollback and cold reopen. It correlates ordered typed bytes and outcomes on both emitters and new read-only processes. Test-only observation also checks an independent State union, the full original owner commit/rollback, ten publication tables, and cold reopen. No production authority or retirement.",
+      "scope": "Private HIA ordered State head selection under the exact original Rust INSERT loop. Same-backend private writer-to-reader fixture invokes the original retained SQL decoder inside the writer transaction, outside it, and after commit/rollback and cold reopen. It correlates ordered typed bytes and outcomes on both emitters and new read-only processes. An exact original Node test-only overlay checks live same-backend native receipts at the staged precommit fence against an independent State union and authenticated SQL rows, with mismatch/missing/deadline rollback, ten publication tables, and cold reopen. No production authority or retirement.",
       "source": "hia/src/node/persistent_state_merge_head.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_node_history_persistent_state_merge_head.py",
         "hia/tests/rust_persistent_state_merge_head_reference.rs",
         "hia/tests/test_node_history_persistent_full_owner.py",
-        "hia/tests/rust_persistent_full_owner_probe.rs"
+        "hia/tests/rust_persistent_full_owner_probe.rs",
+        "hia/tests/persistent_full_owner_worker.py"
       ]
     },
     {

@@ -58,10 +58,15 @@ The oracle builds an independent sorted key union from the original owner's
 verified prior and executed output States; it does not read the write loop's
 expected deltas. Before commit, it compares that union's exact encoded
 changed rows against the original typed decoder reading actual rows in the
-writer transaction. That owner emits the typed heads and retained rows, then
-a separate native runner process checks them with each same-backend HIA pair.
-The original Node crate retains its forbid-unsafe policy. Neither observation
-nor replay can select a production delta set or intervene in commit.
+writer transaction. A qualification worker starts before admission with
+the two exact native images and source hashes bound to one receipt identity.
+The original Rust test module sends a bounded batch of immutable head frames
+and staged SQL row frames through inherited child stdio with a bounded Rust
+channel and absolute deadline. It compares each
+native reply, including all borrowed spans, with the independent Rust oracle
+while the original transaction remains open. The worker never receives a
+database path or handle. This is test process separation, not OS sandboxing.
+The original Node crate retains its forbid-unsafe policy.
 
 The fixture executes the original six-fence cancellation test with its
 observer unarmed, then observes the ordinary development owner at its actual
@@ -70,5 +75,9 @@ typed contents of ten publication tables, nonce and active state, independent
 row membership, and original Node cold reopen. A cancelled admission reopens
 unchanged; a committed one follows the original recovery activation, changing
 only active/kv/events with the independently executed State and next nonce.
-This is a private bounded
-observer for the tested mode, not a whole-State or production path cutover.
+For each pinned backend, wrong output, missing output, and the absolute
+exchange deadline invoke the same original precommit refusal. Each case
+matches the original cancellation result and cold reopen. All ordinary
+owner readback, capability, and commit authority remain in original Rust.
+This proves live co-execution only for the bounded Linux x86_64 test; it is
+not a whole-State, worker-authority, or production path cutover.
