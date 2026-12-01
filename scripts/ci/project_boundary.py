@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only project/branch/source boundary; never changes remote policy."""
-import json, pathlib, re, subprocess, sys, tomllib
+import hashlib, json, pathlib, re, subprocess, sys, tomllib
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 # GitHub checkout uses the HTTPS URL without .git. Keep an exact allowlist;
 # do not normalize foreign hosts, repository suffixes, credentials or URL extras.
@@ -45,6 +45,89 @@ def require_workflow_size(mode,head):
         raw.decode('utf-8')
     except UnicodeDecodeError as error:
         raise ValueError(f'{HIA_WORKFLOW}: invalid UTF-8 in {mode} source') from error
+NODE_POOL_PLAN = "hia/platform/mempool_node/composition.json"
+NODE_POOL_FUNCTION = re.compile(rb"(?ms)^fn ([A-Za-z_][A-Za-z_0-9]*)\([^\n]*\n.*?^end(?:\n|$)")
+
+
+def check_node_pool_sources(root, mode, head=None, old_heads=()):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", *args], cwd=root, stderr=subprocess.PIPE)
+
+    if mode == "--staged":
+        paths = git("diff", "--cached", "--name-only", "--no-renames", "-z", "--", "hia").split(b"\0")
+    elif mode == "--push":
+        paths = []
+        for old in old_heads:
+            if old == "0" * 40:
+                paths.extend(git("ls-tree", "-r", "--name-only", "-z", head, "--", "hia").split(b"\0"))
+            else:
+                paths.extend(git("diff", "--name-only", "--no-renames", "-z", old, head,
+                                 "--", "hia").split(b"\0"))
+    else:
+        return
+    if not any(path == NODE_POOL_PLAN.encode() or path.endswith(b".hepta") for path in paths):
+        return
+
+    def require(condition, message):
+        if not condition:
+            raise ValueError("Node Pool source preflight: " + message)
+
+    def blob(path):
+        require(type(path) is str and path.startswith("hia/") and pathlib.PurePosixPath(path).as_posix() == path
+                and ".." not in pathlib.PurePosixPath(path).parts and not any(c in path for c in "\r\n\0"),
+                "noncanonical fixed source path")
+        if mode == "--staged":
+            pattern = rb"100(?:644|755) ([0-9a-f]{40}|[0-9a-f]{64}) 0"
+            entry = git("ls-files", "--stage", "-z", "--", path)
+        else:
+            pattern = rb"100(?:644|755) blob ([0-9a-f]{40}|[0-9a-f]{64})"
+            entry = git("ls-tree", "-z", head, "--", path)
+        match = re.fullmatch(pattern + rb"\t" + re.escape(path.encode()) + rb"\0", entry)
+        require(match is not None, "missing, linked or unmerged source " + path)
+        return git("cat-file", "blob", match[1].decode("ascii"))
+
+    def identity(raw):
+        return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+    def same_identity(raw, expected):
+        return (isinstance(expected, dict) and type(expected.get("bytes")) is int
+                and identity(raw) == expected)
+
+    def unique(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), "duplicate composition field")
+        return obj
+
+    plan = json.loads(blob(NODE_POOL_PLAN), object_pairs_hook=unique)
+    require(plan["schema"] == "trnm.production-m05-fixed-composition.v1",
+            "unexpected composition schema")
+    order = plan["image_order"] + ["linux_emitter"]
+    images = plan["images"]
+    require(len(order) == len(set(order)) and set(order) == set(images), "incomplete image roster")
+    cache = {}
+    for role in order:
+        row = images[role]
+        raw = bytearray()
+        for entry in row["entries"]:
+            path = entry["file"]
+            if path not in cache:
+                functions = {}
+                for match in NODE_POOL_FUNCTION.finditer(blob(path)):
+                    name = match[1].decode("ascii")
+                    require(name not in functions, "duplicate source function " + path + ":" + name)
+                    functions[name] = match[0]
+                cache[path] = functions
+            name = entry["function"]
+            body = cache[path].get(name)
+            require(body is not None and same_identity(body, entry["identity"]),
+                    f"stale function {role}:{name}; rebuild and independently verify the locked images")
+            raw.extend(bytes.fromhex(entry["prefix_hex"]))
+            raw.extend(body)
+        raw.extend(bytes.fromhex(row["suffix_hex"]))
+        require(same_identity(raw, row["source"]),
+                f"stale composed input {role}; rebuild and independently verify the locked images")
+
 def check(mode):
     require(mode in {'--dev','--audit','--staged','--push'},'unsupported mode')
     p=json.loads(source('PROJECT_BOUNDARY.json',mode))
@@ -77,6 +160,7 @@ def check(mode):
                     require(resolved.is_relative_to(ROOT/'trillionnium/crates'),'external path dependency')
                     require(resolved.is_dir(),'missing path dependency')
     head=None
+    old_heads=[]
     if mode=='--push':
         require(sys.argv[2]=='origin' and sys.argv[3] in CANONICAL_ORIGINS,'push target mismatch')
         updates=sys.stdin.read().splitlines()
@@ -84,6 +168,7 @@ def check(mode):
         head=git('rev-parse','HEAD')
         for line in updates:
             local,sha,remote,old=line.split()
+            old_heads.append(old)
             require(sha==head,'only checked-out HEAD can be pushed')
             require(remote.startswith('refs/heads/') and re.fullmatch(p['branch']['development_regex'],remote.removeprefix('refs/heads/')) is not None,'protected/invalid remote branch')
             if old!='0'*40:
@@ -91,6 +176,7 @@ def check(mode):
             else:
                 require(remote == 'refs/heads/'+branch, 'new continuation must be the checked-out branch')
     require_workflow_size(mode,head)
+    check_node_pool_sources(ROOT, mode, head, old_heads)
     print(json.dumps({'result':'PASS','mode':mode,'project':'trillionnium-chain','packages':len(members),'branch':branch,'remote_policy_mutated':False}))
 if __name__=='__main__':
     try: check(sys.argv[1])

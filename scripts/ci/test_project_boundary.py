@@ -7,6 +7,7 @@ is used. The same entry point is exercised in dev/audit/staged/push modes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -103,6 +104,56 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn(reason, result.stderr)
         self.assertNotIn('"result": "PASS"', result.stdout)
+
+    def write_pool_plan(self, body, extra_body=""):
+        path = "hia/src/crypto/sample.hepta"
+        manifest = "hia/platform/mempool_node/composition.json"
+        typed_header = "hia-asm.v1 hepta.hia.program.v8 fixture\n"
+        encoded = lambda data: {"bytes": len(data.encode()),
+                                "sha256": hashlib.sha256(data.encode()).hexdigest()}
+        self.write(path, typed_header + body + extra_body)
+        row = {"entries": [{"file": path, "function": "f0", "identity": encoded(body),
+                            "prefix_hex": typed_header.encode().hex()}],
+               "suffix_hex": "", "source": encoded(typed_header + body)}
+        self.write(manifest, json.dumps({"schema": "trnm.production-m05-fixed-composition.v1",
+                                         "image_order": ["ed"],
+                                         "images": {"ed": row, "linux_emitter": row}}))
+        return path, manifest
+
+    def test_pool_preflight_rejects_exact_stale_staged_and_push_blobs(self):
+        body = "fn f0() -> (u32) effects() entry(entry)\nblock entry()\n  ret()\nend\n"
+        path, plan = self.write_pool_plan(body)
+        self.git("add", path, plan)
+        self.passed(self.preflight("--staged"))
+        self.git("commit", "-m", "Add fixed source fixture")
+        base = self.git("rev-parse", "HEAD")
+        changed = body.replace("  ret()", "    ret()")
+        self.write_pool_plan(changed)
+        self.git("add", path)  # Hide an unstaged repaired plan from the check.
+        why = "stale function ed:f0"
+        self.rejected(self.preflight("--staged"), why)
+        self.git("commit", "-m", "Stale binding")
+        head = self.git("rev-parse", "HEAD")
+        self.rejected(self.preflight("--push", updates=self.update(old=base, sha=head)), why)
+        self.git("add", plan)
+        self.passed(self.preflight("--staged"))
+        self.git("commit", "-m", "Rebind fixed source")
+        head = self.git("rev-parse", "HEAD")
+        self.passed(self.preflight("--push", updates=self.update(old=base, sha=head)))
+
+    def test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob(self):
+        body = "fn f0() -> (u32) effects() entry(entry)\nblock entry()\n  ret()\nend\n"
+        extra = body.replace("f0", "unbound")
+        path, plan = self.write_pool_plan(body)
+        self.git("add", path, plan)
+        self.git("commit", "-m", "Add fixed source fixture")
+        self.write_pool_plan(body, extra)
+        self.git("add", path)
+        self.passed(self.preflight("--staged"))
+        (self.root / path).unlink()
+        (self.root / path).symlink_to(plan)
+        self.git("add", path)
+        self.rejected(self.preflight("--staged"), "linked or unmerged source")
 
     def test_checkout_https_without_suffix_audits_detached_head(self):
         self.git('checkout', '--detach', self.head)
