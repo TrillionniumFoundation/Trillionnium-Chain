@@ -7,6 +7,7 @@ import sys
 from hia.tests.native_support import NativeModule
 from hia.tests.test_da_cell_adoption_transition import ROOT, run
 from hia.tests.sealed_member_digest_worker import DOMAIN
+from hia.tests import sealed_member_digest_stream_probe as stream
 import hashlib
 
 SOURCE = ROOT / "hia/src/data_availability/cell_sealed_member_digest.hepta"
@@ -27,10 +28,18 @@ OLD_FINAL = b"""    require(
 """
 HOOKS = (
     (b"fn verify_sealed_member(", b"fn verify_sealed_member_native_test("),
-    (OLD_INIT,b"    let mut digests = None;\n"),
-    (OLD_UPDATES,b"        digests = Some(hia_sealed_digest_block(&buffer[..length], declared, offset)?);\n"),
-    (OLD_FINAL,b"""    let (raw_hash, observed) =
-        digests.ok_or(CellErrorV1::Invalid("test native sealed digest missing block"))?;
+    (OLD_INIT,b"    let mut digests = None;\n    let mut stream = HiaSealedDigestStream::start(declared.payload_bytes)?;\n"),
+    (OLD_UPDATES,b"""        if let Some(held) = stream.as_mut() {
+            held.push(&buffer[..length],offset,cancelled)?;
+        } else {
+            digests = Some(hia_sealed_digest_block(&buffer[..length], declared, offset)?);
+        }
+"""),
+    (OLD_FINAL,b"""    let (raw_hash, observed) = if let Some(held) = stream {
+        held.finish(offset)?
+    } else {
+        digests.ok_or(CellErrorV1::Invalid("test native sealed digest missing block"))?
+    };
     require(
         raw_hash == declared.payload_sha256,
         "sealed loader complete payload digest",
@@ -66,7 +75,7 @@ def instrument(raw):
     if scope not in result or not result.removesuffix(b"\n#[cfg(test)]\n"+edited+b"\n"+RUST.read_bytes()
                             ).replace(replacement,SITE) == raw:
         raise ValueError("Independent original held verifier or other implementation changed")
-    return result
+    return result+b"\n"+stream.RUST.read_bytes()
 
 
 def verify(test,root,binary):

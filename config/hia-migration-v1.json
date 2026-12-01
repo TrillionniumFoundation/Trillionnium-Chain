@@ -2552,6 +2552,19 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-content-incremental-sha512",
+      "node_integration_complete": false,
+      "scope": "Domain-separated native incremental state paired with existing bounded native SHA256 for actual multi-block sealed readback under original unchanged verifier checkpoints.",
+      "source": "hia/src/data_availability/cell_sealed_content_sha512_stream.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_digest_stream_probe.py",
+        "hia/tests/sealed_member_digest_stream_worker.py",
+        "hia/tests/rust_da_cell_sealed_digest_stream_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-dual-digest",
       "node_integration_complete": false,
       "scope": "Bounded dual digest replaces only the digest calculation under test in the exact original sealed loader. Original FD metadata, positional reads, checksum refusal, rollback and authority remain unchanged.",
@@ -4717,6 +4730,7 @@
         "data-availability/cell-sealed-parser-on-demand",
         "data-availability/cell-sealed-member-native-creator",
         "data-availability/cell-sealed-member-dual-digest",
+        "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",

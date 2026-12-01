@@ -122,6 +122,7 @@ class CellSealedMemberCopy(unittest.TestCase):
             demand_evidence = demand.verify(self, root, binary, demand_images)
             creator_evidence = creator.verify(self, root, binary)
             digest_evidence = dual_digest.verify(self, root, binary)
+            stream_evidence = dual_digest.stream.verify(self, root, binary)
             self.assertTrue(all(digest(path.read_bytes()) == demand.IMAGE for path in readers.values()))
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
@@ -150,7 +151,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),

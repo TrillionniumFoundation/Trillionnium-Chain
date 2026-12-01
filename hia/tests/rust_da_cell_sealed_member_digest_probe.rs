@@ -1,7 +1,8 @@
 #[cfg(test)]
 fn hia_sealed_digest_dispatch(file: &File, declared: &CellClosureFileV1, deadline: Instant,
                               cancelled: &AtomicBool) -> CellResultV1<[u8;64]> {
-    if std::env::var_os("TRNM_TEST_SEALED_DIGEST_IMAGE").is_some() {
+    if std::env::var_os("TRNM_TEST_SEALED_DIGEST_IMAGE").is_some()
+        || std::env::var_os("TRNM_TEST_SEALED_STREAM_WORKER").is_some() {
         verify_sealed_member_native_test(file,declared,deadline,cancelled)
     } else {
         verify_sealed_member(file,declared,deadline,cancelled)
