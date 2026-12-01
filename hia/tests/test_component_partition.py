@@ -533,7 +533,12 @@ class ComponentPartitions(unittest.TestCase):
             "hia.tests.test_sqlite_node_lock_acquire.SqliteNodeLockAcquire."
             "test_native_nonblocking_lock_and_same_original_node"
         ])
-        self.assertEqual(len(sqlite) - len(metadata) - len(acquire), 21)
+        handoff = [value for value in sqlite if ".test_sqlite_node_lock_handoff." in value]
+        self.assertEqual(handoff, [
+            "hia.tests.test_sqlite_node_lock_handoff.SqliteNodeLockHandoff."
+            "test_original_open_description_holds_native_acquired_lock"
+        ])
+        self.assertEqual(len(sqlite) - len(metadata) - len(acquire) - len(handoff), 21)
         self.assertTrue(any(".test_release_file_descriptor." in value for value in active["general-b"]))
         self.assertTrue(any(".test_task_archive_" in value for value in active["general-c"]))
         self.assertTrue(any(".test_sha256_words." in value for value in active["general-c"]))

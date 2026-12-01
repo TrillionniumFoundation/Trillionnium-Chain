@@ -20,11 +20,11 @@ EXTENT = 775
 SELECT = "store::native_ancestry_tests::private_native_owner_lock_mutual_exclusion_and_release"
 
 
-def reconstruct(directory):
+def reconstruct(directory, platform=PLATFORM):
     """Independent exact object extraction of reviewed opcodes, never execution."""
     obj, binary = directory / "lock.o", directory / "lock.text"
     commands = [
-        ["as", "--64", PLATFORM / "fixture_linux_x64.S", "-o", obj],
+        ["as", "--64", platform / "fixture_linux_x64.S", "-o", obj],
         ["objcopy", "-O", "binary", "-j", ".text", obj, binary],
     ]
     for cmd in commands:

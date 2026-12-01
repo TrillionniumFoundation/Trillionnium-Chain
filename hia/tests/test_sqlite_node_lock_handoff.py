@@ -1,0 +1,80 @@
+"""Actual original Node open description acquires an inherited HIA flock."""
+from hashlib import sha256
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+from hia.tests import test_sqlite_node_lock_acquire as fixed
+from hia.tests.test_node_history_persistent_full_owner import retained
+
+ROOT = fixed.ROOT
+PLATFORM = ROOT / "hia/platform/sqlite_node_lock_handoff"
+SOURCE = PLATFORM / "emit.hepta"
+SOURCE_SHA = "d5a7fde9482439643b962c36db4b3b12f6b335fc28a46ebc3dbd5929a880e1ff"
+IMAGE_SHA = "2574a00afccf409e5260cc5d3243bcbc1d6bbc6d44b1ac53836e24e14419446b"
+DRIVER = Path(__file__).with_name("rust_sqlite_node_lock_handoff.rs")
+EXTENT = 439
+TAIL = b"OLF1owner.lock\x00"
+SELECT = "store::native_ancestry_tests::private_original_node_lock_uses_retained_hia_open_description"
+ORIGINAL = b"""            .open(&lock)?;
+        owner
+            .try_lock_exclusive()"""
+HOOK = b"""        #[cfg(test)]
+        native_ancestry_tests::compare_inherited_node_lock(&owner, &directory)?;
+"""
+
+
+class SqliteNodeLockHandoff(unittest.TestCase):
+    def test_original_open_description_holds_native_acquired_lock(self):
+        with tempfile.TemporaryDirectory(prefix="trnm-original-hia-lock-handoff-") as tmp:
+            t = Path(tmp)
+            reference = fixed.reconstruct(t, PLATFORM)
+            self.assertEqual(sha256(reference).hexdigest(), IMAGE_SHA)
+            images = fixed.metadata.SqliteNodeMetadata().emit(t, SOURCE, SOURCE_SHA, IMAGE_SHA, TAIL, EXTENT)
+            first, second = (t / tag for tag in ("first", "second"))
+            for directory in (first, second):
+                directory.mkdir(mode=0o700)
+                (directory / "owner.lock").touch(mode=0o600)
+            for image in images.values():
+                self.assertEqual(reference, image.read_bytes())
+                # A real plain descriptor for the wrong directory, even
+                # under the same literal leaf, cannot acquire its lock.
+                with (first / "owner.lock").open("rb") as file:
+                    result = subprocess.run([image], stdin=file, cwd=second,
+                                            env={}, timeout=3, capture_output=True)
+                    self.assertEqual((result.returncode, result.stdout, result.stderr), (70, b"", b""))
+                    duplicate_independent = (first / "owner.lock").open("rb")
+                    with duplicate_independent:
+                        fcntl.flock(duplicate_independent, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                unbound = subprocess.run([image], input=b"", cwd=first, env={}, timeout=3,
+                                         capture_output=True)
+                self.assertEqual((unbound.returncode, unbound.stdout, unbound.stderr), (70, b"", b""))
+
+            workspace, pinned = fixed.metadata.make_overlay(t)
+            [(store, stable), (helper, old_probe)] = pinned
+            include = b"\n" + DRIVER.read_bytes()
+            changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
+            if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
+                raise ValueError("Original exact owner open/lock boundary changed")
+            store.write_bytes(changed)
+            helper.write_bytes(old_probe + include)
+            binary = fixed.metadata.compile_owner(t, workspace)
+            base_env = {k: v for k, v in os.environ.items() if k != "TRNM_TEST_NODE_INHERITED_LOCK_IMAGE"}
+            for backend, image in images.items():
+                env = {**base_env, "TRNM_TEST_NODE_INHERITED_LOCK_IMAGE": str(image)}
+                result = subprocess.run([binary, "--exact", SELECT, "--nocapture", "--test-threads=1"],
+                                        cwd=workspace, env=env, capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode())
+                self.assertIn(b"1 passed; 0 failed", result.stdout)
+                self.assertEqual(result.stderr, b"")
+                self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER held-before-original-flock"), 2)
+                self.assertEqual(result.stdout.count(b"HIA_INHERITED_OWNER native-busy"), 1)
+                self.assertEqual(image.read_bytes(), reference)
+                print(f"Original Node inherited flock {backend}: warm/cold real hold, "
+                      "separate open refused, finally released", flush=True)
+            self.assertEqual(store.read_bytes(), changed)
+            self.assertEqual(helper.read_bytes(), old_probe + include)
+            retained.exact_sources()

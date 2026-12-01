@@ -97,6 +97,7 @@ def sources():
         "hia/platform/task_kernel/provider_abi.json",
         "hia/src/sqlite_io_boundary/README.md",
         "hia/platform/sqlite_node_lock_acquire/fixture_linux_x64.S",
+        "hia/platform/sqlite_node_lock_handoff/fixture_linux_x64.S",
         "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c",
         "trillionnium/crates/trnm-state-import/Cargo.toml",
         "trillionnium/crates/trnm-state-import/src/lib.rs",
