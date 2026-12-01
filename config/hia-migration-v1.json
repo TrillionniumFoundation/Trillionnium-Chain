@@ -2552,6 +2552,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-physical-pread",
+      "node_integration_complete": false,
+      "scope": "Dual-stock-emitted fixed Linux x86-64 positional reads on the actual borrowed frozen-original sealed loader member across a cache chunk, near EOF, and at EOF. No general syscall or production dispatch.",
+      "source": "hia/src/data_availability/cell_sealed_member_pread_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_pread_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_pread_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-metadata",
       "node_integration_complete": false,
       "scope": "Fixed Linux x86-64 dual-stock-emitted fstat and F_GET_SEALS observation on the actual original loader member descriptors before and after sealing; original owner retains validation and production dispatch.",
@@ -4651,6 +4663,7 @@
         "data-availability/cell-sealed-member-copy",
         "data-availability/cell-sealed-member-cursor",
         "data-availability/cell-sealed-member-metadata",
+        "data-availability/cell-sealed-member-physical-pread",
         "data-availability/cell-resident-task-usage",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
