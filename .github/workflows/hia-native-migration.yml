@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-heavy-components-v1
+# HIA component coverage plan: split-da-tensor-readback-v1
 on:
   pull_request:
   push:
@@ -623,6 +623,87 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hia-components-general-da-tensor-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+  native-components-general-da-tensor-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
+          bash scripts/project-preflight.sh --audit
+          python3 hia/tools/check_migration.py
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_component_policies.sh
+      - name: Fetch the unchanged locked dependencies for every offline general reference
+        run: |
+          set -euo pipefail
+          # Building the policies above does not download Bench's Clap graph.
+          # Keep offline mode in the reference tests; prepare the exact existing
+          # lockfile here, with both successful and failed fetch streams retained.
+          mkdir -p "$RUNNER_TEMP/hia-bench-observations"
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-bench-observations/general-cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-bench-observations/general-cargo-fetch.stderr.raw" || {
+              cat "$RUNNER_TEMP/hia-bench-observations/general-cargo-fetch.stdout.raw"
+              cat "$RUNNER_TEMP/hia-bench-observations/general-cargo-fetch.stderr.raw" >&2
+              exit 1
+            }
+      - name: Prepare exact original M06 and M09 (General only)
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
+            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
+            --general-target "$RUNNER_TEMP/original-rust-values" \
+            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
+            --github-env "$GITHUB_ENV"
+      - name: Execute every assigned native HIA and independent reference case
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-da-tensor-readback --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-general-da-tensor-readback-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/hia-observations/
             ${{ runner.temp }}/hia-bootstrap/bootstrap.json
@@ -1732,7 +1813,7 @@ jobs:
           retention-days: 30
 
   native-components-readback:
-    needs: [native-components, native-components-general-b, native-components-general-da, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-c, native-components-general-worker, native-components-general-settlement, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
+    needs: [native-components, native-components-general-b, native-components-general-da, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-c, native-components-general-worker, native-components-general-settlement, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1747,6 +1828,7 @@ jobs:
       TRNM_COMPONENT_GENERAL_CELL_MODEL_RESULT: ${{ needs.native-components-general-cell-model.result }}
       TRNM_COMPONENT_GENERAL_DA_CELL_RESULT: ${{ needs.native-components-general-da-cell.result }}
       TRNM_COMPONENT_GENERAL_DA_TENSOR_RESULT: ${{ needs.native-components-general-da-tensor.result }}
+      TRNM_COMPONENT_GENERAL_DA_TENSOR_READBACK_RESULT: ${{ needs.native-components-general-da-tensor-readback.result }}
       TRNM_COMPONENT_GENERAL_C_RESULT: ${{ needs.native-components-general-c.result }}
       TRNM_COMPONENT_GENERAL_SETTLEMENT_RESULT: ${{ needs.native-components-general-settlement.result }}
       TRNM_COMPONENT_GENERAL_STATE_IMPORT_RESULT: ${{ needs.native-components-general-state-import.result }}
@@ -1806,6 +1888,11 @@ jobs:
         with:
           name: hia-components-general-da-tensor-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/component-general-da-tensor-download
+      - name: Download complete general-da-tensor-readback partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-general-da-tensor-readback-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-general-da-tensor-readback-download
       - name: Download complete general-c partition from this run and attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
@@ -1860,7 +1947,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-heavy-components-v1 \
+            --partition-plan split-da-tensor-readback-v1 \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
@@ -1868,6 +1955,7 @@ jobs:
             --general-cell-model "$RUNNER_TEMP/component-general-cell-model-download" \
             --general-da-cell "$RUNNER_TEMP/component-general-da-cell-download" \
             --general-da-tensor "$RUNNER_TEMP/component-general-da-tensor-download" \
+            --general-da-tensor-readback "$RUNNER_TEMP/component-general-da-tensor-readback-download" \
             --general-c "$RUNNER_TEMP/component-general-c-download" \
             --general-settlement "$RUNNER_TEMP/component-general-settlement-download" \
             --general-state-import "$RUNNER_TEMP/component-general-state-import-download" \
