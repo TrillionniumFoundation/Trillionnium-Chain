@@ -7,6 +7,11 @@ on:
       - .github/workflows/hia-arm64-cache-capacity.yml
       - scripts/ci/hia_arm64_cache_capacity.py
       - scripts/ci/test_hia_arm64_cache_capacity.py
+      - scripts/ci/hia_arm64_market_reputation.py
+      - scripts/ci/test_hia_arm64_market_reputation.py
+      - hia/src/types/market_reputation.hepta
+      - hia/tests/test_market_reputation.py
+      - trillionnium/crates/trnm-types/src/market_reputation.rs
       - hia/src/data_availability/cache_capacity.hepta
       - hia/tests/test_cache_capacity.py
       - hia/toolchain.lock.json
@@ -39,6 +44,11 @@ jobs:
             /trillionnium/crates/trnm-data-availability/src/cell/cache_budget.rs
             /scripts/ci/hia_arm64_cache_capacity.py
             /scripts/ci/test_hia_arm64_cache_capacity.py
+            /scripts/ci/hia_arm64_market_reputation.py
+            /scripts/ci/test_hia_arm64_market_reputation.py
+            /hia/src/types/market_reputation.hepta
+            /hia/tests/test_market_reputation.py
+            /trillionnium/crates/trnm-types/src/market_reputation.rs
           persist-credentials: false
       - name: Fetch exact public Hepta and install signed native toolchain
         shell: bash
@@ -75,5 +85,22 @@ jobs:
         with:
           name: hia-arm64-cache-capacity-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-arm64-cache-capacity.tar
+          if-no-files-found: error
+          retention-days: 7
+      - name: Compare both actual HIA market reputation exports on ARM64
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$(rustup which --toolchain 1.95.0 rustc)"):$PATH"
+          out="$RUNNER_TEMP/hia-market-reputation"
+          mkdir "$out"
+          python3 -B scripts/ci/test_hia_arm64_market_reputation.py
+          timeout 30s python3 -B scripts/ci/hia_arm64_market_reputation.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/hia-cache-capacity-hepta" "$out" "$HIA_DIAGNOSTIC_HEAD"
+          tar -C "$out" --format=ustar -cf "$RUNNER_TEMP/hia-arm64-market-reputation.tar" report.json score-inputs.bin original.bin hia.bin native.o native-driver.rs reference.rs
+          test "$(stat -c %s "$RUNNER_TEMP/hia-arm64-market-reputation.tar")" -le 262144
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-arm64-market-reputation-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-arm64-market-reputation.tar
           if-no-files-found: error
           retention-days: 7
