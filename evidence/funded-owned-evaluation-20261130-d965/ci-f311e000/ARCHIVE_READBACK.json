@@ -1,0 +1,186 @@
+{
+  "actual_consumer_use_verified": false,
+  "archive_bytes": 3575541,
+  "archive_files": 1231,
+  "archive_sha256": "b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb",
+  "attempt_status": "COMPLETED",
+  "chainwork_awarded": 0,
+  "cost_scope": {
+    "admission_and_reservation_identity_bound": true,
+    "attempt_receipt_bound": true,
+    "concurrent_child_cpu_isolation_declared": true,
+    "consensus_credit_authorized": false,
+    "cost_completeness_verified": false,
+    "current_branch_membership_authenticated": false,
+    "dependency_runtime_closure_verified": false,
+    "execution_authenticated": false,
+    "hard_cpu_quota_enforced": false,
+    "learning_reward_authorized": false,
+    "may_dispatch_again": false,
+    "native_payment_verified": false,
+    "native_transition_replayed": false,
+    "owned_wait_domain_reaped": true,
+    "payload_site_startup_authenticated": false,
+    "payload_startup_scope": "installed venv/system site initialization remains outside the byte binding",
+    "payment_signatures_verified": false,
+    "production_activation": false,
+    "scope": "surviving_collector_owned_and_adopted_wait_domain",
+    "settlement_authorized": false
+  },
+  "dependency_runtime_closure_verified": false,
+  "echild_errno": 10,
+  "evaluated_examples": 4,
+  "existing_readback_process_cpu_ns": 19483485,
+  "existing_reader_source_commit": "3a813e30461df5e219dba98138647b564653e561",
+  "job_id": 142306011440,
+  "learning_improvement_bonus": false,
+  "native_original_ci_fee_observed": true,
+  "native_paid": {
+    "command": [
+      "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+      "--exact",
+      "--ignored",
+      "--nocapture"
+    ],
+    "one_original_test_passed": true,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8081735041ff364d6179cbc09082317d48fa01a844af07fedd635ff6acd1e8f3",
+    "timed_out": false,
+    "timeout_seconds": 300,
+    "wall_ns": 12943712987
+  },
+  "new_model_forward_executed": false,
+  "new_native_ledger_replay_executed": false,
+  "original_build": {
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "df5578429c342b5b964e6b7feda6ddeedb1fc5b90b312b13d09e2b7715e718b4",
+    "stdout_sha256": "fe08c1023f7dc6814eb21596d09e88072e8500a88546f34e0535143b75e0d35a",
+    "timed_out": false,
+    "timeout_seconds": 1800,
+    "wall_ns": 242710646777
+  },
+  "original_cpu_cap_ns": 1000000000000,
+  "original_native_elf": {
+    "bytes": 271457088,
+    "path": "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+    "sha256": "8c867500b310d2189cfaca680cd40123d0f33cbcb70fe65064f39adda0e11317"
+  },
+  "original_outcome": "NoGain",
+  "original_suite": {
+    "all_passed": true,
+    "development": 123,
+    "pft": 67
+  },
+  "original_wall_cap_ns": 210000000000,
+  "over_cap_control": {
+    "cap_ns": 100000000,
+    "cost_or_delivery_created": false,
+    "cpu_ns": 682280000,
+    "status": "CPU_BUDGET_EXCEEDED"
+  },
+  "owned_cpu_ns": 13400504000,
+  "owned_wall_ns": 12140992357,
+  "paid_units": 2000,
+  "paired_performance": {
+    "actual_consumer_use_verified": false,
+    "candidate_sha256": "32ee053d020918d0a694c8b9a3a3bcaec3dfd93eed5bb7f98e0b33e46352dac4",
+    "counts": {
+      "future": {
+        "both": 0,
+        "candidate_only": 1,
+        "neither": 0,
+        "parent_only": 0
+      },
+      "retention": {
+        "both": 1,
+        "candidate_only": 0,
+        "neither": 0,
+        "parent_only": 0
+      }
+    },
+    "future_success_count_delta": 1,
+    "learning_improvement_bonus": false,
+    "old_parent_successes_preserved": true,
+    "parent_sha256": "eb90a338d946fd46d36a0673a7fbf45b62c7617bb2c57251bb3cfffc733579b3",
+    "production_adoption": false,
+    "prospective_arrival_authenticated": false,
+    "request_sha256": "7d60577d12d49a10a6896cdef6c9762f7dd40e8d831cdeaf0597c3d626d50276",
+    "rows": [
+      {
+        "answers_regraded": true,
+        "outcome": "candidate_only",
+        "panel": "future",
+        "task_sha256": "c5a6955df5dbdcec8833f623e0df626ff4191719553a1304de04a2954bc645e9"
+      },
+      {
+        "answers_regraded": true,
+        "outcome": "both",
+        "panel": "retention",
+        "task_sha256": "1ba00d5d7671d65cc685f1014e95f1474049efcb58b272b8351e06e09d05e954"
+      }
+    ]
+  },
+  "pins": {
+    "RESULT.json": "258afab8bdce4b238328cb8c20bdef3bd3cc7626b50b1623098f86c88f8a2579",
+    "model-refusal/REFUSAL.json": "1e73719fcedbe0447cf0b559d1fd72864617167514c7d3c88ae617a0e40628ff",
+    "paid-readback.stdout": "c9ee9e2168a6b3153abcc9d0ee2befedc516f9aff15deecd6656637041609342",
+    "paid/ADMISSION.json": "6c28b43081647fc9ddcd5aa22acc660bdcd64f6ac76da02e36aa32d4b60685bd",
+    "paid/COST.json": "2efc8b25d7d1a8d6a0fba51947d5295da23c2416cf6535b3cbbd14cec1861967",
+    "paid/CURRENT.json": "88b5a1854f61a324d67b16794032b31a130b2a53c552a94d752570843d0a57fd",
+    "paid/DELIVERY.json": "03ce0262ee03766a6e9d6661f6fca52def42cb40fe988a56abc637cf840aef11",
+    "paid/EVALUATION_ATTEMPT.json": "0ef91c2e50ba9e55df231404fef35a82a7db0fcbc1b6dad75fe594af9ca8affb"
+  },
+  "production_activation": false,
+  "reader_source_match_to_original_f311_funded_snapshots": {
+    "cell_adoption_readback.py": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17",
+    "cell_learning_business_economics.py": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507",
+    "dev_circuit_evaluation.py": "eba3a993f77b7e08ce0391090d5db20115fb8949f71dc5c319a81cb2048e15a6",
+    "dev_evaluation_payment.py": "1bf4f74d84e9b52da371026563da1ee4050f9d9c403226e34deef42ba6e4baba",
+    "dev_funded_owned_evaluation.py": "b891475721765499411889492310b76926fd75a8d11a3d4b7a0401a259a75e12",
+    "dev_intake_evaluation.py": "60616962b77deebe4bd3f3cc3b0c06925fdb7fabe258f03641e1fdd8520c82d7",
+    "dev_loop_identity.py": "b30ef024055d1019365c854c188e9fa5b6a77bc9994862c94ca23397351acf12",
+    "dev_owned_evaluation.py": "04c0e4407a9275069072e2e453d61c0ad524676761487b8f49216f2fdf33ee59",
+    "dev_runtime_artifacts.py": "9993bf12f98e78577cd0d8a0eb87671c5e1f45a0aa948be7bf117d100013a92d",
+    "w1_owned_process_collector_v1.py": "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf"
+  },
+  "reaped_rows": 1,
+  "refusal_reserved_units": 2000,
+  "remaining_native_escrow": 0,
+  "run_id": 46548517991,
+  "schema": "trnm-funded-original-ci-archive-readback-v1",
+  "signed_model_refusal": {
+    "command": [
+      "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+      "--exact",
+      "--ignored",
+      "--nocapture"
+    ],
+    "one_original_test_passed": true,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0705b3e88584d06b8434f8c38f198acb6adaaf46fede0e36c43f60c4d59c1ab1",
+    "timed_out": false,
+    "timeout_seconds": 300,
+    "wall_ns": 464883200
+  },
+  "site_startup_authenticated": false,
+  "source_commit": "f311e0006304a63498d601d3b62fd541c8004c0d",
+  "source_tree": "158cf442d5f10cbdd74d0712bba83e59e1ea1008"
+}

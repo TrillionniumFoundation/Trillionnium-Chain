@@ -2,10 +2,13 @@
 
 This continuation connects the existing surviving Linux collector to
 `dev_circuit_evaluation.py::execute`, the same Python entry called after the
-native development Task reservation. It is a prospective implementation with
-real refusal and identity observations. Positive detached-process accounting
-inside the original namespace remains unqualified until the actual controls
-run successfully in a supported environment.
+native development Task reservation. Exact source f311e000 completed all 123
+development and 67 PFT controls on the original-compatible Ubuntu 22.04 runner,
+then the existing real native paid-Circuit and signed-model-refusal cases.
+It observed one controlled 2,000-unit development evaluation fee with NoGain,
+consumer use false and zero chainwork. The earlier failures below remain
+historical observations; broader execution authentication and useful-work
+qualification remain open.
 
 ## Contract before execution
 
@@ -106,8 +109,9 @@ own actual CI result.
 
 ## Remaining boundaries
 
-This change does not qualify a live native funded payment, an authenticated
-cross-user trajectory, feature generation, useful learning, model retention,
+The f311e000 observation qualifies the named controlled development fee path.
+It does not authenticate cross-user trajectories, feature generation, useful
+learning, model retention,
 Cold/Adopt/FinalUse authority, Sybil/copy resistance, physical resource hardness
 or production. No learning reward, consensus credit, monetary authority or
 automatic redispatch flag is enabled. Positive execution remains blocked on
@@ -194,8 +198,8 @@ Neither source authentication nor independent user authority follows.
 
 Rust presently trusts the controlled Python exit, counters and cost-file hash.
 It does not independently reverify collector proof or authenticate the entire
-payload runtime. The new native cases have not yet supplied an executed paid
-result. This work does not establish a native Q24 learning operation, authenticated
+payload runtime. The f311e000 native cases supplied one controlled development evaluation fee.
+This work does not establish a native Q24 learning operation, authenticated
 cross-user use, retention or useful-work reward.
 
 ## Executed native observation at 3a813e
@@ -259,3 +263,59 @@ The complete failed artifact is 693 files, 1,908,471 bytes, SHA-256
 The original log and metadata remain under ci-88553014/. The PFT/native paid
 steps were skipped after the failed suite. The corrected full run requires new
 execution; this observation remains a failed gate.
+
+## Executed compatible native payment at f311e000
+
+Run [46548517991](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46548517991),
+job 142306011440, succeeded at exact source
+`f311e0006304a63498d601d3b62fd541c8004c0d` (tree
+`158cf442d5f10cbdd74d0712bba83e59e1ea1008`). The actual full log records
+**123 development methods and 67 PFT methods passing**, original-profile Rust
+compilation, the existing ignored native paid-Circuit case, the genuine signed
+mismatched-model refusal, and the existing Python archive reader.
+
+The original native paid case reserved and paid **2,000 development units**,
+then reopened the native Node and M12 stores. It recorded **NoGain**, zero
+remaining escrow, consumer use false, learning bonus false and zero chainwork.
+The owned meter recorded **13,400,504,000 ns CPU** and **12,140,992,357 ns wall**,
+under the unchanged CPU cap and the committed 210-second measurement envelope.
+The model evaluated the original two authored tasks in two cold arms (four
+examples): one candidate-only future answer and one shared retention answer.
+This is no authenticated-arrival or generalization result. The real over-cap
+control measured 682,280,000 ns against its 100,000,000 ns test contract and
+produced no COST/DELIVERY. The genuine signed refusal preserved 2,000 units.
+
+[The complete original ZIP](ci-f311e000/GITHUB_RUN_46548517991.zip) preserves
+all **1,231 files**, including the actual Node and M12 databases, model and
+runtime source material, process receipts, installation reports and raw logs.
+Its 3,575,541 bytes have SHA-256
+`b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb`.
+Readable original records are under ci-f311e000/native/. The original ELF is
+not in the ZIP: 271,457,088 bytes, SHA-256
+`8c867500b310d2189cfaca680cd40123d0f33cbcb70fe65064f39adda0e11317`.
+The separate retained [archive readback](ci-f311e000/ARCHIVE_READBACK.json)
+used the existing reader on rog after checking all ten original funded source
+hashes. Its 19,483,485 ns process CPU is a fresh structural readback cost, not
+another model forward or native ledger replay. All authentication scope flags
+in that reader remain false.
+
+The original-profile 3a813e ELF also ran four specific native compatibility
+controls successfully: v4/v5 namespace selection and original archived Circuit,
+historical-A and plain-pair Node/M12 reopen. Their nine raw result/log files are
+under native-retained-compat-3a813e/. No new evaluation or payment follows from
+those archive controls.
+
+After this actual qualification, only the paired-contracts runner moves to
+Ubuntu 22.04. The original five-minute bound, commands, isolation, action pins
+and assertions are unchanged. Retained Ubuntu 24.04 failures keep their exact
+source labels. This evidence commit requires its own new lane observations;
+it does not transfer the f311 source identity to a successor.
+
+### Next native validation boundary
+
+The real fee path still trusts Python's controlled CPU and COST hash at the
+Rust caller. The current measurement receipt lacks raw caller wait4 timeval
+integers, so the charged total cannot be independently reconstructed from the
+collector child rows alone. A separate stage will enforce native schema and
+binding checks before record_costs, then qualify a prospective raw-measurement
+epoch if implemented. The f311 fee stays distinct from that future capability.

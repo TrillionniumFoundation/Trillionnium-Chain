@@ -1,0 +1,116 @@
+{
+  "all_cases_passed": true,
+  "build": {
+    "command": [
+      "/home/runner/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "df5578429c342b5b964e6b7feda6ddeedb1fc5b90b312b13d09e2b7715e718b4",
+    "stdout_sha256": "fe08c1023f7dc6814eb21596d09e88072e8500a88546f34e0535143b75e0d35a",
+    "timed_out": false,
+    "timeout_seconds": 1800,
+    "wall_ns": 242710646777
+  },
+  "cargo": "/home/runner/.cargo/bin/cargo",
+  "cases": {
+    "model-refusal": {
+      "command": [
+        "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0705b3e88584d06b8434f8c38f198acb6adaaf46fede0e36c43f60c4d59c1ab1",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 464883200
+    },
+    "paid": {
+      "command": [
+        "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+        "circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "one_original_test_passed": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8081735041ff364d6179cbc09082317d48fa01a844af07fedd635ff6acd1e8f3",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "wall_ns": 12943712987
+    }
+  },
+  "consensus_credit_authorized": false,
+  "dependency_runtime_closure_verified": false,
+  "hard_cpu_quota_claimed": false,
+  "independently_authenticated_users": 0,
+  "model_family": "hepta-local-routed-circuit-v1",
+  "native_development_fee_observed": true,
+  "native_elf": {
+    "bytes": 271457088,
+    "path": "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+    "sha256": "8c867500b310d2189cfaca680cd40123d0f33cbcb70fe65064f39adda0e11317"
+  },
+  "new_training_executed": false,
+  "original_namespace_probe": {
+    "command": [
+      "/usr/bin/unshare",
+      "-Urn",
+      "--",
+      "/usr/bin/true"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "wall_ns": 3943987
+  },
+  "original_test_profile": true,
+  "paid_readback": {
+    "command": [
+      "/home/runner/work/_temp/funded-native-46548517991-1/python/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,sys;sys.path.insert(0,sys.argv[1]);import dev_circuit_evaluation as e;import json;print(json.dumps(e.verify(pathlib.Path(sys.argv[2])),sort_keys=True))",
+      "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts",
+      "/home/runner/work/_temp/funded-native-46548517991-1/native/paid"
+    ],
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c9ee9e2168a6b3153abcc9d0ee2befedc516f9aff15deecd6656637041609342",
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "wall_ns": 164460253
+  },
+  "payload_site_startup_authenticated": false,
+  "production_activation": false,
+  "python_elf": "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python3.12",
+  "python_elf_sha256": "d13074847cd54749b1189cd5a798fdbf32328ecfa297fd61ee457d767de3e6bd",
+  "python_invocation": "/home/runner/work/_temp/funded-native-46548517991-1/python/bin/python",
+  "restoration_sha256": "a922f5fb77e03382c76b94cbbc0efd69db2d0d0ab2f141c024d37f80e7ac18b4",
+  "schema": "trnm-funded-owned-native-run-v1",
+  "signed_model_mismatch_refused": true,
+  "source_commit": "f311e0006304a63498d601d3b62fd541c8004c0d",
+  "source_tree": "158cf442d5f10cbdd74d0712bba83e59e1ea1008",
+  "target": "/home/runner/work/_temp/funded-native-46548517991-1/cargo-target",
+  "useful_learning_reward_qualified": false
+}

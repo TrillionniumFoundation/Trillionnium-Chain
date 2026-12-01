@@ -1,3 +1,57 @@
+# 2026-12-01 — Original funded owned execution and native development fee observed
+
+Exact source `f311e0006304a63498d601d3b62fd541c8004c0d`, tree
+`158cf442d5f10cbdd74d0712bba83e59e1ea1008`, completed Ubuntu 22.04 run
+`46548517991`, job `142306011440`. Actual logs record 123 development
+methods and 67 PFT methods passing. The unchanged Rust 1.95.0 test profile
+compiled in 242,710,646,777 ns wall time. The existing ignored native Circuit
+paid case passed in 12,943,712,987 ns; the genuinely signed model-mismatch case
+passed in 464,883,200 ns; the original archived reader passed afterward.
+No namespace, CPU/monetary cap, original assertion or host policy was weakened.
+
+The original native test reserved and paid 2,000 development units, completed
+its existing COST/record_costs/settlement path and reopened Node/M12. The retained
+state reports NoGain, zero remaining escrow, actual consumer use false, learning
+improvement bonus false and chainwork zero. Owned measured CPU is 13,400,504,000 ns
+and wall time 12,140,992,357 ns, under the original 1,000,000,000,000 ns CPU cap
+and committed 210,000,000,000 ns wall envelope. Four evaluations are the original
+authored two-task parent/candidate fixture, not authenticated user arrivals.
+The actual over-cap process control measured 682,280,000 ns against 100,000,000 ns
+and emitted neither COST nor DELIVERY. The signed refusal kept all 2,000 units
+and the original native journal checkpoint before owned dispatch.
+
+The complete original artifact has 1,231 files, 3,575,541 bytes, SHA-256
+`b79a22cab23b7a764c6b95f65c8c42ecf8e6d05df190fab13373e014f7a633eb`.
+It is retained without re-encoding its ZIP content, together with readable
+original RESULT/COST/ADMISSION/RESERVATION/DELIVERY/CURRENT/attempt/collector
+records and the complete GitHub job log. The original ELF is not inside that
+artifact: 271,457,088 bytes, SHA-256
+`8c867500b310d2189cfaca680cd40123d0f33cbcb70fe65064f39adda0e11317`.
+A separate real rog archive readback used the existing reader with all ten
+funded source hashes identical to the original f311 snapshots and passed in
+19,483,485 ns process CPU. It repeated no model forward or native transition.
+Four separate original-profile 3a813e native compatibility tests also passed:
+new bound namespace selection and original Circuit/historical/plain archived
+Node/M12 payment reopen. Those are original-archive compatibility, not new fees.
+
+Move only the paired-contracts runner from Ubuntu 24.04 to the demonstrated
+original-compatible Ubuntu 22.04 environment. Its five-minute limit, exact
+commands, actions, isolation and all acceptance assertions stay intact. Keep
+every original Ubuntu 24.04 and 88553014 failure as failed evidence. This
+successor still requires its own CI; f311's original observation is not relabeled
+as a later commit's execution.
+
+Rust currently consumes the controlled Python CPU/cost hash without its own
+complete owned-proof validation. Moreover the existing collector measurement
+stores the final charged CPU integer but not the caller's original wait4 timeval
+integers; descendant wait rows cannot simply be added to the charged total.
+A separate prospective native validation stage must address those limits and
+rerun the real paid/refusal path at its own receipt epoch. No CPU provenance,
+installed startup/dependency closure, independent user, physical/full pipeline
+cost, Q24-family learning, useful-work reward, consensus or production authority
+is inferred from the observed development fee. Rebind this existing plan only;
+frozen source pins and HOLD qualifications remain unchanged.
+
 # 2026-12-01 — Preserve the first compatible-run failure and correct its field reference
 
 Exact source `88553014da2b2ac1a3146ae1ccf2f46a95c093d9` reached the original
