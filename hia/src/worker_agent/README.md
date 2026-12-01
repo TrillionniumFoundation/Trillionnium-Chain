@@ -133,3 +133,23 @@ sleeper, then compares both native backends.
 This is a private policy kernel, not an adapter launcher. Runtime
 configuration, exit-code classification, process execution, sleeping and the
 production CLI still use the retained implementation.
+
+[`adapter_retry_config.hepta`](adapter_retry_config.hepta) ports the
+original numeric option resolution shared by transaction retry and LLM
+retry/timeout settings. An eligible CLI value wins. Otherwise the
+environment value is trimmed at both ends using the original Unicode
+whitespace and invisible-filler set, then parsed as unsigned ASCII decimal
+with at most one leading `+`. Internal fillers, overflow, and values below
+the minimum resolve to the supplied default. The default is not normalized
+or clamped. Non-UTF-8 environment values behave as absent, as with
+`std::env::var(...).ok()`.
+
+The private borrowed input is a byte width (`4` or `8`), a CLI presence
+byte (`0` or `1`), three little-endian u64s (CLI, default, minimum), then
+the environment bytes. A missing CLI must encode a zero slot. Each u64 slot
+must fit the selected width. Missing environment and present empty
+environment are equivalent for numeric resolution. The disjoint output
+receives an 8-byte little-endian result on status `0`. Malformed ABI
+headers return `1`; capacity below eight output bytes returns `2`. Both
+refusals leave output and scratch unchanged. This kernel does not acquire
+process environment variables, route adapter calls or change any setting.

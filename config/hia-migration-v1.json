@@ -3930,6 +3930,16 @@
       ]
     },
     {
+      "id": "worker-agent/adapter-retry-config",
+      "node_integration_complete": false,
+      "scope": "Worker private numeric retry option resolution: CLI before environment before default, exact minimum, uint limits, and original Unicode edge trim. No environment acquisition or production dispatch.",
+      "source": "hia/src/worker_agent/adapter_retry_config.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_config.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-retry-policy",
       "node_integration_complete": false,
       "scope": "Worker transaction/LLM full-width saturating exponential backoff and LLM retry-limit decision. Adapter execution, timers, retry configuration and production dispatch remain original.",
@@ -4304,6 +4314,7 @@
     {
       "components": [
         "worker-agent/audit-text",
+        "worker-agent/adapter-retry-config",
         "worker-agent/adapter-retry-policy",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
