@@ -5214,6 +5214,19 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-sidecars",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Fixed Linux x86-64 optional WAL and SHM no-follow metadata pair. Both pinned emitters compare real active, normal last-close absent, and reopened active companions with the exact original Node optional checks. No companion open, content, locks, routing, or authority.",
+      "sources": [
+        "hia/platform/sqlite_node_sidecars/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_metadata.py",
+        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,
