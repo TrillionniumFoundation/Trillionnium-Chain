@@ -236,6 +236,68 @@ class BootstrapGuards(unittest.TestCase):
                         path = root / f"hia-bench-observations/general-cargo-fetch.{stream}.raw"
                         self.assertEqual(path.read_text(), f"locked {stream}\n")
 
+    def test_m05_downloads_exact_role_set_before_unchanged_unpack(self):
+        headers = list(JOB_HEADER.finditer(self.workflow_text))
+        index = next(i for i, header in enumerate(headers)
+                     if header.group("job") == "native-node-pool-original-m05")
+        body = self.workflow_text[headers[index].end():headers[index + 1].start()]
+        self.assertIn("    timeout-minutes: 20\n", body)
+        exact = ("pattern: hia-node-pool-{smoke,boundaries,capacity,cross}-"
+                 "${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}")
+        self.assertEqual(body.count(exact), 1)
+        stage = body[body.index(exact):body.index("Install the explicitly selected original Rust compiler")]
+        self.assertIn("merge-multiple: false", stage)
+        self.assertEqual(self.workflow_text.count("scripts/ci/check_m05_predecessor_downloads.py"), 1)
+        guard = "python3 -B scripts/ci/check_m05_predecessor_downloads.py"
+        self.assertLess(stage.index(guard), stage.index("qualify_node_pool_ci unpack"))
+        kinds = ("smoke", "boundaries", "capacity", "cross")
+        self.assertEqual(stage.count("qualify_node_pool_ci unpack"), len(kinds))
+        for kind in kinds:
+            self.assertIn(
+                f'--kind {kind} --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download/'
+                f'hia-node-pool-{kind}-${{TRNM_EXPECTED_SOURCE_SHA}}-${{GITHUB_RUN_ID}}-'
+                '${GITHUB_RUN_ATTEMPT}/artifact"', stage)
+            self.assertIn(f'/transfer-{kind}.json"', stage)
+        env = {**os.environ, "TRNM_EXPECTED_SOURCE_SHA": "a" * 40,
+               "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1"}
+        names = [f"hia-node-pool-{kind}-{'a' * 40}-42-1" for kind in kinds]
+        checker = ROOT / "scripts/ci/check_m05_predecessor_downloads.py"
+        for mode in ("exact", "missing", "extra", "wrong-case", "other-attempt",
+                     "file-subdir", "file-artifact", "symlink-subdir", "symlink-artifact", "symlink-root"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                parent = Path(tmp)
+                root = parent / "downloads"
+                root.mkdir()
+                for name in names:
+                    (root / name / "artifact").mkdir(parents=True)
+                chosen = root / names[0]
+                artifact = chosen / "artifact"
+                if mode == "missing":
+                    artifact.rmdir()
+                    chosen.rmdir()
+                elif mode == "extra":
+                    (root / "unexpected").mkdir()
+                elif mode == "wrong-case":
+                    chosen.rename(root / chosen.name.upper())
+                elif mode == "other-attempt":
+                    chosen.rename(root / (chosen.name[:-1] + "2"))
+                elif mode in ("file-subdir", "file-artifact", "symlink-subdir", "symlink-artifact"):
+                    target = chosen if mode.endswith("subdir") else artifact
+                    if target == chosen:
+                        artifact.rmdir()
+                    target.rmdir()
+                    if mode.startswith("file"):
+                        target.touch()
+                    else:
+                        target.symlink_to(parent, target_is_directory=True)
+                elif mode == "symlink-root":
+                    alternate = parent / "another"
+                    root.rename(alternate)
+                    root.symlink_to(alternate, target_is_directory=True)
+                result = subprocess.run([sys.executable, "-B", str(checker), str(root)],
+                                        cwd=ROOT, env=env, capture_output=True, text=True, timeout=8)
+                self.assertEqual(result.returncode, int(mode != "exact"), result.stderr)
+
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
         index = next(i for i, header in enumerate(jobs) if header.group("job") == "native-components-bench")

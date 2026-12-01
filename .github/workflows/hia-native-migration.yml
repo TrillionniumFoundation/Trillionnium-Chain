@@ -7269,46 +7269,30 @@ jobs:
           python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-pool-original-m05-observations/source-before.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/source-before.log"
           bash scripts/project-preflight.sh --audit
           python3 -B hia/tools/check_migration.py
-      - name: Download the exact smoke predecessor from this run
+      - name: Download all four exact predecessors from this run concurrently
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: hia-node-pool-smoke-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt
-            }}
-          path: ${{ runner.temp }}/hia-node-pool-original-m05-download-smoke
+          pattern: hia-node-pool-{smoke,boundaries,capacity,cross}-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          merge-multiple: false
+          path: ${{ runner.temp }}/hia-node-pool-original-m05-download
+      - name: Require the exact four same-attempt predecessor directories
+        run: python3 -B scripts/ci/check_m05_predecessor_downloads.py "$RUNNER_TEMP/hia-node-pool-original-m05-download"
       - name: Verify and transfer every predecessor smoke regular byte
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind smoke --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download-smoke/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-smoke" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-smoke.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-smoke.log"
-      - name: Download the exact boundaries predecessor from this run
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: hia-node-pool-boundaries-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt
-            }}
-          path: ${{ runner.temp }}/hia-node-pool-original-m05-download-boundaries
+          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind smoke --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download/hia-node-pool-smoke-${TRNM_EXPECTED_SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-smoke" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-smoke.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-smoke.log"
       - name: Verify and transfer every predecessor boundaries regular byte
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind boundaries --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download-boundaries/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-boundaries" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-boundaries.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-boundaries.log"
-      - name: Download the exact capacity predecessor from this run
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: hia-node-pool-capacity-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt
-            }}
-          path: ${{ runner.temp }}/hia-node-pool-original-m05-download-capacity
+          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind boundaries --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download/hia-node-pool-boundaries-${TRNM_EXPECTED_SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-boundaries" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-boundaries.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-boundaries.log"
       - name: Verify and transfer every predecessor capacity regular byte
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind capacity --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download-capacity/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-capacity" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-capacity.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-capacity.log"
-      - name: Download the exact cross predecessor from this run
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: hia-node-pool-cross-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt
-            }}
-          path: ${{ runner.temp }}/hia-node-pool-original-m05-download-cross
+          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind capacity --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download/hia-node-pool-capacity-${TRNM_EXPECTED_SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-capacity" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-capacity.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-capacity.log"
       - name: Verify and transfer every predecessor cross regular byte
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind cross --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download-cross/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-cross" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-cross.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-cross.log"
+          python3 -B -m hia.tools.qualify_node_pool_ci unpack --kind cross --artifact "$RUNNER_TEMP/hia-node-pool-original-m05-download/hia-node-pool-cross-${TRNM_EXPECTED_SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/artifact" --output "$RUNNER_TEMP/hia-node-pool-original-m05-prior-cross" --report "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-cross.json" 2>&1 | tee "$RUNNER_TEMP/hia-node-pool-original-m05-observations/transfer-cross.log"
       - name: Install the explicitly selected original Rust compiler
         run: |
           set -euo pipefail
