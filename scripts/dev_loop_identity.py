@@ -22,6 +22,10 @@ OWNED_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v4"
 OWNED_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v4"
 OWNED_ARTIFACT_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v5"
 OWNED_ARTIFACT_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v5"
+RAW_OWNED_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v6"
+RAW_OWNED_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v6"
+RAW_OWNED_ARTIFACT_ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v7"
+RAW_OWNED_ARTIFACT_DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v7"
 LOOP_V1 = "hepta.paired-learning.loop-identity.v1"
 LOOP_V2 = "hepta.paired-learning.loop-identity.v2"
 PACKAGES = ("torch", "transformers", "peft", "tokenizers", "safetensors")
@@ -29,8 +33,12 @@ CHAIN_SOURCES = ("dev_circuit_evaluation.py", "dev_intake_evaluation.py", "dev_l
 ARTIFACT_CHAIN_SOURCES = (*CHAIN_SOURCES, "dev_runtime_artifacts.py")
 
 
-def schemas(identity, *, owned=False):
+def schemas(identity, *, owned=False, raw_owned=False):
     require(identity.get("schema") in (LOOP_V1, LOOP_V2), "unknown loop identity")
+    require(not (owned and raw_owned), "ambiguous owned measurement epoch")
+    if raw_owned:
+        return ((RAW_OWNED_ARTIFACT_ADMISSION, RAW_OWNED_ARTIFACT_DELIVERY) if identity["schema"] == LOOP_V2
+                else (RAW_OWNED_ADMISSION, RAW_OWNED_DELIVERY))
     if owned:
         return ((OWNED_ARTIFACT_ADMISSION, OWNED_ARTIFACT_DELIVERY) if identity["schema"] == LOOP_V2
                 else (OWNED_ADMISSION, OWNED_DELIVERY))
@@ -118,11 +126,13 @@ def validate(identity, expected, release, request, frozen, *, runtime=None):
 
 
 def check_terms(job, terms, *, live=False):
-    require(terms["schema"] in (ADMISSION, ARTIFACT_ADMISSION, OWNED_ADMISSION, OWNED_ARTIFACT_ADMISSION),
-            "bound v2 or artifact-bound v3 request, or fresh owned v4/v5 request required")
+    require(terms["schema"] in (ADMISSION, ARTIFACT_ADMISSION, OWNED_ADMISSION, OWNED_ARTIFACT_ADMISSION,
+                                 RAW_OWNED_ADMISSION, RAW_OWNED_ARTIFACT_ADMISSION),
+            "explicit bound request and owned measurement epoch required")
     identity = terms["loop_identity"]
     owned = terms["schema"] in (OWNED_ADMISSION, OWNED_ARTIFACT_ADMISSION)
-    require((terms["schema"], terms["output_schema"]) == schemas(identity, owned=owned),
+    raw_owned = terms["schema"] in (RAW_OWNED_ADMISSION, RAW_OWNED_ARTIFACT_ADMISSION)
+    require((terms["schema"], terms["output_schema"]) == schemas(identity, owned=owned, raw_owned=raw_owned),
             "bound request and identity namespace differ")
     value = validate(identity, terms["loop_identity_sha256"], terms["intake_release"],
                      read(job / "PAIRED_INPUT.json"), read(job / "FROZEN.json"),

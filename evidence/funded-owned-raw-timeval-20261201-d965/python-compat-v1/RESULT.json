@@ -1,0 +1,27 @@
+{
+  "base_head": "14997643ec5ff13a0e7b77f2dffb34e038ec8ea5",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dev_circuit_evaluation",
+    "test_dev_intake_evaluation",
+    "test_dev_loop_identity",
+    "test_dev_runtime_artifacts",
+    "test_dev_semantic_receipts",
+    "test_dev_evaluation_attempt",
+    "test_dev_evaluation_payment"
+  ],
+  "cwd": "/tmp/chain-raw-local-compat-20261201-d965/scripts",
+  "funded_execution_qualified": false,
+  "kernel": "6.18.57",
+  "native_payment_qualified": false,
+  "python": "3.12.14",
+  "returncode": 1,
+  "stderr_sha256": "e5967920311db775e87ad9f48a7acfdaac36910f81e2124fae66f6f7a986e867",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tracked_source_is_dirty": true,
+  "wall_ns": 2580020179
+}

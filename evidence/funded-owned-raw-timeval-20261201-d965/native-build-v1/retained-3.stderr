@@ -1,0 +1,4 @@
+
+thread 'circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores' (3520520) panicked at crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs:644:10:
+called `Result::unwrap()` on an `Err` value: Error { code: None, kind: Unclassified, message: "TASK_OPERATION_CURRENT_RECONCILIATION_REQUIRED_V3", source: None, request_history_budget: false }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

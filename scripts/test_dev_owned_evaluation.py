@@ -324,6 +324,98 @@ class OwnedEvaluationTests(unittest.TestCase):
         self.assertEqual(checked["status"], "UNKNOWN")
         self.assertFalse(checked["command_success"])
 
+    def raw_specification(self):
+        return dict(schema=owned.RAW_PROFILE, caller_wait4_abi=owned.raw_wait4_module().runtime_abi(),
+                    caller_wait4_source_sha256=owned.RAW_WAIT4_SHA256)
+
+    def test_raw_epoch_uses_real_libc_wait_and_includes_waited_grandchild(self):
+        code = ("import os,time\npid=os.fork()\n"
+                "if pid==0:\n end=time.process_time_ns()+150_000_000\n"
+                " while time.process_time_ns()<end: pass\n"
+                " os._exit(0)\n"
+                "else: os.waitpid(pid,0)\n")
+        # This forbids the obsolete floating Python API only in this caller.
+        # The standalone collector and actual libc wait4 are still real.
+        with patch.object(os, "wait4", side_effect=AssertionError("float rusage path used")):
+            output, profile, result = self.run_owned(code, **self.raw_specification())
+        self.assertTrue(result["command_success"])
+        self.assertEqual(result["schema"], owned.RAW_RESULT + "/readback")
+        measurement = owned.read_json(output / "MEASUREMENT_RESULT.json")
+        observation = measurement["caller_wait4"]
+        self.assertEqual(len(observation["rusage_wire_hex"]), 288)
+        self.assertEqual(owned.raw_wait4_module().cpu_ns(observation), result["cpu_ns"])
+        self.assertEqual(observation["requested_pid"], measurement["collector_pid"])
+        self.assertEqual(observation["returned_pid"], measurement["collector_pid"])
+        self.assertEqual(observation["abi"], profile["caller_wait4_abi"])
+        self.assertEqual(result["cpu_ns"] % 1000, 0)
+        self.assertGreaterEqual(result["cpu_ns"], 150_000_000)
+        self.assertEqual(len(owned.read_json(output / "collector/result.json")["wait4_records"]), 1)
+        for flag in owned.FALSE_FLAGS:
+            self.assertIs(result[flag], False)
+
+    def test_raw_epoch_adopts_detached_unreaped_cpu_once(self):
+        code = ("import os,time,pathlib\npid=os.fork()\n"
+                "if pid==0:\n os.setsid();end=time.process_time_ns()+150_000_000\n"
+                " while time.process_time_ns()<end: pass\n"
+                " pathlib.Path('raw-finished').touch();os._exit(0)\n"
+                "else: os._exit(0)\n")
+        output, _, result = self.run_owned(code, **self.raw_specification())
+        self.assertTrue(result["command_success"])
+        self.assertTrue((self.root / "raw-finished").exists())
+        collector = owned.read_json(output / "collector/result.json")
+        self.assertEqual(len(collector["wait4_records"]), 2)
+        self.assertEqual(collector["final_echild"]["errno"], 10)
+        self.assertGreaterEqual(result["cpu_ns"], 150_000_000)
+        raw = owned.read_json(output / "MEASUREMENT_RESULT.json")["caller_wait4"]
+        self.assertEqual(result["cpu_ns"], owned.raw_wait4_module().cpu_ns(raw))
+
+    def test_raw_changed_counter_wire_or_abi_cannot_be_rehashed_into_a_valid_measurement(self):
+        output, profile, _ = self.run_owned(**self.raw_specification())
+        path = output / "MEASUREMENT_RESULT.json"
+        original = owned.read_json(path)
+        changes = (
+            lambda r: r.__setitem__("cpu_ns", r["cpu_ns"] + 1000),
+            lambda r: r["caller_wait4"]["user"].__setitem__("microseconds",
+                (r["caller_wait4"]["user"]["microseconds"] + 1) % 1_000_000),
+            lambda r: r["caller_wait4"].__setitem__("rusage_wire_hex", "00"),
+            lambda r: r["caller_wait4"]["abi"].__setitem__("glibc_version", "99.99"),
+        )
+        for change in changes:
+            altered = deepcopy(original)
+            change(altered)
+            self.save(path, altered)
+            with self.assertRaises(ValueError):
+                owned.verify_owned_readback(output, owned.digest(profile))
+        self.save(path, original)
+        self.assertEqual(owned.verify_owned_readback(output, owned.digest(profile))["status"], "COMPLETED")
+
+    def test_raw_failed_exit_retains_real_integer_usage_without_success(self):
+        output, profile, result = self.run_owned("raise SystemExit(7)", **self.raw_specification())
+        self.assertEqual(result["status"], "FAILED")
+        self.assertFalse(result["command_success"])
+        self.assertTrue(result["collector_wait_domain_reaped"])
+        measurement = owned.read_json(output / "MEASUREMENT_RESULT.json")
+        self.assertEqual(os.waitstatus_to_exitcode(measurement["caller_wait4"]["status"]), 7)
+        self.assertEqual(owned.raw_wait4_module().cpu_ns(measurement["caller_wait4"]), result["cpu_ns"])
+        self.assertEqual(owned.verify_owned_readback(output, owned.digest(profile))["status"], "FAILED")
+
+    def test_raw_wrong_abi_refuses_before_any_owned_dispatch(self):
+        options = self.raw_specification()
+        options["caller_wait4_abi"]["layout"]["timeval_offsets"]["tv_usec"] = 4
+        with self.assertRaisesRegex(ValueError, "layout differs"):
+            self.run_owned(**options)
+        self.assertFalse((self.root / "out").exists())
+
+    def test_raw_measurement_cannot_be_downgraded_to_the_legacy_epoch(self):
+        output, profile, _ = self.run_owned(**self.raw_specification())
+        path = output / "MEASUREMENT_RESULT.json"
+        changed = owned.read_json(path)
+        changed["schema"] = owned.RESULT
+        del changed["caller_wait4"]
+        self.save(path, changed)
+        with self.assertRaises(ValueError):
+            owned.verify_owned_readback(output, owned.digest(profile))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,153 @@
+[
+  {
+    "command": [
+      "/usr/bin/bash",
+      "scripts/project-preflight.sh",
+      "--audit"
+    ],
+    "returncode": 0,
+    "stage": "preflight",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "85a74edff86b82bea25a68a294f74ce9fdf1e38f2c8f235d7ca83f4a8677b0c9",
+    "timed_out": false,
+    "wall_ns": 64001302
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evidence/funded-owned-raw-timeval-20261201-d965/run_abi_probe.py",
+      "/tmp/chain-raw-native-build-20261201-d965-v1/raw-abi"
+    ],
+    "returncode": 0,
+    "stage": "raw-abi",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "397fd99adb45f04fec7c6a90a80300d095cfc59372687d56fde9a4faa319ee1d",
+    "timed_out": false,
+    "wall_ns": 113957440
+  },
+  {
+    "command": [
+      "/home/qian-qi/.cargo/bin/rustfmt",
+      "+1.95.0",
+      "--edition",
+      "2021",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs",
+      "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs"
+    ],
+    "returncode": 0,
+    "stage": "format",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "wall_ns": 113981536
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "scripts/refresh_distributed_source_inventory.py"
+    ],
+    "returncode": 0,
+    "stage": "inventory",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+    "timed_out": false,
+    "wall_ns": 114082156
+  },
+  {
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/tmp/chain-raw-owned-cost-20261201-d965/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_task_operation_v2",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "returncode": 0,
+    "stage": "build",
+    "stderr_sha256": "cf96dd58bfcf2c8a335059ef12d328efae9153b6de44257d3042786c2c5a18e1",
+    "stdout_sha256": "8212a5dbf8b6b462132f19193c6e90d977e9371cd86cab1896e14cfd635016b9",
+    "timed_out": false,
+    "wall_ns": 218010070363
+  },
+  {
+    "command": [
+      "/tmp/chain-raw-native-build-20261201-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "funded_owned_cost::",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "native-controls",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ab0ee7c322e5ce0e15581309d704797b66cacab3119e0aac4c35be4a4ba45676",
+    "timed_out": false,
+    "wall_ns": 3650900
+  },
+  {
+    "command": [
+      "/tmp/chain-raw-native-build-20261201-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::bound_identity_versions_select_exact_request_and_delivery_namespaces",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "cf1f1f6c5f289ed676749d4d7a5f31dcb3d70b0b3160cad700f9ce2c12b82234",
+    "timed_out": false,
+    "wall_ns": 1335064
+  },
+  {
+    "command": [
+      "/tmp/chain-raw-native-build-20261201-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_evaluation_reopens_the_same_native_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 101,
+    "stage": "retained-1",
+    "stderr_sha256": "907458731d08c9c17a9a2b88e4a6b878f89d68fff36cd84dd7e38a05bfc7da41",
+    "stdout_sha256": "52ef85ce268a3828deaaa88b13a5755f2a0fa3a8d39a67dba6794e1d71738a63",
+    "timed_out": false,
+    "wall_ns": 163943296
+  },
+  {
+    "command": [
+      "/tmp/chain-raw-native-build-20261201-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_historical_a_reopens_the_same_native_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "stage": "retained-2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7db125fd7fe0ad6d61c89ef098e5281a6bcc835f072c1a083e1e552431a9209d",
+    "timed_out": false,
+    "wall_ns": 214257073
+  },
+  {
+    "command": [
+      "/tmp/chain-raw-native-build-20261201-d965-v1/target/debug/deps/native_task_operation_v2-3ceba53f12d62472",
+      "circuit_evaluation::retained_plain_paired_intake_reopens_the_same_payment_from_copied_stores",
+      "--exact",
+      "--nocapture"
+    ],
+    "returncode": 101,
+    "stage": "retained-3",
+    "stderr_sha256": "7d99a709484dc6c245f75a8b74b434625742f8d711c145fbc6ce8ab97cf713f9",
+    "stdout_sha256": "edba83c718aab042c0b2bf0a2baa7dab4c70bdb4131e889f5d84bcf7d7cfa0a4",
+    "timed_out": false,
+    "wall_ns": 166123610
+  }
+]

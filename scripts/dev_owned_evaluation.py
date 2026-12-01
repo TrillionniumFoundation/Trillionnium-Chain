@@ -21,6 +21,11 @@ import types
 PROFILE = "trnm-development-owned-evaluation-profile-v2"
 INTENT = "trnm-development-owned-evaluation-intent-v2"
 RESULT = "trnm-development-owned-evaluation-result-v2"
+RAW_PROFILE = "trnm-development-owned-evaluation-profile-v3"
+RAW_INTENT = "trnm-development-owned-evaluation-intent-v3"
+RAW_RESULT = "trnm-development-owned-evaluation-result-v3"
+RAW_WAIT4 = "dev_owned_wait4_timeval.py"
+RAW_WAIT4_SHA256 = "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998"
 SCOPE = "local-operator-execution-only"
 COLLECTOR = "w1_owned_process_collector_v1.py"
 COLLECTOR_SHA256 = "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf"
@@ -120,10 +125,19 @@ def read_json(path):
 
 
 def validate_profile(profile, expected, command, cwd, *, live=True):
-    require(type(profile) is dict and set(profile) == PROFILE_FIELDS,
+    raw_epoch = type(profile) is dict and profile.get("schema") == RAW_PROFILE
+    fields = PROFILE_FIELDS | {"caller_wait4_abi", "caller_wait4_source_sha256"} if raw_epoch else PROFILE_FIELDS
+    require(type(profile) is dict and set(profile) == fields,
             "explicit complete operator profile required")
     require(hex_pin(expected) and digest(profile) == expected, "independently retained operator profile differs")
-    require(profile["schema"] == PROFILE and profile["scope"] == SCOPE, "operator profile namespace differs")
+    require(profile["schema"] == (RAW_PROFILE if raw_epoch else PROFILE) and profile["scope"] == SCOPE,
+            "operator profile namespace differs")
+    if raw_epoch:
+        require(profile["caller_wait4_source_sha256"] == RAW_WAIT4_SHA256, "raw wait4 source differs")
+        module = raw_wait4_module()
+        module.validate_abi(profile["caller_wait4_abi"])
+        if live:
+            require(module.runtime_abi() == profile["caller_wait4_abi"], "live raw wait4 ABI differs")
     require(type(profile["supervisor_environment"]) is dict and profile["supervisor_environment"] == SUPERVISOR_ENV
             and type(profile["supervisor_isolation_flags"]) is list
             and profile["supervisor_isolation_flags"] == SUPERVISOR_FLAGS, "isolated supervisor profile differs")
@@ -159,7 +173,18 @@ def _collector(raw):
     return module
 
 
-def _wait(child, pidfd, deadline, grace_ns, *, cancelled=False):
+def raw_wait4_module(raw=None):
+    if raw is None:
+        raw = read_bytes(Path(__file__).with_name(RAW_WAIT4), 1024 * 1024)
+    require(sha(raw) == RAW_WAIT4_SHA256, "raw wait4 reviewed source changed")
+    module = types.ModuleType("_verified_owned_wait4_timeval")
+    module.__file__ = str(Path(__file__).with_name(RAW_WAIT4))
+    # Only this fixed reviewed helper is executable. Archived sources are data.
+    exec(compile(raw, module.__file__, "exec"), module.__dict__)
+    return module
+
+
+def _wait(child, pidfd, deadline, grace_ns, *, cancelled=False, raw_waiter=None):
     cleanup_start = min(time.monotonic_ns(), deadline) if cancelled else deadline
     # The collector owns the original execution deadline. The caller watches
     # its remaining cleanup window instead of racing that same deadline with
@@ -169,7 +194,8 @@ def _wait(child, pidfd, deadline, grace_ns, *, cancelled=False):
     terminal_limit = cleanup_start + grace_ns
     sent = set()
     while True:
-        pid, status, usage = os.wait4(child.pid, os.WNOHANG)
+        pid, status, usage = (raw_waiter.poll(child.pid) if raw_waiter is not None
+                              else os.wait4(child.pid, os.WNOHANG))
         if pid:
             require(pid == child.pid, "operator wait ownership changed")
             child.returncode = os.waitstatus_to_exitcode(status)
@@ -234,23 +260,31 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
     require(output.is_absolute() and str(output.parent) == str(output.parent.resolve()),
             "absolute unredirected operator output required")
     handles = []
+    raw_epoch = profile["schema"] == RAW_PROFILE
+    raw_module = raw_waiter = None
     try:
-        for path, key, limit, executable in (
+        sources = [
             (Path(__file__), "measurement_source_sha256", 1024 * 1024, False),
             (Path(__file__).with_name(COLLECTOR), "collector_source_sha256", 1024 * 1024, False),
             (Path(sys.executable).resolve(), "supervisor_executable_sha256", 512 * 1024 * 1024, True),
             (Path(command[0]), "executable_sha256", 512 * 1024 * 1024, True),
-        ):
+        ]
+        if raw_epoch:
+            sources.append((Path(__file__).with_name(RAW_WAIT4), "caller_wait4_source_sha256", 1024 * 1024, False))
+        for path, key, limit, executable in sources:
             fd, raw = opened(path, limit, executable=executable)
             handles.append(fd)
             require(sha(raw) == profile[key], "operator source or executable pin differs: " + key)
             if key == "collector_source_sha256":
                 collector = _collector(raw)
+            elif key == "caller_wait4_source_sha256":
+                raw_module = raw_wait4_module(raw)
+                raw_waiter = raw_module.OwnedWait4(profile["caller_wait4_abi"])
         deadline = started + profile["wall_limit_ns"]
         boot = collector.boot_id()
         require(time.monotonic_ns() < deadline, "operator wall cap expired before launch")
         output.mkdir(parents=False, exist_ok=False)
-        intent = dict(schema=INTENT, scope=SCOPE, profile=profile, profile_sha256=expected_profile_sha256,
+        intent = dict(schema=RAW_INTENT if raw_epoch else INTENT, scope=SCOPE, profile=profile, profile_sha256=expected_profile_sha256,
                       command=command, started_monotonic_ns=started, deadline_monotonic_ns=deadline,
                       boot_id=boot, owner_identity=collector.process_identity(os.getpid(), boot), **FALSE_FLAGS)
         collector.write_new(output / "OPERATOR_INTENT.json", intent)
@@ -262,6 +296,7 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
         for key, value in sorted(profile["environment"].items()):
             args += ["--env", key + "=" + value]
         args += ["--", *command]
+        wait_options = {"raw_waiter": raw_waiter} if raw_epoch else {}
         code = usage = child = pidfd = identity = None
         error = None
         original = None
@@ -273,7 +308,8 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
                 identity = collector.process_identity(child.pid, boot)
                 require(identity["parent"] == os.getpid(), "collector is not this caller's child")
                 pidfd = collector.stable_pidfd(identity, boot)
-                code, usage = _wait(child, pidfd, deadline, profile["cleanup_grace_ms"] * 1_000_000)
+                code, usage = _wait(child, pidfd, deadline, profile["cleanup_grace_ms"] * 1_000_000,
+                                    **wait_options)
             except BaseException as failure:
                 error, original = type(failure).__name__, failure
                 if child is not None and child.returncode is None and not isinstance(failure, ChildProcessError):
@@ -282,7 +318,7 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
                         # PID, but does not abandon our already owned wait4 PID.
                         # Its collector retains the original deadline/cleanup.
                         code, usage = _wait(child, pidfd, deadline, profile["cleanup_grace_ms"] * 1_000_000,
-                                            cancelled=pidfd is not None)
+                                            cancelled=pidfd is not None, **wait_options)
                     except BaseException as cleanup:
                         _UNREAPED.append(child)
                         failure.add_note("owned collector cleanup remains unknown: " + type(cleanup).__name__)
@@ -302,21 +338,24 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
             readback = unknown_readback()
         status = ("COMPLETED" if readback["command_success"] and error is None else
                   "FAILED" if readback["collector_wait_domain_reaped"] and error is None else "UNKNOWN")
-        result = dict(schema=RESULT, scope=SCOPE, status=status, profile_sha256=expected_profile_sha256,
+        result = dict(schema=RAW_RESULT if raw_epoch else RESULT, scope=SCOPE, status=status, profile_sha256=expected_profile_sha256,
             operator_intent_sha256=sha(read_bytes(output / "OPERATOR_INTENT.json")),
             collector_returncode=code, collector_pid=None if child is None else child.pid,
             collector_identity=identity,
             caller_completed_monotonic_ns=completed, error_type=error,
-            cpu_ns=None if usage is None else round((usage.ru_utime + usage.ru_stime) * 1e9),
+            cpu_ns=None if usage is None else (raw_module.cpu_ns(usage) if raw_epoch
+                                                else round((usage.ru_utime + usage.ru_stime) * 1e9)),
             wall_ns=completed - started, cpu_scope=CPU_SCOPE,
             collector_wait_domain_reaped=readback["collector_wait_domain_reaped"],
             collector_command_success=readback["command_success"],
             collector_result_sha256=(sha(read_bytes(output / "collector/result.json"))
                                      if (output / "collector/result.json").is_file() else None),
             gpu_ns=None, result_is_pre_handoff_snapshot=True, **FALSE_FLAGS)
+        if raw_epoch:
+            result["caller_wait4"] = usage
         collector.write_new(output / "MEASUREMENT_RESULT.json", result)
         if time.monotonic_ns() >= deadline:
-            collector.write_new(output / "LATE_HANDOFF.json", {"schema": RESULT + "/late-handoff",
+            collector.write_new(output / "LATE_HANDOFF.json", {"schema": result["schema"] + "/late-handoff",
                 "deadline_monotonic_ns": deadline, "observed_monotonic_ns": time.monotonic_ns()})
         if original is not None:
             raise original
@@ -326,7 +365,7 @@ def measure_owned(output, command, cwd, profile, expected_profile_sha256):
         # not inherit the earlier pre-read timestamp as a successful handoff.
         if time.monotonic_ns() >= deadline:
             if not os.path.lexists(output / "LATE_HANDOFF.json"):
-                collector.write_new(output / "LATE_HANDOFF.json", {"schema": RESULT + "/late-handoff",
+                collector.write_new(output / "LATE_HANDOFF.json", {"schema": result["schema"] + "/late-handoff",
                     "deadline_monotonic_ns": deadline, "observed_monotonic_ns": time.monotonic_ns()})
             checked["command_success"] = checked["caller_handoff_within_wall_cap"] = False
         return checked
@@ -341,11 +380,16 @@ def verify_owned_readback(output, expected_profile_sha256, *, observed_returncod
     output = Path(output)
     intent_raw = read_bytes(output / "OPERATOR_INTENT.json")
     intent, result = decode(intent_raw), read_json(output / "MEASUREMENT_RESULT.json")
+    raw_epoch = type(intent) is dict and intent.get("schema") == RAW_INTENT
+    result_fields = RESULT_FIELDS | {"caller_wait4"} if raw_epoch else RESULT_FIELDS
     require(type(intent) is dict and set(intent) == INTENT_FIELDS
-            and type(result) is dict and set(result) == RESULT_FIELDS, "operator record fields differ")
-    require(intent.get("schema") == INTENT and result.get("schema") == RESULT
+            and type(result) is dict and set(result) == result_fields, "operator record fields differ")
+    require(intent.get("schema") == (RAW_INTENT if raw_epoch else INTENT)
+            and result.get("schema") == (RAW_RESULT if raw_epoch else RESULT)
             and intent.get("scope") == result.get("scope") == SCOPE, "operator readback namespace differs")
     profile = intent["profile"]
+    require(type(profile) is dict and profile.get("schema") == (RAW_PROFILE if raw_epoch else PROFILE),
+            "operator profile epoch differs")
     validate_profile(profile, expected_profile_sha256, intent["command"], profile["cwd"], live=False)
     require(intent["profile_sha256"] == result["profile_sha256"] == expected_profile_sha256
             and result["operator_intent_sha256"] == sha(intent_raw), "operator readback pin differs")
@@ -364,6 +408,17 @@ def verify_owned_readback(output, expected_profile_sha256, *, observed_returncod
             and (result["collector_returncode"] is None or result["collector_pid"] is not None)
             and (result["error_type"] is None or type(result["error_type"]) is str)
             and result["cpu_scope"] == CPU_SCOPE, "operator terminal or measurement scope differs")
+    if raw_epoch:
+        observation = result["caller_wait4"]
+        require((observation is None) is (result["cpu_ns"] is None), "raw wait4 availability differs")
+        if observation is not None:
+            module = raw_wait4_module()
+            require(module.cpu_ns(observation) == result["cpu_ns"]
+                    and observation["abi"] == profile["caller_wait4_abi"]
+                    and observation["requested_pid"] == observation["returned_pid"] == result["collector_pid"]
+                    and os.waitstatus_to_exitcode(observation["status"]) == result["collector_returncode"]
+                    and start <= observation["observed_monotonic_ns"] <= completed,
+                    "raw wait4 CPU, ownership or original clock differs")
     require(result.get("gpu_ns") is None and result.get("result_is_pre_handoff_snapshot") is True,
             "operator cost/handoff scope differs")
     collector = _collector(read_bytes(Path(__file__).with_name(COLLECTOR), 1024 * 1024))
@@ -400,7 +455,7 @@ def verify_owned_readback(output, expected_profile_sha256, *, observed_returncod
         handoff = (observed_boot_id == intent["boot_id"] and completed <= observed_completed_monotonic_ns < deadline
                    and observed_returncode == result["collector_returncode"]
                    and not os.path.lexists(output / "LATE_HANDOFF.json"))
-    return dict(schema=RESULT + "/readback", status=status, scope=SCOPE,
+    return dict(schema=result["schema"] + "/readback", status=status, scope=SCOPE,
                 collector_wait_domain_reaped=readback["collector_wait_domain_reaped"],
                 command_success=status == "COMPLETED" and handoff, caller_handoff_within_wall_cap=handoff,
                 cpu_ns=result["cpu_ns"], wall_ns=result["wall_ns"], gpu_ns=None, **FALSE_FLAGS)

@@ -1,4 +1,4 @@
-//! Independent native validation of retained funded COST v4 bindings.
+//! Independent native validation of retained COST v5 and raw integer wait4 relations.
 //!
 //! This guard runs before native record_costs in the controlled development
 //! consumer. It validates bounded statements, not physical execution provenance.
@@ -23,7 +23,7 @@ const CPU_SCOPE: &str =
 const OWNED_FALSE: &str = "execution_authenticated funded_contract_bound cpu_budget_enforced cost_completeness_verified payment_authorized final_use_authorized production_activation may_dispatch_again";
 const FUNDED_FALSE: &str = "execution_authenticated payment_signatures_verified native_transition_replayed current_branch_membership_authenticated native_payment_verified settlement_authorized learning_reward_authorized consensus_credit_authorized cost_completeness_verified hard_cpu_quota_enforced production_activation may_dispatch_again";
 const BOOTSTRAP: &str = "import os,runpy,sys;os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1');sys.path.insert(0,sys.argv[1]);os.environ['PYTHONPATH']=sys.argv[1];sys.argv=['paired_cold',*sys.argv[2:]];runpy.run_module('cell_experiments.paired_cold',run_name='__main__')";
-const RECEIPT: &str = "trnm-funded-owned-native-cost-validation-v1";
+const RECEIPT: &str = "trnm-funded-owned-native-cost-validation-v2";
 type Checked<T> = Result<T, String>;
 
 fn need(ok: bool, code: &str) -> Checked<()> {
@@ -304,7 +304,7 @@ impl Inputs {
     }
 }
 
-fn source_bytes() -> [(&'static str, &'static [u8]); 10] {
+fn source_bytes() -> [(&'static str, &'static [u8]); 11] {
     macro_rules! source {
         ($name:literal) => {
             (
@@ -329,29 +329,146 @@ fn source_bytes() -> [(&'static str, &'static [u8]); 10] {
         source!("dev_funded_owned_evaluation.py"),
         source!("dev_owned_evaluation.py"),
         source!("w1_owned_process_collector_v1.py"),
+        source!("dev_owned_wait4_timeval.py"),
     ]
 }
 fn schemas(admission: &Value) -> Checked<(&'static str, &'static str)> {
     match admission["schema"].as_str() {
-        Some("trnm-isolated-circuit-evaluation-request-v2") => Ok((
-            "trnm-isolated-circuit-evaluation-delivery-v2",
-            "trnm-isolated-circuit-evaluation-cost-v4",
+        Some("trnm-isolated-circuit-evaluation-request-v3") => Ok((
+            "trnm-isolated-circuit-evaluation-delivery-v3",
+            "trnm-isolated-circuit-evaluation-cost-v5",
         )),
-        Some("trnm-isolated-plain-paired-evaluation-request-v2") => Ok((
-            "trnm-isolated-plain-paired-evaluation-delivery-v2",
-            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        Some("trnm-isolated-plain-paired-evaluation-request-v3") => Ok((
+            "trnm-isolated-plain-paired-evaluation-delivery-v3",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
         )),
-        Some("trnm-isolated-bound-paired-evaluation-request-v4") => Ok((
-            "trnm-isolated-bound-paired-evaluation-delivery-v4",
-            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        Some("trnm-isolated-bound-paired-evaluation-request-v6") => Ok((
+            "trnm-isolated-bound-paired-evaluation-delivery-v6",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
         )),
-        Some("trnm-isolated-bound-paired-evaluation-request-v5") => Ok((
-            "trnm-isolated-bound-paired-evaluation-delivery-v5",
-            "trnm-isolated-plain-paired-evaluation-cost-v4",
+        Some("trnm-isolated-bound-paired-evaluation-request-v7") => Ok((
+            "trnm-isolated-bound-paired-evaluation-delivery-v7",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
         )),
         _ => Err("OWNED_COST_ACTIVE_FAMILY".to_owned()),
     }
 }
+fn raw_wait4_layout() -> Value {
+    json!({
+        "c_int_bytes":4,"c_long_bytes":8,"pointer_bytes":8,"timeval_bytes":16,"rusage_bytes":144,
+        "timeval_offsets":{"tv_sec":0,"tv_usec":8},
+        "rusage_offsets":{"ru_utime":0,"ru_stime":16,"ru_maxrss":32,"ru_ixrss":40,"ru_idrss":48,
+            "ru_isrss":56,"ru_minflt":64,"ru_majflt":72,"ru_nswap":80,"ru_inblock":88,"ru_oublock":96,
+            "ru_msgsnd":104,"ru_msgrcv":112,"ru_nsignals":120,"ru_nvcsw":128,"ru_nivcsw":136}
+    })
+}
+fn raw_wait4_abi(value: &Value) -> Checked<()> {
+    fields(
+        value,
+        "schema system machine byteorder glibc_version layout",
+    )?;
+    need(
+        value["schema"] == "trnm-linux-glibc-lp64-rusage-v1"
+            && value["system"] == "linux"
+            && value["machine"] == "x86_64"
+            && value["byteorder"] == "little"
+            && value["layout"] == raw_wait4_layout(),
+        "OWNED_COST_RAW_TIMEVAL_ABI",
+    )?;
+    let version = string(&value["glibc_version"])?;
+    let parts: Vec<_> = version.split('.').collect();
+    need(
+        (2..=3).contains(&parts.len())
+            && parts.iter().all(|part| {
+                !part.is_empty()
+                    && part.len() <= 3
+                    && part.as_bytes().iter().all(u8::is_ascii_digit)
+            }),
+        "OWNED_COST_RAW_TIMEVAL_ABI",
+    )?;
+    for item in object(&value["layout"])?.values() {
+        if item.is_object() {
+            for integer in object(item)?.values() {
+                uint(integer)?;
+            }
+        } else {
+            uint(item)?;
+        }
+    }
+    Ok(())
+}
+fn completed_raw_wait4_cpu(
+    value: &Value,
+    abi: &Value,
+    collector_pid: u64,
+    started: u64,
+    completed: u64,
+) -> Checked<u64> {
+    fields(value, "schema abi requested_pid returned_pid options status observed_monotonic_ns user system rusage_wire_hex")?;
+    raw_wait4_abi(&value["abi"])?;
+    need(
+        value["schema"] == "trnm-owned-caller-wait4-timeval-v1"
+            && value["abi"] == *abi
+            && bounded(&value["requested_pid"], 1, i32::MAX as u64)? == collector_pid
+            && uint(&value["returned_pid"])? == collector_pid
+            && uint(&value["options"])? == 1
+            && uint(&value["status"])? == 0,
+        "OWNED_COST_RAW_TIMEVAL_OWNERSHIP",
+    )?;
+    let observed = uint(&value["observed_monotonic_ns"])?;
+    need(
+        started <= observed && observed <= completed,
+        "OWNED_COST_RAW_TIMEVAL_CLOCK",
+    )?;
+    let wire = string(&value["rusage_wire_hex"])?;
+    need(
+        wire.len() == 288
+            && wire
+                .bytes()
+                .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte)),
+        "OWNED_COST_RAW_TIMEVAL_WIRE",
+    )?;
+    let raw = hex::decode(wire).map_err(|_| "OWNED_COST_RAW_TIMEVAL_WIRE".to_owned())?;
+    let mut total = 0_u64;
+    for (name, offset) in [("user", 0_usize), ("system", 16_usize)] {
+        fields(&value[name], "seconds microseconds")?;
+        let seconds = uint(&value[name]["seconds"])?;
+        let microseconds = uint(&value[name]["microseconds"])?;
+        need(
+            microseconds < 1_000_000,
+            "OWNED_COST_RAW_TIMEVAL_NORMALIZATION",
+        )?;
+        let seconds_bytes: [u8; 8] = raw[offset..offset + 8]
+            .try_into()
+            .map_err(|_| "OWNED_COST_RAW_TIMEVAL_WIRE".to_owned())?;
+        let microseconds_bytes: [u8; 8] = raw[offset + 8..offset + 16]
+            .try_into()
+            .map_err(|_| "OWNED_COST_RAW_TIMEVAL_WIRE".to_owned())?;
+        let supplied_seconds = u64::try_from(i64::from_le_bytes(seconds_bytes))
+            .map_err(|_| "OWNED_COST_RAW_TIMEVAL_WIRE".to_owned())?;
+        let supplied_microseconds = u64::try_from(i64::from_le_bytes(microseconds_bytes))
+            .map_err(|_| "OWNED_COST_RAW_TIMEVAL_WIRE".to_owned())?;
+        need(
+            seconds == supplied_seconds && microseconds == supplied_microseconds,
+            "OWNED_COST_RAW_TIMEVAL_WIRE",
+        )?;
+        let part = seconds
+            .checked_mul(1_000_000_000)
+            .and_then(|ns| {
+                microseconds
+                    .checked_mul(1_000)
+                    .and_then(|us| ns.checked_add(us))
+            })
+            .ok_or("OWNED_COST_RAW_TIMEVAL_OVERFLOW")?;
+        total = total
+            .checked_add(part)
+            .ok_or("OWNED_COST_RAW_TIMEVAL_OVERFLOW")?;
+    }
+    // This verifies supplied bytes. It does not authenticate the libc/kernel
+    // observation. The collector's already-inclusive child rows are not added.
+    Ok(total)
+}
+
 fn birth(value: &Value, boot: &str) -> Checked<(u64, u64)> {
     fields(value, "boot_id parent pid start_ticks state")?;
     need(value["boot_id"] == boot, "OWNED_COST_BOOT")?;
@@ -419,13 +536,14 @@ pub(super) fn validate(
         )?;
     }
     let policy = &admission["owned_execution_policy"];
-    fields(policy, "schema command cwd materials request_path python_executable python_elf pyvenv_config_sha256 payload_interpreter_binding unshare_executable wall_limit_ns cleanup_grace_ms max_processes max_log_bytes source_sha256 executable_sha256 supervisor_executable_sha256 original_per_arm_timeout_seconds")?;
+    fields(policy, "schema command cwd materials request_path python_executable python_elf pyvenv_config_sha256 payload_interpreter_binding unshare_executable wall_limit_ns cleanup_grace_ms max_processes max_log_bytes source_sha256 executable_sha256 supervisor_executable_sha256 original_per_arm_timeout_seconds caller_wait4_abi")?;
     let policy_raw = member(&admission_raw, "owned_execution_policy")?;
     need(
-        policy["schema"] == "trnm-funded-paired-owned-policy-v1"
+        policy["schema"] == "trnm-funded-paired-owned-policy-v2"
             && sha(policy_raw) == pin(&admission["owned_execution_policy_sha256"])?,
         "OWNED_COST_POLICY",
     )?;
+    raw_wait4_abi(&policy["caller_wait4_abi"])?;
     let cwd = string(&policy["cwd"])?;
     need(
         Path::new(cwd).is_absolute()
@@ -439,7 +557,7 @@ pub(super) fn validate(
     let max_log = bounded(&policy["max_log_bytes"], 1024, 16 * 1024 * 1024)? as usize;
     let cleanup = bounded(&policy["cleanup_grace_ms"], 100, 30_000)?;
     let sources = object(&policy["source_sha256"])?;
-    need(sources.len() == 10, "OWNED_COST_SOURCE_ROSTER")?;
+    need(sources.len() == 11, "OWNED_COST_SOURCE_ROSTER")?;
     for (name, compiled) in source_bytes() {
         let expected = sha(compiled);
         need(
@@ -488,7 +606,10 @@ pub(super) fn validate(
     )?;
     let frozen = parse(&frozen_raw)?;
     let (expected_family, manifest_schema) = if cost_schema.contains("-circuit-") {
-        ("hepta-local-routed-circuit-v1", "hepta.frozen-circuit-bundle.v1")
+        (
+            "hepta-local-routed-circuit-v1",
+            "hepta.frozen-circuit-bundle.v1",
+        )
     } else {
         ("hepta-smollm2-coding-sft-v1", "hepta.experimental-model.v1")
     };
@@ -581,7 +702,7 @@ pub(super) fn validate(
     fields(&funded_intent, &format!("schema contract policy_sha256 measurement_profile measurement_profile_sha256 {FUNDED_FALSE}"))?;
     false_fields(&funded_intent, FUNDED_FALSE)?;
     need(
-        funded_intent["schema"] == "trnm-funded-paired-owned-intent-v1"
+        funded_intent["schema"] == "trnm-funded-paired-owned-intent-v2"
             && funded_intent["contract"] == contract
             && funded_intent["policy_sha256"] == admission["owned_execution_policy_sha256"],
         "OWNED_COST_FUNDED_INTENT",
@@ -589,12 +710,14 @@ pub(super) fn validate(
     let expected_env =
         json!({"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C","PYTHONDONTWRITEBYTECODE":"1"});
     let profile = json!({
-        "schema":"trnm-development-owned-evaluation-profile-v2","scope":"local-operator-execution-only",
+        "schema":"trnm-development-owned-evaluation-profile-v3","scope":"local-operator-execution-only",
         "request_sha256":hex::encode(terms.request),"wall_limit_ns":wall_cap,"cleanup_grace_ms":cleanup,
         "max_processes":max_processes,"max_log_bytes":max_log,"command_sha256":command_pin,"cwd":cwd,"environment":{},
         "executable_sha256":policy["executable_sha256"],"supervisor_executable_sha256":policy["supervisor_executable_sha256"],
         "collector_source_sha256":policy["source_sha256"]["w1_owned_process_collector_v1.py"],
         "measurement_source_sha256":policy["source_sha256"]["dev_owned_evaluation.py"],
+        "caller_wait4_abi":policy["caller_wait4_abi"],
+        "caller_wait4_source_sha256":policy["source_sha256"]["dev_owned_wait4_timeval.py"],
         "supervisor_environment":expected_env,"supervisor_isolation_flags":["-I","-S","-B"]});
     let profile_pin = sha(member(&funded_intent_raw, "measurement_profile")?);
     need(
@@ -607,7 +730,7 @@ pub(super) fn validate(
     false_fields(&attempt, FUNDED_FALSE)?;
     need(
         cost["evaluation_attempt_sha256"] == sha(&attempt_raw)
-            && attempt["schema"] == "trnm-funded-paired-owned-attempt-v1"
+            && attempt["schema"] == "trnm-funded-paired-owned-attempt-v2"
             && attempt["intent_sha256"] == sha(&funded_intent_raw)
             && attempt["contract"] == contract
             && attempt["measurement_profile_sha256"] == profile_pin
@@ -633,7 +756,7 @@ pub(super) fn validate(
     fields(&operator, &format!("schema scope profile profile_sha256 command started_monotonic_ns deadline_monotonic_ns boot_id owner_identity {OWNED_FALSE}"))?;
     false_fields(&operator, OWNED_FALSE)?;
     need(
-        operator["schema"] == "trnm-development-owned-evaluation-intent-v2"
+        operator["schema"] == "trnm-development-owned-evaluation-intent-v3"
             && operator["scope"] == "local-operator-execution-only"
             && operator["profile"] == profile
             && operator["profile_sha256"] == profile_pin
@@ -655,12 +778,12 @@ pub(super) fn validate(
     )?;
     let (measurement_raw, measurement) =
         inputs.json("owned-evaluation/MEASUREMENT_RESULT.json", MAX_JSON)?;
-    fields(&measurement, &format!("schema scope status profile_sha256 operator_intent_sha256 collector_returncode collector_pid collector_identity caller_completed_monotonic_ns error_type cpu_ns wall_ns cpu_scope collector_wait_domain_reaped collector_command_success collector_result_sha256 gpu_ns result_is_pre_handoff_snapshot {OWNED_FALSE}"))?;
+    fields(&measurement, &format!("schema scope status profile_sha256 operator_intent_sha256 collector_returncode collector_pid collector_identity caller_completed_monotonic_ns error_type cpu_ns wall_ns cpu_scope collector_wait_domain_reaped collector_command_success collector_result_sha256 gpu_ns result_is_pre_handoff_snapshot caller_wait4 {OWNED_FALSE}"))?;
     false_fields(&measurement, OWNED_FALSE)?;
     let completed = uint(&measurement["caller_completed_monotonic_ns"])?;
     need(
         attempt["measurement_result_sha256"] == sha(&measurement_raw)
-            && measurement["schema"] == "trnm-development-owned-evaluation-result-v2"
+            && measurement["schema"] == "trnm-development-owned-evaluation-result-v3"
             && measurement["scope"] == "local-operator-execution-only"
             && measurement["status"] == "COMPLETED"
             && measurement["profile_sha256"] == profile_pin
@@ -692,6 +815,15 @@ pub(super) fn validate(
             && uint(&measurement["collector_identity"]["parent"])? == owner.0,
         "OWNED_COST_COLLECTOR_IDENTITY",
     )?;
+    let raw_cpu_ns = completed_raw_wait4_cpu(
+        &measurement["caller_wait4"],
+        &policy["caller_wait4_abi"],
+        collector_birth.0,
+        started,
+        completed,
+    )?;
+    need(raw_cpu_ns == cpu_ns, "OWNED_COST_RAW_TIMEVAL_CPU")?;
+    let raw_wait4_pin = sha(member(&measurement_raw, "caller_wait4")?);
     let (collector_raw, collector) =
         inputs.json("owned-evaluation/collector/result.json", MAX_JSON)?;
     let (collector_intent_raw, collector_intent) =
@@ -960,13 +1092,19 @@ pub(super) fn validate(
         "validated_input_bytes":inputs.total,"validated_input_sha256":inputs.pins,
         "native_binding_and_owned_statements_checked":true,
         "public_consensus_rule_enforced":false,"guard_receipt_embedded_in_native_ledger":false,
-        "raw_caller_wait4_timeval_available":false,"charged_cpu_independently_reconstructed":false,
+        "raw_caller_wait4_timeval_available":true,"charged_cpu_independently_reconstructed":true,
+        "cpu_math_reconstructed_from_supplied_wait4_bytes":true,"raw_wait4_provenance_authenticated":false,
+        "caller_wait4_record_sha256":raw_wait4_pin,
+        "cpu_math_scope":"exact integer relation to supplied single caller wait4 rusage bytes",
         "execution_authenticated":false,"payment_signatures_verified_by_this_reader":false,
         "dependency_runtime_closure_verified":false,"payload_site_startup_authenticated":false,
         "physical_costs_verified":false,"cost_completeness_verified":false,
         "actual_consumer_use_verified":false,"learning_reward_authorized":false,
         "consensus_credit_authorized":false,"production_activation":false});
-    Ok(Verified { cpu_ns, receipt })
+    Ok(Verified {
+        cpu_ns: raw_cpu_ns,
+        receipt,
+    })
 }
 
 #[test]
@@ -998,11 +1136,89 @@ fn raw_policy_member_keeps_original_float_and_escaped_string_bytes() {
 fn active_cost_guard_has_no_historical_namespace_fallback() {
     for schema in [
         "trnm-isolated-circuit-evaluation-request-v1",
+        "trnm-isolated-circuit-evaluation-request-v2",
+        "trnm-isolated-plain-paired-evaluation-request-v2",
+        "trnm-isolated-bound-paired-evaluation-request-v4",
+        "trnm-isolated-bound-paired-evaluation-request-v5",
         "trnm-isolated-bound-paired-evaluation-request-v2",
         "trnm-isolated-historical-evaluation-request-v1",
         "unknown",
     ] {
         assert!(schemas(&json!({"schema":schema})).is_err());
     }
-    assert!(schemas(&json!({"schema":"trnm-isolated-circuit-evaluation-request-v2"})).is_ok());
+    assert!(schemas(&json!({"schema":"trnm-isolated-circuit-evaluation-request-v3"})).is_ok());
+}
+
+#[test]
+fn raw_timeval_integer_math_refuses_malformed_and_coordinated_counters() {
+    let abi = json!({"schema":"trnm-linux-glibc-lp64-rusage-v1","system":"linux",
+        "machine":"x86_64","byteorder":"little","glibc_version":"2.35","layout":raw_wait4_layout()});
+    let record = |values: [i64; 4]| {
+        let mut wire = vec![0_u8; 144];
+        for (index, number) in values.iter().enumerate() {
+            wire[index * 8..index * 8 + 8].copy_from_slice(&number.to_le_bytes());
+        }
+        json!({"schema":"trnm-owned-caller-wait4-timeval-v1","abi":abi.clone(),
+            "requested_pid":123,"returned_pid":123,"options":1,"status":0,
+            "observed_monotonic_ns":15,"rusage_wire_hex":hex::encode(wire),
+            "user":{"seconds":values[0],"microseconds":values[1]},
+            "system":{"seconds":values[2],"microseconds":values[3]}})
+    };
+    let good = record([2, 3, 1, 4]);
+    assert_eq!(
+        completed_raw_wait4_cpu(&good, &abi, 123, 10, 20).unwrap(),
+        3_000_007_000
+    );
+    assert_eq!(
+        completed_raw_wait4_cpu(&record([0, 0, 0, 0]), &abi, 123, 10, 20).unwrap(),
+        0
+    );
+    for (field, replacement) in [
+        ("seconds", json!(true)),
+        ("seconds", json!(2.0)),
+        ("seconds", json!(-1)),
+        ("microseconds", json!(1_000_000)),
+        ("microseconds", json!("3")),
+    ] {
+        let mut bad = good.clone();
+        bad["user"][field] = replacement;
+        assert!(completed_raw_wait4_cpu(&bad, &abi, 123, 10, 20).is_err());
+    }
+    for (field, replacement) in [
+        ("returned_pid", json!(124)),
+        ("options", json!(0)),
+        ("status", json!(1)),
+        ("observed_monotonic_ns", json!(21)),
+        ("rusage_wire_hex", json!("00")),
+    ] {
+        let mut bad = good.clone();
+        bad[field] = replacement;
+        assert!(completed_raw_wait4_cpu(&bad, &abi, 123, 10, 20).is_err());
+    }
+    let mut changed_number = good.clone();
+    changed_number["user"]["microseconds"] = json!(4);
+    assert!(completed_raw_wait4_cpu(&changed_number, &abi, 123, 10, 20).is_err());
+    let mut changed_wire = good.clone();
+    changed_wire["rusage_wire_hex"] = record([2, 4, 1, 4])["rusage_wire_hex"].clone();
+    assert!(completed_raw_wait4_cpu(&changed_wire, &abi, 123, 10, 20).is_err());
+    for values in [
+        [i64::MAX, 0, 0, 0],
+        [18_446_744_073, 0, 1, 0],
+        [0, 1_000_000, 0, 0],
+        [-1, 0, 0, 0],
+    ] {
+        assert!(completed_raw_wait4_cpu(&record(values), &abi, 123, 10, 20).is_err());
+    }
+    let mut wrong_abi = abi.clone();
+    wrong_abi["layout"]["c_long_bytes"] = json!(4);
+    assert!(completed_raw_wait4_cpu(&good, &wrong_abi, 123, 10, 20).is_err());
+    let mut wrong_nested = good.clone();
+    wrong_nested["abi"]["layout"]["timeval_offsets"]["tv_usec"] = json!(8.0);
+    assert!(completed_raw_wait4_cpu(&wrong_nested, &abi, 123, 10, 20).is_err());
+    // Coordinated high-level statements cannot alter the original supplied raw sum.
+    let forged_all_counters = 3_000_008_000_u64;
+    assert_ne!(
+        completed_raw_wait4_cpu(&good, &abi, 123, 10, 20).unwrap(),
+        forged_all_counters
+    );
 }

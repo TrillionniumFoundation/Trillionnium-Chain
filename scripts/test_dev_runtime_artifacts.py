@@ -64,12 +64,12 @@ class ArtifactBoundTests(unittest.TestCase):
         self.assertEqual(loop.schemas(self.identity), (loop.ARTIFACT_ADMISSION, loop.ARTIFACT_DELIVERY))
         self.assertIn("dev_runtime_artifacts.py", loop.chain_sources(self.identity))
 
-    def test_prepare_and_live_recheck_use_owned_v5_and_actual_bytes(self):
+    def test_prepare_and_live_recheck_use_raw_owned_v7_and_actual_bytes(self):
         with patch.object(intake, "preflight") as preflight:
             job = self.prepare()
         preflight.assert_called_once()
         terms = evaluation.read(job / "ADMISSION.json")
-        self.assertEqual(terms["schema"], loop.OWNED_ARTIFACT_ADMISSION)
+        self.assertEqual(terms["schema"], loop.RAW_OWNED_ARTIFACT_ADMISSION)
         self.assertEqual(loop.check_terms(job, terms, live=True), self.pin)
         (self.runtime_root / "pkg/module.py").write_bytes(b"x = 2\n")
         with self.assertRaisesRegex(ValueError, "bytes or inventory differ"):

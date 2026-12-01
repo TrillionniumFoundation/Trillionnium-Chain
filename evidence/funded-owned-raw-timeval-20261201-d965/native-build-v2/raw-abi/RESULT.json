@@ -1,0 +1,95 @@
+{
+  "actual_C_layout_matches": true,
+  "actual_c_layout": {
+    "c_int_bytes": 4,
+    "c_long_bytes": 8,
+    "pointer_bytes": 8,
+    "rusage_bytes": 144,
+    "rusage_offsets": {
+      "ru_idrss": 48,
+      "ru_inblock": 88,
+      "ru_isrss": 56,
+      "ru_ixrss": 40,
+      "ru_majflt": 72,
+      "ru_maxrss": 32,
+      "ru_minflt": 64,
+      "ru_msgrcv": 112,
+      "ru_msgsnd": 104,
+      "ru_nivcsw": 136,
+      "ru_nsignals": 120,
+      "ru_nswap": 80,
+      "ru_nvcsw": 128,
+      "ru_oublock": 96,
+      "ru_stime": 16,
+      "ru_utime": 0
+    },
+    "timeval_bytes": 16,
+    "timeval_offsets": {
+      "tv_sec": 0,
+      "tv_usec": 8
+    }
+  },
+  "c_source_sha256": "63c55b7ef743b914634abbec0dbfe8f9719f8f9944d8a9abc76621081ceafccc",
+  "compile": {
+    "command": [
+      "/usr/bin/x86_64-linux-gnu-gcc-15",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "/tmp/chain-raw-owned-cost-20261201-d965/evidence/funded-owned-raw-timeval-20261201-d965/rusage_layout.c",
+      "-o",
+      "/tmp/chain-raw-native-build-20261201-d965-v2/raw-abi/rusage-layout"
+    ],
+    "returncode": 0,
+    "wall_ns": 28146210
+  },
+  "compiler": "/usr/bin/x86_64-linux-gnu-gcc-15",
+  "compiler_version": "x86_64-linux-gnu-gcc-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "funded_execution_qualified": false,
+  "native_payment_qualified": false,
+  "probe_binary_sha256": "e7d9f2048d3dbfb3ba64c13d2083b711ada9b0b8a005cea8726cf01bc5d254f7",
+  "probe_returncode": 0,
+  "production_activation": false,
+  "python": "/usr/bin/python3.14",
+  "python_helper_sha256": "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998",
+  "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "raw_cpu_provenance_authenticated": false,
+  "runtime_abi": {
+    "byteorder": "little",
+    "glibc_version": "2.43",
+    "layout": {
+      "c_int_bytes": 4,
+      "c_long_bytes": 8,
+      "pointer_bytes": 8,
+      "rusage_bytes": 144,
+      "rusage_offsets": {
+        "ru_idrss": 48,
+        "ru_inblock": 88,
+        "ru_isrss": 56,
+        "ru_ixrss": 40,
+        "ru_majflt": 72,
+        "ru_maxrss": 32,
+        "ru_minflt": 64,
+        "ru_msgrcv": 112,
+        "ru_msgsnd": 104,
+        "ru_nivcsw": 136,
+        "ru_nsignals": 120,
+        "ru_nswap": 80,
+        "ru_nvcsw": 128,
+        "ru_oublock": 96,
+        "ru_stime": 16,
+        "ru_utime": 0
+      },
+      "timeval_bytes": 16,
+      "timeval_offsets": {
+        "tv_sec": 0,
+        "tv_usec": 8
+      }
+    },
+    "machine": "x86_64",
+    "schema": "trnm-linux-glibc-lp64-rusage-v1",
+    "system": "linux"
+  },
+  "schema": "trnm-raw-wait4-c-header-abi-observation-v1"
+}

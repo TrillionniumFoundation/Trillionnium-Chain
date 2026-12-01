@@ -1,0 +1,65 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "/tmp/chain-raw-wait4-20261201-d965/build_native_v2.py"
+    ],
+    "created_unix_ms": 1796094988145,
+    "cwd": "/tmp/chain-raw-owned-cost-20261201-d965",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a22f9a8f71-4d5a-43f",
+    "idempotency_key": "chain-raw-timeval-readonly-domain-fixed-native-build-d965-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a22f9a8f71-4d5a-43f",
+    "request_digest": "c8255d0103967520df28bac081b56c07d96c23cffb7adea8d650a3fcc4c82f4b",
+    "request_fingerprint": 14422035640660425000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a22f9a8f71-4d5a-43f"
+  },
+  "launch": null,
+  "retried_launch": false,
+  "reused": true,
+  "status": {
+    "at_unix_ms": 1796095005383,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a22f9a8f71-4d5a-43f",
+    "launch_nonce": "6e2ed1a795418e07c7994d51a260e73b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4601,
+        "stored": 4601
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}
