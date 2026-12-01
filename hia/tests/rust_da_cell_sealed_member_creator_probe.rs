@@ -70,11 +70,23 @@ fn hia_creator_original_verifier() {
     let fixture = Fixture::new();
     let declared = &fixture.closure.files()[1];
     assert_eq!(declared.payload_bytes,32847);
-    let observed = verify_sealed_member(&file, declared, deadline(), &AtomicBool::new(false)).unwrap();
-    assert_eq!(offset(),0);
-    assert_eq!(creator_description(&file),before);
+    let outcome = verify_sealed_member(&file, declared, deadline(), &AtomicBool::new(false));
     let credentials = creator_principal();
     let r = credentials.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+    let observed = match outcome {
+        Ok(digest) => digest,
+        Err(CellErrorV1::Invalid("sealed loader complete payload digest")) => {
+            assert_eq!(offset(), 0);
+            assert_eq!(creator_description(&file), before);
+            println!("HIA_CREATOR_REJECT {} {} sealed loader complete payload digest",
+                     creator_hex(&before), r);
+            // Exact original rejection. The stock parser is strictly below this return.
+            return;
+        }
+        Err(other) => panic!("unexpected original verifier error: {other}"),
+    };
+    assert_eq!(offset(),0);
+    assert_eq!(creator_description(&file),before);
     println!("HIA_CREATOR_VERIFY {} {} {}", creator_hex(&before),r,creator_hex(&observed));
     let (root, good, bad) = creator_parser_contracts(&fixture.closure);
     for (stock, image) in [
@@ -107,6 +119,72 @@ fn hia_creator_original_verifier() {
     }
 }
 
+fn creator_control_file(byte_source: &File, extent: u64, mode: Mode, seals: SealFlags,
+                        mismatch: bool) -> File {
+    let test_file = File::from(memfd_create("trnm-cell-creator-refusal-fixture",
+        MemfdFlags::CLOEXEC | MemfdFlags::ALLOW_SEALING | MemfdFlags::NOEXEC_SEAL).unwrap());
+    test_file.set_len(extent).unwrap();
+    if mismatch {
+        // The frozen original pre-seal test changes this one same byte.
+        let mut buffer = [0u8; 4096];
+        let mut offset = 0;
+        while offset < extent {
+            let n = (extent-offset).min(buffer.len() as u64) as usize;
+            byte_source.read_exact_at(&mut buffer[..n],offset).unwrap();
+            if offset == 0 {
+                assert_ne!(buffer[0],b'!');
+                buffer[0]=b'!';
+            }
+            test_file.write_all_at(&buffer[..n],offset).unwrap();
+            offset += n as u64;
+        }
+    }
+    fchmod(&test_file,mode).unwrap();
+    fcntl_add_seals(&test_file,seals).unwrap();
+    test_file
+}
+
+fn creator_run_image(image: &std::ffi::OsStr, source: &File) -> std::process::Output {
+    let executable = File::open(std::env::current_exe().unwrap()).unwrap();
+    let target = executable.metadata().unwrap();
+    assert!(target.is_file() && target.mode() & 0o6000 == 0);
+    Command::new(image).env_clear().stdin(Stdio::from(source.try_clone().unwrap()))
+        .stderr(Stdio::from(executable)).output().unwrap()
+}
+
+fn creator_refusal_controls(image: &std::ffi::OsStr, source: &File, principal: &str) {
+    let bad_bytes = creator_control_file(source, 32847, Mode::RUSR, required_seals(), true);
+    let source_meta = creator_description(&bad_bytes);
+    let source_offset = || rustix::fs::seek(&bad_bytes,rustix::fs::SeekFrom::Current(0)).unwrap();
+    assert_eq!(source_offset(),0);
+    let failed = creator_run_image(image,&bad_bytes);
+    assert!(failed.status.success() && failed.stderr.is_empty());
+    let (native, receipt) = failed.stdout.split_at(40);
+    assert_ne!(&native[..16],&source_meta[..16]);
+    assert_eq!(&native[16..],&source_meta[16..]);
+    let text = std::str::from_utf8(receipt).unwrap();
+    assert!(text.contains("1 passed; 0 failed"));
+    let [line] = text.lines().filter_map(|x| x.split_once("HIA_CREATOR_REJECT ").map(|(_,body)| body))
+        .collect::<Vec<_>>().try_into().unwrap();
+    assert_eq!(line,format!("{} {} sealed loader complete payload digest",creator_hex(native),principal));
+    assert!(!text.contains("HIA_CREATOR_VERIFY ") && !text.contains("HIA_CREATOR_TENSOR "));
+    assert_eq!(source_offset(),0);
+    assert_eq!(creator_description(&bad_bytes),source_meta);
+    for (extent,mode,seals) in [
+        (32846,Mode::RUSR,required_seals()),
+        (32847,Mode::RUSR | Mode::WUSR,required_seals()),
+        (32847,Mode::RUSR,required_seals() & !SealFlags::SEAL),
+    ] {
+        let invalid = creator_control_file(source,extent,mode,seals,false);
+        let before = creator_description(&invalid);
+        let refuse = creator_run_image(image,&invalid);
+        assert_eq!(refuse.status.code(),Some(74));
+        assert!(refuse.stdout.is_empty() && refuse.stderr.is_empty());
+        assert_eq!(creator_description(&invalid),before);
+        assert_eq!(rustix::fs::seek(&invalid,rustix::fs::SeekFrom::Current(0)).unwrap(),0);
+    }
+}
+
 fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
     for (stock,var) in [("direct","TRNM_TEST_M09_CREATOR_DIRECT"),
                         ("selfhost","TRNM_TEST_M09_CREATOR_SELFHOST")] {
@@ -122,12 +200,8 @@ fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
         let (readback, refusal_position) = creator_parser_check(
             &tensor_root, &good, &bad, &mut accepted, &mut rejected);
         let expected_tensor = creator_parser_record(readback, refusal_position);
-        let executable = File::open(std::env::current_exe().unwrap()).unwrap();
-        let target = executable.metadata().unwrap();
-        assert!(target.is_file() && target.mode() & 0o6000 == 0);
         let before = creator_principal();
-        let out = Command::new(path).env_clear().stdin(Stdio::from(file.try_clone().unwrap()))
-            .stderr(Stdio::from(executable)).output().unwrap();
+        let out = creator_run_image(&path,&file);
         assert!(out.status.success() && out.stderr.is_empty(),
                 "creator failed {:?} {:?}",out.status,String::from_utf8_lossy(&out.stdout));
         let (receipt,raw) = out.stdout.split_at(40);
@@ -143,9 +217,11 @@ fn observe_hia_memfd_creator(bundle: &CellSealedLoaderBundleV1<'_>) {
             .filter_map(|x| x.split_once("HIA_CREATOR_TENSOR ").map(|(_, body)| body))
             .collect::<Vec<_>>();
         assert_eq!(tensor_rows, [format!("direct {expected_tensor}"), format!("selfhost {expected_tensor}")]);
+        creator_refusal_controls(&path,&file,&principal);
         assert_eq!(creator_principal(),before);
         assert_eq!(original_offset(),0);
         assert_eq!(creator_description(&file),original);
+        println!("HIA_CREATOR_REFUSALS {stock} digest mode seals extent");
         println!("HIA_CREATOR_CASE {stock} {} {}",source.payload_bytes(),creator_hex(&source.payload_sha512()));
         println!("HIA_CREATOR_TENSOR_CASE {stock} {expected_tensor}");
     }

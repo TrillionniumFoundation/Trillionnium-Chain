@@ -40,3 +40,16 @@ bounded requests; successful parsing exercises real kernel EOF. The
 older original borrowed reader on the source provides the independent
 accepted/rejected reference, and the new descriptor's identity, seals,
 kernel offset and real/effective process credentials remain unchanged.
+
+The original test for pre-seal copied-byte corruption also runs unchanged
+in the one original locked build, checking digest refusal, no partial
+published bundle and closure of its unpublished descriptors. Each stock
+creator receives a private fixture copy with that same one changed byte
+and unchanged extent, mode and seals. The unchanged original verifier
+rejects the same new open description passed from the native creator
+with its complete-payload digest error. No verifier-success or parser
+marker may follow; the subprocess is reaped and no new descriptor is
+returned to the parent. A wrong extent, wrong mode or a missing required
+seal is rejected by the unchanged native creator before any result is
+emitted. These controls change no original descriptor and are not a
+production failure-injection or runtime option.

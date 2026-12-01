@@ -53,7 +53,12 @@ def verify(test, root, binary):
                   "--nocapture","--test-threads=1"],cwd=root,env=env,timeout=45)
     test.assertIn(b"1 passed; 0 failed",observed.stdout)
     test.assertEqual(observed.stderr,b"")
-    rows, tensors = {}, {}
+    original_refusal=run([binary,"--exact","cell::residency::sealed_loader::tests::"
+                          "copied_byte_corruption_is_rejected_by_postseal_full_hash_without_partial_bundle",
+                          "--nocapture","--test-threads=1"],cwd=root,env=env,timeout=45)
+    test.assertIn(b"1 passed; 0 failed",original_refusal.stdout)
+    test.assertEqual(original_refusal.stderr,b"")
+    rows, tensors, refusals = {}, {}, set()
     for line in observed.stdout.splitlines():
         if b"HIA_CREATOR_CASE " in line:
             stock,extent,digest=line.split(b"HIA_CREATOR_CASE ",1)[1].split()
@@ -74,6 +79,14 @@ def verify(test, root, binary):
             test.assertEqual((index,count,extent,refusal),(b"1",b"1",b"32847",b"75"))
             tensors[key] = [value.decode("ascii") for value in
                             (contract,model,index,count,extent,sha,refusal)]
+        if b"HIA_CREATOR_REFUSALS " in line:
+            stock, *cases = line.split(b"HIA_CREATOR_REFUSALS ",1)[1].split()
+            key = stock.decode("ascii")
+            test.assertIn(key,STOCKS)
+            test.assertNotIn(key,refusals)
+            test.assertEqual(cases,[b"digest",b"mode",b"seals",b"extent"])
+            refusals.add(key)
+    test.assertEqual(refusals,set(STOCKS))
     test.assertEqual(set(tensors),set(STOCKS))
     test.assertEqual(tensors["direct"],tensors["selfhost"])
     test.assertEqual(set(rows),set(STOCKS))
@@ -85,4 +98,7 @@ def verify(test, root, binary):
             "original_memfd_creator_content_sha512":rows["direct"].decode("ascii"),
             "sealed_member_creator_image_sha256":IMAGE,
             "created_memfd_original_tensor_stock_crossings":4,
+            "created_memfd_original_digest_refusals":len(refusals),
+            "created_memfd_no_output_physical_refusals_per_stock":3,
+            "original_file_to_seal_failure_fixture":"PASS",
             "created_memfd_original_tensor_exact_readback":tensors["direct"]}
