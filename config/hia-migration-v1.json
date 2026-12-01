@@ -5188,6 +5188,19 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-metadata",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Separate fixed Linux x86-64 metadata-only native.sqlite relay. Both stock emitter paths bind the held directory and current ordinary file identity against the exact original warm and cold Node lifecycle, without file content access, size-profile fallback, database authority, or production routing.",
+      "sources": [
+        "hia/platform/sqlite_node_metadata/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_sqlite_node_metadata.py",
+        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+      ]
+    },
+    {
       "id": "platform/host-checkpoint",
       "node_integration_complete": false,
       "retirement_accepted": false,

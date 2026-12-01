@@ -523,7 +523,12 @@ class ComponentPartitions(unittest.TestCase):
                     if value.split(".")[2].startswith(("test_release_", "test_sqlite_"))]
         self.assertEqual(moved, expected)
         self.assertEqual(sum(value.split(".")[2].startswith("test_release_") for value in moved), 31)
-        self.assertEqual(sum(value.split(".")[2].startswith("test_sqlite_") for value in moved), 21)
+        sqlite = [value for value in moved if value.split(".")[2].startswith("test_sqlite_")]
+        metadata = [value for value in sqlite if ".test_sqlite_node_metadata." in value]
+        self.assertEqual(metadata, [
+            "hia.tests.test_sqlite_node_metadata.SqliteNodeMetadata.test_fixed_metadata_live_and_cold_original_node"
+        ])
+        self.assertEqual(len(sqlite) - len(metadata), 21)  # Original measured cohort remains intact.
         self.assertTrue(any(".test_release_file_descriptor." in value for value in active["general-b"]))
         self.assertTrue(any(".test_task_archive_" in value for value in active["general-c"]))
         self.assertTrue(any(".test_sha256_words." in value for value in active["general-c"]))
