@@ -104,6 +104,38 @@
         "source": "src/codec/json_primitives.hepta"
       }
     ],
+    "src/node/sqlite_auth_delta_frontier.hepta": [
+      {
+        "functions": [
+          "adr_node",
+          "adr_final",
+          "adr_copy32"
+        ],
+        "source": "src/node/sqlite_auth_delta_root.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put",
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
     "src/node/sqlite_auth_delta_root.hepta": [
       {
         "functions": [

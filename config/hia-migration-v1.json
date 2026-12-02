@@ -1733,6 +1733,18 @@
       ]
     },
     {
+      "id": "node/sqlite-auth-delta-streaming-frontier",
+      "node_integration_complete": false,
+      "scope": "Pure streaming frame, up to 131072 exact original canonical rows and 33736 bytes per row, 18 retained digest slots, domain-separated original commitments and odd-suffix promotion; original callback and SQLite owner unchanged.",
+      "source": "hia/src/node/sqlite_auth_delta_frontier.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_sqlite_auth_delta_frontier_oracle.rs",
+        "hia/tests/sqlite_auth_delta_frontier_probe.py"
+      ]
+    },
+    {
       "id": "node/sqlite-auth-delta-root",
       "node_integration_complete": false,
       "scope": "Private finite 0\u20138 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
