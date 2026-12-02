@@ -1,0 +1,133 @@
+{
+  "component_input_reconstruction_only": true,
+  "full_declared_source_inventory_qualified": false,
+  "local_markdown_links_checked": [
+    "ORIGINAL_FAILURE_FRAME.txt",
+    "COMPONENT_INPUT.json",
+    "../../trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs",
+    "STATIC_BOUNDARIES.json",
+    "../../AGENTS.md",
+    "../../trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/test_observation.rs",
+    "COMPONENT_RESULT.json",
+    "component.rs",
+    "INITIAL_SETUP_FAILURE.json",
+    "LOCK_NORMALIZATION.json",
+    "TIMED_OUT_RESULT.json",
+    "TIMED_OUT_COMPONENT.stderr",
+    "REMOTE_JOBS.json",
+    "SOURCE_MAP_UPDATE.json",
+    "LOCAL_CHECKS.json"
+  ],
+  "node_compiled": false,
+  "results": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_ns": 48986398,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 172,
+        "sha256": "e410feb128bdd51a62da44c4b7f8bfa570a14b2338d8e59a49e7806f1b544bec",
+        "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-pq-failure-phases-20261202-17dd\", \"remote_policy_mutated\": false}\n"
+      }
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_pq_corpus_current_v2.py",
+        "-v"
+      ],
+      "elapsed_ns": 175877895,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 2599,
+        "sha256": "5fb79777d37cd31eb85fb2bf21ce790fcd40ec8184574eb34bc27a4256624b3e",
+        "text": "test_changed_source_cannot_reuse_reviewed_pins (test_pq_corpus_current_v2.CurrentCorpusTests.test_changed_source_cannot_reuse_reviewed_pins) ... ok\ntest_current_map_symlink_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_current_map_symlink_refuses) ... ok\ntest_duplicate_json_key_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_duplicate_json_key_refuses) ... ok\ntest_frozen_corpus_tampering_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_frozen_corpus_tampering_refuses) ... ok\ntest_frozen_guard_source_tampering_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_frozen_guard_source_tampering_refuses) ... ok\ntest_map_changed_during_inspection_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_map_changed_during_inspection_refuses) ... ok\ntest_missing_or_extra_addition_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_missing_or_extra_addition_refuses) ... ok\ntest_missing_original_source_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_missing_original_source_refuses) ... ok\ntest_new_nested_pq_source_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_new_nested_pq_source_refuses) ... ok\ntest_original_v1_entry_still_refuses_changed_source (test_pq_corpus_current_v2.CurrentCorpusTests.test_original_v1_entry_still_refuses_changed_source) ... ok\ntest_qualification_cannot_be_promoted (test_pq_corpus_current_v2.CurrentCorpusTests.test_qualification_cannot_be_promoted) ... ok\ntest_reports_are_recomputed_against_current_source (test_pq_corpus_current_v2.CurrentCorpusTests.test_reports_are_recomputed_against_current_source) ... ok\ntest_reviewed_current_fixture_remains_hold (test_pq_corpus_current_v2.CurrentCorpusTests.test_reviewed_current_fixture_remains_hold) ... ok\ntest_source_and_checkout_symlinks_refuse (test_pq_corpus_current_v2.CurrentCorpusTests.test_source_and_checkout_symlinks_refuse) ... ok\ntest_supplied_self_hash_cannot_replace_independent_snapshot (test_pq_corpus_current_v2.CurrentCorpusTests.test_supplied_self_hash_cannot_replace_independent_snapshot) ... ok\ntest_unchanged_source_cannot_be_relabelled_as_replacement (test_pq_corpus_current_v2.CurrentCorpusTests.test_unchanged_source_cannot_be_relabelled_as_replacement) ... ok\ntest_unreviewed_replacement_roster_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_unreviewed_replacement_roster_refuses) ... ok\ntest_wrong_original_blob_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_wrong_original_blob_refuses) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.056s\n\nOK\n"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_ns": 58971113,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 35,
+        "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+        "text": "distributed source inventory: PASS\n"
+      }
+    },
+    {
+      "argv": [
+        "python",
+        "/tmp/chain-pq-failure-phases-17dd/evidence/pq-failure-phase-detail-20261202-17dd/prepare_component.py",
+        "/tmp/chain-pq-failure-phases-17dd",
+        "/tmp/pq-phase-component-restored-17dd"
+      ],
+      "elapsed_ns": 44939254,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 439,
+        "sha256": "e39459cb3a9735f1959f7ad505d82cf41d0ee5e320b258558013f7aaa737bf52",
+        "text": "{\"schema\": \"trnm-pq-phase-component-reproduction-v1\", \"output\": \"/tmp/pq-phase-component-restored-17dd\", \"source_sha256\": \"0dd1b76f37e62a786eb45d1d96e81a7be752bd713732ae4bfb6c27707da72e06\", \"input_sha256\": \"073fc0caef732a8be5ec1981b46ebe747e4386e52e528ba01d89d706443e8fe9\", \"exact_source_functions\": 5, \"exact_source_tests\": 5, \"resolved_registry_packages\": 21, \"original_zip_reverified\": false, \"native_node_or_cas_qualification\": false}\n"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_ns": 13198521,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    }
+  ],
+  "retained_native_component_controls_rerun": false,
+  "schema": "trnm-pq-failure-phase-local-checks-v1",
+  "source_hashes": {
+    "config/pon/pq-corpus-current-source-v2.json": "85272ed0e838b2f5f6f898fe804beccae67f9e82f18a0f68a642cd16c30ae0ce",
+    "scripts/ci/pq_corpus_current_v2.py": "00c4237d6f9e088594ba68e3373908c0b8cbf7ed497bac3c2ccb3c723d0af9cb",
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs": "0dd1b76f37e62a786eb45d1d96e81a7be752bd713732ae4bfb6c27707da72e06"
+  }
+}

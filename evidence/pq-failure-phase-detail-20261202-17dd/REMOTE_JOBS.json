@@ -1,0 +1,206 @@
+{
+  "schema": "trnm-pq-phase-component-remote-jobs-v1",
+  "final_job_id": "1a237438e74-e37d-677",
+  "final_offline_env": {
+    "CARGO_NET_OFFLINE": "true"
+  },
+  "final_hard_timeout_seconds": 60,
+  "final_process_log": {
+    "audit_recorded": true,
+    "job_id": "1a237438e74-e37d-677",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b227072696f725f72656365697074735f707265736572766564223a20222f707269766174652f746d702f636861696e2d70712d70686173652d636f6d706f6e656e742d313764642d7265736f6c7665642f6265666f72652d6f66666c696e652d726573756d65222c20226f66666c696e65223a20747275657d0a7b2273746570223a2022636f6d70696c6572222c2022657869745f636f6465223a20302c2022656c61707365645f6e73223a20373331363735307d0a7b2273746570223a20226665746368222c2022657869745f636f6465223a20302c2022656c61707365645f6e73223a2033343738303235307d0a7b2273746570223a2022636f6d706f6e656e74222c2022657869745f636f6465223a20302c2022656c61707365645f6e73223a20343131333132303833347d0a",
+      "eof": true,
+      "next_offset": 305,
+      "offset": 0,
+      "size": 305,
+      "text": "{\"prior_receipts_preserved\": \"/private/tmp/chain-pq-phase-component-17dd-resolved/before-offline-resume\", \"offline\": true}\n{\"step\": \"compiler\", \"exit_code\": 0, \"elapsed_ns\": 7316750}\n{\"step\": \"fetch\", \"exit_code\": 0, \"elapsed_ns\": 34780250}\n{\"step\": \"component\", \"exit_code\": 0, \"elapsed_ns\": 4113120834}\n"
+    }
+  },
+  "prior_timeout": {
+    "at_unix_ms": 1796223355339,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 124,
+    "job_id": "1a2373fe90d-e37d-637",
+    "launch_nonce": "6a2da3908003d52e3b61ba08f044046e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 121,
+        "stored": 121
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "timed_out",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": true
+  },
+  "prior_timeout_log": {
+    "audit_recorded": true,
+    "job_id": "1a2373fe90d-e37d-637",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2273746570223a2022636f6d70696c6572222c2022657869745f636f6465223a20302c2022656c61707365645f6e73223a20383430373038347d0a7b2273746570223a20226665746368222c2022657869745f636f6465223a20302c2022656c61707365645f6e73223a2038373235353034383636377d0a",
+      "eof": true,
+      "next_offset": 121,
+      "offset": 0,
+      "size": 121,
+      "text": "{\"step\": \"compiler\", \"exit_code\": 0, \"elapsed_ns\": 8407084}\n{\"step\": \"fetch\", \"exit_code\": 0, \"elapsed_ns\": 87255048667}\n"
+    }
+  },
+  "read_only_probe_unknown": {
+    "job_id": "1a2372dee6d-e37d-561",
+    "idempotency_key": "chain-pq-phase-dependency-readonly-probe-17dd-20261202",
+    "host": "desktop",
+    "state": "launch_unknown",
+    "reconciled_with_same_key": true,
+    "completion_not_observed": true,
+    "build_requested": false
+  },
+  "final_status": {
+    "at_unix_ms": 1796223508425,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a237438e74-e37d-677",
+    "launch_nonce": "9efe9b3086c2b74833ceaeb3336bec9a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 305,
+        "stored": 305
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "format_status": {
+    "at_unix_ms": 1796222503011,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a237344741-e37d-5af",
+    "launch_nonce": "d7b5502ce5c0f1ddbff7c2ef7d516a1a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "initial_setup_status": {
+    "at_unix_ms": 1796222966441,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 101,
+    "job_id": "1a2373b594d-e37d-603",
+    "launch_nonce": "3de5ac1e13b1297ce13de1ada1bcfc3a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 121,
+        "stored": 121
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "format_source_sha256": "0dd1b76f37e62a786eb45d1d96e81a7be752bd713732ae4bfb6c27707da72e06"
+}

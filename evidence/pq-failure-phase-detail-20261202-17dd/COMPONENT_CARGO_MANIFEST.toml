@@ -1,0 +1,17 @@
+[package]
+name = "trnm-pq-failure-phase-component"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "component.rs"
+
+[dependencies]
+serde_json = "=1.0.149"
+sha2 = "=0.10.9"
+
+[workspace]
+
+[lints.rust]
+warnings = "deny"

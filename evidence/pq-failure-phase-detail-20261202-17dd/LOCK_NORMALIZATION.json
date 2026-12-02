@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/cargo",
+    "update",
+    "--offline",
+    "--workspace"
+  ],
+  "dependencies_match_original_lock": true,
+  "elapsed_ns": 54394500,
+  "exit_code": 0,
+  "node_compiled": false,
+  "packages_after": 22,
+  "packages_before": 26,
+  "resolved_lock_sha256": "cd032d38ce8c9efa05294e963a27e6062642e5f9d59c444ce104e5dad0ece141",
+  "schema": "trnm-pq-component-lock-normalization-v1",
+  "seed_lock_sha256": "ea74f9848060b3716581924fe667fe8361a55bbe40472f39f72ad8aa5a9c0635",
+  "stderr": "     Locking 0 packages to latest compatible versions\n    Removing cc v1.2.59\n    Removing find-msvc-tools v0.1.9\n    Removing sha2-asm v0.6.4\n    Removing shlex v1.3.0\nnote: pass `--verbose` to see 10 unchanged dependencies behind latest\n",
+  "stdout": ""
+}
