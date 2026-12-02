@@ -4469,6 +4469,18 @@
       ]
     },
     {
+      "id": "worker-agent/persisted-ack-slots",
+      "node_integration_complete": false,
+      "scope": "Bounded two-slot retained Worker acknowledgement reverse recovery. Both native backends select original owned receipts, gate lazy commit-before-reveal normalization and stop after both slots in six unchanged file-backed original fixtures. The retained owner still loads and filters rows by task, owns strings and errors, and alone handles production recovery.",
+      "source": "hia/src/worker_agent/persisted_ack_slots.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_persisted_ack_slots.py",
+        "hia/tests/rust_worker_persisted_ack_slots.rs"
+      ]
+    },
+    {
       "id": "worker-agent/persisted-ack-span",
       "node_integration_complete": false,
       "scope": "Bounded native original Worker persisted ACK outer Unicode trim and paired escaped quote unwrapping as one owned UTF-8 span. Both native backends feed their span results to six unchanged file-backed original journal fixtures; the original still handles journal reads, task ordering, opaque fallback and all authority. No production routing.",
@@ -4887,6 +4899,7 @@
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
         "worker-agent/persisted-ack-span",
+        "worker-agent/persisted-ack-slots",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",

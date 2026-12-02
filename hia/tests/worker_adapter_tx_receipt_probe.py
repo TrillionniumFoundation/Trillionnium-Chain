@@ -58,7 +58,8 @@ def prepare(root, attempt_matrix=b"", *, ack_spans=False):
         raise ValueError("non-observer old source change")
     if ack_spans:
         from hia.tests import worker_persisted_ack_span as ack
-        overlay = ack.overlay(overlay)
+        from hia.tests import worker_persisted_ack_slots as slots
+        overlay = slots.overlay(ack.overlay(overlay))
     (root/MAIN).write_bytes(overlay + attempt_matrix)
     return main.decode(),overlay + attempt_matrix,tests
 
@@ -146,6 +147,7 @@ def records(binary, root, name, frames=None):
 def verify(test):
     from hia.tests import worker_attempt_transition_matrix as attempts
     from hia.tests import worker_persisted_ack_span as ack
+    from hia.tests import worker_persisted_ack_slots as slots
 
     with tempfile.TemporaryDirectory(prefix="trnm-original-worker-tx-") as tmp:
         root = Path(tmp)
@@ -167,6 +169,7 @@ def verify(test):
         test.assertTrue(any(b"'status': 'accepted'" in raw and value==b"facebeef" for raw,value in actual))
         attempts.verify(binary, root)
         ack.verify(binary, root)
+        slots.verify(binary, root)
         test.assertEqual((root/MAIN).read_bytes(),overlay)
         test.assertEqual((root/TESTS).read_bytes(),unmodified_tests)
         test.assertEqual(sha256(binary.read_bytes()).hexdigest(),old_binary)

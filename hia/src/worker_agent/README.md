@@ -125,6 +125,23 @@ priority, literal opaque fallback and filesystem/error semantics.
 Oversized original text is kept intact. No production route or new
 receipt acceptance rule is enabled.
 
+### Reverse recovery slot latch
+
+[`persisted_ack_slots.hepta`](persisted_ack_slots.hepta) receives three
+bounded one-byte masks after the original matching-task gate: already-filled
+slots, requested missing slots, and present normalized candidates. The two
+bits represent commit and reveal in that order. It rejects a filled pair,
+incorrect requested mask, or candidate in an already-filled slot. Success
+writes accepted mask, next missing mask, and a 0/1 done bit. Statuses 1
+(invalid) and 2 (short output) leave input, output and scratch untouched.
+
+The disposable original reverse resolver consumes both stocks' decisions after
+real file-backed rows: eight matching rows, fourteen original normalization
+calls in their original order, no extra older/nonmatching work. The retained
+owner still reads the whole journal under its existing errors and bounds,
+owns selected strings and opaque fallbacks, and alone handles production
+recovery. No new acceptance rule or file/receipt authority is introduced.
+
 ## Adapter retry decision
 
 [`adapter_retry_policy.hepta`](adapter_retry_policy.hepta) ports the original
