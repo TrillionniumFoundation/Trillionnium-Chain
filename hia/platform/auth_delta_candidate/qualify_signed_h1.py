@@ -89,6 +89,52 @@ BODY = b'''
         "cancel_cold":cuts,"record_sha256":cold.0,"warm_table_digests":want.1,"cold_table_digests":cold.1}));
 }
 '''
+BAD_BODY = b'''
+    assert_eq!(initial.len(),12);
+    let clean=|node:&Node| {
+        assert_eq!(node.active().unwrap(),(settings.genesis(),0));
+        assert_eq!(tables(node),initial);
+        assert!(super::native_authenticated::load(&node.db,id).is_err());
+    };
+    clean(&held);
+    DELTA_PHASE.with(|phase|phase.set((0,false)));
+    let cancelled=held.admit_work_checked_with_progress(
+        WorkCheckedPacket::verify(packet.clone()).unwrap(),100_000,&|point| {
+            if point==ExecutionProgress::BeforeDurableCommit &&
+               DELTA_PHASE.with(|phase|phase.get()==(1,true)) {
+                return Err("PUBLIC_REQUEST_CANCELLED".into());
+            }
+            Ok(())
+        }).unwrap_err();
+    assert_eq!(cancelled.to_string(),"PUBLIC_REQUEST_CANCELLED");
+    assert!(!cancelled.requires_owner_stop());
+    assert_eq!(DELTA_PHASE.with(|phase|phase.get()),(1,false));
+    clean(&held);
+    drop(held);
+    held=open(held_dir.path());
+    clean(&held);
+    let cancel_cold=tables(&held);
+
+    DELTA_PHASE.with(|phase|phase.set((0,false)));
+    let refused=held.admit(&packet,100_000).unwrap_err();
+    assert_eq!(refused.to_string(),"NATIVE_AUTH_DELTA_CANDIDATE_INTEGRITY");
+    assert_eq!(refused.kind(),crate::error::ErrorKind::LocalStructure);
+    assert!(refused.requires_owner_stop());
+    assert_eq!(DELTA_PHASE.with(|phase|phase.get()),(1,false));
+    clean(&held);
+    let warm=tables(&held);
+    drop(held);
+    let cold=open(held_dir.path());
+    clean(&cold);
+    println!("{}",serde_json::json!({
+        "schema":"trnm.auth-node-signed-h1-bad-embedded-dtr2.v1",
+        "block":hex::encode(id), "cancel":cancelled.to_string(),"cancel_delta_pulses":1,
+        "refusal":refused.to_string(),"refuse_delta_pulses":1,
+        "owner_stop":true,"initial":initial,"cancel_cold":cancel_cold,
+        "refuse_warm":warm,"refuse_cold":tables(&cold)
+    }));
+}
+'''
 LIB_SUFFIX = b'''
 #[doc(hidden)]
 pub fn run_isolated_auth_delta_signed_h1_qualification() {
@@ -112,13 +158,19 @@ def append(tree, path, suffix):
     file.write_bytes(before + suffix)
 
 
-def run(receipt):
+def run(receipt, *, bad_embedded_dtr2=False):
     module = NODE / "src/store/qualify_auth_signed_h1.rs"
     store = NODE / "src/store.rs"
     auth = STORE / "native_authenticated.rs"
     leaf = frozen(SIGNED).split(b"fn private_native_auth_dtr2_signed_h1_streams_a_real_wide_row() {", 1)[1]
     _, rest = leaf.split(ANCHOR)
     common = ANCHOR + rest.split(b"    let wide_count=")[0]
+    body = BODY
+    if bad_embedded_dtr2:
+        marker = b"    assert_eq!(old.admit(&packet,100_000).unwrap(),id);\n"
+        need(common.count(marker) == 1, "wrong frozen pre-admission anchor")
+        common = common.split(marker, 1)[0]
+        body = BAD_BODY
     table_helper = frozen(TABLES).split(b"struct OwnerWitness {")[0].replace(
         b"use std::sync::atomic::Ordering;\n", b"")
     example = b"""fn main() {
@@ -129,9 +181,10 @@ def run(receipt):
     module_bytes = b"use super::*;\nuse trnm_crypto_primitives::{sign_hex, signing_key_from_hex};\n" \
         b"use trnm_protocol::pon_wire::Envelope;\n" \
         b"use trnm_crypto_primitives::qualified_work_task::verify_development_admission;\n" \
-        + table_helper + TRACE + b"pub(crate) fn run() {\n" + common + BODY
+        + table_helper + TRACE + b"pub(crate) fn run() {\n" + common + body
     results = {}
-    for mode, call in (("original", CALL), ("candidate", SELECT)):
+    routes = (("candidate", SELECT),) if bad_embedded_dtr2 else (("original", CALL), ("candidate", SELECT))
+    for mode, call in routes:
         tree = Path(receipt[mode])
         root = tree.parent
         need(tree.name == mode and root.name.startswith("trnm-auth-node-candidate-")
@@ -156,8 +209,8 @@ def run(receipt):
 
 
 if __name__ == "__main__":
-    need(len(sys.argv) == 1, "pass the exact preparer receipt on stdin")
+    need(sys.argv[1:] in ([], ["--bad-embedded-dtr2"]), "pass the exact preparer receipt on stdin")
     receipt = json.load(sys.stdin)
     need(receipt["schema"] == "trnm.auth-node-source-candidate.v1" and
          receipt["package"]["original_qualification"] == BASE, "wrong source receipt")
-    print(json.dumps(run(receipt), sort_keys=True))
+    print(json.dumps(run(receipt, bad_embedded_dtr2=len(sys.argv) == 2), sort_keys=True))
