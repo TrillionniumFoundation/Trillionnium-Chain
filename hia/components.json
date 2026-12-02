@@ -43,6 +43,14 @@
         "functions": ["sb_copy_digest"]
       }
     ],
+    "src/worker_agent/adapter_tx_receipt.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      }
+    ],
     "src/worker_agent/adapter_error_truncate.hepta": [
       {
         "source": "src/codec/json_primitives.hepta",

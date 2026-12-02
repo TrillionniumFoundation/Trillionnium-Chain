@@ -9,6 +9,7 @@ import tomllib
 import unittest
 
 from hia.tests.native_support import NativeModule
+from hia.tests import worker_adapter_tx_receipt_probe as receipt_probe
 from hia.tests.test_worker_audit_active_scope import active_block
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -132,6 +133,8 @@ class WorkerAdapterRetryPolicy(unittest.TestCase):
                     call.require_returned()
                     self.assertEqual((call.value, tuple(call.arguments)),
                                      (0, (frame, want[:8] + bytes([retry]) + OUTPUT[9:], SCRATCH)), v)
+
+        receipt_probe.verify(self)
 
     def test_no_partial_output_on_refusal(self):
         valid = struct.pack("<QIIB", 2, 2, 3, 1)

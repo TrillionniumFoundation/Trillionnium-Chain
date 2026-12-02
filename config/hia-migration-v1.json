@@ -4366,6 +4366,18 @@
       ]
     },
     {
+      "id": "worker-agent/adapter-tx-receipt",
+      "node_integration_complete": false,
+      "scope": "Portable bounded active Worker transaction receipt parser with exact ordered legacy Unicode normalization, priority and token fallback. Frozen original persisted acknowledgement caller and exact active parser are the oracle. No transaction authority, execution, production routing or receipt acceptance decision.",
+      "source": "hia/src/worker_agent/adapter_tx_receipt.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_adapter_tx_receipt_probe.py",
+        "hia/tests/rust_worker_adapter_tx_receipt.rs"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-retry-policy",
       "node_integration_complete": false,
       "scope": "Worker transaction/LLM full-width saturating exponential backoff and LLM retry-limit decision. Adapter execution, timers, retry configuration and production dispatch remain original.",
@@ -4745,6 +4757,7 @@
         "worker-agent/audit-fingerprint-key",
         "worker-agent/adapter-error-truncate",
         "worker-agent/adapter-retry-policy",
+        "worker-agent/adapter-tx-receipt",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",
