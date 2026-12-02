@@ -2602,6 +2602,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-verifier-native-read",
+      "node_integration_complete": false,
+      "scope": "Fixed same-description exact positional verifier block read in the archived old owner. Original input verification, digest control, timing, cleanup and external authority remain unchanged.",
+      "source": "hia/src/data_availability/cell_sealed_verifier_read_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_verifier_read_probe.py",
+        "hia/tests/rust_da_cell_sealed_verifier_read_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-native-write",
       "node_integration_complete": false,
       "scope": "Bounded native writing on the same original still-unsealed anonymous copy description under the exact archived Rust owner. Original file creation, deadlines, seals, verification, cleanup and publication remain Rust.",
@@ -4782,6 +4794,7 @@
         "data-availability/cell-sealed-member-native-finalize",
         "data-availability/cell-sealed-member-native-rewind",
         "data-availability/cell-sealed-member-native-write",
+        "data-availability/cell-sealed-verifier-native-read",
         "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-sealed-content-join",
         "data-availability/cell-resident-task-usage",
