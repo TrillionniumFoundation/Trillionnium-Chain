@@ -1504,7 +1504,7 @@
     {
       "id": "state/json_value",
       "node_integration_complete": false,
-      "scope": "Iterative JVT1 finite Value construction, decoded-key sorting/last-wins, winning-Value M06 grammar and canonical serialization; local 65536-byte/8192-node profile; existing stock JVT1 encoder also produces supported bounded typed before/after BLOBs consumed by the original Legacy/Auth admission SQL transaction in the private exact full-Node fixture; no SQL, root, progress or owner transfer; separate bounded full State projection encodes the original AuthV1 admission snapshot BLOB in the actual SQLite fixture, leaving retention and authority unchanged",
+      "scope": "Iterative JVT1 finite Value construction, decoded-key sorting/last-wins, winning-Value M06 grammar and canonical serialization; local 65536-byte/8192-node profile; existing stock JVT1 encoder also produces supported bounded typed before/after BLOBs consumed by the original Legacy/Auth admission SQL transaction in the private exact full-Node fixture; no SQL, root, progress or owner transfer; separate bounded full State projection encodes the original AuthV1 admission snapshot BLOB in the actual SQLite fixture, leaving retention and authority unchanged Separate held Auth SQLite fixture directly materializes the original inactive cold snapshot State from native typed JSON after exact native re-encode byte equality; original fallback, root, continuity and owner stay unchanged.",
       "source": "hia/src/state/json_value.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1515,7 +1515,10 @@
         "hia/tests/sqlite_admission_delta_encode_worker.py",
         "hia/tests/rust_sqlite_admission_snapshot_encode.rs",
         "hia/tests/sqlite_admission_snapshot_encode_probe.py",
-        "hia/tests/sqlite_admission_snapshot_encode_worker.py"
+        "hia/tests/sqlite_admission_snapshot_encode_worker.py",
+        "hia/tests/rust_sqlite_cold_snapshot_decode.rs",
+        "hia/tests/sqlite_cold_snapshot_decode_probe.py",
+        "hia/tests/sqlite_cold_snapshot_decode_worker.py"
       ]
     },
     {
@@ -6143,7 +6146,7 @@
       "id": "platform/mempool-node",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Production PNX1, SHA-256 and strict Ed25519 admission, actual held-disk Settings/State/View and one private PendingPreview lifecycle. Native Some/CheckedApply snapshots and incremental tree ownership preserve the original 65536/65537 delta boundary with exact original methods. Durable Node.db COMMIT, reorganization, live cancellation/ACK, generic SQL ownership and service-budget acceptance remain OPEN.",
+      "scope": "Production PNX1, SHA-256 and strict Ed25519 admission, actual held-disk Settings/State/View and one private PendingPreview lifecycle. Native Some/CheckedApply snapshots and incremental tree ownership preserve the original 65536/65537 delta boundary with exact original methods. Durable Node.db COMMIT, reorganization, live cancellation/ACK, generic SQL ownership and service-budget acceptance remain OPEN. Separate held Auth SQLite fixture directly materializes the original inactive cold snapshot State from native typed JSON after exact native re-encode byte equality; original fallback, root, continuity and owner stay unchanged.",
       "sources": [
         "hia/platform/mempool_node/node_methods.hepta",
         "hia/platform/mempool_node/owner.hepta",
@@ -6177,7 +6180,10 @@
         "hia/platform/node_commitment/qualify_hash.py",
         "hia/platform/node_commitment/qualify_snapshot.py",
         "hia/platform/node_commitment/qualify_delta.py",
-        "hia/platform/node_commitment/rust_oracle.py"
+        "hia/platform/node_commitment/rust_oracle.py",
+        "hia/tests/rust_sqlite_cold_snapshot_decode.rs",
+        "hia/tests/sqlite_cold_snapshot_decode_probe.py",
+        "hia/tests/sqlite_cold_snapshot_decode_worker.py"
       ]
     },
     {
