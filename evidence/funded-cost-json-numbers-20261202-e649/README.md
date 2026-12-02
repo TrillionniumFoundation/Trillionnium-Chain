@@ -19,3 +19,11 @@ No result here authenticates teacher trajectories, original compute, usefulness,
 The original current-source metadata suite passes 18 controls, the raw Git source-integrity suite passes all 43 controls, the generated native source inventory is unchanged and valid, and the newly added plan link resolves. The source-integrity suite initially lacked its original formal bounded-process helper in sparse checkout; both import failures are retained separately from the successful exact-source invocation.
 
 Each raw log is preserved losslessly as a UTF-8 JSON record, including its original trailing newlines, byte count and SHA-256. This retains exact failed and successful output without treating raw log whitespace as source formatting.
+
+## Hosted collector roster correction
+
+The published JSON repair (4681cbe143f8d72b29246898c6928e3f3d1c115b, tree 7f854d32084fa92347cffac3fe2a43c17be9ace7) reached the original funded namespace and native evaluation workflow. Run 46798941163, job 143180241721, failed because run_original_native.py still required exactly four funded-cost controls after this repair added three. The hosted binary actually passed all seven controls. The paid native operation and all three original live-input refusal cases also passed, and the paid readback returned zero. The original result nevertheless remains a failed result with all_cases_passed=false.
+
+The collector now requires exactly seven tests and seven passes with zero failures. The return-code gate, all four original live-input cases, native receipt checks, time budgets and qualification flags are unchanged. The retained hosted ZIP was downloaded and its SHA-256 verified before reading the original stdout and result. ci-native-roster-failure.json preserves those exact members and their digests. Evaluating the old and corrected source expressions against the hosted stdout demonstrates the count mismatch; nonzero exit, a failed test, four tests and eight tests still refuse under the corrected expression. This is a readback of the retained failed run, not a fresh native execution or a claim that its GitHub conclusion changed.
+
+This follow-up changes no scientific acceptance threshold, consensus rule, reward eligibility or source-map pin. Full-workspace and newly published hosted checks remain separate gates.
