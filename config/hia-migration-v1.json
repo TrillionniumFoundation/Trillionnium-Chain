@@ -1653,6 +1653,19 @@
       ]
     },
     {
+      "id": "node/next-nonce-projection",
+      "node_integration_complete": false,
+      "scope": "Private HIA lowercase account-key lookup and checked next nonce from exact bounded typed account rows of the original Legacy or authenticated checked SQLite State snapshot. Rust retains JSON projection, original request ordering/duplicate/size checks, namespace, rollback and authority. No state mutation or nonce reservation.",
+      "source": "hia/src/node/node_next_nonce_projection.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_node_next_nonce_projection.rs",
+        "hia/tests/node_next_nonce_projection_probe.py",
+        "hia/tests/node_next_nonce_projection_worker.py"
+      ]
+    },
+    {
       "id": "mempool/lane_quota",
       "node_integration_complete": false,
       "scope": "Original M05 lane global capacity, critical reserve, bounded borrowing, fairness transitions and five real-QoS-snapshot headroom/admissibility fields plus next-dequeue lane selection and full-drain-aware post-pop fairness on supplied counts; does not implement admission caches, queue mutation, nonce reservation or persistent Node authority",

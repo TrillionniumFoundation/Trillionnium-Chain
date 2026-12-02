@@ -12,6 +12,7 @@ from hia.tests import sqlite_node_init_dir_sync_probe as dirsync
 from hia.tests import sqlite_node_init_marker_encode_probe as encoder
 from hia.tests import sqlite_node_init_marker_probe as marker
 from hia.tests import sqlite_node_init_marker_write_probe as writer
+from hia.tests import node_next_nonce_projection_probe as nonce_projection
 from hia.tests import sqlite_node_metadata_equal_probe as metadata_equal
 from hia.tests import sqlite_node_schema_equal_probe as schema_equal
 from hia.tests import test_sqlite_node_lock_acquire as fixed
@@ -65,12 +66,13 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             dirsync_image, dirsync_images = dirsync.prepare(self, t)
             workspace, pinned = fixed.metadata.make_overlay(t)
             [(store, stable), (helper, old_probe)] = pinned
-            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes()])
+            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes(), nonce_projection.DRIVER.read_bytes()])
             changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
             if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
                 raise ValueError("Original exact owner open/lock boundary changed")
             changed = schema_equal.instrument(dirsync.instrument(writer.instrument(encoder.instrument(marker.instrument(changed)))))
             changed = metadata_equal.instrument(changed)
+            changed = nonce_projection.instrument(changed)
             store.write_bytes(changed)
             helper.write_bytes(old_probe + include)
             binary = fixed.metadata.compile_owner(t, workspace)
@@ -105,6 +107,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             dirsync.verify(self, workspace, binary, dirsync_images, dirsync_image, base_env)
             schema_equal.verify(self, workspace, binary, base_env)
             metadata_equal.verify(self, workspace, binary, base_env)
+            nonce_projection.verify(self, workspace, binary, base_env)
             self.assertEqual(store.read_bytes(), changed)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()
