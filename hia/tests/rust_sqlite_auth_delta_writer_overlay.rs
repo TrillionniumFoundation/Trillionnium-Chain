@@ -128,6 +128,51 @@ mod adra_writer {
 
 
     }
+    mod wide_link {
+        use super::*;
+    // This Node test code stays within the original forbid(unsafe_code).
+    type Dtr2Mapping = trnm_sqlite_io_boundary::PrivateAuthDtr2Fixture;
+    #[derive(Clone)]
+    pub(in crate::store) struct Dtr2Linked(std::rc::Rc<Dtr2Mapping>);
+    const SOURCE: &[u8] = include_bytes!("dtr2_private_fixture_source.hepta");
+    const SOURCE_PIN: &str = "05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222";
+    const DIRECT_PIN: &str = "e929cdb7fbbdf7ed22ba1943fd12a5285fccf836e93f42eb461fb8883f43faaf";
+    const SELFHOST_PIN: &str = "247d31bbea59abb41b53f13c50d386288a3583d30344aba4929390c825c45132";
+    fn protocol() -> Error { Error::from("PRIVATE_AUTH_DTR2_ABI").local_integrity() }
+    fn pin() -> Error { Error::from("PRIVATE_AUTH_DTR2_ARTIFACT").local_integrity() }
+    impl Dtr2Linked {
+        pub(in crate::store) fn open(path: &std::path::Path, expected: &str) -> Result<Self> {
+            use sha2::{Digest,Sha256};
+            use std::io::Read;
+            use std::os::unix::fs::OpenOptionsExt;
+            const MAX_IMAGE: u64 = 1 << 20;
+            if !matches!(expected,DIRECT_PIN|SELFHOST_PIN)
+               || format!("{:x}",Sha256::digest(SOURCE)) != SOURCE_PIN
+               || path.file_name().and_then(|x| x.to_str()) != Some("module.so")
+               || !path.is_absolute() || path.canonicalize().ok().as_deref() != Some(path) {
+                return Err(pin());
+            }
+            let source = std::fs::OpenOptions::new().read(true)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(path).map_err(|_| pin())?;
+            let meta = source.metadata().map_err(|_| pin())?;
+            if !meta.is_file() || !(64..=MAX_IMAGE).contains(&meta.len()) { return Err(pin()); }
+            let mut raw = Vec::new();
+            source.take(MAX_IMAGE+1).read_to_end(&mut raw).map_err(|_| pin())?;
+            if raw.len() as u64 != meta.len() || !raw.starts_with(b"\x7fELF")
+               || format!("{:x}",Sha256::digest(&raw)) != expected {
+                return Err(pin());
+            }
+            Ok(Self(std::rc::Rc::new(Dtr2Mapping::from_verified_image(SOURCE,&raw).map_err(|_| pin())?)))
+        }
+        pub(super) fn tuple(&self,input:&[u8])->Result<Vec<u8>>{
+            self.0.canonical_tuple(input).map_err(|_| protocol())
+        }
+    }
+
+
+    }
+    pub(in crate::store) use wide_link::Dtr2Linked;
     mod frontier_link {
         use super::*;
     // This Node test code stays within the original forbid(unsafe_code).
@@ -166,15 +211,21 @@ mod adra_writer {
             Ok(Self(std::rc::Rc::new(FrontierMapping::from_verified_image(SOURCE,&raw).map_err(|_| pin())?)))
         }
         pub(super) fn stream(&self,rows:&[Delta],progress:&mut dyn FnMut()->Result<()>,
-                                     observed:&mut dyn FnMut(u8))->Result<Hash>{
+                                     wide:Option<&Dtr2Linked>,observed:&mut dyn FnMut(u8))->Result<Hash>{
             let mut run=self.0.begin().map_err(|_|protocol())?;
             observed(0);
             for (index,row) in rows.iter().enumerate(){
                 // Original canonical serializer, exact bytes produced once and
                 // dropped after the synchronous APPEND, never accumulated.
-                let bytes=canonical(row)?;
+                let bytes=if let Some(wide)=wide {
+                    let mut input=[0;borrowed_auth_rows::FRAME];
+                    let len=borrowed_auth_rows::frame(borrowed_auth_rows::Event::Row(row),&mut input);
+                    wide.tuple(&input[..len])?
+                } else {canonical(row)?};
+                let wide_row=wide.is_some() && bytes.len()>4096;
                 run.append_original_tuple(&bytes).map_err(|_|protocol())?;
                 observed(1);
+                if wide_row { observed(3); }
                 if (index+1).is_multiple_of(256){progress()?;}
             }
             let root=run.finish().map_err(|_|protocol())?;
@@ -192,6 +243,8 @@ mod adra_writer {
     pub(in crate::store) struct FrontierTrace {
         pub callbacks:usize,
         pub calls:[usize;3],
+        pub wide_rows:usize,
+        wide:Option<Result<Dtr2Linked>>,
         in_callback:bool,
     }
     thread_local! {
@@ -204,7 +257,11 @@ mod adra_writer {
         }
     }
     pub(in crate::store) fn frontier_scoped<T>(mapping:Result<FrontierLinked>,apply:impl FnOnce()->T)->(T,FrontierTrace){
-        FRONTIER.with_borrow_mut(|s|{assert!(s.is_none());*s=Some((mapping,FrontierTrace::default()));});
+        frontier_wide_scoped(mapping,None,apply)
+    }
+    pub(in crate::store) fn frontier_wide_scoped<T>(mapping:Result<FrontierLinked>,
+            wide:Option<Result<Dtr2Linked>>,apply:impl FnOnce()->T)->(T,FrontierTrace){
+        FRONTIER.with_borrow_mut(|s|{assert!(s.is_none());*s=Some((mapping,FrontierTrace {wide,..FrontierTrace::default()}));});
         struct Reset;
         impl Drop for Reset {fn drop(&mut self){FRONTIER.with_borrow_mut(|s|{s.take();});}}
         let reset=Reset;
@@ -272,8 +329,12 @@ mod adra_writer {
                 result
             };
             checkpoint()?;
-            return mapping?.stream(rows,&mut checkpoint,&mut |op|{
-                FRONTIER.with_borrow_mut(|s|s.as_mut().unwrap().1.calls[usize::from(op)]+=1);
+            let wide=FRONTIER.with_borrow(|s|s.as_ref().unwrap().1.wide.as_ref()
+                .map(|m|m.as_ref().cloned().map_err(|_|Error::from("PRIVATE_AUTH_DTR2_ARTIFACT").local_integrity()))).transpose()?;
+            return mapping?.stream(rows,&mut checkpoint,wide.as_ref(),&mut |op|{
+                FRONTIER.with_borrow_mut(|s|{let t=&mut s.as_mut().unwrap().1;
+                    if op==3 {t.wide_rows+=1;} else {t.calls[usize::from(op)]+=1;}
+                });
             });
         }
         let Some(mode) = SCOPE.with_borrow(|s| s.as_ref().map(|(mode,_)| *mode)) else {
@@ -371,7 +432,7 @@ mod adra_writer {
     }
 }
 #[cfg(test)]
-pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked, AdrLinked, frontier_scoped, FrontierLinked, FrontierTrace};
+pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked, AdrLinked, frontier_scoped, FrontierLinked, FrontierTrace, Dtr2Linked, frontier_wide_scoped};
 
 #[test]
 fn private_auth_writer_root_whole_original_fallback() {

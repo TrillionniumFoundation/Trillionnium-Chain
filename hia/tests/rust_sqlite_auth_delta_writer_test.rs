@@ -259,3 +259,108 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
                else {"frontier-original-256-transfer-cold-after-256"};
     println!("HIA_AUTH_ADR_WRITER {marker}");
 }
+
+#[test]
+fn private_native_auth_dtr2_signed_h1_streams_a_real_wide_row() {
+    use super::native_authenticated::{frontier_wide_scoped,FrontierLinked,FrontierTrace,Dtr2Linked};
+    use trnm_crypto_primitives::qualified_work_task::verify_development_admission;
+    use trnm_protocol::qualified_work_task::{TaskPurpose,SIGNED_TASK_BYTES};
+    let env=|k:&str|std::env::var(k).unwrap();
+    let frontier=FrontierLinked::open(Path::new(&env("TRNM_TEST_AUTH_FRONTIER_IMAGE")),
+        &env("TRNM_TEST_AUTH_FRONTIER_SHA")).unwrap();
+    let wide=Dtr2Linked::open(Path::new(&env("TRNM_TEST_WIDE_DTR2_IMAGE")),&env("TRNM_TEST_WIDE_DTR2_SHA"));
+    let wrong=std::env::var_os("TRNM_TEST_WIDE_DTR2_BAD").is_some();
+    assert_eq!(wide.is_err(),wrong);
+    let fresh_wide=||Some(wide.as_ref().cloned().map_err(|_|Error::from("PRIVATE_AUTH_DTR2_ARTIFACT").local_integrity()));
+
+    // Exact real development-only height-one registration from
+    // native_authenticated_signed_qualified_output_is_in_final_commitment.
+    let settings=Settings::development_with_profiles(Some(1),"legacy-first-two-v3",SIGNED_TASK_PROFILE).unwrap();
+    let bootstrap=settings.bootstrap_task_statement().unwrap();
+    let (bootstrap_model,bootstrap_input,_,_)=settings.bootstrap_task_material().unwrap();
+    let model:Vec<u8>=(0..4096u32).flat_map(|i|((i*11+7)%97).to_le_bytes()).collect();
+    let input:Vec<u8>=(0..4096u32).flat_map(|i|((i*17+5)%101).to_le_bytes()).collect();
+    let signed=settings.development_task_manifest(1,TaskPurpose::InferenceContraction,&model,&input,1,100,2).unwrap();
+    let wire=signed.encode().unwrap();
+    assert_eq!(wire.len(),SIGNED_TASK_BYTES);
+    let raw=wire.to_vec();
+    let sender=development_public(0).unwrap();
+    let signer=signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY",&[&0_u64.to_le_bytes()]))).unwrap();
+    let mut tx=Envelope{network:settings.network(),sender,nonce:1,expiry:2000,fee_limit:1_000_000,
+        tag:13,payload:raw.clone(),signature:[0;64]};
+    tx.signature=hex::decode(sign_hex(&signer,&tx.signing_digest().unwrap())).unwrap().try_into().unwrap();
+    let (a,b)=derive_matrices(&bootstrap_model,&bootstrap_input).unwrap();
+    let context=settings.qualified_task_context(bootstrap.manifest.demand_id,1).unwrap();
+    let permit=verify_development_admission(&bootstrap.encode().unwrap(),
+        TaskMaterial{model:&bootstrap_model,input:&bootstrap_input,a:&a,b:&b},&context).unwrap();
+    let open=|p:&Path|Node::open_with_authenticated_state(p,settings.clone(),1).unwrap();
+    let old_dir=tempfile::tempdir().unwrap();
+    let held_dir=tempfile::tempdir().unwrap();
+    let mut old=open(old_dir.path());
+    let mut held=open(held_dir.path());
+    let packet=old.make_with_task(settings.genesis(),vec![tx.encode().unwrap()],
+        development_public(3).unwrap(),11,4096,&permit,
+        TaskMaterial{model:&bootstrap_model,input:&bootstrap_input,a:&a,b:&b}).unwrap();
+    let id=packet.id().unwrap();
+    let tables=|n:&Node|owner_publication_tables(&n.db,true);
+    let initial=tables(&held);
+    assert_eq!(tables(&old),initial);
+    assert_eq!(old.admit(&packet,100_000).unwrap(),id);
+    let rows=super::native_authenticated::deltas(&old.db,id).unwrap();
+    assert!((1..256).contains(&rows.len()));
+    let key=format!("work:{}",hex::encode(signed.manifest.matrix_task));
+    let row=rows.iter().find(|(k,_,_)|k==&key).unwrap();
+    assert!(row.1.is_none());
+    let after:serde_json::Value=serde_json::from_slice(row.2.as_ref().unwrap()).unwrap();
+    assert_eq!(after["manifest"].as_str().unwrap(),hex::encode(&raw));
+    let extent=super::canonical(row).unwrap().len();
+    assert!((4097..=33736).contains(&extent));
+    let wide_count=rows.iter().filter(|r|super::canonical(r).unwrap().len()>4096).count();
+
+    for cut in if wrong {1..=1} else {1..=2} {
+        let (rejected,trace)=frontier_wide_scoped(Ok(frontier.clone()),fresh_wide(),|| {
+            held.admit_work_checked_with_progress(WorkCheckedPacket::verify(packet.clone()).unwrap(),
+                100_000,&|point|{
+                    if point==ExecutionProgress::BeforeDurableCommit && FrontierTrace::at_callback(cut) {
+                        return Err("PUBLIC_REQUEST_CANCELLED".into());
+                    }
+                    Ok(())
+                })
+        });
+        assert_eq!(rejected.unwrap_err().to_string(),"PUBLIC_REQUEST_CANCELLED");
+        assert_eq!(trace.callbacks,cut);
+        assert_eq!(trace.calls,if cut==1 {[0,0,0]} else {[1,rows.len(),1]});
+        assert_eq!(trace.wide_rows,if cut==1 {0} else {wide_count});
+        assert_eq!(tables(&held),initial);
+        assert!(super::native_authenticated::load(&held.db,id).is_err());
+    }
+    let (result,trace)=frontier_wide_scoped(Ok(frontier),fresh_wide(),||held.admit(&packet,100_000));
+    if wrong {
+        assert_eq!(result.unwrap_err().to_string(),"PRIVATE_AUTH_DTR2_ARTIFACT");
+        assert_eq!((trace.callbacks,trace.calls,trace.wide_rows),(1,[0,0,0],0));
+        assert!(super::native_authenticated::load(&held.db,id).is_err());
+        drop(held);
+        let held=open(held_dir.path());
+        assert_eq!(tables(&held),initial);
+        assert!(super::native_authenticated::load(&held.db,id).is_err());
+        println!("HIA_AUTH_ADR_WRITER dtr2-signed-h1-bad-pin-cold");
+        return;
+    }
+    assert_eq!(result.unwrap(),id);
+    assert_eq!((trace.callbacks,trace.calls,trace.wide_rows),(2,[1,rows.len(),1],wide_count));
+    let state=old.state_at(id).unwrap();
+    let record=super::native_authenticated::load(&old.db,id).unwrap();
+    assert_eq!(super::native_authenticated::load(&held.db,id).unwrap(),record);
+    assert_eq!(tables(&held),tables(&old));
+    drop(old);drop(held);
+    let old=open(old_dir.path());let held=open(held_dir.path());
+    assert_eq!(tables(&held),tables(&old));
+    let cold=super::native_authenticated::deltas(&held.db,id).unwrap();
+    assert_eq!(cold,rows);
+    assert_eq!(super::canonical(cold.iter().find(|(k,_,_)|k==&key).unwrap()).unwrap().len(),extent);
+    assert_eq!(held.state_at(id).unwrap(),state);
+    assert_eq!(super::native_authenticated::load(&held.db,id).unwrap(),record);
+    super::native_authenticated::verify_state(&held.db,&settings,id,&state,&mut||Ok(())).unwrap();
+    super::native_authenticated::verify_history(&held.db,&settings,id,&mut||Ok(())).unwrap();
+    println!("HIA_AUTH_ADR_WRITER dtr2-signed-h1-wide-cold {extent}");
+}

@@ -9,6 +9,7 @@ from hia.tests.sqlite_auth_borrowed_rows_structure_probe import SOURCE
 from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as TUPLE_SOURCE
 from hia.tests.sqlite_auth_delta_root_probe import SOURCE as ADR_SOURCE
 from hia.tests.sqlite_auth_delta_frontier_probe import SOURCE as FRONTIER_SOURCE
+from hia.tests.sqlite_auth_delta_wide_probe import SOURCE as DTR2_SOURCE
 
 TEST = Path(__file__).with_name("rust_sqlite_auth_borrowed_rows_test.rs")
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +66,7 @@ def instrument_boundary(workspace):
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod private_auth_abr1_fixture;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture,PrivateAuthAdrFixture,PrivateAuthDeltaFrontierFixture};
+pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture,PrivateAuthAdrFixture,PrivateAuthDeltaFrontierFixture,PrivateAuthDtr2Fixture};
 """
     section=b'[dependencies]\n'
     pinned=section+b'sha2 = "=0.10.9"\n'
@@ -89,7 +90,11 @@ pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture
     frontier_source=FRONTIER_SOURCE.read_bytes()
     if sha256(frontier_source).hexdigest()!="0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4":
         raise ValueError("fixed ADF HIA source differs")
-    for new in (leaf,source_leaf,tuple_leaf,adr_leaf,frontier_leaf):
+    wide_leaf=workspace/NODE_STORE/"dtr2_private_fixture_source.hepta"
+    wide_source=DTR2_SOURCE.read_bytes()
+    if sha256(wide_source).hexdigest()!="05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222":
+        raise ValueError("fixed DTR2 HIA source differs")
+    for new in (leaf,source_leaf,tuple_leaf,adr_leaf,frontier_leaf,wide_leaf):
         if new.exists() or new.is_symlink():
             raise ValueError("fixed ABR1 clone leaf already exists")
     leaf.write_bytes(BOUNDARY_LEAF.read_bytes())
@@ -97,6 +102,7 @@ pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture
     tuple_leaf.write_bytes(tuple_source)
     adr_leaf.write_bytes(adr_source)
     frontier_leaf.write_bytes(frontier_source)
+    wide_leaf.write_bytes(wide_source)
     path.write_bytes(lib+fixed)
     (workspace/manifest_rel).write_bytes(changed)
 

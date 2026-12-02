@@ -9,6 +9,11 @@ from hia.tests.sqlite_auth_delta_root_probe import SOURCE
 from hia.tests.sqlite_auth_borrowed_rows_probe import SOURCE as ABR_SOURCE, PINS as ABR_PINS
 from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as DTR_SOURCE
 from hia.tests.sqlite_auth_delta_frontier_probe import SOURCE as FRONTIER_SOURCE
+from hia.tests.sqlite_auth_delta_wide_probe import SOURCE as DTR2_SOURCE
+
+DTR2_SHA="05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222"
+DTR2_PINS={"direct":"e929cdb7fbbdf7ed22ba1943fd12a5285fccf836e93f42eb461fb8883f43faaf","selfhost":"247d31bbea59abb41b53f13c50d386288a3583d30344aba4929390c825c45132"}
+SIGNED_H1="store::native_ancestry_tests::private_native_auth_dtr2_signed_h1_streams_a_real_wide_row"
 
 FRONTIER_SHA="0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4"
 FRONTIER_PINS={"direct":"ba3bc7cf86f0a92bd3f6fb27f71bea6b894822eb9f9011d2e5b4462a6231277e","selfhost":"15c5e4c92ec20f2054993911ddc036bc8a366a750f587681f9d164b3c2fc8075"}
@@ -87,7 +92,7 @@ def verify(test, workspace, binary, env):
         marker = b"HIA_AUTH_ADR_WRITER "
         return [line.partition(marker)[2] for line in p.stdout.splitlines() if marker in line]
 
-    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_','TRNM_TEST_LINKED_ADR1_','TRNM_TEST_AUTH_FRONTIER_'))
+    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_','TRNM_TEST_LINKED_ADR1_','TRNM_TEST_AUTH_FRONTIER_','TRNM_TEST_WIDE_DTR2_'))
              and k not in {'LD_PRELOAD','LD_AUDIT','LD_LIBRARY_PATH'}}
     expected = [b"exact-durable-record-early-late-cancel-cold"]
     test.assertEqual(run(FALLBACK,clean), [])
@@ -158,6 +163,31 @@ def verify(test, workspace, binary, env):
             test.assertEqual(run(FRONTIER_TEST,opts),[b"frontier-original-nine-transfer-cold"])
             maximal={**opts,"TRNM_TEST_AUTH_FRONTIER_TRANSFERS":"256"}
             test.assertEqual(run(FRONTIER_TEST,maximal),[b"frontier-original-256-transfer-cold-after-256"])
+            with NativeModule(DTR2_SOURCE,backend=backend,byte_exports=("f0",)) as dtr2:
+                test.assertEqual(sha256(DTR2_SOURCE.read_bytes()).hexdigest(),DTR2_SHA)
+                library=dtr2.library
+                test.assertEqual(library.resolve(strict=True),library)
+                test.assertEqual(library.name,"module.so")
+                test.assertTrue(library.parent.name.startswith("trnm-hia-native-"))
+                test.assertEqual(dtr2.receipt["chain_migration"]["backend"],backend)
+                exports={"f0","json_short_escape","value_integer_size"} if backend=="direct" else {"f0"}
+                test.assertEqual(dtr2.exports,frozenset(exports))
+                sha=sha256(library.read_bytes()).hexdigest()
+                test.assertEqual(sha,dtr2.artifact_sha256)
+                test.assertEqual(sha,DTR2_PINS[backend])
+                wide={**opts,"TRNM_TEST_WIDE_DTR2_IMAGE":str(library),"TRNM_TEST_WIDE_DTR2_SHA":sha}
+                [line]=run(SIGNED_H1,wide)
+                head,extent=line.rsplit(b" ",1)
+                test.assertEqual(head,b"dtr2-signed-h1-wide-cold")
+                test.assertTrue(4096<int(extent)<=33736)
+                test.assertEqual(run(SIGNED_H1,{**wide,"TRNM_TEST_WIDE_DTR2_SHA":"0"*64,
+                                                "TRNM_TEST_WIDE_DTR2_BAD":"1"}),
+                                 [b"dtr2-signed-h1-bad-pin-cold"])
+                test.assertEqual(sha256(library.read_bytes()).hexdigest(),sha)
+                test.assertEqual(sha256(DTR2_SOURCE.read_bytes()).hexdigest(),DTR2_SHA)
+                print(f"Original Auth real signed h1 wide Delta {backend}: {int(extent)} bytes "
+                      f"consumed by streaming HIA in original Record transaction",flush=True)
+
             print(f"Original Auth streaming pulse {backend}: actual 256-transfer packet, cancels exactly "
                   "after 256 appends before fold, original rollback and cold parity",flush=True)
             test.assertEqual(sha256(lib.read_bytes()).hexdigest(),digest)
