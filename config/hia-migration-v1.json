@@ -2641,6 +2641,19 @@
       ]
     },
     {
+      "id": "data-availability/cell-host-handoff-semantic-relation",
+      "node_integration_complete": false,
+      "scope": "Portable phased original CHB1 pins, distinct model/worker runtime contexts, and actual sealed worker/snapshot digest comparisons under frozen CPV4 authority, held scope, lookups and deadlines. Not a production route or capability.",
+      "source": "hia/src/data_availability/cell_host_handoff_relation.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/cell_host_handoff_relation_probe.py",
+        "hia/tests/cell_host_handoff_relation_worker.py",
+        "hia/tests/rust_da_cell_host_handoff_relation_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-host-handoff-descriptor",
       "node_integration_complete": false,
       "scope": "Portable exact pinned CHB1 codec preserving distinct worker and environment context, canonical bytes and original decode/error precedence. No current authority, FD handoff, execution, external selection or FinalUse.",
@@ -4858,6 +4871,7 @@
         "data-availability/cell-sealed-member-native-rewind",
         "data-availability/cell-sealed-member-native-write",
         "data-availability/cell-host-handoff-descriptor",
+        "data-availability/cell-host-handoff-semantic-relation",
         "data-availability/cell-sealed-verifier-native-admission",
         "data-availability/cell-sealed-verifier-native-read",
         "data-availability/cell-sealed-content-incremental-sha512",
