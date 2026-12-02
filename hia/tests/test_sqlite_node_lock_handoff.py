@@ -29,6 +29,7 @@ from hia.tests import sqlite_auth_delta_root_probe as auth_delta_root
 from hia.tests import sqlite_auth_delta_frontier_probe as auth_delta_frontier
 from hia.tests import sqlite_delta_option_bytes_json_probe as delta_option_bytes
 from hia.tests import sqlite_delta_tuple_json_probe as delta_tuple
+from hia.tests import sqlite_auth_delta_wide_probe as delta_wide
 from hia.tests import sqlite_auth_delta_writer_probe as auth_delta_writer
 from hia.tests import sqlite_auth_borrowed_rows_probe as auth_borrowed_rows
 from hia.tests import sqlite_auth_borrowed_rows_structure_probe as auth_borrowed_structure
@@ -120,6 +121,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + auth_delta_frontier.DRIVER.read_bytes()
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + delta_option_bytes.DRIVER.read_bytes()
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + delta_tuple.DRIVER.read_bytes()
+            changed_auth = changed_auth + b"\n#[cfg(test)]\n" + delta_wide.DRIVER.read_bytes()
             auth_source.write_bytes(changed_auth)
             archive_source = workspace / auth_archive_body.ARCHIVE
             original_archive = archive_source.read_bytes()
@@ -151,6 +153,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             auth_delta_frontier.verify(self, workspace, binary, base_env)
             delta_option_bytes.verify(self, workspace, binary, base_env)
             delta_tuple.verify(self, workspace, binary, base_env)
+            delta_wide.verify(self, workspace, binary, base_env)
             auth_delta_writer.verify(self, workspace, binary, base_env)
             auth_borrowed_rows.verify(self, workspace, binary, base_env)
             auth_borrowed_structure.verify(self)

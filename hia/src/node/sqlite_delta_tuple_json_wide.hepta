@@ -1,0 +1,178 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_auth_delta_tuple_json_v2
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  total:usize = buffer.len(i)
+  low:usize = const() {"value":20}
+  high:usize = const() {"value":8372}
+  lo:bool = compare.ge(total,low)
+  hi:bool = compare.le(total,high)
+  extent:bool = bool.and(lo,hi)
+  branch extent header(i,o,total) bad()
+block header(hi0:readbuf,ho:mutbuf,hn:usize)
+  at0:usize = const() {"value":0}
+  at4:usize = const() {"value":4}
+  magic:u64 = call(hi0,at0,at4) {"function":"abr_read_le"}
+  kind:u64 = call(hi0,at4,at4) {"function":"abr_read_le"}
+  expected_magic:u64 = const() {"value":827474497}
+  expected_kind:u64 = const() {"value":1}
+  valid_magic:bool = compare.eq(magic,expected_magic)
+  valid_kind:bool = compare.eq(kind,expected_kind)
+  valid:bool = bool.and(valid_magic,valid_kind)
+  branch valid row_lengths(hi0,ho,hn) bad()
+block row_lengths(ri:readbuf,ro:mutbuf,rn:usize)
+  p8:usize = const() {"value":8}
+  p12:usize = const() {"value":12}
+  p16:usize = const() {"value":16}
+  four_a:usize = const() {"value":4}
+  k:u64 = call(ri,p8,four_a) {"function":"abr_read_le"}
+  b:u64 = call(ri,p12,four_a) {"function":"abr_read_le"}
+  a:u64 = call(ri,p16,four_a) {"function":"abr_read_le"}
+  keycap:u64 = const() {"value":160}
+  blobcap:u64 = const() {"value":4096}
+  none:u64 = const() {"value":4294967295}
+  zero:u64 = const() {"value":0}
+  bp:bool = compare.eq(b,none)
+  ap:bool = compare.eq(a,none)
+  bl:u64 = select(bp,zero,b)
+  al:u64 = select(ap,zero,a)
+  kvalid:bool = compare.le(k,keycap)
+  bvalid:bool = compare.le(bl,blobcap)
+  avalid:bool = compare.le(al,blobcap)
+  bv:bool = bool.and(bvalid,avalid)
+  allv:bool = bool.and(kvalid,bv)
+  beginning:u64 = const() {"value":20}
+  b_at:u64 = int.add.wrap(beginning,k)
+  a_at:u64 = int.add.wrap(b_at,bl)
+  end_at:u64 = int.add.wrap(a_at,al)
+  rn64:u64 = int.cast(rn) {"mode":"wrap"}
+  exact:bool = compare.eq(rn64,end_at)
+  shape:bool = bool.and(allv,exact)
+  branch shape measure(ri,ro,k,b,a,b_at,a_at,beginning) bad()
+block measure(mi:readbuf,mo:mutbuf,mk:u64,mb:u64,ma:u64,mbat:u64,maat:u64,mkat:u64)
+  ks:u64 = call(mi,mkat,mk) {"function":"je_string_size"}
+  string_refusal:u64 = const() {"value":4294967280}
+  kgood:bool = compare.lt(ks,string_refusal)
+  branch kgood aggregate(mi,mo,mk,mb,ma,mbat,maat,mkat,ks) bad()
+block aggregate(gi:readbuf,go:mutbuf,gk:u64,gb:u64,ga:u64,gbat:u64,gaat:u64,gkat:u64,gks:u64)
+  bs:u64 = call(gi,gbat,gb) {"function":"dtr_option_size"}
+  asz:u64 = call(gi,gaat,ga) {"function":"dtr_option_size"}
+  delimiters:u64 = const() {"value":4}
+  kfull:u64 = int.add.wrap(gks,delimiters)
+  kbfull:u64 = int.add.wrap(kfull,bs)
+  needed:u64 = int.add.wrap(kbfull,asz)
+  cap_rule:u64 = const() {"value":33736}
+  fits_rule:bool = compare.le(needed,cap_rule)
+  branch fits_rule capacity(gi,go,gk,gb,ga,gbat,gaat,gkat,needed) fallback()
+block capacity(ci:readbuf,co:mutbuf,ck:u64,cb:u64,ca:u64,cbat:u64,caat:u64,ckat:u64,want:u64)
+  outlen:usize = buffer.len(co)
+  out64:u64 = int.cast(outlen) {"mode":"wrap"}
+  fits_out:bool = compare.ge(out64,want)
+  branch fits_out emit(ci,co,ck,cb,ca,cbat,caat,ckat,want) short()
+block emit(ei:readbuf,eo:mutbuf,ek:u64,eb:u64,ea:u64,ebat:u64,eaat:u64,ekat:u64,result:u64)
+  p0:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  left:u8 = const() {"value":91}
+  _ = buffer.store(eo,p0,left)
+  key_written:u64 = call(ei,ekat,ek,eo,one) {"function":"json_ascii_encode"}
+  comma1:u64 = int.add.wrap(one,key_written)
+  pc1:usize = int.cast(comma1) {"mode":"wrap"}
+  sep:u8 = const() {"value":44}
+  _ = buffer.store(eo,pc1,sep)
+  bp_out:u64 = int.add.wrap(comma1,one)
+  comma2:u64 = call(ei,ebat,eb,eo,bp_out) {"function":"dtr_option_emit"}
+  pc2:usize = int.cast(comma2) {"mode":"wrap"}
+  _ = buffer.store(eo,pc2,sep)
+  ap_out:u64 = int.add.wrap(comma2,one)
+  closing:u64 = call(ei,eaat,ea,eo,ap_out) {"function":"dtr_option_emit"}
+  pc3:usize = int.cast(closing) {"mode":"wrap"}
+  right:u8 = const() {"value":93}
+  _ = buffer.store(eo,pc3,right)
+  code:u32 = int.cast(result) {"mode":"wrap"}
+  ret(code)
+block bad()
+  err:u32 = const() {"value":65001}
+  ret(err)
+block fallback()
+  large:u32 = const() {"value":65002}
+  ret(large)
+block short()
+  small:u32 = const() {"value":65003}
+  ret(small)
+end
+fn dtr_option_size(i:readbuf,s:u64,n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,s:u64,n:u64)
+  z:u64 = const() {"value":0}
+  sentinel:u64 = const() {"value":4294967295}
+  missed:bool = compare.eq(n,sentinel)
+  branch missed absent() maybe_empty(i,s,n,z)
+block absent()
+  fixed:u64 = const() {"value":4}
+  ret(fixed)
+block maybe_empty(yi:readbuf,ys:u64,yn:u64,yz:u64)
+  empty:bool = compare.eq(yn,yz)
+  start_one:u64 = const() {"value":1}
+  base:u64 = int.add.wrap(yn,start_one)
+  branch empty empty_size() loop(yi,ys,yn,base,yz)
+block empty_size()
+  pair:u64 = const() {"value":2}
+  ret(pair)
+block loop(li:readbuf,lp:u64,left:u64,ls:u64,lz:u64)
+  at:usize = int.cast(lp) {"mode":"wrap"}
+  byte:u8 = buffer.load(li,at)
+  value:u64 = int.cast(byte) {"mode":"wrap"}
+  digits:u64 = call(value,lz) {"function":"value_integer_size"}
+  next_size:u64 = int.add.wrap(ls,digits)
+  step:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(lp,step)
+  rest:u64 = int.sub.wrap(left,step)
+  done:bool = compare.eq(rest,lz)
+  branch done done_size(next_size) loop(li,next,rest,next_size,lz)
+block done_size(final_size:u64)
+  ret(final_size)
+end
+fn dtr_option_emit(i:readbuf,s:u64,n:u64,o:mutbuf,d:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,s:u64,n:u64,o:mutbuf,d:u64)
+  sent:u64 = const() {"value":4294967295}
+  absent:bool = compare.eq(n,sent)
+  branch absent emit_none(o,d) emit_start(i,s,n,o,d)
+block emit_none(no:mutbuf,nd:u64)
+  four:u64 = const() {"value":4}
+  word:u64 = const() {"value":1819047278}
+  chars:u64 = call(no,nd,four,word) {"function":"value_word"}
+  pos:u64 = int.add.wrap(nd,chars)
+  ret(pos)
+block emit_start(si:readbuf,ss:u64,sn:u64,so:mutbuf,sd:u64)
+  sat:usize = int.cast(sd) {"mode":"wrap"}
+  first:u8 = const() {"value":91}
+  _ = buffer.store(so,sat,first)
+  lead:u64 = const() {"value":1}
+  op:u64 = int.add.wrap(sd,lead)
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(sn,zero)
+  branch empty tail(so,op) emit_byte(si,ss,sn,so,op,zero)
+block emit_byte(bi:readbuf,bp:u64,bn:u64,bo:mutbuf,bd:u64,bz:u64)
+  bat:usize = int.cast(bp) {"mode":"wrap"}
+  byte:u8 = buffer.load(bi,bat)
+  value:u64 = int.cast(byte) {"mode":"wrap"}
+  digits:u64 = call(bo,bd,value,bz) {"function":"value_integer_write"}
+  output:u64 = int.add.wrap(bd,digits)
+  step:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(bp,step)
+  rest:u64 = int.sub.wrap(bn,step)
+  done:bool = compare.eq(rest,bz)
+  branch done tail(bo,output) comma(bi,next,rest,bo,output,bz)
+block comma(ci:readbuf,cp:u64,cn:u64,co:mutbuf,cd:u64,cz:u64)
+  cat:usize = int.cast(cd) {"mode":"wrap"}
+  sep:u8 = const() {"value":44}
+  _ = buffer.store(co,cat,sep)
+  advance:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(cd,advance)
+  jump emit_byte(ci,cp,cn,co,following,cz)
+block tail(to:mutbuf,td:u64)
+  tat:usize = int.cast(td) {"mode":"wrap"}
+  close:u8 = const() {"value":93}
+  _ = buffer.store(to,tat,close)
+  end_one:u64 = const() {"value":1}
+  next_out:u64 = int.add.wrap(td,end_one)
+  ret(next_out)
+end

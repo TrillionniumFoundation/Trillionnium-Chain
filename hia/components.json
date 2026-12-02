@@ -94,6 +94,24 @@
         "source": "src/codec/json_primitives.hepta"
       }
     ],
+    "src/node/sqlite_delta_tuple_json_wide.hepta": [
+      {
+        "functions": ["abr_read_le"],
+        "source": "src/node/sqlite_auth_borrowed_rows_structure.hepta"
+      },
+      {
+        "functions": ["je_string_size"],
+        "source": "src/codec/json_value_encode.hepta"
+      },
+      {
+        "functions": ["json_short_escape", "json_ascii_encode"],
+        "source": "src/state/json_string.hepta"
+      },
+      {
+        "functions": ["value_utf8", "value_word", "value_integer_size", "value_integer_write"],
+        "source": "src/codec/json_primitives.hepta"
+      }
+    ],
     "src/node/sqlite_delta_option_bytes_json.hepta": [
       {
         "functions": [
