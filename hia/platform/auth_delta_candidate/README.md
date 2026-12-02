@@ -57,3 +57,17 @@ to the same disposable original typed SQLite writer operation and compare
 the old/staged record, table, cancellation and cold reopen results with #421;
 a successful build does not attest to any of those. Any change to error
 ordering, fallback, or default behavior fails that gate. Do not deploy.
+
+The signed height-one regression can run all four normal Cargo example builds
+in one command using the same pinned toolchain environment:
+
+```sh
+python3 -B -m hia.platform.auth_delta_candidate.run_signed_h1
+```
+
+The command builds the immutable original and the default, Direct and Selfhost
+candidate presets separately, verifies each executable's embedded bytes, and
+compares one exact transcript across the four runs. The witness checks actual
+temporary SQLite admission, two cancellation points, the 4,752-byte signed
+work row, and the original independent cold history verifier. This opt-in
+qualification alters no tracked Rust or production configuration.

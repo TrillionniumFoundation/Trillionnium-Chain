@@ -1,0 +1,128 @@
+"""Opt-in, source-bound four-profile run of the normal signed-h1 Node example."""
+import hashlib
+import json
+import mmap
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from .build import PARTS, ROOT, STOCKS, binding, clean, need
+
+RUST = "59807616e1fa2540724bfbac14d7976d7e4a3860"
+MODES = ("original", "candidate-default", *STOCKS)
+EXAMPLE = "auth_delta_candidate_signed_h1"
+
+
+def call(argv, *, data=None, env=None, timeout=240):
+    p = subprocess.run(argv, cwd=ROOT, input=data, capture_output=True, env=env, timeout=timeout)
+    if p.returncode:
+        source = [line for line in p.stdout.splitlines() if b'"reason":"compiler-message"' in line]
+        diagnostic = b"\n".join(source[-3:]) + b"\n" + p.stderr[-4500:]
+        raise ValueError(f"fixed qualification command failed ({argv[0]}, {p.returncode}): {diagnostic[-10000:]!r}")
+    return p
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def preset(stock, toolchain_env):
+    raw = call([sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.prepare_node", stock],
+               env=toolchain_env).stdout
+    prep = json.loads(raw)
+    need(prep["preset"] == stock and prep["production"] is False, "wrong generated preset")
+    splices = json.loads(call(
+        [sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.qualify_signed_h1"],
+        data=raw, env=toolchain_env,
+    ).stdout)
+    for mode in ("original", "candidate"):
+        need(len(splices[mode]) == 5, "wrong authored standalone splice roster")
+        for name, digest in splices[mode].items():
+            need(sha((Path(prep[mode]) / name).read_bytes()) == digest, "authored example source drift")
+    return prep, splices
+
+
+def toolchain():
+    rustc = Path(os.environ["TRNM_HIA_RUSTC"])
+    need(rustc.is_absolute() and rustc.is_file() and not rustc.is_symlink(), "select the pinned Rust compiler")
+    rv = call([rustc, "-Vv"], timeout=10).stdout
+    need(f"commit-hash: {RUST}\n".encode() in rv and b"host: x86_64-unknown-linux-gnu\n" in rv,
+         "wrong compiler or host")
+    sysroot = Path(call([rustc, "--print", "sysroot"], timeout=10).stdout.decode().strip())
+    need(rustc == sysroot / "bin/rustc", "compiler does not belong to the pinned toolchain")
+    cargo = sysroot / "bin/cargo"
+    need(call([cargo,"--version"],timeout=10).stdout.startswith(b"cargo 1.95.0 "), "wrong paired Cargo")
+    runtime = {k:v for k,v in os.environ.items() if k not in ("LD_PRELOAD", "LD_AUDIT", "LD_LIBRARY_PATH")}
+    compile_env = {**runtime, "RUSTC": str(rustc), "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
+                   "CARGO_PROFILE_DEV_DEBUG": "0", "LD_LIBRARY_PATH": str(sysroot / "lib")}
+    return cargo, compile_env, runtime
+
+
+def run():
+    need(len(sys.argv) == 1, "the fixed standalone qualification takes no arguments")
+    pin = binding()
+    start = clean(pin)
+    cargo, build_env, runtime = toolchain()
+    prepared = {stock: preset(stock, build_env) for stock in STOCKS}
+    images = []
+    for stock in STOCKS:
+        prep, _ = prepared[stock]
+        need((prep["package"]["head"], prep["package"]["tree"]) == start, "wrong packaged source")
+        store = Path(prep["candidate"]) / "trillionnium/crates/trnm-pon-node/src/store"
+        for part in PARTS:
+            raw = (store / f"candidate-{part}.so").read_bytes()
+            need(sha(raw) == pin["pieces"][part][stock]["sha256"], "embedded image drift")
+            images.append(raw)
+    evidence = {}
+    baseline = None
+    with tempfile.TemporaryDirectory(prefix="trnm-auth-signed-normal-target-", dir="/tmp") as tmp:
+        target = Path(tmp)
+        for mode in MODES:
+            stock = mode if mode in STOCKS else "direct"
+            prep, splices = prepared[stock]
+            tree = Path(prep["original" if mode == "original" else "candidate"])
+            manifest = tree / "trillionnium/Cargo.toml"
+            opts = ["--features", "auth-delta-candidate"] if mode in STOCKS else []
+            args = ["--offline", "--locked", "--manifest-path", manifest, "--target-dir", target, "-p", "trnm-pon-node"]
+            # Independent build: the public artifact name may alias a prior preset.
+            call([cargo, "clean", *args], env=build_env)
+            compiled = call([cargo, "build", *args, "--example", EXAMPLE,
+                             "--message-format=json", *opts], env=build_env)
+            events = [json.loads(line) for line in compiled.stdout.splitlines()]
+            need(events[-1] == {"reason":"build-finished","success":True}, "incomplete normal Cargo build")
+            [artifact] = [row for row in events if row.get("reason") == "compiler-artifact"
+                          and row["target"]["kind"] == ["example"] and row["target"]["name"] == EXAMPLE]
+            exe = Path(artifact["executable"])
+            need(not artifact["fresh"] and not artifact["profile"]["test"] and
+                 ("auth-delta-candidate" in artifact["features"]) == (mode in STOCKS) and
+                 exe.resolve(strict=True).is_relative_to(target) and
+                 Path(artifact["target"]["src_path"]) == manifest.parent / f"crates/trnm-pon-node/examples/{EXAMPLE}.rs",
+                 "wrong fresh normal executable")
+            with exe.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as view:
+                embedded = [view.find(raw) >= 0 for raw in images]
+                binary = sha(view)
+            need(embedded == [mode=="direct"]*2 + [mode=="selfhost"]*2, "wrong actual embedded HIA bytes")
+            got = call([exe], env=runtime, timeout=90)
+            need(not got.stderr and sha(exe.read_bytes()) == binary, "changed executed image or noisy output")
+            report = json.loads(got.stdout)
+            need(report["wide_extent"] == 4752 and len(report["cold_table_digests"]) == 12 and
+                 len(report["cancel_cold"]) == 2 and report["row_count"] > 0, "incomplete original typed transaction")
+            if baseline is None:
+                baseline = got.stdout
+            need(got.stdout == baseline, "normal build diverged from immutable original runtime")
+            where = "original" if mode == "original" else "candidate"
+            for name, digest in splices[where].items():
+                need(sha((tree / name).read_bytes()) == digest, "isolated source drift during execution")
+            evidence[mode] = {"normal_executable_sha256":binary, "embedded_exact_images":embedded,
+                              "stdout_sha256":sha(got.stdout)}
+            print(mode + ": exact authenticated write, rollback and cold readback", file=sys.stderr, flush=True)
+    need(clean(pin) == start, "release checkout drift during qualification")
+    return {"schema":"trnm.auth-node-signed-h1-normal-run.v1","head":start[0],"tree":start[1],
+            "original_rust":pin["rust_tree"],"profiles":evidence,"original_stdout":json.loads(baseline),
+            "production":False,"main_activated":False}
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), sort_keys=True))
