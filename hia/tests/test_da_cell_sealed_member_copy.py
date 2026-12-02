@@ -26,6 +26,7 @@ from hia.tests import sealed_verifier_read_probe as verifier_read
 from hia.tests import sealed_verifier_admission_probe as verifier_admission
 from hia.tests import cell_host_handoff_descriptor_probe as host_descriptor
 from hia.tests import cell_host_handoff_relation_probe as host_relation
+from hia.tests import cell_sealed_roster_lookup_probe as sealed_roster
 from hia.tests.test_da_cell_adoption_transition import BUILD_INPUTS, ROOT, RUST_TREE, compile_original, run
 from hia.tests.test_da_cell_resident_task_usage import REOPEN, COLD, SELECTED
 
@@ -87,10 +88,13 @@ def prepare(root):
         root / LOADER: verifier_admission.instrument(verifier_read.instrument(sealed_rewind.instrument(sealed_finalize.instrument(sealed_write.instrument(dual_digest.instrument(metadata.instrument(cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes())))))))),
         root / SELECTED: selected[:begin] + cold + selected[end:],
         root / pread.TESTS: creator.instrument(demand.instrument(spout.instrument(pread.instrument(root)))),
-        root / host_descriptor.TESTS: host_relation.original_fixture(host_descriptor.instrument(root)),
+        root / host_descriptor.TESTS: sealed_roster.original_fixture(
+            (root / host_descriptor.TESTS).read_bytes(),
+            host_relation.original_fixture(host_descriptor.instrument(root))),
         root / host_descriptor.MODULE: host_relation.instrument(root),
         root / sealed_join.VERSION: sealed_rewind.bind_join(sealed_join.instrument(root)),
     }
+    observed[root / LOADER] = sealed_roster.instrument(original, observed[root / LOADER])
     for path, blob in observed.items():
         path.write_bytes(blob)
     return observed
@@ -142,6 +146,7 @@ class CellSealedMemberCopy(unittest.TestCase):
             rewind_evidence = sealed_rewind.verify(self, root, binary)
             host_descriptor_evidence = host_descriptor.verify(self, root, binary)
             host_relation_evidence = host_relation.verify(self, root, binary)
+            roster_evidence = sealed_roster.verify(self, root, binary)
             self.assertTrue(all(digest(path.read_bytes()) == demand.IMAGE for path in readers.values()))
             self.assertEqual(digest(binary.read_bytes()), original_binary)
             self.assertTrue(all(p.read_bytes() == v for p, v in overlay.items()))
@@ -170,7 +175,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, **roster_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),

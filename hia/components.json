@@ -1,5 +1,13 @@
 {
   "includes": {
+    "src/data_availability/cell_sealed_roster_lookup.hepta": [
+      {
+        "source": "src/release_bundle/sbom_digest.hepta",
+        "functions": [
+          "sb_compare"
+        ]
+      }
+    ],
     "src/node/reorg_lifecycle_selection.hepta": [
       {
         "source": "src/release_bundle/artifact_header.hepta",
