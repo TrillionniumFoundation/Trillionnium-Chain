@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-replay-owner-api-inspection-result-v1",
+  "result": "SOURCE_INSPECTION_PASS",
+  "source_commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+  "source_map_sha256": "36d601584c2da1aa0c8e1b357010b554ff00b2d5edeef93899b31db1377e4da0",
+  "checked_source_count": 23,
+  "non_test_direct_occurrences": [
+    {
+      "path": "codex-rs/hepta-memory/src/shared_experience.rs",
+      "line": 160,
+      "source": "pub async fn grant_shared_experience("
+    }
+  ],
+  "test_direct_occurrence_count": 22,
+  "search_limitation": "exact method-name occurrences; not a compiled call graph or external application inventory",
+  "runtime_ns": 130558105,
+  "qualifications": {
+    "native_rust_compiled": false,
+    "native_tests_executed": false,
+    "production_grants_created": 0,
+    "evidence_signed": 0,
+    "models_called": 0,
+    "new_admission_implemented": false,
+    "cross_user_product_qualified": false,
+    "global_replay_protection_qualified": false,
+    "authority": "DENY_ALL"
+  }
+}

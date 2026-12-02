@@ -1,0 +1,34 @@
+{
+  "schema": "hepta-replay-owner-api-artifact-checks-v1",
+  "python_ast": "PASS",
+  "local_markdown_links": 5,
+  "source_links_pinned": 10,
+  "files": [
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/GRANT_CALLSITES.txt",
+      "bytes": 3674,
+      "sha256": "745db69046884cf2b5cc835c1d3bcb62c44f0e3739c4c357ce17bdc1aa31173b"
+    },
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/INSPECTION.json",
+      "bytes": 1001,
+      "sha256": "b81ab8fb86eba706d089940e828c5fab5e66132e3f90646a845723b6bb519d58"
+    },
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/README.md",
+      "bytes": 25975,
+      "sha256": "bd7aa72539cdaac9e8298c75b6a65c2867aa8bf9d836f6953e67ec3ceac0c1ac"
+    },
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/SOURCE_MAP.json",
+      "bytes": 8728,
+      "sha256": "36d601584c2da1aa0c8e1b357010b554ff00b2d5edeef93899b31db1377e4da0"
+    },
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/inspect_api.py",
+      "bytes": 3372,
+      "sha256": "cf2f4a880bfd2dd8b482a2d5c5e9c5e3fb2b1d8dbf53e17ed36d10f1d5a13b86"
+    }
+  ],
+  "qualification": "static source/artifact checks only; no Rust compile or native gate"
+}
