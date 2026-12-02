@@ -1,4 +1,5 @@
 """Private frozen publication consumes stock receipt choices before real appends."""
+from contextlib import ExitStack
 import hashlib
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ VERDICT=SOURCE.with_name("ack_flush_verdict.hepta")
 INGRESS=ROOT/"hia/src/types/request_status.hepta"
 CAS=ROOT/"hia/src/crypto/sha256.hepta"
 CAS_RUST=Path(__file__).with_name("rust_worker_ingress_cas.rs")
+COMPOSE_TEST="flush_submission::hia_worker_original_composed_flush_owner"
+COMPOSE_ORDER=(b"V",b"P",b"P",b"P",b"I",b"I",b"H")*2
 CAS_TEST="flush_submission::hia_worker_original_ingress_cas_owner"
 CAS_JOURNAL=Path("trillionnium/crates/trnm-worker-agent/src/worker_journal.rs")
 INGRESS_RUST=Path(__file__).with_name("rust_worker_ack_ingress.rs")
@@ -141,9 +144,10 @@ def marker(line,prefix,test=TEST):
 def passed(stdout):
     return b"running 1 test\n" in stdout and b"1 passed; 0 failed" in stdout
 
-def capture(binary,root,verdict=False,ingress=False,cas=False):
-    test=CAS_TEST if cas else (INGRESS_TEST if ingress else TEST)
-    mode="cas-capture" if cas else ("ingress-capture" if ingress else ("verdict-capture" if verdict else "capture"))
+def capture(binary,root,verdict=False,ingress=False,cas=False,compose=False):
+    test=COMPOSE_TEST if compose else (CAS_TEST if cas else (INGRESS_TEST if ingress else TEST))
+    mode="compose-capture" if compose else (
+        "cas-capture" if cas else ("ingress-capture" if ingress else ("verdict-capture" if verdict else "capture")))
     argv,env=cfg(binary,mode,test)
     got=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if got.returncode or got.stderr or len(got.stdout)>128*1024 or not passed(got.stdout):
@@ -156,6 +160,8 @@ def capture(binary,root,verdict=False,ingress=False,cas=False):
     details=[x for x in got.stdout.splitlines() if x.startswith(b"[ack] ")]
     frame_count,case_count,detail_count,fallback=(6,2,1,None) if cas else (
         (13,6,4,b"FALLBACK 78") if ingress else ((7,7,7,None) if verdict else (10,4,4,b"FALLBACK 8193")))
+    if compose:
+        frame_count,case_count,detail_count,fallback=14,2,2,None
     fallbacks=[x for x in rows if x.startswith(b"FALLBACK ")]
     if (len(expected)!=frame_count or len(own)!=case_count or
             len(details)!=detail_count or fallbacks!=([fallback] if fallback else [])
@@ -171,6 +177,18 @@ def capture(binary,root,verdict=False,ingress=False,cas=False):
                 or [frame[:5] for i,frame in enumerate(expected) if i not in (2,5)]!=
                    [b"RQS1\x00",b"RQS1\x02",b"RQS1\x00",b"RQS1\x02"]):
             raise ValueError("frozen original competitor/reread receipts differ")
+    if compose:
+        fixed_verdict=(bytes((1,1,1,1,1,1)),bytes((1,1,1,0,1,1)))
+        selectors=(bytes((0,9,0,0,0,0,1)),b"\x01prior-opaque")
+        # The stored prior reveal must not replace missing nondeduplicated receipt.
+        reveal=(bytes((0,0,0,0,0,1,1)),bytes((0,0,0,0,0,0,1)))
+        for i,(verdict_input,reveal_input,target) in enumerate(zip(fixed_verdict,reveal,(3,6),strict=True)):
+            v,commit,prior,r,parse,transition,locked=expected[i*7:(i+1)*7]
+            if ((v,commit,prior,r)!=(verdict_input,*selectors,reveal_input)
+                    or parse[4:5]!=b"\0" or transition[:8]!=b"RQS1\x02\x02"+bytes((target,0))
+                    or not 1<=len(locked)<=4096
+                    or own[i].split(b":")[-2]!=hashlib.sha256(locked).hexdigest().encode()):
+                raise ValueError("composed frozen ACK/ingress data flow differs")
     return rows,expected,details
 
 def ask(native,raw,seconds):
@@ -232,14 +250,20 @@ def ask_locked_sha(native,raw,seconds):
     return digest[:32]
 
 
-def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,cas_native=None):
-    cas=cas_native is not None
-    test=CAS_TEST if cas else (INGRESS_TEST if ingress else TEST)
-    mode="cas-native" if cas else ("ingress-native" if ingress else ("verdict-native" if verdict else "native"))
+def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,cas_native=None,
+          compose_modules=None):
+    compose=compose_modules is not None
+    cas=cas_native is not None and not compose
+    test=COMPOSE_TEST if compose else (CAS_TEST if cas else (INGRESS_TEST if ingress else TEST))
+    mode="compose-native" if compose else (
+        "cas-native" if cas else ("ingress-native" if ingress else ("verdict-native" if verdict else "native")))
     argv,env=cfg(binary,mode,test)
     kinds=(b"I",b"I",b"H",b"I",b"I",b"H") if cas else (
         (b"I" if ingress else (b"V" if verdict else b"P"),)*len(expected))
-    native_ask=ask_ingress if ingress or cas else (ask_verdict if verdict else ask)
+    if compose:
+        kinds=COMPOSE_ORDER
+        verdict_image,receipt_image=compose_modules
+    native_ask=ask_ingress if ingress or cas or compose else (ask_verdict if verdict else ask)
     end=time.monotonic()+30
     def remaining():
         left=end-time.monotonic()
@@ -287,6 +311,10 @@ def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,c
                                     raise ValueError("unexpected fresh publication request")
                                 if kind==b"H":
                                     answer=ask_locked_sha(cas_native,frame,min(3,remaining()))
+                                elif compose and kind==b"V":
+                                    answer=ask_verdict(verdict_image,frame,min(3,remaining()))
+                                elif compose and kind==b"P":
+                                    answer=ask(receipt_image,frame,min(3,remaining()))
                                 else:
                                     answer=native_ask(native,frame,min(3,remaining()))
                                 remaining()
@@ -315,8 +343,11 @@ def verify(binary,root):
     vr,vf,vd=capture(binary,root,True)
     ir,ifr,idetail=capture(binary,root,ingress=True)
     cr,cf,cd=capture(binary,root,cas=True)
+    xr,xf,xd=capture(binary,root,compose=True)
     for stock in ("direct","selfhost"):
-        with NativeModule(SOURCE,byte_exports=("f0",),backend=stock) as native:
+        with ExitStack() as stock_modules:
+            receipt_image=stock_modules.enter_context(NativeModule(SOURCE,byte_exports=("f0",),backend=stock))
+            native=receipt_image
             evidence=drive(binary,root,rows,expected,details,native)
             # Separate pure caps include an unmodified escaped wrapper string
             # and all-blank prior. Neither turns into a parser normalization.
@@ -329,7 +360,8 @@ def verify(binary,root):
                     raise ValueError("publication pure bounded reference differs")
             print(f"{stock} ack_publish={native.artifact_sha256} own_file_cases=4 typed_adapter_fixture=1 "
                   f"native_requests=10 fallback=1 ack_event_progress_sha256={evidence}",flush=True)
-        with NativeModule(VERDICT,byte_exports=("f0",),backend=stock) as native:
+            verdict_image=stock_modules.enter_context(NativeModule(VERDICT,byte_exports=("f0",),backend=stock))
+            native=verdict_image
             evidence=drive(binary,root,vr,vf,vd,native,True)
             matrix=[bytes((i>>j)&1 for j in range(6)) for i in range(64)]
             invalid=[(b"",OUT),(bytes(5),OUT),(bytes(7),OUT),(bytes(6),bytes(4))]
@@ -348,7 +380,7 @@ def verify(binary,root):
                     raise ValueError("native verdict matrix or refusal differs")
             print(f"{stock} ack_verdict={native.artifact_sha256} own_file_cases=7 typed_adapter_fixture=1 "
                   f"native_requests=7 native_matrix=64 refused=10 outcome_sha256={evidence}",flush=True)
-        with NativeModule(INGRESS,byte_exports=("f0",),backend=stock) as native:
+            native=stock_modules.enter_context(NativeModule(INGRESS,byte_exports=("f0",),backend=stock))
             evidence=drive(binary,root,ir,ifr,idetail,native,ingress=True)
             print(f"{stock} ack_ingress={native.artifact_sha256} own_file_cases=6 "
                   f"native_requests=13 fallback=1 durable_prefix_errors=2 trace_sha256={evidence}",flush=True)
@@ -357,3 +389,7 @@ def verify(binary,root):
                 print(f"{stock} ack_ingress_locked_sha={digest.artifact_sha256} "
                       f"accepted=1 stale_refused=1 ordered_status_requests=4 locked_digest_requests=2 "
                       f"trace_sha256={trace}",flush=True)
+                composed=drive(binary,root,xr,xf,xd,native,cas_native=digest,
+                               compose_modules=(verdict_image,receipt_image))
+                print(f"{stock} exact_composed_worker_flush cases=2 verdict=2 receipt_stage=6 "
+                      f"status=4 locked_digest=2 exact_file_receipts=2 joined_trace_sha256={composed}",flush=True)

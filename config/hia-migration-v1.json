@@ -4775,7 +4775,7 @@
     {
       "id": "worker-agent/ack-flush-verdict",
       "node_integration_complete": false,
-      "scope": "Bounded five-way original Worker flush verdict consumed by the private frozen ACK/Event/Progress owner, after its first retained receipt-evidence snapshot. Both stocks and independent typed adapter fixtures; original detail rendering, second snapshot, journal writes and dispatch unchanged. No production status or adapter authority.",
+      "scope": "Bounded five-way original Worker flush verdict consumed by the private frozen ACK/Event/Progress owner, after its first retained receipt-evidence snapshot. One complete private flush also consumes HIA final ACK field selection, ingress state and original-lock digest in order. Both stocks and fixed typed adapter results; original detail rendering, second snapshot, journal writes and dispatch unchanged. No production status or adapter authority.",
       "source": "hia/src/worker_agent/ack_flush_verdict.hepta",
       "state": "native-kernel-implemented",
       "tests": [

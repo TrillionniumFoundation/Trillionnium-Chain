@@ -8,7 +8,7 @@
 #[cfg(test)]
 fn hia_cas_fixture_mode() -> Option<String> {
     std::env::var("TRNM_TEST_ACK_PUBLISH").ok()
-        .filter(|mode| matches!(mode.as_str(),"cas-capture"|"cas-native"))
+        .filter(|mode| matches!(mode.as_str(),"cas-capture"|"cas-native"|"compose-capture"|"compose-native"))
 }
 
 #[cfg(test)]
@@ -18,7 +18,7 @@ pub(crate) fn hia_cas_locked_digest(raw:&[u8])->[u8;32]{
         Some(mode) if HIA_CAS_ARMED.with(std::cell::Cell::get) && raw.len()<=4096 =>{
             HIA_CAS_DIGESTS.with(|count|count.set(count.get()+1));
             println!("HIA_ACK_PUB_IN {}",hex::encode(raw));
-            if mode=="cas-native"{
+            if matches!(mode,"cas-native"|"compose-native"){
                 return crate::hia_ack_live_request("H",raw).try_into().unwrap();
             }
         }
@@ -49,7 +49,7 @@ fn hia_cas_fixture_save(path:&std::path::Path, snapshot:&crate::IngressSnapshot)
 #[cfg(test)]
 #[test]
 fn hia_worker_original_ingress_cas_owner(){
-    if hia_cas_fixture_mode().is_none(){return;}
+    if !matches!(hia_cas_fixture_mode().as_deref(), Some("cas-capture"|"cas-native")) {return;}
     use crate::{load_ack_records,load_ingress_records,worker_journal,RC_OK};
     use sha2::{Digest,Sha256};
     fn row(task:u64,id:&str,status:&str,text:&str)->crate::MessageIngressRecord{
@@ -137,5 +137,97 @@ fn hia_worker_original_ingress_cas_owner(){
         }
         println!("HIA_ACK_PUB_OUT {i}:{}:{}",hex::encode(Sha256::digest(&before)),
                  hex::encode(Sha256::digest(&current)));
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn hia_worker_original_composed_flush_owner(){
+    if !matches!(hia_cas_fixture_mode().as_deref(),Some("compose-capture"|"compose-native")){
+        return;
+    }
+    use crate::{load_ack_records,load_ingress_records,worker_journal,RC_DUPLICATE,RC_OK};
+    use sha2::{Digest,Sha256};
+    let root=tempfile::tempdir().unwrap();
+    for (i,reveal) in [Some("reveal-current"),None].into_iter().enumerate(){
+        let dir=root.path().join(i.to_string());std::fs::create_dir(&dir).unwrap();
+        let (ingress,ack,event,progress)=(dir.join("ingress.jsonl"),dir.join("ack.jsonl"),
+            dir.join("event.jsonl"),dir.join("progress.jsonl"));
+        let task=109+i as u64;
+        let (status,reason,next,progress_state)=if reveal.is_some(){
+            ("accepted","idempotent_ok","REVEAL_SUBMITTED","done")
+        }else{
+            ("failed","missing_tx_hash_receipt","FAILED_SUBMISSION","failed")
+        };
+        let mut initial=load_ingress_snapshot(&ingress).unwrap();
+        let row:crate::MessageIngressRecord=serde_json::from_value(serde_json::json!({
+            "request_id":"owned-fixture","task_id":task,"channel":"test","user_id":"owner",
+            "session_id":"test","text":"fixed","idempotency_key":"owned-fixture",
+            "status":"commit queued","created_at_unix_ms":1,
+            "resolution_code":"prior","verifier_status":"rejected",
+            "commit_tx_hash":"before-replay-commit","reveal_tx_hash":"before-replay-reveal"
+        })).unwrap();
+        initial.push(row.clone());
+        save_ingress_snapshot(&ingress,&initial).unwrap();
+        let ingress_before=std::fs::read(&ingress).unwrap();
+        append_ack(&ack,task,"failed",Some(" prior-opaque ".into()),Some("prior-reveal".into()),
+            Some("prior-fixture".into()),Some("prior-run".into())).unwrap();
+        let ack_before=std::fs::read(&ack).unwrap();
+        let rec=SubmissionRecord{ts_unix_ms:1,task_id:task,worker:"fixture".into(),nonce:Some(task),
+            commit_hash:"fixture-commit".into(),result_hash:"fixture-reveal".into(),salt_hex:"fixture-salt".into(),
+            commit_cmd:String::new(),reveal_cmd:String::new()};
+        HIA_RESULTS.with(|pending|*pending.borrow_mut()=vec![
+            AdapterExecResult{ok:false,rc:RC_DUPLICATE,tx_hash:None,terminal:true},
+            AdapterExecResult{ok:true,rc:RC_OK,tx_hash:reveal.map(ToOwned::to_owned),terminal:true},
+        ]);
+        let mut accepted=HashSet::new();
+        let result=process_submission_record(&rec,&ingress,true,true,"private-owned-ack-fixture",0,0,1000,
+            &ack,&event,&progress,"fixed-composed-run",||7,&mut accepted).unwrap();
+        assert!(matches!(result,FlushRecordOutcome::Processed));
+        HIA_RESULTS.with(|pending|assert!(pending.borrow().is_empty()));
+        assert_eq!(HIA_CAS_DIGESTS.with(std::cell::Cell::get),i+1);
+        assert_eq!(accepted.contains(&task),reveal.is_some());
+        let ack_raw=std::fs::read(&ack).unwrap();
+        assert!(ack_raw.starts_with(&ack_before));
+        let rows=load_ack_records(&ack).unwrap();
+        assert_eq!(rows.len(),2);
+        let stored=&rows[1];
+        assert_eq!(stored.task_id,task);
+        assert_eq!(stored.status,status);
+        assert_eq!(stored.reason_code.as_deref(),Some(reason));
+        assert_eq!(stored.run_id.as_deref(),Some("fixed-composed-run"));
+        assert_eq!(stored.commit_tx_hash.as_deref(),Some("prior-opaque"));
+        assert_eq!(stored.reveal_tx_hash.as_deref(),reveal);
+
+        let mut want=row;
+        want.commit_tx_hash=stored.commit_tx_hash.clone();
+        want.reveal_tx_hash=stored.reveal_tx_hash.clone();
+        want.resolution_code=stored.reason_code.clone();
+        want.verifier_status=Some(status.into());
+        want.status=next.into();
+        let mut wanted=serde_json::to_vec(&want).unwrap();
+        wanted.push(b'\n');
+        let current=std::fs::read(&ingress).unwrap();
+        assert_eq!(current,wanted);
+        assert_ne!(current,ingress_before);
+        let closed=load_ingress_records(&ingress).unwrap();
+        assert_eq!(closed.len(),1);
+        assert_eq!(serde_json::to_value(&closed[0]).unwrap(),serde_json::to_value(want).unwrap());
+        let events=worker_journal::read::<serde_json::Value>(&event).unwrap();
+        assert_eq!(events.len(),1);
+        assert_eq!(events[0]["task_id"],task);
+        assert_eq!(events[0]["run_id"],"fixed-composed-run");
+        assert_eq!(events[0]["event_type"],"ack_written");
+        assert_eq!(events[0]["status"],status);
+        assert_eq!(events[0]["reason_code"],reason);
+        assert_eq!(events[0]["commit_rc"],RC_DUPLICATE);
+        assert_eq!(events[0]["reveal_rc"],RC_OK);
+        let steps=worker_journal::read::<serde_json::Value>(&progress).unwrap();
+        assert_eq!(steps.len(),2);
+        assert_eq!(steps[0]["state"],"processing");
+        assert_eq!(steps[1]["state"],progress_state);
+        assert_eq!(steps[1]["note"],reason);
+        println!("HIA_ACK_PUB_OUT {i}:{status}:{reason}:{}:{}",
+            hex::encode(Sha256::digest(ingress_before)),hex::encode(Sha256::digest(current)));
     }
 }

@@ -28,13 +28,13 @@ fn hia_ack_publish_stage(current:Option<String>,prior:Option<String>,rc:i32)->Op
         let mut raw=vec![1];raw.extend_from_slice(value.as_bytes());report(&raw);Some(raw)
     }
     report(&choose);
-    if mode=="capture"{
+    if matches!(mode.as_str(),"capture"|"compose-capture"){
         if current.is_none() && is_idempotent_duplicate_ok(rc){
             if let Some(ref old)=prior {prior_request(old);}
         }
         return stage_tx_hash_for_ack(current,prior,rc);
     }
-    assert_eq!(mode,"native");
+    assert!(matches!(mode.as_str(),"native"|"compose-native"));
     let choice=crate::hia_ack_live_request("P",&choose);
     assert_eq!(&choice[1..],&[0,0,0,0]);
     match choice[0] {
@@ -58,8 +58,8 @@ fn hia_ack_publish_stage(current:Option<String>,prior:Option<String>,rc:i32)->Op
 fn hia_ack_fixture_verdict(flags:[bool;6])->Option<u8>{
     let raw=flags.map(u8::from);
     match std::env::var("TRNM_TEST_ACK_PUBLISH").as_deref() {
-        Ok("verdict-capture")=>{println!("HIA_ACK_PUB_IN {}",hex::encode(raw));None}
-        Ok("verdict-native")=>{
+        Ok("verdict-capture"|"compose-capture")=>{println!("HIA_ACK_PUB_IN {}",hex::encode(raw));None}
+        Ok("verdict-native"|"compose-native")=>{
             println!("HIA_ACK_PUB_IN {}",hex::encode(raw));
             let answer=crate::hia_ack_live_request("V",&raw);
             assert!(answer[0]<=4);
