@@ -9,7 +9,7 @@ No producer, schema, signed domain, payment arithmetic or CPU allowance changes.
 
 ## Executed controls
 
-- `old-reader-counterexamples.log`: the original 21 methods pass; three added
+- `old-reader-counterexamples.log.gz`: the original 21 methods pass; three added
   methods produce 22 failed subcases because the old reader accepts the synthetic
   inconsistent archives. No native signature is created or verified by these tests.
 - `repaired-targeted.log`: 24 methods pass, including all original controls.
@@ -56,3 +56,7 @@ security audit or an acceptance certificate.
 These are structural readback checks. Hash and wire consistency does not establish
 real execution, provenance, current payment authority or complete physical cost.
 The original authority false fields and production HOLD remain unchanged.
+
+The compressed original counterexample log preserves the test runner bytes,
+including its trailing spaces. Decompressed SHA256:
+`ab12b632b23b518b6c14c3e9e6ae86987af8af39bd51a92b689517c690e960a9`.
