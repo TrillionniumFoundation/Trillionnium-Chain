@@ -64,7 +64,7 @@ def verify(test, workspace, binary, clean_env):
     clean = {k: v for k, v in clean_env.items() if not k.startswith(PREFIX)}
     test.assertEqual(readout(clean), expected)
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             exports = {"f0", "json_short_escape", "value_integer_size"} if backend == "direct" else {"f0"}
             test.assertEqual(native.exports, frozenset(exports))
             fields = {"PYTHON": sys.executable, "WORKER": str(WORKER), "IMAGE": str(native.library),

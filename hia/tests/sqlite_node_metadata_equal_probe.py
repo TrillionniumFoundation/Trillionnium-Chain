@@ -97,7 +97,7 @@ def verify(test, workspace, binary, clean_env):
                b"\1\1\0\0x", b"\1\1\1\0"]
     bad = [(packet, 1, b"\xa5\xa5") for packet in invalid]
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             test.assertEqual(native.exports, frozenset({"f0"}))
             out, scratch = b"\xa5\xa5", b"\xf3" * 5
             rows = valid + bad

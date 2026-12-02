@@ -102,7 +102,7 @@ def verify(test, workspace, binary, clean_env):
     bad = [b"", b"\x02", b"\0" * 32, b"\0" * 34, b"\x01\0", b"\x01\x02\0\0\0\0",
            b"\x01\0\x01\0\0\0x", reuse(b"x" * 4097, b""), reuse(b"true", b"true")[:-1]]
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             test.assertEqual(native.exports, frozenset({"f0"}))
             pad, scratch = b"\xa5\xa5", b"\xef" * 7
             controls = [(raw, 0, bytes([value, pad[1]])) for raw, value in valid] + [(raw, 1, pad) for raw in bad]

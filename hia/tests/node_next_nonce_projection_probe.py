@@ -73,7 +73,7 @@ def verify(test, workspace, binary, clean_env):
     inputs += [(frame(bytes([i]) * 32, exhaustive), 0, (0, 1)) for i in [128, 255]]
     pad, scratch = b"\xa5" * 11, b"\x7d" * 74
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             test.assertEqual(native.exports, frozenset({"f0"}))
             for start in range(0, len(inputs), 20):
                 subset = inputs[start:start+20]

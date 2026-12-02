@@ -60,8 +60,8 @@ def verify(test, workspace, binary, clean_env):
     test.assertEqual(readout(clean), expected)
     for backend in ("direct", "selfhost"):
         with (
-            NativeModule(obj.SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as o,
-            NativeModule(scalar.SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as s,
+            NativeModule(obj.SOURCE, backend=backend, byte_exports=("f0",)) as o,
+            NativeModule(scalar.SOURCE, backend=backend, byte_exports=("f0",)) as s,
         ):
             env = {**clean, KEY: "1"}
             for spec, module in ((obj, o), (scalar, s)):

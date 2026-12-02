@@ -80,7 +80,7 @@ def verify(test, workspace, binary, clean_env):
         b'{"a":0,"b":1,"c":[]}',
     )]
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             test.assertEqual(native.exports, frozenset({"f0"}))
             calls = native.call_many([("f0", (raw, guard, scratch)) for raw, _ in paths])
             for call, (raw, typed) in zip(calls, paths, strict=True):

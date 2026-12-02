@@ -82,7 +82,7 @@ def verify(test, workspace, binary, clean_env):
                  b"9"*21, b"x"*4096)]
     vectors.append((b"x"*4097, 1, None))
     for backend in ("direct", "selfhost"):
-        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)) as native:
+        with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
             test.assertEqual(native.exports, frozenset({"f0"}))
             pad, scratch = b"\xa5" * 11, b"\x7d" * 3
             for start in range(0,len(vectors),24):

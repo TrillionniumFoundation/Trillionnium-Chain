@@ -76,7 +76,7 @@ def verify(test, workspace, binary, clean_env):
     with ExitStack() as stack:
         for backend in ("direct", "selfhost"):
             native = stack.enter_context(NativeModule(
-                SOURCE, backend=backend, byte_exports=("f0",), fixture_owner=Path(__file__)))
+                SOURCE, backend=backend, byte_exports=("f0",)))
             test.assertEqual(native.exports, frozenset({"f0"}))
             output = b"\xa5\xa5"
             left = [(b"table:one", b" \tCREATE   TABLE\r\n one (a INT)  ")]
