@@ -1,5 +1,73 @@
 {
   "includes": {
+    "src/data_availability/cell_host_research_frame.hepta": [
+      {
+        "source": "src/codec/json_value_wire.hepta",
+        "functions": [
+          "jv_hex",
+          "jv_hex4",
+          "jv_key_order",
+          "jv_literal",
+          "jv_parse",
+          "jv_scalar",
+          "jv_skip",
+          "jv_string"
+        ]
+      },
+      {
+        "functions": [
+          "jn_peek",
+          "jn_pow10",
+          "jn_parts",
+          "jn_parse",
+          "jf_format64",
+          "jf_odd",
+          "jf_power",
+          "jf_pow10_m",
+          "jf_pow10_hi",
+          "jf_pow10_lo",
+          "jf_fixup"
+        ],
+        "source": "src/codec/json_number.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_exponent",
+          "fp64_pack",
+          "fp64_from_u64",
+          "fp64_product_low",
+          "fp64_product_high",
+          "fp64_mul",
+          "fp64_div"
+        ],
+        "source": "src/math/binary64.hepta"
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8",
+          "value_word"
+        ]
+      },
+      {
+        "source": "src/sqlite_io_boundary/lifecycle_json_emit.hepta",
+        "functions": [
+          "mje_hex_digit"
+        ]
+      }
+    ],
     "src/data_availability/cell_sealed_roster_lookup.hepta": [
       {
         "source": "src/release_bundle/sbom_digest.hepta",

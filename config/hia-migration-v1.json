@@ -2721,6 +2721,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-host-research-frame",
+      "node_integration_complete": false,
+      "scope": "Private pure original outgoing CHB1 research JSON and big-endian size frame from the same typed four held members and the unchanged Rust-managed canonical execution object. No socket, descriptor transport, current trust or receiver use claimed.",
+      "source": "hia/src/data_availability/cell_host_research_frame.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/cell_host_research_frame_probe.py",
+        "hia/tests/rust_da_cell_host_research_frame_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-host-handoff-descriptor",
       "node_integration_complete": false,
       "scope": "Portable exact pinned CHB1 codec preserving distinct worker and environment context, canonical bytes and original decode/error precedence. No current authority, FD handoff, execution, external selection or FinalUse.",
@@ -4995,6 +5007,7 @@
         "data-availability/cell-sealed-member-native-write",
         "data-availability/cell-host-handoff-descriptor",
         "data-availability/cell-host-handoff-semantic-relation",
+        "data-availability/cell-host-research-frame",
         "data-availability/cell-sealed-roster-lookup",
         "data-availability/cell-sealed-verifier-native-admission",
         "data-availability/cell-sealed-verifier-native-read",
