@@ -1706,6 +1706,18 @@
       ]
     },
     {
+      "id": "node/sqlite-auth-delta-tuple-json",
+      "node_integration_complete": false,
+      "scope": "Pure bounded exact serde Json encoding of an original typed Auth Delta tuple from ABR1 ROW bytes. Strict UTF8 and key escaping, paired Option byte arrays, aggregate 4096 cap and staged refusal. No SQLite owner, root replacement, or production activation.",
+      "source": "hia/src/node/sqlite_delta_tuple_json.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_delta_tuple_json_oracle.rs",
+        "hia/tests/sqlite_delta_tuple_json_probe.py"
+      ]
+    },
+    {
       "id": "node/sqlite-auth-delta-option-bytes-json",
       "node_integration_complete": false,
       "scope": "Bounded exact original serde Json Option<Vec<u8>> field, None distinct from empty, decimal byte arrays, at most 4096 output, preflight and atomic refusal. No key escaping, complete tuple encoding, writer or production activation.",
