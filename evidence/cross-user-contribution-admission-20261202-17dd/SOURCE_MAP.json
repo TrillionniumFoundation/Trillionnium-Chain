@@ -1,0 +1,262 @@
+{
+  "schema": "trnm-cross-user-admission-source-map-v1",
+  "scope": "read-only audit and explicit local controls; no authority transferred",
+  "sources": [
+    {
+      "bytes": 32654,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+      "repository": "chain",
+      "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    },
+    {
+      "bytes": 14038,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "fcb274af627df537f7debe5cf922e6fed766bd7c",
+      "path": "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs",
+      "repository": "chain",
+      "sha256": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1"
+    },
+    {
+      "bytes": 11950,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "178bd386421ec8245ce0031f625769b0fdad3063",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task.rs",
+      "repository": "chain",
+      "sha256": "429d696b9d8438efc8e17733555a4f4913e6d19a96c86b2af411a85ab863ffc5"
+    },
+    {
+      "bytes": 13706,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "e9bc1c18e2c56b917a1ceaeaf09d16b564552dd8",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v5.rs",
+      "repository": "chain",
+      "sha256": "002de1ce7bcfafa1c6d3dc540666311e8c8a2a973374f5c0f6a096c34ae643b4"
+    },
+    {
+      "bytes": 8198,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "f93c80070b75ca1219b174c66db50dbda3003da9",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task.rs",
+      "repository": "chain",
+      "sha256": "d2e08fc8bbd5527a67467ef39bdb7fc80dc17443242e240f3704d1d2f12b4c86"
+    },
+    {
+      "bytes": 32264,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "649c2c435062f748e3aa66f00356f4556b3d421f",
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2/tasks_v5.rs",
+      "repository": "chain",
+      "sha256": "1ba4028feb9a0f80a6d1bbea9abf3c8e1a67484b997ff2789f416588276a1120"
+    },
+    {
+      "bytes": 41272,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "3e569c7dc19524b144e97467799cb8499bf98ce3",
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs",
+      "repository": "chain",
+      "sha256": "ff74be236b76a82053f647f31547bb673a4546c7965869909d86c94345e07a5e"
+    },
+    {
+      "bytes": 31391,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "5209bf9aa11a27d6d9e5412cf2f70c6a4fc32ebe",
+      "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs",
+      "repository": "chain",
+      "sha256": "a8fe2e6d1bcde0968d76666846ecabf436943ad95f48a4bfd7dc092dc0e71257"
+    },
+    {
+      "bytes": 34676,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "69e81f59989d1d2712c25d2b679439f093d07a4e",
+      "path": "trillionnium/crates/trnm-pon-node/src/grouped_fresh_admission_v0.rs",
+      "repository": "chain",
+      "sha256": "1497aad78223415b90f86c0562121acfed8b6263b7995ecc4bb9f50ba294a161"
+    },
+    {
+      "bytes": 46590,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "972f63c3c4af922979e57c51302c85fc794a2a8c",
+      "path": "trillionnium/crates/trnm-pon-node/src/operator_task_policy.rs",
+      "repository": "chain",
+      "sha256": "22b62eff76e4bf13b61fbbc9d8bd40da564e62e897650686cac2e97a0598f63b"
+    },
+    {
+      "bytes": 25345,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "bad1a7a4c1ae076c63f8b3dfecc6418d636a4200",
+      "path": "trillionnium/crates/trnm-task-kernel/src/types.rs",
+      "repository": "chain",
+      "sha256": "211e9bd2d7e51a78e5e6842600e034531845690e8b68dc870ba7d5479ad01522"
+    },
+    {
+      "bytes": 148721,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "4e2b456facd882bd9e9bcd329cf783bce9fb456c",
+      "path": "trillionnium/crates/trnm-task-kernel/src/store.rs",
+      "repository": "chain",
+      "sha256": "a962aca78a319dad520b1e3c4473103eeddf6e817dd65cb0711c33efd493a11c"
+    },
+    {
+      "bytes": 15518,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "f2f877799b42c6b8d86c2cc7ee24192c203c83ed",
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/model_task_windows_v1.rs",
+      "repository": "chain",
+      "sha256": "9503b0282adb69b74ed0155763f887da63fb777efd79cbd74ed5575a6b895252"
+    },
+    {
+      "bytes": 24670,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "d6bc0054c0a7acf5eb5aab36bf05c7a4f5a83ddc",
+      "path": "scripts/cell_learning_business_join.py",
+      "repository": "chain",
+      "sha256": "d389e752e0b30cfa0a4eb6d592c04c148d617bd592e2d9c9e8bf4b242d2c73fe"
+    },
+    {
+      "bytes": 17691,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "19cc044d40d121ecc42b9d6a19c2eba81ca91a44",
+      "path": "scripts/cell_learning_business_economics.py",
+      "repository": "chain",
+      "sha256": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507"
+    },
+    {
+      "bytes": 26802,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "17a89ecc7d99d6a703854e5944c55db0ca86bfd5",
+      "path": "scripts/cell_learning_iteration_join.py",
+      "repository": "chain",
+      "sha256": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230"
+    },
+    {
+      "bytes": 30156,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "73d0b637bd4877a14588b9bc6f7575712cd1611d",
+      "path": "scripts/cell_adoption_readback.py",
+      "repository": "chain",
+      "sha256": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17"
+    },
+    {
+      "bytes": 19961,
+      "commit": "244040f44ce302c5b893a965d0244369071c50f3",
+      "git_blob": "85b3a330dbdcd0d0262a9ec112bc7613e259a7e0",
+      "path": "scripts/test_cell_learning_business_economics.py",
+      "repository": "chain",
+      "sha256": "a962805044ba372384d5e6856fd54ee2fb53cf430f60ce374b62d8264b40965c"
+    },
+    {
+      "bytes": 12935,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "6cf159e2b189c436e80f229511cda637d0ebd713",
+      "path": "codex-rs/hepta-neuron/src/cell_action_head.rs",
+      "repository": "hepta",
+      "sha256": "6df095cc2ee81bdad008917a5bd08f926cbab554f2cc6b1a75d2b4952558b74f"
+    },
+    {
+      "bytes": 12226,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "repository": "hepta",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6"
+    },
+    {
+      "bytes": 4994,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "767784b097ccb480eab3250a6afa0eb3e57d5970",
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action.rs",
+      "repository": "hepta",
+      "sha256": "19629da98098a9689f42fce4a0974e79a0476e7f012594c3f2c9d2af7375f9d2"
+    },
+    {
+      "bytes": 6573,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "36ef771d77233a2907f9dc3bd98e3f642bb467c2",
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+      "repository": "hepta",
+      "sha256": "f830900b5a92896968924392a1391e19765e967661fedacd6bae9eb3c3b522e7"
+    },
+    {
+      "bytes": 10945,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "acb89236d08aaab646834bf3124f943e0bdf8fe7",
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+      "repository": "hepta",
+      "sha256": "2699f2e07835327d5c577d3088d8b5d08722bd1a13c7832e4b8b4b3a35bc4ab9"
+    },
+    {
+      "bytes": 4631,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "0f405dba0f0ca3ec31f7345a5c6831afa0588216",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "repository": "hepta",
+      "sha256": "af737892e524e7567942104da7c4fd06db35fa554da9c7789b67e41fe74467f8"
+    },
+    {
+      "bytes": 11929,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "6a7227739d502d5a3e04f1323e69b6ed2b79299d",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "repository": "hepta",
+      "sha256": "feca6f9408735c0db0257e5426016e44997cd7c98122f156c676d9b2d9d70ff9"
+    },
+    {
+      "bytes": 16417,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "01da994428bb82932ed14c0266f7cda1e89822b6",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "repository": "hepta",
+      "sha256": "a96ed479d75500ec3629081054dbc498d59d28bd15f9cf91e6dac176470c4a55"
+    },
+    {
+      "bytes": 12382,
+      "commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+      "git_blob": "9b5c653c558fd07cb71b3d7598bb64d4ffa1a138",
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "repository": "hepta",
+      "sha256": "4d21b0f123381e232b1cc334346c3e26fada510d83e2e7bf70f15a05e1309ff8"
+    },
+    {
+      "bytes": 4635,
+      "commit": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+      "git_blob": "a82abaf6635b824f4f7b0f2c5f6ad92499cacc1a",
+      "path": "codex-rs/ext/hepta-governance/src/terminal.rs",
+      "repository": "hepta_terminal",
+      "sha256": "06261cf0c68413d4a2aa8613ab68da84b08c1b15a164096c901e89b5539d0d51"
+    },
+    {
+      "bytes": 9124,
+      "commit": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+      "git_blob": "c6b0233a18467ef8b05856a120577fc505227a28",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation.rs",
+      "repository": "hepta_terminal",
+      "sha256": "664bd17f3011fa996232bfd21dd3988bcafbfd0dc3335f1658e28479e0702daa"
+    },
+    {
+      "bytes": 13893,
+      "commit": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+      "git_blob": "d2ff868b8326e0329564d973d92e485241ec2e30",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+      "repository": "hepta_terminal",
+      "sha256": "05616e15a42eeb429020bba45c392fdf360e589089785858d00ac75d2a6ebb2d"
+    },
+    {
+      "bytes": 40554,
+      "commit": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+      "git_blob": "c1aeb66ac260bcbae5dc8414e9b9197d33f638aa",
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "repository": "hepta_terminal",
+      "sha256": "b36a61c3f6652843c245b0a1ec13b7d4cd337f3fc8a95cb4c6a441fcf3ae8fa4"
+    },
+    {
+      "bytes": 17365,
+      "commit": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+      "git_blob": "f07a2c5a672e8f15f1021c5dd1282d49f0cc8675",
+      "path": "codex-rs/core/src/tools/lifecycle.rs",
+      "repository": "hepta_terminal",
+      "sha256": "4311d5aa1e220adcce508c7b8ac21d2dc585740fbcd4815470aad6b93c60e8c0"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "authority": "DENY_ALL",
+  "base": "244040f44ce302c5b893a965d0244369071c50f3",
+  "checks": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_ns": 55353358,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"test/chain-cross-user-admission-20261202-17dd\", \"remote_policy_mutated\": false}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_ns": 31806315,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "control_result_sha256": "e2005ee8cab0473df7a58d24bd18b588da97faa35316b936ccb313451d1a9b01",
+  "control_script_sha256": "c7b484c448d1d08b5e9dbe9ca3057bd47fd2b11aadd53b38bdaf4c020e9a869e",
+  "local_markdown_links_checked": [
+    "SOURCE_MAP.json",
+    "exact_control.py",
+    "RESULT.json",
+    "RUN.json",
+    "../../trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs",
+    "../../trillionnium/crates/trnm-protocol/src/qualified_work_task.rs",
+    "../../trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v5.rs",
+    "../../trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2/tasks_v5.rs",
+    "../../trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task.rs",
+    "../../trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs",
+    "../../trillionnium/crates/trnm-task-kernel/src/types.rs",
+    "../../trillionnium/crates/trnm-task-kernel/src/store.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/grouped_fresh_admission_v0.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/operator_task_policy.rs",
+    "../../scripts/cell_learning_business_join.py",
+    "../../scripts/cell_learning_business_economics.py",
+    "../../trillionnium/crates/trnm-mvcc-fee/src/model_task_windows_v1.rs"
+  ],
+  "native_node_executed": false,
+  "production_source_admission_implemented": false,
+  "python_ast_parse": true,
+  "readme_sha256": "689b9dbb24fa8a65b4c02fee3f6e67da4cc5056b5eb935831f53c246bbfb563d",
+  "runtime_modified": false,
+  "schema": "trnm-cross-user-admission-evidence-checks-v1",
+  "source_files": 32,
+  "source_map_sha256": "0a1edf182951585b34d322c6e7e9fce225b34176010ce99e6ac0e72ccb0ce1c7"
+}

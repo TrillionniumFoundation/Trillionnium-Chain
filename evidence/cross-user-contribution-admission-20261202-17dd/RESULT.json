@@ -1,0 +1,126 @@
+{
+  "actual_row_authorization": false,
+  "actual_source_authentication": false,
+  "authority": "DENY_ALL",
+  "authorized_reward": 0,
+  "control_count": 12,
+  "controls": [
+    {
+      "files": 32,
+      "name": "exact-source-identities",
+      "result": "PASS",
+      "scope": "read-only source integrity"
+    },
+    {
+      "contract": "665bae88cf42e5a697ad91c84678cb439771d9b9eb9bf5524e8d85e46d805277",
+      "name": "funded-task-nonce-is-not-event-identity",
+      "result": "PASS",
+      "scope": "actual existing Python identity function",
+      "signed_reservation_created": false,
+      "task_nonce_1": "4892e76755db0d7e0b4769dc52c8d8f70d641aa2450fb072676cb843f158acec",
+      "task_nonce_2": "88686a1ef4269b41225de56cf73092daf3e2a73bac5988fd710f9bae0ff2507b"
+    },
+    {
+      "changed_demand_meter": "4f49fe6020031c00f47c99f276e1cc080165187cacb4793ef3697473492a156b",
+      "fields": [
+        "network",
+        "parameters",
+        "demand_id",
+        "model",
+        "layer",
+        "input",
+        "recipe",
+        "matrix_task"
+      ],
+      "material_input_unchanged": true,
+      "name": "pq-output-meter-is-demand-scoped",
+      "old_meter": "2861cf1db806acaf7bd15a65cee54875019825154dc219045b4037903cf7b001",
+      "result": "PASS",
+      "rust_compiled": false,
+      "scope": "pinned Rust field projection plus actual Python wire hash"
+    },
+    {
+      "actual_row_authorization": false,
+      "different_parent_changes_cohort": true,
+      "name": "family-cohort-and-per-row-provenance-separate",
+      "result": "PASS",
+      "scope": "proposed schema algebra only",
+      "swapped_labels_change_family": true,
+      "two_distinct_provenances_same_cohort": true
+    },
+    {
+      "label_permutation_preserves_gram_but_changes_rhs": true,
+      "name": "fixed-coordinate-sufficient-statistics",
+      "partition_sum_equals_pool": true,
+      "repeated_event_doubles_moments": true,
+      "result": "PASS",
+      "scope": "exact small integer arithmetic"
+    },
+    {
+      "duplicate_key": "row_id",
+      "full_context_eq_retained": true,
+      "name": "existing-v1-boundaries-preserved",
+      "result": "PASS",
+      "scope": "pinned source inspection only",
+      "source_authority_proven": false
+    },
+    {
+      "actual_insert_witness_required": true,
+      "candidate_native_test_executed_here": false,
+      "exact_written_receipt_required": true,
+      "grants_training_permission": false,
+      "name": "terminal-attempt-insert-witness-boundary",
+      "result": "PASS",
+      "scope": "pinned candidate source inspection only"
+    },
+    {
+      "actual_attempt_provenance_changes_on_retry": true,
+      "caller_alias_or_retry_changes_no_origin_key": true,
+      "issuer_alias_authentication_implemented": false,
+      "name": "origin-key-resists-wrapper-renaming",
+      "result": "PASS",
+      "scope": "proposed key algebra with assumed origin facts"
+    },
+    {
+      "name": "concurrent-one-local-event",
+      "outcomes": [
+        "EXISTING",
+        "NEW_DIAGNOSTIC_ROW"
+      ],
+      "result": "PASS",
+      "scope": "real SQLite diagnostic primitive; no admission authority"
+    },
+    {
+      "name": "same-owner-reopen-unknown-ack-and-exhaustion",
+      "physical_dispatch_implemented": false,
+      "replay_grants_new_row": false,
+      "result": "PASS",
+      "retained_spend": 2,
+      "scope": "real SQLite diagnostic primitive"
+    },
+    {
+      "declared_limit_per_original_owner": 1,
+      "global_budget_closed": false,
+      "name": "whole-copy-budget-negative-control",
+      "result": "PASS",
+      "scope": "real SQLite copy counterexample",
+      "total_local_new_rows": 2
+    },
+    {
+      "authority": "DENY_ALL",
+      "current_permission": "NOT_EXPORTED",
+      "name": "missing-native-economics-stays-denied",
+      "result": "PASS",
+      "scope": "actual existing read-only reader"
+    }
+  ],
+  "elapsed_ns": 16399691,
+  "global_budget_implemented": false,
+  "native_node_executed": false,
+  "production_activation": false,
+  "result": "PASS",
+  "rust_compiled": false,
+  "schema": "trnm-cross-user-admission-controls-v1",
+  "source_map_sha256": "0a1edf182951585b34d322c6e7e9fce225b34176010ce99e6ac0e72ccb0ce1c7",
+  "synthetic_inputs": true
+}

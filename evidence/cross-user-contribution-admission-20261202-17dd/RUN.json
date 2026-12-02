@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "/tmp/chain-cross-user-admission-17dd/evidence/cross-user-contribution-admission-20261202-17dd/exact_control.py",
+    "--hepta-root",
+    "/tmp/hepta-action-stats-17dd",
+    "--terminal-root",
+    "/tmp/hepta-tool-terminal-restore-17dd",
+    "--output",
+    "/tmp/chain-cross-user-admission-17dd/evidence/cross-user-contribution-admission-20261202-17dd/RESULT.json"
+  ],
+  "exit_code": 0,
+  "elapsed_ns": 75412243,
+  "stdout": "{\"result\": \"PASS\", \"control_count\": 12, \"elapsed_ns\": 16399691, \"authority\": \"DENY_ALL\"}\n",
+  "stderr": "",
+  "script_sha256": "c7b484c448d1d08b5e9dbe9ca3057bd47fd2b11aadd53b38bdaf4c020e9a869e",
+  "native_node_executed": false,
+  "new_rust_build": false
+}
