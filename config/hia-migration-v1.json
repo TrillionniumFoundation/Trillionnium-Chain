@@ -2925,6 +2925,17 @@
       ]
     },
     {
+      "id": "data-availability/cell-adoption-replay-evidence",
+      "node_integration_complete": false,
+      "scope": "Private bounded membership/order predicate on actual unchanged SQLite cold adoption audit evidence bytes and typed candidate observations; both stock native outcomes versus frozen original. No transaction, evaluator independence or authority.",
+      "source": "hia/src/data_availability/cell_adoption_replay_evidence.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_adoption_transition.py",
+        "hia/tests/rust_da_cell_adoption_transition_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-adoption-transition",
       "node_integration_complete": false,
       "scope": "Pure local adoption transition for audited typed catalog and selected-history facts; frozen original decision and recovery comparison, no production authority.",
@@ -5049,6 +5060,7 @@
         "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-sealed-content-join",
         "data-availability/cell-resident-task-usage",
+        "data-availability/cell-adoption-replay-evidence",
         "data-availability/cell-adoption-transition",
         "data-availability/cell-version-declared-context-relation",
         "data-availability/cell-version-retention-canonical",

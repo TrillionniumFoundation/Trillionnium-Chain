@@ -40,6 +40,7 @@ fn native_adoption_observe(
 #[test]
 fn native_adoption_transition_original_relations() {
     native_receipt_original_boundaries();
+    native_replay_evidence_original_boundaries();
     use crate::cell::version::tests::fixture;
     let (_dir, _store, version) = fixture();
     let key = [17; 64];
@@ -124,5 +125,45 @@ fn native_receipt_original_boundaries() {
                 native_receipt_observe(0, decision, selected, &evidence, digest).unwrap();
             }
         }
+    }
+}
+
+
+fn native_replay_evidence(
+    phase: u8,
+    raw: &[u8],
+    held: &BTreeSet<CellVersionCommitmentV1>,
+) -> CellResultV1<()> {
+    let result = check_evidence(raw, held);
+    let code = match &result {
+        Ok(()) => 0,
+        Err(CellErrorV1::Invalid("adoption decision evidence count")) => 10,
+        Err(CellErrorV1::Invalid("adoption decision evidence membership/order")) => 11,
+        _ => panic!("Unexpected frozen evidence retval: {result:?}"),
+    };
+    assert!(held.len() <= MAX_OBSERVATIONS && raw.len() <= 1088);
+    let mut frame = b"RAE1".to_vec();
+    frame.extend((raw.len() as u16).to_le_bytes());
+    frame.extend([held.len() as u8, 0]);
+    frame.extend(raw);
+    frame.extend(observation_bytes(held));
+    println!("HIA_ADOPTION_REPLAY_EVIDENCE {phase} {code} {}", hex::encode(frame));
+    result
+}
+
+fn native_replay_evidence_original_boundaries() {
+    let key = |last| { let mut id = [0x41; 64]; id[63] = last; id };
+    let held = (1..=16).map(key).collect::<BTreeSet<_>>();
+    let flat = |ids: &[u8]| ids.iter().flat_map(|&v| key(v)).collect::<Vec<_>>();
+    let empty = BTreeSet::new();
+    let cases = [
+        (vec![], &held), (vec![0; 63], &held), (vec![0; 65], &held),
+        (vec![0; 1088], &held), (flat(&[1]), &held),
+        (flat(&[1,8,16]), &held), (observation_bytes(&held), &held),
+        (flat(&[1,1]), &held), (flat(&[16,1]), &held),
+        (flat(&[1,17]), &held), (flat(&[1]), &empty),
+    ];
+    for (bytes, typed_members) in cases {
+        let _ = native_replay_evidence(0, &bytes, typed_members);
     }
 }

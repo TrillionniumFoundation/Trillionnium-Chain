@@ -15,6 +15,7 @@ from hia.tests.native_support import NativeModule
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/data_availability/cell_adoption_transition.hepta"
 RECEIPT = SOURCE.with_name("cell_adoption_receipt.hepta")
+REPLAY = SOURCE.with_name("cell_adoption_replay_evidence.hepta")
 RECEIPT_WORK = 132128
 PROBE = Path(__file__).with_name("rust_da_cell_adoption_transition_probe.rs")
 RUST_TREE = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
@@ -39,6 +40,11 @@ RECEIPT_HOOKS = (
         b"        let receipt = native_receipt_observe(1, decision, selected, &evidence, evidence_set)?;"),
     (2, b"        let receipt = CellAdoptionReceiptV1::new(decision, selected, evidence_commitment)?;",
         b"        let receipt = native_receipt_observe(2, decision, selected, &evidence, evidence_commitment)?;"),
+)
+EVIDENCE_ANCHOR = b"        check_evidence(&evidence, &candidate.observations)?;"
+EVIDENCE_HOOK = (
+    b"        #[cfg(not(test))]\n" + EVIDENCE_ANCHOR + b"\n        #[cfg(test)]\n"
+    b"        native_replay_evidence(1, &evidence, &candidate.observations)?;"
 )
 INCLUDE = b'\n#[cfg(test)]\ninclude!("cad1_test_probe.rs");\n'
 
@@ -85,6 +91,10 @@ def prepare(root):
             raise ValueError("original adoption receipt call site changed")
         overlay = overlay.replace(before, after)
         substitutions.append((after, before))
+    if overlay.count(EVIDENCE_ANCHOR) != 1:
+        raise ValueError("original held adoption evidence check changed")
+    overlay = overlay.replace(EVIDENCE_ANCHOR, EVIDENCE_HOOK)
+    substitutions.append((EVIDENCE_HOOK, EVIDENCE_ANCHOR))
     overlay += INCLUDE
     restored = overlay.removesuffix(INCLUDE)
     for after, before in substitutions:
@@ -139,6 +149,7 @@ class CellAdoptionTransition(unittest.TestCase):
             binary_digest = digest(binary.read_bytes())
             observations = []
             receipts = []
+            replay_evidence = []
             for name in ("cell::adoption::store::native_adoption_transition_original_relations",
                          "cell::adoption::tests::all_four_actions_rollback_with_a_new_revision_and_exact_cold_readback",
                          "cell::adoption::tests::lost_reply_reconciles_the_original_request_and_precommit_cut_rolls_back"):
@@ -158,6 +169,9 @@ class CellAdoptionTransition(unittest.TestCase):
                         phase, frame, output = line.split(b"HIA_ADOPTION_RECEIPT ", 1)[1].split()
                         receipt_rows.append((int(phase), bytes.fromhex(frame.decode("ascii")),
                                              bytes.fromhex(output.decode("ascii"))))
+                    if b"HIA_ADOPTION_REPLAY_EVIDENCE " in line:
+                        phase, code, raw = line.split(b"HIA_ADOPTION_REPLAY_EVIDENCE ", 1)[1].split()
+                        replay_evidence.append((int(phase), int(code), bytes.fromhex(raw.decode("ascii"))))
                 self.assertTrue(rows, name)
                 observations.append(rows)
                 self.assertTrue(receipt_rows, name)
@@ -197,6 +211,31 @@ class CellAdoptionTransition(unittest.TestCase):
                          sort_keys=True), flush=True)
 
         self.compare_receipts(receipts)
+        self.compare_replay_evidence(replay_evidence)
+
+    def compare_replay_evidence(self, evidence):
+        private = [(frame, code) for phase, code, frame in evidence if phase == 0]
+        cold = [(frame, code) for phase, code, frame in evidence if phase == 1]
+        self.assertEqual(len(private), 11)
+        self.assertEqual({code for _, code in private}, {0, 10, 11})
+        self.assertGreater(len(cold), 4)
+        self.assertEqual({code for _, code in cold}, {0})
+        self.assertGreater(len({frame for frame, _ in cold}), 1)
+        raw = cold[0][0]
+        controls = [(raw[:-1], 256), (raw+b"!", 256), (b"BAD!"+raw[4:],256)]
+        suffix, scratch = b"RAE1 output sentinel", b"RAE1 scratch sentinel"
+        for backend in ("direct", "selfhost"):
+            with NativeModule(REPLAY, byte_exports=("f0",), backend=backend) as native:
+                for frame, code in private + cold + controls:
+                    got=native.call("f0",(frame,suffix,scratch)).require_returned()
+                    self.assertEqual((got.abi_status,got.value), (0,code))
+                    self.assertEqual(tuple(got.arguments),(frame,suffix,scratch))
+        print(json.dumps({"adoption_replay_actual_audit_checks_per_stock":len(cold),
+                          "adoption_replay_original_helper_controls_per_stock":len(private),
+                          "adoption_replay_native_framing_controls_per_stock":len(controls),
+                          "adoption_replay_same_acquired_roster_sha256":digest(
+                              b"".join(bytes((phase,code))+raw for phase,code,raw in evidence))},
+                         sort_keys=True),flush=True)
 
     def compare_receipts(self, receipts):
         phases = Counter(phase for phase, _, _ in receipts)
