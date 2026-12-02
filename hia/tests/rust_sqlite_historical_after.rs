@@ -93,6 +93,20 @@ fn private_native_node_historical_after_replay_matches_original() {
         assert_eq!(applied.unwrap(), original_state);
         assert!(control_ticks > 0 && native_ticks > 0);
         if let Some((replay, object, _)) = trace {
+            if auth {
+                let ((applied, moved_trace), carried) = scoped_auth_replay_carry(|| {
+                    scoped_native_replay(true, || node.state_at(target))
+                });
+                assert_eq!(applied.unwrap(), original_state);
+                assert_eq!(carried.0, carried.1, "each exact early BLOB ordinal feeds one late value");
+                assert!(!carried.0.is_empty());
+                let (late, objects, _) = moved_trace.unwrap();
+                assert!(objects.contains(&(true, true)), "actual authenticated account decoded at acquisition");
+                assert_eq!(late.len() + carried.0.len(), replay.len(),
+                           "no carried after BLOB invoked the later parser");
+                auth_replay_carry_original_controls();
+                println!("HIA_NODE_AUTH_CARRY_CASE actual-consumed-before-late-and-five-controls");
+            }
             assert!(replay.contains(&1), "expected typed object consumed by replay");
             assert!(object.contains(&(true, true)), "expected actual account object replayed");
         }

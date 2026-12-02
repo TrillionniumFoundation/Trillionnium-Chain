@@ -43,12 +43,14 @@ def instrument(raw):
 
 
 def verify(test, workspace, binary, clean_env):
-    def readout(env):
+    def readout(env, *, carry=False):
         result = subprocess.run([binary, "--exact", SELECT, "--nocapture", "--test-threads=1"],
                                 cwd=workspace, env=env, capture_output=True, timeout=70)
         test.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode())
         test.assertIn(b"1 passed; 0 failed", result.stdout)
         test.assertEqual(result.stderr, b"")
+        marker = b"HIA_NODE_AUTH_CARRY_CASE actual-consumed-before-late-and-five-controls"
+        test.assertEqual(result.stdout.count(marker), int(carry))
         prefix = b"HIA_NODE_REPLAY_CASE "
         return [line.partition(prefix)[2] for line in result.stdout.splitlines() if prefix in line]
 
@@ -69,7 +71,9 @@ def verify(test, workspace, binary, clean_env):
                     spec.PREFIX + "IMAGE": str(module.library),
                     spec.PREFIX + "SHA": module.artifact_sha256,
                 })
-            test.assertEqual(readout(env), expected)
+            test.assertEqual(readout(env, carry=True), expected)
+            print(f"Original Node authenticated historical carry {backend}: genuine same-row "
+                  "early/late identity, no repeat typed construction, five original visitor controls", flush=True)
             print(f"Original Node held historical after {backend}: two real inactive replay State "
                   f"observations, nine typed/fallback controls; object={o.artifact_sha256}, "
                   f"scalar={s.artifact_sha256}", flush=True)

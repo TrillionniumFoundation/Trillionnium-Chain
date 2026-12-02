@@ -15,6 +15,7 @@ from hia.tests import sqlite_node_init_marker_write_probe as writer
 from hia.tests import sqlite_canonical_scalar_probe as canonical_scalar
 from hia.tests import sqlite_canonical_object_probe as canonical_object
 from hia.tests import sqlite_historical_after_probe as historical_after
+from hia.tests import sqlite_authenticated_replay_carry as auth_carry
 from hia.tests import sqlite_state_row_checks_probe as row_checks
 from hia.tests import node_next_nonce_projection_probe as nonce_projection
 from hia.tests import sqlite_node_metadata_equal_probe as metadata_equal
@@ -70,7 +71,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             dirsync_image, dirsync_images = dirsync.prepare(self, t)
             workspace, pinned = fixed.metadata.make_overlay(t)
             [(store, stable), (helper, old_probe)] = pinned
-            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes(), nonce_projection.DRIVER.read_bytes(), row_checks.DRIVER.read_bytes(), canonical_scalar.DRIVER.read_bytes(), canonical_object.DRIVER.read_bytes(), historical_after.DRIVER.read_bytes()])
+            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes(), nonce_projection.DRIVER.read_bytes(), row_checks.DRIVER.read_bytes(), canonical_scalar.DRIVER.read_bytes(), canonical_object.DRIVER.read_bytes(), historical_after.DRIVER.read_bytes(), Path(__file__).with_name("rust_sqlite_authenticated_replay_carry.rs").read_bytes()])
             changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
             if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
                 raise ValueError("Original exact owner open/lock boundary changed")
@@ -81,6 +82,12 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             changed = canonical_scalar.instrument(changed)
             changed = canonical_object.instrument(changed)
             changed = historical_after.instrument(changed)
+            changed = auth_carry.instrument_store(changed)
+            auth_source = workspace / auth_carry.AUTH
+            original_auth = auth_source.read_bytes()
+            self.assertEqual(original_auth, (fixed.ROOT / auth_carry.AUTH).read_bytes())
+            changed_auth = auth_carry.instrument_auth(original_auth)
+            auth_source.write_bytes(changed_auth)
             store.write_bytes(changed)
             helper.write_bytes(old_probe + include)
             binary = fixed.metadata.compile_owner(t, workspace)
@@ -121,5 +128,6 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             canonical_object.verify(self, workspace, binary, base_env)
             historical_after.verify(self, workspace, binary, base_env)
             self.assertEqual(store.read_bytes(), changed)
+            self.assertEqual(auth_source.read_bytes(), changed_auth)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()
