@@ -1,0 +1,43 @@
+name: Rust Worker original child owner diagnostic
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/worker-original-owner-diagnostic.yml
+      - scripts/ci/worker_original_owner_diagnostic.py
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/trnm-worker-agent/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'feature/chain-hia-native') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/feature/chain-hia-native')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_WORKER_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_WORKER_HEAD }}
+          persist-credentials: false
+      - name: Run only the three original Worker child-owner controls
+        env:
+          WORKER_DIAGNOSTIC_REPORT: ${{ runner.temp }}/worker-original-owner.txt
+        run: python3 -B scripts/ci/worker_original_owner_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-original-owner-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-original-owner.txt
+          if-no-files-found: error
+          retention-days: 7
