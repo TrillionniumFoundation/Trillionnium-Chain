@@ -2745,6 +2745,8 @@
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_bundle_native_flow_probe.py",
+        "hia/tests/rust_da_cell_sealed_bundle_native_flow.rs",
         "hia/tests/sealed_reader_session_probe.py",
         "hia/tests/rust_da_cell_sealed_reader_session.rs",
         "hia/platform/cell_sealed_reader_session/build.py"
@@ -2758,6 +2760,8 @@
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_bundle_native_flow_probe.py",
+        "hia/tests/rust_da_cell_sealed_bundle_native_flow.rs",
         "hia/tests/sealed_verifier_stream_probe.py",
         "hia/tests/rust_da_cell_sealed_verifier_stream.rs",
         "hia/platform/cell_sealed_verifier_stream/build.py"

@@ -44,3 +44,19 @@ drops/reaps the native session. A separate actual same-source two-session
 test matches original independent logical cursors, invalid seeks, zero
 reads, byte contents, EOF and descriptor identity. This is neither a
 production route, loader authority nor an AF_UNIX or SCM_RIGHTS splice.
+
+## Actual original complete bundle handoff
+
+The same locked original test also enables previously qualified native
+write, finalization, persistent verification, rewind and reader delegates
+together. The original seal_declared_loader publishes one complete
+three-member test bundle. Its actual before-seal and verified hooks and
+the original selected reborrow agree on the exact original fd number,
+inode, extent and seal/cursor transitions. Two held members are consumed
+by the unchanged original parser through the native session, including
+ordinary exact parser refusal before its weight reads. Both parser
+sessions leave the original owner's descriptors intact. Dropping the
+original bundle closes all three; an independent ordinary cancellation
+after one verified member gives no bundle, starts no parser and closes
+that unpublished descriptor. This uses Rust-created memfds; it is not a
+native transfer back to the original owner or an application dispatch.
