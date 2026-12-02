@@ -258,7 +258,7 @@ def ask_locked_sha(native,raw,seconds):
 
 
 def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,cas_native=None,
-          compose_modules=None,owned_child=False):
+          compose_modules=None,owned_child=False,shadow_receipts=None):
     compose=compose_modules is not None
     cas=cas_native is not None and not compose
     test=COMPOSE_TEST if compose else (CAS_TEST if cas else (INGRESS_TEST if ingress else TEST))
@@ -335,6 +335,10 @@ def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,c
                                 log.extend(line+b"\n")
             if child.wait(timeout=remaining()) or partial or observed!=rows or len(live)!=len(expected) or not passed(log) or [x for x in log.splitlines() if x.startswith(b"[ack] ")]!=details:
                 raise ValueError(f"retained actual file effects differ: {log[-2000:]!r}")
+            if shadow_receipts is not None:
+                actual=[line for line in log.splitlines() if line.startswith(b"HIA_WORKER_SHADOW ")]
+                if actual!=shadow_receipts:
+                    raise ValueError("normal shadow comparison receipt differs")
         finally:
             child.stdin.close()
             if child.poll() is None:
