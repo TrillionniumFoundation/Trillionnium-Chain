@@ -146,7 +146,12 @@ fn private_native_auth_record_delta_root_drives_original_writer() {
 
 #[test]
 fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
-    use super::native_authenticated::{frontier_scoped,FrontierLinked,FrontierTrace};
+    use super::native_authenticated::{adra_scoped, AdraMode, AdraTrace, frontier_scoped,FrontierLinked,FrontierTrace};
+    let transfers = match std::env::var("TRNM_TEST_AUTH_FRONTIER_TRANSFERS").as_deref() {
+        Err(std::env::VarError::NotPresent) => 9_u64,
+        Ok("256") => 256_u64,
+        _ => panic!("not a fixed original frontier fixture"),
+    };
     let source = std::env::var_os("TRNM_TEST_AUTH_FRONTIER_IMAGE").unwrap();
     let expected = std::env::var("TRNM_TEST_AUTH_FRONTIER_SHA").unwrap();
     let fixed = FrontierLinked::open(Path::new(&source),&expected).unwrap();
@@ -159,7 +164,7 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
     let sender=development_public(0).unwrap();
     let first=old.next_nonce(sender).unwrap();
     let signer=signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY",&[&0_u64.to_le_bytes()]))).unwrap();
-    let recipients:Vec<Hash>=(4..13).map(|index|development_public(index).unwrap()).collect();
+    let recipients:Vec<Hash>=(4..4+transfers).map(|index|development_public(index).unwrap()).collect();
     let txs=recipients.iter().enumerate().map(|(index,recipient)| {
         let mut payload=recipient.to_vec();
         payload.extend(1_u64.to_le_bytes());
@@ -177,12 +182,40 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
     let id=packet.id().unwrap();
     assert_eq!(old.admit(&packet,100_000).unwrap(),id);
     let original=super::native_authenticated::deltas(&old.db,id).unwrap();
-    assert!((9..256).contains(&original.len()));
+    assert!(original.len() >= transfers as usize);
+    assert!((9..512).contains(&original.len()));
+    let original_callbacks = 2 + original.len()/256;
+    assert_eq!(original_callbacks,if transfers==9 {2} else {3});
     for recipient in recipients {
         let key=format!("account:{}",hex::encode(recipient));
         assert_eq!(original.iter().filter(|(k,before,after)|k==&key && before.is_none() && after.is_some()).count(),1);
     }
-    for checkpoint in [1,2] {
+    for checkpoint in 1..=original_callbacks {
+        // The independent cold-oracle owner uses the original hash path,
+        // not the stream fixture. Take the same cancellation there first.
+        let old_cut_dir=tempfile::tempdir().unwrap();
+        let mut old_cut=open(old_cut_dir.path());
+        assert_eq!(tables(&old_cut),before);
+        let (old_cancelled,old_trace)=adra_scoped(AdraMode::Original,|| {
+            old_cut.admit_work_checked_with_progress(
+                WorkCheckedPacket::verify(packet.clone()).unwrap(),100_000,&|point|{
+                    if point==ExecutionProgress::BeforeDurableCommit && AdraTrace::at_stage(checkpoint) {
+                        return Err("PUBLIC_REQUEST_CANCELLED".into());
+                    }
+                    Ok(())
+                },
+            )
+        });
+        assert_eq!(old_cancelled.unwrap_err().to_string(),"PUBLIC_REQUEST_CANCELLED");
+        assert_eq!(old_trace.callbacks,checkpoint);
+        assert_eq!(old_trace.carrier_calls,0);
+        assert_eq!(tables(&old_cut),before);
+        assert!(super::native_authenticated::load(&old_cut.db,id).is_err());
+        drop(old_cut);
+        let old_cut=open(old_cut_dir.path());
+        assert_eq!(tables(&old_cut),before);
+        assert_eq!(old_cut.read_active().unwrap(),anchor);
+        assert!(super::native_authenticated::load(&old_cut.db,id).is_err());
         let (cancelled,trace)=frontier_scoped(Ok(fixed.clone()),||held.admit_work_checked_with_progress(
             WorkCheckedPacket::verify(packet.clone()).unwrap(),100_000,&|point|{
             if point==ExecutionProgress::BeforeDurableCommit && FrontierTrace::at_callback(checkpoint){
@@ -192,7 +225,10 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
         }));
         assert_eq!(cancelled.unwrap_err().to_string(),"PUBLIC_REQUEST_CANCELLED");
         assert_eq!(trace.callbacks,checkpoint);
-        assert_eq!(trace.calls,if checkpoint==1 {[0,0,0]} else {[1,original.len(),1]});
+        let wanted=if checkpoint==1 {[0,0,0]}
+                   else if checkpoint==original_callbacks {[1,original.len(),1]}
+                   else {[1,(checkpoint-1)*256,0]};
+        assert_eq!(trace.calls,wanted);
         assert_eq!(tables(&held),before);
         assert!(super::native_authenticated::load(&held.db,id).is_err());
         drop(held);
@@ -204,7 +240,7 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
     // Same original entrypoint as the old success, exact real signed block.
     let (applied,trace)=frontier_scoped(Ok(fixed),||held.admit(&packet,100_000));
     assert_eq!(applied.unwrap(),id);
-    assert_eq!((trace.callbacks,trace.calls),(2,[1,original.len(),1]));
+    assert_eq!((trace.callbacks,trace.calls),(original_callbacks,[1,original.len(),1]));
     assert_eq!(tables(&held),tables(&old));
     let state=old.state_at(id).unwrap();
     let record=super::native_authenticated::load(&old.db,id).unwrap();
@@ -219,5 +255,7 @@ fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
     assert_eq!(held.state_at(id).unwrap(),state);
     super::native_authenticated::verify_state(&held.db,&settings,id,&state,&mut||Ok(())).unwrap();
     super::native_authenticated::verify_history(&held.db,&settings,id,&mut||Ok(())).unwrap();
-    println!("HIA_AUTH_ADR_WRITER frontier-original-nine-transfer-cold");
+    let marker=if transfers==9 {"frontier-original-nine-transfer-cold"}
+               else {"frontier-original-256-transfer-cold-after-256"};
+    println!("HIA_AUTH_ADR_WRITER {marker}");
 }

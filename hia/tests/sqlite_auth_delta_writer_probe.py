@@ -156,6 +156,10 @@ def verify(test, workspace, binary, env):
             test.assertEqual(digest,FRONTIER_PINS[backend])
             opts={**clean,"TRNM_TEST_AUTH_FRONTIER_IMAGE":str(lib),"TRNM_TEST_AUTH_FRONTIER_SHA":digest}
             test.assertEqual(run(FRONTIER_TEST,opts),[b"frontier-original-nine-transfer-cold"])
+            maximal={**opts,"TRNM_TEST_AUTH_FRONTIER_TRANSFERS":"256"}
+            test.assertEqual(run(FRONTIER_TEST,maximal),[b"frontier-original-256-transfer-cold-after-256"])
+            print(f"Original Auth streaming pulse {backend}: actual 256-transfer packet, cancels exactly "
+                  "after 256 appends before fold, original rollback and cold parity",flush=True)
             test.assertEqual(sha256(lib.read_bytes()).hexdigest(),digest)
             test.assertEqual(sha256(FRONTIER_SOURCE.read_bytes()).hexdigest(),FRONTIER_SHA)
             print(f"Original Auth streaming Record {backend}: real >8 Delta rows, original warm/cold and both cancels",flush=True)

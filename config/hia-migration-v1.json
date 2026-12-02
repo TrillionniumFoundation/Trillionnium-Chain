@@ -1735,7 +1735,7 @@
     {
       "id": "node/sqlite-auth-delta-streaming-frontier",
       "node_integration_complete": false,
-      "scope": "Streaming frame, up to 131072 exact original canonical rows and 33736 bytes per row, 18 retained digest slots, domain-separated original commitments and odd-suffix promotion. Private original transaction qualifies a real nine-transfer delta larger than the existing one-shot profile. Original canonical bytes, callback order, independent cold readback and SQLite owner unchanged.",
+      "scope": "Streaming frame, up to 131072 exact original canonical rows and 33736 bytes per row, 18 retained digest slots, domain-separated original commitments and odd-suffix promotion. Private original transaction qualifies real nine- and 256-transfer deltas larger than the existing one-shot profile and retains the original checkpoint at each 256 appended rows. Original canonical bytes, callback order, independent cold readback and SQLite owner unchanged.",
       "source": "hia/src/node/sqlite_auth_delta_frontier.hepta",
       "state": "native-kernel-implemented",
       "tests": [
