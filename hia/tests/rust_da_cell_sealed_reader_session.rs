@@ -75,14 +75,20 @@ impl HiaSealedReaderSession {
 
 impl Read for HiaSealedReaderSession {
     fn read(&mut self, dst: &mut [u8]) -> io::Result<usize> {
-        if dst.len() > 65536 {
-            return Err(io::Error::other("private sealed reader request extent"));
+        // One physical request per Read. Returning its actual partial count
+        // lets the unchanged parser own its per-read deadline checkpoints.
+        let bound = dst.len().min(65536);
+        let got = self.operation(3,bound as u64)?;
+        if got > bound as u64 {
+            return Err(io::Error::other("private sealed reader response extent"));
         }
-        let got = self.operation(3,dst.len() as u64)?;
         let got = usize::try_from(got).map_err(io::Error::other)?;
         let chosen = dst.get_mut(..got).ok_or_else(|| io::Error::other("private sealed reader response extent"))?;
         self.recv.read_exact(chosen)?;
         self.command_boundary = true;
+        if dst.len() > bound {
+            println!("HIA_M09_CSR_PARTIAL {} {bound} {got}", dst.len());
+        }
         Ok(got)
     }
 }
@@ -197,4 +203,60 @@ fn hia_native_sealed_reader_sessions_have_independent_original_positions() {
     assert_eq!(csr_kernel_identity(&file),before);
     assert_eq!(file.read_at(&mut [0],before.3).unwrap(),0);
     println!("HIA_M09_CSR_INDEPENDENT {} {} {}",left.trace.len(),commands,before.6);
+}
+
+
+thread_local! {
+    static CSR_PAD_ORIGINAL_FIXTURE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+fn hia_test_large_header_tensor(raw: Vec<u8>) -> Vec<u8> {
+    if !CSR_PAD_ORIGINAL_FIXTURE.with(std::cell::Cell::get) {
+        return raw;
+    }
+    let old = u64::from_le_bytes(raw[..8].try_into().unwrap()) as usize;
+    let padded = 65_537u64;
+    assert_eq!(old,67);
+    let mut result = padded.to_le_bytes().to_vec();
+    result.extend_from_slice(&raw[8..8+old]);
+    result.resize(8+padded as usize,b' ');
+    result.extend_from_slice(&raw[8+old..]);
+    result
+}
+
+#[test]
+fn hia_native_sealed_reader_returns_short_progress_for_original_large_header() {
+    let image = std::env::var_os("TRNM_TEST_M09_CSR_IMAGE").unwrap();
+    CSR_PAD_ORIGINAL_FIXTURE.with(|active| assert!(!active.replace(true)));
+    let fixture = Fixture::new();
+    CSR_PAD_ORIGINAL_FIXTURE.with(|active| assert!(active.replace(false)));
+    const EXTENT: u64 = 98_317;
+    let bundle = fixture.bundle();
+    let root = CellModelReleaseRootV1::new(fixture.closure.clone(),vec![]).unwrap();
+    let own = &fixture.closure.files()[1];
+    let contract = CellTensorContractV1::new(
+        root.id(),
+        [(0,3),(1,ELEMENTS)].into_iter().map(|(index,count)| CellTensorFileV1 {
+            file_index:index,
+            tensors:vec![CellTensorSpecV1 { name:"weights".into(),dtype:CellTensorDTypeV1::F32,
+                                            shape:vec![count as u64] }],
+        }).collect(),
+    ).unwrap();
+    let mut original = bundle.file(&own.path,own.role).unwrap();
+    let raw = File::from(original.as_fd().try_clone_to_owned().unwrap());
+    let before = csr_kernel_identity(&raw);
+    assert_eq!((before.2,before.3,before.4,before.5,before.6),(0o100400,EXTENT,0,47,0));
+    assert_eq!(original.payload_bytes(),EXTENT);
+    let values = contract.verify_reader(&root,contract.id(),1,&mut original,deadline()).unwrap();
+    assert_eq!(values.payload_sha256, own.payload_sha256);
+    assert_eq!(values.payload_bytes,EXTENT);
+    let mut native = HiaSealedReaderSession::start(&raw,&image).unwrap();
+    let transferred = contract.verify_reader(&root,contract.id(),1,&mut native,deadline()).unwrap();
+    assert_eq!(transferred,values);
+    assert_eq!(native.trace,[(2,0,EXTENT),(0,0,0),(3,8,8),(3,65536,65536),(3,1,1),
+                             (3,32772,32772),(3,1,0),(2,0,EXTENT)]);
+    native.dispose(true).unwrap();
+    assert_eq!(csr_kernel_identity(&raw),before);
+    assert_eq!(raw.read_at(&mut [0],EXTENT).unwrap(),0);
+    println!("HIA_M09_CSR_LARGE_HEADER {EXTENT} 65536 1 {}",before.6);
 }

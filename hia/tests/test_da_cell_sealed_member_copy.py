@@ -100,6 +100,7 @@ def prepare(root):
     }
     observed[root / LOADER] = sealed_roster.instrument(original, observed[root / LOADER])
     observed[root / LOADER] = verifier_stream.instrument(observed[root / LOADER])
+    observed[root / LOADER] = reader_session.instrument_loader(observed[root / LOADER])
     for path, blob in observed.items():
         path.write_bytes(blob)
     return observed

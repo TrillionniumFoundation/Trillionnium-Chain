@@ -60,3 +60,12 @@ original bundle closes all three; an independent ordinary cancellation
 after one verified member gives no bundle, starts no parser and closes
 that unpublished descriptor. This uses Rust-created memfds; it is not a
 native transfer back to the original owner or an application dispatch.
+
+A Rust Read destination larger than 65,536 bytes issues exactly one bounded
+native request and returns the actual short count. It does not consume the
+remainder internally or extend the parser's deadline. A genuine original
+98,317-byte sealed tensor with a valid 65,537-byte space-padded header
+verifies against the same held Rust input and the unchanged parser: the
+header progresses in exactly 65,536 and 1 bytes, then the original payload
+digest, final EOF, same offset and native duplicate closure are checked.
+The emitted binary and wire extent limits are unchanged.
