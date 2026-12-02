@@ -141,6 +141,15 @@ fn hia_worker_original_ingress_cas_owner(){
 }
 
 #[cfg(test)]
+fn hia_worker_real_child_mode()->bool{
+    match std::env::var("TRNM_TEST_WORKER_OWNED_CHILD").as_deref(){
+        Ok("hosted-v1")=>true,
+        Err(std::env::VarError::NotPresent)=>false,
+        _=>panic!("invalid fixed hosted child qualification mode"),
+    }
+}
+
+#[cfg(test)]
 #[test]
 fn hia_worker_original_composed_flush_owner(){
     if !matches!(hia_cas_fixture_mode().as_deref(),Some("compose-capture"|"compose-native")){
@@ -148,8 +157,13 @@ fn hia_worker_original_composed_flush_owner(){
     }
     use crate::{load_ack_records,load_ingress_records,worker_journal,RC_DUPLICATE,RC_OK};
     use sha2::{Digest,Sha256};
-    let root=tempfile::tempdir().unwrap();
-    for (i,reveal) in [Some("reveal-current"),None].into_iter().enumerate(){
+    let real=hia_worker_real_child_mode();
+    let workspace=std::env::current_dir().unwrap();
+    let root=if real{
+        tempfile::Builder::new().prefix("owned-flush-run-").tempdir_in(&workspace).unwrap()
+    }else{tempfile::tempdir().unwrap()};
+    let first=if real {"beef5678"} else {"reveal-current"};
+    for (i,reveal) in [Some(first),None].into_iter().enumerate(){
         let dir=root.path().join(i.to_string());std::fs::create_dir(&dir).unwrap();
         let (ingress,ack,event,progress)=(dir.join("ingress.jsonl"),dir.join("ack.jsonl"),
             dir.join("event.jsonl"),dir.join("progress.jsonl"));
@@ -176,13 +190,32 @@ fn hia_worker_original_composed_flush_owner(){
         let rec=SubmissionRecord{ts_unix_ms:1,task_id:task,worker:"fixture".into(),nonce:Some(task),
             commit_hash:"fixture-commit".into(),result_hash:"fixture-reveal".into(),salt_hex:"fixture-salt".into(),
             commit_cmd:String::new(),reveal_cmd:String::new()};
-        HIA_RESULTS.with(|pending|*pending.borrow_mut()=vec![
-            AdapterExecResult{ok:false,rc:RC_DUPLICATE,tx_hash:None,terminal:true},
-            AdapterExecResult{ok:true,rc:RC_OK,tx_hash:reveal.map(ToOwned::to_owned),terminal:true},
-        ]);
+        let adapter=if real {
+            let script=workspace.join("worker-owned-flush-fixture.py");
+            assert!(script.is_file());
+            for path in [&script,&dir] {
+                assert!(path.is_absolute());
+                assert!(path.to_str().unwrap().bytes().all(|b|
+                    b.is_ascii_alphanumeric() || b"/_-.".contains(&b)));
+            }
+            format!("python3 -I -S -B {} {}",script.display(),dir.display())
+        }else{
+            HIA_RESULTS.with(|pending|*pending.borrow_mut()=vec![
+                AdapterExecResult{ok:false,rc:RC_DUPLICATE,tx_hash:None,terminal:true},
+                AdapterExecResult{ok:true,rc:RC_OK,tx_hash:reveal.map(ToOwned::to_owned),terminal:true},
+            ]);
+            "private-owned-ack-fixture".into()
+        };
         let mut accepted=HashSet::new();
-        let result=process_submission_record(&rec,&ingress,true,true,"private-owned-ack-fixture",0,0,1000,
+        let result=process_submission_record(&rec,&ingress,true,true,&adapter,0,0,1000,
             &ack,&event,&progress,"fixed-composed-run",||7,&mut accepted).unwrap();
+        if real {
+            assert_eq!(std::fs::read_to_string(dir.join("commit.entered")).unwrap(),
+                        format!("commit {task} 9\n"));
+            assert_eq!(std::fs::read_to_string(dir.join("reveal.entered")).unwrap(),
+                        format!("reveal {task} 0\n"));
+            println!("HIA_ACK_PUB_CHILD {task}:commit=1:reveal=1");
+        }
         assert!(matches!(result,FlushRecordOutcome::Processed));
         HIA_RESULTS.with(|pending|assert!(pending.borrow().is_empty()));
         assert_eq!(HIA_CAS_DIGESTS.with(std::cell::Cell::get),i+1);

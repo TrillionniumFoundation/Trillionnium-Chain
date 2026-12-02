@@ -126,10 +126,14 @@ def prepare(root):
     target.write_bytes(raw[:start]+before+frozen_save+tail+raw[end:first]+edited+raw[last:]+
                        RUST.read_bytes()+INGRESS_RUST.read_bytes()+CAS_RUST.read_bytes())
 
-def cfg(binary,mode,test=TEST):
+def cfg(binary,mode,test=TEST,owned_child=False):
     environment={k:v for k,v in os.environ.items() if k not in (
         "TRNM_TEST_ACK_FRAME","TRNM_TEST_ACK_TYPED","TRNM_TEST_ACK_SPAN","TRNM_TEST_ACK_SLOTS",
-        "TRNM_TEST_CAPTURE_TX_RECEIPT")}
+        "TRNM_TEST_CAPTURE_TX_RECEIPT","TRNM_TEST_WORKER_OWNED_CHILD")}
+    if owned_child:
+        if test!=COMPOSE_TEST or mode not in ("compose-capture","compose-native"):
+            raise ValueError("real owned child requires the exact original composed caller")
+        environment["TRNM_TEST_WORKER_OWNED_CHILD"]="hosted-v1"
     environment["TRNM_TEST_ACK_PUBLISH"]=mode
     return [binary,"--exact",test,"--nocapture","--test-threads=1"],environment
 
@@ -144,11 +148,11 @@ def marker(line,prefix,test=TEST):
 def passed(stdout):
     return b"running 1 test\n" in stdout and b"1 passed; 0 failed" in stdout
 
-def capture(binary,root,verdict=False,ingress=False,cas=False,compose=False):
+def capture(binary,root,verdict=False,ingress=False,cas=False,compose=False,owned_child=False):
     test=COMPOSE_TEST if compose else (CAS_TEST if cas else (INGRESS_TEST if ingress else TEST))
     mode="compose-capture" if compose else (
         "cas-capture" if cas else ("ingress-capture" if ingress else ("verdict-capture" if verdict else "capture")))
-    argv,env=cfg(binary,mode,test)
+    argv,env=cfg(binary,mode,test,owned_child)
     got=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if got.returncode or got.stderr or len(got.stdout)>128*1024 or not passed(got.stdout):
         raise ValueError((got.stdout+got.stderr)[-4000:].decode(errors="replace"))
@@ -189,6 +193,9 @@ def capture(binary,root,verdict=False,ingress=False,cas=False,compose=False):
                     or not 1<=len(locked)<=4096
                     or own[i].split(b":")[-2]!=hashlib.sha256(locked).hexdigest().encode()):
                 raise ValueError("composed frozen ACK/ingress data flow differs")
+    witnesses=[x for x in rows if x.startswith(b"CHILD ")]
+    if witnesses!=([b"CHILD 109:commit=1:reveal=1",b"CHILD 110:commit=1:reveal=1"] if owned_child else []):
+        raise ValueError("original owned flush child launch witnesses differ")
     return rows,expected,details
 
 def ask(native,raw,seconds):
@@ -251,13 +258,13 @@ def ask_locked_sha(native,raw,seconds):
 
 
 def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,cas_native=None,
-          compose_modules=None):
+          compose_modules=None,owned_child=False):
     compose=compose_modules is not None
     cas=cas_native is not None and not compose
     test=COMPOSE_TEST if compose else (CAS_TEST if cas else (INGRESS_TEST if ingress else TEST))
     mode="compose-native" if compose else (
         "cas-native" if cas else ("ingress-native" if ingress else ("verdict-native" if verdict else "native")))
-    argv,env=cfg(binary,mode,test)
+    argv,env=cfg(binary,mode,test,owned_child)
     kinds=(b"I",b"I",b"H",b"I",b"I",b"H") if cas else (
         (b"I" if ingress else (b"V" if verdict else b"P"),)*len(expected))
     if compose:

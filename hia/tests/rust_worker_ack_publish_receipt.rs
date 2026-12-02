@@ -8,6 +8,18 @@ fn hia_ack_fixture_run(adapter:&str,args:&[String],retries:u32,backoff:u64,timeo
     if std::env::var_os("TRNM_TEST_ACK_PUBLISH").is_none(){
         return run_adapter_with_retry_bounded(adapter,args,retries,backoff,timeout);
     }
+    if hia_worker_real_child_mode() {
+        assert!(std::env::var("TRNM_TEST_ACK_PUBLISH").is_ok_and(|mode|
+            matches!(mode.as_str(),"compose-capture"|"compose-native")));
+        HIA_RESULTS.with(|p|assert!(p.borrow().is_empty()));
+        let (program,base)=crate::parse_command_spec(adapter)?;
+        assert_eq!(program,"python3");
+        assert_eq!(base.len(),5);
+        assert_eq!(&base[..3],&["-I","-S","-B"]);
+        assert!(std::path::Path::new(&base[3]).ends_with("worker-owned-flush-fixture.py"));
+        assert!(std::path::Path::new(&base[4]).is_absolute());
+        return run_adapter_with_retry_bounded(adapter,args,retries,backoff,timeout);
+    }
     assert_eq!(adapter,"private-owned-ack-fixture");
     HIA_RESULTS.with(|p| {
         let mut p=p.borrow_mut();
