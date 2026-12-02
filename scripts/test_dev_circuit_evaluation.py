@@ -128,6 +128,61 @@ class ArchivedCostConsistencyTests(unittest.TestCase):
             evaluation.verify(capture)
 
 
+class CircuitWorkReadbackTests(unittest.TestCase):
+    """Recount the original offline trace without executing models or payments."""
+
+    def test_paired_totals_are_recomputed_from_every_cold_node(self):
+        admission = evaluation.read(CAPTURE / "ADMISSION.json")
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        original = evaluation.read(CAPTURE / "evaluation/RESULT.json")
+        for arm in ("parent", "candidate"):
+            for field in ("model_calls", "input_tokens", "output_tokens"):
+                with self.subTest(arm=arm, field=field):
+                    result = deepcopy(original)
+                    result["measured_circuit_work"][arm][field] = 0
+                    with self.assertRaisesRegex(ValueError, "Circuit work differs from cold node records"):
+                        evaluation.paired_performance(CAPTURE, admission, request, result)
+
+    def test_recount_includes_intermediate_model_calls_and_relay_tokens(self):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        expected = evaluation.read(CAPTURE / "evaluation/RESULT.json")["measured_circuit_work"]
+        for arm in ("parent", "candidate"):
+            observed = dict(model_calls=0, input_tokens=0, output_tokens=0)
+            for index in (0, 1):
+                prediction = evaluation.read(CAPTURE / "evaluation" / arm / f"{index:04d}.json")["prediction"]
+                work = evaluation.circuit_work_from_rows(prediction, request[arm])
+                self.assertGreater(work["input_tokens"], prediction["input_tokens"])
+                self.assertGreater(work["output_tokens"], prediction["output_tokens"])
+                for key, value in work.items():
+                    observed[key] += value
+            self.assertEqual(observed, expected[arm])
+
+    def test_node_count_must_match_its_retained_token_array(self):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        original = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+        for kind in ("input", "output"):
+            for value in (0, True, 1.0, "1"):
+                with self.subTest(kind=kind, value=value):
+                    prediction = deepcopy(original)
+                    prediction["circuit_trace"]["nodes"][0]["output"][kind + "_tokens"] = value
+                    with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
+                        evaluation.circuit_work_from_rows(prediction, request["parent"])
+
+    def test_row_cost_must_match_its_complete_node_inventory(self):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        original = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+        for field in ("model_calls", "input_tokens", "output_tokens"):
+            with self.subTest(field=field):
+                prediction = deepcopy(original)
+                prediction["circuit_trace"]["cost"][field] = 0
+                with self.assertRaisesRegex(ValueError, "Circuit row cost differs from node records"):
+                    evaluation.circuit_work_from_rows(prediction, request["parent"])
+        prediction = deepcopy(original)
+        prediction["circuit_trace"]["nodes"].pop()
+        with self.assertRaisesRegex(ValueError, "Circuit node inventory differs"):
+            evaluation.circuit_work_from_rows(prediction, request["parent"])
+
+
 class ArchivedAdmissionConsistencyTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()

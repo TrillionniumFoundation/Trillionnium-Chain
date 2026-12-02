@@ -479,6 +479,50 @@ def score_receipt(task, prediction, outcome, sources):
     return success, True
 
 
+def circuit_work_from_rows(prediction, bundle):
+    """Recount retained node/token records; this does not authenticate execution.
+
+    The outer prediction exposes only the original input and final answer.
+    Circuit work must include every local generation, including relay tokens.
+    """
+    trace = prediction.get("circuit_trace")
+    require(type(trace) is dict and trace.get("profile") == "local_last_answer_v1",
+            "unsupported retained Circuit work profile")
+    graph, nodes, cost = (trace.get(name) for name in ("graph", "nodes", "cost"))
+    require(type(graph) is dict and type(nodes) is list and nodes
+            and graph in bundle["router"]["graphs"]
+            and len(nodes) == len(graph["path"]), "retained Circuit node inventory differs")
+    totals = dict(model_calls=len(nodes), input_tokens=0, output_tokens=0)
+    budget = bundle["budget"]
+    require(type(budget["model_calls"]) is int and len(nodes) <= budget["model_calls"],
+            "retained Circuit call budget differs")
+    for slot, (node, cell_id) in enumerate(zip(nodes, graph["path"])):
+        require(type(node) is dict and type(node.get("slot")) is int
+                and node["slot"] == slot and node.get("cell_id") == cell_id
+                and cell_id in bundle["models"], "retained Circuit node identity differs")
+        output = node.get("output")
+        require(type(output) is dict and output.get("pid") == prediction["pid"]
+                and output.get("loaded_model_digest") == digest(bundle["models"][cell_id])
+                and output.get("external_effect_executed") is False,
+                "retained Circuit model identity differs")
+        for kind in ("input", "output"):
+            tokens, count = output.get(kind + "_ids"), output.get(kind + "_tokens")
+            require(type(tokens) is list and type(count) is int and 0 <= count < 2**64
+                    and count == len(tokens)
+                    and all(type(token) is int and token >= 0 for token in tokens),
+                    "retained Circuit token count differs")
+            limit = budget["max_" + kind + "_tokens_per_call"]
+            require(type(limit) is int and 0 < limit < 2**64 and count <= limit,
+                    "retained Circuit token budget differs")
+            totals[kind + "_tokens"] += len(tokens)
+        require(digest(output["input_ids"]) == output.get("input_ids_sha256"),
+                "retained Circuit token identity differs")
+    require(type(cost) is dict and all(type(cost.get(key)) is int
+            and cost[key] == value and value < 2**64 for key, value in totals.items()),
+            "retained Circuit row cost differs from node records")
+    return totals
+
+
 def paired_performance(job, admission, request, result):
     panels = ("future", "retention")
     arms = ("parent", "candidate")
@@ -504,6 +548,7 @@ def paired_performance(job, admission, request, result):
     categories = {(False, False): "neither", (True, False): "parent_only",
                   (False, True): "candidate_only", (True, True): "both"}
     counts = {panel: dict.fromkeys(categories.values(), 0) for panel in panels}
+    work = {arm: dict(model_calls=0, input_tokens=0, output_tokens=0) for arm in arms}
     rows = []
     seen_tasks, seen_inputs = set(), set()
     for index, (panel, task) in enumerate(tasks):
@@ -522,6 +567,11 @@ def paired_performance(job, admission, request, result):
                     and prediction["pid"] == receipt["pid"] and prediction["loaded_model_digest"] == models[arm]
                     and digest(row) == receipt["row_hashes"][index], "cold row differs from model, task, or receipt")
             inputs.append((row["input_ids_sha256"], prediction["rendered_input_sha256"], prediction["input_tokens"]))
+            if result["circuit_loaded"]:
+                measured = circuit_work_from_rows(prediction, request[arm])
+                for key, value in measured.items():
+                    work[arm][key] += value
+                    require(work[arm][key] < 2**64, "retained Circuit total exceeds counter range")
             score, independent = score_receipt(task, prediction, row["outcome"], sources)
             scores.append(score)
             replayed.append(independent)
@@ -540,6 +590,9 @@ def paired_performance(job, admission, request, result):
     require(canonical(counts) == canonical(result["counts"]) and type(result["future_success_count_delta"]) is int
             and delta == result["future_success_count_delta"] and retained is result["old_parent_successes_preserved"],
             "paired aggregate differs from cold rows")
+    if result["circuit_loaded"]:
+        require(canonical(work) == canonical(result.get("measured_circuit_work")),
+                "paired Circuit work differs from cold node records")
     return dict(parent_sha256=models["parent"], candidate_sha256=models["candidate"],
                 request_sha256=result["request_sha256"], rows=rows, counts=counts,
                 future_success_count_delta=delta, old_parent_successes_preserved=retained,
