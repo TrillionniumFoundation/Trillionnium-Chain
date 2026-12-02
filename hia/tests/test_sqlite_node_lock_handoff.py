@@ -31,6 +31,7 @@ from hia.tests import sqlite_authenticated_replay_carry as auth_carry
 from hia.tests import sqlite_state_row_checks_probe as row_checks
 from hia.tests import node_next_nonce_projection_probe as nonce_projection
 from hia.tests import sqlite_node_metadata_equal_probe as metadata_equal
+from hia.tests import sqlite_node_postopen_metadata_probe as postopen
 from hia.tests import sqlite_node_schema_equal_probe as schema_equal
 from hia.tests import test_sqlite_node_lock_acquire as fixed
 from hia.tests.test_node_history_persistent_full_owner import retained
@@ -79,13 +80,15 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                 self.assertEqual((unbound.returncode, unbound.stdout, unbound.stderr), (70, b"", b""))
 
             marker_image, marker_images = marker.prepare(self, t)
+            postopen_images = postopen.prepare(t)
             writer_image, writer_images = writer.prepare(self, t)
             dirsync_image, dirsync_images = dirsync.prepare(self, t)
             workspace, pinned = fixed.metadata.make_overlay(t)
             [(store, stable), (helper, old_probe)] = pinned
-            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes(), nonce_projection.DRIVER.read_bytes(), row_checks.DRIVER.read_bytes(), canonical_scalar.DRIVER.read_bytes(), canonical_object.DRIVER.read_bytes(), historical_after.DRIVER.read_bytes(), Path(__file__).with_name("rust_sqlite_authenticated_replay_carry.rs").read_bytes(), admission_delta_encode.DRIVER.read_bytes(), admission_snapshot_encode.DRIVER.read_bytes(), cold_snapshot_decode.DRIVER.read_bytes(), legacy_activation_kda.DRIVER.read_bytes(), auth_archive_body.DRIVER.read_bytes(), auth_persistence_smh.DRIVER.read_bytes(), auth_delta_writer.TEST.read_bytes()])
-            changed = stable.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
-            if stable.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != stable:
+            include = b"\n".join([b"", DRIVER.read_bytes(), marker.DRIVER.read_bytes(), encoder.DRIVER.read_bytes(), writer.DRIVER.read_bytes(), dirsync.DRIVER.read_bytes(), composition.DRIVER.read_bytes(), schema_equal.DRIVER.read_bytes(), metadata_equal.DRIVER.read_bytes(), nonce_projection.DRIVER.read_bytes(), row_checks.DRIVER.read_bytes(), canonical_scalar.DRIVER.read_bytes(), canonical_object.DRIVER.read_bytes(), historical_after.DRIVER.read_bytes(), Path(__file__).with_name("rust_sqlite_authenticated_replay_carry.rs").read_bytes(), admission_delta_encode.DRIVER.read_bytes(), admission_snapshot_encode.DRIVER.read_bytes(), cold_snapshot_decode.DRIVER.read_bytes(), legacy_activation_kda.DRIVER.read_bytes(), auth_archive_body.DRIVER.read_bytes(), auth_persistence_smh.DRIVER.read_bytes(), auth_delta_writer.TEST.read_bytes(), postopen.DRIVER.read_bytes()])
+            observed = postopen.instrument(stable)
+            changed = observed.replace(ORIGINAL, ORIGINAL.replace(b"        owner\n", HOOK+b"        owner\n"), 1)
+            if observed.count(ORIGINAL) != 1 or changed.replace(HOOK, b"", 1) != observed:
                 raise ValueError("Original exact owner open/lock boundary changed")
             changed = schema_equal.instrument(dirsync.instrument(writer.instrument(encoder.instrument(marker.instrument(changed)))))
             changed = metadata_equal.instrument(changed)
@@ -136,6 +139,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             auth_persistence_smh.verify(self, workspace, binary, base_env)
             auth_delta_root.verify(self, workspace, binary, base_env)
             auth_delta_writer.verify(self, workspace, binary, base_env)
+            postopen.verify(self, workspace, binary, postopen_images, base_env)
             auth_terminal_rcl.verify(self, workspace, binary, base_env)
             auth_pending_rcl.verify(self, workspace, binary, base_env)
             auth_cancelled_rcl.verify(self, workspace, binary, base_env)

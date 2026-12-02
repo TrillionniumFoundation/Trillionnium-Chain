@@ -5813,13 +5813,16 @@
       "id": "platform/sqlite-node-metadata",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Separate fixed Linux x86-64 metadata-only native.sqlite relay. Both stock emitter paths bind the held directory and current ordinary file identity against the exact original warm and cold Node lifecycle, without file content access, size-profile fallback, database authority, or production routing.",
+      "scope": "Separate fixed Linux x86-64 metadata-only native.sqlite relay. Both stock emitter paths bind the held directory and current ordinary file identity against the exact original warm and cold Node lifecycle. Private cold Legacy/Auth qualification passes the named dev/ino pair into the original comparison and database identity while the original connection and lock are live; the original named stat remains an independent test reference. No file content access, SQLite VFS descriptor proof, size-profile fallback, database authority, or production routing.",
       "sources": [
         "hia/platform/sqlite_node_metadata/emit.hepta"
       ],
       "tests": [
         "hia/tests/test_sqlite_node_metadata.py",
-        "hia/tests/rust_sqlite_node_metadata_probe.rs"
+        "hia/tests/rust_sqlite_node_metadata_probe.rs",
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/sqlite_node_postopen_metadata_probe.py",
+        "hia/tests/rust_sqlite_node_postopen_metadata.rs"
       ]
     },
     {
