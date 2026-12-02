@@ -128,6 +128,91 @@ mod adra_writer {
 
 
     }
+    mod frontier_link {
+        use super::*;
+    // This Node test code stays within the original forbid(unsafe_code).
+    type FrontierMapping = trnm_sqlite_io_boundary::PrivateAuthDeltaFrontierFixture;
+    #[derive(Clone)]
+    pub(in crate::store) struct FrontierLinked(std::rc::Rc<FrontierMapping>);
+    const SOURCE: &[u8] = include_bytes!("frontier_private_fixture_source.hepta");
+    const SOURCE_PIN: &str = "0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4";
+    const DIRECT_PIN: &str = "ba3bc7cf86f0a92bd3f6fb27f71bea6b894822eb9f9011d2e5b4462a6231277e";
+    const SELFHOST_PIN: &str = "15c5e4c92ec20f2054993911ddc036bc8a366a750f587681f9d164b3c2fc8075";
+    fn protocol() -> Error { Error::from("PRIVATE_AUTH_FRONTIER_ABI").local_integrity() }
+    fn pin() -> Error { Error::from("PRIVATE_AUTH_FRONTIER_ARTIFACT").local_integrity() }
+    impl FrontierLinked {
+        pub(in crate::store) fn open(path: &std::path::Path, expected: &str) -> Result<Self> {
+            use sha2::{Digest,Sha256};
+            use std::io::Read;
+            use std::os::unix::fs::OpenOptionsExt;
+            const MAX_IMAGE: u64 = 1 << 20;
+            if !matches!(expected,DIRECT_PIN|SELFHOST_PIN)
+               || format!("{:x}",Sha256::digest(SOURCE)) != SOURCE_PIN
+               || path.file_name().and_then(|x| x.to_str()) != Some("module.so")
+               || !path.is_absolute() || path.canonicalize().ok().as_deref() != Some(path) {
+                return Err(pin());
+            }
+            let source = std::fs::OpenOptions::new().read(true)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(path).map_err(|_| pin())?;
+            let meta = source.metadata().map_err(|_| pin())?;
+            if !meta.is_file() || !(64..=MAX_IMAGE).contains(&meta.len()) { return Err(pin()); }
+            let mut raw = Vec::new();
+            source.take(MAX_IMAGE+1).read_to_end(&mut raw).map_err(|_| pin())?;
+            if raw.len() as u64 != meta.len() || !raw.starts_with(b"\x7fELF")
+               || format!("{:x}",Sha256::digest(&raw)) != expected {
+                return Err(pin());
+            }
+            Ok(Self(std::rc::Rc::new(FrontierMapping::from_verified_image(SOURCE,&raw).map_err(|_| pin())?)))
+        }
+        pub(super) fn stream(&self,rows:&[Delta],progress:&mut dyn FnMut()->Result<()>,
+                                     observed:&mut dyn FnMut(u8))->Result<Hash>{
+            let mut run=self.0.begin().map_err(|_|protocol())?;
+            observed(0);
+            for (index,row) in rows.iter().enumerate(){
+                // Original canonical serializer, exact bytes produced once and
+                // dropped after the synchronous APPEND, never accumulated.
+                let bytes=canonical(row)?;
+                run.append_original_tuple(&bytes).map_err(|_|protocol())?;
+                observed(1);
+                if (index+1).is_multiple_of(256){progress()?;}
+            }
+            let root=run.finish().map_err(|_|protocol())?;
+            observed(2);
+            progress()?;
+            Ok(root)
+        }
+
+    }
+
+
+    }
+    pub(in crate::store) use frontier_link::FrontierLinked;
+    #[derive(Default)]
+    pub(in crate::store) struct FrontierTrace {
+        pub callbacks:usize,
+        pub calls:[usize;3],
+        in_callback:bool,
+    }
+    thread_local! {
+        static FRONTIER:std::cell::RefCell<Option<(Result<FrontierLinked>,FrontierTrace)>> =
+            const { std::cell::RefCell::new(None) };
+    }
+    impl FrontierTrace {
+        pub(in crate::store) fn at_callback(index:usize)->bool {
+            FRONTIER.with_borrow(|s|s.as_ref().is_some_and(|(_,t)|t.in_callback && t.callbacks==index))
+        }
+    }
+    pub(in crate::store) fn frontier_scoped<T>(mapping:Result<FrontierLinked>,apply:impl FnOnce()->T)->(T,FrontierTrace){
+        FRONTIER.with_borrow_mut(|s|{assert!(s.is_none());*s=Some((mapping,FrontierTrace::default()));});
+        struct Reset;
+        impl Drop for Reset {fn drop(&mut self){FRONTIER.with_borrow_mut(|s|{s.take();});}}
+        let reset=Reset;
+        let result=apply();
+        let trace=FRONTIER.with_borrow_mut(|s|s.take().unwrap().1);
+        drop(reset);
+        (result,trace)
+    }
     pub(in crate::store) use linked::AdrLinked;
     fn adr_pin() -> Error { Error::from("PRIVATE_AUTH_ADR1_ARTIFACT").local_integrity() }
     use std::process::{Command, Stdio};
@@ -177,6 +262,20 @@ mod adra_writer {
         (out,trace)
     }
     pub(super) fn root(rows: &[Delta], progress: &mut dyn FnMut() -> Result<()>) -> Result<Hash> {
+        let frontier=FRONTIER.with_borrow(|s|s.as_ref().map(|(mapping,_)|
+            mapping.as_ref().cloned().map_err(|_|Error::from("PRIVATE_AUTH_FRONTIER_ARTIFACT").local_integrity())));
+        if let Some(mapping)=frontier {
+            let mut checkpoint=||{
+                FRONTIER.with_borrow_mut(|s|{let t=&mut s.as_mut().unwrap().1;t.callbacks+=1;t.in_callback=true;});
+                let result=progress();
+                FRONTIER.with_borrow_mut(|s|s.as_mut().unwrap().1.in_callback=false);
+                result
+            };
+            checkpoint()?;
+            return mapping?.stream(rows,&mut checkpoint,&mut |op|{
+                FRONTIER.with_borrow_mut(|s|s.as_mut().unwrap().1.calls[usize::from(op)]+=1);
+            });
+        }
         let Some(mode) = SCOPE.with_borrow(|s| s.as_ref().map(|(mode,_)| *mode)) else {
             return delta_root_with_progress(rows, progress);
         };
@@ -272,7 +371,7 @@ mod adra_writer {
     }
 }
 #[cfg(test)]
-pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked, AdrLinked};
+pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked, AdrLinked, frontier_scoped, FrontierLinked, FrontierTrace};
 
 #[test]
 fn private_auth_writer_root_whole_original_fallback() {

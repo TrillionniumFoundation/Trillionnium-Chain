@@ -8,6 +8,11 @@ from hia.tests.native_support import NativeModule
 from hia.tests.sqlite_auth_delta_root_probe import SOURCE
 from hia.tests.sqlite_auth_borrowed_rows_probe import SOURCE as ABR_SOURCE, PINS as ABR_PINS
 from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as DTR_SOURCE
+from hia.tests.sqlite_auth_delta_frontier_probe import SOURCE as FRONTIER_SOURCE
+
+FRONTIER_SHA="0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4"
+FRONTIER_PINS={"direct":"ba3bc7cf86f0a92bd3f6fb27f71bea6b894822eb9f9011d2e5b4462a6231277e","selfhost":"15c5e4c92ec20f2054993911ddc036bc8a366a750f587681f9d164b3c2fc8075"}
+FRONTIER_TEST="store::native_ancestry_tests::private_native_auth_frontier_writes_more_than_eight_original_deltas"
 
 ADR_SHA="47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7"
 ADR_PINS={
@@ -82,7 +87,7 @@ def verify(test, workspace, binary, env):
         marker = b"HIA_AUTH_ADR_WRITER "
         return [line.partition(marker)[2] for line in p.stdout.splitlines() if marker in line]
 
-    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_','TRNM_TEST_LINKED_ADR1_'))
+    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_','TRNM_TEST_LINKED_ADR1_','TRNM_TEST_AUTH_FRONTIER_'))
              and k not in {'LD_PRELOAD','LD_AUDIT','LD_LIBRARY_PATH'}}
     expected = [b"exact-durable-record-early-late-cancel-cold"]
     test.assertEqual(run(FALLBACK,clean), [])
@@ -137,3 +142,20 @@ def verify(test, workspace, binary, env):
             print(f"Original Auth Record root writer {backend}: actual admission, first/final original "
                   f"cancellation, cold independent verification and pin rollback; image={native.artifact_sha256}",
                   flush=True)
+        with NativeModule(FRONTIER_SOURCE,backend=backend,byte_exports=("f0",)) as frontier:
+            test.assertEqual(sha256(FRONTIER_SOURCE.read_bytes()).hexdigest(),FRONTIER_SHA)
+            test.assertEqual(frontier.receipt["chain_migration"]["backend"],backend)
+            wanted={"adf_append_level","adf_finish_next","adf_offset","f0","tr_sha_rotr"} if backend=="direct" else {"f0"}
+            test.assertEqual(frontier.exports,frozenset(wanted))
+            lib=frontier.library
+            test.assertEqual(lib.resolve(strict=True),lib)
+            test.assertEqual(lib.name,"module.so")
+            test.assertTrue(lib.parent.name.startswith("trnm-hia-native-"))
+            digest=sha256(lib.read_bytes()).hexdigest()
+            test.assertEqual(digest,frontier.artifact_sha256)
+            test.assertEqual(digest,FRONTIER_PINS[backend])
+            opts={**clean,"TRNM_TEST_AUTH_FRONTIER_IMAGE":str(lib),"TRNM_TEST_AUTH_FRONTIER_SHA":digest}
+            test.assertEqual(run(FRONTIER_TEST,opts),[b"frontier-original-nine-transfer-cold"])
+            test.assertEqual(sha256(lib.read_bytes()).hexdigest(),digest)
+            test.assertEqual(sha256(FRONTIER_SOURCE.read_bytes()).hexdigest(),FRONTIER_SHA)
+            print(f"Original Auth streaming Record {backend}: real >8 Delta rows, original warm/cold and both cancels",flush=True)

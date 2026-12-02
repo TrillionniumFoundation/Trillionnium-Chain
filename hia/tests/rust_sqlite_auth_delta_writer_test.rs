@@ -143,3 +143,81 @@ fn private_native_auth_record_delta_root_drives_original_writer() {
     super::native_authenticated::verify_history(&held.db, &settings, block, &mut || Ok(())).unwrap();
     println!("HIA_AUTH_ADR_WRITER {}",if linked.is_some() {"exact-abr-dtr-adr-linked-record-cold"} else if dtr.is_some() {"exact-abr-dtr-adr-record-cold"} else {"exact-durable-record-early-late-cancel-cold"});
 }
+
+#[test]
+fn private_native_auth_frontier_writes_more_than_eight_original_deltas() {
+    use super::native_authenticated::{frontier_scoped,FrontierLinked,FrontierTrace};
+    let source = std::env::var_os("TRNM_TEST_AUTH_FRONTIER_IMAGE").unwrap();
+    let expected = std::env::var("TRNM_TEST_AUTH_FRONTIER_SHA").unwrap();
+    let fixed = FrontierLinked::open(Path::new(&source),&expected).unwrap();
+    let settings=Settings::development(Some(1)).unwrap();
+    let open=|p:&Path| Node::open_with_authenticated_state_and_fault(p,settings.clone(),1,None).unwrap();
+    let original_dir=tempfile::tempdir().unwrap();
+    let held_dir=tempfile::tempdir().unwrap();
+    let mut old=open(original_dir.path());
+    let mut held=open(held_dir.path());
+    let sender=development_public(0).unwrap();
+    let first=old.next_nonce(sender).unwrap();
+    let signer=signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY",&[&0_u64.to_le_bytes()]))).unwrap();
+    let recipients:Vec<Hash>=(4..13).map(|index|development_public(index).unwrap()).collect();
+    let txs=recipients.iter().enumerate().map(|(index,recipient)| {
+        let mut payload=recipient.to_vec();
+        payload.extend(1_u64.to_le_bytes());
+        let mut tx=Envelope{network:old.settings().network(),sender,
+            nonce:first.checked_add(index as u64).unwrap(),expiry:1000,fee_limit:1_000_000,
+            tag:1,payload,signature:[0;64]};
+        tx.signature=hex::decode(sign_hex(&signer,&tx.signing_digest().unwrap())).unwrap().try_into().unwrap();
+        tx.encode().unwrap()
+    }).collect();
+    let anchor=old.read_active().unwrap();
+    let tables=|node:&Node|owner_publication_tables(&node.db,true);
+    let before=tables(&held);
+    assert_eq!(tables(&old),before);
+    let packet=make(&old,anchor.0,1,0,txs);
+    let id=packet.id().unwrap();
+    assert_eq!(old.admit(&packet,100_000).unwrap(),id);
+    let original=super::native_authenticated::deltas(&old.db,id).unwrap();
+    assert!((9..256).contains(&original.len()));
+    for recipient in recipients {
+        let key=format!("account:{}",hex::encode(recipient));
+        assert_eq!(original.iter().filter(|(k,before,after)|k==&key && before.is_none() && after.is_some()).count(),1);
+    }
+    for checkpoint in [1,2] {
+        let (cancelled,trace)=frontier_scoped(Ok(fixed.clone()),||held.admit_work_checked_with_progress(
+            WorkCheckedPacket::verify(packet.clone()).unwrap(),100_000,&|point|{
+            if point==ExecutionProgress::BeforeDurableCommit && FrontierTrace::at_callback(checkpoint){
+                return Err("PUBLIC_REQUEST_CANCELLED".into());
+            }
+            Ok(())
+        }));
+        assert_eq!(cancelled.unwrap_err().to_string(),"PUBLIC_REQUEST_CANCELLED");
+        assert_eq!(trace.callbacks,checkpoint);
+        assert_eq!(trace.calls,if checkpoint==1 {[0,0,0]} else {[1,original.len(),1]});
+        assert_eq!(tables(&held),before);
+        assert!(super::native_authenticated::load(&held.db,id).is_err());
+        drop(held);
+        held=open(held_dir.path());
+        assert_eq!(tables(&held),before);
+        assert_eq!(held.read_active().unwrap(),anchor);
+        assert!(super::native_authenticated::load(&held.db,id).is_err());
+    }
+    // Same original entrypoint as the old success, exact real signed block.
+    let (applied,trace)=frontier_scoped(Ok(fixed),||held.admit(&packet,100_000));
+    assert_eq!(applied.unwrap(),id);
+    assert_eq!((trace.callbacks,trace.calls),(2,[1,original.len(),1]));
+    assert_eq!(tables(&held),tables(&old));
+    let state=old.state_at(id).unwrap();
+    let record=super::native_authenticated::load(&old.db,id).unwrap();
+    assert_eq!(super::native_authenticated::load(&held.db,id).unwrap(),record);
+    drop(old);
+    drop(held);
+    let old=open(original_dir.path());
+    let held=open(held_dir.path());
+    assert_eq!(tables(&held),tables(&old));
+    assert_eq!(super::native_authenticated::deltas(&held.db,id).unwrap(),original);
+    assert_eq!(super::native_authenticated::load(&held.db,id).unwrap(),record);
+    assert_eq!(held.state_at(id).unwrap(),state);
+    super::native_authenticated::verify_state(&held.db,&settings,id,&state,&mut||Ok(())).unwrap();
+    super::native_authenticated::verify_history(&held.db,&settings,id,&mut||Ok(())).unwrap();
+    println!("HIA_AUTH_ADR_WRITER frontier-original-nine-transfer-cold");
+}
