@@ -559,6 +559,10 @@ def verify(job, *, expected_release=None):
     evidence = sha((job / "evaluation/RESULT.json").read_bytes())
     charge = sha((job / "COST.json").read_bytes())
     cost_scope = verify_attempt_cost(job, c, admission=a)
+    require(type(a.get("evaluated_examples")) is int and 0 < a["evaluated_examples"] < 2**64
+            and type(c.get("evaluated_examples")) is int
+            and c["evaluated_examples"] == a["evaluated_examples"],
+            "evaluation example counters differ")
     require(type(a.get("cpu_limit_ns")) is int and 0 < a["cpu_limit_ns"] < 2**64
             and type(c.get("cpu_ns")) is int and 0 < c["cpu_ns"] <= a["cpu_limit_ns"],
             "evaluation CPU cap exceeded or invalid")
@@ -616,6 +620,11 @@ def verify(job, *, expected_release=None):
         checked = check_inputs(job, a["pins"], request_path=job / "evaluation/REQUEST.json",
                                frozen_path=job / "FROZEN.json", circuit=a["schema"] not in plain.ADMISSIONS)
         require(checked == submitted and digest(submitted["parent"]) == a["parent"], "paired input mismatch")
+        if a["schema"] not in plain.ADMISSIONS:
+            result = read(job / "evaluation/RESULT.json")
+            require("circuit_work" in c and "measured_circuit_work" in result
+                    and canonical(c["circuit_work"]) == canonical(result["measured_circuit_work"]),
+                    "evaluation Circuit cost differs")
     require(r["terms"] == n["original_full_contract"]["terms"] and
             r["request"] == request == d["request"] == bytes(r["terms"]["request"]).hex() and
             bytes(r["terms"]["model"]).hex() == a["pins"]["candidate"] == d["model"] and

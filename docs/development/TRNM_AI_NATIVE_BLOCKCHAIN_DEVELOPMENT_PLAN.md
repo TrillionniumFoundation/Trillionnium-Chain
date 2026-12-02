@@ -17358,3 +17358,33 @@ The reader remains DENY_ALL. The original learning bytes are retained, no
 fresh model training is claimed, and independent customers, real external
 payment, complete physical cost, useful learning, Cold/Adopt/FinalUse and
 public consensus qualification remain open.
+
+
+## 2026-12-02: preserve original evaluated-example and Circuit cost relations
+
+Continue the learning candidate at `1f2216ba2cff9de64fd79f1c480587fd7c93a978`.
+The Python archived-evaluation reader did not compare COST evaluated_examples
+with the original admission and did not relate COST circuit_work to the retained
+Circuit result. Twenty-two rehashed synthetic archive counterexamples reproduce
+acceptance of inconsistent counts, incorrect numeric types and altered model-call
+or token totals. These archives retain invalidated original signatures and are
+structural parser controls, never new native payments or model executions.
+
+Require exact positive u64 example counts matching the original admission in
+Circuit, plain-paired and historical modes. Compare Circuit work with the original
+result using canonical JSON so integer and floating-point values cannot compare
+equal through Python numeric coercion. Signed domains, stored schemas, CPU limits,
+fees, source-task/retention rows and every authority field remain unchanged.
+
+The 24-method targeted suite and full 138-method development suite pass locally.
+The first full run had one missing historical ZIP fixture; the original refusal
+is retained and the successful rerun uses that unchanged, Git-pinned archive.
+Locked offline native metadata, workspace formatting and strict all-targets,
+all-features workspace Clippy pass on ai395 after restoring exact pinned include
+fixtures; both original missing-fixture failures remain retained. Repository
+checking covers 26 packages, 1,643 Rust files and 6,648 local links. The 18 current
+source negative controls pass, and the 2,647-path correspondence remains HOLD.
+This source repair does not establish original row authenticity,
+physical cost completeness, real cross-user learning, Cold/Adopt/FinalUse,
+useful-work rewards or consensus qualification. See the
+[original counterexamples and executed validation](../../evidence/paired-cost-readback-20261202-84ee/README.md).

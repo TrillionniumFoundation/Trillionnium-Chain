@@ -1,0 +1,28 @@
+{
+  "name": "clippy-complete-fixtures",
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--workspace",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "base_commit": "1f2216ba2cff9de64fd79f1c480587fd7c93a978",
+  "host": "ai395",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "files": {
+    "trillionnium/Cargo.toml": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+    "trillionnium/Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    "scripts/dev_circuit_evaluation.py": "3f7be1b5e41b969fef1e408197c2afa02081656316775782a13a52aa90216641",
+    "scripts/test_dev_circuit_evaluation.py": "adea7ccaf1168be7bf3c09f03205cd729b51eb40af9c31ea671db8603837c6fd"
+  }
+}

@@ -1,0 +1,100 @@
+    Checking trnm-data-availability v0.1.0 (/home/qq/chain-audit-84ee-20261202/trillionnium/crates/trnm-data-availability)
+    Checking trnm-pon-node v0.1.0 (/home/qq/chain-audit-84ee-20261202/trillionnium/crates/trnm-pon-node)
+    Checking trnm-mvcc-fee v0.1.0 (/home/qq/chain-audit-84ee-20261202/trillionnium/crates/trnm-mvcc-fee)
+error: couldn't read `crates/trnm-pon-node/src/pft_native_loader_v1/../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json`: No such file or directory (os error 2)
+ --> crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs:3:26
+  |
+3 |   const CANDIDATE: &[u8] = include_bytes!(
+  |  __________________________^
+4 | |     "../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json"
+5 | | );
+  | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_native_loader_v1/../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json`: No such file or directory (os error 2)
+ --> crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs:7:5
+  |
+7 |     include_bytes!("../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json");
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_native_loader_v1/../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json`: No such file or directory (os error 2)
+ --> crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs:9:5
+  |
+9 |     include_bytes!("../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json");
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_native_loader_v1/../../../../../evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json`: No such file or directory (os error 2)
+   --> crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs:234:31
+    |
+234 |       const HISTORICAL: &[u8] = include_bytes!(
+    |  _______________________________^
+235 | |         "../../../../../evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json"
+236 | |     );
+    | |_____^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_inspection_v1/../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json`: No such file or directory (os error 2)
+ --> crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs:4:26
+  |
+4 |   const CANDIDATE: &[u8] = include_bytes!(
+  |  __________________________^
+5 | |     "../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json"
+6 | | );
+  | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_inspection_v1/../../../../../evidence/pft-selected-inspection-20261128/SYNTHETIC_BINDING_EXPECTED.json`: No such file or directory (os error 2)
+ --> crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs:7:25
+  |
+7 |   const EXPECTED: &[u8] = include_bytes!(
+  |  _________________________^
+8 | |     "../../../../../evidence/pft-selected-inspection-20261128/SYNTHETIC_BINDING_EXPECTED.json"
+9 | | );
+  | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_inspection_v1/../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_inspection_v1/owner_tests.rs:16:26
+   |
+16 |   const CANDIDATE: &[u8] = include_bytes!(
+   |  __________________________^
+17 | |     "../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json"
+18 | | );
+   | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_inspection_v1/../../../../../evidence/pft-selected-owner-controls-20261128/SYNTHETIC_OWNER_FIXTURE.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_inspection_v1/owner_tests.rs:19:24
+   |
+19 |   const FIXTURE: &[u8] = include_bytes!(
+   |  ________________________^
+20 | |     "../../../../../evidence/pft-selected-owner-controls-20261128/SYNTHETIC_OWNER_FIXTURE.json"
+21 | | );
+   | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_readout_v1/../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs:11:26
+   |
+11 |   const CANDIDATE: &[u8] = include_bytes!(
+   |  __________________________^
+12 | |     "../../../../../evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json"
+13 | | );
+   | |_^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_readout_v1/../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs:15:5
+   |
+15 |     include_bytes!("../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json");
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_readout_v1/../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs:17:5
+   |
+17 |     include_bytes!("../../../../../evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json");
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `crates/trnm-pon-node/src/pft_selected_readout_v1/../../../../../evidence/pft-selected-readout-20261128/SYNTHETIC_OWNER_FIXTURE.json`: No such file or directory (os error 2)
+  --> crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs:18:24
+   |
+18 |   const FIXTURE: &[u8] = include_bytes!(
+   |  ________________________^
+19 | |     "../../../../../evidence/pft-selected-readout-20261128/SYNTHETIC_OWNER_FIXTURE.json"
+20 | | );
+   | |_^
+
+error: could not compile `trnm-pon-node` (lib test) due to 12 previous errors
