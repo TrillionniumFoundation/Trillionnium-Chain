@@ -1,0 +1,58 @@
+{
+  "all_cases_passed_under_corrected_expression": true,
+  "artifact_bytes": 8645193,
+  "artifact_id": 15566450570,
+  "artifact_sha256": "74cfe5887cfca66947a44ef7217b44a02af711e65054f51cfbedfa8c560b1cfe",
+  "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46798941163/artifacts/15566450570",
+  "checks": {
+    "corrected_collector_accepts_hosted_seven": true,
+    "failed_test_refused": true,
+    "nonzero_exit_refused": true,
+    "old_four_test_count_refused": true,
+    "original_collector_accepts_hosted_seven": false,
+    "original_collector_accepts_old_four": true,
+    "unexpected_eight_test_count_refused": true
+  },
+  "collector_path": "evidence/funded-owned-evaluation-20261130-d965/run_original_native.py",
+  "consensus_credit_authorized": false,
+  "corrected_collector_sha256": "7cabeb362e431903bbe51adfe506f9d798d52f004d3c7028061ddc46e8ac0145",
+  "fresh_native_execution": false,
+  "github_failure_rewritten": false,
+  "job_id": 143180241721,
+  "local_parent": "442a28945daca2083a9a2b39185906192c4505ee",
+  "members": {
+    "native/RESULT.json": {
+      "bytes": 7030,
+      "encoding": "utf-8",
+      "sha256": "cd0f3208ba659eecca6833238608f0e19da7c542b091c162a419c29fc178adb8",
+      "text": "{\n  \"all_cases_passed\": false,\n  \"build\": {\n    \"command\": [\n      \"/home/runner/.cargo/bin/cargo\",\n      \"+1.95.0\",\n      \"test\",\n      \"--locked\",\n      \"--manifest-path\",\n      \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/Cargo.toml\",\n      \"-p\",\n      \"trnm-pon-node\",\n      \"--test\",\n      \"native_task_operation_v2\",\n      \"--no-run\",\n      \"--message-format=json\"\n    ],\n    \"returncode\": 0,\n    \"stderr_sha256\": \"75e955b2f4ba8ee6647d781b8d75231f4f8ba78e45acc2d841c390355e8b682d\",\n    \"stdout_sha256\": \"a97e418a92b4f75edaa6feac8aee09e709626b83741b93d25ac5b0e569ee1f94\",\n    \"timed_out\": false,\n    \"timeout_seconds\": 1800,\n    \"wall_ns\": 206292191199\n  },\n  \"cargo\": \"/home/runner/.cargo/bin/cargo\",\n  \"cases\": {\n    \"cost-refusal\": {\n      \"command\": [\n        \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n        \"circuit_evaluation::funded_circuit_rehashed_cost_refuses_before_native_charge\",\n        \"--exact\",\n        \"--ignored\",\n        \"--nocapture\"\n      ],\n      \"one_original_test_passed\": true,\n      \"returncode\": 0,\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"08348baaa0b7ab8c4f9b755497a602a79360bda29ba7165211f49383a3334be8\",\n      \"timed_out\": false,\n      \"timeout_seconds\": 300,\n      \"wall_ns\": 10790227930\n    },\n    \"model-refusal\": {\n      \"command\": [\n        \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n        \"circuit_evaluation::funded_circuit_model_mismatch_refuses_before_owned_dispatch\",\n        \"--exact\",\n        \"--ignored\",\n        \"--nocapture\"\n      ],\n      \"one_original_test_passed\": true,\n      \"returncode\": 0,\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"42ee8451bca0296017734d2ba0b28e90cb07721e3f3a155bbbf8eebe88776d58\",\n      \"timed_out\": false,\n      \"timeout_seconds\": 300,\n      \"wall_ns\": 414721982\n    },\n    \"paid\": {\n      \"command\": [\n        \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n        \"circuit_evaluation::funded_offline_circuit_evaluation_reopens_paid_native_operation\",\n        \"--exact\",\n        \"--ignored\",\n        \"--nocapture\"\n      ],\n      \"one_original_test_passed\": true,\n      \"returncode\": 0,\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"d6077649bae9da4c1a35d6f051b173ce18c69168bf52875d3f59ab34c40ba401\",\n      \"timed_out\": false,\n      \"timeout_seconds\": 300,\n      \"wall_ns\": 10890974041\n    },\n    \"raw-refusal\": {\n      \"command\": [\n        \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n        \"circuit_evaluation::funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge\",\n        \"--exact\",\n        \"--ignored\",\n        \"--nocapture\"\n      ],\n      \"one_original_test_passed\": true,\n      \"returncode\": 0,\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"b29441077a55fb16139887973aa0d24e59062dc5dc50cc0c44188246124802c5\",\n      \"timed_out\": false,\n      \"timeout_seconds\": 300,\n      \"wall_ns\": 10440520310\n    }\n  },\n  \"charged_cpu_independently_reconstructed\": true,\n  \"consensus_credit_authorized\": false,\n  \"cpu_math_reconstructed_from_supplied_wait4_bytes\": true,\n  \"dependency_runtime_closure_verified\": false,\n  \"hard_cpu_quota_claimed\": false,\n  \"independently_authenticated_users\": 0,\n  \"model_family\": \"hepta-local-routed-circuit-v1\",\n  \"native_binding_controls\": {\n    \"command\": [\n      \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n      \"funded_owned_cost::\",\n      \"--nocapture\"\n    ],\n    \"returncode\": 0,\n    \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"stdout_sha256\": \"8fc18aa9adb6db571e7f4fe256f5d713932aa2cf4e8cc91c5db632ff4bb21498\",\n    \"timed_out\": false,\n    \"timeout_seconds\": 60,\n    \"wall_ns\": 32025150\n  },\n  \"native_binding_controls_passed\": false,\n  \"native_cost_validation_schema\": \"trnm-funded-owned-native-cost-validation-v2\",\n  \"native_development_fee_observed\": true,\n  \"native_elf\": {\n    \"bytes\": 274545504,\n    \"path\": \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n    \"sha256\": \"f06871d9e7b3819c5576d7df68da68a7c49b78f52607af94563351f0297a07d5\"\n  },\n  \"native_validation_receipt_sha256\": \"331c86917fabba66239dfca90eb0780120d31add2562203fb482f323442d6b49\",\n  \"new_training_executed\": false,\n  \"original_namespace_probe\": {\n    \"command\": [\n      \"/usr/bin/unshare\",\n      \"-Urn\",\n      \"--\",\n      \"/usr/bin/true\"\n    ],\n    \"returncode\": 0,\n    \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"timed_out\": false,\n    \"timeout_seconds\": 10,\n    \"wall_ns\": 3705997\n  },\n  \"original_test_profile\": true,\n  \"paid_readback\": {\n    \"command\": [\n      \"/home/runner/work/_temp/funded-native-46798941163-1/python/bin/python\",\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import pathlib,sys;sys.path.insert(0,sys.argv[1]);import dev_circuit_evaluation as e;import json;print(json.dumps(e.verify(pathlib.Path(sys.argv[2])),sort_keys=True))\",\n      \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts\",\n      \"/home/runner/work/_temp/funded-native-46798941163-1/native/paid\"\n    ],\n    \"returncode\": 0,\n    \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"stdout_sha256\": \"1570d180407c9be3080bb5dfc2de7daa6d6f2cfca62496ff49bfe47e88604c88\",\n    \"timed_out\": false,\n    \"timeout_seconds\": 60,\n    \"wall_ns\": 164244055\n  },\n  \"payload_site_startup_authenticated\": false,\n  \"production_activation\": false,\n  \"python_elf\": \"/opt/hostedtoolcache/Python/3.12.14/x64/bin/python3.12\",\n  \"python_elf_sha256\": \"d13074847cd54749b1189cd5a798fdbf32328ecfa297fd61ee457d767de3e6bd\",\n  \"python_invocation\": \"/home/runner/work/_temp/funded-native-46798941163-1/python/bin/python\",\n  \"raw_caller_wait4_timeval_available\": true,\n  \"raw_timeval_mismatch_refused_before_native_charge\": true,\n  \"raw_wait4_provenance_authenticated\": false,\n  \"rehashed_cost_refused_before_native_charge\": true,\n  \"restoration_sha256\": \"52d7b2d7de6606d1cd691ed70512d947ccc01b94851645067a5f1927e4a1c399\",\n  \"schema\": \"trnm-funded-owned-native-raw-timeval-run-v1\",\n  \"signed_model_mismatch_refused\": true,\n  \"source_commit\": \"4681cbe143f8d72b29246898c6928e3f3d1c115b\",\n  \"source_tree\": \"7f854d32084fa92347cffac3fe2a43c17be9ace7\",\n  \"target\": \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target\",\n  \"useful_learning_reward_qualified\": false\n}\n"
+    },
+    "native/native-binding-controls.json": {
+      "bytes": 456,
+      "encoding": "utf-8",
+      "sha256": "cf081e160cfc0009d572bbd384bea27ef1d2d4e3ff11bc3a861b7ef13bcbba06",
+      "text": "{\n  \"command\": [\n    \"/home/runner/work/_temp/funded-native-46798941163-1/cargo-target/debug/deps/native_task_operation_v2-3ceba53f12d62472\",\n    \"funded_owned_cost::\",\n    \"--nocapture\"\n  ],\n  \"returncode\": 0,\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"8fc18aa9adb6db571e7f4fe256f5d713932aa2cf4e8cc91c5db632ff4bb21498\",\n  \"timed_out\": false,\n  \"timeout_seconds\": 60,\n  \"wall_ns\": 32025150\n}\n"
+    },
+    "native/native-binding-controls.stderr": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "native/native-binding-controls.stdout": {
+      "bytes": 735,
+      "encoding": "utf-8",
+      "sha256": "8fc18aa9adb6db571e7f4fe256f5d713932aa2cf4e8cc91c5db632ff4bb21498",
+      "text": "\nrunning 7 tests\ntest funded_owned_cost::active_cost_guard_has_no_historical_namespace_fallback ... ok\ntest funded_owned_cost::numeric_marker_objects_never_become_cost_scalars ... ok\ntest funded_owned_cost::raw_policy_member_keeps_original_float_and_escaped_string_bytes ... ok\ntest funded_owned_cost::raw_timeval_integer_math_refuses_malformed_and_coordinated_counters ... ok\ntest funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs ... ok\ntest funded_owned_cost::wire_numbers_keep_scalar_types_and_reject_overflow ... ok\ntest funded_owned_cost::wire_json_framing_keeps_duplicate_depth_and_collection_limits ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.02s\n\n"
+    }
+  },
+  "original_collector_git_blob": "69f5dcb6cb7966e6945cec2755097bcdedb787ce",
+  "original_workflow_conclusion": "failure",
+  "production_activation": false,
+  "published_source": "4681cbe143f8d72b29246898c6928e3f3d1c115b",
+  "published_source_tree": "7f854d32084fa92347cffac3fe2a43c17be9ace7",
+  "run_id": 46798941163,
+  "schema": "trnm-funded-native-hosted-roster-correction-v1",
+  "useful_learning_reward_qualified": false,
+  "validation_method": "Evaluate the exact original and corrected AST value expressions against retained hosted stdout and result. Changed-count and failed-result inputs are validation negatives, not new native runs."
+}

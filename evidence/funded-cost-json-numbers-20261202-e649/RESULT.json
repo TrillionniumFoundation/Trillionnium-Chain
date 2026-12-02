@@ -1,0 +1,148 @@
+{
+  "branch": "fix/chain-owned-json-numbers-20261202-e649",
+  "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "cargo_workspace_packages": 26,
+  "jobs": {
+    "focused_both_features": "1a234990f03-50d7-12fc",
+    "full_native_and_clippy": "1a2349d3067-50d7-134b",
+    "initial_negative_zero_regression": "1a2349570c9-50d7-12b0",
+    "missing_retained_fixture_attempt": "1a2349b9fb5-50d7-132e",
+    "original_parser_reproduction": "1a234931ebc-50d7-127b",
+    "source_and_links_controls": "chain-pouw-audit-e649-json-hydrated-controls-20261202"
+  },
+  "limitations": {
+    "consensus_credit_authorized": false,
+    "execution_provenance_authenticated": false,
+    "full_workspace_retested": false,
+    "ignored_live_hepta_tests_executed": false,
+    "learning_reward_authorized": false,
+    "production_activation": false
+  },
+  "logs": {
+    "clippy-native-arbitrary.log": {
+      "artifact": "clippy-native-arbitrary.log.json",
+      "bytes": 3460,
+      "sha256": "11df240b4713a29813cc9ae0c71793d1b132ea78c60cee3831c6887e586f5338"
+    },
+    "current-source-negative.log": {
+      "artifact": "current-source-negative.log.json",
+      "bytes": 117,
+      "sha256": "87bbd46904eb1613ceb226fd29ca30f0e5253bee3b9d190b44943065f8ab7a5c"
+    },
+    "diff-check.log": {
+      "artifact": "diff-check.log.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "distributed-inventory.log": {
+      "artifact": "distributed-inventory.log.json",
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    "fmt-all.log": {
+      "artifact": "fmt-all.log.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json-before-test.log": {
+      "artifact": "json-before-test.log.json",
+      "bytes": 1849,
+      "sha256": "458e9a1f7c369c5299c44e9406afa39f05c2ede67a4f7e93cbb59220e9480c1c"
+    },
+    "modified-links.log": {
+      "artifact": "modified-links.log.json",
+      "bytes": 69,
+      "sha256": "391b1ef6c66d2ef6d1664b4e621d3753f949a8560a8f7a19e1811b8c21599378"
+    },
+    "native-full-arbitrary-final.log": {
+      "artifact": "native-full-arbitrary-final.log.json",
+      "bytes": 5229,
+      "sha256": "05dbfb271cdbc7514285dfc9d80ef372afd27324fe7e57502ab713daf0ef054f"
+    },
+    "native-full-arbitrary.log": {
+      "artifact": "native-full-arbitrary.log.json",
+      "bytes": 7768,
+      "sha256": "d8b90e9ec14cf98c496e20574e87ba58024b2c773449afc3c64f8de6b43a9d09"
+    },
+    "native-guard-arbitrary-final.log": {
+      "artifact": "native-guard-arbitrary-final.log.json",
+      "bytes": 1055,
+      "sha256": "6a8459ccc1ff87739fa1b162db39f52f15c7b55cea3b45e20cde0fd93601918c"
+    },
+    "native-guard-arbitrary-private-temp.log": {
+      "artifact": "native-guard-arbitrary-private-temp.log.json",
+      "bytes": 2413,
+      "sha256": "3409e8bf329601db3b9372cb5212ddc1264fcf6da570e1e3c0fa4f7c9e66edad"
+    },
+    "native-guard-default-final.log": {
+      "artifact": "native-guard-default-final.log.json",
+      "bytes": 1933,
+      "sha256": "c3b94c75257a9de0092aeb1a9b146171cba875f79041ef1ede83966ad0c6cb0c"
+    },
+    "source-integrity-negative-final.log": {
+      "artifact": "source-integrity-negative-final.log.json",
+      "bytes": 23840,
+      "sha256": "8ffdf9fcafbd24a4e8d4b1d2b5a47da34fe36b08b2b345079ad7c6982833956c"
+    },
+    "source-integrity-negative-hydrated.log": {
+      "artifact": "source-integrity-negative-hydrated.log.json",
+      "bytes": 7300,
+      "sha256": "e26c18c19aa4a42c98c836defc0962ee25c0da4668945bb99c9c609a17fac653"
+    },
+    "source-integrity-negative.log": {
+      "artifact": "source-integrity-negative.log.json",
+      "bytes": 23840,
+      "sha256": "8ffdf9fcafbd24a4e8d4b1d2b5a47da34fe36b08b2b345079ad7c6982833956c"
+    }
+  },
+  "parent_commit": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "results": {
+    "current_source_negative_controls": {
+      "failed": 0,
+      "passed": 18
+    },
+    "diff_check": "PASS",
+    "focused_arbitrary_precision": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 7
+    },
+    "focused_default": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 7
+    },
+    "full_native_arbitrary_precision": {
+      "failed": 0,
+      "ignored": 8,
+      "passed": 17
+    },
+    "locked_offline_metadata": "PASS",
+    "modified_markdown_links": "PASS",
+    "native_distributed_source_inventory": "PASS",
+    "original_parser_arbitrary_precision_overflow": "REPRODUCED_FAILURE",
+    "source_integrity_negative_controls": {
+      "failed": 0,
+      "passed": 43
+    },
+    "strict_clippy": "PASS",
+    "workspace_fmt_check": "PASS"
+  },
+  "retained_failures": [
+    "Original isolated Cargo attempt lacked cached bitflags 2.11.0; cargo fetch --locked hydrated declared dependencies.",
+    "Online unmodified job 1a2348b9420-50d7-11de remains launch_unknown; original checkout retained unchanged and no redispatch was performed.",
+    "First full native compilation failed because /tmp user quota was full; successful original-profile runs used a private TMPDIR under this checkout.",
+    "First repaired regression exposed serde_json arbitrary_precision normalizing -0 to unsigned 0; final parser preserves a signed float value.",
+    "First full target attempt failed only on two absent sparse-checkout business-binding fixtures; exact HEAD fixtures were hydrated before rerun.",
+    "Two source-integrity attempts failed 16 imports because the formal/pon-nakamoto-v1 bounded_process helper was absent from sparse checkout. Exact HEAD hydration restored the helper; all 43 original tests then passed."
+  ],
+  "schema": "trnm-funded-cost-json-regression-evidence-v1",
+  "scope": "controlled-development-native-cost-reader-json-semantics-only",
+  "serde_json_version": "1.0.149",
+  "source": {
+    "git_blob": "1824593bac3ec65091f68951ea32c781c41e6dbe",
+    "path": "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs",
+    "sha256": "770103ea54c9c28df4cf416cef28e4fc42eb2350e72658a6bf2253fa1cacb03b"
+  },
+  "toolchain": "rustc 1.95.0 (59807616e 2026-04-14)"
+}
