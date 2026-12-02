@@ -76,6 +76,16 @@
         ]
       }
     ],
+    "src/node/sqlite_delta_option_bytes_json.hepta": [
+      {
+        "functions": [
+          "value_word",
+          "value_integer_size",
+          "value_integer_write"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      }
+    ],
     "src/node/sqlite_auth_delta_root.hepta": [
       {
         "functions": [

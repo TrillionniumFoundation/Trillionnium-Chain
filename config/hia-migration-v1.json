@@ -1702,6 +1702,18 @@
       ]
     },
     {
+      "id": "node/sqlite-auth-delta-option-bytes-json",
+      "node_integration_complete": false,
+      "scope": "Bounded exact original serde Json Option<Vec<u8>> field, None distinct from empty, decimal byte arrays, at most 4096 output, preflight and atomic refusal. No key escaping, complete tuple encoding, writer or production activation.",
+      "source": "hia/src/node/sqlite_delta_option_bytes_json.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_delta_option_bytes_json_oracle.rs",
+        "hia/tests/sqlite_delta_option_bytes_json_probe.py"
+      ]
+    },
+    {
       "id": "node/sqlite-auth-delta-root",
       "node_integration_complete": false,
       "scope": "Private finite 0\u20138 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",

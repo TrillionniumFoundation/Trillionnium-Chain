@@ -26,6 +26,7 @@ from hia.tests import sqlite_auth_cancelled_rcl_probe as auth_cancelled_rcl
 from hia.tests import sqlite_auth_rcl_composed_probe as auth_rcl_composed
 from hia.tests import sqlite_auth_persistence_smh_probe as auth_persistence_smh
 from hia.tests import sqlite_auth_delta_root_probe as auth_delta_root
+from hia.tests import sqlite_delta_option_bytes_json_probe as delta_option_bytes
 from hia.tests import sqlite_auth_delta_writer_probe as auth_delta_writer
 from hia.tests import sqlite_auth_borrowed_rows_probe as auth_borrowed_rows
 from hia.tests import sqlite_auth_borrowed_rows_structure_probe as auth_borrowed_structure
@@ -113,6 +114,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             changed_auth = auth_delta_writer.instrument_auth(changed_auth)
             changed_auth = auth_borrowed_rows.instrument_auth(changed_auth)
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + auth_delta_root.DRIVER.read_bytes()
+            changed_auth = changed_auth + b"\n#[cfg(test)]\n" + delta_option_bytes.DRIVER.read_bytes()
             auth_source.write_bytes(changed_auth)
             archive_source = workspace / auth_archive_body.ARCHIVE
             original_archive = archive_source.read_bytes()
@@ -141,6 +143,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             auth_archive_body.verify(self, workspace, binary, base_env)
             auth_persistence_smh.verify(self, workspace, binary, base_env)
             auth_delta_root.verify(self, workspace, binary, base_env)
+            delta_option_bytes.verify(self, workspace, binary, base_env)
             auth_delta_writer.verify(self, workspace, binary, base_env)
             auth_borrowed_rows.verify(self, workspace, binary, base_env)
             auth_borrowed_structure.verify(self)
