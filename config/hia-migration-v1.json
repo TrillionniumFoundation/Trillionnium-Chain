@@ -4711,6 +4711,18 @@
       ]
     },
     {
+      "id": "worker-agent/ack-flush-verdict",
+      "node_integration_complete": false,
+      "scope": "Bounded five-way original Worker flush verdict consumed by the private frozen ACK/Event/Progress owner, after its first retained receipt-evidence snapshot. Both stocks and independent typed adapter fixtures; original detail rendering, second snapshot, journal writes and dispatch unchanged. No production status or adapter authority.",
+      "source": "hia/src/worker_agent/ack_flush_verdict.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_ack_publish_receipt.py",
+        "hia/tests/rust_worker_ack_publish_receipt.rs"
+      ]
+    },
+    {
       "id": "worker-agent/ack-publish-receipt",
       "node_integration_complete": false,
       "scope": "Private bounded publication-only ACK field source selection and exact older receipt outer trimming. Both stock selectors supply values consumed by the frozen retained original ACK/Event/Progress owner in real local file tests with fixed typed adapter results. No adapter dispatch, status authority, file authority or production routing.",
@@ -4958,6 +4970,7 @@
         "worker-agent/adapter-attempt-transition",
         "worker-agent/journal-ack-typed",
         "worker-agent/ack-publish-receipt",
+        "worker-agent/ack-flush-verdict",
         "worker-agent/persisted-ack-span",
         "worker-agent/persisted-ack-slots",
         "worker-agent/audit-path-format",

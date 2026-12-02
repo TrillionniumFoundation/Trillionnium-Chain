@@ -9,6 +9,7 @@ from hia.tests.native_support import NativeModule
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"hia/src/worker_agent/ack_publish_receipt.hepta"
+VERDICT=SOURCE.with_name("ack_flush_verdict.hepta")
 RUST=Path(__file__).with_name("rust_worker_ack_publish_receipt.rs")
 ACTUAL=Path("trillionnium/crates/trnm-worker-agent/src/flush_submission.rs")
 TEST="flush_submission::hia_worker_original_ack_publication_owner"
@@ -39,7 +40,38 @@ def prepare(root):
         inverted=inverted.replace(b,a)
     if inverted!=frozen:
         raise ValueError("unexpected original publication edit")
-    target.write_bytes(raw[:start]+changed+raw[end:]+RUST.read_bytes())
+    first=raw.index(b"fn classify_flush_ack(")
+    last=raw.index(b"\n#[cfg(test)]",first)
+    classifier=raw[first:last]
+    guard=b"    Ok(\n        if commit_idempotent_ok"
+    if classifier.count(guard)!=1:
+        raise ValueError("frozen original classification insertion changed")
+    selector=b"""    let hia_verdict = hia_ack_fixture_verdict([
+        commit_idempotent_ok, reveal_idempotent_ok,
+        commit_hash_observed, reveal_hash_observed, commit_res.terminal, reveal_res.terminal,
+    ]);
+"""
+    guards=(
+        (b"commit_idempotent_ok\n            && reveal_idempotent_ok\n            && commit_hash_observed\n            && reveal_hash_observed",0),
+        (b"commit_idempotent_ok\n            && reveal_idempotent_ok\n            && (!commit_hash_observed || !reveal_hash_observed)",1),
+        (b"!commit_idempotent_ok && commit_res.terminal",2),
+        (b"commit_res.terminal || reveal_res.terminal",3),
+    )
+    edited=classifier.replace(guard,selector+guard,1)
+    undo=[]
+    for predicate,tag in guards:
+        if edited.count(predicate)!=1:
+            raise ValueError("frozen original classification priority changed")
+        replacement=(f"hia_verdict.map_or_else(|| {{ ".encode()+predicate+
+                     f" }}, |code| code == {tag})".encode())
+        edited=edited.replace(predicate,replacement,1)
+        undo.append((replacement,predicate))
+    inverse=edited
+    for replacement,predicate in reversed(undo):
+        inverse=inverse.replace(replacement,predicate,1)
+    if inverse.replace(selector,b"",1)!=classifier:
+        raise ValueError("unexpected frozen classification edit")
+    target.write_bytes(raw[:start]+changed+raw[end:first]+edited+raw[last:]+RUST.read_bytes())
 
 def cfg(binary,mode):
     environment={k:v for k,v in os.environ.items() if k not in (
@@ -59,8 +91,8 @@ def marker(line,prefix):
 def passed(stdout):
     return b"running 1 test\n" in stdout and b"1 passed; 0 failed" in stdout
 
-def capture(binary,root):
-    argv,env=cfg(binary,"capture")
+def capture(binary,root,verdict=False):
+    argv,env=cfg(binary,"verdict-capture" if verdict else "capture")
     got=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if got.returncode or got.stderr or len(got.stdout)>128*1024 or not passed(got.stdout):
         raise ValueError((got.stdout+got.stderr)[-4000:].decode(errors="replace"))
@@ -69,10 +101,12 @@ def capture(binary,root):
     rows=[v for line in got.stdout.splitlines() if (v:=marker(line,PREFIX)) is not None]
     expected=[bytes.fromhex(x[3:].decode()) for x in rows if x.startswith(b"IN ")]
     own=[x for x in rows if x.startswith(b"OUT ")]
-    if (len(expected)!=10 or len(own)!=4 or rows.count(b"FALLBACK 8193")!=1
+    details=[x for x in got.stdout.splitlines() if x.startswith(b"[ack] ")]
+    if (len(expected)!=(7 if verdict else 10) or len(own)!=(7 if verdict else 4) or
+            len(details)!=len(own) or rows.count(b"FALLBACK 8193")!=(0 if verdict else 1)
             or any(not x for x in expected)):
         raise ValueError("fixed original publication counts mismatch")
-    return rows,expected
+    return rows,expected,details
 
 def ask(native,raw,seconds):
     result=native.call("f0",(raw,OUT,WORK),timeout=seconds).require_returned()
@@ -88,8 +122,17 @@ def ask(native,raw,seconds):
         raw[1+a:1+a+n].decode("utf-8")
     return out[:5]
 
-def drive(binary,root,rows,expected,native):
-    argv,env=cfg(binary,"native")
+def ask_verdict(native,raw,seconds):
+    if len(raw)!=6 or any(flag>1 for flag in raw):
+        raise ValueError("invalid frozen original verdict input")
+    result=native.call("f0",(raw,OUT,WORK),timeout=seconds).require_returned()
+    owned,out,work=result.arguments
+    if result.value or owned!=raw or out[0]>4 or out[1:]!=bytes(4)+OUT[5:] or work!=WORK:
+        raise ValueError("native verdict changed input/scratch or returned an invalid selector")
+    return out[:5]
+
+def drive(binary,root,rows,expected,details,native,verdict=False):
+    argv,env=cfg(binary,"verdict-native" if verdict else "native")
     end=time.monotonic()+30
     def remaining():
         left=end-time.monotonic()
@@ -130,12 +173,12 @@ def drive(binary,root,rows,expected,native):
                                 seq,kind,length,digest,body=request.split(b":")
                                 frame=bytes.fromhex(body.decode())
                                 i=len(live)
-                                if (i>=len(expected) or seq!=str(i).encode() or kind!=b"P"
+                                if (i>=len(expected) or seq!=str(i).encode() or kind!=(b"V" if verdict else b"P")
                                         or frame!=expected[i] or len(frame)>8193
                                         or length!=str(len(frame)).encode() or frame.hex().encode()!=body
                                         or hashlib.sha256(frame).hexdigest().encode()!=digest):
                                     raise ValueError("unexpected fresh publication request")
-                                answer=ask(native,frame,min(3,remaining()))
+                                answer=(ask_verdict if verdict else ask)(native,frame,min(3,remaining()))
                                 remaining()
                                 reply=b":".join((seq,kind,digest,answer.hex().encode()))+b"\n"
                                 if os.write(child.stdin.fileno(),reply)!=len(reply):
@@ -145,7 +188,7 @@ def drive(binary,root,rows,expected,native):
                                 observed.append(event)
                             else:
                                 log.extend(line+b"\n")
-            if child.wait(timeout=remaining()) or partial or observed!=rows or len(live)!=len(expected) or not passed(log):
+            if child.wait(timeout=remaining()) or partial or observed!=rows or len(live)!=len(expected) or not passed(log) or [x for x in log.splitlines() if x.startswith(b"[ack] ")]!=details:
                 raise ValueError(f"retained actual file effects differ: {log[-2000:]!r}")
         finally:
             child.stdin.close()
@@ -158,10 +201,11 @@ def drive(binary,root,rows,expected,native):
                                    for raw,out in live)).hexdigest()
 
 def verify(binary,root):
-    rows,expected=capture(binary,root)
+    rows,expected,details=capture(binary,root)
+    vr,vf,vd=capture(binary,root,True)
     for stock in ("direct","selfhost"):
         with NativeModule(SOURCE,byte_exports=("f0",),backend=stock) as native:
-            evidence=drive(binary,root,rows,expected,native)
+            evidence=drive(binary,root,rows,expected,details,native)
             # Separate pure caps include an unmodified escaped wrapper string
             # and all-blank prior. Neither turns into a parser normalization.
             direct=[(b"\1 \\\"ordinary\\\" ",0,bytes((3,1,0,12,0))),
@@ -173,3 +217,22 @@ def verify(binary,root):
                     raise ValueError("publication pure bounded reference differs")
             print(f"{stock} ack_publish={native.artifact_sha256} own_file_cases=4 typed_adapter_fixture=1 "
                   f"native_requests=10 fallback=1 ack_event_progress_sha256={evidence}",flush=True)
+        with NativeModule(VERDICT,byte_exports=("f0",),backend=stock) as native:
+            evidence=drive(binary,root,vr,vf,vd,native,True)
+            matrix=[bytes((i>>j)&1 for j in range(6)) for i in range(64)]
+            invalid=[(b"",OUT),(bytes(5),OUT),(bytes(7),OUT),(bytes(6),bytes(4))]
+            invalid += [(bytes([0]*j+[2]+[0]*(5-j)),OUT) for j in range(6)]
+            cases=[(frame,OUT) for frame in matrix]+invalid
+            for (frame,out),result in zip(cases,native.call_many(
+                    [("f0",(frame,out,WORK)) for frame,out in cases],timeout=20),strict=True):
+                result.require_returned()
+                if (frame,out) in invalid:
+                    want=(1,[frame,out,WORK])
+                else:
+                    c,r,h,j,t,u=frame
+                    tag=(0 if h and j else 1) if c and r else (2 if not c and t else (3 if t or u else 4))
+                    want=(0,[frame,bytes([tag])+bytes(4)+out[5:],WORK])
+                if (result.value,result.arguments)!=want:
+                    raise ValueError("native verdict matrix or refusal differs")
+            print(f"{stock} ack_verdict={native.artifact_sha256} own_file_cases=7 typed_adapter_fixture=1 "
+                  f"native_requests=7 native_matrix=64 refused=10 outcome_sha256={evidence}",flush=True)
