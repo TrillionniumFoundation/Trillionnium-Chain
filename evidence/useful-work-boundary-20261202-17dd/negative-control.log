@@ -1,0 +1,236 @@
+{
+  "schema": "research-public-panel-trust-boundary-negative-control-v1",
+  "chain_source_commit": "98a5b3d09ce9c55619c05ae6e72670803c33e16e",
+  "scope": "fixed-public-panel-and-exact-counterexamples-only",
+  "authority": "DENY_ALL",
+  "native_execution_claimed": false,
+  "transactions_submitted": 0,
+  "reward_or_bonus_authorized": false,
+  "public_panel": {
+    "rows": 25,
+    "features": 257,
+    "exact_row_rank": 25,
+    "label_counts": [
+      3,
+      2,
+      20
+    ],
+    "scale_trials": [
+      {
+        "scale": 1,
+        "correct": 3,
+        "maximum_coefficient": 0
+      },
+      {
+        "scale": 2,
+        "correct": 3,
+        "maximum_coefficient": 0
+      },
+      {
+        "scale": 4,
+        "correct": 3,
+        "maximum_coefficient": 0
+      },
+      {
+        "scale": 8,
+        "correct": 20,
+        "maximum_coefficient": 1
+      },
+      {
+        "scale": 16,
+        "correct": 22,
+        "maximum_coefficient": 2
+      },
+      {
+        "scale": 32,
+        "correct": 25,
+        "maximum_coefficient": 4
+      },
+      {
+        "scale": 64,
+        "correct": 25,
+        "maximum_coefficient": 7
+      },
+      {
+        "scale": 128,
+        "correct": 25,
+        "maximum_coefficient": 15
+      },
+      {
+        "scale": 256,
+        "correct": 25,
+        "maximum_coefficient": 30
+      },
+      {
+        "scale": 512,
+        "correct": 25,
+        "maximum_coefficient": 59
+      },
+      {
+        "scale": 1024,
+        "correct": 25,
+        "maximum_coefficient": 118
+      }
+    ],
+    "chosen_public_scale": 32,
+    "controls": [
+      {
+        "role": "current",
+        "correct": 18
+      },
+      {
+        "role": "best_single",
+        "correct": 19
+      },
+      {
+        "role": "mean_merge",
+        "correct": 19
+      },
+      {
+        "role": "pooled",
+        "correct": 19
+      }
+    ]
+  },
+  "indistinguishable_public_models": {
+    "unused_feature_columns": 32,
+    "public_logits_identical": true,
+    "public_correct_each": 25,
+    "new_input_ascii": "cellprobe2",
+    "bucket": 218,
+    "new_input_sparse_features": [
+      [
+        218,
+        -1
+      ],
+      [
+        256,
+        8
+      ]
+    ],
+    "new_logits_a": [
+      512,
+      0,
+      32
+    ],
+    "new_logits_b": [
+      0,
+      512,
+      32
+    ],
+    "new_actions": [
+      0,
+      1
+    ],
+    "ridge_optimality_for_these_two_models_claimed": false,
+    "coefficient_arrays_sha256": [
+      "ddafc662e45a49dfd083f4cfa37c96028b49866ab0da8e6ff67eab043bc0fac7",
+      "a078df82ec7ac7d40e3964f7be9681c1d7b705b095dccab839d0a250aafb5eef"
+    ]
+  },
+  "zero_ridge_gap_does_not_identify_future_truth": {
+    "training_rows": 1,
+    "non_bias_features": 1,
+    "trained_outputs": 3,
+    "ridge_q24": 16777216,
+    "exact_residual": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "exact_affine_gap": 0,
+    "fresh_input_q24": [
+      16777216
+    ],
+    "fresh_prediction": 0,
+    "world_a_fresh_true_action": 0,
+    "world_b_fresh_true_action": 1,
+    "training_and_certificate_identical_in_both_worlds": true
+  },
+  "reidentified_event_weight_control": {
+    "same_feature_and_target_payload": true,
+    "ridge_lambda": "1",
+    "cases": [
+      {
+        "asserted_distinct_row_ids": [
+          "a9056b8aa287909fc930071b65570382b54f574a12de379f380c6340bae3dcc2"
+        ],
+        "identical_payload_copies": 1,
+        "exact_optimal_bias": "1/2",
+        "bias_q24": 8388608,
+        "exact_residual": 0,
+        "empirical_mean_squared_error": "1/4",
+        "sum_ridge_objective": "1/2"
+      },
+      {
+        "asserted_distinct_row_ids": [
+          "a9056b8aa287909fc930071b65570382b54f574a12de379f380c6340bae3dcc2",
+          "7ee315682d7ee555d7cc8879aa7c0f89f7c5785f64f83d251c21cf93a4829df7",
+          "e11283a0fb704c2e2fb118ffee2e2a6aa0e5a1abdc5bfc4512640f969bee2dcb"
+        ],
+        "identical_payload_copies": 3,
+        "exact_optimal_bias": "3/4",
+        "bias_q24": 12582912,
+        "exact_residual": 0,
+        "empirical_mean_squared_error": "1/16",
+        "sum_ridge_objective": "3/4"
+      }
+    ],
+    "independent_events_established": false,
+    "native_sample_admission_executed": false,
+    "actual_reward_or_double_payment_claimed": false
+  },
+  "fixed_panel_repeated_selection": {
+    "rows": 25,
+    "correct_threshold": 19,
+    "null_fresh_accuracy": "1/2",
+    "single_trial_tail_exact": "122753/16777216",
+    "trials": [
+      {
+        "candidate_count": 1,
+        "probability_descriptive_float": 0.007316648960113525
+      },
+      {
+        "candidate_count": 16,
+        "probability_descriptive_float": 0.11085659915921629
+      },
+      {
+        "candidate_count": 256,
+        "probability_descriptive_float": 0.8474019610456441
+      }
+    ],
+    "scope": "A separate binary null control, not calibration of the three-class Chain dataset.",
+    "unbounded_online_claim": false
+  },
+  "observed_policy_flags": {
+    "prospective_accepted": false,
+    "independent_accepted": false,
+    "public_reward_eligible": false,
+    "production_activation": false
+  },
+  "source_sha256": {
+    "config/pon/model-evidence-v3.json": "d665b9aa8f48e0ac90055868e5716ec133f2546497c6fbb4128d6934dfcb5eb0",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evidence_v3.rs": "672ef22b4671623908f966f5a0864691ca340c0c032bd77e7a370664d3fbce25",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_task_windows_v1.rs": "9503b0282adb69b74ed0155763f887da63fb777efd79cbd74ed5575a6b895252",
+    "trillionnium/crates/trnm-mvcc-fee/src/integer_factor_candidate_v2.rs": "11c771e02e4ae446dfdbb5026b2317f4fc75ea0f98f66505b1619494d794b676",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs": "104666e08adbe0ee30f99526b6a24cd98e147a0b20435cca7b7cf09bf48b2fa7",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs": "def56632cf8c61a84c64a05aa9c8554ed7ab2a9e9d7eabce54ee8991919f1264",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs": "70f4e6622d2e1d1277f1adf7a09009a032060078831edd315d21c04b2fa94d78",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs": "ff74be236b76a82053f647f31547bb673a4546c7965869909d86c94345e07a5e",
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs": "ceed2c45962ecb7d8b271cd778d2f9143eb31b0aac5fbf602048900fbd1a6069",
+    "scripts/cell_learning_business_economics.py": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507",
+    "scripts/dev_intake_evaluation.py": "e21736455ea114e23708ff756d571ca757fc28c76e16d022ac8786e211c10155",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778"
+  },
+  "elapsed_seconds": 0.2205469429900404
+}

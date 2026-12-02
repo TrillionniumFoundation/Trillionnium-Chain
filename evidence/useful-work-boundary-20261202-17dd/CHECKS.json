@@ -1,0 +1,27 @@
+{
+  "source_commit": "98a5b3d09ce9c55619c05ae6e72670803c33e16e",
+  "negative_control_exit": 0,
+  "negative_control_seconds": 0.2205469429900404,
+  "source_paths_verified_against_pinned_git_object": [
+    "config/pon/model-evidence-v3.json",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evidence_v3.rs",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_task_windows_v1.rs",
+    "trillionnium/crates/trnm-mvcc-fee/src/integer_factor_candidate_v2.rs",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs",
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs",
+    "scripts/cell_learning_business_economics.py",
+    "scripts/dev_intake_evaluation.py",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "relative_markdown_links_checked": 13,
+  "script_sha256": "82ece3cce22bf8d811d8fad13d25cace87da3008377d8e559f6e7e9f59737c0d",
+  "result_sha256": "d2cca25110befef8ed7697dea0ec9c069091de5bfbe65f2e9e2e5ea6a9d39095",
+  "validation_seconds": 0.3077026449900586,
+  "native_execution_claimed": false,
+  "production_source_modified": false,
+  "post_document_edit_relative_links_checked": 15
+}
