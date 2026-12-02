@@ -153,6 +153,7 @@ def verify(test):
     from hia.tests import worker_persisted_ack_slots as slots
     from hia.tests import worker_persisted_ack_live as live
     from hia.tests import worker_persisted_ack_frame as frame
+    from hia.tests import worker_persisted_ack_typed as typed
 
     with tempfile.TemporaryDirectory(prefix="trnm-original-worker-tx-") as tmp:
         root = Path(tmp)
@@ -177,6 +178,7 @@ def verify(test):
         slots.verify(binary, root)
         live.verify(binary, root)
         frame.verify(binary, root)
+        typed.verify(binary, root)
         test.assertEqual((root/MAIN).read_bytes(),overlay)
         test.assertEqual((root/TESTS).read_bytes(),unmodified_tests)
         test.assertEqual(sha256(binary.read_bytes()).hexdigest(),old_binary)

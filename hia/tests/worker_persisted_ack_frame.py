@@ -62,7 +62,7 @@ def overlay(source,root):
     changed=source.replace(SITE,SITE+ARM)
     if changed.count(ARM)!=1 or changed.replace(ARM,b"")!=source:
         raise ValueError("unexpected non-ACK change in original overlay")
-    return changed+LEAF.read_bytes()
+    return changed+LEAF.read_bytes()+LEAF.with_name("rust_worker_persisted_ack_typed.rs").read_bytes()
 
 
 def answer(native,raw,seconds):

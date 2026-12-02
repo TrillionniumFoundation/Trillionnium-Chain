@@ -6,6 +6,7 @@ import subprocess
 import time
 
 from hia.tests import worker_persisted_ack_frame as frame
+from hia.tests import worker_persisted_ack_typed as ack1
 from hia.tests import worker_persisted_ack_slots as slots
 from hia.tests import worker_persisted_ack_span as span
 from hia.tests.native_support import NativeModule
@@ -16,14 +17,18 @@ RESULT = (span.MARK,slots.ROW,slots.PARSE)
 LIMIT = 128 * 1024
 
 
-def command(binary,case,mode,*,framing=False):
+def command(binary,case,mode,*,framing=False,typing=False):
     allowed = (*span.CASES,ERROR,frame.CAP,frame.CORRUPT) if framing else (*span.CASES,ERROR)
+    if typing:
+        allowed=(*allowed,ack1.PROFILE)
     if case not in allowed:
         raise ValueError("not one frozen owned ACK fixture")
-    environment={k:v for k,v in os.environ.items() if k not in ("TRNM_TEST_CAPTURE_TX_RECEIPT","TRNM_TEST_ACK_FRAME")}
+    environment={k:v for k,v in os.environ.items() if k not in ("TRNM_TEST_CAPTURE_TX_RECEIPT","TRNM_TEST_ACK_FRAME","TRNM_TEST_ACK_TYPED")}
     environment.update(TRNM_TEST_ACK_SPAN=mode,TRNM_TEST_ACK_SLOTS=mode)
     if framing:
         environment["TRNM_TEST_ACK_FRAME"]=mode
+    if typing:
+        environment["TRNM_TEST_ACK_TYPED"]="1"
     return [binary,"--exact",case,"--nocapture","--test-threads=1"],environment
 
 
@@ -41,9 +46,11 @@ def passed(log):
     return b"running 1 test\n" in log and b"1 passed; 0 failed" in log
 
 
-def original(binary,root,case,*,framing=False):
-    argv,env=command(binary,case,"capture",framing=framing)
+def original(binary,root,case,*,framing=False,typing=False):
+    argv,env=command(binary,case,"capture",framing=framing,typing=typing)
     labels=(*RESULT,frame.MARK,frame.FALLBACK) if framing else RESULT
+    if typing:
+        labels=(*labels,ack1.MARK)
     result=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if (result.returncode or result.stderr or len(result.stdout)>LIMIT or not passed(result.stdout)
             or REQ in result.stdout):
@@ -80,17 +87,26 @@ def call_latch(native,raw,seconds):
     return out[:3]
 
 
-def serve(binary,root,case,expected,native_span,native_slots,*,native_frame=None):
+def serve(binary,root,case,expected,native_span,native_slots,*,native_frame=None,native_typed=None):
     framing=native_frame is not None
     labels=(*RESULT,frame.MARK,frame.FALLBACK) if framing else RESULT
-    argv,env=command(binary,case,"ondemand",framing=framing)
+    typing=native_typed is not None
+    if typing:
+        labels=(*labels,ack1.MARK)
+    argv,env=command(binary,case,"ondemand",framing=framing,typing=typing)
     deadline=time.monotonic()+25
     requests=[]; observed=[]; buffered=b""; log=bytearray()
     request_kind={span.MARK:b"S",slots.ROW:b"L"}
     if framing:
         request_kind[frame.MARK]=b"F"
-    expected_requests=[(request_kind[mark],bytes.fromhex(line.split(b":",1)[0].decode()))
-                       for mark,line in expected if mark in request_kind]
+    if typing:
+        request_kind[ack1.MARK]=b"T"
+    expected_requests=[]
+    for mark,line in expected:
+        if mark in request_kind:
+            raw=bytes.fromhex(line.split(b":",1)[0].decode())
+            if mark!=ack1.MARK or len(raw)<=2048:
+                expected_requests.append((request_kind[mark],raw))
 
     def remaining():
         delta=deadline-time.monotonic()
@@ -143,18 +159,21 @@ def serve(binary,root,case,expected,native_span,native_slots,*,native_frame=None
                             ordinal=len(requests)
                             if (ordinal>=len(expected_requests) or raw_id!=str(ordinal).encode()
                                     or kind!=expected_requests[ordinal][0]
-                                    or (frame.stable(raw) if framing and kind==b"F" else raw)
+                                    or (frame.stable(raw) if framing and kind in (b"F",b"T") else raw)
                                     != (frame.stable(expected_requests[ordinal][1])
-                                        if framing and kind==b"F" else expected_requests[ordinal][1])
+                                        if framing and kind in (b"F",b"T") else expected_requests[ordinal][1])
                                     or count!=str(len(raw)).encode()
                                     or hashlib.sha256(raw).hexdigest().encode()!=digest
                                     or encoded!=raw.hex().encode()
                                     or not (kind==b"S" and len(raw)<=8192 or kind==b"L" and len(raw)==3
-                                            or framing and kind==b"F" and len(raw)<=8192)):
+                                            or framing and kind==b"F" and len(raw)<=8192
+                                            or typing and kind==b"T" and len(raw)<=2048)):
                                 raise ValueError("owned ACK request has wrong bounded identity")
                             # The response is computed from the actual fresh request, not
                             # a replay or the captured old comparison output.
-                            if framing and kind==b"F":
+                            if typing and kind==b"T":
+                                response=ack1.answer(native_typed,raw,min(3,remaining()))
+                            elif framing and kind==b"F":
                                 response=frame.answer(native_frame,raw,min(3,remaining()))
                             elif kind==b"S":
                                 response=call_span(native_span,raw,min(3,remaining()))
@@ -170,8 +189,18 @@ def serve(binary,root,case,expected,native_span,native_slots,*,native_frame=None
                 if actual_frames!=[(raw,response[1:]) for kind,raw,response in requests
                                    if kind==b"F" and response[0]==0]:
                     raise ValueError("original owner did not consume the same fresh framed bytes")
-            events_exact=(frame.stable_trace(observed)==frame.stable_trace(expected)
-                          if framing else observed==expected)
+            if typing:
+                actual_typed=[ack1.observe(record)[0] for mark,record in observed if mark==ack1.MARK]
+                if [raw for raw in actual_typed if len(raw)<=2048]!=[
+                        raw for kind,raw,_ in requests if kind==b"T"]:
+                    raise ValueError("original typed ACK consumer changed the current raw row")
+                def normalize(events):
+                    return [(mark,ack1.stable_event(record) if mark==ack1.MARK else record)
+                            for mark,record in frame.stable_trace(events)]
+                events_exact=normalize(observed)==normalize(expected)
+            else:
+                events_exact=(frame.stable_trace(observed)==frame.stable_trace(expected)
+                              if framing else observed==expected)
             if (child.wait(timeout=remaining()) or buffered or not events_exact
                     or len(requests)!=len(expected_requests) or not passed(log)):
                 raise ValueError(f"actual native ACK consumption differs from original: {log[-1000:]!r}")

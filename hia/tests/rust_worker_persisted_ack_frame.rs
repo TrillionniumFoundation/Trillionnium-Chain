@@ -27,6 +27,7 @@ fn hia_ack_original_frame(bytes: &[u8]) -> anyhow::Result<Vec<u8>> {
 #[cfg(test)]
 fn hia_ack_decode_owned_snapshot(bytes: &[u8], mode: &str) -> anyhow::Result<Vec<AckRecord>> {
     use anyhow::Context;
+    let typed = std::env::var_os("TRNM_TEST_ACK_TYPED").is_some();
     if bytes.len() > 8192 {
         println!("HIA_ACK_FRAME_FALLBACK {}",bytes.len());
         return worker_journal::decode(bytes);
@@ -37,6 +38,10 @@ fn hia_ack_decode_owned_snapshot(bytes: &[u8], mode: &str) -> anyhow::Result<Vec
             println!("HIA_ACK_FRAME_FALLBACK {}",bytes.len());
         } else {
             hia_ack_observe_frame(bytes,&frame);
+        }
+        if typed {
+            return std::str::from_utf8(bytes)?.lines().filter(|line| !line.trim().is_empty())
+                .map(|line| hia_ack_typed_row(line,mode)).collect();
         }
         return worker_journal::decode(bytes);
     }
@@ -64,7 +69,8 @@ fn hia_ack_decode_owned_snapshot(bytes: &[u8], mode: &str) -> anyhow::Result<Vec
         assert!(start>=previous && length>0);
         previous=end;
         let line=text.get(start..end).unwrap();
-        serde_json::from_str(line).context("invalid worker journal record")
+        if typed { hia_ack_typed_row(line,mode) }
+        else { serde_json::from_str(line).context("invalid worker journal record") }
     }).collect()
 }
 

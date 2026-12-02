@@ -4703,6 +4703,18 @@
       ]
     },
     {
+      "id": "worker-agent/journal-ack-typed",
+      "node_integration_complete": false,
+      "scope": "Private bounded exact serializer-order typed ACK row with original String and Option semantics. Both stock native outputs construct the genuine frozen test AckRecord before the original full-journal field/task use. Other lines fall back entirely to retained original Serde and errors; no production route or file authority.",
+      "source": "hia/src/worker_agent/journal_ack_typed.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_persisted_ack_typed.py",
+        "hia/tests/rust_worker_persisted_ack_typed.rs"
+      ]
+    },
+    {
       "id": "worker-agent/journal-line-frame",
       "node_integration_complete": false,
       "scope": "Atomic bounded original Worker raw journal framing (whole UTF-8, terminal LF, exact CRLF and blank-only Rust Unicode whitespace handling) emits borrowed line ranges and logical ordinals. Exact source-extracted Rust span and real locked CLI replay plus bounded live ACK snapshot ranges consumed by the exact original typed parser; no native JSON/status admission, filesystem authority or production routing.",
@@ -4924,6 +4936,7 @@
         "worker-agent/adapter-retry-policy",
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
+        "worker-agent/journal-ack-typed",
         "worker-agent/persisted-ack-span",
         "worker-agent/persisted-ack-slots",
         "worker-agent/audit-path-format",
