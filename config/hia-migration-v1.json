@@ -1691,6 +1691,17 @@
       ]
     },
     {
+      "id": "node/sqlite-auth-borrowed-rows-structure",
+      "node_integration_complete": false,
+      "scope": "Bounded ABR1 fixed byte-frame structure, ROW BLOB extents and None sentinel distinct from zero, exact DONE extent. No content, SQL, transaction authority or production routing.",
+      "source": "hia/src/node/sqlite_auth_borrowed_rows_structure.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/sqlite_auth_borrowed_rows_structure_probe.py",
+        "hia/tests/test_sqlite_node_lock_handoff.py"
+      ]
+    },
+    {
       "id": "node/sqlite-auth-delta-root",
       "node_integration_complete": false,
       "scope": "Private finite 0\u20138 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
@@ -1703,7 +1714,10 @@
         "hia/tests/rust_sqlite_auth_delta_writer_overlay.rs",
         "hia/tests/rust_sqlite_auth_delta_writer_test.rs",
         "hia/tests/sqlite_auth_delta_writer_worker.py",
-        "hia/tests/sqlite_auth_delta_writer_probe.py"
+        "hia/tests/sqlite_auth_delta_writer_probe.py",
+        "hia/tests/rust_sqlite_auth_borrowed_rows_overlay.rs",
+        "hia/tests/rust_sqlite_auth_borrowed_rows_test.rs",
+        "hia/tests/sqlite_auth_borrowed_rows_probe.py"
       ]
     },
     {
