@@ -1,0 +1,236 @@
+{
+  "branch": "fix/chain-learning-contract-bindings-20261202-e649",
+  "jobs": {
+    "before_native": "1a234a6098e-50d7-13e1",
+    "interop_first_attempt": "1a234a8c8e3-50d7-1408",
+    "interop_hydrated": "1a234aa3519-50d7-1419",
+    "repaired_native_and_business": "1a234a714a1-50d7-13f1"
+  },
+  "limitations": {
+    "consensus_credit_authorized": false,
+    "external_payment_authorized": false,
+    "fresh_hepta_training_performed": false,
+    "full_workspace_retested": false,
+    "hepta_final_use_accepted": false,
+    "independent_customer_verified": false,
+    "learning_reward_authorized": false,
+    "original_learning_artifacts_are_retained": true,
+    "production_activation": false,
+    "real_customer_payment_verified": false
+  },
+  "logs": {
+    "business-ci-contract-after.log": {
+      "artifact": "business-ci-contract-after.log.json",
+      "bytes": 4312,
+      "sha256": "22cdcc93c140d6bdb2b125e0668d789e8393b90684be9c6d8668fc9c3f07db72"
+    },
+    "business-current-source-negative.log": {
+      "artifact": "business-current-source-negative.log.json",
+      "bytes": 117,
+      "sha256": "8fb08648a7f86b2f9de11e7b278c2bcac22e10b1d6b63ccd2c4f62613a0d8af5"
+    },
+    "business-economics-after.log": {
+      "artifact": "business-economics-after.log.json",
+      "bytes": 128,
+      "sha256": "f4c6ccd1babcd14b2f4acfd2a210b2a0a46bbff4b2c89d22c162a15277328983"
+    },
+    "business-fmt.log": {
+      "artifact": "business-fmt.log.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business-full-native-after.log": {
+      "artifact": "business-full-native-after.log.json",
+      "bytes": 5522,
+      "sha256": "cc9aa1d4af266cc8d8fd2e42c4b731c6b69877033759de0f911a9b61ca7d9e74"
+    },
+    "business-inventory.log": {
+      "artifact": "business-inventory.log.json",
+      "bytes": 35,
+      "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    "business-native-after.log": {
+      "artifact": "business-native-after.log.json",
+      "bytes": 130010,
+      "sha256": "4121a2bd3e1a936c97e62ae80ca1d0782911d929c59649a88f79bf3d5b6294bf"
+    },
+    "business-native-before.log": {
+      "artifact": "business-native-before.log.json",
+      "bytes": 35580,
+      "sha256": "22f5a67da82ba0f689332ef09e94372121a3b60d3de2e6d4aca0f25ad180810c"
+    },
+    "business-native-clippy.log": {
+      "artifact": "business-native-clippy.log.json",
+      "bytes": 198,
+      "sha256": "6105fbc7301d1ebe2dcf30e83340f34d9b291dfec50d3399c330d29e71a27b6d"
+    },
+    "business-no-update-after.log": {
+      "artifact": "business-no-update-after.log.json",
+      "bytes": 1370,
+      "sha256": "861e1782b36517c37495d1de51a692efe163c384507a49661fb3caa49d4f676b"
+    },
+    "business-no-update-hydrated.log": {
+      "artifact": "business-no-update-hydrated.log.json",
+      "bytes": 116,
+      "sha256": "de8a0d5acbd17dbdcc6daa2e8a7c5e7f65a4da505c8e3c243333b104b10d7d5b"
+    },
+    "business-python-after.log": {
+      "artifact": "business-python-after.log.json",
+      "bytes": 127,
+      "sha256": "940e9404cc262aeaf9aaa33f7aac1f07b778367bec31c8d36b95450754f5a940"
+    }
+  },
+  "native_cases": [
+    {
+      "business_returncode": 0,
+      "decision": "Selection",
+      "field": "input",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "before-selection-input.json",
+      "sha256": "467776ce953c0157856696654722683cb5aa27f75d9d554da35bbea27d2045a8"
+    },
+    {
+      "business_returncode": 0,
+      "decision": "Selection",
+      "field": "evaluation_protocol",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "before-selection-evaluation_protocol.json",
+      "sha256": "8bf61b4b12d54a3248755b32338ebad30df3d39af9d845ddd9b973d8e9ba64ac"
+    },
+    {
+      "business_returncode": 0,
+      "decision": "Selection",
+      "field": "model",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "before-selection-model.json",
+      "sha256": "f6cf500f2dc7dd6338cbb68dc7766601bc937a29db998e87131237a6463a4aaa"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "Selection",
+      "field": "model",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-selection-model.json",
+      "sha256": "95b473033de426bd5cc1c90c84daa1c9b57b4ff15dec4496de51b664ba839442"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "Selection",
+      "field": "input",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-selection-input.json",
+      "sha256": "a6e5856837dd105a03cbd110a644d7065b3a1068c146bf5ce90b38bb36262dc4"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "Selection",
+      "field": "evaluation_protocol",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-selection-evaluation_protocol.json",
+      "sha256": "f5e53d175cf5b989bbe7ae434b4d6de606cbe36e8b88c66172509d829d164b07"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "NoUpdate",
+      "field": "input",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-noupdate-input.json",
+      "sha256": "7a6f33450e7e0e7b0ba8e7aa459491ff749e7817a0a41b8f7334bdda396c28e6"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "NoUpdate",
+      "field": "model",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-noupdate-model.json",
+      "sha256": "f874383e584ad9bce951d35e5c9b06dbb4905ca43fb740b0203fb636ef844332"
+    },
+    {
+      "business_returncode": 1,
+      "decision": "NoUpdate",
+      "field": "evaluation_protocol",
+      "native_credit": 2000,
+      "native_status": "settled",
+      "path": "after-noupdate-evaluation_protocol.json",
+      "sha256": "95c47ed69e61fdad4c78354ca45ec1c5db359eaa711c27100319d5080c13c68c"
+    }
+  ],
+  "parent_commit": "442a28945daca2083a9a2b39185906192c4505ee",
+  "parent_content_base": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "results": {
+    "after_native_regression": {
+      "failed": 0,
+      "passed": 3,
+      "signed_cases": 6
+    },
+    "before_native_regression": {
+      "failed": 3,
+      "passed": 0
+    },
+    "business_python": {
+      "failed": 0,
+      "passed": 28
+    },
+    "current_source_negative_controls": {
+      "failed": 0,
+      "passed": 18
+    },
+    "economics_python": {
+      "failed": 0,
+      "passed": 29
+    },
+    "full_native_arbitrary_precision": {
+      "failed": 0,
+      "ignored": 8,
+      "passed": 20
+    },
+    "modified_markdown_links": "PASS",
+    "native_distributed_source_inventory": "PASS",
+    "original_ci_contract_roster": {
+      "failed": 0,
+      "passed": 21
+    },
+    "strict_target_clippy": "PASS",
+    "trainer_no_update_interop": {
+      "failed": 0,
+      "passed": 17
+    },
+    "workspace_fmt": "PASS"
+  },
+  "retained_failures": [
+    "Three newly added Rust tests fail on the original business reader after genuinely signed reserve/delivery/arbitration and reopened native payment; each wrong field was accepted by that reader.",
+    "The first 17-test legacy/HEPLCP03 interoperability attempt lacked one next-use-provenance archived report in sparse checkout; exact HEAD hydration then passed all 17."
+  ],
+  "schema": "trnm-learning-native-contract-binding-evidence-v1",
+  "scope": "application-relation-between-original-learning-and-signed-development-contract-only",
+  "sources": {
+    "scripts/cell_learning_business_join.py": {
+      "bytes": 24670,
+      "git_blob": "d6bc0054c0a7acf5eb5aab36bf05c7a4f5a83ddc",
+      "sha256": "d389e752e0b30cfa0a4eb6d592c04c148d617bd592e2d9c9e8bf4b242d2c73fe"
+    },
+    "scripts/ci/run_cell_learning_business_readback.py": {
+      "bytes": 14617,
+      "git_blob": "3ad5191fa3cabd40c1ff1e3c4580b45f118b1ed6",
+      "sha256": "46e1e91fda8554847c1925e29052b27e88f7bd9286cb78926f4681f6beaaf350"
+    },
+    "scripts/test_cell_learning_business_join.py": {
+      "bytes": 29206,
+      "git_blob": "3d7116e1de7f25a444c5b56e87dd03fa823d5113",
+      "sha256": "c4e89d9e05b449e4b2b07d670ca53d1cf9925e0a75f8b20dc4190444c6802d5a"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/learning_contract.rs": {
+      "bytes": 16241,
+      "git_blob": "e52bbb4b25487620a50e5f7ab1c36120bec4acbe",
+      "sha256": "69befd47ae7fb1af821eadc76d4a21711c1a3611e6129dd4ca1f738b13d3c1e0"
+    }
+  }
+}

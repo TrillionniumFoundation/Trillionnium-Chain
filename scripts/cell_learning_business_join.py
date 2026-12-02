@@ -274,6 +274,14 @@ def review_business_iteration(materials, *, bindings_raw, expected_bindings_sha2
         native.require(declaration["service"]["terms"]["request"] == request_digest and
                        declaration["service"]["output"] == result_digest,
                        "BUSINESS_FUNDED_REQUEST_RESULT")
+        # Funding identifies the original incumbent, source task receipt and
+        # evaluation protocol before training. A matching opaque request/result
+        # pair cannot relabel a different, internally valid native contract.
+        terms = declaration["service"]["terms"]
+        native.require(terms["model"] == observed["baseline_bundle"] and
+                       terms["input"] == request["completed_task_receipt"] and
+                       terms["evaluation_protocol"] == request["evaluation_profile"],
+                       "BUSINESS_FUNDED_CONTRACT_TERMS")
         economic_reviews.append(economic)
         retained_facts.append(_retained_facts(raw))
     recovery = _recovery(entries, retained_facts)
