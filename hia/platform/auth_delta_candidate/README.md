@@ -81,3 +81,12 @@ existing dual-source verifier compares the resulting objects to the two
 physical trees. Its receipt records the source trees and per-path hashes;
 temporary Git objects are not retained. This is the prequalification source
 binding, not a second Node runtime result or a change to any default guard.
+
+The compile-time wrong-image control is separate from normal post-write parity.
+The first cancellation still takes priority; without it, the integrity error
+must leave the durable tables and Record unchanged rather than falling back.
+
+```sh
+python3 -B -m hia.platform.auth_delta_candidate.run_bad_embedded_dtr2
+python3 -B -m hia.platform.auth_delta_candidate.run_bad_embedded_dtr2 --selfhost
+```

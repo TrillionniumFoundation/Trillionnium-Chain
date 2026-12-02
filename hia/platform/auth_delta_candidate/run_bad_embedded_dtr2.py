@@ -15,7 +15,9 @@ POSITIVE_TRANSCRIPT = "b56bd832aa039fa2ea02c87ff722a0b9d52211ebc4166d7e7ce840b2b
 
 
 def run():
-    need(len(sys.argv) == 1, "the fixed wrong-image qualification takes no arguments")
+    args = sys.argv[1:]
+    need(args in ([], ["--selfhost"]), "the wrong-image qualification only accepts the fixed Selfhost flag")
+    stock = "selfhost" if args else "direct"
     pin = binding()
     start = clean(pin)
     git("merge-base", "--is-ancestor", POSITIVE_COMMIT, start[0])
@@ -25,10 +27,10 @@ def run():
         need(git("show", f"{POSITIVE_COMMIT}:{body}") == git("show", f"{start[0]}:{body}"),
              "the normal candidate or positive driver drifted")
     cargo, build_env, runtime = toolchain()
-    prep_raw = call([sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.prepare_node", "direct"],
+    prep_raw = call([sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.prepare_node", stock],
                     env=build_env).stdout
     prep = json.loads(prep_raw)
-    need(prep["preset"] == "direct" and (prep["package"]["head"], prep["package"]["tree"]) == start
+    need(prep["preset"] == stock and (prep["package"]["head"], prep["package"]["tree"]) == start
          and prep["production"] is False, "wrong isolated generated candidate")
     splice = json.loads(call([sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.qualify_signed_h1",
                               "--bad-embedded-dtr2"], data=prep_raw, env=build_env).stdout)
@@ -40,12 +42,12 @@ def run():
     package = root.parent / "pair"
     images = {(piece, stock): (package / f"{piece}-{stock}.so").read_bytes()
               for piece in PARTS for stock in STOCKS}
-    for (piece, stock), raw in images.items():
-        need(sha(raw) == pin["pieces"][piece][stock]["sha256"], "wrong source package bytes")
+    for (piece, image_stock), raw in images.items():
+        need(sha(raw) == pin["pieces"][piece][image_stock]["sha256"], "wrong source package bytes")
     rel = STORE / "candidate-dtr2.so"
     image = root / rel
     good = image.read_bytes()
-    need(good == images["dtr2","direct"], "wrong prestaged DTR2")
+    need(good == images["dtr2",stock], "wrong prestaged DTR2")
     bad = good[:-1] + bytes([good[-1] ^ 1])
     need(len(good) == len(bad) and good[:-1] == bad[:-1] and bad not in images.values(),
          "unexpected controlled one-byte mutation")
@@ -68,8 +70,8 @@ def run():
              Path(a["target"]["src_path"]) == manifest.parent / f"crates/trnm-pon-node/examples/{EXAMPLE}.rs",
              "not the fresh ordinary candidate")
         with exe.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as view:
-            need(view.find(bad) >= 0 and view.find(images["adf","direct"]) >= 0
-                 and all(view.find(images[key]) < 0 for key in (("dtr2","direct"),("adf","selfhost"),("dtr2","selfhost"))),
+            need(view.find(bad) >= 0 and view.find(images["adf",stock]) >= 0
+                 and all(view.find(raw) < 0 for key, raw in images.items() if key != ("adf",stock)),
                  "wrong non-test candidate's embedded pair")
             binary_sha256 = sha(view)
         p = call([exe], env=runtime, timeout=90)
@@ -86,7 +88,7 @@ def run():
     need(clean(pin) == start, "qualification checkout drifted")
     return {"schema":"trnm.auth-node-normal-bad-dtr2-run.v1","head":start[0],"tree":start[1],
             "source_original":BASE,"positive_commit":POSITIVE_COMMIT,"positive_stdout_sha256":POSITIVE_TRANSCRIPT,
-            "actual_positive_row_extent":4752,"negative_normal_executable_sha256":binary_sha256,
+            "actual_positive_row_extent":4752,"preset":stock,"negative_normal_executable_sha256":binary_sha256,
             "good_dtr2_sha256":sha(good),"one_byte_bad_dtr2_sha256":sha(bad),"byte_offset":len(bad)-1,
             "stdout_sha256":sha(p.stdout),"negative_receipt":r,"production":False}
 
