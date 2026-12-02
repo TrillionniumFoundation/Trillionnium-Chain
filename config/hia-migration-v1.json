@@ -1627,6 +1627,19 @@
       ]
     },
     {
+      "id": "node/sqlite-schema-equal",
+      "node_integration_complete": false,
+      "scope": "Private bounded HIA ASCII SQLite schema normalization and equality over the exact typed rows already acquired from the expected in-memory and held original Node databases. Both stock predicates are compared with the preserved original Rust normalization before its unchanged SCHEMA check, for actual Legacy and authenticated successful opens and a changed schema refusal. No Unicode or production authority claim.",
+      "source": "hia/src/node/sqlite_schema_equal.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_sqlite_node_schema_equal.rs",
+        "hia/tests/sqlite_node_schema_equal_probe.py",
+        "hia/tests/sqlite_node_schema_equal_worker.py"
+      ]
+    },
+    {
       "id": "mempool/lane_quota",
       "node_integration_complete": false,
       "scope": "Original M05 lane global capacity, critical reserve, bounded borrowing, fairness transitions and five real-QoS-snapshot headroom/admissibility fields plus next-dequeue lane selection and full-drain-aware post-pop fairness on supplied counts; does not implement admission caches, queue mutation, nonce reservation or persistent Node authority",
