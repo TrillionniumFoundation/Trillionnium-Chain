@@ -1,0 +1,100 @@
+name: Private Cell CHB1 native frame receiver diagnostic
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/cell-chb1-native-receiver-diagnostic.yml
+      - hia/tests/*host_research_frame*
+      - hia/src/data_availability/cell_host_research_frame.hepta
+      - hia/components.json
+      - hia/toolchain.lock.json
+      - hia/qualification/compiler-binding.json
+      - scripts/ci/bootstrap_native_hia_compiler.sh
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/trnm-data-availability/src/cell/host_handoff/**
+
+permissions:
+  contents: read
+
+jobs:
+  exact-private-receiver:
+    if: >-
+      github.repository == 'TrillionniumFoundation/Trillionnium-Chain' &&
+      github.event.pull_request.number == 949 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_CHB1_HEAD: ${{ github.event.pull_request.head.sha }}
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+      SELECTOR: cell::host_handoff::tests::research_fds::research_fd_sender_transfers_actual_complete_sealed_pair_with_original_deadline
+    steps:
+      - name: Checkout exact candidate head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_CHB1_HEAD }}
+          path: chain
+          persist-credentials: false
+      - name: Checkout pinned HIA source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source, host architecture, and locked Rust
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/chb1-receiver"
+          mkdir -p "$out"
+          test "$RUNNER_OS/$RUNNER_ARCH" = Linux/X64
+          test "$(git -C "$HIA_TOOLCHAIN_ROOT" rev-parse HEAD)" = f33d8da316de8fdf27b504371f1a5310997ff548
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_CHB1_HEAD" --output "$out/source.json"
+          bash scripts/project-preflight.sh --audit
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+          printf 'TRNM_HIA_RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
+      - name: Run unchanged Rust original first
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/chb1-receiver/original.log"
+          cargo +1.95.0 test --locked --offline --release --manifest-path trillionnium/Cargo.toml -p trnm-data-availability --lib "$SELECTOR" -- --exact --test-threads=1 2>&1 | tee "$log"
+          python3 -B scripts/ci/check_required_native_test.py "$log" --test "$SELECTOR"
+      - name: Bootstrap exact pinned Selfhost
+        run: |
+          source scripts/ci/bootstrap_native_hia_compiler.sh
+          cp "$RUNNER_TEMP/hia-bootstrap/bootstrap.json" "$RUNNER_TEMP/chb1-receiver/compiler.json"
+      - name: Observe original receiver consume the exact native bytes
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.tests.cell_host_research_frame_held_link --hosted-receiver 2>&1 | tee "$RUNNER_TEMP/chb1-receiver/native-receiver.log"
+      - name: Rebind retained source and hash observations
+        if: always()
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/chb1-receiver"
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_CHB1_HEAD" --output "$out/source-after.json"
+          (cd "$out" && sha256sum ./*.json ./*.log > sha256sums.txt)
+      - name: Retain the private observation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chb1-native-receiver-${{ env.EXPECTED_CHB1_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/chb1-receiver/
+          if-no-files-found: error
+          retention-days: 7
