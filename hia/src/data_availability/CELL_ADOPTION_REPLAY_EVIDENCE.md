@@ -27,3 +27,22 @@ boundaries, not live data or a new database owner.
 This does not train or independently evaluate a model, reinterpret local
 Retain as NoUpdate, adopt anything, authorize execution, or change the service
 budget or production selection. It does not close the model-loop gate.
+
+## Separate opt-in consumed fixture
+
+`python3 -B -m hia.tests.cell_adoption_replay_held_consume` exercises the
+exact frozen original SQLite owner in a temporary test-only Cargo build. On
+each actual replay invocation the same captured row bytes and candidate set
+enter the statically linked Selfhost RAE1 artifact; its typed Result is checked
+against the independent original result, then returned to the original
+pre-transition caller. The same original action/retry/reopen assertions run
+unchanged. The existing mandatory independent compare fixture is not altered.
+The static native object cannot obtain a SQLite handle, process, or path. The
+Rust owner crate retains its unsafe-code forbid; the single bounded FFI bridge
+is external and present only in this private test build.
+
+This path is Selfhost only. The stock Direct object has an `abort` import
+and fails the reviewed import-free static linking boundary; it is deliberately
+not relinked or patched here. Its earlier independent value comparison still
+stands. The scoped private fixture is not a production fallback, new selection
+authority, or end-to-end model loop.
