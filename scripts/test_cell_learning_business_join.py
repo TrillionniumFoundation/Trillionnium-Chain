@@ -62,17 +62,25 @@ def run_review(materials, bindings, *native_tasks):
         expected_bindings_sha256=native.sha(raw), native_task_raws=native_tasks)
 
 
-def synthetic_funded_mapping(materials, bindings):
+def synthetic_funded_mapping(materials, bindings, *, term_overrides=None):
     prior = run_review(materials, bindings)
     report, expected = fixtures.synthetic_fixture(prior["decision"])
     service = expected["service"]
-    service["terms"]["request"] = prior["funded_request_digest"]
+    request = json.loads(materials["freeze"])["request"]
+    service["terms"].update(
+        request=prior["funded_request_digest"],
+        model=bindings["learning"]["baseline_bundle"],
+        input=request["completed_task_receipt"],
+        evaluation_protocol=request["evaluation_profile"])
+    if term_overrides is not None:
+        service["terms"].update(term_overrides)
     service["output"] = prior["funded_result_digest"]
     service["contract_digest"], service["task"] = fixtures.identities(
         service["terms"], expected["context"], service["payer"], service["reservation_nonce"])
     record = report["original_full_contract"]
     record["contract_digest"] = list(bytes.fromhex(service["contract_digest"]))
-    record["terms"]["request"] = list(bytes.fromhex(service["terms"]["request"]))
+    for field in ("request", "model", "input", "evaluation_protocol"):
+        record["terms"][field] = list(bytes.fromhex(service["terms"][field]))
     record["delivered_output"] = list(bytes.fromhex(service["output"]))
     report["task"], report["output"] = service["task"], service["output"]
     for key in ("historical_payment", "current_payment"):
@@ -295,6 +303,32 @@ class BusinessJoinTests(unittest.TestCase):
         report, expected = fixtures.synthetic_fixture("Selection")
         raw = attach(bindings, report, expected)
         with self.assertRaisesRegex(ValueError, "BUSINESS_FUNDED_REQUEST_RESULT"):
+            run_review(materials, bindings, raw)
+
+    def test_funded_contract_terms_cannot_relabel_original_learning_inputs(self):
+        for phase in ("adopt-v1", "no-update-v9"):
+            for field in ("model", "input", "evaluation_protocol"):
+                with self.subTest(phase=phase, field=field):
+                    materials, bindings = original_case(phase)
+                    report, expected = synthetic_funded_mapping(
+                        materials, bindings, term_overrides={field: fixtures.h(89)})
+                    raw = attach(bindings, report, expected)
+                    standalone = fixtures.economics.review_native_economics(
+                        raw, expected_sha256=native.sha(raw), expected=expected)
+                    self.assertTrue(standalone["native_contract_digest_recomputed"])
+                    self.assertTrue(standalone["native_task_id_recomputed"])
+                    with self.assertRaisesRegex(ValueError, "BUSINESS_FUNDED_CONTRACT_TERMS"):
+                        run_review(materials, bindings, raw)
+
+    def test_funded_model_is_original_incumbent_not_post_training_selection(self):
+        materials, bindings = original_case("adopt-v1")
+        self.assertNotEqual(bindings["learning"]["baseline_bundle"],
+                            bindings["learning"]["selected_bundle"])
+        report, expected = synthetic_funded_mapping(
+            materials, bindings,
+            term_overrides={"model": bindings["learning"]["selected_bundle"]})
+        raw = attach(bindings, report, expected)
+        with self.assertRaisesRegex(ValueError, "BUSINESS_FUNDED_CONTRACT_TERMS"):
             run_review(materials, bindings, raw)
 
     def test_mislabelled_financial_decision_is_refused(self):

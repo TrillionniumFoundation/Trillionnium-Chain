@@ -1,0 +1,38 @@
+{
+  "schema": "trnm-business-contract-binding-counterexample-v1",
+  "source_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+  "cases": [
+    {
+      "phase": "adopt-v1",
+      "decision": "Selection",
+      "funded_mapping_observed": true,
+      "authority": "DENY_ALL",
+      "contract_model": "0303030303030303030303030303030303030303030303030303030303030303",
+      "expected_model": "5b54d5d7afd40084d10da80f7af6f12e1eec8609436b62656bc67c3caffb5ca5",
+      "contract_input": "0404040404040404040404040404040404040404040404040404040404040404",
+      "expected_input": "71e99a7f94979124c11a3a799fe3814d0eb30331fefdcf56f5c05d556d497e48",
+      "contract_evaluation_protocol": "0707070707070707070707070707070707070707070707070707070707070707",
+      "expected_evaluation_protocol": "48b5066c78b0372c2b4156136625f6364a7897422095cc59144c825724762441",
+      "target_receipt": "2222222222222222222222222222222222222222222222222222222222222222",
+      "expected_target_receipt": "5952c1c6669aeb1c74d40ffb7c54a6a2950e88cd126f8780bbb5db4c931f324a",
+      "all_hashes_recomputed": true,
+      "native_execution": false
+    },
+    {
+      "phase": "no-update-v9",
+      "decision": "NoUpdate",
+      "funded_mapping_observed": true,
+      "authority": "DENY_ALL",
+      "contract_model": "0303030303030303030303030303030303030303030303030303030303030303",
+      "expected_model": "8097a0859cb95fc0674f77975086e46e547f3238021b2548c6fa85c98535fd3d",
+      "contract_input": "0404040404040404040404040404040404040404040404040404040404040404",
+      "expected_input": "300b120063e30bf1de413ccd7a65a82e93a70a14981f30165adf96deeaada0fa",
+      "contract_evaluation_protocol": "0707070707070707070707070707070707070707070707070707070707070707",
+      "expected_evaluation_protocol": "275aca9dd69af76f834081001f8cf3cad874d994e0248ab5f32bb282b8b369f2",
+      "target_receipt": "2222222222222222222222222222222222222222222222222222222222222222",
+      "expected_target_receipt": "4007e852d565a0163d74291c9ec0b2e34f9f2c58b44d03a7cc0c821819503ed9",
+      "all_hashes_recomputed": true,
+      "native_execution": false
+    }
+  ]
+}

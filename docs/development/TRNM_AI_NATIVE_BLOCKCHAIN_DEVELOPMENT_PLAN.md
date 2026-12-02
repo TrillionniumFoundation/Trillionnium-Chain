@@ -17333,3 +17333,28 @@ none is relabeled as successful execution. Exact source, job and log hashes
 are recorded in [the funded-cost numeric evidence](../../evidence/funded-cost-json-numbers-20261202-e649/README.md).
 Full-workspace CI and all model usefulness, external authorization, complete
 cost, Cold/Adopt/FinalUse and public consensus obligations remain open.
+
+## 2026-12-02: bind the original learning terms to native paid readback
+
+Follow the funded-cost numeric repair without changing payment or reward
+economics. The business join previously matched only the opaque request and
+result, allowing otherwise valid signed development contracts with unrelated
+model, input or evaluation_protocol fields to borrow that learning relation.
+Three fresh native reserve/delivery/arbitration/reopen controls reproduce the
+old acceptance and fail the newly added regression tests. The repaired join
+compares the original incumbent bundle, source-task receipt and evaluation
+protocol before reporting a funded mapping. A post-training selected model
+cannot replace the model originally funded.
+
+Six actual signed wrong-field cases across Selection and NoUpdate now refuse
+with BUSINESS_FUNDED_CONTRACT_TERMS; correct original terms still join after
+native reopen. All 28 business, 29 economics, 17 legacy/HEPLCP03 and 21 existing
+CI-contract controls pass. The full native target passes 20 tests, with eight
+original live-input tests still ignored; strict target Clippy and workspace
+formatting pass. Retain the failed original-reader run, signed bytes and
+missing-fixture interoperability attempt in
+[the contract-binding evidence](../../evidence/learning-contract-bindings-20261202-e649/README.md).
+The reader remains DENY_ALL. The original learning bytes are retained, no
+fresh model training is claimed, and independent customers, real external
+payment, complete physical cost, useful learning, Cold/Adopt/FinalUse and
+public consensus qualification remain open.

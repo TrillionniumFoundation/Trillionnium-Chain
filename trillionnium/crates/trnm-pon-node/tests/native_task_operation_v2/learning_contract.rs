@@ -2,6 +2,7 @@
 use super::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::io::Read;
 use std::path::PathBuf;
 use std::process::Command;
@@ -58,7 +59,117 @@ fn checked_json(command: &mut Command) -> Value {
     serde_json::from_slice(&output.stdout).unwrap()
 }
 
+fn wire_digest(value: &Value) -> String {
+    hex::encode(
+        value
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|byte| u8::try_from(byte.as_u64().unwrap()).unwrap())
+            .collect::<Vec<_>>(),
+    )
+}
+
+// Project the actual reopened native export into the reader's existing
+// expectation schema. Original learning bytes still independently determine
+// the application terms; this projection grants no payment or use authority.
+fn paid_business_review(
+    materials: &Path,
+    bindings_path: &Path,
+    output_directory: &Path,
+    paid: &Value,
+    decision: &str,
+) -> std::process::Output {
+    let contract = &paid["original_full_contract"];
+    let mut terms = contract["terms"].clone();
+    for field in [
+        "request",
+        "provider",
+        "model",
+        "input",
+        "output_spec",
+        "qualified_work",
+        "evaluation_protocol",
+        "fee_schedule",
+        "dispute_policy",
+        "arbitrator",
+    ] {
+        terms[field] = json!(wire_digest(&terms[field]));
+    }
+    let expected = json!({
+        "schema": "trnm-cell-learning-business-economics-expectations-v1",
+        "ledger_profile": "funded-service-contract-dev-v1",
+        "monetary_unit": "native-development-ledger-unit",
+        "decision": decision,
+        "context": {
+            "network": wire_digest(&paid["observed_anchor"]["network"]),
+            "parameters": wire_digest(&paid["observed_anchor"]["parameters"]),
+            "genesis": wire_digest(&paid["observed_anchor"]["genesis"]),
+        },
+        "service": {
+            "claim": paid["claim"], "task": paid["task"], "binding": paid["binding"],
+            "operation": paid["operation"],
+            "target_scope_commitment": paid["target_scope_commitment"],
+            "target_receipt_commitment": paid["target_receipt_commitment"],
+            "output": paid["output"], "payer": wire_digest(&contract["payer"]),
+            "reservation_nonce": contract["reservation_nonce"],
+            "contract_digest": wire_digest(&contract["contract_digest"]), "terms": terms,
+            "original_delivery_operation": paid["original_delivery_operation"],
+            "payment_operation": paid["current_payment"]["operation"],
+            "cost_unit": paid["declared_costs"]["unit"],
+            "cost_measurement_receipt": paid["declared_costs"]["measurement_receipt"],
+        },
+        "observation": {
+            "declared_reconciliation_epoch": paid["declared_reconciliation_epoch"],
+            "retained_reconciliation_sequence": paid["retained_reconciliation_sequence"],
+            "retained_reconciliation_root": paid["retained_reconciliation_root"],
+            "m12_checkpoint": paid["m12_checkpoint"],
+            "observed_anchor": paid["observed_anchor"],
+        },
+    });
+    let paid_raw = serde_json::to_vec(paid).unwrap();
+    let paid_path = output_directory.join("business-paid.json");
+    std::fs::write(&paid_path, &paid_raw).unwrap();
+    let mut bindings: Value =
+        serde_json::from_slice(&std::fs::read(bindings_path).unwrap()).unwrap();
+    bindings["economics"] = json!([{
+        "material": {
+            "sha256": hex::encode(Sha256::digest(&paid_raw)),
+            "operation_id": bindings["operation_id"],
+            "source_pair": bindings["source_pair"],
+        },
+        "expected": expected,
+    }]);
+    let bindings_raw = serde_json::to_vec(&bindings).unwrap();
+    let bound_path = output_directory.join("business-bindings.json");
+    std::fs::write(&bound_path, &bindings_raw).unwrap();
+    let mut command = reader();
+    command
+        .arg("--bindings")
+        .arg(bound_path)
+        .args([
+            "--bindings-sha256",
+            &hex::encode(Sha256::digest(&bindings_raw)),
+        ])
+        .arg("--native-task")
+        .arg(paid_path);
+    for (option, file) in [
+        ("--selection", "selection.bin"),
+        ("--completed", "completed.bin"),
+        ("--readback", "readback.json"),
+        ("--freeze", "freeze.json"),
+        ("--expected", "expected.json"),
+    ] {
+        command.arg(option).arg(materials.join(file));
+    }
+    command.output().unwrap()
+}
+
 fn replay(label: &str, input_path: &Path) -> String {
+    replay_with_contract_terms(label, input_path, None)
+}
+
+fn replay_with_contract_terms(label: &str, input_path: &Path, wrong_field: Option<&str>) -> String {
     let input_path = input_path.canonicalize().unwrap();
     let directory = input_path.parent().unwrap();
     let mut raw = Vec::new();
@@ -102,13 +213,26 @@ fn replay(label: &str, input_path: &Path) -> String {
     let journal_path = directory.path().join("operation.sqlite");
     let mut node = open(&node_path, Backend::Authenticated).unwrap();
     let cfg = node.settings().clone();
-    let terms = FundedServiceContractV1 {
+    let mut terms = FundedServiceContractV1 {
         request: digest(&admission["request"]),
         model: digest(&admission["model"]),
         input: digest(&admission["input"]),
         evaluation_protocol: digest(&admission["evaluation_protocol"]),
         ..contract(1).0
     };
+    // Genuine signed development contracts may declare unrelated application
+    // terms while keeping the same request and delivered output digest.
+    if let Some(field) = wrong_field {
+        let unrelated = [89; 32];
+        let term = match field {
+            "model" => &mut terms.model,
+            "input" => &mut terms.input,
+            "evaluation_protocol" => &mut terms.evaluation_protocol,
+            _ => panic!("unsupported learning contract control"),
+        };
+        assert_ne!(*term, unrelated);
+        *term = unrelated;
+    }
     let task = terms.task_id(cfg.network(), cfg.parameters(), public(0), 1);
     let bind = binding(
         task,
@@ -128,6 +252,7 @@ fn replay(label: &str, input_path: &Path) -> String {
         .encode()
         .unwrap(),
     );
+    let original_reservation = reserve.clone();
     let reserved = mine(&mut node, cfg.genesis(), vec![reserve]);
     let mut store = NativeTaskOperationStoreV2::open(&journal_path, configuration(&cfg)).unwrap();
     store.reserve(&mut node, bind.clone()).unwrap();
@@ -205,6 +330,52 @@ fn replay(label: &str, input_path: &Path) -> String {
     assert_eq!(paid["actual_consumer_use_verified"], false);
     assert_eq!(paid["learning_improvement_bonus"], false);
     assert_eq!(paid["chainwork_awarded"], 0);
+    let joined = paid_business_review(&materials, &bindings, directory.path(), &paid, decision);
+    if std::env::var_os("TRNM_CAPTURE_NATIVE_TASK_CURRENT_V3").as_deref()
+        == Some(std::ffi::OsStr::new("1"))
+    {
+        eprintln!(
+            "\nSIGNED_LEARNING_CONTRACT_BINDING_OBSERVATION {}",
+            serde_json::to_string(&json!({
+                "schema": "trnm-signed-learning-contract-binding-control-v1",
+                "evidence_kind": "CONTROLLED_DEVELOPMENT_NATIVE_EXECUTION",
+                "decision": decision, "changed_contract_field": wrong_field,
+                "signed_reservation": hex::encode(&original_reservation),
+                "signed_delivery": hex::encode(&settlement.original_receipt),
+                "signed_arbitration": hex::encode(&settlement.original_payment),
+                "native_reopened_report": paid,
+                "business_returncode": joined.status.code(),
+                "business_stderr": String::from_utf8_lossy(&joined.stderr),
+                "actual_consumer_use_verified": false,
+                "learning_reward_authorized": false, "consensus_credit_authorized": false,
+                "production_activation": false,
+            }))
+            .unwrap()
+        );
+    }
+    if wrong_field.is_some() {
+        assert!(
+            !joined.status.success(),
+            "a different signed contract must not borrow the learning request/result relation"
+        );
+        assert!(
+            String::from_utf8_lossy(&joined.stderr).contains("BUSINESS_FUNDED_CONTRACT_TERMS"),
+            "{}",
+            String::from_utf8_lossy(&joined.stderr)
+        );
+    } else {
+        assert!(
+            joined.status.success(),
+            "{}",
+            String::from_utf8_lossy(&joined.stderr)
+        );
+        let joined: Value = serde_json::from_slice(&joined.stdout).unwrap();
+        assert_eq!(joined["funded_mapping_observed"], true);
+        assert_eq!(joined["funded_mapping_authenticated"], false);
+        assert_eq!(joined["settlement_verified"], false);
+        assert_eq!(joined["hepta_final_use_accepted"], false);
+        assert_eq!(joined["authority"], "DENY_ALL");
+    }
     let changed = FundedServiceContractV1 {
         model: output,
         ..terms
@@ -238,6 +409,27 @@ fn archived_no_update_binds_native_development_service_fee_after_reopen() {
         replay("no-update-v9", &retained_input("no-update-v9")),
         "NoUpdate"
     );
+}
+
+#[test]
+fn signed_wrong_learning_model_cannot_borrow_request_result_binding() {
+    for phase in ["adopt-v1", "no-update-v9"] {
+        replay_with_contract_terms(phase, &retained_input(phase), Some("model"));
+    }
+}
+
+#[test]
+fn signed_wrong_learning_input_cannot_borrow_request_result_binding() {
+    for phase in ["adopt-v1", "no-update-v9"] {
+        replay_with_contract_terms(phase, &retained_input(phase), Some("input"));
+    }
+}
+
+#[test]
+fn signed_wrong_learning_evaluation_cannot_borrow_request_result_binding() {
+    for phase in ["adopt-v1", "no-update-v9"] {
+        replay_with_contract_terms(phase, &retained_input(phase), Some("evaluation_protocol"));
+    }
 }
 
 #[test]
