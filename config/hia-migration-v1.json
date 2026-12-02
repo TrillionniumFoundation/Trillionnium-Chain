@@ -1504,7 +1504,7 @@
     {
       "id": "state/json_value",
       "node_integration_complete": false,
-      "scope": "Iterative JVT1 finite Value construction, decoded-key sorting/last-wins, winning-Value M06 grammar and canonical serialization; local 65536-byte/8192-node profile; existing stock JVT1 encoder also produces supported bounded typed before/after BLOBs consumed by the original Legacy/Auth admission SQL transaction in the private exact full-Node fixture; no SQL, root, progress or owner transfer",
+      "scope": "Iterative JVT1 finite Value construction, decoded-key sorting/last-wins, winning-Value M06 grammar and canonical serialization; local 65536-byte/8192-node profile; existing stock JVT1 encoder also produces supported bounded typed before/after BLOBs consumed by the original Legacy/Auth admission SQL transaction in the private exact full-Node fixture; no SQL, root, progress or owner transfer; separate bounded full State projection encodes the original AuthV1 admission snapshot BLOB in the actual SQLite fixture, leaving retention and authority unchanged",
       "source": "hia/src/state/json_value.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1512,7 +1512,10 @@
         "hia/tests/test_sqlite_node_lock_handoff.py",
         "hia/tests/rust_sqlite_admission_delta_encode.rs",
         "hia/tests/sqlite_admission_delta_encode_probe.py",
-        "hia/tests/sqlite_admission_delta_encode_worker.py"
+        "hia/tests/sqlite_admission_delta_encode_worker.py",
+        "hia/tests/rust_sqlite_admission_snapshot_encode.rs",
+        "hia/tests/sqlite_admission_snapshot_encode_probe.py",
+        "hia/tests/sqlite_admission_snapshot_encode_worker.py"
       ]
     },
     {
