@@ -16,6 +16,7 @@ import sys
 
 HIA_ROOT = Path(__file__).resolve().parents[1]
 LOCK = HIA_ROOT / "toolchain.lock.json"
+STOCK_TARGET = "x86_64-linux-gnu"
 
 
 def sha256(data: bytes) -> str:
@@ -24,7 +25,9 @@ def sha256(data: bytes) -> str:
 
 def pinned_toolchain() -> tuple[Path, dict]:
     """Require the exact clean upstream revision; never fetch or substitute it."""
-    pin = json.loads(LOCK.read_text())
+    pin = json.loads(LOCK.read_text(), object_pairs_hook=_unique_keys)
+    if not isinstance(pin, dict) or pin.get("target") != STOCK_TARGET:
+        raise ValueError(f"Pinned stock HIA target must be {STOCK_TARGET}")
     configured = os.environ.get("HIA_TOOLCHAIN_ROOT")
     if not configured:
         raise RuntimeError("Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json")

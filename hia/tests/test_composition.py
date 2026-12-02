@@ -57,6 +57,27 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual([p.name for p, _ in inputs], ["entry.hepta", "components.json", "dependency.hepta"])
         self.assertTrue(wire.endswith(GOOD[GOOD.index(b"fn helper"):]))
 
+        # A declared ARM target must not reach the actual x64 stock emitters.
+        pin = json.loads(toolchain.LOCK.read_text())
+        local_lock = self.root / "toolchain.target-test.json"
+        for bad in (None, "aarch64-unknown-linux-gnu", "X86_64-linux-gnu"):
+            with self.subTest(declared_target=bad):
+                invalid = {key: value for key, value in pin.items() if key != "target"}
+                if bad is not None:
+                    invalid["target"] = bad
+                local_lock.write_text(json.dumps(invalid))
+                with (patch.object(toolchain, "LOCK", local_lock),
+                      patch.object(toolchain.subprocess, "run") as subprocess_gate,
+                      patch.object(toolchain.importlib, "import_module") as import_gate):
+                    for backend in ("direct", "selfhost"):
+                        output = self.root / f"{backend}.o"
+                        with self.assertRaisesRegex(ValueError, "Pinned stock HIA target"):
+                            toolchain.build_native(self.root / "src/entry.hepta", output,
+                                                   backend=backend, kind="object")
+                        self.assertFalse(output.exists())
+                    subprocess_gate.assert_not_called()
+                    import_gate.assert_not_called()
+
     def nested_component(self):
         component = ENTRY.replace(b"fn f0(", b"fn middle(")
         (self.root / "src/component.hepta").write_bytes(component)
