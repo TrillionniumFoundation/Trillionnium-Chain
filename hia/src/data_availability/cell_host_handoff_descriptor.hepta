@@ -1,0 +1,510 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_host_handoff_descriptor_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  nn:usize = buffer.len(input)
+  n:u64 = int.cast(nn) {"mode":"wrap"}
+  prefix:u64 = const() {"value":64}
+  max:u64 = const() {"value":2112}
+  lower:bool = compare.ge(n,prefix)
+  upper:bool = compare.le(n,max)
+  branch lower extent(input,output,scratch,n,upper) capacity()
+block extent(i:readbuf,o:mutbuf,w:mutbuf,n0:u64,upper0:bool)
+  branch upper0 pin_nonzero(i,o,w,n0) too_large()
+block pin_nonzero(pi:readbuf,po:mutbuf,pw:mutbuf,pn:u64)
+  zero:u64 = const() {"value":0}
+  pre:u64 = const() {"value":64}
+  pin:bool = call(pi,zero,pre) {"function":"ch_nonzero"}
+  branch pin room(pi,po,pw,pn) pin_error()
+block room(ri:readbuf,ro:mutbuf,rw:mutbuf,rn:u64)
+  wl:usize = buffer.len(rw)
+  cap:usize = const() {"value":131232}
+  fits:bool = compare.ge(wl,cap)
+  branch fits hash(ri,ro,rw,rn) capacity()
+block hash(hi:readbuf,ho:mutbuf,hw:mutbuf,hn:u64)
+  hashed:bool = call(hi,hw,hn) {"function":"ch_hash"}
+  branch hashed compare_pin(hi,ho,hw,hn) internal()
+block compare_pin(ci:readbuf,co:mutbuf,cw:mutbuf,cn:u64)
+  k:u64 = const() {"value":0}
+  pin_ok:bool = call(ci,cw,k,k) {"function":"ch_pin"}
+  branch pin_ok decode(ci,co,cn) pin_error()
+block decode(di:readbuf,do:mutbuf,dn:u64)
+  result:u32 = call(di,dn) {"function":"ch_validate"}
+  z:u32 = const() {"value":0}
+  valid:bool = compare.eq(result,z)
+  branch valid out_room(di,do,dn) status(result)
+block out_room(oi:readbuf,oo:mutbuf,on:u64)
+  pre_o:u64 = const() {"value":64}
+  wire:u64 = int.sub.wrap(on,pre_o)
+  ol:usize = buffer.len(oo)
+  ol64:u64 = int.cast(ol) {"mode":"wrap"}
+  fits_o:bool = compare.ge(ol64,wire)
+  zero_o:u64 = const() {"value":0}
+  branch fits_o emit(oi,oo,pre_o,zero_o,wire) capacity()
+block emit(ei:readbuf,eo:mutbuf,ep:u64,idx:u64,el:u64)
+  done:bool = compare.eq(idx,el)
+  branch done accepted() emit_byte(ei,eo,ep,idx,el)
+block emit_byte(bi:readbuf,bo:mutbuf,bp:u64,bx:u64,bl:u64)
+  byte:u8 = call(bi,bp) {"function":"ch_get"}
+  dst:usize = int.cast(bx) {"mode":"wrap"}
+  _ = buffer.store(bo,dst,byte)
+  one:u64 = const() {"value":1}
+  np:u64 = int.add.wrap(bp,one)
+  nx:u64 = int.add.wrap(bx,one)
+  jump emit(bi,bo,np,nx,bl)
+block accepted()
+  good:u32 = const() {"value":0}
+  ret(good)
+block too_large()
+  large:u32 = const() {"value":1}
+  ret(large)
+block pin_error()
+  wrong_pin:u32 = const() {"value":2}
+  ret(wrong_pin)
+block capacity()
+  short_buffer:u32 = const() {"value":100}
+  ret(short_buffer)
+block internal()
+  hash_error:u32 = const() {"value":101}
+  ret(hash_error)
+block status(x:u32)
+  ret(x)
+end
+
+fn ch_hash(i:readbuf,w:mutbuf,n:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,w:mutbuf,n:u64)
+  z:u64 = const() {"value":0}
+  init:u64 = call(w) {"function":"s512_init"}
+  ready:bool = compare.eq(init,z)
+  branch ready domain(i,w,n,z) bad()
+block domain(di:readbuf,dw:mutbuf,dn:u64,dz:u64)
+  p0:u64 = const() {"value":1512}
+  b0:u64 = const() {"value":7810722999183495764}
+  _s0:u64 = call(dw,dz,p0,b0) {"function":"sha512_store64"}
+  p8:u64 = const() {"value":1520}
+  b8:u64 = const() {"value":7301307460034768748}
+  _s8:u64 = call(dw,dz,p8,b8) {"function":"sha512_store64"}
+  p16:u64 = const() {"value":1528}
+  b16:u64 = const() {"value":7809652165439745121}
+  _s16:u64 = call(dw,dz,p16,b16) {"function":"sha512_store64"}
+  p24:u64 = const() {"value":1536}
+  b24:u64 = const() {"value":3419490394221473603}
+  _s24:u64 = call(dw,dz,p24,b24) {"function":"sha512_store64"}
+  p32:u64 = const() {"value":1544}
+  b32:u64 = const() {"value":12662}
+  _s32:u64 = call(dw,dz,p32,b32) {"function":"sha512_store64"}
+  ds:u64 = const() {"value":35}
+  seeded:u64 = call(dw,p0,ds) {"function":"s512_update_work"}
+  seed_good:bool = compare.eq(seeded,dz)
+  branch seed_good body(di,dw,dn,dz) bad()
+block body(bi:readbuf,bw:mutbuf,bn:u64,bz:u64)
+  start:u64 = const() {"value":64}
+  size:u64 = int.sub.wrap(bn,start)
+  feed:u64 = call(bi,start,size,bw) {"function":"s512_update"}
+  feed_good:bool = compare.eq(feed,bz)
+  branch feed_good final(bw,bz) bad()
+block final(fw:mutbuf,fz:u64)
+  result:u64 = call(fw) {"function":"s512_final"}
+  ok:bool = compare.eq(result,fz)
+  ret(ok)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ch_pin(i:readbuf,w:mutbuf,j:u64,delta:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,w:mutbuf,j:u64,delta:u64)
+  jump loop(i,w,j,delta)
+block loop(loop_i:readbuf,loop_w:mutbuf,loop_j:u64,loop_delta:u64)
+  cap:u64 = const() {"value":64}
+  done:bool = compare.eq(loop_j,cap)
+  branch done finish(loop_delta) compare(loop_i,loop_w,loop_j,loop_delta)
+block compare(ci:readbuf,cw:mutbuf,cj:u64,cd:u64)
+  start:u64 = const() {"value":131168}
+  at:u64 = int.add.wrap(start,cj)
+  index:usize = int.cast(at) {"mode":"wrap"}
+  digest:u8 = buffer.load(cw,index)
+  pin:u8 = call(ci,cj) {"function":"ch_get"}
+  diff:u8 = bit.xor(digest,pin)
+  wide:u64 = int.cast(diff) {"mode":"wrap"}
+  combined:u64 = bit.or(wide,cd)
+  inc:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(cj,inc)
+  jump loop(ci,cw,next,combined)
+block finish(d:u64)
+  z:u64 = const() {"value":0}
+  eq:bool = compare.eq(d,z)
+  ret(eq)
+end
+
+fn ch_get(i:readbuf,p:u64) -> (u8) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  at:usize = int.cast(p) {"mode":"wrap"}
+  b:u8 = buffer.load(i,at)
+  ret(b)
+end
+
+fn ch_nonzero(i:readbuf,p:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64,n:u64)
+  jump loop(i,p,n)
+block loop(loop_i:readbuf,loop_p:u64,loop_n:u64)
+  z:u64 = const() {"value":0}
+  done:bool = compare.eq(loop_n,z)
+  branch done empty() inspect(loop_i,loop_p,loop_n)
+block inspect(ii:readbuf,ip:u64,in0:u64)
+  b:u8 = call(ii,ip) {"function":"ch_get"}
+  zero:u8 = const() {"value":0}
+  any:bool = compare.ne(b,zero)
+  one:u64 = const() {"value":1}
+  np:u64 = int.add.wrap(ip,one)
+  nn:u64 = int.sub.wrap(in0,one)
+  branch any found() loop(ii,np,nn)
+block found()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block empty()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ch_be16(i:readbuf,p:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  q:u64 = int.add.wrap(p,one)
+  a:u8 = call(i,p) {"function":"ch_get"}
+  b:u8 = call(i,q) {"function":"ch_get"}
+  wa:u64 = int.cast(a) {"mode":"wrap"}
+  wb:u64 = int.cast(b) {"mode":"wrap"}
+  top:u64 = int.shl.checked(wa,eight)
+  out:u64 = bit.or(top,wb)
+  ret(out)
+end
+
+fn ch_validate(i:readbuf,n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,n:u64)
+  magic_end:u64 = const() {"value":68}
+  present:bool = compare.ge(n,magic_end)
+  branch present magic(i,n) eof()
+block magic(mi:readbuf,mn:u64)
+  base:u64 = const() {"value":64}
+  second:u64 = const() {"value":66}
+  ch:u64 = call(mi,base) {"function":"ch_be16"}
+  b1:u64 = call(mi,second) {"function":"ch_be16"}
+  ch_valid:u64 = const() {"value":17224}
+  b1_valid:u64 = const() {"value":16945}
+  a:bool = compare.eq(ch,ch_valid)
+  b:bool = compare.eq(b1,b1_valid)
+  both:bool = bool.and(a,b)
+  branch both family_size(mi,mn) version()
+block family_size(fi:readbuf,fn0:u64)
+  family:u64 = const() {"value":317}
+  present_f:bool = compare.ge(fn0,family)
+  branch present_f family_width(fi,fn0,family) eof()
+block family_width(wi:readbuf,wn:u64,wf:u64)
+  field:u64 = const() {"value":316}
+  v:u8 = call(wi,field) {"function":"ch_get"}
+  v64:u64 = int.cast(v) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  cap:u64 = const() {"value":64}
+  gt:bool = compare.gt(v64,zero)
+  le:bool = compare.le(v64,cap)
+  valid_f:bool = bool.and(gt,le)
+  branch valid_f family_frame(wi,wn,wf,v64) bad_family_size()
+block family_frame(gi:readbuf,gn:u64,gf:u64,gl:u64)
+  next:u64 = int.add.wrap(gf,gl)
+  exists:bool = compare.le(next,gn)
+  branch exists family_utf8(gi,gn,gf,gl,next) eof()
+block family_utf8(ui:readbuf,un:u64,uf:u64,ul:u64,ue:u64)
+  check:u64 = call(ui,uf,ul) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  valid_u:bool = compare.eq(check,one)
+  branch valid_u contexts(ui,un,uf,ul,ue) bad_utf8()
+block contexts(ci:readbuf,cn:u64,cf:u64,cl:u64,ce:u64)
+  fixed:u64 = const() {"value":160}
+  paths:u64 = int.add.wrap(ce,fixed)
+  present_ctx:bool = compare.le(paths,cn)
+  branch present_ctx worker(ci,cn,cf,cl,ce,paths) eof()
+block worker(ki:readbuf,kn:u64,kf:u64,kl:u64,ke:u64,kp:u64)
+  ws:u64,we:u64,wr:u32 = call(ki,kp,kn) {"function":"ch_path_frame"}
+  z:u32 = const() {"value":0}
+  ok_w:bool = compare.eq(wr,z)
+  branch ok_w snapshot(ki,kn,kf,kl,ke,ws,we) status(wr)
+block snapshot(si:readbuf,sn:u64,sf:u64,sl:u64,se:u64,sw:u64,swe:u64)
+  ss:u64,sse:u64,sr:u32 = call(si,swe,sn) {"function":"ch_path_frame"}
+  zs:u32 = const() {"value":0}
+  ok_s:bool = compare.eq(sr,zs)
+  branch ok_s terminal(si,sn,sf,sl,se,sw,swe,ss,sse) status(sr)
+block terminal(ti:readbuf,tn:u64,tf:u64,tl:u64,te:u64,tw:u64,twe:u64,ts:u64,tse:u64)
+  digest:u64 = const() {"value":32}
+  tail:u64 = int.add.wrap(tse,digest)
+  fit:bool = compare.le(tail,tn)
+  branch fit no_trailing(ti,tn,tf,tl,te,tw,twe,ts,tse,tail) eof()
+block no_trailing(ni:readbuf,nn:u64,nf:u64,nl:u64,ne:u64,nw:u64,nwe:u64,ns:u64,nse:u64,nt:u64)
+  exact:bool = compare.eq(nn,nt)
+  branch exact family_syntax(ni,nf,nl,ne,nw,nwe,ns,nse) trailing()
+block family_syntax(yi:readbuf,yf:u64,yl:u64,ye:u64,yw:u64,ywe:u64,ys:u64,yse:u64)
+  g:bool = call(yi,yf,yl) {"function":"ch_family"}
+  branch g identities(yi,ye,yw,ywe,ys,yse) family()
+block identities(ji:readbuf,je:u64,jw:u64,jwe:u64,js:u64,jse:u64)
+  identities_ok:bool = call(ji,je,jse) {"function":"ch_identities"}
+  branch identities_ok path_syntax(ji,jw,jwe,js,jse) owner()
+block path_syntax(pi:readbuf,pw:u64,pwe:u64,ps:u64,pse:u64)
+  wp_ok:bool = call(pi,pw,pwe,pw) {"function":"ch_path"}
+  sp_ok:bool = call(pi,ps,pse,ps) {"function":"ch_path"}
+  paths_ok:bool = bool.and(wp_ok,sp_ok)
+  branch paths_ok path_distinct(pi,pw,pwe,ps,pse) portable()
+block path_distinct(qi:readbuf,qw:u64,qwe:u64,qs:u64,qse:u64)
+  a_len:u64 = int.sub.wrap(qwe,qw)
+  b_len:u64 = int.sub.wrap(qse,qs)
+  eq_len:bool = compare.eq(a_len,b_len)
+  branch eq_len compare_paths(qi,qw,qs,a_len) accepted()
+block compare_paths(xi:readbuf,xw:u64,xs:u64,xl:u64)
+  same:bool = call(xi,xw,xs,xl) {"function":"ch_equal"}
+  branch same distinct() accepted()
+block accepted()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block version()
+  err_version:u32 = const() {"value":3}
+  ret(err_version)
+block eof()
+  err_eof:u32 = const() {"value":4}
+  ret(err_eof)
+block bad_family_size()
+  err_family_size:u32 = const() {"value":5}
+  ret(err_family_size)
+block bad_utf8()
+  err_utf8:u32 = const() {"value":6}
+  ret(err_utf8)
+block trailing()
+  err_trailing:u32 = const() {"value":8}
+  ret(err_trailing)
+block family()
+  err_family:u32 = const() {"value":9}
+  ret(err_family)
+block owner()
+  err_owner:u32 = const() {"value":10}
+  ret(err_owner)
+block portable()
+  err_portable:u32 = const() {"value":11}
+  ret(err_portable)
+block distinct()
+  err_distinct:u32 = const() {"value":12}
+  ret(err_distinct)
+block status(return_reason:u32)
+  ret(return_reason)
+end
+
+fn ch_path_frame(i:readbuf,p:u64,n:u64) -> (u64,u64,u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,p:u64,n:u64)
+  two:u64 = const() {"value":2}
+  start:u64 = int.add.wrap(p,two)
+  prefix:bool = compare.le(start,n)
+  branch prefix width(i,p,n,start) eof()
+block width(wi:readbuf,wp:u64,wn:u64,ws:u64)
+  len:u64 = call(wi,wp) {"function":"ch_be16"}
+  z:u64 = const() {"value":0}
+  cap:u64 = const() {"value":255}
+  nonzero:bool = compare.gt(len,z)
+  within:bool = compare.le(len,cap)
+  allowed:bool = bool.and(nonzero,within)
+  branch allowed frame(wi,wn,ws,len) length()
+block frame(fi:readbuf,fn0:u64,fs:u64,fl:u64)
+  end_f:u64 = int.add.wrap(fs,fl)
+  whole:bool = compare.le(end_f,fn0)
+  branch whole utf8(fi,fs,fl,end_f) eof()
+block utf8(ui:readbuf,us:u64,ul:u64,ue:u64)
+  valid:u64 = call(ui,us,ul) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  ok:bool = compare.eq(valid,one)
+  branch ok accept(us,ue) malformed()
+block accept(as:u64,ae:u64)
+  yes:u32 = const() {"value":0}
+  ret(as,ae,yes)
+block eof()
+  ze:u64 = const() {"value":0}
+  err_e:u32 = const() {"value":4}
+  ret(ze,ze,err_e)
+block malformed()
+  zm:u64 = const() {"value":0}
+  err_m:u32 = const() {"value":6}
+  ret(zm,zm,err_m)
+block length()
+  zl:u64 = const() {"value":0}
+  err_l:u32 = const() {"value":7}
+  ret(zl,zl,err_l)
+end
+
+fn ch_identities(i:readbuf,fe:u64,se:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,fe:u64,se:u64)
+  thirty_two:u64 = const() {"value":32}
+  wide:u64 = const() {"value":64}
+  eight:u64 = const() {"value":8}
+  runtime_at:u64 = const() {"value":128}
+  runtime:u64 = int.add.wrap(fe,runtime_at)
+  p0:u64 = const() {"value":68}
+  c0:bool = call(i,p0,thirty_two) {"function":"ch_nonzero"}
+  p1:u64 = const() {"value":100}
+  c1:bool = call(i,p1,eight) {"function":"ch_nonzero"}
+  p2:u64 = const() {"value":108}
+  c2:bool = call(i,p2,wide) {"function":"ch_nonzero"}
+  p3:u64 = const() {"value":172}
+  c3:bool = call(i,p3,wide) {"function":"ch_nonzero"}
+  p4:u64 = const() {"value":236}
+  c4:bool = call(i,p4,thirty_two) {"function":"ch_nonzero"}
+  p5:u64 = const() {"value":268}
+  c5:bool = call(i,p5,thirty_two) {"function":"ch_nonzero"}
+  p6:u64 = const() {"value":300}
+  c6:bool = call(i,p6,eight) {"function":"ch_nonzero"}
+  p7:u64 = const() {"value":308}
+  c7:bool = call(i,p7,eight) {"function":"ch_nonzero"}
+  c8:bool = call(i,runtime,thirty_two) {"function":"ch_nonzero"}
+  c9:bool = call(i,se,thirty_two) {"function":"ch_nonzero"}
+  both0:bool = bool.and(c0,c1)
+  both1:bool = bool.and(both0,c2)
+  both2:bool = bool.and(both1,c3)
+  both3:bool = bool.and(both2,c4)
+  both4:bool = bool.and(both3,c5)
+  both5:bool = bool.and(both4,c6)
+  both6:bool = bool.and(both5,c7)
+  both7:bool = bool.and(both6,c8)
+  both8:bool = bool.and(both7,c9)
+  ret(both8)
+end
+
+fn ch_equal(i:readbuf,l:u64,r:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,l:u64,r:u64,n:u64)
+  jump loop(i,l,r,n)
+block loop(loop_i:readbuf,loop_l:u64,loop_r:u64,loop_n:u64)
+  z:u64 = const() {"value":0}
+  empty:bool = compare.eq(loop_n,z)
+  branch empty yes() same(loop_i,loop_l,loop_r,loop_n)
+block same(si:readbuf,sl:u64,sr:u64,sn:u64)
+  left:u8 = call(si,sl) {"function":"ch_get"}
+  right:u8 = call(si,sr) {"function":"ch_get"}
+  eq:bool = compare.eq(left,right)
+  one:u64 = const() {"value":1}
+  nl:u64 = int.add.wrap(sl,one)
+  nr:u64 = int.add.wrap(sr,one)
+  nn:u64 = int.sub.wrap(sn,one)
+  branch eq loop(si,nl,nr,nn) no()
+block yes()
+  y:bool = const() {"value":true}
+  ret(y)
+block no()
+  v:bool = const() {"value":false}
+  ret(v)
+end
+
+fn ch_text_char(b:u8) -> (bool) effects() entry(entry)
+block entry(b:u8)
+  na:u8 = const() {"value":48}
+  nz:u8 = const() {"value":57}
+  ua:u8 = const() {"value":65}
+  uz:u8 = const() {"value":90}
+  la:u8 = const() {"value":97}
+  lz:u8 = const() {"value":122}
+  dot:u8 = const() {"value":46}
+  under:u8 = const() {"value":95}
+  hyphen:u8 = const() {"value":45}
+  n0:bool = compare.ge(b,na)
+  n1:bool = compare.le(b,nz)
+  u0:bool = compare.ge(b,ua)
+  u1:bool = compare.le(b,uz)
+  l0:bool = compare.ge(b,la)
+  l1:bool = compare.le(b,lz)
+  nn:bool = bool.and(n0,n1)
+  uu:bool = bool.and(u0,u1)
+  ll:bool = bool.and(l0,l1)
+  d:bool = compare.eq(b,dot)
+  u:bool = compare.eq(b,under)
+  h:bool = compare.eq(b,hyphen)
+  c0:bool = bool.or(nn,uu)
+  c1:bool = bool.or(ll,d)
+  c2:bool = bool.or(u,h)
+  mid:bool = bool.or(c0,c1)
+  all:bool = bool.or(mid,c2)
+  ret(all)
+end
+
+fn ch_family(i:readbuf,p:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64,n:u64)
+  jump loop(i,p,n)
+block loop(loop_i:readbuf,loop_p:u64,loop_n:u64)
+  zer:u64 = const() {"value":0}
+  complete:bool = compare.eq(loop_n,zer)
+  branch complete yes() next(loop_i,loop_p,loop_n)
+block next(ni:readbuf,np:u64,nn:u64)
+  b:u8 = call(ni,np) {"function":"ch_get"}
+  okay:bool = call(b) {"function":"ch_text_char"}
+  one:u64 = const() {"value":1}
+  pos:u64 = int.add.wrap(np,one)
+  size:u64 = int.sub.wrap(nn,one)
+  branch okay loop(ni,pos,size) no()
+block yes()
+  y:bool = const() {"value":true}
+  ret(y)
+block no()
+  v:bool = const() {"value":false}
+  ret(v)
+end
+
+fn ch_path(i:readbuf,p:u64,end_p:u64,segment:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64,end_p:u64,segment:u64)
+  jump loop(i,p,end_p,segment)
+block loop(loop_i:readbuf,loop_p:u64,loop_end_p:u64,loop_segment:u64)
+  end_equal:bool = compare.eq(loop_p,loop_end_p)
+  branch end_equal ending(loop_i,loop_segment,loop_p) scan(loop_i,loop_p,loop_end_p,loop_segment)
+block ending(ei:readbuf,es:u64,ee:u64)
+  valid:bool = call(ei,es,ee) {"function":"ch_segment"}
+  ret(valid)
+block scan(si:readbuf,sp:u64,se:u64,ss:u64)
+  chr:u8 = call(si,sp) {"function":"ch_get"}
+  slash:u8 = const() {"value":47}
+  delim:bool = compare.eq(chr,slash)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(sp,one)
+  branch delim transition(si,ss,sp,next,se) token(si,chr,next,se,ss)
+block transition(ti:readbuf,ts:u64,tp:u64,tn:u64,te:u64)
+  ok_t:bool = call(ti,ts,tp) {"function":"ch_segment"}
+  branch ok_t loop(ti,tn,te,tn) no()
+block token(ki:readbuf,kb:u8,kn:u64,ke:u64,ks:u64)
+  ok_k:bool = call(kb) {"function":"ch_text_char"}
+  branch ok_k loop(ki,kn,ke,ks) no()
+block no()
+  v:bool = const() {"value":false}
+  ret(v)
+end
+
+fn ch_segment(i:readbuf,p:u64,end_s:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64,end_s:u64)
+  n:u64 = int.sub.wrap(end_s,p)
+  zer:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  empty:bool = compare.eq(n,zer)
+  long:bool = compare.gt(n,two)
+  branch empty no() short_or_long(i,p,n,long)
+block short_or_long(si:readbuf,sp:u64,sn:u64,sl:bool)
+  branch sl yes() inspect(si,sp,sn)
+block inspect(ii:readbuf,ip:u64,in0:u64)
+  dot:u8 = const() {"value":46}
+  b:u8 = call(ii,ip) {"function":"ch_get"}
+  first:bool = compare.eq(b,dot)
+  branch first dots(ii,ip,in0) yes()
+block dots(di:readbuf,dp:u64,dn:u64)
+  one:u64 = const() {"value":1}
+  single:bool = compare.eq(dn,one)
+  branch single no() second(di,dp,one)
+block second(qi:readbuf,qp:u64,qo:u64)
+  dot_s:u8 = const() {"value":46}
+  advancing:u64 = int.add.wrap(qp,qo)
+  next:u8 = call(qi,advancing) {"function":"ch_get"}
+  allowed:bool = compare.ne(next,dot_s)
+  ret(allowed)
+block yes()
+  y:bool = const() {"value":true}
+  ret(y)
+block no()
+  v:bool = const() {"value":false}
+  ret(v)
+end

@@ -2628,6 +2628,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-host-handoff-descriptor",
+      "node_integration_complete": false,
+      "scope": "Portable exact pinned CHB1 codec preserving distinct worker and environment context, canonical bytes and original decode/error precedence. No current authority, FD handoff, execution, external selection or FinalUse.",
+      "source": "hia/src/data_availability/cell_host_handoff_descriptor.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/cell_host_handoff_descriptor_probe.py",
+        "hia/tests/rust_da_cell_host_handoff_descriptor_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-verifier-native-admission",
       "node_integration_complete": false,
       "scope": "Frozen verifier metadata and required seal precedence on the same inherited physical file. Combined actual TCV2 test uses the native preflight and exact physical verifier read; original namespace, deadline, ownership and authorization are unchanged.",
@@ -4832,6 +4844,7 @@
         "data-availability/cell-sealed-member-native-finalize",
         "data-availability/cell-sealed-member-native-rewind",
         "data-availability/cell-sealed-member-native-write",
+        "data-availability/cell-host-handoff-descriptor",
         "data-availability/cell-sealed-verifier-native-admission",
         "data-availability/cell-sealed-verifier-native-read",
         "data-availability/cell-sealed-content-incremental-sha512",
