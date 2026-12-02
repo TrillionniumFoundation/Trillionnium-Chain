@@ -74,6 +74,60 @@ def rehash_admission_statements(capture, change):
     save("CURRENT", current)
 
 
+def rehash_cost_statements(capture, change):
+    """Rebind synthetic archive hashes, retaining the original invalidated signatures."""
+    path = capture / "COST.json"
+    cost = evaluation.read(path)
+    change(cost)
+    path.write_bytes(evaluation.canonical(cost))
+    charge = evaluation.sha(path.read_bytes())
+    path = capture / "DELIVERY.json"
+    delivery = evaluation.read(path)
+    delivery["cost_sha256"] = charge
+    path.write_bytes(evaluation.canonical(delivery))
+    rehash_admission_statements(capture, lambda _capture, _admission: None)
+    path = capture / "CURRENT.json"
+    current = evaluation.read(path)
+    current["declared_costs"]["measurement_receipt"] = charge
+    path.write_bytes(evaluation.canonical(current))
+
+
+class ArchivedCostConsistencyTests(unittest.TestCase):
+    """Structural counterexamples only; no model execution or native payment."""
+
+    def capture(self, original=CAPTURE):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        target = Path(temporary.name) / "capture"
+        shutil.copytree(original, target, ignore=shutil.ignore_patterns("node", "*.sqlite"))
+        return target
+
+    def test_cost_example_count_matches_the_original_admission_in_all_modes(self):
+        originals = (CAPTURE, CAPTURE.parent / "cell-released-pair-funded-evaluation-20261123",
+                     CAPTURE.parent / "cell-historical-funded-evaluation-20261123")
+        for original in originals:
+            for count in (0, 5, True, 4.0, "4", 2**64):
+                with self.subTest(mode=original.name, count=count):
+                    capture = self.capture(original)
+                    rehash_cost_statements(capture, lambda cost: cost.update(evaluated_examples=count))
+                    with self.assertRaisesRegex(ValueError, "evaluation example counters differ"):
+                        evaluation.verify(capture)
+
+    def test_rehashed_circuit_cost_matches_the_original_result(self):
+        for field in ("model_calls", "input_tokens", "output_tokens"):
+            with self.subTest(field=field):
+                capture = self.capture()
+                rehash_cost_statements(capture, lambda cost: cost["circuit_work"]["candidate"].update({field: 0}))
+                with self.assertRaisesRegex(ValueError, "evaluation Circuit cost differs"):
+                    evaluation.verify(capture)
+
+    def test_circuit_cost_retains_exact_integer_types(self):
+        capture = self.capture()
+        rehash_cost_statements(capture, lambda cost: cost["circuit_work"]["parent"].update(model_calls=4.0))
+        with self.assertRaisesRegex(ValueError, "evaluation Circuit cost differs"):
+            evaluation.verify(capture)
+
+
 class ArchivedAdmissionConsistencyTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
