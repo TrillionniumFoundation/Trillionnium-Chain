@@ -1679,6 +1679,19 @@
       ]
     },
     {
+      "id": "node/sqlite-canonical-scalar",
+      "node_integration_complete": false,
+      "scope": "Private HIA typed construction of canonical null, booleans and bounded signed or unsigned integers on the original held Legacy and authenticated SQLite row cache miss. Other representations keep the original Serde and canonical equality path; native binding failures stop instead of falling back. No SQL, state/root validation, write or durable authority moved.",
+      "source": "hia/src/node/sqlite_canonical_scalar.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_sqlite_canonical_scalar.rs",
+        "hia/tests/sqlite_canonical_scalar_probe.py",
+        "hia/tests/sqlite_canonical_scalar_worker.py"
+      ]
+    },
+    {
       "id": "mempool/lane_quota",
       "node_integration_complete": false,
       "scope": "Original M05 lane global capacity, critical reserve, bounded borrowing, fairness transitions and five real-QoS-snapshot headroom/admissibility fields plus next-dequeue lane selection and full-drain-aware post-pop fairness on supplied counts; does not implement admission caches, queue mutation, nonce reservation or persistent Node authority",
