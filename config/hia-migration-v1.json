@@ -1688,7 +1688,9 @@
         "hia/tests/test_sqlite_node_lock_handoff.py",
         "hia/tests/rust_sqlite_canonical_object.rs",
         "hia/tests/sqlite_canonical_object_probe.py",
-        "hia/tests/sqlite_canonical_object_worker.py"
+        "hia/tests/sqlite_canonical_object_worker.py",
+        "hia/tests/rust_sqlite_historical_after.rs",
+        "hia/tests/sqlite_historical_after_probe.py"
       ]
     },
     {
@@ -1701,7 +1703,9 @@
         "hia/tests/test_sqlite_node_lock_handoff.py",
         "hia/tests/rust_sqlite_canonical_scalar.rs",
         "hia/tests/sqlite_canonical_scalar_probe.py",
-        "hia/tests/sqlite_canonical_scalar_worker.py"
+        "hia/tests/sqlite_canonical_scalar_worker.py",
+        "hia/tests/rust_sqlite_historical_after.rs",
+        "hia/tests/sqlite_historical_after_probe.py"
       ]
     },
     {
