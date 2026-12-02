@@ -1,8 +1,28 @@
 // Appended only to the existing held original store::native_ancestry_tests.
+#[cfg(all(target_os="linux",target_arch="x86_64"))]
 #[test]
 fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
-    use super::native_authenticated::borrowed_auth_rows::{scoped, Trace};
+    use super::native_authenticated::borrowed_auth_rows::{scoped, Linked, Trace};
     use std::sync::{Mutex, atomic::{AtomicUsize, Ordering as ScanOrdering}};
+    // Strict private runner inputs. Resolve the verified mapping before a
+    // Node/connection/transaction exists; wrong pin never enters SQLite.
+    let path = std::env::var_os("TRNM_TEST_ABR1_LINK_IMAGE");
+    let digest = std::env::var("TRNM_TEST_ABR1_LINK_SHA").ok();
+    let bad = std::env::var_os("TRNM_TEST_ABR1_LINK_BAD").is_some();
+    let linked = match (path,digest) {
+        (None,None) if !bad => None,
+        (Some(p),Some(d)) => {
+            let attempted = Linked::open(Path::new(&p), &d);
+            if bad {
+                let error = match attempted { Ok(_) => panic!("wrong image pin loaded"), Err(error) => error };
+                assert_eq!(error.to_string(),"PRIVATE_AUTH_BORROWED_SCAN_ARTIFACT");
+                println!("HIA_AUTH_BORROWED_ROWS pin-refused-before-node-open");
+                return;
+            }
+            Some(attempted.unwrap())
+        }
+        _ => panic!("incomplete fixed ABR1 image pin"),
+    };
     let settings = Settings::development(Some(1)).unwrap();
     let open = |path: &Path|
         Node::open_with_authenticated_state_and_fault(path, settings.clone(), 1, None).unwrap();
@@ -29,7 +49,7 @@ fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
     assert_eq!(passive_count(),0);
     let calls = AtomicUsize::new(0);
     let cancel_at = AtomicUsize::new(0);
-    let (cancelled, trace) = scoped(|| held.admit_work_checked_with_progress(
+    let (cancelled, trace) = scoped(linked.as_ref(), || held.admit_work_checked_with_progress(
         WorkCheckedPacket::verify(packet.clone()).unwrap(), 100_000, &|point| {
             if point == ExecutionProgress::BeforeDurableCommit {
                 let ordinal = 1 + calls.fetch_add(1, ScanOrdering::Relaxed);
@@ -46,6 +66,7 @@ fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
     assert_eq!(trace.callbacks,2);
     assert_eq!(trace.done,None);
     assert_eq!(trace.frames,trace.rows.len());
+    assert_eq!(trace.native_calls, if linked.is_some() { trace.rows.len() } else { 0 });
     assert!(!trace.rows.is_empty());
     let cut = cancel_at.load(ScanOrdering::Relaxed);
     assert!(cut>0);
@@ -75,7 +96,7 @@ fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
     ).unwrap(),block);
     let original = super::native_authenticated::deltas(&old.db,block).unwrap();
     assert_eq!(trace.rows,original);
-    let (applied, trace) = scoped(|| held.admit_work_checked_with_progress(
+    let (applied, trace) = scoped(linked.as_ref(), || held.admit_work_checked_with_progress(
         WorkCheckedPacket::verify(packet.clone()).unwrap(),100_000,&|point| {
             if point == ExecutionProgress::BeforeDurableCommit {
                 if let Some((2,count)) = Trace::point() {
@@ -90,16 +111,15 @@ fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
     assert_eq!(trace.rows,original);
     assert_eq!(trace.done,Some(original.len()));
     assert_eq!(trace.frames,original.len()+1);
+    assert_eq!(trace.native_calls, if linked.is_some() { original.len()+1 } else { 0 });
     assert_eq!(passive_count(),original.len() as u64);
     assert_eq!(tables(&held),tables(&old));
     let expected = old.state_at(block).unwrap();
-    let online = held.read_active().unwrap();
-    assert_eq!(old.read_active().unwrap(),online);
+    assert_eq!(old.read_active().unwrap(),held.read_active().unwrap());
     drop(observer);
-    drop(old);
     drop(held);
-    // The original cold open can advance an admitted tip and record an event.
-    // Compare both original owners after the same cold-open policy.
+    drop(old);
+    // Original startup may legitimately advance the active tip. Reopen both.
     let old = open(old_dir.path());
     let held = open(held_dir.path());
     assert_eq!(held.read_active().unwrap(),old.read_active().unwrap());
@@ -108,5 +128,5 @@ fn private_borrowed_auth_delta_scan_keeps_original_transaction() {
     assert_eq!(held.state_at(block).unwrap(),expected);
     super::native_authenticated::verify_state(&held.db,&settings,block,&expected,&mut || Ok(())).unwrap();
     super::native_authenticated::verify_history(&held.db,&settings,block,&mut || Ok(())).unwrap();
-    println!("HIA_AUTH_BORROWED_ROWS staged-visible-passive-hidden-cancel-cold");
+    println!("HIA_AUTH_BORROWED_ROWS staged-visible-passive-hidden-cancel-cold {}",usize::from(linked.is_some()));
 }

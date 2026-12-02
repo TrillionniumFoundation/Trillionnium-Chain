@@ -1693,11 +1693,15 @@
     {
       "id": "node/sqlite-auth-borrowed-rows-structure",
       "node_integration_complete": false,
-      "scope": "Bounded ABR1 fixed byte-frame structure, ROW BLOB extents and None sentinel distinct from zero, exact DONE extent. No content, SQL, transaction authority or production routing.",
+      "scope": "Bounded ABR1 fixed byte-frame structure, ROW BLOB extents and None sentinel distinct from zero, exact DONE extent. Private both-stock original SQLite qualification calls the fixed image synchronously in-process and consumes ROW layout and DONE count without transferring SQL or transaction authority. No production routing.",
       "source": "hia/src/node/sqlite_auth_borrowed_rows_structure.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/sqlite_auth_borrowed_rows_structure_probe.py",
+        "hia/tests/sqlite_auth_borrowed_rows_probe.py",
+        "hia/tests/rust_sqlite_auth_borrowed_rows_boundary.rs",
+        "hia/tests/rust_sqlite_auth_borrowed_rows_overlay.rs",
+        "hia/tests/rust_sqlite_auth_borrowed_rows_test.rs",
         "hia/tests/test_sqlite_node_lock_handoff.py"
       ]
     },

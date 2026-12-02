@@ -1,0 +1,81 @@
+// Appended as a fixed module only in the disposable Linux x64 boundary clone.
+use sha2::{Digest, Sha256};
+use std::{ffi::{c_void,CString},fs::File,io::Write,os::fd::{AsRawFd,FromRawFd}};
+use crate::{BoundaryError,Result};
+
+const SOURCE_PIN:&str="a3fed2b83d684702c4a3a6478d4b2dde1870a0c181aa5ab15022001c5c296bef";
+const DIRECT_PIN:&str="683f43d47faf397854ba47c5acc3d31304cc4412eba4ca9d1e4418bbbc56c659";
+const SELFHOST_PIN:&str="bb20ba45b7d83f76221352436cbfe0e73dfe39237326b7dbaa2db76b3d54a5ef";
+const FRAME:usize=20+160+2*4096;
+type Entry=unsafe extern "C" fn(*const u8,u64,*mut u8,u64,*mut u8,u64)->u64;
+
+fn refused()->BoundaryError{BoundaryError("fixed private Auth ABR1 image refused".into())}
+fn invalid()->BoundaryError{BoundaryError("fixed private Auth ABR1 layout refused".into())}
+
+/// Immutable fixed-export test mapping. No database, transaction, path,
+/// selector, raw pointer or callable address crosses this safe interface.
+pub struct PrivateAuthAbr1Fixture {
+    entry:Entry,
+    mapping:*mut c_void,
+    _sealed:File,
+}
+
+impl PrivateAuthAbr1Fixture{
+    pub fn from_verified_image(source:&[u8],image:&[u8])->Result<Self>{
+        if source.len()>64*1024 || !(64..=1<<20).contains(&image.len())
+            || !image.starts_with(b"\x7fELF")
+            || format!("{:x}",Sha256::digest(source))!=SOURCE_PIN
+            || !matches!(format!("{:x}",Sha256::digest(image)).as_str(),DIRECT_PIN|SELFHOST_PIN)
+        {return Err(refused());}
+        // SAFETY: fixed C string, no executing image before both allowlists.
+        let fd=unsafe{libc::memfd_create(c"trnm-private-auth-abr1-test".as_ptr(),
+            libc::MFD_CLOEXEC|libc::MFD_ALLOW_SEALING)};
+        if fd<0{return Err(refused());}
+        // SAFETY: just-created uniquely owned fd, transferred once.
+        let mut sealed=unsafe{File::from_raw_fd(fd)};
+        sealed.write_all(image).map_err(|_|refused())?;
+        let seals=libc::F_SEAL_WRITE|libc::F_SEAL_GROW|libc::F_SEAL_SHRINK|libc::F_SEAL_SEAL;
+        // SAFETY: appropriate typed commands on a valid owned memfd.
+        if unsafe{libc::fcntl(sealed.as_raw_fd(),libc::F_ADD_SEALS,seals)}!=0
+            || unsafe{libc::fcntl(sealed.as_raw_fd(),libc::F_GET_SEALS)}!=seals
+        {return Err(refused());}
+        let filename=CString::new(format!("/proc/self/fd/{fd}")).map_err(|_|refused())?;
+        // SAFETY: this path refers to the pinned, sealed, still-owned fd.
+        let mapping=unsafe{libc::dlopen(filename.as_ptr(),libc::RTLD_NOW|libc::RTLD_LOCAL)};
+        if mapping.is_null(){return Err(refused());}
+        // SAFETY: known exact stock image, sole fixed symbol and pinned ABI.
+        let symbol=unsafe{libc::dlsym(mapping,c"f0".as_ptr())};
+        if symbol.is_null(){
+            // SAFETY: successful dlopen above; no other owner of this handle.
+            unsafe{libc::dlclose(mapping);}
+            return Err(refused());
+        }
+        // SAFETY: allowlisted ELF/compiler output defines exactly this ABI.
+        let entry=unsafe{std::mem::transmute::<*mut c_void,Entry>(symbol)};
+        Ok(Self{entry,mapping,_sealed:sealed})
+    }
+
+    pub fn layout(&self,input:&[u8])->Result<[u64;4]>{
+        if !(20..=FRAME).contains(&input.len()) || !input.starts_with(b"ABR1"){
+            return Err(invalid());
+        }
+        let mut owned=[0u8;FRAME];
+        owned[..input.len()].copy_from_slice(input);
+        let mut output=[0xa5;36];
+        let mut scratch=[0x7d;4];
+        // SAFETY: independent bounded buffers, ABI fixed by both exact pins,
+        // sealed mapping retained for the entire synchronous call.
+        let status=unsafe{(self.entry)(owned.as_mut_ptr().cast_const(),input.len() as u64,
+            output.as_mut_ptr(),output.len() as u64,scratch.as_mut_ptr(),scratch.len() as u64)};
+        if status!=0 || &owned[..input.len()]!=input || output[32..]!=[0xa5;4]
+            || scratch!=[0x7d;4]{return Err(invalid());}
+        Ok(std::array::from_fn(|j|u64::from_le_bytes(output[8*j..8*j+8].try_into().unwrap())))
+    }
+}
+
+impl Drop for PrivateAuthAbr1Fixture{
+    fn drop(&mut self){
+        // SAFETY: one owned successful dlopen; no exposed function address.
+        unsafe{libc::dlclose(self.mapping);}
+    }
+}

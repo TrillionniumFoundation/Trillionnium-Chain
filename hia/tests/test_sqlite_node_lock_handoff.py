@@ -112,6 +112,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             changed_auth = auth_carry.instrument_auth(original_auth)
             changed_auth = auth_archive_body.instrument_auth(changed_auth)
             changed_auth = auth_delta_writer.instrument_auth(changed_auth)
+            auth_borrowed_rows.instrument_boundary(workspace)
             changed_auth = auth_borrowed_rows.instrument_auth(changed_auth)
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + auth_delta_root.DRIVER.read_bytes()
             changed_auth = changed_auth + b"\n#[cfg(test)]\n" + delta_option_bytes.DRIVER.read_bytes()
