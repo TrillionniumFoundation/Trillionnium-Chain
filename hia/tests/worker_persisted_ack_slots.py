@@ -19,7 +19,7 @@ REVEAL = b"            hashes.reveal_tx_hash = normalize_persisted_tx_hash(ack.r
 INIT = b"""    let hia_ack_mode = std::env::var("TRNM_TEST_ACK_SLOTS").unwrap_or_default();
     let mut hia_next_slots = 3u8;
 """
-ARM = b"""        if hia_ack_mode == "native" {
+ARM = b"""        if hia_ack_mode == "native" || hia_ack_mode == "ondemand" {
             let requested = hia_next_slots;
             let prefilled = hia_ack_filled(&hashes);
             let commit = if requested & 1 != 0 {

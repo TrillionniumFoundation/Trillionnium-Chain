@@ -22,6 +22,13 @@ fn hia_ack_slots_observe(before: u8, called: u8, result: &PersistedAckHashes) {
 #[cfg(test)]
 fn hia_ack_native_slots(input: [u8; 3]) -> [u8; 3] {
     use std::io::{BufRead, Read};
+    if std::env::var("TRNM_TEST_ACK_SLOTS").as_deref() == Ok("ondemand") {
+        let result = hia_ack_live_request("L",&input);
+        let out: [u8;3] = result.try_into().unwrap();
+        assert!(out[0] <= 3 && out[1] <= 3 && out[2] <= 1);
+        println!("HIA_ACK_SLOT_ROW {}:{}",hex::encode(input),hex::encode(out));
+        return out;
+    }
     let mut line = String::new();
     std::io::stdin().lock().take(16).read_line(&mut line).unwrap();
     let expected = format!("{}:",hex::encode(input));

@@ -142,6 +142,15 @@ owner still reads the whole journal under its existing errors and bounds,
 owns selected strings and opaque fallbacks, and alone handles production
 recovery. No new acceptance rule or file/receipt authority is introduced.
 
+A separate joint differential in the same frozen test build invokes span
+and latch on demand in each of the six fixed journal tests. The harness
+responds to each actual bounded request with a fresh result from its
+selected stock; the independent original trace only checks parity. Each
+stock supplies twelve spans and eight latch decisions with fourteen
+original normalization calls. An unchanged original invalid-file-kind
+error issues no request. The earlier separate span and latch comparisons
+also remain mandatory. There is no production transport or new route.
+
 ## Adapter retry decision
 
 [`adapter_retry_policy.hepta`](adapter_retry_policy.hepta) ports the original

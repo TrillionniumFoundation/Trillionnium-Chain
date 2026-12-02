@@ -10,6 +10,19 @@ fn hia_ack_span_observation(source: &str, start: usize, normalized: &str) {
 #[cfg(test)]
 fn hia_ack_native_span(source: &str) -> String {
     use std::io::{BufRead, Read};
+    if std::env::var("TRNM_TEST_ACK_SPAN").as_deref() == Ok("ondemand") {
+        let wire = hia_ack_live_request("S",source.as_bytes());
+        let (start,span_n) = match wire[0] {
+            0 => (u16::from_le_bytes(wire[1..3].try_into().unwrap()) as usize,
+                  u16::from_le_bytes(wire[3..5].try_into().unwrap()) as usize),
+            1 => { assert_eq!(&wire[1..],[0,0,0,0]); (0,0) }
+            _ => panic!("invalid native ACK span status"),
+        };
+        assert!(if wire[0] == 0 { span_n > 0 } else { start == 0 && span_n == 0 });
+        let selected = source.get(start..start.checked_add(span_n).unwrap()).unwrap();
+        hia_ack_span_observation(source,start,selected);
+        return selected.to_string();
+    }
     let mut line = String::new();
     std::io::stdin().lock().take(16500).read_line(&mut line).unwrap();
     let fields: Vec<_> = line.strip_suffix('\n').unwrap().split(':').collect();

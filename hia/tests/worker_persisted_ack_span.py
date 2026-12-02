@@ -15,7 +15,7 @@ START = b"        let mut trimmed = value\n"
 PEEL = b"            trimmed = trimmed[start..end].to_string();\n"
 TAIL = b"        if trimmed.is_empty() {\n"
 BEGIN = b"""        let mode = std::env::var("TRNM_TEST_ACK_SPAN").unwrap_or_default();
-        let trimmed = if mode == "native" && value.len() <= 8192 {
+        let trimmed = if (mode == "native" || mode == "ondemand") && value.len() <= 8192 {
             hia_ack_native_span(&value)
         } else {
         let mut origin = if mode == "capture" {

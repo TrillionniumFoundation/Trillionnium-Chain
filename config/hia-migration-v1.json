@@ -4490,6 +4490,8 @@
       "tests": [
         "hia/tests/test_worker_adapter_retry_policy.py",
         "hia/tests/worker_persisted_ack_slots.py",
+        "hia/tests/worker_persisted_ack_live.py",
+        "hia/tests/rust_worker_persisted_ack_live.rs",
         "hia/tests/rust_worker_persisted_ack_slots.rs"
       ]
     },
@@ -4502,6 +4504,8 @@
       "tests": [
         "hia/tests/test_worker_adapter_retry_policy.py",
         "hia/tests/worker_persisted_ack_span.py",
+        "hia/tests/worker_persisted_ack_live.py",
+        "hia/tests/rust_worker_persisted_ack_live.rs",
         "hia/tests/rust_worker_persisted_ack_span.rs"
       ]
     },
