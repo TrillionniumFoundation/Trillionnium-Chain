@@ -1,0 +1,20 @@
+   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-confirmation-host-20261125/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-confirmation-host-20261125/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-confirmation-host-20261125/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-confirmation-host-20261125/trillionnium/crates/trnm-release-bundle)
+   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-confirmation-host-20261125/trillionnium/crates/trnm-pon-node)
+    Finished `release` profile [optimized] target(s) in 10m 01s
+     Running unittests src/lib.rs (/home/qian-qi/chain-confirmation-target-20261125/release/deps/trnm_pon_node-7e72ecc7d68abf1a)
+
+running 1582 tests
+test account_archive_execution::obligation_ranges::tests::complete_ranges_cover_empty_edges_shared_neighbors_and_retained_unknown_namespaces ... ok
+test account_archive_execution::obligation_ranges::tests::range_frontier_is_maximal_and_extra_authenticated_rows_are_refused ... ok
+test account_archive_execution::obligation_ranges::tests::valid_subset_membership_cannot_omit_due_future_zero_or_neighbor_rows ... ok
+test account_archive_execution::obligations::tests::installed_maximum_and_overflow_counts_have_finite_witness_budgets ... ok
+test account_archive_execution::state_witness::growth_v2_tests::growth_v2_binds_archive_context_bounds_and_monetary_conservation ... ok
+test account_archive_execution::state_witness::growth_v2_tests::growth_v2_crosses_legacy_total_key_cap_without_changing_old_profile ... ignored, explicit release-only 65,537 permanent-account growth relation; not native admission
+test account_archive_execution::state_witness::growth_v2_tests::growth_v2_digest_matches_independent_length_prefixed_vector ... ok
+test account_archive_execution::state_witness::native_growth::account_prefix_tests::native_growth_account_prefix_cost_keeps_complete_roots_and_recovery ... {"admission_parser_calls":2,"admission_parser_rows":6,"both_successor_proof_passes_retained":true,"cold_replay_and_old_nonce_rejection":true,"dormant_accounts":0,"extra_working_rows":0,"full_state_root_equal":true,"make_parser_calls":2,"make_parser_rows":6,"permanent_accounts":5,"proved_successor_accounts":3,"public_service_qualified":false,"schema":"native-growth-account-prefix-observation-v1","scope":"actual native make/admit, complete reference roots, durable reopen and nonce rejection; other working-state scans remain","working_rows":7}
+{"admission_parser_calls":2,"admission_parser_rows":6,"both_successor_proof_passes_retained":true,"cold_replay_and_old_nonce_rejection":true,"dormant_accounts":0,"extra_working_rows":64,"full_state_root_equal":true,"make_parser_calls":2,"make_parser_rows":6,"permanent_accounts":5,"proved_successor_accounts":3,"public_service_qualified":false,"schema":"native-growth-account-prefix-observation-v1","scope":"actual native make/admit, complete reference roots, durable reopen and nonce rejection; other working-state scans remain","working_rows":71}
+{"admission_parser_calls":2,"admission_parser_rows":6,"both_successor_proof_passes_retained":true,"cold_replay_and_old_nonce_rejection":true,"dormant_accounts":0,"extra_working_rows":4096,"full_state_root_equal":true,"make_parser_calls":2,"make_parser_rows":6,"permanent_accounts":5,"proved_successor_accounts":3,"public_service_qualified":false,"schema":"native-growth-account-prefix-observation-v1","scope":"actual native make/admit, complete reference roots, durable reopen and nonce rejection; other working-state scans remain","working_rows":4103}
+{"admission_parser_calls":2,"admission_parser_rows":6,"both_successor_proof_passes_retained":true,"cold_replay_and_old_nonce_rejection":true,"dormant_accounts":256,"extra_working_rows":64,"full_state_root_equal":true,"make_parser_calls":2,"make_parser_rows":6,"permanent_accounts":261,"proved_successor_accounts":3,"public_service_qualified":false,"schema":"native-growth-account-prefix-observation-v1","scope

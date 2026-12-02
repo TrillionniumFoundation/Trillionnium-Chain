@@ -1,0 +1,79 @@
+{
+  "files": {
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/public_fixture_host_lease.py": {
+      "bytes": 11251,
+      "sha256": "c6abe7ac89aa479917d0d39cac40c7550e37b2dc25f34d02e28f6d19fcfc76cf"
+    },
+    "scripts/ci/public_host_ci_observation.py": {
+      "bytes": 13543,
+      "sha256": "cc0facf46d14bc113d6a83d6b1215afe91c7b5cf22d65892f34921c8f1b983e3"
+    },
+    "scripts/ci/run_from_zero_host.py": {
+      "bytes": 28366,
+      "sha256": "2840de7cc19626c32d165bcfd032479db27180f03516ba3cefb0dafdaf61f4eb"
+    },
+    "scripts/ci/run_from_zero_native.py": {
+      "bytes": 119893,
+      "sha256": "6bba9289e6f12cc48979d926fca5e513b546057c47893be0240f4e71825e681e"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42127,
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2845,
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+      "bytes": 70093,
+      "sha256": "3f0b0929ae15607b0bcbc9e2fb54591f5639890e1e3920d13f12ec28735a2873"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
+      "bytes": 27640,
+      "sha256": "482c885a38af8c38f86a43ac97f7beeded9d17a39edab1b1ec1e5da7de67a614"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "bytes": 458900,
+      "sha256": "2709411aab5b90b21ad6db1991bf72a309bb7821fc26335a6b60f59fa485a50b"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs": {
+      "bytes": 82351,
+      "sha256": "799cfe0fab3fb8e0b3796eee7748cb63a98c02b74d3083af98b4368c5895e384"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 48174,
+      "sha256": "2d89753fd73ffa30dad2daef75731171d885a661a6a9073c1e4a2e942a1aa687"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs": {
+      "bytes": 120278,
+      "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness.rs": {
+      "bytes": 16488,
+      "sha256": "744f9aa2a9e33959dd2474e977c2d16e205458091e8eb6ba52740b71ed53849d"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs": {
+      "bytes": 44138,
+      "sha256": "80ef640c1fb0187070f28e87a99e354bd23b6aab3f2cfc48167ad4b5b7d07488"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs": {
+      "bytes": 19454,
+      "sha256": "0dd1b76f37e62a786eb45d1d96e81a7be752bd713732ae4bfb6c27707da72e06"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs": {
+      "bytes": 79352,
+      "sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c"
+    }
+  },
+  "primary_kernel_references": [
+    "https://docs.kernel.org/scheduler/sched-bwc.html",
+    "https://docs.kernel.org/admin-guide/cgroup-v2.html#cpu"
+  ],
+  "runtime_modified": false,
+  "schema": "trnm-physical-arbitration-reviewed-source-v1",
+  "source_commit": "62d4fdd31df9e19d9801d988c469eb517b12cf57"
+}

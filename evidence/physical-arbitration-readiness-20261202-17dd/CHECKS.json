@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_ns": 50870169,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"test/chain-physical-arbitration-readiness-20261202-17dd\", \"remote_policy_mutated\": false}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_ns": 18254068,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "initial_local_metadata_check": {
+    "cause": "derived JavaScript-parsed u64 rustc_fingerprint rounded; original stdout bytes were intact",
+    "resolution": "rederive result objects with Python exact integers and compare to unchanged original stdout",
+    "result": "REFUSED"
+  },
+  "local_markdown_links": [
+    "../../trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness.rs",
+    "../../trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+    "../../scripts/ci/run_from_zero_native.py",
+    "OBSERVATION.json",
+    "DESKTOP_RUSTC_CACHE_INFO.json",
+    "DESKTOP_OLD_NODE_LOG_PREFIX.txt",
+    "../../scripts/ci/public_host_ci_observation.py",
+    "../../scripts/ci/public_fixture_host_lease.py",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs",
+    "../host-capacity-boundary-20261202-17dd/README.md",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+    "SOURCE_MAP.json"
+  ],
+  "metadata_and_chunk_identities_checked": true,
+  "native_build_or_tests_executed": false,
+  "runtime_modified": false,
+  "schema": "trnm-physical-arbitration-evidence-check-v1",
+  "service_qualification": false,
+  "source_commit": "62d4fdd31df9e19d9801d988c469eb517b12cf57",
+  "source_files_checked": 17
+}

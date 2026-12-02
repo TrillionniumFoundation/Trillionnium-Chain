@@ -1,0 +1,273 @@
+{
+  "desktop_discovery": {
+    "host": "desktop",
+    "job_id": "1a237559516-e37d-78c",
+    "result": {
+      "CARGO_TARGET_DIR": null,
+      "candidate_project_count": 9,
+      "candidate_projects": [
+        "/home/qian-qi/chain-bound-learning-loop-20261124",
+        "/home/qian-qi/chain-pq-phase-projection-84ee-worktree",
+        "/home/qian-qi/chain-service-p0-20261124",
+        "/home/qian-qi/chain-audit-84ee-20261202",
+        "/home/qian-qi/chain-confirmation-host-20261125",
+        "/home/qian-qi/chain-pouw-audit-20261202-e649",
+        "/home/qian-qi/chain-credit-envelope-20261108-f7e62",
+        "/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1",
+        "/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1"
+      ],
+      "candidate_scan_truncated": false,
+      "fixed_parent_exists": false,
+      "fixed_parent_readable_limits": {},
+      "machine": "x86_64",
+      "native_build_started": false,
+      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+      "scope": "direct candidate project paths and conventional target children only; no recursive search",
+      "self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a237559516-e37d-78c.service\n",
+      "target_scan_truncated": false,
+      "targets": [
+        {
+          "matching_native_files": [],
+          "matching_native_files_truncated": false,
+          "path": "/home/qian-qi/chain-confirmation-r21-target-fixture-20261125",
+          "rustc_info_present": false
+        },
+        {
+          "matching_native_files": [],
+          "matching_native_files_truncated": false,
+          "path": "/home/qian-qi/chain-confirmation-target-20261125",
+          "rustc_info_present": true
+        },
+        {
+          "matching_native_files": [],
+          "matching_native_files_truncated": false,
+          "path": "/tmp/hepta-chain-6523704f97df-pft-target-authority-v1",
+          "rustc_info_present": false
+        },
+        {
+          "matching_native_files": [],
+          "matching_native_files_truncated": false,
+          "path": "/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1/target",
+          "rustc_info_present": true
+        },
+        {
+          "matching_native_files": [],
+          "matching_native_files_truncated": false,
+          "path": "/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1/target",
+          "rustc_info_present": true
+        }
+      ],
+      "test_started": false
+    },
+    "status": {
+      "at_unix_ms": 1796224686740,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a237559516-e37d-78c",
+      "launch_nonce": "5eba984bad16b692c1f93153a2fe4b3f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1945,
+          "stored": 1945
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 1945,
+    "stdout_text": "{\"CARGO_TARGET_DIR\": null, \"candidate_project_count\": 9, \"candidate_projects\": [\"/home/qian-qi/chain-bound-learning-loop-20261124\", \"/home/qian-qi/chain-pq-phase-projection-84ee-worktree\", \"/home/qian-qi/chain-service-p0-20261124\", \"/home/qian-qi/chain-audit-84ee-20261202\", \"/home/qian-qi/chain-confirmation-host-20261125\", \"/home/qian-qi/chain-pouw-audit-20261202-e649\", \"/home/qian-qi/chain-credit-envelope-20261108-f7e62\", \"/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1\", \"/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1\"], \"candidate_scan_truncated\": false, \"fixed_parent_exists\": false, \"fixed_parent_readable_limits\": {}, \"machine\": \"x86_64\", \"native_build_started\": false, \"platform\": \"Linux-7.0.0-43-generic-x86_64-with-glibc2.39\", \"scope\": \"direct candidate project paths and conventional target children only; no recursive search\", \"self_cgroup\": \"0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a237559516-e37d-78c.service\\n\", \"target_scan_truncated\": false, \"targets\": [{\"matching_native_files\": [], \"matching_native_files_truncated\": false, \"path\": \"/home/qian-qi/chain-confirmation-r21-target-fixture-20261125\", \"rustc_info_present\": false}, {\"matching_native_files\": [], \"matching_native_files_truncated\": false, \"path\": \"/home/qian-qi/chain-confirmation-target-20261125\", \"rustc_info_present\": true}, {\"matching_native_files\": [], \"matching_native_files_truncated\": false, \"path\": \"/tmp/hepta-chain-6523704f97df-pft-target-authority-v1\", \"rustc_info_present\": false}, {\"matching_native_files\": [], \"matching_native_files_truncated\": false, \"path\": \"/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1/target\", \"rustc_info_present\": true}, {\"matching_native_files\": [], \"matching_native_files_truncated\": false, \"path\": \"/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1/target\", \"rustc_info_present\": true}], \"test_started\": false}\n"
+  },
+  "desktop_target_triples": {
+    "host": "desktop",
+    "job_id": "1a237594311-e37d-7c3",
+    "result": {
+      "build_started": false,
+      "scope": "four exact observed cache roots; native profiles and immediate target triples",
+      "targets": [
+        {
+          "matching_native_files": [],
+          "native_matches_truncated": false,
+          "root_entries_truncated": false,
+          "root_entry_names": [
+            "release",
+            ".rustc_info.json",
+            "CACHEDIR.TAG",
+            "tmp"
+          ],
+          "rustc_info": {
+            "rustc_fingerprint": 1960962309596169740,
+            "rustc_version_strings": [],
+            "sha256": "01f9b23a62320abb28e1dc0b758d2106615c7207f9abfe6fbee826bd9a2dae95"
+          },
+          "target": "/home/qian-qi/chain-confirmation-target-20261125"
+        },
+        {
+          "matching_native_files": [],
+          "native_matches_truncated": false,
+          "root_entries_truncated": true,
+          "root_entry_names": [
+            "baseline-clean.log",
+            "reverse-check.log",
+            "canonical-plan.log",
+            "strict-clippy-all-features.log",
+            "crypto-all-lib.preflight.stderr",
+            "strict-clippy-all-features.preflight.stdout",
+            "repository.preflight.stdout",
+            "source-negative.preflight.stdout",
+            "policy-vectors.preflight.stderr",
+            "node-all-lib.log",
+            "apply-check.log",
+            "node-all-lib.preflight.stderr",
+            "apply.log",
+            "FORMATTED.patch",
+            "format.log",
+            "apply-check.preflight.stdout",
+            "canonical-plan.preflight.stdout",
+            "node-all-lib.preflight.stdout",
+            "policy-vectors.log",
+            "apply-check.preflight.stderr",
+            "repository.preflight.stderr",
+            "source-negative.log",
+            "repository.log",
+            "apply.preflight.stdout",
+            "reverse.log",
+            "reverse-check.preflight.stdout",
+            "locked-graph.log",
+            "apply.preflight.stderr",
+            "crypto-all-lib.preflight.stdout",
+            "strict-clippy-all-features.preflight.stderr"
+          ],
+          "rustc_info": null,
+          "target": "/home/qian-qi/chain-confirmation-r21-target-fixture-20261125"
+        },
+        {
+          "matching_native_files": [],
+          "native_matches_truncated": false,
+          "root_entries_truncated": false,
+          "root_entry_names": [
+            ".rustc_info.json",
+            "CACHEDIR.TAG",
+            "debug"
+          ],
+          "rustc_info": {
+            "rustc_fingerprint": 17892636044558645490,
+            "rustc_version_strings": [],
+            "sha256": "79c0cb4979cd166cd96834b18d7823cc2245121c87f25eeb379f37855fbb0135"
+          },
+          "target": "/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1/target"
+        },
+        {
+          "matching_native_files": [],
+          "native_matches_truncated": false,
+          "root_entries_truncated": false,
+          "root_entry_names": [
+            ".rustc_info.json",
+            "CACHEDIR.TAG",
+            "debug"
+          ],
+          "rustc_info": {
+            "rustc_fingerprint": 17892636044558645490,
+            "rustc_version_strings": [],
+            "sha256": "79c0cb4979cd166cd96834b18d7823cc2245121c87f25eeb379f37855fbb0135"
+          },
+          "target": "/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1/target"
+        }
+      ],
+      "test_started": false
+    },
+    "status": {
+      "at_unix_ms": 1796224927569,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a237594311-e37d-7c3",
+      "launch_nonce": "bb75612f6234264e4766286025f0efbe",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2432,
+          "stored": 2432
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 2432,
+    "stdout_text": "{\"build_started\": false, \"scope\": \"four exact observed cache roots; native profiles and immediate target triples\", \"targets\": [{\"matching_native_files\": [], \"native_matches_truncated\": false, \"root_entries_truncated\": false, \"root_entry_names\": [\"release\", \".rustc_info.json\", \"CACHEDIR.TAG\", \"tmp\"], \"rustc_info\": {\"rustc_fingerprint\": 1960962309596169740, \"rustc_version_strings\": [], \"sha256\": \"01f9b23a62320abb28e1dc0b758d2106615c7207f9abfe6fbee826bd9a2dae95\"}, \"target\": \"/home/qian-qi/chain-confirmation-target-20261125\"}, {\"matching_native_files\": [], \"native_matches_truncated\": false, \"root_entries_truncated\": true, \"root_entry_names\": [\"baseline-clean.log\", \"reverse-check.log\", \"canonical-plan.log\", \"strict-clippy-all-features.log\", \"crypto-all-lib.preflight.stderr\", \"strict-clippy-all-features.preflight.stdout\", \"repository.preflight.stdout\", \"source-negative.preflight.stdout\", \"policy-vectors.preflight.stderr\", \"node-all-lib.log\", \"apply-check.log\", \"node-all-lib.preflight.stderr\", \"apply.log\", \"FORMATTED.patch\", \"format.log\", \"apply-check.preflight.stdout\", \"canonical-plan.preflight.stdout\", \"node-all-lib.preflight.stdout\", \"policy-vectors.log\", \"apply-check.preflight.stderr\", \"repository.preflight.stderr\", \"source-negative.log\", \"repository.log\", \"apply.preflight.stdout\", \"reverse.log\", \"reverse-check.preflight.stdout\", \"locked-graph.log\", \"apply.preflight.stderr\", \"crypto-all-lib.preflight.stdout\", \"strict-clippy-all-features.preflight.stderr\"], \"rustc_info\": null, \"target\": \"/home/qian-qi/chain-confirmation-r21-target-fixture-20261125\"}, {\"matching_native_files\": [], \"native_matches_truncated\": false, \"root_entries_truncated\": false, \"root_entry_names\": [\".rustc_info.json\", \"CACHEDIR.TAG\", \"debug\"], \"rustc_info\": {\"rustc_fingerprint\": 17892636044558645490, \"rustc_version_strings\": [], \"sha256\": \"79c0cb4979cd166cd96834b18d7823cc2245121c87f25eeb379f37855fbb0135\"}, \"target\": \"/tmp/hepta-chain-6523704f97df-native-loader-offline-attempt-1/target\"}, {\"matching_native_files\": [], \"native_matches_truncated\": false, \"root_entries_truncated\": false, \"root_entry_names\": [\".rustc_info.json\", \"CACHEDIR.TAG\", \"debug\"], \"rustc_info\": {\"rustc_fingerprint\": 17892636044558645490, \"rustc_version_strings\": [], \"sha256\": \"79c0cb4979cd166cd96834b18d7823cc2245121c87f25eeb379f37855fbb0135\"}, \"target\": \"/tmp/hepta-chain-6523704f97df-selected-pft-binding-offline-attempt-1/target\"}], \"test_started\": false}\n"
+  },
+  "host_configuration_mutated": false,
+  "mac": {
+    "env": {
+      "CARGO_HOME": null,
+      "CARGO_TARGET_DIR": null,
+      "RUSTUP_HOME": null
+    },
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "scope": "configured mac host; platform alone cannot satisfy the unchanged Linux cgroup fixture"
+  },
+  "native_build_started": false,
+  "old_node_log_prefix": {
+    "chunk_sha256": "5340cf7fdf6c8a2b98a8c04c89eb87d65694bbccbe2fc8526eaa5b0896a7fd64",
+    "complete": false,
+    "historical_compile_wall_text": "10m 01s",
+    "observed_chunk_bytes": 4096,
+    "offset": 0,
+    "path": "/home/qian-qi/chain-confirmation-r21-target-fixture-20261125/node-all-lib.log",
+    "this_is_not_a_current_build_estimate": true,
+    "total_file_bytes": 2715304,
+    "whole_file_sha256": null
+  },
+  "old_unknown_jobs_touched": false,
+  "pressure_test_started": false,
+  "reviewed_commit": "62d4fdd31df9e19d9801d988c469eb517b12cf57",
+  "rustc_cache_file": {
+    "bytes": 1042,
+    "complete": true,
+    "path": "/home/qian-qi/chain-confirmation-target-20261125/.rustc_info.json",
+    "sha256": "01f9b23a62320abb28e1dc0b758d2106615c7207f9abfe6fbee826bd9a2dae95"
+  },
+  "schema": "trnm-physical-arbitration-readiness-observation-v1",
+  "service_qualification": false
+}
