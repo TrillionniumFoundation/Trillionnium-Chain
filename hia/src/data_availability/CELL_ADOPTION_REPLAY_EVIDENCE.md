@@ -55,3 +55,14 @@ Adopt consumes the candidate's first byte (81), while original Defer consumes
 the predecessor's first byte (21). A candidate input against the deferred
 owner still invokes no callback. These are actual callback bytes from the
 original complete held version, not model inference or a trainer NoUpdate.
+
+A distinct `python3 -B -m hia.tests.cell_adoption_replay_direct` opt-in
+fixture uses the existing dynamically qualified Direct stock module and isolated
+worker rather than statically linking its object. The temporary original
+selected callback fixture sends only the bounded raw replay record over
+private anonymous pipes and consumes a sequenced typed status after checking
+the independent original result. The original owner retains the database,
+its selection guard, and all task timing. The fixture has bounded record
+counts/lengths and a separate supervisor, and passes no database/path/FD to
+the native worker. It does not change the Selfhost link or any mandatory
+workflow, production routing, or authority.
