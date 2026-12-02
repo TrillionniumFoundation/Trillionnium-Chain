@@ -8,6 +8,14 @@
         ]
       }
     ],
+    "src/node/sqlite_canonical_object.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      }
+    ],
     "src/node/reorg_lifecycle_selection.hepta": [
       {
         "source": "src/release_bundle/artifact_header.hepta",

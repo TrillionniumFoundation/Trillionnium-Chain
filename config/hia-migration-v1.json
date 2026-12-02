@@ -1679,6 +1679,19 @@
       ]
     },
     {
+      "id": "node/sqlite-canonical-object",
+      "node_integration_complete": false,
+      "scope": "Private HIA semantic construction of bounded shallow canonical SQLite JSON objects with strict UTF-8 ordered unescaped keys and typed null/bool/i64/u64 leaves on the original held Legacy and authenticated row cache miss. Rust owns State and typed projection materialization; unsupported values retain original Serde and byte equality. No SQL, owner, writes or state/root authority moved.",
+      "source": "hia/src/node/sqlite_canonical_object.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_sqlite_canonical_object.rs",
+        "hia/tests/sqlite_canonical_object_probe.py",
+        "hia/tests/sqlite_canonical_object_worker.py"
+      ]
+    },
+    {
       "id": "node/sqlite-canonical-scalar",
       "node_integration_complete": false,
       "scope": "Private HIA typed construction of canonical null, booleans and bounded signed or unsigned integers on the original held Legacy and authenticated SQLite row cache miss. Other representations keep the original Serde and canonical equality path; native binding failures stop instead of falling back. No SQL, state/root validation, write or durable authority moved.",
