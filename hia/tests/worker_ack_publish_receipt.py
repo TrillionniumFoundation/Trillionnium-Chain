@@ -11,6 +11,10 @@ ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"hia/src/worker_agent/ack_publish_receipt.hepta"
 VERDICT=SOURCE.with_name("ack_flush_verdict.hepta")
 INGRESS=ROOT/"hia/src/types/request_status.hepta"
+CAS=ROOT/"hia/src/crypto/sha256.hepta"
+CAS_RUST=Path(__file__).with_name("rust_worker_ingress_cas.rs")
+CAS_TEST="flush_submission::hia_worker_original_ingress_cas_owner"
+CAS_JOURNAL=Path("trillionnium/crates/trnm-worker-agent/src/worker_journal.rs")
 INGRESS_RUST=Path(__file__).with_name("rust_worker_ack_ingress.rs")
 INGRESS_TEST="flush_submission::hia_worker_original_ack_ingress_owner"
 RUST=Path(__file__).with_name("rust_worker_ack_publish_receipt.rs")
@@ -86,8 +90,38 @@ def prepare(root):
     splice=site.replace(old,new)
     if splice.replace(new,old)!=site:
         raise ValueError("unexpected frozen ingress edit")
-    target.write_bytes(raw[:start]+before+splice+tail+raw[end:first]+edited+raw[last:]+
-                       RUST.read_bytes()+INGRESS_RUST.read_bytes())
+    save=b"save_ingress_snapshot(ingress_file, &ingress)?;"
+    fixture_save=b"hia_cas_fixture_save(ingress_file, &ingress)?;"
+    if splice.count(save)!=1 or fixture_save in splice:
+        raise ValueError("frozen original ingress save binding changed")
+    frozen_save=splice.replace(save,fixture_save)
+    if frozen_save.replace(fixture_save,save)!=splice:
+        raise ValueError("unexpected frozen ingress save edit")
+    # Only replace the SHA of the actual locked original reread in replace().
+    # Initial digest, lock, read, equality, encoding and atomic write stay old.
+    journal=root/CAS_JOURNAL
+    raw_journal=journal.read_bytes()
+    if raw_journal!=(ROOT/CAS_JOURNAL).read_bytes():
+        raise ValueError("frozen original locked journal differs")
+    jstart=raw_journal.index(b"pub(crate) fn replace<T: Serialize>(")
+    jend=raw_journal.index(b"\nfn lock_snapshot(",jstart)
+    owner=raw_journal[jstart:jend]
+    old_sha=b"    use sha2::{Digest, Sha256};\n"
+    old_read=b"    let current: [u8; 32] = Sha256::digest(read_raw(path)?).into();\n"
+    new_read=b"    let current = crate::flush_submission::hia_cas_locked_digest(&read_raw(path)?);\n"
+    if owner.count(old_sha)!=1 or owner.count(old_read)!=1 or new_read in owner:
+        raise ValueError("frozen original locked digest binding changed")
+    if not (owner.index(b"let bytes = encode(records)?;") <
+            owner.index(b"let _guard = lock_snapshot(path)?;") < owner.index(old_read) <
+            owner.index(b"current == expected_digest") < owner.index(b"atomic_write(path, &bytes)")):
+        raise ValueError("frozen original compare/replace ordering changed")
+    rewritten=owner.replace(old_read,new_read).replace(old_sha,b"",1)
+    if rewritten.replace(new_read,old_read).replace(b"    let bytes = encode(records)?;",old_sha+
+            b"    let bytes = encode(records)?;",1)!=owner:
+        raise ValueError("unexpected frozen locked digest edit")
+    journal.write_bytes(raw_journal[:jstart]+rewritten+raw_journal[jend:])
+    target.write_bytes(raw[:start]+before+frozen_save+tail+raw[end:first]+edited+raw[last:]+
+                       RUST.read_bytes()+INGRESS_RUST.read_bytes()+CAS_RUST.read_bytes())
 
 def cfg(binary,mode,test=TEST):
     environment={k:v for k,v in os.environ.items() if k not in (
@@ -107,9 +141,10 @@ def marker(line,prefix,test=TEST):
 def passed(stdout):
     return b"running 1 test\n" in stdout and b"1 passed; 0 failed" in stdout
 
-def capture(binary,root,verdict=False,ingress=False):
-    test=INGRESS_TEST if ingress else TEST
-    argv,env=cfg(binary,"ingress-capture" if ingress else ("verdict-capture" if verdict else "capture"),test)
+def capture(binary,root,verdict=False,ingress=False,cas=False):
+    test=CAS_TEST if cas else (INGRESS_TEST if ingress else TEST)
+    mode="cas-capture" if cas else ("ingress-capture" if ingress else ("verdict-capture" if verdict else "capture"))
+    argv,env=cfg(binary,mode,test)
     got=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if got.returncode or got.stderr or len(got.stdout)>128*1024 or not passed(got.stdout):
         raise ValueError((got.stdout+got.stderr)[-4000:].decode(errors="replace"))
@@ -119,13 +154,23 @@ def capture(binary,root,verdict=False,ingress=False):
     expected=[bytes.fromhex(x[3:].decode()) for x in rows if x.startswith(b"IN ")]
     own=[x for x in rows if x.startswith(b"OUT ")]
     details=[x for x in got.stdout.splitlines() if x.startswith(b"[ack] ")]
-    frame_count,case_count,detail_count,fallback=(13,6,4,b"FALLBACK 78") if ingress else (
-        (7,7,7,None) if verdict else (10,4,4,b"FALLBACK 8193"))
+    frame_count,case_count,detail_count,fallback=(6,2,1,None) if cas else (
+        (13,6,4,b"FALLBACK 78") if ingress else ((7,7,7,None) if verdict else (10,4,4,b"FALLBACK 8193")))
     fallbacks=[x for x in rows if x.startswith(b"FALLBACK ")]
     if (len(expected)!=frame_count or len(own)!=case_count or
             len(details)!=detail_count or fallbacks!=([fallback] if fallback else [])
             or any(not x for x in expected)):
         raise ValueError("fixed original publication counts mismatch")
+    if cas:
+        records=[x for x in rows if x.startswith(b"WIN ")]
+        if (len(records)!=1 or bytes.fromhex(records[0][4:].decode())!=expected[5]
+                or own[0].split(b":")[1]!=hashlib.sha256(expected[2]).hexdigest().encode()
+                or own[1].split(b":")[-1]!=hashlib.sha256(expected[5]).hexdigest().encode()
+                or own[1].split(b":")[1]==own[1].split(b":")[-1]
+                or expected[2]==expected[5] or any(len(expected[i])>4096 for i in (2,5))
+                or [frame[:5] for i,frame in enumerate(expected) if i not in (2,5)]!=
+                   [b"RQS1\x00",b"RQS1\x02",b"RQS1\x00",b"RQS1\x02"]):
+            raise ValueError("frozen original competitor/reread receipts differ")
     return rows,expected,details
 
 def ask(native,raw,seconds):
@@ -174,11 +219,27 @@ def ask_ingress(native,raw,seconds):
     return result.arguments[1][:len(expected)]
 
 
-def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False):
-    test=INGRESS_TEST if ingress else TEST
-    argv,env=cfg(binary,"ingress-native" if ingress else ("verdict-native" if verdict else "native"),test)
-    kind_expected=b"I" if ingress else (b"V" if verdict else b"P")
-    native_ask=ask_ingress if ingress else (ask_verdict if verdict else ask)
+def ask_locked_sha(native,raw,seconds):
+    if not 1<=len(raw)<=4096:
+        raise ValueError("out-of-domain frozen owned journal snapshot")
+    out=b"\xa5"*37
+    scratch=b"\xc7"*1093
+    result=native.call("f0",(raw,out,scratch),timeout=seconds).require_returned()
+    original,digest,work=result.arguments
+    if (result.value!=32 or original!=raw or digest[32:]!=out[32:]
+            or work[1088:]!=scratch[1088:] or digest[:32]!=hashlib.sha256(raw).digest()):
+        raise ValueError("original locked snapshot native SHA or canaries differ")
+    return digest[:32]
+
+
+def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False,cas_native=None):
+    cas=cas_native is not None
+    test=CAS_TEST if cas else (INGRESS_TEST if ingress else TEST)
+    mode="cas-native" if cas else ("ingress-native" if ingress else ("verdict-native" if verdict else "native"))
+    argv,env=cfg(binary,mode,test)
+    kinds=(b"I",b"I",b"H",b"I",b"I",b"H") if cas else (
+        (b"I" if ingress else (b"V" if verdict else b"P"),)*len(expected))
+    native_ask=ask_ingress if ingress or cas else (ask_verdict if verdict else ask)
     end=time.monotonic()+30
     def remaining():
         left=end-time.monotonic()
@@ -219,12 +280,15 @@ def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False):
                                 seq,kind,length,digest,body=request.split(b":")
                                 frame=bytes.fromhex(body.decode())
                                 i=len(live)
-                                if (i>=len(expected) or seq!=str(i).encode() or kind!=kind_expected
+                                if (i>=len(expected) or seq!=str(i).encode() or kind!=kinds[i]
                                         or frame!=expected[i] or len(frame)>8193
                                         or length!=str(len(frame)).encode() or frame.hex().encode()!=body
                                         or hashlib.sha256(frame).hexdigest().encode()!=digest):
                                     raise ValueError("unexpected fresh publication request")
-                                answer=native_ask(native,frame,min(3,remaining()))
+                                if kind==b"H":
+                                    answer=ask_locked_sha(cas_native,frame,min(3,remaining()))
+                                else:
+                                    answer=native_ask(native,frame,min(3,remaining()))
                                 remaining()
                                 reply=b":".join((seq,kind,digest,answer.hex().encode()))+b"\n"
                                 if os.write(child.stdin.fileno(),reply)!=len(reply):
@@ -250,6 +314,7 @@ def verify(binary,root):
     rows,expected,details=capture(binary,root)
     vr,vf,vd=capture(binary,root,True)
     ir,ifr,idetail=capture(binary,root,ingress=True)
+    cr,cf,cd=capture(binary,root,cas=True)
     for stock in ("direct","selfhost"):
         with NativeModule(SOURCE,byte_exports=("f0",),backend=stock) as native:
             evidence=drive(binary,root,rows,expected,details,native)
@@ -287,3 +352,8 @@ def verify(binary,root):
             evidence=drive(binary,root,ir,ifr,idetail,native,ingress=True)
             print(f"{stock} ack_ingress={native.artifact_sha256} own_file_cases=6 "
                   f"native_requests=13 fallback=1 durable_prefix_errors=2 trace_sha256={evidence}",flush=True)
+            with NativeModule(CAS,byte_exports=("f0",),backend=stock) as digest:
+                trace=drive(binary,root,cr,cf,cd,native,cas_native=digest)
+                print(f"{stock} ack_ingress_locked_sha={digest.artifact_sha256} "
+                      f"accepted=1 stale_refused=1 ordered_status_requests=4 locked_digest_requests=2 "
+                      f"trace_sha256={trace}",flush=True)

@@ -815,11 +815,13 @@
     {
       "id": "crypto/sha256",
       "node_integration_complete": false,
-      "scope": "SHA-256 for at most 1 MiB input",
+      "scope": "SHA-256 for at most 1 MiB input. Both stocks also supply the bounded raw reread digest in private frozen Worker ingress compare/replace after its existing locked file read; original initial Rust digest, comparison, file update and locking remain authoritative.",
       "source": "hia/src/crypto/sha256.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_crypto.py"
+        "hia/tests/test_crypto.py",
+        "hia/tests/rust_worker_ingress_cas.rs",
+        "hia/tests/worker_ack_publish_receipt.py"
       ]
     },
     {

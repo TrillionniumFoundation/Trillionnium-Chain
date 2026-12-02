@@ -19,7 +19,7 @@ fn hia_ack_fixture_run(adapter:&str,args:&[String],retries:u32,backoff:u64,timeo
 #[cfg(test)]
 fn hia_ack_publish_stage(current:Option<String>,prior:Option<String>,rc:i32)->Option<String>{
     let Ok(mode)=std::env::var("TRNM_TEST_ACK_PUBLISH") else{return stage_tx_hash_for_ack(current,prior,rc);};
-    if mode.starts_with("verdict-") || mode.starts_with("ingress-"){return stage_tx_hash_for_ack(current,prior,rc);}
+    if mode.starts_with("verdict-") || mode.starts_with("ingress-") || mode.starts_with("cas-"){return stage_tx_hash_for_ack(current,prior,rc);}
     let mut choose=vec![0]; choose.extend(rc.to_le_bytes());
     choose.extend([u8::from(current.is_some()),u8::from(prior.is_some())]);
     fn report(raw:&[u8]){println!("HIA_ACK_PUB_IN {}",hex::encode(raw));}

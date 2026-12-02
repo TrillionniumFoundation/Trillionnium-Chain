@@ -5,7 +5,7 @@ fn hia_worker_ingress_transition(current: &str, to: trnm_types::RequestStatus) -
     let Ok(mode)=std::env::var("TRNM_TEST_ACK_PUBLISH") else {
         return transition_request_status(current,to);
     };
-    if !matches!(mode.as_str(),"ingress-capture"|"ingress-native") {
+    if !matches!(mode.as_str(),"ingress-capture"|"ingress-native"|"cas-capture"|"cas-native") {
         return transition_request_status(current,to);
     }
     if current.len()>64 {
@@ -39,7 +39,7 @@ fn hia_worker_ingress_transition(current: &str, to: trnm_types::RequestStatus) -
         (word(8),u8::try_from(word(16)).unwrap(),display)
     }
     let parse=request(0,0,0,current);
-    if mode=="ingress-capture" {
+    if matches!(mode.as_str(),"ingress-capture"|"cas-capture") {
         let original=transition_request_status(current,to);
         if let Ok(from)=RequestStatus::parse(current) {request(2,code(from),target,"");}
         return original;
