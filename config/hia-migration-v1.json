@@ -1691,7 +1691,7 @@
     {
       "id": "node/sqlite-canonical-object",
       "node_integration_complete": false,
-      "scope": "Private HIA semantic construction of bounded shallow canonical SQLite JSON objects with strict UTF-8 ordered unescaped keys and typed null/bool/i64/u64 leaves on the original held Legacy and authenticated row cache miss. Rust owns State and typed projection materialization; unsupported values retain original Serde and byte equality. No SQL, owner, writes or state/root authority moved. On fixture-armed Auth historical reads, the original authenticated delta visitor can supply the same bounded typed after value to historical replay, without repeating that decode or touching raw consumers.",
+      "scope": "Private HIA semantic construction of bounded shallow canonical SQLite JSON objects with strict UTF-8 ordered unescaped keys and typed null/bool/i64/u64 leaves on the original held Legacy and authenticated row cache miss. Rust owns State and typed projection materialization; unsupported values retain original Serde and byte equality. No SQL, owner, writes or state/root authority moved. On fixture-armed Auth historical reads, the original authenticated delta visitor can supply the same bounded typed after value to historical replay, without repeating that decode or touching raw consumers. Separately, original AuthV1 archive publication consumes bounded held typed objects directly before original account grammar and tree writes under the same specified SQLite transaction, with exact original post-write rollback and cold fork parity.",
       "source": "hia/src/node/sqlite_canonical_object.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1702,7 +1702,9 @@
         "hia/tests/rust_sqlite_historical_after.rs",
         "hia/tests/sqlite_historical_after_probe.py",
         "hia/tests/rust_sqlite_authenticated_replay_carry.rs",
-        "hia/tests/sqlite_authenticated_replay_carry.py"
+        "hia/tests/sqlite_authenticated_replay_carry.py",
+        "hia/tests/rust_sqlite_auth_archive_body.rs",
+        "hia/tests/sqlite_auth_archive_body_probe.py"
       ]
     },
     {
