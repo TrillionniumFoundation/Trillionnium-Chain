@@ -8,6 +8,11 @@ on:
       - scripts/ci/worker_original_owner_diagnostic.py
       - scripts/ci/worker_owner_live_diagnostic.py
       - scripts/ci/worker_owner_live_overlay.rs
+      - scripts/ci/worker_owner_native_lockstep.py
+      - scripts/ci/bootstrap_native_hia_compiler.sh
+      - hia/components.json
+      - hia/toolchain.lock.json
+      - hia/src/codec/json_primitives.hepta
       - hia/src/worker_agent/adapter_tx_receipt.hepta
       - trillionnium/Cargo.lock
       - trillionnium/crates/trnm-worker-agent/**
@@ -96,5 +101,19 @@ jobs:
         with:
           name: worker-live-replay-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/worker-live-replay.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Run live parent-owned native calls after original child collection
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LOCKSTEP_REPORT: ${{ runner.temp }}/worker-native-lockstep.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_owner_native_lockstep.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-native-lockstep-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-native-lockstep.txt
           if-no-files-found: error
           retention-days: 7

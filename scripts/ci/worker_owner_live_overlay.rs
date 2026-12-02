@@ -3,11 +3,33 @@
 fn hia_test_worker_pick(tag: &str, text: &str) -> Option<String> {
     use std::io::{BufRead, Read};
     let Ok(mode) = std::env::var("TRNM_WORKER_LIVE_TEST") else { return parse_tx_hash(text); };
-    assert!(mode == "capture" || mode == "replay");
+    assert!(mode == "capture" || mode == "replay" || mode == "lockstep");
     let fingerprint = hex::encode(Sha256::digest(text.as_bytes()));
     let input = if text.len() <= 8192 { hex::encode(text.as_bytes()) } else { String::new() };
     let value = if mode == "capture" || text.len() > 8192 {
         parse_tx_hash(text)
+    } else if mode == "lockstep" {
+        use std::io::Write;
+        use std::sync::atomic::{AtomicU32, Ordering};
+        static SEQUENCE: AtomicU32 = AtomicU32::new(0);
+        let id = SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        assert!(id < 16, "too many Worker native requests");
+        {
+            let mut out = std::io::stdout().lock();
+            writeln!(out, "HIA_WORKER_REQUEST {id}:{tag}:{}:{fingerprint}:{input}", text.len()).unwrap();
+            out.flush().unwrap();
+        }
+        let mut line = String::new();
+        std::io::stdin().lock().take(240).read_line(&mut line).unwrap();
+        let echo = format!("{id}:{tag}:{fingerprint}:");
+        let value = line.strip_suffix('\n').unwrap().strip_prefix(&echo).unwrap();
+        if value.is_empty() {
+            None
+        } else {
+            assert!((8..=128).contains(&value.len()));
+            assert!(value.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)));
+            Some(value.to_owned())
+        }
     } else {
         assert_eq!(mode, "replay");
         let mut line = String::new();
