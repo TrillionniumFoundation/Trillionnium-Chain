@@ -25,6 +25,7 @@ from hia.tests import sqlite_auth_pending_rcl_probe as auth_pending_rcl
 from hia.tests import sqlite_auth_cancelled_rcl_probe as auth_cancelled_rcl
 from hia.tests import sqlite_auth_rcl_composed_probe as auth_rcl_composed
 from hia.tests import sqlite_auth_persistence_smh_probe as auth_persistence_smh
+from hia.tests import sqlite_auth_delta_root_probe as auth_delta_root
 from hia.tests import sqlite_authenticated_replay_carry as auth_carry
 from hia.tests import sqlite_state_row_checks_probe as row_checks
 from hia.tests import node_next_nonce_projection_probe as nonce_projection
@@ -103,6 +104,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             self.assertEqual(original_auth, (fixed.ROOT / auth_carry.AUTH).read_bytes())
             changed_auth = auth_carry.instrument_auth(original_auth)
             changed_auth = auth_archive_body.instrument_auth(changed_auth)
+            changed_auth = changed_auth + b"\n#[cfg(test)]\n" + auth_delta_root.DRIVER.read_bytes()
             auth_source.write_bytes(changed_auth)
             archive_source = workspace / auth_archive_body.ARCHIVE
             original_archive = archive_source.read_bytes()
@@ -130,6 +132,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             legacy_activation_kda.verify(self, workspace, binary, base_env)
             auth_archive_body.verify(self, workspace, binary, base_env)
             auth_persistence_smh.verify(self, workspace, binary, base_env)
+            auth_delta_root.verify(self, workspace, binary, base_env)
             auth_terminal_rcl.verify(self, workspace, binary, base_env)
             auth_pending_rcl.verify(self, workspace, binary, base_env)
             auth_cancelled_rcl.verify(self, workspace, binary, base_env)
