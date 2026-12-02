@@ -1708,7 +1708,7 @@
     {
       "id": "node/sqlite-auth-delta-tuple-json",
       "node_integration_complete": false,
-      "scope": "Bounded exact serde Json encoding of an original typed Auth Delta tuple from ABR1 ROW bytes. Strict UTF8 and key escaping, paired Option byte arrays, aggregate 4096 cap and staged refusal. Private original writer qualification consumes the HIA bytes in ADR1 before the original Record write, with whole-original fallback and independent cold original verification. No SQLite owner or production activation.",
+      "scope": "Bounded exact serde Json encoding of an original typed Auth Delta tuple from ABR1 ROW bytes. Strict UTF8 and key escaping, paired Option byte arrays, aggregate 4096 cap and staged refusal. Private original writer qualification consumes the HIA bytes in the same-process fixed ADR1 fold before the original Record write, with whole-original fallback and independent cold original verification. No SQLite owner or production activation.",
       "source": "hia/src/node/sqlite_delta_tuple_json.hepta",
       "state": "native-kernel-implemented",
       "tests": [

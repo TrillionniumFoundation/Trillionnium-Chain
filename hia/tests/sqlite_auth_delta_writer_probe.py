@@ -9,6 +9,11 @@ from hia.tests.sqlite_auth_delta_root_probe import SOURCE
 from hia.tests.sqlite_auth_borrowed_rows_probe import SOURCE as ABR_SOURCE, PINS as ABR_PINS
 from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as DTR_SOURCE
 
+ADR_SHA="47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7"
+ADR_PINS={
+    "direct":"3dd6fee7f0ed19ce8720f6cc546823821dd3bf9ee84a78dc10117501722bd79e",
+    "selfhost":"1ab8b5badb969e94ab4fc3f5117aadd5a9f1e55efa3b837a3777673deafe4f76",
+}
 DTR_SHA="ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4"
 DTR_PINS={
     "direct":"5ca38c82c2c987778ce05a49765d1fc3839111dfbf94ea05a36720b5a437b66b",
@@ -77,7 +82,8 @@ def verify(test, workspace, binary, env):
         marker = b"HIA_AUTH_ADR_WRITER "
         return [line.partition(marker)[2] for line in p.stdout.splitlines() if marker in line]
 
-    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_'))}
+    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_','TRNM_TEST_LINKED_ADR1_'))
+             and k not in {'LD_PRELOAD','LD_AUDIT','LD_LIBRARY_PATH'}}
     expected = [b"exact-durable-record-early-late-cancel-cold"]
     test.assertEqual(run(FALLBACK,clean), [])
     test.assertEqual(run('store::native_authenticated::private_auth_composition_keeps_whole_original_fallback',clean),[])
@@ -93,7 +99,9 @@ def verify(test, workspace, binary, env):
             test.assertEqual(run(SELECT,wrong),[b"bad-pin-rollback-cold-original-retry"])
             with (NativeModule(ABR_SOURCE,backend=backend,byte_exports=("f0",)) as abr,
                   NativeModule(DTR_SOURCE,backend=backend,byte_exports=("f0",)) as dtr):
-                modules = (abr,dtr)
+                modules = (abr,dtr,native)
+                test.assertEqual(native.artifact_sha256,ADR_PINS[backend])
+                test.assertEqual(sha256(SOURCE.read_bytes()).hexdigest(),ADR_SHA)
                 test.assertEqual(sha256(DTR_SOURCE.read_bytes()).hexdigest(),DTR_SHA)
                 test.assertEqual(abr.artifact_sha256,ABR_PINS[backend])
                 test.assertEqual(dtr.artifact_sha256,DTR_PINS[backend])
@@ -109,18 +117,23 @@ def verify(test, workspace, binary, env):
                         test.assertEqual(native_module.receipt["chain_migration"]["backend"],backend)
                         test.assertEqual(sha256(library.read_bytes()).hexdigest(),native_module.artifact_sha256)
                 verify_pins()
-                composed={**armed,"TRNM_TEST_DTR_WRITER_IMAGE":str(dtr.library),
+                composed={**clean,"TRNM_TEST_LINKED_ADR1_IMAGE":str(native.library),
+                          "TRNM_TEST_LINKED_ADR1_SHA":native.artifact_sha256,"TRNM_TEST_DTR_WRITER_IMAGE":str(dtr.library),
                           "TRNM_TEST_DTR_WRITER_SHA":dtr.artifact_sha256,
                           "TRNM_TEST_DTR_WRITER_ABR_IMAGE":str(abr.library),
                           "TRNM_TEST_DTR_WRITER_ABR_SHA":abr.artifact_sha256}
-                test.assertEqual(run(SELECT,composed),[b"exact-abr-dtr-adr-record-cold"])
+                test.assertEqual(run(SELECT,composed),[b"exact-abr-dtr-adr-linked-record-cold"])
                 test.assertEqual(run(SELECT,{**composed,"TRNM_TEST_DTR_WRITER_SHA":"0"*64,
                                             "TRNM_TEST_DTR_WRITER_BAD":"1"}),
                                  [b"dtr-bad-pin-rollback-cold-original-retry"])
+                test.assertEqual(run(SELECT,{**composed,"TRNM_TEST_LINKED_ADR1_SHA":"0"*64,
+                                            "TRNM_TEST_LINKED_ADR1_BAD":"1"}),
+                                 [b"adr1-linked-bad-pin-rollback-cold-original-retry"])
                 verify_pins()
+                test.assertEqual(sha256(SOURCE.read_bytes()).hexdigest(),ADR_SHA)
                 test.assertEqual(sha256(DTR_SOURCE.read_bytes()).hexdigest(),DTR_SHA)
                 print(f"Original Auth ABR/DTR/ADR Record {backend}: native tuple bytes consumed by "
-                      f"native old fold; same original transaction and cold readback",flush=True)
+                      f"same-process linked fold; same original transaction and cold readback",flush=True)
             print(f"Original Auth Record root writer {backend}: actual admission, first/final original "
                   f"cancellation, cold independent verification and pin rollback; image={native.artifact_sha256}",
                   flush=True)

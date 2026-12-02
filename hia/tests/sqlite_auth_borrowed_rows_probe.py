@@ -7,6 +7,7 @@ import subprocess
 from hia.tests.native_support import NativeModule
 from hia.tests.sqlite_auth_borrowed_rows_structure_probe import SOURCE
 from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as TUPLE_SOURCE
+from hia.tests.sqlite_auth_delta_root_probe import SOURCE as ADR_SOURCE
 
 TEST = Path(__file__).with_name("rust_sqlite_auth_borrowed_rows_test.rs")
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,7 +64,7 @@ def instrument_boundary(workspace):
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod private_auth_abr1_fixture;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture};
+pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture,PrivateAuthAdrFixture};
 """
     section=b'[dependencies]\n'
     pinned=section+b'sha2 = "=0.10.9"\n'
@@ -79,12 +80,17 @@ pub use private_auth_abr1_fixture::{PrivateAuthAbr1Fixture,PrivateAuthDtrFixture
     tuple_source=TUPLE_SOURCE.read_bytes()
     if sha256(tuple_source).hexdigest()!="ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4":
         raise ValueError("fixed DTR HIA source differs")
-    for new in (leaf,source_leaf,tuple_leaf):
+    adr_leaf=workspace/NODE_STORE/"adr1_private_fixture_source.hepta"
+    adr_source=ADR_SOURCE.read_bytes()
+    if sha256(adr_source).hexdigest()!="47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7":
+        raise ValueError("fixed ADR source differs")
+    for new in (leaf,source_leaf,tuple_leaf,adr_leaf):
         if new.exists() or new.is_symlink():
             raise ValueError("fixed ABR1 clone leaf already exists")
     leaf.write_bytes(BOUNDARY_LEAF.read_bytes())
     source_leaf.write_bytes(source)
     tuple_leaf.write_bytes(tuple_source)
+    adr_leaf.write_bytes(adr_source)
     path.write_bytes(lib+fixed)
     (workspace/manifest_rel).write_bytes(changed)
 

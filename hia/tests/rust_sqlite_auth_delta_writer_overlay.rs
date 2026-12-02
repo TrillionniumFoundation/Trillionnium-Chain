@@ -84,6 +84,52 @@ mod adra_writer {
         }
     }
 
+    mod linked {
+        use super::*;
+    // This Node test code stays within the original forbid(unsafe_code).
+    type AdrMapping = trnm_sqlite_io_boundary::PrivateAuthAdrFixture;
+    #[derive(Clone)]
+    pub(in crate::store) struct AdrLinked(std::rc::Rc<AdrMapping>);
+    const SOURCE: &[u8] = include_bytes!("adr1_private_fixture_source.hepta");
+    const SOURCE_PIN: &str = "47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7";
+    const DIRECT_PIN: &str = "3dd6fee7f0ed19ce8720f6cc546823821dd3bf9ee84a78dc10117501722bd79e";
+    const SELFHOST_PIN: &str = "1ab8b5badb969e94ab4fc3f5117aadd5a9f1e55efa3b837a3777673deafe4f76";
+    fn protocol() -> Error { Error::from("PRIVATE_AUTH_ADR1_ABI").local_integrity() }
+    fn pin() -> Error { Error::from("PRIVATE_AUTH_ADR1_ARTIFACT").local_integrity() }
+    impl AdrLinked {
+        pub(in crate::store) fn open(path: &std::path::Path, expected: &str) -> Result<Self> {
+            use sha2::{Digest,Sha256};
+            use std::io::Read;
+            use std::os::unix::fs::OpenOptionsExt;
+            const MAX_IMAGE: u64 = 1 << 20;
+            if !matches!(expected,DIRECT_PIN|SELFHOST_PIN)
+               || format!("{:x}",Sha256::digest(SOURCE)) != SOURCE_PIN
+               || path.file_name().and_then(|x| x.to_str()) != Some("module.so")
+               || !path.is_absolute() || path.canonicalize().ok().as_deref() != Some(path) {
+                return Err(pin());
+            }
+            let source = std::fs::OpenOptions::new().read(true)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(path).map_err(|_| pin())?;
+            let meta = source.metadata().map_err(|_| pin())?;
+            if !meta.is_file() || !(64..=MAX_IMAGE).contains(&meta.len()) { return Err(pin()); }
+            let mut raw = Vec::new();
+            source.take(MAX_IMAGE+1).read_to_end(&mut raw).map_err(|_| pin())?;
+            if raw.len() as u64 != meta.len() || !raw.starts_with(b"\x7fELF")
+               || format!("{:x}",Sha256::digest(&raw)) != expected {
+                return Err(pin());
+            }
+            Ok(Self(std::rc::Rc::new(AdrMapping::from_verified_image(SOURCE,&raw).map_err(|_| pin())?)))
+        }
+        pub(super) fn fold(&self,input:&[u8])->Result<Hash>{
+            self.0.fold(input).map_err(|_| protocol())
+        }
+    }
+
+
+    }
+    pub(in crate::store) use linked::AdrLinked;
+    fn adr_pin() -> Error { Error::from("PRIVATE_AUTH_ADR1_ARTIFACT").local_integrity() }
     use std::process::{Command, Stdio};
 
     #[derive(Clone, Copy)]
@@ -95,6 +141,8 @@ mod adra_writer {
         pub row_count: usize,
         pub tuple_rows: Vec<Hash>,
         tuple: Option<Result<DtrLinked>>,
+        adr: Option<Result<AdrLinked>>,
+        pub linked_adr_calls: usize,
         pub root: Option<Hash>,
         in_callback: bool,
     }
@@ -109,13 +157,14 @@ mod adra_writer {
         }
     }
     pub(in crate::store) fn adra_scoped<T>(mode: AdraMode, apply: impl FnOnce() -> T) -> (T, AdraTrace) {
-        adra_tuple_scoped(mode,None,apply)
+        adra_tuple_scoped(mode,None,None,apply)
     }
     pub(in crate::store) fn adra_tuple_scoped<T>(mode: AdraMode, tuple: Option<Result<DtrLinked>>,
+                                                adr: Option<Result<AdrLinked>>,
                                                 apply: impl FnOnce() -> T) -> (T, AdraTrace) {
         SCOPE.with_borrow_mut(|s| {
             assert!(s.is_none());
-            *s = Some((mode, AdraTrace { tuple, ..AdraTrace::default() }));
+            *s = Some((mode, AdraTrace { tuple, adr, ..AdraTrace::default() }));
         });
         struct Reset;
         impl Drop for Reset {
@@ -195,6 +244,16 @@ mod adra_writer {
     }
     fn carrier(frame: &[u8]) -> Result<Hash> {
         SCOPE.with_borrow_mut(|s| s.as_mut().unwrap().1.carrier_calls += 1);
+        let linked=SCOPE.with_borrow(|s| {
+            s.as_ref().unwrap().1.adr.as_ref().map(|a| a.as_ref().cloned().map_err(|_|adr_pin()))
+        });
+        if let Some(mapped)=linked {
+            let mapped=mapped?;
+            SCOPE.with_borrow_mut(|s| s.as_mut().unwrap().1.linked_adr_calls += 1);
+            let root=mapped.fold(frame)?;
+            SCOPE.with_borrow_mut(|s| s.as_mut().unwrap().1.root = Some(root));
+            return Ok(root);
+        }
         fn protocol() -> Error { Error::from("PRIVATE_NATIVE_AUTH_DELTA_ROOT_PROTOCOL").local_integrity() }
         let get = |key| std::env::var_os(key).ok_or_else(protocol);
         let mut child = Command::new(get("TRNM_TEST_NODE_ADR_WRITER_PYTHON")?)
@@ -213,7 +272,7 @@ mod adra_writer {
     }
 }
 #[cfg(test)]
-pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked};
+pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked, AdrLinked};
 
 #[test]
 fn private_auth_writer_root_whole_original_fallback() {
