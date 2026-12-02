@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from hia.tools import qualify, sha256_word_evidence
 from hia.tools.component_partition import (
     DA_CELL_CONTENT_PLAN, DA_PLAN, GENERAL_PLAN, HEAVY_COMPONENT_PLAN, LATE_SETTLEMENT_PLAN, LEGACY_PLAN,
-    MARGIN_PLAN, PLANS, RELEASE_SQLITE_PLAN, REPEAT_TIMEOUT_PLAN,
+    MARGIN_PLAN, PLANS, RELEASE_SQLITE_PLAN, REPEAT_TIMEOUT_PLAN, SQLITE_HELD_NODE_PLAN,
     SETTLEMENT_PLAN, SHA_WORD_GROUPS, SPLIT_PLAN,
     STATE_IMPORT_PLAN, TENSOR_READBACK_PLAN, WORKER_PLAN, canonical, descriptor,
     flatten, groups_for, lineage, need, object_hash, same, source_bound_plan,
@@ -40,6 +40,7 @@ RELEASE_SQLITE_SCHEMA = "trnm.hia.component-ci-readback.v16"
 MARGIN_SCHEMA = "trnm.hia.component-ci-readback.v17"
 LATE_SETTLEMENT_SCHEMA = "trnm.hia.component-ci-readback.v18"
 DA_CELL_CONTENT_SCHEMA = "trnm.hia.component-ci-readback.v19"
+SQLITE_HELD_NODE_SCHEMA = "trnm.hia.component-ci-readback.v20"
 READBACK_SCHEMAS = {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                     GENERAL_PLAN: GENERAL_SCHEMA, SETTLEMENT_PLAN: SETTLEMENT_SCHEMA,
                     STATE_IMPORT_PLAN: STATE_IMPORT_SCHEMA, DA_PLAN: DA_SCHEMA,
@@ -47,7 +48,7 @@ READBACK_SCHEMAS = {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                     TENSOR_READBACK_PLAN: TENSOR_READBACK_SCHEMA,
                     REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_SCHEMA, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA,
                     MARGIN_PLAN: MARGIN_SCHEMA, LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA,
-                    DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA}
+                    DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA}
 FILES = {
     "hia-observations/source.json", "hia-observations/source-after.json",
     "hia-observations/qualification.json", "hia-observations/qualification.log",

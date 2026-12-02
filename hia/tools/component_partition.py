@@ -32,9 +32,10 @@ RELEASE_SQLITE_PLAN = "split-general-release-sqlite-v1"
 MARGIN_PLAN = "split-da-settlement-margin-v1"
 LATE_SETTLEMENT_PLAN = "split-late-settlement-margin-v1"
 DA_CELL_CONTENT_PLAN = "split-da-cell-content-margin-v1"
+SQLITE_HELD_NODE_PLAN = "split-sqlite-held-node-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
-         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN)
+         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN, SQLITE_HELD_NODE_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -79,6 +80,11 @@ MARGIN_GROUPS = (*MARGIN_SHARDS, *SPLIT_GROUPS[1:])
 MARGIN_SCHEMA = "trnm.hia.component-test-partition.v16"
 LATE_SETTLEMENT_SCHEMA = "trnm.hia.component-test-partition.v17"
 DA_CELL_CONTENT_SCHEMA = "trnm.hia.component-test-partition.v18"
+SQLITE_HELD_NODE_SHARD = "general-sqlite-held-node"
+SQLITE_HELD_NODE_SHARDS = (*MARGIN_SHARDS, SQLITE_HELD_NODE_SHARD)
+SQLITE_HELD_NODE_GROUPS = (*SQLITE_HELD_NODE_SHARDS, *SPLIT_GROUPS[1:])
+SQLITE_HELD_NODE_SCHEMA = "trnm.hia.component-test-partition.v19"
+SQLITE_HELD_NODE_MODULE = "test_sqlite_node_lock_handoff"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -93,6 +99,7 @@ RELEASE_SQLITE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RELEASE_SQLITE_PLAN}"
 MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {MARGIN_PLAN}"
 LATE_SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {LATE_SETTLEMENT_PLAN}"
 DA_CELL_CONTENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_CELL_CONTENT_PLAN}"
+SQLITE_HELD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_HELD_NODE_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -194,7 +201,7 @@ def groups_for(plan):
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
             MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
-            DA_CELL_CONTENT_PLAN: MARGIN_GROUPS}[plan]
+            DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -207,7 +214,7 @@ def source_plan(root):
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
-                   [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE]),
+                   [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -221,7 +228,8 @@ def source_plan(root):
             (RELEASE_SQLITE_TRACKED_LINE,): RELEASE_SQLITE_PLAN,
             (MARGIN_TRACKED_LINE,): MARGIN_PLAN,
             (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN,
-            (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN}[tuple(lines)]
+            (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN,
+            (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -265,6 +273,11 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == SQLITE_HELD_NODE_PLAN:
+        previous = group_for(identifier, DA_CELL_CONTENT_PLAN)
+        if previous == RELEASE_SQLITE_SHARD and module == SQLITE_HELD_NODE_MODULE:
+            return SQLITE_HELD_NODE_SHARD
+        return previous
     if plan == DA_CELL_CONTENT_PLAN:
         previous = group_for(identifier, LATE_SETTLEMENT_PLAN)
         if previous == "general-da-cell" and module in DA_CELL_CONTENT_MODULES:
@@ -354,7 +367,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        RELEASE_SQLITE_PLAN: RELEASE_SQLITE_SCHEMA,
                        MARGIN_PLAN: MARGIN_SCHEMA,
                        LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA,
-                       DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA}[plan],
+                       DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA,
+                       SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

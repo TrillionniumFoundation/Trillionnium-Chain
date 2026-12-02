@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-da-cell-content-margin-v1
+# HIA component coverage plan: split-sqlite-held-node-margin-v1
 on:
   pull_request:
   push:
@@ -1104,6 +1104,67 @@ jobs:
             ${{ runner.temp }}/original-rust-build.jsonl
           if-no-files-found: error
           retention-days: 30
+  native-components-general-sqlite-held-node:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
+          bash scripts/project-preflight.sh --audit
+          python3 hia/tools/check_migration.py
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_component_policies.sh
+      - name: Fetch the unchanged locked dependencies for every offline general reference
+        run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Execute every assigned native HIA and independent reference case
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-sqlite-held-node --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-general-sqlite-held-node-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
   native-components-general-settlement:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2139,7 +2200,7 @@ jobs:
           retention-days: 30
 
   native-components-readback:
-    needs: [native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
+    needs: [native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-sqlite-held-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2162,6 +2223,7 @@ jobs:
       TRNM_COMPONENT_GENERAL_DA_CELL_CACHE_RESULT: ${{ needs.native-components-general-da-cell-cache.result }}
       TRNM_COMPONENT_GENERAL_C_RESULT: ${{ needs.native-components-general-c.result }}
       TRNM_COMPONENT_GENERAL_RELEASE_SQLITE_RESULT: ${{ needs.native-components-general-release-sqlite.result }}
+      TRNM_COMPONENT_GENERAL_SQLITE_HELD_NODE_RESULT: ${{ needs.native-components-general-sqlite-held-node.result }}
       TRNM_COMPONENT_GENERAL_SETTLEMENT_RESULT: ${{ needs.native-components-general-settlement.result }}
       TRNM_COMPONENT_GENERAL_SETTLEMENT_HELD_REPLAY_RESULT: ${{ needs.native-components-general-settlement-held-replay.result }}
       TRNM_COMPONENT_GENERAL_STATE_IMPORT_RESULT: ${{ needs.native-components-general-state-import.result }}
@@ -2261,6 +2323,11 @@ jobs:
         with:
           name: hia-components-general-release-sqlite-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/component-general-release-sqlite-download
+      - name: Download complete general-sqlite-held-node partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-general-sqlite-held-node-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-general-sqlite-held-node-download
       - name: Download complete general-settlement partition from this run and attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
@@ -2315,7 +2382,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-da-cell-content-margin-v1 \
+            --partition-plan split-sqlite-held-node-margin-v1 \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
@@ -2331,6 +2398,7 @@ jobs:
             --general-da-cell-cache "$RUNNER_TEMP/component-general-da-cell-cache-download" \
             --general-c "$RUNNER_TEMP/component-general-c-download" \
             --general-release-sqlite "$RUNNER_TEMP/component-general-release-sqlite-download" \
+            --general-sqlite-held-node "$RUNNER_TEMP/component-general-sqlite-held-node-download" \
             --general-settlement "$RUNNER_TEMP/component-general-settlement-download" \
             --general-settlement-held-replay "$RUNNER_TEMP/component-general-settlement-held-replay-download" \
             --general-state-import "$RUNNER_TEMP/component-general-state-import-download" \
