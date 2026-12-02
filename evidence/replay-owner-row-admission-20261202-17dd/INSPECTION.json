@@ -1,9 +1,13 @@
 {
-  "schema": "hepta-replay-owner-api-inspection-result-v1",
+  "schema": "hepta-replay-owner-api-inspection-result-v2",
   "result": "SOURCE_INSPECTION_PASS",
-  "source_commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
-  "source_map_sha256": "36d601584c2da1aa0c8e1b357010b554ff00b2d5edeef93899b31db1377e4da0",
-  "checked_source_count": 23,
+  "original_local_source_commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+  "read_published_source_commit": "2ad2026e5cd25a2349fc2ff9cb9f593187024263",
+  "complete_source_tree": "7d28c4fe84b23d0c144587f323334b307dd0fecb",
+  "original_raw_commit_and_published_tree": "PASS",
+  "source_identity_sha256": "7bbd2e5a2c986f1a972856ee9e5bdab4cd9f1c79a5c3ffb2e0a2b187d1ae27b4",
+  "source_map_sha256": "4f7d65a86955a59f7d473956e104371933845211c2bbfa08deaa9d331af4eb4d",
+  "checked_source_count": 25,
   "non_test_direct_occurrences": [
     {
       "path": "codex-rs/hepta-memory/src/shared_experience.rs",
@@ -13,7 +17,7 @@
   ],
   "test_direct_occurrence_count": 22,
   "search_limitation": "exact method-name occurrences; not a compiled call graph or external application inventory",
-  "runtime_ns": 130558105,
+  "runtime_ns": 147405699,
   "qualifications": {
     "native_rust_compiled": false,
     "native_tests_executed": false,

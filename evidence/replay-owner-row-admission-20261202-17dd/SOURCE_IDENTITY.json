@@ -1,0 +1,16 @@
+{
+  "schema": "replay-owner-api-source-publication-identity-v1",
+  "original_local_commit": "dd88f25af3694415eb842752ae22f6d27a8eff3d",
+  "published_equivalent_commit": "2ad2026e5cd25a2349fc2ff9cb9f593187024263",
+  "complete_tree": "7d28c4fe84b23d0c144587f323334b307dd0fecb",
+  "publication_identity_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/490a882379046996601a99d3c3b807f75becd921/qualification/cell_action_only_statistics_17dd/publication_identity.json",
+  "publication_identity_file_sha256": "bbf31ce7115b03ce1ae623d8c82f2fdf7610260a369696178b19a379eae7d281",
+  "original_raw_commit_utf8": "tree 7d28c4fe84b23d0c144587f323334b307dd0fecb\nparent c2dc2a5d5fd3c067ba7ae7df90037d377eabbe35\nauthor Codex <codex@openai.com> 1796225808 -0500\ncommitter Codex <codex@openai.com> 1796225808 -0500\n\nstyle(neuron): retain the exact native-qualified action statistics source\n",
+  "remote_ref_observation": {
+    "ref": "refs/heads/research/cell-action-stats-20261202-17dd",
+    "head": "490a882379046996601a99d3c3b807f75becd921",
+    "command": "git ls-remote origin refs/heads/research/cell-action-stats-20261202-17dd",
+    "tool_output_chunk": "411cab"
+  },
+  "scope": "exact source-tree equivalence and remote-ref readback; no new native qualification"
+}

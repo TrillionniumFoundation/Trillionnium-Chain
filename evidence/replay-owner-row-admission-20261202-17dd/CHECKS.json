@@ -1,34 +1,40 @@
 {
-  "schema": "hepta-replay-owner-api-artifact-checks-v1",
+  "schema": "hepta-replay-owner-api-artifact-checks-v2",
   "python_ast": "PASS",
-  "local_markdown_links": 5,
-  "source_links_pinned": 10,
+  "local_markdown_links": 6,
+  "source_links_pinned": 12,
   "files": [
     {
       "path": "evidence/replay-owner-row-admission-20261202-17dd/GRANT_CALLSITES.txt",
       "bytes": 3674,
-      "sha256": "745db69046884cf2b5cc835c1d3bcb62c44f0e3739c4c357ce17bdc1aa31173b"
+      "sha256": "1ba38c5f5c1c53f64b9983a7e06771af63adf9096576f7238d4b918ad1597012"
     },
     {
       "path": "evidence/replay-owner-row-admission-20261202-17dd/INSPECTION.json",
-      "bytes": 1001,
-      "sha256": "b81ab8fb86eba706d089940e828c5fab5e66132e3f90646a845723b6bb519d58"
+      "bytes": 1312,
+      "sha256": "61cf0c95a2b05fd0add58d6744230c868f5e875cf204c5952f02020376a95442"
     },
     {
       "path": "evidence/replay-owner-row-admission-20261202-17dd/README.md",
-      "bytes": 25975,
-      "sha256": "bd7aa72539cdaac9e8298c75b6a65c2867aa8bf9d836f6953e67ec3ceac0c1ac"
+      "bytes": 30195,
+      "sha256": "a63d65efab7f84c67517c7c4cdcd4f83a8da32e7a18577bfa0ba24c21b6769a6"
+    },
+    {
+      "path": "evidence/replay-owner-row-admission-20261202-17dd/SOURCE_IDENTITY.json",
+      "bytes": 1283,
+      "sha256": "7bbd2e5a2c986f1a972856ee9e5bdab4cd9f1c79a5c3ffb2e0a2b187d1ae27b4"
     },
     {
       "path": "evidence/replay-owner-row-admission-20261202-17dd/SOURCE_MAP.json",
-      "bytes": 8728,
-      "sha256": "36d601584c2da1aa0c8e1b357010b554ff00b2d5edeef93899b31db1377e4da0"
+      "bytes": 9706,
+      "sha256": "4f7d65a86955a59f7d473956e104371933845211c2bbfa08deaa9d331af4eb4d"
     },
     {
       "path": "evidence/replay-owner-row-admission-20261202-17dd/inspect_api.py",
-      "bytes": 3372,
-      "sha256": "cf2f4a880bfd2dd8b482a2d5c5e9c5e3fb2b1d8dbf53e17ed36d10f1d5a13b86"
+      "bytes": 5941,
+      "sha256": "da34917a8ad2bf5c7918b646078f38026e07f18e0ccbc10dfb96201295117dc9"
     }
   ],
-  "qualification": "static source/artifact checks only; no Rust compile or native gate"
+  "qualification": "static source/artifact checks only; no Rust compile or native gate",
+  "review_followup": "529985e retained; this result belongs to the corrected source-publication identity and narrowed signing/credit claims"
 }
