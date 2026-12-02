@@ -20,6 +20,7 @@ from hia.tests import sqlite_admission_snapshot_encode_probe as admission_snapsh
 from hia.tests import sqlite_cold_snapshot_decode_probe as cold_snapshot_decode
 from hia.tests import sqlite_legacy_activation_kda_probe as legacy_activation_kda
 from hia.tests import sqlite_auth_archive_body_probe as auth_archive_body
+from hia.tests import sqlite_auth_terminal_rcl_probe as auth_terminal_rcl
 from hia.tests import sqlite_authenticated_replay_carry as auth_carry
 from hia.tests import sqlite_state_row_checks_probe as row_checks
 from hia.tests import node_next_nonce_projection_probe as nonce_projection
@@ -104,6 +105,15 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             self.assertEqual(original_archive, (fixed.ROOT / auth_archive_body.ARCHIVE).read_bytes())
             changed_archive = auth_archive_body.instrument_archive(original_archive)
             archive_source.write_bytes(changed_archive)
+            original_rcl = workspace / auth_terminal_rcl.ORIGINAL_RCL
+            original_rcl_tests = workspace / auth_terminal_rcl.ORIGINAL_TESTS
+            raw_rcl, raw_tests = original_rcl.read_bytes(), original_rcl_tests.read_bytes()
+            self.assertEqual(raw_rcl, (fixed.ROOT / auth_terminal_rcl.ORIGINAL_RCL).read_bytes())
+            self.assertEqual(raw_tests, (fixed.ROOT / auth_terminal_rcl.ORIGINAL_TESTS).read_bytes())
+            changed_rcl = auth_terminal_rcl.instrument(raw_rcl)
+            changed_rcl_tests = raw_tests + b"\n" + auth_terminal_rcl.DRIVER.read_bytes()
+            original_rcl.write_bytes(changed_rcl)
+            original_rcl_tests.write_bytes(changed_rcl_tests)
             store.write_bytes(changed)
             helper.write_bytes(old_probe + include)
             binary = fixed.metadata.compile_owner(t, workspace)
@@ -111,6 +121,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
                         and not k.startswith("TRNM_TEST_INIT_ENCODE_")}
             legacy_activation_kda.verify(self, workspace, binary, base_env)
             auth_archive_body.verify(self, workspace, binary, base_env)
+            auth_terminal_rcl.verify(self, workspace, binary, base_env)
             cold_snapshot_decode.verify(self, workspace, binary, base_env)
             admission_snapshot_encode.verify(self, workspace, binary, base_env)
             admission_delta_encode.verify(self, workspace, binary, base_env)
@@ -151,5 +162,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             self.assertEqual(store.read_bytes(), changed)
             self.assertEqual(auth_source.read_bytes(), changed_auth)
             self.assertEqual(archive_source.read_bytes(), changed_archive)
+            self.assertEqual(original_rcl.read_bytes(), changed_rcl)
+            self.assertEqual(original_rcl_tests.read_bytes(), changed_rcl_tests)
             self.assertEqual(helper.read_bytes(), old_probe + include)
             retained.exact_sources()
