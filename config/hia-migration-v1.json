@@ -2590,6 +2590,18 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-member-native-rewind",
+      "node_integration_complete": false,
+      "scope": "Fixture-only native rewind of the same fully sealed original description before publication. Actual original TCV2 runs through matched-stock write, seals, streamed digest and rewind on that same description, with unchanged borrowed scope and original authority.",
+      "source": "hia/src/data_availability/cell_sealed_member_rewind_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_member_rewind_probe.py",
+        "hia/tests/rust_da_cell_sealed_member_rewind_probe.rs"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-member-native-write",
       "node_integration_complete": false,
       "scope": "Bounded native writing on the same original still-unsealed anonymous copy description under the exact archived Rust owner. Original file creation, deadlines, seals, verification, cleanup and publication remain Rust.",
@@ -4768,6 +4780,7 @@
         "data-availability/cell-sealed-member-native-creator",
         "data-availability/cell-sealed-member-dual-digest",
         "data-availability/cell-sealed-member-native-finalize",
+        "data-availability/cell-sealed-member-native-rewind",
         "data-availability/cell-sealed-member-native-write",
         "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-sealed-content-join",
