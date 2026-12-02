@@ -47,15 +47,13 @@ pub use scalar_cpu::{
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-#[cfg(test)]
-use std::sync::atomic::AtomicU64;
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
     io::{Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     sync::{
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
         mpsc::{self, RecvTimeoutError, TryRecvError, TrySendError},
         Arc, Mutex, OnceLock,
     },
@@ -1355,6 +1353,7 @@ struct Task {
     raw_body: Vec<u8>,
     ready_at: Instant,
     backpressure_seen: bool,
+    last_full_generation: Option<u64>,
     deadline: Instant,
     cancelled: Arc<AtomicBool>,
     // Buffered/queued task disposal must free the actual bytes before another
@@ -1364,6 +1363,52 @@ struct Task {
     // Mark task closure only after its resources have actually been released.
     observation: Option<TaskObservation>,
 }
+
+// This tracks publication of capacity changes after actual lane receives.
+// It never admits a task: every enqueue still belongs to SyncSender::try_send.
+// Each existing lane has its own counter; no task, permit or queue is added.
+#[derive(Default)]
+struct QueueDequeueGeneration(AtomicU64);
+impl QueueDequeueGeneration {
+    fn observed(&self) -> Option<u64> {
+        let value = self.0.load(Ordering::Acquire);
+        // Saturation or any worker exit permanently restores ordinary retries.
+        (value != u64::MAX).then_some(value)
+    }
+
+    fn dequeued(&self, reactor: &thread::Thread) {
+        let _ = self
+            .0
+            .fetch_update(Ordering::Release, Ordering::Relaxed, |value| {
+                value.checked_add(1)
+            });
+        // Wake the existing reactor park. Tokens may coalesce or be consumed
+        // elsewhere; this counter persists and the original timed poll remains.
+        reactor.unpark();
+    }
+
+    fn worker_scope<'a>(&'a self, reactor: &'a thread::Thread) -> QueueWorkerGuard<'a> {
+        QueueWorkerGuard {
+            generation: self,
+            reactor,
+        }
+    }
+}
+
+struct QueueWorkerGuard<'a> {
+    generation: &'a QueueDequeueGeneration,
+    reactor: &'a thread::Thread,
+}
+impl Drop for QueueWorkerGuard<'_> {
+    fn drop(&mut self) {
+        // Every return and unwinding path disables stale Full hints. In
+        // particular, a failed lane must still observe a real Disconnected
+        // result rather than retain a request until its deadline.
+        self.generation.0.store(u64::MAX, Ordering::Release);
+        self.reactor.unpark();
+    }
+}
+
 struct Finished {
     id: u64,
     bytes: Result<Vec<u8>>,
@@ -1898,13 +1943,38 @@ fn write_available_observed(
 // Existing body/lane permits own every pending task. Reactor iteration order is
 // connection ID order. Retries preserve the original work and overall deadlines.
 fn enqueue_paid_task(
-    task: Task,
+    task: Box<Task>,
     sender: &mpsc::SyncSender<Task>,
     metrics: &Mutex<PublicMetrics>,
+    dequeues: &QueueDequeueGeneration,
 ) -> Result<Stage> {
+    // This sample MUST precede try_send. Reading it after Full could hide a
+    // dequeue that released capacity between that Full and the later sample.
+    let generation = dequeues.observed();
+    if generation.is_some() && task.last_full_generation == generation {
+        // The caller still checks the original deadline, stop, cancellation
+        // and socket EOF on every pass. Keep the same bounded Task allocation.
+        return Ok(Stage::Enqueue(task));
+    }
     let waited = elapsed_ns(task.ready_at);
     let backpressure_seen = task.backpressure_seen;
-    match sender.try_send(task) {
+    finish_paid_enqueue(
+        sender.try_send(*task),
+        generation,
+        waited,
+        backpressure_seen,
+        metrics,
+    )
+}
+
+fn finish_paid_enqueue(
+    sent: std::result::Result<(), TrySendError<Task>>,
+    generation: Option<u64>,
+    waited: u64,
+    backpressure_seen: bool,
+    metrics: &Mutex<PublicMetrics>,
+) -> Result<Stage> {
+    match sent {
         Ok(()) => {
             let mut m = metrics.lock().map_err(|_| "PUBLIC_METRICS")?;
             m.tasks_enqueued += 1;
@@ -1914,6 +1984,7 @@ fn enqueue_paid_task(
         }
         Err(TrySendError::Full(mut task)) => {
             task.backpressure_seen = true;
+            task.last_full_generation = generation;
             metrics
                 .lock()
                 .map_err(|_| "PUBLIC_METRICS")?
@@ -2533,6 +2604,8 @@ fn serve_public_protected_v3_inner(
     let end = Instant::now() + lifetime;
     let (proof_tx, proof_rx) = mpsc::sync_channel::<Task>(2);
     let (read_tx, read_rx) = mpsc::sync_channel::<Task>(2);
+    let proof_dequeues = QueueDequeueGeneration::default();
+    let read_dequeues = QueueDequeueGeneration::default();
     let proof_rx = Arc::new(Mutex::new(proof_rx));
     let read_rx = Arc::new(Mutex::new(read_rx));
     let (finished_tx, finished_rx) = mpsc::sync_channel::<Finished>(8);
@@ -2561,6 +2634,11 @@ fn serve_public_protected_v3_inner(
             } else {
                 read_rx.clone()
             };
+            let dequeues = if index < 2 {
+                &proof_dequeues
+            } else {
+                &read_dequeues
+            };
             let finished = finished_tx.clone();
             let node = node.clone();
             let metrics = metrics.clone();
@@ -2571,6 +2649,7 @@ fn serve_public_protected_v3_inner(
             let kernel_for_worker = host_kernel.as_ref();
             let reactor_thread = reactor_thread.clone();
             workers.push(scope.spawn(move || -> Result<()> {
+                let _queue_worker = dequeues.worker_scope(&reactor_thread);
                 loop {
                     // Its drop is last in this iteration, after the dequeued
                     // Task, scoped native work, CPU settlement and output handoff.
@@ -2588,6 +2667,9 @@ fn serve_public_protected_v3_inner(
                         .recv_timeout(Duration::from_millis(1));
                     match task {
                         Ok(mut task) => {
+                            // recv has released capacity. Publish before any
+                            // observation, CPU wait, native work or early exit.
+                            dequeues.dequeued(&reactor_thread);
                             _worker_observation = task
                                 .observation
                                 .as_ref()
@@ -3336,6 +3418,7 @@ fn serve_public_protected_v3_inner(
                                     raw_body: bytes,
                                     ready_at,
                                     backpressure_seen: false,
+                                    last_full_generation: None,
                                     deadline: conn
                                         .total_deadline
                                         .min(ready_at + Duration::from_millis(WORK_MS)),
@@ -3364,12 +3447,12 @@ fn serve_public_protected_v3_inner(
                                     }
                                     return Err(error);
                                 }
-                                let sender = if mutating_operation(task.cookie.op) {
-                                    &proof_tx
+                                let (sender, dequeues) = if mutating_operation(task.cookie.op) {
+                                    (&proof_tx, &proof_dequeues)
                                 } else {
-                                    &read_tx
+                                    (&read_tx, &read_dequeues)
                                 };
-                                enqueue_paid_task(*task, sender, &metrics)
+                                enqueue_paid_task(task, sender, &metrics, dequeues)
                             }
                             Stage::Await => {
                                 // R2 requires the caller's write half to remain open
@@ -5967,44 +6050,56 @@ mod tests {
         let lane_pool = Arc::new(Mutex::new(0));
         let metrics = Mutex::new(PublicMetrics::default());
         let (sender, receiver) = mpsc::sync_channel(2);
+        let dequeues = QueueDequeueGeneration::default();
         let ready_at = Instant::now();
         let deadline = ready_at + Duration::from_millis(WORK_MS);
-        let make_task = |id| Task {
-            observation: None,
-            _permit: BufferPermit::acquire(body_pool.clone(), 3, MAX_PAID_BODY_BYTES).unwrap(),
-            _lane_permit: Arc::new(PaidLanePermit {
-                _global: BufferPermit::acquire(lane_pool.clone(), 1, MAX_READ_GRANTS).unwrap(),
-                _caller: None,
-            }),
-            id,
-            cookie: cookie.clone(),
-            raw_body: serde_json::to_vec(&Request::Head).unwrap(),
-            ready_at,
-            backpressure_seen: false,
-            deadline,
-            cancelled: Arc::new(AtomicBool::new(false)),
+        let make_task = |id| {
+            Box::new(Task {
+                observation: None,
+                _permit: BufferPermit::acquire(body_pool.clone(), 3, MAX_PAID_BODY_BYTES).unwrap(),
+                _lane_permit: Arc::new(PaidLanePermit {
+                    _global: BufferPermit::acquire(lane_pool.clone(), 1, MAX_READ_GRANTS).unwrap(),
+                    _caller: None,
+                }),
+                id,
+                cookie: cookie.clone(),
+                raw_body: serde_json::to_vec(&Request::Head).unwrap(),
+                ready_at,
+                backpressure_seen: false,
+                last_full_generation: None,
+                deadline,
+                cancelled: Arc::new(AtomicBool::new(false)),
+            })
         };
         assert!(matches!(
-            enqueue_paid_task(make_task(1), &sender, &metrics).unwrap(),
+            enqueue_paid_task(make_task(1), &sender, &metrics, &dequeues).unwrap(),
             Stage::Await
         ));
         assert!(matches!(
-            enqueue_paid_task(make_task(2), &sender, &metrics).unwrap(),
+            enqueue_paid_task(make_task(2), &sender, &metrics, &dequeues).unwrap(),
             Stage::Await
         ));
         let mut task = make_task(3);
         for _ in 0..4 {
-            let Stage::Enqueue(pending) = enqueue_paid_task(task, &sender, &metrics).unwrap()
+            let Stage::Enqueue(pending) =
+                enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap()
             else {
                 panic!("full channel must retain paid task");
             };
             assert_eq!(pending.deadline, deadline);
             assert_eq!(pending.ready_at, ready_at);
             assert!(pending.backpressure_seen);
+            assert_eq!(pending.last_full_generation, Some(0));
             assert_eq!(*body_pool.lock().unwrap(), 9);
             assert_eq!(*lane_pool.lock().unwrap(), 3);
-            task = *pending;
+            task = pending;
         }
+        task.cancelled.store(true, Ordering::Release);
+        assert!(
+            task_alive(task.deadline, &AtomicBool::new(false), &task.cancelled)
+                .unwrap_err()
+                .is(crate::ErrorCode::PublicRequestCancelled)
+        );
         drop(task);
         assert_eq!(*body_pool.lock().unwrap(), 6);
         assert_eq!(*lane_pool.lock().unwrap(), 2);
@@ -6012,8 +6107,196 @@ mod tests {
         drop(receiver.try_recv().unwrap());
         assert_eq!(*body_pool.lock().unwrap(), 0);
         assert_eq!(*lane_pool.lock().unwrap(), 0);
-        assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 4);
+        // Only the first retry actually finds Full. Subsequent passes retain
+        // the same paid task without inventing channel attempts or changing
+        // any deadline or permit ownership.
+        assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 1);
         assert_eq!(metrics.lock().unwrap().queue_refusals, 0);
+    }
+
+    struct PaidQueueTasks {
+        cookie: Cookie,
+        body_pool: Arc<Mutex<usize>>,
+        lane_pool: Arc<Mutex<usize>>,
+        ready_at: Instant,
+    }
+    impl PaidQueueTasks {
+        fn new() -> Self {
+            let settings = Settings::development(Some(1)).unwrap();
+            Self {
+                cookie: server()
+                    .cookie(&settings, hello(2, 1), "127.0.0.1:1".parse().unwrap())
+                    .unwrap(),
+                body_pool: Arc::new(Mutex::new(0)),
+                lane_pool: Arc::new(Mutex::new(0)),
+                ready_at: Instant::now(),
+            }
+        }
+        fn task(&self, id: u64) -> Box<Task> {
+            Box::new(Task {
+                id,
+                cookie: self.cookie.clone(),
+                raw_body: serde_json::to_vec(&Request::Head).unwrap(),
+                ready_at: self.ready_at,
+                backpressure_seen: false,
+                last_full_generation: None,
+                deadline: self.ready_at + Duration::from_millis(WORK_MS),
+                cancelled: Arc::new(AtomicBool::new(false)),
+                _permit: BufferPermit::acquire(self.body_pool.clone(), 3, MAX_PAID_BODY_BYTES)
+                    .unwrap(),
+                _lane_permit: Arc::new(PaidLanePermit {
+                    _global: BufferPermit::acquire(self.lane_pool.clone(), 1, MAX_READ_GRANTS)
+                        .unwrap(),
+                    _caller: None,
+                }),
+                observation: None,
+            })
+        }
+        fn assert_released(&self) {
+            assert_eq!(*self.body_pool.lock().unwrap(), 0);
+            assert_eq!(*self.lane_pool.lock().unwrap(), 0);
+        }
+    }
+
+    #[test]
+    fn queue_dequeue_between_full_and_retention_does_not_hide_released_capacity() {
+        let tasks = PaidQueueTasks::new();
+        let metrics = Mutex::new(PublicMetrics::default());
+        let dequeues = QueueDequeueGeneration::default();
+        let (sender, receiver) = mpsc::sync_channel(2);
+        for id in 1..=2 {
+            assert!(matches!(
+                enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                Stage::Await
+            ));
+        }
+        let task = tasks.task(3);
+        let deadline = task.deadline;
+        let generation = dequeues.observed();
+        let waited = elapsed_ns(task.ready_at);
+        let sent = sender.try_send(*task);
+        assert!(matches!(&sent, Err(TrySendError::Full(_))));
+        // Exact race: a real receive frees capacity after Full but before the
+        // reactor retains that result. Retention must save the PRE-send sample.
+        let first = receiver.try_recv().unwrap();
+        assert_eq!(first.id, 1);
+        drop(first);
+        dequeues.dequeued(&thread::current());
+        let Stage::Enqueue(pending) =
+            finish_paid_enqueue(sent, generation, waited, false, &metrics).unwrap()
+        else {
+            panic!("Full must retain the original task");
+        };
+        assert_eq!(pending.last_full_generation, Some(0));
+        assert_eq!(dequeues.observed(), Some(1));
+        assert_eq!(pending.deadline, deadline);
+        assert!(matches!(
+            enqueue_paid_task(pending, &sender, &metrics, &dequeues).unwrap(),
+            Stage::Await
+        ));
+        for id in 2..=3 {
+            let task = receiver.try_recv().unwrap();
+            assert_eq!(task.id, id);
+            assert_eq!(task.deadline, deadline);
+            drop(task);
+        }
+        tasks.assert_released();
+        let m = metrics.lock().unwrap();
+        assert_eq!(m.tasks_enqueued, 3);
+        assert_eq!(m.enqueued_after_backpressure, 1);
+        assert_eq!(m.queue_backpressure_events, 1);
+    }
+
+    #[test]
+    fn queue_full_hint_is_lane_local_and_worker_exit_restores_disconnected() {
+        for panic_worker in [false, true] {
+            let tasks = PaidQueueTasks::new();
+            let metrics = Mutex::new(PublicMetrics::default());
+            let dequeues = QueueDequeueGeneration::default();
+            let other_lane = QueueDequeueGeneration::default();
+            let (sender, receiver) = mpsc::sync_channel(2);
+            for id in 1..=2 {
+                assert!(matches!(
+                    enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                    Stage::Await
+                ));
+            }
+            let Stage::Enqueue(task) =
+                enqueue_paid_task(tasks.task(3), &sender, &metrics, &dequeues).unwrap()
+            else {
+                panic!("full channel must retain task");
+            };
+            let allocation = &*task as *const Task;
+            other_lane.dequeued(&thread::current());
+            let Stage::Enqueue(task) =
+                enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap()
+            else {
+                panic!("another lane cannot release this capacity");
+            };
+            assert_eq!(&*task as *const Task, allocation);
+            assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 1);
+            // A new request has no prior Full result and still tries the real
+            // sender; the hint never changes another request's admission.
+            let fresh = enqueue_paid_task(tasks.task(4), &sender, &metrics, &dequeues).unwrap();
+            assert!(matches!(&fresh, Stage::Enqueue(_)));
+            assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 2);
+            drop(fresh);
+
+            let reactor = thread::current();
+            let worker = thread::scope(|scope| {
+                scope
+                    .spawn(|| {
+                        let _worker = dequeues.worker_scope(&reactor);
+                        drop(receiver);
+                        if panic_worker {
+                            panic!("queue worker exits while a Full hint is retained");
+                        }
+                    })
+                    .join()
+            });
+            assert_eq!(worker.is_err(), panic_worker);
+            assert_eq!(dequeues.observed(), None);
+            assert_eq!(
+                enqueue_paid_task(task, &sender, &metrics, &dequeues)
+                    .err()
+                    .unwrap()
+                    .to_string(),
+                "PUBLIC_QUEUE_CLOSED"
+            );
+            tasks.assert_released();
+        }
+    }
+
+    #[test]
+    fn queue_dequeue_generation_saturation_disables_hints_without_wrapping() {
+        let tasks = PaidQueueTasks::new();
+        let metrics = Mutex::new(PublicMetrics::default());
+        let dequeues = QueueDequeueGeneration(AtomicU64::new(u64::MAX - 1));
+        let (sender, receiver) = mpsc::sync_channel(2);
+        for id in 1..=2 {
+            assert!(matches!(
+                enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                Stage::Await
+            ));
+        }
+        let Stage::Enqueue(task) =
+            enqueue_paid_task(tasks.task(3), &sender, &metrics, &dequeues).unwrap()
+        else {
+            panic!("full channel must retain task");
+        };
+        assert_eq!(task.last_full_generation, Some(u64::MAX - 1));
+        drop(receiver.try_recv().unwrap());
+        dequeues.dequeued(&thread::current());
+        assert_eq!(dequeues.observed(), None);
+        assert!(matches!(
+            enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap(),
+            Stage::Await
+        ));
+        drop(receiver.try_recv().unwrap());
+        dequeues.dequeued(&thread::current());
+        assert_eq!(dequeues.observed(), None);
+        drop(receiver);
+        tasks.assert_released();
     }
 
     fn wait_for_released_pool(pool: &Mutex<usize>) -> bool {
@@ -6065,6 +6348,7 @@ mod tests {
             raw_body,
             ready_at,
             backpressure_seen: false,
+            last_full_generation: None,
             deadline: ready_at + Duration::from_millis(WORK_MS),
             cancelled: Arc::new(AtomicBool::new(true)),
             observation: Some(record),
@@ -6294,6 +6578,7 @@ mod tests {
                     raw_body: raw_body.clone(),
                     ready_at,
                     backpressure_seen: false,
+                    last_full_generation: None,
                     deadline: ready_at + Duration::from_millis(WORK_MS),
                     cancelled: Arc::new(AtomicBool::new(true)),
                     _permit: BufferPermit::acquire(
