@@ -7,6 +7,7 @@ fn hia_ack_live_request(kind: &str, input: &[u8]) -> Vec<u8> {
     let size = match kind {
         "S" => { assert!(input.len() <= 8192); 5 },
         "L" => { assert_eq!(input.len(), 3); 3 },
+        "F" => { assert!(input.len() <= 8192); 0 },
         _ => panic!("unknown bounded original ACK request"),
     };
     let id = NEXT.fetch_add(1,Ordering::Relaxed);
@@ -19,11 +20,12 @@ fn hia_ack_live_request(kind: &str, input: &[u8]) -> Vec<u8> {
         output.flush().unwrap();
     }
     let mut line = String::new();
-    std::io::stdin().lock().take(100).read_line(&mut line).unwrap();
+    std::io::stdin().lock().take(if kind == "F" { 1650 } else { 100 }).read_line(&mut line).unwrap();
     let prefix = format!("{id}:{kind}:{digest}:");
     let raw = line.strip_suffix('\n').unwrap().strip_prefix(&prefix).unwrap();
     let result = hex::decode(raw).unwrap();
-    assert_eq!(result.len(),size);
+    if kind == "F" { assert!((1..=777).contains(&result.len())); }
+    else { assert_eq!(result.len(),size); }
     assert_eq!(hex::encode(&result),raw);
     result
 }

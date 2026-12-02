@@ -77,3 +77,25 @@ path, JSON parsing and status extraction, file publication, and
 production routing remain unchanged. The file observation is a
 test-only replay of local synthetic bytes; the entry takes no
 path, descriptor, service, or credential.
+
+## Live ranges in the frozen ACK consumer
+
+A separate check in the existing mandatory Worker retry test invokes WJF1
+on demand on the exact snapshot returned by the original ACK journal
+reader. The test-only handoff caps input at 8,192 bytes, independently of
+the kernel's existing 65,536-byte wire limit. Rust still opens and validates
+the journal and passes all borrowed original slices to the same Serde
+decoder, before any query task match or receipt selection. It never rewrites
+or reconstructs the journal. The older independent framing and span/latch
+tests remain active.
+
+Six unchanged old file cases consume native framing, span and latch
+outcomes and must return the same original receipts. An unchanged old
+malformed JSON test sees framing but no later ACK operation or progress;
+the old nonregular-file test sees no native request. A normal owned journal
+at 8,192 bytes takes the bounded route; at 8,193 bytes it remains wholly
+with the original decoder. Independent baseline captures mask only the
+decimal timestamp that the original fixture writer regenerates on each
+run, preserving its byte width. HIA and Serde receive the actual unmasked
+bytes, and both raw and comparable evidence are hashed. This is a private
+test handoff, not a production I/O or typed-decoder replacement.

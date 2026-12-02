@@ -5,6 +5,7 @@ import selectors
 import subprocess
 import time
 
+from hia.tests import worker_persisted_ack_frame as frame
 from hia.tests import worker_persisted_ack_slots as slots
 from hia.tests import worker_persisted_ack_span as span
 from hia.tests.native_support import NativeModule
@@ -15,11 +16,14 @@ RESULT = (span.MARK,slots.ROW,slots.PARSE)
 LIMIT = 128 * 1024
 
 
-def command(binary,case,mode):
-    if case not in (*span.CASES,ERROR):
+def command(binary,case,mode,*,framing=False):
+    allowed = (*span.CASES,ERROR,frame.CAP,frame.CORRUPT) if framing else (*span.CASES,ERROR)
+    if case not in allowed:
         raise ValueError("not one frozen owned ACK fixture")
-    environment={k:v for k,v in os.environ.items() if k!="TRNM_TEST_CAPTURE_TX_RECEIPT"}
+    environment={k:v for k,v in os.environ.items() if k not in ("TRNM_TEST_CAPTURE_TX_RECEIPT","TRNM_TEST_ACK_FRAME")}
     environment.update(TRNM_TEST_ACK_SPAN=mode,TRNM_TEST_ACK_SLOTS=mode)
+    if framing:
+        environment["TRNM_TEST_ACK_FRAME"]=mode
     return [binary,"--exact",case,"--nocapture","--test-threads=1"],environment
 
 
@@ -37,13 +41,14 @@ def passed(log):
     return b"running 1 test\n" in log and b"1 passed; 0 failed" in log
 
 
-def original(binary,root,case):
-    argv,env=command(binary,case,"capture")
+def original(binary,root,case,*,framing=False):
+    argv,env=command(binary,case,"capture",framing=framing)
+    labels=(*RESULT,frame.MARK,frame.FALLBACK) if framing else RESULT
     result=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if (result.returncode or result.stderr or len(result.stdout)>LIMIT or not passed(result.stdout)
             or REQ in result.stdout):
         raise ValueError((result.stdout+result.stderr)[-2500:].decode(errors="replace"))
-    return [v for line in result.stdout.splitlines() if (v:=marker(line,case,RESULT)) is not None]
+    return [v for line in result.stdout.splitlines() if (v:=marker(line,case,labels)) is not None]
 
 
 def call_span(native,raw,seconds):
@@ -75,12 +80,17 @@ def call_latch(native,raw,seconds):
     return out[:3]
 
 
-def serve(binary,root,case,expected,native_span,native_slots):
-    argv,env=command(binary,case,"ondemand")
+def serve(binary,root,case,expected,native_span,native_slots,*,native_frame=None):
+    framing=native_frame is not None
+    labels=(*RESULT,frame.MARK,frame.FALLBACK) if framing else RESULT
+    argv,env=command(binary,case,"ondemand",framing=framing)
     deadline=time.monotonic()+25
     requests=[]; observed=[]; buffered=b""; log=bytearray()
-    expected_requests=[(b"S" if mark==span.MARK else b"L", bytes.fromhex(line.split(b":",1)[0].decode()))
-                       for mark,line in expected if mark in (span.MARK,slots.ROW)]
+    request_kind={span.MARK:b"S",slots.ROW:b"L"}
+    if framing:
+        request_kind[frame.MARK]=b"F"
+    expected_requests=[(request_kind[mark],bytes.fromhex(line.split(b":",1)[0].decode()))
+                       for mark,line in expected if mark in request_kind]
 
     def remaining():
         delta=deadline-time.monotonic()
@@ -112,12 +122,13 @@ def serve(binary,root,case,expected,native_span,native_slots):
                             raise ValueError("retained ACK trace extent exceeded")
                         lines=(buffered+chunk).split(b"\n")
                         buffered=lines.pop()
-                        if len(buffered)>17000:
+                        if len(buffered)>(18000 if framing else 17000):
                             raise ValueError("retained ACK request extent exceeded")
                         for line in lines:
-                            if len(line)>17000:
+                            v=marker(line,case,(REQ,*labels))
+                            limit=18000 if framing and v is not None and v[0]==frame.MARK else 17000
+                            if len(line)>limit:
                                 raise ValueError("retained ACK response extent exceeded")
-                            v=marker(line,case,(REQ,*RESULT))
                             if v is None:
                                 log.extend(line+b"\n")
                                 continue
@@ -131,15 +142,21 @@ def serve(binary,root,case,expected,native_span,native_slots):
                             raw=bytes.fromhex(encoded.decode("ascii"))
                             ordinal=len(requests)
                             if (ordinal>=len(expected_requests) or raw_id!=str(ordinal).encode()
-                                    or (kind,raw)!=expected_requests[ordinal]
+                                    or kind!=expected_requests[ordinal][0]
+                                    or (frame.stable(raw) if framing and kind==b"F" else raw)
+                                    != (frame.stable(expected_requests[ordinal][1])
+                                        if framing and kind==b"F" else expected_requests[ordinal][1])
                                     or count!=str(len(raw)).encode()
                                     or hashlib.sha256(raw).hexdigest().encode()!=digest
                                     or encoded!=raw.hex().encode()
-                                    or not (kind==b"S" and len(raw)<=8192 or kind==b"L" and len(raw)==3)):
+                                    or not (kind==b"S" and len(raw)<=8192 or kind==b"L" and len(raw)==3
+                                            or framing and kind==b"F" and len(raw)<=8192)):
                                 raise ValueError("owned ACK request has wrong bounded identity")
                             # The response is computed from the actual fresh request, not
                             # a replay or the captured old comparison output.
-                            if kind==b"S":
+                            if framing and kind==b"F":
+                                response=frame.answer(native_frame,raw,min(3,remaining()))
+                            elif kind==b"S":
                                 response=call_span(native_span,raw,min(3,remaining()))
                             else:
                                 response=call_latch(native_slots,raw,min(3,remaining()))
@@ -148,7 +165,14 @@ def serve(binary,root,case,expected,native_span,native_slots):
                             if os.write(child.stdin.fileno(),reply)!=len(reply):
                                 raise ValueError("short retained ACK response")
                             requests.append((kind,raw,response))
-            if (child.wait(timeout=remaining()) or buffered or observed!=expected
+            if framing:
+                actual_frames=[frame.observation(record) for mark,record in observed if mark==frame.MARK]
+                if actual_frames!=[(raw,response[1:]) for kind,raw,response in requests
+                                   if kind==b"F" and response[0]==0]:
+                    raise ValueError("original owner did not consume the same fresh framed bytes")
+            events_exact=(frame.stable_trace(observed)==frame.stable_trace(expected)
+                          if framing else observed==expected)
+            if (child.wait(timeout=remaining()) or buffered or not events_exact
                     or len(requests)!=len(expected_requests) or not passed(log)):
                 raise ValueError(f"actual native ACK consumption differs from original: {log[-1000:]!r}")
         finally:

@@ -4703,11 +4703,14 @@
     {
       "id": "worker-agent/journal-line-frame",
       "node_integration_complete": false,
-      "scope": "Atomic bounded original Worker raw journal framing (whole UTF-8, terminal LF, exact CRLF and blank-only Rust Unicode whitespace handling) emits borrowed line ranges and logical ordinals. Exact source-extracted Rust span and real locked CLI replay; no JSON/status admission, filesystem authority or production routing.",
+      "scope": "Atomic bounded original Worker raw journal framing (whole UTF-8, terminal LF, exact CRLF and blank-only Rust Unicode whitespace handling) emits borrowed line ranges and logical ordinals. Exact source-extracted Rust span and real locked CLI replay plus bounded live ACK snapshot ranges consumed by the exact original typed parser; no native JSON/status admission, filesystem authority or production routing.",
       "source": "hia/src/worker_agent/journal_line_frame.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_worker_journal_line_frame.py"
+        "hia/tests/test_worker_journal_line_frame.py",
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_persisted_ack_frame.py",
+        "hia/tests/rust_worker_persisted_ack_frame.rs"
       ]
     },
     {
