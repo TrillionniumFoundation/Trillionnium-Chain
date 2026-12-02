@@ -147,7 +147,7 @@ def run(out, restored, python, cargo, target):
         controls_log = (out / "native-binding-controls.stdout").read_text()
         summary["native_binding_controls"] = controls
         summary["native_binding_controls_passed"] = (controls["returncode"] == 0
-            and "running 4 tests" in controls_log and "4 passed; 0 failed" in controls_log)
+            and "running 7 tests" in controls_log and "7 passed; 0 failed" in controls_log)
         for name, test in CASES:
             env["TRNM_DEV_EVAL_JOB"] = str(out / name)
             result = command(out, name, [str(binary), test, "--exact", "--ignored", "--nocapture"], env, 300)
