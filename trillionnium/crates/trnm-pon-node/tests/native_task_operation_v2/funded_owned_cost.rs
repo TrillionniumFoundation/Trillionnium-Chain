@@ -5,12 +5,9 @@
 //! V2 measurement does not retain the caller's raw wait4 timeval. Consequently
 //! charged CPU is cross-checked, never claimed to be independently reconstructed.
 use super::*;
-use serde::de::{self, MapAccess, SeqAccess, Visitor};
-use serde::{Deserialize, Deserializer};
 use serde_json::{json, Map, Number, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
 use std::fs::{self, OpenOptions};
 use std::io::Read;
 #[cfg(unix)]
@@ -77,74 +74,136 @@ fn bounded(value: &Value, low: u64, high: u64) -> Checked<u64> {
     Ok(number)
 }
 
-struct Strict(Value);
-impl<'de> Deserialize<'de> for Strict {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        struct StrictVisitor;
-        impl<'de> Visitor<'de> for StrictVisitor {
-            type Value = Strict;
-            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                f.write_str("finite JSON without duplicate object keys")
-            }
-            fn visit_bool<E: de::Error>(self, v: bool) -> Result<Strict, E> {
-                Ok(Strict(Value::Bool(v)))
-            }
-            fn visit_i64<E: de::Error>(self, v: i64) -> Result<Strict, E> {
-                Ok(Strict(v.into()))
-            }
-            fn visit_u64<E: de::Error>(self, v: u64) -> Result<Strict, E> {
-                Ok(Strict(v.into()))
-            }
-            fn visit_f64<E: de::Error>(self, v: f64) -> Result<Strict, E> {
-                Number::from_f64(v)
-                    .map(|n| Strict(Value::Number(n)))
-                    .ok_or_else(|| E::custom("nonfinite number"))
-            }
-            fn visit_str<E: de::Error>(self, v: &str) -> Result<Strict, E> {
-                Ok(Strict(Value::String(v.to_owned())))
-            }
-            fn visit_string<E: de::Error>(self, v: String) -> Result<Strict, E> {
-                Ok(Strict(Value::String(v)))
-            }
-            fn visit_unit<E: de::Error>(self) -> Result<Strict, E> {
-                Ok(Strict(Value::Null))
-            }
-            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Strict, A::Error> {
-                let mut values = Vec::new();
-                while let Some(Strict(value)) = seq.next_element()? {
-                    if values.len() >= 65_536 {
-                        return Err(de::Error::custom("array limit"));
-                    }
-                    values.push(value);
-                }
-                Ok(Strict(Value::Array(values)))
-            }
-            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Strict, A::Error> {
+// Frame objects and arrays from their original JSON bytes. A deserialize_any
+// visitor can receive serde_json's arbitrary_precision number-as-map transport
+// when another workspace package enables that feature. Treating that transport
+// as an ordinary object loses finite-number checks and scalar classification.
+fn parse(raw: &[u8]) -> Checked<Value> {
+    need(!raw.is_empty() && raw.len() <= MAX_JSON, "OWNED_COST_JSON")?;
+    let mut parser = CostJson { raw, cursor: 0 };
+    let value = parser.value(0)?;
+    whitespace(raw, &mut parser.cursor);
+    need(parser.cursor == raw.len(), "OWNED_COST_JSON")?;
+    Ok(value)
+}
+
+struct CostJson<'a> {
+    raw: &'a [u8],
+    cursor: usize,
+}
+
+impl CostJson<'_> {
+    fn take(&mut self, byte: u8) -> Checked<()> {
+        whitespace(self.raw, &mut self.cursor);
+        need(self.raw.get(self.cursor) == Some(&byte), "OWNED_COST_JSON")?;
+        self.cursor += 1;
+        Ok(())
+    }
+
+    fn string(&mut self) -> Checked<String> {
+        whitespace(self.raw, &mut self.cursor);
+        let start = self.cursor;
+        let end = string_end(self.raw, start)?;
+        let value = serde_json::from_slice(&self.raw[start..end])
+            .map_err(|_| "OWNED_COST_JSON".to_owned())?;
+        self.cursor = end;
+        Ok(value)
+    }
+
+    fn value(&mut self, depth: usize) -> Checked<Value> {
+        need(depth < 128, "OWNED_COST_JSON")?;
+        whitespace(self.raw, &mut self.cursor);
+        match self.raw.get(self.cursor).copied() {
+            Some(b'"') => self.string().map(Value::String),
+            Some(b'{') => {
+                self.cursor += 1;
                 let mut values = Map::new();
-                while let Some(key) = map.next_key::<String>()? {
-                    if values.len() >= 8192 || values.contains_key(&key) {
-                        return Err(de::Error::custom("duplicate key or object limit"));
-                    }
-                    let Strict(value) = map.next_value()?;
-                    values.insert(key, value);
+                whitespace(self.raw, &mut self.cursor);
+                if self.raw.get(self.cursor) == Some(&b'}') {
+                    self.cursor += 1;
+                    return Ok(Value::Object(values));
                 }
-                Ok(Strict(Value::Object(values)))
+                loop {
+                    need(values.len() < 8192, "OWNED_COST_JSON")?;
+                    let key = self.string()?;
+                    need(!values.contains_key(&key), "OWNED_COST_JSON")?;
+                    self.take(b':')?;
+                    values.insert(key, self.value(depth + 1)?);
+                    whitespace(self.raw, &mut self.cursor);
+                    if self.raw.get(self.cursor) == Some(&b'}') {
+                        self.cursor += 1;
+                        return Ok(Value::Object(values));
+                    }
+                    self.take(b',')?;
+                }
+            }
+            Some(b'[') => {
+                self.cursor += 1;
+                let mut values = Vec::new();
+                whitespace(self.raw, &mut self.cursor);
+                if self.raw.get(self.cursor) == Some(&b']') {
+                    self.cursor += 1;
+                    return Ok(Value::Array(values));
+                }
+                loop {
+                    need(values.len() < 65_536, "OWNED_COST_JSON")?;
+                    values.push(self.value(depth + 1)?);
+                    whitespace(self.raw, &mut self.cursor);
+                    if self.raw.get(self.cursor) == Some(&b']') {
+                        self.cursor += 1;
+                        return Ok(Value::Array(values));
+                    }
+                    self.take(b',')?;
+                }
+            }
+            Some(b'-' | b'0'..=b'9') => {
+                let start = self.cursor;
+                while self
+                    .raw
+                    .get(self.cursor)
+                    .is_some_and(|byte| !b" \n\r\t,]}".contains(byte))
+                {
+                    self.cursor += 1;
+                }
+                let token = &self.raw[start..self.cursor];
+                let mut number: Number =
+                    serde_json::from_slice(token).map_err(|_| "OWNED_COST_JSON".to_owned())?;
+                need(
+                    number.as_f64().is_some_and(f64::is_finite),
+                    "OWNED_COST_JSON",
+                )?;
+                // arbitrary_precision normalizes the signed integer token -0
+                // to unsigned zero. Preserve its signed spelling as a float,
+                // as the default parser does, so it cannot become a uint cost.
+                if token == b"-0" {
+                    number = Number::from_f64(-0.0).ok_or("OWNED_COST_JSON")?;
+                }
+                // Keep the JSON integer/float spelling distinction. In
+                // particular 1.0 and 1e0 must not become unsigned costs.
+                Ok(Value::Number(number))
+            }
+            _ => {
+                for (literal, value) in [
+                    (b"true".as_slice(), Value::Bool(true)),
+                    (b"false".as_slice(), Value::Bool(false)),
+                    (b"null".as_slice(), Value::Null),
+                ] {
+                    if self.raw.get(self.cursor..self.cursor + literal.len()) == Some(literal) {
+                        self.cursor += literal.len();
+                        return Ok(value);
+                    }
+                }
+                Err("OWNED_COST_JSON".to_owned())
             }
         }
-        deserializer.deserialize_any(StrictVisitor)
     }
-}
-fn parse(raw: &[u8]) -> Checked<Value> {
-    serde_json::from_slice::<Strict>(raw)
-        .map(|v| v.0)
-        .map_err(|_| "OWNED_COST_JSON".to_owned())
 }
 
 // Extract an already strictly parsed top-level value without reformatting its
 // float spelling. Existing Python policy hashes cover those exact canonical
 // bytes; no binary64-to-decimal equivalence or new JSON numeric domain is assumed.
 fn whitespace(raw: &[u8], cursor: &mut usize) {
-    while *cursor < raw.len() && raw[*cursor].is_ascii_whitespace() {
+    while *cursor < raw.len() && b" \n\r\t".contains(&raw[*cursor]) {
         *cursor += 1;
     }
 }
@@ -1115,13 +1174,113 @@ fn strict_json_and_integer_control_refuse_ambiguous_costs() {
         br#"{"x":NaN}"#,
         br#"{"x":1e999}"#,
     ] {
-        assert!(parse(raw).is_err());
+        assert!(
+            parse(raw).is_err(),
+            "accepted {:?}",
+            String::from_utf8_lossy(raw)
+        );
     }
     for value in [json!(true), json!(-1), json!(1.0), json!("1")] {
         assert!(uint(&value).is_err());
     }
     assert_eq!(uint(&json!(u64::MAX)).unwrap(), u64::MAX);
 }
+
+#[test]
+fn wire_numbers_keep_scalar_types_and_reject_overflow() {
+    for raw in [b"0".as_slice(), b"1", b"18446744073709551615"] {
+        let value = parse(raw).unwrap();
+        assert!(value.is_number());
+        assert_eq!(uint(&value).unwrap().to_string().as_bytes(), raw);
+    }
+    for raw in [
+        b"1.0".as_slice(),
+        b"1e0",
+        b"-0",
+        b"-1",
+        b"18446744073709551616",
+        b"true",
+        br#""1""#,
+    ] {
+        assert!(uint(&parse(raw).unwrap()).is_err(), "{raw:?}");
+    }
+    let nested = parse(br#"{"policy":{"cleanup":1e-3},"values":[1.5,-2.5,0]}"#).unwrap();
+    assert_eq!(nested["policy"]["cleanup"].as_f64(), Some(0.001));
+    assert_eq!(nested["values"][0].as_f64(), Some(1.5));
+    assert_eq!(nested["values"][1].as_f64(), Some(-2.5));
+    for raw in [
+        b"1e999".as_slice(),
+        b"-1e999",
+        br#"{"x":[1e999]}"#,
+        br#"{"x":-1e999}"#,
+    ] {
+        assert!(parse(raw).is_err(), "{raw:?}");
+    }
+}
+
+#[test]
+fn numeric_marker_objects_never_become_cost_scalars() {
+    for raw in [
+        br#"{"$serde_json::private::Number":"1"}"#.as_slice(),
+        br#"{"\u0024serde_json::private::Number":"1"}"#,
+    ] {
+        let value = parse(raw).unwrap();
+        assert!(value.is_object());
+        assert_eq!(value["$serde_json::private::Number"], "1");
+        assert!(uint(&value).is_err());
+    }
+    let raw = br#"{"cpu_ns":{"$serde_json::private::Number":"1"},"nested":[{"$serde_json::private::Number":"1e999"}]}"#;
+    let value = parse(raw).unwrap();
+    assert!(uint(&value["cpu_ns"]).is_err());
+    assert!(value["nested"][0].is_object());
+    assert_eq!(value["nested"][0]["$serde_json::private::Number"], "1e999");
+}
+
+#[test]
+fn wire_json_framing_keeps_duplicate_depth_and_collection_limits() {
+    for raw in [
+        br#"{"x":1,"\u0078":2}"#.as_slice(),
+        br#"{"a":[{"x":1,"x":2}]}"#,
+        b"00",
+        b"+1",
+        b"1.",
+        b"1e",
+        b"truefalse",
+        b"[1,]",
+        br#"{"x":1,}"#,
+        b"[1",
+        b"[}",
+        b"null null",
+        b"\x0b1",
+        b"1\x0c",
+        b"\"\\uD800\"",
+    ] {
+        assert!(parse(raw).is_err(), "{raw:?}");
+    }
+    let depth = format!("{}0{}", "[".repeat(128), "]".repeat(128));
+    assert!(parse(depth.as_bytes()).is_err());
+    let legal = format!("[{}0]", "0,".repeat(65_535));
+    assert_eq!(
+        parse(legal.as_bytes()).unwrap().as_array().unwrap().len(),
+        65_536
+    );
+    let too_many = format!("[{}0]", "0,".repeat(65_536));
+    assert!(parse(too_many.as_bytes()).is_err());
+    let members = (0..8192)
+        .map(|i| format!("\"{i}\":0"))
+        .collect::<Vec<_>>()
+        .join(",");
+    assert_eq!(
+        parse(format!("{{{members}}}").as_bytes())
+            .unwrap()
+            .as_object()
+            .unwrap()
+            .len(),
+        8192
+    );
+    assert!(parse(format!("{{{members},\"extra\":0}}").as_bytes()).is_err());
+}
+
 #[test]
 fn raw_policy_member_keeps_original_float_and_escaped_string_bytes() {
     let raw = br#"{"first":{"quoted":"\"}"},"policy":{"t":1e-07,"x":[1,{"k":"v"}]},"z":0}"#;

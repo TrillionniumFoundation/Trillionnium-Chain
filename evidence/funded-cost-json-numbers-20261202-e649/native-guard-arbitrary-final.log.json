@@ -1,0 +1,6 @@
+{
+  "bytes": 1055,
+  "encoding": "utf-8",
+  "sha256": "6a8459ccc1ff87739fa1b162db39f52f15c7b55cea3b45e20cde0fd93601918c",
+  "text": "   Compiling trnm-pon-node v0.1.0 (/home/qq/work/chain-pouw-audit-20261202-e649-fixed-copy/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.48s\n     Running tests/native_task_operation_v2.rs (.audit-e649/target/debug/deps/native_task_operation_v2-b6f99b55b45d4a61)\n\nrunning 7 tests\ntest funded_owned_cost::active_cost_guard_has_no_historical_namespace_fallback ... ok\ntest funded_owned_cost::numeric_marker_objects_never_become_cost_scalars ... ok\ntest funded_owned_cost::raw_policy_member_keeps_original_float_and_escaped_string_bytes ... ok\ntest funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs ... ok\ntest funded_owned_cost::wire_numbers_keep_scalar_types_and_reject_overflow ... ok\ntest funded_owned_cost::raw_timeval_integer_math_refuses_malformed_and_coordinated_counters ... ok\ntest funded_owned_cost::wire_json_framing_keeps_duplicate_depth_and_collection_limits ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.02s\n\n"
+}
