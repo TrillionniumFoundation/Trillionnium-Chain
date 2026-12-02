@@ -127,6 +127,24 @@
         "functions": ["sb_copy_digest"]
       }
     ],
+    "src/worker_agent/ack_publish_receipt.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": ["value_utf8"]
+      },
+      {
+        "source": "src/worker_agent/adapter_tx_receipt.hepta",
+        "functions": ["wr_input", "wr_char", "wr_filler", "wr_space", "wr_control"]
+      },
+      {
+        "source": "src/worker_agent/adapter_retry_policy.hepta",
+        "functions": ["worker_retry_read_le"]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": ["wa_word"]
+      }
+    ],
     "src/worker_agent/persisted_ack_span.hepta": [
       {
         "source": "src/codec/json_primitives.hepta",

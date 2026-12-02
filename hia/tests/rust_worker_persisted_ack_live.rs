@@ -7,6 +7,7 @@ fn hia_ack_live_request(kind: &str, input: &[u8]) -> Vec<u8> {
     let size = match kind {
         "S" => { assert!(input.len() <= 8192); 5 },
         "L" => { assert_eq!(input.len(), 3); 3 },
+        "P" => { assert!(input.len() <= 8193); 5 },
         "F" => { assert!(input.len() <= 8192); 0 },
         "T" => { assert!(input.len() <= 2048); 0 },
         _ => panic!("unknown bounded original ACK request"),

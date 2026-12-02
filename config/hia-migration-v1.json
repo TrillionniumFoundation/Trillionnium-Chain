@@ -4707,6 +4707,18 @@
       ]
     },
     {
+      "id": "worker-agent/ack-publish-receipt",
+      "node_integration_complete": false,
+      "scope": "Private bounded publication-only ACK field source selection and exact older receipt outer trimming. Both stock selectors supply values consumed by the frozen retained original ACK/Event/Progress owner in real local file tests with fixed typed adapter results. No adapter dispatch, status authority, file authority or production routing.",
+      "source": "hia/src/worker_agent/ack_publish_receipt.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_ack_publish_receipt.py",
+        "hia/tests/rust_worker_ack_publish_receipt.rs"
+      ]
+    },
+    {
       "id": "worker-agent/journal-ack-typed",
       "node_integration_complete": false,
       "scope": "Private bounded exact serializer-order typed ACK row with original String and Option semantics. Both stock native outputs construct the genuine frozen test AckRecord before the original full-journal field/task use. Other lines fall back entirely to retained original Serde and errors; no production route or file authority.",
@@ -4941,6 +4953,7 @@
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
         "worker-agent/journal-ack-typed",
+        "worker-agent/ack-publish-receipt",
         "worker-agent/persisted-ack-span",
         "worker-agent/persisted-ack-slots",
         "worker-agent/audit-path-format",

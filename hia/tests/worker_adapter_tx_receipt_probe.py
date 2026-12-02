@@ -63,6 +63,8 @@ def prepare(root, attempt_matrix=b"", *, ack_spans=False):
         from hia.tests import worker_persisted_ack_frame as frame
         overlay = frame.overlay(overlay, root)
         overlay += Path(__file__).with_name("rust_worker_persisted_ack_live.rs").read_bytes()
+        from hia.tests import worker_ack_publish_receipt as publish
+        publish.prepare(root)
     (root/MAIN).write_bytes(overlay + attempt_matrix)
     return main.decode(),overlay + attempt_matrix,tests
 
@@ -154,6 +156,7 @@ def verify(test):
     from hia.tests import worker_persisted_ack_live as live
     from hia.tests import worker_persisted_ack_frame as frame
     from hia.tests import worker_persisted_ack_typed as typed
+    from hia.tests import worker_ack_publish_receipt as publish
 
     with tempfile.TemporaryDirectory(prefix="trnm-original-worker-tx-") as tmp:
         root = Path(tmp)
@@ -179,6 +182,7 @@ def verify(test):
         live.verify(binary, root)
         frame.verify(binary, root)
         typed.verify(binary, root)
+        publish.verify(binary, root)
         test.assertEqual((root/MAIN).read_bytes(),overlay)
         test.assertEqual((root/TESTS).read_bytes(),unmodified_tests)
         test.assertEqual(sha256(binary.read_bytes()).hexdigest(),old_binary)
