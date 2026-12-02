@@ -1,4 +1,5 @@
 """Opt-in source-bound test-only adoption replay consumption inside SQLite."""
+import argparse
 from hashlib import sha256
 import json
 import os
@@ -70,6 +71,9 @@ def lines_for(lines, label):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--selected-task",action="store_true")
+    args=parser.parse_args()
     if (platform.system(),platform.machine())!=("Linux","x86_64"):
         raise ValueError("Only the fixed private x86-64 original SQLite fixture")
     if any(os.environ.get(k) for k in ("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS",
@@ -78,6 +82,12 @@ def main():
     with tempfile.TemporaryDirectory(prefix="trnm-rae1-held-consume-") as d:
         root=Path(d)
         overlay,leaf,body,caller=emitted_original(root)
+        selected_observation={}
+        selected_overlay={}
+        if args.selected_task:
+            from hia.tests import cell_adoption_replay_selected_task as selected_task
+            selected_overlay=selected_task.overlay_task(root,overlay)
+            overlay=selected_overlay[root/old.OWNER]
         archive,text=archive_member(root)
         archive_bytes=archive.read_bytes()
         request=os.environ.get("TRNM_HIA_RUSTC",os.environ.get("RUSTC","rustc"))
@@ -96,7 +106,7 @@ def main():
         verify_executable(binary,text)
         binary_sha=old.digest(binary.read_bytes())
         results=[]
-        for case in CASES:
+        for case in (*CASES, selected_task.CASE) if args.selected_task else CASES:
             run=old.run([binary,"--exact",case,"--nocapture","--test-threads=1"],cwd=root,timeout=45)
             if b"1 passed; 0 failed" not in run.stdout or run.stderr:
                 raise ValueError("Missing independently successful frozen original selector")
@@ -113,14 +123,17 @@ def main():
             else:
                 assert {phase for phase,_,_ in cases_result}=={1}
                 assert {code for _,code,_ in cases_result}=={0}
+            if args.selected_task and case==selected_task.CASE:
+                selected_observation=selected_task.observation(run)
             results.append({"selector":case,"count":len(consumed),"sha256":sha256(run.stdout).hexdigest()})
         if (leaf.read_bytes()!=body or CALLER.read_bytes()!=caller or BRIDGE.read_bytes()!=bridge_source
                 or (root/old.OWNER).read_bytes()!=overlay or binary_sha!=old.digest(binary.read_bytes())
+                or any(path.read_bytes()!=raw for path,raw in selected_overlay.items())
                 or archive.read_bytes()!=archive_bytes or bridge.read_bytes()!=bridge_bytes):
             raise ValueError("Private frozen runner or sources changed")
         print(json.dumps({"native_stock":"selfhost","cases":results,
                           "linked_binary_sha256":binary_sha,"native_object_sha256":PINS[0],
-                          "native_text_sha256":PINS[1],"production_modified":False},sort_keys=True))
+                          "native_text_sha256":PINS[1],"production_modified":False,**selected_observation},sort_keys=True))
 
 
 if __name__=="__main__":

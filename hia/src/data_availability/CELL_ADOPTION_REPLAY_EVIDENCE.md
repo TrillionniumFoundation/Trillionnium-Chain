@@ -46,3 +46,12 @@ and fails the reviewed import-free static linking boundary; it is deliberately
 not relinked or patched here. Its earlier independent value comparison still
 stands. The scoped private fixture is not a production fallback, new selection
 authority, or end-to-end model loop.
+
+The separate `--selected-task` test-only mode continues through the exact
+original selected resident-task method after the fixture's two original
+adoption databases are closed and reopened. It binds each re-read snapshot
+and expected commitment to the original held SQLite callback guard. Original
+Adopt consumes the candidate's first byte (81), while original Defer consumes
+the predecessor's first byte (21). A candidate input against the deferred
+owner still invokes no callback. These are actual callback bytes from the
+original complete held version, not model inference or a trainer NoUpdate.
