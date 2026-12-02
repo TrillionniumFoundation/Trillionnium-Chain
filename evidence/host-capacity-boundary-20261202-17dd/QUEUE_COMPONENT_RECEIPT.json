@@ -1,0 +1,39 @@
+{
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "component_source_sha256": "0d98330dcee82a31c2416b24b556552cb78d49ae652aa0840d1ee8ebff3dc579",
+  "confirmation_qualification": false,
+  "full_node_compiled": false,
+  "passed": true,
+  "production_helper_sha256": "a1f8674bf970be0180cb0eee0db0c5cb58aa9d3274b6088a136dd355b59d360a",
+  "scope": "exact-production-generation-guard-only-with-real-std-queues",
+  "source_sha256": "2709411aab5b90b21ad6db1991bf72a309bb7821fc26335a6b60f59fa485a50b",
+  "steps": [
+    {
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "-Cdebuginfo=0",
+        "/home/qian-qi/chain-dequeue-component-17dd-20261202/dequeue_component.rs",
+        "-o",
+        "/home/qian-qi/chain-dequeue-component-17dd-20261202/dequeue_component_test"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_ns": 584519556
+    },
+    {
+      "command": [
+        "/home/qian-qi/chain-dequeue-component-17dd-20261202/dequeue_component_test",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\nrunning 6 tests\ntest tests::concurrent_worker_exit_and_dequeue_cannot_reenable_hints ... ok\ntest tests::normal_and_panicking_worker_exit_disable_hints_and_disconnect_real_queue ... ok\ntest tests::notify_before_park_leaves_a_token_without_timing_assumptions ... ok\ntest tests::real_full_then_receive_before_retention_changes_pre_send_generation ... ok\ntest tests::saturating_generation_cannot_wrap_to_an_old_full_hint ... ok\ntest tests::separate_lanes_publish_only_their_own_capacity ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "wall_ns": 5175756
+    }
+  ],
+  "task_or_reactor_tests_executed": false
+}

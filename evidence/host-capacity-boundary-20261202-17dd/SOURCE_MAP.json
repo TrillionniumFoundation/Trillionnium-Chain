@@ -1,0 +1,167 @@
+{
+  "files": {
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "identities": {
+        "original_execution": {
+          "bytes": 1283585,
+          "git_blob": "62442ccb59e34f5b5fb1183c473bc94e085d95ac",
+          "sha256": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778"
+        },
+        "reviewed_candidate": {
+          "bytes": 1283585,
+          "git_blob": "62442ccb59e34f5b5fb1183c473bc94e085d95ac",
+          "sha256": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "original four-second confirmation failure remains open"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 70093,
+          "git_blob": "bb8906796d51a8fc96b2365fd5378bc012fd31bc",
+          "sha256": "3f0b0929ae15607b0bcbc9e2fb54591f5639890e1e3920d13f12ec28735a2873"
+        },
+        "reviewed_candidate": {
+          "bytes": 70093,
+          "git_blob": "bb8906796d51a8fc96b2365fd5378bc012fd31bc",
+          "sha256": "3f0b0929ae15607b0bcbc9e2fb54591f5639890e1e3920d13f12ec28735a2873"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "KernelBudget::checked_parent",
+        "read_limits_at"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 27640,
+          "git_blob": "1325fec215e12a32856a93a55a07dfc3377d100a",
+          "sha256": "482c885a38af8c38f86a43ac97f7beeded9d17a39edab1b1ec1e5da7de67a614"
+        },
+        "reviewed_candidate": {
+          "bytes": 27640,
+          "git_blob": "1325fec215e12a32856a93a55a07dfc3377d100a",
+          "sha256": "482c885a38af8c38f86a43ac97f7beeded9d17a39edab1b1ec1e5da7de67a614"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "Owner",
+        "Control::check",
+        "verify_history_work"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 447207,
+          "git_blob": "90335b04efaddd304b8c1e38e1485d22a71c5b34",
+          "sha256": "adcb9ecd12ad17c885c44f987c6f3bf885a23d7aeb18729ef2fddcb30f86e89c"
+        },
+        "reviewed_candidate": {
+          "bytes": 458900,
+          "git_blob": "988016d448d1f1361676c4346b7c840b548b3ca1",
+          "sha256": "2709411aab5b90b21ad6db1991bf72a309bb7821fc26335a6b60f59fa485a50b"
+        }
+      },
+      "same_bytes_between_refs": false,
+      "symbols": [
+        "Stage::Enqueue",
+        "enqueue_paid_task",
+        "QueueDequeueGeneration",
+        "QueueWorkerGuard::drop",
+        "join_public_workers"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 115681,
+          "git_blob": "a87f5368127fb755ba88e5ff2e87e2ec324795b7",
+          "sha256": "505f8e016684a7867bffb4487181c152d1c90429ac865c240e3293e4cacea056"
+        },
+        "reviewed_candidate": {
+          "bytes": 115681,
+          "git_blob": "a87f5368127fb755ba88e5ff2e87e2ec324795b7",
+          "sha256": "505f8e016684a7867bffb4487181c152d1c90429ac865c240e3293e4cacea056"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "ThreadCpuStamp",
+        "ReactorIoStamp",
+        "TaskObservation"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 82351,
+          "git_blob": "a7fd76834d321f57cc46a6559e2bcc3f046de0c5",
+          "sha256": "799cfe0fab3fb8e0b3796eee7748cb63a98c02b74d3083af98b4368c5895e384"
+        },
+        "reviewed_candidate": {
+          "bytes": 82351,
+          "git_blob": "a7fd76834d321f57cc46a6559e2bcc3f046de0c5",
+          "sha256": "799cfe0fab3fb8e0b3796eee7748cb63a98c02b74d3083af98b4368c5895e384"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "PaidMutationCpuBudget::cold_start",
+        "ServiceMutationCpuDomain::cold_remote_history_epoch",
+        "LiveRequestCpu::observe_with_control"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 120278,
+          "git_blob": "d94f27a764a2788e90352881b52fc9017a32ab67",
+          "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+        },
+        "reviewed_candidate": {
+          "bytes": 120278,
+          "git_blob": "d94f27a764a2788e90352881b52fc9017a32ab67",
+          "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "bind_public_service_cpu_domain",
+        "remote_history_cpu_domain"
+      ]
+    },
+    "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs": {
+      "identities": {
+        "original_execution": {
+          "bytes": 79352,
+          "git_blob": "6cd8669f962f1d6dc2e6cc5d189114a335683721",
+          "sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c"
+        },
+        "reviewed_candidate": {
+          "bytes": 79352,
+          "git_blob": "6cd8669f962f1d6dc2e6cc5d189114a335683721",
+          "sha256": "fe281e79c9b5ba6a6796e31ce20d05d6ad1d87e36668e7f0579d56ad4fb7524c"
+        }
+      },
+      "same_bytes_between_refs": true,
+      "symbols": [
+        "Client::call_before",
+        "signed_confirmation_phase_with_builder"
+      ]
+    }
+  },
+  "refs": {
+    "original_execution": "477aa1c7964903dfd47d4effb2270b64f6f57884",
+    "reviewed_candidate": "a02df0f4f9486403e3466a8ccf5e6bbd716d1c80"
+  },
+  "runtime_modified_by_this_evidence": false,
+  "schema": "trnm-host-capacity-source-review-v1"
+}

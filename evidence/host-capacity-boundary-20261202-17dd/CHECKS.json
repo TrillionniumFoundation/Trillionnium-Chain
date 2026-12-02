@@ -1,0 +1,117 @@
+{
+  "authority": "DENY_ALL",
+  "base": "a02df0f4f9486403e3466a8ccf5e6bbd716d1c80",
+  "branch": "test/chain-host-capacity-boundary-20261202-17dd",
+  "checked_local_links": [
+    "../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "OBSERVATION.json",
+    "SOURCE_MAP.json",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+    "../../trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+    "../../trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+    "QUEUE_COMPONENT_RECEIPT.json"
+  ],
+  "checked_source_files": 8,
+  "checks": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_ns": 79073035,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"test/chain-host-capacity-boundary-20261202-17dd\", \"remote_policy_mutated\": false}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_ns": 46909628,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "elapsed_ns": 641169789,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"test/chain-host-capacity-boundary-20261202-17dd\", \"remote_policy_mutated\": false}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "elapsed_ns": 14731279,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "files": {
+    "OBSERVATION.json": {
+      "bytes": 11858,
+      "sha256": "bf42565eb6da6d676e90842a65b220268fcee9cd2e8de64a224f781ce4f990ba"
+    },
+    "QUEUE_COMPONENT_RECEIPT.json": {
+      "bytes": 1889,
+      "sha256": "913fa4ca58935c49ac93f38752e60608487895f0659520327eafeec4ee18a5ab"
+    },
+    "README.md": {
+      "bytes": 14210,
+      "sha256": "c54e2e7f394f0e79939a0b6c495ab24e8b2552263deba586991313e7b86ca73f"
+    },
+    "SOURCE_MAP.json": {
+      "bytes": 6010,
+      "sha256": "d98ce87df46562770379014cfbb20a4fef8cbb2730cd225dfd511826953a8cf9"
+    },
+    "read_retained.py": {
+      "bytes": 12023,
+      "sha256": "35dbe4d209309d7c258d21091f73b2c59a0854f0b359cca8a59b435459622be6"
+    }
+  },
+  "new_native_execution": false,
+  "new_pressure_execution": false,
+  "read_execution": {
+    "argv": [
+      "python3",
+      "evidence/host-capacity-boundary-20261202-17dd/read_retained.py",
+      "/tmp/chain-1057-protocol-head.zip"
+    ],
+    "elapsed_ns": 342294156,
+    "exit_code": 0,
+    "stderr": "",
+    "stdout_sha256": "bf42565eb6da6d676e90842a65b220268fcee9cd2e8de64a224f781ce4f990ba"
+  },
+  "reused_queue_component_receipt_sha256": "913fa4ca58935c49ac93f38752e60608487895f0659520327eafeec4ee18a5ab",
+  "review_corrections": [
+    "Initial new worktree population needed git read-tree -mu HEAD; no source edits existed then.",
+    "Initial research/ branch failed original preflight; renamed to existing allowed test/ prefix without changing policy.",
+    "Reader strengthened CPU-end enclosure using a later same-thread History call; no original observation or gate modified."
+  ],
+  "runtime_modified": false,
+  "schema": "trnm-host-capacity-review-checks-v1",
+  "scope": "retained artifact parsing, arithmetic, source hashes and local Markdown links only",
+  "service_gate": "OPEN",
+  "staged_paths": [
+    "evidence/host-capacity-boundary-20261202-17dd/CHECKS.json",
+    "evidence/host-capacity-boundary-20261202-17dd/OBSERVATION.json",
+    "evidence/host-capacity-boundary-20261202-17dd/QUEUE_COMPONENT_RECEIPT.json",
+    "evidence/host-capacity-boundary-20261202-17dd/README.md",
+    "evidence/host-capacity-boundary-20261202-17dd/SOURCE_MAP.json",
+    "evidence/host-capacity-boundary-20261202-17dd/read_retained.py"
+  ]
+}
