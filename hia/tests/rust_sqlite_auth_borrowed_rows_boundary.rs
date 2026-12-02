@@ -79,3 +79,88 @@ impl Drop for PrivateAuthAbr1Fixture{
         unsafe{libc::dlclose(self.mapping);}
     }
 }
+
+mod dtr {
+use super::*;
+
+const SOURCE_PIN:&str="ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4";
+const DIRECT_PIN:&str="5ca38c82c2c987778ce05a49765d1fc3839111dfbf94ea05a36720b5a437b66b";
+const SELFHOST_PIN:&str="934cb0165a1bc55837eaa36bda2efa69bc3d18224d3275d3656d0c7f07a37ce3";
+const FRAME:usize=20+160+2*4096;
+type Entry=unsafe extern "C" fn(*const u8,u64,*mut u8,u64,*mut u8,u64)->u64;
+
+fn refused()->BoundaryError{BoundaryError("fixed private Auth DTR image refused".into())}
+fn invalid()->BoundaryError{BoundaryError("fixed private Auth DTR layout refused".into())}
+
+/// Immutable fixed-export test mapping. No database, transaction, path,
+/// selector, raw pointer or callable address crosses this safe interface.
+pub struct PrivateAuthDtrFixture {
+    entry:Entry,
+    mapping:*mut c_void,
+    _sealed:File,
+}
+
+impl PrivateAuthDtrFixture{
+    pub fn from_verified_image(source:&[u8],image:&[u8])->Result<Self>{
+        if source.len()>64*1024 || !(64..=1<<20).contains(&image.len())
+            || !image.starts_with(b"\x7fELF")
+            || format!("{:x}",Sha256::digest(source))!=SOURCE_PIN
+            || !matches!(format!("{:x}",Sha256::digest(image)).as_str(),DIRECT_PIN|SELFHOST_PIN)
+        {return Err(refused());}
+        // SAFETY: fixed C string, no executing image before both allowlists.
+        let fd=unsafe{libc::memfd_create(c"trnm-private-auth-dtr-test".as_ptr(),
+            libc::MFD_CLOEXEC|libc::MFD_ALLOW_SEALING)};
+        if fd<0{return Err(refused());}
+        // SAFETY: just-created uniquely owned fd, transferred once.
+        let mut sealed=unsafe{File::from_raw_fd(fd)};
+        sealed.write_all(image).map_err(|_|refused())?;
+        let seals=libc::F_SEAL_WRITE|libc::F_SEAL_GROW|libc::F_SEAL_SHRINK|libc::F_SEAL_SEAL;
+        // SAFETY: appropriate typed commands on a valid owned memfd.
+        if unsafe{libc::fcntl(sealed.as_raw_fd(),libc::F_ADD_SEALS,seals)}!=0
+            || unsafe{libc::fcntl(sealed.as_raw_fd(),libc::F_GET_SEALS)}!=seals
+        {return Err(refused());}
+        let filename=CString::new(format!("/proc/self/fd/{fd}")).map_err(|_|refused())?;
+        // SAFETY: this path refers to the pinned, sealed, still-owned fd.
+        let mapping=unsafe{libc::dlopen(filename.as_ptr(),libc::RTLD_NOW|libc::RTLD_LOCAL)};
+        if mapping.is_null(){return Err(refused());}
+        // SAFETY: known exact stock image, sole fixed symbol and pinned ABI.
+        let symbol=unsafe{libc::dlsym(mapping,c"f0".as_ptr())};
+        if symbol.is_null(){
+            // SAFETY: successful dlopen above; no other owner of this handle.
+            unsafe{libc::dlclose(mapping);}
+            return Err(refused());
+        }
+        // SAFETY: allowlisted ELF/compiler output defines exactly this ABI.
+        let entry=unsafe{std::mem::transmute::<*mut c_void,Entry>(symbol)};
+        Ok(Self{entry,mapping,_sealed:sealed})
+    }
+
+
+    // Status 65002 alone denotes whole-row output exceeds the fixed cap.
+    // All wrapper/native/guard failures are errors with no fallback.
+    pub fn canonical_tuple(&self,input:&[u8])->Result<Option<Vec<u8>>>{
+        if !(20..=FRAME).contains(&input.len()) || !input.starts_with(b"ABR1"){return Err(invalid());}
+        let mut owned=[0u8;FRAME];
+        owned[..input.len()].copy_from_slice(input);
+        let mut output=[0xa5;4100];
+        let mut scratch=[0x7d;13];
+        // SAFETY: exact pinned private f0; independently live disjoint bounded regions.
+        let status=unsafe{(self.entry)(owned.as_mut_ptr().cast_const(),input.len() as u64,
+            output.as_mut_ptr(),output.len() as u64,scratch.as_mut_ptr(),scratch.len() as u64)};
+        if &owned[..input.len()]!=input || scratch!=[0x7d;13]{return Err(invalid());}
+        if status==65002 && output.iter().all(|&b|b==0xa5){return Ok(None);}
+        if !(10..=4096).contains(&status){return Err(invalid());}
+        let used=status as usize;
+        if !output[used..].iter().all(|&b|b==0xa5){return Err(invalid());}
+        Ok(Some(output[..used].to_vec()))
+    }
+}
+
+impl Drop for PrivateAuthDtrFixture{
+    fn drop(&mut self){
+        // SAFETY: exact sole mapping ownership.
+        unsafe{libc::dlclose(self.mapping);}
+    }
+}
+}
+pub use dtr::PrivateAuthDtrFixture;

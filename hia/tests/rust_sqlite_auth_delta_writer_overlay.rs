@@ -44,6 +44,46 @@ fn private_writer_delta_root(
 mod adra_writer {
     use super::*;
     use std::io::Write;
+    // This Node test code stays within the original forbid(unsafe_code).
+    type DtrMapping = trnm_sqlite_io_boundary::PrivateAuthDtrFixture;
+    #[derive(Clone)]
+    pub(in crate::store) struct DtrLinked(std::rc::Rc<DtrMapping>);
+    const SOURCE: &[u8] = include_bytes!("dtr_private_fixture_source.hepta");
+    const SOURCE_PIN: &str = "ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4";
+    const DIRECT_PIN: &str = "5ca38c82c2c987778ce05a49765d1fc3839111dfbf94ea05a36720b5a437b66b";
+    const SELFHOST_PIN: &str = "934cb0165a1bc55837eaa36bda2efa69bc3d18224d3275d3656d0c7f07a37ce3";
+    fn protocol() -> Error { Error::from("PRIVATE_AUTH_DTR_ABI").local_integrity() }
+    fn pin() -> Error { Error::from("PRIVATE_AUTH_DTR_ARTIFACT").local_integrity() }
+    impl DtrLinked {
+        pub(in crate::store) fn open(path: &std::path::Path, expected: &str) -> Result<Self> {
+            use sha2::{Digest,Sha256};
+            use std::io::Read;
+            use std::os::unix::fs::OpenOptionsExt;
+            const MAX_IMAGE: u64 = 1 << 20;
+            if !matches!(expected,DIRECT_PIN|SELFHOST_PIN)
+               || format!("{:x}",Sha256::digest(SOURCE)) != SOURCE_PIN
+               || path.file_name().and_then(|x| x.to_str()) != Some("module.so")
+               || !path.is_absolute() || path.canonicalize().ok().as_deref() != Some(path) {
+                return Err(pin());
+            }
+            let source = std::fs::OpenOptions::new().read(true)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(path).map_err(|_| pin())?;
+            let meta = source.metadata().map_err(|_| pin())?;
+            if !meta.is_file() || !(64..=MAX_IMAGE).contains(&meta.len()) { return Err(pin()); }
+            let mut raw = Vec::new();
+            source.take(MAX_IMAGE+1).read_to_end(&mut raw).map_err(|_| pin())?;
+            if raw.len() as u64 != meta.len() || !raw.starts_with(b"\x7fELF")
+               || format!("{:x}",Sha256::digest(&raw)) != expected {
+                return Err(pin());
+            }
+            Ok(Self(std::rc::Rc::new(DtrMapping::from_verified_image(SOURCE,&raw).map_err(|_| pin())?)))
+        }
+        fn tuple(&self,input:&[u8])->Result<Option<Vec<u8>>>{
+            self.0.canonical_tuple(input).map_err(|_| protocol())
+        }
+    }
+
     use std::process::{Command, Stdio};
 
     #[derive(Clone, Copy)]
@@ -53,6 +93,8 @@ mod adra_writer {
         pub callbacks: usize,
         pub carrier_calls: usize,
         pub row_count: usize,
+        pub tuple_rows: Vec<Hash>,
+        tuple: Option<Result<DtrLinked>>,
         pub root: Option<Hash>,
         in_callback: bool,
     }
@@ -67,9 +109,13 @@ mod adra_writer {
         }
     }
     pub(in crate::store) fn adra_scoped<T>(mode: AdraMode, apply: impl FnOnce() -> T) -> (T, AdraTrace) {
+        adra_tuple_scoped(mode,None,apply)
+    }
+    pub(in crate::store) fn adra_tuple_scoped<T>(mode: AdraMode, tuple: Option<Result<DtrLinked>>,
+                                                apply: impl FnOnce() -> T) -> (T, AdraTrace) {
         SCOPE.with_borrow_mut(|s| {
             assert!(s.is_none());
-            *s = Some((mode, AdraTrace::default()));
+            *s = Some((mode, AdraTrace { tuple, ..AdraTrace::default() }));
         });
         struct Reset;
         impl Drop for Reset {
@@ -98,8 +144,54 @@ mod adra_writer {
         };
         match mode {
             AdraMode::Original => delta_root_with_progress(rows, &mut checkpoint),
-            AdraMode::Native => private_writer_delta_root(rows, &mut checkpoint, carrier),
+            AdraMode::Native => {
+                if SCOPE.with_borrow(|s| s.as_ref().unwrap().1.tuple.is_some()) {
+                    compose(rows,&mut checkpoint,|row| {
+                        let module = SCOPE.with_borrow(|s| {
+                            s.as_ref().unwrap().1.tuple.as_ref().unwrap().as_ref()
+                                .map(Clone::clone).map_err(|_| pin())
+                        })?;
+                        let mut input = [0;borrowed_auth_rows::FRAME];
+                        let len = borrowed_auth_rows::frame(borrowed_auth_rows::Event::Row(row),&mut input);
+                        let output = module.tuple(&input[..len])?;
+                        if let Some(bytes)=&output {
+                            use sha2::{Digest,Sha256};
+                            SCOPE.with_borrow_mut(|s| s.as_mut().unwrap().1.tuple_rows
+                                .push(Sha256::digest(bytes).into()));
+                        }
+                        Ok(output)
+                    },carrier)
+                } else {
+                    private_writer_delta_root(rows,&mut checkpoint,carrier)
+                }
+            },
         }
+    }
+    pub(super) fn compose(
+        rows:&[Delta], progress:&mut dyn FnMut()->Result<()>,
+        mut render:impl FnMut(&Delta)->Result<Option<Vec<u8>>>,
+        run_adr:impl FnOnce(&[u8])->Result<Hash>,
+    )->Result<Hash>{
+        if rows.len()>8 {return delta_root_with_progress(rows,progress);}
+        progress()?;
+        let mut frame=b"ADR1".to_vec();
+        frame.extend_from_slice(&(rows.len() as u32).to_le_bytes());
+        for row in rows {
+            let Some(bytes)=render(row)? else {
+                // Discard the entire native prefix; original serializer and
+                // frontier start at row zero. The first callback has run.
+                let mut first=true;
+                return delta_root_with_progress(rows,&mut || {
+                    if std::mem::take(&mut first) {Ok(())} else {progress()}
+                });
+            };
+            if !(10..=4096).contains(&bytes.len()) {return Err(protocol());}
+            frame.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+            frame.extend_from_slice(&bytes);
+        }
+        let root=run_adr(&frame)?;
+        progress()?;
+        Ok(root)
     }
     fn carrier(frame: &[u8]) -> Result<Hash> {
         SCOPE.with_borrow_mut(|s| s.as_mut().unwrap().1.carrier_calls += 1);
@@ -121,7 +213,7 @@ mod adra_writer {
     }
 }
 #[cfg(test)]
-pub(super) use adra_writer::{adra_scoped, AdraMode, AdraTrace};
+pub(super) use adra_writer::{adra_scoped, adra_tuple_scoped, AdraMode, AdraTrace, DtrLinked};
 
 #[test]
 fn private_auth_writer_root_whole_original_fallback() {
@@ -163,4 +255,25 @@ fn private_auth_writer_root_whole_original_fallback() {
         Ok(expected)
     }).unwrap();
     assert_eq!((root,callbacks),(expected,2));
+}
+
+// These controls qualify composition routing only; tuple and fold numerical
+// parity are separately required from their actual held images.
+#[test]
+fn private_auth_composition_keeps_whole_original_fallback() {
+    let one:Delta=("a".into(),None,Some(b"1".to_vec()));
+    for (rows,count,expected_renders) in [
+        (vec![one.clone();9],2,0),
+        (vec![one.clone();257],3,0),
+        (vec![one.clone(),("long".into(),Some(vec![255;1100]),None),one.clone()],2,2),
+    ] {
+        let reference=delta_root_with_progress(&rows,&mut ||Ok(())).unwrap();
+        let (mut callbacks,mut renders)=(0,0);
+        let found=adra_writer::compose(&rows,&mut ||{callbacks+=1;Ok(())}, |row|{
+            renders+=1;
+            let original=canonical(row)?;
+            Ok((original.len()<=4096).then_some(original))
+        }, |_|panic!("out-of-profile fold must never enter native ADR")).unwrap();
+        assert_eq!((found,callbacks,renders),(reference,count,expected_renders));
+    }
 }

@@ -30,8 +30,8 @@ pub(super) mod borrowed_auth_rows {
         Ok(rows)
     }
 
-    const FRAME: usize = 20 + 160 + 2 * 4096;
-    fn frame(event: Event<'_>, out: &mut [u8; FRAME]) -> usize {
+    pub(super) const FRAME: usize = 20 + 160 + 2 * 4096;
+    pub(super) fn frame(event: Event<'_>, out: &mut [u8; FRAME]) -> usize {
         out[..20].fill(0);
         out[..4].copy_from_slice(b"ABR1");
         match event {

@@ -1,10 +1,19 @@
 """Held test-only Record delta_root producer on original authenticated SQLite."""
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import sys
 
 from hia.tests.native_support import NativeModule
 from hia.tests.sqlite_auth_delta_root_probe import SOURCE
+from hia.tests.sqlite_auth_borrowed_rows_probe import SOURCE as ABR_SOURCE, PINS as ABR_PINS
+from hia.tests.sqlite_delta_tuple_json_probe import SOURCE as DTR_SOURCE
+
+DTR_SHA="ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4"
+DTR_PINS={
+    "direct":"5ca38c82c2c987778ce05a49765d1fc3839111dfbf94ea05a36720b5a437b66b",
+    "selfhost":"934cb0165a1bc55837eaa36bda2efa69bc3d18224d3275d3656d0c7f07a37ce3",
+}
 
 TEST = Path(__file__).with_name("rust_sqlite_auth_delta_writer_test.rs")
 OVERLAY = Path(__file__).with_name("rust_sqlite_auth_delta_writer_overlay.rs")
@@ -68,9 +77,10 @@ def verify(test, workspace, binary, env):
         marker = b"HIA_AUTH_ADR_WRITER "
         return [line.partition(marker)[2] for line in p.stdout.splitlines() if marker in line]
 
-    clean = {k:v for k,v in env.items() if not k.startswith(PREFIX)}
+    clean = {k:v for k,v in env.items() if not k.startswith((PREFIX,'TRNM_TEST_DTR_WRITER_'))}
     expected = [b"exact-durable-record-early-late-cancel-cold"]
     test.assertEqual(run(FALLBACK,clean), [])
+    test.assertEqual(run('store::native_authenticated::private_auth_composition_keeps_whole_original_fallback',clean),[])
     test.assertEqual(run(SELECT,clean),expected)
     for backend in ("direct","selfhost"):
         with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as native:
@@ -81,6 +91,36 @@ def verify(test, workspace, binary, env):
             test.assertEqual(run(SELECT,armed),expected)
             wrong = {**armed, PREFIX+"SHA":"0"*64, PREFIX+"BAD_PIN":"1"}
             test.assertEqual(run(SELECT,wrong),[b"bad-pin-rollback-cold-original-retry"])
+            with (NativeModule(ABR_SOURCE,backend=backend,byte_exports=("f0",)) as abr,
+                  NativeModule(DTR_SOURCE,backend=backend,byte_exports=("f0",)) as dtr):
+                modules = (abr,dtr)
+                test.assertEqual(sha256(DTR_SOURCE.read_bytes()).hexdigest(),DTR_SHA)
+                test.assertEqual(abr.artifact_sha256,ABR_PINS[backend])
+                test.assertEqual(dtr.artifact_sha256,DTR_PINS[backend])
+                test.assertEqual(abr.exports,frozenset(("f0",)))
+                expected_tuple = {"f0","json_short_escape","value_integer_size"} if backend == "direct" else {"f0"}
+                test.assertEqual(dtr.exports,frozenset(expected_tuple))
+                def verify_pins():
+                    for native_module in modules:
+                        library=native_module.library
+                        test.assertEqual(library.resolve(strict=True),library)
+                        test.assertEqual(library.name,"module.so")
+                        test.assertTrue(library.parent.name.startswith("trnm-hia-native-"))
+                        test.assertEqual(native_module.receipt["chain_migration"]["backend"],backend)
+                        test.assertEqual(sha256(library.read_bytes()).hexdigest(),native_module.artifact_sha256)
+                verify_pins()
+                composed={**armed,"TRNM_TEST_DTR_WRITER_IMAGE":str(dtr.library),
+                          "TRNM_TEST_DTR_WRITER_SHA":dtr.artifact_sha256,
+                          "TRNM_TEST_DTR_WRITER_ABR_IMAGE":str(abr.library),
+                          "TRNM_TEST_DTR_WRITER_ABR_SHA":abr.artifact_sha256}
+                test.assertEqual(run(SELECT,composed),[b"exact-abr-dtr-adr-record-cold"])
+                test.assertEqual(run(SELECT,{**composed,"TRNM_TEST_DTR_WRITER_SHA":"0"*64,
+                                            "TRNM_TEST_DTR_WRITER_BAD":"1"}),
+                                 [b"dtr-bad-pin-rollback-cold-original-retry"])
+                verify_pins()
+                test.assertEqual(sha256(DTR_SOURCE.read_bytes()).hexdigest(),DTR_SHA)
+                print(f"Original Auth ABR/DTR/ADR Record {backend}: native tuple bytes consumed by "
+                      f"native old fold; same original transaction and cold readback",flush=True)
             print(f"Original Auth Record root writer {backend}: actual admission, first/final original "
                   f"cancellation, cold independent verification and pin rollback; image={native.artifact_sha256}",
                   flush=True)
