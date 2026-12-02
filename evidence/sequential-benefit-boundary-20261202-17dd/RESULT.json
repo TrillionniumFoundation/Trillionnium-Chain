@@ -1,0 +1,527 @@
+{
+  "all_time_guarantee_is_from_proof_not_finite_enumeration": true,
+  "allocated_16_independent_candidates": {
+    "allocations": [
+      {
+        "alpha": {
+          "denominator": 40,
+          "numerator": 1
+        },
+        "candidate": 1,
+        "crossing_probability": {
+          "denominator": 2048,
+          "numerator": 7
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 120,
+          "numerator": 1
+        },
+        "candidate": 2,
+        "crossing_probability": {
+          "denominator": 4096,
+          "numerator": 1
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 240,
+          "numerator": 1
+        },
+        "candidate": 3,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 400,
+          "numerator": 1
+        },
+        "candidate": 4,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 600,
+          "numerator": 1
+        },
+        "candidate": 5,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 840,
+          "numerator": 1
+        },
+        "candidate": 6,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 1120,
+          "numerator": 1
+        },
+        "candidate": 7,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 1440,
+          "numerator": 1
+        },
+        "candidate": 8,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 1800,
+          "numerator": 1
+        },
+        "candidate": 9,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 2200,
+          "numerator": 1
+        },
+        "candidate": 10,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 2640,
+          "numerator": 1
+        },
+        "candidate": 11,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 3120,
+          "numerator": 1
+        },
+        "candidate": 12,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 3640,
+          "numerator": 1
+        },
+        "candidate": 13,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 4200,
+          "numerator": 1
+        },
+        "candidate": 14,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 4800,
+          "numerator": 1
+        },
+        "candidate": 15,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      {
+        "alpha": {
+          "denominator": 5440,
+          "numerator": 1
+        },
+        "candidate": 16,
+        "crossing_probability": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      }
+    ],
+    "exact_family_probability": {
+      "denominator": 8388608,
+      "numerator": 30713
+    },
+    "independence_used_for_this_exact_probability_only": true,
+    "total_spent": {
+      "denominator": 85,
+      "numerator": 4
+    }
+  },
+  "authority": "DENY_ALL",
+  "elapsed_ns": 1179800432,
+  "horizon": 12,
+  "independent_future_users_observed": false,
+  "native_rust_executed": false,
+  "negative_label_leak": {
+    "all_prefix_expectations": [
+      {
+        "denominator": 1,
+        "numerator": 1
+      },
+      {
+        "denominator": 4,
+        "numerator": 5
+      },
+      {
+        "denominator": 16,
+        "numerator": 25
+      },
+      {
+        "denominator": 64,
+        "numerator": 125
+      },
+      {
+        "denominator": 256,
+        "numerator": 625
+      },
+      {
+        "denominator": 1024,
+        "numerator": 3125
+      },
+      {
+        "denominator": 4096,
+        "numerator": 15625
+      },
+      {
+        "denominator": 16384,
+        "numerator": 78125
+      },
+      {
+        "denominator": 65536,
+        "numerator": 390625
+      },
+      {
+        "denominator": 262144,
+        "numerator": 1953125
+      },
+      {
+        "denominator": 1048576,
+        "numerator": 9765625
+      },
+      {
+        "denominator": 4194304,
+        "numerator": 48828125
+      },
+      {
+        "denominator": 16777216,
+        "numerator": 244140625
+      }
+    ],
+    "alpha": {
+      "denominator": 20,
+      "numerator": 1
+    },
+    "crossing_probability": {
+      "denominator": 2048,
+      "numerator": 397
+    },
+    "leaf_paths": 4096,
+    "nodes": 8191,
+    "policy": "label_leak",
+    "positive_probability": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "stopped_expectation": {
+      "denominator": 524288,
+      "numerator": 6891077
+    }
+  },
+  "negative_reidentified_single_observation": {
+    "crossing_probability": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "terminal_expected_capital": {
+      "denominator": 4096,
+      "numerator": 265721
+    }
+  },
+  "negative_reset_budget_16_independent_candidates": {
+    "family_probability": {
+      "denominator": 5192296858534827628530496329220096,
+      "numerator": 612359528958053230254087330727935
+    },
+    "one_candidate_probability": {
+      "denominator": 128,
+      "numerator": 1
+    }
+  },
+  "nominal_family_alpha": {
+    "denominator": 20,
+    "numerator": 1
+  },
+  "production_gate_executed": false,
+  "schema": "trnm-sequential-benefit-proof-control-v1",
+  "script_sha256": "946a32f42c082f92aae8059c86b5c85053e2f8d14ba10fdbe2119c9bd17fa9ed",
+  "source_authentication_verified": false,
+  "valid_controls": [
+    {
+      "all_prefix_expectations": [
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "alpha": {
+        "denominator": 20,
+        "numerator": 1
+      },
+      "crossing_probability": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "leaf_paths": 4096,
+      "nodes": 8191,
+      "policy": "fixed",
+      "positive_probability": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "stopped_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_prefix_expectations": [
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "alpha": {
+        "denominator": 20,
+        "numerator": 1
+      },
+      "crossing_probability": {
+        "denominator": 2048,
+        "numerator": 17
+      },
+      "leaf_paths": 4096,
+      "nodes": 8191,
+      "policy": "predictable",
+      "positive_probability": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "stopped_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_prefix_expectations": [
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 6,
+          "numerator": 5
+        },
+        {
+          "denominator": 36,
+          "numerator": 25
+        },
+        {
+          "denominator": 216,
+          "numerator": 125
+        },
+        {
+          "denominator": 1296,
+          "numerator": 625
+        },
+        {
+          "denominator": 7776,
+          "numerator": 3125
+        },
+        {
+          "denominator": 46656,
+          "numerator": 15625
+        },
+        {
+          "denominator": 279936,
+          "numerator": 78125
+        },
+        {
+          "denominator": 1679616,
+          "numerator": 390625
+        },
+        {
+          "denominator": 10077696,
+          "numerator": 1953125
+        },
+        {
+          "denominator": 60466176,
+          "numerator": 9765625
+        },
+        {
+          "denominator": 362797056,
+          "numerator": 48828125
+        },
+        {
+          "denominator": 2176782336,
+          "numerator": 244140625
+        }
+      ],
+      "alpha": {
+        "denominator": 20,
+        "numerator": 1
+      },
+      "crossing_probability": {
+        "denominator": 177147,
+        "numerator": 43
+      },
+      "leaf_paths": 4096,
+      "nodes": 8191,
+      "policy": "fixed",
+      "positive_probability": {
+        "denominator": 3,
+        "numerator": 1
+      },
+      "stopped_expectation": {
+        "denominator": 68024448,
+        "numerator": 7796495
+      }
+    }
+  ]
+}

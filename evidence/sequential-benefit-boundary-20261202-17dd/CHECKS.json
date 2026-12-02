@@ -1,0 +1,54 @@
+{
+  "profile": "sequential-benefit-proof-local-checks-v1",
+  "base": "a79f68f96944d661b58e226cfc2692f6b77a0e88",
+  "checked_local_links": [
+    "../useful-work-boundary-20261202-17dd/README.md",
+    "../../docs/development/specs/pon/BOUND_PAIRED_EVALUATION_V3.md",
+    "RESULT.json"
+  ],
+  "source_result_digest_matches": true,
+  "raw_stdout_matches_result": true,
+  "files": {
+    "PROOF.md": {
+      "sha256": "77e69c66b2986b8d02bf29b0e6f28d233624809ac4f3b3a23bd89bb0032ce656",
+      "bytes": 8984
+    },
+    "RESULT.json": {
+      "sha256": "bf161093f7f05d82300e653536d26dcd7cdf1a72f48dfaf03d3faea75386788a",
+      "bytes": 10818
+    },
+    "exact_control.py": {
+      "sha256": "946a32f42c082f92aae8059c86b5c85053e2f8d14ba10fdbe2119c9bd17fa9ed",
+      "bytes": 5871
+    },
+    "original-stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-stdout.txt": {
+      "sha256": "bf161093f7f05d82300e653536d26dcd7cdf1a72f48dfaf03d3faea75386788a",
+      "bytes": 10818
+    }
+  },
+  "native_qualification": false,
+  "production_authority": false,
+  "independent_review": {
+    "reviewer": "integration_gates",
+    "script_executed_again": false,
+    "reviewed_script_sha256": "946a32f42c082f92aae8059c86b5c85053e2f8d14ba10fdbe2119c9bd17fa9ed",
+    "original_reviewed_proof_sha256": "e6f6c615c98caeb49beb3e635c4b1d5b86eef679759daeee89b3410cccff0259",
+    "clarifications_applied": [
+      "conditional-null rejection does not imply future mean under arbitrary nonstationarity",
+      "log-growth example uses lambda strictly below one"
+    ]
+  },
+  "preflight": {
+    "initial_unpublished_branch": "research/chain-sequential-benefit-proof-20261202-17dd",
+    "initial_exit_code": 2,
+    "initial_reason": "not an allowed development branch",
+    "corrected_branch": "test/chain-sequential-benefit-proof-20261202-17dd",
+    "dev_exit_code": 0,
+    "staged_exit_code": 0,
+    "policy_modified": false
+  }
+}
