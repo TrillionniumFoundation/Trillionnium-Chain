@@ -32,3 +32,28 @@ This is an offline dynamic ABI execution witness, not a generic loader,
 a sandbox for untrusted images, a static link, or a Node/SQLite integration.
 It relies on the trusted Linux host dynamic linker and libc; the separate
 original #421 SQLite qualification is not rerun by this command.
+
+For engineering review only, `python3 -B -m hia.platform.auth_delta_candidate.prepare_node selfhost`
+(or `direct`) builds the fixed package and creates two isolated source trees
+from the exact #421 Git archive. It leaves the checkout and the original tree
+untouched. Only the candidate can opt in at build time. Its private
+`Record.delta_root` path uses the generated, compiled-in pair; it accepts no
+image path or selector at runtime. Rust still owns the typed rows, SQLite
+transaction and progress/cancellation, Record write, readback, and commit.
+The candidate emits no extra public interface or deployment configuration.
+
+Normal non-test compile gate (not executed by the preparer), using the
+receipt's generated paths and the pinned Rust toolchain:
+
+```sh
+cargo build --offline --locked --manifest-path "$ORIGINAL/trillionnium/Cargo.toml" -p trnm-pon-node --lib
+cargo build --offline --locked --manifest-path "$CANDIDATE/trillionnium/Cargo.toml" -p trnm-pon-node --lib
+cargo build --offline --locked --manifest-path "$CANDIDATE/trillionnium/Cargo.toml" -p trnm-pon-node --lib --features auth-delta-candidate
+```
+
+Repeat the feature build for the other exact preset. Before any integration
+claim, a separate local-only qualification must link these normal libraries
+to the same disposable original typed SQLite writer operation and compare
+the old/staged record, table, cancellation and cold reopen results with #421;
+a successful build does not attest to any of those. Any change to error
+ordering, fallback, or default behavior fails that gate. Do not deploy.
