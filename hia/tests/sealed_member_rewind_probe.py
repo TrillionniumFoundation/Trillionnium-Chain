@@ -14,6 +14,8 @@ from hia.tests import sealed_content_join_probe as join_probe
 from hia.tests import sealed_member_digest_stream_probe as stream_probe
 from hia.tests import sealed_member_finalize_probe as fin_probe
 from hia.tests import sealed_member_write_probe as write_probe
+from hia.tests import sealed_verifier_admission_probe as admission_probe
+from hia.tests import sealed_verifier_read_probe as read_probe
 from hia.tests.native_support import NativeModule
 from hia.tests.test_da_cell_adoption_transition import ROOT, run
 from hia.tests.test_sqlite_node_lock_acquire import reconstruct
@@ -109,7 +111,7 @@ def verify(test, root, binary):
     test.assertEqual(inspect_executable(reference)["load_flags"],"RX")
     test.assertEqual([m.start() for m in re.finditer(b"\x0f\x05",reference[176:])],
                      [43,109,191,243,260,329,361,390])
-    prefixes = ("TRNM_TEST_SEALED_STREAM_", "TRNM_TEST_SEALED_DIGEST_", "TRNM_TEST_SEALED_JOIN_")
+    prefixes = ("TRNM_TEST_SEALED_STREAM_", "TRNM_TEST_SEALED_DIGEST_", "TRNM_TEST_SEALED_JOIN_", "TRNM_TEST_VERIFIER_")
     env = {k:v for k,v in os.environ.items() if k not in (KEY,fin_probe.KEY,write_probe.KEY)
            and not k.startswith(prefixes)}
     for stock in ("direct","selfhost"):
@@ -130,10 +132,15 @@ def verify(test, root, binary):
         finalizer = root / ("sealed-original-finalizer-"+stock+".elf")
         test.assertEqual(sha256(writer.read_bytes()).hexdigest(),write_probe.IMAGE)
         test.assertEqual(sha256(finalizer.read_bytes()).hexdigest(),fin_probe.IMAGE)
+        physical = root / ("sealed-verifier-read-"+stock+".elf")
+        admission = root / ("sealed-verifier-admission-"+stock+".elf")
+        test.assertEqual(sha256(physical.read_bytes()).hexdigest(),read_probe.IMAGE)
+        test.assertEqual(sha256(admission.read_bytes()).hexdigest(),admission_probe.IMAGE)
         with NativeModule(stream_probe.SOURCE,byte_exports=("f0",),backend=stock) as stream, NativeModule(
              stream_probe.RAW,byte_exports=("f0",),backend=stock) as raw_hash, NativeModule(
              join_probe.SOURCE,byte_exports=("f0",),backend=stock) as join:
             active = {**env,KEY:str(path),write_probe.KEY:str(writer),fin_probe.KEY:str(finalizer),
+                      read_probe.KEY:str(physical),admission_probe.KEY:str(admission),
                       "TRNM_TEST_SEALED_DIGEST_PYTHON":sys.executable,
                       "TRNM_TEST_SEALED_STREAM_WORKER":str(stream_probe.WORKER),
                       "TRNM_TEST_SEALED_STREAM_RAW":str(raw_hash.library),
@@ -151,7 +158,7 @@ def verify(test, root, binary):
             test.assertNotIn(b"HIA_CSC1 ",result.stdout)
         tags = (b"HIA_SEALED_WRITE ", b"HIA_SEALED_FINALIZE ", b"HIA_SEALED_STREAM_BLOCK ",
                 b"HIA_SEALED_STREAM_FINAL ", b"HIA_SEALED_REWIND ", b"HIA_TCV2_HELD ",
-                b"HIA_SEALED_JOIN ")
+                b"HIA_SEALED_JOIN ", b"HIA_SEALED_ADMISSION ", b"HIA_SEALED_VERIFIER_READ ")
         sequence = [(i,tuple(map(int,line.split(marker,1)[1].split())))
                     for line in result.stdout.splitlines()
                     for i, marker in enumerate(tags) if marker in line]
@@ -161,7 +168,8 @@ def verify(test, root, binary):
         test.assertTrue(all(row[2:] == (EXTENT,0) for row in devices))
         def original_member(i):
             return [(0,(0,16384,16384)),(0,(16384,16384,32768)),(0,(32768,1,EXTENT)),
-                    (1,(EXTENT,)),(2,(0,EXTENT)),(3,(1,)),(4,devices[i])]
+                    (1,(EXTENT,)),(7,devices[i][:3]),(8,devices[i][:3]+(EXTENT,0,EXTENT)),
+                    (2,(0,EXTENT)),(3,(1,)),(4,devices[i])]
         def join_to_held(ids, answer=1):
             return [(tag,row) for i in ids for tag,row in ((5,devices[i]),(6,(1,answer)))]
         expected = (original_member(0)+original_member(1)+join_to_held([0,1])+join_to_held([0],0)
@@ -172,7 +180,7 @@ def verify(test, root, binary):
                     +join_to_held([6,7,4,5])+[(6,(2,0))]
                     +join_to_held([4,5,4,5])+[(6,(2,0))])
         test.assertEqual(sequence,expected)
-        test.assertEqual(Counter(tag for tag,_ in sequence),{0:24,1:8,2:8,3:8,4:8,5:18,6:21})
+        test.assertEqual(Counter(tag for tag,_ in sequence),{0:24,1:8,2:8,3:8,4:8,5:18,6:21,7:8,8:8})
         # Keep the true original cuts in the rewind lane as well.
         held = {KEY:str(path),write_probe.KEY:str(writer),fin_probe.KEY:str(finalizer)}
         for (name,_), wanted in zip(write_probe.CASES,((81,32847,33),(81,),(81,)),strict=True):
@@ -187,4 +195,5 @@ def verify(test, root, binary):
     return {"native_held_rewind_image_sha256":IMAGE,"native_held_rewind_refusals_per_stock":controls,
             "native_composed_tcv2_original_members_per_stock":8,
             "native_composed_tcv2_original_matched_fds_per_stock":18,
-            "native_composed_tcv2_physical_digest_blocks_per_member":1}
+            "native_composed_tcv2_physical_digest_blocks_per_member":1,
+            "native_composed_tcv2_original_guard_read_pairs_per_stock":8}
