@@ -1,0 +1,84 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_sqlite_metadata_equal_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  four:usize = const() {"value":4}
+  mx:usize = const() {"value":68}
+  lo:bool = compare.ge(n,four)
+  hi:bool = compare.le(n,mx)
+  any:bool = bool.and(lo,hi)
+  branch any header(input,output,n,four) malformed()
+block header(hi_i:readbuf,hi_o:mutbuf,hi_n:usize,hi_h:usize)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  cap:u8 = const() {"value":32}
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  at:u8 = buffer.load(hi_i,p0)
+  bt:u8 = buffer.load(hi_i,p1)
+  al:u8 = buffer.load(hi_i,p2)
+  bl:u8 = buffer.load(hi_i,p3)
+  at_ok:bool = compare.le(at,one)
+  bt_ok:bool = compare.le(bt,one)
+  al_ok:bool = compare.le(al,cap)
+  bl_ok:bool = compare.le(bl,cap)
+  ap:bool = compare.eq(at,one)
+  bp:bool = compare.eq(bt,one)
+  az:bool = compare.eq(al,zero)
+  bz:bool = compare.eq(bl,zero)
+  ac:bool = bool.or(ap,az)
+  bc:bool = bool.or(bp,bz)
+  asz:usize = int.cast(al) {"mode":"wrap"}
+  bsz:usize = int.cast(bl) {"mode":"wrap"}
+  mid:usize = int.add.wrap(hi_h,asz)
+  extent:usize = int.add.wrap(mid,bsz)
+  exact:bool = compare.eq(extent,hi_n)
+  t:bool = bool.and(at_ok,bt_ok)
+  u:bool = bool.and(al_ok,bl_ok)
+  v:bool = bool.and(ac,bc)
+  w:bool = bool.and(t,u)
+  x:bool = bool.and(v,exact)
+  shape:bool = bool.and(w,x)
+  tag_eq:bool = compare.eq(at,bt)
+  len_eq:bool = compare.eq(al,bl)
+  start_eq:bool = bool.and(tag_eq,len_eq)
+  branch shape capacity(hi_i,hi_o,hi_h,mid,start_eq) malformed()
+block capacity(ci:readbuf,co:mutbuf,cp:usize,cm:usize,ce:bool)
+  nout:usize = buffer.len(co)
+  z:usize = const() {"value":0}
+  fit:bool = compare.gt(nout,z)
+  branch fit decide(ci,co,cp,cm,ce) insufficient()
+block decide(di:readbuf,do:mutbuf,dp:usize,dm:usize,de:bool)
+  branch de compare(di,do,dp,dm,dm) no(do)
+block compare(qi:readbuf,qo:mutbuf,qa:usize,qb:usize,qe:usize)
+  done:bool = compare.eq(qa,qe)
+  branch done yes(qo) byte(qi,qo,qa,qb,qe)
+block byte(bi:readbuf,bo:mutbuf,ba:usize,bb:usize,be:usize)
+  l:u8 = buffer.load(bi,ba)
+  r:u8 = buffer.load(bi,bb)
+  eq:bool = compare.eq(l,r)
+  step:usize = const() {"value":1}
+  na:usize = int.add.wrap(ba,step)
+  nb:usize = int.add.wrap(bb,step)
+  branch eq compare(bi,bo,na,nb,be) no(bo)
+block yes(yo:mutbuf)
+  yi:usize = const() {"value":0}
+  yv:u8 = const() {"value":1}
+  _ = buffer.store(yo,yi,yv)
+  ok_y:u32 = const() {"value":0}
+  ret(ok_y)
+block no(no_o:mutbuf)
+  ni:usize = const() {"value":0}
+  nv:u8 = const() {"value":0}
+  _ = buffer.store(no_o,ni,nv)
+  ok_n:u32 = const() {"value":0}
+  ret(ok_n)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block insufficient()
+  small:u32 = const() {"value":2}
+  ret(small)
+end
