@@ -115,11 +115,13 @@ jobs:
           import json, os, pathlib, platform, subprocess
           out = pathlib.Path(os.environ["WORK_ROOT"])
           out.mkdir(exist_ok=False)
-          for name in ("controls", "install"):
+          for name in ("controls", "install", "rustup-home"):
               (out / name).mkdir()
+          # Keep toolchain recovery inside this fresh job-owned directory.
           values = dict(WORK_ROOT=str(out), TRNM_DEV_FUNDED_CONTROL_ROOT=str(out / "controls"),
                         TRNM_DEV_OWNED_CONTROL_ROOT=str(out / "owned-controls"),
-                        CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"))
+                        CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"),
+                        RUSTUP_HOME=str(out / "rustup-home"))
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
               for key, value in values.items():
                   stream.write(f"{key}={value}\n")
