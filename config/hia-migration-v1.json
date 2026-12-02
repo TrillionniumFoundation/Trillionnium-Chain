@@ -1927,7 +1927,7 @@
     {
       "id": "node/reorg-lifecycle-selection",
       "node_integration_complete": false,
-      "scope": "Private original reorganization reservation versus typed SQLite lifecycle readback equivalence, including cursor presence and exact reason bytes. Disposable same-transaction comparison after both original cancellation writes and before COMMIT; wrong, absent and timed-out replies roll back on both stores. No SQL queries, publish or cancel authority, CPU reservation, or production owner. Actual original AuthV1 terminal competing-fork publication fixture uses the same RCL1 result instead of its original success outcome-1 readback predicate after the real write, with terminal rollback preserving earlier stage commits and unchanged original cold recovery; no owner or SQL transfer. A distinct original AuthV1 initial outcome-0 intent fixture uses the same held verdict after original actual INSERT and rowid before original intent commit, with exact rollback of staged copy and steps and original cold retry.",
+      "scope": "Private original reorganization reservation versus typed SQLite lifecycle readback equivalence, including cursor presence and exact reason bytes. Disposable same-transaction comparison after both original cancellation writes and before COMMIT; wrong, absent and timed-out replies roll back on both stores. No SQL queries, publish or cancel authority, CPU reservation, or production owner. Actual original AuthV1 terminal competing-fork publication fixture uses the same RCL1 result instead of its original success outcome-1 readback predicate after the real write, with terminal rollback preserving earlier stage commits and unchanged original cold recovery; no owner or SQL transfer. A distinct original AuthV1 initial outcome-0 intent fixture uses the same held verdict after original actual INSERT and rowid before original intent commit, with exact rollback of staged copy and steps and original cold retry. The separate test-only AuthV1 cancelled lifecycle integrity check consumes RCL1 equality for already-held durable outcome-2 context in ready/cold reopen, retaining original reason/done/final root checks and recovery owner.",
       "source": "hia/src/node/reorg_lifecycle_selection.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1941,7 +1941,9 @@
         "hia/tests/sqlite_auth_terminal_rcl_probe.py",
         "hia/tests/sqlite_auth_terminal_rcl_worker.py",
         "hia/tests/rust_sqlite_auth_pending_rcl.rs",
-        "hia/tests/sqlite_auth_pending_rcl_probe.py"
+        "hia/tests/sqlite_auth_pending_rcl_probe.py",
+        "hia/tests/rust_sqlite_auth_cancelled_rcl.rs",
+        "hia/tests/sqlite_auth_cancelled_rcl_probe.py"
       ]
     },
     {

@@ -22,6 +22,7 @@ from hia.tests import sqlite_legacy_activation_kda_probe as legacy_activation_kd
 from hia.tests import sqlite_auth_archive_body_probe as auth_archive_body
 from hia.tests import sqlite_auth_terminal_rcl_probe as auth_terminal_rcl
 from hia.tests import sqlite_auth_pending_rcl_probe as auth_pending_rcl
+from hia.tests import sqlite_auth_cancelled_rcl_probe as auth_cancelled_rcl
 from hia.tests import sqlite_authenticated_replay_carry as auth_carry
 from hia.tests import sqlite_state_row_checks_probe as row_checks
 from hia.tests import node_next_nonce_projection_probe as nonce_projection
@@ -111,9 +112,11 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             raw_rcl, raw_tests = original_rcl.read_bytes(), original_rcl_tests.read_bytes()
             self.assertEqual(raw_rcl, (fixed.ROOT / auth_terminal_rcl.ORIGINAL_RCL).read_bytes())
             self.assertEqual(raw_tests, (fixed.ROOT / auth_terminal_rcl.ORIGINAL_TESTS).read_bytes())
-            changed_rcl = auth_pending_rcl.instrument(auth_terminal_rcl.instrument(raw_rcl))
+            changed_rcl = auth_cancelled_rcl.instrument(auth_pending_rcl.instrument(
+                auth_terminal_rcl.instrument(raw_rcl)))
             changed_rcl_tests = (raw_tests + b"\n" + auth_terminal_rcl.DRIVER.read_bytes()
-                                 + b"\n" + auth_pending_rcl.DRIVER.read_bytes())
+                                 + b"\n" + auth_pending_rcl.DRIVER.read_bytes()
+                                 + b"\n" + auth_cancelled_rcl.DRIVER.read_bytes())
             original_rcl.write_bytes(changed_rcl)
             original_rcl_tests.write_bytes(changed_rcl_tests)
             store.write_bytes(changed)
@@ -125,6 +128,7 @@ class SqliteNodeLockHandoff(unittest.TestCase):
             auth_archive_body.verify(self, workspace, binary, base_env)
             auth_terminal_rcl.verify(self, workspace, binary, base_env)
             auth_pending_rcl.verify(self, workspace, binary, base_env)
+            auth_cancelled_rcl.verify(self, workspace, binary, base_env)
             cold_snapshot_decode.verify(self, workspace, binary, base_env)
             admission_snapshot_encode.verify(self, workspace, binary, base_env)
             admission_delta_encode.verify(self, workspace, binary, base_env)
