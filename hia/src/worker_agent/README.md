@@ -134,6 +134,32 @@ This is a private policy kernel, not an adapter launcher. Runtime
 configuration, exit-code classification, process execution, sleeping and the
 production CLI still use the retained implementation.
 
+### Transaction attempt transition
+
+[`adapter_attempt_transition.hepta`](adapter_attempt_transition.hepta) ports the
+transaction-only post-collection decision. Its private frame is exactly 23
+bytes: Boolean success, current receipt present, prior receipt present
+(one byte each), normalized original signed exit code (four little-endian
+bytes), attempt and retry limit (four little-endian bytes each), and
+base milliseconds (eight little-endian bytes). Success is not inferred
+from the exit code. Attempts above the limit and non-Boolean tags refuse.
+
+On success it writes ten bytes: action (success, deterministic rejection,
+exhausted, continue; respectively 0–3), receipt source (none, prior,
+current; 0–2), and eight little-endian bytes of actual requested sleep
+milliseconds (zero if no sleep is requested). Terminal codes are 9, 10, 11.
+Current receipt wins whenever present. The output tail and scratch are not
+modified. Status 1 is an invalid frame; 2 is insufficient output. Neither
+error writes output. The bounded decoder shares the existing Worker
+little-endian load helper; the existing LLM retry ABI is unchanged.
+
+Both stock emitters are matched against 1,620 actual executions of the
+locked original loop with injected process outputs and its original
+receipt parser and sleeper invocation. The same original test build is
+used for the existing receipt comparison. The original execution-error
+path returns without a decision or sleep. No child-runtime substitution,
+process authority, real sleeping, or production route is enabled here.
+
 [`adapter_retry_config.hepta`](adapter_retry_config.hepta) ports the
 original numeric option resolution shared by transaction retry and LLM
 retry/timeout settings. An eligible CLI value wins. Otherwise the

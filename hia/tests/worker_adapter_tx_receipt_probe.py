@@ -35,7 +35,7 @@ DIRECT = {"f0","wr_bracket","wr_hex","wr_quote","wr_space","wr_punct","wr_contro
           "wr_filler","wr_dash","wr_trim_wrapper"}
 
 
-def prepare(root):
+def prepare(root, attempt_matrix=b""):
     git = ["git","-C",ROOT]
     if run([*git,"rev-parse","HEAD:trillionnium"]).stdout.decode().strip() != RUST_TREE:
         raise ValueError("retained Worker Rust tree changed")
@@ -56,8 +56,8 @@ def prepare(root):
     overlay = main.replace(ORIGINAL_SITE,RENAMED_SITE) + leaf
     if overlay.removesuffix(leaf).replace(RENAMED_SITE,ORIGINAL_SITE)!=main:
         raise ValueError("non-observer old source change")
-    (root/MAIN).write_bytes(overlay)
-    return main.decode(),overlay,tests
+    (root/MAIN).write_bytes(overlay + attempt_matrix)
+    return main.decode(),overlay + attempt_matrix,tests
 
 
 def compile_worker(root):
@@ -141,9 +141,11 @@ def records(binary, root, name, frames=None):
 
 
 def verify(test):
+    from hia.tests import worker_attempt_transition_matrix as attempts
+
     with tempfile.TemporaryDirectory(prefix="trnm-original-worker-tx-") as tmp:
         root = Path(tmp)
-        main, overlay, unmodified_tests = prepare(root)
+        main, overlay, unmodified_tests = prepare(root, attempts.LEAF.read_bytes())
         binary = compile_worker(root)
         old_binary = sha256(binary.read_bytes()).hexdigest()
         vectors = corpus(main)
@@ -159,6 +161,7 @@ def verify(test):
             actual.extend(traces)
         test.assertTrue(any(b'"status": "accepted"' in raw and value==b"abcd1234" for raw,value in actual))
         test.assertTrue(any(b"'status': 'accepted'" in raw and value==b"facebeef" for raw,value in actual))
+        attempts.verify(binary, root)
         test.assertEqual((root/MAIN).read_bytes(),overlay)
         test.assertEqual((root/TESTS).read_bytes(),unmodified_tests)
         test.assertEqual(sha256(binary.read_bytes()).hexdigest(),old_binary)

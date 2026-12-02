@@ -4450,6 +4450,18 @@
       ]
     },
     {
+      "id": "worker-agent/adapter-attempt-transition",
+      "node_integration_complete": false,
+      "scope": "Bounded native Worker transaction post-collection transition: success, deterministic rejection and retry exhaustion/continue; current/prior receipt selection and true transaction sleep amount. Both native emitters match the locked original Worker loop with injected Output and sleeper callbacks. Live adapter decision, process ownership, timers, actual receipt strings and production dispatch remain original.",
+      "source": "hia/src/worker_agent/adapter_attempt_transition.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_attempt_transition_matrix.py",
+        "hia/tests/rust_worker_adapter_attempt_matrix.rs"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-tx-receipt",
       "node_integration_complete": false,
       "scope": "Portable bounded active Worker transaction receipt parser with exact ordered legacy Unicode normalization, priority and token fallback. Frozen original persisted acknowledgement caller and exact active parser are the oracle. No transaction authority, execution, production routing or receipt acceptance decision.",
@@ -4842,6 +4854,7 @@
         "worker-agent/adapter-error-truncate",
         "worker-agent/adapter-retry-policy",
         "worker-agent/adapter-tx-receipt",
+        "worker-agent/adapter-attempt-transition",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",
