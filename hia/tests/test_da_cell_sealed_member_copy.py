@@ -23,6 +23,7 @@ from hia.tests import sealed_member_write_probe as sealed_write
 from hia.tests import sealed_member_finalize_probe as sealed_finalize
 from hia.tests import sealed_member_rewind_probe as sealed_rewind
 from hia.tests import sealed_verifier_read_probe as verifier_read
+from hia.tests import sealed_verifier_stream_probe as verifier_stream
 from hia.tests import sealed_verifier_admission_probe as verifier_admission
 from hia.tests import cell_host_handoff_descriptor_probe as host_descriptor
 from hia.tests import cell_host_handoff_relation_probe as host_relation
@@ -95,6 +96,7 @@ def prepare(root):
         root / sealed_join.VERSION: sealed_rewind.bind_join(sealed_join.instrument(root)),
     }
     observed[root / LOADER] = sealed_roster.instrument(original, observed[root / LOADER])
+    observed[root / LOADER] = verifier_stream.instrument(observed[root / LOADER])
     for path, blob in observed.items():
         path.write_bytes(blob)
     return observed
@@ -142,6 +144,7 @@ class CellSealedMemberCopy(unittest.TestCase):
             write_evidence = sealed_write.verify(self, root, binary)
             finalize_evidence = sealed_finalize.verify(self, root, binary)
             verifier_read_evidence = verifier_read.verify(self, root, binary)
+            verifier_stream_evidence = verifier_stream.verify(self, root, binary)
             verifier_admission_evidence = verifier_admission.verify(self, root, binary)
             rewind_evidence = sealed_rewind.verify(self, root, binary)
             host_descriptor_evidence = host_descriptor.verify(self, root, binary)
@@ -175,7 +178,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, **roster_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_stream_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, **roster_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),
