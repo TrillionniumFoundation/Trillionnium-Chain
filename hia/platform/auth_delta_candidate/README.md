@@ -71,3 +71,13 @@ compares one exact transcript across the four runs. The witness checks actual
 temporary SQLite admission, two cancellation points, the 4,752-byte signed
 work row, and the original independent cold history verifier. This opt-in
 qualification alters no tracked Rust or production configuration.
+
+`python3 -B -m hia.platform.auth_delta_candidate.bind_prepared_node` is the
+opt-in source-binding recipe for the actual normal-build presets. It calls the
+fixed preparer afresh for Direct and Selfhost, then represents the nine
+prepared changes as private Git objects and a local index rooted at #421.
+It does not write refs or repository objects in the source checkout. The
+existing dual-source verifier compares the resulting objects to the two
+physical trees. Its receipt records the source trees and per-path hashes;
+temporary Git objects are not retained. This is the prequalification source
+binding, not a second Node runtime result or a change to any default guard.
