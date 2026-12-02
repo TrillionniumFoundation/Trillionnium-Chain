@@ -108,6 +108,23 @@ The [output-format classifier](audit_path_format.md) matches the original
 Worker's Markdown/JSONL selection from raw Unix path bytes on both pinned
 native backends. The original CLI does not yet dispatch through it.
 
+## Persisted acknowledgement spans
+
+[`persisted_ack_span.hepta`](persisted_ack_span.hepta) chooses the exact
+original trim and paired escaped quote span on valid UTF-8 up to 8,192
+bytes. It trims only the outer whitespace, controls and known fillers,
+then removes disjoint older escape/quote pairs without re-trimming.
+Success writes a little-endian u16 start and u16 length; absence (1) and
+refusal (2) write nothing. Returned spans reference unchanged input,
+never reinterpret an opaque receipt, and cannot overlap when unwrapped.
+
+Six unchanged original tests read actual journal rows before applying
+both stock verdicts to disposable copies of the original consumer. They
+retain original task filtering, reverse scan, slot selection, parser
+priority, literal opaque fallback and filesystem/error semantics.
+Oversized original text is kept intact. No production route or new
+receipt acceptance rule is enabled.
+
 ## Adapter retry decision
 
 [`adapter_retry_policy.hepta`](adapter_retry_policy.hepta) ports the original

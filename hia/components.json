@@ -127,6 +127,16 @@
         "functions": ["sb_copy_digest"]
       }
     ],
+    "src/worker_agent/persisted_ack_span.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": ["value_utf8"]
+      },
+      {
+        "source": "src/worker_agent/adapter_tx_receipt.hepta",
+        "functions": ["wr_input", "wr_char", "wr_quote", "wr_filler", "wr_space", "wr_control"]
+      }
+    ],
     "src/worker_agent/adapter_attempt_transition.hepta": [
       {
         "source": "src/worker_agent/adapter_retry_policy.hepta",

@@ -4465,6 +4465,18 @@
       ]
     },
     {
+      "id": "worker-agent/persisted-ack-span",
+      "node_integration_complete": false,
+      "scope": "Bounded native original Worker persisted ACK outer Unicode trim and paired escaped quote unwrapping as one owned UTF-8 span. Both native backends feed their span results to six unchanged file-backed original journal fixtures; the original still handles journal reads, task ordering, opaque fallback and all authority. No production routing.",
+      "source": "hia/src/worker_agent/persisted_ack_span.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_adapter_retry_policy.py",
+        "hia/tests/worker_persisted_ack_span.py",
+        "hia/tests/rust_worker_persisted_ack_span.rs"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-attempt-transition",
       "node_integration_complete": false,
       "scope": "Bounded native Worker transaction post-collection transition: success, deterministic rejection and retry exhaustion/continue; current/prior receipt selection and true transaction sleep amount. Both native emitters match the locked original Worker loop with injected Output and sleeper callbacks. Live adapter decision, process ownership, timers, actual receipt strings and production dispatch remain original.",
@@ -4870,6 +4882,7 @@
         "worker-agent/adapter-retry-policy",
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
+        "worker-agent/persisted-ack-span",
         "worker-agent/audit-path-format",
         "worker-agent/audit-active-table-tokens",
         "worker-agent/audit-cell-fragment",
