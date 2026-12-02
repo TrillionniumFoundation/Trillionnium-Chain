@@ -1939,12 +1939,16 @@
     {
       "id": "node/legacy-kv-delta-projection",
       "node_integration_complete": false,
-      "scope": "Private bounded HIA attachment/detachment value projection from already typed original legacy KV and delta bytes. Exact original locked SQLite WAL differential includes forward/inverse commit, preimage or cancellation refusal after staging, and cold reopen. No production Node authority or retirement.",
+      "scope": "Private bounded HIA attachment/detachment value projection from already typed original legacy KV and delta bytes. Exact original locked SQLite WAL differential includes forward/inverse commit, preimage or cancellation refusal after staging, and cold reopen. No production Node authority or retirement. Full original Legacy Node fixture consumes the same bounded KDA1 selected bytes through adjacent activation and actual competing-fork detach/attach original SQL; original cancellation, root/owner and cold reconciliation remain in the original owner.",
       "source": "hia/src/node/legacy_kv_delta_projection.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_node_history_legacy_kv_delta_projection.py",
-        "hia/tests/rust_legacy_kv_delta_projection_reference.rs"
+        "hia/tests/rust_legacy_kv_delta_projection_reference.rs",
+        "hia/tests/test_sqlite_node_lock_handoff.py",
+        "hia/tests/rust_sqlite_legacy_activation_kda.rs",
+        "hia/tests/sqlite_legacy_activation_kda_probe.py",
+        "hia/tests/sqlite_legacy_activation_kda_worker.py"
       ]
     },
     {
