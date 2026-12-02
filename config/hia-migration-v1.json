@@ -5917,6 +5917,20 @@
       ]
     },
     {
+      "id": "platform/sqlite-node-init-fresh-directory-scan",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Both stock emitters and actual fixed Linux x86-64 positive and normal nonempty directory checks on an owned fresh readonly descriptor. Private reversible original Node fixture; original frozen Node comparison separately required. No production namespace or lock authority.",
+      "sources": [
+        "hia/platform/sqlite_node_init_fresh_scan/emit.hepta"
+      ],
+      "tests": [
+        "hia/tests/sqlite_node_init_fresh_scan_probe.py",
+        "hia/tests/rust_sqlite_node_init_fresh_scan.rs",
+        "hia/platform/sqlite_node_init_fresh_scan/fixture_linux_x64.S"
+      ]
+    },
+    {
       "id": "platform/sqlite-node-init-directory-sync",
       "node_integration_complete": false,
       "retirement_accepted": false,
