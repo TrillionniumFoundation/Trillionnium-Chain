@@ -1,0 +1,46 @@
+# Persistent held sealed tensor reader
+
+This uninstalled Linux x86-64 test fixture receives a safe duplicate of the
+same already-admitted sealed object on FD0, an anonymous response pipe on
+FD1, and an anonymous request pipe on FD2. It takes no path, general
+descriptor selector, authority, runtime config or process to invoke. The
+independent original Rust file retains its own reference to the same open
+file description throughout. The original tensor parser is not moved.
+
+A fixed 40-byte CSR1 header binds device, inode, exact positive extent
+(1–196,608) and the original shared kernel offset. The fixed carrier
+checks regular 0400, anonymous link count, all five seals and the matched
+identity/offset at admission and closure. Native state starts at logical
+offset zero, independently per launched reader, and never updates the
+shared kernel position. Complete typed commands have one operation byte
+and one u64 little-endian argument. Tags 0/1/2 are Start/Current/End;
+3 requests up to 65,536 bytes; 4 with argument zero disposes. The exact
+source-bound original cursor kernel handles relative seeks, including
+unchanged logical position on signed underflow/overflow, plans the
+bounded read and advances only by the actual count from one positional
+`pread64`. On zero request or logical EOF the native plan returns zero
+without a payload syscall, as in the original Reader. A physical EOF
+check is separate in the test. A successful read returns only the
+actually read bytes. Raw physical read errors are translated into the
+same Rust I/O kind without committing the cursor; no kernel fault or
+injected EINTR is claimed. Output-pipe failure can leave a prefix.
+
+The Rust bridge holds no logical cursor and never preloads body data.
+Explicit closure requires closing the command input after the close
+record and accepts one terminal acknowledgement only after the native
+duplicate closes. Dropping at a complete command boundary closes the
+pipe, observes clean release without a receipt and reaps the child; a
+private in-flight transport failure uses the existing bounded fixture
+process fallback cleanup. Both stock packers emit the same ELF; the
+unmodified import-free cursor text is the pinned Selfhost code in each
+image, not an independently compiled Direct cursor body.
+
+The same original 81- and 32,847-byte sealed tensor members are passed
+to the unchanged parser and compared against its actual original read-
+back. The native route handles the whole larger accepted 32,772-byte
+request without shortening it. The original wrong shape reaches exact
+metadata refusal after the prefix and header, with no weight reads, then
+drops/reaps the native session. A separate actual same-source two-session
+test matches original independent logical cursors, invalid seeks, zero
+reads, byte contents, EOF and descriptor identity. This is neither a
+production route, loader authority nor an AF_UNIX or SCM_RIGHTS splice.

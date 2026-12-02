@@ -2738,6 +2738,19 @@
       ]
     },
     {
+      "id": "data-availability/cell-sealed-reader-session",
+      "node_integration_complete": false,
+      "scope": "Fixed private Linux x86-64 native cursor and physical Read/Seek session on the same original held sealed tensor member; original tensor parser, authority, ownership and application route remain.",
+      "source": "hia/src/data_availability/cell_sealed_reader_session_elf.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_da_cell_sealed_member_copy.py",
+        "hia/tests/sealed_reader_session_probe.py",
+        "hia/tests/rust_da_cell_sealed_reader_session.rs",
+        "hia/platform/cell_sealed_reader_session/build.py"
+      ]
+    },
+    {
       "id": "data-availability/cell-sealed-verifier-native-stream",
       "node_integration_complete": false,
       "scope": "Fixed private Linux x86-64 same-description held post-seal verification. One native process acquires each original read block and updates both stock digest states without exporting payload bytes; the original Rust checkpoints, digest decision, consumer and ownership remain.",
@@ -4962,6 +4975,7 @@
         "data-availability/cell-sealed-verifier-native-admission",
         "data-availability/cell-sealed-verifier-native-read",
         "data-availability/cell-sealed-verifier-native-stream",
+        "data-availability/cell-sealed-reader-session",
         "data-availability/cell-sealed-content-incremental-sha512",
         "data-availability/cell-sealed-content-join",
         "data-availability/cell-resident-task-usage",

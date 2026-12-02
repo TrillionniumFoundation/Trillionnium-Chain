@@ -16,6 +16,7 @@ from hia.tests import sealed_member_metadata_probe as metadata
 from hia.tests import sealed_member_pread_probe as pread
 from hia.tests import sealed_parser_spout_probe as spout
 from hia.tests import sealed_parser_on_demand_probe as demand
+from hia.tests import sealed_reader_session_probe as reader_session
 from hia.tests import sealed_member_creator_probe as creator
 from hia.tests import sealed_member_digest_probe as dual_digest
 from hia.tests import sealed_content_join_probe as sealed_join
@@ -88,7 +89,8 @@ def prepare(root):
     observed = {
         root / LOADER: verifier_admission.instrument(verifier_read.instrument(sealed_rewind.instrument(sealed_finalize.instrument(sealed_write.instrument(dual_digest.instrument(metadata.instrument(cursor.instrument(original.replace(SEAL, OBSERVE) + b"\n" + PROBE.read_bytes())))))))),
         root / SELECTED: selected[:begin] + cold + selected[end:],
-        root / pread.TESTS: creator.instrument(demand.instrument(spout.instrument(pread.instrument(root)))),
+        root / pread.TESTS: reader_session.instrument(creator.instrument(
+            demand.instrument(spout.instrument(pread.instrument(root))))),
         root / host_descriptor.TESTS: sealed_roster.original_fixture(
             (root / host_descriptor.TESTS).read_bytes(),
             host_relation.original_fixture(host_descriptor.instrument(root))),
@@ -137,6 +139,7 @@ class CellSealedMemberCopy(unittest.TestCase):
             pread_evidence = pread.verify(self, root, binary)
             spout_evidence = spout.verify(self, root, binary)
             demand_evidence = demand.verify(self, root, binary, demand_images)
+            session_evidence = reader_session.verify(self, root, binary)
             creator_evidence = creator.verify(self, root, binary)
             digest_evidence = dual_digest.verify(self, root, binary)
             stream_evidence = dual_digest.stream.verify(self, root, binary)
@@ -178,7 +181,7 @@ class CellSealedMemberCopy(unittest.TestCase):
                     self.assertEqual(actual.value, status)
                     self.assertEqual(tuple(actual.arguments), (frame, expected, b"guard"))
         cursor_evidence = cursor.verify(self, positions)
-        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_stream_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, **roster_evidence, "original_cli_test_sha256":original_binary,
+        print(json.dumps({**cursor_evidence, **metadata_evidence, **pread_evidence, **spout_evidence, **demand_evidence, **session_evidence, **creator_evidence, **digest_evidence, **stream_evidence, **join_evidence, **write_evidence, **finalize_evidence, **rewind_evidence, **verifier_read_evidence, **verifier_stream_evidence, **verifier_admission_evidence, **host_descriptor_evidence, **host_relation_evidence, **roster_evidence, "original_cli_test_sha256":original_binary,
                           "cold_selected_memfd_members":len(selected), "ordered_original_memfd_members":len(original),
                           "native_cases_per_backend":len(checks),
                           "sealed_payload_bytes":sum(len(v) for _,v in selected+original),
