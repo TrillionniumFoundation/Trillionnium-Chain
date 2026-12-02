@@ -3489,12 +3489,14 @@
     {
       "id": "types/request-status",
       "node_integration_complete": false,
-      "scope": "Every explicit RequestStatus and RequestStateError public value operation: seven states, complete transition matrix, exact Rust Unicode trimming and ASCII normalization, original error codes and display. Queue authority, generic Serde providers, the remaining type modules and durable Node use remain separate.",
+      "scope": "Every explicit RequestStatus and RequestStateError public value operation: seven states, complete transition matrix, exact Rust Unicode trimming and ASCII normalization, original error codes and display. Private bounded original Worker ingress file qualification consumes both stock results after ACK publication and retains the original snapshot compare/replace. Queue authority, production routing, generic Serde, the remaining type modules and durable Node use remain separate.",
       "source": "hia/src/types/request_status.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_request_status.py",
-        "hia/tests/rust_request_status_reference.rs"
+        "hia/tests/rust_request_status_reference.rs",
+        "hia/tests/worker_ack_publish_receipt.py",
+        "hia/tests/rust_worker_ack_ingress.rs"
       ]
     },
     {

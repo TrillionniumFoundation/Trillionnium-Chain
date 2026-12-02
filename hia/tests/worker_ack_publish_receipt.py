@@ -10,6 +10,9 @@ from hia.tests.native_support import NativeModule
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"hia/src/worker_agent/ack_publish_receipt.hepta"
 VERDICT=SOURCE.with_name("ack_flush_verdict.hepta")
+INGRESS=ROOT/"hia/src/types/request_status.hepta"
+INGRESS_RUST=Path(__file__).with_name("rust_worker_ack_ingress.rs")
+INGRESS_TEST="flush_submission::hia_worker_original_ack_ingress_owner"
 RUST=Path(__file__).with_name("rust_worker_ack_publish_receipt.rs")
 ACTUAL=Path("trillionnium/crates/trnm-worker-agent/src/flush_submission.rs")
 TEST="flush_submission::hia_worker_original_ack_publication_owner"
@@ -71,39 +74,56 @@ def prepare(root):
         inverse=inverse.replace(replacement,predicate,1)
     if inverse.replace(selector,b"",1)!=classifier:
         raise ValueError("unexpected frozen classification edit")
-    target.write_bytes(raw[:start]+changed+raw[end:first]+edited+raw[last:]+RUST.read_bytes())
+    # Only the three active ingress state transition invocations are overlaid.
+    # File selection, old CAS and the prior two ACK snapshots remain original.
+    ingress=changed.index(b"    if update_ingress {")
+    after=changed.index(b"\n    append_event(",ingress)
+    before,site,tail=changed[:ingress],changed[ingress:after],changed[after:]
+    old=b"transition_request_status("
+    new=b"hia_worker_ingress_transition("
+    if site.count(old)!=3 or new in site:
+        raise ValueError("frozen original ingress transition bindings changed")
+    splice=site.replace(old,new)
+    if splice.replace(new,old)!=site:
+        raise ValueError("unexpected frozen ingress edit")
+    target.write_bytes(raw[:start]+before+splice+tail+raw[end:first]+edited+raw[last:]+
+                       RUST.read_bytes()+INGRESS_RUST.read_bytes())
 
-def cfg(binary,mode):
+def cfg(binary,mode,test=TEST):
     environment={k:v for k,v in os.environ.items() if k not in (
         "TRNM_TEST_ACK_FRAME","TRNM_TEST_ACK_TYPED","TRNM_TEST_ACK_SPAN","TRNM_TEST_ACK_SLOTS",
         "TRNM_TEST_CAPTURE_TX_RECEIPT")}
     environment["TRNM_TEST_ACK_PUBLISH"]=mode
-    return [binary,"--exact",TEST,"--nocapture","--test-threads=1"],environment
+    return [binary,"--exact",test,"--nocapture","--test-threads=1"],environment
 
-def marker(line,prefix):
+def marker(line,prefix,test=TEST):
     before,found,body=line.partition(prefix)
     if not found:
         return None
-    if before not in (b"",f"test {TEST} ... ".encode()):
+    if before not in (b"",f"test {test} ... ".encode()):
         raise ValueError("wrong original publication marker")
     return body
 
 def passed(stdout):
     return b"running 1 test\n" in stdout and b"1 passed; 0 failed" in stdout
 
-def capture(binary,root,verdict=False):
-    argv,env=cfg(binary,"verdict-capture" if verdict else "capture")
+def capture(binary,root,verdict=False,ingress=False):
+    test=INGRESS_TEST if ingress else TEST
+    argv,env=cfg(binary,"ingress-capture" if ingress else ("verdict-capture" if verdict else "capture"),test)
     got=subprocess.run(argv,cwd=root,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=20)
     if got.returncode or got.stderr or len(got.stdout)>128*1024 or not passed(got.stdout):
         raise ValueError((got.stdout+got.stderr)[-4000:].decode(errors="replace"))
     if REQ in got.stdout:
         raise ValueError("frozen original baseline unexpectedly asked for native help")
-    rows=[v for line in got.stdout.splitlines() if (v:=marker(line,PREFIX)) is not None]
+    rows=[v for line in got.stdout.splitlines() if (v:=marker(line,PREFIX,test)) is not None]
     expected=[bytes.fromhex(x[3:].decode()) for x in rows if x.startswith(b"IN ")]
     own=[x for x in rows if x.startswith(b"OUT ")]
     details=[x for x in got.stdout.splitlines() if x.startswith(b"[ack] ")]
-    if (len(expected)!=(7 if verdict else 10) or len(own)!=(7 if verdict else 4) or
-            len(details)!=len(own) or rows.count(b"FALLBACK 8193")!=(0 if verdict else 1)
+    frame_count,case_count,detail_count,fallback=(13,6,4,b"FALLBACK 78") if ingress else (
+        (7,7,7,None) if verdict else (10,4,4,b"FALLBACK 8193"))
+    fallbacks=[x for x in rows if x.startswith(b"FALLBACK ")]
+    if (len(expected)!=frame_count or len(own)!=case_count or
+            len(details)!=detail_count or fallbacks!=([fallback] if fallback else [])
             or any(not x for x in expected)):
         raise ValueError("fixed original publication counts mismatch")
     return rows,expected,details
@@ -131,8 +151,34 @@ def ask_verdict(native,raw,seconds):
         raise ValueError("native verdict changed input/scratch or returned an invalid selector")
     return out[:5]
 
-def drive(binary,root,rows,expected,details,native,verdict=False):
-    argv,env=cfg(binary,"verdict-native" if verdict else "native")
+def ask_ingress(native,raw,seconds):
+    # Independent complete RQS1 bytes, including stable error strings, are checked
+    # before the actual native output is returned to the original file owner.
+    from hia.tests.test_request_status import expected_parse,expected_transition,request
+    op,source,target=raw[4:7]
+    if op==0 and 16<=len(raw)<=80:
+        text=raw[16:].decode("utf-8")
+        canonical=request(body=raw[16:])
+        expected=expected_parse(text)
+    elif op==2 and source<=6 and target in (3,4,6):
+        canonical=request(2,source=source,target=target)
+        expected=expected_transition(source,target)
+    else:
+        raise ValueError("not a bounded old ingress request")
+    if raw!=canonical:
+        raise ValueError("incorrect original ingress frame extent")
+    backing=b"\xa5"*256
+    result=native.call("f0",(raw,backing,WORK),timeout=seconds).require_returned()
+    if (result.value,result.arguments)!=(0,[raw,expected+backing[len(expected):],WORK]):
+        raise ValueError("native ingress result changed exact bytes or canaries")
+    return result.arguments[1][:len(expected)]
+
+
+def drive(binary,root,rows,expected,details,native,verdict=False,ingress=False):
+    test=INGRESS_TEST if ingress else TEST
+    argv,env=cfg(binary,"ingress-native" if ingress else ("verdict-native" if verdict else "native"),test)
+    kind_expected=b"I" if ingress else (b"V" if verdict else b"P")
+    native_ask=ask_ingress if ingress else (ask_verdict if verdict else ask)
     end=time.monotonic()+30
     def remaining():
         left=end-time.monotonic()
@@ -167,18 +213,18 @@ def drive(binary,root,rows,expected,details,native,verdict=False):
                         for line in lines:
                             if len(line)>17000:
                                 raise ValueError("publication line too large")
-                            request=marker(line,REQ)
-                            event=marker(line,PREFIX)
+                            request=marker(line,REQ,test)
+                            event=marker(line,PREFIX,test)
                             if request is not None:
                                 seq,kind,length,digest,body=request.split(b":")
                                 frame=bytes.fromhex(body.decode())
                                 i=len(live)
-                                if (i>=len(expected) or seq!=str(i).encode() or kind!=(b"V" if verdict else b"P")
+                                if (i>=len(expected) or seq!=str(i).encode() or kind!=kind_expected
                                         or frame!=expected[i] or len(frame)>8193
                                         or length!=str(len(frame)).encode() or frame.hex().encode()!=body
                                         or hashlib.sha256(frame).hexdigest().encode()!=digest):
                                     raise ValueError("unexpected fresh publication request")
-                                answer=(ask_verdict if verdict else ask)(native,frame,min(3,remaining()))
+                                answer=native_ask(native,frame,min(3,remaining()))
                                 remaining()
                                 reply=b":".join((seq,kind,digest,answer.hex().encode()))+b"\n"
                                 if os.write(child.stdin.fileno(),reply)!=len(reply):
@@ -203,6 +249,7 @@ def drive(binary,root,rows,expected,details,native,verdict=False):
 def verify(binary,root):
     rows,expected,details=capture(binary,root)
     vr,vf,vd=capture(binary,root,True)
+    ir,ifr,idetail=capture(binary,root,ingress=True)
     for stock in ("direct","selfhost"):
         with NativeModule(SOURCE,byte_exports=("f0",),backend=stock) as native:
             evidence=drive(binary,root,rows,expected,details,native)
@@ -236,3 +283,7 @@ def verify(binary,root):
                     raise ValueError("native verdict matrix or refusal differs")
             print(f"{stock} ack_verdict={native.artifact_sha256} own_file_cases=7 typed_adapter_fixture=1 "
                   f"native_requests=7 native_matrix=64 refused=10 outcome_sha256={evidence}",flush=True)
+        with NativeModule(INGRESS,byte_exports=("f0",),backend=stock) as native:
+            evidence=drive(binary,root,ir,ifr,idetail,native,ingress=True)
+            print(f"{stock} ack_ingress={native.artifact_sha256} own_file_cases=6 "
+                  f"native_requests=13 fallback=1 durable_prefix_errors=2 trace_sha256={evidence}",flush=True)
