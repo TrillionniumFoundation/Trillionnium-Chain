@@ -34,6 +34,11 @@ def run(stock):
         cwd=ROOT, timeout=180,
     )
     receipt = json.loads(result)
+    return bind_receipt(stock, receipt)
+
+
+def bind_receipt(stock, receipt):
+    """Verify the actual unspliced preparation, without building another pair."""
     original, candidate = (Path(receipt[role]) for role in ("original", "candidate"))
     changes = receipt["candidate_inputs"]
     need(receipt["preset"] == stock and set(changes) == {str(x) for x in ROSTER}
@@ -53,8 +58,13 @@ def run(stock):
                    GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null",
                    GIT_AUTHOR_NAME="Frozen Auth Source Binding",
                    GIT_COMMITTER_NAME="Frozen Auth Source Binding",
-                   GIT_AUTHOR_EMAIL="fixed-auth@example.invalid", GIT_COMMITTER_EMAIL="fixed-auth@example.invalid",
-                   GIT_AUTHOR_DATE="2026-12-02T00:00:00Z", GIT_COMMITTER_DATE="2026-12-02T00:00:00Z")
+                   GIT_AUTHOR_EMAIL="fixed-auth@example.invalid", GIT_COMMITTER_EMAIL="fixed-auth@example.invalid")
+        # The isolated index has the release repo's objects, but not a shallow
+        # clone's boundary file. A synthetic child must not predate its frozen
+        # parent: Git's ancestry walk would otherwise visit missing predecessors
+        # before considering this child. Derive both dates from the pinned commit.
+        instant = str(int(git("show", "-s", "--format=%ct", BASE).strip()) + 1) + " +0000"
+        env.update(GIT_AUTHOR_DATE=instant, GIT_COMMITTER_DATE=instant)
 
         def g(*args, data=None):
             return subprocess.check_output(["git", "--no-replace-objects", *args],

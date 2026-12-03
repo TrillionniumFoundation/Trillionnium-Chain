@@ -8,11 +8,18 @@ import subprocess
 import sys
 import tempfile
 
-from .build import PARTS, ROOT, STOCKS, binding, clean, need
+from .bind_prepared_node import ROSTER, bind_receipt
+from .build import PARTS, ROOT, STOCKS, binding, clean, need, read
+from .prepare_node import BASE
+from .qualify_signed_h1 import NODE, TARGET
+from .verify_dual_source import expected, physical
 
 RUST = "59807616e1fa2540724bfbac14d7976d7e4a3860"
 MODES = ("original", "candidate-default", *STOCKS)
 EXAMPLE = "auth_delta_candidate_signed_h1"
+SIGNED_SPLICES = frozenset(map(str, (TARGET, NODE / "src/store/qualify_auth_signed_h1.rs",
+                                       NODE / "src/store.rs", NODE / "src/lib.rs",
+                                       NODE / "src/store/native_authenticated.rs")))
 
 
 def call(argv, *, data=None, env=None, timeout=240):
@@ -28,19 +35,39 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def verify_build_source(tree, frozen, prep_changes, signed_changes, *, candidate):
+    """Check the physical build tree against frozen blobs and the fixed splices."""
+    need(tree.is_absolute() and tree.resolve(strict=True) == tree and tree.is_dir(),
+         "expected a canonical physical build tree")
+    need(set(signed_changes) == SIGNED_SPLICES
+         and set(prep_changes) == ({str(p) for p in ROSTER} if candidate else set()),
+         "wrong exact build source splice roster")
+    need({p.name for p in tree.iterdir()} == {"trillionnium", "config"}
+         and (tree / "config").is_dir() and not (tree / "config").is_symlink()
+         and {p.name for p in (tree / "config").iterdir()} == {"pon"},
+         "unexpected build source root entries")
+    inventory = dict(frozen)
+    for name, digest in {**prep_changes, **signed_changes}.items():
+        raw = read(tree / name, 1024 * 1024)
+        need(sha(raw) == digest, "authored build source drift: " + name)
+        mode = frozen[name][0] if name in frozen else "100644"
+        header = b"blob " + str(len(raw)).encode() + b"\0"
+        inventory[name] = (mode, hashlib.sha1(header + raw, usedforsecurity=False).hexdigest())
+    physical(tree, inventory)
+    return sha(json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode())
+
+
 def preset(stock, toolchain_env):
     raw = call([sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.prepare_node", stock],
                env=toolchain_env).stdout
     prep = json.loads(raw)
     need(prep["preset"] == stock and prep["production"] is False, "wrong generated preset")
+    bind_receipt(stock, prep)
     splices = json.loads(call(
         [sys.executable, "-B", "-m", "hia.platform.auth_delta_candidate.qualify_signed_h1"],
         data=raw, env=toolchain_env,
     ).stdout)
-    for mode in ("original", "candidate"):
-        need(len(splices[mode]) == 5, "wrong authored standalone splice roster")
-        for name, digest in splices[mode].items():
-            need(sha((Path(prep[mode]) / name).read_bytes()) == digest, "authored example source drift")
+    need(set(splices) == {"original", "candidate"}, "wrong standalone splice roles")
     return prep, splices
 
 
@@ -64,6 +91,7 @@ def run():
     need(len(sys.argv) == 1, "the fixed standalone qualification takes no arguments")
     pin = binding()
     start = clean(pin)
+    frozen = expected(BASE)
     cargo, build_env, runtime = toolchain()
     prepared = {stock: preset(stock, build_env) for stock in STOCKS}
     images = []
@@ -82,7 +110,11 @@ def run():
         for mode in MODES:
             stock = mode if mode in STOCKS else "direct"
             prep, splices = prepared[stock]
-            tree = Path(prep["original" if mode == "original" else "candidate"])
+            where = "original" if mode == "original" else "candidate"
+            is_candidate = where == "candidate"
+            tree = Path(prep[where])
+            changes = prep["candidate_inputs"] if is_candidate else {}
+            source_digest = verify_build_source(tree, frozen, changes, splices[where], candidate=is_candidate)
             manifest = tree / "trillionnium/Cargo.toml"
             opts = ["--features", "auth-delta-candidate"] if mode in STOCKS else []
             args = ["--offline", "--locked", "--manifest-path", manifest, "--target-dir", target, "-p", "trnm-pon-node"]
@@ -112,11 +144,10 @@ def run():
             if baseline is None:
                 baseline = got.stdout
             need(got.stdout == baseline, "normal build diverged from immutable original runtime")
-            where = "original" if mode == "original" else "candidate"
-            for name, digest in splices[where].items():
-                need(sha((tree / name).read_bytes()) == digest, "isolated source drift during execution")
+            need(verify_build_source(tree, frozen, changes, splices[where], candidate=is_candidate)
+                 == source_digest, "isolated build source drift during execution")
             evidence[mode] = {"normal_executable_sha256":binary, "embedded_exact_images":embedded,
-                              "stdout_sha256":sha(got.stdout)}
+                              "source_inventory_sha256":source_digest, "stdout_sha256":sha(got.stdout)}
             print(mode + ": exact authenticated write, rollback and cold readback", file=sys.stderr, flush=True)
     need(clean(pin) == start, "release checkout drift during qualification")
     return {"schema":"trnm.auth-node-signed-h1-normal-run.v1","head":start[0],"tree":start[1],
