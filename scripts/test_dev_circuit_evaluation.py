@@ -183,6 +183,113 @@ class CircuitWorkReadbackTests(unittest.TestCase):
             evaluation.circuit_work_from_rows(prediction, request["parent"])
 
 
+class CircuitDataflowReadbackTests(unittest.TestCase):
+    """Retained generations must agree with the answer and messages being scored."""
+
+    def setUp(self):
+        self.request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        self.original = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+
+    def test_outer_answer_and_generation_fields_come_from_the_last_cell(self):
+        for field, value in (("answer", "forged answer"), ("output_ids", [99]),
+                             ("output_tokens", 0), ("finish_reason", "forged reason"),
+                             ("eos_seen", True), ("max_new_tokens", 2)):
+            with self.subTest(field=field):
+                prediction = deepcopy(self.original)
+                prediction[field] = value
+                with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_outer_input_fields_come_from_the_first_cell(self):
+        for field, value in (("input_ids", [99]), ("input_ids_sha256", "0" * 64),
+                             ("input_tokens", 2), ("input_sha256", "0" * 64),
+                             ("rendered_input", "another prompt"),
+                             ("rendered_input_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                prediction = deepcopy(self.original)
+                prediction[field] = value
+                with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_relay_must_use_the_first_cells_exact_answer(self):
+        prediction = deepcopy(self.original)
+        prediction["circuit_trace"]["nodes"][1]["request"]["messages"][-1]["content"] = "substituted"
+        with self.assertRaisesRegex(ValueError, "Circuit answer relay differs"):
+            evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_disconnected_graph_cannot_keep_an_answer_message(self):
+        prediction = deepcopy(self.original)
+        prediction["circuit_trace"]["graph"] = self.request["parent"]["router"]["graphs"][1]
+        with self.assertRaisesRegex(ValueError, "Circuit answer relay differs"):
+            evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_consistent_disconnected_control_has_no_answer_message(self):
+        # Structural control only: this edits an archived record, not a model.
+        prediction = deepcopy(self.original)
+        trace = prediction["circuit_trace"]
+        trace["graph"] = self.request["parent"]["router"]["graphs"][1]
+        trace["route"]["graph_id"] = trace["graph"]["graph_id"]
+        first, last = trace["nodes"][0], trace["nodes"][1]
+        last["request"] = deepcopy(first["request"])
+        for key in ("input_ids", "input_ids_sha256", "input_tokens", "input_sha256",
+                    "rendered_input", "rendered_input_sha256"):
+            last["output"][key] = deepcopy(first["output"][key])
+        trace["cost"]["input_tokens"] = 2 * first["output"]["input_tokens"]
+        work = evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+        self.assertEqual(work, {"model_calls": 2, "input_tokens": 2, "output_tokens": 2})
+
+    def test_relay_must_obey_the_frozen_byte_cap(self):
+        prediction = deepcopy(self.original)
+        answer = "x" * (self.request["parent"]["budget"]["max_relay_bytes"] + 1)
+        nodes = prediction["circuit_trace"]["nodes"]
+        nodes[0]["output"]["answer"] = answer
+        nodes[1]["request"]["messages"][-1]["content"] = answer
+        with self.assertRaisesRegex(ValueError, "Circuit relay byte budget differs"):
+            evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_each_node_binds_its_rendered_input_bytes(self):
+        prediction = deepcopy(self.original)
+        prediction["circuit_trace"]["nodes"][1]["output"]["rendered_input"] = "replaced"
+        with self.assertRaisesRegex(ValueError, "Circuit node input identity differs"):
+            evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def replay_changed_row(self, change, *, arms=("parent",)):
+        with tempfile.TemporaryDirectory() as raw:
+            capture = Path(raw)
+            shutil.copytree(CAPTURE, capture, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("node", "*.sqlite"))
+            result = evaluation.read(capture / "evaluation/RESULT.json")
+            for arm in arms:
+                directory = capture / "evaluation" / arm
+                row = evaluation.read(directory / "0000.json")
+                change(row)
+                (directory / "0000.json").write_bytes(evaluation.canonical(row))
+                receipt = evaluation.read(directory / "END.json")
+                receipt["row_hashes"][0] = evaluation.digest(row)
+                (directory / "END.json").write_bytes(evaluation.canonical(receipt))
+                result["cold_receipts"][("parent", "candidate").index(arm)] = receipt
+            return evaluation.paired_performance(capture, evaluation.read(capture / "ADMISSION.json"),
+                                                 self.request, result)
+
+    def test_rehashing_a_cold_row_cannot_detach_the_scored_answer(self):
+        def change(row):
+            row["prediction"]["circuit_trace"]["nodes"][-1]["output"]["answer"] = "unscored answer"
+        with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+            self.replay_changed_row(change)
+
+    def test_rehashed_first_request_cannot_add_uncommitted_messages(self):
+        def change(row):
+            for node in row["prediction"]["circuit_trace"]["nodes"]:
+                node["request"]["messages"].insert(1, {"role": "user", "content": "injected hint"})
+        with self.assertRaisesRegex(ValueError, "Circuit task input differs"):
+            self.replay_changed_row(change)
+
+    def test_rehashed_row_token_digest_must_match_the_first_cell(self):
+        with self.assertRaisesRegex(ValueError, "Circuit task token identity differs"):
+            self.replay_changed_row(lambda row: row.update(input_ids_sha256="0" * 64),
+                                    arms=("parent", "candidate"))
+
+
 class ArchivedAdmissionConsistencyTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()

@@ -520,7 +520,59 @@ def circuit_work_from_rows(prediction, bundle):
     require(type(cost) is dict and all(type(cost.get(key)) is int
             and cost[key] == value and value < 2**64 for key, value in totals.items()),
             "retained Circuit row cost differs from node records")
+    circuit_dataflow_from_rows(prediction, bundle, graph, nodes)
     return totals
+
+
+def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
+    """Replay the frozen two-slot input/relay/final-output relation only.
+
+    This is the retained local_last_answer_v1 contract. It neither executes
+    archived evaluator code nor authenticates the recorded model generations.
+    Tokenizer execution and prompt-conditional router recomputation are outside
+    this structural readback.
+    """
+    require(len(nodes) == 2 and len(set(graph["path"])) == 2
+            and graph.get("edges") in ([], ["answer"]),
+            "retained Circuit dataflow profile differs")
+    initial = nodes[0].get("request")
+    require(type(initial) is dict and set(initial) == {"input", "messages"}
+            and type(initial["input"]) is str and type(initial["messages"]) is list
+            and 1 <= len(initial["messages"]) <= 129,
+            "retained Circuit initial request differs")
+    messages = initial["messages"]
+    require(all(type(message) is dict and set(message) == {"role", "content"}
+            and message["role"] in ("user", "assistant", "tool")
+            and type(message["content"]) is str and len(message["content"].encode()) <= 65536
+            for message in messages)
+            and messages[0] == {"role": "user", "content": initial["input"]}
+            and messages[-1]["role"] != "assistant",
+            "retained Circuit initial messages differ")
+    for node in nodes:
+        output = node["output"]
+        require(type(output.get("answer")) is str
+                and type(output.get("rendered_input")) is str
+                and output.get("message_protocol") == "native_chat_v2"
+                and output.get("input_sha256") == sha(initial["input"].encode())
+                and output.get("rendered_input_sha256") == sha(output["rendered_input"].encode()),
+                "retained Circuit node input identity differs")
+    expected_messages = list(messages)
+    if graph["edges"]:
+        answer = nodes[0]["output"]["answer"]
+        limit = bundle["budget"]["max_relay_bytes"]
+        require(type(limit) is int and 0 < limit < 2**64 and len(answer.encode()) <= limit,
+                "retained Circuit relay byte budget differs")
+        expected_messages.append({"role": "tool", "content": answer})
+    require(nodes[1].get("request") == {"input": initial["input"], "messages": expected_messages},
+            "retained Circuit answer relay differs")
+    first, last = nodes[0]["output"], nodes[-1]["output"]
+    expected = {**last, **{key: first[key] for key in (
+        "input_sha256", "rendered_input_sha256", "input_tokens", "input_ids",
+        "input_ids_sha256", "rendered_input")},
+        "loaded_model_digest": digest(bundle), "elapsed_seconds": prediction.get("elapsed_seconds"),
+        "time_scope": "route and both local generations; excludes model load",
+        "circuit_trace": prediction["circuit_trace"]}
+    require(canonical(expected) == canonical(prediction), "retained Circuit final prediction differs")
 
 
 def paired_performance(job, admission, request, result):
@@ -559,7 +611,7 @@ def paired_performance(job, admission, request, result):
                 "paired repeated task identity")
         seen_tasks.add(task_id)
         task_hash = digest(task)
-        inputs, scores, replayed = [], [], []
+        inputs, scores, replayed, node_inputs = [], [], [], []
         for arm, receipt in zip(arms, receipts):
             row = read(output / arm / f"{index:04d}.json")
             prediction = row["prediction"]
@@ -569,6 +621,13 @@ def paired_performance(job, admission, request, result):
             inputs.append((row["input_ids_sha256"], prediction["rendered_input_sha256"], prediction["input_tokens"]))
             if result["circuit_loaded"]:
                 measured = circuit_work_from_rows(prediction, request[arm])
+                original_messages = task["task"].get("messages")
+                if original_messages is None:
+                    original_messages = [{"role": "user", "content": task["task"]["input"]}]
+                require(prediction["circuit_trace"]["nodes"][0]["request"] == {
+                    "input": task["task"]["input"], "messages": original_messages},
+                    "retained Circuit task input differs")
+                node_inputs.append(prediction["input_ids_sha256"])
                 for key, value in measured.items():
                     work[arm][key] += value
                     require(work[arm][key] < 2**64, "retained Circuit total exceeds counter range")
@@ -582,6 +641,8 @@ def paired_performance(job, admission, request, result):
                 "paired model input token digest differs")
         require(token_hash not in seen_inputs, "paired repeated model input token IDs")
         seen_inputs.add(token_hash)
+        require(all(value == token_hash for value in node_inputs),
+                "retained Circuit task token identity differs")
         category = categories[tuple(scores)]
         counts[panel][category] += 1
         rows.append(dict(panel=panel, task_sha256=task_hash, outcome=category, answers_regraded=all(replayed)))

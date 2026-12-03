@@ -1,0 +1,124 @@
+{
+  "captures_sha256": {
+    "cell-circuit-funded-evaluation-20261123": {
+      "ADMISSION.json": "5fbeeff5de13b46c37a94d6f7d318f49f3f284d1a9bd6f7d710b86abe34f4232",
+      "COST.json": "2c225ee5fd8adb3911aa52c60352788e255df25f3d602a9c1ace82388dc3d15a",
+      "CURRENT.json": "3220ac8e206809bd27ba65ad8f7a13142ba276821a7563aeff660927ba097ea7",
+      "DELIVERY.json": "577eec9cf20d65f9e75732eaa3acfefe1c7ce67853c91574931f26132c15a518",
+      "FROZEN.json": "f7d2574bb74198e351a18eba123544d7f20a8d316bfff92d3354311933ee148d",
+      "PUBLISHED_SOURCE.json": "8239d10620a5073182f1a2de347bfac7680bbacc55ee62e6acc3f8cd394b2e23",
+      "RESERVATION.json": "5db7288e55a04369bf376fe0b0acc5571b3255e73d3a7336750f39b07ad0c271",
+      "SIGNED_EFFECTS.json": "b16bf9c85b69ecfc612e6e6544f815f908a0ce02e4f50f4da788d4ea1e1ec69c",
+      "SOURCE.json": "3a7dcbb3dca4618fb8f1462dac2a9dc524e0356d987ec3426ca62625260223b6",
+      "evaluation/REQUEST.json": "f488e25f69ea6bc9ac3839c145451dacdd968f8fc3003e9b4801959da86d5028",
+      "evaluation/RESULT.json": "1ab48dc53d53cc30c90525022b1edee53fda9d55a42ba8b7ecbf2c7eaf5940b4",
+      "evaluation/candidate/0000.json": "fe38a72404fe948a767b87a4c89faf9b0b71fabd3c0b7c32500a4d172afca12e",
+      "evaluation/candidate/0001.json": "4e4f284a15f972bc6e3364c146edadb5739a941535d4587e67842dc130372579",
+      "evaluation/candidate/END.json": "6d7d1622d86f2e511aa819509fa08bb004776326032f597df13ea8ee86237b81",
+      "evaluation/parent/0000.json": "d4d5e590da5bf07d035e639083b7c3e27c085826f1cf59220e4592ae7be84008",
+      "evaluation/parent/0001.json": "a787410630e273766010ac145fa7c9d28d6be2b37e75240c72156cf80ef76aac",
+      "evaluation/parent/END.json": "56df6d3ef424aa995abfe6a5101f5fa1e9cf245c44a05c14067dbc6cd45fd6d1"
+    },
+    "cell-historical-funded-evaluation-20261123": {
+      "ADMISSION.json": "c4720491c83d74f6372ac2271720ef120e6cd9d82052de7abcbd2486bed71e4b",
+      "COST.json": "eb76c2c927187f5e7fb2c98c82bbcd31416eba2b017049256735cd9fa8f3b04e",
+      "CURRENT.json": "264c2c459034bfc92089bfa145a869fd0cfb706921933e90dca84500390fd6b4",
+      "DELIVERY.json": "c726515a23d9340176d7f94a0f035f94e98470fd2a60c21615a674901a66d67a",
+      "FROZEN.json": "b6a8f4d48d97d1537c38cb23c496a602cd728371425cba20331f128a8fe6efc1",
+      "PUBLISHED_SOURCE.json": "f8ac78f099c3cd567d6d803cb63a05ea8a12b05ba68a5546853b2fabe02479fd",
+      "RESERVATION.json": "7a01ac790a6597086669fbd8ffa1a0a1f6637abe444eaf821c050e151177a18d",
+      "SIGNED_EFFECTS.json": "f3705db247db7f5dea65e8273136d87031611ae4c772450bc8e5e50349181ef4",
+      "SOURCE.json": "bf67aee1a75587cb0936a9fad8a7a7e0584b04fef8d8ebf4f0859a7a63b8dd80",
+      "evaluation/REQUEST.json": "835f2705fda27241d06c58119f30c2d71aead27a7a786761337e1b5674b29bdd",
+      "evaluation/RESULT.json": "e47370d4f24f01ca4cf517b3ab0352adcd0b21dd9737f8ec62e04f95122dd3f6",
+      "evaluation/candidate-cold.json": "d71d331a58337411701a91c17e974c08986b0729cc758a5c44338fa3f54897d7",
+      "evaluation/parent-cold.json": "0f272b6091c06ef65238832ad641da108133550dfe77c60c78db1860e7a2725a"
+    },
+    "cell-released-pair-funded-evaluation-20261123": {
+      "ADMISSION.json": "ac195835f8a0b9af6ec4bf7badab3cb1945c4c5ef8238920ac54f8724ec9a144",
+      "COST.json": "b8fa99bcee2a675649af756cad57ce59ccc396db6144c70a3602b02681729a9f",
+      "CURRENT.json": "469a94ca42ba7e037dbb9e87c78c45392bf7d8f98b1b911609a77dbedc6c3826",
+      "DELIVERY.json": "bdda1991528b32cc4c3c426f739901cd9adc040c6dd60df7e8477aaf3ad854f7",
+      "FROZEN.json": "b6a8f4d48d97d1537c38cb23c496a602cd728371425cba20331f128a8fe6efc1",
+      "PAIRED_INPUT.json": "4601f7f94c252f48f034c3db63ed3579c86376271e18973c051345ea97d2e04c",
+      "PUBLISHED_SOURCE.json": "58565ce6aac25db0d24f08e80f7cd38cbac37e64906925af44fe3ddfd075dd12",
+      "REFUSED.json": "bd6e702ed2cd3c9f7507fd56d27d7ba64dc282332fa823533df6c1e7783bc3fa",
+      "RESERVATION.json": "20bc441d444b701d392d769a1125ae5cf9799f9d6515f190c4c2b12a0e08dff9",
+      "SIGNED_EFFECTS.json": "4ac103313e4250be66a75ef08929e7e26915f14e53834594a01fc964ce2c2ba3",
+      "SOURCE.json": "92200f0a0f2007448053618be9b0d1947eff91aa75ceb23fa425ff2dee0ca12c",
+      "evaluation/REQUEST.json": "4601f7f94c252f48f034c3db63ed3579c86376271e18973c051345ea97d2e04c",
+      "evaluation/RESULT.json": "05d1e985352cfc863381fd3e12fddfd9ece7358d9f63f5c48ad9af11144d0840",
+      "evaluation/candidate/0000.json": "e34f41561640cecfe6922302d429e8ab6ad004ebe1a483f38138653c29d4c2b8",
+      "evaluation/candidate/0001.json": "cc0ddcc257507ed09520def609003919d17c30a1ff5f8fa40e7e7403d34b9da0",
+      "evaluation/candidate/END.json": "f3ad7e2504df71d5da95927f32c9cf97142b8f444a81517867da2a7d57279ff0",
+      "evaluation/parent/0000.json": "fbf4a8bcf49a46ad3b13b5fd055562681e2c7c94df853b4e0b4386ee30c080c6",
+      "evaluation/parent/0001.json": "efd478d53bb99bc7f953d6d76211e8f3a643a1ac79c9a302678be678b7503927",
+      "evaluation/parent/END.json": "3ba4809bcb33eeec5f1f8bee202ab47cd96047d6586d38b1b4ee764d53c0143a",
+      "qualification/public-historical-a-qwen2-052-20261123/prospective-exposures.json": "622c3b0d23d45ca2212345d666faa5ca3b7705e08a1f0a546b2a96f80449ce9c"
+    }
+  },
+  "changed_source_controls": {
+    "command": "python3 -B -m unittest test_dev_circuit_evaluation test_dev_intake_evaluation test_dev_evaluation_payment test_dev_loop_identity -v",
+    "cwd": "scripts",
+    "elapsed_seconds": 0.549,
+    "failed": 0,
+    "log": "changed-source-controls.log",
+    "modules": [
+      "test_dev_circuit_evaluation",
+      "test_dev_intake_evaluation",
+      "test_dev_evaluation_payment",
+      "test_dev_loop_identity"
+    ],
+    "passed": 65,
+    "skipped": 0,
+    "tests": 65
+  },
+  "consensus_weight_authorized": false,
+  "logs_sha256": {
+    "changed-source-controls.log": "51926a4670569b7666ed8cd406094b85e5f9f5c77baf18ff024ddd2b5a5d6d65",
+    "parent-regressions.log": "a3884cd69a3f1000e5a6a22dc47fecc25623bd26350e9908fd0fbc7025553b6f"
+  },
+  "model_calls": 0,
+  "native_builds": 0,
+  "new_native_payments": 0,
+  "parent_commit": "98a5b3d09ce9c55619c05ae6e72670803c33e16e",
+  "parent_negative_controls": {
+    "expected_assertion_failures": 19,
+    "log": "parent-regressions.log",
+    "methods": 10,
+    "positive_disconnected_control_passed": true,
+    "unexpected_errors": 0
+  },
+  "parent_tree": "0bb8904c960c25c3b7eda719f6a6138eac040259",
+  "physical_execution_authenticated": false,
+  "preserved_refinement_observations": [
+    "Initial seven new methods exposed 17 parent assertion failures.",
+    "First patch made 34/35 pass; earlier new row-token rejection preempted the retained duplicate-input error. The binding was moved after the original duplicate check.",
+    "An added one-arm digest mutation hit the already-existing paired-input mismatch; the control was strengthened to change and rehash both arms. Final 65 controls pass."
+  ],
+  "producer_contract": {
+    "blob": "5ba8c020fcce831ce28f58da48783982c568b720",
+    "commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4",
+    "functions": [
+      "_request",
+      "_prediction",
+      "check_prediction"
+    ],
+    "matches_original_source_listing": true,
+    "path": "scripts/cell_experiments/online_v4/circuit_bundle.py",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "sha256": "8db728268d5c7d965fee200b72d1b8d99f1641756c5ce8ddc35dc25e7d787d33"
+  },
+  "production_activation": false,
+  "router_recomputed": false,
+  "schema": "trnm-circuit-dataflow-readback-review-v1",
+  "scope": "retained_record_dataflow_consistency_only",
+  "source_sha256": {
+    "scripts/dev_circuit_evaluation.py": "bb39a2c73cc72bad418141b3e51a60cb3b8bb712031acf9660f595c16ee0759f",
+    "scripts/test_dev_circuit_evaluation.py": "91afa0e3b084e7c779c892a224edfd6866e3f0c38411b6f2a194ed4345490c6b"
+  },
+  "tokenizer_reexecuted": false,
+  "training_runs": 0,
+  "useful_work_proved": false,
+  "users_authenticated": false
+}

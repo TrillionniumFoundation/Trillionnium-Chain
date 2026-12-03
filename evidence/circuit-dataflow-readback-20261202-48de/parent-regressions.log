@@ -1,0 +1,198 @@
+test_consistent_disconnected_control_has_no_answer_message (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_consistent_disconnected_control_has_no_answer_message) ... ok
+test_disconnected_graph_cannot_keep_an_answer_message (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_disconnected_graph_cannot_keep_an_answer_message) ... FAIL
+test_each_node_binds_its_rendered_input_bytes (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_each_node_binds_its_rendered_input_bytes) ... FAIL
+test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) ... 
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='answer') ... FAIL
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='output_ids') ... FAIL
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='output_tokens') ... FAIL
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='finish_reason') ... FAIL
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='eos_seen') ... FAIL
+  test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='max_new_tokens') ... FAIL
+test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) ... 
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_ids') ... FAIL
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_ids_sha256') ... FAIL
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_tokens') ... FAIL
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_sha256') ... FAIL
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='rendered_input') ... FAIL
+  test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='rendered_input_sha256') ... FAIL
+test_rehashed_first_request_cannot_add_uncommitted_messages (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashed_first_request_cannot_add_uncommitted_messages) ... FAIL
+test_rehashed_row_token_digest_must_match_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashed_row_token_digest_must_match_the_first_cell) ... FAIL
+test_rehashing_a_cold_row_cannot_detach_the_scored_answer (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashing_a_cold_row_cannot_detach_the_scored_answer) ... FAIL
+test_relay_must_obey_the_frozen_byte_cap (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_relay_must_obey_the_frozen_byte_cap) ... FAIL
+test_relay_must_use_the_first_cells_exact_answer (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_relay_must_use_the_first_cells_exact_answer) ... FAIL
+
+======================================================================
+FAIL: test_disconnected_graph_cannot_keep_an_answer_message (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_disconnected_graph_cannot_keep_an_answer_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 223, in test_disconnected_graph_cannot_keep_an_answer_message
+    with self.assertRaisesRegex(ValueError, "Circuit answer relay differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_node_binds_its_rendered_input_bytes (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_each_node_binds_its_rendered_input_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 253, in test_each_node_binds_its_rendered_input_bytes
+    with self.assertRaisesRegex(ValueError, "Circuit node input identity differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='answer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='output_ids')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='output_tokens')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='finish_reason')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='eos_seen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_answer_and_generation_fields_come_from_the_last_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_answer_and_generation_fields_come_from_the_last_cell) (field='max_new_tokens')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 200, in test_outer_answer_and_generation_fields_come_from_the_last_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_ids')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_ids_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_tokens')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='input_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='rendered_input')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_outer_input_fields_come_from_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_outer_input_fields_come_from_the_first_cell) (field='rendered_input_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 211, in test_outer_input_fields_come_from_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_first_request_cannot_add_uncommitted_messages (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashed_first_request_cannot_add_uncommitted_messages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 284, in test_rehashed_first_request_cannot_add_uncommitted_messages
+    with self.assertRaisesRegex(ValueError, "Circuit task input differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_row_token_digest_must_match_the_first_cell (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashed_row_token_digest_must_match_the_first_cell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 288, in test_rehashed_row_token_digest_must_match_the_first_cell
+    with self.assertRaisesRegex(ValueError, "Circuit task token identity differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashing_a_cold_row_cannot_detach_the_scored_answer (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_rehashing_a_cold_row_cannot_detach_the_scored_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 277, in test_rehashing_a_cold_row_cannot_detach_the_scored_answer
+    with self.assertRaisesRegex(ValueError, "Circuit final prediction differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_relay_must_obey_the_frozen_byte_cap (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_relay_must_obey_the_frozen_byte_cap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 247, in test_relay_must_obey_the_frozen_byte_cap
+    with self.assertRaisesRegex(ValueError, "Circuit relay byte budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_relay_must_use_the_first_cells_exact_answer (test_dev_circuit_evaluation.CircuitDataflowReadbackTests.test_relay_must_use_the_first_cells_exact_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-learning-audit-48de/scripts/test_dev_circuit_evaluation.py", line 217, in test_relay_must_use_the_first_cells_exact_answer
+    with self.assertRaisesRegex(ValueError, "Circuit answer relay differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.016s
+
+FAILED (failures=19)
