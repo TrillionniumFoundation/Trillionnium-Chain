@@ -3,15 +3,18 @@ from __future__ import annotations
 
 from dataclasses import replace as change
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import struct
 import subprocess
+import tarfile
 import tempfile
 import tomllib
 import unittest
 
+from hia.platform.auth_delta_candidate import verify_dual_source as frozen
 from hia.tests.native_support import NativeModule
 from hia.tests.test_release_builder_provenance import (
     BUILD_INPUT,
@@ -73,17 +76,36 @@ def case(header=HEAD, artifacts=(ARTIFACT,), packages=(PACKAGE,), required=(KEY,
     return (prefix + tail, status, expected, footprint, computed + proof)
 
 
+def original_source_inventory():
+    if (frozen.git_oid(frozen.ORACLE + ":trillionnium") != frozen.RUST
+            or frozen.git_oid(frozen.ORACLE + ":config/pon") != frozen.PON):
+        raise ValueError("Wrong retained original V0 source trees")
+    return frozen.expected(frozen.ORACLE)
+
+
+def verify_original_source(directory, inventory):
+    config = directory / "config"
+    if ({p.name for p in directory.iterdir()} != {"trillionnium", "config"}
+            or config.is_symlink() or not config.is_dir()
+            or {p.name for p in config.iterdir()} != {"pon"}):
+        raise ValueError("Unexpected retained original V0 source root entries")
+    frozen.physical(directory, inventory)
+    if hashlib.sha256((directory / "trillionnium/Cargo.lock").read_bytes()).hexdigest() != frozen.LOCK:
+        raise ValueError("Wrong retained original V0 Cargo lock")
+
+
+def extract_original_source(directory, inventory):
+    directory.mkdir(mode=0o700)
+    archive = frozen.git("archive", "--format=tar", frozen.ORACLE, *frozen.ROOTS)
+    with tarfile.open(fileobj=BytesIO(archive), mode="r:") as source:
+        source.extractall(directory, filter="data")
+    verify_original_source(directory, inventory)
+
+
 def locked_original_report(adapter, payload):
-    # The fixture links the locked package's actual rlib and SHA-256 dependency.
-    rust = ROOT / "trillionnium"
-    package = rust / "crates/trnm-release-bundle"
-    original_tree = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
-    git = ["git", "-C", str(ROOT)]
-    if subprocess.check_output([*git, "rev-parse", "HEAD:trillionnium"],
-                               text=True, timeout=15).strip() != original_tree:
-        raise ValueError("Wrong tracked original V0 workspace tree")
-    subprocess.run([*git, "diff", "--quiet", "HEAD", "--", "trillionnium"],
-                   check=True, timeout=15)
+    # Build the historical reference against its own exact lock, never the live
+    # candidate's Cargo workspace. The adapter is still the current test input.
+    inventory = original_source_inventory()
     requested = os.environ.get("TRNM_HIA_RUSTC", os.environ.get("RUSTC", "rustc"))
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
     version = subprocess.check_output([requested, "--version"], timeout=15)
@@ -97,11 +119,15 @@ def locked_original_report(adapter, payload):
            "CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0"}
     with tempfile.TemporaryDirectory(prefix="trnm-unsigned-candidate-original-") as folder:
         target = Path(folder) / "target"
+        original = Path(folder) / "original"
+        extract_original_source(original, inventory)
+        rust = original / "trillionnium"
+        package = rust / "crates/trnm-release-bundle"
         build = subprocess.run(
             [cargo, "build", "--locked", "--offline", "--no-default-features", "--lib",
              "-p", "trnm-release-bundle", "--manifest-path", rust / "Cargo.toml",
              "--target-dir", target, "--message-format=json"],
-            check=True, capture_output=True, env=env, timeout=240,
+            check=True, capture_output=True, cwd=original, env=env, timeout=240,
         )
         messages = [json.loads(line) for line in build.stdout.splitlines()]
         if not messages or messages[-1] != {"reason": "build-finished", "success": True}:
@@ -119,9 +145,11 @@ def locked_original_report(adapter, payload):
         subprocess.run([rustc, "--edition=2021", "-Dwarnings", adapter,
                         "-L", f"dependency={target/'debug/deps'}",
                         "--extern", f"trnm_release_bundle={rlib}", "-o", program],
-                       check=True, capture_output=True, env=env, timeout=40)
-        return subprocess.run([program], input=payload, check=True, capture_output=True,
-                              env=env, timeout=80)
+                       check=True, capture_output=True, cwd=original, env=env, timeout=40)
+        report = subprocess.run([program], input=payload, check=True, capture_output=True,
+                                cwd=original, env=env, timeout=80)
+        verify_original_source(original, inventory)
+        return report
 
 
 def original(cases):
