@@ -9,7 +9,7 @@ import unittest
 from .bind_prepared_node import ROSTER
 from .build import git
 from .prepare_node import BASE
-from .run_signed_h1 import SIGNED_SPLICES, sha, verify_build_source
+from .run_signed_h1 import SIGNED_SPLICES, call, check_cargo_context, sha, verify_build_source
 from .verify_dual_source import ROOTS, expected
 
 
@@ -98,6 +98,34 @@ class SignedH1BuildSource(unittest.TestCase):
         (tree / signed_path).write_bytes(b"changed signed source")
         with self.assertRaisesRegex(ValueError, "authored build source drift"):
             self.check(tree, prep, signed)
+
+
+    def test_cargo_uses_only_verified_workdir_and_cache(self):
+        with tempfile.TemporaryDirectory(prefix="trnm-auth-cargo-scope-", dir="/tmp") as tmp:
+            root = Path(tmp)
+            cwd, sibling, home = (root / p for p in ("profile", "release", "cache"))
+            for path in (cwd, sibling, home):
+                path.mkdir()
+            stale = sibling / ".cargo"
+            stale.mkdir()
+            (stale / "config.toml").write_text('[build]\ninvalid = true\n')
+            env = {"CARGO_HOME": str(home)}
+            check_cargo_context(cwd, env)
+            out = call(["pwd"], cwd=cwd, env=env, timeout=10).stdout
+            self.assertEqual(Path(out.decode().strip()), cwd)
+            for where, name in ((home, "config"), (root / ".cargo", "config.toml"),
+                                (cwd / ".cargo", "config.toml")):
+                where.mkdir(exist_ok=True)
+                conf = where / name
+                conf.symlink_to(root / "absent")
+                with self.assertRaisesRegex(ValueError, "ambient Cargo configuration"):
+                    check_cargo_context(cwd, env)
+                conf.unlink()
+            for key in ("RUSTFLAGS", "RUSTC_WRAPPER", "CARGO_BUILD_RUSTC",
+                        "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER", "CARGO_PROFILE_DEV_OPT_LEVEL"):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "unqualified Cargo override"):
+                    check_cargo_context(cwd, {**env, key: "nonempty"})
+            check_cargo_context(cwd, {**env, "CARGO_PROFILE_DEV_DEBUG": "0"})
 
 
 if __name__ == "__main__":

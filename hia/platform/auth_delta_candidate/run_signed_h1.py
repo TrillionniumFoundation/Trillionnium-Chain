@@ -22,8 +22,8 @@ SIGNED_SPLICES = frozenset(map(str, (TARGET, NODE / "src/store/qualify_auth_sign
                                        NODE / "src/store/native_authenticated.rs")))
 
 
-def call(argv, *, data=None, env=None, timeout=240):
-    p = subprocess.run(argv, cwd=ROOT, input=data, capture_output=True, env=env, timeout=timeout)
+def call(argv, *, data=None, env=None, timeout=240, cwd=ROOT):
+    p = subprocess.run(argv, cwd=cwd, input=data, capture_output=True, env=env, timeout=timeout)
     if p.returncode:
         source = [line for line in p.stdout.splitlines() if b'"reason":"compiler-message"' in line]
         diagnostic = b"\n".join(source[-3:]) + b"\n" + p.stderr[-4500:]
@@ -55,6 +55,28 @@ def verify_build_source(tree, frozen, prep_changes, signed_changes, *, candidate
         inventory[name] = (mode, hashlib.sha1(header + raw, usedforsecurity=False).hexdigest())
     physical(tree, inventory)
     return sha(json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode())
+
+
+def check_cargo_context(cwd, env):
+    """Refuse ambient Cargo config, Rust flag and wrapper overrides for this probe."""
+    need(cwd.is_absolute() and cwd.resolve(strict=True) == cwd and cwd.is_dir(),
+         "noncanonical isolated Cargo workdir")
+    home = Path(env["CARGO_HOME"]) if env.get("CARGO_HOME") else Path(env["HOME"]) / ".cargo"
+    need(home.is_absolute() and home.resolve() == home, "noncanonical Cargo home")
+    for root in (home, *(path / ".cargo" for path in (cwd, *cwd.parents))):
+        need(not root.is_symlink(), "linked Cargo configuration directory")
+        for name in ("config", "config.toml"):
+            path = root / name
+            need(not (path.exists() or path.is_symlink()), "ambient Cargo configuration is not qualified")
+    overrides = {
+        "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER",
+        "CARGO_BUILD_RUSTC", "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
+        "CARGO_BUILD_RUSTFLAGS", "CARGO_BUILD_TARGET",
+    }
+    for key, value in env.items():
+        targeted = key.startswith("CARGO_TARGET_") and key.endswith(("_RUSTFLAGS", "_LINKER", "_RUNNER"))
+        profile = key.startswith("CARGO_PROFILE_") and key != "CARGO_PROFILE_DEV_DEBUG"
+        need(not (value and (key in overrides or targeted or profile)), "unqualified Cargo override: " + key)
 
 
 def preset(stock, toolchain_env):
@@ -118,10 +140,14 @@ def run():
             manifest = tree / "trillionnium/Cargo.toml"
             opts = ["--features", "auth-delta-candidate"] if mode in STOCKS else []
             args = ["--offline", "--locked", "--manifest-path", manifest, "--target-dir", target, "-p", "trnm-pon-node"]
-            # Independent build: the public artifact name may alias a prior preset.
-            call([cargo, "clean", *args], env=build_env)
+            # Manifest-path alone does not control Cargo config discovery.
+            # Run both Cargo commands from the verified profile, not ROOT.
+            cargo_cwd = manifest.parent
+            check_cargo_context(cargo_cwd, build_env)
+            call([cargo, "clean", *args], env=build_env, cwd=cargo_cwd)
             compiled = call([cargo, "build", *args, "--example", EXAMPLE,
-                             "--message-format=json", *opts], env=build_env)
+                             "--message-format=json", *opts], env=build_env, cwd=cargo_cwd)
+            check_cargo_context(cargo_cwd, build_env)
             events = [json.loads(line) for line in compiled.stdout.splitlines()]
             need(events[-1] == {"reason":"build-finished","success":True}, "incomplete normal Cargo build")
             [artifact] = [row for row in events if row.get("reason") == "compiler-artifact"
