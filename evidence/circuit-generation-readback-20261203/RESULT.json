@@ -1,0 +1,66 @@
+{
+  "schema": "trnm-circuit-generation-readback-audit-v1",
+  "parent_commit": "972c6e42f88bd978cbec5ac5714c3d3212b2053d",
+  "source_sha256": {
+    "scripts/dev_circuit_evaluation.py": "ec698f9eb62bb2cf104c7a9ac79bc583f2c021c65f71cfa40e3ad1e0c6cdcdd6",
+    "scripts/test_dev_circuit_evaluation.py": "82f020d0a7118b74609011e4912ac0c92fad0e4dc41f23c42a0362b47736cbde"
+  },
+  "original_hepta_commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4",
+  "original_chat_protocol_sha256": "84d5274096e24baf8ef9fcdf1c60a5c775dce9cfbad377716a5d4b3fbe97b575",
+  "original_source_listing_verified": true,
+  "parent_regressions": {
+    "methods": 5,
+    "expected_assertion_failures": 24,
+    "positive_control_passes": 1
+  },
+  "first_changed_run": {
+    "methods": 70,
+    "failures": 1,
+    "errors": 1,
+    "reason": [
+      "route check preceded original relay diagnostic; original order restored",
+      "sparse checkout omitted original inline-source fixture; fetched unchanged fixture"
+    ]
+  },
+  "final_controls": {
+    "methods": 70,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 0.42,
+    "command": "python3 -m unittest test_dev_circuit_evaluation test_dev_intake_evaluation test_dev_evaluation_payment test_dev_loop_identity -v",
+    "cwd": "scripts"
+  },
+  "retained_capture_json_count": 50,
+  "retained_capture_json_sha256": "9d34024bf7e17e816d384b2520800f3c8fbe10e4e101ab5ee7f7aa157deea46c",
+  "retained_capture_bytes_unchanged": true,
+  "scope": {
+    "discrete_generation_and_route_identity_consistency": true,
+    "tokenizer_identity_authenticated": false,
+    "token_decoding_replayed": false,
+    "router_numerics_recomputed": false,
+    "actual_model_execution_authenticated": false,
+    "actual_learning_gain": false,
+    "actual_consumer_use_verified": false,
+    "settlement_authorized": false,
+    "consensus_credit_authorized": false,
+    "full_native_ci_rerun": false
+  },
+  "logs": {
+    "changed-controls.log.gz": {
+      "raw_bytes": 12460,
+      "raw_sha256": "e5983de6b1b8da04824df343c6a11d3a41b6397cc40e5925e472d280836c0bcf",
+      "gzip_sha256": "2d98dc4e4b197bbef1e6a9cb79437344fa2a85f484cea999a66d597c03c45c61"
+    },
+    "initial-changed-controls.log.gz": {
+      "raw_bytes": 14804,
+      "raw_sha256": "a3d16470c08235118df31d21daca27148badaaec878ea4f119d742f67962e654",
+      "gzip_sha256": "3a5b3ace731a9a6933984b3635dd35e3d1f72d1a12056d6db002b1a105428273"
+    },
+    "parent-regressions.log.gz": {
+      "raw_bytes": 24448,
+      "raw_sha256": "ab1ce51ac4e2beba0f066ae7036be2db636874cf93685d9694064cee79d1bf13",
+      "gzip_sha256": "6e51e490615cc3831d24bde8d3438cf190b541164e681b008fc3e39577fa050e"
+    }
+  }
+}

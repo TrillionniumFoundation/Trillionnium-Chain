@@ -190,6 +190,57 @@ class CircuitDataflowReadbackTests(unittest.TestCase):
         self.request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
         self.original = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
 
+    def change_node_output(self, prediction, slot, changes):
+        """Keep the outer last-slot summary coherent when forging a cold node."""
+        prediction["circuit_trace"]["nodes"][slot]["output"].update(changes)
+        if slot == 1:
+            prediction.update(changes)
+
+    def test_each_cell_uses_its_frozen_generation_limit(self):
+        for slot in (0, 1):
+            for limit in (2, True, 1.0):
+                with self.subTest(slot=slot, limit=limit):
+                    prediction = deepcopy(self.original)
+                    self.change_node_output(prediction, slot, {"max_new_tokens": limit})
+                    with self.assertRaisesRegex(ValueError, "Circuit generation limit differs"):
+                        evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_each_cell_termination_is_derived_from_retained_output_tokens(self):
+        changes = ({"finish_reason": "eos_token"}, {"eos_seen": True},
+                   {"hit_output_limit": False}, {"eos_seen": 0},
+                   {"hit_output_limit": 1}, {"output_ids": [2]})
+        for slot in (0, 1):
+            for change in changes:
+                with self.subTest(slot=slot, change=change):
+                    prediction = deepcopy(self.original)
+                    self.change_node_output(prediction, slot, change)
+                    with self.assertRaisesRegex(ValueError, "Circuit generation termination differs"):
+                        evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_eos_at_the_generation_limit_retains_eos_termination(self):
+        # Token/termination consistency only; no tokenizer decoding is asserted.
+        prediction = deepcopy(self.original)
+        self.change_node_output(prediction, 1, {"output_ids": [2], "finish_reason": "eos_token",
+            "eos_seen": True, "hit_output_limit": False})
+        self.assertEqual(evaluation.circuit_work_from_rows(prediction, self.request["parent"]),
+                         {"model_calls": 2, "input_tokens": 6, "output_tokens": 2})
+
+    def test_retained_eos_identifier_has_an_exact_integer_type(self):
+        for value in (True, 2.0, -1, "2"):
+            with self.subTest(value=value):
+                prediction = deepcopy(self.original)
+                self.change_node_output(prediction, 0, {"eos_token_id": value})
+                with self.assertRaisesRegex(ValueError, "Circuit EOS identity differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
+    def test_route_receipt_binds_its_frozen_router_and_executed_graph(self):
+        for field, value in (("router_digest", "0" * 64), ("graph_id", "disconnected")):
+            with self.subTest(field=field):
+                prediction = deepcopy(self.original)
+                prediction["circuit_trace"]["route"][field] = value
+                with self.assertRaisesRegex(ValueError, "Circuit route identity differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+
     def test_outer_answer_and_generation_fields_come_from_the_last_cell(self):
         for field, value in (("answer", "forged answer"), ("output_ids", [99]),
                              ("output_tokens", 0), ("finish_reason", "forged reason"),

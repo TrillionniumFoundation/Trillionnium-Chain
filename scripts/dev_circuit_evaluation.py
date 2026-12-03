@@ -517,11 +517,37 @@ def circuit_work_from_rows(prediction, bundle):
             totals[kind + "_tokens"] += len(tokens)
         require(digest(output["input_ids"]) == output.get("input_ids_sha256"),
                 "retained Circuit token identity differs")
+        circuit_generation_from_rows(output, bundle["models"][cell_id])
     require(type(cost) is dict and all(type(cost.get(key)) is int
             and cost[key] == value and value < 2**64 for key, value in totals.items()),
             "retained Circuit row cost differs from node records")
     circuit_dataflow_from_rows(prediction, bundle, graph, nodes)
     return totals
+
+
+def circuit_generation_from_rows(output, model):
+    """Replay the original native-chat generation limit and termination rule.
+
+    EOS identity is retained metadata, not independently loaded tokenizer state.
+    This checks its exact type and the discrete relation to retained output IDs;
+    it does not prove decoding, model execution or successful task completion.
+    """
+    maximum = model["runtime"]["max_new_tokens"]
+    require(type(maximum) is int and 0 < maximum < 2**64
+            and type(output.get("max_new_tokens")) is int
+            and output["max_new_tokens"] == maximum
+            and len(output["output_ids"]) <= maximum,
+            "retained Circuit generation limit differs")
+    eos = output.get("eos_token_id")
+    require("eos_token_id" in output and (eos is None or type(eos) is int and eos >= 0),
+            "retained Circuit EOS identity differs")
+    seen = eos is not None and eos in output["output_ids"]
+    capped = len(output["output_ids"]) >= maximum and not seen
+    expected = dict(eos_seen=seen, hit_output_limit=capped,
+                    finish_reason="eos_token" if seen else "max_new_tokens" if capped else "other")
+    observed = {key: output.get(key) for key in expected}
+    require(canonical(observed) == canonical(expected),
+            "retained Circuit generation termination differs")
 
 
 def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
@@ -573,6 +599,10 @@ def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
         "time_scope": "route and both local generations; excludes model load",
         "circuit_trace": prediction["circuit_trace"]}
     require(canonical(expected) == canonical(prediction), "retained Circuit final prediction differs")
+    route = prediction["circuit_trace"].get("route")
+    require(type(route) is dict and route.get("router_digest") == bundle["router_sha256"]
+            == digest(bundle["router"]) and route.get("graph_id") == graph["graph_id"],
+            "retained Circuit route identity differs")
 
 
 def paired_performance(job, admission, request, result):
