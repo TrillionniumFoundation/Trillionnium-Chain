@@ -1,0 +1,61 @@
+{
+  "controls": {
+    "command": "python3 -B -m unittest test_cell_learning_business_economics.BusinessEconomicsTests.test_native_authority_flags_cannot_be_promoted test_cell_learning_business_economics.BusinessEconomicsTests.test_selection_is_not_reward_or_consensus_credit_evidence test_cell_learning_business_economics.BusinessEconomicsTests.test_service_positive_is_not_a_model_gain_claim test_cell_learning_business_economics.BusinessEconomicsTests.test_native_task_debit_and_beneficiary_credit_are_both_bound -v",
+    "cwd": "scripts",
+    "elapsed_seconds": 0.013,
+    "failed": 0,
+    "fixtures_synthetic": true,
+    "heldout_task_owner_qualified": false,
+    "hosted_ci_qualified": false,
+    "independent_consumer_qualified": false,
+    "methods": 4,
+    "native_executed": false,
+    "passed": 4,
+    "training_executed": false
+  },
+  "schema": "trnm-consumer-truth-boundary-source-v1",
+  "source_commit": "d5b9f1bcc0ce607c00e9ced4f2130eb0484a2cd0",
+  "source_tree": "79866ea2c3fbb6f0b2b29b83d69cb53b49d3e1d3",
+  "sources": [
+    {
+      "bytes": 24670,
+      "path": "scripts/cell_learning_business_join.py",
+      "sha256": "d389e752e0b30cfa0a4eb6d592c04c148d617bd592e2d9c9e8bf4b242d2c73fe"
+    },
+    {
+      "bytes": 17691,
+      "path": "scripts/cell_learning_business_economics.py",
+      "sha256": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507"
+    },
+    {
+      "bytes": 19961,
+      "path": "scripts/test_cell_learning_business_economics.py",
+      "sha256": "a962805044ba372384d5e6856fd54ee2fb53cf430f60ce374b62d8264b40965c"
+    },
+    {
+      "bytes": 27133,
+      "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs",
+      "sha256": "7013e82d3f04d8bb5b16be0e05b0b89d9ae842d4aad8f8bb271d2c14781f2182"
+    },
+    {
+      "bytes": 1610,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/adoption.rs",
+      "sha256": "572bbf40d403428c9e33d9afeeb3052aeda0b2c269ea4550c680043417425381"
+    },
+    {
+      "bytes": 14275,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/adoption/types.rs",
+      "sha256": "afc42fb07a823e44910332c6fdca3fd2815a38ccd167b04c1f45c7d7a70f6b66"
+    },
+    {
+      "bytes": 33869,
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/public_evaluation.rs",
+      "sha256": "cb2d527090ad4a2cf119a778b9854bde35fc12ee8e82f7f7d3218fc91fd5eca1"
+    },
+    {
+      "bytes": 161926,
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+      "sha256": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059"
+    }
+  ]
+}
