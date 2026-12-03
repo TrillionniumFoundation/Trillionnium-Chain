@@ -4553,6 +4553,16 @@
       ]
     },
     {
+      "id": "worker-agent/workflow-display-token",
+      "node_integration_complete": false,
+      "scope": "Worker run-once human-facing command token rendering, preserving exact original UTF-8 text for bounded typed input. No shell execution, dispatch, or production integration.",
+      "source": "hia/src/worker_agent/workflow_display_token.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_workflow_display_token.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-error-truncate",
       "node_integration_complete": false,
       "scope": "Private pure typed UTF-8 diagnostic truncation of retained Worker adapter text by Unicode scalar count, exact original suffix bytes. No subprocess, shell, policy, environment or log destination.",

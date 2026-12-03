@@ -271,6 +271,20 @@
         ]
       }
     ],
+    "src/worker_agent/workflow_display_token.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": ["value_utf8", "value_word"]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": ["tr_read", "tr_put"]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": ["cp_copy"]
+      }
+    ],
     "src/worker_agent/adapter_error_truncate.hepta": [
       {
         "source": "src/codec/json_primitives.hepta",
