@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/tmp/chain-hia-q24-residual-48de/hia/tests/qualify_q24_ridge_residual.py",
+    "--native-child",
+    "/tmp/hia-q24-residual-native-48de/run-2/q24_residual.so",
+    "/tmp/hia-q24-residual-native-48de/run-2/VECTORS.json",
+    "/tmp/hia-q24-residual-native-48de/run-2/NATIVE_RESULT.json"
+  ],
+  "returncode": 0,
+  "timeout_seconds": 15,
+  "source_unchanged": true,
+  "harness_sha256": "bfb8eca8bde66907eb5cc06340f6cd476f21635bc26913c02e96c75dbf7d9215",
+  "rust_oracle_executed_in_this_invocation": false
+}

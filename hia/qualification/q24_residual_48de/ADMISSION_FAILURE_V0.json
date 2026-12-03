@@ -1,0 +1,11 @@
+{
+  "schema": "hia-q24-admission-attempt-v1",
+  "source_sha256": "65acbbc0a3476e8d1561040b60f02542320d4db300d729d6a3fec447b755f464",
+  "source_snapshot": "q24_residual_admission_v0.hepta",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "phase": "Core admission",
+  "status": "refused",
+  "error": "E_HIA_OPCODE: unsupported opcode bool.xor",
+  "native_emitted": false,
+  "native_executed": false
+}
