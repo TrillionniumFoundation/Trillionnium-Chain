@@ -1,0 +1,20 @@
+{
+  "bash_syntax_pass": true,
+  "downstream_probes_skipped_after_failure": true,
+  "exact_rust_version_and_components_preserved": true,
+  "failed_install_log_retained": true,
+  "fixture_failure_exit_code": 17,
+  "fresh_private_home_exported_after_fix": true,
+  "hosted_ci_qualified": false,
+  "inherited_home_persists_before_fix": true,
+  "inherited_home_unchanged": true,
+  "namespace_and_git_queries_stubbed": true,
+  "native_test_executed": false,
+  "real_rust_install_executed": false,
+  "reused_observation_directory_refused": true,
+  "rustup_rustc_cargo_stubbed": true,
+  "schema": "trnm-funded-toolchain-isolation-controls-v1",
+  "source_parent": "2a1a9316bbc8cd0fe9ce85548ea917289a8d910f",
+  "workflow_changes_limited_to_two_run_blocks": true,
+  "workflow_sha256": "9c5067712ae8b15be5036a175e90405bd53408fe0b819ddf2a06011b2376bcc6"
+}
