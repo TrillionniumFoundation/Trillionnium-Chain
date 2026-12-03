@@ -119,7 +119,8 @@ jobs:
               (out / name).mkdir()
           values = dict(WORK_ROOT=str(out), TRNM_DEV_FUNDED_CONTROL_ROOT=str(out / "controls"),
                         TRNM_DEV_OWNED_CONTROL_ROOT=str(out / "owned-controls"),
-                        CARGO_HOME=str(out / "cargo-home"), CARGO_TARGET_DIR=str(out / "cargo-target"))
+                        CARGO_HOME=str(out / "cargo-home"), RUSTUP_HOME=str(out / "rustup-home"),
+                        CARGO_TARGET_DIR=str(out / "cargo-target"))
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
               for key, value in values.items():
                   stream.write(f"{key}={value}\n")
@@ -151,7 +152,12 @@ jobs:
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu --report "$WORK_ROOT/install/TORCH.json"
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"
       - name: Install the original pinned Rust toolchain
-        run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt --no-self-update 2>&1 | tee "$WORK_ROOT/install/RUST_TOOLCHAIN.log"
+          rustc +1.95.0 -Vv > "$WORK_ROOT/install/RUSTC.txt"
+          cargo +1.95.0 -Vv > "$WORK_ROOT/install/CARGO.txt"
+          rustup component list --toolchain 1.95.0 --installed > "$WORK_ROOT/install/RUST_COMPONENTS.txt"
       - name: Execute original fee, raw integer binding, and all native refusals
         run: |
           python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
