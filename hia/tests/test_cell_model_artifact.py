@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/model/cell_model_artifact.hepta"
 REFERENCE = Path(__file__).with_name("rust_cell_model_artifact_reference.rs")
 RUST_ROOT = ROOT / "trillionnium"
-ORIGINAL = "7926d440edfcf865d022da0875d63c4c472d0899"
+ORIGINAL = "dd865d47329c373014d08546d835251bc1e52b5f"
 PINS = {
-    "Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    "Cargo.lock": "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6",
     "crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
     "crates/trnm-pon-node/src/lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     "crates/trnm-pon-node/src/cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",

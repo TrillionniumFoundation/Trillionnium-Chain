@@ -4574,6 +4574,18 @@
       ]
     },
     {
+      "id": "worker-agent/task-state-advance",
+      "node_integration_complete": false,
+      "scope": "Bounded Worker task identity advancement and canonical snapshot JSON. Normal Worker Selfhost candidate only via explicit build opt-in, with original lock, parser and durable write unchanged; no production activation.",
+      "source": "hia/src/worker_agent/task_state_advance.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_task_state_advance.py",
+        "hia/tests/check_worker_task_state_advance_cli.py",
+        "hia/tests/check_worker_task_state_normal_cli.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-error-truncate",
       "node_integration_complete": false,
       "scope": "Private pure typed UTF-8 diagnostic truncation of retained Worker adapter text by Unicode scalar count, exact original suffix bytes. No subprocess, shell, policy, environment or log destination.",
@@ -5132,6 +5144,7 @@
         "worker-agent/adapter-retry-policy",
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
+        "worker-agent/task-state-advance",
         "worker-agent/journal-ack-typed",
         "worker-agent/ack-publish-receipt",
         "worker-agent/ack-flush-verdict",

@@ -19,7 +19,7 @@ NODE = RUST_ROOT / "crates/trnm-pon-node/src"
 SOURCE = ROOT / "hia/src/node/native_delta_row.hepta"
 DRIVER = Path(__file__).with_name("rust_native_delta_row_reference.rs")
 PINS = {
-    RUST_ROOT / "Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    RUST_ROOT / "Cargo.lock": "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6",
     NODE / "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     NODE / "store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
     NODE / "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",

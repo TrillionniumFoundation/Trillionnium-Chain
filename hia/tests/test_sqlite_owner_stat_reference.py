@@ -35,7 +35,7 @@ def pinned(path, expected):
 
 
 def checked_original():
-    manifest = json.loads(pinned(MAP, "b77ef431fffb43d9d39cfab75cfbfdc0b360bbddbac29fea6c1b32b60f01ef39"))
+    manifest = json.loads(pinned(MAP, "af424818083d12c0b13cc4a3d6ab17bfa4d4a1c759a0c639f9445dc2999e6aed"))
     tree = execute(["git", "-C", ROOT, "ls-tree", "-rz", "--full-tree", "HEAD", "trillionnium"]).stdout
     records = {}
     for line in tree.rstrip(b"\0").split(b"\0"):
@@ -45,7 +45,7 @@ def checked_original():
         if mode not in ("100644", "100755") or kind != "blob":
             raise ValueError(f"Nonordinary original source: {rel}")
         records[rel] = (blob, mode)
-    if len(manifest) != 1700 or records.keys() != manifest.keys():
+    if len(manifest) != 1706 or records.keys() != manifest.keys():
         raise ValueError("Original immutable source roster differs")
     captured = {}
     for rel, entry in manifest.items():

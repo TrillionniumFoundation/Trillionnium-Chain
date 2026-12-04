@@ -16,7 +16,7 @@ SOURCE = ROOT/"hia/src/release_bundle/root_recovery_checkpoint_v3.hepta"
 REFERENCE = ROOT/"hia/tests/rust_root_recovery_checkpoint_reference.rs"
 BASE = ROOT/"trillionnium"
 PINS = {
-    "Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    "Cargo.lock": "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6",
     "crates/trnm-release-bundle/Cargo.toml": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
     "crates/trnm-release-bundle/src/lib.rs": "e41410d1151ad6edf17cfa20cf2a592baf9fc23225b78d6596c838fa9445b5ce",
     "crates/trnm-release-bundle/src/root_recovery_v3.rs": "06caa4741b9289c20d4f7cfc7377ad16b64cb10f7ca98fc10fdd0424631b6438",

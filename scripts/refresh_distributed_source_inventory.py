@@ -10,6 +10,15 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
 
+# The Worker candidate build authenticates these two exact repository inputs
+# before linking. The normal extension selectors do not admit either type:
+# include only this recorded source/archive pair, not arbitrary HIA/hex files.
+WORKER_TASK_STATE_STATIC_INPUTS = (
+    "hia/src/worker_agent/task_state_advance.hepta",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex",
+)
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -23,6 +32,7 @@ def render():
                  for path in [item.decode("utf-8")]
                  if Path(path).suffix in {".rs", ".json", ".der"} or Path(path).name == "Cargo.toml"}
     paths.update(("trillionnium/Cargo.toml", "trillionnium/Cargo.lock", str(OUTPUT.relative_to(ROOT))))
+    paths.update(WORKER_TASK_STATE_STATIC_INPUTS)
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         item = ROOT / path

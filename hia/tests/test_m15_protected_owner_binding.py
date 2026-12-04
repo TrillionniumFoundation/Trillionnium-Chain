@@ -16,7 +16,7 @@ BASE = ROOT / "trillionnium"
 SRC = BASE / "crates/trnm-pon-node/src/release_owner"
 SOURCE = ROOT / "hia/src/release_bundle/m15_protected_owner_binding.hepta"
 DRIVER = Path(__file__).with_name("rust_m15_protected_owner_binding.rs")
-RUST_TREE = "7926d440edfcf865d022da0875d63c4c472d0899"
+RUST_TREE = "dd865d47329c373014d08546d835251bc1e52b5f"
 DOMAIN = b"TRNM/M15/ProtectedOwner/Binding/v1\x00"
 PINS = {
     "trust_client.rs": "fb968a956eb183515381265e791be54561f240d6d837fc571c8fd566559a0a2a",
@@ -24,7 +24,7 @@ PINS = {
     "frontier.rs": "b830d10c077e9d4d2a5e79e8867ac37c5d945d3785ca3ce51b66874c8f625507",
     "clock_contract.rs": "c3316e46b63ee47a2467dfe5a31d9ab934881d2d4dde0137b93a51f09b158b92",
 }
-LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+LOCK = "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6"
 
 
 def between(raw, start, end):

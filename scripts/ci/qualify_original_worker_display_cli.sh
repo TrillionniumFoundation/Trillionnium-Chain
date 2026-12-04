@@ -23,3 +23,6 @@ qualify() {
 qualify hia.tests.check_worker_workflow_display_cli worker-cli-display
 qualify hia.tests.check_worker_workflow_pull_task_cli worker-cli-pull-task
 qualify hia.tests.check_worker_task_state_advance_cli worker-cli-task-state
+# Keep the frozen graph above; populate the separately locked current profile.
+cargo fetch --locked --target x86_64-unknown-linux-gnu --manifest-path trillionnium/Cargo.toml
+qualify hia.tests.check_worker_task_state_normal_cli worker-cli-task-state-normal

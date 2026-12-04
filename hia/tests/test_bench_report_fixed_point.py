@@ -27,7 +27,7 @@ from hia.tests.test_bench_report import ORIGINAL, ROOT
 
 FIXTURE = Path(__file__).with_name("fixtures") / "bench_report_fixed_point_v1.json"
 CAPTURED_CARGO_LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
-CURRENT_CARGO_LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+CURRENT_CARGO_LOCK = "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6"
 BODY_MARK = b"schedule_semantics=reader-high-water-v1\n"
 PATH = b"profile.report.path="
 BASENAME = b"profile.report.artifact_basename="

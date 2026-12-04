@@ -39,7 +39,7 @@ INPUTS = {
     },
     "root": {
         "path": root_register.DEFAULT_MANIFEST,
-        "sha256": "c0c409decca90d0614d490618d4e1b186f7579a154f47cc85430f18708e54642",
+        "sha256": "ce3a5a026a266cbc0c82f2dd94a1692acd2dea65c373bf1e32687f5020822cd9",
         "declared_revision": root_register.REVIEW_BASE,
         "revision_semantics": "review-base-context-not-all-source-revision",
     },

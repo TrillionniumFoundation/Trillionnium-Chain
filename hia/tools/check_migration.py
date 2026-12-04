@@ -105,7 +105,10 @@ def check(require_retirement=False):
     lock = json.loads((ROOT / "hia/toolchain.lock.json").read_text())
     if inventory["schema"] != "trnm.hia.migration.v1" or inventory["baseline_toolchain"] != lock["revision"]:
         raise ValueError("Migration schema/toolchain identity differs")
-    original = {row["package"]: row for row in portable["packages"]}
+    auxiliary = {row["package"] for row in portable["packages"] if row.get("migration_auxiliary") is True}
+    if auxiliary != {"trnm-worker-task-state-boundary"}:
+        raise ValueError("Unexpected auxiliary migration boundary package")
+    original = {row["package"]: row for row in portable["packages"] if row["package"] not in auxiliary}
     rows = inventory["legacy_packages"]
     if len(rows) != len(original) or {row["package"] for row in rows} != set(original):
         raise ValueError("Migration inventory omitted or duplicated an original package")

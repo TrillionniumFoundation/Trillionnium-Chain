@@ -6,7 +6,11 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 
+[features]
+worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
+
 [dependencies]
+trnm-worker-task-state-boundary = { path = "../trnm-worker-task-state-boundary", optional = true }
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }

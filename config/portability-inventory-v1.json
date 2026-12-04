@@ -47,6 +47,15 @@
       "production_activation": false
     },
     {
+      "package": "trnm-worker-task-state-boundary",
+      "module": "M10",
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary",
+      "role": "Optional fixed-image ABI boundary for the Worker task-state migration; not an original Rust package.",
+      "migration_auxiliary": true,
+      "consensus_authority": false,
+      "production_activation": false
+    },
+    {
       "package": "trnm-oracle",
       "module": "M11",
       "path": "trillionnium/crates/trnm-oracle",

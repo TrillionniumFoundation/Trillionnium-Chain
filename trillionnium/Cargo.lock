@@ -1394,7 +1394,16 @@ dependencies = [
  "shlex",
  "tempfile",
  "trnm-types",
+ "trnm-worker-task-state-boundary",
  "wait-timeout",
+]
+
+[[package]]
+name = "trnm-worker-task-state-boundary"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "sha2 0.10.9",
 ]
 
 [[package]]
