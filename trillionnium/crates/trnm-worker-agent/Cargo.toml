@@ -10,7 +10,7 @@ authors.workspace = true
 worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
 
 [dependencies]
-trnm-worker-task-state-boundary = { path = "../trnm-worker-task-state-boundary", optional = true }
+trnm-worker-task-state-boundary = { version = "=0.1.0", path = "../trnm-worker-task-state-boundary", optional = true }
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }

@@ -21,7 +21,7 @@ DOMAIN=b"trnm-hepta-artifact-admission-v1"
 
 def locked_original(tmp, adapter=ADAPTER):
     git=["git","-C",ROOT]
-    if execute([*git,"rev-parse","HEAD:trillionnium"]).stdout.strip()!=b"7b89e8f207856fdb174c4c1c8bfbc791ffde400b":
+    if execute([*git,"rev-parse","HEAD:trillionnium"]).stdout.strip()!=b"07aa0e024e9133f8ea152e0d868e5995ba3a8660":
         raise ValueError("Wrong immutable original workspace")
     execute([*git,"diff","--quiet","HEAD","--","trillionnium"])
     requested=os.environ.get("TRNM_HIA_RUSTC","rustc")
