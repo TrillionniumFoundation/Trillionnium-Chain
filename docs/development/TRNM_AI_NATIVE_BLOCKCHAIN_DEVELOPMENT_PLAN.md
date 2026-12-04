@@ -17436,3 +17436,29 @@ check before its deadline, and configuration inspection returned HTTP 403.
 Successful local SARIF generation is not substituted for that missing verdict.
 The [original CI observations and narrowly scoped repair](../../evidence/circuit-router-readback-20261204/ci_followup/README.md)
 retain source hashes, resource receipts and the remaining authority boundary.
+
+
+## 2026-12-04: preserve the original serial Circuit timing relation
+
+Continue PR #1064 `74f36e5b7cfbce13dd73e98f25dd37bef06d7a94`. The retained
+reader checked calls and tokens but accepted negative or inconsistent node,
+provider and total durations and fabricated internal verifier counts. Restore
+the original frozen producer's ordered provider sum, zero internal-verifier
+count and outer elapsed lower bound. Reject nonfinite values, booleans and
+oversized JSON integers without arithmetic conversion errors. These nested
+clocks are consistency observations, not additional charges or proof of cost.
+
+Six new test methods produce 39 expected assertion failures on the unchanged
+parent; the repaired Circuit/intake/payment/identity suites pass 86 methods.
+All four original cold rows remain valid. The scoped controls make zero model
+calls and zero training steps. Retain the incomplete-materialization failure
+separately from the corrected-input observations. Independent read-only review
+confirmed correspondence to the frozen producer; it is not a second test run.
+
+Refresh only the changed sole-plan entry in the existing current-source map
+and its derived pins; preserve all frozen inputs and qualification flags.
+No Rust runtime, wire domain, stored schema, limit or acceptance gate changes.
+Full Rust/Clippy/hosted validation, authenticated physical cost, independent
+future-user gain, ordinary Cold/Adopt/FinalUse and consensus qualification remain
+open. See [the scoped audit and exact observations](../../evidence/circuit-timing-readback-20261204/README.md).
+This file remains the sole development plan.

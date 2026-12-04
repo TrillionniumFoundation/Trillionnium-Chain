@@ -348,6 +348,69 @@ class CircuitDataflowReadbackTests(unittest.TestCase):
                                     arms=("parent", "candidate"))
 
 
+class CircuitTimingReadbackTests(unittest.TestCase):
+    """The archived serial Circuit must obey its original producer's time relation."""
+
+    def setUp(self):
+        self.bundle = evaluation.read(CAPTURE / "evaluation/REQUEST.json")["parent"]
+        self.prediction = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+
+    def test_original_four_rows_retain_provider_cost_and_elapsed_bound(self):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        for arm in ("parent", "candidate"):
+            for index in (0, 1):
+                with self.subTest(arm=arm, index=index):
+                    prediction = evaluation.read(CAPTURE / "evaluation" / arm / f"{index:04d}.json")["prediction"]
+                    trace = prediction["circuit_trace"]
+                    seconds = sum(node["output"]["elapsed_seconds"] for node in trace["nodes"])
+                    self.assertEqual(trace["cost"]["provider_seconds"], seconds)
+                    self.assertGreaterEqual(prediction["elapsed_seconds"], seconds)
+                    self.assertEqual(evaluation.circuit_work_from_rows(prediction, request[arm])["model_calls"], 2)
+
+    def test_each_node_refuses_invalid_declared_duration(self):
+        for slot in (0, 1):
+            for value in (-1.0, True, "0", None, float("inf"), float("nan"), 10**400):
+                with self.subTest(slot=slot, value=str(value)):
+                    prediction = deepcopy(self.prediction)
+                    prediction["circuit_trace"]["nodes"][slot]["output"]["elapsed_seconds"] = value
+                    with self.assertRaisesRegex(ValueError, "Circuit node timing differs"):
+                        evaluation.circuit_work_from_rows(prediction, self.bundle)
+
+    def test_provider_sum_cannot_be_replaced_while_token_costs_match(self):
+        for value in (-1.0, 0.0, 999.0, True, "0", None, float("inf"), float("nan"), 10**400):
+            with self.subTest(value=str(value)):
+                prediction = deepcopy(self.prediction)
+                prediction["circuit_trace"]["cost"]["provider_seconds"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit provider timing differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.bundle)
+
+    def test_outer_clock_must_cover_the_serial_generations(self):
+        seconds = self.prediction["circuit_trace"]["cost"]["provider_seconds"]
+        for value in (-1.0, 0.0, seconds / 2, True, "0", None, float("inf"), float("nan"), 10**400):
+            with self.subTest(value=str(value)):
+                prediction = deepcopy(self.prediction)
+                prediction["elapsed_seconds"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit elapsed timing differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.bundle)
+
+    def test_final_slot_profile_does_not_claim_internal_verifier_calls(self):
+        for value in (1, -1, False, 0.0, "0", None):
+            with self.subTest(value=value):
+                prediction = deepcopy(self.prediction)
+                prediction["circuit_trace"]["cost"]["verifier_calls"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit verifier count differs"):
+                    evaluation.circuit_work_from_rows(prediction, self.bundle)
+
+    def test_finite_individual_clocks_cannot_overflow_the_provider_sum(self):
+        prediction = deepcopy(self.prediction)
+        for node in prediction["circuit_trace"]["nodes"]:
+            node["output"]["elapsed_seconds"] = sys.float_info.max
+        prediction["circuit_trace"]["cost"]["provider_seconds"] = sys.float_info.max
+        prediction["elapsed_seconds"] = sys.float_info.max
+        with self.assertRaisesRegex(ValueError, "Circuit provider timing differs"):
+            evaluation.circuit_work_from_rows(prediction, self.bundle)
+
+
 class CircuitRouterReadbackTests(unittest.TestCase):
     """A valid graph inventory cannot substitute for the frozen route decision."""
 
