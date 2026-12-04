@@ -12,12 +12,23 @@ import tempfile
 import tomllib
 import unittest
 
-from hia.tests.native_support import NativeModule
+from hia.tests.native_support import NativeModule, unlinked_path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/node/resource_snapshot_fold.hepta"
 BASE = ROOT / "trillionnium/crates/trnm-pon-node/src"
-LOCK = ROOT / "trillionnium/Cargo.lock"
+ORACLE_LOCK = Path(__file__).with_name("fixtures") / "node_resource_snapshot_fold_v1.Cargo.lock"
+ORACLE_LOCK_PIN = "fc28f9732dd90051d8588d73439987a24fe9a695047b8e1c70d6ab01933898f5"
+LOCK_PATHS = ("trillionnium/Cargo.lock", "tests/fuzz/Cargo.lock")
+# These are live-source admission profiles, not inputs to the frozen build.
+# Each tuple binds both lockfiles so a half-applied migration cannot qualify.
+LIVE_LOCK_PINS = {
+    ("86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+     "4d65ac684939fa9f5be14fbcedb019ea0a38498bd1662078fcb316be5f9e2867"),
+    ("a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+     "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13"),
+}
+FROZEN_SOURCE = "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24"
 PINS = {
     "resource_owner_v1.rs": "8a764d6398e38f36b699b9e036761c755a5ea41472a6488957cc2429243315f1",
     "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
@@ -36,9 +47,56 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def git_bytes(root, *args):
+    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root,
+                            capture_output=True, check=True, timeout=15)
+    return result.stdout
+
+
+def validate_live_lock_pair(root):
+    head = git_bytes(root, "rev-parse", "--verify", "HEAD").decode("ascii").strip()
+    if git_bytes(root, "diff", "--cached", "--raw", head, "--", *LOCK_PATHS):
+        raise ValueError("Staged change to a live snapshot lockfile")
+    actual = []
+    for path in LOCK_PATHS:
+        if not git_bytes(root, "ls-tree", head, "--", path).startswith(b"100644 blob "):
+            raise ValueError(f"Live snapshot lockfile is not a regular tracked file: {path}")
+        committed = git_bytes(root, "show", f"{head}:{path}")
+        lock = unlinked_path(root/path)
+        if lock.stat().st_mode & 0o111:
+            raise ValueError(f"Live snapshot lockfile mode differs from HEAD: {path}")
+        raw = lock.read_bytes()
+        if raw != committed:
+            raise ValueError(f"Live snapshot lockfile differs from HEAD: {path}")
+        actual.append(sha(raw))
+    if tuple(actual) not in LIVE_LOCK_PINS:
+        raise ValueError("Unreviewed or mixed live snapshot lock pair")
+
+
+def frozen_oracle_lock():
+    # The standalone closure was pruned from the old workspace lock with
+    # Cargo 1.95.0, using this test's exact manifest as the root. Authenticate
+    # both independently; never re-resolve the closure against the cache.
+    historical = git_bytes(ROOT, "show", f"{FROZEN_SOURCE}:{LOCK_PATHS[0]}")
+    if sha(historical) != LOCK_PIN:
+        raise ValueError("Frozen workspace lock did not match its original SHA-256")
+    raw = unlinked_path(ORACLE_LOCK).read_bytes()
+    if sha(raw) != ORACLE_LOCK_PIN:
+        raise ValueError("Frozen snapshot oracle lock did not match its SHA-256")
+    frozen = {(r["name"], r["version"], r.get("source"), r.get("checksum"))
+              for r in tomllib.loads(historical.decode())["package"]}
+    closure = {(r["name"], r["version"], r.get("source"), r.get("checksum"))
+               for r in tomllib.loads(raw.decode())["package"]}
+    root = ("trnm-frozen-snapshot-fold", "0.0.0", None, None)
+    if root not in closure or not (closure - {root}) <= frozen:
+        raise ValueError("Snapshot oracle dependency was not in the frozen workspace")
+    return raw
+
+
 def exact_source():
-    files = {name: (BASE/name).read_bytes() for name in PINS}
-    assert {n:sha(raw) for n,raw in files.items()} == PINS
+    files = {name: unlinked_path(BASE/name).read_bytes() for name in PINS}
+    if {n:sha(raw) for n,raw in files.items()} != PINS:
+        raise ValueError("Frozen snapshot Rust sources changed")
     raw, lib, err = (files[n] for n in ("resource_owner_v1.rs", "lib.rs", "error.rs"))
     kinds = raw[raw.rindex(b"#[derive", 0, raw.index(b"pub struct ResourcesV1")):
                 raw.rindex(b"#[derive", 0, raw.index(b"pub struct ResourceOwnerV1"))]
@@ -48,8 +106,9 @@ def exact_source():
                  (b"pub const PROFILE_V1:", b"const MAX_UNITS:", b"const MAX_OPERATIONS:")]
     result = re.search(rb"(?m)^pub type Result<T> = [^\n]+",lib).group(0)
     ensure = lib[lib.index(b"pub(crate) fn ensure("):lib.index(b"pub fn digest(")]
-    protocol = (ROOT/"trillionnium/crates/trnm-protocol/src/pon_wire.rs").read_bytes()
-    assert sha(protocol) == PROTOCOL_PIN
+    protocol = unlinked_path(ROOT/"trillionnium/crates/trnm-protocol/src/pon_wire.rs").read_bytes()
+    if sha(protocol) != PROTOCOL_PIN:
+        raise ValueError("Frozen snapshot protocol source changed")
     hash_alias = re.search(rb"(?m)^pub type Hash = \[u8; 32\];$",protocol).group(0)
     # Omit unrelated transport/storage conversion methods and tests. The
     # exact Display/From<&str>/From<String>/From<serde_json::Error> remain.
@@ -158,12 +217,57 @@ def corpus():
 
 
 class NodeResourceSnapshotFold(unittest.TestCase):
+    def test_lock_pair_refuses_staged_unstaged_and_committed_mixed_inputs(self):
+        old = [git_bytes(ROOT, "show", f"{FROZEN_SOURCE}:{p}") for p in LOCK_PATHS]
+        old_package = b'name = "curve25519-dalek"\nversion = "5.0.0"'
+        new_package = b'name = "curve25519-dalek"\nversion = "5.1.0"'
+        old_checksum = b"b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+        new_checksum = b"94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+        candidate = [raw.replace(old_package, new_package).replace(old_checksum, new_checksum)
+                     for raw in old]
+        with tempfile.TemporaryDirectory(prefix="trnm-node-snapshot-lock-owner-") as d:
+            root = Path(d)
+            git_bytes(root, "init", "-q", "--template=")
+            paths = [root/p for p in LOCK_PATHS]
+            for p in paths:
+                p.parent.mkdir(parents=True)
+            def commit():
+                git_bytes(root, "add", "--", *LOCK_PATHS)
+                git_bytes(root, "-c", "user.name=Local Oracle", "-c", "user.email=oracle@example.invalid",
+                          "-c", "commit.gpgsign=false", "commit", "-qm", "Snapshot lock control")
+            for p, raw in zip(paths, old, strict=True):
+                p.write_bytes(raw)
+            commit()
+            validate_live_lock_pair(root)
+            paths[0].write_bytes(candidate[0])
+            with self.assertRaisesRegex(ValueError, "differs from HEAD"):
+                validate_live_lock_pair(root)
+            git_bytes(root, "add", "--", LOCK_PATHS[0])
+            paths[0].write_bytes(old[0])
+            with self.assertRaisesRegex(ValueError, "Staged change"):
+                validate_live_lock_pair(root)
+            paths[0].write_bytes(candidate[0])
+            commit()
+            with self.assertRaisesRegex(ValueError, "Unreviewed or mixed"):
+                validate_live_lock_pair(root)
+            paths[1].write_bytes(candidate[1])
+            commit()
+            validate_live_lock_pair(root)
+            paths[0].chmod(0o755)
+            with self.assertRaisesRegex(ValueError, "mode differs"):
+                validate_live_lock_pair(root)
+            paths[0].chmod(0o644)
+            twin = root/"lock-copy"
+            twin.write_bytes(candidate[0])
+            paths[0].unlink()
+            paths[0].symlink_to(twin)
+            with self.assertRaisesRegex(ValueError, "Linked native provenance path"):
+                validate_live_lock_pair(root)
+
     def test_actual_original_projection_and_atomic_borrowed_buffers(self):
+        validate_live_lock_pair(ROOT)
         exact, err = exact_source()
-        old_lock=LOCK.read_bytes()
-        self.assertEqual(sha(old_lock),LOCK_PIN)
-        resolved=tomllib.loads(old_lock.decode())
-        frozen={(r["name"],r["version"],r.get("checksum")) for r in resolved["package"]}
+        oracle_lock = frozen_oracle_lock()
         self.assertTrue(subprocess.check_output(["rustc","--version"]).startswith(b"rustc 1.95.0 (59807616e "))
         cases=corpus()
         with tempfile.TemporaryDirectory(prefix="trnm-node-snapshot-fold-") as d:
@@ -182,13 +286,10 @@ sha2 = "=0.10.9"
 """)
             env={**os.environ,"RUSTFLAGS":"-Dwarnings","CARGO_PROFILE_DEV_DEBUG":"0",
                  "CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"2"}
-            generate=subprocess.run(["cargo","generate-lockfile","--offline"],cwd=d,env=env,capture_output=True,timeout=15)
-            self.assertEqual(generate.returncode,0,generate.stderr)
-            closure=tomllib.loads((work/"Cargo.lock").read_text())["package"]
-            self.assertTrue(all((r["name"],r["version"],r.get("checksum")) in frozen for r in closure
-                                if r["name"]!="trnm-frozen-snapshot-fold"),closure)
+            (work/"Cargo.lock").write_bytes(oracle_lock)
             build=subprocess.run(["cargo","build","--locked","--offline"],cwd=d,env=env,capture_output=True,timeout=150)
             self.assertEqual(build.returncode,0,build.stderr)
+            self.assertEqual((work/"Cargo.lock").read_bytes(), oracle_lock)
             oracle=work/"target/debug/trnm-frozen-snapshot-fold"
             sandbox=work/"inert"
             sandbox.mkdir()
