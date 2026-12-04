@@ -1,0 +1,12 @@
+[workspace]
+
+[package]
+name = "trnm-worker-task-state-static"
+version = "0.1.0"
+publish = false
+edition = "2021"
+license = "MIT"
+
+[build-dependencies]
+hex = "=0.4.3"
+sha2 = "=0.10.9"
