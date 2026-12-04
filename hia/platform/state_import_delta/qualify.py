@@ -6,6 +6,8 @@ from .build import Build,HERE,REPOSITORY,identity
 from hia.platform.execution_state.native_io import Session,command,decode
 from hia.platform.execution_state.rust_oracle import clean_build_environment
 from hia.platform.state_import_rows.qualify import Private,finish_fault,controller_deadline_probe
+from hia.platform.state_import_delta.append_pipeline import append_rows
+
 MAX_ENTRIES=1_000_000
 MAX_ROWS=100_000_000
 MAX_VALUE=16*1024*1024
@@ -350,11 +352,13 @@ def qualify(output):
         child=session("full-million-entry-native")
         try:
             b=base_owner(child,[]);d=ask(child,10,data=full["header"])["result"];begun=time.monotonic()
-            for index in range(MAX_ENTRIES):
-                row=(b"stream",index.to_bytes(8,"big"),bytes([index%251]))
-                wire=fields(row,True)+full["operation_digests"][index*32:index*32+32]
-                need(ask(child,11,a=d,data=wire)["result"]==index+1,"Full native append count")
-                if (index+1)%131072==0:print(json.dumps({"stream_entries":index+1,"seconds":time.monotonic()-begun}),flush=True)
+            def payloads():
+                for index in range(MAX_ENTRIES):
+                    row=(b"stream",index.to_bytes(8,"big"),bytes([index%251]))
+                    yield fields(row,True)+full["operation_digests"][index*32:index*32+32]
+            def progress(count):
+                if count%131072==0:print(json.dumps({"stream_entries":count,"seconds":time.monotonic()-begun}),flush=True)
+            need(append_rows(child,11,d,payloads(),progress=progress)==MAX_ENTRIES,"Full native append count")
             need(delta_info(child,d)[0][:2]==(MAX_ENTRIES,MAX_ENTRIES),"Full builder count")
             d=ask(child,12,a=d)["result"];need(delta_info(child,d)[1]==full["header"][688:720],"Actual million-entry Merkle mismatch")
             p=ask(child,15,a=b,b=d,data=full["contexts"])["result"]
