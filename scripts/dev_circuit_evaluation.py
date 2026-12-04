@@ -388,6 +388,8 @@ def execute(job, materials):
             and before == (listing["package"] if plain_model else listing), "evaluator snapshot mismatch")
     output = job / "evaluation"
     require(not output.exists(), "evaluation output exists")
+    require(all(not os.path.lexists(job / name) for name in ("COST.json", "DELIVERY.json")),
+            "evaluation publication exists")
     cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
     require(0 < cpu_ns <= terms["cpu_limit_ns"] and source_files(snapshot) == before, "CPU cap or evaluator changed")
     require(check_inputs(materials, terms["pins"], request_path=request_path, frozen_path=job / "FROZEN.json",
@@ -408,6 +410,13 @@ def execute(job, materials):
             "wrong reloaded model or request")
     evaluated = sum(len(r["row_hashes"]) for r in receipts)
     require(evaluated == terms["evaluated_examples"], "incomplete paired rows")
+    require(digest(read(output / "REQUEST.json")) == terms["pins"]["request"],
+            "evaluated paired request differs")
+    # A successful worker exit is insufficient to publish settlement inputs.
+    # Reuse the existing row/score/route checks before either public file exists;
+    # validation failures retain the worker but publish neither COST nor DELIVERY.
+    # This does not authenticate execution or promote a declared gain to reward.
+    paired_performance(job, terms, request, result)
     cost = dict(schema="trnm-isolated-circuit-evaluation-cost-v5", evaluated_examples=evaluated,
                 cpu_ns=cpu_ns, wall_ns=wall_ns, **funded.cost_fields(job))
     if plain_model:

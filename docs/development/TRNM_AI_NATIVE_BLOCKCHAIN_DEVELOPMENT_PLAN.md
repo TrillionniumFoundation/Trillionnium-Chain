@@ -17436,3 +17436,55 @@ check before its deadline, and configuration inspection returned HTTP 403.
 Successful local SARIF generation is not substituted for that missing verdict.
 The [original CI observations and narrowly scoped repair](../../evidence/circuit-router-readback-20261204/ci_followup/README.md)
 retain source hashes, resource receipts and the remaining authority boundary.
+
+## 2026-12-04: validate paired outputs and restore the fixed metadata execution owner
+
+The actual paired execute path previously checked worker completion and shallow
+RESULT counters, then wrote COST and DELIVERY. Complete row, input, score,
+Circuit route and retained-capability validation ran only in the separate
+archived reader. The native development caller requires successful execute
+before recording costs and settling; post-payment archive checks were too late
+to enforce this completion boundary.
+
+Refuse pre-existing COST or DELIVERY before dispatch and preserve those bytes.
+After the worker returns, require its actual REQUEST to match the reserved
+request and run the existing paired-performance validator before creating either
+publication file. Invalid output remains available for diagnosis without a new
+COST or DELIVERY. No schema, signature domain, budget or reward rule changes.
+
+Six new test methods exercise both original Circuit and plain paired records
+with explicit synthetic worker/metering boundaries. The unchanged production
+source has eight assertion failures and two late file-creation errors; the
+patched source passes all six. The complete four-module regression passes
+86 methods with no skips. An initial missing sparse-checkout fixture error is
+retained; restoring the exact original fixture resolves it. The 18 unchanged
+current-source negative controls also pass. Rebind only this existing plan in
+the reviewed source correspondence, preserving every frozen input and HOLD.
+
+The [patch, original observations and scope](../../evidence/paired-execute-validation-20261204/README.md)
+do not claim model execution, native fee replay, live user learning, full cost,
+public reward or production qualification. The extra validation occurs outside
+the existing owned worker CPU counter; full-pipeline metering remains open.
+Unsupported semantic verifiers retain their original non-regraded scope. Actual
+native CI must execute at the published source before native qualification.
+
+The actual 74f current-source CI separately refused before starting its 131
+controls: the partitioned runner still pinned the previous bounded-process blob,
+although 74f had reviewed and rebound the Darwin-only original-deadline repair.
+Bind that same current owner and update the tmpfs wrapper's dependent runner
+digest. Exact descriptor-read source verification and mismatch refusal remain
+mandatory. The unchanged 18 plus 113 controls, two serial workers, 600-second job
+ceiling, 540-second operation budget, frozen inputs and HOLD remain unchanged.
+Three small owner-pin controls reproduce the stale-owner refusal and check the
+reviewed load plus changed-source refusals. The [source pins and original CI
+observations](../../evidence/pq-partitioned-owner-pin-20261204/README.md) retain
+the separately scoped local roster run without claiming a hosted workflow pass.
+
+Required Baseline at the same 74f source started systemd successfully and passed
+all five native child test commands, but its real finite confirmation target
+failed. Seven signed submission acknowledgements under sixteen attackers led to
+only two independently accepted History pages within the original four seconds;
+the third page expired in Work at 4.085931919 seconds. Original kernel snapshots
+recorded shared-parent CPU throttling under the unchanged quarter-CPU limit.
+Retain that failure and its raw report; neither the four-second target nor the
+resource quota is relaxed. This throughput blocker remains open.

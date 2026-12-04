@@ -21,7 +21,7 @@ import traceback
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNNER = ROOT / "scripts/ci/run_pq_corpus_partitioned_controls_v3.py"
-RUNNER_SHA256 = "7687c5ebe67e23c7c67baab0ba6112473e549501084f44822483407dd196d9cc"
+RUNNER_SHA256 = "1c49890fc1224d0968677678b37f975cc81c97b054cbea6990fe85aad09cdbb7"
 ORIGINAL_NAMED_RUNNER_SHA256 = "be852b050a205c107858d49610993491d989731038d5338cfe75d1ae3cddd0cd"
 BASE = Path("/dev/shm")
 MIN_FREE_BYTES = 256 * 1024 * 1024

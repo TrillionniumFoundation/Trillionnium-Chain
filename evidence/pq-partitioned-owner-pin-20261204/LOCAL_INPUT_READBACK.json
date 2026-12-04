@@ -1,0 +1,13 @@
+{
+  "changed_input_sha256": {
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "final_sha256": "186211ea9cdf19506c3948c47b4956353bf6ec90dcdde0e6773b0d39b940d5fc",
+      "invocation_sha256": "cd29fcc78c4be85694d3197be5eaa8fad1a7c1777f01392eb9649f0a15b64c21"
+    }
+  },
+  "final_small_control_log": "pins-and-final-current-controls.txt.gz",
+  "final_small_control_methods": 21,
+  "final_small_control_passed": true,
+  "reason": "The map was normalized to its original indented serialization after launch; only its expected byte-digest literal in the current reader changed. That reader's 18 synthetic controls, which replace fixture digest constants, plus all three new pin controls were rerun after normalization. The fixed 131 test bodies, process owner, partitioned runner, wrapper and roster did not change.",
+  "scope": "honest readback of the separately retained local invocation; not a clean committed-source claim"
+}
