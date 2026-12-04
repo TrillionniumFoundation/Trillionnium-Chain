@@ -1,0 +1,78 @@
+{
+  "base_commit": "4862b0938245bdb1f0be1dfc8248c6f2975187cf",
+  "scope": "independent read-only source review; no repeat execution of targeted tests",
+  "diff_sha256": "d05146af9da322bb1bf1ef4b239bda9b13c3dcbffd1f29fdcd352fe3998b46ac",
+  "changed_file_sha256": "0f90c30edc87810d792f2769a988fc3e1068b339433d7bbb2367380251cc2cda",
+  "changed_file_blob": "cd63604efc73628f29898f309285040c32a8fc77",
+  "python_module_ast_parse": "PASS",
+  "embedded_PAYLOAD_ast_parse": "PASS",
+  "preserved_sources_and_templates": [
+    {
+      "path": "scripts/dev_circuit_evaluation.py",
+      "bytes": 57377,
+      "sha256": "2c6cf3b73758007c5d3e1629c5c18904495c44048334efc85f47709297d389c3",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "scripts/dev_funded_owned_evaluation.py",
+      "bytes": 25480,
+      "sha256": "62de6527ccbf7abba34a29a47e35c8ce8712d7c939e622dffcbc3024e3f0bb32",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "scripts/dev_owned_evaluation.py",
+      "bytes": 28437,
+      "sha256": "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "scripts/dev_evaluation_payment.py",
+      "bytes": 9826,
+      "sha256": "f5e64346bbd8ca440bbe1d6ea2e3137f8d5cbd76cdac5abeac19d7b0c0dcb0cb",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/REQUEST.json",
+      "bytes": 11771,
+      "sha256": "f488e25f69ea6bc9ac3839c145451dacdd968f8fc3003e9b4801959da86d5028",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0000.json",
+      "bytes": 4178,
+      "sha256": "d4d5e590da5bf07d035e639083b7c3e27c085826f1cf59220e4592ae7be84008",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0001.json",
+      "bytes": 4171,
+      "sha256": "a787410630e273766010ac145fa7c9d28d6be2b37e75240c72156cf80ef76aac",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0000.json",
+      "bytes": 4188,
+      "sha256": "fe38a72404fe948a767b87a4c89faf9b0b71fabd3c0b7c32500a4d172afca12e",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0001.json",
+      "bytes": 4183,
+      "sha256": "4e4f284a15f972bc6e3364c146edadb5739a941535d4587e67842dc130372579",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "scripts/w1_owned_process_collector_v1.py",
+      "bytes": 48490,
+      "sha256": "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf",
+      "exact_HEAD_bytes": true
+    },
+    {
+      "path": "scripts/dev_owned_wait4_timeval.py",
+      "bytes": 7378,
+      "sha256": "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998",
+      "exact_HEAD_bytes": true
+    }
+  ],
+  "targeted_test_result_provenance": "Parent reports 5 targeted tests passed in 4.245 s; not independently rerun in this review."
+}

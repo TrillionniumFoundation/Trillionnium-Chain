@@ -17488,3 +17488,21 @@ the third page expired in Work at 4.085931919 seconds. Original kernel snapshots
 recorded shared-parent CPU throttling under the unchanged quarter-CPU limit.
 Retain that failure and its raw report; neither the four-second target nor the
 resource quota is relaxed. This throughput blocker remains open.
+
+The first published paired-control workflow at 4862b093 exposed four original
+funded process-control fixtures that emitted only REQUEST and RESULT. The new
+completion gate correctly refused their missing per-arm END and row records.
+Complete those synthetic protocol outputs in the real forked control children,
+bind every row and node to the actual child PID, and retain explicit non-model,
+non-regraded outcomes with zero learning gain. No production validator,
+namespace, collector, wait4, CPU limit or original deadline is replaced.
+
+A new negative control completes and reaps the actual owned worker, then refuses
+a semantically wrong task binding even after the row and END hashes are rebuilt;
+it publishes neither COST nor DELIVERY. After restoring the exact original
+f311 archive from its retained Actions artifact, the unchanged discover entry
+passes 174 development controls, without skips, in 26.083 seconds. The original
+four-error hosted run and the local missing-archive failure remain in the
+[funded-control follow-up](../../evidence/paired-execute-validation-20261204/funded_control_followup/README.md).
+This is real process-accounting and structural-output validation with a synthetic
+evaluator, not new model inference, native payment qualification or full cost.
