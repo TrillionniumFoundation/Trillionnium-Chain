@@ -9,6 +9,7 @@ REPOSITORY=HERE.parents[2]
 PREFIX="hia/platform/state_import_derive/"
 EXPLICIT=(
  "hia/platform/state_import_delta/build.py","hia/platform/state_import_delta/qualify.py",
+ "hia/platform/state_import_delta/append_pipeline.py",
  "hia/platform/state_import_delta/rust_reference.rs","hia/platform/state_import_delta/includes.json",
  "hia/platform/state_import_delta/abi.json","hia/platform/state_import_delta/README.md",
  "hia/platform/state_import_rows/qualify.py","hia/platform/state_import_rows/build.py",
