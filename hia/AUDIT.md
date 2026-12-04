@@ -29,6 +29,35 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-04: checked private Packet word conversion and current original bindings
+
+The [development record](qualification/runtime-word-development.json) binds the
+two reviewed Rust files, seven current-source adapters, independent review,
+raw retained controls and each compressed evidence member. The original Rust
+subtree is `7926d440edfcf865d022da0875d63c4c472d0899`; the seven adapter changes only
+rebind that current identity. Historical sources, owner digests and the locked
+Cargo graph retain their checks. Counts remain 438 kernels, 114 foundations,
+761 HIA sources, 26 retained packages, zero retirements and nine OPEN gates.
+
+The private immutable canonical text converts eight checked ASCII bytes to four
+owned bytes, then invokes the original complete Packet codec. Safe slices and
+explicit endian operations preserve every tail and alignment. Eight default
+controls pass, including all adjacent u16 pairs in four positions and the full
+body bounds. Both ignored performance experiments were explicitly executed.
+Four complete Packet fixtures are compared before the 256 timed trials; the
+timed iterations do not compare outcomes. Strict Clippy, workspace formatting,
+26-package graph and 28 boundary controls pass. The seven exact current-source
+original/native methods pass in 405.829 seconds with no skips on their
+separately recorded local snapshot. These finite checks do not transfer a
+service or hosted qualification.
+
+The original eeab x64/arm64 four-second pressure failures remain failures.
+Same-interval original Work/Host CPU observations place most measured Work CPU
+inside fresh Host checks. The v3 reader corrects the honest CPU field and keeps
+v2 and the original archives. Neither cross-host microbenchmarks nor attacker
+outer-minus-call CPU residuals establish a complete cgroup budget or a service
+result. Activation, whole-chain replacement and old-stack removal remain false.
+
 ### 2026-12-04: full RootState values, durable handoff and exact CI artifact repair
 
 The integration candidate has **438 kernels, 114 foundations and 761 HIA source

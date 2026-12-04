@@ -1,3 +1,13 @@
+## 2026-12-04 — 私有完整 Packet 转换与当前原始源码绑定
+
+本轮接续 `8bd4a49696191043b38f4c1e1e2cbbee37a90bc7`，登记仍为 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留、0退役、9项全项目门OPEN。[开发记录](../../hia/qualification/runtime-word-development.json)绑定两份Rust源、七个当前original适配器、独立审查和每份压缩证据成员。Rust subtree从 `9c349b32ac4373494b1caa804c9db8c66e622cee` 变为 `7926d440edfcf865d022da0875d63c4c472d0899`；七个适配器只更新精确当前树身份，原owner摘要、锁图、工具链与拒绝检查不变，历史frozen来源保持原绑定。
+
+私有CanonicalPacketText只处理已完整验证、借用期间不可变的lowercase even-hex Submit body，以明确小端操作将8字节ASCII转换为4字节输出，再执行原完整Packet codec。每个nibble不超过15，没有跨lane进位；尾部0/2/4/6字节保留逐对转换，安全slice不要求对齐。普通owned路径、错误次序、体积界限、付费Decode区间、1099个Work回调、全部Host新鲜读取和原压力测试均不改。
+
+原控制8项PASS，包括全部65536种相邻byte pair的四个位置、0..259各长度及8种对齐、4095/4096/4097和最大界限。两项默认ignored计时实验都另行显式执行。完整Packet的四个fixture在计时前各比较一次完整codec结果；256个真实timed trial每个执行64次，计时内不再比较，不能把其same_codec_outcome字段说成逐trial断言。集成机有效完整fixture的calling-thread CPU描述性中位数为逐对60.587477微秒、word 10.889922微秒。独立审查未发现生产缺陷；集成strict Clippy、完整workspace fmt、26包locked/offline graph与28项边界控制均PASS。七个更新绑定的原实现/native双后端完整方法另在精确本地开发snapshot重跑 **405.829秒PASS**、0 skips；该snapshot、输入前后身份与实际完整日志单独保留。
+
+eeab原required-baseline单次运行47269721129仍是x64/arm64压力0确认的FAIL。x64完成3页、第4页840回调；arm64完成5页、第6页219回调。同一Work区间中x64第一页57.423256ms CPU的55.165346ms属于Host，arm64第一页31.483384ms的29.786088ms属于Host；差额含算术、预算和observer，不是纯数学基准。v3 reader纠正honest CPU字段并保留v2；worker外层减call差额不能当纯诊断耗时，也不是完整4秒cgroup样本。原Host路径未找到可证明可删除的重复栅栏，1.31%的异机metadata试验不作为闭环。当前候选必须继续自身原W1验收；这次局部Decode改进不授予四秒、全链或生产资格。
+
 ## 2026-12-04 — 完整 RootState 值、四项耐久交接与真实 CI 归档修复
 
 本轮从 `eeab38922e87e4de533e42e08cfa81282ad81961` 继续。当前登记 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留，0 退役，9 项全项目门 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/state-handoff-development.json)绑定16份实现、测试及接线文件，分别保留各个开发图、真实失败、源映射与压缩证据成员。没有把旧主机丢失前的源身份或 PASS 移到新实现。
