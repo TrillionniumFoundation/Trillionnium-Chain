@@ -17388,3 +17388,27 @@ This source repair does not establish original row authenticity,
 physical cost completeness, real cross-user learning, Cold/Adopt/FinalUse,
 useful-work rewards or consensus qualification. See the
 [original counterexamples and executed validation](../../evidence/paired-cost-readback-20261202-84ee/README.md).
+
+
+## 2026-12-04: replay the frozen Circuit router before accepting its archive
+
+Continue the existing #1062 candidate `efe83d0bc7b0d75c222760a248e23dec3e00f2b2`.
+The archived reader checked router/graph identity but not the original prompt
+features, numerical scores, winner or router operation counters. Ten new methods
+produce 22 expected assertion failures on the unchanged source. Reconstruct the
+original lexical features and compare exact rational dot products with a stated
+binary64 roundoff envelope. Refuse distinct-row winners whose intervals overlap;
+retain exact ties and the original lexical tie break. Do not import archive code.
+
+The final Circuit/intake/payment/loop suites pass 80 methods. A bounded comparison
+with the original byte-pinned NumPy producer passes 256 synthetic numeric cases
+in about 0.612 wall seconds, with zero model calls or training steps. Preserve the
+first integrated failure: the earlier synthetic disconnected positive did not
+follow its own frozen zero-router tie rule. Its corrected fixture now supplies
+weights that select disconnected; its existing assertion is unchanged.
+
+The [numeric argument and original observations](../../evidence/circuit-router-readback-20261204/README.md)
+retain exact source/capture hashes and the limited IEEE arithmetic assumptions.
+Tokenizer decoding, witnessed execution, independent-user gain, learned-Circuit
+superiority, full cost, ordinary Cold/Adopt/FinalUse and production consensus
+remain unproved. The reader grants no authority, payment or consensus eligibility.

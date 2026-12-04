@@ -275,18 +275,25 @@ class CircuitDataflowReadbackTests(unittest.TestCase):
             evaluation.circuit_work_from_rows(prediction, self.request["parent"])
 
     def test_consistent_disconnected_control_has_no_answer_message(self):
-        # Structural control only: this edits an archived record, not a model.
+        # Structural control only: the independent router check now requires
+        # the declared disconnected path to win under this synthetic bundle.
+        bundle = deepcopy(self.request["parent"])
+        bundle["router"]["weights"][1][-1] = 1.0
+        bundle["router_sha256"] = evaluation.digest(bundle["router"])
         prediction = deepcopy(self.original)
+        prediction["loaded_model_digest"] = evaluation.digest(bundle)
         trace = prediction["circuit_trace"]
-        trace["graph"] = self.request["parent"]["router"]["graphs"][1]
+        trace["graph"] = bundle["router"]["graphs"][1]
         trace["route"]["graph_id"] = trace["graph"]["graph_id"]
+        trace["route"]["router_digest"] = bundle["router_sha256"]
+        trace["route"]["scores"] = [0.0, 1.0]
         first, last = trace["nodes"][0], trace["nodes"][1]
         last["request"] = deepcopy(first["request"])
         for key in ("input_ids", "input_ids_sha256", "input_tokens", "input_sha256",
                     "rendered_input", "rendered_input_sha256"):
             last["output"][key] = deepcopy(first["output"][key])
         trace["cost"]["input_tokens"] = 2 * first["output"]["input_tokens"]
-        work = evaluation.circuit_work_from_rows(prediction, self.request["parent"])
+        work = evaluation.circuit_work_from_rows(prediction, bundle)
         self.assertEqual(work, {"model_calls": 2, "input_tokens": 2, "output_tokens": 2})
 
     def test_relay_must_obey_the_frozen_byte_cap(self):
@@ -339,6 +346,118 @@ class CircuitDataflowReadbackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Circuit task token identity differs"):
             self.replay_changed_row(lambda row: row.update(input_ids_sha256="0" * 64),
                                     arms=("parent", "candidate"))
+
+
+class CircuitRouterReadbackTests(unittest.TestCase):
+    """A valid graph inventory cannot substitute for the frozen route decision."""
+
+    def setUp(self):
+        self.bundle = evaluation.read(CAPTURE / "evaluation/REQUEST.json")["parent"]
+        self.prediction = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+
+    def rebind_router(self):
+        self.bundle["router_sha256"] = evaluation.digest(self.bundle["router"])
+        self.prediction["loaded_model_digest"] = evaluation.digest(self.bundle)
+        self.prediction["circuit_trace"]["route"]["router_digest"] = self.bundle["router_sha256"]
+
+    def disconnect(self):
+        trace = self.prediction["circuit_trace"]
+        trace["graph"] = self.bundle["router"]["graphs"][1]
+        trace["route"]["graph_id"] = trace["graph"]["graph_id"]
+        first, last = trace["nodes"]
+        last["request"] = deepcopy(first["request"])
+        for key in ("input_ids", "input_ids_sha256", "input_tokens", "input_sha256",
+                    "rendered_input", "rendered_input_sha256"):
+            last["output"][key] = deepcopy(first["output"][key])
+        trace["cost"]["input_tokens"] = 2 * first["output"]["input_tokens"]
+
+    def test_original_archive_routes_replay_without_model_calls(self):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        for arm in ("parent", "candidate"):
+            for index in (0, 1):
+                with self.subTest(arm=arm, index=index):
+                    prediction = evaluation.read(CAPTURE / "evaluation" / arm / f"{index:04d}.json")["prediction"]
+                    self.assertEqual(evaluation.circuit_work_from_rows(prediction, request[arm])["model_calls"], 2)
+
+    def test_retained_features_must_come_from_the_original_prompt(self):
+        self.prediction["circuit_trace"]["route"]["features_digest"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Circuit router features differ"):
+            evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_fabricated_scores_cannot_name_a_valid_graph(self):
+        self.prediction["circuit_trace"]["route"]["scores"] = [0.125, 0.0]
+        with self.assertRaisesRegex(ValueError, "Circuit router score differs"):
+            evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_graph_membership_does_not_override_the_router_tie_break(self):
+        self.disconnect()
+        with self.assertRaisesRegex(ValueError, "Circuit router selection differs"):
+            evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_cost_counters_and_scope_are_recomputed(self):
+        original = deepcopy(self.prediction)
+        for key, value in (("prompt_bytes", 6), ("lexical_hashes", 2), ("score_dot_mac", 33),
+                           ("prompt_bytes", 5.0), ("lexical_hashes", True),
+                           ("full_operation_count_known", True)):
+            with self.subTest(key=key, value=value):
+                self.prediction = deepcopy(original)
+                self.prediction["circuit_trace"]["route"]["cost"][key] = value
+                with self.assertRaisesRegex(ValueError, "Circuit router cost differs"):
+                    evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_router_cannot_declare_reference_or_outcome_access(self):
+        self.prediction["circuit_trace"]["route"]["reads"] = "reference answer"
+        with self.assertRaisesRegex(ValueError, "Circuit router input scope differs"):
+            evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_routing_times_are_finite_nonnegative_numbers(self):
+        original = deepcopy(self.prediction)
+        for key in ("wall_seconds", "cpu_seconds"):
+            for value in (-1.0, True, "0"):
+                with self.subTest(key=key, value=value):
+                    self.prediction = deepcopy(original)
+                    self.prediction["circuit_trace"]["route"]["cost"][key] = value
+                    with self.assertRaisesRegex(ValueError, "Circuit router timing differs"):
+                        evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_refrozen_invalid_numeric_router_is_not_accepted(self):
+        original = deepcopy(self.bundle)
+        cases = (("width", True), ("width", 17), ("weights", [[0.0] * 17]),
+                 ("weights", [[False] * 17, [0.0] * 17]),
+                 ("weights", [["0.0"] * 17, [0.0] * 17]))
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                self.bundle = deepcopy(original)
+                if field == "width":
+                    self.bundle["router"]["plan"]["feature_dimensions"] = value
+                else:
+                    self.bundle["router"]["weights"] = value
+                self.rebind_router()
+                with self.assertRaisesRegex(ValueError, "Circuit router numeric contract differs"):
+                    evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_close_distinct_scores_cannot_claim_a_numerically_stable_route(self):
+        # The visible one-token prompt has one +/-1 feature. Make that term
+        # +1 and add a unit bias; the two distinct exact sums round to 2.0.
+        import hashlib
+        token = self.prediction["circuit_trace"]["nodes"][0]["request"]["input"]
+        hashed = hashlib.sha256(token.encode()).digest()
+        column, sign = int.from_bytes(hashed[:4], "big") % 16, 1 if hashed[4] & 1 else -1
+        for row in self.bundle["router"]["weights"]:
+            row[column], row[-1] = float(sign), 1.0
+        self.bundle["router"]["weights"][1][-1] += 2**-52
+        self.rebind_router()
+        self.prediction["circuit_trace"]["route"]["scores"] = [2.0, 2.0]
+        with self.assertRaisesRegex(ValueError, "Circuit router winner is numerically ambiguous"):
+            evaluation.circuit_work_from_rows(self.prediction, self.bundle)
+
+    def test_clearly_separated_disconnected_router_is_a_valid_control(self):
+        self.bundle["router"]["weights"][1][-1] = 1.0
+        self.rebind_router()
+        self.disconnect()
+        self.prediction["circuit_trace"]["route"]["scores"] = [0.0, 1.0]
+        self.assertEqual(evaluation.circuit_work_from_rows(self.prediction, self.bundle),
+                         {"model_calls": 2, "input_tokens": 2, "output_tokens": 2})
 
 
 class ArchivedAdmissionConsistencyTests(unittest.TestCase):

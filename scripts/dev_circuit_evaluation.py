@@ -2,14 +2,17 @@
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import signal
 import subprocess
 import sys
 import time
+from fractions import Fraction
 
 ATTEMPT_FILE = "EVALUATION_ATTEMPT.json"
 ATTEMPT_SCHEMA_V1 = "trnm-evaluation-child-attempt-v1"
@@ -555,8 +558,8 @@ def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
 
     This is the retained local_last_answer_v1 contract. It neither executes
     archived evaluator code nor authenticates the recorded model generations.
-    Tokenizer execution and prompt-conditional router recomputation are outside
-    this structural readback.
+    Tokenizer execution remains outside this structural readback. The frozen
+    prompt router is independently checked after the dataflow relation.
     """
     require(len(nodes) == 2 and len(set(graph["path"])) == 2
             and graph.get("edges") in ([], ["answer"]),
@@ -603,6 +606,100 @@ def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
     require(type(route) is dict and route.get("router_digest") == bundle["router_sha256"]
             == digest(bundle["router"]) and route.get("graph_id") == graph["graph_id"],
             "retained Circuit route identity differs")
+    circuit_router_from_rows(route, bundle["router"], initial["input"])
+
+
+def circuit_router_from_rows(route, router, prompt):
+    """Check the lexical ridge route without loading models or archived code.
+
+    Binary64 dot products can differ across BLAS reduction orders. Exact rational
+    references and a declared roundoff envelope admit those score differences;
+    a distinct-row winner must remain separated across the complete envelope.
+    Ambiguous near ties are refused, not labelled successful router replay.
+    This does not authenticate execution, training provenance or measured time.
+    """
+    graphs, weights = router.get("graphs"), router.get("weights")
+    plan = router.get("plan")
+    require(type(plan) is dict and type(plan.get("feature_dimensions")) is int,
+            "retained Circuit router numeric contract differs")
+    dimensions = plan["feature_dimensions"]
+    require(router.get("schema") == "hepta.prompt-graph-router.v4"
+            and router.get("feature_spec") == "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1"
+            and dimensions in (8, 16, 32, 64)
+            and type(graphs) is list and 1 <= len(graphs) <= 32
+            and all(type(row) is dict and type(row.get("graph_id")) is str
+                    and row["graph_id"] for row in graphs)
+            and len({row["graph_id"] for row in graphs}) == len(graphs)
+            and type(weights) is list and len(weights) == len(graphs)
+            and all(type(row) is list and len(row) == dimensions + 1 for row in weights)
+            and sys.float_info.radix == 2 and sys.float_info.mant_dig == 53
+            and sys.float_info.min_exp == -1021 and sys.float_info.max_exp == 1024,
+            "retained Circuit router numeric contract differs")
+    finite = lambda value: (type(value) in (int, float) and abs(value) <= sys.float_info.max
+                            and math.isfinite(value))
+    require(all(finite(value) for row in weights for value in row),
+            "retained Circuit router numeric contract differs")
+    require(type(prompt) is str and 0 < len(prompt.encode()) <= 65536,
+            "retained Circuit router numeric contract differs")
+    tokens = re.findall(r"[a-z_]+|\d+|[^\s]", prompt.lower())
+    counts = [0] * dimensions
+    for token in tokens:
+        hashed = hashlib.sha256(token.encode()).digest()
+        counts[int.from_bytes(hashed[:4], "big") % dimensions] += 1 if hashed[4] & 1 else -1
+    squared = sum(value * value for value in counts)
+    # The bounded integer norm reduction is exact in binary64; only sqrt and
+    # normalization round, as in the original NumPy feature implementation.
+    require(squared <= 2**53, "retained Circuit router numeric contract differs")
+    norm = math.sqrt(squared)
+    features = [value / norm if norm else 0.0 for value in counts] + [1.0]
+    require(route.get("features_digest") == digest(features), "retained Circuit router features differ")
+    require(route.get("reads") == "original visible task input only; no final outcome or reference",
+            "retained Circuit router input scope differs")
+    scores = route.get("scores")
+    require(type(scores) is list and len(scores) == len(graphs)
+            and all(type(value) is float and math.isfinite(value) for value in scores),
+            "retained Circuit router score differs")
+    intervals, products = [], []
+    unit = Fraction(1, 2**53)
+    subnormal = Fraction(1, 2**1074)
+    for row, observed in zip(weights, scores):
+        terms = [Fraction.from_float(float(weight)) * Fraction.from_float(feature)
+                 for weight, feature in zip(row, features)]
+        total, magnitude = sum(terms), sum(map(abs, terms))
+        require(magnitude <= Fraction.from_float(sys.float_info.max) / 2,
+                "retained Circuit router numeric contract differs")
+        if sum(term != 0 for term in terms) <= 1:
+            # Zero terms and addition of zero introduce no dot-reduction error.
+            rounded = Fraction.from_float(float(total))
+            lower = upper = rounded
+        else:
+            operations = 2 * len(terms)
+            denominator = 1 - operations * unit
+            error = (operations * unit * magnitude + operations * subnormal) / denominator
+            lower, upper = total - error, total + error
+        require(lower <= Fraction.from_float(observed) <= upper,
+                "retained Circuit router score differs")
+        intervals.append((lower, upper))
+        products.append(terms)
+    chosen = min(range(len(scores)), key=lambda index: (-scores[index], graphs[index]["graph_id"]))
+    require(route.get("graph_id") == graphs[chosen]["graph_id"],
+            "retained Circuit router selection differs")
+    low, high = intervals[chosen]
+    for index, (other_low, other_high) in enumerate(intervals):
+        if index == chosen:
+            continue
+        exact_tie = (scores[index] == scores[chosen]
+                     and (products[index] == products[chosen] or low == high == other_low == other_high))
+        require(exact_tie or low > other_high,
+                "retained Circuit router winner is numerically ambiguous")
+    expected_cost = dict(prompt_bytes=len(prompt.encode()), lexical_hashes=len(tokens),
+                         score_dot_mac=len(graphs) * len(features))
+    cost = route.get("cost")
+    require(type(cost) is dict and all(type(cost.get(key)) is int and cost[key] == value
+            for key, value in expected_cost.items()) and cost.get("full_operation_count_known") is False,
+            "retained Circuit router cost differs")
+    require(all(finite(cost.get(key)) and cost[key] >= 0 for key in ("wall_seconds", "cpu_seconds")),
+            "retained Circuit router timing differs")
 
 
 def paired_performance(job, admission, request, result):
