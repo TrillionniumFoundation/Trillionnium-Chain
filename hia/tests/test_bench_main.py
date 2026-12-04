@@ -1071,6 +1071,70 @@ class NativeBenchMain(unittest.TestCase):
         self.assertEqual((denied.returncode, denied.stdout, denied.stderr), (2, b"", OUTSIDE))
         self.assertFalse(self.run_path.exists())
 
+    def test_actual_unicode_uint_values_match_original_cli_bytes(self):
+        fields = (b"--txs", b"--keys", b"--determinism-repeats",
+                  b"--read-fanout", b"--write-every")
+        values = tuple(value.encode("utf-8") for value in (
+            "é", "\ufffd", "９", "١", "²", "中文", "🙂", "e\u0301", "\u00a0",
+            "1\u2028", "\u07ff", "\u0800", "\uffff", "\U00010000", "\U0010ffff",
+            "+é", "123中文", "18446744073709551616é", "1844674407370955161é",
+        ))
+        for fi, field in enumerate(fields):
+            for split in (False, True):
+                limit = 127 if split else 127 - len(field) - 1
+                maximum = b"x" * (limit - 4) + "🙂".encode("utf-8")
+                for vi, value in enumerate((*values, maximum)):
+                    form = (field, value) if split else (field + b"=" + value,)
+                    args = (b"--profile", *form, b"--help", b"opaque-\xff")
+                    old, _ = self.actual(f"unicode-uint-{fi}-{split}-{vi}-rust",
+                                         self.original, args)
+                    new, _ = self.actual(f"unicode-uint-{fi}-{split}-{vi}-hia",
+                                         self.native, args)
+                    self.assertEqual((old.returncode, old.stdout), (2, b""))
+                    self.assertIn(value, old.stderr)
+                    self.assertEqual((new.returncode, new.stdout, new.stderr),
+                                     (old.returncode, old.stdout, old.stderr), args)
+                over = maximum + b"x"
+                form = (field, over) if split else (field + b"=" + over,)
+                denied, _ = self.actual(f"unicode-uint-over-{fi}-{split}", self.native, form)
+                self.assertEqual((denied.returncode, denied.stdout, denied.stderr),
+                                 (2, b"", OUTSIDE))
+        precedence = (
+            (b"--keys=1", "--keys=é".encode()),
+            (b"--keys=1", b"--keys", "é".encode()),
+            (b"--keys", "é".encode(), b"--help=x"),
+            (b"--keys", "é".encode(), b"--", b"--profile"),
+            (b"--help", "--keys=é".encode()),
+            (b"--txs=bad", "--keys=é".encode()),
+            ("--keys=é".encode(), b"--help=x"),
+            (b"--keys", "é".encode(), b"--"),
+        )
+        for index, args in enumerate(precedence):
+            old, _ = self.actual(f"unicode-uint-first-{index}-rust", self.original, args)
+            new, _ = self.actual(f"unicode-uint-first-{index}-hia", self.native, args)
+            self.assertEqual((new.returncode, new.stdout, new.stderr),
+                             (old.returncode, old.stdout, old.stderr), args)
+        denied_values = (b"\x00", b"\x01", b"\x1b", b"\x7f", b"\xc2\x80", b"\xc2\x9f",
+                         "é\n".encode(), "é\t".encode())
+        # NUL cannot occur in execve argv; the native buffer tests cover it.
+        for index, value in enumerate(denied_values[1:]):
+            denied, _ = self.actual(f"unicode-uint-control-{index}", self.native,
+                                    (b"--keys=" + value,))
+            self.assertEqual((denied.returncode, denied.stdout, denied.stderr),
+                             (2, b"", OUTSIDE))
+        for index, (args, env) in enumerate((
+            ((b"--reader-high-water-v1", "--keys=é".encode()), {}),
+            (("--keys=é".encode(),), {b"LANG": b"C"}),
+            (("--keys=é".encode(),) + (b"opaque",) * 17, {}),
+            (("--workload=é".encode(),), {}),
+            (("--strategy=é".encode(),), {}),
+            (("--help=é".encode(),), {}),
+        )):
+            denied, _ = self.actual(f"unicode-uint-scope-{index}", self.native, args, env=env)
+            self.assertEqual((denied.returncode, denied.stdout, denied.stderr),
+                             (2, b"", OUTSIDE))
+        self.assertFalse(self.run_path.exists())
+
     def test_actual_invalid_utf8_numeric_value_is_not_reflected(self):
         fields = (b"--txs",b"--keys",b"--determinism-repeats",b"--read-fanout",b"--write-every")
         malformed = (b"\xff",b"numeric-secret-\x80-tail",b"\xc0\xaf",b"\xed\xa0\x80",
@@ -1109,7 +1173,6 @@ class NativeBenchMain(unittest.TestCase):
             new,_=self.actual(f"numeric-utf8-first-{i}-hia",self.native,args)
             self.assertEqual((new.returncode,new.stdout,new.stderr),(old.returncode,old.stdout,old.stderr),args)
         for i,(args,env) in enumerate((
-            ((b"--keys=\xef\xbf\xbd",),{}), ((b"--keys=\xc3\xa9",),{}),
             ((b"--keys=\x1b",),{}), ((b"--keys",b"-\xff"),{}),
             ((b"--workload=\xff",),{}), ((b"--strategy",b"\xff"),{}),
             ((b"--help=\xff",),{}), ((b"--",b"\xff"),{}),

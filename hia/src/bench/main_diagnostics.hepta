@@ -142,7 +142,25 @@ block load_row(l_i:readbuf,l_o:mutbuf,l_s:mutbuf,l_n:u64,l_cap:u64,l_code:u64,l_
   fit_report:bool = bool.and(fit_out,hard_fit)
   fit_both:bool = bool.and(data_ok,fit_report)
   ready:bool = bool.and(text_valid,fit_both)
-  branch ready token_policy(l_i,l_o,l_s,l_code,start,p_end,a,b,l_vlen,total,z_row) refuse()
+  branch ready token_text_kind(l_i,l_o,l_s,l_code,start,p_end,a,b,l_vlen,total,z_row) refuse()
+block token_text_kind(tk_i:readbuf,tk_o:mutbuf,tk_s:mutbuf,tk_code:u64,tk_start:u64,tk_after:u64,tk_a:u64,tk_b:u64,tk_len:u64,tk_total:u64,tk_zero:u64)
+  invalid_low:u64 = const() {"value":80}
+  invalid_high:u64 = const() {"value":85}
+  overflow_low:u64 = const() {"value":96}
+  overflow_high:u64 = const() {"value":101}
+  invalid_above:bool = compare.ge(tk_code,invalid_low)
+  invalid_below:bool = compare.le(tk_code,invalid_high)
+  overflow_above:bool = compare.ge(tk_code,overflow_low)
+  overflow_below:bool = compare.le(tk_code,overflow_high)
+  tk_invalid:bool = bool.and(invalid_above,invalid_below)
+  tk_overflow:bool = bool.and(overflow_above,overflow_below)
+  tk_numeric:bool = bool.or(tk_invalid,tk_overflow)
+  branch tk_numeric token_numeric_text(tk_i,tk_o,tk_s,tk_code,tk_start,tk_after,tk_a,tk_b,tk_len,tk_total) token_policy(tk_i,tk_o,tk_s,tk_code,tk_start,tk_after,tk_a,tk_b,tk_len,tk_total,tk_zero)
+block token_numeric_text(nt_i:readbuf,nt_o:mutbuf,nt_s:mutbuf,nt_code:u64,nt_start:u64,nt_after:u64,nt_a:u64,nt_b:u64,nt_len:u64,nt_total:u64)
+  begin:u64 = const() {"value":16}
+  end:u64 = int.add.wrap(begin,nt_len)
+  nt_valid:bool = call(nt_i,begin,end) {"function":"bc_diagnostic_text"}
+  branch nt_valid variant(nt_i,nt_o,nt_s,nt_code,nt_start,nt_after,nt_a,nt_b,nt_len,nt_total) refuse()
 block token_policy(newunicode0_up_i:readbuf,newunicode0_up_o:mutbuf,newunicode0_up_s:mutbuf,newunicode0_up_code:u64,newunicode0_up_start:u64,newunicode0_up_after:u64,newunicode0_up_a:u64,newunicode0_up_b:u64,newunicode0_up_len:u64,newunicode0_up_total:u64,newunicode0_up_zero:u64)
   newunicode0_positional_up:u64 = const() {"value":90}
   newunicode0_is_positional:bool = compare.eq(newunicode0_up_code,newunicode0_positional_up)

@@ -607,8 +607,18 @@ block value_diagnostic(i_ne:readbuf,o_ne:mutbuf,p_ne:u64,e_ne:u64,f_ne:u64,base_
   branch enabled_ne numeric_echo(i_ne,o_ne,p_ne,e_ne,f_ne,base_ne,size_ne) fail()
 block numeric_echo(i_nc:readbuf,o_nc:mutbuf,p_nc:u64,e_nc:u64,f_nc:u64,base_nc:u64,size_nc:u64)
   di_nc:u64 = const() {"value":96}
-  usable_nc:bool = call(i_nc,o_nc,p_nc,e_nc,di_nc) {"function":"bc_numeric_echo"}
-  branch usable_nc numeric_code(o_nc,f_nc,base_nc,size_nc) fail()
+  numeric_last:u64 = const() {"value":5}
+  numeric_field:bool = compare.le(f_nc,numeric_last)
+  branch numeric_field numeric_text(i_nc,o_nc,p_nc,e_nc,f_nc,base_nc,size_nc,di_nc) enum_echo(i_nc,o_nc,p_nc,e_nc,f_nc,base_nc,size_nc,di_nc)
+block numeric_text(i_nt:readbuf,o_nt:mutbuf,p_nt:u64,e_nt:u64,f_nt:u64,base_nt:u64,size_nt:u64,d_nt:u64)
+  visible_nt:bool = call(i_nt,p_nt,e_nt) {"function":"bc_diagnostic_text"}
+  branch visible_nt numeric_copy(i_nt,o_nt,p_nt,e_nt,f_nt,base_nt,size_nt,d_nt) fail()
+block numeric_copy(i_np:readbuf,o_np:mutbuf,p_np:u64,e_np:u64,f_np:u64,base_np:u64,size_np:u64,d_np:u64)
+  copied_np:u64 = call(i_np,o_np,p_np,e_np,d_np) {"function":"bc_unicode_copy"}
+  jump numeric_code(o_np,f_np,base_np,size_np)
+block enum_echo(i_ee:readbuf,o_ee:mutbuf,p_ee:u64,e_ee:u64,f_ee:u64,base_ee:u64,size_ee:u64,di_ee:u64)
+  usable_ee:bool = call(i_ee,o_ee,p_ee,e_ee,di_ee) {"function":"bc_numeric_echo"}
+  branch usable_ee numeric_code(o_ee,f_ee,base_ee,size_ee) fail()
 block numeric_code(o_nu:mutbuf,f_nu:u64,base_nu:u64,size_nu:u64)
   len_nu:u64 = const() {"value":72}
   _value_len:u64 = call(o_nu,len_nu,size_nu) {"function":"bench_put"}
@@ -1514,6 +1524,42 @@ block utf8(i_u:readbuf,p_u:u64,n_u:u64)
 block bad()
   zero_b:u64 = const() {"value":0}
   ret(zero_b)
+end
+
+fn bc_diagnostic_text(i:readbuf,p:u64,e:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,p:u64,e:u64)
+  capacity_z:usize = buffer.len(i)
+  capacity:u64 = int.cast(capacity_z) {"mode":"wrap"}
+  ordered:bool = compare.le(p,e)
+  bounded:bool = compare.le(e,capacity)
+  valid:bool = bool.and(ordered,bounded)
+  branch valid scan(i,p,e) bad()
+block scan(i_s:readbuf,p_s:u64,e_s:u64)
+  done:bool = compare.eq(p_s,e_s)
+  branch done good() byte(i_s,p_s,e_s)
+block byte(i_b:readbuf,p_b:u64,e_b:u64)
+  at:usize = int.cast(p_b) {"mode":"wrap"}
+  octet:u8 = buffer.load(i_b,at)
+  low:u8 = const() {"value":32}
+  high:u8 = const() {"value":126}
+  above:bool = compare.ge(octet,low)
+  below:bool = compare.le(octet,high)
+  ascii:bool = bool.and(above,below)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(p_b,one)
+  branch ascii scan(i_b,next,e_b) unicode(i_b,p_b,e_b)
+block unicode(i_u:readbuf,p_u:u64,e_u:u64)
+  width:u64 = call(i_u,p_u,e_u) {"function":"bc_unicode_width"}
+  zero:u64 = const() {"value":0}
+  valid_width:bool = compare.ne(width,zero)
+  next_unicode:u64 = int.add.wrap(p_u,width)
+  branch valid_width scan(i_u,next_unicode,e_u) bad()
+block good()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
 end
 
 fn bc_unicode_copy(i:readbuf,o:mutbuf,p:u64,e:u64,d:u64) -> (u64) effects(read,write,trap) entry(entry)

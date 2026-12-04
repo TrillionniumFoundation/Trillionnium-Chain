@@ -19050,6 +19050,7 @@
     "src/bench/main_diagnostics.hepta": [
       {
         "functions": [
+          "bc_diagnostic_text",
           "bc_unicode_width"
         ],
         "source": "src/bench/main_cli.hepta"

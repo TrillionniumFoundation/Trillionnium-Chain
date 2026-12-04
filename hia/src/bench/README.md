@@ -144,14 +144,19 @@ With an empty environment and nonterminal output, the same native parser and
 [diagnostics renderer](main_diagnostics.hepta) reproduce the locked Rust CLI's
 plain `-h`/`--help` stdout and exit 0. Recognized missing values and duplicate
 options use its exact stderr and exit 2. The five unsigned options also match
-the locked Rust diagnostic for empty values, invalid digits and overflow when
-the value is printable ASCII within the existing 127-byte argv token extent.
-Only the consumed value is reflected. A malformed UTF-8 value on one of
+the locked Rust diagnostic for empty values, invalid digits and overflow within
+the existing 127-byte argv token extent. Valid non-ASCII numeric values retain
+their complete original UTF-8 bytes. The parser validates every scalar before
+copying, and the renderer independently checks the complete selected value
+before writing. The extent remains a byte count, including multibyte scalars.
+ASCII C0, DEL and Unicode C1 controls remain outside this diagnostic scope.
+Overflow keeps the original first-error precedence when a valid Unicode suffix
+follows it. Only the consumed value is reflected. A malformed UTF-8 value on one of
 these five numeric options instead uses the original fixed UTF-8 stderr,
 without transporting the invalid value to the renderer. Duplicate and
 deferred split-value precedence are unchanged; the bounded frame and
-destination-stream gates still apply. Valid non-ASCII numeric text and
-malformed values for enums, boolean flags, unknown names or positional
+destination-stream gates still apply. Non-ASCII or malformed values for enums,
+boolean flags, unknown names or positional
 tokens do not gain an echo path. Invalid printable ASCII workload and
 strategy values also match the locked Clap error, including the ordered
 possible-value list and optional suggestion. The HIA scorer uses the
