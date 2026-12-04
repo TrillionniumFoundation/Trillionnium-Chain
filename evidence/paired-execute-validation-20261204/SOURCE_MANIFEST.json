@@ -1,0 +1,408 @@
+{
+  "changed_sources": {
+    "config/pon/pq-corpus-current-source-v2.json": {
+      "bytes": 29740,
+      "git_blob": "48243c00adf46f6b24e21976462a5c961d39e6f2",
+      "parent_git_blob": "3530a5fa3529a2e508d1a476fcabdbb5f7cedee5",
+      "sha256": "d6378becbdd828182d2b8a1f08ba085c417dff47588ebf241cb176091e015169"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1290152,
+      "git_blob": "96860e3d6efa7869985867908ef6e7a5ee1adab1",
+      "parent_git_blob": "8b53ffb0cdfe74242f963b286e2e851a386f572d",
+      "sha256": "64d1b96b0fb2a2bf9019fd86d59f21562ab51bfb935eb95d4fa634db8c6e1023"
+    },
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "bytes": 17403,
+      "git_blob": "82d3d08746b341d5d39b2f1f88f31a3c3530432b",
+      "parent_git_blob": "b0d79bf34eeb7b062c4ce417ea264e1312cf8263",
+      "sha256": "186211ea9cdf19506c3948c47b4956353bf6ec90dcdde0e6773b0d39b940d5fc"
+    },
+    "scripts/dev_circuit_evaluation.py": {
+      "bytes": 57377,
+      "git_blob": "d2eab505c8ece2b9d052bccf952e07ee029be593",
+      "parent_git_blob": "f0df69affe85816939e6ee93371b96f9ae22883f",
+      "sha256": "2c6cf3b73758007c5d3e1629c5c18904495c44048334efc85f47709297d389c3"
+    },
+    "scripts/test_dev_circuit_evaluation.py": {
+      "bytes": 47695,
+      "git_blob": "c619922b23b36d84c2fee7083581fb50a4000c30",
+      "parent_git_blob": "dce3f1420a644d0b7a948c6cdb84c1f4564f13d0",
+      "sha256": "38f16bd5eb79a4d555e2282f5fc932abe66d7451fb627b5e6d9cfbcc5240e1ac"
+    }
+  },
+  "current_source_correspondence": {
+    "declared_paths": 2650,
+    "only_changed_declared_entry": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "physical_full_tree_reader_executed": false,
+    "remaining_paths_match_parent_git_tree": 2649,
+    "status": "HOLD"
+  },
+  "evidence_files": {
+    "evidence/paired-execute-validation-20261204/README.md": {
+      "bytes": 5524,
+      "git_blob": "20701dac7549dca05b95c21207fad3227673bcfe",
+      "sha256": "f8917946454901e6004fa435f34de9b462f8812e677f48b31a5db51e4dd12d8e"
+    },
+    "evidence/paired-execute-validation-20261204/after-focused.txt.gz": {
+      "bytes": 288,
+      "git_blob": "cb1747eec856b9753b0aed0702303d2282d0ba36",
+      "sha256": "abb9a8e544683d2a18373d9e6c8d35e619b387371a82db1709347d062b1ef28c",
+      "uncompressed_bytes": 1172,
+      "uncompressed_sha256": "f9bdb54505933a1000020419ded6498ff0d2bfdd080bf955574be027bddffec6"
+    },
+    "evidence/paired-execute-validation-20261204/after-related-complete.txt.gz": {
+      "bytes": 2645,
+      "git_blob": "95d9524596a90392920afa5514501919b2bf5e29",
+      "sha256": "e6c22b45e3311aa19c9c29ae21603c9ed0b0f31dc0e2a523a48555fd884c2add",
+      "uncompressed_bytes": 15284,
+      "uncompressed_sha256": "ea860385afaebab99f7f2971067ef8ffc85b06a7b5862c84bc11de274c32a413"
+    },
+    "evidence/paired-execute-validation-20261204/after-related.txt.gz": {
+      "bytes": 3084,
+      "git_blob": "aeb5cff36ad645b366f4b11fa039787a4c34d4df",
+      "sha256": "354a61c54c12038b4600d9add626eea07ea3660db83c3ff3999904835cc73816",
+      "uncompressed_bytes": 16721,
+      "uncompressed_sha256": "ceccb0042e1979841aafab15945aea57a8afa0376b2062b66f79b8a42e6102cd"
+    },
+    "evidence/paired-execute-validation-20261204/before.txt.gz": {
+      "bytes": 1093,
+      "git_blob": "8ca30d47b562944a7f9c5eb08b29d79e8de90f59",
+      "sha256": "89304f51e3ac82e256fdf6d6b12d6e82fdfcfe3d817bbad3c53602224f86058d",
+      "uncompressed_bytes": 12135,
+      "uncompressed_sha256": "44362d53eb6d13b1bea2be0997a432c093800ad782de24d4ded46df15288a77b"
+    },
+    "evidence/paired-execute-validation-20261204/current-source-controls-final.txt.gz": {
+      "bytes": 496,
+      "git_blob": "3122225b969a24a650081522fc465ed67205485e",
+      "sha256": "5d07540fd08fbeae40751e1a8f255a0068a5aaff4a51e386bf1dcda1c022e53a",
+      "uncompressed_bytes": 2599,
+      "uncompressed_sha256": "b101fe02ba51b1a62d45845f00941eaf83ae2d58e543f27c25a694194dfeb6b7"
+    },
+    "evidence/paired-execute-validation-20261204/current-source-controls.txt.gz": {
+      "bytes": 496,
+      "git_blob": "3122225b969a24a650081522fc465ed67205485e",
+      "sha256": "5d07540fd08fbeae40751e1a8f255a0068a5aaff4a51e386bf1dcda1c022e53a",
+      "uncompressed_bytes": 2599,
+      "uncompressed_sha256": "b101fe02ba51b1a62d45845f00941eaf83ae2d58e543f27c25a694194dfeb6b7"
+    }
+  },
+  "frozen_inputs": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "git_blob": "b90978c1461d4f4ba2bedd750b12ded8718ead8b",
+      "sha256": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176"
+    },
+    "scripts/ci/check_pq_research_integration.py": {
+      "bytes": 114309,
+      "git_blob": "af9c246b57f363f79f8cb699060094a638fafc61",
+      "sha256": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f"
+    },
+    "scripts/ci/pq_source_reader.py": {
+      "bytes": 5569,
+      "git_blob": "a35092e9d3d4457d8e9a9f30b73ca65a34359546",
+      "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+    },
+    "scripts/ci/test_pq_research_integration.py": {
+      "bytes": 145132,
+      "git_blob": "b43c38008095eff5ab7a5cac35c00beddd2803d0",
+      "sha256": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"
+    }
+  },
+  "not_executed": [
+    "model_inference",
+    "training",
+    "teacher_calls",
+    "native_ledger_replay",
+    "rust_compile",
+    "hosted_ci"
+  ],
+  "original_capture_archive_count": 3,
+  "original_capture_json_file_count": 50,
+  "original_capture_json_files_by_archive": {
+    "evidence/cell-circuit-funded-evaluation-20261123": 17,
+    "evidence/cell-historical-funded-evaluation-20261123": 13,
+    "evidence/cell-released-pair-funded-evaluation-20261123": 20
+  },
+  "original_capture_jsons": {
+    "evidence/cell-circuit-funded-evaluation-20261123/ADMISSION.json": {
+      "bytes": 905,
+      "git_blob": "00f9f52869753467a40b66c73ead56931d450975",
+      "sha256": "5fbeeff5de13b46c37a94d6f7d318f49f3f284d1a9bd6f7d710b86abe34f4232"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/COST.json": {
+      "bytes": 340,
+      "git_blob": "c58af308905c11292848ccc20c6fa2ae59382496",
+      "sha256": "2c225ee5fd8adb3911aa52c60352788e255df25f3d602a9c1ace82388dc3d15a"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/CURRENT.json": {
+      "bytes": 8725,
+      "git_blob": "bbd3ea827ae25964696d12ff677c883ec3dfb6e2",
+      "sha256": "3220ac8e206809bd27ba65ad8f7a13142ba276821a7563aeff660927ba097ea7"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/DELIVERY.json": {
+      "bytes": 1685,
+      "git_blob": "63abbf272f8818091dea1d2b6ba30cd8c9c64645",
+      "sha256": "577eec9cf20d65f9e75732eaa3acfefe1c7ce67853c91574931f26132c15a518"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/FROZEN.json": {
+      "bytes": 10747,
+      "git_blob": "b2c403e2393f5ca021e215b427d8019e8a66732a",
+      "sha256": "f7d2574bb74198e351a18eba123544d7f20a8d316bfff92d3354311933ee148d"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/PUBLISHED_SOURCE.json": {
+      "bytes": 401,
+      "git_blob": "cfb94d46cd332891db9dc6f1bf09d9c1798ec1d8",
+      "sha256": "8239d10620a5073182f1a2de347bfac7680bbacc55ee62e6acc3f8cd394b2e23"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/RESERVATION.json": {
+      "bytes": 3056,
+      "git_blob": "4846462cb62aadd0a77ce6d5c34bd9352c8ad83c",
+      "sha256": "5db7288e55a04369bf376fe0b0acc5571b3255e73d3a7336750f39b07ad0c271"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/SIGNED_EFFECTS.json": {
+      "bytes": 1077,
+      "git_blob": "0e4d08ce35ba9e2edccafdaec2319c351c4d4b0a",
+      "sha256": "b16bf9c85b69ecfc612e6e6544f815f908a0ce02e4f50f4da788d4ea1e1ec69c"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/SOURCE.json": {
+      "bytes": 13795,
+      "git_blob": "c1bbfc60a053c4232ea22b18a74b163dbd81b3ad",
+      "sha256": "3a7dcbb3dca4618fb8f1462dac2a9dc524e0356d987ec3426ca62625260223b6"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/REQUEST.json": {
+      "bytes": 11771,
+      "git_blob": "9ceba84beec9992c257f65507e706498e336edb3",
+      "sha256": "f488e25f69ea6bc9ac3839c145451dacdd968f8fc3003e9b4801959da86d5028"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/RESULT.json": {
+      "bytes": 1849,
+      "git_blob": "9e581b9b8f400aa4dff278faf3bcd575f1874b04",
+      "sha256": "1ab48dc53d53cc30c90525022b1edee53fda9d55a42ba8b7ecbf2c7eaf5940b4"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0000.json": {
+      "bytes": 4188,
+      "git_blob": "76ccd09f19b9fbcd226d59ec6ff5816948514cf3",
+      "sha256": "fe38a72404fe948a767b87a4c89faf9b0b71fabd3c0b7c32500a4d172afca12e"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0001.json": {
+      "bytes": 4183,
+      "git_blob": "ffbf2b4b0cf96f56ccf0aacacdcedf3e6b18f1ba",
+      "sha256": "4e4f284a15f972bc6e3364c146edadb5739a941535d4587e67842dc130372579"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/END.json": {
+      "bytes": 450,
+      "git_blob": "082a4bb36865c22695d093a4c772bec4dcb0143f",
+      "sha256": "6d7d1622d86f2e511aa819509fa08bb004776326032f597df13ea8ee86237b81"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0000.json": {
+      "bytes": 4178,
+      "git_blob": "322f54ba95c81c6fd9bafd1348e5df7a7033091b",
+      "sha256": "d4d5e590da5bf07d035e639083b7c3e27c085826f1cf59220e4592ae7be84008"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0001.json": {
+      "bytes": 4171,
+      "git_blob": "85ee9ceeb29ed79e90d68ecac28baebe38da0e47",
+      "sha256": "a787410630e273766010ac145fa7c9d28d6be2b37e75240c72156cf80ef76aac"
+    },
+    "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/END.json": {
+      "bytes": 447,
+      "git_blob": "cfa9a5f3a91bab91b01e55da188d52a962c161d4",
+      "sha256": "56df6d3ef424aa995abfe6a5101f5fa1e9cf245c44a05c14067dbc6cd45fd6d1"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/ADMISSION.json": {
+      "bytes": 1450,
+      "git_blob": "3fbb0d3da3a535cfe161214752002a0c56425602",
+      "sha256": "c4720491c83d74f6372ac2271720ef120e6cd9d82052de7abcbd2486bed71e4b"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/COST.json": {
+      "bytes": 329,
+      "git_blob": "72c75225eb064ec4967990663778f8d3574851ae",
+      "sha256": "eb76c2c927187f5e7fb2c98c82bbcd31416eba2b017049256735cd9fa8f3b04e"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/CURRENT.json": {
+      "bytes": 8724,
+      "git_blob": "49a68a31fdd21813727da2b861650058f05a12a6",
+      "sha256": "264c2c459034bfc92089bfa145a869fd0cfb706921933e90dca84500390fd6b4"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/DELIVERY.json": {
+      "bytes": 993,
+      "git_blob": "d0f5f60cf2f9986e6bfd59f60080061e1ead94e3",
+      "sha256": "c726515a23d9340176d7f94a0f035f94e98470fd2a60c21615a674901a66d67a"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/FROZEN.json": {
+      "bytes": 3607,
+      "git_blob": "d9c485aa18b4f6c36b074a9b44fde0f6f8135805",
+      "sha256": "b6a8f4d48d97d1537c38cb23c496a602cd728371425cba20331f128a8fe6efc1"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/PUBLISHED_SOURCE.json": {
+      "bytes": 475,
+      "git_blob": "048a6f62c4e95d9a55dcd7dd8384226f6aa7f8cc",
+      "sha256": "f8ac78f099c3cd567d6d803cb63a05ea8a12b05ba68a5546853b2fabe02479fd"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/RESERVATION.json": {
+      "bytes": 3042,
+      "git_blob": "5215769fbaf35655ef88d7cfe68b11150ba407f8",
+      "sha256": "7a01ac790a6597086669fbd8ffa1a0a1f6637abe444eaf821c050e151177a18d"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/SIGNED_EFFECTS.json": {
+      "bytes": 1077,
+      "git_blob": "34369ffd18144218d3ea042919211f3ca536e058",
+      "sha256": "f3705db247db7f5dea65e8273136d87031611ae4c772450bc8e5e50349181ef4"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/SOURCE.json": {
+      "bytes": 13994,
+      "git_blob": "f48980d637cbcc54720e661d6ce76f2065e3dc5f",
+      "sha256": "bf67aee1a75587cb0936a9fad8a7a7e0584b04fef8d8ebf4f0859a7a63b8dd80"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/evaluation/REQUEST.json": {
+      "bytes": 607,
+      "git_blob": "99a503e2198d7bd59944dde7973adb908ca22139",
+      "sha256": "835f2705fda27241d06c58119f30c2d71aead27a7a786761337e1b5674b29bdd"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/evaluation/RESULT.json": {
+      "bytes": 1414,
+      "git_blob": "9332bc4915441c4524dc01e98c0b9c320fc99335",
+      "sha256": "e47370d4f24f01ca4cf517b3ab0352adcd0b21dd9737f8ec62e04f95122dd3f6"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/evaluation/candidate-cold.json": {
+      "bytes": 1488,
+      "git_blob": "fbf4541f2a71a5aaa09f3575ece61df783ca9023",
+      "sha256": "d71d331a58337411701a91c17e974c08986b0729cc758a5c44338fa3f54897d7"
+    },
+    "evidence/cell-historical-funded-evaluation-20261123/evaluation/parent-cold.json": {
+      "bytes": 1484,
+      "git_blob": "c9a63f4348faa0d1b2c1990a8ecc6abad9f59a3f",
+      "sha256": "0f272b6091c06ef65238832ad641da108133550dfe77c60c78db1860e7a2725a"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/ADMISSION.json": {
+      "bytes": 1550,
+      "git_blob": "560c9446daafe256e8e49bfdacc4c01edf5809cd",
+      "sha256": "ac195835f8a0b9af6ec4bf7badab3cb1945c4c5ef8238920ac54f8724ec9a144"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/COST.json": {
+      "bytes": 198,
+      "git_blob": "945c7d90114044ab7632a7743dde62b33ccf5c81",
+      "sha256": "b8fa99bcee2a675649af756cad57ce59ccc396db6144c70a3602b02681729a9f"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/CURRENT.json": {
+      "bytes": 8701,
+      "git_blob": "b0b7efb4fe7743e464fb42c14dea038a29bd01f5",
+      "sha256": "469a94ca42ba7e037dbb9e87c78c45392bf7d8f98b1b911609a77dbedc6c3826"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/DELIVERY.json": {
+      "bytes": 1690,
+      "git_blob": "b50cd93aaff6cdb979273d0d07b39ecd98d93e69",
+      "sha256": "bdda1991528b32cc4c3c426f739901cd9adc040c6dd60df7e8477aaf3ad854f7"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/FROZEN.json": {
+      "bytes": 3607,
+      "git_blob": "d9c485aa18b4f6c36b074a9b44fde0f6f8135805",
+      "sha256": "b6a8f4d48d97d1537c38cb23c496a602cd728371425cba20331f128a8fe6efc1"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/PAIRED_INPUT.json": {
+      "bytes": 4659,
+      "git_blob": "5c192c7ec045e685b7f29366d5b6f9fce6a03518",
+      "sha256": "4601f7f94c252f48f034c3db63ed3579c86376271e18973c051345ea97d2e04c"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/PUBLISHED_SOURCE.json": {
+      "bytes": 368,
+      "git_blob": "6b89291b59bbd8affcf25ff68e64439f90ee9c7f",
+      "sha256": "58565ce6aac25db0d24f08e80f7cd38cbac37e64906925af44fe3ddfd075dd12"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/REFUSED.json": {
+      "bytes": 473,
+      "git_blob": "07ae06638c33ab0705641cf514a0091663dc9724",
+      "sha256": "bd6e702ed2cd3c9f7507fd56d27d7ba64dc282332fa823533df6c1e7783bc3fa"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/RESERVATION.json": {
+      "bytes": 3045,
+      "git_blob": "469c27912b4516efa5aabacd52613f08a02c0278",
+      "sha256": "20bc441d444b701d392d769a1125ae5cf9799f9d6515f190c4c2b12a0e08dff9"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/SIGNED_EFFECTS.json": {
+      "bytes": 1077,
+      "git_blob": "c58ae7bf1c8cc01f4b30a967323df6881a935936",
+      "sha256": "4ac103313e4250be66a75ef08929e7e26915f14e53834594a01fc964ce2c2ba3"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/SOURCE.json": {
+      "bytes": 14211,
+      "git_blob": "e30750c887fef2d49e04390c770bb5dd36a923f3",
+      "sha256": "92200f0a0f2007448053618be9b0d1947eff91aa75ceb23fa425ff2dee0ca12c"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/REQUEST.json": {
+      "bytes": 4659,
+      "git_blob": "5c192c7ec045e685b7f29366d5b6f9fce6a03518",
+      "sha256": "4601f7f94c252f48f034c3db63ed3579c86376271e18973c051345ea97d2e04c"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/RESULT.json": {
+      "bytes": 1602,
+      "git_blob": "2e57c9f1b7a214de8ed43e48a1cc92a78e4a9ca4",
+      "sha256": "05d1e985352cfc863381fd3e12fddfd9ece7358d9f63f5c48ad9af11144d0840"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/candidate/0000.json": {
+      "bytes": 1501,
+      "git_blob": "d9a88a2b59896846b0e8515251d1e62199f168cc",
+      "sha256": "e34f41561640cecfe6922302d429e8ab6ad004ebe1a483f38138653c29d4c2b8"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/candidate/0001.json": {
+      "bytes": 1491,
+      "git_blob": "1288c6b481920d33d00c0a8c6989c5606453b557",
+      "sha256": "cc0ddcc257507ed09520def609003919d17c30a1ff5f8fa40e7e7403d34b9da0"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/candidate/END.json": {
+      "bytes": 450,
+      "git_blob": "31f712d68b38369e99f69c27cb0b6790d9e4007a",
+      "sha256": "f3ad7e2504df71d5da95927f32c9cf97142b8f444a81517867da2a7d57279ff0"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/parent/0000.json": {
+      "bytes": 1501,
+      "git_blob": "9fe6d754db9ad832c3bb99b0fce587418c55c575",
+      "sha256": "fbf4a8bcf49a46ad3b13b5fd055562681e2c7c94df853b4e0b4386ee30c080c6"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/parent/0001.json": {
+      "bytes": 1491,
+      "git_blob": "f37fc627ba6eb97c7ffb472e6bb609cbf32ad981",
+      "sha256": "efd478d53bb99bc7f953d6d76211e8f3a643a1ac79c9a302678be678b7503927"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/evaluation/parent/END.json": {
+      "bytes": 447,
+      "git_blob": "e767e6e3b8d53909861281c9474736e9dc0b55a2",
+      "sha256": "3ba4809bcb33eeec5f1f8bee202ab47cd96047d6586d38b1b4ee764d53c0143a"
+    },
+    "evidence/cell-released-pair-funded-evaluation-20261123/qualification/public-historical-a-qwen2-052-20261123/prospective-exposures.json": {
+      "bytes": 1142,
+      "git_blob": "e6a290337ae78161d43f8eee23f5d56362f45fe5",
+      "sha256": "622c3b0d23d45ca2212345d666faa5ca3b7705e08a1f0a546b2a96f80449ce9c"
+    }
+  },
+  "parent_commit": "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94",
+  "provenance": "worker dispatch, source_files and metering are explicit unittest fixtures; other execute validators are original actual code",
+  "schema": "trnm-paired-execute-publication-validation-source-v1",
+  "validation": {
+    "baseline": {
+      "errors": 2,
+      "failures": 8
+    },
+    "current_source_controls_final": {
+      "errors": 0,
+      "failures": 0,
+      "run": 18,
+      "skipped": 0
+    },
+    "final_combined_pin_and_current_controls": {
+      "errors": 0,
+      "failures": 0,
+      "log": "evidence/pq-partitioned-owner-pin-20261204/pins-and-final-current-controls.txt.gz",
+      "run": 21,
+      "skipped": 0
+    },
+    "new_methods": 6,
+    "related_final": {
+      "errors": 0,
+      "failures": 0,
+      "run": 86,
+      "skipped": 0
+    }
+  }
+}

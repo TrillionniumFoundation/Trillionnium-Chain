@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "evidence/cell-circuit-funded-evaluation-20261123"
 PAYLOAD = r"""
 import hashlib,json,os,pathlib,subprocess,sys,time
+from copy import deepcopy
+from cell_experiments.protocol_rows import ROWS
 request_path,pin,materials,out=sys.argv[1:]
 request=json.loads(pathlib.Path(request_path).read_bytes())
 out=pathlib.Path(out);out.mkdir()
@@ -39,6 +41,36 @@ if request['engineering_process_control']['mode']=='spawn':
     subprocess.run([sys.executable,'-m','cell_experiments.spawn_probe'],check=True,timeout=5)
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+def save(path,value):
+    path.write_text(json.dumps(value,sort_keys=True))
+def protocol_rows(arm):
+    destination=out/arm;destination.mkdir()
+    hashes=[]
+    for index,(panel,task) in enumerate((panel,task) for panel in ('future','retention') for task in request[panel]):
+        row=deepcopy(ROWS[arm][index])
+        row.update(panel=panel,task_id=task['task_id'],task_sha256=digest(task),
+                   engineering_process_control_only=True,actual_model_executed=False)
+        prediction=row['prediction']
+        prediction.update(pid=os.getpid(),loaded_model_digest=digest(request[arm]))
+        for node in prediction['circuit_trace']['nodes']:
+            node['output']['pid']=os.getpid()
+        spec=task['task']['verifier']
+        success=panel=='retention'
+        receipt={'schema':'hepta.cell-experiments.semantic-receipt.v1','record_id':task['record_id'],
+                 'input_sha256':prediction['input_sha256'],
+                 'answer_sha256':hashlib.sha256(prediction['answer'].encode()).hexdigest(),
+                 'verifier':[spec['name'],spec['version']],
+                 'verifier_source_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),
+                 'parameters_sha256':digest(spec['parameters']),
+                 'result':{'success':success,'reason':'synthetic process-control declaration'},
+                 'student_execution_claimed':False,'production_eligible':False}
+        row['outcome']={**receipt,'receipt_sha256':digest(receipt),'success':success}
+        if request['engineering_process_control']['mode']=='malformed-row' and arm=='candidate' and index==0:
+            row['task_sha256']='0'*64
+        save(destination/f'{index:04d}.json',row)
+        hashes.append(digest(row))
+    save(destination/'END.json',{'arm':arm,'pid':os.getpid(),'model_digest':digest(request[arm]),
+                               'request_sha256':pin,'row_hashes':hashes})
 def child(arm):
     pid=os.fork()
     if pid:
@@ -63,17 +95,23 @@ def child(arm):
                 os._exit(0)
         elif mode=='idle':
             time.sleep(.4)
+    protocol_rows(arm)
     os._exit(0)
 pids=[child(arm) for arm in ('parent','candidate')]
 for pid in pids:
     os.waitpid(pid,0)
-rows=[digest(row) for panel in ('future','retention') for row in request[panel]]
+receipts=[json.loads((out/arm/'END.json').read_bytes()) for arm in ('parent','candidate')]
+work={arm:{key:sum(row['prediction']['circuit_trace']['cost'][key] for row in ROWS[arm])
+           for key in ('model_calls','input_tokens','output_tokens')} for arm in ('parent','candidate')}
 result={'schema':'hepta.paired-cold.result.v1','circuit_loaded':True,
         'external_teacher_calls_by_runner':0,'request_sha256':pin,
-        'cold_receipts':[{'arm':arm,'pid':pid,'model_digest':digest(request[arm]),
-                         'request_sha256':pin,'row_hashes':rows}
-                        for arm,pid in zip(('parent','candidate'),pids)],
-        'measured_circuit_work':{'scope':'engineering-process-control-only','actual_model_executed':False}}
+        'evaluation_order':['future','retention'],'cold_receipts':receipts,
+        'authenticated_users_established':False,'prospective_arrival_authenticated':False,
+        'production_adoption':False,'settlement':False,
+        'counts':{'future':{'neither':1,'parent_only':0,'candidate_only':0,'both':0},
+                  'retention':{'neither':0,'parent_only':0,'candidate_only':0,'both':1}},
+        'future_success_count_delta':0,'old_parent_successes_preserved':True,
+        'measured_circuit_work':work,'engineering_process_control_only':True,'actual_model_executed':False}
 (out/'REQUEST.json').write_text(json.dumps(request,sort_keys=True))
 (out/'RESULT.json').write_text(json.dumps(result,sort_keys=True))
 """
@@ -104,20 +142,30 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         package.mkdir(parents=True)
         (package / "__init__.py").write_text("")
         (package / "paired_cold.py").write_text(PAYLOAD)
+        # Reuse only the original archive's structural row templates. The real
+        # forked control processes emit new PID-bound rows and a custom,
+        # explicitly non-regraded outcome. No archived model is loaded or run.
+        templates = {arm: [evaluation.read(CAPTURE / "evaluation" / arm / f"{index:04d}.json")
+                           for index in range(2)] for arm in ("parent", "candidate")}
+        (package / "protocol_rows.py").write_text("ROWS = " + repr(templates) + "\n")
         (package / "spawn_probe.py").write_text(
             "import json,os,pathlib;"
             "pathlib.Path('spawn-probe.json').write_text(json.dumps("
             "{'file':str(pathlib.Path(__file__).resolve()),'pythonpath':os.environ.get('PYTHONPATH')}))"
         )
-        parent = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="parent")
-        candidate = dict(schema="hepta.frozen-circuit-bundle.v1", engineering_fixture="candidate")
-        frozen = dict(schema="hepta.paired-cold.freeze.v1", parent=parent, candidate=candidate,
-                      retention=[{"fixture": "retention"}], timeout_seconds=2)
-        request = dict(frozen, schema="hepta.paired-cold.request.v1", future=[{"fixture": "future"}],
-                       engineering_process_control=dict(mode=mode, cpu_ns=cpu_ns))
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        request.update(timeout_seconds=2, engineering_process_control=dict(mode=mode, cpu_ns=cpu_ns))
+        for arm in ("parent", "candidate"):
+            request[arm]["engineering_fixture"] = arm
+        for panel in ("future", "retention"):
+            for task in request[panel]:
+                task["task"]["verifier"] = dict(name="engineering_process_control", version="1",
+                                               parameters={"declared_success": panel == "retention"})
+        frozen = {key: request[key] for key in ("parent", "candidate", "retention", "timeout_seconds")}
+        frozen["schema"] = "hepta.paired-cold.freeze.v1"
         self.save(materials / "FROZEN.json", frozen)
         self.save(materials / "paired.json", request)
-        pins = dict(freeze=evaluation.digest(frozen), candidate=evaluation.digest(candidate),
+        pins = dict(freeze=evaluation.digest(frozen), candidate=evaluation.digest(request["candidate"]),
                     request=evaluation.digest(request))
         # There is deliberately no Torch/model execution in a process accounting
         # fixture; only the installed-version labels are fixture metadata.
@@ -168,6 +216,13 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         self.assertFalse(readback["raw_cpu_provenance_authenticated"])
         for flag in funded.FALSE_FLAGS:
             self.assertIs(readback[flag], False)
+        result = evaluation.read(job / "evaluation/RESULT.json")
+        self.assertIs(result["engineering_process_control_only"], True)
+        self.assertIs(result["actual_model_executed"], False)
+        paired = evaluation.paired_performance(job, admission,
+                    evaluation.read(job / "PAIRED_INPUT.json"), result)
+        self.assertTrue(all(row["answers_regraded"] is False for row in paired["rows"]))
+        self.assertEqual(paired["future_success_count_delta"], 0)
         return cost
 
     def test_policy_preserves_real_venv_invocation_and_configuration(self):
@@ -255,6 +310,17 @@ class FundedOwnedExecutionTests(unittest.TestCase):
         self.assertEqual(delivery["model"], admission["pins"]["candidate"])
         self.assertEqual(delivery["paired_request"], admission["pins"]["request"])
         self.assertEqual(evaluation.read(job / "RESERVATION.json")["reserved_units"], 2000)
+
+    def test_completed_owned_worker_with_rehashed_wrong_row_publishes_no_cost(self):
+        job, materials, unused = self.fixture(mode="malformed-row")
+        with self.assertRaisesRegex(ValueError, "cold row differs from model, task, or receipt"):
+            evaluation.execute(job, materials)
+        attempt = evaluation.read(job / funded.ATTEMPT_FILE)
+        self.assertEqual(attempt["status"], "COMPLETED")
+        self.assertTrue(attempt["collector_wait_domain_reaped"])
+        self.assertGreater(attempt["cpu_ns"], 0)
+        self.assertFalse((job / "COST.json").exists())
+        self.assertFalse((job / "DELIVERY.json").exists())
 
     def test_detached_cpu_above_original_cap_refuses_cost_and_delivery(self):
         job, materials, admission = self.fixture(cpu_cap=100_000_000, cpu_ns=300_000_000)

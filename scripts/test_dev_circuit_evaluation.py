@@ -698,6 +698,132 @@ class DevelopmentEvaluationTests(unittest.TestCase):
                 evaluation.verify(path)
 
 
+class PairedExecutePublicationTests(unittest.TestCase):
+    """Exercise the actual publication boundary with synthetic worker outputs.
+
+    Source policy and metering are explicit fixtures. No model is loaded, no
+    process costs are measured, and no native funding or settlement is run.
+    The original result validators and all retained task/model rows are real.
+    """
+
+    captures = (CAPTURE, CAPTURE.parent / "cell-released-pair-funded-evaluation-20261123")
+
+    def job(self, original):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        job = Path(temporary.name) / "job"
+        shutil.copytree(original, job, ignore=shutil.ignore_patterns(
+            "node", "*.sqlite", "evaluation", "COST.json", "DELIVERY.json",
+            "CURRENT.json", "SIGNED_EFFECTS.json"))
+        if not (job / "PAIRED_INPUT.json").exists():
+            shutil.copyfile(original / "evaluation/REQUEST.json", job / "PAIRED_INPUT.json")
+        return job
+
+    def execute(self, job, original, change=lambda output: None):
+        import dev_funded_owned_evaluation as funded
+
+        listing = evaluation.read(job / "SOURCE.json")
+        entries = listing["package"] if isinstance(listing, dict) else listing
+
+        def worker(*args):
+            output = job / "evaluation"
+            shutil.copytree(original / "evaluation", output)
+            change(output)
+            return 10, 20  # Explicit synthetic counters, never measured costs.
+
+        with mock.patch.object(funded, "validate_policy"), \
+             mock.patch.object(evaluation, "source_files", return_value=entries), \
+             mock.patch.object(funded, "measure_funded", side_effect=worker) as measured, \
+             mock.patch.object(funded, "cost_fields", return_value={}):
+            self.worker = measured
+            evaluation.execute(job, original)
+
+    def no_publication(self, job):
+        self.assertFalse((job / "COST.json").exists())
+        self.assertFalse((job / "DELIVERY.json").exists())
+
+    def test_original_circuit_and_plain_rows_reach_publication(self):
+        for original in self.captures:
+            with self.subTest(mode=original.name):
+                job = self.job(original)
+                self.execute(job, original)
+                self.worker.assert_called_once()
+                cost = evaluation.read(job / "COST.json")
+                delivery = evaluation.read(job / "DELIVERY.json")
+                self.assertEqual((cost["cpu_ns"], cost["wall_ns"]), (10, 20))
+                self.assertEqual(delivery["cost_sha256"], evaluation.sha((job / "COST.json").read_bytes()))
+
+    def test_false_aggregate_refuses_before_cost_and_delivery(self):
+        def change(output):
+            path = output / "RESULT.json"
+            result = evaluation.read(path)
+            result["future_success_count_delta"] = 999
+            path.write_bytes(evaluation.canonical(result))
+
+        for original in self.captures:
+            with self.subTest(mode=original.name):
+                job = self.job(original)
+                with self.assertRaisesRegex(ValueError, "paired aggregate"):
+                    self.execute(job, original, change)
+                self.no_publication(job)
+                self.assertEqual(evaluation.read(job / "evaluation/RESULT.json")["future_success_count_delta"], 999)
+
+    def test_evaluated_request_must_match_the_reserved_request(self):
+        def change(output):
+            path = output / "REQUEST.json"
+            request = evaluation.read(path)
+            request["timeout_seconds"] += 1
+            path.write_bytes(evaluation.canonical(request))
+
+        for original in self.captures:
+            with self.subTest(mode=original.name):
+                job = self.job(original)
+                with self.assertRaisesRegex(ValueError, "evaluated paired request differs"):
+                    self.execute(job, original, change)
+                self.no_publication(job)
+
+    def test_rehashed_wrong_prediction_refuses_before_publication(self):
+        def change(output):
+            row_path, end_path, result_path = (output / path for path in (
+                "candidate/0000.json", "candidate/END.json", "RESULT.json"))
+            row, end, result = map(evaluation.read, (row_path, end_path, result_path))
+            row["prediction"]["answer"] += " altered"
+            row_path.write_bytes(evaluation.canonical(row))
+            end["row_hashes"][0] = evaluation.digest(row)
+            end_path.write_bytes(evaluation.canonical(end))
+            result["cold_receipts"][1] = end
+            result_path.write_bytes(evaluation.canonical(result))
+
+        for original in self.captures:
+            with self.subTest(mode=original.name):
+                job = self.job(original)
+                with self.assertRaises(ValueError):
+                    self.execute(job, original, change)
+                self.no_publication(job)
+
+    def test_missing_cold_row_refuses_before_publication(self):
+        for original in self.captures:
+            with self.subTest(mode=original.name):
+                job = self.job(original)
+                with self.assertRaises(FileNotFoundError):
+                    self.execute(job, original, lambda output: (output / "candidate/0000.json").unlink())
+                self.no_publication(job)
+
+    def test_existing_publication_is_preserved_and_refused_before_worker(self):
+        for name in ("COST.json", "DELIVERY.json"):
+            with self.subTest(name=name):
+                job = self.job(CAPTURE)
+                original = b"retained previous observation\n"
+                (job / name).write_bytes(original)
+                with self.assertRaisesRegex(ValueError, "evaluation publication exists"):
+                    self.execute(job, CAPTURE)
+                self.worker.assert_not_called()
+                self.assertEqual((job / name).read_bytes(), original)
+                self.assertFalse((job / "evaluation").exists())
+                other = "DELIVERY.json" if name == "COST.json" else "COST.json"
+                self.assertFalse((job / other).exists())
+
+
 class HistoricalServiceTests(unittest.TestCase):
     capture = CAPTURE.parent / "cell-historical-funded-evaluation-20261123"
 

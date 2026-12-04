@@ -1,0 +1,49 @@
+{
+  "artifact-15824057371.zip": {
+    "bytes": 6671,
+    "members": {
+      "current-source.json": {
+        "retained_as": "pq-current-source.json.gz",
+        "uncompressed_bytes": 7822,
+        "uncompressed_sha256": "fbf17adb25716ebdd9adfa5ebfd4d20d407cdb2940ede2edca7b1f9e97d824c3"
+      },
+      "fixture-tmpfs.json": {
+        "retained_as": "pq-fixture-tmpfs.json.gz",
+        "uncompressed_bytes": 2932,
+        "uncompressed_sha256": "f53dc1ac722f900e6484a528bc9cacbeaae5f091485fe47b18e76aecedf4ab96"
+      },
+      "named-controls.log": {
+        "retained_as": "pq-named-controls.log.gz",
+        "uncompressed_bytes": 727,
+        "uncompressed_sha256": "aa6e7dac71eeb29f7a72a29acea0b2ac6580d2e3695ce3ccc588f242180da86f"
+      }
+    },
+    "sha256": "bb08be10f9e17d664b0f9972f3161541ce40b4e76a8523933167e94ff3ed37bc"
+  },
+  "artifact-15831944933.zip": {
+    "bytes": 7380266,
+    "members": {
+      "from-zero-native-host/child-result.json": {
+        "retained_as": "protocol-child-result.json.gz",
+        "uncompressed_bytes": 333,
+        "uncompressed_sha256": "b624dd8f68fd721f45d9a3242294d04b80982ba4d060d61d55eaf1125394a321"
+      },
+      "from-zero-native-host/systemd-run.log": {
+        "retained_as": "protocol-systemd-run.log.gz",
+        "uncompressed_bytes": 6967,
+        "uncompressed_sha256": "e54081ac3a541e84c74e42c326d2030458313497575e86f27138399d62091158"
+      },
+      "from-zero-native/confirmation/report.json": {
+        "retained_as": "protocol-confirmation-report.json.gz",
+        "uncompressed_bytes": 14683182,
+        "uncompressed_sha256": "3f1c1cef26389495e1a909e26d8177c73946a976c25faac82d1dcfe88de32da8"
+      },
+      "from-zero-native/manifest.json": {
+        "retained_as": "protocol-manifest.json.gz",
+        "uncompressed_bytes": 79914,
+        "uncompressed_sha256": "7e39a53279e4b4d23af1e917ed28467f009aa9d10490de779249330062031b78"
+      }
+    },
+    "sha256": "a6a2b8066d011770c516b7c380fd53555f7698db8ee09ae8bfe7583f86446266"
+  }
+}
