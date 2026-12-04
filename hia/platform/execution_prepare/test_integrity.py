@@ -133,7 +133,8 @@ class Integrity(unittest.TestCase):
         inventory=gate.original_include_dependencies(gate.REPOSITORY)
         self.assertEqual(set(inventory['local_packages']),{
             'trillionnium/crates/trnm-mvcc-fee','trillionnium/crates/trnm-protocol',
-            'trillionnium/crates/trnm-crypto-primitives','trillionnium/crates/trnm-verification-profiles'})
+            'trillionnium/crates/trnm-crypto-primitives','trillionnium/crates/trnm-verification-profiles',
+            'trillionnium/crates/trnm-w1-tile-bridge'})
         original=gate.original_manifest(gate.REPOSITORY)
         for name in ('tests/vectors/pon/native-growth-reference-v2.json','tests/fixtures/cpq1-content-v1/vectors.json'):
             self.assertIn(name,inventory['data_includes'])
