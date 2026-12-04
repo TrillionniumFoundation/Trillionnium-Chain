@@ -12,6 +12,7 @@ CANONICAL_ORIGINS=frozenset({
 HIA_WORKFLOW='.github/workflows/hia-native-migration.yml'
 # GitHub rejects workflows over 500 KB before any job can run.
 HIA_WORKFLOW_MAX_BYTES=490_000
+PQ_CORPUS='config/pon/pq-cross-branch-corpus-v1.json'
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def git(*args):
@@ -45,6 +46,64 @@ def require_workflow_size(mode,head):
         raw.decode('utf-8')
     except UnicodeDecodeError as error:
         raise ValueError(f'{HIA_WORKFLOW}: invalid UTF-8 in {mode} source') from error
+
+
+def require_pq_source_pins(mode, head):
+    """Check the declared current-source pins against the exact Git publication.
+
+    This early byte-identity check complements the full corpus gate, whose
+    required-source roster and semantic refusal controls remain authoritative.
+    Mutable worktree repairs cannot bless a stale index or a stale push commit.
+    """
+    if mode not in ('--staged', '--push'):
+        return
+
+    def fail_unless(ok, message):
+        require(ok, 'PQ source preflight: ' + message)
+
+    def git_bytes(*args):
+        return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=ROOT)
+
+    raw = (git_bytes('ls-files', '--stage', '-z') if mode == '--staged'
+           else git_bytes('ls-tree', '-r', '-z', head))
+    entries = {}
+    pattern = (rb'100(?:644|755) ([0-9a-f]{40}|[0-9a-f]{64}) 0' if mode == '--staged'
+               else rb'100(?:644|755) blob ([0-9a-f]{40}|[0-9a-f]{64})')
+    for record in raw.split(b'\0'):
+        if record:
+            header, path = record.split(b'\t', 1)
+            entries.setdefault(path, []).append(header)
+
+    def regular_oid(path):
+        rows = entries.get(path.encode('utf-8'), [])
+        match = re.fullmatch(pattern, rows[0]) if len(rows) == 1 else None
+        fail_unless(match is not None, 'missing, linked or unmerged source ' + path)
+        return match[1].decode('ascii')
+
+    def unique(pairs):
+        result = dict(pairs)
+        fail_unless(len(result) == len(pairs), 'duplicate corpus field')
+        return result
+
+    manifest = json.loads(git_bytes('cat-file', 'blob', regular_oid(PQ_CORPUS)),
+                          object_pairs_hook=unique)
+    fail_unless(isinstance(manifest, dict) and
+                manifest.get('schema') == 'trnm-pq-cross-branch-corpus-v1',
+                'unexpected corpus schema')
+    pins = manifest.get('pinned_blobs')
+    fail_unless(isinstance(pins, dict) and bool(pins), 'empty or malformed pinned source roster')
+    for path, expected in pins.items():
+        pure = pathlib.PurePosixPath(path)
+        fail_unless(not pure.is_absolute() and pure.as_posix() == path and
+                    path not in ('', '.', PQ_CORPUS) and '..' not in pure.parts and
+                    not any(c in path for c in '\r\n\0\\'),
+                    'noncanonical pinned source path')
+        fail_unless(type(expected) is str and
+                    re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', expected) is not None,
+                    'malformed source identity ' + path)
+        fail_unless(regular_oid(path) == expected,
+                    'stale source ' + path + '; rebind the reviewed current-source corpus')
+
 NODE_POOL_PLAN = "hia/platform/mempool_node/composition.json"
 NODE_POOL_FUNCTION = re.compile(rb"(?ms)^fn ([A-Za-z_][A-Za-z_0-9]*)\([^\n]*\n.*?^end(?:\n|$)")
 
@@ -176,6 +235,7 @@ def check(mode):
             else:
                 require(remote == 'refs/heads/'+branch, 'new continuation must be the checked-out branch')
     require_workflow_size(mode,head)
+    require_pq_source_pins(mode,head)
     check_node_pool_sources(ROOT, mode, head, old_heads)
     print(json.dumps({'result':'PASS','mode':mode,'project':'trillionnium-chain','packages':len(members),'branch':branch,'remote_policy_mutated':False}))
 if __name__=='__main__':

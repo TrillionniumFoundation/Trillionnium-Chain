@@ -22,6 +22,8 @@ HTTPS = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain'
 ORIGINS = (HTTPS, HTTPS + '.git', 'git@github.com:TrillionniumFoundation/Trillionnium-Chain.git')
 WORKFLOW = '.github/workflows/hia-native-migration.yml'
 SMALL_WORKFLOW = b'name: Boundary fixture\non: push\njobs: {}\n'
+PQ_CORPUS = 'config/pon/pq-cross-branch-corpus-v1.json'
+PQ_SOURCE = 'fixture-pq-source'
 
 
 class ProjectBoundaryTests(unittest.TestCase):
@@ -58,6 +60,8 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.write('config/portability-inventory-v1.json',
                    json.dumps({'packages': [{'package': 'fixture'}]}))
         self.write(WORKFLOW, SMALL_WORKFLOW.decode('ascii'))
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        self.write_pq_manifest()
         self.git('init', '-b', BRANCH)
         self.git('config', 'user.name', 'Boundary regression fixture')
         self.git('config', 'user.email', 'boundary-regression@example.invalid')
@@ -79,6 +83,14 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def write_policy(self):
         self.write('PROJECT_BOUNDARY.json', json.dumps(self.policy))
+
+    def write_pq_manifest(self):
+        raw = (self.root / PQ_SOURCE).read_bytes()
+        oid = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        self.write(PQ_CORPUS, json.dumps({
+            'schema': 'trnm-pq-cross-branch-corpus-v1',
+            'pinned_blobs': {PQ_SOURCE: oid},
+        }))
 
     def git(self, *args):
         return subprocess.run(['git', *args], cwd=self.root, env=self.env,
@@ -104,6 +116,79 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn(reason, result.stderr)
         self.assertNotIn('"result": "PASS"', result.stdout)
+
+    def test_pq_pins_use_index_and_pushed_commit_not_worktree_repair(self):
+        self.write(PQ_SOURCE, 'changed current source\n')
+        self.write_pq_manifest()
+        self.passed(self.preflight('--staged'))
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('add', PQ_SOURCE)
+        self.rejected(self.preflight('--staged'), 'stale source ' + PQ_SOURCE)
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('commit', '-m', 'Fixture with stale current-source manifest')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('add', PQ_CORPUS)
+        self.passed(self.preflight('--staged'))
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('commit', '-m', 'Rebind reviewed current-source fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_pq_missing_linked_and_unmerged_sources_are_rejected(self):
+        for path in (PQ_SOURCE, PQ_CORPUS):
+            with self.subTest(path=path):
+                oid = self.git('rev-parse', 'HEAD:' + path)
+                self.git('rm', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / path).symlink_to('missing-target')
+                self.git('add', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.git('update-index', '--force-remove', path)
+                subprocess.run(['git', 'update-index', '--index-info'], cwd=self.root,
+                               env=self.env, text=True, input=f'100644 {oid} 2\t{path}\n',
+                               capture_output=True, check=True, timeout=10)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('reset', 'HEAD', '--', path)
+                (self.root / path).unlink()
+                self.git('checkout', '--', path)
+
+    def test_pq_push_rejects_missing_and_linked_committed_sources(self):
+        self.git('rm', PQ_SOURCE)
+        self.git('commit', '-m', 'Missing pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        why = 'missing, linked or unmerged source ' + PQ_SOURCE
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+        (self.root / PQ_SOURCE).unlink()
+        (self.root / PQ_SOURCE).symlink_to(PQ_CORPUS)
+        self.git('add', PQ_SOURCE)
+        self.git('commit', '-m', 'Linked pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+
+    def test_pq_manifest_rejects_ambiguous_and_invalid_source_pins(self):
+        original = (self.root / PQ_CORPUS).read_text()
+        manifest = json.loads(original)
+        oid = manifest['pinned_blobs'][PQ_SOURCE]
+        duplicate = original[:-1] + ', "pinned_blobs": {"' + PQ_SOURCE + '": "' + oid + '"}}'
+        for payload, why in (
+            (duplicate, 'duplicate corpus field'),
+            ('{"schema":"foreign","pinned_blobs":{}}', 'unexpected corpus schema'),
+            (json.dumps(dict(manifest, pinned_blobs={})), 'empty or malformed pinned source roster'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_SOURCE: 'not-an-object-id'})), 'malformed source identity'),
+            (json.dumps(dict(manifest, pinned_blobs={'../' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={'./' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_CORPUS: oid})), 'noncanonical pinned source path'),
+        ):
+            with self.subTest(reason=why):
+                self.write(PQ_CORPUS, payload)
+                self.git('add', PQ_CORPUS)
+                self.write(PQ_CORPUS, original)
+                self.rejected(self.preflight('--staged'), why)
+                self.passed(self.preflight('--push', updates=self.update()))
 
     def write_pool_plan(self, body, extra_body=""):
         path = "hia/src/crypto/sample.hepta"

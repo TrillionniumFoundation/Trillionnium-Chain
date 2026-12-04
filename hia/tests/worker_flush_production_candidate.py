@@ -12,9 +12,11 @@ import re
 import subprocess
 import tarfile
 
-from hia.tests.worker_adapter_tx_receipt_probe import ROOT, RUST_TREE, compile_worker, run
+from hia.tests.worker_adapter_tx_receipt_probe import ROOT, compile_worker, run
 
 FROZEN = "f913e396262fade6748c4c45823d9cef9a221d7a"
+# This diagnostic rebuilds this historical archive, independently of current adapters.
+RUST_TREE = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
 ORIGINAL_FLUSH = "c5e7051f654e5b838c41302c17fbaf56df69602d6dd6cf1d8b865f6daffd5884"
 FLUSH = Path("crates/trnm-worker-agent/src/flush_submission.rs")
 LEAF = Path(__file__).with_name("rust_worker_flush_verdict_shadow.rs")
@@ -96,7 +98,7 @@ def prepare(destination):
 def qualify(destination):
     old, new, old_pin, new_pin = prepare(destination)
     lock = Path("Cargo.lock")
-    expected_lock = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+    expected_lock = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
     if any(sha256((tree / lock).read_bytes()).hexdigest() != expected_lock for tree in (old, new)):
         raise ValueError("immutable dependency locks differ")
     for_source = (old / FLUSH).read_text()

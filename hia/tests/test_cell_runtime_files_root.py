@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/data_availability/cell_runtime_files_root.hepta"
 REFERENCE = Path(__file__).with_name("rust_cell_runtime_files_root_reference.rs")
 LEGACY = ROOT / "trillionnium"
-ORIGINAL = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+ORIGINAL = "9c349b32ac4373494b1caa804c9db8c66e622cee"
 CARGO_LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
 
 

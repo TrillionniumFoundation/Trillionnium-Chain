@@ -1,3 +1,11 @@
+## 2026-12-03 — 当前来源引用补齐与精确 Git 提交检查
+
+双锁图安全更新后，远端 CPQ1 在 `ba62a93` 的真实运行拒绝旧 `.github/workflows/chain-hepta-closure-candidate.yml` 来源 pin，CHB1 原始对照也拒绝旧 Rust workspace tree；这些失败保持原判定。本修复把七个当前构建适配器绑定到真实当前 subtree `9c349b32ac4373494b1caa804c9db8c66e622cee`，仅重新绑定当前 corpus 中23项已经审查的变更。历史 Worker 诊断明确固定 `f913e396262fade6748c4c45823d9cef9a221d7a` 的旧 subtree 与旧锁图，不随当前构建漂移；实际重新准备两个历史源树并逐字节检查锁图通过，此次准备不计为 Worker 执行。
+
+来源 preflight 新增对 Git index（staged）及精确待推送 HEAD（push）的完整已声明 pin 核对，拒绝陈旧、缺失、symlink、unmerged、重复 JSON 字段、非法路径/摘要；未暂存或工作区中的修复不能替代被发布的内容。正式 CPQ1 必需来源 roster、语义控制及 HOLD_NO_GO 结论保持独立。28项真实 Git fixture 控制通过10.601秒，先前一条新 fixture 因 `git rm` 删除空父目录而报错，已修复 fixture 建目录后重跑全组；未改变拒绝条件。
+
+113项完整 PQ 来源负控通过465.866秒；当前 CellAdoption、M15 protected owner binding、Research artifact 三组原实现/native对照通过263.251秒。CHB1 本地完整原始 frame 为3,576字节，两端全字节一致；本地没有执行 hosted socket receiver，需由新提交自身的远端任务验证。CodeQL export 的旧运行因 PR 来源前移而拒绝，原绑定检查保留。436 kernels /112 foundations /757 HIA sources、26原包保留、0退役及9项全项目门OPEN不变。后续继续发布已冻结的RootState与真实handoff事务，完整SLH验签、真正row custody和Settlement原预算全门持续推进。
+
 ## 2026-12-03 — 五类 RootStatement、完整 RootEnvelope 与六阶段 Handoff 读取
 
 本轮继续既有整合分支，CI 分组修复已发布为 [f42149e](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f42149e040aa40da3edb470251f9658deb8a9801)，双锁图安全修复已发布为 [ba62a93](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ba62a930cd40143008f9163767bff7db8e581ad1)。本候选登记为 **436 kernels / 112 native foundations / 757 HIA sources**，26 原包保留、0 退役、9 项全项目门 OPEN；这些是源码归属计数，不是完成比例。并行远端 Worker CLI 与冻结 resource snapshot oracle 的改动已完整保留。

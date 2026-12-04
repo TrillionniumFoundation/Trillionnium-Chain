@@ -16,7 +16,7 @@ BASE = ROOT / "trillionnium"
 SRC = BASE / "crates/trnm-pon-node/src/release_owner"
 SOURCE = ROOT / "hia/src/release_bundle/m15_protected_owner_binding.hepta"
 DRIVER = Path(__file__).with_name("rust_m15_protected_owner_binding.rs")
-RUST_TREE = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+RUST_TREE = "9c349b32ac4373494b1caa804c9db8c66e622cee"
 DOMAIN = b"TRNM/M15/ProtectedOwner/Binding/v1\x00"
 PINS = {
     "trust_client.rs": "fb968a956eb183515381265e791be54561f240d6d837fc571c8fd566559a0a2a",
