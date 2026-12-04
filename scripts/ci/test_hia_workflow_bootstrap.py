@@ -312,25 +312,44 @@ class BootstrapGuards(unittest.TestCase):
                 "#!/bin/bash\n"
                 "[[ \"$#\" == 4 && \"$1\" == fetch && \"$2\" == --locked "
                 "&& \"$3\" == --manifest-path && \"$4\" == trillionnium/Cargo.toml ]] || exit 92\n"
-                "printf 'locked stdout\\n'\n"
-                "printf 'locked stderr\\n' >&2\n"
-                "exit \"$FETCH_RESULT\"\n"
+                "scope=locked; result=\"$FETCH_RESULT\"\n"
+                "if [[ \"$PWD\" == \"$RUNNER_TEMP\"/hia-component-v0.* ]]; then\n"
+                "  printf '%s  trillionnium/Cargo.lock\\n' "
+                "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e "
+                "| sha256sum --check --status || exit 93\n"
+                "  scope=frozen; result=\"$FROZEN_FETCH_RESULT\"\n"
+                "fi\n"
+                "printf '%s stdout\\n' \"$scope\"\n"
+                "printf '%s stderr\\n' \"$scope\" >&2\n"
+                "exit \"$result\"\n"
             )
             fake_cargo.chmod(0o700)
-            for native_status in (0, 17):
-                with self.subTest(native_status=native_status):
+            for native_status, frozen_status in ((0, 0), (17, 0), (0, 19)):
+                with self.subTest(native_status=native_status, frozen_status=frozen_status):
+                    logdir = root / "hia-bench-observations"
+                    frozen_logs = [logdir / f"frozen-v0-cargo-fetch.{stream}.raw"
+                                   for stream in ("stdout", "stderr")]
+                    for path in frozen_logs:
+                        path.unlink(missing_ok=True)
                     result = subprocess.run(
                         ["bash", str(ROOT / LOCKED_RUST_FETCH)], cwd=ROOT,
                         env={**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
-                             "RUNNER_TEMP": str(root), "FETCH_RESULT": str(native_status)},
-                        capture_output=True, text=True, check=False, timeout=8,
+                             "RUNNER_TEMP": str(root), "FETCH_RESULT": str(native_status),
+                             "FROZEN_FETCH_RESULT": str(frozen_status)},
+                        capture_output=True, text=True, check=False, timeout=30,
                     )
-                    self.assertEqual(result.returncode, int(bool(native_status)))
-                    self.assertEqual(result.stdout, "locked stdout\n" if native_status else "")
-                    self.assertEqual(result.stderr, "locked stderr\n" if native_status else "")
+                    self.assertEqual(result.returncode, int(bool(native_status or frozen_status)))
+                    failed = "locked" if native_status else "frozen" if frozen_status else None
                     for stream in ("stdout", "stderr"):
-                        path = root / f"hia-bench-observations/general-cargo-fetch.{stream}.raw"
+                        self.assertEqual(getattr(result, stream), f"{failed} {stream}\n" if failed else "")
+                        path = logdir / f"general-cargo-fetch.{stream}.raw"
                         self.assertEqual(path.read_text(), f"locked {stream}\n")
+                        frozen = logdir / f"frozen-v0-cargo-fetch.{stream}.raw"
+                        if native_status:
+                            self.assertFalse(frozen.exists())
+                        else:
+                            self.assertEqual(frozen.read_text(), f"frozen {stream}\n")
+                    self.assertFalse(list(root.glob("hia-component-v0.*")))
 
     def test_m05_downloads_exact_role_set_before_unchanged_unpack(self):
         headers = list(JOB_HEADER.finditer(self.workflow_text))
