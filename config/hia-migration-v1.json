@@ -4585,6 +4585,16 @@
       ]
     },
     {
+      "id": "worker-agent/execute-payload-digest",
+      "node_integration_complete": false,
+      "scope": "Ordinary Worker Execute and RunOnce payload SHA-256 lower hex. Drives the original no-submit CLI via an isolated splice; leaves CSPRNG, commitment, arguments, formatting, locks and durable I/O with Rust.",
+      "source": "hia/src/worker_agent/execute_payload_digest.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_execute_payload_digest.py"
+      ]
+    },
+    {
       "id": "worker-agent/task-state-advance",
       "node_integration_complete": false,
       "scope": "Bounded Worker task identity advancement and canonical snapshot JSON. Normal Worker Selfhost candidate only via explicit build opt-in, with original lock, parser and durable write unchanged; no production activation.",
@@ -5155,6 +5165,7 @@
         "worker-agent/adapter-retry-policy",
         "worker-agent/adapter-tx-receipt",
         "worker-agent/adapter-attempt-transition",
+        "worker-agent/execute-payload-digest",
         "worker-agent/task-state-advance",
         "worker-agent/journal-ack-typed",
         "worker-agent/ack-publish-receipt",
