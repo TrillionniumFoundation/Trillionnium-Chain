@@ -65,6 +65,9 @@ def sources():
         paths += sorted(directory.rglob("*.py"))
         paths += sorted(directory.rglob("*.rs"))
         paths += sorted(directory.rglob("abi.json"))
+        # Bind complete standalone import closures and native assembly inputs.
+        paths += sorted(directory.rglob("*includes.json"))
+        paths += sorted(directory.rglob("*.S"))
         paths += sorted(directory.rglob("README.md"))
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",

@@ -7479,6 +7479,41 @@
         "hia/tests/rust_state_import_handoff_transition_reference.rs",
         "hia/platform/state_import_sqlite/handoff_transition_host.py"
       ]
+    },
+    {
+      "id": "state_import/private-full-delta-projection",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native immutable complete delta custody and ordered data projection over sealed complete target rowsets: all original operation/header/context/row digest checks, full BE64 counts, exact duplicate-last Merkle roots, two-pass private materialization and complete target ordered digest. The mandatory actual original differential executes the protocol's 1000000-entry limit, materializes 1000000 complete target rows, checks limit+1, full 128-byte namespace/65536-byte key/16-MiB value, immutable input lifetimes, real relocation and kernel ENOMEM. Original public apply is observed only through its disclosed failing second application-root callback; source finality, authoritative context creation, application-root equivalence, successful original apply, installed custody and production activation remain unestablished.",
+      "sources": [
+        "hia/platform/state_import_delta/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_import_delta/build.py",
+        "hia/platform/state_import_delta/qualify.py",
+        "hia/platform/state_import_delta/rust_reference.rs",
+        "hia/tests/test_state_import_delta_owner.py"
+      ]
+    },
+    {
+      "id": "crypto/root-v3-roster-verifier-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual native DualFamilyRosterV3 six-key canonical SPKI/key-ID/roster custody, all nine dual-family four-signature quorums and all six successor possessions, complete original domain messages and persistent private VerificationBudgetV3 objects. Fixed native ML-DSA-87 and full SLH-DSA-SHA2-256s images execute inside one sealed ELF; no caller success/time inputs. Attempts and bytes remain charged on failure, cancellation and original local short-circuit predicates precede real monotonic reads, actual post-math deadlines and kernel failures refuse publication. Trusted current-root bootstrap provenance, RootState apply, authenticated restoration/history, persistence, production release authority and activation remain OPEN.",
+      "sources": [
+        "hia/platform/root_v3/linux_emitter.hepta",
+        "hia/platform/root_v3/ml_verify.hepta",
+        "hia/platform/root_v3/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/root_v3/build.py",
+        "hia/platform/root_v3/original.py",
+        "hia/platform/root_v3/rust_reference.rs",
+        "hia/platform/root_v3/qualify.py",
+        "hia/platform/root_v3/physical.py",
+        "hia/platform/root_v3/verify.py",
+        "hia/tests/test_root_v3_owner.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

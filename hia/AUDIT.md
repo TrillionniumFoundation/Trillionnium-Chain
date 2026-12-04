@@ -29,6 +29,69 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-04: complete private delta projection and actual RootV3 verification
+
+The [development record](qualification/delta-root-owner-development.json) binds
+29 combined source and integration files, unchanged original Rust subtree
+`7926d440edfcf865d022da0875d63c4c472d0899`, independent reviews, actual failures
+and complete compressed observation manifests. The inventory is now 438 kernels,
+116 native foundations and 765 HIA sources. All 26 original packages remain,
+with zero retirements and all nine whole-project gates OPEN.
+
+The delta owner retains complete checked headers and operations, immutable
+custody and complete target rows, with the original full BE64 count, hash domains,
+duplicate-last Merkle and ordered merge. Its fresh combined wrapper executes
+11 controls, 101 original cases and 1,008,747 native commands in 176.103 seconds;
+the qualifier itself takes 176.089460257 seconds. The actual million-entry child
+finishes in 128.032723403 seconds under the unchanged 240-second budget and owns
+one million complete target rows. The independent reader checks every one of
+the million operation inputs and append responses. Real relocation, maximum
+fields, private lifetime and natural kernel ENOMEM refusal remain mandatory.
+The original application-root callback deliberately refuses at its second
+boundary: this establishes data projection, not authenticated apply or finality.
+
+RootV3 now owns six canonical keys, all mixed four-signature quorums, complete
+successor possessions and persistent private budgets. Its sealed native ELF
+contains the real ML-DSA-87 and complete SLH-DSA-SHA2-256s images, with no caller
+success/time input. Fresh qualification passes 14 controls in 32.856896005 seconds;
+the actual wrapper plus independent reader completes in 33.735138434 seconds.
+There are 114 original/native semantic observations, 16,551 budget comparisons,
+29 guarded calls and nine actual syscall groups. All 215 qualified inputs and
+the complete 29-file integration graph remain unchanged. The new archive retains
+the actual original executable and all observations, excluding only Cargo target;
+exact source/compiler/provider dependencies still prevent a fully offline claim.
+
+Independent review exposed a real extra-clock error after local budget failure.
+The corrected owner preserves original short-circuit order and charged counters;
+four fault-armed traces and 155 responses were independently reparsed. A live
+clock fault still exits 73. Two actual self-consistent-hash corruptions are now
+rejected by semantic reader checks. All failed candidates and their original
+observations remain separate. Earlier compiler, count-framing, provider/source
+guard, ptrace and checkout failures were not converted into passing records.
+
+Both wrappers join the existing 28 component groups and preserve the 20-minute
+job limits. Complete owner observations use separate always-run artifacts;
+standalone include manifests and assembly inputs join the source inventory.
+The 66 inventory/partition/bootstrap controls pass with 3,459 stable source inputs.
+Large delta originals retain distinct run identities and exact digests; only
+three byte-identical streams are reusable across runs. The compact archives do
+not falsely claim to contain the separately listed large remote originals.
+
+The predecessor's [actual HIA run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47275668825)
+completed all 91 jobs successfully. Its hosted independent reader covers all
+1,406 methods in 28 disjoint groups. Root checked the original ZIP identities,
+CRC, source fences, roster and four-file Worker sidecar, without rerunning the
+native workloads or all 28 component ZIPs. General B has 309 passing methods and
+138 builds. This closes the observed fixture-provenance and Worker archive-layout
+defects at 8bd, not later-source or original service qualification. The retained
+eeab four-second failures and the separate exact-58ef dispatch remain distinct.
+
+Trusted RootState bootstrap/apply, production finality and application roots,
+Node persistence, the original four-second service gate, cross-target behavior,
+model/research economics and retirement remain open. Authority, activation and
+whole-chain replacement flags remain false.
+
+
 ### 2026-12-04: checked private Packet word conversion and current original bindings
 
 The [development record](qualification/runtime-word-development.json) binds the

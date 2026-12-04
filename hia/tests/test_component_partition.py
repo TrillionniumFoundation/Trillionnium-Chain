@@ -205,6 +205,9 @@ class ComponentPartitions(unittest.TestCase):
         sources = ci.qualify.sources()
         for name in (
             "config/hia-migration-v1.json",
+            "hia/platform/state_import_delta/includes.json",
+            "hia/platform/root_v3/includes.json",
+            "hia/platform/root_v3/adapter_linux_x64.S",
             "rust-toolchain.toml",
             "scripts/ci/bind_native_component_source.sh",
             "scripts/ci/prepare_original_m06_m09_components.sh",
@@ -416,6 +419,7 @@ class ComponentPartitions(unittest.TestCase):
             "        env:\n"
             "          TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows\n"
             "          HIA_HANDOFF_EVIDENCE: ${{ runner.temp }}/hia-state-import-handoff\n"
+            "          TRNM_HIA_STATE_IMPORT_DELTA_OUTPUT: ${{ runner.temp }}/hia-state-import-delta\n"
         )
         rowset_upload = (
             "      - name: Retain complete private rowset success and failure observations\n"
@@ -437,12 +441,31 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
+        delta_upload = (
+            "      - name: Retain complete delta owner observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-state-import-delta-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-state-import-delta/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
         state_import_expected = settlement.replace("general-settlement", "general-state-import").replace(
             "      - name: Execute every assigned native HIA and independent reference case\n",
             "      - name: Execute every assigned native HIA and independent reference case\n" + rowset_environment,
             1,
-        ) + rowset_upload + handoff_upload + "\n"
+        ).replace(
+            "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import",
+            "          for tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\n"
+            "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import",
+            1,
+        ) + rowset_upload + handoff_upload + delta_upload + "\n"
         self.assertEqual(state_import_expected, state_import)
+        self.assertEqual(part.group_for(
+            "hia.tests.test_state_import_delta_owner.StateImportDeltaOwner."
+            "test_complete_original_delta_million_projection_and_kernel_failure",
+            part.RUNTIME_MARGIN_PLAN), "general-state-import")
         self.assertEqual(part.group_for(
             "hia.tests.test_state_import_rows_owner.StateImportRowsOwner.test_complete_original_rows_private_lifetime_and_kernel_failure",
             part.RUNTIME_MARGIN_PLAN), "general-state-import")
@@ -768,7 +791,8 @@ class ComponentPartitions(unittest.TestCase):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",
                            "hia.tests.test_ml_dsa_qualification.MlDsaIntegrity.test_source",
                            "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_original_evp_complete_signature_and_all_native_stages",
-                           "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_provider_binding_refuses_missing_changed_and_redirected_inputs"):
+                           "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_provider_binding_refuses_missing_changed_and_redirected_inputs",
+                           "hia.tests.test_root_v3_owner.RootV3Owner.test_actual_dual_family_verification_private_budget_and_kernel_refusals"):
             self.assertEqual(part.group_for(identifier), "ml-dsa")
         self.assertEqual(part.group_for("hia.tests.test_ml_dsa_poly.PolyTests.test_vectors"), "crypto-types")
         self.assertEqual(part.descriptor(IDS, "ml-dsa")["selected_tests"], [IDS[-2]])
@@ -780,6 +804,7 @@ class ComponentPartitions(unittest.TestCase):
         required = (
             "          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env\n",
             "          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json\n",
+            "          TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner\n",
         )
         for line in required:
             self.assertEqual(body.count(line), 1)
@@ -788,6 +813,13 @@ class ComponentPartitions(unittest.TestCase):
             self.assertLess(body.index(line), body.index("--shard ml-dsa --output"))
         self.assertIn("    timeout-minutes: 20\n", body)
         self.assertNotIn("continue-on-error:", body)
+        self.assertIn('for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done', body)
+        root_upload = body.split("      - name: Retain complete RootV3 owner observations\n", 1)[1]
+        self.assertIn("        if: always()\n", root_upload)
+        self.assertIn("          name: hia-root-v3-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n", root_upload)
+        self.assertIn("            ${{ runner.temp }}/hia-root-v3-owner/\n", root_upload)
+        self.assertIn("            !${{ runner.temp }}/hia-root-v3-owner/qualification/original-build/target/**\n", root_upload)
+        self.assertIn("          if-no-files-found: error\n", root_upload)
 
     def test_ml_dsa_explicit_pin_reads_actual_binary_and_rejects_missing_or_changed_bytes(self):
         self.assertEqual(ci.qualify.pinned_rust_oracles("general", {}), {})

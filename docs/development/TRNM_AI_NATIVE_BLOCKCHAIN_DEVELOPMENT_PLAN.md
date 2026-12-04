@@ -1,3 +1,24 @@
+## 2026-12-04 — 完整百万 delta 与 RootV3 密码学私有 owner
+
+本轮接续 `58ef2419415e1d301a5eac6d4a22c67afb6db55c`，登记 **438 kernels /116 native foundations /765 HIA sources**。26 原包与原测试、Cargo 锁图完整保留，0 退役，9 项全项目门仍 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/delta-root-owner-development.json)绑定29份组合源码、各自真实运行、独立审查、原失败和压缩证据。原 Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`；这次没有修改原 Rust 算法或预算。
+
+[完整 delta owner](../../hia/platform/state_import_delta/README.md)在私有 arena 持有完整760字节 header、全部操作与完整 target 行，原生计算原域的 operation digest、duplicate-last Merkle、ordered digest 和 target-rows digest。不可变 clone、builder 消耗、新 serial、两遍有序投影及失败后的全部临时分配释放都在 native 中执行。所有计数使用完整 BE64；255/256/257、65535/65536/65537 和百万界限保留实际测试。它不把数据 commitment 当作 application root，不签发 verified checkpoint，也不把调用者给的上下文提升为受信 authority。
+
+组合图在独立 ROG 候选上实际执行 unittest wrapper，**11/11 控制、101 原始案例、1,008,747 条 native 命令 PASS**；qualifier 为176.089460257秒，unittest 为176.103秒。完整百万子进程在原240秒内以128.032723403秒处理1,000,000个实际有效操作并生成1,000,000个完整目标行，原始三个目标 commitment 一致。独立 reader 扫描1,000,018条命令，逐条比较全部百万输入及百万 append 响应。实际 mremap 重定位、完整最大 namespace/key/16MiB value、guarded 生命周期和真实 ENOMEM 自然 exit72 均保留。49个 transitive 输入与29份组合图前后相同。原 public apply 的观察器在第二个 application-root 边界明确拒绝，故 full authenticated apply、finality 和 application-root recomputation 仍为 false。
+
+[RootV3 owner](../../hia/platform/root_v3/README.md)原生持有六把完整 canonical SPKI、key ID、roster 及不可 clone/reset 的私有 VerificationBudgetV3。固定 HIA emitter 将 owner、实际 ML-DSA-87、完整 SLH-DSA-SHA2-256s 和机械 carrier 封入同一静态 ELF；不存在调用者提供的验签成功值、当前时钟或私有 continuation。实际四签名混合 quorum 的九种组合、全部六份 successor possession、完整原域消息、4/6 attempts 预收费、失败仍计费、饱和计数、最终 checkpoint 后发布均按原实现保留。原始 SLH 对照使用精确 static OpenSSL3.5.9；provider 缺失或身份改变直接失败。
+
+组合 RootV3 qualifier **14组控制 PASS，32.856896005秒**；实际 wrapper 与独立 reader 共33.735138434秒。覆盖114条真实原始/native 密码学与 custody 观察、16,551条预算差分、29次 guarded native 调用和9组实际 syscall 控制；215输入及29份组合图保持相同。完整原始 executable、公开输入/响应、guarded journals 和 syscall traces 随新归档保留，仅排除可再生 Cargo target。运行仍依赖精确仓库、编译器及 provider 来源，不声称完全离线自包含或已经完成生产 RootState authority。
+
+独立审查发现的真实预算先后错误已修复：cancelled、attempts/cumulative bytes 超限以及单次超限在读取 CLOCK_MONOTONIC 前短路，仍保留已收取的计数。旧 native 在已取消后额外读时钟，真实 EIO 导致73；原始返回 Budget11。修复后的四组实际 fault-armed 轨迹、完整155个响应及原计数经两份独立读回复核；未短路的真实 clock EIO 仍自然73。独立 reader 另补齐 Budget11 和完整 counter 字节检查，并真实拒绝两份重新计算文件 SHA 后仍语义错误的篡改记录。旧失败、owned-buffer 编译拒绝、ambient RUSTC/source-pycache guard 拒绝、delta 的16参数/BE64缺陷、ptrace EPERM 与检出物化失败均保留，未放宽 compiler、fault cleanup 或原始预算。
+
+两个新 wrapper 分别进入现有 general-state-import 与 ml-dsa 分片；28组、20分钟作业上限和严格组件归档合同保留，完整新观察各有独立 always sidecar。一般 source map 现在一致捕获 standalone includes 和 assembly 输入；66项清单/分区/bootstrap 控制通过，3,459输入保持相同。完整26包 locked/offline graph、workspace fmt、28项边界控制及最终原始 strict Clippy 按发布流程核验。大规模 delta 的完整原件按每次实际运行分别保存路径与 SHA；三份完全相同的百万流可按字节身份共用，两个不同的 journal/executable 不混用。当前小归档不冒称包含另列的全部大原件；其额外 Git 归档继续推进。
+
+上个 `8bd4a49` 的 [HIA run 47275668825](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47275668825)已经真实 **91/91 jobs SUCCESS**。独立 hosted reader 完整覆盖28组、1,406项方法；根另核对原ZIP大小/SHA/CRC、实际 source fences、全部分组名册与四文件 Worker CLI sidecar。General B 的309方法/138 builds PASS，原先 canonical fixture 来源与 Worker 六文件布局问题在实际 GitHub 执行中闭合。根的归档读回不是再次 native 执行，也不把8bd资格转授本批。58ef 的原 required-baseline 单次 dispatch [47279440409](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47279440409)仍单独追踪；eeab 的x64/arm64原四秒压力失败没有被改写。
+
+继续实际 History 共享付费账户与完整 Work/Host 接线、从两个完整私有行集生成 delta、独立受信 enrollment 与 RootState apply，再推进 Node 单一持久事务、外部 finality/application root、原4秒/16workers、跨目标、模型/研究经济与旧栈退役。全链、生产激活和旧栈删除标志保持 false；不以定时续研、编译成功或组件数量代替原目标。
+
+
 ## 2026-12-04 — 私有完整 Packet 转换与当前原始源码绑定
 
 本轮接续 `8bd4a49696191043b38f4c1e1e2cbbee37a90bc7`，登记仍为 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留、0退役、9项全项目门OPEN。[开发记录](../../hia/qualification/runtime-word-development.json)绑定两份Rust源、七个当前original适配器、独立审查和每份压缩证据成员。Rust subtree从 `9c349b32ac4373494b1caa804c9db8c66e622cee` 变为 `7926d440edfcf865d022da0875d63c4c472d0899`；七个适配器只更新精确当前树身份，原owner摘要、锁图、工具链与拒绝检查不变，历史frozen来源保持原绑定。

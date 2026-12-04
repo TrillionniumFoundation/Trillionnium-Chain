@@ -1,0 +1,56 @@
+{
+  "schema": "trnm.hia.root-v3-private-owner-abi.v1",
+  "target": "linux-x86_64-static-elf",
+  "authority": {
+    "actual_dual_family_signature_verification": true,
+    "persistent_private_budget": true,
+    "caller_supplied_clock": false,
+    "caller_supplied_crypto_result": false,
+    "budget_clone_import_or_reset": false,
+    "trusted_current_root": false,
+    "root_state_apply": false,
+    "release_or_checkpoint_authorization": false
+  },
+  "request": {
+    "prefix": "u64LE payload bytes",
+    "payload_bytes": [64, 1048576],
+    "header": ["SVP00001", "u64LE operation", "u64LE handle a", "u64LE handle b", "u64LE argument", "u64LE key length", "u64LE data length", "u64LE reserved zero"],
+    "tail": ["exact key bytes", "exact data bytes"]
+  },
+  "response": {
+    "prefix": "u64LE payload bytes",
+    "header": ["SVPR0001", "u64LE operation", "u64LE sequence", "u64LE status", "u64LE result", "u64LE data length", "u64LE live objects", "u64LE live allocation blocks"],
+    "tail": "exact data bytes; absent on every refusal"
+  },
+  "operations": {
+    "0": "stats",
+    "1": "roster.decode: data = complete canonical wire",
+    "2": "roster.from_keys: argument = count; data = repeated suite u8, length u32BE, complete SPKI",
+    "3": "roster.clone: a = roster",
+    "4": "roster.info: a = roster; output = commitment64 + six key IDs384 + wire8152",
+    "5": "roster.drop: a = roster",
+    "6": "budget.new: argument = maximum attempts; default deadline = actual now + 60 seconds",
+    "7": "budget.with_deadline: argument = maximum; data = absolute CLOCK_MONOTONIC nanoseconds u64LE",
+    "8": "budget.info: a = budget; output = attempts u64LE + charged bytes u64LE",
+    "9": "budget.cancel: a = budget",
+    "10": "budget.checkpoint: a = budget",
+    "11": "budget.drop: a = budget",
+    "12": "verify.quorum: a = roster; b = budget; argument = count; key = message; data = repeated signer64 + signature length u64LE + signature",
+    "13": "verify.possessions: same frame as quorum; key = complete statement",
+    "14": "approval_message: data = complete statement",
+    "15": "operation_commitment: data = complete statement",
+    "16": "possession_message: a = roster; key = complete statement; data = exact signer64",
+    "26": "close: consume and erase all private owners, publish terminal result, unmap and exit"
+  },
+  "original_statuses": {
+    "0": "success", "1": "Suite", "2": "PublicKeyEncoding", "3": "RosterSize",
+    "4": "RosterFamilies", "5": "DuplicateKey", "6": "RosterEncoding", "7": "MessageLength",
+    "8": "SignerSet", "9": "SignatureLength", "10": "SignatureRejected", "11": "Budget",
+    "12": "OpenSslVersion (original oracle only)", "13": "NativeBackend"
+  },
+  "transport_statuses": {"64": "frame", "65": "unknown or dropped serial", "67": "serial exhausted", "68": "wrong object kind"},
+  "process_failure_exits": {"64": "transport precondition", "72": "kernel resource or protection", "73": "private invariant or failed clock observation", "74": "pipe I/O"},
+  "private_dispatch": {"1": "complete response", "2": "heap growth", "4": "terminal response", "6": "fatal invariant", "7": "actual monotonic syscall", "8": "actual bound native arithmetic image"},
+  "limits": {"original_roster_bytes": 8152, "generic_message_bytes": 33024, "complete_statement_bytes": 32768, "maximum_attempts": 4096, "reservation_bytes": 524288, "cumulative_bytes": 67108864},
+  "oversized_collection": "Count greater than six represents only the original pre-iteration u64::MAX reservation refusal, never an accepted signature vector."
+}
