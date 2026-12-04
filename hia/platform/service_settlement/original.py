@@ -152,7 +152,7 @@ try:
  (adapter/'reference.rs').write_bytes(reference)
  raw=(HERE/'qualification/reference.Cargo.toml').read_bytes();old=b'"@TASK_KERNEL@"'
  assert raw.count(old)==1;manifest=raw.replace(old,json.dumps(str(REPO/'trillionnium/crates/trnm-task-kernel')).encode());(adapter/'Cargo.toml').write_bytes(manifest)
- lock=(HERE/'qualification/reference.Cargo.lock').read_bytes();assert ident(lock)=={'bytes':17927,'sha256':'15c3bf160ed3c1932b3efab2b02500826facfcb5f7e8d9ea4c8fc3f2f9f940cd'}
+ lock=(HERE/'qualification/reference.Cargo.lock').read_bytes();assert ident(lock)=={'bytes':17927,'sha256':'ca18c1de089fa9bbd866ccc11893d2033e57b195e2f92135c2c83c893e8f33f8'}
  adapted={key(p) for p in tomllib.loads(lock.decode())['package']};assert adapted-lock_packages=={('trnm-settlement-hia-reference','0.1.0','','')}
  (adapter/'Cargo.lock').write_bytes(lock);(adapter/'errors.json').write_bytes((HERE/'qualification/errors.json').read_bytes())
  aenv=dict(ENV,TRNM_SETTLEMENT_ORIGINAL=str(REPO/'trillionnium/crates/trnm-service-settlement/src'),TRNM_SETTLEMENT_ERROR_TABLE=str(adapter/'errors.json'))
