@@ -119,9 +119,10 @@ class DarwinCleanupTests(unittest.TestCase):
             self.assertEqual(sig, signal.SIGKILL)
             seen.append(pid)
             raise PermissionError(errno.EPERM, 'controlled kernel denial')
-        def decide(child):
+        def decide(child, deadline=None):
             self.assertEqual(seen, [child.pid])
             self.assertIsNone(child.returncode)
+            self.assertIsInstance(deadline, float)
             return accept
         try:
             with mock.patch.object(owner.os, 'killpg', side_effect=deny), \

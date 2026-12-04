@@ -1,0 +1,85 @@
+{
+  "after_declared_paths": 2650,
+  "before_declared_paths": 2647,
+  "changes": [
+    {
+      "after": {
+        "current_git_blob": "8b53ffb0cdfe74242f963b286e2e851a386f572d",
+        "current_sha256": "52582756fe91c0fb85a95a7b2be33ea78f024ab72ad4a942e0647b5c60b9429d",
+        "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+      },
+      "before": {
+        "current_git_blob": "62442ccb59e34f5b5fb1183c473bc94e085d95ac",
+        "current_sha256": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778",
+        "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+      },
+      "kind": "replacement",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    },
+    {
+      "after": {
+        "current_git_blob": "5450411ae53b83d17de213a06f4b2412ed2d900c",
+        "current_sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+        "frozen_git_blob": "b8579d1ea76e8c84214570f3f08d84595bfc77b6"
+      },
+      "before": null,
+      "kind": "replacement",
+      "path": "formal/pon-nakamoto-v1/bounded_process.py"
+    },
+    {
+      "after": {
+        "current_git_blob": "f193da62fa8d9402f4e1974372658f4c41269053",
+        "current_sha256": "4cae538926063ddbac7a063cef3cadd27d84a322d68fe8d79115b4fbfe3e5edf"
+      },
+      "before": null,
+      "kind": "addition",
+      "path": ".github/workflows/pon-owned-process-cleanup.yml"
+    },
+    {
+      "after": {
+        "current_git_blob": "06adc30604739c6fbc3238c53c4a2561cf47a1fd",
+        "current_sha256": "6800e4e9479da5ae3892cf8d0a9ad5807cfc5bb48725cab3fbaccd143cae21bf"
+      },
+      "before": null,
+      "kind": "addition",
+      "path": "formal/pon-nakamoto-v1/test_bounded_process_darwin.py"
+    },
+    {
+      "after": {
+        "current_git_blob": "84d4e567e6df55afd5de4dab1a67cd6b9196af91",
+        "current_sha256": "c90a75fcf37ff1119929ea200cb79231adae923a932d93bd71f3c7c07c0edfec"
+      },
+      "before": null,
+      "kind": "addition",
+      "path": "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py"
+    }
+  ],
+  "frozen_inputs_sha256": {
+    "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
+    "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
+    "scripts/ci/test_pq_research_integration.py": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"
+  },
+  "frozen_inputs_unchanged": true,
+  "new_current_blob_map_sha256": "c5b7f02ec15903536f45203728aca376a854515c71ccf3a44591dd6cde15352d",
+  "new_map_sha256": "53874c523552e7b9909e0b1bad1a504d61cc0280330fb16de647e0da4b2710db",
+  "old_current_blob_map_sha256": "73c848dfe101051b8b34c5f6c9557ac7ba4f8a78519ef97646925b5afb533c27",
+  "old_map_sha256": "88c05ea82f066856427d8700f99e2b6310665b6a4a8444885bd8996cc5850d92",
+  "parent": "0952922ecb156c402fcbe12b502f814e95596b95",
+  "publication_format_correction": {
+    "change": "remove final redundant blank line from development plan; regenerate exact pins",
+    "previous_current_blob_map_sha256": "f51508fab622d5b6754d97bccf7aacc527716e623aaaeaeb5b06530b7a2ba20d",
+    "previous_map_sha256": "3191642eae9a2008209cea1073c5029a7d20d3d80c147e992b97bbc872eba420"
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "reviewed-pq-current-source-transition-v1"
+}

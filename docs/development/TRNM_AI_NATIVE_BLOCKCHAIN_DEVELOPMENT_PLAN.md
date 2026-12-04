@@ -17388,3 +17388,51 @@ This source repair does not establish original row authenticity,
 physical cost completeness, real cross-user learning, Cold/Adopt/FinalUse,
 useful-work rewards or consensus qualification. See the
 [original counterexamples and executed validation](../../evidence/paired-cost-readback-20261202-84ee/README.md).
+
+
+## 2026-12-04: replay the frozen Circuit router before accepting its archive
+
+Continue the existing #1062 candidate `efe83d0bc7b0d75c222760a248e23dec3e00f2b2`.
+The archived reader checked router/graph identity but not the original prompt
+features, numerical scores, winner or router operation counters. Ten new methods
+produce 22 expected assertion failures on the unchanged source. Reconstruct the
+original lexical features and compare exact rational dot products with a stated
+binary64 roundoff envelope. Refuse distinct-row winners whose intervals overlap;
+retain exact ties and the original lexical tie break. Do not import archive code.
+
+The final Circuit/intake/payment/loop suites pass 80 methods. A bounded comparison
+with the original byte-pinned NumPy producer passes 256 synthetic numeric cases
+in about 0.612 wall seconds, with zero model calls or training steps. Preserve the
+first integrated failure: the earlier synthetic disconnected positive did not
+follow its own frozen zero-router tie rule. Its corrected fixture now supplies
+weights that select disconnected; its existing assertion is unchanged.
+
+The [numeric argument and original observations](../../evidence/circuit-router-readback-20261204/README.md)
+retain exact source/capture hashes and the limited IEEE arithmetic assumptions.
+Tokenizer decoding, witnessed execution, independent-user gain, learned-Circuit
+superiority, full cost, ordinary Cold/Adopt/FinalUse and production consensus
+remain unproved. The reader grants no authority, payment or consensus eligibility.
+
+## 2026-12-04: preserve current-source correspondence and bound Darwin cleanup
+
+The Circuit readback candidate's required plan update exposed one stale path in
+the 2,647-path current-source map. Refresh only reviewed source identities,
+retain all four frozen V1 inputs byte-for-byte, and keep every qualification
+field HOLD/false. Bind the bounded-process repair and its exact test/workflow
+inputs in the current map; this is source correspondence, not cryptographic
+or deployment qualification.
+
+The actual macOS process-owner CI job reported EPERM while killing an owned
+process group and could not yet prove the group leader's exit. Permit only
+non-reaping observation retries within the existing monotonic deadline before
+the original exact-PID/census proof. Do not extend the budget, signal a fresh
+PID, accept extra group members, or replace an unproved cleanup with success.
+All 96 local process/cleanup/qualification controls pass; their earlier
+reproduction and environment failures are retained. The composed revision
+still requires its own actual macOS CI result.
+
+The separate CodeQL API export could not obtain an exact-source analysis or
+check before its deadline, and configuration inspection returned HTTP 403.
+Successful local SARIF generation is not substituted for that missing verdict.
+The [original CI observations and narrowly scoped repair](../../evidence/circuit-router-readback-20261204/ci_followup/README.md)
+retain source hashes, resource receipts and the remaining authority boundary.

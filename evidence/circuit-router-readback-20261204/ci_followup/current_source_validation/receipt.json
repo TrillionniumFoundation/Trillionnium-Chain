@@ -1,0 +1,43 @@
+[
+  {
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_pq_corpus_current_v2"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.27227953400142724,
+    "child_cpu_seconds": 0.270749,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "106f2966dfab69784f08f96b9a1a6db528554f6910978e0eba21e39019355eb3"
+  },
+  {
+    "argv": [
+      "python",
+      "/workspace/scratch/cdafc81bdfe1/chain-ci-repair/scripts/ci/pq_corpus_current_v2.py",
+      "--root",
+      "/workspace/scratch/cdafc81bdfe1/chain-ci-repair"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 2.490126478001912,
+    "child_cpu_seconds": 1.8486019999999999,
+    "stdout_sha256": "a9e30c1f2bfae4093b0dbd9723953d67a357e53076002bc66d863a30df338d5e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "python",
+      "/workspace/scratch/cdafc81bdfe1/chain-ci-repair/scripts/ci/pq_corpus_current_v2.py",
+      "--root",
+      "/workspace/scratch/cdafc81bdfe1/chain-ci-repair"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.1105717879981967,
+    "child_cpu_seconds": 0.8697679999999999,
+    "stdout_sha256": "fbf17adb25716ebdd9adfa5ebfd4d20d407cdb2940ede2edca7b1f9e97d824c3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "final map after removal of redundant plan EOF blank line; original 18 behavior controls unchanged"
+  }
+]

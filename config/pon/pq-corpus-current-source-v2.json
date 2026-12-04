@@ -1,5 +1,9 @@
 {
   "additions": {
+    ".github/workflows/pon-owned-process-cleanup.yml": {
+      "current_git_blob": "f193da62fa8d9402f4e1974372658f4c41269053",
+      "current_sha256": "4cae538926063ddbac7a063cef3cadd27d84a322d68fe8d79115b4fbfe3e5edf"
+    },
     ".github/workflows/pon-throughput-evidence.yml": {
       "current_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
       "current_sha256": "a3dfdaac60a0687b1eb4529df957ddd85f37791bfc766a0f60647308d88bbff4"
@@ -47,6 +51,14 @@
     "evidence/pft-selected-readout-20261128/build_fixture.py": {
       "current_git_blob": "54916f0481804cf890768fffe77ed206afec868f",
       "current_sha256": "6cfed7be8703d484747893e5f667b3e5f7773c24647a453fa0036054d12f5bcb"
+    },
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin.py": {
+      "current_git_blob": "06adc30604739c6fbc3238c53c4a2561cf47a1fd",
+      "current_sha256": "6800e4e9479da5ae3892cf8d0a9ad5807cfc5bb48725cab3fbaccd143cae21bf"
+    },
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py": {
+      "current_git_blob": "84d4e567e6df55afd5de4dab1a67cd6b9196af91",
+      "current_sha256": "c90a75fcf37ff1119929ea200cb79231adae923a932d93bd71f3c7c07c0edfec"
     },
     "scripts/ci/cpq1_current_gate.py": {
       "current_git_blob": "0a0f0bb036aa329613cc1761a97ec6ff4801ee43",
@@ -137,7 +149,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "73c848dfe101051b8b34c5f6c9557ac7ba4f8a78519ef97646925b5afb533c27",
+  "current_git_blob_map_sha256": "c5b7f02ec15903536f45203728aca376a854515c71ccf3a44591dd6cde15352d",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -231,14 +243,19 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "62442ccb59e34f5b5fb1183c473bc94e085d95ac",
-      "current_sha256": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778",
+      "current_git_blob": "8b53ffb0cdfe74242f963b286e2e851a386f572d",
+      "current_sha256": "52582756fe91c0fb85a95a7b2be33ea78f024ab72ad4a942e0647b5c60b9429d",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
       "current_git_blob": "ddde540b28deec87f10c22785bede0348a6c13ae",
       "current_sha256": "69fea7240083ea8431973db1946085b787b4425f334923118dff8e6a1b0df851",
       "frozen_git_blob": "94a921086fd5136ae12e3308b7017d6bfc226a40"
+    },
+    "formal/pon-nakamoto-v1/bounded_process.py": {
+      "current_git_blob": "5450411ae53b83d17de213a06f4b2412ed2d900c",
+      "current_sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+      "frozen_git_blob": "b8579d1ea76e8c84214570f3f08d84595bfc77b6"
     },
     "formal/pon-nakamoto-v1/joint_consensus_qualification.py": {
       "current_git_blob": "57a35d038e376fa00110202ca3999749396132f7",

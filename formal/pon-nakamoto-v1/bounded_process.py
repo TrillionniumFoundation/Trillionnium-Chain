@@ -50,7 +50,7 @@ def _wait_without_reaping(child, deadline):
         time.sleep(min(remaining,.005))
 
 
-def _darwin_only_exited_leader(child):
+def _darwin_only_exited_leader(child, deadline=None):
     """Disambiguate Darwin's zombie-only EPERM without waiving live denial.
 
     XNU killpg1 excludes zombies and can return EPERM for our unreaped leader.
@@ -58,13 +58,30 @@ def _darwin_only_exited_leader(child):
     proc_list_lock. An eight-byte buffer returning exactly our single PID is
     therefore a complete singleton census, not a truncated list or size hint.
     Require WNOWAIT exit evidence first; zero/error/extra/foreign entries refuse.
+    Only pending/interrupted exit observations may wait within the original
+    deadline. No new grace period, reaping, or repeated census is permitted.
     This trusts the system libproc/kernel and exclusive reaping, as the owner
     already trusts POSIX process isolation. It neither signals discovered PIDs
     nor manages descendants which left this session.
     """
     if sys.platform!='darwin' or child.returncode is not None:return False
     try:
-        status=os.waitid(os.P_PID,child.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+        pending=False
+        while True:
+            if child.returncode is not None:return False
+            if pending and time.monotonic()>=deadline:return False
+            try:
+                status=os.waitid(os.P_PID,child.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+            except InterruptedError:
+                status=None
+            if status is not None:
+                if pending and time.monotonic()>=deadline:return False
+                break
+            if deadline is None:return False
+            remaining=deadline-time.monotonic()
+            if remaining<=0:return False
+            pending=True
+            time.sleep(min(remaining,.005))
         if (status is None or status.si_pid!=child.pid or
                 status.si_code not in (os.CLD_EXITED,os.CLD_KILLED,os.CLD_DUMPED)):
             return False
@@ -153,7 +170,7 @@ def run_bounded(argv, data, *, timeout=30.0, stdout_limit=32*1024*1024,
                 try:os.killpg(child.pid,signal.SIGKILL)
                 except ProcessLookupError:pass
                 except PermissionError:
-                    if not _darwin_only_exited_leader(child):raise
+                    if not _darwin_only_exited_leader(child,deadline):raise
             finally:
                 try:
                     for stream in streams:
