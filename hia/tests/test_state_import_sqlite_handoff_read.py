@@ -1,4 +1,4 @@
-"""Native held SQLite read of two real, original M13 handoff revisions."""
+"""Native held SQLite read through all original M13 handoff phases."""
 import hashlib
 import json
 from pathlib import Path
@@ -24,6 +24,7 @@ def retained_fixture(raw):
     tests = raw[start:]
     pieces = (
         (b"    fn d(byte: u8)", b"    struct WeightOne;"),
+        (b"    struct WeightOne;", b"    fn row(byte: u8)"),
         (b"    fn row(byte: u8)", b"\n    }\n"),
         (b"    fn verified_fixture()", b"\n    }\n"),
     )
@@ -76,7 +77,7 @@ class StateImportSqliteHandoffRead(unittest.TestCase):
                 observation = _run([original, "read", db]).stdout
                 data = actual_raw(db)
                 self.assertEqual(observation, data[:40])
-                self.assertIn(len(data), (423, 455, 799, 831))
+                self.assertIn(len(data), (423, 455, 799, 831, 975, 1007, 1074, 1106))
                 self.assertEqual(data[8:40], data[-32:])
                 return data
 
@@ -156,18 +157,42 @@ class StateImportSqliteHandoffRead(unittest.TestCase):
             self.assertEqual((new_cold["status"], new_cold["result"], new_cold["released"]),
                              (0, cas.hex(), 0))
 
-            def recommit(db, data, offset, byte):
-                body = bytearray(data[40:-32])
-                body[offset] = byte
+            held_cas = invoke(installed_db, advance=True, mode="cutover-installed")
+            self.assertEqual((held_cas["status"], held_cas["result"], held_cas["advanced"],
+                              held_cas["released"]), (0, cas.hex(), True, 0))
+            cutover = read_original(installed_db)
+            self.assertEqual((cutover[:8], cutover[46], len(cutover)),
+                             (struct.pack(">Q", 4), 5, 975))
+            self.assertEqual(cutover[40+343:40+722], cas[40+343:40+722])
+            cutover_cold = invoke(installed_db)
+            self.assertEqual((cutover_cold["status"], cutover_cold["result"], cutover_cold["released"]),
+                             (0, cutover.hex(), 0))
+            held_cutover = invoke(installed_db, advance=True, mode="ready-installed")
+            self.assertEqual((held_cutover["status"], held_cutover["result"], held_cutover["advanced"],
+                              held_cutover["released"]), (0, cutover.hex(), True, 0))
+            ready = read_original(installed_db)
+            self.assertEqual((ready[:8], ready[46], len(ready)),
+                             (struct.pack(">Q", 5), 6, 1074))
+            self.assertEqual(ready[40+343:40+899], cutover[40+343:40+899])
+            ready_cold = invoke(installed_db)
+            self.assertEqual((ready_cold["status"], ready_cold["result"], ready_cold["released"]),
+                             (0, ready.hex(), 0))
+
+            def commit_body(db, body):
                 domain = b"trnm.migration.handoff-record.v0"
                 checksum = hashlib.sha256(struct.pack(">Q", len(domain)) + domain
                                           + struct.pack(">Q", len(body)) + body).digest()
-                alter(db, "UPDATE migration_handoff_record_v0 SET record_digest=?, record=?",
-                      checksum, body + checksum)
+                alter(db, "UPDATE migration_handoff_record_v0 SET revision=?, record_digest=?, record=?",
+                      int.from_bytes(body[7:15], "big"), checksum, body + checksum)
                 self.assertEqual(actual_raw(db)[8:40], checksum)
 
+            def recommit(db, data, offset, byte):
+                body = bytearray(data[40:-32])
+                body[offset] = byte
+                commit_body(db, body)
+
             # Each fence is an actual original transaction against its own DB.
-            for prior_phase in (1, 2, 3, 4):
+            for prior_phase in (1, 2, 3, 4, 5, 6):
                 fenced_db = initialize(f"fence-from-{prior_phase}", installed_profile=prior_phase >= 3)
                 if prior_phase >= 2:
                     _run([original, "project-installed" if prior_phase >= 3 else "project", fenced_db])
@@ -175,6 +200,10 @@ class StateImportSqliteHandoffRead(unittest.TestCase):
                     _run([original, "install-installed", fenced_db])
                 if prior_phase >= 4:
                     _run([original, "cas-installed", fenced_db])
+                if prior_phase >= 5:
+                    _run([original, "cutover-installed", fenced_db])
+                if prior_phase >= 6:
+                    _run([original, "ready-installed", fenced_db])
                 prior = read_original(fenced_db)
                 self.assertEqual(prior[46], prior_phase)
                 fence_held = invoke(fenced_db, advance=True, mode="fence")
@@ -190,7 +219,7 @@ class StateImportSqliteHandoffRead(unittest.TestCase):
                 self.assertEqual((fenced_cold["status"], fenced_cold["result"], fenced_cold["released"]),
                                  (0, result.hex(), 0))
 
-                if prior_phase in (1, 4):
+                if prior_phase in (1, 4, 5, 6):
                     old_body = result[40:-32]
                     zeroed = bytearray(old_body)
                     zeroed[-32:] = bytes(32)
@@ -216,10 +245,103 @@ class StateImportSqliteHandoffRead(unittest.TestCase):
             # A recanonicalized corruption can still satisfy Rust's generic cold
             # codec; the native bounded installed profile additionally enforces
             # the original transition's cross-field install predicate.
-            recommit(installed_db, cas, 449, cas[40+449] ^ 1)
+            recommit(installed_db, ready, 449, ready[40+449] ^ 1)
             self.assertEqual(_run([original, "read", installed_db]).stdout, actual_raw(installed_db)[:40])
             denied_cas = invoke(installed_db)
             self.assertEqual((denied_cas["status"], denied_cas["result"], denied_cas["released"]),
                              (100, None, 2))
             self.assertNotIn([18, 3, 24], denied_cas["transcript"])
+
+            def cutover_commitment(body, domain=b"trnm.migration.cutover-agreement.v0"):
+                fields = (body[723:755], body[755:787], body[787:819],
+                          body[819:827], body[827:835], body[835:867])
+                framed = struct.pack(">Q", len(domain)) + domain + b"".join(
+                    struct.pack(">Q", len(field)) + field for field in fields)
+                body[867:899] = hashlib.sha256(framed).digest()
+
+            # These records keep a correct outer record checksum. The generic
+            # original cold decoder admits them; the native profile also
+            # checks the unchanged original transition predicates.
+            corruptions = []
+            for name, offset in (("cutover-plan", 723), ("cutover-root", 755),
+                                 ("cutover-genesis", 787)):
+                body = bytearray(ready[40:-32])
+                body[offset] ^= 1
+                cutover_commitment(body)
+                corruptions.append((name, body, True))
+            for name, signed, required in (("zero-required", 2, 0),
+                                           ("insufficient-weight", 1, 2),
+                                           ("big-endian-weight", 1, 256),
+                                           ("unsigned-weight", (1 << 63) - 1, 1 << 63)):
+                body = bytearray(ready[40:-32])
+                body[819:827] = struct.pack(">Q", signed)
+                body[827:835] = struct.pack(">Q", required)
+                cutover_commitment(body)
+                corruptions.append((name, body, True))
+            body = bytearray(ready[40:-32])
+            cutover_commitment(body, b"trnm.migration.cutover-agreement-record.v0")
+            corruptions.append(("wrong-cutover-domain", body, True))
+            for name, offset in (("signer-set-not-committed", 835),
+                                 ("agreement-digest", 867)):
+                body = bytearray(ready[40:-32])
+                body[offset] ^= 1
+                corruptions.append((name, body, True))
+            body = bytearray(ready[40:-32])
+            body[900], body[934] = body[934], body[900]
+            corruptions.append(("readiness-order", body, True))
+            for name, offset in (("readiness-option", 899), ("unknown-module", 900)):
+                body = bytearray(ready[40:-32])
+                body[offset] = 3
+                corruptions.append((name, body, False))
+            for number, offset in enumerate((901, 935, 969), 1):
+                body = bytearray(ready[40:-32])
+                body[offset:offset+32] = bytes(32)
+                corruptions.append((f"zero-readiness-{number}", body, False))
+            body = bytearray(cutover[40:-32])
+            body[6] = 6
+            corruptions.append(("ready-missing-receipts", body, False))
+            body = bytearray(cas[40:-32])
+            body[6] = 5
+            corruptions.append(("cutover-missing-agreement", body, False))
+            # The last genuine fence is from RuntimeReady. The original
+            # generic cold validator returns early on Fenced, while this
+            # profile retains the original pre-fence transition linkage.
+            self.assertEqual((result[46], len(result)), (255, 1106))
+            body = bytearray(result[40:-32])
+            body[901:933] = bytes(32)
+            corruptions.append(("fenced-zero-readiness", body, True))
+            body = bytearray(result[40:-32])
+            body[819:827] = struct.pack(">Q", 1)
+            cutover_commitment(body)
+            corruptions.append(("fenced-insufficient-weight", body, True))
+
+            for name, body, old_codec_accepts in corruptions:
+                with self.subTest(corruption=name):
+                    commit_body(installed_db, body)
+                    original_read = subprocess.run([original, "read", installed_db],
+                                                   capture_output=True, timeout=15)
+                    self.assertEqual(original_read.returncode == 0, old_codec_accepts)
+                    if old_codec_accepts:
+                        self.assertEqual(original_read.stdout, actual_raw(installed_db)[:40])
+                    else:
+                        self.assertEqual(original_read.stdout, b"")
+                    rejected = invoke(installed_db)
+                    self.assertEqual((rejected["status"], rejected["result"], rejected["released"]),
+                                     (100, None, 2))
+                    self.assertNotIn([18, 3, 24], rejected["transcript"])
+
+            # Correctly framed full-width weights are still accepted; these
+            # additional read-only records are explicit synthetic observations,
+            # separate from the genuine original phase transitions above.
+            for signed, required in ((256, 1), (1 << 63, (1 << 63) - 1),
+                                     ((1 << 64) - 1, (1 << 64) - 1)):
+                body = bytearray(ready[40:-32])
+                body[819:827] = struct.pack(">Q", signed)
+                body[827:835] = struct.pack(">Q", required)
+                cutover_commitment(body)
+                commit_body(installed_db, body)
+                expected = read_original(installed_db)
+                accepted = invoke(installed_db)
+                self.assertEqual((accepted["status"], accepted["result"], accepted["released"]),
+                                 (0, expected.hex(), 0))
         self.assertEqual(hashlib.sha256(source.read_bytes()).digest(), source_before)

@@ -286,16 +286,16 @@ original `SqliteMigrationHandoffStoreV0` database. It opens the disposable
 file read-only and with NOFOLLOW, takes BEGIN DEFERRED, reads the original
 application ID, version, schema object and singleton row in one held
 snapshot, and refuses missing or duplicate rows. Its bounded profile
-covers the original 383-byte MHOF v1 no-option VerifiedSource and
-ProjectedDelta records, and the 759-byte DurableInstall and ReadbackCas
-records with store identity, install receipt and readback present. It also
-covers Fenced records produced by those four phases: the 415-byte compact
-and 791-byte installed shapes keep the original options and add one
-nonzero 32-byte reason. Cutover and readiness records, including fences
-carrying those extra options, remain outside this profile.
+covers all six original MHOF v1 handoff phases: the 383-byte no-option
+VerifiedSource and ProjectedDelta records, the 759-byte DurableInstall and
+ReadbackCas records, the 935-byte CutoverAgreed record, and the 1,034-byte
+RuntimeReady record. Fences from every phase preserve those exact options
+and add one nonzero 32-byte reason, producing 415-, 791-, 967-, or 1,066-byte
+records. The SQLite query and the native column decoder admit exactly these
+eight record widths.
 
 The continuation checks the stored revision against the record header,
-checks required fixed fields and empty option tags, and recomputes the
+checks required fixed fields and exact phase-dependent option tags, and recomputes the
 original framed handoff-record digest over the private canonical bytes.
 Both the SQL digest column and the embedded digest must equal that
 calculation. It publishes only after real finalize, commit and close.
@@ -307,16 +307,34 @@ refuse a correctly hashed inconsistent record that the original generic
 cold codec accepts; it is not a re-verification of the underlying store
 or a production authority check.
 
+For CutoverAgreed and RuntimeReady, including their fenced forms, native HIA
+also compares the agreement's plan, target state root, and genesis identity
+to the same held record. It decodes both unsigned big-endian weights, requires
+a positive threshold and sufficient signed weight, and recomputes the exact
+`trnm.migration.cutover-agreement.v0` transition digest from all six original
+fields. The original public value's separate
+`trnm.migration.cutover-agreement-record.v0` domain is not interchangeable.
+RuntimeReady requires the original ordered M01, M02, and M08 receipt slots,
+each with its original module byte and a nonzero digest. The preceding
+CutoverAgreed profile requires all three slots to be absent. Fencing keeps
+the phase's option structure and these same cross-field checks.
+
 The disposable fixture uses the original crate's retained test-only authority
 and actual initialize/readback/projection calls. For the installed profile,
 an original delta inserts one row into a separate disposable SQLite state,
 and the unchanged original owner supplies its real apply receipt and cold
-readback to the original handoff transition. Native snapshots held across
-each original WAL transition are compared with both the prior exact record
-and a separate new cold read. Original fence transactions run only against
-these disposable copies; native execution remains read-only. Corruption
-checks include correctly rehashed records with invalid phase options,
-inconsistent receipt fields, or a zero fence reason. This diagnostic does not install or activate a handoff,
+readback to the original handoff transition. The original test-only WeightOne
+verifier and original agreement function then supply the disposable cutover;
+the original runtime-ready method consumes three explicitly synthetic module
+receipts. Native snapshots held across each original WAL transition are
+compared with both the prior exact record and a separate new cold read.
+Original fence transactions run only against these disposable copies; native
+execution remains read-only. Corruption checks include correctly rehashed
+records with invalid phase options, inconsistent install or agreement fields,
+the wrong agreement domain, insufficient unsigned weights, reordered or zero
+readiness receipts, and a zero fence reason. Additional synthetic full-width
+weight records exercise unsigned decoding separately from genuine original
+transition observations. This diagnostic does not install or activate a handoff,
 verify production finality or implement the original VFS/path authority.
 
 ### Original target-row validation in the held scan

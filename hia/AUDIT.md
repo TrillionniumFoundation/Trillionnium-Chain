@@ -29,6 +29,68 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-03: original root values, envelope codec and all six handoff phases
+
+This candidate contains 436 registered native kernels, 112 native foundations
+and 757 HIA source files. All 26 original packages remain, none is retired and
+all nine whole-project gates remain OPEN. These counts describe source ownership,
+not a completion percentage.
+
+The existing RootStatement V3 owner now handles all five original actions,
+including Normal's complete nested ReleaseIntent and Revoke's 1–6 ordered,
+nonzero key identities. The new RootEnvelope V3 owner reuses that exact parser,
+encodes and decodes all approval/possession vectors, preserves original error
+ordering and computes the operation identity before publishing complete output.
+The policy/intent/statement suites passed in 449.113 seconds; the envelope suite
+passed 117 original observations, including 52 full canonical successes, against
+both Direct and Selfhost in 164.240 seconds. Mathematical signature verification,
+root authority and durable application remain separate integration requirements.
+
+The held StateImport handoff reader now covers Cutover and RollbackReadiness in
+addition to the first four phases, and validates records fenced from all six.
+It binds the original agreement domain, full unsigned weights, ordered readiness
+receipts and the complete install/readback chain. The final 16-input-bound run
+passed in 130.516 seconds, including actual WAL movement and mutations whose
+canonical digest was recomputed. Independent read-only review found no actionable
+defect in the frozen Statement and handoff implementations.
+
+The new native `fence_v0` owner performs the original five-bind revision/digest
+CAS under `BEGIN IMMEDIATE`, actual changes-count check, COMMIT, WAL checkpoint,
+file and parent-directory fsync, cold exact readback and final close before
+publishing. Its 23 real scenarios passed in 124.995 seconds with all 29 selected
+inputs unchanged. They include concurrent writers, held readers, actual SQLite
+COMMIT I/O failure, real fsync EBADF and four SIGKILL cuts. Post-COMMIT failure
+can leave a committed successor; the reader resolves that result and re-fencing
+advances the revision again. Independent review found no actionable defect.
+These process cuts do not claim physical power-loss durability or production
+path custody. The other handoff transitions remain active implementation work.
+
+The [development observations](qualification/terminal-handoff-root-codecs-development.json)
+retain exact source identities and distinguish the persisted handoff log from
+the root-suite tool-transcript observations, whose raw logs were not saved.
+The component manifest adds only the envelope and fence's explicit includes;
+all existing include entries and the other 15 handoff-read inputs remain identical.
+All 29 inputs of the final fence run exactly match this integration candidate.
+These finite results do not replace this candidate's fresh hosted qualification.
+
+[CI partition commit f42149e](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f42149e040aa40da3edb470251f9658deb8a9801)
+preserves all methods and the original 20-minute limits across 28 mandatory
+same-source groups. Its merged partition controls passed all 43 methods.
+[Dependency repair ba62a93](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ba62a930cd40143008f9163767bff7db8e581ad1)
+updates both current locks to curve25519-dalek 5.1.0 for RUSTSEC-2026-0620 while
+retaining historical observations. Both frozen all-feature graphs pass all four
+cargo-deny checks; 231 crypto tests, 292 current-source/refusal controls, four
+committed SQLite/snapshot reference controls, strict crypto Clippy and workspace
+formatting passed. The initial dirty-HEAD source refusal and the first virtual-
+workspace fmt invocation without `--all` remain failed attempts; subsequent
+committed-source checks and the correct complete formatting command passed.
+
+Settlement's original 240-second native deadline and W1's separate four-second
+confirmation requirement remain open. The former timed out in both original
+runs; the latter still recorded baseline confirmation 1 and pressure confirmation
+0. No component pass, security update or partition change reclassifies them.
+
+
 ### Published `2035751d`: NodePool passed; push Settlement and W1 remain open
 
 The [PR HIA run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/45169657081)

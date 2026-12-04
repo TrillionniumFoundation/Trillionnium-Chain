@@ -1,5 +1,152 @@
 {
   "includes": {
+    "platform/state_import_sqlite/handoff_fence.hepta": [
+      {
+        "source": "platform/state_import_sqlite/cold_read.hepta",
+        "functions": [
+          "sr_col",
+          "sr_handle",
+          "sr_issue",
+          "sr_status",
+          "sr_value"
+        ]
+      },
+      {
+        "source": "platform/state_import_sqlite/handoff_read.hepta",
+        "functions": [
+          "hf_be_u64",
+          "hf_cutover_digest",
+          "hf_cutover_fields",
+          "hf_decode",
+          "hf_digest",
+          "hf_fenced_compact",
+          "hf_fields",
+          "hf_installed_fields",
+          "hf_installed_shape",
+          "hf_nonzero",
+          "hf_readiness_shape",
+          "hf_readiness_slot",
+          "hf_record",
+          "hf_same32",
+          "hf_select",
+          "hf_terminal_shape"
+        ]
+      },
+      {
+        "source": "platform/state_import_sqlite/path_preflight.hepta",
+        "functions": [
+          "pf_issue",
+          "pf_parent",
+          "pf_path",
+          "pf_request",
+          "pf_resume",
+          "pf_segment",
+          "pf_sidecar",
+          "pf_start"
+        ]
+      },
+      {
+        "source": "platform/state_import_sqlite/row_commitment.hepta",
+        "functions": [
+          "rc_nibble",
+          "rc_octet"
+        ]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_copy",
+          "cp_get",
+          "cp_put",
+          "cp_wcopy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      }
+    ],
+    "src/release_bundle/root_envelope_v3.hepta": [
+      {
+        "source": "src/release_bundle/root_successor_identity_v3.hepta",
+        "functions": [
+          "root_statement_identity",
+          "root_revoke_ordered"
+        ]
+      },
+      {
+        "source": "src/release_bundle/root_recovery_checkpoint_v3.hepta",
+        "functions": [
+          "root_be32",
+          "root_be64",
+          "root_read_roster",
+          "root_key_slot",
+          "root_id_slot",
+          "root_roster_integrity",
+          "root_compare_ids",
+          "root_unique",
+          "root_ordered",
+          "root_emit64",
+          "root_copy64",
+          "root_policy_header",
+          "root_roster_header",
+          "root_key_header",
+          "root_compare_literal",
+          "root_key_digest",
+          "root_simple_hash"
+        ]
+      },
+      {
+        "source": "src/release_bundle/root_release_intent_v3.hepta",
+        "functions": [
+          "nonzero",
+          "write_big"
+        ]
+      },
+      {
+        "functions": [
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64",
+          "sha512_rotr64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "source": "src/crypto/sha512_stream.hepta",
+        "functions": [
+          "s512_init",
+          "s512_valid",
+          "s512_prepare",
+          "s512_update",
+          "s512_update_work",
+          "s512_feed",
+          "s512_block",
+          "s512_final",
+          "s512_read64"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put"
+        ]
+      }
+    ],
     "src/data_availability/cell_host_research_frame.hepta": [
       {
         "source": "src/codec/json_value_wire.hepta",

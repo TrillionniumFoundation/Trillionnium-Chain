@@ -57,7 +57,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let record = MigrationHandoffRecordV0::new_verified_source(&plan, &binding, &source, 99)?;
             SqliteMigrationHandoffStoreV0::initialize(path, record)?;
         }
-        "project" | "project-installed" | "install-installed" | "cas-installed" => {
+        "project" | "project-installed" | "install-installed" | "cas-installed"
+        | "cutover-installed" | "ready-installed" => {
             let projection =
                 project_and_recompute_v0(&plan, &export, &rows, &IdentityProjector, &HashRoot)?;
             let target_raw = SourceCheckpointContextV0 {
@@ -69,6 +70,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let owner = SqliteMigrationHandoffStoreV0::open_existing(path)?;
             if mode.starts_with("project") {
                 owner.projected_delta_v0(&projection, &source, &target)?;
+            } else if mode == "cutover-installed" {
+                let attestations = [
+                    CutoverAttestationV0 {
+                        signer_id: d(41), plan_digest: projection.plan_digest,
+                        target_state_root: projection.target_state_root,
+                        target_genesis_id: projection.target_genesis_id, signature_digest: d(51),
+                    },
+                    CutoverAttestationV0 {
+                        signer_id: d(42), plan_digest: projection.plan_digest,
+                        target_state_root: projection.target_state_root,
+                        target_genesis_id: projection.target_genesis_id, signature_digest: d(52),
+                    },
+                ];
+                // WeightOne is the unchanged original crate's disposable
+                // cfg(test) verifier, never a production authority.
+                let agreement = verify_cutover_agreement_v0(&WeightOne, &projection, 2, &attestations)?;
+                assert_ne!(agreement.agreement_digest, agreement.canonical_digest());
+                owner.cutover_agreed_v0(agreement)?;
+            } else if mode == "ready-installed" {
+                owner.runtime_ready_v0([
+                    MigrationReadinessReceiptV0 {
+                        module: MigrationReadinessModuleV0::M01, receipt_digest: d(61),
+                    },
+                    MigrationReadinessReceiptV0 {
+                        module: MigrationReadinessModuleV0::M02, receipt_digest: d(62),
+                    },
+                    MigrationReadinessReceiptV0 {
+                        module: MigrationReadinessModuleV0::M08, receipt_digest: d(68),
+                    },
+                ])?;
             } else {
                 let installed = path.with_extension("fixture-state.sqlite");
                 if mode == "install-installed" {
@@ -100,7 +131,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
         }
-        _ => return Err("only disposable original handoff init/project/read/fixture-install/fixture-cas".into()),
+        _ => return Err("only disposable original handoff init/project/read/install/cas/cutover/readiness".into()),
     }
     Ok(())
 }

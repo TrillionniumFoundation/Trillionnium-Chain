@@ -1049,7 +1049,7 @@
     {
       "id": "state/routed-int257-factor-preparation",
       "node_integration_complete": false,
-      "scope": "Private exact Int257 factor rank, shape, ranges and original per-cell B\u00d7A delta comparison; original rank and position counts only.",
+      "scope": "Private exact Int257 factor rank, shape, ranges and original per-cell B×A delta comparison; original rank and position counts only.",
       "source": "hia/src/state/routed_int257_factor_preparation.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1767,7 +1767,7 @@
     {
       "id": "node/sqlite-auth-delta-root",
       "node_integration_complete": false,
-      "scope": "Private finite 0\u20138 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
+      "scope": "Private finite 0–8 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
       "source": "hia/src/node/sqlite_auth_delta_root.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -3354,7 +3354,7 @@
     {
       "id": "data-availability/cell-tensor-reader-readback-spans",
       "node_integration_complete": false,
-      "scope": "Complete immutable Safetensors value readback from 1-MiB JSON with original 16384 tensor and 1024 metadata limits, checked same-header compact spans, bounded interval sorting and actual native container SHA, \u22642-MiB logical frame. No live reader, storage, or authority.",
+      "scope": "Complete immutable Safetensors value readback from 1-MiB JSON with original 16384 tensor and 1024 metadata limits, checked same-header compact spans, bounded interval sorting and actual native container SHA, ≤2-MiB logical frame. No live reader, storage, or authority.",
       "source": "hia/src/data_availability/cell_tensor_reader_readback_spans.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4346,7 +4346,7 @@
     {
       "id": "release-bundle/root-successor-identity-v3",
       "node_integration_complete": false,
-      "scope": "Read-only canonical original RootStatementV3 successor action value and operation identity for Rotate, Recover and PolicyChange. No signing, authorization, application, state change or production routing.",
+      "scope": "Read-only canonical original RootStatementV3 values and SHA-512 operation identity for all five actions: Normal, Revoke, Rotate, Recover and PolicyChange. Exact nested errors, bounded ReleaseIntent and 1–6 ordered nonzero revocations; no signatures, authority, state application or production routing.",
       "source": "hia/src/release_bundle/root_successor_identity_v3.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4821,7 +4821,7 @@
     {
       "id": "worker-agent/journal-audit-dto",
       "node_integration_complete": false,
-      "scope": "Bounded complete parsing of the nine required ordinary Worker journal fields in declaration order, with no options or the complete ordered null suffix, emitting WJL1. Real native WJF1\u2192WJD1\u2192WAT2 and unchanged locked CLI three-artifact parity. Generic Serde, non-null metadata, authority, files and dispatch unchanged.",
+      "scope": "Bounded complete parsing of the nine required ordinary Worker journal fields in declaration order, with no options or the complete ordered null suffix, emitting WJL1. Real native WJF1→WJD1→WAT2 and unchanged locked CLI three-artifact parity. Generic Serde, non-null metadata, authority, files and dispatch unchanged.",
       "source": "hia/src/worker_agent/journal_audit_dto.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -5008,6 +5008,17 @@
       "tests": [
         "hia/tests/test_executor_env_toggle.py",
         "hia/tests/rust_executor_env_toggle_reference.rs"
+      ]
+    },
+    {
+      "id": "release-bundle/root-envelope-v3",
+      "node_integration_complete": false,
+      "scope": "Native original RootEnvelopeV3 canonical decode and typed encode with all five RootStatement actions, four approvals and zero or six successor possessions, exact signer sorting, bounded signature bytes and original error order. Computes the statement operation identity in native HIA; no cryptographic signature verification, root authority, persistence or production routing.",
+      "source": "hia/src/release_bundle/root_envelope_v3.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_root_envelope.py",
+        "hia/tests/rust_root_envelope_reference.rs"
       ]
     }
   ],
@@ -5765,7 +5776,7 @@
       "id": "state_import/sqlite-handoff-read-staging",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "M13 original SQLite handoff VerifiedSource, ProjectedDelta, DurableInstall, ReadbackCas and those four phases fenced: held native reads from owned disposable databases, exact bounded options, reason and record linkage; no authority, native installation, VFS or production claims",
+      "scope": "M13 original SQLite held handoff reads for VerifiedSource, ProjectedDelta, DurableInstall, ReadbackCas, Cutover and RollbackReadiness, including records fenced from all six phases. Native canonical digest, exact options and full install/readback/cutover/readiness linkage under disposable fixture ownership; no authority, native installation, VFS or production claims.",
       "sources": [
         "hia/platform/state_import_sqlite/handoff_read.hepta"
       ],
@@ -6941,7 +6952,7 @@
       "id": "platform/service-settlement-preview-live-batch",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Private supported Receipt\u2192Rollup two-command preview over an actual held one-operation original committed head and existing native Engine. Checks each ordered tentative successor and original duplicate/maturity policy; returns neither receipt unless both transitions succeed and SQLite closes. No generic mixed, production, voting, deployment, or post-close reread.",
+      "scope": "Private supported Receipt→Rollup two-command preview over an actual held one-operation original committed head and existing native Engine. Checks each ordered tentative successor and original duplicate/maturity policy; returns neither receipt unless both transitions succeed and SQLite closes. No generic mixed, production, voting, deployment, or post-close reread.",
       "sources": [
         "hia/platform/service_settlement/preview_live_batch.hepta"
       ],
@@ -7400,6 +7411,20 @@
         "hia/platform/service_settlement/qualify.py",
         "hia/platform/service_settlement/readback.py",
         "hia/platform/service_settlement/qualification/integrity.py"
+      ]
+    },
+    {
+      "id": "state_import/sqlite-handoff-fence-staging",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native original SQLite fence_v0 for disposable private handoff records: six phases and re-fence, revision/digest CAS under BEGIN IMMEDIATE, actual changes count, COMMIT, WAL checkpoint, file and parent-directory fsync, fresh exact cold readback and final close before publication. Real concurrent writers, held readers, COMMIT I/O error, fsync EBADF and four SIGKILL cuts are qualified; no physical power-loss proof, path-race custody, application authority or production activation.",
+      "sources": [
+        "hia/platform/state_import_sqlite/handoff_fence.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_import_sqlite/handoff_fence_host.py",
+        "hia/tests/test_state_import_sqlite_handoff_fence.py",
+        "hia/tests/rust_state_import_handoff_fence_reference.rs"
       ]
     }
   ],

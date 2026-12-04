@@ -1,3 +1,15 @@
+## 2026-12-03 — 五类 RootStatement、完整 RootEnvelope 与六阶段 Handoff 读取
+
+本轮继续既有整合分支，CI 分组修复已发布为 [f42149e](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f42149e040aa40da3edb470251f9658deb8a9801)，双锁图安全修复已发布为 [ba62a93](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ba62a930cd40143008f9163767bff7db8e581ad1)。本候选登记为 **436 kernels / 112 native foundations / 757 HIA sources**，26 原包保留、0 退役、9 项全项目门 OPEN；这些是源码归属计数，不是完成比例。并行远端 Worker CLI 与冻结 resource snapshot oracle 的改动已完整保留。
+
+RootStatementV3 补齐 Normal 与 Revoke，覆盖全部五类 action、原始嵌套错误次序和精确 operation identity；RootEnvelopeV3 复用同一 native parser，完整处理四个 approvals、零或六个 possessions、签名长度、排序、原始编码/解码错误次序和全字节 canonical 输出。policy/intent/statement 三套实际通过 449.113 秒，原始观察分别 23/17/98；Envelope 的 117 条原始观察（52 条完整成功）在 Direct/Selfhost 两路均通过，164.240 秒，各另有9条 private/no-write 控制。数学验签、root authority、持久化与生产接线继续推进，不把 codec 当作这些能力。
+
+StateImport held handoff 读取现覆盖 VerifiedSource、ProjectedDelta、DurableInstall、ReadbackCas、Cutover、RollbackReadiness 及六种 fence 来源，校验完整 install/readback/cutover/readiness 链、原 agreement 域和全宽无符号权重。最终16输入绑定运行实际通过130.516秒，含真实 SQLite WAL 前进与重新计算摘要的篡改负例。冻结 Statement 与 handoff 代码已获独立只读复核。完整范围、源 SHA 和日志保留情况写入[开发观察](../../hia/qualification/terminal-handoff-root-codecs-development.json)；两项 root 运行的原始本地日志未保存，只保留真实工具转录观察，不补造日志或摘要。新增 Envelope 与 fence includes 不改原有依赖条目。
+
+CI 仅移动完整模块并提取重复准备步骤，28个分组必须同源、完整且不重叠，原20分钟限制保持；合并后的43条分组控制全部通过。双锁图 curve25519-dalek 5.0.0→5.1.0 修复 RUSTSEC-2026-0620，两套 frozen/all-features 的漏洞、许可证、依赖限制和来源审计均0 errors。231条原crypto测试、292条当前来源/回滚拒绝控制、4条已提交来源上的SQLite/snapshot原生对照、strict crypto Clippy与全workspace fmt通过；原始dirty-HEAD拒绝及缺少`--all`的首次fmt命令失败保留，未放宽原规则。历史锁图与捕获结果不被重新标成新版本观察。
+
+事务 fence 已完成原 five-bind revision/digest CAS、BEGIN IMMEDIATE、changes==1、COMMIT、WAL checkpoint、文件与父目录fsync、冷重读全字节比较及最终close后发布；23个真实场景最终通过124.995秒，29/29输入与本整合候选完全一致，包含真实SQLITE_IOERR、实际fsync EBADF、并发读写与四个SIGKILL切点。独立只读复核无可复现缺陷。COMMIT后失败可能已留存新记录，不能当作回滚；重试fence会继续递增revision，不宣称物理掉电或生产路径custody。继续 readback_cas、cutover_agreed、runtime_ready 与真正的 verified-context custody；RootState 与完整 authority/签名接线并行。Settlement 两次仍真实命中原240秒门，独立 ABI 观察已将热点定位到 engine_apply/engine_new，按原 corpus 优化并重验；W1 原4秒/16workers压力下确认0仍是另一个待闭合门。Node持久化、完整I/O/密码学、跨目标、模型/研究经济以及最终旧栈退役保持原目标。只有原约束下的真实全链替代与验收闭合，才移除旧栈。根README保持为空。
+
 ## 2026-11-20 — Research 状态内核、Bench 完整报告与结算原预算修复
 
 从已发布 `76381079bfc121a3a178dab8dab71e5290289169` 继续。当前 **83 kernels /30 native foundations /316 HIA sources**，26 原包仍 22 部分迁移、4 未迁移、0 退役，9 项全项目门 OPEN。新增 5 个 Research 状态内核、2 个 Bench 输出内核；共享 SHA-256 修复保留原 ABI、完整 backing bytes 和所有预算。完整 Cargo 图、lock、原源码及测试仍保留，根 README 仍为空。每个新文件只登记一个正式所有者。
