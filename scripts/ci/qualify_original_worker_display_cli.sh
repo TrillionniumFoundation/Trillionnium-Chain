@@ -22,3 +22,4 @@ qualify() {
 }
 qualify hia.tests.check_worker_workflow_display_cli worker-cli-display
 qualify hia.tests.check_worker_workflow_pull_task_cli worker-cli-pull-task
+qualify hia.tests.check_worker_task_state_advance_cli worker-cli-task-state
