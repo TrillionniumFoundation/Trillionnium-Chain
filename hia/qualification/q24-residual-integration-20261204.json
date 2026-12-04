@@ -1,0 +1,48 @@
+{
+  "schema": "trnm.hia.q24-residual-integration-development.v1",
+  "base_commit": "5de8f668d95e6249c4997f498e840c09aea2f5c9",
+  "status": "DEVELOPMENT_PASS",
+  "scope": "Bounded four-coefficient single-coordinate numerical helper; no original Chain package retirement or training/authority claim.",
+  "source_inputs": {
+    "config/hia-migration-v1.json": "894ca069f82555b227859831275f93a2eb8897aea0277b9104bea9dbcf23fc31",
+    "hia/tools/qualify.py": "9ed7c96da69cda87706c5132115ddb38a19fa6620f8cfe363242f522e06dd0fa",
+    "hia/src/verification/q24_ridge_residual.hepta": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+    "hia/src/verification/Q24_RIDGE_RESIDUAL.md": "7c5d33ae0da5d7f099aac4e12393089d5a7a24c2f7dc5d5f7f4d29cbed35258f",
+    "hia/tests/test_q24_ridge_residual.py": "2dd8bf0c5461c146efb9bac757cf14a180d21c7719b9cd154de8461a2f4dcb4d",
+    "hia/tests/compare_q24_ridge_oracle.py": "75f76e9852fa5dc67a5acb6f5660fe9a6d5f41bbc678a21fb65221d14d2bacda",
+    "hia/tests/q24_ridge_residual_reference.rs": "4c2e919eabc4945e7d3af11771b3f051411f52a2e803947d14c0794bac4284d1",
+    "hia/tests/qualify_q24_ridge_residual.py": "bfb8eca8bde66907eb5cc06340f6cd476f21635bc26913c02e96c75dbf7d9215",
+    "hia/qualification/q24_residual_48de/RUST_ORACLE_SOURCE.json": "7da3f6608be7187f074af119c9bd761553fe749c6673511f5ee3e3c02e87af2f",
+    "hia/qualification/q24_residual_48de/compiler_sources.json": "8dd35c86ad8d2dc86301ea3f335a9fdf242091e5e38daca655dc85f5d9de0343"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "rust_version": "1.95.0",
+  "validation": {
+    "final_integrated_methods": 5,
+    "final_integrated_wall_seconds": 5.555,
+    "publication_native_inventory_partition_methods": 58,
+    "publication_checks_wall_seconds": 41.349,
+    "standalone_direct_calls": 1197,
+    "standalone_direct_status": "PASS",
+    "migration_source_inventory": "PASS",
+    "locked_offline_workspace_metadata": "PASS",
+    "workspace_fmt_check": "PASS",
+    "hosted_exact_commit_ci": "PENDING"
+  },
+  "archive": {
+    "path": "hia/qualification/q24-residual-integration-20261204.tar.xz",
+    "bytes": 908804,
+    "sha256": "e51245325861cd06cce9f07008efc53bc7ad88d2b9e43189dd9b3d5b0d740ff8"
+  },
+  "retained_observations": [
+    "Publication checkout initially lacked the retained history index because of sparse checkout. The exact tracked index was materialized and the unchanged migration gate then passed.",
+    "Historical branch failures and direct-only observations remain in Git history; they are not relabeled as new selfhost execution."
+  ],
+  "native_source_units": 439,
+  "native_foundations": 117,
+  "all_hia_source_files": 767,
+  "retired_packages": 0,
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false
+}

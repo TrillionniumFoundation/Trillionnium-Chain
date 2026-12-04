@@ -5042,6 +5042,19 @@
         "hia/tests/test_root_state_codec.py",
         "hia/tests/rust_root_state_codec_reference.rs"
       ]
+    },
+    {
+      "id": "verification/q24-ridge-residual",
+      "node_integration_complete": false,
+      "scope": "Signed four-coefficient Q24 single-coordinate residual with checked numeric bounds, exact two-limb arithmetic, claim comparison and atomic result publication. Direct and self-hosted native execution are compared with arbitrary-precision integers and the pinned Hepta arithmetic excerpt. This auxiliary numerical component does not replace an original Chain package, construct moments, authorize training, or provide a full 65-coefficient head or adoption decision.",
+      "source": "hia/src/verification/q24_ridge_residual.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_q24_ridge_residual.py",
+        "hia/tests/qualify_q24_ridge_residual.py",
+        "hia/tests/q24_ridge_residual_reference.rs",
+        "hia/tests/compare_q24_ridge_oracle.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

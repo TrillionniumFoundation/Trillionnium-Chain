@@ -73,6 +73,9 @@ def sources():
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
+    paths += [ROOT / "hia/src/verification/Q24_RIDGE_RESIDUAL.md",
+              ROOT / "hia/qualification/q24_residual_48de/RUST_ORACLE_SOURCE.json",
+              ROOT / "hia/qualification/q24_residual_48de/compiler_sources.json"]
     paths += [ROOT / "hia/qualification/compiler-binding.json"]
     paths += [ROOT / "hia/src/crypto/ML_DSA.md",
               ROOT / "hia/tests/vectors/ml_dsa_acvp_975de31.json.xz"]
