@@ -297,13 +297,85 @@ block b1(v16:mutbuf,v17:u64,v18:u64,v19:u64,v20:u64)
   v41:bool = call(v16,v30,v40,v19) {"function":"ds_hsame"}
   ret(v41)
 end
+fn dd_sha_update_local(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64,v2:u64)
+  v3:usize = buffer.len(v0)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":1208}
+  v6:bool = compare.ge(v1,v5)
+  v7:bool = compare.le(v1,v4)
+  v8:bool = bool.and(v6,v7)
+  branch v8 b1(v0,v1,v2,v4) b4(v0,v1,v2)
+block b1(v9:mutbuf,v10:u64,v11:u64,v12:u64)
+  v13:u64 = int.sub.wrap(v12,v10)
+  v14:bool = compare.le(v11,v13)
+  branch v14 b2(v9,v10,v11) b4(v9,v10,v11)
+block b2(v15:mutbuf,v16:u64,v17:u64)
+  v18:u64 = const() {"value":1088}
+  v19:u64 = const() {"value":1096}
+  v20:u64 = const() {"value":1200}
+  v21:u64 = call(v15,v18) {"function":"tr_get"}
+  v22:u64 = call(v15,v19) {"function":"tr_get"}
+  v23:u64 = call(v15,v20) {"function":"tr_get"}
+  v24:u64 = const() {"value":2305843009213693951}
+  v25:bool = compare.le(v21,v24)
+  v26:u64 = const() {"value":0}
+  v27:bool = compare.eq(v23,v26)
+  v28:u64 = const() {"value":63}
+  v29:u64 = bit.and(v21,v28)
+  v30:bool = compare.eq(v22,v29)
+  v31:bool = bool.and(v25,v30)
+  v32:bool = bool.and(v31,v27)
+  branch v32 b3(v15,v16,v17,v21,v22,v24) b4(v15,v16,v17)
+block b3(v33:mutbuf,v34:u64,v35:u64,v36:u64,v37:u64,v38:u64)
+  v39:u64 = int.sub.wrap(v38,v36)
+  v40:bool = compare.le(v35,v39)
+  branch v40 b5(v33,v34,v35,v36,v37) b4(v33,v34,v35)
+block b4(v41:mutbuf,v42:u64,v43:u64)
+  v44:u64 = call(v41,v42,v43) {"function":"tr_sha_update_work_full"}
+  ret(v44)
+block b5(v45:mutbuf,v46:u64,v47:u64,v48:u64,v49:u64)
+  v50:u64 = const() {"value":0}
+  v51:bool = compare.eq(v47,v50)
+  branch v51 b9(v45) b6(v45,v46,v47,v48,v49)
+block b6(v52:mutbuf,v53:u64,v54:u64,v55:u64,v56:u64)
+  v57:u64 = const() {"value":64}
+  v58:u64 = int.sub.wrap(v57,v56)
+  v59:bool = compare.le(v54,v58)
+  v60:u64 = select(v59,v54,v58)
+  v61:u64 = const() {"value":1104}
+  v62:u64 = int.add.wrap(v61,v56)
+  v63:usize = int.cast(v62) {"mode":"wrap"}
+  v64:usize = int.cast(v53) {"mode":"wrap"}
+  v65:usize = int.cast(v60) {"mode":"wrap"}
+  _ = buffer.move_within(v52,v63,v64,v65)
+  v66:u64 = int.add.wrap(v55,v60)
+  v67:u64 = int.add.wrap(v56,v60)
+  v68:u64 = int.add.wrap(v53,v60)
+  v69:u64 = int.sub.wrap(v54,v60)
+  v70:u64 = const() {"value":1088}
+  v71:u64 = call(v52,v70,v66) {"function":"tr_put"}
+  v72:bool = compare.eq(v67,v57)
+  branch v72 b7(v52,v68,v69,v66) b8(v52,v68,v69,v66,v67)
+block b7(v73:mutbuf,v74:u64,v75:u64,v76:u64)
+  v77:u64 = call(v73) {"function":"tr_sha_compress"}
+  v78:u64 = const() {"value":0}
+  jump b8(v73,v74,v75,v76,v78)
+block b8(v79:mutbuf,v80:u64,v81:u64,v82:u64,v83:u64)
+  v84:u64 = const() {"value":1096}
+  v85:u64 = call(v79,v84,v83) {"function":"tr_put"}
+  jump b5(v79,v80,v81,v82,v83)
+block b9(v86:mutbuf)
+  v87:u64 = const() {"value":0}
+  ret(v87)
+end
 fn dd_private_part(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(b0)
 block b0(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
   v4:u64 = const() {"value":1208}
   v5:u64 = call(v1,v4,v3) {"function":"ds_putbe"}
   v6:u64 = const() {"value":1208}
   v7:u64 = const() {"value":8}
-  v8:u64 = call(v1,v6,v7) {"function":"tr_sha_update_work_full"}
+  v8:u64 = call(v1,v6,v7) {"function":"dd_sha_update_local"}
   v9:u64 = const() {"value":0}
   v10:bool = compare.eq(v8,v9)
   branch v10 b1(v0,v1,v2,v3,v8) b2(v0,v1,v2,v3,v8)
@@ -325,7 +397,7 @@ block b4(v28:mutbuf,v29:mutbuf,v30:u64,v31:u64,v32:u64)
   v39:u64 = const() {"value":1536}
   v40:u64 = call(v28,v29,v38,v39,v37) {"function":"rs_copy"}
   v41:u64 = const() {"value":1536}
-  v42:u64 = call(v29,v41,v37) {"function":"tr_sha_update_work_full"}
+  v42:u64 = call(v29,v41,v37) {"function":"dd_sha_update_local"}
   v43:u64 = const() {"value":0}
   v44:bool = compare.eq(v42,v43)
   branch v44 b6(v28,v29,v30,v31,v32,v37,v42) b7(v28,v29,v30,v31,v32,v37,v42)
@@ -380,7 +452,7 @@ block b1(v28:mutbuf,v29:mutbuf,v30:u64,v31:u64,v32:u64,v33:u64,v34:u64,v35:u64)
   v53:u64 = call(v29,v51,v52) {"function":"ev_p"}
   v54:u64 = const() {"value":1208}
   v55:u64 = const() {"value":47}
-  v56:u64 = call(v29,v54,v55) {"function":"tr_sha_update_work_full"}
+  v56:u64 = call(v29,v54,v55) {"function":"dd_sha_update_local"}
   v57:u64 = const() {"value":0}
   v58:bool = compare.eq(v56,v57)
   branch v58 b3(v28,v29,v30,v31,v32,v33,v34,v56) b4(v28,v29,v30,v31,v32,v33,v34,v56)
@@ -413,7 +485,7 @@ block b7(v110:mutbuf,v111:mutbuf,v112:u64,v113:u64,v114:u64,v115:u64,v116:u64,v1
   v122:u64 = call(v111,v120,v121) {"function":"ds_putbe"}
   v123:u64 = const() {"value":1208}
   v124:u64 = const() {"value":8}
-  v125:u64 = call(v111,v123,v124) {"function":"tr_sha_update_work_full"}
+  v125:u64 = call(v111,v123,v124) {"function":"dd_sha_update_local"}
   v126:u64 = const() {"value":0}
   v127:bool = compare.eq(v125,v126)
   branch v127 b9(v110,v111,v112,v113,v114,v115,v116,v125) b10(v110,v111,v112,v113,v114,v115,v116,v125)
@@ -422,7 +494,7 @@ block b10(v128:mutbuf,v129:mutbuf,v130:u64,v131:u64,v132:u64,v133:u64,v134:u64,v
 block b9(v136:mutbuf,v137:mutbuf,v138:u64,v139:u64,v140:u64,v141:u64,v142:u64,v143:u64)
   v144:u64 = const() {"value":1504}
   v145:u64 = const() {"value":1}
-  v146:u64 = call(v137,v144,v145) {"function":"tr_sha_update_work_full"}
+  v146:u64 = call(v137,v144,v145) {"function":"dd_sha_update_local"}
   v147:u64 = const() {"value":0}
   v148:bool = compare.eq(v146,v147)
   branch v148 b11(v136,v137,v138,v139,v140,v141,v142,v146) b12(v136,v137,v138,v139,v140,v141,v142,v146)
@@ -1257,4 +1329,61 @@ block b22(v214:readbuf,v215:u64,v216:u64,v217:u64,v218:u64,v219:u64)
   v220:u64 = const() {"value":0}
   v221:bool = compare.eq(v219,v220)
   ret(v221)
+end
+fn ds_node(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64,v2:u64)
+  v3:u64 = const() {"value":1440}
+  v4:u64 = const() {"value":32}
+  v5:u64 = call(v0,v1,v3,v4) {"function":"rs_move"}
+  v6:u64 = const() {"value":1472}
+  v7:u64 = const() {"value":32}
+  v8:u64 = call(v0,v2,v6,v7) {"function":"rs_move"}
+  v9:u64 = call(v0) {"function":"tr_sha_init"}
+  v10:u64 = const() {"value":1208}
+  v11:u64 = const() {"value":2882303761517117440}
+  v12:u64 = call(v0,v10,v11) {"function":"ev_p"}
+  v13:u64 = const() {"value":1216}
+  v14:u64 = const() {"value":7451607104633074292}
+  v15:u64 = call(v0,v13,v14) {"function":"ev_p"}
+  v16:u64 = const() {"value":1224}
+  v17:u64 = const() {"value":7579116647700783474}
+  v18:u64 = call(v0,v16,v17) {"function":"ev_p"}
+  v19:u64 = const() {"value":1232}
+  v20:u64 = const() {"value":8389754676365648750}
+  v21:u64 = call(v0,v19,v20) {"function":"ev_p"}
+  v22:u64 = const() {"value":1240}
+  v23:u64 = const() {"value":7022356901705641057}
+  v24:u64 = call(v0,v22,v23) {"function":"ev_p"}
+  v25:u64 = const() {"value":1248}
+  v26:u64 = const() {"value":3492029574083997229}
+  v27:u64 = call(v0,v25,v26) {"function":"ev_p"}
+  v28:u64 = const() {"value":1208}
+  v29:u64 = const() {"value":48}
+  v30:u64 = call(v0,v28,v29) {"function":"dd_sha_update_local"}
+  v31:u64 = bit.or(v9,v30)
+  v32:u64 = const() {"value":1208}
+  v33:u64 = const() {"value":2305843009213693952}
+  v34:u64 = call(v0,v32,v33) {"function":"ev_p"}
+  v35:u64 = const() {"value":1208}
+  v36:u64 = const() {"value":8}
+  v37:u64 = call(v0,v35,v36) {"function":"dd_sha_update_local"}
+  v38:u64 = bit.or(v31,v37)
+  v39:u64 = const() {"value":1440}
+  v40:u64 = const() {"value":32}
+  v41:u64 = call(v0,v39,v40) {"function":"dd_sha_update_local"}
+  v42:u64 = bit.or(v38,v41)
+  v43:u64 = const() {"value":1208}
+  v44:u64 = const() {"value":2305843009213693952}
+  v45:u64 = call(v0,v43,v44) {"function":"ev_p"}
+  v46:u64 = const() {"value":1208}
+  v47:u64 = const() {"value":8}
+  v48:u64 = call(v0,v46,v47) {"function":"dd_sha_update_local"}
+  v49:u64 = bit.or(v42,v48)
+  v50:u64 = const() {"value":1472}
+  v51:u64 = const() {"value":32}
+  v52:u64 = call(v0,v50,v51) {"function":"dd_sha_update_local"}
+  v53:u64 = bit.or(v49,v52)
+  v54:u64 = call(v0) {"function":"tr_sha_final_full"}
+  v55:u64 = bit.or(v53,v54)
+  ret(v55)
 end

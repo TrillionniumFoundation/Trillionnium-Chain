@@ -5,6 +5,7 @@ from pathlib import Path
 from .build import Build,HERE,REPOSITORY,identity
 from hia.platform.execution_state.native_io import Session,command,decode
 from hia.platform.execution_state.rust_oracle import clean_build_environment
+from hia.platform.state_import_delta.append_pipeline import append_rows
 from hia.platform.state_import_delta.qualify import fields,Journal,DeltaPrivate,row_info
 from hia.platform.state_import_rows.qualify import finish_fault,controller_deadline_probe
 MAX_ENTRIES=1_000_000
@@ -277,10 +278,13 @@ def qualify(output):
         try:
             a=rows_owner(child,[]);extra=rows_owner(child,[(b"stream",bytes(8),bytes([99]))])
             builder_handle=ask(child,2,data=struct.pack("<Q",MAX_ENTRIES))["result"];begun=time.monotonic()
-            for index in range(1,MAX_ENTRIES+1):
-                row=(b"stream",index.to_bytes(8,"big"),bytes([index%251]))
-                need(ask(child,3,a=builder_handle,data=fields(row))["result"]==index,"Million private row append count")
-                if index%131072==0:print(json.dumps({"actual_target_rows":index,"seconds":time.monotonic()-begun}),flush=True)
+            def payloads():
+                for index in range(1,MAX_ENTRIES+1):
+                    yield fields((b"stream",index.to_bytes(8,"big"),bytes([index%251])))
+            def progress(count):
+                if count%131072==0:
+                    print(json.dumps({"actual_target_rows":count,"seconds":time.monotonic()-begun}),flush=True)
+            need(append_rows(child,3,builder_handle,payloads(),progress=progress,window=32)==MAX_ENTRIES,"Million private row append count")
             b=ask(child,4,a=builder_handle)["result"]
             d=ask(child,16,a=a,b=b)["result"];compare(child,d,full)
             before=ask(child,0)
