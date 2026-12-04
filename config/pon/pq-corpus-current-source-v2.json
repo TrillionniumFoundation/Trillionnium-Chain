@@ -64,6 +64,14 @@
       "current_git_blob": "0a0f0bb036aa329613cc1761a97ec6ff4801ee43",
       "current_sha256": "e65f5ed81577e311c1525f567aa38553a8597a11862a77082ff91b9fb4a05d75"
     },
+    "scripts/ci/run_pq_corpus_partitioned_controls_v3.py": {
+      "current_git_blob": "301765108f342ad1afd86ad2707cfdaff68d9693",
+      "current_sha256": "1279764a4ce0f4ec886debff0c32bf5fe1b7018277f3cf101175b1f60397062e"
+    },
+    "scripts/ci/run_pq_fixture_tmpfs_v1.py": {
+      "current_git_blob": "d7fb39a55b0abe7762fb671df886e967e48b8b46",
+      "current_sha256": "6ece7b6a2c2f85d087036bed36c26f73f04a55a5f55bc7f61ab6d72a4e98c2d6"
+    },
     "scripts/ci/test_cpq1_current_gate.py": {
       "current_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
       "current_sha256": "cc1919286ec56532089024f0ac95017fffcb79e4540b4bc8105dd7adcabd9b3c"
@@ -149,7 +157,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "c5b7f02ec15903536f45203728aca376a854515c71ccf3a44591dd6cde15352d",
+  "current_git_blob_map_sha256": "d1c109cc5893438074a93ced1b929120250e6aecf1b6fa883b3b0668a1e91a99",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -243,8 +251,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "8b53ffb0cdfe74242f963b286e2e851a386f572d",
-      "current_sha256": "52582756fe91c0fb85a95a7b2be33ea78f024ab72ad4a942e0647b5c60b9429d",
+      "current_git_blob": "c2fa2b7568ccaa95085200cd495ec19162551c6b",
+      "current_sha256": "fc3350b3e5152399ddc3e06b75f2b9320758eb615ca89c76e95d248c215fa6db",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {

@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = "scripts/ci/run_pq_corpus_current_controls_v2.py"
 ORIGINAL_SHA256 = "be852b050a205c107858d49610993491d989731038d5338cfe75d1ae3cddd0cd"
 PROCESS_OWNER = "formal/pon-nakamoto-v1/bounded_process.py"
-PROCESS_OWNER_BLOB = "b8579d1ea76e8c84214570f3f08d84595bfc77b6"
+# The fixed test registry is unchanged. This exact owner contains the reviewed
+# bounded Darwin exit-transition repair; all process refusal gates remain.
+PROCESS_OWNER_BLOB = "5450411ae53b83d17de213a06f4b2412ed2d900c"
 WORKERS = 2
 COUNTS = (18, 113)
 PARTITION_COUNTS = (66, 65)

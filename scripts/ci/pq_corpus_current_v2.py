@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "53874c523552e7b9909e0b1bad1a504d61cc0280330fb16de647e0da4b2710db"
-EXPECTED_CURRENT_BLOBS_SHA256 = "c5b7f02ec15903536f45203728aca376a854515c71ccf3a44591dd6cde15352d"
+EXPECTED_MAP_SHA256 = "e96c793cd0e46d88c7ba12cec70121315f4e458e79f2d021dfa0a424075cb2d1"
+EXPECTED_CURRENT_BLOBS_SHA256 = "d1c109cc5893438074a93ced1b929120250e6aecf1b6fa883b3b0668a1e91a99"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -119,6 +119,8 @@ EXPECTED_ADDED_PATHS = frozenset((
     "formal/pon-nakamoto-v1/test_bounded_process_darwin.py",
     "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py",
     "scripts/ci/cpq1_current_gate.py",
+    "scripts/ci/run_pq_corpus_partitioned_controls_v3.py",
+    "scripts/ci/run_pq_fixture_tmpfs_v1.py",
     "scripts/ci/test_cpq1_current_gate.py",
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",

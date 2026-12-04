@@ -17436,3 +17436,11 @@ check before its deadline, and configuration inspection returned HTTP 403.
 Successful local SARIF generation is not substituted for that missing verdict.
 The [original CI observations and narrowly scoped repair](../../evidence/circuit-router-readback-20261204/ci_followup/README.md)
 retain source hashes, resource receipts and the remaining authority boundary.
+
+The next actual CI observation verified the refreshed 2,650-path map but
+refused the fixed-partition launcher's separate old process-owner pin before
+executing any named control. Bind that launcher to the exact reviewed cleanup
+source and refresh its wrapper's exact runner hash. The original 131 test
+registry, fixed partitions, 600-second job ceiling, all refusal branches and
+frozen inputs remain unchanged. Add both reviewed launchers to the current
+source map, now 2,652 paths; retain the genuine earlier refusal separately.
