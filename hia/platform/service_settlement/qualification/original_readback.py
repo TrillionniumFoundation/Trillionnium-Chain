@@ -7,7 +7,7 @@ from ..contract import FIXTURES_SHA256
 import io,lzma,tomllib
 BUILD_STATUS='FRESH_ORIGINAL_FULL_ROSTER_NESTED_PHASES_CLIPPY_FMT_AND_ADAPTER_BUILD_PASS_GENERATOR_PENDING'
 GEN_STATUS='FRESH_ORIGINAL_320_FIXTURES_2636_OPERATIONS_EXACT_RETAINED_BYTES_PASS'
-SOURCE_MAP={'bytes':419290,'sha256':'ac5b35c6bdf096a1660ac01276a73139e9866666ccb93a0a5e9281d16c7faf8a'}
+SOURCE_MAP={'bytes':419290,'sha256':'b77ef431fffb43d9d39cfab75cfbfdc0b360bbddbac29fea6c1b32b60f01ef39'}
 STDOUT_ID={'bytes':37267073,'sha256':'d0a7700ed2b6a25a2ef41a3894de4ce4139a53547c1eec0ac9a0f925042b2550'}
 # This reader receives the hash of the reviewed capture program as a source pin,
 # alongside the immutable archive pin; the archive itself cannot choose this pin.
