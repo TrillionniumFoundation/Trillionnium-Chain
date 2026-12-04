@@ -17462,3 +17462,30 @@ Full Rust/Clippy/hosted validation, authenticated physical cost, independent
 future-user gain, ordinary Cold/Adopt/FinalUse and consensus qualification remain
 open. See [the scoped audit and exact observations](../../evidence/circuit-timing-readback-20261204/README.md).
 This file remains the sole development plan.
+
+### 2026-12-04 — Circuit continuation: reviewed metadata process-owner pin
+
+- Exact preceding head: `f9cc0074af29aee9a9fc02b76c59465826bf1aec` (PR #1066).
+  Its hosted `current-source` job accepted the current correspondence map,
+  distributed inventory and before/after committed source, but its fixed
+  partition runner refused the already-current bounded process owner.
+- The runner still named blob `b8579d1ea76e8c84214570f3f08d84595bfc77b6`;
+  preceding #1064 and #1066 both contain
+  `5450411ae53b83d17de213a06f4b2412ed2d900c`.
+  Full old/new source comparison shows only the reviewed Darwin exited-leader
+  transition wait inside the original deadline; the Linux process path is
+  unchanged. Update that exact source pin and its enclosing tmpfs runner digest.
+- The actual old pin refusal was reproduced. The corrected chain reads and
+  executes the exact pinned owner, preserves a real child's OUT/ERR/exit 7, and
+  continues to refuse the old mismatching pin before import. All 64 existing
+  bounded-process/cleanup/Darwin/transition tests passed (2.754 s reported).
+  The initial incomplete sparse-materialization observations are retained.
+- No process-owner implementation, fixed roster, test assertion, deadline,
+  source-reader guarantee or qualification field changes. This bounded binding
+  observation does not execute the full named metadata roster or establish all
+  hosted CI gates. The original 86 Circuit/intake/payment/loop tests remain
+  evidence for their unchanged runtime bytes, not a new whole-CI verdict.
+- The separate historical-pressure job could not find its original artifact
+  11531476198 from run 37730166589. Preserve that failure; do not manufacture
+  historical evidence or relax that gate. Evidence:
+  `evidence/circuit-ci-owner-pin-20261204/`.

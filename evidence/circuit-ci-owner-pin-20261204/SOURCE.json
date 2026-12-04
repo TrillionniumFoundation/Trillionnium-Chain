@@ -1,0 +1,75 @@
+{
+  "bounded_process_test_methods": 64,
+  "bounded_process_test_skips": 0,
+  "bounded_process_tests_passed": true,
+  "current_process_owner_blob": "5450411ae53b83d17de213a06f4b2412ed2d900c",
+  "earlier_source_parent": "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94",
+  "files_sha256": {
+    "formal/pon-nakamoto-v1/bounded_process.py": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+    "formal/pon-nakamoto-v1/test_bounded_process.py": "566ac55133b8e5d1efa544f4f77ae0164d8036d41fc5fe178fc1d90bd51d04af",
+    "formal/pon-nakamoto-v1/test_bounded_process_cleanup.py": "ffd3c9af95b1dd3bd5313b03bfa192fcb03f56f18e65e25ad09bfd1d02e3c38b",
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin.py": "6800e4e9479da5ae3892cf8d0a9ad5807cfc5bb48725cab3fbaccd143cae21bf",
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py": "c90a75fcf37ff1119929ea200cb79231adae923a932d93bd71f3c7c07c0edfec",
+    "scripts/ci/run_pq_corpus_partitioned_controls_v3.py": "3caab529cfdb9bbd4a264bf21e2317bf3b641eaa22e7d78c538d42d1a7b2d189",
+    "scripts/ci/run_pq_fixture_tmpfs_v1.py": "c5227b516f4bebadeb5242c7e1d06507cd5bee19238bb1f3cc4ae82e978f64ad",
+    "scripts/dev_circuit_evaluation.py": "c1cfb5d1ec0d4d2e436838de256461442d45a17d865992fe6ad64fc075d05faa",
+    "scripts/run_public_v3_service_campaign.py": "815e5c66fe4649304e9f1a7005ded575ce717afbe0c958522b224fa9e7a2b524",
+    "scripts/test_dev_circuit_evaluation.py": "67bc8ecabff1e35b5a6f3abff4032082c360311f32b3e108cde38cd71f91319d"
+  },
+  "full_named_roster_executed": false,
+  "logs": {
+    "binding-green.log.gz": {
+      "gzip_sha256": "6d9e8912d848742d231a616726a7af17b58098641b2bc50cfa5d9e9a47d0fb34",
+      "raw_bytes": 492,
+      "raw_sha256": "0c6a95e67a9f2d33c8021fdae83205f8734ba05c62bea47c97f4483b7739fda5"
+    },
+    "hosted-current-source.log.gz": {
+      "gzip_sha256": "58ff01c2522d29092f327c96213d94290fa3665656d2007014011be55c1772de",
+      "raw_bytes": 48233,
+      "raw_sha256": "027a832527784bad01bc9d46772379cb6e66847f440e3a731b7ee4054c5d31ff"
+    },
+    "hosted-retained-pressure.log.gz": {
+      "gzip_sha256": "3ecd6d0d5dcf64b8e0cac21a1a006acb0163f47d3417c9f803ed0e267e7c0297",
+      "raw_bytes": 4106,
+      "raw_sha256": "e38e5a95c61244be0499a39c85fd45459a1fc3f79dd05527c2854817f91c21bb"
+    },
+    "incomplete-import-observation.log.gz": {
+      "gzip_sha256": "787daf6d568364951ea3449800efffbcde54ecf2ddf095470b701a0849c6bf6d",
+      "raw_bytes": 499,
+      "raw_sha256": "7eaef70eaffea937c877f2bc707cb5fdd2d92e2d2e35ac35c7fc930aeb26ccbf"
+    },
+    "incomplete-materialization-tests.log.gz": {
+      "gzip_sha256": "4c576e4b2e212af81c6cf379b36649be46d07a795b786c6a3a528961b6559245",
+      "raw_bytes": 21379,
+      "raw_sha256": "27218a1e333bc8ba9bca9b0f1e5b36c3b9b80410ccd42026ecd80b64e3f9c3d8"
+    },
+    "parent-pin-red.log.gz": {
+      "gzip_sha256": "ea144dddcdf5c01a83ab2681b48dc8ee0e90440abde30c5c6a6c6fa9980da90e",
+      "raw_bytes": 507,
+      "raw_sha256": "07e376ff815fdf844a27c8d6727f114fe700f410251370d5feb230edc6c22d51"
+    },
+    "reviewed-owner-tests.log.gz": {
+      "gzip_sha256": "681ba25db4dcfb406b48344b15f05402f06de9399cbae659796380f4dcdfa71d",
+      "raw_bytes": 10500,
+      "raw_sha256": "9832eaa6db44d4303c34177976d7e956b11af72564236dfaf162511dcc756962"
+    },
+    "reviewed-owner.diff.gz": {
+      "gzip_sha256": "2e8bdcc262ca6f0552e7a656a6f2e5c9edf8911e79dc33245ee7b295dfb9188f",
+      "raw_bytes": 2459,
+      "raw_sha256": "2849d439d99fbb96d258df2904dd895ef8bbc715f99415fb8a97c57215ea72c1"
+    }
+  },
+  "model_generations": 0,
+  "native_macos_campaign_performed": false,
+  "old_process_owner_blob": "b8579d1ea76e8c84214570f3f08d84595bfc77b6",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "preceding_head": "f9cc0074af29aee9a9fc02b76c59465826bf1aec",
+  "process_implementation_changed": false,
+  "production_activation": false,
+  "python": "3.12.16",
+  "qualification": "HOLD_NO_GO",
+  "schema": "trnm-circuit-ci-owner-pin-observation-v1",
+  "training_steps": 0,
+  "unittest_reported_seconds": 2.754,
+  "whole_ci_passed": false
+}
