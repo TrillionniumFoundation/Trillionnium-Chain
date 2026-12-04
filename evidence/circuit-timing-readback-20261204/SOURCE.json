@@ -1,0 +1,48 @@
+{
+  "default_branch_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "logs": {
+    "incomplete-materialization.log.gz": {
+      "compressed_sha256": "1507e2907d1ada760ffc83166da90836f3f87a68ed238777be9ed461b74f929e",
+      "uncompressed_bytes": 7941,
+      "uncompressed_sha256": "1e402d84db662bec33a004a2163f990d9641d8a51b71a1a1d9f5de0ec0c128db"
+    },
+    "integrated-green.log.gz": {
+      "compressed_sha256": "7bbef0acfdb674cc5284512252ebc4b190ca4668beeb9c78cf6fbc0ac9283c05",
+      "uncompressed_bytes": 15294,
+      "uncompressed_sha256": "189706bba3faf5a9f335dfbc5d972890a647189ae41ab43fdeab74ee4301e9b5"
+    },
+    "parent-baseline.log.gz": {
+      "compressed_sha256": "a996046813e0a9bcbbd2276a52d080db65f291024e103f1920832bc5445c57cb",
+      "uncompressed_bytes": 98,
+      "uncompressed_sha256": "ace1989059c8d64a808b37446c07284eba044456221ac69321a6d93dc9b5a533"
+    },
+    "parent-red.log.gz": {
+      "compressed_sha256": "dea81d22bd242ffbdec4dc0656eb4b8fe621ee2ac7b920fef8c8b258dcd67e2a",
+      "uncompressed_bytes": 42136,
+      "uncompressed_sha256": "54c7ff18e8f6c21931def6c0e050641e58a11dde2e531a868b59a09b6570db9d"
+    },
+    "timing-green.log.gz": {
+      "compressed_sha256": "59f43872322c4e3ffbd64f59a58fcd7dc1561d56810dc3e649df3b314d7af322",
+      "uncompressed_bytes": 1182,
+      "uncompressed_sha256": "1b360a3bf8cc2a37ff1f1f1c72be63c44b49a5af1ba45be38de1e201cb5f2d76"
+    }
+  },
+  "parent_commit": "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94",
+  "producer_circuit_bundle_sha256": "8db728268d5c7d965fee200b72d1b8d99f1641756c5ce8ddc35dc25e7d787d33",
+  "producer_commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "scope": {
+    "independent_user_gain_proved": false,
+    "model_calls": 0,
+    "physical_cost_authenticated": false,
+    "production_activation": false,
+    "rust_workspace_executed": false,
+    "teacher_calls": 0,
+    "training_steps": 0,
+    "whole_repository_semantic_audit": false
+  },
+  "source_file_sha256": {
+    "scripts/dev_circuit_evaluation.py": "c1cfb5d1ec0d4d2e436838de256461442d45a17d865992fe6ad64fc075d05faa",
+    "scripts/test_dev_circuit_evaluation.py": "67bc8ecabff1e35b5a6f3abff4032082c360311f32b3e108cde38cd71f91319d"
+  }
+}
