@@ -1387,3 +1387,103 @@ block b0(v0:mutbuf,v1:u64,v2:u64)
   v55:u64 = bit.or(v53,v54)
   ret(v55)
 end
+fn rs_accumulate(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
+  v4:u64 = const() {"value":192}
+  v5:u64 = int.add.wrap(v2,v4)
+  v6:u64 = const() {"value":0}
+  v7:u64 = const() {"value":1208}
+  v8:u64 = call(v0,v1,v5,v6,v7) {"function":"ds_copy_context"}
+  v9:u64 = const() {"value":1280}
+  v10:u64 = const() {"value":32}
+  v11:u64 = call(v1,v9,v10) {"function":"tr_sha_update_work_full"}
+  v12:u64 = const() {"value":0}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 b1(v0,v1,v2,v3) b2(v0,v1,v2,v3)
+block b2(v14:mutbuf,v15:mutbuf,v16:u64,v17:u64)
+  v18:u64 = const() {"value":73}
+  ret(v18)
+block b1(v19:mutbuf,v20:mutbuf,v21:u64,v22:u64)
+  v23:u64 = const() {"value":0}
+  v24:u64 = const() {"value":192}
+  v25:u64 = int.add.wrap(v21,v24)
+  v26:u64 = const() {"value":1208}
+  v27:u64 = call(v20,v19,v23,v25,v26) {"function":"ds_copy_context"}
+  v28:u64 = const() {"value":1408}
+  v29:u64 = int.add.wrap(v21,v28)
+  v30:u64 = const() {"value":0}
+  v31:u64 = const() {"value":1208}
+  v32:u64 = call(v19,v20,v29,v30,v31) {"function":"ds_copy_context"}
+  v33:u64 = const() {"value":1280}
+  v34:u64 = const() {"value":32}
+  v35:u64 = call(v20,v33,v34) {"function":"tr_sha_update_work_full"}
+  v36:u64 = const() {"value":0}
+  v37:bool = compare.eq(v35,v36)
+  branch v37 b3(v19,v20,v21,v22) b4(v19,v20,v21,v22)
+block b4(v38:mutbuf,v39:mutbuf,v40:u64,v41:u64)
+  v42:u64 = const() {"value":73}
+  ret(v42)
+block b3(v43:mutbuf,v44:mutbuf,v45:u64,v46:u64)
+  v47:u64 = const() {"value":0}
+  v48:u64 = const() {"value":1408}
+  v49:u64 = int.add.wrap(v45,v48)
+  v50:u64 = const() {"value":1208}
+  v51:u64 = call(v44,v43,v47,v49,v50) {"function":"ds_copy_context"}
+  v52:u64 = const() {"value":0}
+  jump b5(v43,v44,v45,v46,v52)
+block b5(v53:mutbuf,v54:mutbuf,v55:u64,v56:u64,v57:u64)
+  v58:u64 = const() {"value":1}
+  v59:u64 = bit.and(v56,v58)
+  v60:u64 = const() {"value":0}
+  v61:bool = compare.ne(v59,v60)
+  branch v61 b6(v53,v54,v55,v56,v57) b7(v53,v54,v55,v56,v57)
+block b6(v62:mutbuf,v63:mutbuf,v64:u64,v65:u64,v66:u64)
+  v67:u64 = const() {"value":2624}
+  v68:u64 = int.add.wrap(v64,v67)
+  v69:u64 = const() {"value":32}
+  v70:u64 = int.mul.wrap(v66,v69)
+  v71:u64 = int.add.wrap(v68,v70)
+  v72:u64 = const() {"value":1312}
+  v73:u64 = const() {"value":32}
+  v74:u64 = call(v62,v63,v71,v72,v73) {"function":"rs_copy"}
+  v75:u64 = const() {"value":1312}
+  v76:u64 = const() {"value":1280}
+  v77:u64 = call(v63,v75,v76) {"function":"rs_node"}
+  v78:u64 = const() {"value":0}
+  v79:bool = compare.eq(v77,v78)
+  branch v79 b8(v62,v63,v64,v65,v66) b9(v62,v63,v64,v65,v66)
+block b9(v80:mutbuf,v81:mutbuf,v82:u64,v83:u64,v84:u64)
+  v85:u64 = const() {"value":73}
+  ret(v85)
+block b8(v86:mutbuf,v87:mutbuf,v88:u64,v89:u64,v90:u64)
+  v91:u64 = const() {"value":1168}
+  v92:u64 = const() {"value":1280}
+  v93:u64 = const() {"value":32}
+  v94:u64 = call(v87,v91,v92,v93) {"function":"rs_move"}
+  v95:u64 = const() {"value":2624}
+  v96:u64 = int.add.wrap(v88,v95)
+  v97:u64 = const() {"value":32}
+  v98:u64 = int.mul.wrap(v90,v97)
+  v99:u64 = int.add.wrap(v96,v98)
+  v100:u64 = const() {"value":32}
+  v101:usize = int.cast(v99) {"mode":"wrap"}
+  v102:usize = int.cast(v100) {"mode":"wrap"}
+  v103:u8 = const() {"value":0}
+  _ = buffer.fill_range(v86,v101,v102,v103)
+  v104:u64 = const() {"value":1}
+  v105:u64 = int.add.wrap(v90,v104)
+  v106:u64 = const() {"value":1}
+  v107:u64 = int.shr.checked(v89,v106)
+  jump b5(v86,v87,v88,v107,v105)
+block b7(v108:mutbuf,v109:mutbuf,v110:u64,v111:u64,v112:u64)
+  v113:u64 = const() {"value":1280}
+  v114:u64 = const() {"value":2624}
+  v115:u64 = int.add.wrap(v110,v114)
+  v116:u64 = const() {"value":32}
+  v117:u64 = int.mul.wrap(v112,v116)
+  v118:u64 = int.add.wrap(v115,v117)
+  v119:u64 = const() {"value":32}
+  v120:u64 = call(v109,v108,v113,v118,v119) {"function":"rs_copy"}
+  v121:u64 = const() {"value":0}
+  ret(v121)
+end
