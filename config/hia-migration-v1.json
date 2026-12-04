@@ -875,6 +875,17 @@
       ]
     },
     {
+      "id": "work/transcript-tile",
+      "node_integration_complete": false,
+      "scope": "Bounded W1 transcript tile arithmetic and full canonical fragment; separately verified against original Rust, not selected by the verifier or service confirmation.",
+      "source": "hia/src/work/transcript_tile.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_w1_transcript_tile.py",
+        "hia/tests/check_w1_transcript_tile_archive.py"
+      ]
+    },
+    {
       "id": "work/verify",
       "node_integration_complete": false,
       "scope": "complete deterministic non-cancelling PNW1 relation kernel",
@@ -5464,6 +5475,7 @@
         "work/encoding",
         "work/field",
         "work/matrix",
+        "work/transcript-tile",
         "work/verify",
         "crypto/sha256",
         "crypto/sha256_arena",
