@@ -19,7 +19,7 @@ DOMAIN_PINS={
     "trnm-pon-node/src/lib.rs":"baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     "trnm-pon-node/src/pq_application_v6.rs":"d782595915da93128ecf71cfd8f5a8a3a906f7f4e108d72d34b5299490b30499",
     "trnm-protocol/src/pon_wire.rs":"ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
-    "trnm-crypto-primitives/src/pon_work.rs":"7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e",
+    "trnm-crypto-primitives/src/pon_work.rs":"4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d",
 }
 MIN,MAX,CAP=49508,1048576,800000
 
