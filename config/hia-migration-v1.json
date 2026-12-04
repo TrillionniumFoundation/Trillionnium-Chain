@@ -4563,6 +4563,17 @@
       ]
     },
     {
+      "id": "worker-agent/workflow-pull-task-line",
+      "node_integration_complete": false,
+      "scope": "Native Worker pull-task display line for a bounded u64 frame, verified with ordinary original CLI and both isolated candidate backends. Rust retains persistence and dispatch.",
+      "source": "hia/src/worker_agent/workflow_pull_task_line.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_workflow_pull_task_line.py",
+        "hia/tests/check_worker_workflow_pull_task_cli.py"
+      ]
+    },
+    {
       "id": "worker-agent/adapter-error-truncate",
       "node_integration_complete": false,
       "scope": "Private pure typed UTF-8 diagnostic truncation of retained Worker adapter text by Unicode scalar count, exact original suffix bytes. No subprocess, shell, policy, environment or log destination.",
