@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-sqlite-held-node-margin-v1
+# HIA component coverage plan: split-checkpoint-model-history-margin-v1
 on:
   pull_request:
   push:
@@ -118,12 +118,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -131,13 +126,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         env:
           HIA_CONTROL_GUARD_OUTPUT: ${{ runner.temp }}/hia-control-guard-original
@@ -197,12 +186,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -210,13 +194,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         env:
           HIA_CONTROL_PLANE_OUTPUT: ${{ runner.temp }}/hia-control-plane-original
@@ -312,12 +290,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -325,13 +298,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -381,12 +348,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -394,13 +356,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -450,12 +406,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -463,13 +414,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -519,12 +464,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -532,13 +472,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -588,12 +522,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -601,13 +530,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -657,12 +580,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -670,13 +588,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -726,12 +638,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -739,13 +646,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -758,6 +659,180 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hia-components-general-checkpoint-activation-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+  native-components-general-checkpoint-values:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_component_policies.sh
+      - name: Fetch the unchanged locked dependencies for every offline general reference
+        run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Prepare exact original M06 and M09 (General only)
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
+      - name: Execute every assigned native HIA and independent reference case
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-checkpoint-values --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-general-checkpoint-values-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+  native-components-general-model-node-values:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_component_policies.sh
+      - name: Fetch the unchanged locked dependencies for every offline general reference
+        run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Prepare exact original M06 and M09 (General only)
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
+      - name: Execute every assigned native HIA and independent reference case
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-model-node-values --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-general-model-node-values-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+  native-components-general-node-history-owner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_component_policies.sh
+      - name: Fetch the unchanged locked dependencies for every offline general reference
+        run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Prepare exact original M06 and M09 (General only)
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
+      - name: Execute every assigned native HIA and independent reference case
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-node-history-owner --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-general-node-history-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/hia-observations/
             ${{ runner.temp }}/hia-bootstrap/bootstrap.json
@@ -795,12 +870,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -808,13 +878,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -864,12 +928,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -877,13 +936,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -933,12 +986,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -946,13 +994,7 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Prepare exact original M06 and M09 (General only)
-        run: |
-          set -euo pipefail
-          python3 -B -m scripts.ci.prepare_original_m06_m09_oracles \
-            --general-cargo-events "$RUNNER_TEMP/original-rust-build.jsonl" \
-            --general-target "$RUNNER_TEMP/original-rust-values" \
-            --output "$RUNNER_TEMP/m06-m09-original-oracles" \
-            --github-env "$GITHUB_ENV"
+        run: source scripts/ci/prepare_original_m06_m09_components.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -1002,12 +1044,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1074,12 +1111,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1135,12 +1167,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1196,12 +1223,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1257,12 +1279,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1318,12 +1335,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1379,12 +1391,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1442,12 +1449,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1570,12 +1572,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1654,12 +1651,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1791,12 +1783,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -1947,12 +1934,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -2036,12 +2018,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
@@ -2202,7 +2179,7 @@ jobs:
           retention-days: 30
 
   native-components-readback:
-    needs: [native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-sqlite-held-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
+    needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-sqlite-held-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2211,6 +2188,9 @@ jobs:
         shell: bash
         working-directory: chain
     env:
+      TRNM_COMPONENT_GENERAL_CHECKPOINT_VALUES_RESULT: ${{ needs.native-components-general-checkpoint-values.result }}
+      TRNM_COMPONENT_GENERAL_MODEL_NODE_VALUES_RESULT: ${{ needs.native-components-general-model-node-values.result }}
+      TRNM_COMPONENT_GENERAL_NODE_HISTORY_OWNER_RESULT: ${{ needs.native-components-general-node-history-owner.result }}
       TRNM_COMPONENT_GENERAL_A_RESULT: ${{ needs.native-components.result }}
       TRNM_COMPONENT_GENERAL_B_RESULT: ${{ needs.native-components-general-b.result }}
       TRNM_COMPONENT_GENERAL_DA_RESULT: ${{ needs.native-components-general-da.result }}
@@ -2300,6 +2280,21 @@ jobs:
         with:
           name: hia-components-general-checkpoint-activation-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/component-general-checkpoint-activation-download
+      - name: Download complete general-checkpoint-values partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-general-checkpoint-values-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-general-checkpoint-values-download
+      - name: Download complete general-model-node-values partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-general-model-node-values-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-general-model-node-values-download
+      - name: Download complete general-node-history-owner partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-general-node-history-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-general-node-history-owner-download
       - name: Download complete general-node-history partition from this run and attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
@@ -2384,7 +2379,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-sqlite-held-node-margin-v1 \
+            --partition-plan split-checkpoint-model-history-margin-v1 \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
@@ -2395,6 +2390,9 @@ jobs:
             --general-da-tensor "$RUNNER_TEMP/component-general-da-tensor-download" \
             --general-da-tensor-readback "$RUNNER_TEMP/component-general-da-tensor-readback-download" \
             --general-checkpoint-activation "$RUNNER_TEMP/component-general-checkpoint-activation-download" \
+            --general-checkpoint-values "$RUNNER_TEMP/component-general-checkpoint-values-download" \
+            --general-model-node-values "$RUNNER_TEMP/component-general-model-node-values-download" \
+            --general-node-history-owner "$RUNNER_TEMP/component-general-node-history-owner-download" \
             --general-node-history "$RUNNER_TEMP/component-general-node-history-download" \
             --general-cell-values "$RUNNER_TEMP/component-general-cell-values-download" \
             --general-da-cell-cache "$RUNNER_TEMP/component-general-da-cell-cache-download" \
@@ -2455,12 +2453,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Execute finite native Linux controls and retain open owner gates
@@ -2521,12 +2514,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Refuse resource production controller and trace boundary violations
@@ -2635,12 +2623,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compare all scheduler strategies with the original Rust implementation
@@ -2762,12 +2745,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Qualify complete classical frames against original Node functions
@@ -2820,12 +2798,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Qualify typed Delta staging against original Node and SQLite
@@ -2877,12 +2850,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Observe private stack erasure and actual cleanup failures
@@ -2937,12 +2905,7 @@ jobs:
             tests
             formal
       - name: Bind exact source and finite migration scope
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source.json"
-          bash scripts/project-preflight.sh --audit
-          python3 hia/tools/check_migration.py
-          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compare complete default Settings with the original public constructor

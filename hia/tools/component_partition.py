@@ -33,9 +33,11 @@ MARGIN_PLAN = "split-da-settlement-margin-v1"
 LATE_SETTLEMENT_PLAN = "split-late-settlement-margin-v1"
 DA_CELL_CONTENT_PLAN = "split-da-cell-content-margin-v1"
 SQLITE_HELD_NODE_PLAN = "split-sqlite-held-node-margin-v1"
+RUNTIME_MARGIN_PLAN = "split-checkpoint-model-history-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
-         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN, SQLITE_HELD_NODE_PLAN)
+         RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN,
+         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -85,6 +87,14 @@ SQLITE_HELD_NODE_SHARDS = (*MARGIN_SHARDS, SQLITE_HELD_NODE_SHARD)
 SQLITE_HELD_NODE_GROUPS = (*SQLITE_HELD_NODE_SHARDS, *SPLIT_GROUPS[1:])
 SQLITE_HELD_NODE_SCHEMA = "trnm.hia.component-test-partition.v19"
 SQLITE_HELD_NODE_MODULE = "test_sqlite_node_lock_handoff"
+RUNTIME_MARGIN_MOVES = (
+    ("general-checkpoint-values", "general-a"),
+    ("general-model-node-values", "general-b"),
+    ("general-node-history-owner", "general-node-history"),
+)
+RUNTIME_MARGIN_SHARDS = (*SQLITE_HELD_NODE_SHARDS, *(new for new, _ in RUNTIME_MARGIN_MOVES))
+RUNTIME_MARGIN_GROUPS = (*RUNTIME_MARGIN_SHARDS, *SPLIT_GROUPS[1:])
+RUNTIME_MARGIN_SCHEMA = "trnm.hia.component-test-partition.v20"
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -100,6 +110,7 @@ MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {MARGIN_PLAN}"
 LATE_SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {LATE_SETTLEMENT_PLAN}"
 DA_CELL_CONTENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_CELL_CONTENT_PLAN}"
 SQLITE_HELD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_HELD_NODE_PLAN}"
+RUNTIME_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RUNTIME_MARGIN_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -189,6 +200,42 @@ DA_CELL_CONTENT_MODULES = frozenset((
     "test_da_cell_content_manifest_observe",
     "test_da_cell_content_manifest_value",
 ))
+# Exact 987491fc push jobs 144152579937 / 144152580615 and PR job
+# 144165472150 completed their 167 / 327 / 24 methods but exhausted the
+# unchanged 20-minute total job budget. Move only these measured whole
+# modules (about 550 / 339 / 418 s); preserve future-module ownership.
+RUNTIME_MARGIN_MODULES = {
+    "general-checkpoint-values": frozenset((
+        "test_checkpoint_tile_assemble",
+        "test_checkpoint_tile_checkpoint_extract",
+        "test_checkpoint_tile_context_binding",
+        "test_checkpoint_tile_descriptor_value",
+        "test_checkpoint_tile_model_binding",
+        "test_checkpoint_tile_model_numeric",
+        "test_checkpoint_tile_policy_value",
+        "test_checkpoint_tile_quantize",
+        "test_checkpoint_tile_tensor_header",
+    )),
+    "general-model-node-values": frozenset((
+        "test_model_source_revision",
+        "test_model_source_v6_values",
+        "test_model_tasks_root",
+        "test_node_admission_readback",
+        "test_node_delta_cli",
+        "test_node_resource_profile",
+        "test_node_resource_request",
+        "test_node_resource_snapshot_fold",
+        "test_node_resource_vector",
+        "test_node_settings",
+        "test_node_settings_memory",
+    )),
+    "general-node-history-owner": frozenset((
+        "test_node_history_persistent_full_owner",
+        "test_node_history_persistent_state_merge_head",
+        "test_node_history_reorg_lifecycle_live",
+        "test_node_history_reorg_lifecycle_selection",
+    )),
+}
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -201,7 +248,8 @@ def groups_for(plan):
             TENSOR_READBACK_PLAN: TENSOR_READBACK_GROUPS,
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
             MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
-            DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS}[plan]
+            DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS,
+            RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -214,7 +262,8 @@ def source_plan(root):
                    [STATE_IMPORT_TRACKED_LINE], [DA_TRACKED_LINE], [WORKER_TRACKED_LINE],
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
-                   [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE]),
+                   [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE],
+                   [RUNTIME_MARGIN_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -229,7 +278,8 @@ def source_plan(root):
             (MARGIN_TRACKED_LINE,): MARGIN_PLAN,
             (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN,
             (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN,
-            (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN}[tuple(lines)]
+            (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN,
+            (RUNTIME_MARGIN_TRACKED_LINE,): RUNTIME_MARGIN_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -273,6 +323,12 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == RUNTIME_MARGIN_PLAN:
+        previous = group_for(identifier, SQLITE_HELD_NODE_PLAN)
+        for receiver, donor in RUNTIME_MARGIN_MOVES:
+            if previous == donor and module in RUNTIME_MARGIN_MODULES[receiver]:
+                return receiver
+        return previous
     if plan == SQLITE_HELD_NODE_PLAN:
         previous = group_for(identifier, DA_CELL_CONTENT_PLAN)
         if previous == RELEASE_SQLITE_SHARD and module == SQLITE_HELD_NODE_MODULE:
@@ -368,7 +424,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        MARGIN_PLAN: MARGIN_SCHEMA,
                        LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA,
                        DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA,
-                       SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA}[plan],
+                       SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
+                       RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

@@ -30,6 +30,9 @@ ORIGINAL_RUST_PREP_JOBS = {
     "native-components-general-da-tensor-readback",
     "native-components-general-checkpoint-activation",
     "native-components-general-node-history",
+    "native-components-general-checkpoint-values",
+    "native-components-general-model-node-values",
+    "native-components-general-node-history-owner",
     "native-components-general-cell-values",
     "native-components-general-da-cell-cache",
     "native-components-general-c",
@@ -42,6 +45,20 @@ ORIGINAL_RUST_PREP_JOBS = {
     "native-components-bench",
 }
 LOCKED_RUST_FETCH = "scripts/ci/fetch_original_rust_component_inputs.sh"
+SOURCE_BIND_HELPER = "scripts/ci/bind_native_component_source.sh"
+M06_M09_HELPER = "scripts/ci/prepare_original_m06_m09_components.sh"
+SOURCE_BIND_JOBS = ORIGINAL_RUST_PREP_JOBS | {
+    "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
+    "native-components-state-root", "native-components-research", "native-platform",
+    "native-host", "native-executor", "native-transport", "native-node-delta",
+    "native-response", "native-node-settings",
+}
+M06_M09_JOBS = ORIGINAL_RUST_PREP_JOBS - {
+    "native-components-general-c", "native-components-general-release-sqlite",
+    "native-components-general-sqlite-held-node", "native-components-general-settlement",
+    "native-components-general-settlement-held-replay", "native-components-general-state-import",
+    "native-components-general-worker", "native-components-bench",
+}
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
 BOOTSTRAP = re.compile(
@@ -67,6 +84,9 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-components-general-da-tensor-readback",
     "native-components-general-checkpoint-activation",
     "native-components-general-node-history",
+    "native-components-general-checkpoint-values",
+    "native-components-general-model-node-values",
+    "native-components-general-node-history-owner",
     "native-components-general-cell-values",
     "native-components-general-da-cell-cache",
     "native-components-general-c",
@@ -198,6 +218,79 @@ class BootstrapGuards(unittest.TestCase):
         self.assertEqual(+observed, Counter(ORIGINAL_RUST_PREP_JOBS))
         self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_PREP), len(ORIGINAL_RUST_PREP_JOBS))
         subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_PREP)], check=True, timeout=8)
+
+    def test_shared_source_and_m06_m09_steps_keep_exact_jobs_and_order(self):
+        headers = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
+        for helper, expected in ((SOURCE_BIND_HELPER, SOURCE_BIND_JOBS), (M06_M09_HELPER, M06_M09_JOBS)):
+            observed = Counter()
+            step = f"        run: source {helper}\n"
+            for index, header in enumerate(headers):
+                end = headers[index + 1].start() if index + 1 < len(headers) else len(self.workflow_text)
+                body = self.workflow_text[header.end():end]
+                observed[header.group("job")] += body.count(step)
+                if step in body:
+                    self.assertNotIn("continue-on-error:", body)
+                    if helper == SOURCE_BIND_HELPER:
+                        self.assertLess(body.index(step), body.index("Bootstrap and self-reproduce"))
+                    else:
+                        self.assertLess(body.index(LOCKED_RUST_FETCH), body.index(step))
+                        self.assertLess(body.index(step), body.index("qualify.py --require-rust-oracle"))
+            self.assertEqual(+observed, Counter(expected))
+            self.assertEqual(self.workflow_text.count(helper), len(expected))
+            subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
+
+    def test_shared_admission_and_oracle_helpers_preserve_failure_and_arguments(self):
+        with tempfile.TemporaryDirectory(prefix="native inputs ") as tmp:
+            root = Path(tmp)
+            capture, env_file = root / "calls.jsonl", root / "github.env"
+            # These executables observe the helper protocol, not any compiler
+            # or source admission outcome. Native execution uses the real jobs.
+            mock_source = (
+                f"#!{sys.executable}\n"
+                "import json, os, sys\n"
+                "from pathlib import Path\n"
+                "with open(os.environ['CALL_CAPTURE'], 'a') as stream:\n"
+                "    stream.write(json.dumps([Path(sys.argv[0]).name, *sys.argv[1:]]) + '\\n')\n"
+                "raise SystemExit(23 if os.environ.get('FAIL_ARGUMENT') in sys.argv[1:] else 0)\n"
+            )
+            for executable in ("python3", "bash"):
+                mock = root / executable
+                mock.write_text(mock_source)
+                mock.chmod(0o700)
+            env = {**os.environ, "PATH": str(root), "CALL_CAPTURE": str(capture),
+                   "TRNM_EXPECTED_SOURCE_SHA": "a" * 40, "RUNNER_TEMP": str(root),
+                   "GITHUB_WORKSPACE": str(root / "workspace with spaces"), "GITHUB_ENV": str(env_file)}
+            source_calls = [
+                ["python3", "scripts/ci/verify_ci_source.py", "--kind", "head", "--expected-head", "a" * 40,
+                 "--output", str(root / "hia-observations/source.json")],
+                ["bash", "scripts/project-preflight.sh", "--audit"],
+                ["python3", "hia/tools/check_migration.py"],
+            ]
+            oracle_calls = [["python3", "-B", "-m", "scripts.ci.prepare_original_m06_m09_oracles",
+                             "--general-cargo-events", str(root / "original-rust-build.jsonl"),
+                             "--general-target", str(root / "original-rust-values"),
+                             "--output", str(root / "m06-m09-original-oracles"),
+                             "--github-env", str(env_file)]]
+            for helper, expected in ((SOURCE_BIND_HELPER, source_calls), (M06_M09_HELPER, oracle_calls)):
+                failures = [None, *(row[1] if row[0] == "bash" or row[1] != "-B" else row[3]
+                                    for row in expected)]
+                for failed in failures:
+                    with self.subTest(helper=helper, failed=failed):
+                        capture.write_text("")
+                        env_file.write_text("prior=kept\n")
+                        result = subprocess.run(
+                            ["/bin/bash", "-c", 'source "$1"; printf "finished\\n"', "helper", str(ROOT / helper)],
+                            cwd=ROOT, env={**env, "FAIL_ARGUMENT": failed or "no-command-matches"},
+                            capture_output=True, text=True, check=False, timeout=8,
+                        )
+                        calls = [json.loads(line) for line in capture.read_text().splitlines()]
+                        limit = next((i + 1 for i, row in enumerate(expected) if failed in row), len(expected))
+                        self.assertEqual(calls, expected[:limit])
+                        self.assertEqual(result.returncode, 23 if failed else 0, result.stderr)
+                        self.assertEqual(result.stdout, "" if failed else "finished\n")
+                        appended = (f"HIA_TOOLCHAIN_ROOT={env['GITHUB_WORKSPACE']}/hia-toolchain\n"
+                                    if helper == SOURCE_BIND_HELPER and failed is None else "")
+                        self.assertEqual(env_file.read_text(), "prior=kept\n" + appended)
 
     def test_same_exact_locked_rust_fetch_after_reference_preparation(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))

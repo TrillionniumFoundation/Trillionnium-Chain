@@ -82,6 +82,11 @@ DA_CELL_CONTENT_IDS = MARGIN_IDS + [
 ]
 SQLITE_HELD_ID = 'hia.tests.test_sqlite_node_lock_handoff.SqliteNodeLockHandoff.test_original_open_description_holds_native_acquired_lock'
 SQLITE_HELD_IDS = DA_CELL_CONTENT_IDS + [SQLITE_HELD_ID]
+RUNTIME_MARGIN_IDS = SQLITE_HELD_IDS + [
+    "hia.tests.test_checkpoint_tile_context_binding.Example.test_original",
+    "hia.tests.test_model_tasks_root.Example.test_original",
+    "hia.tests.test_node_history_persistent_full_owner.Example.test_original",
+]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
                  part.STATE_IMPORT_PLAN: STATE_IMPORT_IDS, part.DA_PLAN: DA_IDS,
@@ -92,7 +97,8 @@ PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.MARGIN_PLAN: MARGIN_IDS,
                  part.LATE_SETTLEMENT_PLAN: MARGIN_IDS,
                  part.DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_IDS,
-                 part.SQLITE_HELD_NODE_PLAN: SQLITE_HELD_IDS}
+                 part.SQLITE_HELD_NODE_PLAN: SQLITE_HELD_IDS,
+                 part.RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -200,6 +206,8 @@ class ComponentPartitions(unittest.TestCase):
         for name in (
             "config/hia-migration-v1.json",
             "rust-toolchain.toml",
+            "scripts/ci/bind_native_component_source.sh",
+            "scripts/ci/prepare_original_m06_m09_components.sh",
             "trillionnium/crates/trnm-worker-agent/src/audit_render.rs",
             "trillionnium/crates/trnm-worker-agent/src/audit.rs",
             "trillionnium/crates/trnm-worker-agent/src/main.rs",
@@ -358,7 +366,7 @@ class ComponentPartitions(unittest.TestCase):
         jobs = {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
                 for index, match in enumerate(headers)}
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.SQLITE_HELD_NODE_GROUPS}
+                    for group in part.RUNTIME_MARGIN_GROUPS}
         for group, name in expected.items():
             job = jobs[name]
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
@@ -389,15 +397,15 @@ class ComponentPartitions(unittest.TestCase):
             self.assertNotIn("archive_ci_evidence.py", shard)
             self.assertIn("run: bash scripts/ci/fetch_original_rust_component_inputs.sh", shard)
         for shard in (general, general_b, da):
-            self.assertIn("prepare_original_m06_m09_oracles", shard)
+            self.assertIn("prepare_original_m06_m09_components.sh", shard)
             self.assertNotIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", shard)
-        self.assertNotIn("prepare_original_m06_m09_oracles", general_c)
+        self.assertNotIn("prepare_original_m06_m09_components.sh", general_c)
         self.assertIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", general_c)
         self.assertIn("TRNM_HIA_TASK_METADATA_ARTIFACT_DIR", general_c)
         self.assertNotIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", settlement)
         self.assertNotIn("TRNM_HIA_TASK_METADATA_ARTIFACT_DIR", settlement)
         self.assertNotIn("hia-task-metadata-boundaries", settlement)
-        self.assertNotIn("prepare_original_m06_m09_oracles", settlement)
+        self.assertNotIn("prepare_original_m06_m09_components.sh", settlement)
         c_base = general_c.split("      - name: Execute every assigned native HIA", 1)[0]
         settlement_base = settlement.split("      - name: Execute every assigned native HIA", 1)[0]
         self.assertEqual(c_base.replace("  native-components-general-c:",
@@ -405,7 +413,14 @@ class ComponentPartitions(unittest.TestCase):
         # Same untouched original setup, gates and evidence contract as the
         # established Settlement split apart from the shard/artifact name.
         self.assertEqual(settlement.replace("general-settlement", "general-state-import"), state_import)
-        self.assertEqual(settlement.replace("general-settlement", "general-worker"), worker)
+        worker_cli = (
+            "      - name: Compare ordinary Worker CLI command previews against the frozen original\n"
+            "        run: bash scripts/ci/qualify_original_worker_display_cli.sh\n"
+        )
+        worker_expected = settlement.replace("general-settlement", "general-worker").replace(
+            "      - name: Verify candidate sources remained unchanged\n",
+            worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1)
+        self.assertEqual(worker_expected, worker)
         self.assertEqual(settlement.replace("general-settlement", part.RELEASE_SQLITE_SHARD), release_sqlite)
         self.assertEqual(release_sqlite.replace(part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD),
                          jobs[expected[part.SQLITE_HELD_NODE_SHARD]])
@@ -417,7 +432,7 @@ class ComponentPartitions(unittest.TestCase):
         self.assertIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", general_c)
         self.assertNotIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", release_sqlite)
         for sidecar in ("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", "TRNM_HIA_TASK_METADATA_ARTIFACT_DIR",
-                        "hia-task-metadata-boundaries", "prepare_original_m06_m09_oracles"):
+                        "hia-task-metadata-boundaries", "prepare_original_m06_m09_components.sh"):
             self.assertNotIn(sidecar, worker)
         # Exact same original Rust preparation and ordinary component
         # evidence as B; specialization only removes B's unrelated evidence
@@ -428,7 +443,8 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(body.replace("general-b", "general-da"), da)
         for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD,
                       part.DA_BEP52_SHARD,
-                      *(new for new, _ in part.REPEAT_TIMEOUT_MOVES)):
+                      *(new for new, _ in part.REPEAT_TIMEOUT_MOVES),
+                      *(new for new, _ in part.RUNTIME_MARGIN_MOVES)):
             self.assertEqual(da.replace("general-da", group), jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
@@ -450,14 +466,14 @@ class ComponentPartitions(unittest.TestCase):
         reader = jobs["native-components-readback"]
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(len(needs), 25)
-        self.assertIn(" --partition-plan split-sqlite-held-node-margin-v1 ", reader)
-        self.assertEqual(part.source_plan(root), part.SQLITE_HELD_NODE_PLAN)
+        self.assertEqual(len(needs), 28)
+        self.assertIn(" --partition-plan split-checkpoint-model-history-margin-v1 ", reader)
+        self.assertEqual(part.source_plan(root), part.RUNTIME_MARGIN_PLAN)
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
                            part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
                            part.HEAVY_COMPONENT_PLAN, part.TENSOR_READBACK_PLAN, part.REPEAT_TIMEOUT_PLAN,
                            part.RELEASE_SQLITE_PLAN, part.MARGIN_PLAN, part.LATE_SETTLEMENT_PLAN,
-                           part.DA_CELL_CONTENT_PLAN):
+                           part.DA_CELL_CONTENT_PLAN, part.SQLITE_HELD_NODE_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -638,7 +654,7 @@ class ComponentPartitions(unittest.TestCase):
         self._verify_live_sqlite_held_disjoint_exact_inventory(ids, root)
 
     def _verify_live_sqlite_held_disjoint_exact_inventory(self, ids, root):
-        plan = part.source_bound_plan(root, part.SQLITE_HELD_NODE_PLAN)
+        plan = part.SQLITE_HELD_NODE_PLAN  # Retain the previous exact split.
         prior = part.DA_CELL_CONTENT_PLAN
         donor, held = part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD
         old = {g: part.descriptor(ids, g, prior)["selected_tests"] for g in part.groups_for(prior)}
@@ -656,6 +672,36 @@ class ComponentPartitions(unittest.TestCase):
         old[donor].remove(SQLITE_HELD_ID)
         old[held] = [SQLITE_HELD_ID]
         self.assertEqual(new, old)
+
+    def test_runtime_margin_moves_only_complete_measured_modules(self):
+        root = Path(__file__).resolve().parents[2]
+        ids = [case.id() for case in part.flatten(unittest.defaultTestLoader.discover(
+            str(root / "hia/tests"), pattern="test_*.py", top_level_dir=str(root)))]
+        plan = part.source_bound_plan(root, part.RUNTIME_MARGIN_PLAN)
+        prior = part.SQLITE_HELD_NODE_PLAN
+        before = {g: part.descriptor(ids, g, prior)["selected_tests"] for g in part.groups_for(prior)}
+        after = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.groups_for(plan)}
+        self.assertEqual(len(after), len(before) + 3)
+        for receiver, donor in part.RUNTIME_MARGIN_MOVES:
+            moved = [case for case in ids if case.split(".")[2] in part.RUNTIME_MARGIN_MODULES[receiver]]
+            self.assertTrue(moved)
+            self.assertEqual({case.split(".")[2] for case in moved}, part.RUNTIME_MARGIN_MODULES[receiver])
+            self.assertEqual(after[receiver], sorted(moved))
+            self.assertEqual(set(before[donor]) - set(after[donor]), set(moved))
+            self.assertTrue(after[donor])
+            before[donor] = [case for case in before[donor] if case not in moved]
+            before[receiver] = sorted(moved)
+            self.assertEqual(ci.qualify.rust_oracle_names(receiver), ci.qualify.RUST_ORACLES)
+            self.assertNotIn(receiver, part.SHA_WORD_GROUPS)
+            for module in part.RUNTIME_MARGIN_MODULES[receiver]:
+                future = "hia.tests." + module + "_future.Example.test_original"
+                self.assertEqual(part.group_for(future, plan), part.group_for(future, prior))
+        self.assertEqual(after, before)
+        self.assertEqual(part.descriptor(ids, "all", prior)["discovered_sha256"],
+                         part.descriptor(ids, "all", plan)["discovered_sha256"])
+        observed = [case for group in after.values() for case in group]
+        self.assertEqual(sorted(observed), sorted(ids))
+        self.assertEqual(len(observed), len(set(observed)))
 
     def test_complete_ml_dsa_and_its_integrity_roster_have_one_explicit_partition(self):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",
@@ -1568,6 +1614,58 @@ class ComponentReadback(unittest.TestCase):
                 for status in ("cancelled", "failure", "skipped", ""):
                     with self.assertRaisesRegex(ValueError, "must succeed: " + group):
                         ci.validate_job_results({**statuses, key: status}, plan)
+
+    def test_runtime_margin_requires_all_donors_receivers_and_exact_attempt(self):
+        plan = part.RUNTIME_MARGIN_PLAN
+        prior = part.SQLITE_HELD_NODE_PLAN
+        groups = part.groups_for(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = {g: self.make_bundle(root / "current", g, plan) for g in groups}
+
+            def verify(bundles):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, RUNTIME_MARGIN_IDS,
+                                     COMPILER, "f" * 40, plan)
+
+            result = verify(paths)
+            self.assertEqual(result["schema"], ci.RUNTIME_MARGIN_SCHEMA)
+            statuses = {"TRNM_COMPONENT_" + g.upper().replace("-", "_") + "_RESULT": "success"
+                        for g in groups}
+            ci.validate_job_results(statuses, plan)
+            for receiver, donor in part.RUNTIME_MARGIN_MOVES:
+                historical = self.make_bundle(root / "prior", donor, prior)
+                with self.assertRaises(ValueError):
+                    verify({**paths, donor: historical})
+                for group, other in ((donor, receiver), (receiver, donor)):
+                    with self.subTest(group=group):
+                        alternate = self.make_bundle(root / ("alternate-" + group), group, plan)
+                        report = alternate / "hia-observations/qualification.json"
+                        value = json.loads(report.read_text())
+                        value["lineage"]["attempt"] = 2
+                        report.write_text(json.dumps(value))
+                        for bad in ({g: p for g, p in paths.items() if g != group},
+                                    {**paths, group: alternate}, {**paths, group: paths[other]}):
+                            with self.assertRaises(ValueError):
+                                verify(bad)
+                        key = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+                        with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                            ci.validate_job_results({k: v for k, v in statuses.items() if k != key}, plan)
+                        for status in ("cancelled", "failure", "skipped", ""):
+                            with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                                ci.validate_job_results({**statuses, key: status}, plan)
+                        # A matching lineage cannot disguise a missing or repeated method.
+                        good = json.loads((paths[group] / "hia-observations/qualification.json").read_text())
+                        for key in ("started_tests", "finished_tests"):
+                            for duplicate in (False, True):
+                                tampered = copy.deepcopy(good)
+                                rows = tampered["test_partition"][key]
+                                if duplicate:
+                                    rows.append(rows[0])
+                                else:
+                                    rows.pop()
+                                report.write_text(json.dumps(tampered))
+                                with self.assertRaises(ValueError):
+                                    verify({**paths, group: alternate})
 
     def test_coherent_wrong_producer_trees_cannot_replace_consumer_tree(self):
         with tempfile.TemporaryDirectory() as tmp:
