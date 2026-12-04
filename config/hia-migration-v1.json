@@ -5031,6 +5031,17 @@
         "hia/tests/test_slh_dsa_sha2_256s.py",
         "hia/tests/rust_slh_dsa_sha2_256s_reference.rs"
       ]
+    },
+    {
+      "id": "release-bundle/root-state-codec-v3",
+      "node_integration_complete": false,
+      "scope": "Complete original RootStateV3 untrusted canonical value projection and checkpoint: policy, 128-entry nonce/revoked/intent bounds, all retained intent and four approver bytes, full u64 metadata and complete 2189443-byte maximum state. Canonicalize unique input collections or validate ordering, hash one private full buffer before returning a bounded observation window. No public decoder, authenticated state restoration, signature authorization or production routing.",
+      "source": "hia/src/release_bundle/root_state_codec_v3.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_root_state_codec.py",
+        "hia/tests/rust_root_state_codec_reference.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5395,7 +5406,8 @@
         "release-bundle/sbom-digest",
         "release-bundle/sha512-transcript-bootstrap",
         "release-bundle/unsigned-candidate",
-        "release-bundle/unsigned-prefix"
+        "release-bundle/unsigned-prefix",
+        "release-bundle/root-state-codec-v3"
       ],
       "legacy_path": "trillionnium/crates/trnm-release-bundle",
       "module": "M15",
@@ -7452,6 +7464,20 @@
         "hia/platform/state_import_rows/qualify.py",
         "hia/platform/state_import_rows/rust_reference.rs",
         "hia/tests/test_state_import_rows_owner.py"
+      ]
+    },
+    {
+      "id": "state_import/sqlite-handoff-transitions",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native DurableInstall, ReadbackCas, Cutover and RollbackReadiness transactions over reviewed disposable held SQLite records, reusing the canonical fenced owner: exact 240-byte CAS, complete 376/176/99-byte payloads, revision/digest binding, BEGIN IMMEDIATE, COMMIT, WAL checkpoint, fsync, cold readback and final close. Actual malformed framing, I/O faults, blocked writers and SIGKILL cuts remain mandatory. No finality, external installed-owner, cutover signatures or readiness authority is minted.",
+      "sources": [
+        "hia/platform/state_import_sqlite/handoff_transition.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_state_import_sqlite_handoff_transition.py",
+        "hia/tests/rust_state_import_handoff_transition_reference.rs",
+        "hia/platform/state_import_sqlite/handoff_transition_host.py"
       ]
     }
   ],

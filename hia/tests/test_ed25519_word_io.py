@@ -180,8 +180,9 @@ def before_work(row):
 
 class Ed25519WordIoTests(unittest.TestCase):
     def test_full_width_memory_and_partial_traps_match_frozen_helpers(self):
-        from hia.tools import toolchain
+        from hia.tools import qualify, toolchain
 
+        source_inputs = qualify.sources()
         frozen = json.loads(ORIGINAL.read_bytes())
         self.assertEqual(set(frozen), {"schema", "source"})
         self.assertEqual(frozen["schema"], "trnm.hia.ed25519-word-io-frozen-helpers.v1")
@@ -194,16 +195,17 @@ class Ed25519WordIoTests(unittest.TestCase):
             with tempfile.TemporaryDirectory(prefix="trnm-ed-word-io-") as temporary:
                 root = Path(temporary)
                 (root / "src").mkdir()
+                (root / "src/crypto").mkdir()
                 for label in ("frozen", "current"):
                     entry = root / "src" / (label + ".hepta")
                     if label == "frozen":
                         entry.write_bytes(ENTRY.encode()+original)
                         includes = {}
                     else:
-                        dependency = root / "src/ed25519_group.hepta"
+                        dependency = root / "src/crypto/ed25519_group.hepta"
                         dependency.write_bytes(current)
                         entry.write_text(ENTRY)
-                        includes = {"src/current.hepta": [{"source": "src/ed25519_group.hepta",
+                        includes = {"src/current.hepta": [{"source": "src/crypto/ed25519_group.hepta",
                                                          "functions": list(FUNCTIONS)}]}
                     (root / "components.json").write_text(json.dumps({
                         "schema": "trnm.hia.component-includes.v1", "includes": includes}))
@@ -211,6 +213,11 @@ class Ed25519WordIoTests(unittest.TestCase):
                         native = NativeModule(entry, byte_exports=("f0",),
                                               backend=backend, fixture_owner=Path(__file__))
                     with native:
+                        # Exercise the same provenance capture as the complete
+                        # CI qualifier, including the real canonical dependency.
+                        build = qualify.native_build_record(native, source_inputs)
+                        self.assertEqual(build["generated_fixture"]["owner"],
+                                         "hia/tests/test_ed25519_word_io.py")
                         request = {"library": str(native.library), "sha256": native.artifact_sha256,
                                    "cases": rows}
                         completed = supervision.run([sys.executable, "-I", "-S", "-B", "-c", WORKER],

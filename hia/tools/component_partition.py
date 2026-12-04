@@ -326,6 +326,10 @@ def group_for(identifier, plan=LEGACY_PLAN):
     module = identifier.split(".")[2]
     if plan == RUNTIME_MARGIN_PLAN:
         previous = group_for(identifier, SQLITE_HELD_NODE_PLAN)
+        # Keep the new complete RootState fixture out of General C, whose
+        # exact f6 hosted job already used 1102 of the original 1200 seconds.
+        if previous == "general-c" and module == "test_root_state_codec":
+            return RELEASE_SQLITE_SHARD
         for receiver, donor in RUNTIME_MARGIN_MOVES:
             if previous == donor and module in RUNTIME_MARGIN_MODULES[receiver]:
                 return receiver

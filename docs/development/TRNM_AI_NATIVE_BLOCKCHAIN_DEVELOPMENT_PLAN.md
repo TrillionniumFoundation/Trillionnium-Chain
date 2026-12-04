@@ -1,3 +1,17 @@
+## 2026-12-04 — 完整 RootState 值、四项耐久交接与真实 CI 归档修复
+
+本轮从 `eeab38922e87e4de533e42e08cfa81282ad81961` 继续。当前登记 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留，0 退役，9 项全项目门 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/state-handoff-development.json)绑定16份实现、测试及接线文件，分别保留各个开发图、真实失败、源映射与压缩证据成员。没有把旧主机丢失前的源身份或 PASS 移到新实现。
+
+[RootStateV3 完整值编码](../../hia/src/release_bundle/ROOT_STATE_CODEC_V3.md)包含当前 policy、全部 nonce/revocation、128份完整 retained intent 及各自四个 approver，保留独立128界限和全u64。原实现没有公开 decoder，因此这里明确是未认证值投影，不恢复生产状态或签发 authority。最大2,189,443字节先完整复制并计算原 checkpoint，再返回不超过1,000,000字节的窗口；使用已有3MiB只读输入 profile，不扩大 mutable 或Direct传输上限。原82案例中28接受；Selfhost完整执行82案例和12私有控制，Direct执行其原传输范围内75案例和10私有控制，共179次native。独立run4通过58.974秒；合并图的RootState与handoff两方法重新执行 **112.760秒**，92输入前后相同，0 skips。
+
+[耐久交接owner](../../hia/platform/state_import_sqlite/HANDOFF_TRANSITIONS.md)补齐durable_install、readback_cas、cutover_agreed、runtime_ready四项真实SQLite转换。完整240字节readback参与CAS；HIA控制BEGIN/COMMIT、实际fsync/WAL、冷读和最终close。机械host仅返回实际操作结果。新增私有u64 payload span由HIA在复制和路径检查之前验证，关闭截短op6吞入路径前缀的真实错误。ROG独立420案例38.709570734秒PASS，当前组合图另以51.736536997秒重跑同420案例：23接受、381拒绝、16真实SIGKILL，4个COMMIT IOERR、8个fsync EBADF、4个阻塞writer和4个提交后writer；当前controller FD为4→4。原EMFILE与截短frame失败保留，不增加FD、清理或事务预算。这些转换仍不替代外部install owner、finality、cutover签名或真实模块readiness authority。
+
+CI23c92的91 jobs实际90成功、1失败。完整下载并校验28个组件原ZIP后，唯一布局偏差是general-worker把四份CLI输出混入严格六文件包。恢复3,375项精确历史源码后，原布局reader真实FAIL；只把四份原字节移到独立归档，原reader4.640411664秒PASS，完整覆盖1,400项且无遗漏/重复。历史CI仍为FAIL；这个布局诊断没有重跑native，也不能授予当前提交资格。生产脚本现写独立worker CLI目录，CI always归档全部四输出，原reader和成员合同不变。新增handoff也有独立always完整观察归档。RootState整个module放入已有general-release-sqlite，保留28组及20分钟原限。
+
+eeab自己的General B又发现独立原生局部测试没有触发的严格provenance错误：word-io fixture把真实依赖复制到非canonical路径。现在恢复 `src/crypto/ed25519_group.hepta`，并在四个实际fixture build内执行完整qualifier使用的同一provenance捕获。原HIA算法、字段顺序、trap与观察预算均不变；fresh原Rust重建及17项crypto重跑 **52.584秒PASS**、32输入相同、0 skips。原General B失败完整保留。最终66项清单/分组/bootstrap控制 **56.539秒PASS**、11输入不变；组合原生运行后仅修改过CI布局两项输入，运行身份不改写。
+
+当前eeab原required-baseline单次运行47269721129的x64/arm64四秒压力门仍FAIL；没有用定时任务、局部Decode加速或历史通过代替这项原验收。继续实际RootV3密码学所有者、完整delta-row custody/流式合并、统一Node持久化、外部finality与application root、跨目标、模型/研究经济以及旧栈退役。全量目标不变。
+
 ## 2026-12-03 — 原预算 Settlement 全门、完整 SLH 数学验签与私有行集 custody
 
 本轮接续 `23c92dd4f7d7d393ffe77760c2d024ff4341350a`，完整保留并行发布的原 Settlement adapter 锁图修复 `5a51d791` 与 frozen V0 离线依赖预取修复 `23c92dd4`。当前登记 **437 kernels /113 native foundations /759 HIA sources**；26 原包、原 Rust 实现与测试全部保留，0 退役，9 项全项目门 OPEN。根 README 仍为0字节。精确源码、各自运行身份、真实失败和压缩证据成员绑定在[本轮开发记录](../../hia/qualification/native-crypto-rowsets-development.json)，完整结算范围见[独立开发观察](HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md)。

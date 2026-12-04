@@ -415,6 +415,7 @@ class ComponentPartitions(unittest.TestCase):
         rowset_environment = (
             "        env:\n"
             "          TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows\n"
+            "          HIA_HANDOFF_EVIDENCE: ${{ runner.temp }}/hia-state-import-handoff\n"
         )
         rowset_upload = (
             "      - name: Retain complete private rowset success and failure observations\n"
@@ -426,23 +427,51 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
+        handoff_upload = (
+            "      - name: Retain complete native handoff transition observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-state-import-handoff-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-state-import-handoff/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
         state_import_expected = settlement.replace("general-settlement", "general-state-import").replace(
             "      - name: Execute every assigned native HIA and independent reference case\n",
             "      - name: Execute every assigned native HIA and independent reference case\n" + rowset_environment,
             1,
-        ) + rowset_upload + "\n"
+        ) + rowset_upload + handoff_upload + "\n"
         self.assertEqual(state_import_expected, state_import)
         self.assertEqual(part.group_for(
             "hia.tests.test_state_import_rows_owner.StateImportRowsOwner.test_complete_original_rows_private_lifetime_and_kernel_failure",
+            part.RUNTIME_MARGIN_PLAN), "general-state-import")
+        self.assertEqual(part.group_for(
+            "hia.tests.test_state_import_sqlite_handoff_transition.StateImportSqliteHandoffTransition."
+            "test_native_original_install_cas_cutover_readiness_and_real_transaction_cuts",
             part.RUNTIME_MARGIN_PLAN), "general-state-import")
         worker_cli = (
             "      - name: Compare ordinary Worker CLI command previews against the frozen original\n"
             "        run: bash scripts/ci/qualify_original_worker_display_cli.sh\n"
         )
+        worker_cli_upload = (
+            "      - name: Retain ordinary Worker CLI success and failure observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-worker-cli-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-worker-cli-observations/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
         worker_expected = settlement.replace("general-settlement", "general-worker").replace(
             "      - name: Verify candidate sources remained unchanged\n",
-            worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1)
+            worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1) + worker_cli_upload
         self.assertEqual(worker_expected, worker)
+        worker_script = (root / "scripts/ci/qualify_original_worker_display_cli.sh").read_text()
+        self.assertIn('mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"', worker_script)
+        self.assertIn('evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"', worker_script)
+        self.assertNotIn('$RUNNER_TEMP/hia-observations', worker_script)
         self.assertEqual(settlement.replace("general-settlement", part.RELEASE_SQLITE_SHARD), release_sqlite)
         self.assertEqual(release_sqlite.replace(part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD),
                          jobs[expected[part.SQLITE_HELD_NODE_SHARD]])
@@ -718,6 +747,16 @@ class ComponentPartitions(unittest.TestCase):
             for module in part.RUNTIME_MARGIN_MODULES[receiver]:
                 future = "hia.tests." + module + "_future.Example.test_original"
                 self.assertEqual(part.group_for(future, plan), part.group_for(future, prior))
+        root_state = [case for case in ids if case.split(".")[2] == "test_root_state_codec"]
+        self.assertEqual(root_state, [
+            "hia.tests.test_root_state_codec.RootStateCodecTests."
+            "test_original_complete_encoding_checkpoint_and_bounded_windows"
+        ])
+        self.assertTrue(all(case in before["general-c"] for case in root_state))
+        before["general-c"] = [case for case in before["general-c"] if case not in root_state]
+        before[part.RELEASE_SQLITE_SHARD] = sorted(before[part.RELEASE_SQLITE_SHARD] + root_state)
+        future_root_state = "hia.tests.test_root_state_codec_future.Example.test_original"
+        self.assertEqual(part.group_for(future_root_state, plan), part.group_for(future_root_state, prior))
         self.assertEqual(after, before)
         self.assertEqual(part.descriptor(ids, "all", prior)["discovered_sha256"],
                          part.descriptor(ids, "all", plan)["discovered_sha256"])
@@ -1728,6 +1767,16 @@ class ComponentReadback(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify()
             extra.unlink()
+            # Hosted run 47263099821 succeeded in all producers but the Worker
+            # CLI sidecars polluted its strict six-file component envelope.
+            # Keep that rejection; the producer retains these in its own artifact.
+            for name in ("worker-cli-display.json", "worker-cli-display.stderr",
+                         "worker-cli-pull-task.json", "worker-cli-pull-task.stderr"):
+                sidecar = directory / "hia-observations" / name
+                sidecar.write_bytes(b"retained separate CLI observation\n")
+                with self.subTest(sidecar=name), self.assertRaisesRegex(ValueError, "missing or extra files"):
+                    verify()
+                sidecar.unlink()
             extra.mkdir()
             with self.assertRaisesRegex(ValueError, "extra directories"):
                 verify()

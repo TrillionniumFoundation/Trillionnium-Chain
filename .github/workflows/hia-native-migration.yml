@@ -1345,6 +1345,7 @@ jobs:
       - name: Execute every assigned native HIA and independent reference case
         env:
           TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows
+          HIA_HANDOFF_EVIDENCE: ${{ runner.temp }}/hia-state-import-handoff
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
@@ -1368,6 +1369,14 @@ jobs:
         with:
           name: hia-state-import-rows-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-state-import-rows/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete native handoff transition observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-state-import-handoff-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-state-import-handoff/
           if-no-files-found: error
           retention-days: 30
 
@@ -1427,6 +1436,14 @@ jobs:
             ${{ runner.temp }}/hia-observations/
             ${{ runner.temp }}/hia-bootstrap/bootstrap.json
             ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain ordinary Worker CLI success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-worker-cli-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-worker-cli-observations/
           if-no-files-found: error
           retention-days: 30
   native-components-oracle:

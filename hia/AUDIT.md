@@ -29,6 +29,55 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-04: full RootState values, durable handoff and exact CI artifact repair
+
+The integration candidate has **438 kernels, 114 foundations and 761 HIA source
+files**. All 26 original packages and tests remain, none is retired, all nine
+whole-project gates remain OPEN and activation stays false. The
+[development record](qualification/state-handoff-development.json) binds each
+execution graph and selected archive member independently.
+
+The [RootState codec](src/release_bundle/ROOT_STATE_CODEC_V3.md) encodes every
+original retained value and hashes the complete maximum 2,189,443-byte state
+before producing a bounded window. The original has no public decoder; this
+is an untrusted value projection, not authenticated state restoration. Selfhost
+executes all 82 original cases and 12 private controls. Direct keeps its original
+transport limit and executes 75 original cases and 10 controls. All 179 native
+calls remain explicit. The combined two-method native differential passes in
+112.760 seconds with 92 stable inputs and no skips.
+
+The [four handoff transitions](platform/state_import_sqlite/HANDOFF_TRANSITIONS.md)
+perform the original complete readback CAS and real SQLite commit, fsync and
+cold readback. The final private frame carries an actual payload span checked
+by HIA before copying or path observation. Fresh local and ROG runs each pass
+all 420 cases: 23 accepts, 381 refusals and 16 actual SIGKILL cuts, including
+real COMMIT and fsync errors and concurrent writers. The local run takes
+51.736536997 seconds with descriptor count 4 before and after; ROG takes
+38.709570734 seconds with 5 before and after. Earlier EMFILE and framing failures
+are retained. Finality, external installation and signed cutover/readiness
+authority remain outside this value/transaction owner.
+
+Hosted 23c92 has 90 successful jobs and one failed independent component reader.
+All 28 original ZIP archives and 3,375 exact historical source inputs were checked.
+Four Worker CLI sidecars were the only unexpected artifact members. Unchanged
+reader code reproduced the original failure; a byte-preserving relocation of
+only those four files passed all 1,400 cases' exact disjoint coverage. That is a
+layout diagnostic, not native reexecution or a reclassification of the failed CI.
+The producer now retains CLI observations in a separate always-uploaded artifact;
+the strict six-file reader and all refusal checks remain unchanged.
+
+The new eeab hosted General B failure exposed a generated word-IO fixture using
+a noncanonical copy path for its production dependency. The fixture now keeps
+the real src/crypto path and invokes the actual qualification provenance capture
+for all four builds. No crypto implementation changed. A freshly built original
+Rust reference and all 17 crypto methods pass in 52.584 seconds with
+32 stable inputs. Final inventory/partition/bootstrap checks pass all 66 methods
+in 56.539 seconds with 11 stable inputs. Prior failures remain retained.
+
+The current original W1 four-second gate still fails on both x64 and arm64 in
+run 47269721129. Current-head hosted acceptance, actual RootV3 authority, delta
+custody/merge, Node integration and all remaining full-project gates continue.
+
 ### 2026-12-03: complete Settlement gate, SLH arithmetic and private row custody
 
 The current integration candidate has **437 kernels, 113 native foundations and

@@ -11,8 +11,9 @@ test "$(git rev-parse "${frozen}:trillionnium")" = 563bb7e471b3db278d50feceb3cba
 source="$(mktemp -d "$RUNNER_TEMP/hia-worker-cli-input.XXXXXXXX")"
 git archive "$frozen" trillionnium | tar -xf - -C "$source"
 (cd "$source/trillionnium"; cargo fetch --locked --target x86_64-unknown-linux-gnu)
+mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"
 qualify() {
-  local module="$1" evidence="$RUNNER_TEMP/hia-observations/$2"
+  local module="$1" evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"
   python3 -B -m "$module" >"$evidence.json" 2>"$evidence.stderr" || {
     cat "$evidence.stderr" >&2
     return 1
