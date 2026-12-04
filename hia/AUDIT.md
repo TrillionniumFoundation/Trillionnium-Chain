@@ -29,6 +29,57 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-03: complete Settlement gate, SLH arithmetic and private row custody
+
+The current integration candidate has **437 kernels, 113 native foundations and
+759 HIA sources**. All 26 original packages and tests remain; none is retired,
+all nine whole-project gates remain OPEN and activation stays false. These are
+source ownership counts. The older snapshot counts above remain historical.
+
+The new [development record](qualification/native-crypto-rowsets-development.json)
+binds the exact reviewed inputs and separate execution environments. The
+[Settlement report](../docs/development/HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md)
+retains earlier timeouts and source recovery separately from the new complete
+ROG qualifier: 227.597350271 seconds, including an 80.548717610-second native
+stage under its unchanged 240-second limit, all 320 fixtures, 2,636 operations
+and 16,066 native calls. Original tests, doctests, strict Clippy, formatting,
+162 allocator controls and 68 integrity controls passed. The independent
+full-evidence reader passed separately. The exact five-file candidate remains
+a development overlay on 23c92; later hosted commit qualification is separate.
+M05 rebuilding, 379 integrity controls and actual runtime groups also passed.
+The merged native crypto source was freshly compared with a newly built original
+Rust adapter: 17 tests, 45.840 seconds, zero skips and 32 unchanged inputs.
+
+The [SLH module](src/crypto/SLH_DSA_SHA2_256S.md) performs the complete original
+Pure empty-context SHA2-256s verification arithmetic, including every FORS,
+WOTS+ and hypertree stage. The final two-method run uses the exact prepared
+static OpenSSL 3.5.9 reference: 56.945 seconds, 300 native calls,
+131 original observations, 30 provider-refusal controls and 211 unchanged
+inputs. All 63 repository bindings match this integration candidate. This raw
+key primitive does not provide roster/quorum authority or RootState application.
+
+The [rowset owner](platform/state_import_rows/README.md) privately retains
+complete source/target rows and immutable clones, computes full commitments
+and Merkle roots, and erases the group on its last orderly release. The final
+ROG run passed 11 controls, 134,286 native commands and 96 original cases in
+29.520415273 seconds with all 40 source inputs unchanged. Original maximum
+field sizes, 65,569-row streaming, real relocation, read-only inputs, lifetime
+and an injected mremap ENOMEM are exercised. Independent review exposed and
+closed a late-controller child-cleanup defect without extending the shared
+three-second budget. Its separate real-child/synthetic-clock regression keeps
+TIMEOUT and pending-reap observations explicit. Local ptrace-denied and original
+harness failures remain retained. These handles do not establish finality,
+verified checkpoint authority or the application state root.
+
+The new tests are mandatory in the existing 28 disjoint CI groups; the original
+20-minute job limit and provider preparation remain. Rowset success and failure
+artifacts are retained independently of the strict component artifact roster.
+All 66 inventory/partition/bootstrap controls pass on the final source in
+54.567 seconds. Selected development archives have complete member
+hashes but are explicitly not substitutes for full qualification archives.
+The new commit's hosted checks, full Node integration, original W1 four-second
+pressure gate, cross-target and research/model/retirement obligations remain.
+
 ### 2026-12-03: original root values, envelope codec and all six handoff phases
 
 This candidate contains 436 registered native kernels, 112 native foundations

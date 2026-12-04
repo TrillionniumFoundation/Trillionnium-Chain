@@ -410,9 +410,31 @@ class ComponentPartitions(unittest.TestCase):
         settlement_base = settlement.split("      - name: Execute every assigned native HIA", 1)[0]
         self.assertEqual(c_base.replace("  native-components-general-c:",
                                         "  native-components-general-settlement:", 1), settlement_base)
-        # Same untouched original setup, gates and evidence contract as the
-        # established Settlement split apart from the shard/artifact name.
-        self.assertEqual(settlement.replace("general-settlement", "general-state-import"), state_import)
+        # Preserve the complete original setup and gate. The real rowset owner
+        # additionally retains all native process and fault observations.
+        rowset_environment = (
+            "        env:\n"
+            "          TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows\n"
+        )
+        rowset_upload = (
+            "      - name: Retain complete private rowset success and failure observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-state-import-rows-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-state-import-rows/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
+        state_import_expected = settlement.replace("general-settlement", "general-state-import").replace(
+            "      - name: Execute every assigned native HIA and independent reference case\n",
+            "      - name: Execute every assigned native HIA and independent reference case\n" + rowset_environment,
+            1,
+        ) + rowset_upload + "\n"
+        self.assertEqual(state_import_expected, state_import)
+        self.assertEqual(part.group_for(
+            "hia.tests.test_state_import_rows_owner.StateImportRowsOwner.test_complete_original_rows_private_lifetime_and_kernel_failure",
+            part.RUNTIME_MARGIN_PLAN), "general-state-import")
         worker_cli = (
             "      - name: Compare ordinary Worker CLI command previews against the frozen original\n"
             "        run: bash scripts/ci/qualify_original_worker_display_cli.sh\n"
@@ -705,13 +727,28 @@ class ComponentPartitions(unittest.TestCase):
 
     def test_complete_ml_dsa_and_its_integrity_roster_have_one_explicit_partition(self):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",
-                           "hia.tests.test_ml_dsa_qualification.MlDsaIntegrity.test_source"):
+                           "hia.tests.test_ml_dsa_qualification.MlDsaIntegrity.test_source",
+                           "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_original_evp_complete_signature_and_all_native_stages",
+                           "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_provider_binding_refuses_missing_changed_and_redirected_inputs"):
             self.assertEqual(part.group_for(identifier), "ml-dsa")
         self.assertEqual(part.group_for("hia.tests.test_ml_dsa_poly.PolyTests.test_vectors"), "crypto-types")
         self.assertEqual(part.descriptor(IDS, "ml-dsa")["selected_tests"], [IDS[-2]])
         self.assertEqual(ci.qualify.rust_oracle_names("general"), ci.qualify.RUST_ORACLES)
         for group in ("all", "ml-dsa"):
             self.assertEqual(ci.qualify.rust_oracle_names(group), (*ci.qualify.RUST_ORACLES, ci.qualify.ML_DSA_ORACLE))
+        workflow = (Path(__file__).resolve().parents[2] / ".github/workflows/hia-native-migration.yml").read_text()
+        body = workflow.split("  native-components-ml-dsa:\n", 1)[1].split("\n  native-", 1)[0]
+        required = (
+            "          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env\n",
+            "          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json\n",
+        )
+        for line in required:
+            self.assertEqual(body.count(line), 1)
+            self.assertEqual(workflow.count(line), 1)
+            self.assertLess(body.index("bash scripts/ci/prepare_pq_provider.sh"), body.index(line))
+            self.assertLess(body.index(line), body.index("--shard ml-dsa --output"))
+        self.assertIn("    timeout-minutes: 20\n", body)
+        self.assertNotIn("continue-on-error:", body)
 
     def test_ml_dsa_explicit_pin_reads_actual_binary_and_rejects_missing_or_changed_bytes(self):
         self.assertEqual(ci.qualify.pinned_rust_oracles("general", {}), {})

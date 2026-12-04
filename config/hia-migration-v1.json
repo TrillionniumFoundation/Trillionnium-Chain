@@ -5020,6 +5020,17 @@
         "hia/tests/test_root_envelope.py",
         "hia/tests/rust_root_envelope_reference.rs"
       ]
+    },
+    {
+      "id": "crypto/slh-dsa-sha2-256s",
+      "node_integration_complete": false,
+      "scope": "Native Pure SLH-DSA-SHA2-256s verification with the original RootV3 empty context, exact 64-byte public key and 29792-byte signature, complete SHA-256/SHA-512 FORS/WOTS+/XMSS computation and all eight hypertree layers. The visible fresh original Rust EVP verifier uses the exact prepared static OpenSSL 3.5.9 provider; both native backends match full acceptance and intermediate-stage observations. Roster/quorum authorization, authority state, production routing and whole-package retirement remain separate requirements.",
+      "source": "hia/src/crypto/slh_dsa_sha2_256s.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_slh_dsa_sha2_256s.py",
+        "hia/tests/rust_slh_dsa_sha2_256s_reference.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5438,7 +5449,8 @@
         "state/routed-int257-factored-multibatch",
         "state/routed-int257-factored",
         "state/routed-int257-factor-preparation",
-        "state/routed-int257-model-commitment"
+        "state/routed-int257-model-commitment",
+        "crypto/slh-dsa-sha2-256s"
       ],
       "legacy_path": "trillionnium/crates/trnm-crypto-primitives",
       "module": "M01",
@@ -7425,6 +7437,21 @@
         "hia/platform/state_import_sqlite/handoff_fence_host.py",
         "hia/tests/test_state_import_sqlite_handoff_fence.py",
         "hia/tests/rust_state_import_handoff_fence_reference.rs"
+      ]
+    },
+    {
+      "id": "state_import/private-source-target-rowsets",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native private source and target rowset builders, immutable sealed handles, complete row custody, canonical row digests, ordered commitments and duplicate-last Merkle roots at the original 128-byte namespace, 65536-byte key, 16-MiB value and 100000000-row bounds. Actual relocation, read-only input, serial/sequence, full row recovery, zeroed close and kernel ENOMEM controls are mandatory. This owner does not issue verified export/checkpoint authority, perform finality verification, recompute the application root or activate production.",
+      "sources": [
+        "hia/platform/state_import_rows/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_import_rows/build.py",
+        "hia/platform/state_import_rows/qualify.py",
+        "hia/platform/state_import_rows/rust_reference.rs",
+        "hia/tests/test_state_import_rows_owner.py"
       ]
     }
   ],

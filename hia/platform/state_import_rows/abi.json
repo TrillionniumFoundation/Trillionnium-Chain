@@ -1,0 +1,150 @@
+{
+  "schema": "trnm.state-import-rows-abi.v1",
+  "target": "x86_64-linux-gnu",
+  "transport": {
+    "request_magic": "SVP00001",
+    "response_magic": "SVPR0001",
+    "prefix": "u64 little endian frame length",
+    "header_bytes": 64,
+    "request_fields": [
+      "magic[8]",
+      "opcode:u64",
+      "handle:u64",
+      "reserved_zero:u64",
+      "row_index:u64",
+      "reserved_zero:u64",
+      "payload_len:u64",
+      "reserved_zero:u64"
+    ],
+    "response_fields": [
+      "magic[8]",
+      "opcode:u64",
+      "sequence:u64",
+      "status:u64",
+      "result:u64",
+      "payload_len:u64",
+      "live_handles:u64",
+      "live_allocations:u64"
+    ]
+  },
+  "operations": [
+    {
+      "id": 0,
+      "name": "stats",
+      "payload": "empty",
+      "handle": 0
+    },
+    {
+      "id": 1,
+      "name": "source_rows.begin",
+      "payload": "expected_count:u64 LE, expected_merkle_root:[32]",
+      "handle": 0,
+      "returns": "source builder handle; no finality authority"
+    },
+    {
+      "id": 2,
+      "name": "target_rows.begin",
+      "payload": "expected_count:u64 LE",
+      "handle": 0,
+      "returns": "target builder handle"
+    },
+    {
+      "id": 3,
+      "name": "builder.append",
+      "payload": "namespace_len:u64 LE,key_len:u64 LE,value_len:u64 LE,namespace,key,value; source appends additionally row_digest:[32]",
+      "returns": "number of retained rows"
+    },
+    {
+      "id": 4,
+      "name": "builder.seal",
+      "payload": "empty",
+      "returns": "new immutable handle; consumes the old builder only after full count/root checks"
+    },
+    {
+      "id": 5,
+      "name": "rows.clone",
+      "payload": "empty",
+      "returns": "new immutable handle sharing retained immutable rows"
+    },
+    {
+      "id": 6,
+      "name": "rows.get",
+      "payload": "empty",
+      "row_index": "requested zero-based row",
+      "returns": "namespace_len,key_len,value_len (three u64 LE),namespace,key,value,computed_row_digest:[32]"
+    },
+    {
+      "id": 7,
+      "name": "rows.info",
+      "payload": "empty",
+      "returns": "mode,expected_count,retained_count,data_bytes,sealed (five u64 LE),merkle_root:[32],ordered_rows_digest:[32],target_rows_digest:[32]; cached digests are zero before seal"
+    },
+    {
+      "id": 8,
+      "name": "rows.drop",
+      "payload": "empty",
+      "returns": "zero; final reference zeroes and releases complete rows"
+    },
+    {
+      "id": 26,
+      "name": "close",
+      "payload": "empty",
+      "handle": 0,
+      "returns": "successful response only after reclaiming allocations and verifying the entire private arena is zero"
+    }
+  ],
+  "kinds": {
+    "1": "source_builder",
+    "2": "target_builder",
+    "3": "source_rows",
+    "4": "target_rows"
+  },
+  "limits": {
+    "namespace_min": 1,
+    "namespace_max": 128,
+    "key_min": 1,
+    "key_max": 65536,
+    "value_min": 0,
+    "value_max": 16777216,
+    "source_rows_min": 1,
+    "target_rows_min": 0,
+    "rows_max": 100000000
+  },
+  "status": {
+    "0": "success",
+    "64": "frame",
+    "65": "unknown/consumed handle",
+    "67": "serial exhausted",
+    "68": "wrong owner kind",
+    "72": "resource counter overflow",
+    "80": "invalid row/checksum",
+    "81": "source forbidden authority namespace",
+    "82": "rows not strictly ordered",
+    "83": "row count mismatch or bound",
+    "84": "zero/mismatched fixed source Merkle root",
+    "86": "row index outside immutable owner"
+  },
+  "private_dispatch": {
+    "1": "complete response",
+    "2": "grow private heap before owner mutation",
+    "3": "grow output before result publication",
+    "4": "zeroed orderly close",
+    "6": "fatal invariant; no success response"
+  },
+  "process_exit": {
+    "0": "orderly zeroed close",
+    "64": "transport refusal",
+    "72": "kernel allocation/protection refusal",
+    "73": "private invariant",
+    "74": "pipe I/O"
+  },
+  "authority": {
+    "private_heap_exposed": false,
+    "caller_success_boolean": false,
+    "source_finality_verified": false,
+    "verified_export_issued": false,
+    "verified_source_checkpoint_issued": false,
+    "application_root_recomputed": false
+  },
+  "scope": "Handles are coupled to one private process endpoint and are not cross-process authentication tokens."
+}

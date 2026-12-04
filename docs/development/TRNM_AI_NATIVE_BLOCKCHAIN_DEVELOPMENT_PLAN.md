@@ -1,3 +1,15 @@
+## 2026-12-03 — 原预算 Settlement 全门、完整 SLH 数学验签与私有行集 custody
+
+本轮接续 `23c92dd4f7d7d393ffe77760c2d024ff4341350a`，完整保留并行发布的原 Settlement adapter 锁图修复 `5a51d791` 与 frozen V0 离线依赖预取修复 `23c92dd4`。当前登记 **437 kernels /113 native foundations /759 HIA sources**；26 原包、原 Rust 实现与测试全部保留，0 退役，9 项全项目门 OPEN。根 README 仍为0字节。精确源码、各自运行身份、真实失败和压缩证据成员绑定在[本轮开发记录](../../hia/qualification/native-crypto-rowsets-development.json)，完整结算范围见[独立开发观察](HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md)。
+
+Settlement 的 guarded field multiplication 与初始化去重保留全宽 fallback、全部高字节读取、alias/bounds/trap 顺序以及原预算；M05 的27份 image 与 emitter 重新生成并通过379控制和实际 smoke/boundaries/capacity/cross。ROG 的新独立候选完整 qualifier 227.597350271秒 PASS，native阶段80.548717610秒，低于原240秒；320 fixtures、2636 operations、16066 native calls、1754 height，原137注册测试、两个doctest、strict Clippy/fmt、162 allocator控制及68 integrity控制均通过。独立完整证据reader另通过13.767585845秒。这是其明确的23c92加五源开发图结果，不能转授后来提交的hosted资格。原240秒超时、旧锁图拒绝、Rustup目录间编译器漂移和旧host失联均保留。合并源码重新从零构建原Rust crypto adapter，17方法实际PASS 45.840秒，32输入前后相同，0 skips。
+
+SLH-DSA-SHA2-256s补齐原RootV3空context Pure profile的完整数学验签：原64字节公钥、29792字节签名、33024字节消息上限，原生SHA-256/SHA-512、FORS、WOTS+、全部八层XMSS/hypertree。原Rust EVP使用现有CI配方固定的static OpenSSL3.5.9，provider构建与smoke、30项来源拒绝控制完整保留；最终分组文件接线后fresh run6两方法PASS 56.945秒，共300次native调用。131原始观察（15接受/116拒绝）在Direct/Selfhost两路相同，每路另有18私有控制、2322中间stage比对及exact-extent成功；211输入终态一致，其中63项仓库输入与当前候选逐字节相同。原/tmp不足、空消息CLI失败及系统3.5.5开发观察分别保留；没有用它们替代固定provider验收。完整roster/quorum、RootState authority与生产接线继续推进。
+
+新的私有行集owner实际持有完整source/target行、不可变clone、seal后新serial、全量ordered digest与duplicate-last Merkle；原namespace128/key65536/value16MiB及100000000行数值界限不变。ROG最终v3在29.520415273秒完成11控制、134286真native命令和96原Rust案例，包括65569行stream、完整最大字段、重定位、readonly、释放清零及注入mremap ENOMEM后的真实exit72。独立复审发现的迟到控制器清理缺陷已修复：共享3秒期限过后仍best-effort SIGKILL，保留TIMEOUT/pending_reap，由独立observer确认真实子进程终止；该控制明确采用synthetic clock且不冒称native调用。40源码输入与本候选一致。该owner不签发verified export/checkpoint、不实现缺失的finality authority、不把行Merkle当application root。
+
+CI完整保留28组及原20分钟，每个新增测试只归属一组；SLH复用既有ml-dsa provider，rowset完整成功/失败证据在独立artifact中always保留，不改原严格reader成员合同。最终66项清单、分组和引导控制PASS 54.567秒，第一次真实失败保持原记录。上次f6 hosted HIA的91 jobs为86成功、4失败、1取消：两个历史offline依赖缺口与adapter锁图已在并行提交修复；Payload在apt准备阶段耗尽原job预算，未执行qualification；reader正确拒绝失败组件。本批须由其自身精确提交继续执行所有原CI，不能以开发图或历史成功替代。W1原4秒/16workers、Node持久化与统一事务、跨目标、模型/研究经济和旧栈退役继续按原目标推进，无定时续研替代实际工作。
+
 ## 2026-12-03 — 当前来源引用补齐与精确 Git 提交检查
 
 双锁图安全更新后，远端 CPQ1 在 `ba62a93` 的真实运行拒绝旧 `.github/workflows/chain-hepta-closure-candidate.yml` 来源 pin，CHB1 原始对照也拒绝旧 Rust workspace tree；这些失败保持原判定。本修复把七个当前构建适配器绑定到真实当前 subtree `9c349b32ac4373494b1caa804c9db8c66e622cee`，仅重新绑定当前 corpus 中23项已经审查的变更。历史 Worker 诊断明确固定 `f913e396262fade6748c4c45823d9cef9a221d7a` 的旧 subtree 与旧锁图，不随当前构建漂移；实际重新准备两个历史源树并逐字节检查锁图通过，此次准备不计为 Worker 执行。

@@ -155,7 +155,9 @@ def cases():
             xlimbs=limbs, ylimbs=limbs, oracle=True)
     add("same-offset-square-output-alias", x=128, y=128, out=128,
         xlimbs=[65535]*16, ylimbs=[65535]*16, oracle=True)
-    for value in (65536, (1 << 32), (1 << 63), (1 << 64)-1):
+    # Every upper limb byte must reject the canonical 16-bit fast path.
+    for value in (65536, 1 << 24, 1 << 32, 1 << 40,
+                  1 << 48, 1 << 56, 1 << 63, (1 << 64)-1):
         wide = [1]*16
         wide[7] = value
         add(f"same-offset-wide-fallback-{value}", x=128, y=128,
@@ -176,7 +178,8 @@ def cases():
         add(f"input-alias-{x}-{y}", x=x, y=y)
     for axis in ("x", "y"):
         for i in (0, 7, 15):
-            for value in (65536, (1 << 32), (1 << 63), (1 << 64) - 1):
+            for value in (65536, 1 << 24, 1 << 32, 1 << 40,
+                          1 << 48, 1 << 56, 1 << 63, (1 << 64) - 1):
                 limbs = [1] * 16
                 limbs[i] = value
                 add(f"wide-{axis}-{i}-{value}", **{axis + "limbs": limbs})
