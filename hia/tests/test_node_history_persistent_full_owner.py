@@ -29,6 +29,11 @@ BUILD_INPUTS = (
     "config/repository-policy-v1.json",
     "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json",
     "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json",
+    # Embedded by the distributed source inventory even without Node features.
+    "hia/src/crypto/sha256_stream.hepta",
+    "hia/src/worker_agent/execute_payload_digest.hepta",
+    "hia/src/worker_agent/task_state_advance.hepta",
+    "hia/toolchain.lock.json",
 )
 HOOK_ANCHOR = b"""            // Re-read after every write/trigger, while rollback can still remove the
             // whole block. A snapshot cannot conceal an omitted canonical delta.
@@ -44,22 +49,23 @@ INCLUDE = b"""    include!("persistent_hia_owner_overlay.rs");
 
 
 def make_overlay(directory):
+    git = ["git", "-C", ROOT]
+    head = retained.execute([*git, "rev-parse", "HEAD^{commit}"]).stdout.decode().strip()
     retained.exact_sources()
     workspace = directory / "original"
     (workspace / "trillionnium").mkdir(parents=True)
-    git = ["git", "-C", ROOT]
     raw = retained.execute([*git, "archive", "--format=tar", retained.ORIGINAL], timeout=45).stdout
     with tarfile.open(fileobj=BytesIO(raw), mode="r:") as archive:
         archive.extractall(workspace / "trillionnium", filter="data")
-    # This full unit-test build also compiles the ordinary executor's complete
-    # embedded policy roster; these are pristine paths from the exact Git tree.
-    policy = retained.execute([*git, "archive", "--format=tar", "HEAD", "config/pon"], timeout=30).stdout
+    # The full unit-test build embeds policy and native source inventory inputs.
+    # Read both rosters from one commit, not from the mutable checkout.
+    policy = retained.execute([*git, "archive", "--format=tar", head, "config/pon"], timeout=30).stdout
     with tarfile.open(fileobj=BytesIO(policy), mode="r:") as archive:
         archive.extractall(workspace, filter="data")
     for name in BUILD_INPUTS:
         path = workspace / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(retained.execute([*git, "show", "HEAD:" + name]).stdout)
+        path.write_bytes(retained.execute([*git, "show", f"{head}:{name}"]).stdout)
     store_path = workspace / STORE
     original = store_path.read_bytes()
     if original != (ROOT / STORE).read_bytes():
