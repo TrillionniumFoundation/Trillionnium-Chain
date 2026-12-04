@@ -712,6 +712,8 @@ def circuit_router_from_rows(route, router, prompt):
 
 
 def paired_performance(job, admission, request, result):
+    import dev_intake_evaluation as plain
+
     panels = ("future", "retention")
     arms = ("parent", "candidate")
     models = dict(parent=admission["parent"], candidate=admission["pins"]["candidate"])
@@ -767,6 +769,8 @@ def paired_performance(job, admission, request, result):
                 for key, value in measured.items():
                     work[arm][key] += value
                     require(work[arm][key] < 2**64, "retained Circuit total exceeds counter range")
+            else:
+                plain.check_plain_prediction(prediction, request[arm])
             score, independent = score_receipt(task, prediction, row["outcome"], sources)
             scores.append(score)
             replayed.append(independent)

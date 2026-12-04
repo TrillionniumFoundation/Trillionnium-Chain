@@ -17506,3 +17506,32 @@ four-error hosted run and the local missing-archive failure remain in the
 [funded-control follow-up](../../evidence/paired-execute-validation-20261204/funded_control_followup/README.md).
 This is real process-accounting and structural-output validation with a synthetic
 evaluator, not new model inference, native payment qualification or full cost.
+
+
+## 2026-12-04: bind plain paired predictions to the frozen runtime
+
+Continue #1067 at `c57031678aee09fb04493fda049d67258f8588cf`. The original
+plain paired readback accepted 28 rehashed structural counterexamples: external
+effect claims, mismatched generation configuration, invalid or excessive token
+counts, contradictory terminal flags and invalid elapsed times. Require these
+existing fields to agree with each arm's frozen model before the common paired
+result or COST/DELIVERY publication. Missing measurements remain refusals.
+
+All 181 existing-plus-new development methods passed in 26.248 seconds. A later
+publication regression, tested with the seven-method publication group, confirms
+that the rehashed plain scope violation publishes neither COST nor DELIVERY.
+Retain the original 28 failures, exact logs and source hashes in the
+[plain prediction audit](../../evidence/plain-prediction-contract-20261204-5362/README.md).
+No model or native paid execution is claimed. Legacy rows lack token arrays, so
+this is declared runtime consistency only, not independent decoding, training,
+permission, cross-user utility, complete cost or production qualification.
+The independent timing continuation #1066 remains a separate integration item.
+Rebind only this already-declared plan in the existing current-source map; keep
+the frozen corpus, path rosters and every HOLD qualification unchanged.
+
+Focused review against the archive-pinned Hepta predictor found two further
+relations: EOS membership requires at least one generated token, and a matching
+unsupported/null message protocol is still invalid. Four retained failing
+subcases reproduce those gaps before the final repair. The final 23-method
+plain/publishing suite passes; the prior full 181-method result remains tied to
+its earlier bytes, with no repeat training or full-suite attribution.

@@ -801,6 +801,25 @@ class PairedExecutePublicationTests(unittest.TestCase):
                     self.execute(job, original, change)
                 self.no_publication(job)
 
+    def test_rehashed_plain_runtime_violation_refuses_before_cost_or_delivery(self):
+        def change(output):
+            row_path, end_path, result_path = (output / path for path in (
+                "candidate/0000.json", "candidate/END.json", "RESULT.json"))
+            row, end, result = map(evaluation.read, (row_path, end_path, result_path))
+            row["prediction"]["external_effect_executed"] = True
+            row_path.write_bytes(evaluation.canonical(row))
+            end["row_hashes"][0] = evaluation.digest(row)
+            end_path.write_bytes(evaluation.canonical(end))
+            result["cold_receipts"][1] = end
+            result_path.write_bytes(evaluation.canonical(result))
+
+        original = self.captures[1]
+        job = self.job(original)
+        with self.assertRaisesRegex(ValueError, "plain prediction scope differs"):
+            self.execute(job, original, change)
+        self.worker.assert_called_once()
+        self.no_publication(job)
+
     def test_missing_cold_row_refuses_before_publication(self):
         for original in self.captures:
             with self.subTest(mode=original.name):

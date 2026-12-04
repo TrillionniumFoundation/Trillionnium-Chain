@@ -1,5 +1,6 @@
 """Bind a released ordinary paired request to one isolated native development evaluation."""
 import json
+import math
 import os
 import re
 import subprocess
@@ -143,6 +144,40 @@ def check_plain_result(result, terms):
             and all(r["request_sha256"] == terms["pins"]["request"] for r in receipts)
             and sum(len(r["row_hashes"]) for r in receipts) == terms["evaluated_examples"],
             "paired receipt differs from reservation")
+
+
+def check_plain_prediction(prediction, model):
+    """Check the frozen runtime's declared generation, without replaying tokens.
+
+    Legacy rows do not retain token IDs or the tokenizer's EOS identity. Exact
+    counters and internally consistent stop flags cannot authenticate decoding
+    or model execution; no missing measurement is replaced with a zero here.
+    """
+    runtime = model["runtime"]
+    require(prediction.get("external_effect_executed") is False,
+            "plain prediction scope differs")
+    maximum_input, maximum_output = runtime["max_input_tokens"], runtime["max_new_tokens"]
+    protocol = runtime.get("message_protocol", "legacy_v1")
+    require(type(maximum_input) is int and 0 < maximum_input < 2**64
+            and type(maximum_output) is int and 0 < maximum_output < 2**64
+            and type(prediction.get("max_new_tokens")) is int
+            and prediction["max_new_tokens"] == maximum_output
+            and protocol in ("legacy_v1", "native_chat_v2")
+            and prediction.get("message_protocol") == protocol,
+            "plain generation configuration differs")
+    inputs, outputs = prediction.get("input_tokens"), prediction.get("output_tokens")
+    require(type(inputs) is int and 0 < inputs <= maximum_input
+            and type(outputs) is int and 0 <= outputs <= maximum_output,
+            "plain token count differs")
+    eos, capped = prediction.get("eos_seen"), prediction.get("hit_output_limit")
+    require(type(eos) is bool and type(capped) is bool and (not eos or outputs > 0)
+            and capped is (outputs == maximum_output and not eos)
+            and prediction.get("finish_reason") ==
+                ("eos_token" if eos else "max_new_tokens" if capped else "other"),
+            "plain generation termination differs")
+    elapsed = prediction.get("elapsed_seconds")
+    require(type(elapsed) in (int, float) and 0 <= elapsed <= sys.float_info.max
+            and math.isfinite(elapsed), "plain prediction timing differs")
 
 
 def preflight(job, materials, request, retention_pin=None):

@@ -1,0 +1,76 @@
+{
+  "base_commit": "c57031678aee09fb04493fda049d67258f8588cf",
+  "current_source_roster": {
+    "additions": 37,
+    "current_paths": 2650,
+    "frozen_paths": 2613,
+    "status": "HOLD"
+  },
+  "files": {
+    "config/pon/pq-corpus-current-source-v2.json": "b1bd4c6693a897c34e8165f121048da000c44a2107bbdccb5146f6050c699661",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "99277e4ff9516b141746df172a5549a362bfa9591cf6c481a0a3710ce772f57c",
+    "scripts/ci/pq_corpus_current_v2.py": "bd7afbcb6db398408bac71a167f1e4bf850f5bf3bc154d516d09e02662686595",
+    "scripts/dev_circuit_evaluation.py": "d2f9644f9b3dfc3d79772fd257c79f5f4792bd088858b7fddb0a4c8f0ad0d0fb",
+    "scripts/dev_intake_evaluation.py": "7b6106677dd4062384fc30c40b59359e9fb0ed9b0efe6d0b6c3414212583709a",
+    "scripts/test_dev_circuit_evaluation.py": "a798e0bf0eb0ac61bb182241110ddb8a36dd0b1f46f42a0d0ebf39d722224ae4",
+    "scripts/test_dev_intake_evaluation.py": "64a51ee1716f592a6b2d6972ba5d6bf3070a075413a7c607f2bbc4a71d6872c8"
+  },
+  "logs": {
+    "after.log.gz": "dd04a195ed5ef994b12a7d65001bf9f72dd25c23eb3a114262c0d72144e562cc",
+    "before.log.gz": "6413ac037851f8a2aa262c84574cf83455410282d83edd7f1a5364dfc5dc6d3e",
+    "development-suite.log.gz": "ba8dbeb83ca07e555c66f0d671888d1ab3b70f12f6a048a108dc9e0d0942d69c",
+    "publication.log.gz": "93ed2d0813bd4dd505bfcd64c19c15059d8e6395ec2b25c09e1a5604f1dcf474",
+    "review-followup-after.log.gz": "6ca06f1e525fd4836c154012a35893e0934846a4f89cafd9b8e050da1a1a09ea",
+    "review-followup-before.log.gz": "22bf207d02ec8f1ca28a1af49836606a0812036c7a1e9498330385085074d82c",
+    "source-binding-controls.log.gz": "3d05e56dbeba7d97ca8024e752ea098b472aba048c41112a54a2c257ff33b96d"
+  },
+  "observed_main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "qualification": {
+    "cross_user_benefit": false,
+    "full_cost": false,
+    "model_execution": false,
+    "native_fee": false,
+    "production": false,
+    "tokenizer_replayed": false
+  },
+  "schema": "chain-plain-prediction-contract-observation-v1",
+  "scope": "declared plain prediction consistency and prepublication refusal only",
+  "test_scope": [
+    {
+      "failing_subcases": 28,
+      "log": "before.log.gz",
+      "methods": 7
+    },
+    {
+      "log": "after.log.gz",
+      "methods": 73,
+      "passed": true
+    },
+    {
+      "log": "development-suite.log.gz",
+      "methods": 181,
+      "passed": true,
+      "seconds": 26.248
+    },
+    {
+      "log": "publication.log.gz",
+      "methods": 7,
+      "passed": true
+    },
+    {
+      "failing_subcases": 4,
+      "log": "review-followup-before.log.gz",
+      "methods": 2
+    },
+    {
+      "log": "review-followup-after.log.gz",
+      "methods": 23,
+      "passed": true
+    },
+    {
+      "log": "source-binding-controls.log.gz",
+      "methods": 18,
+      "passed": true
+    }
+  ]
+}

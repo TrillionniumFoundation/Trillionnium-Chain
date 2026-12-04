@@ -132,5 +132,104 @@ class OriginalOwnerRetentionTests(unittest.TestCase):
                 plain.original_retention(path, old_pin)
 
 
+class PlainPredictionContractTests(unittest.TestCase):
+    """Rehashed original plain rows remain structural controls, not executions."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.job = Path(temporary.name)
+        shutil.copytree(CAPTURE / "evaluation", self.job / "evaluation")
+        shutil.copyfile(CAPTURE / "SOURCE.json", self.job / "SOURCE.json")
+        self.admission = common.read(CAPTURE / "ADMISSION.json")
+        self.request = common.read(CAPTURE / "evaluation/REQUEST.json")
+        self.result = common.read(CAPTURE / "evaluation/RESULT.json")
+
+    def rehash_predictions(self, changes):
+        for arm, receipt in zip(("parent", "candidate"), self.result["cold_receipts"]):
+            path = self.job / "evaluation" / arm / "0000.json"
+            row = common.read(CAPTURE / "evaluation" / arm / "0000.json")
+            row["prediction"].update(changes)
+            path.write_bytes(common.canonical(row))
+            receipt["row_hashes"][0] = common.digest(row)
+            (path.parent / "END.json").write_bytes(common.canonical(receipt))
+
+    def replay(self):
+        return common.paired_performance(self.job, self.admission, self.request, self.result)
+
+    def test_original_plain_rows_keep_their_actual_legacy_scope(self):
+        result = self.replay()
+        self.assertEqual(result["future_success_count_delta"], 0)
+        self.assertFalse(result["actual_consumer_use_verified"])
+        self.assertFalse(result["learning_improvement_bonus"])
+
+    def test_plain_external_effect_cannot_pass_the_cold_model_boundary(self):
+        for value in (True, 0, None):
+            with self.subTest(value=value):
+                self.rehash_predictions({"external_effect_executed": value})
+                with self.assertRaisesRegex(ValueError, "plain prediction scope differs"):
+                    self.replay()
+
+    def test_plain_generation_uses_the_frozen_model_configuration(self):
+        for changes in ({"max_new_tokens": 101}, {"max_new_tokens": True},
+                        {"max_new_tokens": 100.0}, {"message_protocol": "native_chat_v2"},
+                        {"message_protocol": None}):
+            with self.subTest(changes=changes):
+                self.rehash_predictions(changes)
+                with self.assertRaisesRegex(ValueError, "plain generation configuration differs"):
+                    self.replay()
+
+    def test_plain_counts_have_exact_types_and_obey_both_frozen_caps(self):
+        for field, values in (("input_tokens", (0, -1, True, 74.0, None, 151)),
+                              ("output_tokens", (-1, True, 2.0, None, 101))):
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    self.rehash_predictions({field: value})
+                    with self.assertRaisesRegex(ValueError, "plain token count differs"):
+                        self.replay()
+
+    def test_plain_terminal_flags_cannot_contradict_each_other(self):
+        for changes in ({"eos_seen": 1}, {"hit_output_limit": 0},
+                        {"hit_output_limit": True}, {"finish_reason": "max_new_tokens"},
+                        {"eos_seen": False}, {"finish_reason": None}):
+            with self.subTest(changes=changes):
+                self.rehash_predictions(changes)
+                with self.assertRaisesRegex(ValueError, "plain generation termination differs"):
+                    self.replay()
+
+    def test_plain_eos_requires_at_least_one_generated_token(self):
+        self.rehash_predictions({"output_tokens": 0})
+        with self.assertRaisesRegex(ValueError, "plain generation termination differs"):
+            self.replay()
+
+    def test_refrozen_unknown_protocol_is_refused_even_when_row_agrees(self):
+        original = common.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+        for protocol in (None, True, "unknown_v9"):
+            with self.subTest(protocol=protocol):
+                model = copy.deepcopy(self.request["parent"])
+                model["runtime"]["message_protocol"] = protocol
+                prediction = dict(original, message_protocol=protocol)
+                with self.assertRaisesRegex(ValueError, "plain generation configuration differs"):
+                    plain.check_plain_prediction(prediction, model)
+
+    def test_plain_timing_cannot_be_negative_or_a_boolean(self):
+        for value in (-1.0, True, None):
+            with self.subTest(value=value):
+                self.rehash_predictions({"elapsed_seconds": value})
+                with self.assertRaisesRegex(ValueError, "plain prediction timing differs"):
+                    self.replay()
+
+    def test_consistent_declared_limit_and_other_stops_do_not_claim_tokenizer_replay(self):
+        for changes in ({"input_tokens": 150, "output_tokens": 100, "eos_seen": False,
+                         "hit_output_limit": True, "finish_reason": "max_new_tokens"},
+                        {"output_tokens": 0, "eos_seen": False, "hit_output_limit": False,
+                         "finish_reason": "other"}):
+            with self.subTest(changes=changes):
+                self.rehash_predictions(changes)
+                result = self.replay()
+                self.assertFalse(result["actual_consumer_use_verified"])
+                self.assertFalse(result["learning_improvement_bonus"])
+
+
 if __name__ == "__main__":
     unittest.main()
