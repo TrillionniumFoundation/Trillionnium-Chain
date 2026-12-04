@@ -9,6 +9,35 @@ from . import build_evidence
 from . import bundle as admission
 from .lifecycle import plans
 ROOT=graph.REPOSITORY
+ORIGINAL_EXTERNAL_FIXTURES=(
+    'tests/vectors/pon/native-growth-reference-v2.json',
+    'tests/fixtures/cpq1-content-v1/vectors.json',
+)
+
+
+def check_original_source_paths(repository,manifest):
+    # The original inventory reads the full three source directories and
+    # follows compile-time includes. Compare it with independent Git paths:
+    # an equal-count substitution must not satisfy source completeness.
+    command=['git','--no-replace-objects','ls-tree','-rz','--full-tree','HEAD','--',
+        'trillionnium','config','formal',*ORIGINAL_EXTERNAL_FIXTURES]
+    raw=subprocess.check_output(command,cwd=repository,timeout=30)
+    graph.need(raw.endswith(b'\0'),'Empty original Git source inventory')
+    expected=set()
+    for row in raw[:-1].split(b'\0'):
+        header,path=row.split(b'\t',1)
+        mode,kind,_=header.split()
+        name=path.decode('utf-8')
+        graph.need(mode in (b'100644',b'100755') and kind==b'blob' and name not in expected,
+            'Nonregular or repeated original Git source: '+name)
+        expected.add(name)
+    graph.need(set(ORIGINAL_EXTERNAL_FIXTURES)<=expected,'Missing reviewed original Git fixtures')
+    actual=set(manifest)
+    graph.need(actual==expected,'Original source and fixture paths differ from Git HEAD: '
+        +repr({'missing':sorted(expected-actual),'unexpected':sorted(actual-expected)}))
+    return True
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--report',type=Path,required=True);parser.add_argument('--bundle',type=Path);parser.add_argument('--profile',choices=('batch','prefix'))
     args=parser.parse_args();graph.need(__debug__ and not os.environ.get('PYTHONOPTIMIZE'),'Optimized Python is not admitted')
@@ -58,9 +87,13 @@ def main():
             own=[name for name in source_before if name.startswith(graph.OWNED+'/')]
             okay('all sixteen canonical HIA files',sum(name.endswith('.hepta') for name in own)==16)
             okay('source includes every hosted controller',all(graph.OWNED+'/'+name in source_before for name in graph.REQUIRED))
-            for name in ('tests/vectors/pon/native-growth-reference-v2.json','tests/fixtures/cpq1-content-v1/vectors.json'):
+            for name in ORIGINAL_EXTERNAL_FIXTURES:
                 okay('actual original compile-time fixture '+name,name in original_before)
-            okay('complete original source and fixtures',len(original_before)==4363)
+            okay('complete original source and fixtures',check_original_source_paths(ROOT,original_before))
+            switched=dict(original_before)
+            switched['config/.unexpected-source-control']=switched.pop(ORIGINAL_EXTERNAL_FIXTURES[0])
+            refuses('equal-count replacement of an original source path',
+                lambda:check_original_source_paths(ROOT,switched))
             for profile,images in profiles.items():
                 for name,raw in images.items():
                     counts=build_evidence.core_counts(raw)
