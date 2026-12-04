@@ -168,6 +168,15 @@
       "production_activation": false
     },
     {
+      "package": "trnm-w1-tile-bridge",
+      "module": "M01",
+      "path": "trillionnium/crates/trnm-w1-tile-bridge",
+      "role": "Optional exact Selfhost transcript-tile ABI for the separately selected experimental W1 verifier; not an original Rust package.",
+      "migration_auxiliary": true,
+      "consensus_authority": false,
+      "production_activation": false
+    },
+    {
       "package": "trnm-verification-profiles",
       "module": "M11",
       "path": "trillionnium/crates/trnm-verification-profiles",

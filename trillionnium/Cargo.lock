@@ -1150,6 +1150,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "trnm-protocol",
+ "trnm-w1-tile-bridge",
  "zeroize",
 ]
 
@@ -1373,6 +1374,13 @@ dependencies = [
 
 [[package]]
 name = "trnm-verification-profiles"
+version = "0.1.0"
+dependencies = [
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "trnm-w1-tile-bridge"
 version = "0.1.0"
 dependencies = [
  "sha2 0.10.9",

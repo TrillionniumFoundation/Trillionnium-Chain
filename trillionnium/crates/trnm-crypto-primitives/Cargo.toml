@@ -14,11 +14,13 @@ consensus_authority = false
 
 [features]
 default = []
+w1-selfhost-transcript = ["dep:trnm-w1-tile-bridge"]
 # Optional independent signing adapter and differential verification source.
 # The canonical verifier is always RustCrypto; this never enables fallback.
 pq-native-openssl = ["dep:openssl"]
 
 [dependencies]
+trnm-w1-tile-bridge = { version = "=0.1.0", path = "../trnm-w1-tile-bridge", optional = true }
 anyhow = "1"
 sha2 = "0.10"
 hex = "0.4"

@@ -72,8 +72,8 @@
     },
     {
       "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
-      "bytes": 106066,
-      "sha256": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e"
+      "bytes": 109952,
+      "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d"
     },
     {
       "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs",
@@ -202,7 +202,8 @@
       "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2",
       "formal/pon-nakamoto-v1/w1_zkvm/relation",
       "trillionnium/crates/trnm-crypto-primitives",
-      "trillionnium/crates/trnm-protocol"
+      "trillionnium/crates/trnm-protocol",
+      "trillionnium/crates/trnm-w1-tile-bridge"
     ],
     "workspace_inputs": [
       "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
@@ -241,7 +242,9 @@
       "trillionnium/crates/trnm-crypto-primitives/build.rs",
       "trillionnium/crates/trnm-protocol/.cargo/config",
       "trillionnium/crates/trnm-protocol/.cargo/config.toml",
-      "trillionnium/crates/trnm-protocol/build.rs"
+      "trillionnium/crates/trnm-protocol/build.rs",
+      "trillionnium/crates/trnm-w1-tile-bridge/.cargo/config",
+      "trillionnium/crates/trnm-w1-tile-bridge/.cargo/config.toml"
     ],
     "files": [
       {
@@ -366,18 +369,18 @@
       },
       {
         "path": "trillionnium/Cargo.lock",
-        "bytes": 42278,
-        "sha256": "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6"
+        "bytes": 42397,
+        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
       },
       {
         "path": "trillionnium/Cargo.toml",
-        "bytes": 2248,
-        "sha256": "12780b788202f44c4c44022e84156a9ef76de323e7eb3930f4500987f2f144d7"
+        "bytes": 2280,
+        "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
       },
       {
         "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
-        "bytes": 1016,
-        "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+        "bytes": 1164,
+        "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7"
       },
       {
         "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_adversarial_cost.rs",
@@ -541,8 +544,8 @@
       },
       {
         "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
-        "bytes": 106066,
-        "sha256": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e"
+        "bytes": 109952,
+        "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d"
       },
       {
         "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts.rs",
@@ -968,6 +971,21 @@
         "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture_v5.rs",
         "bytes": 7659,
         "sha256": "082efa18a67350bc7c5851a19f5c5ab1749ac35f94e8eb1f2254153add9dc707"
+      },
+      {
+        "path": "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+        "bytes": 298,
+        "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+      },
+      {
+        "path": "trillionnium/crates/trnm-w1-tile-bridge/build.rs",
+        "bytes": 3193,
+        "sha256": "4475759c78c992d56ea5addbe59285c0acfd5cd4d495fafa9c7fa0a88e4613cb"
+      },
+      {
+        "path": "trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs",
+        "bytes": 2304,
+        "sha256": "af52347f35be0edc6605f3e7ff592215e885b955395e961d63943aae618286b1"
       }
     ]
   },
@@ -983,6 +1001,7 @@
     "audited_branch_integration_20261113": "Reviewed source 975ab0937243949b73cdbea9f13902802bbd7d00 rebinds four of the prior 139 local-closure inputs: the workspace lock, crypto Cargo manifest, crypto lib.rs and protocol lib.rs. Their exact old blobs match the separately reviewed dependency and source changes: the resolved package graph, Ed25519 API migration with stricter weak-key/canonical decoding, and validated protocol deserialization. Add the ordinary ed25519_rfc8032.rs vector source found by complete crate-directory enumeration, producing 140 inputs. The other 135 prior closure records, all 16 selected project files, saved proof materials, historical reader/contract, audit helpers, six crate roots, eight literal includes, proof parameters and 15 unresolved obligations retain their bytes. Preserve the earlier exact source-pin and unlisted-Rust-source refusals. Source byte counts identify reviewed files; they are not larger protocol, compute or security budgets. This selected inventory does not enumerate external Rust #[path] imports or third-party implementations and establishes no native execution, new proof, current-use approval or security qualification.",
     "operator_weak_key_error_contract_20261113": "Reviewed combination 80ee3a6ad326662074b329d4c9b7c04a5580b504 contains actor error-contract commit 1166b1661b389104b2209fc71dd9a81f263f17a1. Only crypto/lib.rs changes among the 140 local-closure inputs. The strict decode/canonical-encoding/point-parse/weak-key rejection order, display text and accepted key set remain unchanged. A typed WeakEd25519Key reason lets the separately reviewed operator preserve ACTOR_WEAK_KEY. New finite parser controls remain in the same source file. The mvcc caller is outside this selected six-crate closure. The other 139 inputs, 16 selected project files, saved proofs, historical reader/contract, helpers, eight literal includes, proof parameters and 15 unresolved obligations are unchanged. No business, CPU, protocol or security budget changes. This binding supplies no native execution, complete dependency proof, current-proof-use approval or security qualification.",
     "independent_locked_graph_repair_20261114": "Reviewed source d9e6aa1ec8d1cdf4f506238f2df452c8c6215b00 synchronizes the independent native and V2 verifier Cargo locks with the already selected shared crypto manifest. Only the V2 verifier lock changes among the 16 selected project inputs and 140 local-closure inputs: Ed25519 2.2 to 3.0 and Curve25519 4.1 to 5.0, their required Fiat/SHA2 edges, and removal of unused older edges. All unchanged-version registry checksums, RISC Zero 3.0.6 packages, relation source, saved proof, guest lock/image, historical reader/contract, helpers, eight literal includes and 15 unresolved obligations retain their identities. Complete locked offline Cargo graphs, original release tests, strict Clippy, formatting and release builds ran separately on Rust 1.95.0 macOS arm64. The mapping itself still performs no native execution or cryptographic verification. No upstream proof-use approval, security qualification, changed constraint or guest build is implied.",
-    "all_branch_source_consolidation_20261114": "Reviewed source 5c04c60e463462d9df8884786e0d5bb32af08a64 changes nine of the prior 140 local-closure records and adds five crypto sources: the explicit root cost example, low_rank_prefix, statement_boundaries, task_product_facts and its tests. The nine changed inputs are the crypto manifest, rank-batch diagnostic, pon_work entry, legal_attempt, rejection_cache and its controls, and the pq_root_v3 implementation plus unit/native controls. The 131 other prior closure inputs, six Cargo-reachable crate roots, eight literal includes, saved proof materials, guest lock/image, historical reader/contract, audit helpers, proof parameters and 15 unresolved obligations retain their identities. The selected 16-path project map changes only pon_work.rs from the preceding current checkpoint; its historical-V1 difference set therefore contains four paths. Native product reuse, cheap-statement checks, cooperative task hashing and explicit structured producers are separately reviewed source capabilities. Immutable root-key expansion preserves each-call quorum verification and the original budget. This mapping adds no native execution, lower cost bound, current-profile approval, full Rust #[path] closure, external implementation proof or security qualification. The SP27 example belongs to trnm-research-protocol and is outside these six crates."
+    "all_branch_source_consolidation_20261114": "Reviewed source 5c04c60e463462d9df8884786e0d5bb32af08a64 changes nine of the prior 140 local-closure records and adds five crypto sources: the explicit root cost example, low_rank_prefix, statement_boundaries, task_product_facts and its tests. The nine changed inputs are the crypto manifest, rank-batch diagnostic, pon_work entry, legal_attempt, rejection_cache and its controls, and the pq_root_v3 implementation plus unit/native controls. The 131 other prior closure inputs, six Cargo-reachable crate roots, eight literal includes, saved proof materials, guest lock/image, historical reader/contract, audit helpers, proof parameters and 15 unresolved obligations retain their identities. The selected 16-path project map changes only pon_work.rs from the preceding current checkpoint; its historical-V1 difference set therefore contains four paths. Native product reuse, cheap-statement checks, cooperative task hashing and explicit structured producers are separately reviewed source capabilities. Immutable root-key expansion preserves each-call quorum verification and the original budget. This mapping adds no native execution, lower cost bound, current-profile approval, full Rust #[path] closure, external implementation proof or security qualification. The SP27 example belongs to trnm-research-protocol and is outside these six crates.",
+    "w1_native_tile_bridge_current_source": "Reviewed current source admits one optional local transcript tile bridge under its exact package-root build.rs; the default capability is not a linked native profile. The manifest, Rust library and build script are distinct source pins. Any explicit native linkage is a separate x86_64 Linux experiment requiring exact source, compiler lock and archive bytes. This mapping does not run Cargo, execute native code, verify an archive, reuse proof acceptance, change the historical refusal or discharge any security obligation."
   }
 }

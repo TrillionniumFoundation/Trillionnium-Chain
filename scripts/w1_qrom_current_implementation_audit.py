@@ -20,7 +20,7 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = 'config/pon/w1-qrom-implementation-current-v2.json'
-CONTRACT_SHA256 = 'f7b18bfe08f4e0bc4e5f4cff38ee613cb7d2ec132d1edf7f467014ea44994537'
+CONTRACT_SHA256 = 'cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946'
 SOURCE = '5c04c60e463462d9df8884786e0d5bb32af08a64'
 LEGACY_READER = 'scripts/w1_qrom_implementation_audit.py'
 LEGACY_READER_SHA256 = 'c6fc6c36e4c2ce198c1dad465a7d36495253f844438f46df652715ea6dc8b354'
@@ -120,6 +120,41 @@ def load_current(root):
     return audit, current, raw
 
 
+# Cargo automatically selects package-root build.rs unless [package].build
+# explicitly disables it or names another file. The current source audit
+# admits only this independently reviewed bridge script; this is not a
+# statement about the selected native artifact or compiler execution.
+APPROVED_BUILD_MANIFEST = 'trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml'
+APPROVED_BUILD_SCRIPT = 'trillionnium/crates/trnm-w1-tile-bridge/build.rs'
+
+
+def local_build_script(root, manifest, manifest_data):
+    package = manifest_data.get('package')
+    require(type(package) is dict, 'local manifest has no package: ' + manifest)
+    crate = PurePosixPath(manifest).parent
+    conventional = (crate / 'build.rs').as_posix()
+    setting = package.get('build', True)
+    if setting is False:
+        selected = None
+    elif setting is True:
+        # Distinguish an explicit true (required default path) from absent
+        # (discovery only when the conventional entry actually exists).
+        path = root / conventional
+        selected = conventional if 'build' in package or path.exists() or path.is_symlink() else None
+    else:
+        require(type(setting) is str and bool(setting) and
+                not any(ch in setting for ch in ('\\', '\r', '\n', '\0')),
+                'noncanonical Cargo build script path: ' + manifest)
+        name = PurePosixPath(setting)
+        require(bool(name.parts) and not name.is_absolute() and name.as_posix() == setting
+                and all(part not in ('', '.', '..') for part in name.parts),
+                'noncanonical Cargo build script path: ' + manifest)
+        selected = (crate / name).as_posix()
+    expected = APPROVED_BUILD_SCRIPT if manifest == APPROVED_BUILD_MANIFEST else None
+    require(selected == expected, 'new unreviewed build input: ' + str(selected or manifest))
+    return selected
+
+
 def local_closure(root, contract):
     closure = contract['local_path_closure']
     inputs = pinned(root, closure['files'])
@@ -127,6 +162,7 @@ def local_closure(root, contract):
     manifests = {name + '/Cargo.toml' for name in roots}
     require(manifests <= set(inputs), 'local manifest missing from reviewed source')
     seen, pending, edges = set(), list(closure['entry_manifests']), []
+    build_scripts = set()
     while pending:
         manifest = pending.pop()
         if manifest in seen:
@@ -134,6 +170,10 @@ def local_closure(root, contract):
         require(manifest in manifests, 'local path dependency outside reviewed closure')
         seen.add(manifest)
         data = tomllib.loads(inputs[manifest].decode())
+        build_script = local_build_script(root, manifest, data)
+        if build_script is not None:
+            require(build_script in inputs, 'reviewed Cargo build script missing from pinned inputs: ' + build_script)
+            build_scripts.add(build_script)
         tables = [data.get(key, {}) for key in ('dependencies', 'dev-dependencies', 'build-dependencies')]
         for target in data.get('target', {}).values():
             tables.extend(target.get(key, {}) for key in ('dependencies', 'dev-dependencies', 'build-dependencies'))
@@ -147,7 +187,7 @@ def local_closure(root, contract):
                 edges.append({'manifest': manifest, 'dependency': name, 'target': target})
                 pending.append(target)
     require(seen == manifests, 'reviewed local crate is disconnected from entry manifests')
-    actual_rust = set()
+    actual_rust = set(build_scripts)
     for name in roots:
         for kind in ('src', 'tests', 'examples', 'benches'):
             directory = root / name / kind

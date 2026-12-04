@@ -10795,6 +10795,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-w1-tile-bridge/build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/build.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),

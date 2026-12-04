@@ -1,13 +1,13 @@
 {
   "trillionnium/Cargo.lock": {
-    "bytes": 42278,
-    "git_blob": "ffbfde786431654174a55219a5233890d7354785",
-    "sha256": "e7d0f5721da3ff62e70d7a329af24abfa6ef5051a741e85d7199ea6e55da0bf6"
+    "bytes": 42397,
+    "git_blob": "349d058fdff780c83c90bf4c2f1fda38cf4dc13c",
+    "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
   },
   "trillionnium/Cargo.toml": {
-    "bytes": 2248,
-    "git_blob": "dc7fd9af92e99211e5d829b12913cd7ccb5bccb2",
-    "sha256": "12780b788202f44c4c44022e84156a9ef76de323e7eb3930f4500987f2f144d7"
+    "bytes": 2280,
+    "git_blob": "c03ed8f83e83d7247c7bacca9b6e6353ca8aea3b",
+    "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
   },
   "trillionnium/crates/trnm-audit-events/Cargo.toml": {
     "bytes": 273,
@@ -140,9 +140,9 @@
     "sha256": "c1facc89f6965c95945e9b013b08b6063c37afe6dc4f41b6f0f212399e71c0a3"
   },
   "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
-    "bytes": 1016,
-    "git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
-    "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+    "bytes": 1164,
+    "git_blob": "11414504f89edfe84eb0aab6a363bad9593cf5fe",
+    "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7"
   },
   "trillionnium/crates/trnm-crypto-primitives/README.md": {
     "bytes": 1384,
@@ -310,9 +310,9 @@
     "sha256": "e9416457ee3df24cf5446ebffde6d7748a8eeff8f0f46e77b6ad9555e0ef6b0a"
   },
   "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
-    "bytes": 106066,
-    "git_blob": "b89112abb32b692c83cf94a3e85fce58c5798628",
-    "sha256": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e"
+    "bytes": 109952,
+    "git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+    "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d"
   },
   "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts.rs": {
     "bytes": 13186,
@@ -3670,9 +3670,9 @@
     "sha256": "b3bca7704e76f6aef072ebabe93c720550562ce8da921e4d2e1f5720c85c27d7"
   },
   "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
-    "bytes": 488071,
-    "git_blob": "52f5f7b2ec26758d8a0e7de75dd7dd632178305f",
-    "sha256": "a481dad12e6eeb57c36e98667686fd95e1c0c9c87345e5497f2985887f21f1cc"
+    "bytes": 488769,
+    "git_blob": "d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f",
+    "sha256": "5c38045bcdbf310c854bea79e50532504b06e301020fe7abfa162d4fcf89c2fa"
   },
   "trillionnium/crates/trnm-pon-node/examples/support/llm_public_report.rs": {
     "bytes": 8946,
@@ -7453,6 +7453,21 @@
     "bytes": 7227,
     "git_blob": "1231ca2e2b090feb8d350b1a319b3b6d1b02d9fd",
     "sha256": "e367ec6a0f8a176c1dc0ded84e7757629b11f88feb019109ede3e885227df434"
+  },
+  "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+    "bytes": 298,
+    "git_blob": "f21ee07d02dc123c95570e3785deff2318f0164e",
+    "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+  },
+  "trillionnium/crates/trnm-w1-tile-bridge/build.rs": {
+    "bytes": 3193,
+    "git_blob": "4ff25dbba7115ebcf99a13436f3dab69c0c4d693",
+    "sha256": "4475759c78c992d56ea5addbe59285c0acfd5cd4d495fafa9c7fa0a88e4613cb"
+  },
+  "trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs": {
+    "bytes": 2304,
+    "git_blob": "240e5d7ad62b088225f82efac18fa2667dc6976e",
+    "sha256": "af52347f35be0edc6605f3e7ff592215e885b955395e961d63943aae618286b1"
   },
   "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
     "bytes": 758,

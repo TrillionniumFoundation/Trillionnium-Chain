@@ -542,7 +542,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "c37fc56a0eda30d117a9ac8e0ec0264249c59b6cffceaa5d90d39418c8df82b7")
+                         "493fce2ade11a1b64d420e3b557726d47012e417df8a1cea1a61b918fb98922b")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -583,6 +583,7 @@ class ReviewedSourceTests(ContractCase):
             "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
         )
         previous["source_files_sha256"]["trillionnium/Cargo.toml"] = PRE_WORKER_WORKSPACE_MANIFEST_SHA256
+        previous["source_files_sha256"]["trillionnium/crates/trnm-crypto-primitives/Cargo.toml"] = "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
         self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
                          "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
         self.data = previous
@@ -642,7 +643,7 @@ class ReviewedSourceTests(ContractCase):
         # The historical lock is pinned separately above; this mutation uses
         # the actual current lock, including the unrelated optional Worker entry.
         self.assertEqual(previous_sha256,
-                         "82eb46b52bd266c42136d1d78602552fc6d68d4ce7b92820271eb9a6d63b3784")
+                         "d716c109fb63c40eba1463ab535e1a7cffdb76f143fab6029d3dd1dc6905602f")
         self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
         self.data["source_files_sha256"][relative] = previous_sha256
         self.write()

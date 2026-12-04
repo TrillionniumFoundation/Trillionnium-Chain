@@ -106,7 +106,7 @@ def check(require_retirement=False):
     if inventory["schema"] != "trnm.hia.migration.v1" or inventory["baseline_toolchain"] != lock["revision"]:
         raise ValueError("Migration schema/toolchain identity differs")
     auxiliary = {row["package"] for row in portable["packages"] if row.get("migration_auxiliary") is True}
-    if auxiliary != {"trnm-worker-task-state-boundary"}:
+    if auxiliary != {"trnm-worker-task-state-boundary", "trnm-w1-tile-bridge"}:
         raise ValueError("Unexpected auxiliary migration boundary package")
     original = {row["package"]: row for row in portable["packages"] if row["package"] not in auxiliary}
     rows = inventory["legacy_packages"]
