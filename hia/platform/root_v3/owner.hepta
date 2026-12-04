@@ -186,7 +186,8 @@ block operation_26(v240:readbuf,v241:mutbuf,v242:mutbuf)
   v243:u32 = call(v240,v241,v242) {"function":"rq_close"}
   ret(v243)
 block select_18(v244:readbuf,v245:mutbuf,v246:mutbuf,v247:u64)
-  jump bad(v244,v245,v246)
+  v256:u32 = call(v244,v245,v246) {"function":"rs_dispatch"}
+  ret(v256)
 block bad(v248:readbuf,v249:mutbuf,v250:mutbuf)
   v251:u64 = const() {"value":64}
   v252:u64 = const() {"value":0}

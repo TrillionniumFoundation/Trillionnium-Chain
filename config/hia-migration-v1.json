@@ -7512,11 +7512,12 @@
       "id": "crypto/root-v3-roster-verifier-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Actual native DualFamilyRosterV3 six-key canonical SPKI/key-ID/roster custody, all nine dual-family four-signature quorums and all six successor possessions, complete original domain messages and persistent private VerificationBudgetV3 objects. Fixed native ML-DSA-87 and full SLH-DSA-SHA2-256s images execute inside one sealed ELF; no caller success/time inputs. Attempts and bytes remain charged on failure, cancellation and original local short-circuit predicates precede real monotonic reads, actual post-math deadlines and kernel failures refuse publication. Trusted current-root bootstrap provenance, RootState apply, authenticated restoration/history, persistence, production release authority and activation remain OPEN.",
+      "scope": "Actual native DualFamilyRosterV3 six-key canonical SPKI/key-ID/roster custody, all nine dual-family four-signature quorums and all six successor possessions, complete original domain messages and persistent private VerificationBudgetV3 objects. Fixed native ML-DSA-87 and full SLH-DSA-SHA2-256s images execute inside one sealed ELF; no caller cryptographic success or current monotonic clock inputs. Attempts and bytes remain charged on failure, cancellation and original local short-circuit predicates precede real monotonic reads, actual post-math deadlines and kernel failures refuse publication. Trusted current-root bootstrap provenance, RootState apply, authenticated restoration/history, persistence, production release authority and activation remain OPEN. The same private owner also implements original RootStateV3 bootstrap, complete canonical state/checkpoint observation, independent clones and drop with exact original-library differential. State bootstrap retains the original explicit Unix now argument without claiming trusted time. State transition apply, current-intent authorization and trusted restoration remain separate open work.",
       "sources": [
         "hia/platform/root_v3/linux_emitter.hepta",
         "hia/platform/root_v3/ml_verify.hepta",
-        "hia/platform/root_v3/owner.hepta"
+        "hia/platform/root_v3/owner.hepta",
+        "hia/platform/root_v3/state.hepta"
       ],
       "tests": [
         "hia/platform/root_v3/build.py",
@@ -7525,7 +7526,9 @@
         "hia/platform/root_v3/qualify.py",
         "hia/platform/root_v3/physical.py",
         "hia/platform/root_v3/verify.py",
-        "hia/tests/test_root_v3_owner.py"
+        "hia/tests/test_root_v3_owner.py",
+        "hia/platform/root_v3/qualify_state.py",
+        "hia/tests/test_root_v3_stream_readback.py"
       ]
     },
     {

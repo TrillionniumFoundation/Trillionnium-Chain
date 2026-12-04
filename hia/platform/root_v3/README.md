@@ -2,7 +2,9 @@
 
 This component implements the original `DualFamilyRosterV3` value and its
 actual signature checks, together with persistent `VerificationBudgetV3`
-objects. It does not establish which roster is the current trusted root, apply
+objects. Its [private RootState extension](STATE.md) now supplies original
+bootstrap, complete canonical state/checkpoint snapshots, independent clones
+and destruction within the same native process. It does not establish which roster is the current trusted root, apply
 a `RootStateV3` transition, restore authenticated history, or authorize a
 release. Those operations must retain their own trusted roster, construct the
 complete original statement, carry the same budget through the operation, and
@@ -39,8 +41,10 @@ The owner prepares each cryptographic frame from the held complete roster and
 the same captured command. It dispatches family 1 or 2 internally. The carrier
 checks that exact private phase, protects the full 64-KiB frame read-only,
 calls the corresponding bound native image, and stores its actual return code
-before resuming the owner. No command field carries a clock, an arithmetic
-result, a success flag, or a private continuation. An incomplete dispatch is
+before resuming the owner. No command field supplies the budget's current
+monotonic clock reading, an arithmetic result, a success flag, or a private
+continuation. State bootstrap retains the original explicit Unix `now` argument;
+that argument is not a trusted time observation. An incomplete dispatch is
 not a verification result. A successful response is published only after all
 selected mathematical checks and all required budget checkpoints succeed.
 

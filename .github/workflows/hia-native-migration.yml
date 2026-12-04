@@ -1928,6 +1928,7 @@ jobs:
           TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env
           TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json
           TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner
+          TRNM_HIA_ROOT_V3_STATE_OUTPUT: ${{ runner.temp }}/hia-root-v3-state
         run: |
           set -euo pipefail
           for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
@@ -1964,6 +1965,17 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-root-v3-owner/
             !${{ runner.temp }}/hia-root-v3-owner/qualification/original-build/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete RootState bootstrap observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-root-v3-state-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-root-v3-state/
+            !${{ runner.temp }}/hia-root-v3-state/qualification/original-build/target/**
           if-no-files-found: error
           retention-days: 30
 

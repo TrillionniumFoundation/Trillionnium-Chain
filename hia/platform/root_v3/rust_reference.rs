@@ -21,6 +21,28 @@ pub fn root_v3_original_owner() {
     enum Object {
         Roster(DualFamilyRosterV3),
         Budget(VerificationBudgetV3),
+        State(crate::root_recovery_v3::RootStateV3),
+    }
+    fn state_error(value: crate::root_recovery_v3::RootErrorV3) -> u64 {
+        use crate::root_recovery_v3::RootErrorV3;
+        match value {
+            RootErrorV3::Codec => 101, RootErrorV3::Policy => 102,
+            RootErrorV3::Context => 103, RootErrorV3::Expired => 104,
+            RootErrorV3::Nonce => 105, RootErrorV3::Revoked => 106,
+            RootErrorV3::Capacity => 107, RootErrorV3::Intent => 108,
+            RootErrorV3::Crypto(message) => {
+                for error0 in [RootCryptoErrorV3::Suite, RootCryptoErrorV3::PublicKeyEncoding,
+                    RootCryptoErrorV3::RosterSize, RootCryptoErrorV3::RosterFamilies,
+                    RootCryptoErrorV3::DuplicateKey, RootCryptoErrorV3::RosterEncoding,
+                    RootCryptoErrorV3::MessageLength, RootCryptoErrorV3::SignerSet,
+                    RootCryptoErrorV3::SignatureLength, RootCryptoErrorV3::SignatureRejected,
+                    RootCryptoErrorV3::Budget, RootCryptoErrorV3::OpenSslVersion,
+                    RootCryptoErrorV3::NativeBackend] {
+                    if message == error0.to_string() { return 200 + error(error0); }
+                }
+                panic!("Unexpected original RootState crypto error: {message}")
+            }
+        }
     }
     fn error(error: RootCryptoErrorV3) -> u64 {
         match error {
@@ -211,6 +233,41 @@ pub fn root_v3_original_owner() {
                     };
                     let value = possession_message_v3(key, roster, data.try_into().unwrap()).map_err(error)?;
                     Ok((0, value))
+                }
+                17 => {
+                    if b != 0 || key.len() != 64 || data.len() != 8 { return Err(64); }
+                    let roster = match objects.get(&a).ok_or(65u64)? {
+                        Object::Roster(roster) => roster.clone(), _ => return Err(68),
+                    };
+                    let policy = crate::root_recovery_v3::RootPolicyV3 {
+                        roster, expires_at_unix: number(data, 0),
+                    };
+                    let state = crate::root_recovery_v3::RootStateV3::bootstrap(
+                        key.try_into().unwrap(), policy, arg).map_err(state_error)?;
+                    let id = next; next = next.checked_add(1).unwrap();
+                    objects.insert(id, Object::State(state)); Ok((id, Vec::new()))
+                }
+                18 => {
+                    if !key.is_empty() || !data.is_empty() { return Err(64); }
+                    let state = match objects.get(&a).ok_or(65u64)? {
+                        Object::State(state) => state, _ => return Err(68),
+                    };
+                    let bytes = state.encode().map_err(state_error)?;
+                    if arg > bytes.len() as u64 || b > 65_536 || b > bytes.len() as u64 - arg {
+                        return Err(64);
+                    }
+                    let mut output = state.checkpoint().to_vec();
+                    output.extend_from_slice(&bytes[arg as usize..(arg + b) as usize]);
+                    Ok((bytes.len() as u64, output))
+                }
+                19 | 20 => {
+                    if !empty { return Err(64); }
+                    let state = match objects.get(&a).ok_or(65u64)? {
+                        Object::State(state) => state.clone(), _ => return Err(68),
+                    };
+                    if op == 20 { objects.remove(&a); return Ok((0, Vec::new())); }
+                    let id = next; next = next.checked_add(1).unwrap();
+                    objects.insert(id, Object::State(state)); Ok((id, Vec::new()))
                 }
                 _ => Err(64),
             }

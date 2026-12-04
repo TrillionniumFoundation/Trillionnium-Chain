@@ -88,27 +88,34 @@ def local_budget_bytes(name,requests,answers):
 def compare_streams(directory,declared,elf,original_executable):
     cases=document(directory/'cases.json');comparison=document(directory/'comparison.json')
     need(comparison==declared and comparison['all_equal'] and not comparison['cleanup_errors'],'Comparison receipt differs')
-    observed={};inputs={}
+    observed={};inputs={};outputs={};raw_outputs={}
     for role,image in [('native',elf),('original',original_executable)]:
         child=directory/role;receipt=document(child/'receipt.json')
         need(receipt==comparison['sessions'][role],'Child receipt differs from comparison')
         need(receipt['executable']==image and receipt['exit_code']==0 and receipt['clean_close'] and receipt['cleanup'] is None,'Child did not naturally complete bound executable')
         need(not receipt['failure'] and not receipt['stderr_bytes'] and not receipt['unconsumed_stdout_hex'],'Incomplete child observation')
+        need(set(receipt['files'])=={'stdin.raw','stdout.raw','stderr.raw'},'Incomplete child stream identity roster')
         for name,expected in receipt['files'].items():bound_file(child,name,expected)
         need((child/'stderr.raw').read_bytes()==b'','Nonempty verifier stderr')
         raw=(child/'stdin.raw').read_bytes();inputs[role]=identity(raw)
         commands=[request(row) for row in frames(raw)]
-        answers=[response(row) for row in frames((child/'stdout.raw').read_bytes())]
+        raw_outputs[role]=(child/'stdout.raw').read_bytes();outputs[role]=identity(raw_outputs[role])
+        answers=[response(row) for row in frames(raw_outputs[role])]
         need(len(commands)==len(answers)==receipt['commands']==len(cases)==comparison['cases'],'Actual command/answer count differs')
         need(len(raw)==receipt['stdin_actual_write_bytes']==receipt['stdin_attempted_bytes'],'Incomplete command write')
         for i,(op,answer,case) in enumerate(zip(commands,answers,cases),1):
             need(answer['op']==op and answer['sequence']==i,'Operation/sequence detached from actual request')
             need({k:answer[k] for k in FIELDS}==case[role],'Published case differs from actual bytes')
+            if role=='native':need(case['native_live_blocks']==answer['live_blocks'],'Published allocator count differs from actual bytes')
         need(commands[-1]==26 and answers[-1]['status']==0 and answers[-1]['live_objects']==0,'Missing complete terminal erasure response')
+        if role=='native':need(answers[-1]['live_blocks']==0,'Native terminal allocator blocks were not released')
         observed[role]=answers
     need(inputs['native']==inputs['original'],'Original/native request byte streams differ')
     need(all(all(a[k]==b[k] for k in FIELDS) for a,b in zip(observed['native'],observed['original'])),'Actual original/native response streams differ')
-    return {'cases':len(cases),'input':inputs['native'],'actual_complete_streams_equal':True}
+    return {'cases':len(cases),'input':inputs['native'],'semantic_fields_equal':True,
+            'compared_fields':list(FIELDS),'excluded_comparison_fields':['live_blocks'],
+            'raw_output_streams_equal':raw_outputs['native']==raw_outputs['original'],
+            'output_streams':outputs,'native_terminal_live_blocks':observed['native'][-1]['live_blocks']}
 
 def verify(directory):
     directory=directory.absolute();report=document(directory/'report.json')
@@ -132,6 +139,9 @@ def verify(directory):
     source=(REPOSITORY/'trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs').read_bytes()
     fixture=(REPOSITORY/'hia/platform/root_v3/rust_reference.rs').read_bytes()
     need(combined==source+b'\n'+fixture,'Original module was not retained byte-identically')
+    state=bound_file(original_path,'original_root_state.rs',original['original_state_module']).read_bytes()
+    need(state==(REPOSITORY/'trillionnium/crates/trnm-release-bundle/src/root_recovery_v3.rs').read_bytes(),
+         'Original RootState module was not retained byte-identically')
     original_executable={k:original['executable'][k] for k in ('bytes','sha256')}
     bound_file(original_path,'original-root-v3',original_executable)
     for stage in original['stages']:

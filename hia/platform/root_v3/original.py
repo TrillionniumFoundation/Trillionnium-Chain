@@ -5,6 +5,7 @@ from pathlib import Path
 from hia.tests.test_slh_dsa_sha2_256s import (
     pinned_provider,require_original_static_links,require_static_crypto,PINS,ORIGINAL)
 from hia.tools.ml_dsa_original import boundary_inputs
+from hia.tests.test_root_recovery_checkpoint import PINS as STATE_PINS
 from .build import REPOSITORY,EXPLICIT,identity,regular
 
 HERE=Path(__file__).resolve().parent
@@ -90,13 +91,21 @@ class Original:
             if name=='trnm_crypto_primitives' and Path(row['manifest_path'])!=BASE/'crates/trnm-crypto-primitives/Cargo.toml':
                 raise ValueError('Wrong original cryptography crate')
             [rlib]=[path for path in row['filenames'] if path.endswith('.rlib')]
-            extern.extend(['--extern',name+'='+rlib]);artifacts.append({'package_id':row['package_id'],
+            alias='original_crypto' if name=='trnm_crypto_primitives' else name
+            extern.extend(['--extern',alias+'='+rlib]);artifacts.append({'package_id':row['package_id'],
                 'features':row['features'],'path':rlib,**identity(Path(rlib).read_bytes())})
         original=before[ORIGINAL];fixture=(HERE/'rust_reference.rs').read_bytes()
         module=self.output/'original_pq_root.rs';module.write_bytes(original+b'\n'+fixture)
         if module.read_bytes()[:len(original)]!=original:raise ValueError('Original Rust module prefix changed')
-        driver=self.output/'driver.rs';driver.write_text('#![allow(dead_code)]\npub use trnm_crypto_primitives::pq_candidate;\n'
-            '#[path="original_pq_root.rs"] mod original;\nfn main() { original::root_v3_original_owner(); }\n')
+        state_path='crates/trnm-release-bundle/src/root_recovery_v3.rs'
+        state=(BASE/state_path).read_bytes()
+        if identity(state)['sha256']!=STATE_PINS[state_path]:raise ValueError('Original RootState module pin differs')
+        (self.output/'original_root_state.rs').write_bytes(state)
+        driver=self.output/'driver.rs';driver.write_text('#![allow(dead_code)]\n'
+            'extern crate self as trnm_crypto_primitives;\npub use original_crypto::pq_candidate;\n'
+            '#[path="original_pq_root.rs"] pub mod pq_root_v3;\n'
+            '#[path="original_root_state.rs"] pub mod root_recovery_v3;\n'
+            'fn main() { pq_root_v3::root_v3_original_owner(); }\n')
         self.executable=self.output/'original-root-v3'
         self.run('rust-adapter',[rustc,'--edition=2021','--cfg','feature="pq-native-openssl"',driver,
             '-L','dependency='+str(self.target/'debug/deps'),'-L','native='+str(Path(self.env['OPENSSL_DIR'])/'lib'),
@@ -104,6 +113,7 @@ class Original:
         self.report.update(status='BUILT_NOT_EXECUTED',openssl_sys=links,linked_rlibs=artifacts,
             tools=self.tool_inputs,executable={'path':str(self.executable),**identity(self.executable.read_bytes())},
             original_module=identity(original),appended_fixture=identity(fixture),combined_module=identity(module.read_bytes()),
+            original_state_module=identity(state),
             dynamic_section_sha256=require_static_crypto(self.executable,self.env))
         self.check();self.save();return self.executable
     def check(self):

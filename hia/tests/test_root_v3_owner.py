@@ -9,6 +9,33 @@ import unittest
 
 
 class RootV3Owner(unittest.TestCase):
+    def test_original_root_state_bootstrap_private_custody_and_full_checkpoint(self):
+        supplied = os.environ.get("TRNM_HIA_ROOT_V3_STATE_OUTPUT")
+        output = (Path(tempfile.mkdtemp(prefix="trnm-hia-root-v3-state-")) / "observations"
+                  if supplied is None else Path(supplied))
+        self.assertTrue(output.is_absolute(), "RootState evidence output must be absolute")
+        output.mkdir(mode=0o700)
+        repository = Path(__file__).resolve().parents[2]
+        with (output / "qualification.stdout.raw").open("xb") as stdout, (output / "qualification.stderr.raw").open("xb") as stderr:
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "hia.platform.root_v3.qualify_state", "--output", str(output / "qualification")],
+                cwd=repository, stdout=stdout, stderr=stderr, timeout=900, check=False)
+        self.assertEqual(result.returncode, 0, f"RootState comparison: complete evidence retained in {output}")
+        report = json.loads((output / "qualification/report.json").read_text())
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["source_after"]["status"], "PASS")
+        self.assertTrue(report["comparison"]["all_equal"])
+        self.assertEqual(report["comparison"]["cases"], 228)
+        self.assertTrue(report["independent_stream_readback"]["semantic_fields_equal"])
+        self.assertEqual(report["independent_stream_readback"]["excluded_comparison_fields"], ["live_blocks"])
+        self.assertEqual(report["independent_stream_readback"]["native_terminal_live_blocks"], 0)
+        self.assertTrue(report["original_build"]["actual_original_root_state_bootstrap"])
+        self.assertTrue(report["original_build"]["actual_original_root_state_clone_and_snapshot"])
+        self.assertTrue(report["synthetic_public_rosters_only"])
+        self.assertFalse(report["trusted_current_root_authority"])
+        self.assertFalse(report["root_state_apply"])
+        self.assertFalse(report["production_activation"])
+
     def test_actual_dual_family_verification_private_budget_and_kernel_refusals(self):
         supplied = os.environ.get("TRNM_HIA_ROOT_V3_OUTPUT")
         output = (Path(tempfile.mkdtemp(prefix="trnm-hia-root-v3-")) / "observations"

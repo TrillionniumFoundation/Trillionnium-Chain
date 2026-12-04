@@ -1,3 +1,16 @@
+## 2026-12-04 — 原始 RootState bootstrap 私有状态与完整读回
+
+继续既有 HIA 集成分支，Q24 有界四系数残差已发布为 [d7d8e78](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/d7d8e78d96c7d34e4e5a1e570fb06301fcf86437)。本批登记 **439 kernels /117 native foundations /768 HIA sources**；26 原包、原 Rust subtree 与测试完整保留，0 退役、9 项全项目门 OPEN。数量只表示源码归属；Q24 不代表完整65头、训练或原包替代。
+
+[RootState 私有状态](../../hia/platform/root_v3/STATE.md)新增原始 bootstrap、完整8,323字节 canonical state/checkpoint、深拷贝 clone、drop 与终端擦除。原显式 Unix now 参数保留，budget 当前 monotonic 时间仍在原生进程实际读取。原始比较器执行完整、未改动的 RootState 与 RootV3 模块；本批仅使用合成公开 SPKI，没有可信 enrollment、历史恢复、私钥授权或生产效果。
+
+精确发布组合图的228对实际请求/响应通过，unittest 39.758秒。独立 reader 逐字核对全部请求及业务字段，分别记录原始流身份与实际字节不等：唯一排除的 allocator live_blocks 在 native 中来自真实计数，Rust fixture 固定0；每个 native 计数与实际帧绑定，终端 objects/blocks 必须全部为0。七个 reader 控制拒绝重绑哈希后的内容差异、遗漏流身份、伪造计数和非零终端块；这些合成读证 fixture 不算新增原生执行。
+
+60项 reader/清单/分片、43项来源负控、28项边界、17项 bootstrap 合同、全 workspace strict Clippy、locked/offline 26包图、fmt、官方 actionlint 及完整 repository 检查通过。首次 Python 搜索路径和稀疏检出缺失失败均保留，再按原检查补齐环境。完整源码绑定、实际 ELF/原始字节和失败在[开发记录与分卷归档](../../hia/qualification/rootstate-bootstrap-integration-20261204.json)中保留。
+
+早先组合图完整14控制仍为FAIL：五个非trace控制通过后，首个 strace 实际被本容器 PTRACE_TRACEME/PTRACE_SETOPTIONS 权限拒绝，未执行native命令。该旧图结果不转授当前图，也不以分项通过替代完整物理门。后续 RootState apply/check_current、完整SQLite/Node事务、可信来源、原服务预算、跨目标、模型闭环、研究经济及26包退役继续推进；被旧自动审核阻断的History/恢复线保持原未完成状态。
+
+
 ## 2026-12-04 UTC — 完整行集 derive 与强制百万读回的 CI 集成
 
 本轮接续已发布的 `9cac0dc51852392138742da26aab355449965968`，登记 **438 kernels /117 native foundations /766 HIA sources**。26 原包、原 Rust 实现及测试、Cargo.lock 和原预算完整保留，0 退役、9 项全项目门仍 OPEN；根 README 仍为空。Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`。[本轮开发记录](../../hia/qualification/derive-ci-owner-development.json)逐项区分当前组合图的实际结果、旧图历史观察、原失败和独立证据读取；组件数量不表示全链完成比例。

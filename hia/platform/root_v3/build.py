@@ -18,7 +18,8 @@ EXPLICIT=(
  'trillionnium/Cargo.toml','trillionnium/Cargo.lock',
  'trillionnium/crates/trnm-crypto-primitives/Cargo.toml',
  'trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs',
- 'trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs')
+ 'trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs',
+ 'trillionnium/crates/trnm-release-bundle/src/root_recovery_v3.rs')
 
 def owned_paths():
     names=[]
@@ -113,7 +114,8 @@ class Build:
              'images':{name:identity(raw) for name,raw in self.images.items()},
              'executable':identity(self.executable) if hasattr(self,'executable') else None,
              'source_after':{'status':'PASS' if not errors else 'FAIL','errors':errors},
-             'failure':failure,'runtime_host_proxy':False,'external_clock_or_success_input':False,
+             'failure':failure,'runtime_host_proxy':False,'external_monotonic_clock_or_success_input':False,
+             'state_unix_now_is_caller_argument':True,
              'trusted_current_root_authority':False,'original_rust_executed':False}
             (self.output/'build.json').write_text(json.dumps(self.report,sort_keys=True,indent=2)+'\n')
         if self.report['status']!='PASS':raise RuntimeError('Build fence failed; evidence retained')
