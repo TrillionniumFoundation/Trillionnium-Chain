@@ -11,7 +11,7 @@ SOURCE_MAP={'bytes':421610,'sha256':'550069046f636b11b1536aa6fe0f3bf72149d02867f
 STDOUT_ID={'bytes':37267073,'sha256':'d0a7700ed2b6a25a2ef41a3894de4ce4139a53547c1eec0ac9a0f925042b2550'}
 # This reader receives the hash of the reviewed capture program as a source pin,
 # alongside the immutable archive pin; the archive itself cannot choose this pin.
-EXPECTED_WRAPPER_SHA256='9cf66393b9ec5b94d2b5b1b3a73eaa8a9ce04c49e4fed1e6310bf2317100eda8'
+EXPECTED_WRAPPER_SHA256='9cf66393b9ec5b94d2b5b1b3a73eaa8a9ce04c49e4fed1e6310bf2317070eda8'
 def validate_generator_binding(store,build,gen,expected_root,expected_generator_root):
  """This predicate rejects any otherwise-successful foreign owned-process receipt."""
  root=expected_root;groot=expected_generator_root;exe=root+'/cargo-target/debug/settlement-reference'
