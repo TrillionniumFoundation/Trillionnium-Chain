@@ -23,6 +23,7 @@ SOURCE_SHA = "529a982e04523f334c3c05e28af11738b26a0bec3238cc02f2e6f9f7b4a30a66"
 COMPOSED_SHA = "1727cef8a0cd1bcbadcfb582f32ce46521a85e260b8bd8421c19a9b62145d55a"
 COMPILER_SHA = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 MAIN_SHA = "e698e5ab7dde37a52689025a6524e4fc8960640d887a7b74be36c9c2d6232a17"
+LIVE_MAIN_SHA = "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
 OBJECTS = {
     "direct": "574a0b5793cd6995a5148ca58351213d415a3616162d00ccb938a56dcf609f1f",
     "selfhost": "3f206ab4e4e490b854541aec48b405d012b74f4cb0b69750c9a431fd01e66f7e",
@@ -191,7 +192,7 @@ def normal_flow(binary, effects, env, observed):
 
 
 def ordinary_cli():
-    bound(sys.platform == "linux" and digest((ROOT / MAIN).read_bytes()) == MAIN_SHA,
+    bound(sys.platform == "linux" and digest((ROOT / MAIN).read_bytes()) == LIVE_MAIN_SHA,
           "Current reviewed Worker source or Linux CLI differs")
     bound(frozen.git_oid(frozen.ORACLE + ":trillionnium") == frozen.RUST
           and frozen.git_oid(frozen.ORACLE + ":config/pon") == frozen.PON, "Wrong oracle anchors")

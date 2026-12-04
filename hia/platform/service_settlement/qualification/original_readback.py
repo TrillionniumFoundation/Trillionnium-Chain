@@ -7,7 +7,7 @@ from ..contract import FIXTURES_SHA256
 import io,lzma,tomllib
 BUILD_STATUS='FRESH_ORIGINAL_FULL_ROSTER_NESTED_PHASES_CLIPPY_FMT_AND_ADAPTER_BUILD_PASS_GENERATOR_PENDING'
 GEN_STATUS='FRESH_ORIGINAL_320_FIXTURES_2636_OPERATIONS_EXACT_RETAINED_BYTES_PASS'
-SOURCE_MAP={'bytes':420689,'sha256':'af424818083d12c0b13cc4a3d6ab17bfa4d4a1c759a0c639f9445dc2999e6aed'}
+SOURCE_MAP={'bytes':420944,'sha256':'303cb025e71fd334d9e94d3ce129ec699cae291aad8bbb5bc514df41b370ab01'}
 STDOUT_ID={'bytes':37267073,'sha256':'d0a7700ed2b6a25a2ef41a3894de4ce4139a53547c1eec0ac9a0f925042b2550'}
 # This reader receives the hash of the reviewed capture program as a source pin,
 # alongside the immutable archive pin; the archive itself cannot choose this pin.
@@ -93,7 +93,7 @@ def readback(store):
   assert exact_int(build[k])==n
  assert math.isfinite(build['elapsed_seconds']) and 0<build['elapsed_seconds']<1200
  expected=store.doc('original/original-source-map.json');assert store.identity('original/original-source-map.json')==SOURCE_MAP
- actual=store.doc('original/qualification/original-source-before.json');assert actual==expected and len(actual)==1706
+ actual=store.doc('original/qualification/original-source-before.json');assert actual==expected and len(actual)==1707
  for name,wanted in actual.items():
   raw=store.read('source/'+name)
   assert ident(raw)=={k:wanted[k] for k in ['bytes','sha256']} and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==wanted['git_blob'],name
@@ -178,4 +178,4 @@ def readback(store):
  generator=validate_generator_binding(store,build,gen,root,groot)
  assert gen['fixture_count']==320 and gen['operations']==2636 and gen['exact_json_bytes_equal'] is True
  verify_registry(store,build,registry)
- return {'status':'INDEPENDENT_FULL_FRESH_ORIGINAL_PROVENANCE_PASS','fresh_current_execution':True,'original_source_map':SOURCE_MAP,'source_files':1706,'registry_inputs':len(registry),'original_outer_tests':136,'nested_fixture_types':1,'nested_actual_phases':2,'compile_fail_doctests':2,'generator':generator,'fresh_report_identity':store.identity('generator/qualification/report.json'),'fresh_build_report_identity':store.identity('original/qualification/report.json'),'fresh_fixture_raw':STDOUT_ID},store
+ return {'status':'INDEPENDENT_FULL_FRESH_ORIGINAL_PROVENANCE_PASS','fresh_current_execution':True,'original_source_map':SOURCE_MAP,'source_files':1707,'registry_inputs':len(registry),'original_outer_tests':136,'nested_fixture_types':1,'nested_actual_phases':2,'compile_fail_doctests':2,'generator':generator,'fresh_report_identity':store.identity('generator/qualification/report.json'),'fresh_build_report_identity':store.identity('original/qualification/report.json'),'fresh_fixture_raw':STDOUT_ID},store

@@ -90,3 +90,55 @@ fn call(old: u64) -> Result<Advanced, AdvanceError> {
         count,
     })
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InvalidPayloadDigest;
+
+#[cfg(worker_payload_digest_hia)]
+unsafe extern "C" {
+    fn trnm_worker_payload_digest_hia_v1(
+        input: *const u8,
+        input_len: usize,
+        output: *mut u8,
+        output_len: usize,
+        scratch: *mut u8,
+        scratch_len: usize,
+    ) -> u32;
+}
+
+/// Candidate checked lower-case SHA-256 hex; no OS entropy or I/O crosses it.
+pub fn payload_digest(input: &[u8]) -> Option<Result<[u8; 64], InvalidPayloadDigest>> {
+    #[cfg(worker_payload_digest_hia)]
+    {
+        let mut output = [0xa5; 64];
+        let mut scratch = [0x9c; 1225];
+        // SAFETY: the exact reviewed import-free Selfhost object takes six
+        // borrowed arguments and returns u32. These slices are live/disjoint,
+        // and no pointer or authority escapes this synchronous call.
+        let status = unsafe {
+            trnm_worker_payload_digest_hia_v1(
+                input.as_ptr(),
+                input.len(),
+                output.as_mut_ptr(),
+                output.len(),
+                scratch.as_mut_ptr(),
+                scratch.len(),
+            )
+        };
+        let expected = status == 0
+            && scratch[1208..] == [0x9c; 17]
+            && output
+                .iter()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(b));
+        Some(if expected {
+            Ok(output)
+        } else {
+            Err(InvalidPayloadDigest)
+        })
+    }
+    #[cfg(not(worker_payload_digest_hia))]
+    {
+        let _ = input;
+        None
+    }
+}

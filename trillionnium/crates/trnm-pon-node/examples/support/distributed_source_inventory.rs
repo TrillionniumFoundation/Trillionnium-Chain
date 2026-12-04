@@ -589,10 +589,31 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/crypto/sha256_stream.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/crypto/sha256_stream.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/execute_payload_digest.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/execute_payload_digest.hepta"
+        )),
+    ),
+    (
         "hia/src/worker_agent/task_state_advance.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/src/worker_agent/task_state_advance.hepta"
+        )),
+    ),
+    (
+        "hia/toolchain.lock.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/toolchain.lock.json"
         )),
     ),
     (
@@ -12248,6 +12269,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/build.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex"
         )),
     ),
     (

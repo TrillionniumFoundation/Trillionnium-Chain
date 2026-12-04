@@ -11,17 +11,19 @@ import tempfile
 from hia.platform.auth_delta_candidate import verify_dual_source as frozen
 from hia.platform.auth_delta_candidate.run_signed_h1 import check_cargo_context, toolchain
 from hia.tools.toolchain import build_native
-from hia.tests.test_worker_workflow_display_token import ORIGINAL, PIN, ROOT, SOURCE, TAG
+from hia.tests.test_worker_workflow_display_token import ORIGINAL, ROOT, SOURCE, TAG
 
 
 WORKFLOW = ORIGINAL.relative_to(ROOT).as_posix()
 MAIN = WORKFLOW.removesuffix("workflow_ops.rs") + "main.rs"
+# Original f7dc archive contract, independent of the live formatter oracle.
+FROZEN_WORKFLOW_OPS_SHA = "7ba87d4412526c859e49357875fe40e323c2ca20e9745cc3995d2a78d07dee20"
 ENTRY_PINS = {
     "cli.rs": "e5d0b69f7396ae3786f514717f554d979e564f97c246737859c948a72a7a105e",
     "main.rs": "e698e5ab7dde37a52689025a6524e4fc8960640d887a7b74be36c9c2d6232a17",
     "dispatch.rs": "635fa3245e6efda081ecca44a899f66550c778455ad8fceabad478cc9d018f23",
     "workflow.rs": "44f9cd2c5ccbc3ba9fa55d1ae636dfb56bcacdd00e303ecd966e0523f639fb57",
-    "workflow_ops.rs": PIN,
+    "workflow_ops.rs": FROZEN_WORKFLOW_OPS_SHA,
     "worker_journal.rs": "d545c963b508a89c1162bfbc335d004a9aad7f8bc329dd4fa156e606e42172f1",
 }
 OBJECTS = {

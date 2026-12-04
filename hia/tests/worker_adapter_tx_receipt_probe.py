@@ -46,7 +46,7 @@ def prepare(root, attempt_matrix=b"", *, ack_spans=False):
         archive.extractall(root/"trillionnium",filter="data")
     main, tests = (root/MAIN).read_bytes(), (root/TESTS).read_bytes()
     if (sha256(main).hexdigest(), sha256(tests).hexdigest()) != (
-        "e698e5ab7dde37a52689025a6524e4fc8960640d887a7b74be36c9c2d6232a17",
+        "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
         "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8",
     ) or (main,tests)!=((ROOT/MAIN).read_bytes(),(ROOT/TESTS).read_bytes()):
         raise ValueError("not the active original Worker parser and tests")

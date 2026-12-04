@@ -16,14 +16,14 @@ from hia.tests.test_worker_audit_active_scope import active_block
 ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = ROOT / "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs"
 SOURCE = ROOT / "hia/src/worker_agent/workflow_display_token.hepta"
-PIN = "7ba87d4412526c859e49357875fe40e323c2ca20e9745cc3995d2a78d07dee20"
+CURRENT_WORKFLOW_OPS_SHA = "4f77f09be956af006e3d240297b34dabdf2a0a5131f22c72bc0e2bfb47cda2e5"
 TAG = b"WDT00001"
 
 
 def original_tokens(vectors):
     raw = ORIGINAL.read_bytes()
-    if sha256(raw).hexdigest() != PIN:
-        raise ValueError("Frozen Worker workflow source differs")
+    if sha256(raw).hexdigest() != CURRENT_WORKFLOW_OPS_SHA:
+        raise ValueError("Current Worker workflow source differs")
     signatures = (b"fn command_shell_token(", b"pub(crate) fn commit_template(",
                   b"pub(crate) fn reveal_template(")
     source = b"\n".join(active_block(raw, sig) for sig in signatures)
@@ -111,7 +111,7 @@ class WorkerWorkflowDisplayToken(unittest.TestCase):
         self.assertNotEqual(proof["direct"], proof["selfhost"])
         if destination := os.getenv("HIA_WORKER_DISPLAY_PROOF"):
             Path(destination).write_text(json.dumps({
-                "frozen_source": PIN, "original_output": sha256(observed).hexdigest(),
+                "current_source": CURRENT_WORKFLOW_OPS_SHA, "original_output": sha256(observed).hexdigest(),
                 "original_cases": len(vectors), "native_cases_per_backend": len(cases),
                 "artifacts": proof}, sort_keys=True) + "\n")
 
