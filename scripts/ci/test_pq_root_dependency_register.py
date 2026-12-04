@@ -60,6 +60,8 @@ PREVIOUS_SOURCE_PINS = {
 
 # Exact preceding 975af9eb values; preserve its 45-input canonical identity.
 PREVIOUS_CURRENT_SOURCE_PINS = {
+    "trillionnium/Cargo.lock":
+        "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml":
         "ab2554b1c8ec1010735fa55ed1b16d45376f4936885dc3cc6f0121917250256d",
     "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs":
@@ -533,7 +535,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
+                         "da6fa94063ad509b68dde8418637fc5f0846b0b296f6fc00ada9b360595a5b4c")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -566,6 +568,17 @@ class ReviewedSourceTests(ContractCase):
         self.data = previous
         self.write()
         self.inspect_refuses("review_base_revision")
+
+    def test_preceding_lock_snapshot_keeps_its_identity_but_is_refused(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+        )
+        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+                         "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
 
     def test_cost_observation_source_is_required_and_cannot_repin_its_own_review(self):
         path = self.root / COST_EXAMPLE
@@ -601,6 +614,26 @@ class ReviewedSourceTests(ContractCase):
         path.write_bytes(raw.replace(current, previous, 1))
         self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
         self.data["source_files_sha256"][relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
+    def test_reverted_curve_dependency_cannot_repin_its_own_review(self):
+        relative = "trillionnium/Cargo.lock"
+        path = self.root / relative
+        raw = path.read_bytes()
+        current = (b'name = "curve25519-dalek"\nversion = "5.1.0"\n'
+                   b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                   b'checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"')
+        previous = (b'name = "curve25519-dalek"\nversion = "5.0.0"\n'
+                    b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                    b'checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"')
+        self.assertEqual(raw.count(current), 1)
+        path.write_bytes(raw.replace(current, previous, 1))
+        previous_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertEqual(previous_sha256,
+                         "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e")
+        self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
+        self.data["source_files_sha256"][relative] = previous_sha256
         self.write()
         self.inspect_refuses("frozen reviewed snapshot")
 

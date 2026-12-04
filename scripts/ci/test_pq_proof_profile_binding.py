@@ -83,7 +83,7 @@ class ProofProfileBindingTests(unittest.TestCase):
         expected = {
             'path': 'config/pon/w1-qrom-implementation-current-v2.json',
             'bytes': 50313,
-            'sha256': 'b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1',
+            'sha256': 'd14e245067b88018d383316333b9f39cce373befe9ea43e8d9f54dca22a80f8c',
         }
         security = json.loads((ROOT / binding.upstream.DEFAULT_MANIFEST).read_bytes())
         self.assertEqual(self.contract['mapping_contract'], expected)
@@ -160,7 +160,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_declared_audit_helpers_are_observed_without_changing_profile_identity(self):
         result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
-                                 '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4')
+                                 '11990005339606472f9784d6f5881a503199f41d0054d620950fe2df45eb9c8b')
         for row in self.mapping['audit_helpers']:
             self.assertEqual(result['source_files_sha256'][row['path']], row['sha256'])
         self.assertEqual(result['selected_input_observation_count'], len(self.paths))
@@ -375,6 +375,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_wrong_candidate_profile_descriptor_is_refused(self):
         for digest in ('0' * 64,
+                       '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4',
                        '9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad',
                        'da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c',
                        '89e80683454b5b5e0152c0454602f0cf631e88ab1da62aaac18a350391fdaf69'):

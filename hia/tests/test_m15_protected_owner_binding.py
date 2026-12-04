@@ -24,7 +24,7 @@ PINS = {
     "frontier.rs": "b830d10c077e9d4d2a5e79e8867ac37c5d945d3785ca3ce51b66874c8f625507",
     "clock_contract.rs": "c3316e46b63ee47a2467dfe5a31d9ab934881d2d4dde0137b93a51f09b158b92",
 }
-LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
 
 
 def between(raw, start, end):

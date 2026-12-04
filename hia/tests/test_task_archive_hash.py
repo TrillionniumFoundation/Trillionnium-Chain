@@ -24,7 +24,7 @@ PINS = {
     "src/error.rs": "436cb05ae5707862239fe1805c18525d2d76806b64bb7d412c19a8686f6fbd12",
     "src/codec.rs": "36a385d57c0b22ccad5b29b2a2180f6ce0dd0eb08ea12e94e013057ebdefb83a",
     "src/types.rs": "211e9bd2d7e51a78e5e6842600e034531845690e8b68dc870ba7d5479ad01522",
-    "../../Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "../../Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
 }
 
 

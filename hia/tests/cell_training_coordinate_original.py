@@ -18,7 +18,7 @@ PINS={
     NODE/"cell_native_v1/execution.rs":"cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d",
     NODE/"cell_native_v1/source.rs":"8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e",
     NODE/"lib.rs":"baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
-    ROOT/"trillionnium/Cargo.lock":"86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    ROOT/"trillionnium/Cargo.lock":"a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
 }
 
 

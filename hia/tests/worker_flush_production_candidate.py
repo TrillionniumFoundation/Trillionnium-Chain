@@ -96,7 +96,7 @@ def prepare(destination):
 def qualify(destination):
     old, new, old_pin, new_pin = prepare(destination)
     lock = Path("Cargo.lock")
-    expected_lock = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    expected_lock = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
     if any(sha256((tree / lock).read_bytes()).hexdigest() != expected_lock for tree in (old, new)):
         raise ValueError("immutable dependency locks differ")
     for_source = (old / FLUSH).read_text()

@@ -5,6 +5,10 @@ BRPT0001 uses unchanged Rust; BRPT0002 is explicitly marked and uses the
 separately patched high-water witness only. All paths and errors supplied
 below are already displayed text. No Bench process, file writer, clock,
 filesystem owner or runtime path resolution participates.
+
+The captured bodies retain their original dependency identity. The fresh oracle
+below compiles only the unchanged std-only arithmetic block. Updating the current
+Cargo graph does not relabel those older CLI/schedule observations as new runs.
 """
 from __future__ import annotations
 
@@ -22,6 +26,8 @@ from hia.tests.test_bench_report import ORIGINAL, ROOT
 
 
 FIXTURE = Path(__file__).with_name("fixtures") / "bench_report_fixed_point_v1.json"
+CAPTURED_CARGO_LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+CURRENT_CARGO_LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
 BODY_MARK = b"schedule_semantics=reader-high-water-v1\n"
 PATH = b"profile.report.path="
 BASENAME = b"profile.report.artifact_basename="
@@ -68,7 +74,8 @@ class BenchReportFixedPoint(unittest.TestCase):
         self.assertEqual(witness["schema"], "bench.stateless-persist-fixed-point-witness.v1")
         rust_source = ORIGINAL.read_bytes()
         self.assertEqual(sha(rust_source), witness["original_bench_source_sha256"])
-        self.assertEqual(sha((ROOT/"trillionnium/Cargo.lock").read_bytes()), witness["cargo_lock_sha256"])
+        self.assertEqual(witness["cargo_lock_sha256"], CAPTURED_CARGO_LOCK)
+        self.assertEqual(sha((ROOT/"trillionnium/Cargo.lock").read_bytes()), CURRENT_CARGO_LOCK)
         arithmetic = rust_fixed_point(rust_source)
         self.assertEqual(sha(arithmetic), witness["rust_arithmetic_block_sha256"])
         self.assertEqual([case["version"] for case in witness["witnesses"]], ["BRPT0001","BRPT0002"])
@@ -78,6 +85,7 @@ class BenchReportFixedPoint(unittest.TestCase):
         self.assertFalse(corrected["original_rust_cli"])
         self.assertEqual(corrected["semantic_marker"].encode()+b"\n", BODY_MARK)
         provenance = corrected["corrected_oracle_identity"]
+        self.assertEqual(provenance["original_sources"]["Cargo.lock"], CAPTURED_CARGO_LOCK)
         self.assertTrue(provenance["test_only"] and provenance["tracked_original_untouched"])
         self.assertEqual((provenance["semantics"], provenance["reader_map_updates"]), ("reader-high-water-v1",4))
         self.assertEqual(provenance["original_sources"]["crates/trnm-bench/src/main.rs"], sha(rust_source))

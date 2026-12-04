@@ -85,7 +85,7 @@ try:
  (OUT/'executed-runner.py').write_bytes(Path(__file__).read_bytes())
  expected_raw=(HERE/'qualification/original_sources.json').read_bytes()
  (ROOT/'original-source-map.json').write_bytes(expected_raw)
- assert ident(expected_raw)=={'bytes':419290,'sha256':'5a9956bb08fdc4f14d5090a3e020a3a3e4a328796faab6512d4163a222d7b3bc'}
+ assert ident(expected_raw)=={'bytes':419290,'sha256':'ac5b35c6bdf096a1660ac01276a73139e9866666ccb93a0a5e9281d16c7faf8a'}
  expected=json.loads(expected_raw);assert len(expected)==1700
  assert stage('head',['/usr/bin/git','rev-parse','HEAD'],cwd=REPO).decode().strip()==HEAD
  assert stage('tree',['/usr/bin/git','rev-parse','HEAD^{tree}'],cwd=REPO).decode().strip()==TREE

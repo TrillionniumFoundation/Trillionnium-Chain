@@ -17,7 +17,7 @@ REFERENCE = Path(__file__).with_name("rust_cell_model_artifact_reference.rs")
 RUST_ROOT = ROOT / "trillionnium"
 ORIGINAL = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
 PINS = {
-    "Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
     "crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
     "crates/trnm-pon-node/src/lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     "crates/trnm-pon-node/src/cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",

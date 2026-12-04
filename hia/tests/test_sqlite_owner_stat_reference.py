@@ -35,7 +35,7 @@ def pinned(path, expected):
 
 
 def checked_original():
-    manifest = json.loads(pinned(MAP, "5a9956bb08fdc4f14d5090a3e020a3a3e4a328796faab6512d4163a222d7b3bc"))
+    manifest = json.loads(pinned(MAP, "ac5b35c6bdf096a1660ac01276a73139e9866666ccb93a0a5e9281d16c7faf8a"))
     tree = execute(["git", "-C", ROOT, "ls-tree", "-rz", "--full-tree", "HEAD", "trillionnium"]).stdout
     records = {}
     for line in tree.rstrip(b"\0").split(b"\0"):

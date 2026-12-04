@@ -42,7 +42,7 @@ MAX_SOURCE_BYTES = 2 * 1024 * 1024
 # Its 145 local inputs and selected V2 lock retain the original roster.
 # BASE_COMMIT remains the retained historical/literature baseline. Route
 # parameters, literature identities and security qualification are unchanged.
-FROZEN_SOURCE_SET_SHA256 = "432b5433f46862458a6f0d4f7ff7a41d853f8c6eea1d30dc14270e85cb73cb51"
+FROZEN_SOURCE_SET_SHA256 = "094022f70c5781179cad7a635898b907522ac401689075bd77c6e38c6e9bb3d1"
 SOURCE_SCOPE = "selected_route_inputs_not_full_repository_or_dependency_closure"
 ROUTE_IDS = ("risc0_poseidon2_fixed_v2", "plonky3_poseidon2_w1_r1",
              "plonky3_tagged_sha3_512_w1_r1")

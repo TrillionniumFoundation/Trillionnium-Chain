@@ -1,5 +1,14 @@
 {
   "baseline_commit": "337fe8df54a5af59e10a1aea129022702b40b89d",
+  "dependency_update": {
+    "advisory": "RUSTSEC-2026-0620",
+    "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    "crate": "curve25519-dalek",
+    "historical_results_requalified": false,
+    "previous_cargo_lock_sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "previous_version": "5.0.0",
+    "version": "5.1.0"
+  },
   "files": [
     {
       "bytes": 86,
@@ -14,7 +23,7 @@
     {
       "bytes": 42127,
       "path": "trillionnium/Cargo.lock",
-      "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
     },
     {
       "bytes": 1261,

@@ -16,7 +16,7 @@ SOURCE = ROOT / "hia/src/checkpoint/tile_policy_value.hepta"
 REFERENCE = Path(__file__).with_name("rust_checkpoint_tile_policy_value_reference.rs")
 LEGACY = ROOT / "trillionnium"
 ORIGINAL = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
-CARGO_LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+CARGO_LOCK = "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
 
 
 def original(directory, reference=REFERENCE):
