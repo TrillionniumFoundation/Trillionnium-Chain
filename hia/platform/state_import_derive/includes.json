@@ -1,0 +1,174 @@
+{
+  "includes": {
+    "platform/state_import_derive/owner.hepta": [
+      {
+        "functions": [
+          "eh_alloc",
+          "eh_free",
+          "eh_link",
+          "eh_unlink"
+        ],
+        "source": "platform/execution_state/map.hepta"
+      },
+      {
+        "functions": [
+          "eo_find",
+          "eo_id",
+          "eo_reply",
+          "eo_unlink"
+        ],
+        "source": "platform/execution_state/owner.hepta"
+      },
+      {
+        "functions": [
+          "ev_g",
+          "ev_p",
+          "ev_r"
+        ],
+        "source": "platform/execution_state/value.hepta"
+      },
+      {
+        "functions": [
+          "ds_accumulate",
+          "ds_append",
+          "ds_be",
+          "ds_begin",
+          "ds_copy64",
+          "ds_dh_context",
+          "ds_dh_context_hash",
+          "ds_dh_context_shape",
+          "ds_dh_digest_equal",
+          "ds_dh_fields",
+          "ds_dh_header_digest",
+          "ds_dh_relations",
+          "ds_equal64",
+          "ds_field64",
+          "ds_finish_header",
+          "ds_free_group",
+          "ds_get",
+          "ds_hbe",
+          "ds_header",
+          "ds_hsame",
+          "ds_info",
+          "ds_lex",
+          "ds_merge",
+          "ds_node",
+          "ds_nonzero",
+          "ds_pack64",
+          "ds_part",
+          "ds_project",
+          "ds_putbe",
+          "ds_read",
+          "ds_root",
+          "ds_row_get",
+          "ds_row_hash",
+          "ds_row_info",
+          "ds_seal",
+          "ds_tuple"
+        ],
+        "source": "platform/state_import_delta/owner.hepta"
+      },
+      {
+        "functions": [
+          "rs_accumulate",
+          "rs_append",
+          "rs_begin",
+          "rs_clone",
+          "rs_close",
+          "rs_copy",
+          "rs_drop",
+          "rs_drop_command",
+          "rs_equal",
+          "rs_get_row",
+          "rs_info",
+          "rs_lex",
+          "rs_move",
+          "rs_new_owner",
+          "rs_node",
+          "rs_reserve",
+          "rs_root",
+          "rs_row_hash",
+          "rs_same",
+          "rs_seal",
+          "rs_take"
+        ],
+        "source": "platform/state_import_rows/owner.hepta"
+      },
+      {
+        "functions": [
+          "cp_copy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "mcc_nonzero"
+        ],
+        "source": "src/state_import/checkpoint_context.hepta"
+      },
+      {
+        "functions": [
+          "bf_prefix1",
+          "bf_prefix2",
+          "bf_prefix3",
+          "bf_prefix4",
+          "bf_prefix5",
+          "bf_prefix6",
+          "bf_prefix7"
+        ],
+        "source": "src/state_import/export_post_finality_fold.hepta"
+      },
+      {
+        "functions": [
+          "r_part"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
+      },
+      {
+        "functions": [
+          "mhc_equal_pack"
+        ],
+        "source": "src/state_import/handoff_commitments.hepta"
+      },
+      {
+        "functions": [
+          "dc_copy",
+          "dc_field",
+          "dc_header_domain"
+        ],
+        "source": "src/state_import/incremental_delta_commitment.hepta"
+      },
+      {
+        "functions": [
+          "dh_be"
+        ],
+        "source": "src/state_import/incremental_delta_header_validate.hepta"
+      },
+      {
+        "functions": [
+          "batch_equal"
+        ],
+        "source": "src/state_import/target_delta_rows_root.hepta"
+      }
+    ]
+  },
+  "schema": "trnm.hia.state-import-derive-includes.v1"
+}

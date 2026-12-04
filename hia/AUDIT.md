@@ -29,6 +29,38 @@ and the actual retained qualification records.
 
 ## Current implementation and observed failures
 
+### 2026-12-04 UTC: complete private rowset derivation and mandatory full evidence reading
+
+The [development record](qualification/derive-ci-owner-development.json) binds
+the 18-file source composition after `9cac0dc51852392138742da26aab355449965968`.
+The inventory is 438 kernels, 117 native foundations and 766 HIA sources, with
+all 26 original packages retained, zero retirements and nine whole-project gates
+OPEN. The original Rust subtree remains `7926d440edfcf865d022da0875d63c4c472d0899`.
+
+The new kind-7 owner compares two complete immutable native rowsets, reserves
+the whole measured result before publishing, deep-copies the minimal operations
+and computes their original digests and Merkle root. It keeps Some(empty)
+distinct from deletion and refuses operation 1,000,001 before issuing an ID.
+It is a complete data producer; fixture original root callbacks do not grant
+source finality, application-root authority or authenticated derive custody.
+
+The wrapper now requires the unmodified independent million-command reader
+after qualification. Its complete output and refusal observations are retained;
+the new reader is a real eighth owned source. The original seven source files,
+240-second native child and three-second cleanup budgets remain unchanged.
+All 28 CI groups and the 20-minute limit remain. Eight verbatim shell bodies
+are shared with exact working-directory/error semantics; the workflow is
+443,839 bytes under its original 490,000-byte admission bound. Historical and
+current source graphs, actual observations, source checks and data-only archive
+readbacks remain separate in the development record.
+
+The actual 58ef required-baseline reports failed x64/arm64 and protocol-contract
+jobs; its twelve preceding protocol suites passed before from-zero service
+acceptance failed. Neither successful preparation nor host `failure:null`
+closes that business gate. Interrupted History/RootState execution remains
+unfinished with its source checkpoint preserved. No whole-chain, retirement,
+activation or production authority is granted by this candidate.
+
 ### 2026-12-04: complete private delta projection and actual RootV3 verification
 
 The [development record](qualification/delta-root-owner-development.json) binds

@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 from collections import Counter
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import textwrap
 import unittest
@@ -47,6 +50,9 @@ ORIGINAL_RUST_PREP_JOBS = {
 LOCKED_RUST_FETCH = "scripts/ci/fetch_original_rust_component_inputs.sh"
 SOURCE_BIND_HELPER = "scripts/ci/bind_native_component_source.sh"
 M06_M09_HELPER = "scripts/ci/prepare_original_m06_m09_components.sh"
+TYPED_LINEAGE_HELPER = "scripts/ci/bind_typed_store_lineage.sh"
+TYPED_ARCHIVE_HELPER = "scripts/ci/archive_typed_store_observations.sh"
+TYPED_STAGES = ("native", "produce", "cold", "bounds")
 SOURCE_BIND_JOBS = ORIGINAL_RUST_PREP_JOBS | {
     "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
     "native-components-state-root", "native-components-research", "native-platform",
@@ -291,6 +297,237 @@ class BootstrapGuards(unittest.TestCase):
                         appended = (f"HIA_TOOLCHAIN_ROOT={env['GITHUB_WORKSPACE']}/hia-toolchain\n"
                                     if helper == SOURCE_BIND_HELPER and failed is None else "")
                         self.assertEqual(env_file.read_text(), "prior=kept\n" + appended)
+
+    def test_typed_store_helpers_keep_exact_jobs_order_and_handoffs(self):
+        jobs = {"native-typed-store" + ("-" + stage if stage != "native" else ""): stage
+                for stage in TYPED_STAGES}
+        headers = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
+        bind = ("      - name: Bind actual outcomes to the exact native original and capacity lineage\n"
+                f"        run: bash {TYPED_LINEAGE_HELPER}\n")
+        archive = ("      - name: Package all actual reports snapshots logs and build evidence without traversing FIFOs\n"
+                   "        if: always()\n"
+                   "        working-directory: ${{ github.workspace }}\n"
+                   f"        run: bash chain/{TYPED_ARCHIVE_HELPER}\n")
+        source_after = (
+            "      - name: Verify all committed source bytes again after success or failure\n"
+            "        if: always()\n"
+            "        run: |\n"
+            "          set -euo pipefail\n"
+            '          mkdir -p "$RUNNER_TEMP/hia-typed-store-observations"\n'
+            '          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" '
+            '--output "$RUNNER_TEMP/hia-typed-store-observations/source-after.json" 2>&1 '
+            '| tee "$RUNNER_TEMP/hia-typed-store-observations/source-after.log"\n'
+        )
+        observed = {helper: Counter() for helper in (TYPED_LINEAGE_HELPER, TYPED_ARCHIVE_HELPER)}
+        for index, header in enumerate(headers):
+            end = headers[index + 1].start() if index + 1 < len(headers) else len(self.workflow_text)
+            body, job = self.workflow_text[header.end():end], header.group("job")
+            for helper in observed:
+                observed[helper][job] += body.count(helper)
+            if job not in jobs:
+                continue
+            stage = jobs[job]
+            previous = TYPED_STAGES[TYPED_STAGES.index(stage) - 1]
+            needs = ("    needs: native-typed-store" + ("-" + previous if previous != "native" else "")
+                     + "\n") if stage != "native" else ""
+            self.assertEqual(body.split("    steps:\n", 1)[0],
+                             "\n" + needs + f"    env:\n      TRNM_TYPED_STAGE: {stage}\n"
+                             "    runs-on: ubuntu-24.04\n    timeout-minutes: 20\n"
+                             "    defaults:\n      run:\n        shell: bash\n        working-directory: chain\n")
+            self.assertEqual(body.count(bind), 1)
+            self.assertEqual(body.count(archive), 1)
+            self.assertEqual(body.count(source_after), 1)
+            self.assertEqual(body.count("scripts/ci/verify_ci_source.py"), 2)
+            self.assertNotIn("continue-on-error:", body)
+            operation = ("hia.platform.typed_store.rust_oracle --" if stage == "native"
+                         else f"hia.platform.typed_store.capacity --stage {stage} ")
+            upload = (
+                f"      - name: Retain exact {stage} success and failure evidence\n"
+                "        if: always()\n"
+                "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+                "        with:\n"
+                f"          name: hia-typed-store-{stage}-"
+                "${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+                "          path: ${{ runner.temp }}/hia-typed-store-artifact/\n"
+                "          if-no-files-found: error\n          compression-level: 0\n          retention-days: 30\n"
+            )
+            self.assertTrue(body.endswith(upload))
+            self.assertLess(body.index("hia-typed-store-observations/source-before.json"), body.index(operation))
+            for earlier, later in ((operation, bind), (bind, source_after), (source_after, archive), (archive, upload)):
+                self.assertLess(body.index(earlier), body.index(later))
+            if stage != "native":
+                handoff = (f"          name: hia-typed-store-{previous}-"
+                           "${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+                           "          path: ${{ runner.temp }}/hia-typed-store-prior-" + previous + "\n")
+                self.assertEqual(body.count(handoff), 1)
+                self.assertLess(body.index(handoff), body.index(operation))
+        for helper, counts in observed.items():
+            self.assertEqual(+counts, Counter(jobs.keys()))
+            self.assertEqual(self.workflow_text.count(helper), len(jobs))
+            subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
+
+    @staticmethod
+    def _typed_store_json(path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw = (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        path.write_bytes(raw)
+        return hashlib.sha256(raw).hexdigest()
+
+    def _typed_store_helper(self, root, stage, helper):
+        return subprocess.run(
+            ["bash", str(ROOT / helper)], cwd=ROOT,
+            env={**os.environ, "RUNNER_TEMP": str(root), "TRNM_TYPED_STAGE": stage,
+                 "TRNM_EXPECTED_SOURCE_SHA": "a" * 40, "GITHUB_RUN_ID": "42",
+                 "GITHUB_RUN_ATTEMPT": "1", "GITHUB_JOB": "synthetic-typed-store-" + stage},
+            capture_output=True, text=True, check=False, timeout=8,
+        )
+
+    def test_synthetic_typed_store_lineage_and_exact_stage_handoffs(self):
+        from hia.platform.typed_store.rust_oracle import ORIGINAL_TESTS
+
+        # Every PASS field below is synthetic protocol input. These controls
+        # run the real helpers but no native owner, Rust oracle or qualifier.
+        with tempfile.TemporaryDirectory(prefix="synthetic typed lineage ") as tmp:
+            seed = Path(tmp) / "synthetic"
+            observations = seed / "hia-typed-store-observations"
+            observations.mkdir(parents=True)
+            build = {"status": "PASS", "synthetic_fixture_not_native_evidence": True,
+                     "source_set_sha256": "b" * 64, "executable": {"sha256": "e" * 64},
+                     "source_inputs": {"synthetic/owner.hepta": {"bytes": 1, "sha256": "c" * 64}},
+                     "original_sources": {"synthetic/original.rs": {"bytes": 1, "sha256": "d" * 64}}}
+            comparison = {"status": "PASS", "synthetic_fixture_not_native_evidence": True,
+                          "build": build, "corpus": {"synthetic_cases": 392},
+                          "cases": [{"synthetic_case": i} for i in range(392)]}
+            comparison_sha = self._typed_store_json(seed / "hia-typed-store-native/native-comparison.json", comparison)
+            native = {"status": "NATIVE_PASS_ORIGINAL_NOT_RUN", "native": "PASS", "original_rust": "NOT_RUN",
+                      "synthetic_fixture_not_native_evidence": True, "build": build,
+                      "native_controls": 603, "semantic_cases": 392,
+                      "controls": [{"status": "PASS", "synthetic_control": i} for i in range(603)]}
+            self._typed_store_json(seed / "hia-typed-store-native/report.json", native)
+            original = {"status": "PASS", "synthetic_fixture_not_native_evidence": True, "controls": 392, "failed": 0,
+                        "retained_original_tests": list(ORIGINAL_TESTS),
+                        "actual_private_original_apply_slot_state_and_root_called": True,
+                        "original_production_function_bytes_preserved": True,
+                        "native_comparison_sha256": comparison_sha, "native_source_set_sha256": build["source_set_sha256"],
+                        "original_sources": build["original_sources"], "exact_corpus": comparison["corpus"]}
+            self._typed_store_json(seed / "hia-typed-store-original/report.json", original)
+            binding = None
+            for stage in TYPED_STAGES:
+                with self.subTest(synthetic_stage=stage):
+                    previous = TYPED_STAGES[TYPED_STAGES.index(stage) - 1]
+                    prior = seed / ("hia-typed-store-prior-" + previous)
+                    if stage != "native":
+                        report = {"schema": "trnm.hia.typed-staging-capacity-stage.v1", "status": "PASS", "stage": stage,
+                                  "synthetic_fixture_not_native_evidence": True, "lineage": binding["lineage"],
+                                  "build": build, "independent_root_hex": "f" * 64}
+                        if previous != "native":
+                            report["prior_receipt_sha256"] = hashlib.sha256((prior / "report.json").read_bytes()).hexdigest()
+                        self._typed_store_json(seed / ("hia-typed-store-" + stage) / "report.json", report)
+                        (observations / "lineage-check.json").unlink(missing_ok=True)
+                    result = self._typed_store_helper(seed, stage, TYPED_LINEAGE_HELPER)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if stage == "native":
+                        binding = json.loads((observations / "native-binding.json").read_bytes())
+                        self.assertEqual(binding["source_inputs"], build["source_inputs"])
+                        self.assertEqual(binding["lineage"]["git_head"], "a" * 40)
+                        self.assertFalse(binding["whole_node_or_commit_authority"])
+                        self.assertFalse(binding["physical_power_loss_qualified"])
+                    else:
+                        checked = json.loads((observations / "lineage-check.json").read_bytes())
+                        self.assertEqual(checked["lineage"], binding["lineage"])
+                        self.assertEqual(checked["native_binding_sha256"],
+                                         hashlib.sha256((prior / "native-binding.json").read_bytes()).hexdigest())
+                    result = self._typed_store_helper(seed, stage, TYPED_ARCHIVE_HELPER)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    output = seed / "hia-typed-store-artifact"
+                    self.assertEqual((output / "report.json").read_bytes(),
+                                     (seed / ("hia-typed-store-" + stage) / "report.json").read_bytes())
+                    self.assertEqual(json.loads((output / "native-binding.json").read_bytes()), binding)
+                    if stage == "bounds":
+                        for ancestor in ("produce", "cold"):
+                            self.assertEqual((output / f"ancestry/{ancestor}-report.json").read_bytes(),
+                                             (seed / ("hia-typed-store-" + ancestor) / "report.json").read_bytes())
+                    output.rename(seed / ("hia-typed-store-prior-" + stage))
+            refusals = (
+                ("native", "hia-typed-store-original/report.json", ("native_source_set_sha256",), "0" * 64,
+                 "Native and actual original source/corpus binding differs"),
+                ("produce", "hia-typed-store-prior-native/native-binding.json", ("lineage", "git_head"), "b" * 40,
+                 "Native binding belongs to another source/run/attempt"),
+                ("cold", "hia-typed-store-prior-produce/native-binding.json", ("lineage", "run_id"), "43",
+                 "Native binding belongs to another source/run/attempt"),
+                ("bounds", "hia-typed-store-prior-cold/native-binding.json", ("lineage", "attempt"), 2,
+                 "Native binding belongs to another source/run/attempt"),
+                ("produce", "hia-typed-store-produce/report.json", ("build", "source_inputs", "synthetic/owner.hepta", "sha256"), "0" * 64,
+                 "Complete source maps differ"),
+                ("cold", "hia-typed-store-cold/report.json", ("lineage", "executable_sha256"), "0" * 64,
+                 "Capacity differs from exact committed native/original source or executable"),
+                ("cold", "hia-typed-store-cold/report.json", ("prior_receipt_sha256",), "0" * 64,
+                 "Direct prior receipt link differs"),
+                ("bounds", "hia-typed-store-prior-cold/ancestry/produce-report.json", ("synthetic_variant",), "altered",
+                 "Produce-to-cold ancestral receipt link differs"),
+                ("bounds", "hia-typed-store-bounds/report.json", ("independent_root_hex",), "0" * 64,
+                 "Complete State root ancestry differs"),
+            )
+            for index, (stage, relative, keys, replacement, message) in enumerate(refusals):
+                with self.subTest(synthetic_refusal=message, stage=stage):
+                    root = Path(tmp) / f"rejected-{index}"
+                    shutil.copytree(seed, root)
+                    path = root / relative
+                    value = json.loads(path.read_bytes())
+                    owner = value
+                    for key in keys[:-1]:
+                        owner = owner[key]
+                    owner[keys[-1]] = replacement
+                    self._typed_store_json(path, value)
+                    receipt = root / "hia-typed-store-observations" / ("native-binding.json" if stage == "native" else "lineage-check.json")
+                    receipt.unlink(missing_ok=True)
+                    result = self._typed_store_helper(root, stage, TYPED_LINEAGE_HELPER)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(message, result.stderr)
+                    self.assertFalse(receipt.exists())
+
+    def test_typed_store_archive_keeps_failed_regular_observations_and_rejects_nonregular_handoffs(self):
+        raw = b'{"status":"FAIL","synthetic_fixture_not_native_evidence":true}\n'
+        for mode in ("regular", "symlink", "directory"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory(prefix="synthetic typed archive ") as tmp:
+                root = Path(tmp)
+                stage = root / "hia-typed-store-native"
+                stage.mkdir()
+                report = stage / "report.json"
+                if mode == "regular":
+                    report.write_bytes(raw)
+                elif mode == "symlink":
+                    target = root / "synthetic-failed-report.json"
+                    target.write_bytes(raw)
+                    report.symlink_to(target)
+                else:
+                    report.mkdir()
+                for relative in ("hia-typed-store-observations/native.log",
+                                 "hia-typed-store-original/isolated-source/fixture.rs",
+                                 "hia-typed-store-cargo-target/reconstructible"):
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                result = self._typed_store_helper(root, "native", TYPED_ARCHIVE_HELPER)
+                self.assertEqual(result.returncode, 0 if mode == "regular" else 1, result.stderr)
+                output = root / "hia-typed-store-artifact"
+                provenance = json.loads((output / "ci-provenance.json").read_bytes())
+                self.assertTrue(provenance["qualification_status_not_changed_by_packaging"])
+                with tarfile.open(output / "complete-evidence.tar.xz", "r:xz") as archived:
+                    names = archived.getnames()
+                    self.assertEqual(archived.extractfile("observations/native.log").read(), raw)
+                    self.assertFalse(any(name.startswith("original/isolated-source") for name in names))
+                    self.assertFalse(any("cargo-target" in name for name in names))
+                if mode == "regular":
+                    self.assertEqual((output / "report.json").read_bytes(), raw)
+                    self.assertEqual(provenance["files"]["report.json"],
+                                     {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+                    self.assertIsNone(provenance["error"])
+                else:
+                    self.assertIn("Expected regular direct handoff", provenance["error"])
+                    self.assertIn("Expected regular direct handoff", result.stderr)
+                    self.assertNotIn("report.json", provenance["files"])
+                    self.assertFalse((output / "report.json").exists())
 
     def test_same_exact_locked_rust_fetch_after_reference_preparation(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))

@@ -7514,6 +7514,22 @@
         "hia/platform/root_v3/verify.py",
         "hia/tests/test_root_v3_owner.py"
       ]
+    },
+    {
+      "id": "state_import/private-full-derived-data",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native immutable minimal canonical delta derivation data from two complete sealed target rowsets. Compares complete namespace/key/value bytes, omits unchanged values, preserves present-empty versus delete, checks the original 1000000-operation maximum before publishing, reserves then deep-copies private output, and computes complete operation digests, duplicate-last Merkle root and both input commitments. Qualification invokes the actual public Rust producer with an explicitly disclosed fixture root mapping, including both real callback refusal positions; tests full namespace/key/value maxima, 255/256 and 65535/65536 boundaries, million target rows, million+1 derived refusal, million unchanged rows, clone after releasing both input groups, native serial/output limits, actual kernel relocation and ENOMEM. Private kind 7 cannot be cast to a delta application or verified checkpoint owner. Production application-root mapping, source finality, authenticated derivation, durable installed custody and Node activation remain unestablished.",
+      "sources": [
+        "hia/platform/state_import_derive/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_import_derive/build.py",
+        "hia/platform/state_import_derive/qualify.py",
+        "hia/platform/state_import_derive/rust_reference.rs",
+        "hia/tests/test_state_import_derive_owner.py",
+        "hia/platform/state_import_derive/artifact_reader.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 from hia.tools import component_partition as part
@@ -82,10 +83,13 @@ DA_CELL_CONTENT_IDS = MARGIN_IDS + [
 ]
 SQLITE_HELD_ID = 'hia.tests.test_sqlite_node_lock_handoff.SqliteNodeLockHandoff.test_original_open_description_holds_native_acquired_lock'
 SQLITE_HELD_IDS = DA_CELL_CONTENT_IDS + [SQLITE_HELD_ID]
+DERIVE_OWNER_ID = ("hia.tests.test_state_import_derive_owner.StateImportDeriveOwner."
+                   "test_complete_original_derive_million_custody_and_kernel_failure")
 RUNTIME_MARGIN_IDS = SQLITE_HELD_IDS + [
     "hia.tests.test_checkpoint_tile_context_binding.Example.test_original",
     "hia.tests.test_model_tasks_root.Example.test_original",
     "hia.tests.test_node_history_persistent_full_owner.Example.test_original",
+    DERIVE_OWNER_ID,
 ]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
@@ -206,11 +210,16 @@ class ComponentPartitions(unittest.TestCase):
         for name in (
             "config/hia-migration-v1.json",
             "hia/platform/state_import_delta/includes.json",
+            "hia/platform/state_import_derive/includes.json",
+            "hia/platform/state_import_derive/artifact_reader.py",
+            "hia/tests/test_state_import_derive_owner.py",
             "hia/platform/root_v3/includes.json",
             "hia/platform/root_v3/adapter_linux_x64.S",
             "rust-toolchain.toml",
             "scripts/ci/bind_native_component_source.sh",
             "scripts/ci/prepare_original_m06_m09_components.sh",
+            "scripts/ci/bind_typed_store_lineage.sh",
+            "scripts/ci/archive_typed_store_observations.sh",
             "trillionnium/crates/trnm-worker-agent/src/audit_render.rs",
             "trillionnium/crates/trnm-worker-agent/src/audit.rs",
             "trillionnium/crates/trnm-worker-agent/src/main.rs",
@@ -515,11 +524,39 @@ class ComponentPartitions(unittest.TestCase):
         body = re.sub(r"(?ms)(^      - name: Execute every assigned native HIA[^\n]*\n)"
                       r"^        env:\n.*?(?=^        run:)", r"\1", body)
         self.assertEqual(body.replace("general-b", "general-da"), da)
+        derive_environment = (
+            "        env:\n"
+            "          TRNM_HIA_STATE_IMPORT_DERIVE_OUTPUT: ${{ runner.temp }}/hia-state-import-derive\n"
+        )
+        derive_upload = (
+            "      - name: Retain complete derive owner and independent reader observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-state-import-derive-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-state-import-derive/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
+        self.assertEqual(text.count(derive_environment), 1)
+        self.assertEqual(text.count(derive_upload), 1)
         for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD,
                       part.DA_BEP52_SHARD,
                       *(new for new, _ in part.REPEAT_TIMEOUT_MOVES),
                       *(new for new, _ in part.RUNTIME_MARGIN_MOVES)):
-            self.assertEqual(da.replace("general-da", group), jobs[expected[group]])
+            specialized = da.replace("general-da", group)
+            if group == part.DERIVE_OWNER_SHARD:
+                specialized = specialized.replace(
+                    "      - name: Execute every assigned native HIA and independent reference case\n",
+                    "      - name: Execute every assigned native HIA and independent reference case\n" + derive_environment,
+                    1,
+                ).replace(
+                    "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard " + group,
+                    "          for tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\n"
+                    "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard " + group,
+                    1,
+                ) + derive_upload
+            self.assertEqual(specialized, jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
                          "TRNM_HIA_GOVERNANCE_OUTPUT", "HIA_PEER_LEASE_OUTPUT"):
@@ -755,12 +792,14 @@ class ComponentPartitions(unittest.TestCase):
         prior = part.SQLITE_HELD_NODE_PLAN
         before = {g: part.descriptor(ids, g, prior)["selected_tests"] for g in part.groups_for(prior)}
         after = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.groups_for(plan)}
+        derive = [case for case in ids if case.split(".")[2] == part.DERIVE_OWNER_MODULE]
+        self.assertEqual(derive, [DERIVE_OWNER_ID])
         self.assertEqual(len(after), len(before) + 3)
         for receiver, donor in part.RUNTIME_MARGIN_MOVES:
             moved = [case for case in ids if case.split(".")[2] in part.RUNTIME_MARGIN_MODULES[receiver]]
             self.assertTrue(moved)
             self.assertEqual({case.split(".")[2] for case in moved}, part.RUNTIME_MARGIN_MODULES[receiver])
-            self.assertEqual(after[receiver], sorted(moved))
+            self.assertEqual(after[receiver], sorted(moved + (derive if receiver == part.DERIVE_OWNER_SHARD else [])))
             self.assertEqual(set(before[donor]) - set(after[donor]), set(moved))
             self.assertTrue(after[donor])
             before[donor] = [case for case in before[donor] if case not in moved]
@@ -770,6 +809,14 @@ class ComponentPartitions(unittest.TestCase):
             for module in part.RUNTIME_MARGIN_MODULES[receiver]:
                 future = "hia.tests." + module + "_future.Example.test_original"
                 self.assertEqual(part.group_for(future, plan), part.group_for(future, prior))
+        self.assertTrue(all(case in before["general-state-import"] for case in derive))
+        before["general-state-import"] = [case for case in before["general-state-import"] if case not in derive]
+        before[part.DERIVE_OWNER_SHARD] = sorted(before[part.DERIVE_OWNER_SHARD] + derive)
+        self.assertEqual(part.group_for(DERIVE_OWNER_ID, plan), part.DERIVE_OWNER_SHARD)
+        self.assertEqual(part.group_for(
+            "hia.tests.test_state_import_derive_owner.FutureCase.test_additional_method", plan), part.DERIVE_OWNER_SHARD)
+        future_derive = "hia.tests.test_state_import_derive_owner_future.Example.test_original"
+        self.assertEqual(part.group_for(future_derive, plan), part.group_for(future_derive, prior))
         root_state = [case for case in ids if case.split(".")[2] == "test_root_state_codec"]
         self.assertEqual(root_state, [
             "hia.tests.test_root_state_codec.RootStateCodecTests."
@@ -786,6 +833,87 @@ class ComponentPartitions(unittest.TestCase):
         observed = [case for group in after.values() for case in group]
         self.assertEqual(sorted(observed), sorted(ids))
         self.assertEqual(len(observed), len(set(observed)))
+
+    def test_complete_derive_wrapper_requires_independent_million_reader(self):
+        from hia.tests import test_state_import_derive_owner as wrapper
+
+        # Synthetic protocol inputs only. Neither the native qualifier nor
+        # the independent artifact reader executes in these wrapper controls.
+        qualifier = {
+            "synthetic_protocol_fixture_not_native_evidence": True,
+            "status": "PASS", "primary_error": None, "source_after": {"status": "PASS"},
+            "controls_total": 11, "oracle_cases": [None] * 94, "protocol_max_entries": 1_000_000,
+            "controls": [{"name": "actual-million-canonical-operations-limit-plus-one-and-unchanged",
+                          "target_rows": 1_000_000, "derived_operations": 1_000_000,
+                          "overbound_operations": 1_000_001, "unchanged_operations": 0,
+                          "full_original_digests": True, "complete_metadata_and_roots": True,
+                          "child_budget_seconds": 240}],
+            "source_finality_verified": False, "verified_source_checkpoint_issued": False,
+            "application_root_recomputed": False, "original_authenticated_derive_success_claimed": False,
+            "canonical_derived_data_only": True,
+        }
+        reader = {
+            "synthetic_protocol_fixture_not_native_evidence": True,
+            "schema": "trnm.state-import-derive-independent-artifact-reader.v1",
+            "status": "PASS", "profile": "complete-million", "actual_commands_scanned": 1_000_033,
+            "actual_complete_target_row_inputs_compared": 1_000_000, "actual_append_responses_checked": 1_000_000,
+            "actual_original_operation_digests_recomputed": 1_000_000, "final_objects": 0, "final_blocks": 0,
+            "native_child_budget_seconds": 240, "full_original_root_builder_calls": 2,
+            "artifact_before_after_equal": True, "all_native_response_fields_checked": True,
+            "overbound_objects_and_blocks_unchanged": True, "input_groups_released_before_clone_read": True,
+            "fixture_root_mapping_only": True, "source_finality_verified": False, "verified_context_issued": False,
+            "application_root_recomputed": False, "original_authenticated_derive_success_claimed": False,
+        }
+        for mode in ("complete", "qualifier-failure", "reader-failure", "partial-reader"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory(prefix="synthetic derive wrapper ") as tmp:
+                output, calls = Path(tmp) / "qualification", []
+
+                def run_qualifier(path):
+                    self.assertEqual(path, output)
+                    output.mkdir()
+                    calls.append("qualifier")
+                    value = copy.deepcopy(qualifier)
+                    if mode == "qualifier-failure":
+                        value["status"] = "FAIL"
+                    return value
+
+                def run_reader(command, *, stdout, stderr, check):
+                    self.assertEqual(calls, ["qualifier"])
+                    script = Path(wrapper.__file__).resolve().parents[1] / "platform/state_import_derive/artifact_reader.py"
+                    self.assertEqual(command, [wrapper.sys.executable, "-B", str(script), "--root", str(output),
+                                               "--output", str(output / "independent-reader.json")])
+                    self.assertIs(check, False)
+                    calls.append("reader")
+                    stdout.write(b"synthetic reader protocol stdout\n")
+                    stderr.write(b"synthetic reader protocol stderr\n")
+                    if mode != "reader-failure":
+                        value = dict(reader)
+                        if mode == "partial-reader":
+                            value["profile"] = "development-math"
+                            value["actual_original_operation_digests_recomputed"] = 3
+                        (output / "independent-reader.json").write_text(json.dumps(value))
+                    return wrapper.subprocess.CompletedProcess(command, 17 if mode == "reader-failure" else 0)
+
+                with mock.patch.dict(wrapper.os.environ, {"TRNM_HIA_STATE_IMPORT_DERIVE_OUTPUT": str(output)}), \
+                        mock.patch.object(wrapper, "qualify", side_effect=run_qualifier), \
+                        mock.patch.object(wrapper.subprocess, "run", side_effect=run_reader):
+                    case = wrapper.StateImportDeriveOwner()
+                    if mode == "complete":
+                        case.test_complete_original_derive_million_custody_and_kernel_failure()
+                    else:
+                        with self.assertRaises(AssertionError):
+                            case.test_complete_original_derive_million_custody_and_kernel_failure()
+                if mode == "qualifier-failure":
+                    self.assertEqual(calls, ["qualifier"])
+                    self.assertFalse((output / "independent-reader-process.json").exists())
+                else:
+                    self.assertEqual(calls, ["qualifier", "reader"])
+                    result = json.loads((output / "independent-reader-process.json").read_bytes())
+                    self.assertEqual(result["returncode"], 17 if mode == "reader-failure" else 0)
+                    self.assertEqual((output / "independent-reader.stdout.raw").read_bytes(), b"synthetic reader protocol stdout\n")
+                    self.assertEqual((output / "independent-reader.stderr.raw").read_bytes(), b"synthetic reader protocol stderr\n")
+                    if mode == "reader-failure":
+                        self.assertFalse((output / "independent-reader.json").exists())
 
     def test_complete_ml_dsa_and_its_integrity_roster_have_one_explicit_partition(self):
         for identifier in ("hia.tests.test_ml_dsa.MlDsaNativeTests.test_verify",

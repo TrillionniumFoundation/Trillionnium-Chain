@@ -84,6 +84,8 @@ def sources():
     paths += [ROOT / ".github/workflows/hia-native-migration.yml",
               ROOT / "scripts/ci/bind_native_component_source.sh",
               ROOT / "scripts/ci/prepare_original_m06_m09_components.sh",
+              ROOT / "scripts/ci/bind_typed_store_lineage.sh",
+              ROOT / "scripts/ci/archive_typed_store_observations.sh",
               ROOT / "trillionnium/Cargo.toml", ROOT / "trillionnium/Cargo.lock"]
     for name in ("trnm-protocol", "trnm-checkpoint-types", "trnm-checkpoint-store",
                  "trnm-crypto-primitives",

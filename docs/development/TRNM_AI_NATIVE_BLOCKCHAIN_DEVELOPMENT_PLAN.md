@@ -1,3 +1,22 @@
+## 2026-12-04 UTC — 完整行集 derive 与强制百万读回的 CI 集成
+
+本轮接续已发布的 `9cac0dc51852392138742da26aab355449965968`，登记 **438 kernels /117 native foundations /766 HIA sources**。26 原包、原 Rust 实现及测试、Cargo.lock 和原预算完整保留，0 退役、9 项全项目门仍 OPEN；根 README 仍为空。Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`。[本轮开发记录](../../hia/qualification/derive-ci-owner-development.json)逐项区分当前组合图的实际结果、旧图历史观察、原失败和独立证据读取；组件数量不表示全链完成比例。
+
+[完整 derive owner](../../hia/platform/state_import_derive/README.md)从两个已封存的私有 target rowset 生成完整最小操作流。它按真实 unsigned namespace/key 合并，逐字比较完整 value，保留 `Some(empty)` 与删除 `None` 的不同含义，原生计算全部 operation digest 和 duplicate-last Merkle。第一遍先计量并在第1,000,001项前拒绝，第二遍深拷贝所有实际字段后才封存和发放 serial。新结果属于独立私有 kind 7；释放两个输入后仍可完整读取输出，最后一个引用释放时擦除整个组。它不能冒充 kind 6 delta、verified checkpoint 或受信 application root。
+
+原始对照调用完整 M13 的实际 `derive_incremental_delta_v0`，明确使用可记录两次真实 callback 的 fixture root builder。该 fixture 没有进入 HIA 进程，也不提供生产 finality 或根映射。本轮在精确9cac基底、18文件组合图上执行原11组控制和完整原版/native对照，保留百万子进程的240秒及cleanup的3秒门。全部数据与执行结果由开发记录绑定；历史 eeab 的结果不转授当前图，完整 authenticated derive、真实 source checkpoint 和外部 application-root owner仍待闭合。
+
+新 wrapper 在 qualifier 返回后无条件运行完整独立 reader，保留其 stdout、stderr、退出状态和 JSON。读取器必须逐条核对1,000,033条完整请求/响应、全部百万输入与append/digest、真实1,000,001项拒绝后的serial不变、输入释放后的clone读取及最终零资源；缺失报告、失败退出或缩小profile均拒绝。新增 reader 是第8份 owned source，进入实际57输入构建闭包；原7份作者源码保持逐字相同。包装器原有断言完整保留，没有通过跳过读取来授予资格。
+
+CI 将整个 derive 模块明确放入现有 general-checkpoint-values，保持28组、原20分钟和1,410方法恰好一次的名册。完整成功/失败观察保留独立 always sidecar，不改变原严格组件artifact合同。八段 typed-store lineage/archive shell body逐字抽取到两个共享脚本，保留既有工作目录、调用次序、错误传播和85个job header；工作流从488,617字节降到443,839字节，仍由原490,000字节准入门检查。整合初检70项清单/分组/bootstrap及28项边界控制通过，3,470个输入前后稳定；最终发布还绑定当前源码的Cargo图、fmt、strict Clippy、来源负控和链接检查。
+
+上一批39文件通过同一ProfHepta原生Git通道非强制发布，精确tree/parent、实际prepush和独立远端读回均保留。终端工具曾因boot字段变化报告lost，但原进程实际仍在并正常完成；没有以状态不明为由重复推送。旧REST上传拒绝和全部传输失败仍保存。完整原件的额外归档只做有固定SHA的纯数据编码与逐字恢复，保留原始elapsed、全部输入/响应、原ELF和原tar元数据；压缩、重封装或读取旧产物均不算新的native执行。
+
+58ef的原required-baseline单次运行[47279440409](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47279440409)已报告x64、arm64与protocol-contract失败。协议作业前面的12组密码学/持久化测试均通过，失败落在其最后的from-zero服务验收；完整原始产物和实际失败原因由单独读回记录保留，host controller的`failure:null`不等于业务成功。当前修复必须继续自身原4秒/16workers验收，不提高预算，不将前序组件成功替代服务门。
+
+后续继续完整SQLite snapshot、单一Node持久事务、受信RootState/外部finality和application-root接线，以及原服务门、跨目标、模型闭环、共识研究经济与26包等价退役。已被自动安全审核中断的History/RootState执行线保留原源码检查点和未完成状态，不把中断写成代码通过或另起同一执行来绕过。全链原生、生产激活和旧栈可删除标志仍为false；继续实际实现与逐批发布，不用定时续研替代工作。
+
+
 ## 2026-12-04 — 完整百万 delta 与 RootV3 密码学私有 owner
 
 本轮接续 `58ef2419415e1d301a5eac6d4a22c67afb6db55c`，登记 **438 kernels /116 native foundations /765 HIA sources**。26 原包与原测试、Cargo 锁图完整保留，0 退役，9 项全项目门仍 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/delta-root-owner-development.json)绑定29份组合源码、各自真实运行、独立审查、原失败和压缩证据。原 Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`；这次没有修改原 Rust 算法或预算。

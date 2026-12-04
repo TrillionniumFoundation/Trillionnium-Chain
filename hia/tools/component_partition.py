@@ -237,6 +237,11 @@ RUNTIME_MARGIN_MODULES = {
         "test_node_history_reorg_lifecycle_selection",
     )),
 }
+# The complete derive owner took about 257 seconds independently. The
+# observed checkpoint-values job used 461 seconds; keep the full new module
+# there without adding it to the already crowded state-import job.
+DERIVE_OWNER_MODULE = "test_state_import_derive_owner"
+DERIVE_OWNER_SHARD = "general-checkpoint-values"
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -326,6 +331,8 @@ def group_for(identifier, plan=LEGACY_PLAN):
     module = identifier.split(".")[2]
     if plan == RUNTIME_MARGIN_PLAN:
         previous = group_for(identifier, SQLITE_HELD_NODE_PLAN)
+        if previous == "general-state-import" and module == DERIVE_OWNER_MODULE:
+            return DERIVE_OWNER_SHARD
         # Keep the new complete RootState fixture out of General C, whose
         # exact f6 hosted job already used 1102 of the original 1200 seconds.
         if previous == "general-c" and module == "test_root_state_codec":

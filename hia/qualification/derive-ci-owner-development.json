@@ -1,0 +1,2792 @@
+{
+  "base_head": "9cac0dc51852392138742da26aab355449965968",
+  "ci_integration": {
+    "component_groups": 28,
+    "derive_group": "general-checkpoint-values",
+    "derive_module_methods": 10,
+    "eight_verbatim_lineage_and_archive_body_extractions": true,
+    "job_timeout_minutes": 20,
+    "mandatory_complete_reader_after_full_qualifier": true,
+    "methods_exactly_once": 1410,
+    "missing_failed_or_smaller_reader_refused": true,
+    "native_or_service_budget_changed": false,
+    "old_foundations_preserved": 116,
+    "old_includes_preserved": 536,
+    "old_state_import_group_methods_preserved": 48,
+    "original_job_headers_preserved": 85,
+    "preservation_controls": {
+      "all_other_registry_fields_unchanged": true,
+      "all_timeout_lines_unchanged": true,
+      "component_groups": 28,
+      "foundations_after": 117,
+      "includes_after": 537,
+      "old_foundation_records_preserved": 116,
+      "old_include_keys_preserved": 536,
+      "qualification_claim": false,
+      "schema": "trnm.derive-ci-preservation-check.v1",
+      "status": "PASS",
+      "workflow_bytes": 443839,
+      "workflow_max_bytes": 490000,
+      "workflow_original_job_headers_preserved": 85,
+      "workflow_remaining_bytes": 46161
+    },
+    "registered_includes": 537,
+    "workflow_budget_bytes": 490000,
+    "workflow_bytes": 443839
+  },
+  "corrected_terminal_lf": {
+    "after": {
+      "bytes": 13262,
+      "sha256": "9682c03fa1f7a70a33d844afc541d2ab1627f9189f2d310677284f3b7500004d"
+    },
+    "before": {
+      "bytes": 13263,
+      "sha256": "25d6ae5810f924ec3077993d6835ddfcf7214b20f1ee02fa5320b675d0a9effa"
+    },
+    "deleted_bytes_hex": "0a",
+    "full_current_wrapper_required": true,
+    "github_ref_write": false,
+    "previous_qualification_not_transferred": true,
+    "prior_staged_tree": "feaa740c644dbf21a63672c5d0808dba1596a461",
+    "python_ast_equal": true,
+    "reason": "git diff --cached --check rejected the extra blank line at EOF",
+    "schema": "trnm.derive-reader-exact-whitespace-correction.v1"
+  },
+  "current_commit_hosted_ci_qualified": false,
+  "date": "2026-12-04",
+  "derive": {
+    "actual_runtime_authoritative_status": {
+      "at_unix_ms": 1796377124485,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2406782c1-e37d-8bd4",
+      "launch_nonce": "1bf1893baed08e0aa33cd85d9635967f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2077,
+          "stored": 2077
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "application_root_recomputed": false,
+    "canonical_derived_data_only": true,
+    "controls": [
+      {
+        "cases": 29,
+        "counts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          15,
+          16,
+          17,
+          31,
+          32,
+          33,
+          63,
+          64,
+          65,
+          127,
+          128,
+          129,
+          257
+        ],
+        "name": "actual-original-complete-minimal-canonical-derivation",
+        "present_empty_distinct": true,
+        "status": "PASS",
+        "unchanged_omitted": true
+      },
+      {
+        "cases": 46,
+        "name": "actual-original-both-input-row-validation-and-error-order",
+        "reserved_prefixes": 7,
+        "root_callbacks_before_invalid_rows": 0,
+        "status": "PASS"
+      },
+      {
+        "changed_last_byte": true,
+        "key_bytes": 65536,
+        "name": "actual-original-full-field-maxima-and-complete-value-comparison",
+        "namespace_bytes": 128,
+        "status": "PASS",
+        "unchanged_whole_value_omitted": true,
+        "value_bytes": 16777216
+      },
+      {
+        "all_original_operations_hashed": true,
+        "counts": [
+          255,
+          256,
+          257,
+          65535,
+          65536,
+          65537
+        ],
+        "name": "actual-original-full-be64-count-and-merkle-boundaries",
+        "status": "PASS"
+      },
+      {
+        "application_root_recomputed": false,
+        "name": "typed-data-owner-cannot-issue-root-or-finality-authority",
+        "native_verified_context_issued": false,
+        "private_kind": 7,
+        "root_boundary_refusals": [
+          {
+            "call": 1,
+            "status": 130
+          },
+          {
+            "call": 2,
+            "status": 130
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "all_truncations": 64,
+        "malformed_frames": 15,
+        "name": "actual-custody-complete-clone-drop-and-strict-frame-refusals",
+        "source_owners_released_before_get": true,
+        "status": "PASS"
+      },
+      {
+        "full_native_release": true,
+        "name": "actual-guarded-native-short-output-serial-and-sequence-boundaries",
+        "production_counter_injection": false,
+        "status": "PASS"
+      },
+      {
+        "complete_operations_read": true,
+        "moves": [
+          [
+            "0x714eac49f000",
+            "65536",
+            "131072",
+            "0x714eac47e000"
+          ]
+        ],
+        "name": "actual-kernel-private-derivation-reservation-relocation",
+        "rows": 8,
+        "status": "PASS"
+      },
+      {
+        "actual_native_seconds": 127.337237488,
+        "child_budget_seconds": 240,
+        "complete_metadata_and_roots": true,
+        "derived_operations": 1000000,
+        "full_original_digests": true,
+        "name": "actual-million-canonical-operations-limit-plus-one-and-unchanged",
+        "overbound_operations": 1000001,
+        "status": "PASS",
+        "target_rows": 1000000,
+        "unchanged_operations": 0
+      },
+      {
+        "controller": {
+          "actual_child": true,
+          "child_reaped": true,
+          "native_execution": false,
+          "observer_exit_code": -9,
+          "probe_finalizer": null,
+          "production_helper_wait_budget_seconds": 3.0,
+          "receipt": {
+            "clean_close": false,
+            "cleanup": {
+              "deadline_expired": true,
+              "deadline_signal": {
+                "elapsed_ns": 12633,
+                "outcome": "sent",
+                "signal": "SIGKILL"
+              },
+              "error": "shared cleanup deadline expired",
+              "pending_reap": true,
+              "reaped": false
+            },
+            "cleanup_actual_seconds": 3.675901098176837e-05,
+            "cleanup_deadline_elapsed_seconds": 3.1,
+            "cleanup_limit_seconds": 3.0,
+            "cleanup_shared_deadline": true,
+            "cleanup_test_clock": true,
+            "commands": 0,
+            "elapsed_ns": 143668,
+            "executable": {
+              "kind": "controller-regression-python-child"
+            },
+            "exit_code": null,
+            "failure": "explicit synthetic scheduling-delay fixture",
+            "files": {
+              "stderr.raw": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdin.raw": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdout.raw": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            "instrumentation": {
+              "native_execution": false,
+              "synthetic_controller_clock": true
+            },
+            "pid": 3915000,
+            "runtime_host_proxy": false,
+            "schema": "trnm.execution-state-native-process.v1",
+            "stderr_bytes": 0,
+            "stdin_actual_write_bytes": 0,
+            "stdin_attempted_bytes": 0,
+            "stdout_bytes": 0,
+            "unconsumed_stdout_hex": "",
+            "wall_limit_seconds": 30
+          },
+          "schema": "trnm.state-import-controller-deadline-probe.v1",
+          "synthetic_clock": [
+            0.0,
+            3.1
+          ]
+        },
+        "name": "real-child-late-controller-cleanup-single-deadline",
+        "production_wait_budget_seconds": 3.0,
+        "status": "PASS"
+      },
+      {
+        "cleanup_actual_seconds": 9.265396511182189e-05,
+        "cleanup_budget_seconds": 3,
+        "cleanup_signal": null,
+        "completed_setup_commands": 12,
+        "name": "actual-private-derivation-reservation-enomem-no-issued-owner",
+        "native_exit": 72,
+        "status": "PASS"
+      }
+    ],
+    "implementation": "Private kind-7 canonical complete derived-operation custody from validated owned base and target rows; full value comparison, present-empty distinction, canonical omission and original complete operation digests. No root/finality capability is issued.",
+    "independent_reader": {
+      "actual_append_responses_checked": 1000000,
+      "actual_commands_scanned": 1000033,
+      "actual_complete_target_row_inputs_compared": 1000000,
+      "actual_delta_root": "50cfefbc78a6b99d939ad69e7a80f74efd21d6b28937f020dafd835f2f624b24",
+      "actual_original_operation_digests_recomputed": 1000000,
+      "actual_target_commitments": "3634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf",
+      "all_native_response_fields_checked": true,
+      "application_root_recomputed": false,
+      "artifact_before_after_equal": true,
+      "expected_overbound_status": 121,
+      "final_blocks": 0,
+      "final_objects": 0,
+      "fixture_root_mapping_only": true,
+      "full_byte_sample_indices": [
+        0,
+        500000,
+        999999
+      ],
+      "full_derived_info": "40420f000000000040420f0000000000c0e1e40000000000000000000000000040420f0000000000010000000000000050cfefbc78a6b99d939ad69e7a80f74efd21d6b28937f020dafd835f2f624b249749e0a3bf6f445f4988e7d74e1d330f8abd91584d79bf47129f00f9fb433d1d2fa6958f3c10c2f572a0825c76fb0ccd246ac2a881a3543d3a2e57ab5a6b24c60ee01bcf13c42174a99acd54b2b01dd5150e0f9ee2ed78ff9f04d1b6348a56dc3634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf",
+      "full_original_root_builder_calls": 2,
+      "input_groups_released_before_clone_read": true,
+      "native_child_budget_seconds": 240,
+      "native_seconds": 127.337237488,
+      "original_authenticated_derive_success_claimed": false,
+      "original_observations": {
+        "actual-million-plus-one-derived-operations_stdin": {
+          "bytes": 17,
+          "sha256": "14dcebfa935872153f658f1fd95e9917f82268ad32ddf347af56e63b22507976"
+        },
+        "actual-million-target-derive_stdin": {
+          "bytes": 17,
+          "sha256": "d741e12a3c8a71aa73404543b1a9ae0b0820536afa20a57405d1334ad5acd066"
+        },
+        "actual-million-unchanged-derive_stdin": {
+          "bytes": 17,
+          "sha256": "f92222a242afe351a2a6794d6dca1ce045cb6d6be11be0f8aca45f8d42fae455"
+        },
+        "full_original": {
+          "bytes": 32001349,
+          "sha256": "4bb21d1fcab99985ce3f2f32b149251de21e73b67baccaa6f04f9da9a36f0d1e"
+        },
+        "native_receipt": {
+          "bytes": 1079,
+          "sha256": "f606f1b1516f262c733d12f0d376b0c0f3ab5308fd62c394bca55c0a530055da"
+        },
+        "native_stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native_stdin": {
+          "bytes": 111002439,
+          "sha256": "4677e07acfc87a52c2a1362fb5dab3b1f49d6dcaa83632f04c3265667339ee65"
+        },
+        "native_stdout": {
+          "bytes": 72003666,
+          "sha256": "21f967f651266609dc4092c01cfc380feb2cfb751441248b9f4bcabeda9db85a"
+        },
+        "over_original": {
+          "bytes": 40,
+          "sha256": "69e47246793d895c1f818e52ade08b90ad1f104a366790f55ca90d6b967c43f8"
+        },
+        "same_original": {
+          "bytes": 1088,
+          "sha256": "d36046c20f050bbdfd9ac396a243b6469eaf5466795acfee1cf36adf12f7ff21"
+        }
+      },
+      "overbound_objects_and_blocks_unchanged": true,
+      "profile": "complete-million",
+      "reader_elapsed_ns": 4729677917,
+      "schema": "trnm.state-import-derive-independent-artifact-reader.v1",
+      "selected_complete_frames": [
+        {
+          "opcode": 2,
+          "request_hex": "535650303030303102000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000",
+          "response_hex": "53565052303030310200000000000000010000000000000000000000000000000100000000000000000000000000000001000000000000000200000000000000",
+          "sequence": 1
+        },
+        {
+          "opcode": 4,
+          "request_hex": "53565030303030310400000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "53565052303030310400000000000000020000000000000000000000000000000200000000000000000000000000000001000000000000000200000000000000",
+          "sequence": 2
+        },
+        {
+          "opcode": 2,
+          "request_hex": "535650303030303102000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000100000000000000",
+          "response_hex": "53565052303030310200000000000000030000000000000000000000000000000300000000000000000000000000000002000000000000000400000000000000",
+          "sequence": 3
+        },
+        {
+          "opcode": 3,
+          "request_hex": "5356503030303031030000000000000003000000000000000000000000000000000000000000000000000000000000002700000000000000000000000000000006000000000000000800000000000000010000000000000073747265616d000000000000000063",
+          "response_hex": "53565052303030310300000000000000040000000000000000000000000000000100000000000000000000000000000002000000000000000500000000000000",
+          "sequence": 4
+        },
+        {
+          "opcode": 4,
+          "request_hex": "53565030303030310400000000000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "53565052303030310400000000000000050000000000000000000000000000000400000000000000000000000000000002000000000000000500000000000000",
+          "sequence": 5
+        },
+        {
+          "opcode": 2,
+          "request_hex": "5356503030303031020000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000040420f0000000000",
+          "response_hex": "53565052303030310200000000000000060000000000000000000000000000000500000000000000000000000000000003000000000000000700000000000000",
+          "sequence": 6
+        },
+        {
+          "opcode": 4,
+          "request_hex": "53565030303030310400000000000000050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031040000000000000047420f0000000000000000000000000006000000000000000000000000000000030000000000000047420f0000000000",
+          "sequence": 1000007
+        },
+        {
+          "opcode": 16,
+          "request_hex": "53565030303030311000000000000000020000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031100000000000000048420f0000000000000000000000000007000000000000000000000000000000040000000000000089841e0000000000",
+          "sequence": 1000008
+        },
+        {
+          "opcode": 17,
+          "request_hex": "53565030303030311100000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031110000000000000049420f0000000000000000000000000007000000000000001001000000000000040000000000000089841e000000000040420f000000000040420f0000000000c0e1e40000000000000000000000000040420f0000000000010000000000000050cfefbc78a6b99d939ad69e7a80f74efd21d6b28937f020dafd835f2f624b249749e0a3bf6f445f4988e7d74e1d330f8abd91584d79bf47129f00f9fb433d1d2fa6958f3c10c2f572a0825c76fb0ccd246ac2a881a3543d3a2e57ab5a6b24c60ee01bcf13c42174a99acd54b2b01dd5150e0f9ee2ed78ff9f04d1b6348a56dc3634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf",
+          "sequence": 1000009
+        },
+        {
+          "opcode": 18,
+          "request_hex": "53565030303030311200000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000004a420f0000000000000000000000000000000000000000004f00000000000000040000000000000089841e0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d000000000000000101f61f345e7eacbaca83de93820ec4d0c4e5ffc6a78e04cf2d395c2b56b95d8d21",
+          "sequence": 1000010
+        },
+        {
+          "opcode": 18,
+          "request_hex": "535650303030303112000000000000000700000000000000000000000000000020a1070000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000004b420f0000000000000000000000000020a10700000000004f00000000000000040000000000000089841e0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d000000000007a1210909b434bfe3335bc0323933c3c596ad5fd316fb2220c2aa694ac8dce2f5500dd3",
+          "sequence": 1000011
+        },
+        {
+          "opcode": 18,
+          "request_hex": "53565030303030311200000000000000070000000000000000000000000000003f420f0000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000004c420f000000000000000000000000003f420f00000000004f00000000000000040000000000000089841e0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d00000000000f4240100f6e40c9daf9ceb0ad04e9a628fc32a8497ab40e197c818df5555f12b9aabc8a",
+          "sequence": 1000012
+        },
+        {
+          "opcode": 18,
+          "request_hex": "535650303030303112000000000000000700000000000000000000000000000040420f0000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000004d420f0000000000560000000000000000000000000000000000000000000000040000000000000089841e0000000000",
+          "sequence": 1000013
+        },
+        {
+          "opcode": 0,
+          "request_hex": "53565030303030310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303100000000000000004e420f0000000000000000000000000000000000000000000000000000000000040000000000000089841e0000000000",
+          "sequence": 1000014
+        },
+        {
+          "opcode": 16,
+          "request_hex": "53565030303030311000000000000000040000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303110000000000000004f420f0000000000790000000000000000000000000000000000000000000000040000000000000089841e0000000000",
+          "sequence": 1000015
+        },
+        {
+          "opcode": 0,
+          "request_hex": "53565030303030310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031000000000000000050420f0000000000000000000000000000000000000000000000000000000000040000000000000089841e0000000000",
+          "sequence": 1000016
+        },
+        {
+          "opcode": 16,
+          "request_hex": "53565030303030311000000000000000060000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031100000000000000051420f000000000000000000000000000800000000000000000000000000000005000000000000008b841e0000000000",
+          "sequence": 1000017
+        },
+        {
+          "opcode": 17,
+          "request_hex": "53565030303030311100000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031110000000000000052420f000000000000000000000000000700000000000000100100000000000005000000000000008b841e000000000000000000000000000000000000000000000000000000000040420f000000000040420f00000000000100000000000000b79db0f901b25a8ef2f1d1f815f45a4fc003670069dd482597ee72fe703d8ae03634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf3634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf",
+          "sequence": 1000018
+        },
+        {
+          "opcode": 18,
+          "request_hex": "53565030303030311200000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031120000000000000053420f000000000056000000000000000000000000000000000000000000000005000000000000008b841e0000000000",
+          "sequence": 1000019
+        },
+        {
+          "opcode": 5,
+          "request_hex": "53565030303030310500000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031050000000000000054420f000000000000000000000000000900000000000000000000000000000006000000000000008c841e0000000000",
+          "sequence": 1000020
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031080000000000000055420f000000000000000000000000000000000000000000000000000000000005000000000000008a841e0000000000",
+          "sequence": 1000021
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031080000000000000056420f0000000000000000000000000000000000000000000000000000000000040000000000000087841e0000000000",
+          "sequence": 1000022
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031080000000000000057420f0000000000000000000000000000000000000000000000000000000000030000000000000045420f0000000000",
+          "sequence": 1000023
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031080000000000000058420f0000000000000000000000000000000000000000000000000000000000020000000000000044420f0000000000",
+          "sequence": 1000024
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031080000000000000059420f0000000000000000000000000000000000000000000000000000000000010000000000000042420f0000000000",
+          "sequence": 1000025
+        },
+        {
+          "opcode": 17,
+          "request_hex": "53565030303030311100000000000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303111000000000000005a420f0000000000000000000000000007000000000000001001000000000000010000000000000042420f000000000040420f000000000040420f0000000000c0e1e40000000000000000000000000040420f0000000000010000000000000050cfefbc78a6b99d939ad69e7a80f74efd21d6b28937f020dafd835f2f624b249749e0a3bf6f445f4988e7d74e1d330f8abd91584d79bf47129f00f9fb433d1d2fa6958f3c10c2f572a0825c76fb0ccd246ac2a881a3543d3a2e57ab5a6b24c60ee01bcf13c42174a99acd54b2b01dd5150e0f9ee2ed78ff9f04d1b6348a56dc3634b5659955d74a060ae564d6bd1700dc7460c0e4ba7801e834b4d8cba202e2fa91c043fa931efe9260cc9290a6c2bf233c5d7b8bcc54d8eb450a13be3624067e7016e4f3d108e1e0e249c154c75ff329e1ef158bee6f019f9c6b3b1b723bbf",
+          "sequence": 1000026
+        },
+        {
+          "opcode": 18,
+          "request_hex": "53565030303030311200000000000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000005b420f0000000000000000000000000000000000000000004f00000000000000010000000000000042420f0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d000000000000000101f61f345e7eacbaca83de93820ec4d0c4e5ffc6a78e04cf2d395c2b56b95d8d21",
+          "sequence": 1000027
+        },
+        {
+          "opcode": 18,
+          "request_hex": "535650303030303112000000000000000900000000000000000000000000000020a1070000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000005c420f0000000000000000000000000020a10700000000004f00000000000000010000000000000042420f0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d000000000007a1210909b434bfe3335bc0323933c3c596ad5fd316fb2220c2aa694ac8dce2f5500dd3",
+          "sequence": 1000028
+        },
+        {
+          "opcode": 18,
+          "request_hex": "53565030303030311200000000000000090000000000000000000000000000003f420f0000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000005d420f000000000000000000000000003f420f00000000004f00000000000000010000000000000042420f0000000000060000000000000008000000000000000100000000000000010000000000000073747265616d00000000000f4240100f6e40c9daf9ceb0ad04e9a628fc32a8497ab40e197c818df5555f12b9aabc8a",
+          "sequence": 1000029
+        },
+        {
+          "opcode": 18,
+          "request_hex": "535650303030303112000000000000000900000000000000000000000000000040420f0000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303112000000000000005e420f0000000000560000000000000000000000000000000000000000000000010000000000000042420f0000000000",
+          "sequence": 1000030
+        },
+        {
+          "opcode": 8,
+          "request_hex": "53565030303030310800000000000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "535650523030303108000000000000005f420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sequence": 1000031
+        },
+        {
+          "opcode": 0,
+          "request_hex": "53565030303030310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "5356505230303031000000000000000060420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sequence": 1000032
+        },
+        {
+          "opcode": 26,
+          "request_hex": "53565030303030311a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "response_hex": "53565052303030311a0000000000000061420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sequence": 1000033
+        }
+      ],
+      "source_finality_verified": false,
+      "status": "PASS",
+      "verified_context_issued": false
+    },
+    "native_commands": 1205631,
+    "native_executable": {
+      "bytes": 565785,
+      "sha256": "f7e157b3b0616fa4c4bf8138526b76f0503904ca39e24931bbce48a13d948fb8"
+    },
+    "original_authenticated_derive_success_claimed": false,
+    "original_cases": 94,
+    "original_cleanup_budget_seconds": 3,
+    "original_executable": {
+      "bytes": 7465816,
+      "sha256": "939e6801c9d268083a5d8e4a856e65af7dd90684f9ef11c252423e0051f6407b"
+    },
+    "original_full_stream_budget_seconds": 240,
+    "outer_source_fenced_execution_elapsed_ns": 268481325507,
+    "qualified_source_inputs": 57,
+    "qualifier_elapsed_ns": 259133763421,
+    "source_finality_verified": false,
+    "source_set_sha256": "f311f0d74767941dec8cdae13259cf93f29b8562ef91774a052deca413a144a3",
+    "verified_source_checkpoint_issued": false,
+    "wrapper_and_reader_elapsed_ns": 264007156568
+  },
+  "development_global_same_as_final_publication_global_claim": false,
+  "development_global_source_before_after_equal": true,
+  "evidence_archives": [
+    {
+      "bytes": 6320816,
+      "path": "hia/qualification/derive-ci-owner-evidence/derive-current-development-v2.tar.xz",
+      "scope": "Exact 9cac plus the frozen 18-file derive/CI graph: full wrapper, original/native reports, independent complete-million reader, all fully indexed small members and both actual executables. The separately indexed 42 large observations remain preserved on ROG; they are not included in this small archive.",
+      "sha256": "3bd5d8a8534992c7e7e2f689239d9abca4c8317f65767c606a2d01ea3dc48ee4",
+      "source_base": "9cac0dc51852392138742da26aab355449965968"
+    },
+    {
+      "bytes": 6772072,
+      "path": "hia/qualification/derive-ci-owner-evidence/derive-before-eof-correction-v1.tar.xz",
+      "scope": "Unmodified prior complete native execution and reader evidence, bound to the 13,263-byte reader before the final LF correction. That staged candidate was refused by git diff --check and was never published. This older run is not treated as qualification of the corrected 57-input source set.",
+      "sha256": "679e06b10f4fb21c19617d51693aa7a888e421991eadd9aa04346e8d3fadc078",
+      "source_base": "9cac0dc51852392138742da26aab355449965968"
+    },
+    {
+      "bytes": 2486680,
+      "path": "hia/qualification/derive-ci-owner-evidence/derive-before-eof-correction-reviews-v1.tar.xz",
+      "scope": "All 218 exact prior integration/archive/source-check members retained before the whitespace correction. Current qualification uses the separately recorded corrected source graph.",
+      "sha256": "3ef628ad0f84ed26b4bba0ff171be0a6276a69b074279ecf62c7b8c04542b2a6",
+      "source_base": "9cac0dc51852392138742da26aab355449965968"
+    },
+    {
+      "bytes": 124072,
+      "path": "hia/qualification/derive-ci-owner-evidence/unfinished-owners-source-checkpoint-v1.tar.xz",
+      "scope": "43 exact unfinished History/RootState source files and their manifest. Storage only; these automatically interrupted owner lines are not qualified, registered or activated.",
+      "sha256": "c3007c410cfc4896ecea852158fc2d743d7431071360357f480d528fa30b23d7",
+      "source_base": "58ef2419415e1d301a5eac6d4a22c67afb6db55c"
+    },
+    {
+      "bytes": 9701144,
+      "members": 461,
+      "path": "hia/qualification/derive-ci-owner-evidence/integration-reviews-and-retained-evidence-v1.tar.xz",
+      "scope": "Frozen graph and source maps; current native execution/preparation and independent reader records; final source, Cargo and Clippy controls; preserved historical derive evidence; actual 58ef hosted failure archives readback and raw logs; previous successful native Git publication and next publisher review. Every stored member rehashed.",
+      "sha256": "01f50ffcba18ec010d8ceb9e45835a882e3584c01c7781a0558b6b20d8cfa4bc",
+      "source_base": "9cac0dc51852392138742da26aab355449965968"
+    }
+  ],
+  "final_checks_after_plan_pin_update": {
+    "actual_full_checkout_inventory": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_migration_inventory",
+        "hia.tests.test_component_partition",
+        "scripts.ci.test_hia_workflow_bootstrap",
+        "-v"
+      ],
+      "base": "9cac0dc51852392138742da26aab355449965968",
+      "budget_seconds": 300,
+      "component_source_inputs": 3470,
+      "documentation_files": 3,
+      "elapsed_ns": 59044559096,
+      "error": null,
+      "native_or_rust_qualification_executed": false,
+      "original_rust_files": 1700,
+      "production_activation": false,
+      "returncode": 0,
+      "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+      "schema": "trnm.derive-root-final-inventory-control.v1",
+      "skipped": 0,
+      "source_inputs_unchanged": true,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 13358,
+        "sha256": "dc57dbb773505fcd520deee2305d5f0251e3fbb3106b493a425c324baeaeffb4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests": [
+        "70"
+      ],
+      "tmpdir": "/workspace/scratch/64f3701d1f86-recovery/derive-root-inventory-final-v1/tmp",
+      "whole_chain_native": false
+    },
+    "actual_local_original_rust_commands": [
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--no-deps",
+          "--format-version",
+          "1",
+          "--manifest-path",
+          "trillionnium/Cargo.toml"
+        ],
+        "elapsed_ns": 65084105,
+        "error": null,
+        "name": "cargo-metadata",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "fmt",
+          "--all",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "elapsed_ns": 14086474511,
+        "error": null,
+        "name": "cargo-fmt",
+        "returncode": 0
+      }
+    ],
+    "actual_remote_gates": {
+      "source_controls": {
+        "authoritative_status": {
+          "at_unix_ms": 1796379617060,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2408fa8e8-e37d-8f4d",
+          "launch_nonce": "4b7ff9dec5dad4660f03db128f2e8542",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 1507,
+              "stored": 1507
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        },
+        "complete_process_output": {
+          "bytes": 5402,
+          "sha256": "bfb5cd0146cc3e254b729f3336863b0d24a63fce2ee511ef917fbf5745e25f93"
+        },
+        "report": {
+          "base": "9cac0dc51852392138742da26aab355449965968",
+          "budget_seconds": 900,
+          "commands": [
+            {
+              "argv": [
+                "bash",
+                "scripts/project-preflight.sh"
+              ],
+              "cwd": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/chain",
+              "elapsed_ns": 45866487,
+              "name": "preflight",
+              "returncode": 0
+            },
+            {
+              "argv": [
+                "/usr/bin/python3",
+                "-B",
+                "-m",
+                "unittest",
+                "scripts.ci.test_pq_research_integration",
+                "scripts.ci.test_ci_source_integrity",
+                "-v"
+              ],
+              "cwd": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/chain",
+              "elapsed_ns": 127773158006,
+              "name": "unittest",
+              "returncode": 0
+            }
+          ],
+          "elapsed_ns": 129798190039,
+          "exit_code": 0,
+          "expected_tests": 156,
+          "explicit_module_paths": 445,
+          "external_module_literal_occurrences": 2,
+          "global_files": 3470,
+          "manifest": {
+            "bytes": 580319,
+            "sha256": "6d069c508dadd70acd1aac63d49e8a48b92ff7e4af044b15c76a7a32c1ad08ec"
+          },
+          "native_or_rust_qualification_requested": false,
+          "original_literal_occurrences": 1938,
+          "original_rust_files": 1700,
+          "phase": "source",
+          "primary_error": null,
+          "prior_failed_runs_retained": true,
+          "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+          "schema": "trnm.derive-final-current-controls.v3",
+          "source_before_after_equal": true,
+          "source_errors": [],
+          "source_files": 4377,
+          "status": "PASS",
+          "stderr.raw": {
+            "bytes": 27761,
+            "sha256": "f542c7db776e85b40084b2b591b82bbfa79b5e2a28f914fef29b1700608362d6"
+          },
+          "stdout.raw": {
+            "bytes": 484,
+            "sha256": "f7c223fb53ea9eb9f8f16f5e966bb187d33f9ef5887b2d9ac44c94462fc48dc7"
+          },
+          "tests": 156
+        }
+      },
+      "strict_clippy": {
+        "authoritative_status": {
+          "at_unix_ms": 1796378435018,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2407e9808-e37d-8dd7",
+          "launch_nonce": "89279a678aa2289eb17a2e92cf017604",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 1963,
+              "stored": 1963
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        },
+        "complete_process_output": {
+          "bytes": 6884,
+          "sha256": "52602f0ce7298da5a63f14b63104adb4a1f10a9aa7e8a224aa42117c90ff1118"
+        },
+        "report": {
+          "base": "9cac0dc51852392138742da26aab355449965968",
+          "budget_seconds": 600,
+          "cloud_enospc_and_cc1_sigkill_failures_retained": true,
+          "commands": [
+            {
+              "argv": [
+                "bash",
+                "scripts/project-preflight.sh"
+              ],
+              "cwd": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/chain",
+              "elapsed_ns": 32391923,
+              "name": "preflight",
+              "returncode": 0
+            },
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/cargo",
+                "+1.95.0",
+                "clippy",
+                "--version"
+              ],
+              "cwd": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/chain",
+              "elapsed_ns": 97162706,
+              "name": "clippy-version",
+              "returncode": 0
+            },
+            {
+              "argv": [
+                "/home/qian-qi/.cargo/bin/cargo",
+                "+1.95.0",
+                "clippy",
+                "--locked",
+                "--offline",
+                "--release",
+                "--manifest-path",
+                "trillionnium/Cargo.toml",
+                "-p",
+                "trnm-pon-node",
+                "--lib",
+                "--tests",
+                "--target-dir",
+                "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/strict-clippy-v1/target",
+                "--",
+                "-D",
+                "warnings"
+              ],
+              "cwd": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-final-controls-9cac-v1/chain",
+              "elapsed_ns": 64099568401,
+              "name": "strict-clippy",
+              "returncode": 0
+            }
+          ],
+          "elapsed_ns": 66356606603,
+          "execution_repeated": true,
+          "exit_code": 0,
+          "full_materialized_source_files": 4359,
+          "input_manifest": {
+            "bytes": 577756,
+            "sha256": "8c1fa2a092ab3aa5287c6362609096c33717d9bc8d7f355084f366bddcbd42a9"
+          },
+          "literal_include_occurrences": 1938,
+          "native_executed": false,
+          "original_rust_files": 1700,
+          "primary_error": null,
+          "root_graph": {
+            "bytes": 6641,
+            "sha256": "46bea3f59d0e513ae084bc3b37af114efa136c8ae000ec58386cc34a8914e261"
+          },
+          "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+          "schema": "trnm.derive-v2-current-rust-strict-clippy.v1",
+          "source_before_after_equal": true,
+          "source_errors": [],
+          "status": "PASS",
+          "stderr.raw": {
+            "bytes": 4704,
+            "sha256": "b4d377f030e871e34434e732df0fafaec8d0305d5c7e003fa97e5102b6738bc4"
+          },
+          "stdout.raw": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "base": "9cac0dc51852392138742da26aab355449965968",
+    "commands_reexecuted_in_v4_by_aggregator": false,
+    "component_source_inputs": 3470,
+    "current_commit_hosted_ci_qualified": false,
+    "documentation_files": 3,
+    "historical_qualification_transferred": false,
+    "inventory_and_workflow_controls": 70,
+    "native_or_rust_qualification_executed_by_aggregator": false,
+    "old_stack_can_be_removed": false,
+    "original_packages": 26,
+    "original_rust_files": 1700,
+    "production_activation": false,
+    "remote_inventory_failed_runs_retained": true,
+    "remote_inventory_failures_relabelled_as_pass": false,
+    "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+    "schema": "trnm.derive-final-current-controls.aggregate.v1",
+    "scope": "Actual ROG strict Clippy and complete source controls, followed by actual root full-checkout inventory and workflow controls on the same 3,470 source, 1,700 original Rust and three documentation inputs. Cargo metadata and formatting checks are retained from the same unchanged original Rust inputs.",
+    "source_inputs_unchanged": true,
+    "source_map_files": {
+      "documentation-inputs": {
+        "bytes": 463,
+        "sha256": "e53c219e871bc1fafb488644dd640de4d9c5bbba855f483276e6e2d1239c8063"
+      },
+      "original-rust-inputs": {
+        "bytes": 317290,
+        "sha256": "990cf354601195a7fdffbb10e1953b5109eb6b6e3e6046f5f274d6bdb04ecf2d"
+      },
+      "source-inputs": {
+        "bytes": 436484,
+        "sha256": "08f28341c8eaa64f007c6f8fb3902b8292d737d6bb669552d57a3ff655d0f1f2"
+      }
+    },
+    "source_negative_controls": 156,
+    "status": "PASS",
+    "whole_chain_native": false
+  },
+  "four_second_service_gate_qualified": false,
+  "historical_qualification_transferred": false,
+  "historical_source_comparison": {
+    "added": {
+      "hia/platform/state_import_derive/artifact_reader.py": {
+        "bytes": 13262,
+        "sha256": "9682c03fa1f7a70a33d844afc541d2ab1627f9189f2d310677284f3b7500004d"
+      }
+    },
+    "all_historical_inputs_checked": true,
+    "changed": {
+      "hia/components.json": {
+        "current": {
+          "bytes": 773344,
+          "sha256": "e711049212f497c0facf06746c34d10d0ab1f754b41a3ce8579b39b803fea804"
+        },
+        "historical": {
+          "bytes": 758843,
+          "sha256": "31d2131987ff5ab97c67ea5e25c10865a15bb8c30ffc8697d1db25788906575a"
+        }
+      }
+    },
+    "current_files": 57,
+    "historical_files": 56,
+    "historical_pass_transferred": false,
+    "schema": "trnm.derive-current-versus-historical-inputs.v1",
+    "unchanged": 55
+  },
+  "inventory": {
+    "hia_sources": 766,
+    "native_foundations": 117,
+    "native_kernels": 438,
+    "retained_original_packages": 26,
+    "retired_packages": 0,
+    "whole_project_open_gates": 9
+  },
+  "large_originals": {
+    "all_current_original_files": {
+      "bytes": 1287117303,
+      "files": 718,
+      "index": {
+        "bytes": 146818,
+        "mode": 384,
+        "sha256": "578bcdabdb6abb235359209c23a24f2cd306b3677ddffe0e3ca3315336156282"
+      }
+    },
+    "current_large_originals_git_archival_complete": false,
+    "current_large_originals_in_small_archive": false,
+    "current_large_originals_removed": false,
+    "current_qualification_directory": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/derive-combined-9cac-v2/execution-v1/qualification",
+    "excluded_reproducible_cache": {
+      "bytes": 94271324,
+      "files": 307
+    },
+    "historical_complete_originals_git_archival_complete": false,
+    "historical_complete_originals_independently_read_and_retained": true,
+    "remote_only_current_large_observations": {
+      "bytes": 1163181205,
+      "files": 42
+    }
+  },
+  "later_documentation_and_plan_pin_updates": {
+    "after": {
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "c78846cb097f9a1ffbaf3e0fcee073267dd29a488d3c5ec70469c5bcc3d89fd4"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1395327,
+        "sha256": "54657b5cad0f0722109f504c8711252ff32ea13ca603d707bb3eff9f80e96358"
+      },
+      "hia/AUDIT.md": {
+        "bytes": 56827,
+        "sha256": "bb5bfce7c3a60f355a2982b73a49d3159409acec924c59a4a2b1414dca0c83a1"
+      }
+    },
+    "base": "9cac0dc51852392138742da26aab355449965968",
+    "before": {
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "73203c65a87eee2228826322953e59907cc78103cb681dac750affe4dabf1129"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1390618,
+        "sha256": "b7f8ff61bbddcefc8eeba9e305f30a6fed0f15e399a4c261a50b72f58f1d53bd"
+      },
+      "hia/AUDIT.md": {
+        "bytes": 54747,
+        "sha256": "ae88e52401594fbdf4b929b905a762876f2f454613c95b7fc53e5d119210ea3b"
+      }
+    },
+    "files": [
+      "config/pon/pq-cross-branch-corpus-v1.json",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "hia/AUDIT.md"
+    ],
+    "native_observation_claim_transferred": false,
+    "native_source_changed": false,
+    "new_plan_blob": "613cf0bb95b163137bd7e6e4ab8f83916f4b6353",
+    "old_plan_blob": "ec9bf514b008d98a3427cc33918e259fe55cb7d1",
+    "qualification_details_delegated_to_actual_development_record": true,
+    "schema": "trnm.derive-ci-documentation-source-pin.v1",
+    "sole_changed_declared_pin": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  },
+  "old_stack_can_be_removed": false,
+  "original_baseline58ef_actual_artifact_readback": {
+    "artifacts": [
+      {
+        "artifact": 15820082140,
+        "failures": [
+          "CONFIRMATION_TARGET"
+        ],
+        "members": 161,
+        "phases": [
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 1,
+            "finite_business_target_met": true,
+            "invariant_target_met": true,
+            "mode": "attack-free-baseline",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 0
+          },
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 0,
+            "finite_business_target_met": false,
+            "invariant_target_met": true,
+            "mode": "from-zero-pressure",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 16
+          }
+        ],
+        "slug": "cost-x64",
+        "source_commit": "58ef2419415e1d301a5eac6d4a22c67afb6db55c",
+        "zip": {
+          "bytes": 10308153,
+          "sha256": "edc6a61ae6894876c7210c6fb67cac2f33811d394694e6bed365ed7cf64fdb9a"
+        }
+      },
+      {
+        "artifact": 15820401534,
+        "failures": [
+          "CONFIRMATION_TARGET"
+        ],
+        "members": 161,
+        "phases": [
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 1,
+            "finite_business_target_met": true,
+            "invariant_target_met": true,
+            "mode": "attack-free-baseline",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 0
+          },
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 0,
+            "finite_business_target_met": false,
+            "invariant_target_met": true,
+            "mode": "from-zero-pressure",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 16
+          }
+        ],
+        "slug": "cost-arm64",
+        "source_commit": "58ef2419415e1d301a5eac6d4a22c67afb6db55c",
+        "zip": {
+          "bytes": 9993653,
+          "sha256": "034c11f737652f02b24b30d3ce4879a31216563b22605bb057ced1d2230669cb"
+        }
+      },
+      {
+        "artifact": 15823550357,
+        "failures": [
+          "CONFIRMATION_TARGET"
+        ],
+        "members": 109,
+        "phases": [
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 1,
+            "finite_business_target_met": true,
+            "invariant_target_met": true,
+            "mode": "attack-free-baseline",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 0
+          },
+          {
+            "accounting_closed": true,
+            "client_confirmed_transactions": 0,
+            "finite_business_target_met": false,
+            "invariant_target_met": true,
+            "mode": "from-zero-pressure",
+            "no_attack_accepted": true,
+            "requested_window_ns": 4000000000,
+            "workers": 16
+          }
+        ],
+        "slug": "protocol-contract",
+        "source_commit": "58ef2419415e1d301a5eac6d4a22c67afb6db55c",
+        "zip": {
+          "bytes": 7425171,
+          "sha256": "b0a4b942c8b3f13eb3b17b7b219563a381bfdcbd8c376f633fa6ba726c4c5d17"
+        }
+      }
+    ],
+    "native_or_original_execution": false,
+    "result": {
+      "bytes": 945815,
+      "sha256": "8308158cd9687b2d5be2b15b8d6b2e2a1abb0ec1bdab9ccae846846293afcb0e"
+    },
+    "status": "PASS_ARCHIVE_READBACK_ONLY"
+  },
+  "original_rust_changed": false,
+  "original_rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+  "predecessor_9cac_actual_hia_job_readback": {
+    "all_jobs_success": false,
+    "head": "9cac0dc51852392138742da26aab355449965968",
+    "runs": [
+      {
+        "failed": 3,
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925737722,
+            "name": "native-components-general-da-bep52",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925737928,
+            "name": "native-components-general-cell-model",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925737934,
+            "name": "native-components-general-da",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925737949,
+            "name": "source-and-archive",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738007,
+            "name": "native-components-general-da-tensor",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738016,
+            "name": "native-components-general-b",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738082,
+            "name": "native-components-state-root",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738118,
+            "name": "native-response",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738143,
+            "name": "native-platform",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738158,
+            "name": "native-components-general-model-node-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738175,
+            "name": "native-components-general-c",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738177,
+            "name": "native-components-general-checkpoint-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738178,
+            "name": "native-components-general-node-history",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738192,
+            "name": "native-components-general-settlement",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738209,
+            "name": "native-components-general-sqlite-held-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738220,
+            "name": "native-components-general-da-cell",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738263,
+            "name": "native-components",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738266,
+            "name": "native-genesis-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738282,
+            "name": "native-components-crypto-types",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738290,
+            "name": "native-rs46-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738306,
+            "name": "native-components-general-cell-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738311,
+            "name": "native-components-oracle",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738345,
+            "name": "native-transport",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738396,
+            "name": "native-components-general-checkpoint-activation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738409,
+            "name": "native-components-general-node-history-owner",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738428,
+            "name": "native-continuity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738458,
+            "name": "native-node-settings",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738463,
+            "name": "native-components-general-settlement-held-replay",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738490,
+            "name": "native-components-general-da-tensor-readback",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738516,
+            "name": "native-components-bench",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738522,
+            "name": "native-components-ml-dsa",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738525,
+            "name": "native-components-general-state-import",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738534,
+            "name": "native-components-general-worker",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738549,
+            "name": "native-host-resource",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738562,
+            "name": "native-release-pq",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738564,
+            "name": "native-host",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738569,
+            "name": "native-thread-cpu",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738591,
+            "name": "native-components-general-da-cell-cache",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738603,
+            "name": "native-genesis-crash",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738615,
+            "name": "native-components-research",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738634,
+            "name": "native-node-pool-boundaries",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738635,
+            "name": "native-prefix-1",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738681,
+            "name": "native-typed-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738703,
+            "name": "native-prefix-scoped",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738709,
+            "name": "native-paid-cpu",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738718,
+            "name": "native-executor",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738727,
+            "name": "native-execution-application",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738740,
+            "name": "native-execution-state",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Execute every assigned native HIA and independent reference case",
+                "number": 8
+              }
+            ],
+            "id": 144925738744,
+            "name": "native-components-general-release-sqlite",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738758,
+            "name": "native-node-delta",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738765,
+            "name": "native-genesis-namespace",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738804,
+            "name": "native-genesis-corruption",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738811,
+            "name": "native-prepare-physical",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738819,
+            "name": "native-prefix-2",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738841,
+            "name": "native-prefix-0",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738847,
+            "name": "native-work-owner",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738875,
+            "name": "native-node-pool-smoke",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738922,
+            "name": "native-mempool-typed",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738944,
+            "name": "native-prepare-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738961,
+            "name": "native-batch-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738975,
+            "name": "native-prefix-3",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738986,
+            "name": "native-genesis-prefix",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925738995,
+            "name": "native-batch-physical",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925739036,
+            "name": "native-node-pool-capacity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742461,
+            "name": "native-node-pool-cross",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742502,
+            "name": "native-checkpoint-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742593,
+            "name": "native-node-pool-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742623,
+            "name": "native-peer-lease-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742696,
+            "name": "native-payload-metadata",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742746,
+            "name": "native-task-boundary",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Execute the complete component and its independent reader",
+                "number": 11
+              }
+            ],
+            "id": 144925742756,
+            "name": "native-settlement-engine",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742764,
+            "name": "native-task-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742784,
+            "name": "native-pq-candidate",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742808,
+            "name": "native-peer-unix",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925742855,
+            "name": "native-pq-auth",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144926838670,
+            "name": "native-genesis-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144926991820,
+            "name": "native-prepare-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144927655738,
+            "name": "native-node-pool-original-m05",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144927813668,
+            "name": "native-work-owner-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144927913890,
+            "name": "native-node-commitment",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144927913922,
+            "name": "native-node-pool-original-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144928321349,
+            "name": "native-prefix-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144928339174,
+            "name": "native-batch-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144928698801,
+            "name": "native-continuity-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144928698843,
+            "name": "native-continuity-capacity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144929581840,
+            "name": "native-typed-store-produce",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Require every actual partition job to succeed and verify exact disjoint full test coverage",
+                "number": 33
+              }
+            ],
+            "id": 144935248603,
+            "name": "native-components-readback",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938376011,
+            "name": "native-typed-store-cold",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144940471973,
+            "name": "native-work-owner-qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144944849543,
+            "name": "native-work-owner-readback",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144946524512,
+            "name": "native-typed-store-bounds",
+            "status": "completed"
+          }
+        ],
+        "observed_total": 91,
+        "run_id": 47299064466,
+        "success": 88,
+        "unfinished": 0
+      },
+      {
+        "failed": 3,
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925835723,
+            "name": "native-components",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925835996,
+            "name": "source-and-archive",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836068,
+            "name": "native-components-general-da",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836105,
+            "name": "native-components-general-da-bep52",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836121,
+            "name": "native-components-general-b",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836199,
+            "name": "native-components-general-cell-model",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836212,
+            "name": "native-components-oracle",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836239,
+            "name": "native-components-general-checkpoint-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836249,
+            "name": "native-components-general-state-import",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836253,
+            "name": "native-components-general-c",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836294,
+            "name": "native-components-general-worker",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836297,
+            "name": "native-components-crypto-types",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836305,
+            "name": "native-components-general-node-history-owner",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836391,
+            "name": "native-components-general-settlement-held-replay",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836435,
+            "name": "native-components-general-da-tensor-readback",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836465,
+            "name": "native-executor",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836479,
+            "name": "native-components-general-da-cell",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836485,
+            "name": "native-components-general-model-node-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836495,
+            "name": "native-components-general-sqlite-held-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836504,
+            "name": "native-components-general-checkpoint-activation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836519,
+            "name": "native-platform",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836589,
+            "name": "native-host",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836599,
+            "name": "native-components-general-settlement",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836642,
+            "name": "native-components-general-da-tensor",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836682,
+            "name": "native-components-general-da-cell-cache",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836685,
+            "name": "native-components-ml-dsa",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836701,
+            "name": "native-release-pq",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836712,
+            "name": "native-components-general-cell-values",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Execute every assigned native HIA and independent reference case",
+                "number": 8
+              }
+            ],
+            "id": 144925836753,
+            "name": "native-components-general-release-sqlite",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836786,
+            "name": "native-components-general-node-history",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836791,
+            "name": "native-components-bench",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925836922,
+            "name": "native-components-research",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837023,
+            "name": "native-components-state-root",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837089,
+            "name": "native-genesis-prefix",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837108,
+            "name": "native-batch-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837120,
+            "name": "native-node-pool-smoke",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837122,
+            "name": "native-genesis-crash",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837128,
+            "name": "native-response",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837156,
+            "name": "native-node-delta",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837182,
+            "name": "native-node-settings",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837220,
+            "name": "native-rs46-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837237,
+            "name": "native-prefix-2",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837263,
+            "name": "native-genesis-corruption",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837274,
+            "name": "native-transport",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837287,
+            "name": "native-continuity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837310,
+            "name": "native-host-resource",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837318,
+            "name": "native-genesis-namespace",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837339,
+            "name": "native-work-owner",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837347,
+            "name": "native-node-pool-capacity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837370,
+            "name": "native-execution-state",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837390,
+            "name": "native-prepare-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837408,
+            "name": "native-prefix-0",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837416,
+            "name": "native-paid-cpu",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837418,
+            "name": "native-prefix-3",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837436,
+            "name": "native-typed-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837456,
+            "name": "native-batch-physical",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837460,
+            "name": "native-node-pool-boundaries",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837483,
+            "name": "native-mempool-typed",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837504,
+            "name": "native-genesis-semantic",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837521,
+            "name": "native-prefix-scoped",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837523,
+            "name": "native-prefix-1",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837598,
+            "name": "native-execution-application",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837603,
+            "name": "native-thread-cpu",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925837612,
+            "name": "native-prepare-physical",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839113,
+            "name": "native-node-pool-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839164,
+            "name": "native-peer-lease-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839198,
+            "name": "native-node-pool-cross",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839440,
+            "name": "native-peer-unix",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839465,
+            "name": "native-task-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839498,
+            "name": "native-payload-metadata",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Execute the complete component and its independent reader",
+                "number": 11
+              }
+            ],
+            "id": 144925839521,
+            "name": "native-settlement-engine",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839532,
+            "name": "native-pq-candidate",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839578,
+            "name": "native-checkpoint-store",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839596,
+            "name": "native-task-boundary",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144925839772,
+            "name": "native-pq-auth",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144931064264,
+            "name": "native-continuity-capacity",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144931064269,
+            "name": "native-continuity-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144936823000,
+            "name": "native-prepare-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144937249570,
+            "name": "native-genesis-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144937998275,
+            "name": "native-node-pool-original-m05",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938051926,
+            "name": "native-node-pool-original-node",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938051949,
+            "name": "native-node-commitment",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938135006,
+            "name": "native-batch-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938439854,
+            "name": "native-prefix-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144938677336,
+            "name": "native-work-owner-original",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144939431841,
+            "name": "native-typed-store-produce",
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              {
+                "name": "Require every actual partition job to succeed and verify exact disjoint full test coverage",
+                "number": 33
+              }
+            ],
+            "id": 144940674987,
+            "name": "native-components-readback",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "id": 144943345425,
+            "name": "native-typed-store-cold",
+            "status": "completed"
+          },
+          {
+            "conclusion": null,
+            "failed_steps": [],
+            "id": 144947511672,
+            "name": "native-work-owner-qualification",
+            "status": "in_progress"
+          },
+          {
+            "conclusion": null,
+            "failed_steps": [],
+            "id": 144948996390,
+            "name": "native-typed-store-bounds",
+            "status": "in_progress"
+          }
+        ],
+        "observed_total": 90,
+        "run_id": 47299093837,
+        "success": 85,
+        "unfinished": 2
+      }
+    ],
+    "schema": "trnm.actual-predecessor-hia-job-readback.v1",
+    "source": "GitHub API GET, no dispatch or rerun",
+    "subsequent_candidate_qualified": false
+  },
+  "preliminary_source_controls": {
+    "base": "9cac0dc51852392138742da26aab355449965968",
+    "input_count": 3470,
+    "inputs_unchanged": true,
+    "native_qualification_executed": false,
+    "production_activation": false,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_ns": 64624162,
+        "name": "preflight",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_migration_inventory",
+          "hia.tests.test_component_partition",
+          "scripts.ci.test_hia_workflow_bootstrap",
+          "-v"
+        ],
+        "elapsed_ns": 61889862719,
+        "name": "complete-inventory-partition-bootstrap",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "scripts.ci.test_project_boundary",
+          "-v"
+        ],
+        "elapsed_ns": 10885640811,
+        "name": "retained-boundary-controls",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "elapsed_ns": 566753475,
+        "name": "migration-inventory",
+        "returncode": 0
+      }
+    ],
+    "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+    "schema": "trnm.derive-ci-root-source-controls.v1",
+    "status": "PASS",
+    "whole_chain_native": false
+  },
+  "previous_batch_native_git_publication": {
+    "authority": "ProfHepta",
+    "bootstrap_seconds_unchanged_microseconds_changed": true,
+    "commit": "9cac0dc51852392138742da26aab355449965968",
+    "files": 39,
+    "force": false,
+    "local_exact_prepush_returncode": 0,
+    "normal_push_elapsed_ns": 293293727291,
+    "normal_push_returncode": 0,
+    "original_process_observed_alive_after_lost_label": true,
+    "parent": "58ef2419415e1d301a5eac6d4a22c67afb6db55c",
+    "prior_rest_failures_preserved": true,
+    "raw_receipts_directory": "/workspace/scratch/64f3701d1f86-recovery/delta-root-publication-checks/native-git-actual-terminal",
+    "status": "PUBLISHED_AND_INDEPENDENTLY_READ_BACK",
+    "terminal_tool_lost_label_preserved": true,
+    "tree": "4aa235b3323830f3ac712d87763f26691fa101e9"
+  },
+  "production_activation": false,
+  "retained_failures": [
+    "The first staged candidate was refused by git diff --cached --check for one extra final LF in artifact_reader.py. The byte was removed without changing its Python AST; the full native wrapper and reader were then rerun on the new 57-input graph.",
+    "A source-control refresh was interrupted by ENOSPC. No PASS was inferred; all 3,470 source hashes remained unchanged, abandoned unindexed Git transfer caches were safely removed, and the checks were restarted.",
+    "Two cloud strict-Clippy rebuilds failed when the actual SQLite C compiler was terminated by signal, including a serialized-job attempt. Both actual failures are retained separately from subsequent original checks.",
+    "The first ROG strict-Clippy execution exited 101 because the prepared source view lacked an external Rust #[path] module. The complete declared dependency view was subsequently materialized and the unchanged original Clippy command actually passed in 64.099568401 seconds under its original 600-second limit.",
+    "The first ROG source-control invocation produced two import-loader errors because its test entry modules were absent. A subsequent complete 156-test run produced 16 errors from the same missing bounded_process dependency reached through the helper's dynamic formal-source import path. Both attempts are retained as failures; later results are accepted only from a fresh full run on the complete dependency view.",
+    "The first complete ROG 70-test inventory/bootstrap run failed because full HIA discovery lacked one current test helper and the Git object database lacked the explicitly required frozen f7dc Rust subtree. The first 1,997-object support pack covered that subtree but the unchanged Git archive command additionally required top-level tree and attribute metadata. An additional 4,125 exact objects completed that read closure. A clean isolated database containing only those two packs then passed the exact original archive command and all 1,700 source-member and lockfile checks. All earlier preparation failures are retained; tests, source bytes and acceptance conditions were unchanged, and no historical execution result was transferred.",
+    "The later isolated ROG 70-test run also failed: its unchanged synthetic fetch controls encountered the ROG user quota for /tmp and a sparse-index missing-object diagnostic. The exact original frozen archive itself passed, but the test acceptance conditions were not weakened and this failed run is not relabelled. The same complete 70-test command then actually passed in the root full checkout in 59.044559096 seconds under its original 300-second limit, with an exclusive temporary directory and all 3,470 source, 1,700 original Rust and three documentation inputs equal before and after. Final qualification combines these actual root controls with the separately bound successful remote source and strict-Clippy executions.",
+    "Initial exact-9cac materialization refused 30 unavailable promised Git blobs with lazy fetch disabled, before native execution.",
+    "Sparse source preparation initially lacked required preflight files; original preparation outputs are retained.",
+    "An invalid preparation branch prefix was refused by preflight and corrected before native execution.",
+    "Earlier independent reader transfer omitted large JSON bytes and was refused; historical records and corrected readback remain distinct.",
+    "The first actual baseline artifact GET hit its 180-second network transfer timeout; the partial bytes and failure are retained, and no native budget changed.",
+    "All three exact-58ef hosted service artifacts fail CONFIRMATION_TARGET: 4-second pressure phase, 16 workers and zero confirmed transactions.",
+    "Automatic security review interrupted unfinished History/RootState work; exact source checkpoints are stored without qualification, registration or activation."
+  ],
+  "reviewed_source_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 443839,
+      "mode": 420,
+      "sha256": "1737e4a5891fa02bff607e3209d2138e6696527ab0fdc5fe5e1558bb409570c0"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 408338,
+      "mode": 420,
+      "sha256": "d72e619dad7358509b578692fe7efe1513db203f7c9e4b039a9fcb4a1c28a773"
+    },
+    "hia/components.json": {
+      "bytes": 773344,
+      "mode": 420,
+      "sha256": "e711049212f497c0facf06746c34d10d0ab1f754b41a3ce8579b39b803fea804"
+    },
+    "hia/platform/state_import_derive/README.md": {
+      "bytes": 7791,
+      "mode": 420,
+      "sha256": "bbc245f26323ccab3032f06869279da401b5d2ab89597ee9d2b3629bac53bfc2"
+    },
+    "hia/platform/state_import_derive/abi.json": {
+      "bytes": 4886,
+      "mode": 420,
+      "sha256": "4f4d9739af36a13f8b4c9527a83cf9ddeed922275be2d2ddb08af0942554ecfa"
+    },
+    "hia/platform/state_import_derive/artifact_reader.py": {
+      "bytes": 13262,
+      "mode": 420,
+      "sha256": "9682c03fa1f7a70a33d844afc541d2ab1627f9189f2d310677284f3b7500004d"
+    },
+    "hia/platform/state_import_derive/build.py": {
+      "bytes": 7417,
+      "mode": 420,
+      "sha256": "86349eb2107964a9145674cb968ad313755e6ec52efed1fe929cbca94aa846e7"
+    },
+    "hia/platform/state_import_derive/includes.json": {
+      "bytes": 4023,
+      "mode": 420,
+      "sha256": "fa9bd66a55f8635a47244f918588737558a317ff320d979ebc78c6c64c6d64c5"
+    },
+    "hia/platform/state_import_derive/owner.hepta": {
+      "bytes": 56047,
+      "mode": 420,
+      "sha256": "19abe2f68926b0f708d453d6fe9049b2c8737ca6e47df9daa1c22fc9e9639d79"
+    },
+    "hia/platform/state_import_derive/qualify.py": {
+      "bytes": 28141,
+      "mode": 420,
+      "sha256": "708f0bbb5d49fb084dcb0c77486f292e0c10d1e2c95be10e8fc62fb0446094c3"
+    },
+    "hia/platform/state_import_derive/rust_reference.rs": {
+      "bytes": 10543,
+      "mode": 420,
+      "sha256": "b15ec12d058717ac89f2aeb927a0ef49f1584687dfb6275a5424a7405560f08d"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 124386,
+      "mode": 420,
+      "sha256": "691f251bad5f464adc22908d5d1a8a18842ed32e1a9c1c6455b28563b4b12b3c"
+    },
+    "hia/tests/test_state_import_derive_owner.py": {
+      "bytes": 4320,
+      "mode": 420,
+      "sha256": "3f9548c28c8a812a4d2be995012d6e4dd0d0e0749d57a32ce5d894d5de248482"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 27739,
+      "mode": 420,
+      "sha256": "12afff866d576e3d67ace6a11e0382f8c3b88a3ee725caaa6f5074385503e5d1"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 33385,
+      "mode": 420,
+      "sha256": "0ba75e1e380d42421d6b5755e684f28caf6d8f3ba8b6022594ba31056fb8a6c5"
+    },
+    "scripts/ci/archive_typed_store_observations.sh": {
+      "bytes": 3736,
+      "mode": 493,
+      "sha256": "bb379f1cf061229d04ee66c80b2cdfa95ca978a84ff8300974563784b9c44197"
+    },
+    "scripts/ci/bind_typed_store_lineage.sh": {
+      "bytes": 6185,
+      "mode": 493,
+      "sha256": "962cac41e9b16030f6ddfa526b5288f451d7d4d921106784cb20d6e8b3a6230b"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 51054,
+      "mode": 420,
+      "sha256": "1c0b00de1cd65dfb665cd7f83def95752480047c76789bb6f2241058fde056f2"
+    }
+  },
+  "root_independent_delivery_readback": {
+    "actual_native_executable": {
+      "bytes": 565785,
+      "mode": 384,
+      "sha256": "f7e157b3b0616fa4c4bf8138526b76f0503904ca39e24931bbce48a13d948fb8"
+    },
+    "actual_original_executable": {
+      "bytes": 7465816,
+      "mode": 448,
+      "sha256": "939e6801c9d268083a5d8e4a856e65af7dd90684f9ef11c252423e0051f6407b"
+    },
+    "actual_wrapper_report_exact": true,
+    "archive": {
+      "bytes": 6320816,
+      "sha256": "3bd5d8a8534992c7e7e2f689239d9abca4c8317f65767c606a2d01ea3dc48ee4"
+    },
+    "archive_members_executed_by_root": false,
+    "development_source_before_after_equal": true,
+    "every_member_sha256_length_and_mode_checked": true,
+    "final_publication_global_equals_development_global": false,
+    "historical_pass_transferred": false,
+    "independent_reader_report_exact": true,
+    "member_raw_bytes": 39868557,
+    "members": 442,
+    "qualification_report_exact": true,
+    "qualified_inputs_matching_current_repository": 57,
+    "schema": "trnm.derive-current-root-delivery-readback.v1",
+    "status": "PASS"
+  },
+  "schema": "trnm.hia.derive-ci-owner-development.v1",
+  "source_scope_separation": {
+    "all_actual_derive_source_bytes_match_current_root": true,
+    "development_global_equals_publication_global": false,
+    "final_controls_view_global_matches_publication_global": true,
+    "historical_or_prior_v1_pass_transferred": false,
+    "intersections": [],
+    "publication_documentation_files": [
+      "config/pon/pq-cross-branch-corpus-v1.json",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "hia/AUDIT.md"
+    ],
+    "qualified_derive_inputs": 57,
+    "qualified_v2_source_modified": false,
+    "schema": "trnm.derive-current-publication-source-scope.v1",
+    "source_graph": {
+      "bytes": 6641,
+      "sha256": "46bea3f59d0e513ae084bc3b37af114efa136c8ae000ec58386cc34a8914e261"
+    },
+    "status": "PASS"
+  },
+  "status": "DEVELOPMENT_NATIVE_GATES_PASSED_PRODUCTION_OPEN",
+  "unfinished_owner_checkpoint": {
+    "all_sources_unchanged": true,
+    "archive": {
+      "bytes": 124072,
+      "sha256": "c3007c410cfc4896ecea852158fc2d743d7431071360357f480d528fa30b23d7"
+    },
+    "archive_members": 44,
+    "native_execution": false,
+    "qualification_complete": false,
+    "schema": "trnm.unfinished-owner-source-checkpoint-readback.v1",
+    "source_bytes": 774949,
+    "source_files": 43,
+    "source_manifest": {
+      "bytes": 8680,
+      "sha256": "0b277909220c8001a78b3e39df259b630ce6fdfe099bb39cd8684751e4d87749"
+    },
+    "status": "PASS_BYTE_STORAGE_ONLY"
+  },
+  "whole_chain_native": false,
+  "whole_project_open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ]
+}
