@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "88c05ea82f066856427d8700f99e2b6310665b6a4a8444885bd8996cc5850d92"
-EXPECTED_CURRENT_BLOBS_SHA256 = "73c848dfe101051b8b34c5f6c9557ac7ba4f8a78519ef97646925b5afb533c27"
+EXPECTED_MAP_SHA256 = "53874c523552e7b9909e0b1bad1a504d61cc0280330fb16de647e0da4b2710db"
+EXPECTED_CURRENT_BLOBS_SHA256 = "c5b7f02ec15903536f45203728aca376a854515c71ccf3a44591dd6cde15352d"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -52,6 +52,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "config/pon/w1-upstream-security-v1.json",
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+    "formal/pon-nakamoto-v1/bounded_process.py",
     "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
     "scripts/ci/check_ci_contract.py",
     "scripts/ci/ci_job.sh",
@@ -102,6 +103,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
 ))
 EXPECTED_ADDED_PATHS = frozenset((
+    ".github/workflows/pon-owned-process-cleanup.yml",
     ".github/workflows/pon-throughput-evidence.yml",
     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
     "evidence/pft-causal-feature-readout-20261129/replay_original_features.py",
@@ -114,6 +116,8 @@ EXPECTED_ADDED_PATHS = frozenset((
     "evidence/pft-selected-owner-controls-20261128/SYNTHETIC_OWNER_FIXTURE.json",
     "evidence/pft-selected-readout-20261128/SYNTHETIC_OWNER_FIXTURE.json",
     "evidence/pft-selected-readout-20261128/build_fixture.py",
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin.py",
+    "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py",
     "scripts/ci/cpq1_current_gate.py",
     "scripts/ci/test_cpq1_current_gate.py",
     "scripts/test_pon_history_kernel_cpu_observation.py",
