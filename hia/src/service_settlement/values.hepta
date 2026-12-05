@@ -284,20 +284,24 @@ block b34(v84:u64)
   v90:u64 = select(v87,v88,v89)
   ret(v90)
 end
-fn sd_domain(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+fn sd_domain(prefix_a:mutbuf,prefix_offset:u64,prefix_kind:u64) -> (u64) effects(read,write,trap) entry(prefix_guard)
+block prefix_guard(prefix_a:mutbuf,prefix_offset:u64,prefix_kind:u64)
+  max_kind:u64 = const() {"value":17}
+  valid_kind:bool = compare.le(prefix_kind,max_kind)
+  branch valid_kind prefix_write(prefix_a,prefix_offset,prefix_kind) b36(prefix_a)
+block prefix_write(pa:mutbuf,po:u64,pk:u64)
+  prefix_width:u64 = const() {"value":8}
+  prefix_first:u64 = const() {"value":8245932787445428852}
+  prefix_middle:u64 = call(pa,po,prefix_width,prefix_first) {"function":"cs_put_integer"}
+  prefix_second:u64 = const() {"value":3636144762293215604}
+  prefix_end:u64 = call(pa,prefix_middle,prefix_width,prefix_second) {"function":"cs_put_integer"}
+  jump b0(pa,po,pk)
 block b0(v0:mutbuf,v1:u64,v2:u64)
   v3:u64 = const() {"value":0}
   v4:bool = compare.eq(v2,v3)
   branch v4 b1(v0,v1) b2(v0,v1,v2)
 block b1(v5:mutbuf,v6:u64)
-  v11:u64 = const() {"value":0}
-  v12:u64 = int.add.wrap(v6,v11)
   v13:u64 = const() {"value":8}
-  v14:u64 = const() {"value":8245932787445428852}
-  v15:u64 = call(v5,v12,v13,v14) {"function":"cs_put_integer"}
-  v16:u64 = int.add.wrap(v6,v13)
-  v17:u64 = const() {"value":3636144762293215604}
-  v18:u64 = call(v5,v16,v13,v17) {"function":"cs_put_integer"}
   v19:u64 = const() {"value":16}
   v20:u64 = int.add.wrap(v6,v19)
   v21:u64 = const() {"value":8101260443343872814}
@@ -318,14 +322,7 @@ block b2(v8:mutbuf,v9:u64,v10:u64)
   v34:bool = compare.eq(v10,v33)
   branch v34 b3(v8,v9) b4(v8,v9,v10)
 block b3(v35:mutbuf,v36:u64)
-  v41:u64 = const() {"value":0}
-  v42:u64 = int.add.wrap(v36,v41)
   v43:u64 = const() {"value":8}
-  v44:u64 = const() {"value":8245932787445428852}
-  v45:u64 = call(v35,v42,v43,v44) {"function":"cs_put_integer"}
-  v46:u64 = int.add.wrap(v36,v43)
-  v47:u64 = const() {"value":3636144762293215604}
-  v48:u64 = call(v35,v46,v43,v47) {"function":"cs_put_integer"}
   v49:u64 = const() {"value":16}
   v50:u64 = int.add.wrap(v36,v49)
   v51:u64 = const() {"value":8101260443343872814}
@@ -346,14 +343,7 @@ block b4(v38:mutbuf,v39:u64,v40:u64)
   v64:bool = compare.eq(v40,v63)
   branch v64 b5(v38,v39) b6(v38,v39,v40)
 block b5(v65:mutbuf,v66:u64)
-  v71:u64 = const() {"value":0}
-  v72:u64 = int.add.wrap(v66,v71)
   v73:u64 = const() {"value":8}
-  v74:u64 = const() {"value":8245932787445428852}
-  v75:u64 = call(v65,v72,v73,v74) {"function":"cs_put_integer"}
-  v76:u64 = int.add.wrap(v66,v73)
-  v77:u64 = const() {"value":3636144762293215604}
-  v78:u64 = call(v65,v76,v73,v77) {"function":"cs_put_integer"}
   v79:u64 = const() {"value":16}
   v80:u64 = int.add.wrap(v66,v79)
   v81:u64 = const() {"value":7882825970206733102}
@@ -374,14 +364,7 @@ block b6(v68:mutbuf,v69:u64,v70:u64)
   v94:bool = compare.eq(v70,v93)
   branch v94 b7(v68,v69) b8(v68,v69,v70)
 block b7(v95:mutbuf,v96:u64)
-  v101:u64 = const() {"value":0}
-  v102:u64 = int.add.wrap(v96,v101)
   v103:u64 = const() {"value":8}
-  v104:u64 = const() {"value":8245932787445428852}
-  v105:u64 = call(v95,v102,v103,v104) {"function":"cs_put_integer"}
-  v106:u64 = int.add.wrap(v96,v103)
-  v107:u64 = const() {"value":3636144762293215604}
-  v108:u64 = call(v95,v106,v103,v107) {"function":"cs_put_integer"}
   v109:u64 = const() {"value":16}
   v110:u64 = int.add.wrap(v96,v109)
   v111:u64 = const() {"value":8101260443343872814}
@@ -414,14 +397,7 @@ block b8(v98:mutbuf,v99:u64,v100:u64)
   v136:bool = compare.eq(v100,v135)
   branch v136 b9(v98,v99) b10(v98,v99,v100)
 block b9(v137:mutbuf,v138:u64)
-  v143:u64 = const() {"value":0}
-  v144:u64 = int.add.wrap(v138,v143)
   v145:u64 = const() {"value":8}
-  v146:u64 = const() {"value":8245932787445428852}
-  v147:u64 = call(v137,v144,v145,v146) {"function":"cs_put_integer"}
-  v148:u64 = int.add.wrap(v138,v145)
-  v149:u64 = const() {"value":3636144762293215604}
-  v150:u64 = call(v137,v148,v145,v149) {"function":"cs_put_integer"}
   v151:u64 = const() {"value":16}
   v152:u64 = int.add.wrap(v138,v151)
   v153:u64 = const() {"value":8101260443343872814}
@@ -454,14 +430,7 @@ block b10(v140:mutbuf,v141:u64,v142:u64)
   v178:bool = compare.eq(v142,v177)
   branch v178 b11(v140,v141) b12(v140,v141,v142)
 block b11(v179:mutbuf,v180:u64)
-  v185:u64 = const() {"value":0}
-  v186:u64 = int.add.wrap(v180,v185)
   v187:u64 = const() {"value":8}
-  v188:u64 = const() {"value":8245932787445428852}
-  v189:u64 = call(v179,v186,v187,v188) {"function":"cs_put_integer"}
-  v190:u64 = int.add.wrap(v180,v187)
-  v191:u64 = const() {"value":3636144762293215604}
-  v192:u64 = call(v179,v190,v187,v191) {"function":"cs_put_integer"}
   v193:u64 = const() {"value":16}
   v194:u64 = int.add.wrap(v180,v193)
   v195:u64 = const() {"value":8101260443343872814}
@@ -490,14 +459,7 @@ block b12(v182:mutbuf,v183:u64,v184:u64)
   v216:bool = compare.eq(v184,v215)
   branch v216 b13(v182,v183) b14(v182,v183,v184)
 block b13(v217:mutbuf,v218:u64)
-  v223:u64 = const() {"value":0}
-  v224:u64 = int.add.wrap(v218,v223)
   v225:u64 = const() {"value":8}
-  v226:u64 = const() {"value":8245932787445428852}
-  v227:u64 = call(v217,v224,v225,v226) {"function":"cs_put_integer"}
-  v228:u64 = int.add.wrap(v218,v225)
-  v229:u64 = const() {"value":3636144762293215604}
-  v230:u64 = call(v217,v228,v225,v229) {"function":"cs_put_integer"}
   v231:u64 = const() {"value":16}
   v232:u64 = int.add.wrap(v218,v231)
   v233:u64 = const() {"value":3274246037634511406}
@@ -526,14 +488,7 @@ block b14(v220:mutbuf,v221:u64,v222:u64)
   v254:bool = compare.eq(v222,v253)
   branch v254 b15(v220,v221) b16(v220,v221,v222)
 block b15(v255:mutbuf,v256:u64)
-  v261:u64 = const() {"value":0}
-  v262:u64 = int.add.wrap(v256,v261)
   v263:u64 = const() {"value":8}
-  v264:u64 = const() {"value":8245932787445428852}
-  v265:u64 = call(v255,v262,v263,v264) {"function":"cs_put_integer"}
-  v266:u64 = int.add.wrap(v256,v263)
-  v267:u64 = const() {"value":3636144762293215604}
-  v268:u64 = call(v255,v266,v263,v267) {"function":"cs_put_integer"}
   v269:u64 = const() {"value":16}
   v270:u64 = int.add.wrap(v256,v269)
   v271:u64 = const() {"value":7882825970206733102}
@@ -558,14 +513,7 @@ block b16(v258:mutbuf,v259:u64,v260:u64)
   v288:bool = compare.eq(v260,v287)
   branch v288 b17(v258,v259) b18(v258,v259,v260)
 block b17(v289:mutbuf,v290:u64)
-  v295:u64 = const() {"value":0}
-  v296:u64 = int.add.wrap(v290,v295)
   v297:u64 = const() {"value":8}
-  v298:u64 = const() {"value":8245932787445428852}
-  v299:u64 = call(v289,v296,v297,v298) {"function":"cs_put_integer"}
-  v300:u64 = int.add.wrap(v290,v297)
-  v301:u64 = const() {"value":3636144762293215604}
-  v302:u64 = call(v289,v300,v297,v301) {"function":"cs_put_integer"}
   v303:u64 = const() {"value":16}
   v304:u64 = int.add.wrap(v290,v303)
   v305:u64 = const() {"value":7234309796800524334}
@@ -586,14 +534,7 @@ block b18(v292:mutbuf,v293:u64,v294:u64)
   v318:bool = compare.eq(v294,v317)
   branch v318 b19(v292,v293) b20(v292,v293,v294)
 block b19(v319:mutbuf,v320:u64)
-  v325:u64 = const() {"value":0}
-  v326:u64 = int.add.wrap(v320,v325)
   v327:u64 = const() {"value":8}
-  v328:u64 = const() {"value":8245932787445428852}
-  v329:u64 = call(v319,v326,v327,v328) {"function":"cs_put_integer"}
-  v330:u64 = int.add.wrap(v320,v327)
-  v331:u64 = const() {"value":3636144762293215604}
-  v332:u64 = call(v319,v330,v327,v331) {"function":"cs_put_integer"}
   v333:u64 = const() {"value":16}
   v334:u64 = int.add.wrap(v320,v333)
   v335:u64 = const() {"value":8534995790268949294}
@@ -614,14 +555,7 @@ block b20(v322:mutbuf,v323:u64,v324:u64)
   v348:bool = compare.eq(v324,v347)
   branch v348 b21(v322,v323) b22(v322,v323,v324)
 block b21(v349:mutbuf,v350:u64)
-  v355:u64 = const() {"value":0}
-  v356:u64 = int.add.wrap(v350,v355)
   v357:u64 = const() {"value":8}
-  v358:u64 = const() {"value":8245932787445428852}
-  v359:u64 = call(v349,v356,v357,v358) {"function":"cs_put_integer"}
-  v360:u64 = int.add.wrap(v350,v357)
-  v361:u64 = const() {"value":3636144762293215604}
-  v362:u64 = call(v349,v360,v357,v361) {"function":"cs_put_integer"}
   v363:u64 = const() {"value":16}
   v364:u64 = int.add.wrap(v350,v363)
   v365:u64 = const() {"value":7882825970206733102}
@@ -638,14 +572,7 @@ block b22(v352:mutbuf,v353:u64,v354:u64)
   v374:bool = compare.eq(v354,v373)
   branch v374 b23(v352,v353) b24(v352,v353,v354)
 block b23(v375:mutbuf,v376:u64)
-  v381:u64 = const() {"value":0}
-  v382:u64 = int.add.wrap(v376,v381)
   v383:u64 = const() {"value":8}
-  v384:u64 = const() {"value":8245932787445428852}
-  v385:u64 = call(v375,v382,v383,v384) {"function":"cs_put_integer"}
-  v386:u64 = int.add.wrap(v376,v383)
-  v387:u64 = const() {"value":3636144762293215604}
-  v388:u64 = call(v375,v386,v383,v387) {"function":"cs_put_integer"}
   v389:u64 = const() {"value":16}
   v390:u64 = int.add.wrap(v376,v389)
   v391:u64 = const() {"value":8389772277107089710}
@@ -670,14 +597,7 @@ block b24(v378:mutbuf,v379:u64,v380:u64)
   v408:bool = compare.eq(v380,v407)
   branch v408 b25(v378,v379) b26(v378,v379,v380)
 block b25(v409:mutbuf,v410:u64)
-  v415:u64 = const() {"value":0}
-  v416:u64 = int.add.wrap(v410,v415)
   v417:u64 = const() {"value":8}
-  v418:u64 = const() {"value":8245932787445428852}
-  v419:u64 = call(v409,v416,v417,v418) {"function":"cs_put_integer"}
-  v420:u64 = int.add.wrap(v410,v417)
-  v421:u64 = const() {"value":3636144762293215604}
-  v422:u64 = call(v409,v420,v417,v421) {"function":"cs_put_integer"}
   v423:u64 = const() {"value":16}
   v424:u64 = int.add.wrap(v410,v423)
   v425:u64 = const() {"value":7161054860671938606}
@@ -702,14 +622,7 @@ block b26(v412:mutbuf,v413:u64,v414:u64)
   v442:bool = compare.eq(v414,v441)
   branch v442 b27(v412,v413) b28(v412,v413,v414)
 block b27(v443:mutbuf,v444:u64)
-  v449:u64 = const() {"value":0}
-  v450:u64 = int.add.wrap(v444,v449)
   v451:u64 = const() {"value":8}
-  v452:u64 = const() {"value":8245932787445428852}
-  v453:u64 = call(v443,v450,v451,v452) {"function":"cs_put_integer"}
-  v454:u64 = int.add.wrap(v444,v451)
-  v455:u64 = const() {"value":3636144762293215604}
-  v456:u64 = call(v443,v454,v451,v455) {"function":"cs_put_integer"}
   v457:u64 = const() {"value":16}
   v458:u64 = int.add.wrap(v444,v457)
   v459:u64 = const() {"value":8101260443343872814}
@@ -737,14 +650,7 @@ block b28(v446:mutbuf,v447:u64,v448:u64)
   v479:bool = compare.eq(v448,v478)
   branch v479 b29(v446,v447) b30(v446,v447,v448)
 block b29(v480:mutbuf,v481:u64)
-  v486:u64 = const() {"value":0}
-  v487:u64 = int.add.wrap(v481,v486)
   v488:u64 = const() {"value":8}
-  v489:u64 = const() {"value":8245932787445428852}
-  v490:u64 = call(v480,v487,v488,v489) {"function":"cs_put_integer"}
-  v491:u64 = int.add.wrap(v481,v488)
-  v492:u64 = const() {"value":3636144762293215604}
-  v493:u64 = call(v480,v491,v488,v492) {"function":"cs_put_integer"}
   v494:u64 = const() {"value":16}
   v495:u64 = int.add.wrap(v481,v494)
   v496:u64 = const() {"value":8101260443343872814}
@@ -777,14 +683,7 @@ block b30(v483:mutbuf,v484:u64,v485:u64)
   v521:bool = compare.eq(v485,v520)
   branch v521 b31(v483,v484) b32(v483,v484,v485)
 block b31(v522:mutbuf,v523:u64)
-  v528:u64 = const() {"value":0}
-  v529:u64 = int.add.wrap(v523,v528)
   v530:u64 = const() {"value":8}
-  v531:u64 = const() {"value":8245932787445428852}
-  v532:u64 = call(v522,v529,v530,v531) {"function":"cs_put_integer"}
-  v533:u64 = int.add.wrap(v523,v530)
-  v534:u64 = const() {"value":3636144762293215604}
-  v535:u64 = call(v522,v533,v530,v534) {"function":"cs_put_integer"}
   v536:u64 = const() {"value":16}
   v537:u64 = int.add.wrap(v523,v536)
   v538:u64 = const() {"value":8101260443343872814}
@@ -817,14 +716,7 @@ block b32(v525:mutbuf,v526:u64,v527:u64)
   v563:bool = compare.eq(v527,v562)
   branch v563 b33(v525,v526) b34(v525,v526,v527)
 block b33(v564:mutbuf,v565:u64)
-  v570:u64 = const() {"value":0}
-  v571:u64 = int.add.wrap(v565,v570)
   v572:u64 = const() {"value":8}
-  v573:u64 = const() {"value":8245932787445428852}
-  v574:u64 = call(v564,v571,v572,v573) {"function":"cs_put_integer"}
-  v575:u64 = int.add.wrap(v565,v572)
-  v576:u64 = const() {"value":3636144762293215604}
-  v577:u64 = call(v564,v575,v572,v576) {"function":"cs_put_integer"}
   v578:u64 = const() {"value":16}
   v579:u64 = int.add.wrap(v565,v578)
   v580:u64 = const() {"value":8101260443343872814}
@@ -857,14 +749,7 @@ block b34(v567:mutbuf,v568:u64,v569:u64)
   v605:bool = compare.eq(v569,v604)
   branch v605 b35(v567,v568) b36(v567)
 block b35(v606:mutbuf,v607:u64)
-  v612:u64 = const() {"value":0}
-  v613:u64 = int.add.wrap(v607,v612)
   v614:u64 = const() {"value":8}
-  v615:u64 = const() {"value":8245932787445428852}
-  v616:u64 = call(v606,v613,v614,v615) {"function":"cs_put_integer"}
-  v617:u64 = int.add.wrap(v607,v614)
-  v618:u64 = const() {"value":3636144762293215604}
-  v619:u64 = call(v606,v617,v614,v618) {"function":"cs_put_integer"}
   v620:u64 = const() {"value":16}
   v621:u64 = int.add.wrap(v607,v620)
   v622:u64 = const() {"value":8101260443343872814}

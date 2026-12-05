@@ -729,7 +729,14 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(part.groups_for(plan), part.groups_for(part.MARGIN_PLAN))
         old = {g: part.descriptor(ids, g, part.MARGIN_PLAN)["selected_tests"] for g in part.MARGIN_GROUPS}
         current = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.MARGIN_GROUPS}
-        selected = [case for case in old["general-c"] if case.split(".")[2].startswith("test_settlement_")]
+        # Only the frozen measured roster moved in this historical plan.
+        # Future Settlement modules retain their previous owner even though
+        # their names share the prefix used by the earlier alphabetic split.
+        selected = [case for case in old["general-c"]
+                    if case.split(".")[2] in part.LATE_SETTLEMENT_MODULES]
+        future = [case for case in old["general-c"]
+                  if case.split(".")[2].startswith("test_settlement_")
+                  and case.split(".")[2] not in part.LATE_SETTLEMENT_MODULES]
         modules = {case.split(".")[2] for case in selected}
         self.assertEqual((len(modules), len(selected)), (17, 19))
         self.assertEqual(modules, part.LATE_SETTLEMENT_MODULES)
@@ -737,6 +744,11 @@ class ComponentPartitions(unittest.TestCase):
         old["general-c"] = [case for case in old["general-c"] if case not in selected]
         old["general-settlement"] = sorted(old["general-settlement"] + selected)
         self.assertEqual(current, old)
+        self.assertTrue(all(case in current["general-c"] for case in future))
+        for module in ("test_settlement_point_decode", "test_settlement_z_future"):
+            case = "hia.tests." + module + ".Example.test_native"
+            self.assertEqual(part.group_for(case, part.MARGIN_PLAN), "general-c")
+            self.assertEqual(part.group_for(case, plan), "general-c")
         self.assertTrue(any(".test_task_archive_" in case for case in current["general-c"]))
         self.assertTrue(any(".test_sha256_words." in case for case in current["general-c"]))
 

@@ -23,6 +23,78 @@ The gate retains all eight native compiler inputs and outputs, the actual HIA ow
 
 The finite required roster is 137 original registered tests: 136 outer tests and the original child fixture explicitly exercised by its parent in both crash phases. The two original compile-fail documentation tests, formatting and strict Clippy are mandatory. Native comparison covers all 320 fixtures and 2636 operations, including 16066 native calls and 1754 independently recorded FFI height values. Allocation coverage requires 162 controls with 136 actual calloc refusals and eight concurrent readers producing 256 independent owners. The fixed 68 integrity controls are named in `qualification/integrity_roster.py`; a partial or failed result cannot become a successful report.
 
+### Native point recovery and compiler budget
+
+The private `st_point_decode` helper uses the square-root ratio formula in
+[RFC 8032, section 5.1.3](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.3).
+With `u = y² - 1`, `v = d*y² + 1`, and `p = 2²⁵⁵ - 19`, it recovers
+`x = u*v³*(u*v⁷)^((p-5)/8)` with one exponentiation. The fixed chain first
+constructs the exponent `2²⁵⁰ - 1`; two squares and a multiplication by its
+original base give `2²⁵² - 3`. It uses 251 squarings and 13 other field
+multiplications for that exponentiation.
+
+This path applies only to the two existing, disjoint Settlement point/encoded
+coordinate pairs, in an arena of at least 140800 bytes. Its callers initialize
+the existing Ed25519 field constants with `ed_init` before entering the helper.
+Other coordinates and incomplete arenas execute the existing native decoder.
+Both paths refuse `y >= p`, a missing square root, and a set sign bit for
+`x = 0`; the successful sign selection and complete `(X, Y, Z, T)` point
+are unchanged. The callers still perform their original weak-point and scalar
+checks and the complete signature equation. No authorization or signature
+result is cached by this change.
+
+`test_settlement_point_decode.py` compares the actual original and revised
+machine-code functions on both pinned Selfhost and Direct backends. Its 282
+inputs per decoder include all noncanonical field encodings, both sign bits,
+zero/identity cases, nonsquares, RFC vectors, deterministic random field
+elements, arbitrary layouts, and incomplete arenas. An independent integer
+oracle uses inversion followed by square-root recovery. Successful extended
+points agree byte for byte. The 32 cases outside the private fast path also
+compare the complete arena, including every write preceding each of the 23
+bounds or arithmetic traps.
+
+The same change factors the common 16-byte prefix from the 18 `sd_domain`
+branches. Invalid tags still return zero without touching the destination;
+valid tags retain the original byte writes, suffixes, returned lengths, and
+late traps. This removes 119 Core operations and keeps the complete Receipt
+unit at 8183 operations under the unchanged 8192-operation limit.
+`test_settlement_domain_prefix.py` compiles a hash-pinned reconstruction of the
+original function and checks every truncation of every domain, unaligned
+destinations, wrapping offsets, and invalid tags: 999 inputs per version per
+backend, with complete byte observations even after a native trap.
+
+```sh
+python3 -B -m unittest hia.tests.test_settlement_point_decode hia.tests.test_settlement_domain_prefix -v
+```
+
+These local differential tests supplement the complete original/Engine gate
+and its independent reader; their timing observations do not replace the
+fixed full-corpus process deadline.
+
+Two local attempts to execute the complete 320-fixture corpus with these
+changes remain failed observations. Both used the original 240-second owned
+process deadline and retained their separate output directories:
+
+- `settlement-optimized-native-stage/receipt.json`: `FAIL`, exit 120 after
+  222.950761746 seconds, `timed_out=false`, `cleanup_complete=true`. The
+  filesystem reported zero available bytes during the incomplete capture;
+  `chunk-index.json` was empty and no final native report was produced.
+  All 233 completed fixture comparisons were equal. The retained receipt's
+  SHA-256 is
+  `767229d9f77487ecc9baa6fc86917138e082de1ad5a6fdb98e3855b673ce733c`.
+- `settlement-optimized-native-stage-2/receipt.json`: `FAIL`, actual timeout
+  after 240.885229631 seconds, exit -15, `cleanup_complete=true`. The disk
+  still had 4.9 GiB available. All 233 completed fixture comparisons were
+  equal; the last journal row records 1494 completed operations and entry
+  into operation 340 of fixture 234. Its elapsed wall/thread CPU observations
+  were 237.127354573/79.649356418 seconds. The retained receipt's SHA-256 is
+  `0adf5a7d422b221e851602193164a701c8096841bcf3abab17a042e7f40c0605`.
+
+The wall/CPU difference does not identify a scheduler or quota cause and is
+not converted into a passing deadline. Neither attempt completed the corpus
+or the independent reader; the full 320-fixture, original-source, allocation,
+and integrity qualification remains required on the exact committed source.
+
 ## Scope
 
 This is the Engine owner qualification. It does not qualify a native SQLite Store, Node integration, the original service resource budget, other targets, production activation, a complete host dependency closure, package retirement, or whole-chain native completion. Original Rust remains the mandatory comparison implementation. The public runtime does not fall back to Rust or a Python interpreter. The allocator observer is test-only C and is linked only into the separate test image; the production library is not changed by those controls.

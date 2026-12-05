@@ -191,13 +191,167 @@ block b2(v5:u64,v6:u64)
   v11:u64 = select(v8,v9,v10)
   ret(v11)
 end
-fn st_point_decode(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
-block b0(v0:mutbuf,v1:u64,v2:u64)
-  v3:usize = int.cast(v1) {"mode":"wrap"}
-  v4:usize = int.cast(v2) {"mode":"wrap"}
-  v5:u32 = call(v0,v3,v4) {"function":"ed_point_decode"}
-  v6:u64 = int.cast(v5) {"mode":"wrap"}
-  ret(v6)
+fn st_point_decode(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(guard)
+block guard(v0:mutbuf,v1:u64,v2:u64)
+  out:usize = int.cast(v1) {"mode":"wrap"}
+  encoded:usize = int.cast(v2) {"mode":"wrap"}
+  public_out:usize = const() {"value":134400}
+  signature_out:usize = const() {"value":134912}
+  public_encoded:usize = const() {"value":140544}
+  signature_encoded:usize = const() {"value":140288}
+  is_public_out:bool = compare.eq(out,public_out)
+  is_signature_out:bool = compare.eq(out,signature_out)
+  is_public_encoded:bool = compare.eq(encoded,public_encoded)
+  is_signature_encoded:bool = compare.eq(encoded,signature_encoded)
+  public_pair:bool = bool.and(is_public_out,is_public_encoded)
+  signature_pair:bool = bool.and(is_signature_out,is_signature_encoded)
+  fixed_pair:bool = bool.or(public_pair,signature_pair)
+  extent:usize = buffer.len(v0)
+  required:usize = const() {"value":140800}
+  complete:bool = compare.ge(extent,required)
+  fast:bool = bool.and(fixed_pair,complete)
+  branch fast entry(v0,out,encoded) original(v0,out,encoded)
+block original(original_a:mutbuf,original_out:usize,original_encoded:usize)
+  original_result:u32 = call(original_a,original_out,original_encoded) {"function":"ed_point_decode"}
+  original_value:u64 = int.cast(original_result) {"mode":"wrap"}
+  ret(original_value)
+block entry(a:mutbuf,entry_out:usize,entry_encoded:usize)
+  unpack_length:usize = const() {"value":128}
+  unpack_out:usize = int.add.checked(entry_out,unpack_length)
+  unpack_point:bool = const() {"value":true}
+  unpack_result:u32 = call(a,unpack_out,entry_encoded,unpack_point) {"function":"ed_unpack"}
+  unpack_zero:u32 = const() {"value":0}
+  unpack_valid:bool = compare.eq(unpack_result,unpack_zero)
+  branch unpack_valid root(a,entry_out,entry_encoded) noncanonical()
+block root(root_a:mutbuf,root_o:usize,root_e:usize)
+  tmp:usize = const() {"value":138752}
+  numerator:usize = const() {"value":138880}
+  denominator:usize = const() {"value":139008}
+  cube:usize = const() {"value":139136}
+  seventh:usize = const() {"value":139264}
+  power_base:usize = const() {"value":139392}
+  power_acc:usize = const() {"value":139520}
+  field_length:usize = const() {"value":128}
+  y:usize = int.add.checked(root_o,field_length)
+  y_squared:u32 = call(root_a,tmp,y,y) {"function":"ed_fe_mul"}
+  one:usize = const() {"value":133248}
+  make_u:u32 = call(root_a,numerator,tmp,one) {"function":"ed_fe_sub"}
+  d:usize = const() {"value":133376}
+  dy_squared:u32 = call(root_a,denominator,tmp,d) {"function":"ed_fe_mul"}
+  make_v:u32 = call(root_a,denominator,denominator,one) {"function":"ed_fe_add"}
+  v_squared:u32 = call(root_a,cube,denominator,denominator) {"function":"ed_fe_mul"}
+  v_cubed:u32 = call(root_a,cube,cube,denominator) {"function":"ed_fe_mul"}
+  v_sixth:u32 = call(root_a,seventh,cube,cube) {"function":"ed_fe_mul"}
+  v_seventh:u32 = call(root_a,seventh,seventh,denominator) {"function":"ed_fe_mul"}
+  uv_seventh:u32 = call(root_a,power_base,numerator,seventh) {"function":"ed_fe_mul"}
+  first:u32 = call(root_a,power_acc,power_base,field_length) {"function":"ed_copy"}
+  prefix:usize = const() {"value":1}
+  mask:usize = const() {"value":64}
+  jump chain(root_a,root_o,root_e,power_acc,power_base,prefix,mask)
+block chain(cw:mutbuf,co:usize,ce:usize,ca:usize,cb:usize,cn:usize,cm:usize)
+  no_bits:usize = const() {"value":0}
+  more:bool = compare.ne(cm,no_bits)
+  branch more save_prefix(cw,co,ce,ca,cb,cn,cm) root_finish(cw,co,ce,ca,cb)
+block save_prefix(sw:mutbuf,so:usize,se:usize,sa:usize,sb:usize,sn:usize,sm:usize)
+  length:usize = const() {"value":128}
+  saved:u32 = call(sw,so,sa,length) {"function":"ed_copy"}
+  jump prefix_squares(sw,so,se,sa,sb,sn,sm,sn)
+block prefix_squares(pw:mutbuf,po:usize,pe:usize,pa:usize,pb:usize,pn:usize,pm:usize,pr:usize)
+  pzero:usize = const() {"value":0}
+  any_square:bool = compare.ne(pr,pzero)
+  branch any_square prefix_square(pw,po,pe,pa,pb,pn,pm,pr) combine_prefix(pw,po,pe,pa,pb,pn,pm)
+block prefix_square(qw:mutbuf,qo:usize,qe:usize,qa:usize,qb:usize,qn:usize,qm:usize,qr:usize)
+  square:u32 = call(qw,qa,qa,qa) {"function":"ed_fe_mul"}
+  qone:usize = const() {"value":1}
+  left:usize = int.sub.wrap(qr,qone)
+  jump prefix_squares(qw,qo,qe,qa,qb,qn,qm,left)
+block combine_prefix(mw:mutbuf,mo:usize,me:usize,ma:usize,mb:usize,mn:usize,mm:usize)
+  combine:u32 = call(mw,ma,ma,mo) {"function":"ed_fe_mul"}
+  twice:usize = int.add.wrap(mn,mn)
+  target:usize = const() {"value":250}
+  want:usize = bit.and(target,mm)
+  mzero:usize = const() {"value":0}
+  extend:bool = compare.ne(want,mzero)
+  mone:usize = const() {"value":1}
+  next_mask:usize = int.shr.checked(mm,mone)
+  branch extend extra_one(mw,mo,me,ma,mb,twice,next_mask) chain(mw,mo,me,ma,mb,twice,next_mask)
+block extra_one(ew:mutbuf,eo:usize,ee:usize,ea:usize,eb:usize,en:usize,em:usize)
+  extra_square:u32 = call(ew,ea,ea,ea) {"function":"ed_fe_mul"}
+  extra_product:u32 = call(ew,ea,ea,eb) {"function":"ed_fe_mul"}
+  eone:usize = const() {"value":1}
+  increment:usize = int.add.wrap(en,eone)
+  jump chain(ew,eo,ee,ea,eb,increment,em)
+block root_finish(rw:mutbuf,ro:usize,re:usize,ra:usize,rb:usize)
+  tail_square_one:u32 = call(rw,ra,ra,ra) {"function":"ed_fe_mul"}
+  tail_square_two:u32 = call(rw,ra,ra,ra) {"function":"ed_fe_mul"}
+  tail_product:u32 = call(rw,ra,ra,rb) {"function":"ed_fe_mul"}
+  rcube:usize = const() {"value":139136}
+  ru:usize = const() {"value":138880}
+  rv:usize = const() {"value":139008}
+  rt:usize = const() {"value":138752}
+  root_vcubed:u32 = call(rw,ro,ra,rcube) {"function":"ed_fe_mul"}
+  root_u:u32 = call(rw,ro,ro,ru) {"function":"ed_fe_mul"}
+  root_squared:u32 = call(rw,rt,ro,ro) {"function":"ed_fe_mul"}
+  checked_root:u32 = call(rw,rt,rt,rv) {"function":"ed_fe_mul"}
+  root_comparison:u32 = call(rw,rt,ru) {"function":"ed_compare"}
+  root_zero:u32 = const() {"value":0}
+  root_valid:bool = compare.eq(root_comparison,root_zero)
+  branch root_valid sign(rw,ro,re) alternate(rw,ro,re)
+block alternate(alternate_a:mutbuf,alternate_o:usize,alternate_e:usize)
+  sqrt_minus_one:usize = const() {"value":133632}
+  alternate_root:u32 = call(alternate_a,alternate_o,alternate_o,sqrt_minus_one) {"function":"ed_fe_mul"}
+  alternate_tmp:usize = const() {"value":138752}
+  alternate_u:usize = const() {"value":138880}
+  alternate_v:usize = const() {"value":139008}
+  alternate_squared:u32 = call(alternate_a,alternate_tmp,alternate_o,alternate_o) {"function":"ed_fe_mul"}
+  alternate_checked:u32 = call(alternate_a,alternate_tmp,alternate_tmp,alternate_v) {"function":"ed_fe_mul"}
+  alternate_comparison:u32 = call(alternate_a,alternate_tmp,alternate_u) {"function":"ed_compare"}
+  alternate_zero:u32 = const() {"value":0}
+  alternate_valid:bool = compare.eq(alternate_comparison,alternate_zero)
+  branch alternate_valid sign(alternate_a,alternate_o,alternate_e) invalid()
+block sign(sign_a:mutbuf,sign_o:usize,sign_e:usize)
+  v38:usize = const() {"value":31}
+  v39:usize = int.add.checked(sign_e,v38)
+  v40:u8 = buffer.load(sign_a,v39)
+  v41:u64 = int.cast(v40) {"mode":"wrap"}
+  v42:u64 = const() {"value":7}
+  v43:u64 = int.shr.checked(v41,v42)
+  v44:usize = const() {"value":133120}
+  v45:u32 = call(sign_a,sign_o,v44) {"function":"ed_compare"}
+  v46:u32 = const() {"value":0}
+  v47:bool = compare.eq(v45,v46)
+  v48:u64 = const() {"value":0}
+  v49:bool = compare.ne(v43,v48)
+  v50:bool = bool.and(v47,v49)
+  branch v50 noncanonical() parity(sign_a,sign_o,v43)
+block parity(parity_a:mutbuf,parity_o:usize,parity_sign:u64)
+  v51:u64 = call(parity_a,parity_o) {"function":"ed_load64"}
+  v52:u64 = const() {"value":1}
+  v53:u64 = bit.and(v51,v52)
+  v54:bool = compare.eq(v53,parity_sign)
+  branch v54 finish(parity_a,parity_o) negate(parity_a,parity_o)
+block negate(negate_a:mutbuf,negate_o:usize)
+  v55:usize = const() {"value":133120}
+  v56:u32 = call(negate_a,negate_o,v55,negate_o) {"function":"ed_fe_sub"}
+  jump finish(negate_a,negate_o)
+block finish(finish_a:mutbuf,finish_o:usize)
+  v57:usize = const() {"value":256}
+  v58:usize = int.add.checked(finish_o,v57)
+  v59:usize = const() {"value":133248}
+  v60:usize = const() {"value":128}
+  v61:u32 = call(finish_a,v58,v59,v60) {"function":"ed_copy"}
+  v62:usize = const() {"value":384}
+  v63:usize = int.add.checked(finish_o,v62)
+  v65:usize = int.add.checked(finish_o,v60)
+  v66:u32 = call(finish_a,v63,finish_o,v65) {"function":"ed_fe_mul"}
+  v67:u64 = const() {"value":0}
+  ret(v67)
+block noncanonical()
+  v68:u64 = const() {"value":1}
+  ret(v68)
+block invalid()
+  v69:u64 = const() {"value":2}
+  ret(v69)
 end
 fn st_public_key(v0:mutbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
 block b0(v0:mutbuf,v1:u64)
