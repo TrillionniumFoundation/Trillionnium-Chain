@@ -1,0 +1,152 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_adoption_transition_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  size:usize = const() {"value":201}
+  exact:bool = compare.eq(n,size)
+  branch exact frame(input) malformed()
+block frame(f:readbuf)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  three:usize = const() {"value":3}
+  ca:u8 = buffer.load(f,zero)
+  cb:u8 = buffer.load(f,one)
+  cc:u8 = buffer.load(f,two)
+  cd:u8 = buffer.load(f,three)
+  ma:u8 = const() {"value":67}
+  mb:u8 = const() {"value":65}
+  mc:u8 = const() {"value":68}
+  md:u8 = const() {"value":49}
+  aa:bool = compare.eq(ca,ma)
+  ab:bool = compare.eq(cb,mb)
+  ac:bool = compare.eq(cc,mc)
+  ad:bool = compare.eq(cd,md)
+  left:bool = bool.and(aa,ab)
+  right:bool = bool.and(ac,ad)
+  valid:bool = bool.and(left,right)
+  branch valid fields(f) malformed()
+block fields(g:readbuf)
+  ia:usize = const() {"value":4}
+  ic:usize = const() {"value":5}
+  is:usize = const() {"value":6}
+  ip:usize = const() {"value":7}
+  ih:usize = const() {"value":8}
+  action:u8 = buffer.load(g,ia)
+  exists:u8 = buffer.load(g,ic)
+  selected:u8 = buffer.load(g,is)
+  parent:u8 = buffer.load(g,ip)
+  history:u8 = buffer.load(g,ih)
+  lo:u8 = const() {"value":1}
+  hi:u8 = const() {"value":4}
+  va:bool = compare.ge(action,lo)
+  vb:bool = compare.le(action,hi)
+  vc:bool = compare.le(exists,lo)
+  vd:bool = compare.le(selected,lo)
+  ve:bool = compare.le(parent,lo)
+  vf:bool = compare.le(history,lo)
+  ab_ok:bool = bool.and(va,vb)
+  cd_ok:bool = bool.and(vc,vd)
+  ef_ok:bool = bool.and(ve,vf)
+  flags_ok:bool = bool.and(cd_ok,ef_ok)
+  frame_ok:bool = bool.and(ab_ok,flags_ok)
+  branch frame_ok catalog(g,action,exists,selected,parent,history) malformed()
+block catalog(h:readbuf,tag:u8,ec:u8,es:u8,ep:u8,eh:u8)
+  yes:u8 = const() {"value":1}
+  found:bool = compare.eq(ec,yes)
+  branch found relation(h,tag,es,ep,eh) missing()
+block relation(j:readbuf,kind:u8,sel:u8,par:u8,hist:u8)
+  cand_at:usize = const() {"value":9}
+  sel_at:usize = const() {"value":73}
+  par_at:usize = const() {"value":137}
+  unit:u8 = const() {"value":1}
+  has_sel:bool = compare.eq(sel,unit)
+  same_candidate:bool = call(j,cand_at,sel_at) {"function":"cad_eq64"}
+  eq_candidate:bool = bool.and(has_sel,same_candidate)
+  equal_parent:bool = call(j,sel_at,par_at) {"function":"cad_eq64"}
+  same_presence:bool = compare.eq(sel,par)
+  no_selection:bool = compare.ne(sel,unit)
+  selected_relation:bool = bool.or(no_selection,equal_parent)
+  eq_parent:bool = bool.and(same_presence,selected_relation)
+  has_history:bool = compare.eq(hist,unit)
+  is_adopt:bool = compare.eq(kind,unit)
+  branch is_adopt adopt(eq_candidate,eq_parent) other(kind,eq_candidate,has_sel,has_history)
+block adopt(already:bool,parent_ok:bool)
+  branch already adopt_same() adopt_parent(parent_ok)
+block adopt_parent(ok_parent:bool)
+  branch ok_parent choose_candidate() wrong_parent()
+block other(a:u8,same:bool,has:bool,was:bool)
+  defer:u8 = const() {"value":2}
+  is_defer:bool = compare.eq(a,defer)
+  branch is_defer deferred(same,has) other_non_defer(a,same,has,was)
+block deferred(same_defer:bool,has_selection:bool)
+  branch same_defer defer_same() keep(has_selection)
+block other_non_defer(b:u8,is_same:bool,is_sel:bool,in_history:bool)
+  retain:u8 = const() {"value":3}
+  is_retain:bool = compare.eq(b,retain)
+  branch is_retain retained(is_same) rollback(is_same,is_sel,in_history)
+block retained(matches:bool)
+  branch matches keep_selected() retain_different()
+block rollback(same_rollback:bool,some_selected:bool,seen:bool)
+  different:bool = bool.not(same_rollback)
+  eligible:bool = bool.and(some_selected,different)
+  rollback_ok:bool = bool.and(eligible,seen)
+  branch rollback_ok choose_candidate() rollback_invalid()
+block keep(has_current:bool)
+  branch has_current keep_selected() none_selected()
+block none_selected()
+  no:u32 = const() {"value":0}
+  ret(no)
+block keep_selected()
+  keep_code:u32 = const() {"value":1}
+  ret(keep_code)
+block choose_candidate()
+  choose:u32 = const() {"value":2}
+  ret(choose)
+block missing()
+  missing_code:u32 = const() {"value":10}
+  ret(missing_code)
+block adopt_same()
+  same_code:u32 = const() {"value":11}
+  ret(same_code)
+block wrong_parent()
+  parent_code:u32 = const() {"value":12}
+  ret(parent_code)
+block defer_same()
+  defer_code:u32 = const() {"value":13}
+  ret(defer_code)
+block retain_different()
+  retain_code:u32 = const() {"value":14}
+  ret(retain_code)
+block rollback_invalid()
+  rollback_code:u32 = const() {"value":15}
+  ret(rollback_code)
+block malformed()
+  bad:u32 = const() {"value":256}
+  ret(bad)
+end
+
+fn cad_eq64(input:readbuf,left:usize,right:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,left:usize,right:usize)
+  limit:usize = const() {"value":64}
+  jump eq64(input,left,right,limit)
+block eq64(i:readbuf,l:usize,r:usize,n:usize)
+  z:usize = const() {"value":0}
+  done:bool = compare.eq(n,z)
+  branch done equal() eq_byte(i,l,r,n)
+block eq_byte(i0:readbuf,l0:usize,r0:usize,n0:usize)
+  x:u8 = buffer.load(i0,l0)
+  y:u8 = buffer.load(i0,r0)
+  same_byte:bool = compare.eq(x,y)
+  step:usize = const() {"value":1}
+  l1:usize = int.add.wrap(l0,step)
+  r1:usize = int.add.wrap(r0,step)
+  n1:usize = int.sub.wrap(n0,step)
+  branch same_byte eq64(i0,l1,r1,n1) different()
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block different()
+  no:bool = const() {"value":false}
+  ret(no)
+end

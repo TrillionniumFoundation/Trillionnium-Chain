@@ -1,0 +1,593 @@
+{
+  "base_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+  "compiler": {
+    "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "date": "2026-12-03 America/New_York",
+  "evidence_archives": [
+    {
+      "bytes": 260112,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/native-crypto-rowsets-evidence/settlement-reports-v2.tar.xz",
+      "sha256": "3ffa45dd66ab0630f223b8fd933c9c33df3d96b6af2b34b2146e9e2b168381a1"
+    },
+    {
+      "bytes": 239520,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/native-crypto-rowsets-evidence/rowsets-v3.json.gz",
+      "sha256": "a86f73140cdf519a2a463eaa3845af32d99941b13d9fb9b4656e0d7c4e751c4e"
+    },
+    {
+      "bytes": 137672,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/native-crypto-rowsets-evidence/integration-observations-v3.tar.xz",
+      "selected_members": 135,
+      "sha256": "56d0ae2bf880a21a8509392c232316bc962d3bdf657425ad8b5d2831fdb9d2dd"
+    },
+    {
+      "bytes": 57924,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/native-crypto-rowsets-evidence/slh-provider-and-observations-v6.tar.xz",
+      "selected_members": 31,
+      "sha256": "3772aba5e67424edc948e05b22a8349ddacb4e45fe573fe5028008cfb53f10dc"
+    }
+  ],
+  "hosted_ci_boundary": {
+    "f6_cancelled": 1,
+    "f6_failure": 4,
+    "f6_root_failures": {
+      "native-components-general-b": "Frozen historical Rust dependencies missing before offline reference build; current 23c92 prefetch addresses this.",
+      "native-components-general-release-sqlite": "Same historical offline dependency gap.",
+      "native-components-readback": "Correctly rejects missing/failed component jobs.",
+      "native-payload-metadata": "The original 20-minute job expired in apt-get preparation; no qualification started.",
+      "native-settlement-engine": "Exact adapter lock mismatch fixed in 5a51."
+    },
+    "f6_run": 47257980729,
+    "f6_success": 86,
+    "f6_total_jobs": 91,
+    "failed_runs_reclassified": false,
+    "fresh_commit_execution_required": true,
+    "timeouts_relaxed": false
+  },
+  "integration_crypto": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "dirty_candidate": true,
+    "host": "89a0dc6f5a80",
+    "inputs_unchanged": 32,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "name": "preflight",
+        "returncode": 0,
+        "seconds": 0.06434697899976527
+      },
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-crypto-primitives",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v3/target"
+        ],
+        "name": "cargo-build",
+        "returncode": 0,
+        "seconds": 17.518995012999767
+      },
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--edition=2021",
+          "-O",
+          "hia/tests/rust_crypto_reference.rs",
+          "--extern",
+          "trnm_crypto_primitives=/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v3/target/debug/libtrnm_crypto_primitives.rlib",
+          "-L",
+          "dependency=/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v3/target/debug/deps",
+          "-o",
+          "/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v3/original-crypto"
+        ],
+        "name": "rust-adapter",
+        "returncode": 0,
+        "seconds": 0.3151625679997778
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_ed25519",
+          "hia.tests.test_ed25519_adversarial",
+          "hia.tests.test_ed25519_field_words",
+          "hia.tests.test_ed25519_word_io",
+          "-v"
+        ],
+        "name": "crypto-17",
+        "returncode": 0,
+        "seconds": 46.01980725899966
+      }
+    ],
+    "source_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "source_tree": "957286f4bef7b60cced59d57af7d29448b30c107",
+    "status": "PASS",
+    "unittest": {
+      "methods": 17,
+      "seconds": 45.84,
+      "skipped": 0
+    }
+  },
+  "integration_inventory_ci": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "dirty_candidate": true,
+    "host": "89a0dc6f5a80",
+    "inputs_unchanged": 10,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "name": "preflight",
+        "returncode": 0,
+        "seconds": 0.06436904999986837
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "name": "migration",
+        "returncode": 0,
+        "seconds": 1.0722147450001103
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_migration_inventory",
+          "hia.tests.test_component_partition",
+          "scripts.ci.test_hia_workflow_bootstrap",
+          "-v"
+        ],
+        "name": "controls-66",
+        "returncode": 0,
+        "seconds": 54.846946450999894
+      }
+    ],
+    "source_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "source_tree": "957286f4bef7b60cced59d57af7d29448b30c107",
+    "status": "PASS",
+    "unittest": {
+      "methods": 66,
+      "seconds": 54.567,
+      "skipped": 0
+    }
+  },
+  "inventory": {
+    "hia_source_files": 759,
+    "kernels": 437,
+    "native_foundations": 113,
+    "original_packages_retained": 26,
+    "retired_packages": 0,
+    "whole_project_gates_open": 9
+  },
+  "old_stack_can_be_removed": false,
+  "original_main_baseline": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "production_activation": false,
+  "remaining_scope": [
+    "Complete RootV3 authority, state apply and signature routing",
+    "Verified export/checkpoint and target application-root owners",
+    "Complete Node COMMIT/reorg/replay/outbox/ACK integration",
+    "Original four-second W1 pressure gate",
+    "System I/O and complete cryptography/TLS/TUF",
+    "All original architectures and operating systems",
+    "Independent model/product loop and consensus research/economic acceptance",
+    "Full retained original tests on the exact final source and complete retirement witness"
+  ],
+  "retained_failed_observations": [
+    {
+      "attempt": "Original Settlement 240-second timeout",
+      "correction": "Guarded field multiplication and initialization changes; full 1200-second ROG gate and separate reader newly executed.",
+      "retained": "settlement-reports-v2.tar.xz and HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "ROG Settlement at f6",
+      "correction_commit": "5a51d791cfdbc734de735dac66fc8992dea2c43b",
+      "reason": "Original adapter lock package-set mismatch after the current Dalek update. Original tests and static checks had already passed.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "ROG crypto reference build at f6",
+      "correction": "Fresh root crypto target and adapter explicitly built with Rust 1.95 in the private toolchain.",
+      "reason": "Rustup selected 1.100 for registry crate directories and 1.95 for the workspace; incompatible metadata retained.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "Local rowset v1",
+      "reason": "Original Rust environment guard rejected a RUSTC override; no guard changed.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "Local rowset v2",
+      "reason": "Local strace PTRACE_TRACEME returned EPERM at the first traced maximum-field control; four completed controls do not replace the full ROG run.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "First ROG rowset harness",
+      "reason": "Original actual ENOMEM cleanup observation exposed a harness issue; original report and syscall evidence retained.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "Rowset v2 cleanup regression",
+      "correction": "Best-effort SIGKILL plus nonblocking poll under the same deadline; independent late-child observer confirms termination. No extra three-second budget.",
+      "reason": "A controller resuming beyond its shared cleanup deadline could return while its child remained alive.",
+      "status": "DEFECT_REPRODUCED"
+    },
+    {
+      "attempt": "SLH run1",
+      "reason": "ROG temporary filesystem quota exhausted; exact log retained.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "SLH run2",
+      "reason": "OpenSSL CLI empty-message input limitation; actual Rust EVP sign_oneshot_to_vec now exercises the empty case without dropping it.",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "SLH run3",
+      "reason": "System OpenSSL 3.5.5 observation is not the pinned CI provider; separate static 3.5.9 preparation and fresh runs4/5/6 retained.",
+      "status": "DEVELOPMENT_PASS_ONLY"
+    },
+    {
+      "attempt": "Inventory/CI controls v1",
+      "correction": "Expected fixture now preserves every old step and explicitly adds required evidence; historical source objects were fetched without extending the test budget.",
+      "reason": "Old exact workflow fixture did not include the added rowset evidence contract, and the first partial-clone frozen Rust archive fetch exceeded the existing 30-second test limit.",
+      "status": "FAIL"
+    }
+  ],
+  "retention_scope": "All listed archive bytes and selected members were rehashed. The full Settlement qualifier/reader ran on the complete original ROG directories named in the retained reports. The selected report archives cannot be substituted for complete qualification artifacts. Original host loss is retained as an evidence availability boundary.",
+  "reviewed_implementation_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 486414,
+      "sha256": "40b1500338d0c53501164e01c7c01084280b8671e5b940a3b01d1fb243c3eeee"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 402155,
+      "sha256": "5629e6304e4eccd329f872e866147bc3d0a2141f696e19353d959985a7bea2ca"
+    },
+    "hia/components.json": {
+      "bytes": 758843,
+      "sha256": "31d2131987ff5ab97c67ea5e25c10865a15bb8c30ffc8697d1db25788906575a"
+    },
+    "hia/platform/mempool_node/composition.json": {
+      "bytes": 540221,
+      "sha256": "66cffc2c68f4e68cae956038704407dccaccc7c60fb0731e36cef3d7e89abdfc"
+    },
+    "hia/platform/state_import_rows/README.md": {
+      "bytes": 7390,
+      "sha256": "8c4a4424f3f210d612b852cd16f84c5241da3e41882e0bdbf0c3128c42b1e79c"
+    },
+    "hia/platform/state_import_rows/abi.json": {
+      "bytes": 4244,
+      "sha256": "9d97d22905d638236ddbae76f1a757eca03a311575f3f0ea0762a50178b4f3f0"
+    },
+    "hia/platform/state_import_rows/build.py": {
+      "bytes": 7011,
+      "sha256": "6bcf3fd9de0087e36f6157da1297f13845ed55e33e7d9ad5ff66ff153f6a9901"
+    },
+    "hia/platform/state_import_rows/includes.json": {
+      "bytes": 1525,
+      "sha256": "fbd39029a7bda36d713f4443f081fa41cb4d3c40caab6dc241221c0b57d24bc4"
+    },
+    "hia/platform/state_import_rows/owner.hepta": {
+      "bytes": 89968,
+      "sha256": "0352aa09ea880406219630e94e681bd82a5ab3cb84c91210cedbbff9b306d796"
+    },
+    "hia/platform/state_import_rows/qualify.py": {
+      "bytes": 32507,
+      "sha256": "f233219b1fe5f611ab5596d30cf0a942ad0d3757121c698ce3fa01698e1ce900"
+    },
+    "hia/platform/state_import_rows/rust_reference.rs": {
+      "bytes": 3005,
+      "sha256": "e6547e46ea1a6e8e0642a4d6a42313c39b9cf15579f29a08aaf9dfe00bf672c5"
+    },
+    "hia/src/crypto/SLH_DSA_SHA2_256S.md": {
+      "bytes": 10216,
+      "sha256": "de78ba1cc11bf97f14eccdaf1aef84ca1b26213a4904b928443d45991d882fb2"
+    },
+    "hia/src/crypto/ed25519_group.hepta": {
+      "bytes": 101344,
+      "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+    },
+    "hia/src/crypto/slh_dsa_sha2_256s.hepta": {
+      "bytes": 36577,
+      "sha256": "80afdd7dbc7a053f3da7ce1b771a462db9fc472a5e86acefbc77134e9d6450d5"
+    },
+    "hia/tests/oracles/ed25519_word_io_original.json": {
+      "bytes": 29534,
+      "sha256": "ca318495a2726dfef8db87a6c270cba6c4bd7a689ac7d5d747c05b6b9788e65b"
+    },
+    "hia/tests/rust_slh_dsa_sha2_256s_reference.rs": {
+      "bytes": 3891,
+      "sha256": "e379e14b4da6510bc0daaff6543de04a37eb01dcb5bdda8277df63de352e26bf"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 109636,
+      "sha256": "4919b974af88ebcfbc34355a5d38fe4bdbbc9e9e76b2e117c1143fd2c6bfa398"
+    },
+    "hia/tests/test_ed25519_field_words.py": {
+      "bytes": 23180,
+      "sha256": "1b143087cc18245a042c7bfaa41d4a7a57775403f36f9f18554e68119aa9c102"
+    },
+    "hia/tests/test_ed25519_word_io.py": {
+      "bytes": 13382,
+      "sha256": "1d309b4f7e6f98f70555d1db21f6000f642208a38925e1cc147c48fb1f3295c3"
+    },
+    "hia/tests/test_slh_dsa_sha2_256s.py": {
+      "bytes": 30082,
+      "sha256": "02561fc1ba38672d75422cd7acd47fdfd3e7551b98f24f585e44d5de76b1ef42"
+    },
+    "hia/tests/test_state_import_rows_owner.py": {
+      "bytes": 1401,
+      "sha256": "ff1546c7a9241a9262aa89d310f2c6de45ae79442ac5113ca8cf51751b3b8e85"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 27004,
+      "sha256": "77c4c1a2de3eae94f3331734b63e0cc10a3af5f15ca31a641801e8bd076adab4"
+    }
+  },
+  "rowsets": {
+    "authority": {
+      "application_root_recomputed": false,
+      "finality_verified": false,
+      "verified_source_checkpoint_issued": false
+    },
+    "cleanup_scope": "The real native process observes an injected mremap ENOMEM and exits 72 without a new cleanup budget. The distinct controller-deadline test uses a real Python child and an explicit synthetic clock; it is not native execution and records TIMEOUT/pending_reap until the independent observer sees SIGKILL.",
+    "controller_probe": {
+      "deadline_expired": true,
+      "observer_exit_code": -9,
+      "pending_reap_at_helper_return": true,
+      "probe_finalizer": null,
+      "synthetic_clock": [
+        0.0,
+        3.1
+      ]
+    },
+    "controls": 11,
+    "elapsed_ns": 29520415273,
+    "fault_cleanup": null,
+    "fault_cleanup_actual_seconds": 0.00013236701488494873,
+    "fault_exit_code": 72,
+    "fault_shared_deadline": true,
+    "job": "1a23f426cc2-e37d-791f",
+    "native_commands": 134286,
+    "native_image": {
+      "bytes": 336627,
+      "sha256": "1f49b0d2fd3da6246096eec95142c042c24e5c1ccd6042aa00a4ea2a579bbc4d"
+    },
+    "original_cases": 96,
+    "repository_input_bindings_current": 40,
+    "source_inputs": 40,
+    "source_set_sha256": "01b5d90d7bd743032128e832b0fcef9e2f436468746fc5da12813d17aee60a34",
+    "status": "PASS"
+  },
+  "schema": "trnm.native-crypto-rowsets-development.v1",
+  "scope": "Finite native candidate implementation and retained fresh development observations; each execution retains its own exact source identity. This record does not certify a new hosted commit, whole-chain completion or activation.",
+  "settlement": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "complete_qualification_archive": false,
+    "documentation": {
+      "bytes": 12237,
+      "path": "docs/development/HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md",
+      "sha256": "63748459d0de20ba0e47eed2ddb81fcd29ec990e9de1956c72cbea28a3df7bc2"
+    },
+    "files": [
+      {
+        "bytes": 101344,
+        "path": "hia/src/crypto/ed25519_group.hepta",
+        "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+      },
+      {
+        "byte_identical_to_pre_outage": false,
+        "bytes": 23180,
+        "must_revalidate": true,
+        "path": "hia/tests/test_ed25519_field_words.py",
+        "sha256": "1b143087cc18245a042c7bfaa41d4a7a57775403f36f9f18554e68119aa9c102"
+      },
+      {
+        "bytes": 13382,
+        "path": "hia/tests/test_ed25519_word_io.py",
+        "sha256": "1d309b4f7e6f98f70555d1db21f6000f642208a38925e1cc147c48fb1f3295c3"
+      },
+      {
+        "bytes": 29534,
+        "path": "hia/tests/oracles/ed25519_word_io_original.json",
+        "sha256": "ca318495a2726dfef8db87a6c270cba6c4bd7a689ac7d5d747c05b6b9788e65b"
+      },
+      {
+        "bytes": 540221,
+        "path": "hia/platform/mempool_node/composition.json",
+        "sha256": "66cffc2c68f4e68cae956038704407dccaccc7c60fb0731e36cef3d7e89abdfc"
+      }
+    ],
+    "fresh_crypto_17_owned_by": "root integration; do not reuse prior-host test text identity",
+    "full_raw_evidence_root": "/home/qian-qi/work/chain-hia-recovery-64f3701d1f86/settlement-rog-validation-v2/settlement-full",
+    "host": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "m05": {
+      "build_integrity": {
+        "actual_cli": 10,
+        "controls": 379,
+        "errors": 0,
+        "failures": 0,
+        "groups": 9,
+        "skipped": 0
+      },
+      "counts": {
+        "cross_histories": 1,
+        "cross_methods": 24,
+        "histories": 11,
+        "methods": 122,
+        "validations": 58
+      },
+      "source_head": "f6b4c608375e13772ae22544fa849e22aaf1cf61",
+      "source_set_sha256": "6f26721b1054f4420a1bfa557f2dcacbc8c32046c98270d5c4d68b01f800bfcb",
+      "status": "PASS"
+    },
+    "prior_failed_attempts_preserved": true,
+    "production_activation": false,
+    "schema": "chain-settlement-frozen-handoff/v2",
+    "selected_evidence_archive": {
+      "bytes": 260112,
+      "members_verified": 38,
+      "path": "/workspace/scratch/64f3701d1f86-recovery/runtime-staging/evidence/settlement-rog-evidence-summary-v2.tar.xz",
+      "sha256": "3ffa45dd66ab0630f223b8fd933c9c33df3d96b6af2b34b2146e9e2b168381a1"
+    },
+    "settlement_independent_reader": {
+      "bytes": 383032,
+      "elapsed_ns": 13767585845,
+      "qualification_report_sha256": "4bff6d0e2576f3265361e9e46f8e1448136fd6fd0386293cb4d619c1354666b7",
+      "report": "/workspace/scratch/64f3701d1f86-recovery/runtime-staging/evidence/settlement-rog-summary-v2/settlement-rog-validation-v2/settlement-independent-reader/report.json",
+      "sha256": "239d341a8cb2bdc4561834b86f750733f7a3426caa1bcb7db18d39fec41cf91c",
+      "status": "PASS"
+    },
+    "settlement_qualification": {
+      "bytes": 382904,
+      "counts": {
+        "actual_height_calls": 1754,
+        "allocator_bad_frees": 0,
+        "allocator_calls": 2058,
+        "allocator_controls": 162,
+        "allocator_failures": 136,
+        "allocator_frees": 1922,
+        "allocator_live": 0,
+        "allocator_live_bytes": 0,
+        "concurrent_owners": 256,
+        "concurrent_threads": 8,
+        "doctests": 2,
+        "fixtures": 320,
+        "live_owners": 0,
+        "native_calls": 16066,
+        "operations": 2636,
+        "original_nested_fixture_types": 1,
+        "original_nested_phases": 2,
+        "original_outer": 136,
+        "original_registered": 137
+      },
+      "elapsed_ns": 227597350271,
+      "integrity_passed": 68,
+      "limits": {
+        "allocator_seconds": 240,
+        "cleanup_seconds": 3,
+        "compiler_blocks": 1536,
+        "compiler_blocks_per_function": 256,
+        "compiler_functions": 128,
+        "compiler_ops": 8192,
+        "compiler_parameters_per_block": 16,
+        "compiler_seconds": 30,
+        "compiler_values_per_function": 2048,
+        "generator_seconds": 120,
+        "native_seconds": 240,
+        "original_stage_seconds_max": 240,
+        "qualification_seconds": 1200
+      },
+      "report": "/workspace/scratch/64f3701d1f86-recovery/runtime-staging/evidence/settlement-rog-summary-v2/settlement-rog-validation-v2/settlement-full/report.json",
+      "repository_clean": false,
+      "sha256": "4bff6d0e2576f3265361e9e46f8e1448136fd6fd0386293cb4d619c1354666b7",
+      "source_inputs_stable": true,
+      "status": "PASS"
+    },
+    "source_files_frozen": true,
+    "source_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "w1_four_second_budget_qualified": false,
+    "whole_chain_native": false
+  },
+  "slh": {
+    "backends": {
+      "direct": {
+        "artifact_sha256": "ba8b44414ee66ef4c0131db455f13bd45d5b13ff342c1eeae1ed5710da805c9b",
+        "exact_extent_positive": 1,
+        "original_rows": 131,
+        "private_controls": 18,
+        "stage_comparisons": 2322
+      },
+      "selfhost": {
+        "artifact_sha256": "9883e040329cdef85bec5a6de196d6dfbc70e3cd75a0b5d4d1b7682954e20ef5",
+        "exact_extent_positive": 1,
+        "original_rows": 131,
+        "private_controls": 18,
+        "stage_comparisons": 2322
+      }
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "component": "SLH-DSA-SHA2-256s",
+    "component_partition_sha256": "77c4c1a2de3eae94f3331734b63e0cc10a3af5f15ca31a641801e8bd076adab4",
+    "external_provider_and_tool_inputs": 148,
+    "final_evidence_directory": "/workspace/scratch/64f3701d1f86-recovery/protocol-provider-staging/evidence/slh-rog-pinned-provider-5",
+    "host": "rog",
+    "input_count": 211,
+    "input_manifest_sha256": "165c4c995148f0be20cb063c45534bbb671586561b3d11bdd56463ba31392632",
+    "inputs_unchanged": true,
+    "limits": "Raw public-key primitive; not roster/quorum/budget/state owner. Private length failures map to status100 while original EVP returns rejection; mathematical acceptance agrees.",
+    "log_sha256": "876af09cdf282b1078ecb45dd2bc0905319d9fa416b23a5983d5e73ee19ab86c",
+    "native_calls_total": 300,
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "original_accepted": 15,
+    "original_observations": 131,
+    "original_pty": "dpty-1ee7f8c1ed7d91d8c04e26ae31c28e9ab3dd261932eeb35ca05a0fb2d45a1617",
+    "original_rejected": 116,
+    "prior_system_provider_stage": "/workspace/scratch/64f3701d1f86-recovery/protocol-staging",
+    "provider_integrity_controls": 30,
+    "provider_preparation_pty": "dpty-066e4610ef48262181cd34e4050a80fbfe617208f98fc0ec560fc884fbc98f30",
+    "provider_preparation_seconds": 66.15852693701163,
+    "provider_receipt_sha256": "d2c07962f23cb0abbc3776b97af490d947019427ce6a42f7aba57f495c8525ff",
+    "provider_reused_from_run": 4,
+    "provider_source": "existing unchanged scripts/ci/prepare_pq_provider.sh",
+    "provider_source_archive_sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "pure_profile": "empty context; complete original message",
+    "qualification": "Fresh development differential on the same exact provider recipe as CI; not a hosted gate or complete RootV3 authorization owner",
+    "repository_input_bindings_current": 63,
+    "run4_preserved": true,
+    "run5_preserved": true,
+    "schema": "trnm-slh-native-pinned-provider-delivery-v1",
+    "source_files": [
+      {
+        "path": "hia/src/crypto/slh_dsa_sha2_256s.hepta",
+        "sha256": "50e248116b1845b5fc632b3c5ea5f171d414c6af725e0e38c236a5340063b5b4",
+        "size": 36578
+      },
+      {
+        "path": "hia/src/crypto/SLH_DSA_SHA2_256S.md",
+        "sha256": "de78ba1cc11bf97f14eccdaf1aef84ca1b26213a4904b928443d45991d882fb2",
+        "size": 10216
+      },
+      {
+        "path": "hia/tests/rust_slh_dsa_sha2_256s_reference.rs",
+        "sha256": "e379e14b4da6510bc0daaff6543de04a37eb01dcb5bdda8277df63de352e26bf",
+        "size": 3891
+      },
+      {
+        "path": "hia/tests/test_slh_dsa_sha2_256s.py",
+        "sha256": "02561fc1ba38672d75422cd7acd47fdfd3e7551b98f24f585e44d5de76b1ef42",
+        "size": 30082
+      }
+    ],
+    "unittest_methods": 2,
+    "unittest_seconds": 56.945,
+    "wrapper_seconds": 57.053813659993466
+  },
+  "whole_chain_native": false
+}

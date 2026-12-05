@@ -15,11 +15,13 @@ or failure budget.
 
 The selected identity is `trnm-w1-risc0-3.0.6-poseidon2-join-v2`. Its active
 [QROM contract](../../config/pon/w1-qrom-implementation-current-v2.json) is
-50,313 bytes with SHA-256
-`b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1`.
+51,647 bytes with SHA-256
+`cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946`.
 It retains historical source-base anchor
-`5c04c60e463462d9df8884786e0d5bb32af08a64` and binds the current bytes of
-145 local-closure inputs across the same six Cargo-reachable crates.
+`5c04c60e463462d9df8884786e0d5bb32af08a64` and binds 148 current
+local-closure inputs across seven Cargo-reachable crates, including the
+default-off W1 bridge. The current selected descriptor is
+`ee72d9913bb7f32ab824f83c005b87779795e4ce451d00068b88b8154db9fac8`.
 The selected project roster still has 16 paths. Saved proof fixtures, guest
 image, SDK, control identity, verifier parameters and all 15 unresolved
 obligations retain their identities.
@@ -30,8 +32,8 @@ The bounded association policy changes reuse of exact negative facts;
 all selected proof/image, parameter, project and saved-fixture identities remain
 unchanged. The preceding mapping `77f3901f137119ce245bf361990990b51ecb9affdc87f273404c4330a2870ee5`
 and selected descriptor `8e95754db175bf8f2c4b3ffc0afe46f7b1eff476479d15fb2c005bf6d79dd0f1`
-remain historical. The current selected descriptor changes because it binds the
-new mapping bytes. The 19 focused native cache tests and strict crypto Clippy
+remain historical. That checkpoint's descriptor changed because it binds its
+own mapping bytes. The 19 focused native cache tests and strict crypto Clippy
 are separate software observations; they do not grant proof security, original
 pressure-window confirmation or prospective-merge qualification.
 

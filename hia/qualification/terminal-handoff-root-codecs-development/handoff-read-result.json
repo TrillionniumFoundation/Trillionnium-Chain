@@ -1,0 +1,16 @@
+{
+  "changed_inputs": [],
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_state_import_sqlite_handoff_read",
+    "-v"
+  ],
+  "returncode": 0,
+  "scope": "Native read-only M13 held handoff phases and original Rust/SQLite differential; no production/whole-project qualification",
+  "selected_inputs_unchanged": true,
+  "source_input_count": 16,
+  "wall_seconds": 130.7756148519993
+}

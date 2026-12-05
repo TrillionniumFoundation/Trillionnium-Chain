@@ -15,6 +15,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/hia-migration-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/hia-migration-v1.json"
+        )),
+    ),
+    (
         "config/pon-nakamoto-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -579,6 +586,34 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/repository-policy-v1.json"
+        )),
+    ),
+    (
+        "hia/src/crypto/sha256_stream.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/crypto/sha256_stream.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/execute_payload_digest.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/execute_payload_digest.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/task_state_advance.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/task_state_advance.hepta"
+        )),
+    ),
+    (
+        "hia/toolchain.lock.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/toolchain.lock.json"
         )),
     ),
     (
@@ -10760,10 +10795,38 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-w1-tile-bridge/build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/build.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-w1-tile-bridge/src/lib.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/Cargo.toml"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/build.rs"
         )),
     ),
     (
@@ -12213,6 +12276,41 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/tests/private_submit_stdio.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/build.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs"
         )),
     ),
 ];

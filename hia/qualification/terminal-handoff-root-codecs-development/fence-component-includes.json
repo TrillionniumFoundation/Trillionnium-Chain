@@ -1,0 +1,78 @@
+[
+  {
+    "functions": [
+      "sr_col",
+      "sr_handle",
+      "sr_issue",
+      "sr_status",
+      "sr_value"
+    ],
+    "source": "platform/state_import_sqlite/cold_read.hepta"
+  },
+  {
+    "functions": [
+      "hf_be_u64",
+      "hf_cutover_digest",
+      "hf_cutover_fields",
+      "hf_decode",
+      "hf_digest",
+      "hf_fenced_compact",
+      "hf_fields",
+      "hf_installed_fields",
+      "hf_installed_shape",
+      "hf_nonzero",
+      "hf_readiness_shape",
+      "hf_readiness_slot",
+      "hf_record",
+      "hf_same32",
+      "hf_select",
+      "hf_terminal_shape"
+    ],
+    "source": "platform/state_import_sqlite/handoff_read.hepta"
+  },
+  {
+    "functions": [
+      "pf_issue",
+      "pf_parent",
+      "pf_path",
+      "pf_request",
+      "pf_resume",
+      "pf_segment",
+      "pf_sidecar",
+      "pf_start"
+    ],
+    "source": "platform/state_import_sqlite/path_preflight.hepta"
+  },
+  {
+    "functions": [
+      "rc_nibble",
+      "rc_octet"
+    ],
+    "source": "platform/state_import_sqlite/row_commitment.hepta"
+  },
+  {
+    "functions": [
+      "cp_copy",
+      "cp_get",
+      "cp_put",
+      "cp_wcopy",
+      "cp_wout"
+    ],
+    "source": "src/control_plane/core.hepta"
+  },
+  {
+    "functions": [
+      "tr_get",
+      "tr_put",
+      "tr_read",
+      "tr_sha_compress",
+      "tr_sha_feed_limit",
+      "tr_sha_final",
+      "tr_sha_final_limit",
+      "tr_sha_init",
+      "tr_sha_update_work",
+      "tr_sha_update_work_limit"
+    ],
+    "source": "src/crypto/sha256_stream.hepta"
+  }
+]

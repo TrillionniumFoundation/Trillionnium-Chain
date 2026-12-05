@@ -2,6 +2,7 @@
 """Offline regressions for exact PR refs, incomplete CodeQL checks and evidence."""
 
 import contextlib
+import copy
 import http.client
 import io
 import json
@@ -23,8 +24,8 @@ REPO = "TrillionniumFoundation/Trillionnium-Chain"
 HEAD, BASE, MERGE, STALE = (char * 40 for char in "abcd")
 HEAD_REF, MERGE_REF = "refs/pull/323/head", "refs/pull/323/merge"
 TOKEN = "offline-fixture-secret-must-never-appear-in-evidence-982517"
-PR = {"state": "open", "head": {"sha": HEAD, "repo": {"full_name": REPO}},
-      "base": {"sha": BASE}, "merge_commit_sha": MERGE}
+PR = {"number": 323, "state": "open", "head": {"sha": HEAD, "repo": {"full_name": REPO}},
+      "base": {"sha": BASE, "repo": {"full_name": REPO}}, "merge_commit_sha": MERGE}
 MISSING = {
     "title": "1 configuration not found",
     "summary": "**Warning**: Code scanning cannot determine the alerts introduced by this pull request, "
@@ -52,6 +53,19 @@ def check(status="completed", conclusion="failure", output=None, ident=501, comm
 
 
 API_BASE = "https://api.github.com/repos/" + REPO
+
+
+def completed_event():
+    # Actual default setup uses a display name and has no PR association list.
+    path = "dynamic/github-code-scanning/codeql"
+    return {"action": "completed", "repository": {"full_name": REPO, "default_branch": "main"},
+            "workflow": {"id": 701, "name": "CodeQL", "path": path},
+            "workflow_run": {"id": 801, "run_attempt": 1, "workflow_id": 701,
+                             "name": "PR #323", "path": path, "event": "dynamic",
+                             "head_branch": HEAD_REF, "head_sha": HEAD, "pull_requests": [],
+                             "status": "completed", "conclusion": "success",
+                             "repository": {"full_name": REPO},
+                             "head_repository": {"full_name": REPO}}}
 
 
 def annotation(line):
@@ -159,6 +173,10 @@ class ExportTests(unittest.TestCase):
                     "GITHUB_REF": MERGE_REF, "GITHUB_TOKEN": TOKEN}
         self.attempt = 0
 
+    def event(self, name, value, ref="refs/heads/main", source=STALE):
+        Path(self.env["GITHUB_EVENT_PATH"]).write_text(json.dumps(value))
+        self.env.update(GITHUB_EVENT_NAME=name, GITHUB_REF=ref, GITHUB_SHA=source)
+
     def run_export(self, server, forbidden_text=()):
         self.attempt += 1
         out = self.root / f"export-{self.attempt}"
@@ -194,6 +212,120 @@ class ExportTests(unittest.TestCase):
         self.assertEqual({(row["ref_kind"], row["source_kind"]) for row in result["analyses"]},
                          {("head", "head")})
         self.assertEqual(result["last_checks"][0]["conclusion"], "failure")
+
+    def test_completed_default_run_binds_pr_head_and_separate_trusted_consumer(self):
+        self.event("workflow_run", completed_event())
+        current = check()
+        current["pull_requests"] = []
+        server = Server(checks=[current])
+        code, result, out = self.run_export(server)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["target"]["pr"], 323)
+        self.assertEqual(result["target"]["head"], HEAD)
+        trigger = result["target"]["completed_default_run"]
+        self.assertEqual(trigger["head_ref"], HEAD_REF)
+        self.assertEqual(trigger["exporter_head"], STALE)
+        self.assertEqual(trigger["exporter_ref"], "refs/heads/main")
+        self.assertEqual((trigger["run_id"], trigger["run_attempt"], trigger["workflow_id"]),
+                         (801, 1, 701))
+        self.assertEqual(json.loads((out / "completed-default-run.json").read_text()), trigger)
+        self.assertEqual(json.loads((out / "workflow-run-event.json").read_text()), completed_event())
+        self.assertFalse(trigger["artifacts_downloaded_or_executed"])
+        self.assertFalse(result["target_pr_gate_authenticated"])
+        self.assertEqual(result["check_annotations"][0]["pr_association"], "unavailable-source-only")
+        self.assertFalse(any("/actions/" in path for path in server.requests))
+
+    def test_completed_run_does_not_replace_existing_full_result_gate(self):
+        self.event("workflow_run", completed_event())
+        server = Server(checks=[check(conclusion="neutral", output=MISSING)])
+        code, result, out = self.run_export(server)
+        self.assertEqual(code, 1)
+        self.assertIn("did not complete and stabilize", result["error"])
+        self.assertEqual(result["analyses"], [])
+        self.assertTrue((out / "completed-default-run.json").is_file())
+        self.assertFalse(result["security_gate_changed"])
+
+    def test_untrusted_or_incomplete_workflow_completion_refuses_before_api_reads(self):
+        changes = [
+            (("action",), "requested"),
+            (("repository", "full_name"), "other/repository"),
+            (("workflow",), None),
+            (("workflow", "name"), "CodeQL imitation"),
+            (("workflow", "id"), 702),
+            (("workflow", "path"), ".github/workflows/codeql.yml"),
+            (("workflow_run", "path"), ".github/workflows/codeql.yml"),
+            (("workflow_run", "event"), "pull_request"),
+            (("workflow_run", "status"), "in_progress"),
+            (("workflow_run", "conclusion"), "failure"),
+            (("workflow_run", "conclusion"), "cancelled"),
+            (("workflow_run", "conclusion"), "skipped"),
+            (("workflow_run", "repository", "full_name"), "other/repository"),
+            (("workflow_run", "head_repository", "full_name"), "other/fork"),
+            (("workflow_run", "id"), True),
+            (("workflow_run", "run_attempt"), 0),
+            (("workflow_run", "workflow_id"), "701"),
+            (("workflow_run", "head_sha"), "refs/heads/main"),
+            (("workflow_run", "head_branch"), "refs/heads/main"),
+            (("workflow_run", "head_branch"), MERGE_REF),
+            (("workflow_run", "head_branch"), "refs/pull/0323/head"),
+            (("workflow_run", "head_branch"), HEAD_REF + "/extra"),
+            (("workflow_run", "head_branch"), HEAD_REF + "\n"),
+            (("workflow_run", "head_branch"), "323"),
+        ]
+        for keys, value in changes:
+            with self.subTest(keys=keys, value=value):
+                event = completed_event()
+                parent = event
+                for key in keys[:-1]:
+                    parent = parent[key]
+                parent[keys[-1]] = value
+                self.event("workflow_run", event)
+                server = Server()
+                code, result, out = self.run_export(server)
+                self.assertEqual(code, 1)
+                self.assertEqual(server.requests, [])
+                self.assertEqual(result["analyses"], [])
+                self.assertEqual(json.loads((out / "workflow-run-event.json").read_text()), event)
+
+    def test_completion_cannot_run_candidate_code_or_rebind_a_moved_pr(self):
+        for ref, source in ((HEAD_REF, STALE), ("refs/heads/feature", STALE),
+                            ("refs/heads/main", "main")):
+            with self.subTest(ref=ref, source=source):
+                self.event("workflow_run", completed_event(), ref, source)
+                server = Server()
+                code, _, _ = self.run_export(server)
+                self.assertEqual(code, 1)
+                self.assertEqual(server.requests, [])
+        self.event("workflow_run", completed_event())
+        changes = [("head", "sha", STALE), ("base", "repo", {"full_name": "other/repository"})]
+        for first, second, value in changes:
+            with self.subTest(field=(first, second)):
+                server = Server()
+                server.pr = copy.deepcopy(PR)
+                server.pr[first][second] = value
+                code, result, _ = self.run_export(server)
+                self.assertEqual(code, 1)
+                self.assertEqual(result["analyses"], [])
+                self.assertFalse(any("code-scanning" in url for url in server.requests))
+        for value in ({**PR, "state": "closed"}, {**PR, "number": 324}):
+            server = Server()
+            server.pr = value
+            code, result, _ = self.run_export(server)
+            self.assertEqual(code, 1)
+            self.assertEqual(result["analyses"], [])
+
+    def test_manual_export_requires_explicit_exact_pr_head(self):
+        self.event("workflow_dispatch", {"inputs": {"pr_number": "323", "head_sha": HEAD}})
+        code, result, _ = self.run_export(Server())
+        self.assertEqual(code, 0)
+        self.assertEqual(result["target"]["head"], HEAD)
+        self.assertNotIn("completed_default_run", result["target"])
+        for value in (None, "main", STALE, HEAD.upper()):
+            with self.subTest(value=value):
+                self.event("workflow_dispatch", {"inputs": {"pr_number": "323", "head_sha": value}})
+                code, result, _ = self.run_export(Server())
+                self.assertEqual(code, 1)
+                self.assertEqual(result["analyses"], [])
 
     def test_merge_ref_keeps_actual_commit_provenance(self):
         rows = [analysis(1), analysis(2, MERGE_REF, MERGE), analysis(3, MERGE_REF, HEAD)]
@@ -405,6 +537,72 @@ class ExportTests(unittest.TestCase):
         self.assertIn("deadline", result["error"])
         self.assertTrue((out / "analyses/1.sarif").exists())
         self.assertTrue((out / "poll-002-after-export/selection.json").exists())
+
+    def test_shifted_pagination_restarts_complete_snapshots_without_deduplication(self):
+        rows = [analysis(i) for i in range(1, 102)]
+        server = Server(rows)
+        server.rows_at_poll = lambda poll: [*rows[:100], rows[99]] if poll == 1 else rows
+        code, result, out = self.run_export(server)
+        self.assertEqual(code, 0)
+        self.assertEqual(server.polls, 4)  # failed, two stable, post-export
+        self.assertEqual([row["id"] for row in result["analyses"]], list(range(1, 102)))
+        first = json.loads((out / "poll-001/analyses-1.json").read_text())
+        second = json.loads((out / "poll-001/analyses-2.json").read_text())
+        self.assertEqual(first[-1], second[0])
+        self.assertFalse((out / "poll-001/selection.json").exists())
+        record = json.loads((out / result["unstable_pagination"][0]).read_text())
+        self.assertEqual(record["raw_pages_prefix"], "poll-001/analyses")
+        self.assertFalse(record["snapshot_accepted"])
+        self.assertTrue((out / "poll-003-after-export/selection.json").is_file())
+
+    def test_repeated_pagination_drift_exhausts_original_deadline_without_export(self):
+        rows = [analysis(i) for i in range(1, 101)]
+        server = Server([*rows, rows[-1]])
+        code, result, out = self.run_export(server)
+        self.assertEqual(code, 1)
+        self.assertEqual(server.polls, 5)
+        self.assertEqual(len(result["unstable_pagination"]), 5)
+        self.assertIn("deadline", result["error"])
+        self.assertEqual(result["analyses"], [])
+        self.assertFalse((out / "analyses").exists())
+        self.assertFalse(result["target_pr_gate_authenticated"])
+        self.assertIsNone(result["target_pr_gate_verdict"])
+
+    def test_post_export_pagination_drift_requires_two_fresh_snapshots(self):
+        rows = [analysis(i) for i in range(1, 102)]
+        server = Server(rows)
+        server.rows_at_poll = lambda poll: [*rows[:100], rows[99]] if poll == 3 else rows
+        code, result, out = self.run_export(server)
+        self.assertEqual(code, 0)
+        self.assertEqual(server.polls, 6)
+        record = json.loads((out / result["unstable_pagination"][0]).read_text())
+        self.assertEqual(record["raw_pages_prefix"], "poll-002-after-export/analyses")
+        self.assertTrue((out / "poll-004-after-export/selection.json").is_file())
+        self.assertFalse((out / "poll-003-after-export").exists())
+
+    def test_source_or_permission_failure_after_pagination_drift_is_still_fatal(self):
+        rows = [analysis(i) for i in range(1, 102)]
+        for failure in ("source", "permission"):
+            with self.subTest(failure=failure):
+                server = Server(rows)
+                server.rows_at_poll = lambda poll: [*rows[:100], rows[99]] if poll == 1 else rows
+                original = server.open
+
+                def fail_after_drift(request, timeout):
+                    if server.polls == 1 and request.full_url.endswith("/pulls/323"):
+                        if failure == "source":
+                            server.pr = {**PR, "head": {**PR["head"], "sha": STALE}}
+                        else:
+                            raise urllib.error.HTTPError(request.full_url, 403, TOKEN, {}, None)
+                    return original(request, timeout)
+
+                server.open = fail_after_drift
+                code, result, _ = self.run_export(server)
+                self.assertEqual(code, 1)
+                self.assertEqual(server.polls, 1)
+                self.assertIn("head/base moved" if failure == "source" else "HTTP 403",
+                              result["error"])
+                self.assertEqual(result["analyses"], [])
 
     def test_pr_source_drift_and_wrong_merge_parents_fail(self):
         moved = Server()

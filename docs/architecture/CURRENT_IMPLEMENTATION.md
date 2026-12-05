@@ -7,7 +7,7 @@ Regenerate with `python3 scripts/ci/report_current_implementation.py --write`;
 the repository checker rejects stale output. Historical measurements retain their original source.
 
 Selected target: `pon-nakamoto-v1`. Registered stage: `invariant-driven-native-application-candidate`.
-Actual inventoried workspace: **26 packages**;
+Actual inventoried workspace: **28 packages**;
 registered procedures: **39**.
 
 ## Implementation inventory
@@ -18,7 +18,7 @@ A zero product-entrypoint count does not mean that the native development CLI is
 | Module | Procedures by implementation kind | Native package owner | Product entrypoints | Product integrated | Independent accepted |
 |---|---|---|---:|---|---|
 | M00 | pure-component: 2 | `trnm-protocol`, `trnm-types` | 0 | false | false |
-| M01 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-crypto-primitives`, `trnm-governance-guard` | 0 | false | false |
+| M01 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-crypto-primitives`, `trnm-governance-guard`, `trnm-w1-tile-bridge` | 0 | false | false |
 | M02 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |
 | M03 | native-development-owner: 1; reference-owner: 1 | `trnm-checkpoint-store`, `trnm-checkpoint-types` | 0 | false | false |
 | M04 | native-development-owner: 3 | `trnm-peer-lease`, `trnm-transport` | 0 | false | false |
@@ -27,7 +27,7 @@ A zero product-entrypoint count does not mean that the native development CLI is
 | M07 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |
 | M08 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |
 | M09 | native-development-owner: 2 | `trnm-data-availability` | 0 | false | false |
-| M10 | native-component-with-reference-caller: 2; native-development-owner: 1 | `trnm-research-protocol`, `trnm-task-kernel`, `trnm-worker-agent` | 0 | false | false |
+| M10 | native-component-with-reference-caller: 2; native-development-owner: 1 | `trnm-research-protocol`, `trnm-task-kernel`, `trnm-worker-agent`, `trnm-worker-task-state-boundary` | 0 | false | false |
 | M11 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-oracle`, `trnm-verification-profiles` | 0 | false | false |
 | M12 | native-component-with-reference-caller: 2 | `trnm-escrow-vault`, `trnm-service-settlement` | 0 | false | false |
 | M13 | native-development-owner: 2 | `trnm-state-import` | 0 | false | false |

@@ -1,0 +1,96 @@
+name: hia-control-guard-cli
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - '.github/workflows/hia-control-guard-cli.yml'
+      - 'hia/platform/control_guard_cli/**'
+      - 'hia/platform/build.py'
+      - 'hia/platform/linux_adapter_emitter.hepta'
+      - 'hia/platform/probe_policy.hepta'
+      - 'hia/platform/abi.json'
+      - 'hia/platform/README.md'
+      - 'hia/src/control_plane/**'
+      - 'hia/src/crypto/**'
+      - 'hia/components.json'
+      - 'hia/tests/**'
+      - 'hia/tools/**'
+      - 'hia/toolchain.lock.json'
+      - 'hia/qualification/compiler-*.json*'
+      - 'trillionnium/**'
+      - 'rust-toolchain.toml'
+      - 'scripts/ci/bootstrap_native_hia_compiler.sh'
+      - 'scripts/ci/project_boundary.py'
+      - 'scripts/ci/verify_ci_source.py'
+      - 'scripts/project-preflight.sh'
+permissions:
+  contents: read
+concurrency:
+  group: hia-control-guard-cli-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  TRNM_EXPECTED_SOURCE_SHA: ${{ github.sha }}
+jobs:
+  standalone-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          persist-credentials: false
+      - name: Checkout pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind pristine source and bootstrap pinned self-host compiler
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/hia-control-guard-cli"
+          mkdir -m 700 "$base"
+          bash scripts/project-preflight.sh --audit
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$base/source-before.json"
+          source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Fetch unchanged locked Cargo graph
+        run: cargo fetch --locked --manifest-path trillionnium/Cargo.toml
+      - name: Execute standalone Guard CLI against the complete original Rust guard
+        run: |
+          set -euo pipefail
+          export TRNM_HIA_GUARD_CLI_OUTPUT="$RUNNER_TEMP/hia-control-guard-cli/evidence"
+          python3 -B -m unittest hia.tests.test_control_guard_cli -v 2>&1 | tee "$RUNNER_TEMP/hia-control-guard-cli/qualification.log"
+      - name: Verify the exact checkout after all observations
+        if: always()
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/hia-control-guard-cli"
+          mkdir -p "$base"
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$base/source-after.json"
+      - name: Retain standalone raw Guard CLI and source observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-control-guard-cli-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-control-guard-cli/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+          if-no-files-found: error
+          retention-days: 30

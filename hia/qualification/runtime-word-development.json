@@ -1,0 +1,818 @@
+{
+  "schema": "trnm.runtime-canonical-word-development.v1",
+  "date": "2026-12-04 America/New_York",
+  "base_head": "8bd4a49696191043b38f4c1e1e2cbbee37a90bc7",
+  "status": "PASS finite exact-source development checks; original W1 service qualification remains separate",
+  "inventory": {
+    "kernels": 438,
+    "native_foundations": 114,
+    "hia_source_files": 761,
+    "retained_original_packages": 26,
+    "retired_packages": 0,
+    "open_whole_project_gates": 9
+  },
+  "reviewed_source_inputs": {
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs": {
+      "bytes": 5408,
+      "sha256": "aa39161a8069725558944ae6d2c160e586ceaec61d4161b893b2825a36802761"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs": {
+      "bytes": 33035,
+      "sha256": "ebfc5af53482df61ba9e4e0dfd6eca3dc130ce801687344041d194b3d5246314"
+    },
+    "hia/tests/test_cell_model_artifact.py": {
+      "bytes": 5852,
+      "sha256": "221ba3a6090d97384cc1ab096f7c4cfd806abb33e3ef95b0ac3199066fc222f7"
+    },
+    "hia/tests/test_cell_runtime_files_plan.py": {
+      "bytes": 7280,
+      "sha256": "4ff2f98ab3b9dc710be6352b59f372ba14c595dd2263a5255586e2e97f4496d8"
+    },
+    "hia/tests/test_cell_runtime_files_root.py": {
+      "bytes": 5640,
+      "sha256": "2ae6290412939b4aab9a247d81ba1533e529e57e0c53cca0d5fec11ee45bc487"
+    },
+    "hia/tests/test_checkpoint_tile_policy_value.py": {
+      "bytes": 4899,
+      "sha256": "615bef8c3ec3a6d0d9ce942ee5627a1bca84726a8ef9d2d65345fbb4d314ec9e"
+    },
+    "hia/tests/test_da_cell_adoption_transition.py": {
+      "bytes": 16947,
+      "sha256": "8360719e506f8f1d110976acb9219eedb781344116941c5d890bc59d05a28215"
+    },
+    "hia/tests/test_m15_protected_owner_binding.py": {
+      "bytes": 9460,
+      "sha256": "b1b683d56f34688d37099f0e5f987cce12e2e4d769e767b4cf404637f78e5764"
+    },
+    "hia/tests/test_research_hepta_artifact_value.py": {
+      "bytes": 5086,
+      "sha256": "4fb928bcf6ca269dc68c635e8edc3dca31a5f1f5f64d9dc1a5d89a541f354e26"
+    }
+  },
+  "source_binding": {
+    "schema": "trnm.canonical-word-integration-source-binding.v1",
+    "parent": "8bd4a49696191043b38f4c1e1e2cbbee37a90bc7",
+    "old_rust_tree": "9c349b32ac4373494b1caa804c9db8c66e622cee",
+    "candidate_rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+    "rust_files": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs",
+        "bytes": 5408,
+        "sha256": "aa39161a8069725558944ae6d2c160e586ceaec61d4161b893b2825a36802761",
+        "base_sha256": "2c028480d5d4cacc51c5200779e58243c81db5c41681daabfd88c2768902f0a5",
+        "base_23c92_equals_eeab": true
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs",
+        "bytes": 33035,
+        "sha256": "ebfc5af53482df61ba9e4e0dfd6eca3dc130ce801687344041d194b3d5246314",
+        "base_sha256": "62162467bed8e4d89b4691dc453d1d1333b55d8ed3cc080b467b16e7c10774ec",
+        "base_23c92_equals_eeab": true
+      }
+    ],
+    "current_original_adapters": [
+      {
+        "path": "hia/tests/test_cell_model_artifact.py",
+        "before_sha256": "df9c9897a4a6a2ad2da3afdc2bbdf562d3a55ac0f7ef29a47f90c7f817872414",
+        "sha256": "221ba3a6090d97384cc1ab096f7c4cfd806abb33e3ef95b0ac3199066fc222f7",
+        "bytes": 5852,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_cell_runtime_files_plan.py",
+        "before_sha256": "2e5197880086137304f09fd0c7bcca89d51b2a2d9f1cab0de3979e29f20c24dc",
+        "sha256": "4ff2f98ab3b9dc710be6352b59f372ba14c595dd2263a5255586e2e97f4496d8",
+        "bytes": 7280,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_cell_runtime_files_root.py",
+        "before_sha256": "9cf9f119c931ef9fb50e3477e49362c6c5dafadcb85cabf0971127f21949e9c4",
+        "sha256": "2ae6290412939b4aab9a247d81ba1533e529e57e0c53cca0d5fec11ee45bc487",
+        "bytes": 5640,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_checkpoint_tile_policy_value.py",
+        "before_sha256": "3b07a1016be7a37906d5d90be7af7f4d65a0546c723508c5234cfa0f83f7eb23",
+        "sha256": "615bef8c3ec3a6d0d9ce942ee5627a1bca84726a8ef9d2d65345fbb4d314ec9e",
+        "bytes": 4899,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_da_cell_adoption_transition.py",
+        "before_sha256": "3d1d9241f85654e231939e405afb3c8efdd89f9bc21d7094cfeb93d1bbdd3da2",
+        "sha256": "8360719e506f8f1d110976acb9219eedb781344116941c5d890bc59d05a28215",
+        "bytes": 16947,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_m15_protected_owner_binding.py",
+        "before_sha256": "9e9a48f463fd9ba7b30bccd027346277d2e5b9b679bbbec0efac4daa9258dc33",
+        "sha256": "b1b683d56f34688d37099f0e5f987cce12e2e4d769e767b4cf404637f78e5764",
+        "bytes": 9460,
+        "only_change": "current original Rust subtree identity"
+      },
+      {
+        "path": "hia/tests/test_research_hepta_artifact_value.py",
+        "before_sha256": "bdf5eee60fc2fb9e4428011934164a8901a7744881e906a388200ef4c5449f8b",
+        "sha256": "4fb928bcf6ca269dc68c635e8edc3dca31a5f1f5f64d9dc1a5d89a541f354e26",
+        "bytes": 5086,
+        "only_change": "current original Rust subtree identity"
+      }
+    ],
+    "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+  },
+  "evidence_archives": [
+    {
+      "path": "hia/qualification/runtime-word-evidence/canonical-word-frozen-development-v1.tar.xz",
+      "bytes": 204148,
+      "sha256": "ededf51e16e8b09f99122280ccb8236b6eb3d18f7995f751a77f7b05b143a689",
+      "selected_members": 29,
+      "complete_qualification_archive": false
+    },
+    {
+      "path": "hia/qualification/runtime-word-evidence/current-source-integration-v1.tar.xz",
+      "bytes": 365408,
+      "sha256": "3ceca64265995ff507a321e2a0b36ef4a8005d595350fc9632cc7a16a33a2154",
+      "selected_members": 49,
+      "complete_qualification_archive": false
+    }
+  ],
+  "implementation": {
+    "scope": "private immutable checked lowercase Submit text to owned bytes, followed by the original complete Packet codec",
+    "word_input_bytes": 8,
+    "word_output_bytes": 4,
+    "explicit_endian_operations": true,
+    "unaligned_access_uses_safe_slices": true,
+    "numeric_lane_maximum": 15,
+    "tail_input_lengths": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "ordinary_owned_decoder_changed": false,
+    "body_limits_changed": false,
+    "paid_decode_interval_changed": false,
+    "host_checks_changed": false,
+    "work_callbacks_changed": false,
+    "pressure_test_changed": false
+  },
+  "independent_review_and_evidence_scope": {
+    "schema": "w1-private-canonical-word-review-and-evidence-clarification-v1",
+    "initial_handoff": {
+      "path": "handoff.json",
+      "bytes": 1378,
+      "sha256": "045395410a78149390053bcffab56e99c6db947899816836e20c0362a5139b56"
+    },
+    "initial_handoff_unchanged": true,
+    "review": {
+      "path": "evidence/independent-canonical-word-review-v1.md",
+      "bytes": 5714,
+      "sha256": "b65dfed6b08d06f2223ce1279e2529ec2f6e73a93213088596ea9613f7d82019",
+      "reviewer": "/root/audit_protocol",
+      "read_only": true,
+      "independent_gate_rerun": false,
+      "production_defects_found": []
+    },
+    "source_files": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs",
+        "bytes": 5408,
+        "sha256": "aa39161a8069725558944ae6d2c160e586ceaec61d4161b893b2825a36802761",
+        "base_sha256": "2c028480d5d4cacc51c5200779e58243c81db5c41681daabfd88c2768902f0a5",
+        "base_23c92_equals_eeab": true
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs",
+        "bytes": 33035,
+        "sha256": "ebfc5af53482df61ba9e4e0dfd6eca3dc130ce801687344041d194b3d5246314",
+        "base_sha256": "62162467bed8e4d89b4691dc453d1d1333b55d8ed3cc080b467b16e7c10774ec",
+        "base_23c92_equals_eeab": true
+      }
+    ],
+    "timing_equivalence_scope": {
+      "fixtures_with_complete_codec_comparison_before_timing": 4,
+      "actual_timed_trials": 256,
+      "decodes_per_timed_trial": 64,
+      "complete_codec_outcomes_compared_inside_timed_trials": false,
+      "raw_same_codec_outcome_field": "Each trial inherits the single prior complete-codec equality assertion for its fixture; it is not a per-trial comparison.",
+      "correctness_evidence": "The separate eight passing default controls include the independent byte oracle, every u16 adjacent pair at four positions, alignment/tail/bounds and retained grammar/error-order checks."
+    },
+    "historical_records_rewritten": false,
+    "raw_timing_streams_unchanged": true,
+    "current_source_pin_rebound_here": false,
+    "staged_preflight_passed": false,
+    "four_second_gate_qualified": false,
+    "production_activation": false
+  },
+  "initial_local_observation": {
+    "schema": "w1-canonical-word-local-controls-v1",
+    "status": "PASS",
+    "runs": [
+      {
+        "name": "preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.07301242899939098
+      },
+      {
+        "name": "rustfmt",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/rustfmt",
+          "+1.95.0",
+          "--edition",
+          "2021",
+          "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs",
+          "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.1555262660003791
+      },
+      {
+        "name": "canonical-controls",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::",
+          "--",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 324.4803174280005
+      },
+      {
+        "name": "word-packet-abba",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::canonical_word_packet_decode_abba_retains_every_trial",
+          "--",
+          "--exact",
+          "--ignored",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.8314177970005403
+      },
+      {
+        "name": "body-packet-abba",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::body_packet_decode_component_abba_retains_every_trial",
+          "--",
+          "--exact",
+          "--ignored",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.3295603899996422
+      },
+      {
+        "name": "git-diff-check",
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.017069585000172083
+      }
+    ],
+    "four_second_gate_qualified": false,
+    "scope": "canonical Submit transport conversion and original complete Packet codec; no Host relaxation",
+    "source_commit": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "environment": {
+      "RUSTUP_HOME": "/workspace/scratch/64f3701d1f86-recovery/rustup",
+      "CARGO_HOME": "/workspace/scratch/64f3701d1f86-recovery/cargo",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_BUILD_JOBS": "2",
+      "TMPDIR": "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/canonical-word-v1/tmp",
+      "RUSTC": null,
+      "LD_LIBRARY_PATH": null
+    },
+    "candidate_inputs": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs",
+        "bytes": 5408,
+        "sha256": "aa39161a8069725558944ae6d2c160e586ceaec61d4161b893b2825a36802761"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs",
+        "bytes": 33035,
+        "sha256": "ebfc5af53482df61ba9e4e0dfd6eca3dc130ce801687344041d194b3d5246314"
+      }
+    ]
+  },
+  "initial_additional_gates": {
+    "schema": "w1-canonical-word-additional-gates-v1",
+    "status": "CODE_CONTROLS_PASS_CURRENT_SOURCE_PIN_PENDING",
+    "runs": [
+      {
+        "name": "staged-preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--staged"
+        ],
+        "exit_code": 2,
+        "wall_seconds": 0.5255602449997241
+      },
+      {
+        "name": "strict-clippy",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--tests",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 69.58476342500035
+      }
+    ],
+    "staged_preflight_passed": false,
+    "source_pin_rebinding_required": true,
+    "four_second_gate_qualified": false
+  },
+  "integration": {
+    "schema": "trnm.runtime-word-current-integration-execution.v1",
+    "status": "PASS",
+    "runs": [
+      {
+        "name": "preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "returncode": 0,
+        "seconds": 0.06412203800027783
+      },
+      {
+        "name": "canonical-controls",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::",
+          "--",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "returncode": 0,
+        "seconds": 320.79344002500056
+      },
+      {
+        "name": "word-packet-abba",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::canonical_word_packet_decode_abba_retains_every_trial",
+          "--",
+          "--exact",
+          "--ignored",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "returncode": 0,
+        "seconds": 1.037195754000095
+      },
+      {
+        "name": "body-packet-abba",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "ingress::public_v3::canonical_packet::tests::body_packet_decode_component_abba_retains_every_trial",
+          "--",
+          "--exact",
+          "--ignored",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "returncode": 0,
+        "seconds": 0.31476022799961356
+      },
+      {
+        "name": "strict-clippy",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--tests",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/w1-runtime-investigation/node-target",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "seconds": 49.868366601999696
+      }
+    ],
+    "stable_inputs": 4371,
+    "four_second_gate_qualified": false,
+    "production_activation": false,
+    "timing_equivalence_scope": "four complete codec fixtures checked before timing; 256 timed trials inherit the fixture comparison, no comparison inside timing"
+  },
+  "original_native_adapters": {
+    "schema": "trnm.runtime-current-original-adapters-development.v1",
+    "status": "PASS",
+    "snapshot": {
+      "schema": "trnm.runtime-original-adapter-validation-snapshot.v1",
+      "local_only_commit": "2ef9d366fe78548d6853ead285cf0309fb1cf96a",
+      "tree": "562088d6d57368daea81289a770ab523dbbbb22f",
+      "parent": "8bd4a49696191043b38f4c1e1e2cbbee37a90bc7",
+      "rust_tree": "7926d440edfcf865d022da0875d63c4c472d0899",
+      "integration_equal_source_paths": [
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs",
+        "hia/tests/test_cell_model_artifact.py",
+        "hia/tests/test_cell_runtime_files_plan.py",
+        "hia/tests/test_cell_runtime_files_root.py",
+        "hia/tests/test_checkpoint_tile_policy_value.py",
+        "hia/tests/test_da_cell_adoption_transition.py",
+        "hia/tests/test_m15_protected_owner_binding.py",
+        "hia/tests/test_research_hepta_artifact_value.py"
+      ],
+      "config_difference_from_integration": "only two reviewed Rust source blob pins, still pending in integration while code tests snapshot original config",
+      "remote_publication": false
+    },
+    "source_inputs_unchanged": 7901,
+    "runs": [
+      {
+        "name": "preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "returncode": 0,
+        "seconds": 0.06420294899999135
+      },
+      {
+        "name": "original-native-seven",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_cell_runtime_files_plan",
+          "hia.tests.test_cell_runtime_files_root",
+          "hia.tests.test_cell_model_artifact",
+          "hia.tests.test_checkpoint_tile_policy_value",
+          "hia.tests.test_da_cell_adoption_transition",
+          "hia.tests.test_m15_protected_owner_binding",
+          "hia.tests.test_research_hepta_artifact_value",
+          "-v"
+        ],
+        "returncode": 0,
+        "seconds": 405.9791757639996
+      }
+    ],
+    "scope": "seven complete existing current-source original/native methods; finite development graph only",
+    "whole_project_qualified": false,
+    "unittest": {
+      "methods": 7,
+      "seconds": 405.829,
+      "skips": 0
+    }
+  },
+  "common_checks": {
+    "status": "PASS",
+    "workspace_packages": 26,
+    "runs": [
+      {
+        "name": "preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "returncode": 0,
+        "seconds": 0.06438425899978029
+      },
+      {
+        "name": "cargo-metadata",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--no-deps",
+          "--format-version",
+          "1",
+          "--manifest-path",
+          "trillionnium/Cargo.toml"
+        ],
+        "returncode": 0,
+        "seconds": 0.03201703900049324
+      },
+      {
+        "name": "cargo-fmt",
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/cargo/bin/cargo",
+          "+1.95.0",
+          "fmt",
+          "--all",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "seconds": 13.38518149599986
+      },
+      {
+        "name": "boundary-28",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "scripts.ci.test_project_boundary",
+          "-v"
+        ],
+        "returncode": 0,
+        "seconds": 9.120437609999499
+      },
+      {
+        "name": "migration-inventory",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.5154116300000169
+      }
+    ]
+  },
+  "isolated_checkout_correction": {
+    "schema": "trnm.sparse-checkout-qualification-setup-correction.v1",
+    "original_run_returncode": 1,
+    "original_methods": 7,
+    "original_errors": 12,
+    "original_seconds": 393.33,
+    "source_inputs_unchanged_before_fix": 7893,
+    "cause": "isolated sparse checkout omitted two already-registered HIA storage dependencies; exact native manifest admission refused before compilation",
+    "fix": "materialize exact committed hia/storage directory without changing any source, test or check",
+    "files": [
+      {
+        "path": "hia/storage/owner_policy.hepta",
+        "bytes": 198342,
+        "sha256": "fe9b18eea0b19ae40db8b831fcdc0d485690d562b7b2b73fe1223884a31f64b6"
+      },
+      {
+        "path": "hia/storage/sha256_framing.hepta",
+        "bytes": 10424,
+        "sha256": "81296bb7b0cda34a374dbbb1d269a7d56cd196aba3eca7585e610f79c9d15eb4"
+      }
+    ],
+    "original_failure_reclassified": false
+  },
+  "later_integration_metadata_changes": {
+    "paths": [
+      "config/pon/pq-cross-branch-corpus-v1.json"
+    ],
+    "scope": "three reviewed Git blob pins only; the two Rust files and entire Rust subtree remain byte-identical to the executed graph",
+    "actual_execution_inputs_rewritten": false,
+    "current_source_pin_guard_is_separate_publication_gate": true
+  },
+  "correctness_controls": {
+    "default_methods_passed": 8,
+    "ignored_performance_methods": 2,
+    "both_ignored_methods_explicitly_executed": true,
+    "all_adjacent_u16_pairs": 65536,
+    "positions_per_pair": 4,
+    "tested_small_lengths": "0 through 259",
+    "small_alignment_offsets": 8,
+    "large_lengths": [
+      4095,
+      4096,
+      4097,
+      "MAX_PACKET - 1",
+      "MAX_PACKET"
+    ]
+  },
+  "complete_packet_timing": {
+    "fixtures_compared_before_timing": 4,
+    "actual_timed_trials": 256,
+    "decodes_per_trial": 64,
+    "comparisons_inside_timing": false,
+    "scope": "same-host calling-thread descriptive ABBA medians; no service result or confidence claim",
+    "integration_medians": {
+      "bad-count": {
+        "prior-pair": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 56743.875,
+          "median_wall_ns_per_call": 56753.5390625
+        },
+        "word": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 9618.34375,
+          "median_wall_ns_per_call": 9624.921875
+        }
+      },
+      "bad-header": {
+        "prior-pair": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 55107.2265625,
+          "median_wall_ns_per_call": 55131.515625
+        },
+        "word": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 9478.0625,
+          "median_wall_ns_per_call": 9483.0703125
+        }
+      },
+      "native-complete": {
+        "prior-pair": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 60587.4765625,
+          "median_wall_ns_per_call": 60601.765625
+        },
+        "word": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 10889.921875,
+          "median_wall_ns_per_call": 10900.359375
+        }
+      },
+      "truncated-proof": {
+        "prior-pair": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 57503.75,
+          "median_wall_ns_per_call": 57513.4765625
+        },
+        "word": {
+          "trials": 32,
+          "decodes_per_trial": 64,
+          "median_thread_cpu_ns_per_call": 9547.9296875,
+          "median_wall_ns_per_call": 9552.7890625
+        }
+      }
+    }
+  },
+  "original_service_observations": {
+    "commit": "eeab38922e87e4de533e42e08cfa81282ad81961",
+    "run_id": 47269721129,
+    "x64": {
+      "artifact_id": 15811305784,
+      "zip_sha256": "3050ef2847ac0ca238b8120aae3c5a9a16ce09b76bf71dea51de0e4e35ff3044",
+      "baseline_confirmations": 1,
+      "baseline_seconds": 2.522617608,
+      "pressure_confirmations": 0,
+      "completed_pressure_pages": 3,
+      "last_page_host_callbacks": 840
+    },
+    "arm64": {
+      "artifact_id": 15810273743,
+      "zip_sha256": "405129ae03d894ec6130a2518d6e396908bdf421e1037bd1b82e10d70b9a36f5",
+      "baseline_confirmations": 1,
+      "baseline_seconds": 1.884964357,
+      "pressure_confirmations": 0,
+      "completed_pressure_pages": 5,
+      "last_page_host_callbacks": 219
+    },
+    "original_four_second_sixteen_worker_gate": "FAIL on both architectures",
+    "callbacks_per_complete_work": 1099,
+    "all_original_attacks_rejected": true,
+    "same_interval_work_host_cpu": [
+      {
+        "architecture": "x64",
+        "page": 0,
+        "work_ns": 57423256,
+        "host_ns": 55165346,
+        "difference_ns": 2257910
+      },
+      {
+        "architecture": "x64",
+        "page": 1,
+        "work_ns": 61157663,
+        "host_ns": 58745860,
+        "difference_ns": 2411803
+      },
+      {
+        "architecture": "arm64",
+        "page": 0,
+        "work_ns": 31483384,
+        "host_ns": 29786088,
+        "difference_ns": 1697296
+      }
+    ],
+    "difference_is_not_pure_arithmetic": true,
+    "cross_host_cause_established": false,
+    "worker_outer_minus_call_cpu_is_not_pure_diagnostics": true,
+    "v3_honest_cpu_field_correction": "client_thread_cpu_ns; old v2 and raw archives preserved",
+    "current_candidate_service_pass_claim": false
+  },
+  "retained_failures": [
+    "Original eeab four-second pressure acceptance failed on both x64 and arm64; neither baseline nor local ABBA overrides it.",
+    "Initial staged current-source guard correctly refused the changed canonical Packet source until both reviewed Rust blob pins were rebound.",
+    "The initial handoff independent-review=false fields remain immutable; later separate review receipt records completion.",
+    "The v2 diagnostic reader selected the wrong honest CPU field; v3 corrects the field while preserving v2 and all original ZIP bytes.",
+    "The first isolated seven-method adapter run failed 12 native admissions because sparse checkout omitted two already-registered hia/storage dependencies; its 7893 present inputs stayed unchanged. Materializing the exact committed files fixed only checkout setup; the entire seven-method suite was rerun."
+  ],
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "four_second_gate_qualified": false,
+  "production_activation": false
+}

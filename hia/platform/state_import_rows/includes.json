@@ -1,0 +1,67 @@
+{
+  "includes": {
+    "platform/state_import_rows/owner.hepta": [
+      {
+        "functions": [
+          "eh_alloc",
+          "eh_free",
+          "eh_link",
+          "eh_unlink"
+        ],
+        "source": "platform/execution_state/map.hepta"
+      },
+      {
+        "functions": [
+          "eo_find",
+          "eo_id",
+          "eo_reply",
+          "eo_unlink"
+        ],
+        "source": "platform/execution_state/owner.hepta"
+      },
+      {
+        "functions": [
+          "ev_g",
+          "ev_p",
+          "ev_r"
+        ],
+        "source": "platform/execution_state/value.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "bf_prefix1",
+          "bf_prefix2",
+          "bf_prefix3",
+          "bf_prefix4",
+          "bf_prefix5",
+          "bf_prefix6",
+          "bf_prefix7"
+        ],
+        "source": "src/state_import/export_post_finality_fold.hepta"
+      },
+      {
+        "functions": [
+          "r_part"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
+      }
+    ]
+  },
+  "schema": "trnm.hia.state-import-rows-includes.v1"
+}

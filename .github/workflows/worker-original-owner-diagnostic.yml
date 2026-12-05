@@ -1,0 +1,263 @@
+name: Rust Worker original child owner diagnostic
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/worker-original-owner-diagnostic.yml
+      - scripts/ci/worker_original_owner_diagnostic.py
+      - scripts/ci/worker_owner_live_diagnostic.py
+      - scripts/ci/worker_owner_live_overlay.rs
+      - scripts/ci/worker_owner_native_lockstep.py
+      - scripts/ci/worker_live_attempt_diagnostic.py
+      - scripts/ci/worker_live_attempt_overlay.rs
+      - scripts/ci/worker_live_composed_flush_diagnostic.py
+      - scripts/ci/worker_live_flush_shadow_diagnostic.py
+      - hia/tests/rust_worker_flush_live_shadow_bridge.rs
+      - hia/tests/rust_worker_flush_verdict_shadow.rs
+      - hia/tests/worker_flush_production_candidate.py
+      - scripts/ci/worker_owned_flush_fixture.py
+      - hia/tests/rust_worker_ack_publish_receipt.rs
+      - hia/tests/rust_worker_ingress_cas.rs
+      - hia/tests/worker_ack_publish_receipt.py
+      - hia/src/worker_agent/adapter_attempt_transition.hepta
+      - hia/src/worker_agent/adapter_retry_policy.hepta
+      - hia/tests/worker_attempt_transition_matrix.py
+      - scripts/ci/bootstrap_native_hia_compiler.sh
+      - hia/components.json
+      - hia/toolchain.lock.json
+      - hia/src/codec/json_primitives.hepta
+      - hia/src/worker_agent/adapter_tx_receipt.hepta
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/trnm-worker-agent/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'feature/chain-hia-native') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/feature/chain-hia-native')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_WORKER_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_WORKER_HEAD }}
+          persist-credentials: false
+      - name: Run only the three original Worker child-owner controls
+        env:
+          WORKER_DIAGNOSTIC_REPORT: ${{ runner.temp }}/worker-original-owner.txt
+        run: python3 -B scripts/ci/worker_original_owner_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-original-owner-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-original-owner.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  replay:
+    needs: diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: chain
+    env:
+      EXPECTED_WORKER_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_WORKER_HEAD }}
+          path: chain
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bootstrap and self-reproduce the pinned native HIA compiler
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Fetch only the original locked toolchain and dependencies
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+      - name: Replay both stock verdicts inside the original child owner
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LIVE_REPORT: ${{ runner.temp }}/worker-live-replay.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_owner_live_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-live-replay-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-live-replay.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Run live parent-owned native calls after original child collection
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LOCKSTEP_REPORT: ${{ runner.temp }}/worker-native-lockstep.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_owner_native_lockstep.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-native-lockstep-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-native-lockstep.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Consume actual HIA transaction decisions after original child collection
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LIVE_ATTEMPT_REPORT: ${{ runner.temp }}/worker-live-attempt.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_live_attempt_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-live-attempt-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-live-attempt.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  owned-composed-flush:
+    needs: diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: chain
+    env:
+      EXPECTED_WORKER_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_WORKER_HEAD }}
+          path: chain
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bootstrap and self-reproduce the pinned native HIA compiler
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Fetch only the original locked toolchain and dependencies
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+      - name: Verify the real owned child in one original Worker flush
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LIVE_COMPOSED_FLUSH_REPORT: ${{ runner.temp }}/worker-live-composed-flush.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_live_composed_flush_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-live-composed-flush-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-live-composed-flush.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  owned-normal-flush-shadow:
+    needs: diagnostic
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event_name == 'pull_request' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: chain
+    env:
+      EXPECTED_WORKER_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_WORKER_HEAD }}
+          path: chain
+          persist-credentials: false
+      - name: Bind immutable original Worker source separately
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          old=f913e396262fade6748c4c45823d9cef9a221d7a
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$old"
+          test "$(git rev-parse "$old:trillionnium")" = 563bb7e471b3db278d50feceb3cbac7de4ab281a
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bootstrap and self-reproduce the pinned native HIA compiler
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Fetch only the original locked toolchain and dependencies
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+      - name: Compare actual HIA shadow against the original owned Worker flush
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+          WORKER_LIVE_FLUSH_SHADOW_REPORT: ${{ runner.temp }}/worker-live-normal-flush-shadow.txt
+        run: |
+          export TRNM_HIA_RUSTC="$(rustup which --toolchain 1.95.0 rustc)"
+          python3 -B scripts/ci/worker_live_flush_shadow_diagnostic.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-live-normal-flush-shadow-${{ env.EXPECTED_WORKER_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-live-normal-flush-shadow.txt
+          if-no-files-found: error
+          retention-days: 7

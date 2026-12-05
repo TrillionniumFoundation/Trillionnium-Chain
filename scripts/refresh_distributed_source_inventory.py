@@ -10,6 +10,18 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
 
+# The Worker candidate configurations authenticate these specific inputs
+# before linking. Do not extend the generic inventory to arbitrary HIA or hex files.
+WORKER_STATIC_INPUTS = (
+    "hia/src/crypto/sha256_stream.hepta",
+    "hia/src/worker_agent/execute_payload_digest.hepta",
+    "hia/src/worker_agent/task_state_advance.hepta",
+    "hia/toolchain.lock.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex",
+)
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -23,6 +35,7 @@ def render():
                  for path in [item.decode("utf-8")]
                  if Path(path).suffix in {".rs", ".json", ".der"} or Path(path).name == "Cargo.toml"}
     paths.update(("trillionnium/Cargo.toml", "trillionnium/Cargo.lock", str(OUTPUT.relative_to(ROOT))))
+    paths.update(WORKER_STATIC_INPUTS)
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         item = ROOT / path

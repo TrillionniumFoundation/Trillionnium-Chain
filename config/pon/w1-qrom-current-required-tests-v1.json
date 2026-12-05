@@ -1,5 +1,5 @@
 {
-  "expected_tests": 77,
+  "expected_tests": 79,
   "qualification": {
     "complete_w1_soundness_qualified": false,
     "consensus_admission": false,
@@ -65,11 +65,13 @@
       ]
     },
     {
-      "expected_tests": 16,
+      "expected_tests": 18,
       "module": "test_w1_qrom_current_implementation_audit",
       "tests": [
+        "test_w1_qrom_current_implementation_audit.CargoBuildInputControls.test_approved_build_script_must_be_pinned_and_no_config_appears",
+        "test_w1_qrom_current_implementation_audit.CargoBuildInputControls.test_effective_default_explicit_and_closed_build_inputs",
         "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_all_lifetime_and_cryptographic_obligations_remain_unknown",
-        "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_all_six_local_crates_and_literal_inputs_are_bound",
+        "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_all_seven_local_crates_and_literal_inputs_are_bound",
         "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_cli_report_is_created_once_and_never_replaces_prior_evidence",
         "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_consolidated_local_sources_have_independent_reviewed_pins",
         "test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_contract_edit_cannot_relabel_unreviewed_source",

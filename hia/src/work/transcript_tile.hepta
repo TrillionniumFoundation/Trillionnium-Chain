@@ -1,0 +1,159 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_w1_transcript_tile
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rn:usize = buffer.len(r)
+  extent:usize = const() {"value":768}
+  fits:bool = compare.eq(rn,extent)
+  branch fits capacity(r,o) malformed()
+block capacity(cr:readbuf,co:mutbuf)
+  on:usize = buffer.len(co)
+  needed:usize = const() {"value":256}
+  out_ok:bool = compare.eq(on,needed)
+  zero:usize = const() {"value":0}
+  branch out_ok inspect(cr,co,zero) bad_capacity()
+block inspect(ir:readbuf,io:mutbuf,ip:usize)
+  iv:u64 = call(ir,ip) {"function":"w1_tile_load_le"}
+  modulus:u64 = const() {"value":4294967291}
+  canonical:bool = compare.lt(iv,modulus)
+  branch canonical inspect_next(ir,io,ip) bad_word()
+block inspect_next(nr:readbuf,no:mutbuf,np:usize)
+  four:usize = const() {"value":4}
+  next:usize = int.add.wrap(np,four)
+  end:usize = const() {"value":768}
+  done:bool = compare.eq(next,end)
+  row0:usize = const() {"value":0}
+  branch done rows(nr,no,row0) inspect(nr,no,next)
+block rows(rr:readbuf,ro:mutbuf,row:usize)
+  col0:usize = const() {"value":0}
+  jump cols(rr,ro,row,col0)
+block cols(ar:readbuf,ao:mutbuf,arow:usize,acol:usize)
+  stride:usize = const() {"value":32}
+  voffset:usize = const() {"value":256}
+  poffset:usize = const() {"value":512}
+  aword:usize = const() {"value":4}
+  left:usize = int.mul.wrap(arow,stride)
+  right_rel:usize = int.mul.wrap(acol,stride)
+  right:usize = int.add.wrap(voffset,right_rel)
+  op_col:usize = int.mul.wrap(acol,aword)
+  op:usize = int.add.wrap(left,op_col)
+  prior_at:usize = int.add.wrap(poffset,op)
+  prior:u64 = call(ar,prior_at) {"function":"w1_tile_load_le"}
+  updated:u64 = call(ar,left,right,prior) {"function":"w1_tile_dot8"}
+  wrote:u32 = call(ao,op,updated) {"function":"w1_tile_store_le"}
+  one:usize = const() {"value":1}
+  bound:usize = const() {"value":8}
+  nextcol:usize = int.add.wrap(acol,one)
+  col_end:bool = compare.eq(nextcol,bound)
+  branch col_end row_next(ar,ao,arow) cols(ar,ao,arow,nextcol)
+block row_next(ur:readbuf,uo:mutbuf,ur0:usize)
+  rowstep:usize = const() {"value":1}
+  rowlimit:usize = const() {"value":8}
+  nextrow:usize = int.add.wrap(ur0,rowstep)
+  row_end:bool = compare.eq(nextrow,rowlimit)
+  branch row_end success() rows(ur,uo,nextrow)
+block success()
+  status_ok:u32 = const() {"value":0}
+  ret(status_ok)
+block malformed()
+  status_input:u32 = const() {"value":100}
+  ret(status_input)
+block bad_capacity()
+  status_output:u32 = const() {"value":102}
+  ret(status_output)
+block bad_word()
+  status_word:u32 = const() {"value":103}
+  ret(status_word)
+end
+fn w1_tile_dot8(r:readbuf,a:usize,b:usize,prior:u64) -> (u64) effects(read,trap) entry(begin)
+block begin(r:readbuf,a:usize,b:usize,prior:u64)
+  zero:usize = const() {"value":0}
+  high0:u64 = const() {"value":0}
+  jump multiply(r,a,b,zero,prior,high0)
+block multiply(mr:readbuf,ma:usize,mb:usize,mp:usize,ml:u64,mh:u64)
+  ai:usize = int.add.wrap(ma,mp)
+  bi:usize = int.add.wrap(mb,mp)
+  av:u64 = call(mr,ai) {"function":"w1_tile_load_le"}
+  bv:u64 = call(mr,bi) {"function":"w1_tile_load_le"}
+  product:u64 = int.mul.wrap(av,bv)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  low_part:u64 = bit.and(product,mask)
+  high_part:u64 = int.shr.checked(product,shift)
+  low:u64 = int.add.wrap(ml,low_part)
+  high:u64 = int.add.wrap(mh,high_part)
+  four:usize = const() {"value":4}
+  next:usize = int.add.wrap(mp,four)
+  end:usize = const() {"value":32}
+  done:bool = compare.eq(next,end)
+  branch done fold(low,high) multiply(mr,ma,mb,next,low,high)
+block fold(fl:u64,fh:u64)
+  five:u64 = const() {"value":5}
+  shift2:u64 = const() {"value":32}
+  mask2:u64 = const() {"value":4294967295}
+  scaled:u64 = int.mul.wrap(fh,five)
+  sum:u64 = int.add.wrap(fl,scaled)
+  lo:u64 = bit.and(sum,mask2)
+  hi:u64 = int.shr.checked(sum,shift2)
+  reduced_hi:u64 = int.mul.wrap(hi,five)
+  folded:u64 = int.add.wrap(lo,reduced_hi)
+  q:u64 = const() {"value":4294967291}
+  needs_sub:bool = compare.ge(folded,q)
+  branch needs_sub subtract(folded,q) result(folded)
+block subtract(sf:u64,sq:u64)
+  reduced:u64 = int.sub.wrap(sf,sq)
+  ret(reduced)
+block result(rv:u64)
+  ret(rv)
+end
+fn w1_tile_load_le(r:readbuf,p:usize) -> (u64) effects(read,trap) entry(load)
+block load(r:readbuf,p:usize)
+  b0:u8 = buffer.load(r,p)
+  v0:u64 = int.cast(b0) {"mode":"wrap"}
+  offset1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(p,offset1)
+  b1:u8 = buffer.load(r,at1)
+  v1:u64 = int.cast(b1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  wide1:u64 = int.shl.checked(v1,shift1)
+  acc1:u64 = bit.or(v0,wide1)
+  offset2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(p,offset2)
+  b2:u8 = buffer.load(r,at2)
+  v2:u64 = int.cast(b2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  wide2:u64 = int.shl.checked(v2,shift2)
+  acc2:u64 = bit.or(acc1,wide2)
+  offset3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(p,offset3)
+  b3:u8 = buffer.load(r,at3)
+  v3:u64 = int.cast(b3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  wide3:u64 = int.shl.checked(v3,shift3)
+  acc3:u64 = bit.or(acc2,wide3)
+  ret(acc3)
+end
+fn w1_tile_store_le(o:mutbuf,p:usize,v:u64) -> (u32) effects(write,trap) entry(store)
+block store(o:mutbuf,p:usize,v:u64)
+  b0:u8 = int.cast(v) {"mode":"wrap"}
+  _ = buffer.store(o,p,b0)
+  offset1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(p,offset1)
+  shift1:u64 = const() {"value":8}
+  v1:u64 = int.shr.checked(v,shift1)
+  b1:u8 = int.cast(v1) {"mode":"wrap"}
+  _ = buffer.store(o,at1,b1)
+  offset2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(p,offset2)
+  shift2:u64 = const() {"value":16}
+  v2:u64 = int.shr.checked(v,shift2)
+  b2:u8 = int.cast(v2) {"mode":"wrap"}
+  _ = buffer.store(o,at2,b2)
+  offset3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(p,offset3)
+  shift3:u64 = const() {"value":24}
+  v3:u64 = int.shr.checked(v,shift3)
+  b3:u8 = int.cast(v3) {"mode":"wrap"}
+  _ = buffer.store(o,at3,b3)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

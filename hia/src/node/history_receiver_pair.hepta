@@ -1,0 +1,202 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_history_receiver_pair_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(r)
+  minimum:usize = const() {"value":128}
+  maximum:usize = const() {"value":4096}
+  enough:bool = compare.le(minimum,size)
+  bounded:bool = compare.le(size,maximum)
+  legal:bool = bool.and(enough,bounded)
+  n:u64 = int.cast(size) {"mode":"wrap"}
+  branch legal header(r,n) malformed()
+block header(hr:readbuf,hn:u64)
+  zero:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  tag:u64 = call(hr,zero,eight) {"function":"hrp_word"}
+  expected:u64 = const() {"value":3544421221070358856}
+  matches:bool = compare.eq(tag,expected)
+  branch matches extent(hr,hn) malformed()
+block extent(er:readbuf,en:u64)
+  ok:bool = call(er,en) {"function":"hrp_extent"}
+  branch ok pair(er) malformed()
+block pair(pr:readbuf)
+  valid:bool = call(pr) {"function":"hrp_pair"}
+  branch valid success() mismatch()
+block success()
+  result_ok:u32 = const() {"value":0}
+  ret(result_ok)
+block mismatch()
+  result_bad:u32 = const() {"value":1}
+  ret(result_bad)
+block malformed()
+  result_wire:u32 = const() {"value":100}
+  ret(result_wire)
+end
+
+fn hrp_extent(r:readbuf,total:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,total:u64)
+  first:u64 = const() {"value":64}
+  header:u64 = const() {"value":128}
+  jump one(r,total,first,header)
+block one(orr:readbuf,ot:u64,of:u64,offset:u64)
+  eight:u64 = const() {"value":8}
+  field_len:u64 = call(orr,of,eight) {"function":"hrp_word"}
+  remaining:u64 = int.sub.wrap(ot,offset)
+  fits:bool = compare.le(field_len,remaining)
+  next_field:u64 = int.add.wrap(of,eight)
+  next_offset:u64 = int.add.wrap(offset,field_len)
+  branch fits next(orr,ot,next_field,next_offset) bad()
+block next(nr:readbuf,nt:u64,nf:u64,no:u64)
+  end:u64 = const() {"value":128}
+  more:bool = compare.lt(nf,end)
+  branch more one(nr,nt,nf,no) finish(nt,no)
+block finish(ft:u64,fo:u64)
+  exact:bool = compare.eq(ft,fo)
+  ret(exact)
+block bad()
+  rejected:bool = const() {"value":false}
+  ret(rejected)
+end
+
+fn hrp_pair(r:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf)
+  width:u64 = const() {"value":8}
+  active_at:u64 = const() {"value":40}
+  verify_at:u64 = const() {"value":48}
+  apply_at:u64 = const() {"value":56}
+  vparent_len_at:u64 = const() {"value":64}
+  parent_width:u64 = const() {"value":64}
+  parent_len:u64 = call(r,vparent_len_at,width) {"function":"hrp_word"}
+  active:u64 = call(r,active_at,width) {"function":"hrp_word"}
+  verify:u64 = call(r,verify_at,width) {"function":"hrp_word"}
+  apply:u64 = call(r,apply_at,width) {"function":"hrp_word"}
+  len_ok:bool = compare.eq(parent_len,parent_width)
+  verify_ok:bool = compare.eq(active,verify)
+  apply_ok:bool = compare.eq(verify,apply)
+  gens:bool = bool.and(verify_ok,apply_ok)
+  simple:bool = bool.and(len_ok,gens)
+  branch simple hex(r) bad()
+block hex(hr:readbuf)
+  raw:u64 = const() {"value":8}
+  text:u64 = const() {"value":128}
+  first:u64 = const() {"value":64}
+  matches:bool = call(hr,raw,text) {"function":"hrp_hex"}
+  branch matches next(hr,first,text) bad()
+block next(nr:readbuf,nf:u64,no:u64)
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  end:u64 = const() {"value":128}
+  second_field:u64 = int.add.wrap(nf,eight)
+  first_len:u64 = call(nr,nf,eight) {"function":"hrp_word"}
+  second_len:u64 = call(nr,second_field,eight) {"function":"hrp_word"}
+  second_text:u64 = int.add.wrap(no,first_len)
+  next_text:u64 = int.add.wrap(second_text,second_len)
+  next_field:u64 = int.add.wrap(nf,sixteen)
+  equal_len:bool = compare.eq(first_len,second_len)
+  branch equal_len bytes(nr,no,second_text,first_len,next_field,next_text,end) bad()
+block bytes(br:readbuf,bp:u64,bq:u64,bl:u64,bf:u64,bo:u64,be:u64)
+  equal:bool = call(br,bp,bq,bl) {"function":"hrp_equal"}
+  branch equal onward(br,bf,bo,be) bad()
+block onward(ar:readbuf,af:u64,ao:u64,ae:u64)
+  more:bool = compare.lt(af,ae)
+  branch more next(ar,af,ao) good()
+block bad()
+  rejected:bool = const() {"value":false}
+  ret(rejected)
+block good()
+  yes:bool = const() {"value":true}
+  ret(yes)
+end
+
+fn hrp_equal(r:readbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:u64,b:u64,n:u64)
+  stop:u64 = int.add.wrap(a,n)
+  jump meet(r,a,b,stop)
+block meet(mr:readbuf,ma:u64,mb:u64,ms:u64)
+  more:bool = compare.lt(ma,ms)
+  branch more compare(mr,ma,mb,ms) same()
+block compare(cr:readbuf,ca:u64,cb:u64,cs:u64)
+  i:usize = int.cast(ca) {"mode":"wrap"}
+  j:usize = int.cast(cb) {"mode":"wrap"}
+  x:u8 = buffer.load(cr,i)
+  y:u8 = buffer.load(cr,j)
+  equal:bool = compare.eq(x,y)
+  one:u64 = const() {"value":1}
+  next_a:u64 = int.add.wrap(ca,one)
+  next_b:u64 = int.add.wrap(cb,one)
+  branch equal meet(cr,next_a,next_b,cs) differ()
+block same()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block differ()
+  rejected:bool = const() {"value":false}
+  ret(rejected)
+end
+
+fn hrp_hex(r:readbuf,id:u64,obs:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,id:u64,obs:u64)
+  width:u64 = const() {"value":32}
+  end:u64 = int.add.wrap(id,width)
+  jump check(r,id,obs,end)
+block check(cr:readbuf,ci:u64,co:u64,ce:u64)
+  i:usize = int.cast(ci) {"mode":"wrap"}
+  o:usize = int.cast(co) {"mode":"wrap"}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u8 = const() {"value":4}
+  mask:u8 = const() {"value":15}
+  raw:u8 = buffer.load(cr,i)
+  high:u8 = int.shr.checked(raw,four)
+  low:u8 = bit.and(raw,mask)
+  oh_at:u64 = int.add.wrap(co,one)
+  ol:usize = int.cast(oh_at) {"mode":"wrap"}
+  first:u8 = buffer.load(cr,o)
+  second:u8 = buffer.load(cr,ol)
+  nine:u8 = const() {"value":9}
+  digit:u8 = const() {"value":48}
+  letter:u8 = const() {"value":87}
+  high_is_digit:bool = compare.le(high,nine)
+  low_is_digit:bool = compare.le(low,nine)
+  high_bias:u8 = select(high_is_digit,digit,letter)
+  low_bias:u8 = select(low_is_digit,digit,letter)
+  want_first:u8 = int.add.wrap(high,high_bias)
+  want_second:u8 = int.add.wrap(low,low_bias)
+  first_ok:bool = compare.eq(first,want_first)
+  second_ok:bool = compare.eq(second,want_second)
+  matches:bool = bool.and(first_ok,second_ok)
+  next_id:u64 = int.add.wrap(ci,one)
+  next_obs:u64 = int.add.wrap(co,two)
+  branch matches next(cr,next_id,next_obs,ce) wrong()
+block next(nr:readbuf,ni:u64,no:u64,ne:u64)
+  more:bool = compare.lt(ni,ne)
+  branch more check(nr,ni,no,ne) success()
+block wrong()
+  no_match:bool = const() {"value":false}
+  ret(no_match)
+block success()
+  matched:bool = const() {"value":true}
+  ret(matched)
+end
+
+fn hrp_word(r:readbuf,at:u64,width:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64,width:u64)
+  z:u64 = const() {"value":0}
+  jump next(r,at,width,z,z)
+block next(nr:readbuf,na:u64,nw:u64,ni:u64,nv:u64)
+  more:bool = compare.lt(ni,nw)
+  branch more load(nr,na,nw,ni,nv) done(nv)
+block load(lr:readbuf,la:u64,lw:u64,li:u64,lv:u64)
+  off:u64 = int.add.wrap(la,li)
+  i:usize = int.cast(off) {"mode":"wrap"}
+  byte:u8 = buffer.load(lr,i)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(li,eight)
+  shifted:u64 = int.shl.checked(wide,shift)
+  joined:u64 = bit.or(lv,shifted)
+  one:u64 = const() {"value":1}
+  next_i:u64 = int.add.wrap(li,one)
+  jump next(lr,la,lw,next_i,joined)
+block done(value:u64)
+  ret(value)
+end
