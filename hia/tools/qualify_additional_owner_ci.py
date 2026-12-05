@@ -234,7 +234,7 @@ def peer_summary(report, independent):
     need(report.get("schema") == "trnm.hia.peer-unix-qualification.v1"
          and report.get("status") == "PASS" and report.get("source_inputs_stable") is True
          and report.get("retained_original_tests", {}).get("outer_tests") == 121
-         and report.get("integrity_controls", {}).get("count") == 18
+         and report.get("integrity_controls", {}).get("count") == 20
          and set(report.get("groups", {})) == {"codec", "client", "client-owner", "cli", "daemon",
                                                "storage-faults", "syscall-faults"}
          and independent.get("status") == "PASS", "Incomplete actual Peer Unix gate")

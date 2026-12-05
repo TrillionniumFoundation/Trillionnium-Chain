@@ -118,7 +118,7 @@ class RustOracle:
         self.isolated = self.output / 'isolated-source'
         self.isolated.mkdir(mode=0o700)
         sys.path.insert(0, str(self.repository))
-        from hia.platform.transport_request.rust_oracle import command
+        from hia.platform.transport_request.rust_oracle import command, copy_original_embedded_inputs
         self.command = command
         self.command_source = self.repository / 'hia/platform/transport_request/rust_oracle.py'
         self.command_bytes = self.command_source.read_bytes()
@@ -137,6 +137,7 @@ class RustOracle:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(raw)
                 self.sources[relative.as_posix()] = {'bytes': len(raw), 'sha256': digest(raw)}
+        copy_original_embedded_inputs(self.repository, self.isolated, self.sources)
         original_lib = self.isolated / LIB
         self.original_lib = original_lib.read_bytes()
         if b'mod hia_settings_reference' in self.original_lib:

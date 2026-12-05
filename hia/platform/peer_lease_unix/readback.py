@@ -9,9 +9,11 @@ import re
 import stat
 import struct
 import sys
+import tomllib
 
 from .build import ROOT, HERE, EXECUTABLES, IMAGES, identity, need, source_capture, cargo_configuration
-from .original_build import TEST_COUNTS, PROFILE, cargo_events, completed_original_tests
+from .original_build import (TEST_COUNTS, PROFILE, ORIGINAL_WORKSPACE_PACKAGES,
+    MIGRATION_AUXILIARY_PACKAGES, cargo_events, completed_original_tests)
 from .process import MAX_PROCESS_OBSERVATIONS
 from scripts import w1_owned_process_collector_v1 as owned
 
@@ -174,6 +176,52 @@ def processes(root, expected_rows):
     return {row["name"]: row for row in rows}
 
 
+def workspace_readback(metadata, portability, manifest):
+    """Independently reconstruct the retained/auxiliary roster from raw Cargo output."""
+    groups = (ORIGINAL_WORKSPACE_PACKAGES, MIGRATION_AUXILIARY_PACKAGES)
+    names = (*groups[0], *groups[1])
+    need(len(groups[0]) == 26 and len(groups[1]) == 2 and len(set(names)) == 28,
+         "Expected original package identities changed")
+    expected_members = {"crates/" + name for name in names}
+    declarations = manifest.get("workspace", {}).get("members", [])
+    need(isinstance(declarations, list) and len(declarations) == 28
+         and set(declarations) == expected_members, "Captured Cargo workspace declaration changed")
+    ownership = portability.get("packages", [])
+    need(portability.get("schema") == "trnm-portability-inventory-v1"
+         and isinstance(ownership, list) and len(ownership) == 28,
+         "Captured ownership roster is incomplete")
+    for name in names:
+        matches = [row for row in ownership if row.get("package") == name]
+        need(len(matches) == 1 and matches[0].get("path") == "trillionnium/crates/" + name
+             and matches[0].get("migration_auxiliary", False) is (name in groups[1]),
+             "Original/auxiliary ownership identity was substituted")
+    members = metadata.get("workspace_members", [])
+    packages = metadata.get("packages", [])
+    need(metadata.get("version") == 1
+         and metadata.get("workspace_root") == str(ROOT / "trillionnium")
+         and isinstance(members, list) and len(members) == 28
+         and all(isinstance(value, str) for value in members)
+         and len(set(members)) == 28 and isinstance(packages, list),
+         "Actual complete Cargo membership is missing or duplicated")
+    ids = [row.get("id") for row in packages]
+    need(all(isinstance(value, str) for value in ids) and len(ids) == len(set(ids)),
+         "Actual Cargo package identities are malformed or duplicated")
+    expected_ids = {}
+    for name in names:
+        directory = ROOT / "trillionnium/crates" / name
+        member = "path+" + directory.as_uri() + "#0.1.0"
+        matches = [row for row in packages if row.get("id") == member]
+        need(member in members and len(matches) == 1
+             and matches[0].get("name") == name and matches[0].get("source") is None
+             and matches[0].get("version") == "0.1.0"
+             and matches[0].get("manifest_path") == str(directory / "Cargo.toml"),
+             "An original or auxiliary Cargo package was replaced")
+        expected_ids[name] = member
+    need(set(expected_ids.values()) == set(members), "Unexpected workspace package identity")
+    return {"original_packages": list(groups[0]), "migration_auxiliary_packages": list(groups[1]),
+            "package_ids": dict(sorted(expected_ids.items()))}
+
+
 def original_readback(root, value):
     need(value.get("schema") == "trnm.hia.peer-unix-original.v1" and value.get("status") == "PASS"
          and value.get("reused_prior_execution") is False and value.get("source_inputs_stable") is True
@@ -209,9 +257,12 @@ def original_readback(root, value):
     for name, command in commands.items():
         need(rows[name]["argv"] == command, "Original command changed: " + name)
     metadata = document(root / "processes/complete-cargo-graph/stdout.raw")
-    need(len(metadata["workspace_members"]) == 26
+    observed_roster = workspace_readback(metadata,
+        document(ROOT / "config/portability-inventory-v1.json"),
+        tomllib.loads((ROOT / "trillionnium/Cargo.toml").read_text()))
+    need(observed_roster == value.get("workspace_roster")
          and identity(json.dumps(metadata, sort_keys=True).encode()) == value["cargo_graph"],
-         "The unchanged complete 26-package Cargo graph was substituted")
+         "The complete original/auxiliary Cargo graph was substituted")
     version = (root / "processes/rust-version/stdout.raw").read_bytes()
     need(b"release: 1.95.0\n" in version and b"host: x86_64-unknown-linux-gnu\n" in version,
          "Original pinned Rust release or host changed")
@@ -303,10 +354,10 @@ def integrity_readback(output, row):
     from . import test_qualification
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(test_qualification.QualificationControls)
     names = [test.id() for test in suite]
-    need(len(names) == len(set(names)) == 18, "Integrity control source roster changed")
+    need(len(names) == len(set(names)) == 20, "Integrity control source roster changed")
     raw = (output / "observations/integrity-controls/stderr.raw").read_text()
     actual = re.findall(r"^test_[a-z0-9_]+ \(([^()]+)\) \.\.\. ok$", raw, re.M)
-    need(actual == names and len(re.findall(r"^Ran 18 tests in [0-9.]+s$", raw, re.M)) == 1
+    need(actual == names and len(re.findall(r"^Ran 20 tests in [0-9.]+s$", raw, re.M)) == 1
          and raw.endswith("\nOK\n") and row["argv"] == [sys.executable, "-B", "-m", "unittest", "-v",
              "hia.platform.peer_lease_unix.test_qualification"]
          and row["wall_limit_seconds"] == 30, "Complete actual integrity controls did not execute")

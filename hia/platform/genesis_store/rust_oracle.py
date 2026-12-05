@@ -45,6 +45,7 @@ EXPLICIT_INPUTS = (
     "hia/platform/build.py", "hia/tools/toolchain.py", "hia/components.json",
     "hia/tests/native_support.py", "hia/toolchain.lock.json",
     "hia/qualification/compiler-binding.json",
+    "hia/platform/transport_request/rust_oracle.py",
 )
 CONFIGURATION_INPUTS = frozenset({
     "config/pon/devnet-v1.json", "config/pon/ledger-v1.json",
@@ -285,6 +286,28 @@ def original_manifest(repository):
                     continue
                 relative = (Path(current) / name).relative_to(repository).as_posix()
                 found[relative] = file_identity(canonical_path(repository, relative))
+    # Independently read the retained inventory's actual compile-time literals.
+    # Keep this reader standalone: no builder/helper import before admission.
+    inventory = "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+    if inventory in found:
+        raw = canonical_path(repository, inventory).read_bytes()
+        entries = re.findall(
+            rb'\(\s*"([^"\\\r\n]+)"\s*,\s*include_bytes!\s*\(\s*concat!\s*\('
+            rb'\s*env!\s*\(\s*"CARGO_MANIFEST_DIR"\s*\)\s*,\s*'
+            rb'"/../../../([^"\\\r\n]+)"\s*\)\s*\)\s*,\s*\)', raw)
+        need(len(entries) == len(re.findall(rb'\binclude_bytes!\s*\(', raw)),
+             "Unsupported original embedded include expression")
+        labels = set()
+        for label, target in entries:
+            name = label.decode("utf-8")
+            need(label == target and name not in labels, "Ambiguous original embedded input")
+            labels.add(name)
+            path = canonical_path(repository, name)
+            value = file_identity(path)
+            need(name not in found or found[name] == value, "Original embedded input changed")
+            found[name] = value
+        need(file_identity(canonical_path(repository, inventory)) == found[inventory],
+             "Original embedded inventory changed")
     need({"trillionnium/Cargo.lock", "trillionnium/Cargo.toml", STORE} <= set(found),
          "Complete original Cargo/store source is absent")
     return dict(sorted(found.items()))

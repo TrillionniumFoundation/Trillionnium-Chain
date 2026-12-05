@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 import re
 import shutil
+import tomllib
 import traceback
 
-from .build import ROOT, HERE, identity, need, cargo_configuration
+from .build import ROOT, HERE, capture, identity, need, cargo_configuration
 from .process import Processes
 
 PACKAGE = ROOT / "trillionnium/crates/trnm-peer-lease"
@@ -16,6 +17,16 @@ PROFILE = {"debug_assertions": True, "debuginfo": 2, "opt_level": "0",
            "overflow_checks": True, "test": False}
 ADAPTERS = {"daemon": "daemon_reference.rs", "client": "client_reference.rs",
             "client-owner": "client_owner_reference.rs", "codec": "codec_reference.rs"}
+ORIGINAL_WORKSPACE_PACKAGES = (
+    "trnm-audit-events", "trnm-bench", "trnm-checkpoint-store", "trnm-checkpoint-types",
+    "trnm-control-plane", "trnm-crypto-primitives", "trnm-data-availability",
+    "trnm-escrow-vault", "trnm-executor", "trnm-governance-guard", "trnm-mempool",
+    "trnm-mvcc-fee", "trnm-oracle", "trnm-peer-lease", "trnm-pon-node", "trnm-protocol",
+    "trnm-release-bundle", "trnm-research-protocol", "trnm-service-settlement",
+    "trnm-sqlite-io-boundary", "trnm-state-import", "trnm-task-kernel", "trnm-transport",
+    "trnm-types", "trnm-verification-profiles", "trnm-worker-agent",
+)
+MIGRATION_AUXILIARY_PACKAGES = ("trnm-w1-tile-bridge", "trnm-worker-task-state-boundary")
 TEST_COUNTS = {
     "trnm_peer_lease": 97,
     "trnm-peer-lease-daemon": 0,
@@ -29,6 +40,65 @@ TEST_COUNTS = {
     "payload_replay_recovery_process": 2,
     "payload_replay_recovery_process_matrix": 3,
 }
+
+
+def workspace_roster(metadata, portability, manifest):
+    """Bind all retained packages and the two explicit migration ABI crates.
+
+    The original package denominator stays 26. The admitted auxiliary crates
+    have independent identities; a same-size replacement, arbitrary extra
+    package, or a relabelled original package cannot satisfy this check.
+    """
+    originals = set(ORIGINAL_WORKSPACE_PACKAGES)
+    auxiliaries = set(MIGRATION_AUXILIARY_PACKAGES)
+    expected = originals | auxiliaries
+    need(len(originals) == 26 and len(auxiliaries) == 2 and not originals & auxiliaries,
+         "Invalid declared original/auxiliary package partition")
+    declared = manifest.get("workspace", {}).get("members", [])
+    need(isinstance(declared, list) and len(declared) == len(expected)
+         and set(declared) == {"crates/" + name for name in expected},
+         "Workspace manifest does not retain the exact package roster")
+    entries = portability.get("packages", [])
+    need(portability.get("schema") == "trnm-portability-inventory-v1"
+         and isinstance(entries, list) and len(entries) == len(expected),
+         "Complete original and auxiliary ownership inventory required")
+    seen = set()
+    for entry in entries:
+        name = entry.get("package")
+        need(name in expected and name not in seen
+             and entry.get("path") == "trillionnium/crates/" + name
+             and entry.get("migration_auxiliary", False) is (name in auxiliaries),
+             "Package ownership or original/auxiliary classification changed")
+        seen.add(name)
+    need(seen == expected, "Original ownership inventory is incomplete")
+    members = metadata.get("workspace_members", [])
+    packages = metadata.get("packages", [])
+    need(metadata.get("version") == 1
+         and metadata.get("workspace_root") == str(ROOT / "trillionnium")
+         and isinstance(members, list) and all(isinstance(value, str) for value in members)
+         and len(members) == len(set(members)) == len(expected)
+         and isinstance(packages, list), "Actual Cargo workspace is missing or substituted")
+    by_id = {}
+    for package in packages:
+        package_id = package.get("id")
+        need(isinstance(package_id, str) and package_id not in by_id,
+             "Duplicate or malformed actual Cargo package identity")
+        by_id[package_id] = package
+    observed = {}
+    for member in members:
+        package = by_id.get(member, {})
+        name = package.get("name")
+        need(name in expected and name not in observed, "Retained Cargo package is missing or replaced")
+        directory = ROOT / "trillionnium/crates" / name
+        need(package.get("source") is None and package.get("version") == "0.1.0"
+             and package.get("manifest_path") == str(directory / "Cargo.toml")
+             and member == "path+" + directory.as_uri() + "#0.1.0",
+             "Cargo workspace package origin, version or manifest was substituted")
+        observed[name] = member
+    need(set(observed) == expected, "The complete original Cargo roster changed")
+    return {"original_packages": list(ORIGINAL_WORKSPACE_PACKAGES),
+            "migration_auxiliary_packages": list(MIGRATION_AUXILIARY_PACKAGES),
+            "package_ids": dict(sorted(observed.items()))}
 
 
 def cargo_events(raw):
@@ -116,7 +186,9 @@ class Original:
             args = ["--offline", "--locked", "--manifest-path", ROOT / "trillionnium/Cargo.toml"]
             metadata = json.loads(self.stage("complete-cargo-graph",
                 [tools["cargo"], "metadata", *args, "--all-features", "--format-version", "1"], 60))
-            need(len(metadata["workspace_members"]) == 26, "The original 26-package Cargo graph changed")
+            self.report["workspace_roster"] = workspace_roster(metadata,
+                json.loads(capture(ROOT / "config/portability-inventory-v1.json")),
+                tomllib.loads(capture(ROOT / "trillionnium/Cargo.toml").decode()))
             self.report["cargo_graph"] = identity(json.dumps(metadata, sort_keys=True).encode())
             raw = self.stage("retained-original-tests", [tools["cargo"], "test", *args,
                 "-p", "trnm-peer-lease", "--all-features", "--no-fail-fast", "--target-dir",

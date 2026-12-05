@@ -10,6 +10,7 @@ import sys
 
 from hia.platform.build import Build as PinnedBuild, inspect_executable, sha256
 from hia.tools.toolchain import compose_source
+from hia.platform.transport_request.rust_oracle import original_embedded_inputs
 
 HIA = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,7 @@ def original_manifest(repository: Path) -> dict:
                 raise ValueError("Original source contains a symlink: " + str(relative))
             if path.is_file():
                 result[relative.as_posix()] = file_identity(path)
+    result.update(original_embedded_inputs(repository))
     if "trillionnium/Cargo.lock" not in result:
         raise ValueError("Missing original Cargo graph")
     return result

@@ -50,7 +50,7 @@ class RustOracle:
         sys.path.insert(0, str(self.repository))
         # Reuse the qualified process/timeout receipt helper, including its
         # already-exited cleanup race handling. No original grammar is reused.
-        from hia.platform.transport_request.rust_oracle import command
+        from hia.platform.transport_request.rust_oracle import command, copy_original_embedded_inputs
         self.command = command
         self.command_source = self.repository / 'hia/platform/transport_request/rust_oracle.py'
         self.command_bytes = self.command_source.read_bytes()
@@ -69,6 +69,7 @@ class RustOracle:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(raw)
                 self.sources[relative.as_posix()] = {'bytes': len(raw), 'sha256': digest(raw)}
+        copy_original_embedded_inputs(self.repository, self.isolated, self.sources)
         store = self.isolated / STORE
         self.original_store = store.read_bytes()
         if b'mod hia_delta_reference' in self.original_store:

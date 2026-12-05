@@ -34,11 +34,11 @@ class AdditionalOwnerBinding(unittest.TestCase):
     def test_peer_requires_all_runtime_controls_and_every_named_group(self):
         report = {"schema": "trnm.hia.peer-unix-qualification.v1", "status": "PASS",
                   "source_inputs_stable": True, "retained_original_tests": {"outer_tests": 121},
-                  "integrity_controls": {"count": 18},
+                  "integrity_controls": {"count": 20},
                   "groups": dict.fromkeys(("codec", "client", "client-owner", "cli", "daemon",
                                             "storage-faults", "syscall-faults"), {})}
         binding.peer_summary(report, {"status": "PASS"})
-        for obsolete_count in (13, 14, 17, 19):
+        for obsolete_count in (13, 14, 17, 18, 19, 21):
             changed = copy.deepcopy(report)
             changed["integrity_controls"]["count"] = obsolete_count
             with self.subTest(count=obsolete_count), self.assertRaises(ValueError):

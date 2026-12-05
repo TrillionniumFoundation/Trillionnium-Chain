@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -29,6 +30,86 @@ ORIGINAL_TESTS = (
     "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline",
 )
 MARKER = "HIA_TRANSPORT_ORACLE:"
+EMBEDDED_INVENTORY = "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+ORIGINAL_ROOTS = frozenset(("trillionnium", "config", "formal"))
+
+
+def original_embedded_inputs(repository: Path) -> dict:
+    """Capture external include_bytes inputs from this original source tree.
+
+    The retained Node's source inventory is itself compiled by its lib tests.
+    Its literal HIA inputs are data dependencies even with the optional native
+    features disabled. Historical trees without those entries retain their
+    original closure; current bytes are never inserted into an old oracle.
+    """
+    repository = Path(repository).absolute()
+    if repository.resolve(strict=True) != repository:
+        raise ValueError("Symlinked original embedded source root")
+
+    def source(name):
+        relative = Path(name)
+        if (not name or relative.is_absolute() or ".." in relative.parts
+                or relative.as_posix() != name or "\\" in name or "\0" in name):
+            raise ValueError("Noncanonical original embedded input: " + name)
+        path = repository
+        for part in relative.parts:
+            path = path / part
+            if path.is_symlink():
+                raise ValueError("Symlinked original embedded input: " + name)
+        if not path.is_file():
+            raise ValueError("Missing original embedded input: " + name)
+        return path
+
+    inventory = repository
+    for part in Path(EMBEDDED_INVENTORY).parts:
+        inventory = inventory / part
+        if inventory.is_symlink():
+            raise ValueError("Symlinked original embedded input: " + EMBEDDED_INVENTORY)
+    if not inventory.exists() and not inventory.is_symlink():
+        return {}
+    inventory = source(EMBEDDED_INVENTORY)
+    raw = inventory.read_bytes()
+    pattern = re.compile(
+        rb'\(\s*"([^"\\\r\n]+)"\s*,\s*include_bytes!\s*\(\s*concat!\s*\('
+        rb'\s*env!\s*\(\s*"CARGO_MANIFEST_DIR"\s*\)\s*,\s*'
+        rb'"/../../../([^"\\\r\n]+)"\s*\)\s*\)\s*,\s*\)')
+    entries = pattern.findall(raw)
+    if len(entries) != len(re.findall(rb'\binclude_bytes!\s*\(', raw)):
+        raise ValueError("Unsupported original embedded include expression")
+    rows, seen = {}, set()
+    for label_bytes, target_bytes in entries:
+        label, target = label_bytes.decode("utf-8"), target_bytes.decode("utf-8")
+        if label != target or label in seen:
+            raise ValueError("Ambiguous original embedded input: " + label)
+        seen.add(label)
+        # Validate the literal even when the complete original roots already
+        # capture it. The path in the label must be the actual compiled path.
+        path = source(label)
+        if Path(label).parts[0] not in ORIGINAL_ROOTS:
+            data = path.read_bytes()
+            rows[label] = {"bytes": len(data), "sha256": sha256(data)}
+    if inventory.read_bytes() != raw:
+        raise ValueError("Original embedded source inventory changed during capture")
+    return dict(sorted(rows.items()))
+
+
+def copy_original_embedded_inputs(repository: Path, isolated: Path, sources: dict) -> None:
+    """Extend the same before/after source manifest and isolated Cargo tree."""
+    for relative, expected in original_embedded_inputs(repository).items():
+        if relative in sources:
+            raise ValueError("Duplicate original embedded source: " + relative)
+        raw = (repository / relative).read_bytes()
+        if {"bytes": len(raw), "sha256": sha256(raw)} != expected:
+            raise ValueError("Original embedded source changed before copy: " + relative)
+        destination = isolated
+        for part in Path(relative).parts:
+            destination = destination / part
+            if destination.is_symlink():
+                raise ValueError("Symlinked isolated embedded input: " + relative)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("xb") as stream:
+            stream.write(raw)
+        sources[relative] = expected
 
 
 def command(argv, cwd: Path, output: Path, label: str, *, env=None, timeout=180):
@@ -100,6 +181,7 @@ class RustOracle:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(raw)
                 self.sources[relative.as_posix()] = {"bytes": len(raw), "sha256": sha256(raw)}
+        copy_original_embedded_inputs(repository, self.isolated, self.sources)
         ingress = self.isolated / INGRESS
         original = ingress.read_bytes()
         if b"mod hia_authenticated_request_oracle" in original:

@@ -4,6 +4,7 @@ import argparse,hashlib,json,os,re,struct,sys
 from pathlib import Path
 from hia.platform.build import Build as PinnedBuild,inspect_executable,sha256,INPUTS as PINNED_INPUTS
 from hia.tools.toolchain import compose_source
+from hia.platform.transport_request.rust_oracle import original_embedded_inputs
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 HIA=ROOT/"hia"
@@ -26,6 +27,7 @@ def original_manifest(repository):
             if any(p in SKIP for p in relative.parts):continue
             need(not path.is_symlink(),"Original symlink "+str(relative))
             if path.is_file():result[relative.as_posix()]=file_identity(path)
+    result.update(original_embedded_inputs(repository))
     need("trillionnium/Cargo.lock" in result,"Original Cargo graph absent")
     return result
 def unique_keys(pairs):
@@ -52,7 +54,8 @@ def source_manifest(repository):
         if path.is_file() and path.suffix in {".py",".rs",".json",".hepta",".md"}:capture(path)
     for name in ("hia/platform/build.py","hia/tools/toolchain.py","hia/components.json",
                  "hia/tests/native_support.py","hia/toolchain.lock.json",
-                 "hia/qualification/compiler-binding.json"):
+                 "hia/qualification/compiler-binding.json",
+                 "hia/platform/transport_request/rust_oracle.py"):
         capture(repository/name)
     for name in PINNED_INPUTS:capture(repository/"hia"/name)
     configuration=json.loads((owned/"source-inputs.json").read_bytes(),object_pairs_hook=unique_keys)

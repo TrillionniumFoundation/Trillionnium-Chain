@@ -13,10 +13,11 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 import unittest
 from unittest.mock import patch
 
-from . import build, process, readback
+from . import build, original_build, process, readback
 from .original_build import TEST_COUNTS, completed_original_tests, cargo_events
 
 
@@ -45,6 +46,87 @@ class QualificationControls(unittest.TestCase):
     def runner(self):
         return process.Processes(self.root / "processes", build.ROOT,
                                  {"PATH": os.environ["PATH"]}, lambda: None)
+
+    def workspace_fixture(self):
+        """Synthetic metadata controls; the full qualifier executes actual Cargo."""
+        names = (*original_build.ORIGINAL_WORKSPACE_PACKAGES,
+                 *original_build.MIGRATION_AUXILIARY_PACKAGES)
+        packages = []
+        for name in names:
+            directory = build.ROOT / "trillionnium/crates" / name
+            packages.append({"name": name, "version": "0.1.0", "source": None,
+                "manifest_path": str(directory / "Cargo.toml"),
+                "id": "path+" + directory.as_uri() + "#0.1.0"})
+        metadata = {"version": 1, "workspace_root": str(build.ROOT / "trillionnium"),
+                    "packages": packages, "workspace_members": [row["id"] for row in packages]}
+        portability = json.loads((build.ROOT / "config/portability-inventory-v1.json").read_bytes())
+        manifest = tomllib.loads((build.ROOT / "trillionnium/Cargo.toml").read_text())
+        return metadata, portability, manifest
+
+    def test_original_workspace_preserves_twenty_six_and_two_named_auxiliaries(self):
+        metadata, portability, manifest = self.workspace_fixture()
+        first = original_build.workspace_roster(metadata, portability, manifest)
+        self.assertEqual(len(first["original_packages"]), 26)
+        self.assertEqual(first["migration_auxiliary_packages"],
+                         ["trnm-w1-tile-bridge", "trnm-worker-task-state-boundary"])
+        self.assertEqual(len(first["package_ids"]), 28)
+        self.assertEqual(first, readback.workspace_readback(metadata, portability, manifest))
+        metadata["workspace_members"].reverse()
+        metadata["packages"].reverse()
+        portability["packages"].reverse()
+        manifest["workspace"]["members"].reverse()
+        self.assertEqual(first, original_build.workspace_roster(metadata, portability, manifest))
+        self.assertEqual(first, readback.workspace_readback(metadata, portability, manifest))
+
+    def test_original_workspace_rejects_replacement_origin_and_auxiliary_relabelling(self):
+        fixture = self.workspace_fixture()
+        changes = {}
+
+        def altered(label, edit):
+            value = copy.deepcopy(fixture)
+            edit(*value)
+            changes[label] = value
+
+        altered("missing-original", lambda m, p, w: m["workspace_members"].pop(0))
+        altered("duplicate-member", lambda m, p, w: m["workspace_members"].__setitem__(0, m["workspace_members"][1]))
+        altered("missing-auxiliary", lambda m, p, w: m["workspace_members"].pop())
+        altered("duplicate-package-id", lambda m, p, w: m["packages"].append(copy.deepcopy(m["packages"][0])))
+        altered("foreign-workspace", lambda m, p, w: m.__setitem__("workspace_root", "/tmp/foreign"))
+        altered("foreign-manifest", lambda m, p, w: m["packages"][0].__setitem__("manifest_path", "/tmp/Cargo.toml"))
+        altered("registry-substitution", lambda m, p, w: m["packages"][0].__setitem__("source", "registry+https://example.invalid"))
+        altered("changed-version", lambda m, p, w: m["packages"][0].__setitem__("version", "0.2.0"))
+        altered("renamed-original", lambda m, p, w: m["packages"][0].__setitem__("name", "trnm-replacement"))
+        altered("dropped-ownership", lambda m, p, w: p["packages"].pop(0))
+        altered("duplicate-ownership", lambda m, p, w: p["packages"].__setitem__(0, copy.deepcopy(p["packages"][1])))
+        altered("foreign-ownership-path", lambda m, p, w: p["packages"][0].__setitem__("path", "external/path"))
+        altered("original-relabelled-auxiliary", lambda m, p, w: p["packages"][0].__setitem__("migration_auxiliary", True))
+        altered("auxiliary-relabelled-original", lambda m, p, w: next(row for row in p["packages"]
+            if row["package"] == "trnm-w1-tile-bridge").pop("migration_auxiliary"))
+        altered("nonboolean-auxiliary", lambda m, p, w: next(row for row in p["packages"]
+            if row["package"] == "trnm-worker-task-state-boundary").__setitem__("migration_auxiliary", 1))
+        altered("changed-manifest-roster", lambda m, p, w: w["workspace"]["members"].__setitem__(0, "crates/foreign"))
+        altered("duplicate-manifest-member", lambda m, p, w: w["workspace"]["members"].__setitem__(0, w["workspace"]["members"][1]))
+        # Even a self-consistent replacement across all three supplied records
+        # cannot exchange an original package for an arbitrary 28th member.
+        def replace_original(metadata, portability, manifest):
+            old = original_build.ORIGINAL_WORKSPACE_PACKAGES[0]
+            new = "trnm-unreviewed-replacement"
+            package = next(row for row in metadata["packages"] if row["name"] == old)
+            old_id = package["id"]
+            directory = build.ROOT / "trillionnium/crates" / new
+            package.update(name=new, id="path+" + directory.as_uri() + "#0.1.0",
+                           manifest_path=str(directory / "Cargo.toml"))
+            metadata["workspace_members"][metadata["workspace_members"].index(old_id)] = package["id"]
+            owner = next(row for row in portability["packages"] if row["package"] == old)
+            owner.update(package=new, path="trillionnium/crates/" + new)
+            members = manifest["workspace"]["members"]
+            members[members.index("crates/" + old)] = "crates/" + new
+        altered("consistent-same-count-replacement", replace_original)
+        for name, values in changes.items():
+            for observer in (original_build.workspace_roster, readback.workspace_readback):
+                with self.subTest(change=name, observer=observer.__name__):
+                    with self.assertRaises(ValueError):
+                        observer(*values)
 
     @contextmanager
     def source_fixture(self):
@@ -346,20 +428,21 @@ class QualificationControls(unittest.TestCase):
                         {**value, "cases": [value["cases"][0]] * 299}):
             with self.assertRaises(ValueError):
                 readback.named_group(self.root, "client", changed, {}, {})
-        # Reader-only fixture: require all 18 current control names, and keep
-        # the prior 14-method transcript as a refusal rather than a PASS.
+        # Reader-only fixture: require all 20 current control names, and keep
+        # prior 14/18-method transcripts as refusals rather than a PASS.
         names = [test.id() for test in unittest.defaultTestLoader.loadTestsFromTestCase(type(self))]
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 20)
         stderr = self.root / "observations/integrity-controls/stderr.raw"
         stderr.parent.mkdir(parents=True)
         lines = [name.rsplit(".", 1)[1] + " (" + name + ") ... ok" for name in names]
-        raw = "\n".join(lines) + "\n\nRan 18 tests in 0.01s\n\nOK\n"
+        raw = "\n".join(lines) + "\n\nRan 20 tests in 0.01s\n\nOK\n"
         row = {"argv": [sys.executable, "-B", "-m", "unittest", "-v",
                         "hia.platform.peer_lease_unix.test_qualification"], "wall_limit_seconds": 30}
         stderr.write_text(raw)
-        self.assertEqual(readback.integrity_readback(self.root, row)["count"], 18)
-        for changed in (raw.replace("Ran 18 tests", "Ran 14 tests"),
-                        "\n".join(lines[:14]) + "\n\nRan 14 tests in 0.01s\n\nOK\n"):
+        self.assertEqual(readback.integrity_readback(self.root, row)["count"], 20)
+        for changed in (raw.replace("Ran 20 tests", "Ran 14 tests"),
+                        "\n".join(lines[:14]) + "\n\nRan 14 tests in 0.01s\n\nOK\n",
+                        "\n".join(lines[:18]) + "\n\nRan 18 tests in 0.01s\n\nOK\n"):
             stderr.write_text(changed)
             with self.assertRaises(ValueError):
                 readback.integrity_readback(self.root, row)

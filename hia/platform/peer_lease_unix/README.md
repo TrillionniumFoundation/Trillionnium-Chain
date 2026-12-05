@@ -63,6 +63,13 @@ two explicit nested child re-executions; those children do not increase the
 outer count. Eleven actual test executable rosters and all four original public
 observers are bound to their Cargo artifacts and complete debug profile.
 
+Workspace admission keeps the exact 26 original package identities and the two
+explicit migration auxiliaries, `trnm-w1-tile-bridge` and
+`trnm-worker-task-state-boundary`. Each member must match its local manifest,
+version, Cargo package ID and ownership classification. The complete locked
+Cargo graph is still retained and independently read back; accepting these two
+auxiliaries does not retire or replace an original package.
+
 The independent reader requires these complete finite observation rosters:
 
 | Group | Required actual observations |
@@ -74,7 +81,7 @@ The independent reader requires these complete finite observation rosters:
 | Daemon API | All 18 original histories plus 6 idempotent capacity histories and 2 actual-target deadline observations |
 | Filesystem faults | 9 paired histories |
 | Syscall faults | 1 actual-target probe and 29 fault injections |
-| Qualification integrity | 18 controls, including actual escaped-session cleanup, live rebinding identity, complete source rechecks and deadline evidence refusals |
+| Qualification integrity | 20 controls, including actual escaped-session cleanup, live rebinding identity, complete source rechecks, exact original/auxiliary Cargo identities and deadline evidence refusals |
 
 The rebound-path fixture holds the previous socket inode with an actual
 `O_PATH | O_NOFOLLOW | O_CLOEXEC` descriptor until the replacement is bound.

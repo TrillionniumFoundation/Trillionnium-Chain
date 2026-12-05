@@ -19,7 +19,7 @@ sys.path.insert(0, str(REPOSITORY))
 from hia.platform.host_resource.build import source_manifest
 from hia.platform.host_resource.qualify import qualify
 from hia.platform.host_resource.cases import corpus_bytes
-from hia.platform.transport_request.rust_oracle import command
+from hia.platform.transport_request.rust_oracle import command, original_embedded_inputs
 from hia.platform.build import source_manifest as platform_source_manifest
 
 HOST = 'trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs'
@@ -104,6 +104,7 @@ def original_manifest(repository: Path) -> dict:
             require(not path.is_symlink(), 'Symlinked original input: ' + str(relative))
             if path.is_file():
                 rows[relative.as_posix()] = identity(path)
+    rows.update(original_embedded_inputs(repository))
     require(all(path in rows for path in (HOST, RESOURCE, 'trillionnium/Cargo.toml', 'trillionnium/Cargo.lock')),
             'Incomplete original Host/Cargo source set')
     return rows

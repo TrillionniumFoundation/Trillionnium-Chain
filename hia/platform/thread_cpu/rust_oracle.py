@@ -21,7 +21,7 @@ import tomllib
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from hia.platform.build import source_manifest as platform_source_manifest
-from hia.platform.transport_request.rust_oracle import command
+from hia.platform.transport_request.rust_oracle import command, original_embedded_inputs
 from .build import source_manifest,ADAPTER_BYTES,ADAPTER_SHA256
 from .cases import corpus
 from .native_io import frame,FIELDS,need
@@ -174,6 +174,7 @@ def original_manifest(repository):
             need(not path.is_symlink(),'Symlinked original input')
             if path.is_file():
                 result[relative.as_posix()]=identity(path)
+    result.update(original_embedded_inputs(repository))
     listed=subprocess.run(['git','-C',str(repository),'ls-tree','-r','--name-only','-z',
         'HEAD','--','trillionnium','config','formal'],check=True,capture_output=True,timeout=20).stdout
     tracked={name.decode() for name in listed.split(b'\0') if name}

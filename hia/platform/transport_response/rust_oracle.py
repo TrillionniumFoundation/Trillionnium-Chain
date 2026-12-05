@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 
 from hia.platform.build import sha256, write_json
-from hia.platform.transport_request.rust_oracle import command
+from hia.platform.transport_request.rust_oracle import command, copy_original_embedded_inputs
 
 HERE = Path(__file__).resolve().parent
 INGRESS = "trillionnium/crates/trnm-pon-node/src/ingress.rs"
@@ -51,6 +51,7 @@ class RustOracle:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(raw)
                 self.sources[relative.as_posix()] = {"bytes": len(raw), "sha256": sha256(raw)}
+        copy_original_embedded_inputs(repository, self.isolated, self.sources)
         ingress = self.isolated / INGRESS
         self.original_ingress = ingress.read_bytes()
         if b"mod hia_authenticated_response_oracle" in self.original_ingress:

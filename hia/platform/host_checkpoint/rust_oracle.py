@@ -21,7 +21,7 @@ sys.path.insert(0,str(REPOSITORY))
 from hia.platform.host_checkpoint.build import Build
 from hia.platform.host_checkpoint import original_cases
 from hia.platform.host_checkpoint.qualify import Corpus
-from hia.platform.transport_request.rust_oracle import command
+from hia.platform.transport_request.rust_oracle import command, original_embedded_inputs
 
 HOST='trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs'
 RELATIVE='trillionnium/crates/trnm-pon-node/src/host_kernel_parent_relative_tests.rs'
@@ -80,6 +80,7 @@ def original_manifest(repository: Path):
             if any(part in SKIP for part in relative.parts):continue
             require(not path.is_symlink(),'Symlinked original Cargo input: '+str(relative))
             if path.is_file():rows[relative.as_posix()]=identity(path)
+    rows.update(original_embedded_inputs(repository))
     require(all(path in rows for path in (HOST,RELATIVE,'trillionnium/Cargo.toml','trillionnium/Cargo.lock')),
             'Incomplete original Host/Cargo sources')
     return rows
