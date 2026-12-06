@@ -1,0 +1,11 @@
+test_each_cell_accepts_its_exact_input_cap (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_each_cell_accepts_its_exact_input_cap) ... ok
+test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) ... ok
+test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) ... ok
+test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) ... ok
+test_frozen_output_cap_cannot_exceed_the_circuit_budget (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_output_cap_cannot_exceed_the_circuit_budget) ... ok
+test_original_paired_archive_keeps_its_scoped_observation (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_original_paired_archive_keeps_its_scoped_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.095s
+
+OK

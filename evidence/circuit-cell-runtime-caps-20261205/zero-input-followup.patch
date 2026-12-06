@@ -1,0 +1,49 @@
+--- a/scripts/dev_circuit_evaluation.py
++++ b/scripts/dev_circuit_evaluation.py
+@@ -522,7 +522,8 @@
+                 "retained Circuit model message protocol differs")
+         for kind in ("input", "output"):
+             tokens, count = output.get(kind + "_ids"), output.get(kind + "_tokens")
+-            require(type(tokens) is list and type(count) is int and 0 <= count < 2**64
++            require(type(tokens) is list and type(count) is int
++                    and (1 if kind == "input" else 0) <= count < 2**64
+                     and count == len(tokens)
+                     and all(type(token) is int and token >= 0 for token in tokens),
+                     "retained Circuit token count differs")
+--- a/scripts/test_dev_circuit_evaluation.py
++++ b/scripts/test_dev_circuit_evaluation.py
+@@ -411,6 +411,34 @@
+                 self.assertEqual(evaluation.circuit_work_from_rows(prediction, bundle),
+                                  {"model_calls": 2, "input_tokens": 6, "output_tokens": 2})
+ 
++    def test_rehashed_empty_cell_inputs_are_rejected(self):
++        for slot in (0, 1):
++            with self.subTest(slot=slot):
++                prediction, bundle = self.case(slot, {})
++                changes = dict(input_tokens=0, input_ids=[],
++                               input_ids_sha256=evaluation.digest([]))
++                trace = prediction["circuit_trace"]
++                trace["nodes"][slot]["output"].update(changes)
++                if slot == 0:
++                    prediction.update(changes)
++                trace["cost"]["input_tokens"] = sum(
++                    node["output"]["input_tokens"] for node in trace["nodes"])
++                self.assertTrue(trace["nodes"][slot]["output"]["rendered_input"])
++                with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
++                    evaluation.circuit_work_from_rows(prediction, bundle)
++
++    def test_empty_final_output_remains_within_the_original_contract(self):
++        prediction, bundle = self.case(1, {})
++        changes = dict(output_tokens=0, output_ids=[], answer="", eos_seen=False,
++                       hit_output_limit=False, finish_reason="other")
++        trace = prediction["circuit_trace"]
++        trace["nodes"][1]["output"].update(changes)
++        prediction.update(changes)
++        trace["cost"]["output_tokens"] = sum(
++            node["output"]["output_tokens"] for node in trace["nodes"])
++        self.assertEqual(evaluation.circuit_work_from_rows(prediction, bundle),
++                         {"model_calls": 2, "input_tokens": 6, "output_tokens": 1})
++
+     def test_original_paired_archive_keeps_its_scoped_observation(self):
+         report = evaluation.paired_performance(CAPTURE,
+             evaluation.read(CAPTURE / "ADMISSION.json"),

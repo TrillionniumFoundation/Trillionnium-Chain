@@ -1,0 +1,166 @@
+{
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "commit": "d078e4effd39192d3193688c43840a9d37f4509d",
+  "files": [
+    {
+      "path": "scripts/dev_circuit_evaluation.py",
+      "git_blob": "dcaec4e9e2cb7202b8c4c3c38a78047e28a190f8",
+      "bytes": 57509
+    },
+    {
+      "path": "scripts/dev_intake_evaluation.py",
+      "git_blob": "3a291c702db577a4e879ad7890906448f3862e39",
+      "bytes": 14330
+    },
+    {
+      "path": "scripts/dev_loop_identity.py",
+      "git_blob": "8aa4f9d347332d9562c53a554751af4acfce7497",
+      "bytes": 10536
+    },
+    {
+      "path": "scripts/dev_funded_owned_evaluation.py",
+      "git_blob": "3057d3cad05ab659aae2f6fa1a4092b3c24c7ef5",
+      "bytes": 25480
+    },
+    {
+      "path": "scripts/dev_runtime_artifacts.py",
+      "git_blob": "8d8786a9cd98b3a7745c4274337cba3c47787831",
+      "bytes": 10204
+    },
+    {
+      "path": "scripts/dev_evaluation_payment.py",
+      "git_blob": "3c543854b8311bed270b17428d12ff4ee1ab0412",
+      "bytes": 9826
+    },
+    {
+      "path": "scripts/test_dev_circuit_evaluation.py",
+      "git_blob": "c128ab621468db08b5f16fda6f87c36442d3503d",
+      "bytes": 48677
+    },
+    {
+      "path": "scripts/cell_learning_business_join.py",
+      "git_blob": "d6bc0054c0a7acf5eb5aab36bf05c7a4f5a83ddc",
+      "bytes": 24670
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/ADMISSION.json",
+      "git_blob": "00f9f52869753467a40b66c73ead56931d450975",
+      "bytes": 905
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/COST.json",
+      "git_blob": "c58af308905c11292848ccc20c6fa2ae59382496",
+      "bytes": 340
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/CURRENT.json",
+      "git_blob": "bbd3ea827ae25964696d12ff677c883ec3dfb6e2",
+      "bytes": 8725
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/DELIVERY.json",
+      "git_blob": "63abbf272f8818091dea1d2b6ba30cd8c9c64645",
+      "bytes": 1685
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/FROZEN.json",
+      "git_blob": "b2c403e2393f5ca021e215b427d8019e8a66732a",
+      "bytes": 10747
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/PUBLISHED_SOURCE.json",
+      "git_blob": "cfb94d46cd332891db9dc6f1bf09d9c1798ec1d8",
+      "bytes": 401
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/README.md",
+      "git_blob": "33efa77f396d805928cbb52b0e7ffe5f531bd446",
+      "bytes": 4776
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/RESERVATION.json",
+      "git_blob": "4846462cb62aadd0a77ce6d5c34bd9352c8ad83c",
+      "bytes": 3056
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/SIGNED_EFFECTS.json",
+      "git_blob": "0e4d08ce35ba9e2edccafdaec2319c351c4d4b0a",
+      "bytes": 1077
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/SOURCE.json",
+      "git_blob": "c1bbfc60a053c4232ea22b18a74b163dbd81b3ad",
+      "bytes": 13795
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/REQUEST.json",
+      "git_blob": "9ceba84beec9992c257f65507e706498e336edb3",
+      "bytes": 11771
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/RESULT.json",
+      "git_blob": "9e581b9b8f400aa4dff278faf3bcd575f1874b04",
+      "bytes": 1849
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0000.json",
+      "git_blob": "76ccd09f19b9fbcd226d59ec6ff5816948514cf3",
+      "bytes": 4188
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/0001.json",
+      "git_blob": "ffbf2b4b0cf96f56ccf0aacacdcedf3e6b18f1ba",
+      "bytes": 4183
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/END.json",
+      "git_blob": "082a4bb36865c22695d093a4c772bec4dcb0143f",
+      "bytes": 450
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/stderr.log",
+      "git_blob": "994c585de57dc526b249738c47e55b6c339149b4",
+      "bytes": 50
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/candidate/stdout.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0000.json",
+      "git_blob": "322f54ba95c81c6fd9bafd1348e5df7a7033091b",
+      "bytes": 4178
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/0001.json",
+      "git_blob": "85ee9ceeb29ed79e90d68ecac28baebe38da0e47",
+      "bytes": 4171
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/END.json",
+      "git_blob": "cfa9a5f3a91bab91b01e55da188d52a962c161d4",
+      "bytes": 447
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/stderr.log",
+      "git_blob": "994c585de57dc526b249738c47e55b6c339149b4",
+      "bytes": 50
+    },
+    {
+      "path": "evidence/cell-circuit-funded-evaluation-20261123/evaluation/parent/stdout.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "scripts/cell_adoption_readback.py",
+      "git_blob": "73d0b637bd4877a14588b9bc6f7575712cd1611d",
+      "bytes": 30156
+    },
+    {
+      "path": "scripts/project-preflight.sh",
+      "git_blob": "cfd4f58405ca7620ad267f6aa42b240be038797c",
+      "bytes": 242
+    }
+  ]
+}

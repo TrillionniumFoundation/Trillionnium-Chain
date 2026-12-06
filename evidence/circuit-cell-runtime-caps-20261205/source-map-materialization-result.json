@@ -1,0 +1,29 @@
+{
+  "commit": "d078e4effd39192d3193688c43840a9d37f4509d",
+  "max_workers": 6,
+  "utc_start": "2026-12-06T00:43:49Z",
+  "elapsed_seconds": 733.3009276080047,
+  "expected_file_content_bytes": 188251456,
+  "response_content_bytes": 186517614,
+  "local_object_content_bytes": 1733842,
+  "completed": 1498,
+  "failed": 0,
+  "failed_paths": [],
+  "protected_before_sha256": {
+    "scripts/dev_circuit_evaluation.py": "f80d0f8e55ef0a2915098d74e425fdfd5f7adb6f6e1b3f2a08dd65a92405174e",
+    "scripts/test_dev_circuit_evaluation.py": "8c83e9b8bba098c56766f7ac9e3ab3e277fab4ec7821d900acd13871baaa134f",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "86c9139d93c3e460e397992bf9f5e32423162ff067d371a6d60cf9aed99fb3aa",
+    "config/pon/pq-corpus-current-source-v2.json": "86e0d88ca223ffed4cc056be136983a559cfb95ea0efac9e5d4394be37451f6a",
+    "scripts/ci/pq_corpus_current_v2.py": "c894d2fcc88058736fc9098b54c53fe4722d5650080f7dc2e9d576a74f023a98"
+  },
+  "protected_after_sha256": {
+    "scripts/dev_circuit_evaluation.py": "f80d0f8e55ef0a2915098d74e425fdfd5f7adb6f6e1b3f2a08dd65a92405174e",
+    "scripts/test_dev_circuit_evaluation.py": "8c83e9b8bba098c56766f7ac9e3ab3e277fab4ec7821d900acd13871baaa134f",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "86c9139d93c3e460e397992bf9f5e32423162ff067d371a6d60cf9aed99fb3aa",
+    "config/pon/pq-corpus-current-source-v2.json": "86e0d88ca223ffed4cc056be136983a559cfb95ea0efac9e5d4394be37451f6a",
+    "scripts/ci/pq_corpus_current_v2.py": "c894d2fcc88058736fc9098b54c53fe4722d5650080f7dc2e9d576a74f023a98"
+  },
+  "protected_files_unchanged": true,
+  "git_index_operations": false,
+  "namespace_or_roster_changes": false
+}

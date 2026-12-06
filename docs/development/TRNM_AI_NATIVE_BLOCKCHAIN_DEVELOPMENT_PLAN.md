@@ -17535,3 +17535,49 @@ unsupported/null message protocol is still invalid. Four retained failing
 subcases reproduce those gaps before the final repair. The final 23-method
 plain/publishing suite passes; the prior full 181-method result remains tied to
 its earlier bytes, with no repeat training or full-suite attribution.
+
+## 2026-12-05: enforce each retained Circuit Cell's frozen runtime limits
+
+Continue the existing learning-boundary candidate at
+`d078e4effd39192d3193688c43840a9d37f4509d`. The Circuit reader checked the
+graph-wide token budget but accepted a rehashed five-token relay input for a
+Cell whose own frozen input cap was four. It also accepted unsupported model
+message protocols and invalid or graph-exceeding model caps. Require native
+chat and exact positive integer model limits within the Circuit budget, and
+require each actual input and output count to fit its own Cell's frozen limit.
+Require at least one actual input token per Cell while retaining zero-length
+outputs under the original contract. Keep the existing EOS termination rules.
+
+The original source accepts 25 adversarial subcases across six focused methods.
+A separate execute-path counterexample rebuilds the model, bundle, request,
+row, END and reservation bindings, reaches the actual publication boundary with
+an explicit synthetic worker/metering boundary, and incorrectly creates COST
+and DELIVERY. The repair refuses before either file is published, preserving
+the original raw RESULT. Exact-cap inputs and the unchanged historical Circuit
+archive remain accepted. Further producer review found two self-consistent
+zero-input counterexamples that also survived the first cap repair. Retain both
+old failures and a positive empty-output control. The final 40-method focused
+regression passes on the composed source with no model calls, training, GPU work
+or native payment execution; the prior 38-method result retains its earlier
+source identity.
+
+The [counterexamples, patch and scoped observations](../../evidence/circuit-cell-runtime-caps-20261205/README.md)
+retain the old failures and source identities. Independent review of the Hepta
+producer counterpart, published in [Hepta #8045](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8045)
+at `b3b74814f230134bcce7b977cac0790c38be8e37`, confirms the same per-Cell
+input/output and exact-integer generation-cap contract. That producer's
+source-bound execution identity changes when its validator changes; historical
+bundles retain their original identities, and new execution requires a newly
+frozen bundle. No historical evidence is relabelled as current execution.
+
+Rebind only this already-declared plan in the current-source correspondence;
+preserve frozen inputs, declared path rosters and every HOLD qualification.
+Preserve the first missing-source REFUSE from the sparse checkout. Restoring
+all 1,498 absent files from the fixed base, with individual Git blob and byte
+length verification, allows the original inspection logic to verify all 2,650
+declared paths. The final plan and map identities are rebound and inspected
+again; all qualification fields remain unchanged.
+This closes retained-runtime consistency and publication refusal gaps. It does
+not establish tokenizer decoding, witnessed execution, complete cost, independent
+cross-user learning, production adoption, useful-work rewards or consensus
+qualification. Ordinary authenticated Cold/Adopt/FinalUse remains open.

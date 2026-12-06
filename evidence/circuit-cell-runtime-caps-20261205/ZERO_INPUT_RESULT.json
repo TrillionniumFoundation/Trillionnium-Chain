@@ -1,0 +1,45 @@
+{
+  "base_commit": "d078e4effd39192d3193688c43840a9d37f4509d",
+  "finding": "empty cell input rows survive self-consistent token/cost hashes but violate producer measured_output input minimum of one",
+  "scope": "structural readback and synthetic publication boundaries; no model, training, GPU, or native settlement",
+  "before": {
+    "log": "zero-input-before.log",
+    "source_sha256": "f80d0f8e55ef0a2915098d74e425fdfd5f7adb6f6e1b3f2a08dd65a92405174e",
+    "methods": 2,
+    "failed_subcases": 2,
+    "empty_output_positive_passed": true,
+    "exit_code": 1
+  },
+  "after": {
+    "log": "zero-input-final-focused.log",
+    "methods": 40,
+    "seconds": 0.133,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "final_sources": {
+    "scripts/dev_circuit_evaluation.py": {
+      "sha256": "bddc52703b1cd2b8e1a99b46900c69a6882f920e6974499b651146778527482d",
+      "git_blob": "805875df01d8eea247c1fa0fd6b10de3dc3ecdcc"
+    },
+    "scripts/test_dev_circuit_evaluation.py": {
+      "sha256": "99c3c520e1f5743aa00e74f894cd49fe5fe9c472b4974809c1fe820019894bb9",
+      "git_blob": "a6fb233d77e8742bf226cd7ed00f4aeb5a8f81e0"
+    }
+  },
+  "evidence_sha256": {
+    "zero-input-before.log": "b275b95b08e0f0218ecc6d311a1dc9b15b74f5a0a653a299bac9534a352084d6",
+    "zero-input-final-focused.log": "5cbae5e67e67f66d0d4631bfba5791a7a2a4d5727d8d18e8b986ea0e1e5ac4c7",
+    "zero-input-followup.patch": "3fe25f2907b8343966b59e2a2b86b8b98597d66cf71e613e1d9e3e68466bf7a9",
+    "final-circuit-model-runtime.patch": "ad3650e3766ad4fc4b05f24e89e119b2f3bb74381a6d39cb54852c2991259613",
+    "zero-input-followup.json": "c62f6e4c6dafc0a3d8b4b743be4651c9105e6a3ad4b6d3639c58976e278df415",
+    "final-shared-focused.log": "5831f4851359f0491b704ccdcae25cf01e8069bc1c6f3504399a04e5249163fc"
+  },
+  "final_shared_regression": {
+    "log": "final-shared-focused.log",
+    "methods": 40,
+    "seconds": 0.227,
+    "exit_code": 0,
+    "skipped": 0
+  }
+}

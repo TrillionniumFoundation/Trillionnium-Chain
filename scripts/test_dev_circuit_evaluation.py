@@ -348,6 +348,108 @@ class CircuitDataflowReadbackTests(unittest.TestCase):
                                     arms=("parent", "candidate"))
 
 
+class FrozenCellModelContractTests(unittest.TestCase):
+    """Rebound archived identities cannot override a cell's frozen runtime.
+
+    These are structural counterexamples using the retained engineering trace;
+    no altered archive is a signed transaction or a new model execution.
+    """
+
+    def case(self, slot, changes):
+        request = evaluation.read(CAPTURE / "evaluation/REQUEST.json")
+        bundle = request["parent"]
+        prediction = evaluation.read(CAPTURE / "evaluation/parent/0000.json")["prediction"]
+        node = prediction["circuit_trace"]["nodes"][slot]
+        model = bundle["models"][node["cell_id"]]
+        for key, value in changes.items():
+            if value is ...:
+                model["runtime"].pop(key)
+            else:
+                model["runtime"][key] = value
+        node["output"]["loaded_model_digest"] = evaluation.digest(model)
+        prediction["loaded_model_digest"] = evaluation.digest(bundle)
+        return prediction, bundle
+
+    def test_frozen_input_cap_applies_to_the_relay_cell(self):
+        for maximum in (1, 4):
+            with self.subTest(maximum=maximum):
+                prediction, bundle = self.case(1, {"max_input_tokens": maximum})
+                self.assertEqual(prediction["circuit_trace"]["nodes"][1]["output"]["input_tokens"], 5)
+                self.assertEqual(bundle["budget"]["max_input_tokens_per_call"], 24)
+                with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+                    evaluation.circuit_work_from_rows(prediction, bundle)
+
+    def test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle(self):
+        for slot in (0, 1):
+            for maximum in (False, True, 24.0, 0, -1, 25, ...):
+                with self.subTest(slot=slot, maximum=maximum):
+                    prediction, bundle = self.case(slot, {"max_input_tokens": maximum})
+                    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+                        evaluation.circuit_work_from_rows(prediction, bundle)
+
+    def test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted(self):
+        for slot in (0, 1):
+            for protocol in ("legacy_v1", None, False, ...):
+                with self.subTest(slot=slot, protocol=protocol):
+                    prediction, bundle = self.case(slot, {"message_protocol": protocol})
+                    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+                        evaluation.circuit_work_from_rows(prediction, bundle)
+
+    def test_frozen_output_cap_cannot_exceed_the_circuit_budget(self):
+        prediction, bundle = self.case(1, {"max_new_tokens": 2})
+        changes = dict(max_new_tokens=2, output_ids=[2], eos_seen=True,
+                       hit_output_limit=False, finish_reason="eos_token")
+        prediction["circuit_trace"]["nodes"][1]["output"].update(changes)
+        prediction.update(changes)
+        with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+            evaluation.circuit_work_from_rows(prediction, bundle)
+
+    def test_each_cell_accepts_its_exact_input_cap(self):
+        for slot, maximum in ((0, 1), (1, 5)):
+            with self.subTest(slot=slot):
+                prediction, bundle = self.case(slot, {"max_input_tokens": maximum})
+                self.assertEqual(evaluation.circuit_work_from_rows(prediction, bundle),
+                                 {"model_calls": 2, "input_tokens": 6, "output_tokens": 2})
+
+    def test_rehashed_empty_cell_inputs_are_rejected(self):
+        for slot in (0, 1):
+            with self.subTest(slot=slot):
+                prediction, bundle = self.case(slot, {})
+                changes = dict(input_tokens=0, input_ids=[],
+                               input_ids_sha256=evaluation.digest([]))
+                trace = prediction["circuit_trace"]
+                trace["nodes"][slot]["output"].update(changes)
+                if slot == 0:
+                    prediction.update(changes)
+                trace["cost"]["input_tokens"] = sum(
+                    node["output"]["input_tokens"] for node in trace["nodes"])
+                self.assertTrue(trace["nodes"][slot]["output"]["rendered_input"])
+                with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
+                    evaluation.circuit_work_from_rows(prediction, bundle)
+
+    def test_empty_final_output_remains_within_the_original_contract(self):
+        prediction, bundle = self.case(1, {})
+        changes = dict(output_tokens=0, output_ids=[], answer="", eos_seen=False,
+                       hit_output_limit=False, finish_reason="other")
+        trace = prediction["circuit_trace"]
+        trace["nodes"][1]["output"].update(changes)
+        prediction.update(changes)
+        trace["cost"]["output_tokens"] = sum(
+            node["output"]["output_tokens"] for node in trace["nodes"])
+        self.assertEqual(evaluation.circuit_work_from_rows(prediction, bundle),
+                         {"model_calls": 2, "input_tokens": 6, "output_tokens": 1})
+
+    def test_original_paired_archive_keeps_its_scoped_observation(self):
+        report = evaluation.paired_performance(CAPTURE,
+            evaluation.read(CAPTURE / "ADMISSION.json"),
+            evaluation.read(CAPTURE / "evaluation/REQUEST.json"),
+            evaluation.read(CAPTURE / "evaluation/RESULT.json"))
+        self.assertEqual(report["future_success_count_delta"], 1)
+        self.assertTrue(report["old_parent_successes_preserved"])
+        self.assertFalse(report["actual_consumer_use_verified"])
+        self.assertFalse(report["learning_improvement_bonus"])
+
+
 class CircuitRouterReadbackTests(unittest.TestCase):
     """A valid graph inventory cannot substitute for the frozen route decision."""
 
@@ -819,6 +921,62 @@ class PairedExecutePublicationTests(unittest.TestCase):
             self.execute(job, original, change)
         self.worker.assert_called_once()
         self.no_publication(job)
+
+    def test_rehashed_cell_input_cap_refuses_before_cost_or_delivery(self):
+        # Keep all row/END/request hashes coherent while the relay cell claims
+        # five input tokens under a newly frozen four-token per-cell cap.
+        # The original signatures are deliberately not replaced: this is the
+        # same synthetic publication boundary test, not new authorized work.
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        original = Path(temporary.name) / "source"
+        shutil.copytree(CAPTURE, original, ignore=shutil.ignore_patterns("node", "*.sqlite"))
+
+        def save(path, value):
+            path.write_bytes(evaluation.canonical(value))
+
+        request = evaluation.read(original / "evaluation/REQUEST.json")
+        candidate = request["candidate"]
+        candidate["models"]["reader"]["runtime"]["max_input_tokens"] = 4
+        request_pin, candidate_pin = evaluation.digest(request), evaluation.digest(candidate)
+        save(original / "evaluation/REQUEST.json", request)
+        frozen = evaluation.read(original / "FROZEN.json")
+        frozen["candidate"] = candidate
+        save(original / "FROZEN.json", frozen)
+        result = evaluation.read(original / "evaluation/RESULT.json")
+        result["request_sha256"] = request_pin
+        for arm_index, arm in enumerate(("parent", "candidate")):
+            directory = original / "evaluation" / arm
+            receipt = evaluation.read(directory / "END.json")
+            receipt["request_sha256"] = request_pin
+            receipt["model_digest"] = evaluation.digest(request[arm])
+            for index in range(len(receipt["row_hashes"])):
+                path = directory / f"{index:04d}.json"
+                row = evaluation.read(path)
+                prediction = row["prediction"]
+                prediction["loaded_model_digest"] = receipt["model_digest"]
+                for node in prediction["circuit_trace"]["nodes"]:
+                    node["output"]["loaded_model_digest"] = evaluation.digest(request[arm]["models"][node["cell_id"]])
+                save(path, row)
+                receipt["row_hashes"][index] = evaluation.digest(row)
+            save(directory / "END.json", receipt)
+            result["cold_receipts"][arm_index] = receipt
+        save(original / "evaluation/RESULT.json", result)
+        admission = evaluation.read(original / "ADMISSION.json")
+        admission["pins"].update(freeze=evaluation.digest(frozen), request=request_pin, candidate=candidate_pin)
+        admission["freeze_file_sha256"] = evaluation.sha((original / "FROZEN.json").read_bytes())
+        admission["request_file_sha256"] = evaluation.sha((original / "evaluation/REQUEST.json").read_bytes())
+        save(original / "ADMISSION.json", admission)
+        reservation = evaluation.read(original / "RESERVATION.json")
+        reservation["request"] = evaluation.sha((original / "ADMISSION.json").read_bytes())
+        save(original / "RESERVATION.json", reservation)
+
+        job = self.job(original)
+        with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+            self.execute(job, original)
+        self.worker.assert_called_once()
+        self.no_publication(job)
+        self.assertTrue((job / "evaluation/RESULT.json").is_file())
 
     def test_missing_cold_row_refuses_before_publication(self):
         for original in self.captures:

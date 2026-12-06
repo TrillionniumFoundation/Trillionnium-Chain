@@ -517,15 +517,24 @@ def circuit_work_from_rows(prediction, bundle):
                 and output.get("loaded_model_digest") == digest(bundle["models"][cell_id])
                 and output.get("external_effect_executed") is False,
                 "retained Circuit model identity differs")
+        runtime = bundle["models"][cell_id].get("runtime")
+        require(type(runtime) is dict and runtime.get("message_protocol") == "native_chat_v2",
+                "retained Circuit model message protocol differs")
         for kind in ("input", "output"):
             tokens, count = output.get(kind + "_ids"), output.get(kind + "_tokens")
-            require(type(tokens) is list and type(count) is int and 0 <= count < 2**64
+            require(type(tokens) is list and type(count) is int
+                    and (1 if kind == "input" else 0) <= count < 2**64
                     and count == len(tokens)
                     and all(type(token) is int and token >= 0 for token in tokens),
                     "retained Circuit token count differs")
             limit = budget["max_" + kind + "_tokens_per_call"]
             require(type(limit) is int and 0 < limit < 2**64 and count <= limit,
                     "retained Circuit token budget differs")
+            # A Circuit ceiling cannot enlarge a component's frozen budget.
+            # Match the original bundle registry and Predictor input refusal.
+            configured = runtime.get("max_input_tokens" if kind == "input" else "max_new_tokens")
+            require(type(configured) is int and 0 < configured <= limit and count <= configured,
+                    "retained Circuit model token budget differs")
             totals[kind + "_tokens"] += len(tokens)
         require(digest(output["input_ids"]) == output.get("input_ids_sha256"),
                 "retained Circuit token identity differs")

@@ -1,0 +1,27 @@
+test_rehashed_empty_cell_inputs_are_rejected (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_rehashed_empty_cell_inputs_are_rejected) ... 
+  test_rehashed_empty_cell_inputs_are_rejected (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_rehashed_empty_cell_inputs_are_rejected) (slot=0) ... FAIL
+  test_rehashed_empty_cell_inputs_are_rejected (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_rehashed_empty_cell_inputs_are_rejected) (slot=1) ... FAIL
+test_empty_final_output_remains_within_the_original_contract (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_empty_final_output_remains_within_the_original_contract) ... ok
+
+======================================================================
+FAIL: test_rehashed_empty_cell_inputs_are_rejected (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_rehashed_empty_cell_inputs_are_rejected) (slot=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 427, in test_rehashed_empty_cell_inputs_are_rejected
+    with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_empty_cell_inputs_are_rejected (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_rehashed_empty_cell_inputs_are_rejected) (slot=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 427, in test_rehashed_empty_cell_inputs_are_rejected
+    with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=2)

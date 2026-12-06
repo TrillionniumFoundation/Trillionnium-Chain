@@ -1,0 +1,15 @@
+test_rehashed_cell_input_cap_refuses_before_cost_or_delivery (test_dev_circuit_evaluation.PairedExecutePublicationTests.test_rehashed_cell_input_cap_refuses_before_cost_or_delivery) ... FAIL
+
+======================================================================
+FAIL: test_rehashed_cell_input_cap_refuses_before_cost_or_delivery (test_dev_circuit_evaluation.PairedExecutePublicationTests.test_rehashed_cell_input_cap_refuses_before_cost_or_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 947, in test_rehashed_cell_input_cap_refuses_before_cost_or_delivery
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+FAILED (failures=1)
