@@ -1,3 +1,11 @@
+## 2026-12-06 — 恢复后完整私有行流的新实测证据
+
+[本轮私有行流记录](../../hia/qualification/row-stream-focused-20261206/README.md)使用恢复后的实际源码和新构建，完成 **69.392215998 秒、8 项语义控制、22 项原始 Rust 对照、8 个原生进程的 832 条命令及 7 次 guarded native 调用**。三个真实 SQLite 场景分别读取含完整16MiB值的冷快照、保持旧 WAL generation 的快照及其冷后继；两次六行大值扫描各读取261个实际BLOB块，完整行、metadata、digest与原始结果一致，完成关闭后的provider资源计数为0。
+
+完整资格报告保持 **FAIL**：当前本地范围在首个 traced child 创建前停止，物理门记录为 `NOT_EXECUTED_BY_AUTHORIZED_SCOPE`，没有制造新的ptrace拒绝或将未执行项写为通过。原完整qualifier与mandatory CI入口不变。原100,000,000行计数上限只完成准入与一行实际观察，未执行全容量。生产单进程SQLite snapshot、外部finality及application-root接线仍待完成。
+
+完整40,643,778字节归档保留753成员、682份regular/hardlinked文件及355,547,006逻辑字节；集成方独立解压读取并逐份核对长度和SHA-256通过，没有删除原始观察。证据绑定恢复检查点树 `64b8a1da28159ed768e53a529a34e94199969c56`，不转授后续源码。登记仍为442 kernels /119 foundations /773 HIA sources，26原包保留、0退役、九项整链门OPEN。
+
 ## 2026-12-06 — 执行器重置后的原生状态候选恢复检查点
 
 已发布的 SQLite checked-write 提交 [82316b1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/82316b1ee3c8de3b58df355c39105aabadfb4920)与其逐次观察保留在远端。后续执行器在工作中重置，未发布的工作区和 `/tmp` 原始证据全部丢失；[恢复记录](../../hia/qualification/executor-recovery-20261206/report.json)明确区分对话中曾观察到的结果与当前仍可复核的文件。旧语义 PASS、旧镜像哈希或旧源码约束检查不自动转授恢复代码，先前必需物理控制的失败也没有被改成通过。
