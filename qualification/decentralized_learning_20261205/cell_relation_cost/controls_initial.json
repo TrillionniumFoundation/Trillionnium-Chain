@@ -1,0 +1,18 @@
+{
+  "schema": "trnm-mm3-packed-controls-initial-observation-v1",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_dense"
+  ],
+  "tests_run": 12,
+  "failures": 1,
+  "reported_seconds": 3.935,
+  "test_source_sha256": "8760cf82ec34ae1e5f2a4e6e6ae90dbb414016dc0eb1c22120968072687eb89a",
+  "module_source_sha256": "6cf6247ca0b5995f6b22bc30b318e73917aa81252458ad9f0f9835ac0b174527",
+  "result": "FAILED",
+  "observed_error": "AssertionError: \"PACK_SIGNED_BOUND\" does not match \"PACK_TENSOR_VALUES\"",
+  "cause": "The test oracle generated an output beyond i64. Tensor grammar correctly refused it before the intended wide-intermediate signed-bound control. Runtime was unchanged."
+}

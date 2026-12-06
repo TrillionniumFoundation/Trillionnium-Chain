@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "scripts/ci/pq_corpus_current_v2.py"
+  ],
+  "exit_code": 0,
+  "wall_ns": 1384322676,
+  "stdout_sha256": "f03e2b951a6de17363ebd20ad45eebf221c68ac9d750a08f962c01837c338422",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_revision_bound": false,
+  "native_qualification": false
+}

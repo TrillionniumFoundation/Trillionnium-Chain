@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_dense"
+  ],
+  "exit_code": 0,
+  "wall_ns": 3901059344,
+  "tests": 12,
+  "source_sha256": {
+    "packed_dense.py": "6cf6247ca0b5995f6b22bc30b318e73917aa81252458ad9f0f9835ac0b174527",
+    "test_packed_dense.py": "34d1f4a4a78b5a10fb5d93a2f99073c1aea0376cecd9175b9759b1ef470d203d"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "78f285d5e23aba82178dd0b270e5061894ece7f14b92a5bd795b7a6463e7cf3d"
+}

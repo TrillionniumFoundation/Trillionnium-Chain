@@ -1,0 +1,21 @@
+test_complete_state_model_output_and_segments_cannot_be_changed (qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_comparison.CompleteReplayTests.test_complete_state_model_output_and_segments_cannot_be_changed) ... ok
+test_full_training_state_and_outputs_match_actual_direct_execution (qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_comparison.CompleteReplayTests.test_full_training_state_and_outputs_match_actual_direct_execution) ... ok
+test_source_input_binding_and_original_namespace_remain_separate (qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_comparison.CompleteReplayTests.test_source_input_binding_and_original_namespace_remain_separate) ... FAIL
+
+======================================================================
+FAIL: test_source_input_binding_and_original_namespace_remain_separate (qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_comparison.CompleteReplayTests.test_source_input_binding_and_original_namespace_remain_separate)
+----------------------------------------------------------------------
+ValueError: MM3_STATE_MODEL_MISMATCH
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/f0372dfc6ee1/chain/qualification/decentralized_learning_20261205/cell_relation_cost/test_packed_comparison.py", line 80, in test_source_input_binding_and_original_namespace_remain_separate
+    with self.assertRaisesRegex(ValueError, 'MM3_EXECUTED_CONTRACT_MISMATCH'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MM3_EXECUTED_CONTRACT_MISMATCH" does not match "MM3_STATE_MODEL_MISMATCH"
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.628s
+
+FAILED (failures=1)
