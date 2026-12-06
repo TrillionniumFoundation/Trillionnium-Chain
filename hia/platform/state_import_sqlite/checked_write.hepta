@@ -1,0 +1,122 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_m13_sqlite_checked_write
+fn f0(input:readbuf,state:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,state:mutbuf,work:mutbuf)
+  cw_state_len:usize = buffer.len(state)
+  cw_work_len:usize = buffer.len(work)
+  cw_extent:usize = const() {"value":1048576}
+  cw_state_ok:bool = compare.eq(cw_state_len,cw_extent)
+  cw_work_ok:bool = compare.eq(cw_work_len,cw_extent)
+  cw_sizes_ok:bool = bool.and(cw_state_ok,cw_work_ok)
+  branch cw_sizes_ok route(input,state,work) wrong_size()
+block route(cw_r:readbuf,cw_s:mutbuf,cw_w:mutbuf)
+  cw_gate_at:u64 = const() {"value":224}
+  cw_gate:u64 = call(cw_s,cw_gate_at) {"function":"cp_get"}
+  cw_zero:u64 = const() {"value":0}
+  cw_fresh:bool = compare.eq(cw_gate,cw_zero)
+  branch cw_fresh initial(cw_r,cw_s,cw_w) path_or_write(cw_r,cw_s,cw_w,cw_gate)
+block initial(cw_ir:readbuf,cw_is:mutbuf,cw_iw:mutbuf)
+  cw_phase_at:u64 = const() {"value":0}
+  cw_phase:u64 = call(cw_is,cw_phase_at) {"function":"cp_get"}
+  cw_initial:bool = compare.eq(cw_phase,cw_phase_at)
+  branch cw_initial stage(cw_ir,cw_is,cw_iw) reject(cw_is)
+block stage(cw_sr:readbuf,cw_ss:mutbuf,cw_sw:mutbuf)
+  cw_staged:u32 = call(cw_sr,cw_ss,cw_sw) {"function":"ew_write"}
+  cw_pending:u32 = const() {"value":198}
+  cw_has_request:bool = compare.eq(cw_staged,cw_pending)
+  branch cw_has_request intercept(cw_sr,cw_ss) reject(cw_ss)
+block intercept(cw_or:readbuf,cw_os:mutbuf)
+  cw_op_at:u64 = const() {"value":8}
+  cw_op:u64 = call(cw_os,cw_op_at) {"function":"cp_get"}
+  cw_open:u64 = const() {"value":2}
+  cw_is_open:bool = compare.eq(cw_op,cw_open)
+  cw_phase_pos:u64 = const() {"value":0}
+  cw_open_phase:u64 = call(cw_os,cw_phase_pos) {"function":"cp_get"}
+  cw_one:u64 = const() {"value":1}
+  cw_is_first:bool = compare.eq(cw_open_phase,cw_one)
+  cw_expected_request:bool = bool.and(cw_is_open,cw_is_first)
+  branch cw_expected_request retained_extent(cw_or,cw_os) reject(cw_os)
+block retained_extent(cw_er:readbuf,cw_es:mutbuf)
+  cw_path_len_at:u64 = const() {"value":264}
+  cw_path_len:u64 = call(cw_es,cw_path_len_at) {"function":"cp_get"}
+  cw_input_len:usize = buffer.len(cw_er)
+  cw_input_bytes:u64 = int.cast(cw_input_len) {"mode":"wrap"}
+  cw_has_path:bool = compare.le(cw_path_len,cw_input_bytes)
+  branch cw_has_path path_start(cw_er,cw_es,cw_path_len,cw_input_bytes) reject(cw_es)
+block path_start(cw_pr:readbuf,cw_ps:mutbuf,cw_pn:u64,cw_total:u64)
+  cw_path_start:u64 = int.sub.wrap(cw_total,cw_pn)
+  cw_offset:usize = int.cast(cw_path_start) {"mode":"wrap"}
+  cw_checked:u32 = call(cw_pr,cw_ps,cw_offset) {"function":"pf_start"}
+  cw_started:u32 = const() {"value":198}
+  cw_wait:bool = compare.eq(cw_checked,cw_started)
+  branch cw_wait mark_path(cw_ps,cw_checked) reject(cw_ps)
+block mark_path(cw_ms:mutbuf,cw_status:u32)
+  cw_mark_at:u64 = const() {"value":224}
+  cw_walking:u64 = const() {"value":1}
+  cw_marked:u64 = call(cw_ms,cw_mark_at,cw_walking) {"function":"cp_put"}
+  ret(cw_status)
+block path_or_write(cw_nr:readbuf,cw_ns:mutbuf,cw_nw:mutbuf,cw_ng:u64)
+  cw_path_stage:u64 = const() {"value":1}
+  cw_in_path:bool = compare.eq(cw_ng,cw_path_stage)
+  branch cw_in_path path_reply(cw_nr,cw_ns) allowed_write(cw_nr,cw_ns,cw_nw,cw_ng)
+block path_reply(cw_rr:readbuf,cw_rs:mutbuf)
+  cw_observed:u32 = call(cw_rr,cw_rs) {"function":"pf_resume"}
+  cw_ok:u32 = const() {"value":0}
+  cw_done:bool = compare.eq(cw_observed,cw_ok)
+  branch cw_done open_retained(cw_rs) pending_path(cw_rs,cw_observed)
+block pending_path(cw_qs:mutbuf,cw_qcode:u32)
+  cw_more:u32 = const() {"value":198}
+  cw_continues:bool = compare.eq(cw_qcode,cw_more)
+  branch cw_continues return_code(cw_qcode) reject(cw_qs)
+block open_retained(cw_fs:mutbuf)
+  cw_saved_len_at:u64 = const() {"value":72}
+  cw_saved_len:u64 = call(cw_fs,cw_saved_len_at) {"function":"cp_get"}
+  cw_saved_path:u64 = const() {"value":4096}
+  cw_request_path:u64 = const() {"value":272}
+  cw_path_copied:u64 = call(cw_fs,cw_saved_path,cw_request_path,cw_saved_len) {"function":"cp_wcopy"}
+  cw_flags_at:u64 = const() {"value":256}
+  cw_readwrite_nofollow:u64 = const() {"value":16777218}
+  cw_flags_saved:u64 = call(cw_fs,cw_flags_at,cw_readwrite_nofollow) {"function":"cp_put"}
+  cw_len_at:u64 = const() {"value":264}
+  cw_len_saved:u64 = call(cw_fs,cw_len_at,cw_saved_len) {"function":"cp_put"}
+  cw_empty:u64 = const() {"value":0}
+  cw_parent_len_at:u64 = const() {"value":80}
+  cw_len_cleared:u64 = call(cw_fs,cw_saved_len_at,cw_empty) {"function":"cp_put"}
+  cw_parent_cleared:u64 = call(cw_fs,cw_parent_len_at,cw_empty) {"function":"cp_put"}
+  cw_admitted_at:u64 = const() {"value":224}
+  cw_admitted:u64 = const() {"value":2}
+  cw_admitted_saved:u64 = call(cw_fs,cw_admitted_at,cw_admitted) {"function":"cp_put"}
+  cw_open_header:u64 = const() {"value":16}
+  cw_open_size:u64 = int.add.wrap(cw_saved_len,cw_open_header)
+  cw_first_phase:u64 = const() {"value":1}
+  cw_operation:u64 = const() {"value":2}
+  cw_issued:u32 = call(cw_fs,cw_first_phase,cw_operation,cw_open_size) {"function":"sr_issue"}
+  ret(cw_issued)
+block allowed_write(cw_ar:readbuf,cw_as:mutbuf,cw_aw:mutbuf,cw_ag:u64)
+  cw_allowed:u64 = const() {"value":2}
+  cw_can_write:bool = compare.eq(cw_ag,cw_allowed)
+  branch cw_can_write writer(cw_ar,cw_as,cw_aw) reject(cw_as)
+block writer(cw_wr:readbuf,cw_ws:mutbuf,cw_ww:mutbuf)
+  cw_write_status:u32 = call(cw_wr,cw_ws,cw_ww) {"function":"ew_write"}
+  cw_write_pending:u32 = const() {"value":198}
+  cw_write_more:bool = compare.eq(cw_write_status,cw_write_pending)
+  branch cw_write_more return_code(cw_write_status) terminal(cw_ws,cw_write_status)
+block terminal(cw_ts:mutbuf,cw_tcode:u32)
+  cw_terminal_at:u64 = const() {"value":224}
+  cw_terminal:u64 = const() {"value":3}
+  cw_terminal_saved:u64 = call(cw_ts,cw_terminal_at,cw_terminal) {"function":"cp_put"}
+  ret(cw_tcode)
+block reject(cw_bs:mutbuf)
+  cw_published_at:u64 = const() {"value":24}
+  cw_no_output:u64 = const() {"value":0}
+  cw_output_cleared:u64 = call(cw_bs,cw_published_at,cw_no_output) {"function":"cp_put"}
+  cw_reject_at:u64 = const() {"value":224}
+  cw_refused:u64 = const() {"value":3}
+  cw_refused_saved:u64 = call(cw_bs,cw_reject_at,cw_refused) {"function":"cp_put"}
+  cw_denied:u32 = const() {"value":100}
+  ret(cw_denied)
+block return_code(cw_returned:u32)
+  ret(cw_returned)
+block wrong_size()
+  cw_bad_size:u32 = const() {"value":100}
+  ret(cw_bad_size)
+end

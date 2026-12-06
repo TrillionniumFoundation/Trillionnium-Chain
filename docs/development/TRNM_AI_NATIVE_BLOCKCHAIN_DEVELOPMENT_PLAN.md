@@ -1,3 +1,11 @@
+## 2026-12-06 — SQLite 原生路径准入与写事务连续状态
+
+[新的 checked writer](../../hia/platform/state_import_sqlite/CHECKED_WRITE.md)将原始路径准入和已有六类 SQLite 写入接入同一私有 HIA continuation。原 writer 完成输入检查和 staging 后，在第一次实际 OPEN 前检查最终文件、逐级父目录及三个 sidecar；随后使用保留的同一路径执行原有 READWRITE/NOFOLLOW、BEGIN IMMEDIATE、完整前后行承诺、COMMIT、CLOSE 与失败回滚。已有 writer 主体除命名外逐字节保留；终态封闭并拒绝重复使用。
+
+最终实际对照 **37.011 秒、0 skips**：67 次 native 进程、194 次未改动原始 Rust 调用，覆盖六类 profile、vector 1–8、空重放、陈旧拒绝、物理后继不符回滚、持有旧 reader、15 次真实 SIGKILL 与冷恢复、九类非法路径和三项短私有缓冲区拒绝。先前三模块组合回归 **3/3、110.877 秒**；原独立 empty writer 与 checked digest 通过。512 字节正向假设曾被原始 SQLite initialize 拒绝；该失败原样保留，最终实测明确区分 **504 字节实际写入成功、505/512 字节实际 OPEN 拒绝、520 字节完整 journal-sidecar 观察**。
+
+[本轮开发记录与原始观察](../../hia/qualification/sqlite-checked-write-20261206/report.json)绑定实际源码、原生镜像身份、完整逐次调用、原失败及独立逐成员归档读回。原 Rust subtree 仍为 `7926d440edfcf865d022da0875d63c4c472d0899`。当前登记 **442 kernels /118 native foundations /772 HIA sources**，26 原包保留、0 退役、9 项整链门 OPEN；完整 snapshot 私有 custody、真实 application-root/finality、生产 Node 统一事务仍待后续实际接线与验收。此开发运行不授予尚未观察的新提交 CI 资格。
+
 ## 2026-12-06 — HIA M05 完整八字段 QoS 快照
 
 在 `59fbb2fd2535b7ef51d9dffa6107755a430462f5` 上补齐 LQV1 opcode 25，单次原生调用返回原 `LaneQosSnapshot` 全部八字段；`total_queued` 使用原饱和加法。原 0–24 操作和已登记随机向量保持不变。64 字节以下输出在写入前拒绝，输入、scratch 和输出尾部保持原字节。

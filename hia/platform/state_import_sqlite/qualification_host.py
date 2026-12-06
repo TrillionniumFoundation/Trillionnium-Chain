@@ -44,6 +44,7 @@ def bind(loaded, name, result, *args):
 def run(message, reader, provider):
     ptr = ctypes.c_void_p
     u64 = ctypes.c_uint64
+    checked_write = message.get("checked_write") is True
     step = bind(reader, "f0", u64, ptr, u64, ptr, u64, ptr, u64)
     fetch = bind(provider, "trnm_task_provider", u64, ptr, u64, ptr, u64, ptr, u64)
     make = bind(provider, "trnm_task_provider_new", ptr)
@@ -51,20 +52,22 @@ def run(message, reader, provider):
     reset = bind(provider, "trnm_task_provider_reset", u64, ptr)
     directory, db = Path(message["directory"]), Path(message["database"])
     checked_digest = message.get("checked_digest") is True
+    checked_path = checked_digest or checked_write
     if directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077:
         raise ValueError("Owned canonical disposable test directory required")
-    if checked_digest:
-        if (not directory.parent.name.startswith("m13-sqlite-checked-digest-") or directory.name != "owned"
+    if checked_path:
+        prefix = "m13-sqlite-checked-write-" if checked_write else "m13-sqlite-checked-digest-"
+        if (not directory.parent.name.startswith(prefix) or directory.name != "owned"
                 or not db.is_absolute() or not db.is_relative_to(directory) or db == directory
                 or ".." in db.parts):
-            raise ValueError("Owned checked-digest fixture required")
+            raise ValueError("Owned checked-path fixture required")
     elif db.parent != directory or db.is_symlink() or not db.is_file():
         raise ValueError("Owned canonical disposable test database required")
     state = ctypes.create_string_buffer(EXTENT)
     response = ctypes.create_string_buffer(EXTENT)
     hash_work = ctypes.create_string_buffer(EXTENT)
     handoff = message.get("handoff") is True
-    if checked_digest and handoff:
+    if (checked_path and handoff) or (checked_digest and checked_write):
         raise ValueError("Separate read profiles are not interchangeable")
     if handoff and (not directory.parent.name.startswith("m13-sqlite-handoff-") or directory.name != "owned"):
         raise ValueError("Handoff qualification only uses its own named disposable directory")
@@ -73,6 +76,8 @@ def run(message, reader, provider):
     writes = proposal_hex is not None
     if (handoff or checked_digest) and writes:
         raise ValueError("Handoff qualification is read only")
+    if checked_write and not writes:
+        raise ValueError("Checked-write qualification needs its retained delta proposal")
     if writes:
         proposal = bytes.fromhex(proposal_hex)
         mode = {
@@ -87,14 +92,15 @@ def run(message, reader, provider):
             mode = "m13-sqlite-update-delta-"
         if mode is None or message["advance"] or (len(proposal) == 2226 and proposal[:8] != b"BAT1M13!"):
             raise ValueError("Exact private single-delta replay input required")
-        if not directory.parent.name.startswith(mode) or directory.name != "owned":
+        expected_directory = "m13-sqlite-checked-write-" if checked_write else mode
+        if not directory.parent.name.startswith(expected_directory) or directory.name != "owned":
             raise ValueError("Write qualification only uses its own named disposable directory")
         raw = proposal + raw
     ops = (2, 3, 5, 6, 7, 8, 9, 10) if writes else (2, 3, 5, 7, 8, 9)
     wire_db = os.fsencode(db)
     path_calls = []
     open_calls = 0
-    if checked_digest:
+    if checked_path:
         ops += (15,)
         allowed = ({wire_db, *(os.fsencode(parent) for parent in db.parents)}
                    | {wire_db + suffix for suffix in (b"-wal", b"-shm", b"-journal")})
@@ -139,17 +145,18 @@ def run(message, reader, provider):
                     raise ValueError("Expected a held empty replay without writes before termination")
                 os.kill(os.getpid(), signal.SIGKILL)
             call = ctypes.addressof(state) + 256
-            if checked_digest and op == 15:
+            if checked_path and op == 15:
                 follow, unused, span = struct.unpack_from("<QQQ", state, 256)
                 path = ctypes.string_at(call + 24, span) if 0 < span <= 520 else b""
                 if follow or unused or length != 24 + span or path not in allowed or open_calls:
-                    raise ValueError("Checked-digest fixture lstat scope escaped")
+                    raise ValueError("Checked-path fixture lstat scope escaped")
                 path_calls.append((op, path.hex()))
-            if checked_digest and op == 2:
+            if checked_path and op == 2:
                 flags, span = struct.unpack_from("<QQ", state, 256)
                 path = ctypes.string_at(call + 16, span) if 0 < span <= 512 else b""
-                if flags != 16777217 or length != 16 + span or path != wire_db or open_calls:
-                    raise ValueError("Checked-digest fixture SQLite OPEN scope escaped")
+                expected_flags = 16777218 if checked_write else 16777217
+                if flags != expected_flags or length != 16 + span or path != wire_db or open_calls:
+                    raise ValueError("Checked-path fixture SQLite OPEN scope escaped")
                 # No host policy decision: this confines the native request to its owned input.
                 path_calls.append((op, path.hex()))
                 open_calls += 1
@@ -175,11 +182,23 @@ def run(message, reader, provider):
                 raw = ctypes.string_at(response, amount)
         else:
             raise ValueError("Bounded qualification loop did not terminate")
+        terminal_replay = None
+        if checked_write and message.get("replay_terminal") is True:
+            repeated = ctypes.create_string_buffer(b"ignored-after-terminal")
+            repeated_status = step(repeated, len(repeated) - 1, state, EXTENT, hash_work, EXTENT)
+            terminal_replay = {
+                "status": repeated_status,
+                "published": struct.unpack_from("<Q", state, 24)[0],
+                "gate": struct.unpack_from("<Q", state, 224)[0],
+            }
         resources = reset(owner)
         result_data = {"status": status, "result": result, "advanced": advanced,
                        "transcript": transcript, "released": resources}
-        if checked_digest:
+        if checked_path:
             result_data["path_calls"] = path_calls
+        if checked_write:
+            result_data["remaining"] = reset(owner)
+            result_data["terminal_replay"] = terminal_replay
         return result_data
     finally:
         free(owner)

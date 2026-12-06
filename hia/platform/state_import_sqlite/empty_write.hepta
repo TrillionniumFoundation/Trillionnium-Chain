@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_m13_local_empty_delta_transaction
 fn f0(input:readbuf,state:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(input:readbuf,state:mutbuf,work:mutbuf)
+  writer_status:u32 = call(input,state,work) {"function":"ew_write"}
+  ret(writer_status)
+end
+
+fn ew_write(input:readbuf,state:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,state:mutbuf,work:mutbuf)
   state_len:usize = buffer.len(state)
   work_len:usize = buffer.len(work)
   extent:usize = const() {"value":1048576}

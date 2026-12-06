@@ -418,3 +418,13 @@ A successful path still does not bind a descriptor or guard against path
 replacement between lstat and OPEN. Separate production VFS and path
 ownership remain out of scope. This diagnostic leaves the legacy raw and
 ungated digest-only entry points unchanged.
+
+## Checked native delta writes
+
+[`checked_write.hepta`](checked_write.hepta) composes the same existing-path
+predicate with the complete retained delta writer. It intercepts the first
+native OPEN, checks the exact path and its ancestors/sidecars, and resumes the
+writer from its privately staged proposal and the same retained path bytes.
+The existing transaction, canonical commitment, empty replay and rollback
+behavior remain shared through `ew_write`; no duplicate writer is introduced.
+See [the command, ownership and qualification contract](CHECKED_WRITE.md).

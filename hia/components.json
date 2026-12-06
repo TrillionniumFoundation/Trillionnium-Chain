@@ -1,5 +1,164 @@
 {
   "includes": {
+    "platform/state_import_sqlite/checked_write.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "rc_begin",
+          "rc_row",
+          "rc_context",
+          "rc_nibble",
+          "rc_octet",
+          "rc_field",
+          "rc_hash_field",
+          "rc_finish",
+          "rc_row_prefix",
+          "rc_hash_length",
+          "rc_accumulate",
+          "rc_extent",
+          "rc_tuple",
+          "rc_retain_tuple",
+          "rc_lex",
+          "rc_reserved"
+        ],
+        "source": "platform/state_import_sqlite/row_commitment.hepta"
+      },
+      {
+        "functions": [
+          "sr_cold",
+          "sr_projection",
+          "sr_begin",
+          "sr_meta",
+          "sr_rows",
+          "sr_commit",
+          "sr_issue",
+          "sr_handle",
+          "sr_col",
+          "sr_status",
+          "sr_value",
+          "sr_expected",
+          "sr_match64",
+          "sr_append"
+        ],
+        "source": "platform/state_import_sqlite/cold_read.hepta"
+      },
+      {
+        "functions": [
+          "dw_key_match",
+          "dw_field_match",
+          "dw_digest_match",
+          "dw_bind",
+          "dw_bind_count",
+          "dw_sql_delete",
+          "dw_sql_update",
+          "dw_sql_insert",
+          "dw_value_matches",
+          "dw_sql_existing"
+        ],
+        "source": "platform/state_import_sqlite/delete_delta.hepta"
+      },
+      {
+        "functions": [
+          "step_lex"
+        ],
+        "source": "src/state_import/export_order_step.hepta"
+      },
+      {
+        "functions": [
+          "bm_validate",
+          "bm_shape",
+          "bm_order",
+          "bm_scan",
+          "bm_focus",
+          "bm_load",
+          "bm_start",
+          "bm_next",
+          "bm_request",
+          "bm_kind",
+          "bm_vector"
+        ],
+        "source": "platform/state_import_sqlite/mixed_batch.hepta"
+      },
+      {
+        "functions": [
+          "vd_verify",
+          "vd_fields",
+          "vd_sql_binding",
+          "vd_count_equal",
+          "vd_equal",
+          "vd_hex_field",
+          "vd_plan_schema",
+          "vd_equal_ascii64",
+          "vd_verify_empty",
+          "vd_empty_state",
+          "vd_load_be64"
+        ],
+        "source": "platform/state_import_sqlite/vector_admission.hepta"
+      },
+      {
+        "functions": [
+          "dc_copy",
+          "dc_empty",
+          "dc_pair",
+          "dc_header_domain",
+          "dc_finish_header",
+          "dc_leaf_at",
+          "dc_field",
+          "dc_tree"
+        ],
+        "source": "src/state_import/incremental_delta_commitment.hepta"
+      },
+      {
+        "functions": [
+          "pf_start",
+          "pf_resume",
+          "pf_path",
+          "pf_segment",
+          "pf_parent",
+          "pf_issue",
+          "pf_sidecar",
+          "pf_request"
+        ],
+        "source": "platform/state_import_sqlite/path_preflight.hepta"
+      },
+      {
+        "functions": [
+          "ew_write",
+          "ew_sql_synchronous",
+          "ew_sql_begin",
+          "ew_sql_update",
+          "ew_match",
+          "ew_bind"
+        ],
+        "source": "platform/state_import_sqlite/empty_write.hepta"
+      }
+    ],
     "platform/root_v3/ml_verify.hepta": [
       {
         "functions": [
