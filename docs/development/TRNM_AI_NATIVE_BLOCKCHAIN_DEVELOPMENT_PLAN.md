@@ -17603,3 +17603,22 @@ all 13 joint-consensus obligations remain open. Default main and the learning
 and HIA candidates remain distinct. Update only this already-declared plan's
 current source correspondence and its derived hashes; preserve frozen paths,
 all qualification fields and previous failures.
+
+## 2026-12-06: locate the actual cross-repository owner and process boundaries
+
+The [owner/bootstrap audit](../../evidence/owner-bootstrap-boundaries-20261206/README.md)
+pins Chain #1070, Hepta #8052/#8053 and the separate #8045 Python producer.
+Chain's real paired evaluator requires a Python package absent from the current
+native candidate. The original package deliberately refuses owner intake until
+the original-turn verifier exists. Preserve both the missing-module failure and
+the historical compatibility attempts; do not restore the old research stack
+or relabel its fixtures as current execution. The ordinary native worker calls
+plain inference, while its existing durable-learning adapter requires a
+process-local SharedTerminal handle and independently authorized owners. The
+native cross-consumer tabular route remains a revalidated DENY_ALL preview;
+strict SourceSet heads, tabular terminal artifacts and Python Circuit bundles
+are different model families. Record the exact authority inputs and next
+connection order before claiming actual A-to-B-to-C use. No product wiring,
+training gain, FinalUse, useful-work reward or consensus obligation is closed
+by this audit. Rebind only the existing plan's current-source correspondence;
+preserve the frozen roster, prior failures and HOLD qualifications.

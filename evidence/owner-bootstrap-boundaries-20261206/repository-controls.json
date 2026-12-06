@@ -1,0 +1,28 @@
+{
+  "preflight_initial_audit_prefix": {
+    "branch": "audit/chain-owner-bootstrap-boundaries-20261206",
+    "exit_code": 2,
+    "output": "project boundary failed: not an allowed development branch",
+    "disposition": "Retained the original branch and created a permitted fix/ branch at the same source; no project policy was changed."
+  },
+  "preflight_permitted_branch": {
+    "branch": "fix/chain-owner-bootstrap-audit-20261206",
+    "exit_code": 0,
+    "result": "PASS",
+    "packages": 26,
+    "remote_policy_mutated": false
+  },
+  "initial_sparse_add": {
+    "exit_code": 1,
+    "reason": "New evidence paths are outside the existing sparse-checkout definition.",
+    "disposition": "Stage only the explicitly reviewed paths with git add --sparse; keep the sparse rules and unrelated worktrees unchanged."
+  },
+  "changed_markdown_local_links": "PASS",
+  "compressed_original_log_digests": "PASS",
+  "only_existing_plan_correspondence_rebound": true,
+  "frozen_path_roster_and_qualification_preserved": true,
+  "git_diff_check": "PASS",
+  "chain_111_suites_repeated": false,
+  "historical_python_stack_integrated": false,
+  "native_product_code_changed": false
+}
