@@ -505,6 +505,7 @@ def circuit_work_from_rows(prediction, bundle):
             and graph in bundle["router"]["graphs"]
             and len(nodes) == len(graph["path"]), "retained Circuit node inventory differs")
     totals = dict(model_calls=len(nodes), input_tokens=0, output_tokens=0)
+    provider_times = []
     budget = bundle["budget"]
     require(type(budget["model_calls"]) is int and len(nodes) <= budget["model_calls"],
             "retained Circuit call budget differs")
@@ -539,11 +540,34 @@ def circuit_work_from_rows(prediction, bundle):
         require(digest(output["input_ids"]) == output.get("input_ids_sha256"),
                 "retained Circuit token identity differs")
         circuit_generation_from_rows(output, bundle["models"][cell_id])
+        elapsed = output.get("elapsed_seconds")
+        require(_finite_nonnegative_seconds(elapsed), "retained Circuit node timing differs")
+        provider_times.append(elapsed)
     require(type(cost) is dict and all(type(cost.get(key)) is int
             and cost[key] == value and value < 2**64 for key, value in totals.items()),
             "retained Circuit row cost differs from node records")
+    # The frozen local_last_answer_v1 producer sums these serial generate/decode
+    # clocks in node order. They are nested observations, not independent CPU
+    # charges or authenticated physical cost, and must not be added to total time.
+    provider_seconds = sum(provider_times)
+    require(_finite_nonnegative_seconds(provider_seconds)
+            and _finite_nonnegative_seconds(cost.get("provider_seconds"))
+            and cost["provider_seconds"] == provider_seconds,
+            "retained Circuit provider timing differs")
+    require(type(cost.get("verifier_calls")) is int and cost["verifier_calls"] == 0,
+            "retained Circuit verifier count differs")
+    require(_finite_nonnegative_seconds(prediction.get("elapsed_seconds"))
+            and prediction["elapsed_seconds"] >= provider_seconds,
+            "retained Circuit elapsed timing differs")
     circuit_dataflow_from_rows(prediction, bundle, graph, nodes)
     return totals
+
+
+def _finite_nonnegative_seconds(value):
+    # Bound integers before math.isfinite so malformed JSON integers fail closed
+    # instead of raising OverflowError while converting them to binary64.
+    return (type(value) in (int, float) and 0 <= value <= sys.float_info.max
+            and math.isfinite(value))
 
 
 def circuit_generation_from_rows(output, model):
