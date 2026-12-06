@@ -240,6 +240,7 @@ end
 
 fn rq_reply(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64,v4:u64,v5:u64) -> (u32) effects(read,write,trap) entry(entry)
 block entry(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64,v4:u64,v5:u64)
+  mapped_code:u64 = call(v0,v2,v3) {"function":"rs_reply_status"}
   v6:u64 = const() {"value":128}
   v7:u64 = const() {"value":0}
   v8:u64 = call(v2,v6,v7) {"function":"tr_put"}
@@ -249,7 +250,7 @@ block entry(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64,v4:u64,v5:u64)
   v12:usize = int.cast(v11) {"mode":"wrap"}
   v13:u8 = const() {"value":0}
   _ = buffer.fill_range(v2,v10,v12,v13)
-  v14:u32 = call(v0,v1,v2,v3,v4,v5) {"function":"eo_reply"}
+  v14:u32 = call(v0,v1,v2,mapped_code,v4,v5) {"function":"eo_reply"}
   ret(v14)
 end
 
@@ -1634,55 +1635,8 @@ block end(v140:readbuf,v141:mutbuf,v142:mutbuf,v143:u64,v144:u64,v145:u64,v146:u
   v149:bool = compare.eq(v145,v148)
   branch v149 charge(v140,v141,v142,v143,v144,v146) frame(v140,v141,v142)
 block charge(v150:readbuf,v151:mutbuf,v152:mutbuf,v153:u64,v154:u64,v155:u64)
-  v156:u64 = const() {"value":6}
-  v157:bool = compare.eq(v154,v156)
-  v158:u64 = const() {"value":6}
-  v159:u64 = const() {"value":4}
-  v160:u64 = select(v157,v158,v159)
-  v161:u64 = const() {"value":40}
-  v162:u64 = int.add.wrap(v153,v161)
-  v163:u64 = call(v152,v162) {"function":"tr_get"}
-  v164:u64 = int.add.wrap(v163,v160)
-  v165:u64 = const() {"value":65535}
-  v166:bool = compare.le(v164,v165)
-  v167:u64 = const() {"value":65535}
-  v168:u64 = select(v166,v164,v167)
-  v169:u64 = const() {"value":40}
-  v170:u64 = int.add.wrap(v153,v169)
-  v171:u64 = call(v152,v170,v168) {"function":"tr_put"}
-  v172:u64 = const() {"value":48}
-  v173:u64 = int.add.wrap(v153,v172)
-  v174:u64 = const() {"value":48}
-  v175:u64 = int.add.wrap(v153,v174)
-  v176:u64 = call(v152,v175) {"function":"tr_get"}
-  v177:u64 = call(v176,v155) {"function":"rq_saturate"}
-  v178:u64 = call(v152,v173,v177) {"function":"tr_put"}
-  v179:u64 = const() {"value":524288}
-  v180:bool = compare.gt(v155,v179)
-  branch v180 cancel(v150,v151,v152,v153) local(v150,v151,v152,v153)
-block cancel(v181:readbuf,v182:mutbuf,v183:mutbuf,v184:u64)
-  v185:u64 = const() {"value":64}
-  v186:u64 = int.add.wrap(v184,v185)
-  v187:u64 = const() {"value":1}
-  v188:u64 = call(v183,v186,v187) {"function":"tr_put"}
-  v189:u64 = const() {"value":11}
-  v190:u64 = const() {"value":0}
-  v191:u64 = const() {"value":0}
-  v192:u32 = call(v181,v182,v183,v189,v190,v191) {"function":"rq_reply"}
-  ret(v192)
-block local(v193:readbuf,v194:mutbuf,v195:mutbuf,v196:u64)
-  v197:bool = call(v195,v196) {"function":"rq_budget_local"}
-  branch v197 clock(v195) budget_error(v193,v194,v195)
-block clock(v198:mutbuf)
-  v199:u64 = const() {"value":2}
-  v200:u32 = call(v198,v199) {"function":"rq_clock"}
-  ret(v200)
-block budget_error(v201:readbuf,v202:mutbuf,v203:mutbuf)
-  v204:u64 = const() {"value":11}
-  v205:u64 = const() {"value":0}
-  v206:u64 = const() {"value":0}
-  v207:u32 = call(v201,v202,v203,v204,v205,v206) {"function":"rq_reply"}
-  ret(v207)
+  shared_charge:u32 = call(v150,v151,v152,v153,v154,v155) {"function":"rq_verify_charge"}
+  ret(shared_charge)
 block frame(v208:readbuf,v209:mutbuf,v210:mutbuf)
   v211:u64 = const() {"value":64}
   v212:u64 = const() {"value":0}
@@ -1922,9 +1876,25 @@ block copy(v26:readbuf,v27:mutbuf,v28:mutbuf,v29:u64,v30:u64)
   v45:u64 = int.add.wrap(v30,v44)
   jump emit(v26,v27,v28,v43,v45)
 block publish(v46:readbuf,v47:mutbuf,v48:mutbuf,v49:u64)
+  operation_at:u64 = const() {"value":8}
+  operation:u64 = call(v46,operation_at) {"function":"tr_read"}
+  normal_operation:u64 = const() {"value":22}
+  normal:bool = compare.eq(operation,normal_operation)
+  branch normal candidate(v46,v47,v48) revoke_kind(v46,v47,v48,v49,operation)
+block candidate(cr:readbuf,co:mutbuf,cw:mutbuf)
+  candidate_code:u32 = call(cr,co,cw) {"function":"rs_normal_candidate"}
+  ret(candidate_code)
+block revoke_kind(rr:readbuf,ro:mutbuf,rw:mutbuf,rn:u64,rop:u64)
+  revoke_op:u64 = const() {"value":23}
+  is_revoke:bool = compare.eq(rop,revoke_op)
+  branch is_revoke revoke_candidate(rr,ro,rw) ordinary(rr,ro,rw,rn)
+block revoke_candidate(vr:readbuf,vo:mutbuf,vw:mutbuf)
+  revoke_code:u32 = call(vr,vo,vw) {"function":"rs_revoke_candidate"}
+  ret(revoke_code)
+block ordinary(pr:readbuf,po:mutbuf,pw:mutbuf,pn:u64)
   v50:u64 = const() {"value":0}
   v51:u64 = const() {"value":0}
-  v52:u32 = call(v46,v47,v48,v50,v51,v49) {"function":"rq_reply"}
+  v52:u32 = call(pr,po,pw,v50,v51,pn) {"function":"rq_reply"}
   ret(v52)
 end
 
@@ -2340,7 +2310,21 @@ block phase_4(v62:readbuf,v63:mutbuf,v64:mutbuf)
 block other_4(v66:readbuf,v67:mutbuf,v68:mutbuf,v69:u64)
   v70:u64 = const() {"value":5}
   v71:bool = compare.eq(v69,v70)
-  branch v71 checked(v66,v67,v68) fatal()
+  branch v71 checked(v66,v67,v68) normal_phase(v66,v67,v68,v69)
+block normal_phase(nr:readbuf,no:mutbuf,nw:mutbuf,np:u64)
+  before:u64 = const() {"value":7}
+  is_before:bool = compare.eq(np,before)
+  branch is_before before_normal(nr,no,nw) final_phase(nr,no,nw,np)
+block before_normal(br:readbuf,bo:mutbuf,bw:mutbuf)
+  before_code:u32 = call(br,bo,bw) {"function":"rs_normal_ready"}
+  ret(before_code)
+block final_phase(fr:readbuf,fo:mutbuf,fw:mutbuf,fp:u64)
+  final:u64 = const() {"value":8}
+  is_final:bool = compare.eq(fp,final)
+  branch is_final commit(fr,fo,fw) fatal()
+block commit(sr:readbuf,so:mutbuf,sw:mutbuf)
+  commit_code:u32 = call(sr,so,sw) {"function":"rs_normal_commit"}
+  ret(commit_code)
 block checked(v72:readbuf,v73:mutbuf,v74:mutbuf)
   v75:u64 = const() {"value":0}
   v76:u64 = const() {"value":0}
@@ -2552,4 +2536,57 @@ block signer_error(v217:readbuf,v218:mutbuf,v219:mutbuf)
   v222:u64 = const() {"value":0}
   v223:u32 = call(v217,v218,v219,v220,v221,v222) {"function":"rq_reply"}
   ret(v223)
+end
+
+fn rq_verify_charge(v150:readbuf,v151:mutbuf,v152:mutbuf,v153:u64,v154:u64,v155:u64) -> (u32) effects(read,write,trap) entry(charge)
+block charge(v150:readbuf,v151:mutbuf,v152:mutbuf,v153:u64,v154:u64,v155:u64)
+  v156:u64 = const() {"value":6}
+  v157:bool = compare.eq(v154,v156)
+  v158:u64 = const() {"value":6}
+  v159:u64 = const() {"value":4}
+  v160:u64 = select(v157,v158,v159)
+  v161:u64 = const() {"value":40}
+  v162:u64 = int.add.wrap(v153,v161)
+  v163:u64 = call(v152,v162) {"function":"tr_get"}
+  v164:u64 = int.add.wrap(v163,v160)
+  v165:u64 = const() {"value":65535}
+  v166:bool = compare.le(v164,v165)
+  v167:u64 = const() {"value":65535}
+  v168:u64 = select(v166,v164,v167)
+  v169:u64 = const() {"value":40}
+  v170:u64 = int.add.wrap(v153,v169)
+  v171:u64 = call(v152,v170,v168) {"function":"tr_put"}
+  v172:u64 = const() {"value":48}
+  v173:u64 = int.add.wrap(v153,v172)
+  v174:u64 = const() {"value":48}
+  v175:u64 = int.add.wrap(v153,v174)
+  v176:u64 = call(v152,v175) {"function":"tr_get"}
+  v177:u64 = call(v176,v155) {"function":"rq_saturate"}
+  v178:u64 = call(v152,v173,v177) {"function":"tr_put"}
+  v179:u64 = const() {"value":524288}
+  v180:bool = compare.gt(v155,v179)
+  branch v180 cancel(v150,v151,v152,v153) local(v150,v151,v152,v153)
+block cancel(v181:readbuf,v182:mutbuf,v183:mutbuf,v184:u64)
+  v185:u64 = const() {"value":64}
+  v186:u64 = int.add.wrap(v184,v185)
+  v187:u64 = const() {"value":1}
+  v188:u64 = call(v183,v186,v187) {"function":"tr_put"}
+  v189:u64 = const() {"value":11}
+  v190:u64 = const() {"value":0}
+  v191:u64 = const() {"value":0}
+  v192:u32 = call(v181,v182,v183,v189,v190,v191) {"function":"rq_reply"}
+  ret(v192)
+block local(v193:readbuf,v194:mutbuf,v195:mutbuf,v196:u64)
+  v197:bool = call(v195,v196) {"function":"rq_budget_local"}
+  branch v197 clock(v195) budget_error(v193,v194,v195)
+block clock(v198:mutbuf)
+  v199:u64 = const() {"value":2}
+  v200:u32 = call(v198,v199) {"function":"rq_clock"}
+  ret(v200)
+block budget_error(v201:readbuf,v202:mutbuf,v203:mutbuf)
+  v204:u64 = const() {"value":11}
+  v205:u64 = const() {"value":0}
+  v206:u64 = const() {"value":0}
+  v207:u32 = call(v201,v202,v203,v204,v205,v206) {"function":"rq_reply"}
+  ret(v207)
 end

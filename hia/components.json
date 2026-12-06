@@ -1,5 +1,94 @@
 {
   "includes": {
+    "platform/state_import_row_stream/owner.hepta": [
+      {
+        "functions": [
+          "eh_alloc",
+          "eh_free",
+          "eh_link",
+          "eh_unlink"
+        ],
+        "source": "platform/execution_state/map.hepta"
+      },
+      {
+        "functions": [
+          "eo_find",
+          "eo_id",
+          "eo_reply",
+          "eo_unlink"
+        ],
+        "source": "platform/execution_state/owner.hepta"
+      },
+      {
+        "functions": [
+          "ev_g",
+          "ev_p",
+          "ev_r"
+        ],
+        "source": "platform/execution_state/value.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "bf_prefix1",
+          "bf_prefix2",
+          "bf_prefix3",
+          "bf_prefix4",
+          "bf_prefix5",
+          "bf_prefix6",
+          "bf_prefix7"
+        ],
+        "source": "src/state_import/export_post_finality_fold.hepta"
+      },
+      {
+        "functions": [
+          "r_part"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
+      },
+      {
+        "functions": [
+          "rs_copy",
+          "rs_take",
+          "rs_move",
+          "rs_equal",
+          "rs_same",
+          "rs_lex",
+          "rs_reserve",
+          "rs_new_owner",
+          "rs_drop",
+          "rs_frame",
+          "rs_begin",
+          "rs_row_hash",
+          "rs_node",
+          "rs_accumulate",
+          "rs_append",
+          "rs_root",
+          "rs_seal",
+          "rs_clone",
+          "rs_get_row",
+          "rs_info",
+          "rs_drop_command",
+          "rs_close"
+        ],
+        "source": "platform/state_import_rows/owner.hepta"
+      }
+    ],
     "platform/state_import_sqlite/checked_write.hepta": [
       {
         "functions": [
@@ -292,7 +381,8 @@
           "root_roster_header",
           "root_roster_integrity",
           "root_simple_hash",
-          "root_unique"
+          "root_unique",
+          "root_be64"
         ],
         "source": "src/release_bundle/root_recovery_checkpoint_v3.hepta"
       },
@@ -301,6 +391,41 @@
           "write_big"
         ],
         "source": "src/release_bundle/root_release_intent_v3.hepta"
+      },
+      {
+        "functions": [
+          "rs_dispatch",
+          "rs_nonzero",
+          "rs_hash",
+          "rs_bootstrap",
+          "rs_snapshot",
+          "rs_clone",
+          "rs_drop",
+          "rs_be",
+          "rs_compare",
+          "rs_compare_heap",
+          "rs_policy_hash",
+          "rs_find_intent",
+          "rs_query_revoked",
+          "rs_check_current",
+          "rs_decode_normal",
+          "rs_rows",
+          "rs_shapes",
+          "rs_normal_begin",
+          "rs_fixed_position",
+          "rs_normal_ready",
+          "rs_operation",
+          "rs_sort_approvers",
+          "rs_normal_candidate",
+          "rs_normal_commit",
+          "rs_reply_status",
+          "rs_decode_apply",
+          "rs_decode_revoke",
+          "rs_prepare_action",
+          "rs_revoke_merge",
+          "rs_revoke_candidate"
+        ],
+        "source": "platform/root_v3/state.hepta"
       }
     ],
     "platform/state_import_delta/owner.hepta": [

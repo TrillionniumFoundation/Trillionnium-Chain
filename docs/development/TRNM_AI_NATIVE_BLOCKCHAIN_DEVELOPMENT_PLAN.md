@@ -1,3 +1,11 @@
+## 2026-12-06 — 执行器重置后的原生状态候选恢复检查点
+
+已发布的 SQLite checked-write 提交 [82316b1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/82316b1ee3c8de3b58df355c39105aabadfb4920)与其逐次观察保留在远端。后续执行器在工作中重置，未发布的工作区和 `/tmp` 原始证据全部丢失；[恢复记录](../../hia/qualification/executor-recovery-20261206/report.json)明确区分对话中曾观察到的结果与当前仍可复核的文件。旧语义 PASS、旧镜像哈希或旧源码约束检查不自动转授恢复代码，先前必需物理控制的失败也没有被改成通过。
+
+本检查点从保留的生成器和完整创建上下文恢复 RootState 的 Normal/Revoke、current-intent、私有候选原子替换及最大快照载体修复，同时恢复完整16MiB值的私有 streamed-row owner与原始/native资格驱动。全部 mandatory physical 控制和 CI 入口保留；该提交是**待全新验收的源码检查点**，不是恢复完整资格的声明。工具链与依赖从固定来源重新取得，后续执行记录必须使用新来源、新构建及实际运行。
+
+登记 **442 kernels /119 native foundations /773 HIA sources**；26原包、原Rust subtree和原预算保留，0退役、9项整链门仍OPEN。完整单进程SQLite事务/metadata/rowset接线、RootState其余动作、真实物理控制及生产Node权威边界继续推进。
+
 ## 2026-12-06 — SQLite 原生路径准入与写事务连续状态
 
 [新的 checked writer](../../hia/platform/state_import_sqlite/CHECKED_WRITE.md)将原始路径准入和已有六类 SQLite 写入接入同一私有 HIA continuation。原 writer 完成输入检查和 staging 后，在第一次实际 OPEN 前检查最终文件、逐级父目录及三个 sidecar；随后使用保留的同一路径执行原有 READWRITE/NOFOLLOW、BEGIN IMMEDIATE、完整前后行承诺、COMMIT、CLOSE 与失败回滚。已有 writer 主体除命名外逐字节保留；终态封闭并拒绝重复使用。

@@ -269,6 +269,39 @@ pub fn root_v3_original_owner() {
                     let id = next; next = next.checked_add(1).unwrap();
                     objects.insert(id, Object::State(state)); Ok((id, Vec::new()))
                 }
+                21 => {
+                    if b != 0 || key.len() != 64 || !data.is_empty() { return Err(64); }
+                    let state = match objects.get(&a).ok_or(65u64)? {
+                        Object::State(state) => state, _ => return Err(68),
+                    };
+                    let intent = state.check_current(key.try_into().unwrap(), arg).map_err(state_error)?;
+                    Ok((0, intent.encode().map_err(state_error)?))
+                }
+                22 | 23 => {
+                    use crate::root_recovery_v3::{RootEnvelopeV3, RootStatementV3};
+                    if !objects.contains_key(&a) || !objects.contains_key(&b) { return Err(65); }
+                    let mut state = match objects.get(&a).unwrap() {
+                        Object::State(state) => state.clone(), _ => return Err(68),
+                    };
+                    let budget = match objects.get_mut(&b).unwrap() {
+                        Object::Budget(budget) => budget, _ => return Err(68),
+                    };
+                    // Select the wire lane only; original decoding, apply,
+                    // verification and final budget checkpoint are unchanged.
+                    if key.len() < 32 || !key.starts_with(b"TRNM/RootV3/Approval/v3\0")
+                        || u64::from_be_bytes(key[24..32].try_into().unwrap())
+                            != (key.len() - 32) as u64 { return Err(64); }
+                    if (268..=32800).contains(&key.len())
+                        && key[32..].starts_with(b"TRNM/RootRecovery/Statement/UnixSeconds/v3\0")
+                        && (1..=5).contains(&key[267])
+                        && key[267] != (if op == 22 { 1 } else { 3 }) { return Err(69); }
+                    let statement = RootStatementV3::decode(&key[32..]).map_err(state_error)?;
+                    let approvals = signatures(data, 4)?;
+                    let envelope = RootEnvelopeV3 { statement, approvals, successor_possessions: Vec::new() };
+                    let operation = state.apply(&envelope, arg, budget).map_err(state_error)?;
+                    objects.insert(a, Object::State(state));
+                    Ok((0, operation.to_vec()))
+                }
                 _ => Err(64),
             }
         })();

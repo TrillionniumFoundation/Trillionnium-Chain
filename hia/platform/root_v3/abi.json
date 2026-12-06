@@ -2,11 +2,16 @@
   "authority": {
     "actual_dual_family_signature_verification": true,
     "budget_clone_import_or_reset": false,
-    "caller_supplied_current_monotonic_clock": false,
     "caller_supplied_crypto_result": false,
+    "caller_supplied_current_monotonic_clock": false,
     "persistent_private_budget": true,
     "release_or_checkpoint_authorization": false,
-    "root_state_apply": false,
+    "retained_intent_query": true,
+    "root_state_apply": true,
+    "root_state_apply_actions": [
+      "Normal",
+      "Revoke"
+    ],
     "root_state_bootstrap_values": true,
     "state_unix_now_is_caller_argument": true,
     "trusted_current_root": false,
@@ -17,8 +22,10 @@
     "cumulative_bytes": 67108864,
     "generic_message_bytes": 33024,
     "maximum_attempts": 4096,
+    "maximum_complete_response_bytes": 65664,
     "original_roster_bytes": 8152,
-    "reservation_bytes": 524288
+    "reservation_bytes": 524288,
+    "snapshot_window_bytes": 65536
   },
   "operations": {
     "0": "stats",
@@ -35,6 +42,9 @@
     "19": "state.clone: a = private state; independent complete copy",
     "2": "roster.from_keys: argument = count; data = repeated suite u8, length u32BE, complete SPKI",
     "20": "state.drop: a = private state",
+    "21": "state.check_current: a = private state; argument = Unix now; key = operation64; data empty; output = exact retained intent",
+    "22": "state.apply_normal: a = private state; b = persistent budget; argument = Unix now; key = exact original approval message; data = four signer64 + signature length u64LE + signature records; output = operation64",
+    "23": "state.apply_revoke: same frame as 22, with original Revoke statement; output = operation64",
     "26": "close: consume and erase all private owners, publish terminal result, unmap and exit",
     "3": "roster.clone: a = roster",
     "4": "roster.info: a = roster; output = commitment64 + six key IDs384 + wire8152",
@@ -112,13 +122,34 @@
   },
   "schema": "trnm.hia.root-v3-private-owner-abi.v1",
   "state_statuses": {
-    "102": "Original RootErrorV3::Policy"
+    "101": "Original RootErrorV3::Codec",
+    "102": "Original RootErrorV3::Policy",
+    "103": "Original RootErrorV3::Context",
+    "104": "Original RootErrorV3::Expired",
+    "105": "Original RootErrorV3::Nonce",
+    "106": "Original RootErrorV3::Revoked",
+    "107": "Original RootErrorV3::Capacity",
+    "108": "Original RootErrorV3::Intent",
+    "201": "Original RootErrorV3::Crypto(Suite)",
+    "202": "Original RootErrorV3::Crypto(PublicKeyEncoding)",
+    "203": "Original RootErrorV3::Crypto(RosterSize)",
+    "204": "Original RootErrorV3::Crypto(RosterFamilies)",
+    "205": "Original RootErrorV3::Crypto(DuplicateKey)",
+    "206": "Original RootErrorV3::Crypto(RosterEncoding)",
+    "207": "Original RootErrorV3::Crypto(MessageLength)",
+    "208": "Original RootErrorV3::Crypto(SignerSet)",
+    "209": "Original RootErrorV3::Crypto(SignatureLength)",
+    "210": "Original RootErrorV3::Crypto(SignatureRejected)",
+    "211": "Original RootErrorV3::Crypto(Budget)",
+    "212": "Original RootErrorV3::Crypto(OpenSslVersion (original oracle only))",
+    "213": "Original RootErrorV3::Crypto(NativeBackend)"
   },
   "target": "linux-x86_64-static-elf",
   "transport_statuses": {
     "64": "frame",
     "65": "unknown or dropped serial",
     "67": "serial exhausted",
-    "68": "wrong object kind"
+    "68": "wrong object kind",
+    "69": "RootState action unsupported by selected operation: 22 admits Normal, 23 admits Revoke"
   }
 }

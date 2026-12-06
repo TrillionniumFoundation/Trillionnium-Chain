@@ -133,7 +133,8 @@
           "root_roster_header",
           "root_roster_integrity",
           "root_simple_hash",
-          "root_unique"
+          "root_unique",
+          "root_be64"
         ],
         "source": "src/release_bundle/root_recovery_checkpoint_v3.hepta"
       },
@@ -151,7 +152,30 @@
           "rs_bootstrap",
           "rs_snapshot",
           "rs_clone",
-          "rs_drop"
+          "rs_drop",
+          "rs_be",
+          "rs_compare",
+          "rs_compare_heap",
+          "rs_policy_hash",
+          "rs_find_intent",
+          "rs_query_revoked",
+          "rs_check_current",
+          "rs_decode_normal",
+          "rs_rows",
+          "rs_shapes",
+          "rs_normal_begin",
+          "rs_fixed_position",
+          "rs_normal_ready",
+          "rs_operation",
+          "rs_sort_approvers",
+          "rs_normal_candidate",
+          "rs_normal_commit",
+          "rs_reply_status",
+          "rs_decode_apply",
+          "rs_decode_revoke",
+          "rs_prepare_action",
+          "rs_revoke_merge",
+          "rs_revoke_candidate"
         ],
         "source": "platform/root_v3/state.hepta"
       }

@@ -226,7 +226,7 @@ response:
     mov rax,[r13+40]
     add rax,64
     jc invariant
-    cmp rax,65536
+    cmp rax,65664 /* snapshot65536 + checkpoint64 + header64 */
     ja invariant
     mov [rbp+32],rax
     mov rax,0x3130303052505653 /* SVPR0001 */
