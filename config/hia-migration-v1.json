@@ -7576,7 +7576,7 @@
       "id": "crypto/root-v3-roster-verifier-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native DualFamilyRosterV3 custody retains six complete canonical SPKI keys, actual ML-DSA-87 and SLH-DSA-SHA2-256s mathematical verification, persistent private VerificationBudgetV3 and original charged attempts/bytes. RootStateV3 candidate implements bootstrap, complete canonical state/checkpoint windows, independent clone/drop, current-intent checking, and Normal/Revoke apply with separate private candidates and a final monotonic checkpoint before atomic replacement. The explicit original Unix now argument does not establish trusted time. This source was restored after executor loss and requires fresh qualification; prior missing artifacts confer no acceptance. Rotate, Recover and policy transitions, trusted restore/history, persistent authority, Node integration and all mandatory physical controls remain OPEN.",
+      "scope": "Native DualFamilyRosterV3 custody retains six complete canonical SPKI keys, actual ML-DSA-87 and SLH-DSA-SHA2-256s mathematical verification, persistent private VerificationBudgetV3 and original charged attempts/bytes. RootStateV3 candidate implements bootstrap, complete canonical state/checkpoint windows, independent clone/drop, current-intent checking, and all five original actions: Normal, Revoke, Rotate, Recover and PolicyChange. Each apply uses separate private candidates and a final monotonic checkpoint before atomic replacement; policy transitions require the old four-signature quorum and six actual successor possessions. The explicit original Unix now argument does not establish trusted time. Restored and extended sources require fresh qualification; missing historical artifacts confer no acceptance. Trusted restore/history, persistent authority, Node integration and all mandatory physical controls remain OPEN.",
       "sources": [
         "hia/platform/root_v3/linux_emitter.hepta",
         "hia/platform/root_v3/ml_verify.hepta",
@@ -7595,7 +7595,9 @@
         "hia/platform/root_v3/qualify_normal.py",
         "hia/platform/root_v3/qualify_revoke.py",
         "hia/tests/test_root_v3_revoke.py",
-        "hia/tests/test_root_v3_stream_readback.py"
+        "hia/tests/test_root_v3_stream_readback.py",
+        "hia/platform/root_v3/qualify_policy.py",
+        "hia/tests/test_root_v3_policy.py"
       ]
     },
     {

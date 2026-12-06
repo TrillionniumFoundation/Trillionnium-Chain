@@ -1,3 +1,13 @@
+## 2026-12-06 — RootState 五类动作与可达最大状态的新实测
+
+RootState 原生 owner 现实现 Normal、Revoke、Rotate、Recover、PolicyChange 全部五类原始动作。新策略路径在同一私有预算内先执行旧四签名 quorum，再验证新 roster 的六份真实 possession；只有完整候选与最终 monotonic checkpoint 成功后才替换当前状态。原始 Unix now 显式参数、错误次序、代数验签、额度、nonce/revocation/intent 界限和独立 clone/drop 保留；这不建立受信时间、可信恢复来源或生产 authority。
+
+[新的正向实测与完整归档](../../hia/qualification/root-policy-maximum-20261206/README.md)总计493.726399047秒。策略阶段30.113690482秒，91条原始/native命令、56份新真实签名，完成Rotate两次、PolicyChange与Recover各一次，并衔接3次Normal和1次Revoke。最大状态阶段423.393197823秒，858条命令、128次全部最大输入Normal、512份新签名，产生 **2,181,251字节完整规范状态、34个读取窗口**；完整克隆在原state删除后仍逐字节读回。该值是128次最大Normal可达状态，区别于独立值编码器把三个集合同时填满的2,189,443字节投影上限。
+
+两阶段source_before/source_after一致，独立reader比较全部业务响应字段；原实现没有对应allocator块计数，因此仅排除`live_blocks`，并单独要求native终态块数为0。224份完整源码、真正original/native产物与所有原始流均随35,687,100字节原归档保留，以五份有独立SHA-256/Git身份的分片精确重组；2,104份数据文件外另含一份完整内嵌manifest。仅可再生Cargo target明确省略。完整负例、必需物理控制与full qualification仍为 **NOT_RUN**，这批正向结果不转授完整资格。
+
+CI同时补正新增Revoke/Policy测试的归属，进入已有固定PQ provider的ML-DSA分组；Normal、Revoke、Policy各自完整观察使用独立always归档路径。已有20分钟job限、全部测试与物理门保留，53项分组/完整源码登记测试实际通过40.202秒。登记仍442 kernels /119 foundations /773 HIA sources、26原包保留、0退役、九项整链门OPEN。单进程SQLite snapshot、持久Node权威接线、原服务预算与跨目标等继续推进。
+
 ## 2026-12-06 — 恢复后完整私有行流的新实测证据
 
 [本轮私有行流记录](../../hia/qualification/row-stream-focused-20261206/README.md)使用恢复后的实际源码和新构建，完成 **69.392215998 秒、8 项语义控制、22 项原始 Rust 对照、8 个原生进程的 832 条命令及 7 次 guarded native 调用**。三个真实 SQLite 场景分别读取含完整16MiB值的冷快照、保持旧 WAL generation 的快照及其冷后继；两次六行大值扫描各读取261个实际BLOB块，完整行、metadata、digest与原始结果一致，完成关闭后的provider资源计数为0。

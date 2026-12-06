@@ -166,7 +166,7 @@ def normal_cases(elf,original,output):
             quorum_pairs=list(itertools.product(itertools.combinations(ids[:3],2),itertools.combinations(ids[3:],2)))
             first_operation=None;retained_clone=None;clone_model_bytes=None
             for index in range(128):
-                intent=first_intent if index==0 else intent_bytes(index)
+                intent=first_intent if index==0 else intent_bytes(index,maximum=True)
                 statement=first_statement if index==0 else insertion_statement(model,index,intent)
                 selected=[*quorum_pairs[index%len(quorum_pairs)][0],*quorum_pairs[index%len(quorum_pairs)][1]]
                 rows=good if index==0 else sign(statement,selected);now=100+index
@@ -203,10 +203,11 @@ def normal_cases(elf,original,output):
                     pair.call('policy-last-valid-second-before-longer-intent-expiry',21,a=state,arg=999,key=operation,status=0,expected=intent)
                     pair.call('policy-exclusive-expiry-before-longer-intent-expiry',21,a=state,arg=1000,key=operation,status=104)
                 pair.call('drop-used-budget-'+str(index),11,a=budget,status=0)
-            need(len(model.encode())>65536,'Full capacity fixture did not cross snapshot windows')
+            need(len(model.encode())==2181251,'All 128 maximum intents must produce the exact reachable maximum state')
             pair.call('snapshot-one-below-maximum',18,a=state,b=65535,status=0,expected=model.checkpoint()+model.encode()[:65535])
             pair.call('snapshot-one-above-maximum-refuses',18,a=state,b=65537,status=64)
             pair.call('snapshot-final-byte-window',18,a=state,b=1,arg=len(model.encode())-1,status=0,expected=model.checkpoint()+model.encode()[-1:])
+            maximum_clone=pair.call('clone-complete-maximum-state',19,a=state,status=0)['result']
             capacity_statement=model.statement(129,intent_bytes(129))
             failure('full-128-operation-capacity',capacity_statement,good,107,now=228)
             failure('nonce-precedes-full-capacity',model.statement(130,intent_bytes(130),nonce=model.nonces[0]),good,105,now=228)
@@ -216,6 +217,7 @@ def normal_cases(elf,original,output):
             pair.call('clone-retains-exact-earlier-state',18,a=retained_clone,b=len(raw),status=0,expected=checkpoint+raw)
             pair.call('clone-retains-own-time-floor',21,a=retained_clone,arg=100,key=first_operation,status=0,expected=first_intent)
             pair.call('drop-mutated-original',20,a=state,status=0)
+            complete_snapshot(pair,'maximum-clone-after-original-drop',maximum_clone,model)
             pair.call('dropped-state-cannot-query',21,a=state,arg=227,key=first_operation,status=65)
             pair.call('clone-survives-original-drop',21,a=retained_clone,arg=100,key=first_operation,status=0,expected=first_intent)
             pair.call('normal-complete-terminal-erasure',26,status=0)
@@ -225,7 +227,8 @@ def normal_cases(elf,original,output):
     need(receipt['all_equal'] and not receipt['cleanup_errors'],'Incomplete actual Normal differential')
     return {'comparison':receipt,'successful_original_native_applies':successful,'actual_original_signatures':counter,
         'operation_insertion_positions':sorted(operation_positions),'nonce_insertion_positions':sorted(nonce_positions),
-        'full_state_bytes':len(model.encode())},first_fixture
+        'full_state_bytes':len(model.encode()),'maximum_payload_intents':successful,
+        'complete_state_snapshot_windows':(len(model.encode())+65535)//65536},first_fixture
 
 def final_checkpoint_controls(elf,fixture,output):
     """The required real final-syscall delay is a separate native physical test."""
@@ -285,18 +288,19 @@ def main():
         original=Original(output/'original-build',os.environ);original.build()
         initial=dict(sorted({**builder.inputs,**original.inputs}.items()))
         report.update(source_inputs=initial,source_set_sha256=digest(initial),original_build=original.report);write()
-        report['normal'],fixture=normal_cases(builder.executable,original,output/'normal');write()
-        report['independent_stream_readback']=compare_streams(output/'normal/comparison',report['normal']['comparison'],
-            builder.report['executable'],{key:original.report['executable'][key] for key in ('bytes','sha256')})
-        report['semantic_status']='PASS'
-        original.report.update(status='BUILT_AND_ACTUALLY_EXECUTED',actual_original_root_state_normal_apply=True,
-            actual_original_root_state_check_current=True,production_authority_claim=False);original.save()
-        report['physical_control_status']='RUNNING';write()
         try:
-            report['final_checkpoint_controls']=final_checkpoint_controls(builder.executable,fixture,output/'final-checkpoint')
-            report['physical_control_status']='PASS'
-        except BaseException as error:
-            report['physical_control_status']='FAIL';report['physical_control_failure']=repr(error);raise
+            report['normal'],fixture=normal_cases(builder.executable,original,output/'normal');write()
+            report['independent_stream_readback']=compare_streams(output/'normal/comparison',report['normal']['comparison'],
+                builder.report['executable'],{key:original.report['executable'][key] for key in ('bytes','sha256')})
+            report['semantic_status']='PASS'
+            original.report.update(status='BUILT_AND_ACTUALLY_EXECUTED',actual_original_root_state_normal_apply=True,
+                actual_original_root_state_check_current=True,production_authority_claim=False);original.save()
+            report['physical_control_status']='RUNNING';write()
+            try:
+                report['final_checkpoint_controls']=final_checkpoint_controls(builder.executable,fixture,output/'final-checkpoint')
+                report['physical_control_status']='PASS'
+            except BaseException as error:
+                report['physical_control_status']='FAIL';report['physical_control_failure']=repr(error);raise
         finally:
             builder.check();original.check();after=dict(sorted({**compose()[1],**original.inputs}.items()))
             need(after==initial,'Complete source graph changed during Normal qualification')

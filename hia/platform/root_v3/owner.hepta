@@ -1553,6 +1553,9 @@ block kind(v14:readbuf,v15:mutbuf,v16:mutbuf,v17:u64,v18:u64)
   v29:bool = bool.and(v23,v28)
   branch v29 start(v14,v15,v16,v17,v18) kind_error(v14,v15,v16)
 block start(v30:readbuf,v31:mutbuf,v32:mutbuf,v33:u64,v34:u64)
+  message_at:u64 = const() {"value":184}
+  message_start:u64 = const() {"value":64}
+  message_set:u64 = call(v32,message_at,message_start) {"function":"tr_put"}
   v35:u64 = const() {"value":8}
   v36:u64 = call(v30,v35) {"function":"tr_read"}
   v37:u64 = const() {"value":40}
@@ -1887,7 +1890,14 @@ block candidate(cr:readbuf,co:mutbuf,cw:mutbuf)
 block revoke_kind(rr:readbuf,ro:mutbuf,rw:mutbuf,rn:u64,rop:u64)
   revoke_op:u64 = const() {"value":23}
   is_revoke:bool = compare.eq(rop,revoke_op)
-  branch is_revoke revoke_candidate(rr,ro,rw) ordinary(rr,ro,rw,rn)
+  branch is_revoke revoke_candidate(rr,ro,rw) policy_kind(rr,ro,rw,rn,rop)
+block policy_kind(kpr:readbuf,kpo:mutbuf,kpw:mutbuf,kpn:u64,kpop:u64)
+  policy_op:u64 = const() {"value":24}
+  is_policy:bool = compare.eq(kpop,policy_op)
+  branch is_policy policy_continue(kpr,kpo,kpw) ordinary(kpr,kpo,kpw,kpn)
+block policy_continue(nr:readbuf,no:mutbuf,nw:mutbuf)
+  policy_code:u32 = call(nr,no,nw) {"function":"rs_policy_continue"}
+  ret(policy_code)
 block revoke_candidate(vr:readbuf,vo:mutbuf,vw:mutbuf)
   revoke_code:u32 = call(vr,vo,vw) {"function":"rs_revoke_candidate"}
   ret(revoke_code)
@@ -2177,7 +2187,8 @@ block entry(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64,v4:u64)
   v52:u64 = int.add.wrap(v51,v12)
   branch v18 possession(v0,v1,v2,v3,v4,v9,v23,v52,v27) plain(v0,v1,v2,v3,v4,v9,v23,v52,v27)
 block possession(v53:readbuf,v54:mutbuf,v55:mutbuf,v56:u64,v57:u64,v58:u64,v59:u64,v60:u64,v61:u64)
-  v62:u64 = const() {"value":64}
+  message_offset_at:u64 = const() {"value":184}
+  v62:u64 = call(v55,message_offset_at) {"function":"tr_get"}
   v63:u64 = const() {"value":192}
   v64:u64 = call(v55,v63) {"function":"tr_get"}
   v65:u64 = const() {"value":0}
@@ -2190,7 +2201,8 @@ block copy_possession(v68:mutbuf,v69:mutbuf,v70:u64,v71:u64,v72:u64,v73:u64)
   jump finish(v69,v70,v73)
 block plain(v76:readbuf,v77:mutbuf,v78:mutbuf,v79:u64,v80:u64,v81:u64,v82:u64,v83:u64,v84:u64)
   v85:usize = int.cast(v83) {"mode":"wrap"}
-  v86:u64 = const() {"value":64}
+  plain_offset_at:u64 = const() {"value":184}
+  v86:u64 = call(v78,plain_offset_at) {"function":"tr_get"}
   v87:usize = int.cast(v86) {"mode":"wrap"}
   v88:usize = int.cast(v82) {"mode":"wrap"}
   _ = buffer.copy_range(v78,v76,v85,v87,v88)

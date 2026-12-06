@@ -932,8 +932,11 @@ class ComponentPartitions(unittest.TestCase):
                            "hia.tests.test_ml_dsa_qualification.MlDsaIntegrity.test_source",
                            "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_original_evp_complete_signature_and_all_native_stages",
                            "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_provider_binding_refuses_missing_changed_and_redirected_inputs",
-                           "hia.tests.test_root_v3_owner.RootV3Owner.test_actual_dual_family_verification_private_budget_and_kernel_refusals"):
+                           "hia.tests.test_root_v3_owner.RootV3Owner.test_actual_dual_family_verification_private_budget_and_kernel_refusals",
+                           "hia.tests.test_root_v3_revoke.RootV3Revoke.test_original_revoke_actual_quorum_retained_intents_and_atomic_refusal",
+                           "hia.tests.test_root_v3_policy.RootV3Policy.test_original_all_successor_policies_shared_budget_and_atomic_commit"):
             self.assertEqual(part.group_for(identifier), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "ml-dsa")
         self.assertEqual(part.group_for("hia.tests.test_ml_dsa_poly.PolyTests.test_vectors"), "crypto-types")
         self.assertEqual(part.descriptor(IDS, "ml-dsa")["selected_tests"], [IDS[-2]])
         self.assertEqual(ci.qualify.rust_oracle_names("general"), ci.qualify.RUST_ORACLES)
@@ -945,6 +948,10 @@ class ComponentPartitions(unittest.TestCase):
             "          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env\n",
             "          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json\n",
             "          TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner\n",
+            "          TRNM_HIA_ROOT_V3_STATE_OUTPUT: ${{ runner.temp }}/hia-root-v3-state\n",
+            "          TRNM_HIA_ROOT_V3_NORMAL_OUTPUT: ${{ runner.temp }}/hia-root-v3-normal\n",
+            "          TRNM_HIA_ROOT_V3_REVOKE_OUTPUT: ${{ runner.temp }}/hia-root-v3-revoke\n",
+            "          TRNM_HIA_ROOT_V3_POLICY_OUTPUT: ${{ runner.temp }}/hia-root-v3-policy\n",
         )
         for line in required:
             self.assertEqual(body.count(line), 1)
@@ -960,6 +967,19 @@ class ComponentPartitions(unittest.TestCase):
         self.assertIn("            ${{ runner.temp }}/hia-root-v3-owner/\n", root_upload)
         self.assertIn("            !${{ runner.temp }}/hia-root-v3-owner/qualification/original-build/target/**\n", root_upload)
         self.assertIn("          if-no-files-found: error\n", root_upload)
+        for label, suffix in (("RootState bootstrap", "state"),
+                              ("RootState Normal", "normal"),
+                              ("RootState Revoke", "revoke"),
+                              ("RootState successor-policy", "policy")):
+            upload = body.split(f"      - name: Retain complete {label} observations\n", 1)[1]
+            upload = upload.split("\n      - name:", 1)[0]
+            self.assertIn("        if: always()\n", upload)
+            self.assertIn(f"          name: hia-root-v3-{suffix}-" +
+                          "${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n", upload)
+            self.assertIn("            ${{ runner.temp }}/hia-root-v3-" + suffix + "/\n", upload)
+            self.assertIn("            !${{ runner.temp }}/hia-root-v3-" + suffix +
+                          "/qualification/original-build/target/**\n", upload)
+            self.assertIn("          if-no-files-found: error\n", upload)
 
     def test_ml_dsa_explicit_pin_reads_actual_binary_and_rejects_missing_or_changed_bytes(self):
         self.assertEqual(ci.qualify.pinned_rust_oracles("general", {}), {})

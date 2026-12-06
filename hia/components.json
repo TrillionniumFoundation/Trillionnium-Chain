@@ -423,7 +423,13 @@
           "rs_decode_revoke",
           "rs_prepare_action",
           "rs_revoke_merge",
-          "rs_revoke_candidate"
+          "rs_revoke_candidate",
+          "rs_decode_policy",
+          "rs_group_shapes",
+          "rs_hold_policy",
+          "rs_policy_rules",
+          "rs_policy_continue",
+          "rs_policy_candidate"
         ],
         "source": "platform/root_v3/state.hepta"
       }

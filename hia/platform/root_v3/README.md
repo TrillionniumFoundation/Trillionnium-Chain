@@ -4,9 +4,10 @@ This component implements the original `DualFamilyRosterV3` value and its
 actual signature checks, together with persistent `VerificationBudgetV3`
 objects. Its [private RootState extension](STATE.md) now supplies original
 bootstrap, complete canonical state/checkpoint snapshots, independent clones,
-Normal and Revoke transitions, retained-intent checks and destruction in the
-same native process. It does not establish trusted current-root enrollment,
-restore authenticated history, implement successor-policy RootState actions,
+all five original transitions, retained-intent checks and destruction in the
+same native process. Successor actions retain the old four-signature quorum and
+all six actual successor possessions under the same budget. This component does
+not establish trusted current-root enrollment, restore authenticated history,
 or activate a release. A trusted external owner must retain its roster, construct the
 complete original statement, carry the same budget through the operation, and
 accept only the completed result. A decoded roster or a successful generic

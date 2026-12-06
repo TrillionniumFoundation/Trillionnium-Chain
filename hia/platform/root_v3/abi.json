@@ -10,7 +10,10 @@
     "root_state_apply": true,
     "root_state_apply_actions": [
       "Normal",
-      "Revoke"
+      "Revoke",
+      "Rotate",
+      "Recover",
+      "PolicyChange"
     ],
     "root_state_bootstrap_values": true,
     "state_unix_now_is_caller_argument": true,
@@ -45,6 +48,7 @@
     "21": "state.check_current: a = private state; argument = Unix now; key = operation64; data empty; output = exact retained intent",
     "22": "state.apply_normal: a = private state; b = persistent budget; argument = Unix now; key = exact original approval message; data = four signer64 + signature length u64LE + signature records; output = operation64",
     "23": "state.apply_revoke: same frame as 22, with original Revoke statement; output = operation64",
+    "24": "state.apply_policy: same header as 22; key = original Rotate/Recover/PolicyChange approval message; data = four old approval records followed by six successor possession records; output = operation64",
     "26": "close: consume and erase all private owners, publish terminal result, unmap and exit",
     "3": "roster.clone: a = roster",
     "4": "roster.info: a = roster; output = commitment64 + six key IDs384 + wire8152",
@@ -150,6 +154,6 @@
     "65": "unknown or dropped serial",
     "67": "serial exhausted",
     "68": "wrong object kind",
-    "69": "RootState action unsupported by selected operation: 22 admits Normal, 23 admits Revoke"
+    "69": "RootState action unsupported by selected operation: 22 admits Normal, 23 admits Revoke, 24 admits Rotate/Recover/PolicyChange"
   }
 }

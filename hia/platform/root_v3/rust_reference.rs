@@ -277,7 +277,7 @@ pub fn root_v3_original_owner() {
                     let intent = state.check_current(key.try_into().unwrap(), arg).map_err(state_error)?;
                     Ok((0, intent.encode().map_err(state_error)?))
                 }
-                22 | 23 => {
+                22 | 23 | 24 => {
                     use crate::root_recovery_v3::{RootEnvelopeV3, RootStatementV3};
                     if !objects.contains_key(&a) || !objects.contains_key(&b) { return Err(65); }
                     let mut state = match objects.get(&a).unwrap() {
@@ -294,10 +294,27 @@ pub fn root_v3_original_owner() {
                     if (268..=32800).contains(&key.len())
                         && key[32..].starts_with(b"TRNM/RootRecovery/Statement/UnixSeconds/v3\0")
                         && (1..=5).contains(&key[267])
-                        && key[267] != (if op == 22 { 1 } else { 3 }) { return Err(69); }
+                        && !(match op {
+                            22 => key[267] == 1,
+                            23 => key[267] == 3,
+                            _ => matches!(key[267], 2 | 4 | 5),
+                        }) { return Err(69); }
                     let statement = RootStatementV3::decode(&key[32..]).map_err(state_error)?;
-                    let approvals = signatures(data, 4)?;
-                    let envelope = RootEnvelopeV3 { statement, approvals, successor_possessions: Vec::new() };
+                    let (approvals, successor_possessions) = if op == 24 {
+                        // Split only the two raw transport groups. Each group
+                        // is decoded independently; all validation remains in
+                        // the original RootEnvelopeV3 and RootStateV3 methods.
+                        let mut at = 0usize;
+                        for _ in 0..4 {
+                            if data.len() - at < 72 { return Err(64); }
+                            let width = number(data, at + 64);
+                            at += 72;
+                            if width > (data.len() - at) as u64 { return Err(64); }
+                            at += width as usize;
+                        }
+                        (signatures(&data[..at], 4)?, signatures(&data[at..], 6)?)
+                    } else { (signatures(data, 4)?, Vec::new()) };
+                    let envelope = RootEnvelopeV3 { statement, approvals, successor_possessions };
                     let operation = state.apply(&envelope, arg, budget).map_err(state_error)?;
                     objects.insert(a, Object::State(state));
                     Ok((0, operation.to_vec()))
