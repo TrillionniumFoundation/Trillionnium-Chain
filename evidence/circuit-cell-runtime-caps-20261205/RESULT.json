@@ -1,0 +1,53 @@
+{
+  "base_commit": "d078e4effd39192d3193688c43840a9d37f4509d",
+  "logs": {
+    "after-publication.log": "d0574bdf13856a78486f8e0a28cf9ec615304a7a55e45dee115caa47d0fb9896",
+    "after.log": "659b8124b93dffd19ec8cdf3d6fbb59e867ee4c0c2d32b8e8d9d0379932a9ff2",
+    "before-publication.log": "df45819c4c4e3912ea2592b32a4812e79bebc05a166795bfd09fe9ea34e4f471",
+    "before.log": "2af9f03b07e990f067caa3ca6a8ad53e3b8d7943d4fa7253bc1e6b18f16eea09",
+    "focused-regression.log": "33dab3180c0240820813f7e51ad66270b56010007b5cec48a930eac43b51f3ff",
+    "preflight.log": "c4dfc721cc7f91d3ec67d99446d3c46f79c764fc96d6f9ba52e69cc669d686c1"
+  },
+  "observed_main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "patch_sha256": "b54fff91997b6440197870fdc1f9c5665e4774c92568a0d2aa4fe2b74e4739ae",
+  "preflight": {
+    "exit_code": 128,
+    "log": "preflight.log",
+    "mode": "--audit",
+    "reason": "isolated fetched-source copy has no Git metadata"
+  },
+  "qualification": {
+    "consensus_credit_authorized": false,
+    "cross_user_benefit_demonstrated": false,
+    "model_executed": false,
+    "payment_authorized": false,
+    "production": false,
+    "runtime_training": false
+  },
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "schema": "chain-circuit-runtime-contract-audit-v1",
+  "sources": {
+    "scripts/dev_circuit_evaluation.py": {
+      "after_git_blob": "c5e434e3dd251012f76db7a5541b7f83e4d25ec4",
+      "after_sha256": "f80d0f8e55ef0a2915098d74e425fdfd5f7adb6f6e1b3f2a08dd65a92405174e",
+      "before_git_blob": "dcaec4e9e2cb7202b8c4c3c38a78047e28a190f8",
+      "before_sha256": "d2f9644f9b3dfc3d79772fd257c79f5f4792bd088858b7fddb0a4c8f0ad0d0fb"
+    },
+    "scripts/test_dev_circuit_evaluation.py": {
+      "after_git_blob": "282b698cff13b189b6a4522301839c4743b018bb",
+      "after_sha256": "8c83e9b8bba098c56766f7ac9e3ab3e277fab4ec7821d900acd13871baaa134f",
+      "before_git_blob": "c128ab621468db08b5f16fda6f87c36442d3503d",
+      "before_sha256": "a798e0bf0eb0ac61bb182241110ddb8a36dd0b1f46f42a0d0ebf39d722224ae4"
+    }
+  },
+  "tests": {
+    "after_focused_methods": 38,
+    "after_passed": true,
+    "after_seconds": 0.208,
+    "before_failing_subcases": 25,
+    "before_publication_failures": 1,
+    "before_publication_methods": 1,
+    "before_regression_methods": 6
+  },
+  "upstream_archive_hepta_commit": "e088eb8cded407557b7b22abbe4f7fabe72ef4a4"
+}

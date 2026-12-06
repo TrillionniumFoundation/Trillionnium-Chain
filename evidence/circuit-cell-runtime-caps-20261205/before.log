@@ -1,0 +1,260 @@
+test_each_cell_accepts_its_exact_input_cap (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_each_cell_accepts_its_exact_input_cap) ... ok
+test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) ... 
+  test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) (maximum=1) ... FAIL
+  test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) (maximum=4) ... FAIL
+test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) ... 
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=False) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=True) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=24.0) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=0) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=-1) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=25) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=Ellipsis) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=False) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=True) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=24.0) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=0) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=-1) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=25) ... FAIL
+  test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=Ellipsis) ... FAIL
+test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) ... 
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol='legacy_v1') ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=None) ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=False) ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=Ellipsis) ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol='legacy_v1') ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=None) ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=False) ... FAIL
+  test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=Ellipsis) ... FAIL
+test_frozen_output_cap_cannot_exceed_the_circuit_budget (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_output_cap_cannot_exceed_the_circuit_budget) ... FAIL
+test_original_paired_archive_keeps_its_scoped_observation (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_original_paired_archive_keeps_its_scoped_observation) ... ok
+
+======================================================================
+FAIL: test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) (maximum=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 379, in test_frozen_input_cap_applies_to_the_relay_cell
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_cap_applies_to_the_relay_cell (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_cap_applies_to_the_relay_cell) (maximum=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 379, in test_frozen_input_cap_applies_to_the_relay_cell
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=24.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=0, maximum=Ellipsis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=24.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle) (slot=1, maximum=Ellipsis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 387, in test_frozen_input_caps_are_exact_positive_integers_inside_the_bundle
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol='legacy_v1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=0, protocol=Ellipsis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol='legacy_v1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted) (slot=1, protocol=Ellipsis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 395, in test_frozen_native_chat_protocol_cannot_be_replaced_or_omitted
+    with self.assertRaisesRegex(ValueError, "Circuit model message protocol differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_frozen_output_cap_cannot_exceed_the_circuit_budget (test_dev_circuit_evaluation.FrozenCellModelContractTests.test_frozen_output_cap_cannot_exceed_the_circuit_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-67ad8f/latest/scripts/test_dev_circuit_evaluation.py", line 404, in test_frozen_output_cap_cannot_exceed_the_circuit_budget
+    with self.assertRaisesRegex(ValueError, "Circuit model token budget differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.048s
+
+FAILED (failures=25)
