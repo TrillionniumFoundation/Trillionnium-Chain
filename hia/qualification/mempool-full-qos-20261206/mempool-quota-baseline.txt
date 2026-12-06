@@ -1,0 +1,59 @@
+test_actual_original_lane_modules (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_lane_modules) ... ERROR
+test_actual_original_qos_snapshot_after_real_admissions (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_qos_snapshot_after_real_admissions) ... ERROR
+test_composite_projection_one_call_and_canaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_composite_projection_one_call_and_canaries) ... ok
+test_malformed_frames_do_not_publish_an_output (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_malformed_frames_do_not_publish_an_output) ... ok
+test_native_full_u64_and_reserve_boundaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_native_full_u64_and_reserve_boundaries) ... ok
+test_original_pop_lane_choice_after_actual_ingress (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_original_pop_lane_choice_after_actual_ingress) ... ERROR
+
+======================================================================
+ERROR: test_actual_original_lane_modules (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_lane_modules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trnm-hia-429080377f83/chain/hia/tests/test_mempool_quota.py", line 238, in test_actual_original_lane_modules
+    built = subprocess.run(["rustc", "--edition=2021", "-O",
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'rustc'
+
+======================================================================
+ERROR: test_actual_original_qos_snapshot_after_real_admissions (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_qos_snapshot_after_real_admissions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trnm-hia-429080377f83/chain/hia/tests/test_mempool_quota.py", line 277, in test_actual_original_qos_snapshot_after_real_admissions
+    compiled = subprocess.run([
+               ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'rustc'
+
+======================================================================
+ERROR: test_original_pop_lane_choice_after_actual_ingress (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_original_pop_lane_choice_after_actual_ingress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trnm-hia-429080377f83/chain/hia/tests/test_mempool_quota.py", line 333, in test_original_pop_lane_choice_after_actual_ingress
+    built = subprocess.run([
+            ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'rustc'
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.865s
+
+FAILED (errors=3)

@@ -31,7 +31,7 @@ def wire(op: int, total: int, reserve: int, normal: int,
 
 
 def expected(op: int, total: int, requested: int, normal: int,
-             critical: int, streak: int, burst: int) -> int:
+             critical: int, streak: int, burst: int) -> int | tuple[int, ...]:
     reserve = min(total, requested)
     normal_capacity = total - reserve
     free = max(0, reserve - critical)
@@ -106,6 +106,15 @@ def expected(op: int, total: int, requested: int, normal: int,
         # No authority to sample, mutate or commit the actual queues.
         return tuple(expected(field, total, requested, normal, critical,
                               streak, burst) for field in range(13, 18))
+    if op == 25:
+        # Complete original LaneQosSnapshot field order. The original queue
+        # owner uses saturating addition for total_queued, including restored
+        # count projections whose mathematical sum exceeds usize::MAX.
+        return (normal, critical, min(MAX, normal + critical),
+                max(0, normal_capacity - normal), free,
+                max(0, total - normal - critical),
+                expected(16, total, requested, normal, critical, streak, burst),
+                expected(17, total, requested, normal, critical, streak, burst))
     raise AssertionError("Unknown test mode")
 
 
@@ -137,17 +146,21 @@ class NativeMempoolQuotaTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.native.close()
 
-    def check_cases(self, records):
+    def check_cases(self, records, native=None):
+        native = self.native if native is None else native
         for start in range(0, len(records), 96):
             batch = records[start:start + 96]
-            arguments = [[wire(*row), b"\xa5" * (48 if row[0] in (23, 24) else 16),
+            arguments = [[wire(*row), b"\xa5" * (72 if row[0] == 25 else
+                                                48 if row[0] in (23, 24) else 16),
                           b"\x5a" * 19] for row in batch]
-            observed = self.native.call_many([("f0", row) for row in arguments], timeout=60)
+            observed = native.call_many([("f0", row) for row in arguments], timeout=60)
             self.assertEqual(len(observed), len(batch))
             for state, sent, actual in zip(batch, arguments, observed):
                 actual.require_returned()
                 self.assertEqual(actual.value, 0, state)
-                result = (struct.pack("<5Q", *expected(*state))
+                result = (struct.pack("<8Q", *expected(*state))
+                          if state[0] == 25 else
+                          struct.pack("<5Q", *expected(*state))
                           if state[0] in (23, 24)
                           else struct.pack("<Q", expected(*state)))
                 self.assertEqual(actual.arguments[0], sent[0])
@@ -163,14 +176,16 @@ class NativeMempoolQuotaTests(unittest.TestCase):
         wrong_magic = b"BAD!" + valid[4:]
         wrong_reserved = valid[:6] + b"\x01" + valid[7:]
         bad_opcode = valid[:4] + b"\xff" + valid[5:]
-        next_unimplemented = valid[:4] + b"\x19" + valid[5:]
+        next_unimplemented = valid[:4] + b"\x1a" + valid[5:]
         composite = wire(23, 3, 1, 1, 1, 1, 2)
         qos_composite = wire(24, 3, 1, 1, 1, 1, 2)
+        full_qos = wire(25, 3, 1, 1, 1, 1, 2)
         cases = [(valid[:-1], 16, 1), (valid + b"\x00", 16, 1),
                  (valid, 7, 2), (wrong_magic, 16, 3),
                  (wrong_reserved, 16, 3), (bad_opcode, 16, 4),
                  (next_unimplemented, 16, 4),
                  (composite, 39, 2), (qos_composite, 39, 2),
+                 (full_qos, 63, 2),
                  (wrong_magic, 0, 2)]
         sent = [[data, b"\xa5" * length, b"\x5a" * 13]
                 for data, length, _ in cases]
@@ -188,6 +203,58 @@ class NativeMempoolQuotaTests(unittest.TestCase):
                           (24, 0, MAX, 0, 0, MAX, MAX),
                           (24, MAX, 0, 0, MAX, 1, MAX),
                           (24, MAX, MAX, MAX, MAX, MAX, MAX)])
+
+    def test_complete_qos_snapshot_saturates_total_and_preserves_spans(self):
+        rows = [
+            (25, 0, 0, 0, 0, 0, 0),
+            (25, 3, 1, 1, 1, 0, 2),
+            (25, 3, MAX, 0, 2, MAX, MAX),
+            (25, MAX, 0, MAX, 0, 0, 0),
+            (25, MAX, MAX, 0, MAX, 0, 0),
+            (25, MAX, 1, MAX - 1, 1, MAX, 0),
+            (25, MAX, 1, MAX, 1, MAX, MAX),
+            (25, MAX, 1, 1, MAX, MAX, MAX),
+            (25, MAX, MAX, MAX, MAX, MAX, MAX),
+        ]
+        with NativeModule(SOURCE, byte_exports=("f0",), backend="direct") as direct:
+            for native in (self.native, direct):
+                self.check_cases(rows, native)
+                # Every smaller output refuses before the first write. Full
+                # and overlong outputs publish exactly the original eight
+                # fields; input, scratch and output tails remain unchanged.
+                state = rows[6]
+                cases = [[wire(*state), b"\xa5" * size, b"\x5a" * 13]
+                         for size in range(73)]
+                results = native.call_many([("f0", args) for args in cases])
+                for size, sent, actual in zip(range(73), cases, results):
+                    actual.require_returned()
+                    self.assertEqual(actual.value, 2 if size < 64 else 0, size)
+                    self.assertEqual(actual.arguments[0], sent[0])
+                    self.assertEqual(actual.arguments[2], sent[2])
+                    wanted = (sent[1] if size < 64 else
+                              struct.pack("<8Q", *expected(*state)) + sent[1][64:])
+                    self.assertEqual(actual.arguments[1], wanted, size)
+                # The standalone full-snapshot entry preserves LQV1's
+                # length/output/header/opcode error order. Its dispatch must
+                # never read byte four of an undersized input.
+                frame = wire(*state)
+                malformed = [(frame[:size], 64, 1) for size in range(56)]
+                malformed += [
+                    (frame + b"\x00", 64, 1),
+                    (b"BAD!" + frame[4:], 0, 2),
+                    (b"BAD!" + frame[4:], 8, 3),
+                    (b"BAD!" + frame[4:], 64, 3),
+                    (frame[:4] + b"\x1a" + frame[5:], 64, 4),
+                ]
+                malformed += [(frame[:offset] + b"\x01" + frame[offset + 1:],
+                               64, 3) for offset in (5, 6, 7)]
+                sent = [[data, b"\xa5" * size, b"\x5a" * 13]
+                        for data, size, _ in malformed]
+                refused = native.call_many([("f0", args) for args in sent])
+                for (_, _, code), args, actual in zip(malformed, sent, refused):
+                    actual.require_returned()
+                    self.assertEqual(actual.value, code)
+                    self.assertEqual(actual.arguments, args)
 
     def test_actual_original_lane_modules(self):
         # Compile the repository's actual Rust methods rather than a Python
@@ -302,8 +369,8 @@ class NativeMempoolQuotaTests(unittest.TestCase):
         self.assertEqual(len(snapshots), len(scenarios))
         native_rows = []
         for (total, reserve, _), row in zip(scenarios, snapshots):
-            self.assertEqual(len(row), 7, row)
-            normal, critical, total_free, normal_free, critical_free, allow_normal, allow_critical = row
+            self.assertEqual(len(row), 8, row)
+            normal, critical, total_queued, normal_free, critical_free, total_free, allow_normal, allow_critical = row
             for op, actual in zip(range(13, 18),
                                   (total_free, normal_free, critical_free,
                                    allow_normal, allow_critical)):
@@ -316,7 +383,16 @@ class NativeMempoolQuotaTests(unittest.TestCase):
                              (total_free, normal_free, critical_free,
                               allow_normal, allow_critical), fused)
             native_rows.append(fused)
+            # Consume every public snapshot field directly from the original
+            # owner, including its actual total_queued. Do not reconstruct the
+            # missing fields in the independent Rust adapter.
+            complete = (25, total, reserve, normal, critical, 0, 0)
+            self.assertEqual(expected(*complete), row, complete)
+            self.assertEqual(total_queued, normal + critical)
+            native_rows.append(complete)
         self.check_cases(native_rows)
+        with NativeModule(SOURCE, byte_exports=("f0",), backend="direct") as direct:
+            self.check_cases(native_rows, direct)
 
     def test_original_pop_lane_choice_after_actual_ingress(self):
         # Run the unchanged complete original mempool implementation, observe

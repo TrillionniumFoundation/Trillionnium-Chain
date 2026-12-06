@@ -1,0 +1,139 @@
+{
+  "base_commit": "59fbb2fd2535b7ef51d9dffa6107755a430462f5",
+  "changed_behavior": "Standalone f0 length-safely dispatches opcode25 to new lane_full_snapshot; existing selected lane_policy/f1/f2 remain byte-identical. New helper publishes all eight QoS fields with full original validation order;64B output, saturating total, unchanged input/scratch/tails.",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "final_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_mempool_quota",
+    "hia.tests.test_mempool_owner",
+    "-v"
+  ],
+  "final_observation": {
+    "log": "mempool-quota-owner-standalone-full.log",
+    "methods": 13,
+    "owner_methods": 6,
+    "quota_methods": 7,
+    "result": "PASS",
+    "skips": 0,
+    "unittest_seconds": 30.618
+  },
+  "logs": {
+    "mempool-quota-baseline.log": {
+      "bytes": 4661,
+      "sha256": "1644c9321efae9b69761332bf9443e9317696619412c41d447ffabc5fba83372"
+    },
+    "mempool-quota-native-ssa-fixed.log": {
+      "bytes": 750,
+      "sha256": "08898360ad347404a404de56a3e47052e2463b12e9026824dfb17c4758a44f72"
+    },
+    "mempool-quota-native.log": {
+      "bytes": 3214,
+      "sha256": "dceb7955f265e21aedd7883498c4aa8f43f0bf738c14c91aa84ccb4238623cb0"
+    },
+    "mempool-quota-owner-full.log": {
+      "bytes": 2196,
+      "sha256": "c20238d0f5ca862edaf876e7a81f93dce460db3299a15942fa962daacba18878"
+    },
+    "mempool-quota-owner-standalone-full.log": {
+      "bytes": 2196,
+      "sha256": "087519cf98f752da101e0fe26b27d6e34f5faa7d1f63a547377c3c008147d467"
+    },
+    "mempool-quota-recovered-native-complete.log": {
+      "bytes": 750,
+      "sha256": "af7bf831b624491852a0e69864a3700df35e94afda9cf19598d151dc44af99e1"
+    },
+    "mempool-quota-recovered-native.log": {
+      "bytes": 1638,
+      "sha256": "5328b1ae989549c2b2b1d48f1fa59be6658786f56a3074bac8588f0b571f800e"
+    }
+  },
+  "old_stack_can_be_removed": false,
+  "prior_observations": [
+    {
+      "log": "mempool-quota-baseline.log",
+      "reason": "Three native methods passed; three original Rust methods could not start because rustc was absent.",
+      "result": "FAIL"
+    },
+    {
+      "log": "mempool-quota-native.log",
+      "reason": "Core rejected duplicate SSA values before native execution; corrected with distinct block values.",
+      "result": "FAIL"
+    },
+    {
+      "log": "mempool-quota-native-ssa-fixed.log",
+      "result": "PASS",
+      "scope": "Earlier development test vectors, preceding restoration of the unchanged old seeded vectors. Four methods, 2.711s."
+    },
+    {
+      "log": "mempool-quota-recovered-native.log",
+      "reason": "Recovered sparse checkout lacked two canonical composition dependencies. No test executed.",
+      "result": "FAIL"
+    },
+    {
+      "log": "mempool-quota-recovered-native-complete.log",
+      "result": "PASS",
+      "scope": "Four native methods on final overlay, 2.130s."
+    },
+    {
+      "log": "mempool-quota-owner-full.log",
+      "result": "PASS",
+      "scope": "13 methods27.738s on superseded three-file overlay; selected lane_policy body changed, correctly rejected by later NodePool fixed-composition preflight. This result is not the final standalone implementation."
+    }
+  ],
+  "production_activation": false,
+  "retained_logs": [
+    {
+      "bytes": 4661,
+      "path": "mempool-quota-baseline.txt",
+      "sha256": "1644c9321efae9b69761332bf9443e9317696619412c41d447ffabc5fba83372"
+    },
+    {
+      "bytes": 750,
+      "path": "mempool-quota-native-ssa-fixed.txt",
+      "sha256": "08898360ad347404a404de56a3e47052e2463b12e9026824dfb17c4758a44f72"
+    },
+    {
+      "bytes": 3214,
+      "path": "mempool-quota-native.txt",
+      "sha256": "dceb7955f265e21aedd7883498c4aa8f43f0bf738c14c91aa84ccb4238623cb0"
+    },
+    {
+      "bytes": 2196,
+      "path": "mempool-quota-owner-full.txt",
+      "sha256": "c20238d0f5ca862edaf876e7a81f93dce460db3299a15942fa962daacba18878"
+    },
+    {
+      "bytes": 2196,
+      "path": "mempool-quota-owner-standalone-full.txt",
+      "sha256": "087519cf98f752da101e0fe26b27d6e34f5faa7d1f63a547377c3c008147d467"
+    },
+    {
+      "bytes": 750,
+      "path": "mempool-quota-recovered-native-complete.txt",
+      "sha256": "af7bf831b624491852a0e69864a3700df35e94afda9cf19598d151dc44af99e1"
+    },
+    {
+      "bytes": 1638,
+      "path": "mempool-quota-recovered-native.txt",
+      "sha256": "5328b1ae989549c2b2b1d48f1fa59be6658786f56a3074bac8588f0b571f800e"
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm-hia-mempool-full-qos-standalone-development-v1",
+  "scope": "Local standalone LQV1 opcode 25 and original stateful owner validation; no hosted CI or whole-chain qualification. Fixed Node-selected lane_policy/f1/f2 bytes are unchanged.",
+  "selected_node_functions_unchanged_from_base": [
+    "lane_policy",
+    "f1",
+    "f2"
+  ],
+  "source_sha256": {
+    "hia/src/mempool/lane_quota.hepta": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a",
+    "hia/tests/rust_mempool_snapshot_reference.rs": "2aba249e9efe69849207a7c147b860a47d9f67c569b08f059908b7c5999d4455",
+    "hia/tests/test_mempool_quota.py": "02c70693e5d770f77e985284ed0388fd0f03bcea5826838c4e3d30100c57ed82"
+  },
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_chain_native": false
+}

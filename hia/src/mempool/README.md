@@ -18,13 +18,19 @@ Opcode **23** returns five `u64LE` post-pop fields in one native call:
 Opcode **24** returns five `u64LE` original QoS fields in one call:
 `(total_headroom, normal_headroom, critical_headroom,
 fresh_normal_admissible, fresh_critical_admissible)`.
+Opcode **25** returns the complete original `LaneQosSnapshot` as eight
+`u64LE` fields: `(normal_queued, critical_queued, total_queued,
+normal_headroom, critical_headroom, total_headroom,
+fresh_normal_admissible, fresh_critical_admissible)`. The total queue count
+uses the original saturating addition.
 
 The scalar opcodes need at least 8 bytes of mutable output; 23 and 24 need at
-least **40 bytes**. On success only the first 8 or 40 bytes are written.
+least **40 bytes**, and 25 needs **64 bytes**. On success only the first
+8, 40 or 64 bytes are written.
 Any refusal preserves the whole output and scratch; successful calls preserve
 their unused output tails and scratch. The error precedence is input length,
-minimum 8-byte output, header and reserved bytes, opcode, then 40-byte
-composite output. Unknown opcodes **25–255** return 4 without writing output.
+minimum 8-byte output, header and reserved bytes, opcode, then the requested 40- or 64-byte
+composite output. Unknown opcodes **26–255** return 4 without writing output.
 
 The native HIA machine code is checked against independently computed
 unsigned-64-bit boundaries and the unchanged original Rust

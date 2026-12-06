@@ -1,3 +1,9 @@
+## 2026-12-06 — HIA M05 完整八字段 QoS 快照
+
+在 `59fbb2fd2535b7ef51d9dffa6107755a430462f5` 上补齐 LQV1 opcode 25，单次原生调用返回原 `LaneQosSnapshot` 全部八字段；`total_queued` 使用原饱和加法。原 0–24 操作和已登记随机向量保持不变。64 字节以下输出在写入前拒绝，输入、scratch 和输出尾部保持原字节。
+
+原生 Selfhost 与 Direct 均对照完整原 Rust public QoS/pop 接口，并回归已有有状态 lane owner。最终 standalone 入口实现通过 13 项测试，30.618 秒，0 skips；原始 792 个 public snapshot 直接读取全部八字段。固定 Node image 选择的 lane_policy/f1/f2 三个函数保持逐字节相同；新增入口独立分派完整快照。前一版改写 lane_policy 的局部测试结果不转授固定 Node 组合。缺失 Rust、重复 SSA 名称和稀疏依赖缺失的开发失败保留于[本轮记录](../../hia/qualification/mempool-full-qos-20261206/report.json)。这份本地开发结果不授予尚未运行的新提交 CI 资格，完整 Node 集成、26 包退役和九项整链门仍待完成。
+
 ## 2026-12-04 — 原始 RootState bootstrap 私有状态与完整读回
 
 继续既有 HIA 集成分支，Q24 有界四系数残差已发布为 [d7d8e78](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/d7d8e78d96c7d34e4e5a1e570fb06301fcf86437)。本批登记 **439 kernels /117 native foundations /768 HIA sources**；26 原包、原 Rust subtree 与测试完整保留，0 退役、9 项全项目门 OPEN。数量只表示源码归属；Q24 不代表完整65头、训练或原包替代。

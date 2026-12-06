@@ -1,8 +1,22 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_mempool_quota
 fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
-  status:u32 = call(input,output,scratch) {"function":"lane_policy"}
-  ret(status)
+  length:usize = buffer.len(input)
+  required:usize = const() {"value":56}
+  full:bool = compare.eq(length,required)
+  branch full dispatch(input,output,scratch) legacy(input,output,scratch)
+block dispatch(dispatch_input:readbuf,dispatch_output:mutbuf,dispatch_scratch:mutbuf)
+  offset:usize = const() {"value":4}
+  opcode:u8 = buffer.load(dispatch_input,offset)
+  complete_opcode:u8 = const() {"value":25}
+  complete:bool = compare.eq(opcode,complete_opcode)
+  branch complete snapshot(dispatch_input,dispatch_output,dispatch_scratch) legacy(dispatch_input,dispatch_output,dispatch_scratch)
+block snapshot(snapshot_input:readbuf,snapshot_output:mutbuf,snapshot_scratch:mutbuf)
+  snapshot_status:u32 = call(snapshot_input,snapshot_output,snapshot_scratch) {"function":"lane_full_snapshot"}
+  ret(snapshot_status)
+block legacy(legacy_input:readbuf,legacy_output:mutbuf,legacy_scratch:mutbuf)
+  legacy_status:u32 = call(legacy_input,legacy_output,legacy_scratch) {"function":"lane_policy"}
+  ret(legacy_status)
 end
 fn lane_policy(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
@@ -364,4 +378,133 @@ block entry(v0:mutbuf,v1:usize,v2:u64)
   _ = buffer.store(v0,v40,v38)
   v41:u32 = const() {"value":0}
   ret(v41)
+end
+fn lane_full_snapshot(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  input_length:usize = buffer.len(input)
+  input_required:usize = const() {"value":56}
+  input_fits:bool = compare.eq(input_length,input_required)
+  branch input_fits check_output(input,output) bad_length()
+block check_output(sized_input:readbuf,sized_output:mutbuf)
+  output_length:usize = buffer.len(sized_output)
+  output_minimum:usize = const() {"value":8}
+  output_fits:bool = compare.ge(output_length,output_minimum)
+  branch output_fits check_header(sized_input,sized_output) bad_output()
+block check_header(header_input:readbuf,header_output:mutbuf)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  p4:usize = const() {"value":4}
+  p5:usize = const() {"value":5}
+  p6:usize = const() {"value":6}
+  p7:usize = const() {"value":7}
+  b0:u8 = buffer.load(header_input,p0)
+  b1:u8 = buffer.load(header_input,p1)
+  b2:u8 = buffer.load(header_input,p2)
+  b3:u8 = buffer.load(header_input,p3)
+  b4:u8 = buffer.load(header_input,p4)
+  b5:u8 = buffer.load(header_input,p5)
+  b6:u8 = buffer.load(header_input,p6)
+  b7:u8 = buffer.load(header_input,p7)
+  m0:u8 = const() {"value":76}
+  m1:u8 = const() {"value":81}
+  m2:u8 = const() {"value":86}
+  m3:u8 = const() {"value":49}
+  m4:u8 = const() {"value":25}
+  zero_byte:u8 = const() {"value":0}
+  c0:bool = compare.eq(b0,m0)
+  c1:bool = compare.eq(b1,m1)
+  c2:bool = compare.eq(b2,m2)
+  c3:bool = compare.eq(b3,m3)
+  c4:bool = compare.eq(b4,m4)
+  c5:bool = compare.eq(b5,zero_byte)
+  c6:bool = compare.eq(b6,zero_byte)
+  c7:bool = compare.eq(b7,zero_byte)
+  a01:bool = bool.and(c0,c1)
+  a23:bool = bool.and(c2,c3)
+  a56:bool = bool.and(c5,c6)
+  a57:bool = bool.and(a56,c7)
+  magic:bool = bool.and(a01,a23)
+  header_valid:bool = bool.and(magic,a57)
+  branch header_valid check_opcode(header_input,header_output,c4) bad_header()
+block check_opcode(op_input:readbuf,op_output:mutbuf,opcode_valid:bool)
+  branch opcode_valid full_output(op_input,op_output) bad_opcode()
+block full_output(full_input:readbuf,full_output_buffer:mutbuf)
+  full_extent:usize = buffer.len(full_output_buffer)
+  full_required:usize = const() {"value":64}
+  full_fits:bool = compare.ge(full_extent,full_required)
+  branch full_fits calculate(full_input,full_output_buffer) bad_output()
+block calculate(value_input:readbuf,value_output:mutbuf)
+  at_total:usize = const() {"value":8}
+  at_reserve:usize = const() {"value":16}
+  at_normal:usize = const() {"value":24}
+  at_critical:usize = const() {"value":32}
+  total_capacity:u64 = call(value_input,at_total) {"function":"f1"}
+  requested_reserve:u64 = call(value_input,at_reserve) {"function":"f1"}
+  normal_queued:u64 = call(value_input,at_normal) {"function":"f1"}
+  critical_queued:u64 = call(value_input,at_critical) {"function":"f1"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":18446744073709551615}
+  reserve_fits:bool = compare.lt(requested_reserve,total_capacity)
+  reserve:u64 = select(reserve_fits,requested_reserve,total_capacity)
+  normal_capacity:u64 = int.sub.wrap(total_capacity,reserve)
+  sum:u64 = int.add.wrap(normal_queued,critical_queued)
+  sum_overflow:bool = compare.lt(sum,normal_queued)
+  total_queued:u64 = select(sum_overflow,maximum,sum)
+  normal_fits:bool = compare.lt(normal_queued,normal_capacity)
+  normal_difference:u64 = int.sub.wrap(normal_capacity,normal_queued)
+  normal_headroom:u64 = select(normal_fits,normal_difference,zero)
+  critical_fits:bool = compare.lt(critical_queued,reserve)
+  critical_difference:u64 = int.sub.wrap(reserve,critical_queued)
+  critical_headroom:u64 = select(critical_fits,critical_difference,zero)
+  total_fits:bool = compare.lt(total_queued,total_capacity)
+  total_difference:u64 = int.sub.wrap(total_capacity,total_queued)
+  total_headroom:u64 = select(total_fits,total_difference,zero)
+  has_critical_headroom:bool = compare.gt(critical_headroom,zero)
+  reserve_only:bool = compare.eq(normal_capacity,zero)
+  surplus:bool = compare.gt(critical_headroom,one)
+  critical_idle:bool = compare.eq(critical_queued,zero)
+  last_slot:bool = compare.eq(critical_headroom,one)
+  idle_last_slot:bool = bool.and(critical_idle,last_slot)
+  borrowed_slot:bool = bool.or(surplus,idle_last_slot)
+  borrow_mode:bool = bool.or(reserve_only,borrowed_slot)
+  can_borrow:bool = bool.and(has_critical_headroom,borrow_mode)
+  normal_room:bool = bool.or(normal_fits,can_borrow)
+  critical_room:bool = bool.or(critical_fits,normal_fits)
+  normal_admitted:bool = bool.and(total_fits,normal_room)
+  critical_admitted:bool = bool.and(total_fits,critical_room)
+  allow_normal:u64 = select(normal_admitted,one,zero)
+  allow_critical:u64 = select(critical_admitted,one,zero)
+  out0:usize = const() {"value":0}
+  out1:usize = const() {"value":8}
+  out2:usize = const() {"value":16}
+  out3:usize = const() {"value":24}
+  out4:usize = const() {"value":32}
+  out5:usize = const() {"value":40}
+  out6:usize = const() {"value":48}
+  out7:usize = const() {"value":56}
+  r0:u32 = call(value_output,out0,normal_queued) {"function":"f2"}
+  r1:u32 = call(value_output,out1,critical_queued) {"function":"f2"}
+  r2:u32 = call(value_output,out2,total_queued) {"function":"f2"}
+  r3:u32 = call(value_output,out3,normal_headroom) {"function":"f2"}
+  r4:u32 = call(value_output,out4,critical_headroom) {"function":"f2"}
+  r5:u32 = call(value_output,out5,total_headroom) {"function":"f2"}
+  r6:u32 = call(value_output,out6,allow_normal) {"function":"f2"}
+  r7:u32 = call(value_output,out7,allow_critical) {"function":"f2"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad_length()
+  length_status:u32 = const() {"value":1}
+  ret(length_status)
+block bad_output()
+  output_status:u32 = const() {"value":2}
+  ret(output_status)
+block bad_header()
+  header_status:u32 = const() {"value":3}
+  ret(header_status)
+block bad_opcode()
+  opcode_status:u32 = const() {"value":4}
+  ret(opcode_status)
 end

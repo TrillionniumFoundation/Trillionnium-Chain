@@ -25,10 +25,10 @@ fn main() {
             }
         }
         let snapshot = gate.qos_snapshot();
-        println!("{} {} {} {} {} {} {}",
+        println!("{} {} {} {} {} {} {} {}",
                  snapshot.normal_queued, snapshot.critical_queued,
-                 snapshot.total_headroom, snapshot.normal_headroom,
-                 snapshot.critical_headroom,
+                 snapshot.total_queued, snapshot.normal_headroom,
+                 snapshot.critical_headroom, snapshot.total_headroom,
                  u8::from(snapshot.fresh_normal_admissible),
                  u8::from(snapshot.fresh_critical_admissible));
     }

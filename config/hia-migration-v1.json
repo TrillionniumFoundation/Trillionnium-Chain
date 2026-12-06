@@ -1833,7 +1833,7 @@
     {
       "id": "mempool/lane_quota",
       "node_integration_complete": false,
-      "scope": "Original M05 lane global capacity, critical reserve, bounded borrowing, fairness transitions and five real-QoS-snapshot headroom/admissibility fields plus next-dequeue lane selection and full-drain-aware post-pop fairness on supplied counts; does not implement admission caches, queue mutation, nonce reservation or persistent Node authority",
+      "scope": "Original M05 lane global capacity, critical reserve, bounded borrowing, fairness transitions, five-field QoS projection and complete eight-field LaneQosSnapshot with saturating total_queued, plus next-dequeue lane selection and full-drain-aware post-pop fairness on supplied counts; does not implement admission caches, queue mutation, nonce reservation or persistent Node authority",
       "source": "hia/src/mempool/lane_quota.hepta",
       "state": "native-candidate-awaiting-qualification",
       "tests": [
