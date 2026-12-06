@@ -1,0 +1,24 @@
+{
+  "actual_provider_calls": 610,
+  "all_streams_unchanged_at_end": true,
+  "full_snapshot_qualification": false,
+  "native_execution_performed": false,
+  "native_public_calls": 15,
+  "original_calls": 5,
+  "original_writer_completed_while_reader_held": true,
+  "physical_qualified": false,
+  "provider_stream_files_checked": 1260,
+  "qualification_directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-held-wal-20261206-v2",
+  "qualification_report": {
+    "bytes": 115262,
+    "sha256": "0bac9b072f27b28a9f2d9674305f91ec846241df05d619a7d2cb7233ab70bfa8"
+  },
+  "real_begin_and_metadata_before_pause": true,
+  "rows_checked": {
+    "predecessor": 6,
+    "successor": 5
+  },
+  "schema": "trnm.hia.snapshot-wal-independent-readback.v1",
+  "status": "PASS",
+  "zero_resource_close_responses": 2
+}

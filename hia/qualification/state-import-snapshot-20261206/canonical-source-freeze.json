@@ -1,0 +1,114 @@
+{
+  "checked_delegate_body_exact": true,
+  "coordinator_unchanged": true,
+  "files": {
+    "hia/platform/state_import_snapshot/README.md": {
+      "bytes": 9067,
+      "sha256": "b25537b14738f89fd0427dd29731e8b7b9738d081cd15cb76fbe61d9f48a7e65"
+    },
+    "hia/platform/state_import_snapshot/abi.json": {
+      "bytes": 5876,
+      "sha256": "0c1a7d684475072183cb530b6954360fcf17084e8402e383235c0e18cfbb9115"
+    },
+    "hia/platform/state_import_snapshot/build.py": {
+      "bytes": 13788,
+      "sha256": "9f633180ada26964b9f9c6ccffff7aefb2ee3303cc790e688d75694734aa3d11"
+    },
+    "hia/platform/state_import_snapshot/checked_scan.hepta": {
+      "bytes": 3778,
+      "sha256": "bed65850eabd0c1b4860cd7e17dc7c0a3825119e3df660640fc865a142bac383"
+    },
+    "hia/platform/state_import_snapshot/checked_scan_binding.json": {
+      "bytes": 396,
+      "sha256": "b635999d884d647a3e6cb2989d64174485056d84e81299d52ec37b73df209e8c"
+    },
+    "hia/platform/state_import_snapshot/coordinator.hepta": {
+      "bytes": 66294,
+      "sha256": "d43fb0e6981aa057994dfc32083d46c69a77c282b489423b3016c89d7c3c0cf5"
+    },
+    "hia/platform/state_import_snapshot/driver/README.md": {
+      "bytes": 9921,
+      "sha256": "fe76a5ea9c07c7b2246759d9964ed6e35e6ae270cac1f6a8e911b1b1c8dfea02"
+    },
+    "hia/platform/state_import_snapshot/driver/adapter_linux_x64.S": {
+      "bytes": 14989,
+      "sha256": "aac8e283c61110db1f9005637c8952b8a579232d8cd40f5d34fa7d36cff38253"
+    },
+    "hia/platform/state_import_snapshot/driver/build_driver.py": {
+      "bytes": 6070,
+      "sha256": "07ec41a5f6587d55f706dd0f9ce272338773af61350ce62cb529ca3e1c714d6a"
+    },
+    "hia/platform/state_import_snapshot/driver/driver_abi.json": {
+      "bytes": 4050,
+      "sha256": "a384016588d0d96ef1090abeb9c2de1ac116a91ecea5e6cb298b856c94b154ec"
+    },
+    "hia/platform/state_import_snapshot/driver/driver_emitter.py": {
+      "bytes": 8720,
+      "sha256": "27e1ba829215e1ca1ee54432c2603ffd3071bcb682699d1c2eccec06fa3ae086"
+    },
+    "hia/platform/state_import_snapshot/driver/driver_private.h": {
+      "bytes": 2846,
+      "sha256": "1c8c0f4e871776f2a64f3e46200491a8ca7bf3eb555396c3fa3e7fcfe5ee24f0"
+    },
+    "hia/platform/state_import_snapshot/driver/driver_private.map": {
+      "bytes": 429,
+      "sha256": "7fb3afb20407661da1cbf7c404a3222a41b63d1a41209a587c238cd09f0853a3"
+    },
+    "hia/platform/state_import_snapshot/exports.map": {
+      "bytes": 195,
+      "sha256": "193924d83bf1adcb7f6e4df8215a681a2c14589c73259b96c7cb6555501a1e5a"
+    },
+    "hia/platform/state_import_snapshot/includes.json": {
+      "bytes": 2365,
+      "sha256": "039fdf74750017973a4e18d57eeaed1bba9de5d85b8a1ae07575291ef02327a4"
+    },
+    "hia/platform/state_import_snapshot/public.h": {
+      "bytes": 591,
+      "sha256": "7475bdc780db1211ec6475ecd17d9b4f5230a023d80062d87d63a72762ca09e3"
+    },
+    "hia/platform/state_import_snapshot/public_qualification.py": {
+      "bytes": 15543,
+      "sha256": "52986db5cd514b8c5cbd8071925e7f5e7b4e34c72b239d069473cc64487d00e6"
+    },
+    "hia/platform/state_import_snapshot/qualification/README.md": {
+      "bytes": 2679,
+      "sha256": "cf216dc97bf51949ebf9a34d6c22a1189a482eb3218666eebc939b532e2cd943"
+    },
+    "hia/platform/state_import_snapshot/qualification/build_wal_observer.py": {
+      "bytes": 7753,
+      "sha256": "7b3e976e4a7d510ea746988686ff0a32ffa193bba9bdb73669d6a56ac0c0001a"
+    },
+    "hia/platform/state_import_snapshot/qualification/wal_exports.map": {
+      "bytes": 231,
+      "sha256": "abe945f6e4775b31793b022de906ecec1b732feb82ad14502d80a5de58986c2f"
+    },
+    "hia/platform/state_import_snapshot/qualification/wal_observer.S": {
+      "bytes": 1981,
+      "sha256": "b23b9dfb556dc9317f8232a0584d4eb5e335a983879c51740136d79b669a53ec"
+    },
+    "hia/platform/state_import_snapshot/qualification/wal_observer.h": {
+      "bytes": 986,
+      "sha256": "9d8db00d2e213e0b5bc297bf6bd347d79494ad043bf6cb13576d0d6ec5eece81"
+    },
+    "hia/platform/state_import_snapshot/qualification/wal_qualification.py": {
+      "bytes": 22734,
+      "sha256": "f4e7211b7f7fb5aa0211e29d31763b6740d82d5405847e15fd0bc5ffa3448deb"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 9692,
+      "sha256": "bba1c31a41ee4995424c8dba531b5e74574aee7e67b85aa4af378bc20faa6097"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2383,
+      "sha256": "b28dc1cfc5c5a7f2afc51864a65c2b76a0edd5ca432f1f086c7caef00ede2f0c"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 1605,
+      "sha256": "2e429f9918800fb22703dce01a7d4502cf5de1565be4bb24e39eb55f532551c0"
+    }
+  },
+  "global_import_graph_exact": true,
+  "mechanical_driver_code_unchanged": true,
+  "revision_reason": "Exact SQL identifier extraction and historical draft wording; runtime qualification must be fresh",
+  "schema": "trnm.hia.snapshot-canonical-source-freeze.v1"
+}

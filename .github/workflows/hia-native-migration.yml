@@ -1356,6 +1356,8 @@ jobs:
       - name: Execute every assigned native HIA and independent reference case
         env:
           TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows
+          TRNM_HIA_STATE_IMPORT_ROW_STREAM_OUTPUT: ${{ runner.temp }}/hia-state-import-row-stream
+          TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT: ${{ runner.temp }}/hia-state-import-snapshot
           HIA_HANDOFF_EVIDENCE: ${{ runner.temp }}/hia-state-import-handoff
           TRNM_HIA_STATE_IMPORT_DELTA_OUTPUT: ${{ runner.temp }}/hia-state-import-delta
         run: |
@@ -1398,6 +1400,27 @@ jobs:
         with:
           name: hia-state-import-delta-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-state-import-delta/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete streamed row owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-state-import-row-stream-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-state-import-row-stream/
+            !${{ runner.temp }}/hia-state-import-row-stream/original/target/**
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete single-process snapshot observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-state-import-snapshot-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-state-import-snapshot/
+            !${{ runner.temp }}/hia-state-import-snapshot/original/target/**
           if-no-files-found: error
           retention-days: 30
 

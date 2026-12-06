@@ -1,0 +1,187 @@
+{
+  "application_root_recomputed": false,
+  "cargo_target_policy": "Only complete ordinary-v2/v3 original/target trees omitted, each file hash/length/mode recorded; all actual standalone Rust executables, native/provider binaries, source snapshots and invocation/raw streams retained. Earlier failed-v1 target is additionally preserved in its complete nested archive.",
+  "failure_preservation": {
+    "ordinary_v1": "Actual cc1 Killed signal during original Cargo build; memory cause not established",
+    "ordinary_v2": "Real historical scoped PASS retained under its captured pre-fix helper/documentation source",
+    "wal_v1": "Exact unchanged SQL functions were rejected by a qualifier suffix-matching regex; worker never started"
+  },
+  "final_source_freeze": {
+    "bytes": 4930,
+    "path": "/workspace/scratch/1e67c7876368/snapshot-canonical-source-freeze-v5.json",
+    "sha256": "61ed2343603607786817034649d1c607b0befeefb4dc3767a9df4521e21dd202"
+  },
+  "full_100m_capacity_executed": false,
+  "full_snapshot_qualification": false,
+  "held_wal": {
+    "actual_provider_calls": 610,
+    "native_public_invokes": 15,
+    "original_calls": 5,
+    "owned_group_absent": true,
+    "predecessor_complete_rows": 6,
+    "source_equal": true,
+    "successor_complete_rows": 5,
+    "worker_exit": 0
+  },
+  "observations": [
+    {
+      "archive_prefix": "ordinary-v1-failed",
+      "directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1",
+      "failure": "AssertionError(('cargo', 101, b'g foldhash v0.2.0\\n   Compiling hashbrown v0.17.1\\n   Compiling libsqlite3-sys v0.39.1\\n   Compiling block-buffer v0.10.4\\n   Compiling crypto-common v0.1.7\\n   Compiling digest v0.10.7\\nwarning: libsqlite3-sys@0.39.1: cc: fatal error: Killed signal terminated program cc1\\nwarning: libsqlite3-sys@0.39.1: compilation terminated.\\nerror: failed to run custom build command for `libsqlite3-sys v0.39.1`\\n\\nCaused by:\\n  process didn\\'t exit successfully: `/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1/original/target/debug/build/libsqlite3-sys-b19e9ebe1d1ffd84/build-script-build` (exit status: 1)\\n  --- stdout\\n  cargo:rerun-if-env-changed=LIBSQLITE3_SYS_USE_PKG_CONFIG\\n  cargo:include=/workspace/scratch/1e67c7876368/cargo-cache/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3\\n  cargo:rerun-if-changed=sqlite3/sqlite3.c\\n  cargo:rerun-if-changed=sqlite3/wasm32-wasi-vfs.c\\n  cargo:rerun-if-env-changed=SQLITE_MAX_VARIABLE_NUMBER\\n  cargo:rerun-if-env-changed=SQLITE_MAX_EXPR_DEPTH\\n  cargo:rerun-if-env-changed=SQLITE_MAX_COLUMN\\n  cargo:rerun-if-env-changed=LIBSQLITE3_FLAGS\\n  cargo:rerun-if-env-changed=CC_FORCE_DISABLE\\n  CC_FORCE_DISABLE = None\\n  cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu\\n  CC_x86_64-unknown-linux-gnu = None\\n  cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu\\n  CC_x86_64_unknown_linux_gnu = None\\n  cargo:rerun-if-env-changed=HOST_CC\\n  HOST_CC = None\\n  cargo:rerun-if-env-changed=CC\\n  CC = None\\n  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT\\n  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS\\n  CRATE_CC_NO_DEFAULTS = None\\n  cargo:rerun-if-env-changed=CFLAGS\\n  CFLAGS = None\\n  cargo:rerun-if-env-changed=HOST_CFLAGS\\n  HOST_CFLAGS = None\\n  cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu\\n  CFLAGS_x86_64_unknown_linux_gnu = None\\n  cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu\\n  CFLAGS_x86_64-unknown-linux-gnu = None\\n  cargo:warning=cc: fatal error: Killed signal terminated program cc1\\n  cargo:warning=compilation terminated.\\n\\n  --- stderr\\n\\n\\n  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): LC_ALL=\"C\" \"cc\" \"-O0\" \"-ffunction-sections\" \"-fdata-sections\" \"-fPIC\" \"-g\" \"-gdwarf-4\" \"-fno-omit-frame-pointer\" \"-m64\" \"-w\" \"-DSQLITE_CORE\" \"-DSQLITE_DEFAULT_FOREIGN_KEYS=1\" \"-DSQLITE_ENABLE_API_ARMOR\" \"-DSQLITE_ENABLE_COLUMN_METADATA\" \"-DSQLITE_ENABLE_DBSTAT_VTAB\" \"-DSQLITE_ENABLE_FTS3\" \"-DSQLITE_ENABLE_FTS3_PARENTHESIS\" \"-DSQLITE_ENABLE_FTS5\" \"-DSQLITE_ENABLE_JSON1\" \"-DSQLITE_ENABLE_LOAD_EXTENSION=1\" \"-DSQLITE_ENABLE_RTREE\" \"-DSQLITE_ENABLE_STAT4\" \"-DSQLITE_SOUNDEX\" \"-DSQLITE_THREADSAFE=1\" \"-DSQLITE_USE_URI\" \"-DHAVE_USLEEP=1\" \"-DHAVE_ISNAN\" \"-D_POSIX_THREAD_SAFE_FUNCTIONS\" \"-DHAVE_LOCALTIME_R\" \"-o\" \"/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1/original/target/debug/build/libsqlite3-sys-5257727007528ba7/out/c877a2978823c39d-sqlite3.o\" \"-c\" \"sqlite3/sqlite3.c\"\\n\\n\\nwarning: build failed, waiting for other jobs to finish...\\n'))",
+      "final_source": false,
+      "id": "ordinary-v1-failed",
+      "report": {
+        "bytes": 32953,
+        "sha256": "7ff1d9c972435ecbbefde783124b28561fe5552470510e2fea9267acff885283"
+      },
+      "status": "FAIL"
+    },
+    {
+      "archive_prefix": "ordinary-v2-passed",
+      "directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v2",
+      "failure": null,
+      "final_source": false,
+      "id": "ordinary-v2-passed",
+      "report": {
+        "bytes": 214401,
+        "sha256": "56028be6e6da3958db45d98ff6166b41c1ef6d8db2ab2f7f144dac9b2d131cdb"
+      },
+      "status": "SEMANTIC_PASS"
+    },
+    {
+      "archive_prefix": "wal-v1-failed",
+      "directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-held-wal-20261206-v1",
+      "failure": "ValueError('Original SQL literal layout changed')",
+      "final_source": false,
+      "id": "wal-v1-failed",
+      "report": {
+        "bytes": 1675,
+        "sha256": "36f983c81762531987aa0a815ce94e99e4c6ff65afba094799db9e559a9669c0"
+      },
+      "status": "FAIL"
+    },
+    {
+      "archive_prefix": "ordinary-v3-final",
+      "directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3",
+      "failure": null,
+      "final_source": true,
+      "id": "ordinary-v3-final",
+      "report": {
+        "bytes": 214401,
+        "sha256": "b0b324a11759604d65c182826e77161842cb3dd3f0b30d3218eadd944a6fb84e"
+      },
+      "status": "SEMANTIC_PASS"
+    },
+    {
+      "archive_prefix": "wal-v2-final",
+      "directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-held-wal-20261206-v2",
+      "failure": null,
+      "final_source": true,
+      "id": "wal-v2-final",
+      "report": {
+        "bytes": 115262,
+        "sha256": "0bac9b072f27b28a9f2d9674305f91ec846241df05d619a7d2cb7233ab70bfa8"
+      },
+      "status": "HELD_WAL_PASS"
+    }
+  ],
+  "ordinary": {
+    "artifact_fence": "PASS",
+    "controls": 12,
+    "native_public_invokes": 132,
+    "original_calls": 21,
+    "source_fence": "PASS"
+  },
+  "physical_qualified": false,
+  "production_library": {
+    "bytes": 635520,
+    "sha256": "3b602677fbe63a8a1a0e9df9b5e7c6321f3fbe63a44f7d5e26ffdab4ad2a998a"
+  },
+  "production_node_qualified": false,
+  "provider_reuse": {
+    "actual_image": {
+      "bytes": 1881920,
+      "sha256": "13433e5cb10e21991ae365666f24a7f91ee27f2f9aa77dc2941d22149cadd887"
+    },
+    "full_actual_readback": {
+      "native_compiler_source_output_bound": true,
+      "native_witness_exports": 4,
+      "native_witness_foreign_symbols": 0,
+      "operations": 29,
+      "project_c_in_production_link": false,
+      "provider_imports": 59,
+      "six_public_provider_entries": true,
+      "third_party_sqlite_c_retained": true
+    },
+    "reused": true
+  },
+  "qualification_only_library": {
+    "bytes": 635600,
+    "sha256": "19b46817e91360bf5b22841d0ff25ec10603972def3544c9f8ea8cf8ff674555"
+  },
+  "rust_retirement_authorized": false,
+  "schema": "trnm.hia.snapshot-final-delivery.v1",
+  "source_finality_verified": false,
+  "status": "SCOPED_CUSTODY_AND_HELD_WAL_OBSERVED",
+  "strict_qualification": {
+    "controls": [
+      {
+        "evidence": "ordinary-v3-final",
+        "id": "public-custody",
+        "requirement": "Original Rust metadata and every retained native row, complete16MiB values, public framing, immutable state, independent owners, retained results and actual normal/abort cleanup",
+        "status": "PASS"
+      },
+      {
+        "evidence": "wal-v2-final",
+        "id": "held-wal-interleave",
+        "requirement": "Actual original writer commits after this native reader has pinned metadata; reader returns complete predecessor rows and a new reader returns complete successor",
+        "status": "PASS"
+      },
+      {
+        "evidence": null,
+        "id": "native-arena-relocation",
+        "requirement": "Observe actual row mapping relocation with retained pending offsets, preserved SQL continuation and no consumed SQL retry",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "evidence": null,
+        "id": "native-allocation-failure",
+        "requirement": "Actual permitted allocation failure during private arena/output/result allocation emits no successful result and releases or permanently invalidates all owned resources",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "evidence": null,
+        "id": "late-sqlite-failure",
+        "requirement": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "evidence": null,
+        "id": "guarded-carrier-lifetimes",
+        "requirement": "Guarded buffer extents, exact close erasure and independent result destruction across normal, rejected and interrupted lifetimes",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "evidence": null,
+        "id": "negative-source-integrity",
+        "requirement": "Changed checked-entry body/import graph, native images, carrier code/relocations, private/public symbol binding and provider identities are actually rejected",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "evidence": null,
+        "id": "existing-stream-full-gate",
+        "requirement": "The unchanged StateImportRowStreamOwner ten-control full qualification passes on the final source; a scoped semantic result cannot replace it",
+        "status": "NOT_EXECUTED"
+      }
+    ],
+    "missing_required_controls": [
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity",
+      "existing-stream-full-gate"
+    ],
+    "status": "FAIL"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "trnm.hia.state-import-native-snapshot.v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "scope": "One immutable SQLite snapshot, metadata and complete private target rows",
+  "exports": [
+    "trnm_state_import_snapshot_v1_new",
+    "trnm_state_import_snapshot_v1_invoke",
+    "trnm_state_import_snapshot_v1_result_free",
+    "trnm_state_import_snapshot_v1_free"
+  ],
+  "public_input": {
+    "maximum": 640,
+    "new": "Outer envelope129..640 bytes: 64 ASCII plan hex + 64 ASCII schema hex + original checked path bytes; accepted absolute paths require at least2 bytes under the unchanged path rules, so the shortest potentially accepted frame is130 bytes",
+    "ready": "Exactly 24 bytes: SNPQ0001, LE64 operation, LE64 argument",
+    "operations": {
+      "1": "Metadata; argument must be zero",
+      "2": "Read full retained row at the unsigned argument index",
+      "3": "Close; argument must be zero"
+    },
+    "empty": "Idempotent close in externally callable new, ready, failed or closed state",
+    "no_response_injection": "Only the mechanical loop can resume internal provider/row modes; private HIA step and buffers are not exported"
+  },
+  "public_response": {
+    "metadata_and_close": "SNPR0001 + LE64 operation + LE64 status + LE64 payload length + payload",
+    "metadata": "240 original bytes: six 32-byte hashes, BE64 row count, BE64 generation, 32-byte last delta",
+    "row": "Original native row SVPR0001 reply, including complete value and actual row digest; no outer pipe length",
+    "row_maximum": 16843000,
+    "normal_close": "First successful close has an eight-byte LE actual provider-reset count, which HIA requires to be zero. Repeated close on an already closed or failed object has an empty payload; it does not claim another reset occurred.",
+    "abort": "Status 100; an eight-byte actual provider-reset cleanup count is retained after rows are destroyed",
+    "domain_errors": {"64": "Malformed public query", "65": "Snapshot no longer readable", "100": "Snapshot construction refused"},
+    "row_missing": "Unchanged real row-owner status86 in an actual SVPR0001 response",
+    "driver_return": "0 means an owned explicit response;100 means irreversible HIA protocol refusal,103 allocation failure,104 carrier/protocol refusal",
+    "result_lifetime": "Each result is a separate owned allocation. It may outlive its owner and must be returned exactly once to result_free. No caller-owned private state or borrowed row pointer."
+  },
+  "state_bytes": 1048576,
+  "work_bytes": 1048576,
+  "provider_response_bytes": 1048576,
+  "private_control": {
+    "mode": 900000, "row_handle": 900008, "transfer_ticket": 900016,
+    "received": 900024, "declared_value": 900032, "expected_count": 900040,
+    "row_command_length": 900048, "saved_sql_dispatch": 900056,
+    "cleanup_status": 900064, "publish_source": 900072,
+    "publish_offset": 900080, "publish_length": 900088,
+    "row_reply_sequence": 900096, "expected_chunk_received": 900104,
+    "sealed_commitment_verified": 900112, "requested_row_index": 900120
+  },
+  "modes": {
+    "0": "new", "1": "scan", "2": "await builder", "3": "await row start",
+    "4": "await chunk", "5": "await finish", "6": "await seal", "7": "await info",
+    "8": "await row get", "9": "await rows close", "10": "await provider reset",
+    "11": "ready", "12": "closed", "13": "failed"
+  },
+  "private_layout": {
+    "sql_low_state": "Unchanged checked-digest ABI below offset4590",
+    "row_command": {"offset": 900256, "maximum": 65752, "exclusive_end": 966008},
+    "public_small_response": {"offset": 970000, "maximum": 272},
+    "immutable_metadata": {"offset": 970032, "bytes": 240},
+    "retained_tuple_in_separate_work": "ns length759984, key length759992, namespace760000, key760128",
+    "publication_source": "0 SQLstate or1 row output; descriptor extents checked against actual allocation",
+    "row_heap_and_output": "Independent growing private mappings. Offsets survive relocation; a growth retry repeats only the captured row command."
+  },
+  "dispatch": {
+    "0": "Copy only HIA-authorized result span",
+    "100": "Poison owner, reset provider, erase private allocations, no result",
+    "198": "Unchanged provider request op@8, length@16, bytes@256",
+    "199": "Native row request at the private fixed span; no host column parser",
+    "201": "Real provider_reset; cleared response buffer receives actual eight-byte count"
+  },
+  "row_dispatch": {
+    "1": "Actual SVPR reply using heap+96 length",
+    "2": "Grow only row arena according to heap+80; repeat same row command",
+    "3": "Grow only row output according to heap+88; repeat same row command",
+    "4": "Actual64-byte close reply; heap is already fully zero. Carrier preserves reply and wipes row output before resuming HIA.",
+    "6": "Fatal invariant; no accepted fallback"
+  },
+  "publication": "Only after checked SQLite phase18 actual CLOSE success, exact489-byte validated metadata projection, hidden row seal and info count/digest agreement",
+  "cleanup": "HIA constructs rows.close26, consumes its real zero-resource response, requests actual provider reset, erases SQLstate/work and emits a final explicit response. Destructor requests this path then physically erases/releases resources; destructor alone is not a close certificate.",
+  "unchanged_bounds": {"namespace": [1,128], "key": [1,65536], "value": [0,16777216], "rows": [0,100000000], "chunk": [1,65536]},
+  "limitations": [
+    "No whole-adapter Clone or writer methods in this ABI",
+    "No source-finality verification or recomputation of persisted application state_root",
+    "Path preflight preserves original symlink predicates; no descriptor-race guarantee",
+    "No executed100M-capacity claim",
+    "A successful native build is not runtime or physical qualification",
+    "Same owner must not be invoked or freed concurrently"
+  ]
+}

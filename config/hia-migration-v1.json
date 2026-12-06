@@ -5652,6 +5652,24 @@
   ],
   "native_foundations": [
     {
+      "id": "state-import/private-sqlite-snapshot-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "One native process retains a checked held SQLite transaction, original metadata and complete private target rows. HIA alone starts/chunks/finishes/seals rows, checks the same snapshot target digest/count, and publishes only after actual FINALIZE/COMMIT/CLOSE. Four opaque public entries expose immutable metadata/rows and owned result lifetimes. Exact original path and namespace/key/16MiB value/100M count bounds remain; no executed100M capacity claim. Scoped custody qualification cannot replace strict snapshot resource controls or the existing unchanged row-stream ten-control gate. The held-WAL wrapper is qualification-only and returns every actual provider response unchanged. Full adapter Clone/write API, application-root recomputation, source finality, persistent Node integration and Rust retirement remain open.",
+      "sources": [
+        "hia/platform/state_import_snapshot/coordinator.hepta",
+        "hia/platform/state_import_snapshot/checked_scan.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_import_snapshot/build.py",
+        "hia/platform/state_import_snapshot/qualify.py",
+        "hia/platform/state_import_snapshot/public_qualification.py",
+        "hia/platform/state_import_snapshot/qualification/build_wal_observer.py",
+        "hia/platform/state_import_snapshot/qualification/wal_qualification.py",
+        "hia/tests/test_state_import_snapshot_owner.py"
+      ]
+    },
+    {
       "id": "state-import/private-row-stream-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,

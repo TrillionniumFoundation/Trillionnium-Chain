@@ -1,0 +1,120 @@
+{
+  "schema": "trnm.hia.snapshot-archive-blob-upload.v1",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "archive": {
+    "schema": "trnm.hia.snapshot-archive-parts.v1",
+    "archive_name": "observations.tar.gz",
+    "archive_bytes": 23578924,
+    "archive_sha256": "ed2555bcc69c2174bf1de535a949d12e319c416a3dc23a47fc8b5c1aa63794d7",
+    "archive_git_blob_sha": "c202170ab2e5a56b6cdc46fa1d913e06d77bb4d8",
+    "decoded_part_maximum": 8388608,
+    "parts": [
+      {
+        "index": 0,
+        "name": "observations.part-00.bin",
+        "path": "/workspace/scratch/1e67c7876368/snapshot-final-delivery-20261206/observations.part-00.bin",
+        "offset": 0,
+        "bytes": 8388608,
+        "sha256": "291dfd18ba1d6d589b84f2b903146c6dd7326f058bf03fa1e8e5b3d4d436bdc5",
+        "git_blob_sha": "f7cebf15b34e4d63fc6aa7813ce2eb581ce228bb",
+        "base64_bytes": 11184812
+      },
+      {
+        "index": 1,
+        "name": "observations.part-01.bin",
+        "path": "/workspace/scratch/1e67c7876368/snapshot-final-delivery-20261206/observations.part-01.bin",
+        "offset": 8388608,
+        "bytes": 8388608,
+        "sha256": "0951de3bcc72931952d780d1648fbcee281375a18360032f24accc1351c65e51",
+        "git_blob_sha": "e0332588f1590fdc4065df0b908c6127a8144b69",
+        "base64_bytes": 11184812
+      },
+      {
+        "index": 2,
+        "name": "observations.part-02.bin",
+        "path": "/workspace/scratch/1e67c7876368/snapshot-final-delivery-20261206/observations.part-02.bin",
+        "offset": 16777216,
+        "bytes": 6801708,
+        "sha256": "74ac1250a9e31cfa9530bd6cb959bb84077db7df306a38093430135db9ba4df9",
+        "git_blob_sha": "eab713ab3ae15a6db0931fd3b289a602e768ae82",
+        "base64_bytes": 9068944
+      }
+    ],
+    "ordered_reconstruction_readback": "PASS",
+    "remote_blobs_created": false,
+    "qualification_results_changed": false
+  },
+  "actual_blobs": [
+    {
+      "index": 0,
+      "sha": "f7cebf15b34e4d63fc6aa7813ce2eb581ce228bb",
+      "bytes": 8388608
+    },
+    {
+      "index": 1,
+      "sha": "e0332588f1590fdc4065df0b908c6127a8144b69",
+      "bytes": 8388608
+    },
+    {
+      "index": 2,
+      "sha": "eab713ab3ae15a6db0931fd3b289a602e768ae82",
+      "bytes": 6801708
+    }
+  ],
+  "tool_responses": [
+    {
+      "index": 0,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "f7cebf15b34e4d63fc6aa7813ce2eb581ce228bb"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 1,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "e0332588f1590fdc4065df0b908c6127a8144b69"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 2,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "eab713ab3ae15a6db0931fd3b289a602e768ae82"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "all_three_remote_identities_match": true,
+  "whole_archive_uploaded": false,
+  "commit_tree_or_ref_updated": false,
+  "cloud_backup": {
+    "archive_chunks": 90,
+    "member_manifest": true,
+    "omission_manifest": true,
+    "source_module_files": 26
+  }
+}

@@ -1,3 +1,17 @@
+## 2026-12-06 — SQLite 同进程私有 snapshot 候选接线
+
+[新的 snapshot owner](../../hia/platform/state_import_snapshot/README.md)把已检查的真实 SQLite read transaction、metadata 与完整 target rowset 放入同一原生进程。HIA 私有 coordinator 决定全部 SQL continuation、逐行开始/分块/结束、最终 rows_digest/count 核对及 seal；完整候选只在实际 FINALIZE、COMMIT、CLOSE 全部成功后发布。四个 opaque public entry 仅提供不可变 metadata、完整行、独立结果释放与 owner 销毁；640字节 public input 上限不缩减原16MiB行值输出。
+
+原 checked scan 除入口重命名外逐字节保留；driver 仅做真实 provider 调用、私有缓冲区分配与搬运，不能解析列、制造行接受结果或从调用者接收成功标志。真实 provider 与 private row image 各只有一份，失败必须关闭 row owner 并消费真实 provider reset 计数。单进程候选、源码登记和构建均不授予完整资格；正式范围明确区分 ordinary custody、held-WAL interleave 和剩余强制资源控制。原 row-stream 十控制完整门保持。
+
+[最终 canonical 实测与逐次记录](../../hia/qualification/state-import-snapshot-20261206/README.md)已完成：ordinary v3总计34.697517514秒，12项控制、132次native public调用与21次真实原Rust调用，源与实际装载产物前后核对PASS。独立reader逐hash读取302个流文件，重算48条原始行及51条native完整行，并核对15份metadata；最大值16,777,216字节实际执行，完整100,000,000行容量未执行。
+
+独立 held-WAL v2记录610次真实provider调用、15次native public调用、5次原Rust调用。实际BEGIN和metadata完整读取/FINALIZE后暂停reader，原Rust writer在该区间提交；旧owner仍返回完整6行，新owner返回完整5行，两次实际provider reset计数为0。父级reader独立从真实STEP/FINALIZE响应重建顺序，校验同一worker的pause→writer complete→release→resume和1,260个流文件，全部PASS；子进程退出0且自有进程组消失。观察器仅存在于单独资格库，production四公开entry与三个实际native object身份保持。
+
+首轮original Cargo因cc1被Killed而失败、旧ordinary v2成功及旧WAL v1的SQL长度正则提取失败均保留；根因不臆定、失败不覆盖。修复完整identifier提取并澄清driver历史交付时态后，按原参数/时限完成fresh v3与WAL v2。两个scoped控制成功，另六项snapshot资源/完整row-stream控制尚未执行，严格八门仍FAIL；不授予full physical、application root、finality、Node或退役资格。CI为本snapshot与既有完整row-stream各保留固定输出和always完整归档，原预算/断言不变，53项分组/清单检查通过37.892秒。
+
+新登记为 **442 kernels /120 native foundations /775 HIA sources**；26原包保留、0退役、9项整链门仍OPEN。完整 adapter Clone/write、application-root 重算、finality、持久 Node authority 与原 namespace 的 descriptor-race 保证仍需后续实装及验证。
+
 ## 2026-12-06 — RootState 五类动作与可达最大状态的新实测
 
 RootState 原生 owner 现实现 Normal、Revoke、Rotate、Recover、PolicyChange 全部五类原始动作。新策略路径在同一私有预算内先执行旧四签名 quorum，再验证新 roster 的六份真实 possession；只有完整候选与最终 monotonic checkpoint 成功后才替换当前状态。原始 Unix now 显式参数、错误次序、代数验签、额度、nonce/revocation/intent 界限和独立 clone/drop 保留；这不建立受信时间、可信恢复来源或生产 authority。

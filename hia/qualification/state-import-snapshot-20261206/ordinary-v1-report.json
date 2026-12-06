@@ -1,0 +1,580 @@
+{
+  "application_root_recomputed": false,
+  "elapsed_ns": 36768374131,
+  "failure": "AssertionError(('cargo', 101, b'g foldhash v0.2.0\\n   Compiling hashbrown v0.17.1\\n   Compiling libsqlite3-sys v0.39.1\\n   Compiling block-buffer v0.10.4\\n   Compiling crypto-common v0.1.7\\n   Compiling digest v0.10.7\\nwarning: libsqlite3-sys@0.39.1: cc: fatal error: Killed signal terminated program cc1\\nwarning: libsqlite3-sys@0.39.1: compilation terminated.\\nerror: failed to run custom build command for `libsqlite3-sys v0.39.1`\\n\\nCaused by:\\n  process didn\\'t exit successfully: `/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1/original/target/debug/build/libsqlite3-sys-b19e9ebe1d1ffd84/build-script-build` (exit status: 1)\\n  --- stdout\\n  cargo:rerun-if-env-changed=LIBSQLITE3_SYS_USE_PKG_CONFIG\\n  cargo:include=/workspace/scratch/1e67c7876368/cargo-cache/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3\\n  cargo:rerun-if-changed=sqlite3/sqlite3.c\\n  cargo:rerun-if-changed=sqlite3/wasm32-wasi-vfs.c\\n  cargo:rerun-if-env-changed=SQLITE_MAX_VARIABLE_NUMBER\\n  cargo:rerun-if-env-changed=SQLITE_MAX_EXPR_DEPTH\\n  cargo:rerun-if-env-changed=SQLITE_MAX_COLUMN\\n  cargo:rerun-if-env-changed=LIBSQLITE3_FLAGS\\n  cargo:rerun-if-env-changed=CC_FORCE_DISABLE\\n  CC_FORCE_DISABLE = None\\n  cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu\\n  CC_x86_64-unknown-linux-gnu = None\\n  cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu\\n  CC_x86_64_unknown_linux_gnu = None\\n  cargo:rerun-if-env-changed=HOST_CC\\n  HOST_CC = None\\n  cargo:rerun-if-env-changed=CC\\n  CC = None\\n  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT\\n  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS\\n  CRATE_CC_NO_DEFAULTS = None\\n  cargo:rerun-if-env-changed=CFLAGS\\n  CFLAGS = None\\n  cargo:rerun-if-env-changed=HOST_CFLAGS\\n  HOST_CFLAGS = None\\n  cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu\\n  CFLAGS_x86_64_unknown_linux_gnu = None\\n  cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu\\n  CFLAGS_x86_64-unknown-linux-gnu = None\\n  cargo:warning=cc: fatal error: Killed signal terminated program cc1\\n  cargo:warning=compilation terminated.\\n\\n  --- stderr\\n\\n\\n  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): LC_ALL=\"C\" \"cc\" \"-O0\" \"-ffunction-sections\" \"-fdata-sections\" \"-fPIC\" \"-g\" \"-gdwarf-4\" \"-fno-omit-frame-pointer\" \"-m64\" \"-w\" \"-DSQLITE_CORE\" \"-DSQLITE_DEFAULT_FOREIGN_KEYS=1\" \"-DSQLITE_ENABLE_API_ARMOR\" \"-DSQLITE_ENABLE_COLUMN_METADATA\" \"-DSQLITE_ENABLE_DBSTAT_VTAB\" \"-DSQLITE_ENABLE_FTS3\" \"-DSQLITE_ENABLE_FTS3_PARENTHESIS\" \"-DSQLITE_ENABLE_FTS5\" \"-DSQLITE_ENABLE_JSON1\" \"-DSQLITE_ENABLE_LOAD_EXTENSION=1\" \"-DSQLITE_ENABLE_RTREE\" \"-DSQLITE_ENABLE_STAT4\" \"-DSQLITE_SOUNDEX\" \"-DSQLITE_THREADSAFE=1\" \"-DSQLITE_USE_URI\" \"-DHAVE_USLEEP=1\" \"-DHAVE_ISNAN\" \"-D_POSIX_THREAD_SAFE_FUNCTIONS\" \"-DHAVE_LOCALTIME_R\" \"-o\" \"/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1/original/target/debug/build/libsqlite3-sys-5257727007528ba7/out/c877a2978823c39d-sqlite3.o\" \"-c\" \"sqlite3/sqlite3.c\"\\n\\n\\nwarning: build failed, waiting for other jobs to finish...\\n'))",
+  "full_100m_capacity_executed": false,
+  "full_qualification_passed": false,
+  "full_snapshot_qualification": false,
+  "native_build": null,
+  "original_source_after": {
+    "hia/tests/rust_state_import_snapshot_shadow_reference.rs": {
+      "bytes": 14911,
+      "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "original_source_before": {
+    "hia/tests/rust_state_import_snapshot_shadow_reference.rs": {
+      "bytes": 14911,
+      "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "original_stream_full_gate_replaced": false,
+  "physical_qualified": false,
+  "physical_status": "NOT_EXECUTED_BY_THIS_SCOPED_QUALIFIER",
+  "production_node_qualified": false,
+  "public_custody": null,
+  "qualification_source_after": {
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/components.json": {
+      "bytes": 783145,
+      "sha256": "9da80906b962cd7ee643a05d4a27e44eefa64bceced098212755f0da95968cb0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/build.py": {
+      "bytes": 11808,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/build.py": {
+      "bytes": 9158,
+      "sha256": "c638c0d958a623717a1322fd7440308852dab0a735afc7e466915501be026055"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/cases.py": {
+      "bytes": 13425,
+      "sha256": "4139cbfb1710d3652e8b0bd783798336ee9f6b5a146454dfb764dc1a92a17d5d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/native_io.py": {
+      "bytes": 9923,
+      "sha256": "42d7821aaf9a03ee6dd844da6f8d260475a95dd94b76be505e0516c0738b96e3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/physical.py": {
+      "bytes": 12896,
+      "sha256": "f6420091528e68ada5c0a9f914b14182179cc154f2ffc456bd26e6f78da8ad4d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/rust_oracle.py": {
+      "bytes": 59389,
+      "sha256": "da42801008feda71671adbcf87cd0e1297b6887c0a6d191d467f23f519fbed16"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_row_stream/includes.json": {
+      "bytes": 2143,
+      "sha256": "271f568905633b3e2bd0a2146afafa5f12fdbb068bba9ac1c8c35133a9f163fc"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/build.py": {
+      "bytes": 7011,
+      "sha256": "6bcf3fd9de0087e36f6157da1297f13845ed55e33e7d9ad5ff66ff153f6a9901"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/qualify.py": {
+      "bytes": 32507,
+      "sha256": "f233219b1fe5f611ab5596d30cf0a942ad0d3757121c698ce3fa01698e1ce900"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/rust_reference.rs": {
+      "bytes": 3005,
+      "sha256": "e6547e46ea1a6e8e0642a4d6a42313c39b9cf15579f29a08aaf9dfe00bf672c5"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/README.md": {
+      "bytes": 9067,
+      "sha256": "b25537b14738f89fd0427dd29731e8b7b9738d081cd15cb76fbe61d9f48a7e65"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/abi.json": {
+      "bytes": 5876,
+      "sha256": "0c1a7d684475072183cb530b6954360fcf17084e8402e383235c0e18cfbb9115"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/build.py": {
+      "bytes": 13788,
+      "sha256": "9f633180ada26964b9f9c6ccffff7aefb2ee3303cc790e688d75694734aa3d11"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/checked_scan.hepta": {
+      "bytes": 3778,
+      "sha256": "bed65850eabd0c1b4860cd7e17dc7c0a3825119e3df660640fc865a142bac383"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/checked_scan_binding.json": {
+      "bytes": 396,
+      "sha256": "b635999d884d647a3e6cb2989d64174485056d84e81299d52ec37b73df209e8c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/coordinator.hepta": {
+      "bytes": 66294,
+      "sha256": "d43fb0e6981aa057994dfc32083d46c69a77c282b489423b3016c89d7c3c0cf5"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/README.md": {
+      "bytes": 9776,
+      "sha256": "4369f509b7464e72e3b6247f1b61d6ba8dc4bdaf98729586426f34db0e7790fc"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/adapter_linux_x64.S": {
+      "bytes": 14989,
+      "sha256": "aac8e283c61110db1f9005637c8952b8a579232d8cd40f5d34fa7d36cff38253"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/build_driver.py": {
+      "bytes": 6070,
+      "sha256": "07ec41a5f6587d55f706dd0f9ce272338773af61350ce62cb529ca3e1c714d6a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_abi.json": {
+      "bytes": 4050,
+      "sha256": "a384016588d0d96ef1090abeb9c2de1ac116a91ecea5e6cb298b856c94b154ec"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_emitter.py": {
+      "bytes": 8720,
+      "sha256": "27e1ba829215e1ca1ee54432c2603ffd3071bcb682699d1c2eccec06fa3ae086"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_private.h": {
+      "bytes": 2846,
+      "sha256": "1c8c0f4e871776f2a64f3e46200491a8ca7bf3eb555396c3fa3e7fcfe5ee24f0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_private.map": {
+      "bytes": 429,
+      "sha256": "7fb3afb20407661da1cbf7c404a3222a41b63d1a41209a587c238cd09f0853a3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/exports.map": {
+      "bytes": 195,
+      "sha256": "193924d83bf1adcb7f6e4df8215a681a2c14589c73259b96c7cb6555501a1e5a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/includes.json": {
+      "bytes": 2365,
+      "sha256": "039fdf74750017973a4e18d57eeaed1bba9de5d85b8a1ae07575291ef02327a4"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/public.h": {
+      "bytes": 591,
+      "sha256": "7475bdc780db1211ec6475ecd17d9b4f5230a023d80062d87d63a72762ca09e3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/public_qualification.py": {
+      "bytes": 15543,
+      "sha256": "52986db5cd514b8c5cbd8071925e7f5e7b4e34c72b239d069473cc64487d00e6"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/README.md": {
+      "bytes": 2679,
+      "sha256": "cf216dc97bf51949ebf9a34d6c22a1189a482eb3218666eebc939b532e2cd943"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/build_wal_observer.py": {
+      "bytes": 7737,
+      "sha256": "9925dc7fa431c82ee0207ea0be7190d7f66f1a2141513a812425df7b6de40972"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_exports.map": {
+      "bytes": 231,
+      "sha256": "abe945f6e4775b31793b022de906ecec1b732feb82ad14502d80a5de58986c2f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_observer.S": {
+      "bytes": 1981,
+      "sha256": "b23b9dfb556dc9317f8232a0584d4eb5e335a983879c51740136d79b669a53ec"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_observer.h": {
+      "bytes": 986,
+      "sha256": "9d8db00d2e213e0b5bc297bf6bd347d79494ad043bf6cb13576d0d6ec5eece81"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_qualification.py": {
+      "bytes": 22734,
+      "sha256": "f4e7211b7f7fb5aa0211e29d31763b6740d82d5405847e15fd0bc5ffa3448deb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 9692,
+      "sha256": "bba1c31a41ee4995424c8dba531b5e74574aee7e67b85aa4af378bc20faa6097"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2383,
+      "sha256": "b28dc1cfc5c5a7f2afc51864a65c2b76a0edd5ca432f1f086c7caef00ede2f0c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_sqlite/checked_digest_scan.hepta": {
+      "bytes": 3758,
+      "sha256": "4342098143c5531d8951ea330ea7f3886db8d1133552fd4e5677879e4dc1cecb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_boundary.py": {
+      "bytes": 13585,
+      "sha256": "84a256b5fb26958afc97fe3854365d8dd5ddabbddb9c3b92c9963c9cbc05680d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_provider.py": {
+      "bytes": 26026,
+      "sha256": "3ddc4e39bf8d3f3c2195597329767f9c34d3217d751b7c9d8a089ca09bed8790"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_witness.py": {
+      "bytes": 16845,
+      "sha256": "7aa11c497b6bc1a09f7bd78bf18717b4f8cae812b15829a2951db7c5b9dded67"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/provider_abi.json": {
+      "bytes": 8929,
+      "sha256": "1347b0964fc56f412323c3bf5ed73937c16091c86669ea05fbbb8c9dbacf8e7e"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/provider_native.hepta": {
+      "bytes": 284724,
+      "sha256": "6b7fd1245688abdff19d2d833569f9a655d579684f9af5a1239ee60e13b4733d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/qualification/emit_observer.py": {
+      "bytes": 1162,
+      "sha256": "5ae83b72c175d4dda2d155e9ad4af822f8e5285f2aed18ab6500815dc98fc8eb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/witness_emitter.hepta": {
+      "bytes": 30987,
+      "sha256": "1a06a5d25181a9394514dba666886fb5350c0d76c1cf26f7e95dfc44547ccb8d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/rust_state_import_snapshot_shadow_reference.rs": {
+      "bytes": 14911,
+      "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 1605,
+      "sha256": "2e429f9918800fb22703dce01a7d4502cf5de1565be4bb24e39eb55f532551c0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/test_state_import_snapshot_shadow.py": {
+      "bytes": 7500,
+      "sha256": "bd5626bf45c0b0939bc0424f3e25908cdf0273bfbdf05906553e7114e0afd1c4"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "qualification_source_before": {
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/components.json": {
+      "bytes": 783145,
+      "sha256": "9da80906b962cd7ee643a05d4a27e44eefa64bceced098212755f0da95968cb0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/build.py": {
+      "bytes": 11808,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/build.py": {
+      "bytes": 9158,
+      "sha256": "c638c0d958a623717a1322fd7440308852dab0a735afc7e466915501be026055"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/cases.py": {
+      "bytes": 13425,
+      "sha256": "4139cbfb1710d3652e8b0bd783798336ee9f6b5a146454dfb764dc1a92a17d5d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/native_io.py": {
+      "bytes": 9923,
+      "sha256": "42d7821aaf9a03ee6dd844da6f8d260475a95dd94b76be505e0516c0738b96e3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/physical.py": {
+      "bytes": 12896,
+      "sha256": "f6420091528e68ada5c0a9f914b14182179cc154f2ffc456bd26e6f78da8ad4d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/execution_state/rust_oracle.py": {
+      "bytes": 59389,
+      "sha256": "da42801008feda71671adbcf87cd0e1297b6887c0a6d191d467f23f519fbed16"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_row_stream/includes.json": {
+      "bytes": 2143,
+      "sha256": "271f568905633b3e2bd0a2146afafa5f12fdbb068bba9ac1c8c35133a9f163fc"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/build.py": {
+      "bytes": 7011,
+      "sha256": "6bcf3fd9de0087e36f6157da1297f13845ed55e33e7d9ad5ff66ff153f6a9901"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/qualify.py": {
+      "bytes": 32507,
+      "sha256": "f233219b1fe5f611ab5596d30cf0a942ad0d3757121c698ce3fa01698e1ce900"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_rows/rust_reference.rs": {
+      "bytes": 3005,
+      "sha256": "e6547e46ea1a6e8e0642a4d6a42313c39b9cf15579f29a08aaf9dfe00bf672c5"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/README.md": {
+      "bytes": 9067,
+      "sha256": "b25537b14738f89fd0427dd29731e8b7b9738d081cd15cb76fbe61d9f48a7e65"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/abi.json": {
+      "bytes": 5876,
+      "sha256": "0c1a7d684475072183cb530b6954360fcf17084e8402e383235c0e18cfbb9115"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/build.py": {
+      "bytes": 13788,
+      "sha256": "9f633180ada26964b9f9c6ccffff7aefb2ee3303cc790e688d75694734aa3d11"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/checked_scan.hepta": {
+      "bytes": 3778,
+      "sha256": "bed65850eabd0c1b4860cd7e17dc7c0a3825119e3df660640fc865a142bac383"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/checked_scan_binding.json": {
+      "bytes": 396,
+      "sha256": "b635999d884d647a3e6cb2989d64174485056d84e81299d52ec37b73df209e8c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/coordinator.hepta": {
+      "bytes": 66294,
+      "sha256": "d43fb0e6981aa057994dfc32083d46c69a77c282b489423b3016c89d7c3c0cf5"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/README.md": {
+      "bytes": 9776,
+      "sha256": "4369f509b7464e72e3b6247f1b61d6ba8dc4bdaf98729586426f34db0e7790fc"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/adapter_linux_x64.S": {
+      "bytes": 14989,
+      "sha256": "aac8e283c61110db1f9005637c8952b8a579232d8cd40f5d34fa7d36cff38253"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/build_driver.py": {
+      "bytes": 6070,
+      "sha256": "07ec41a5f6587d55f706dd0f9ce272338773af61350ce62cb529ca3e1c714d6a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_abi.json": {
+      "bytes": 4050,
+      "sha256": "a384016588d0d96ef1090abeb9c2de1ac116a91ecea5e6cb298b856c94b154ec"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_emitter.py": {
+      "bytes": 8720,
+      "sha256": "27e1ba829215e1ca1ee54432c2603ffd3071bcb682699d1c2eccec06fa3ae086"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_private.h": {
+      "bytes": 2846,
+      "sha256": "1c8c0f4e871776f2a64f3e46200491a8ca7bf3eb555396c3fa3e7fcfe5ee24f0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/driver/driver_private.map": {
+      "bytes": 429,
+      "sha256": "7fb3afb20407661da1cbf7c404a3222a41b63d1a41209a587c238cd09f0853a3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/exports.map": {
+      "bytes": 195,
+      "sha256": "193924d83bf1adcb7f6e4df8215a681a2c14589c73259b96c7cb6555501a1e5a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/includes.json": {
+      "bytes": 2365,
+      "sha256": "039fdf74750017973a4e18d57eeaed1bba9de5d85b8a1ae07575291ef02327a4"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/public.h": {
+      "bytes": 591,
+      "sha256": "7475bdc780db1211ec6475ecd17d9b4f5230a023d80062d87d63a72762ca09e3"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/public_qualification.py": {
+      "bytes": 15543,
+      "sha256": "52986db5cd514b8c5cbd8071925e7f5e7b4e34c72b239d069473cc64487d00e6"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/README.md": {
+      "bytes": 2679,
+      "sha256": "cf216dc97bf51949ebf9a34d6c22a1189a482eb3218666eebc939b532e2cd943"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/build_wal_observer.py": {
+      "bytes": 7737,
+      "sha256": "9925dc7fa431c82ee0207ea0be7190d7f66f1a2141513a812425df7b6de40972"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_exports.map": {
+      "bytes": 231,
+      "sha256": "abe945f6e4775b31793b022de906ecec1b732feb82ad14502d80a5de58986c2f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_observer.S": {
+      "bytes": 1981,
+      "sha256": "b23b9dfb556dc9317f8232a0584d4eb5e335a983879c51740136d79b669a53ec"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_observer.h": {
+      "bytes": 986,
+      "sha256": "9d8db00d2e213e0b5bc297bf6bd347d79494ad043bf6cb13576d0d6ec5eece81"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualification/wal_qualification.py": {
+      "bytes": 22734,
+      "sha256": "f4e7211b7f7fb5aa0211e29d31763b6740d82d5405847e15fd0bc5ffa3448deb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 9692,
+      "sha256": "bba1c31a41ee4995424c8dba531b5e74574aee7e67b85aa4af378bc20faa6097"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2383,
+      "sha256": "b28dc1cfc5c5a7f2afc51864a65c2b76a0edd5ca432f1f086c7caef00ede2f0c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_sqlite/checked_digest_scan.hepta": {
+      "bytes": 3758,
+      "sha256": "4342098143c5531d8951ea330ea7f3886db8d1133552fd4e5677879e4dc1cecb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_boundary.py": {
+      "bytes": 13585,
+      "sha256": "84a256b5fb26958afc97fe3854365d8dd5ddabbddb9c3b92c9963c9cbc05680d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_provider.py": {
+      "bytes": 26026,
+      "sha256": "3ddc4e39bf8d3f3c2195597329767f9c34d3217d751b7c9d8a089ca09bed8790"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/build_witness.py": {
+      "bytes": 16845,
+      "sha256": "7aa11c497b6bc1a09f7bd78bf18717b4f8cae812b15829a2951db7c5b9dded67"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/provider_abi.json": {
+      "bytes": 8929,
+      "sha256": "1347b0964fc56f412323c3bf5ed73937c16091c86669ea05fbbb8c9dbacf8e7e"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/provider_native.hepta": {
+      "bytes": 284724,
+      "sha256": "6b7fd1245688abdff19d2d833569f9a655d579684f9af5a1239ee60e13b4733d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/qualification/emit_observer.py": {
+      "bytes": 1162,
+      "sha256": "5ae83b72c175d4dda2d155e9ad4af822f8e5285f2aed18ab6500815dc98fc8eb"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/task_kernel/witness_emitter.hepta": {
+      "bytes": 30987,
+      "sha256": "1a06a5d25181a9394514dba666886fb5350c0d76c1cf26f7e95dfc44547ccb8d"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/rust_state_import_snapshot_shadow_reference.rs": {
+      "bytes": 14911,
+      "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 1605,
+      "sha256": "2e429f9918800fb22703dce01a7d4502cf5de1565be4bb24e39eb55f532551c0"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/test_state_import_snapshot_shadow.py": {
+      "bytes": 7500,
+      "sha256": "bd5626bf45c0b0939bc0424f3e25908cdf0273bfbdf05906553e7114e0afd1c4"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "rust_retirement_authorized": false,
+  "schema": "trnm.snapshot-private-custody-qualification.v1",
+  "scope": "Only actual original private-snapshot custody semantics",
+  "semantic_status": "FAIL",
+  "source_after": {
+    "errors": [],
+    "status": "PASS"
+  },
+  "source_finality_verified": false,
+  "source_location": "canonical",
+  "status": "FAIL",
+  "strict_qualification": {
+    "contract": {
+      "bytes": 2383,
+      "sha256": "b28dc1cfc5c5a7f2afc51864a65c2b76a0edd5ca432f1f086c7caef00ede2f0c"
+    },
+    "controls": [
+      {
+        "id": "public-custody",
+        "requirement": "Original Rust metadata and every retained native row, complete16MiB values, public framing, immutable state, independent owners, retained results and actual normal/abort cleanup",
+        "status": "FAIL"
+      },
+      {
+        "id": "held-wal-interleave",
+        "requirement": "Actual original writer commits after this native reader has pinned metadata; reader returns complete predecessor rows and a new reader returns complete successor",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "native-arena-relocation",
+        "requirement": "Observe actual row mapping relocation with retained pending offsets, preserved SQL continuation and no consumed SQL retry",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "native-allocation-failure",
+        "requirement": "Actual permitted allocation failure during private arena/output/result allocation emits no successful result and releases or permanently invalidates all owned resources",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "late-sqlite-failure",
+        "requirement": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "guarded-carrier-lifetimes",
+        "requirement": "Guarded buffer extents, exact close erasure and independent result destruction across normal, rejected and interrupted lifetimes",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "negative-source-integrity",
+        "requirement": "Changed checked-entry body/import graph, native images, carrier code/relocations, private/public symbol binding and provider identities are actually rejected",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "existing-stream-full-gate",
+        "requirement": "The unchanged StateImportRowStreamOwner ten-control full qualification passes on the final source; a scoped semantic result cannot replace it",
+        "status": "NOT_EXECUTED"
+      }
+    ],
+    "missing_required_controls": [
+      "public-custody",
+      "held-wal-interleave",
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity",
+      "existing-stream-full-gate"
+    ],
+    "status": "FAIL"
+  }
+}

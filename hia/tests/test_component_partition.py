@@ -427,6 +427,8 @@ class ComponentPartitions(unittest.TestCase):
         rowset_environment = (
             "        env:\n"
             "          TRNM_HIA_STATE_IMPORT_ROWS_OUTPUT: ${{ runner.temp }}/hia-state-import-rows\n"
+            "          TRNM_HIA_STATE_IMPORT_ROW_STREAM_OUTPUT: ${{ runner.temp }}/hia-state-import-row-stream\n"
+            "          TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT: ${{ runner.temp }}/hia-state-import-snapshot\n"
             "          HIA_HANDOFF_EVIDENCE: ${{ runner.temp }}/hia-state-import-handoff\n"
             "          TRNM_HIA_STATE_IMPORT_DELTA_OUTPUT: ${{ runner.temp }}/hia-state-import-delta\n"
         )
@@ -460,6 +462,22 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
+        snapshot_uploads = "\n"
+        for label, suffix in (("streamed row owner", "row-stream"),
+                              ("single-process snapshot", "snapshot")):
+            snapshot_uploads += (
+                f"      - name: Retain complete {label} observations\n"
+                "        if: always()\n"
+                "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+                "        with:\n"
+                f"          name: hia-state-import-{suffix}-" +
+                "${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+                "          path: |\n"
+                "            ${{ runner.temp }}/hia-state-import-" + suffix + "/\n"
+                "            !${{ runner.temp }}/hia-state-import-" + suffix + "/original/target/**\n"
+                "          if-no-files-found: error\n"
+                "          retention-days: 30\n"
+            )
         state_import_expected = settlement.replace("general-settlement", "general-state-import").replace(
             "      - name: Execute every assigned native HIA and independent reference case\n",
             "      - name: Execute every assigned native HIA and independent reference case\n" + rowset_environment,
@@ -469,7 +487,7 @@ class ComponentPartitions(unittest.TestCase):
             "          for tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\n"
             "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import",
             1,
-        ) + rowset_upload + handoff_upload + delta_upload + "\n"
+        ) + rowset_upload + handoff_upload + delta_upload + snapshot_uploads + "\n"
         self.assertEqual(state_import_expected, state_import)
         self.assertEqual(part.group_for(
             "hia.tests.test_state_import_delta_owner.StateImportDeltaOwner."
@@ -478,6 +496,12 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(part.group_for(
             "hia.tests.test_state_import_rows_owner.StateImportRowsOwner.test_complete_original_rows_private_lifetime_and_kernel_failure",
             part.RUNTIME_MARGIN_PLAN), "general-state-import")
+        for identifier in (
+            "hia.tests.test_state_import_row_stream_owner.StateImportRowStreamOwner.test_actual_full_sqlite_value_and_private_stream_lifecycle",
+            "hia.tests.test_state_import_snapshot_owner.StateImportSnapshotOwner.test_actual_original_complete_rows_and_opaque_snapshot_custody",
+        ):
+            self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "general-state-import")
+            self.assertEqual(part.group_for(identifier, part.LEGACY_PLAN), "general")
         self.assertEqual(part.group_for(
             "hia.tests.test_state_import_sqlite_handoff_transition.StateImportSqliteHandoffTransition."
             "test_native_original_install_cas_cutover_readiness_and_real_transaction_cuts",
