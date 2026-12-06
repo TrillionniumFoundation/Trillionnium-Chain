@@ -1,0 +1,4282 @@
+{
+  "artifact_bytes": 10290039,
+  "artifact_id": 14167774072,
+  "artifact_sha256": "84ec49c1810177f7c7f2d96102a43a0116918ef4f26a9977975404e8f8d0e7c4",
+  "decentralized_training_qualified": false,
+  "future_runtime_lower_bound_established": false,
+  "job_id": 132859243670,
+  "member_sha256": {
+    "from-zero-native-host/inside-after.json": "13d7d9af99bebab6f61ac3f4629d05d4d0725176a9518f4bd3df5ad8990fa02a",
+    "from-zero-native-host/inside-before.json": "a0ed699e087dba45bd587d099e35e43e4d7c78b015a7f83d42515984f91a1cdc",
+    "from-zero-native/confirmation/report.json": "8431147ae5fa7142492265391fc2548c2f3acb4ab143729ca875113471852ecf"
+  },
+  "native_execution_performed_by_this_reader": false,
+  "new_native_speedup_established": false,
+  "original_confirmation_target_passed": false,
+  "original_invariants_passed": true,
+  "phases": [
+    {
+      "accounting_closed": true,
+      "attacker_workers_cpu_ns": 0,
+      "attacker_workers_cpu_scope": "disjoint joined client threads; includes every failed negotiation, resource-ticket search, encoding and output record; excludes receiver and separately recorded from-zero setup",
+      "business_started_ns": 116983,
+      "client_confirmation_latency_ns": 2799224340,
+      "client_confirmed_transactions": 1,
+      "confirmation_ended_ns": 2799341323,
+      "cpu_total_does_not_establish_an_in_window_lower_bound": true,
+      "final_meter": {
+        "accounting_unavailable": false,
+        "burst_ns": 2000000000,
+        "in_flight": 0,
+        "refill_ns_per_second": 250000000,
+        "schema": "public-v3-local-stored-cpu-budget-v1",
+        "start_reserve_ns": 100000000,
+        "stored_credit_ns": 1998411242,
+        "worker_limit": 2
+      },
+      "finite_business_target_met": true,
+      "honest_history_calls": [
+        {
+          "ended_ns": 203315946,
+          "returned_after_window": false,
+          "started_ns": 199597849,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 863466115,
+          "returned_after_window": false,
+          "started_ns": 858810151,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 1119481059,
+          "returned_after_window": false,
+          "started_ns": 1115217437,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 1419528848,
+          "returned_after_window": false,
+          "started_ns": 1415033722,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 1720450836,
+          "returned_after_window": false,
+          "started_ns": 1716626877,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 2101318356,
+          "returned_after_window": false,
+          "started_ns": 2097995281,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 2404445619,
+          "returned_after_window": false,
+          "started_ns": 2400844782,
+          "status": "ok"
+        }
+      ],
+      "honest_submissions": [
+        {
+          "ended_ns": 7777160,
+          "returned_after_window": false,
+          "started_ns": 445631,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 20024960,
+          "returned_after_window": false,
+          "started_ns": 8156583,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 28816592,
+          "returned_after_window": false,
+          "started_ns": 20428138,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 101645146,
+          "returned_after_window": false,
+          "started_ns": 29209946,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 110345307,
+          "returned_after_window": false,
+          "started_ns": 102060914,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 140343268,
+          "returned_after_window": false,
+          "started_ns": 110751080,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 199388398,
+          "returned_after_window": false,
+          "started_ns": 140762330,
+          "status": "ok"
+        }
+      ],
+      "independent_history_pages": [
+        {
+          "history_call_index": 0,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 400440907,
+                "last_ended_ns": 400690367,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 97755,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 97855
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 4,
+                "calls_completed": 4,
+                "calls_rejected": 0,
+                "calls_started": 4,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 238955,
+                "last_ended_ns": 403212022,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 196212,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 196442
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 403247064,
+                "last_ended_ns": 602732044,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 53750667,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 53750412
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 602788248,
+                "last_ended_ns": 602835718,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47370,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47470
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 19,
+                "calls_completed": 19,
+                "calls_rejected": 0,
+                "calls_started": 19,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 607921441,
+                "last_ended_ns": 654548670,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1034697,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1036852
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 13,
+                "calls_completed": 13,
+                "calls_rejected": 0,
+                "calls_started": 13,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 602903068,
+                "last_ended_ns": 603819860,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 661655,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 662717
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 9,
+                "calls_completed": 9,
+                "calls_rejected": 0,
+                "calls_started": 9,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 603835703,
+                "last_ended_ns": 604582543,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 432246,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 432441
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 30,
+                "calls_completed": 30,
+                "calls_rejected": 0,
+                "calls_started": 30,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 604754418,
+                "last_ended_ns": 607277946,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1520852,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1522230
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 189,
+                "calls_completed": 189,
+                "calls_rejected": 0,
+                "calls_started": 189,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 7443735,
+                "last_ended_ns": 402873279,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 10162742,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 10187203
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 309820,
+                "last_ended_ns": 358843,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 49053,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49023
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 402877485,
+                "last_ended_ns": 602784392,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 103194,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 103354
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 604428714,
+                "last_ended_ns": 604478548,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 49603,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49834
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 12779,
+              "last_ended_ns": 184173,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 171234,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 171394
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 185685,
+              "last_ended_ns": 235409,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 49744,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 49724
+            },
+            {
+              "calls_accepted": 1370,
+              "calls_completed": 1370,
+              "calls_rejected": 0,
+              "calls_started": 1370,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 238955,
+              "last_ended_ns": 654548670,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 68106046,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 68135833
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 655291253,
+              "last_ended_ns": 655348428,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 57085,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 57175
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 4774621,
+                "wall_ns": 5132392
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 984174,
+                "wall_ns": 984272
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 2975295,
+                "wall_ns": 3332510
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 283401,
+                "wall_ns": 283451
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 4476,
+                "wall_ns": 4617
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 123623,
+                "wall_ns": 2176803
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 761663,
+                "wall_ns": 761691
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 62843645,
+                "wall_ns": 253861217
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 222120,
+                "wall_ns": 222110
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1149668,
+                "wall_ns": 46632126
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 56391151,
+                "wall_ns": 199515215
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 69763,
+              "wall_ns": 69523
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 3335,
+              "wall_ns": 3606
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 11430070,
+              "wall_ns": 392995740
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 252786,
+              "wall_ns": 252936
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 131967,
+              "wall_ns": 714511
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 220707,
+              "wall_ns": 7130881
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 74973765,
+              "wall_ns": 655049925
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 858683292,
+          "replay_error": null,
+          "replay_started_ns": 203331950,
+          "replay_thread_cpu_ns": 75275093,
+          "replay_wall_ns": 655351342
+        },
+        {
+          "history_call_index": 1,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 814159,
+                "last_ended_ns": 32868024,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 137184,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 31924533
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 6,
+                "calls_completed": 6,
+                "calls_rejected": 0,
+                "calls_started": 6,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 189612,
+                "last_ended_ns": 33606631,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 347597,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 354525
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 33642865,
+                "last_ended_ns": 244740699,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 54257174,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 54219473
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 244797063,
+                "last_ended_ns": 244844924,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47881,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47861
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 251179823,
+                "last_ended_ns": 251253352,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 73579,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 73529
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 16,
+                "calls_completed": 16,
+                "calls_rejected": 0,
+                "calls_started": 16,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 244913266,
+                "last_ended_ns": 246146998,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 842261,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 842702
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 246163843,
+                "last_ended_ns": 246558800,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 256742,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 256782
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 32,
+                "calls_completed": 32,
+                "calls_rejected": 0,
+                "calls_started": 32,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 246729453,
+                "last_ended_ns": 249842356,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1656035,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1656628
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 742593,
+                "last_ended_ns": 32940372,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 118026,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 118145
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 275830,
+                "last_ended_ns": 324822,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48993,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48992
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 32945820,
+                "last_ended_ns": 244793478,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 97615,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 97755
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 246406583,
+                "last_ended_ns": 246455716,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48953,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49133
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 10486,
+              "last_ended_ns": 136933,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 126468,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 126447
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 138105,
+              "last_ended_ns": 186857,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 48752,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 48752
+            },
+            {
+              "calls_accepted": 1168,
+              "calls_completed": 1168,
+              "calls_rejected": 0,
+              "calls_started": 1168,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 189612,
+              "last_ended_ns": 251253352,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 57932040,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 89690058
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 251577113,
+              "last_ended_ns": 251635079,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 57946,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 57966
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5371490,
+                "wall_ns": 6381187
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1302447,
+                "wall_ns": 1302424
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3604682,
+                "wall_ns": 4614033
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 611238,
+                "wall_ns": 617697
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3575,
+                "wall_ns": 3696
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 61031,
+                "wall_ns": 61111
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 410401,
+                "wall_ns": 410529
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 63041382,
+                "wall_ns": 218382303
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 117615,
+                "wall_ns": 117735
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 77926,
+                "wall_ns": 78046
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 56805167,
+                "wall_ns": 211127278
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 84886,
+              "wall_ns": 84806
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 4056,
+              "wall_ns": 4166
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 71466,
+              "wall_ns": 71516
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 271474,
+              "wall_ns": 32058832
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 86688,
+              "wall_ns": 300497
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 163224,
+              "wall_ns": 464670
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 63743327,
+              "wall_ns": 251384567
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 1115120563,
+          "replay_error": null,
+          "replay_started_ns": 863483000,
+          "replay_thread_cpu_ns": 63996363,
+          "replay_wall_ns": 251637563
+        },
+        {
+          "history_call_index": 2,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 729604,
+                "last_ended_ns": 957412,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 97946,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 98156
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 7,
+                "calls_completed": 7,
+                "calls_rejected": 0,
+                "calls_started": 7,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 183984,
+                "last_ended_ns": 1666956,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 402148,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 402557
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1703290,
+                "last_ended_ns": 288507511,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 54527846,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 54455972
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 288563344,
+                "last_ended_ns": 288611245,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47791,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47901
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 294960034,
+                "last_ended_ns": 295020423,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 60430,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 60389
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 22,
+                "calls_completed": 22,
+                "calls_rejected": 0,
+                "calls_started": 22,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 288684113,
+                "last_ended_ns": 290322126,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1133835,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1149426
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 290338440,
+                "last_ended_ns": 290742831,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 239806,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 239836
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 38,
+                "calls_completed": 38,
+                "calls_rejected": 0,
+                "calls_started": 38,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 290890420,
+                "last_ended_ns": 294318331,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1989460,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1990807
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 652439,
+                "last_ended_ns": 1014357,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 118846,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 118797
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 268319,
+                "last_ended_ns": 316941,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48532,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48622
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1017922,
+                "last_ended_ns": 288559668,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 96774,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 96904
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 290590224,
+                "last_ended_ns": 290639357,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 49123,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49133
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 10977,
+              "last_ended_ns": 130684,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 119657,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 119707
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 131836,
+              "last_ended_ns": 180899,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 49053,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 49063
+            },
+            {
+              "calls_accepted": 1181,
+              "calls_completed": 1181,
+              "calls_rejected": 0,
+              "calls_started": 1181,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 183984,
+              "last_ended_ns": 295020423,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 58812537,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 58758500
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 295371956,
+              "last_ended_ns": 295437212,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 65297,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 65256
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 6090397,
+                "wall_ns": 6395698
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1710785,
+                "wall_ns": 1710801
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3906040,
+                "wall_ns": 4210844
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 607103,
+                "wall_ns": 607032
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3536,
+                "wall_ns": 3765
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 52397,
+                "wall_ns": 52408
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 419594,
+                "wall_ns": 419713
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 64001249,
+                "wall_ns": 294065065
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 144245,
+                "wall_ns": 144365
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 64426,
+                "wall_ns": 64505
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 57074437,
+                "wall_ns": 286833113
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 83033,
+              "wall_ns": 82943
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2754,
+              "wall_ns": 2754
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 77205,
+              "wall_ns": 77255
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 230422,
+              "wall_ns": 230432
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 87720,
+              "wall_ns": 329609
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 154340,
+              "wall_ns": 382088
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 64652357,
+              "wall_ns": 295186019
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 1414938070,
+          "replay_error": null,
+          "replay_started_ns": 1119497704,
+          "replay_thread_cpu_ns": 64906886,
+          "replay_wall_ns": 295440366
+        },
+        {
+          "history_call_index": 3,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 751446,
+                "last_ended_ns": 980526,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 97845,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 97985
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 8,
+                "calls_completed": 8,
+                "calls_rejected": 0,
+                "calls_started": 8,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 204273,
+                "last_ended_ns": 77105153,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 472783,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 75758184
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 77178703,
+                "last_ended_ns": 289175022,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 53909420,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 53852206
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 289230674,
+                "last_ended_ns": 289278095,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47330,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47421
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 296501833,
+                "last_ended_ns": 296561642,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 59779,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 59809
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 28,
+                "calls_completed": 28,
+                "calls_rejected": 0,
+                "calls_started": 28,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 289348890,
+                "last_ended_ns": 291400136,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1470886,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1471305
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 291419946,
+                "last_ended_ns": 291875472,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 295540,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 295378
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 44,
+                "calls_completed": 44,
+                "calls_rejected": 0,
+                "calls_started": 44,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 292129990,
+                "last_ended_ns": 295828723,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 2210945,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 2212234
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 677316,
+                "last_ended_ns": 1037601,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 115733,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 115642
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 263671,
+                "last_ended_ns": 311332,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47681,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47661
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1041276,
+                "last_ended_ns": 289227159,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 95602,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 95723
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 291689736,
+                "last_ended_ns": 291747652,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 57725,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 57916
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 10495,
+              "last_ended_ns": 133819,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 123313,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 123324
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 135010,
+              "last_ended_ns": 201389,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 66389,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 66379
+            },
+            {
+              "calls_accepted": 1194,
+              "calls_completed": 1194,
+              "calls_rejected": 0,
+              "calls_started": 1194,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 204273,
+              "last_ended_ns": 296561642,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 58881269,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 134111464
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 296922358,
+              "last_ended_ns": 296980975,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 58617,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 58617
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 6920643,
+                "wall_ns": 7269836
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 2122367,
+                "wall_ns": 2122462
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 4270381,
+                "wall_ns": 4619110
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 757075,
+                "wall_ns": 76041544
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3615,
+                "wall_ns": 3775
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 52608,
+                "wall_ns": 52628
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 473875,
+                "wall_ns": 474045
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 64340262,
+                "wall_ns": 295583470
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 134310,
+                "wall_ns": 134470
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 64135,
+                "wall_ns": 64165
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 56434104,
+                "wall_ns": 212043339
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 58117,
+              "wall_ns": 58046
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2714,
+              "wall_ns": 2714
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 74160,
+              "wall_ns": 74201
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 231835,
+              "wall_ns": 231884
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 94841,
+              "wall_ns": 338473
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 166518,
+              "wall_ns": 411511
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 64984200,
+              "wall_ns": 296716131
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 1716529352,
+          "replay_error": null,
+          "replay_started_ns": 1419545603,
+          "replay_thread_cpu_ns": 65251938,
+          "replay_wall_ns": 296983749
+        },
+        {
+          "history_call_index": 4,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 728873,
+                "last_ended_ns": 957012,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 98146,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 97955
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 9,
+                "calls_completed": 9,
+                "calls_rejected": 0,
+                "calls_started": 9,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 185806,
+                "last_ended_ns": 76464172,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 539214,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 539492
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 76506495,
+                "last_ended_ns": 290029242,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 55256214,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 55223434
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 290086377,
+                "last_ended_ns": 290135129,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48652,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48752
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 376914209,
+                "last_ended_ns": 376978785,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 64456,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 64576
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 34,
+                "calls_completed": 34,
+                "calls_rejected": 0,
+                "calls_started": 34,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 290210711,
+                "last_ended_ns": 292559750,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1756471,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1757133
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 292576485,
+                "last_ended_ns": 292961196,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 246367,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 246317
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 50,
+                "calls_completed": 50,
+                "calls_rejected": 0,
+                "calls_started": 50,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 293184758,
+                "last_ended_ns": 376089825,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 2613466,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 2617061
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 653912,
+                "last_ended_ns": 1013966,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 116392,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 116342
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 264553,
+                "last_ended_ns": 313286,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48742,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48733
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1017982,
+                "last_ended_ns": 290082901,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 96603,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 96653
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 292805805,
+                "last_ended_ns": 292855469,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 49484,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49664
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 10336,
+              "last_ended_ns": 132838,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 122482,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 122502
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 133999,
+              "last_ended_ns": 182932,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 48953,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 48933
+            },
+            {
+              "calls_accepted": 1207,
+              "calls_completed": 1207,
+              "calls_rejected": 0,
+              "calls_started": 1207,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 185806,
+              "last_ended_ns": 376978785,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 60934207,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 60906112
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 377363677,
+              "last_ended_ns": 377423766,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 59999,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 60089
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 7963282,
+                "wall_ns": 86825139
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 2424626,
+                "wall_ns": 2424631
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5082397,
+                "wall_ns": 83943769
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 912006,
+                "wall_ns": 75409806
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3655,
+                "wall_ns": 3776
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 52598,
+                "wall_ns": 52618
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 400356,
+                "wall_ns": 400505
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 66933709,
+                "wall_ns": 376024227
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 118346,
+                "wall_ns": 118346
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 69393,
+                "wall_ns": 69764
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 57822681,
+                "wall_ns": 213553222
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 77225,
+              "wall_ns": 77145
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2725,
+              "wall_ns": 2744
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 74942,
+              "wall_ns": 74992
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 230973,
+              "wall_ns": 230993
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 95753,
+              "wall_ns": 349980
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 157564,
+              "wall_ns": 387035
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 67592599,
+              "wall_ns": 377166974
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 2097893931,
+          "replay_error": null,
+          "replay_started_ns": 1720467271,
+          "replay_thread_cpu_ns": 67852215,
+          "replay_wall_ns": 377426660
+        },
+        {
+          "history_call_index": 5,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 783895,
+                "last_ended_ns": 1010571,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 96754,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 96813
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 10,
+                "calls_completed": 10,
+                "calls_rejected": 0,
+                "calls_started": 10,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 183743,
+                "last_ended_ns": 1901444,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 493664,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 494585
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1938539,
+                "last_ended_ns": 212398507,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 53832102,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 53817785
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 212455442,
+                "last_ended_ns": 212503403,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47881,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 47961
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 298895288,
+                "last_ended_ns": 298956209,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 60831,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 60921
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 40,
+                "calls_completed": 40,
+                "calls_rejected": 0,
+                "calls_started": 40,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 212608629,
+                "last_ended_ns": 215303411,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 2006917,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 2008123
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 215320647,
+                "last_ended_ns": 215742754,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 255800,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 255841
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 56,
+                "calls_completed": 56,
+                "calls_rejected": 0,
+                "calls_started": 56,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 215955019,
+                "last_ended_ns": 298160387,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 2973655,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 2974972
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 718357,
+                "last_ended_ns": 1068047,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 106879,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 106809
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 245795,
+                "last_ended_ns": 301288,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 55362,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 55493
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1071842,
+                "last_ended_ns": 212451786,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 96304,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 96453
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 215590958,
+                "last_ended_ns": 215639440,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 48322,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48482
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 9755,
+              "last_ended_ns": 131085,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 121320,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 121330
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 132277,
+              "last_ended_ns": 180799,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 48532,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 48522
+            },
+            {
+              "calls_accepted": 1220,
+              "calls_completed": 1220,
+              "calls_rejected": 0,
+              "calls_started": 1220,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 183743,
+              "last_ended_ns": 298956209,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 60074471,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 60064238
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 299334841,
+              "last_ended_ns": 299411054,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 76163,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 76213
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 8796792,
+                "wall_ns": 86438074
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 2800015,
+                "wall_ns": 2800118
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5503965,
+                "wall_ns": 83144552
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 789484,
+                "wall_ns": 789412
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3064,
+                "wall_ns": 3194
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 52788,
+                "wall_ns": 52809
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 438132,
+                "wall_ns": 438271
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 66156834,
+                "wall_ns": 297947390
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 145626,
+                "wall_ns": 145766
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 65408,
+                "wall_ns": 65557
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 56339934,
+                "wall_ns": 210489191
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 60610,
+              "wall_ns": 60489
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2714,
+              "wall_ns": 2744
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 65207,
+              "wall_ns": 65247
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 229512,
+              "wall_ns": 229511
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 85917,
+              "wall_ns": 347426
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 187108,
+              "wall_ns": 470418
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 66806059,
+              "wall_ns": 299141394
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 2400747948,
+          "replay_error": null,
+          "replay_started_ns": 2101334090,
+          "replay_thread_cpu_ns": 67078554,
+          "replay_wall_ns": 299413858
+        },
+        {
+          "history_call_index": 6,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 733049,
+                "last_ended_ns": 960557,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 97564,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 97645
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 11,
+                "calls_completed": 11,
+                "calls_rejected": 0,
+                "calls_started": 11,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 183402,
+                "last_ended_ns": 1879161,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 552951,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 553432
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1916276,
+                "last_ended_ns": 211911623,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 54152792,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 54209635
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 211967927,
+                "last_ended_ns": 212021436,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 53429,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 53509
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 186,
+                "calls_completed": 186,
+                "calls_rejected": 0,
+                "calls_started": 186,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 299100593,
+                "last_ended_ns": 393517978,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 9667439,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 9661645
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 46,
+                "calls_completed": 46,
+                "calls_rejected": 0,
+                "calls_started": 46,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 212112251,
+                "last_ended_ns": 292600889,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 2402704,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 2403352
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 292621350,
+                "last_ended_ns": 293053662,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 253557,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 253626
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 62,
+                "calls_completed": 62,
+                "calls_rejected": 0,
+                "calls_started": 62,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 293376882,
+                "last_ended_ns": 298412030,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 3189927,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 3190699
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 665048,
+                "last_ended_ns": 1018192,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 109403,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 109402
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 266776,
+                "last_ended_ns": 318082,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 51146,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 51306
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1021878,
+                "last_ended_ns": 211964341,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 95892,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 95941
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 292878842,
+                "last_ended_ns": 292935516,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 56514,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 56674
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 10295,
+              "last_ended_ns": 131055,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 120700,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 120760
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 132176,
+              "last_ended_ns": 180458,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 48292,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 48282
+            },
+            {
+              "calls_accepted": 1418,
+              "calls_completed": 1418,
+              "calls_rejected": 0,
+              "calls_started": 1418,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 183402,
+              "last_ended_ns": 393517978,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 70683318,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 70736866
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 393836551,
+              "last_ended_ns": 393896039,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 59448,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 59488
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 9677042,
+                "wall_ns": 87130823
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3458393,
+                "wall_ns": 80579363
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5706768,
+                "wall_ns": 6038958
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 817546,
+                "wall_ns": 817464
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3615,
+                "wall_ns": 3786
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 52678,
+                "wall_ns": 52688
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 451131,
+                "wall_ns": 451301
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 83534001,
+                "wall_ns": 392560255
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 155582,
+                "wall_ns": 155691
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 16180685,
+                "wall_ns": 94421802
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 56692930,
+                "wall_ns": 210024370
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 81812,
+              "wall_ns": 81491
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2825,
+              "wall_ns": 2835
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 68021,
+              "wall_ns": 68151
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 230262,
+              "wall_ns": 230282
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 88471,
+              "wall_ns": 290201
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 172797,
+              "wall_ns": 395638
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 84196656,
+              "wall_ns": 393647510
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 2798359876,
+          "replay_error": null,
+          "replay_started_ns": 2404461102,
+          "replay_thread_cpu_ns": 84447980,
+          "replay_wall_ns": 393898774
+        }
+      ],
+      "independent_replay_and_confirmation_cpu_ns": 495547151,
+      "independent_replay_and_confirmation_wall_ns": 2599748252,
+      "invariant_target_met": true,
+      "mode": "attack-free-baseline",
+      "no_attack_accepted": true,
+      "reader_cpu_ns": 32980935,
+      "receiver_error": null,
+      "receiver_metrics": {
+        "accepted_connections": 77,
+        "completed_read": 70,
+        "completed_submit": 7,
+        "executor_refusals": 0,
+        "mutation_body_decode_cpu_ns": 510529,
+        "mutation_cpu_charged_ns": 35198018,
+        "mutation_cpu_clock_failures": 0,
+        "mutation_cpu_credit_ns_after_shutdown": 1998411242,
+        "mutation_cpu_debt_ns_after_shutdown": 0,
+        "mutation_cpu_refusals": 0,
+        "mutation_cpu_reservations": 7,
+        "mutation_dispatch_excluding_work_cpu_ns": 25851337,
+        "mutation_full_work_cpu_ns": 9346681,
+        "mutation_response_cpu_ns": 267800,
+        "queue_backpressure_events": 0,
+        "work_failed": 0,
+        "work_finished": 7,
+        "work_started": 7
+      },
+      "requested_window_ns": 4000000000,
+      "verification_errors": [],
+      "workers": 0
+    },
+    {
+      "accounting_closed": true,
+      "attacker_workers_cpu_ns": 319512847,
+      "attacker_workers_cpu_scope": "disjoint joined client threads; includes every failed negotiation, resource-ticket search, encoding and output record; excludes receiver and separately recorded from-zero setup",
+      "business_started_ns": 73335556,
+      "client_confirmation_latency_ns": null,
+      "client_confirmed_transactions": 0,
+      "confirmation_ended_ns": null,
+      "cpu_total_does_not_establish_an_in_window_lower_bound": true,
+      "final_meter": {
+        "accounting_unavailable": false,
+        "burst_ns": 2000000000,
+        "in_flight": 0,
+        "refill_ns_per_second": 250000000,
+        "schema": "public-v3-local-stored-cpu-budget-v1",
+        "start_reserve_ns": 100000000,
+        "stored_credit_ns": 1999975938,
+        "worker_limit": 2
+      },
+      "finite_business_target_met": false,
+      "honest_history_calls": [
+        {
+          "ended_ns": 1375672322,
+          "returned_after_window": false,
+          "started_ns": 1373217907,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 2883658961,
+          "returned_after_window": false,
+          "started_ns": 2718017396,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 4073326101,
+          "returned_after_window": true,
+          "started_ns": 3981325699,
+          "status": "error"
+        }
+      ],
+      "honest_submissions": [
+        {
+          "ended_ns": 272557242,
+          "returned_after_window": false,
+          "started_ns": 73651325,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 380110462,
+          "returned_after_window": false,
+          "started_ns": 273009284,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 573875544,
+          "returned_after_window": false,
+          "started_ns": 380478809,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 926923071,
+          "returned_after_window": false,
+          "started_ns": 574269459,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 974960735,
+          "returned_after_window": false,
+          "started_ns": 927377667,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 1173469142,
+          "returned_after_window": false,
+          "started_ns": 975311726,
+          "status": "ok"
+        },
+        {
+          "ended_ns": 1373074504,
+          "returned_after_window": false,
+          "started_ns": 1173928585,
+          "status": "ok"
+        }
+      ],
+      "independent_history_pages": [
+        {
+          "history_call_index": 0,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 400988062,
+                "last_ended_ns": 401297862,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 117324,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 117635
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 4,
+                "calls_completed": 4,
+                "calls_rejected": 0,
+                "calls_started": 4,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 221248,
+                "last_ended_ns": 403851314,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 240647,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 240787
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 403901489,
+                "last_ended_ns": 1103125234,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 59790912,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 60865337
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1103181588,
+                "last_ended_ns": 1103229589,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 47831,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 48001
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1297690450,
+                "last_ended_ns": 1297811961,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 121160,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 121511
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 13,
+                "calls_completed": 13,
+                "calls_rejected": 0,
+                "calls_started": 13,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1103285953,
+                "last_ended_ns": 1104319628,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 760854,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 761680
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 9,
+                "calls_completed": 9,
+                "calls_rejected": 0,
+                "calls_started": 9,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1104337404,
+                "last_ended_ns": 1197992167,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 656839,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 656946
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 30,
+                "calls_completed": 30,
+                "calls_rejected": 0,
+                "calls_started": 30,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1198142169,
+                "last_ended_ns": 1201364755,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1807371,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1809582
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 63,
+                "calls_completed": 63,
+                "calls_rejected": 0,
+                "calls_started": 63,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 714942,
+                "last_ended_ns": 403482687,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 3908118,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 3923231
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 288899,
+                "last_ended_ns": 337902,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 49113,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 49003
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 403487704,
+                "last_ended_ns": 1103178042,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 98026,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 98096
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1197774223,
+                "last_ended_ns": 1197833872,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 59468,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 59649
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 11497,
+              "last_ended_ns": 167138,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 155612,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 155641
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 168430,
+              "last_ended_ns": 217713,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 49294,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 49283
+            },
+            {
+              "calls_accepted": 1226,
+              "calls_completed": 1226,
+              "calls_rejected": 0,
+              "calls_started": 1226,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 221248,
+              "last_ended_ns": 1297811961,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 67657663,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 68751458
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 1342106550,
+              "last_ended_ns": 1342205817,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 98857,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 99267
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5767468,
+                "wall_ns": 194505598
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1090372,
+                "wall_ns": 1090419
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3524391,
+                "wall_ns": 99687548
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 319776,
+                "wall_ns": 319845
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5528,
+                "wall_ns": 5658
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 125377,
+                "wall_ns": 2179687
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1097353,
+                "wall_ns": 93671678
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 69185448,
+                "wall_ns": 896520168
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 236172,
+                "wall_ns": 236281
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 129533,
+                "wall_ns": 129633
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 62724798,
+                "wall_ns": 699267330
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 66419,
+              "wall_ns": 66328
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 2994,
+              "wall_ns": 2995
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 4423195,
+              "wall_ns": 400271929
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 313276,
+              "wall_ns": 313355
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 249280,
+              "wall_ns": 44259197
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 208751,
+              "wall_ns": 423780
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 74470735,
+              "wall_ns": 1341879744
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 2717895866,
+          "replay_error": null,
+          "replay_started_ns": 1375687124,
+          "replay_thread_cpu_ns": 74799735,
+          "replay_wall_ns": 1342208742
+        },
+        {
+          "history_call_index": 1,
+          "host_checkpoint_buckets": [
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 89923747,
+                "last_ended_ns": 90246666,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 128060,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 128230
+              },
+              "owner_phase": "decode"
+            },
+            {
+              "calls": {
+                "calls_accepted": 6,
+                "calls_completed": 6,
+                "calls_rejected": 0,
+                "calls_started": 6,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 88877888,
+                "last_ended_ns": 91069158,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 402279,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 403027
+              },
+              "owner_phase": "context"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1099,
+                "calls_completed": 1099,
+                "calls_rejected": 0,
+                "calls_started": 1099,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 91111110,
+                "last_ended_ns": 1090816605,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 62314525,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 64557426
+              },
+              "owner_phase": "work"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1090882533,
+                "last_ended_ns": 1090961700,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 79088,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 79167
+              },
+              "owner_phase": "admission"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1097105014,
+                "last_ended_ns": 1097166195,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 61191,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 61181
+              },
+              "owner_phase": "submit_result"
+            },
+            {
+              "calls": {
+                "calls_accepted": 16,
+                "calls_completed": 16,
+                "calls_rejected": 0,
+                "calls_started": 16,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1091030642,
+                "last_ended_ns": 1092503660,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 991813,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 994306
+              },
+              "owner_phase": "admission_prepare"
+            },
+            {
+              "calls": {
+                "calls_accepted": 5,
+                "calls_completed": 5,
+                "calls_rejected": 0,
+                "calls_started": 5,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1092523620,
+                "last_ended_ns": 1093017423,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 325913,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 326374
+              },
+              "owner_phase": "execution"
+            },
+            {
+              "calls": {
+                "calls_accepted": 32,
+                "calls_completed": 32,
+                "calls_rejected": 0,
+                "calls_started": 32,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1093187586,
+                "last_ended_ns": 1096478714,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 1764725,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 1768226
+              },
+              "owner_phase": "commit"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 89818330,
+                "last_ended_ns": 90320306,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 157955,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 157975
+              },
+              "owner_phase": "cpu_wait"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 88999529,
+                "last_ended_ns": 89063584,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 63915,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 64055
+              },
+              "owner_phase": "history_epoch_open"
+            },
+            {
+              "calls": {
+                "calls_accepted": 2,
+                "calls_completed": 2,
+                "calls_rejected": 0,
+                "calls_started": 2,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 90325313,
+                "last_ended_ns": 1090878186,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 117455,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 117836
+              },
+              "owner_phase": "history_import"
+            },
+            {
+              "calls": {
+                "calls_accepted": 1,
+                "calls_completed": 1,
+                "calls_rejected": 0,
+                "calls_started": 1,
+                "calls_unfinished": 0,
+                "cpu_clock_unknown_calls": 0,
+                "first_started_ns": 1092808783,
+                "last_ended_ns": 1092869784,
+                "last_error_code": null,
+                "phase": "checkpoint",
+                "thread_cpu_ns": 60741,
+                "wall_clock_unknown_calls": 0,
+                "wall_ns": 61001
+              },
+              "owner_phase": "root_commitment"
+            }
+          ],
+          "host_checks": [
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 11938,
+              "last_ended_ns": 189471,
+              "last_error_code": null,
+              "phase": "resolve",
+              "thread_cpu_ns": 177504,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 177533
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 88748886,
+              "last_ended_ns": 88872350,
+              "last_error_code": null,
+              "phase": "initial",
+              "thread_cpu_ns": 122072,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 123464
+            },
+            {
+              "calls_accepted": 1168,
+              "calls_completed": 1168,
+              "calls_rejected": 0,
+              "calls_started": 1168,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 88877888,
+              "last_ended_ns": 1097166195,
+              "last_error_code": null,
+              "phase": "checkpoint",
+              "thread_cpu_ns": 66467660,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 68718804
+            },
+            {
+              "calls_accepted": 1,
+              "calls_completed": 1,
+              "calls_rejected": 0,
+              "calls_started": 1,
+              "calls_unfinished": 0,
+              "cpu_clock_unknown_calls": 0,
+              "first_started_ns": 1097472450,
+              "last_ended_ns": 1097530596,
+              "last_error_code": null,
+              "phase": "final",
+              "thread_cpu_ns": 58097,
+              "wall_clock_unknown_calls": 0,
+              "wall_ns": 58146
+            }
+          ],
+          "intervals_are_nested_not_additive": true,
+          "measurement_failures": 0,
+          "packet_phases": [
+            {
+              "admission": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 5930051,
+                "wall_ns": 6221380
+              },
+              "admission_prepare": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 1530997,
+                "wall_ns": 1542551
+              },
+              "commit": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3800774,
+                "wall_ns": 4080169
+              },
+              "context": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 687763,
+                "wall_ns": 687812
+              },
+              "cpu_settle": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 3525,
+                "wall_ns": 3545
+              },
+              "cpu_wait": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 66419,
+                "wall_ns": 66669
+              },
+              "execution": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 512423,
+                "wall_ns": 512451
+              },
+              "history_import": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 72265073,
+                "wall_ns": 1006918597
+              },
+              "root_commitment": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 141791,
+                "wall_ns": 141941
+              },
+              "submit_result": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 65328,
+                "wall_ns": 65508
+              },
+              "work": {
+                "accepted": true,
+                "completed": true,
+                "error_code": null,
+                "started": true,
+                "thread_cpu_ns": 65379020,
+                "wall_ns": 999740967
+              }
+            }
+          ],
+          "page_phases": {
+            "context": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 119989,
+              "wall_ns": 120018
+            },
+            "cpu_settle": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 4026,
+              "wall_ns": 4156
+            },
+            "cpu_wait": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 104786,
+              "wall_ns": 104916
+            },
+            "decode": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 326626,
+              "wall_ns": 326735
+            },
+            "history_epoch_close": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 88802,
+              "wall_ns": 279836
+            },
+            "history_epoch_open": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 321206,
+              "wall_ns": 816378
+            },
+            "history_import": {
+              "accepted": true,
+              "completed": true,
+              "error_code": null,
+              "started": true,
+              "thread_cpu_ns": 73249935,
+              "wall_ns": 1008589954
+            }
+          },
+          "replay_accepted": true,
+          "replay_ended_ns": 3981210087,
+          "replay_error": null,
+          "replay_started_ns": 2883676647,
+          "replay_thread_cpu_ns": 73644552,
+          "replay_wall_ns": 1097533440
+        }
+      ],
+      "independent_replay_and_confirmation_cpu_ns": 150117215,
+      "independent_replay_and_confirmation_wall_ns": 2700118159,
+      "invariant_target_met": true,
+      "mode": "from-zero-pressure",
+      "no_attack_accepted": true,
+      "reader_cpu_ns": 18741568,
+      "receiver_error": null,
+      "receiver_metrics": {
+        "accepted_connections": 524,
+        "completed_read": 36,
+        "completed_submit": 7,
+        "executor_refusals": 465,
+        "mutation_body_decode_cpu_ns": 35370154,
+        "mutation_cpu_charged_ns": 251911461,
+        "mutation_cpu_clock_failures": 0,
+        "mutation_cpu_credit_ns_after_shutdown": 1999975938,
+        "mutation_cpu_debt_ns_after_shutdown": 0,
+        "mutation_cpu_refusals": 0,
+        "mutation_cpu_reservations": 472,
+        "mutation_dispatch_excluding_work_cpu_ns": 197661756,
+        "mutation_full_work_cpu_ns": 54249705,
+        "mutation_response_cpu_ns": 18061913,
+        "queue_backpressure_events": 4784,
+        "work_failed": 464,
+        "work_finished": 471,
+        "work_started": 471
+      },
+      "requested_window_ns": 4000000000,
+      "verification_errors": [],
+      "workers": 16
+    }
+  ],
+  "run_id": 43729710156,
+  "same_packet_sequence": true,
+  "schema": "trnm-original-main-pressure-audit-20261205-v1",
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "source_tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+  "useful_learning_reward_qualified": false,
+  "whole_native_suite_host_observation": {
+    "covers_all_native_calls_not_only_confirmation": true,
+    "cpu_stat_delta": {
+      "nr_periods": 579,
+      "nr_throttled": 498,
+      "throttled_usec": 52412739,
+      "usage_usec": 13853986
+    },
+    "limits": {
+      "cpu.max": "25000 100000",
+      "cpu.max.burst": "0",
+      "memory.max": "2147483648",
+      "memory.swap.max": "0",
+      "pids.max": "256"
+    },
+    "not_apportioned_to_a_single_phase": true,
+    "observer_wall_microseconds": 57910288,
+    "parent": {
+      "canonical_path": "/sys/fs/cgroup/trnmponpublic.slice",
+      "device": 31,
+      "directory": true,
+      "gid": 0,
+      "inode": 7219,
+      "mode": 493,
+      "symlink": false,
+      "uid": 0
+    },
+    "thread_cgroup": "0::/trnmponpublic.slice/trnm-from-zero-43729710156-1-cross-arch-cost-4283.service",
+    "throttled_time_is_not_additive_to_thread_cpu": true
+  }
+}

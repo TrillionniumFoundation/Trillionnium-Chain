@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "qualification.decentralized_learning_20261205.cell_relation_cost.test_packed_comparison"
+  ],
+  "exit_code": 1,
+  "wall_ns": 2798295670,
+  "tests": 3,
+  "source_sha256": {
+    "packed_dense.py": "6cf6247ca0b5995f6b22bc30b318e73917aa81252458ad9f0f9835ac0b174527",
+    "compare_packing.py": "9278e1f2b50a861ede84c22aaebe98ef0d06533e68b4a948ce5c41565a3e493c",
+    "test_packed_comparison.py": "7d5ce784f54f6367a4b36ad14c548009e9bfad7cc9cc13534b378bf1b11f87da"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "66ea07e17eb4081082b29539dcfadcce1f67c4a7fcb534872435c304fbfabba9"
+}
