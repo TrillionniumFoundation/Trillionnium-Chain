@@ -5562,6 +5562,17 @@
         "hia/tests/rust_release_finality_load_exact_reference.rs",
         "hia/tests/test_release_finality_load_exact.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-load-order",
+      "node_integration_complete": false,
+      "scope": "Exact native bundle then committee then trusted-context document-load order before any semantic Shape or certificate decision. Each raw document is copied to an exact owned span and passed to the retained exact load kernel; only all-stage success publishes three original lengths. Actual original public-verifier errors are compared for every load failure. Wider original raw envelopes are explicitly exercised with the existing private Selfhost input profile; Direct retains its unchanged one-MiB aggregate public limit. Complete semantic error parity, signatures, trust custody and Node activation remain open.",
+      "source": "hia/src/consensus/release_finality_load_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_load_order_reference.rs",
+        "hia/tests/test_release_finality_load_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6131,7 +6142,8 @@
         "consensus/release-finality-committee-wire",
         "consensus/release-finality-bundle-wire",
         "consensus/release-finality-load-exact",
-        "consensus/release-finality-load-segments"
+        "consensus/release-finality-load-segments",
+        "consensus/release-finality-load-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
