@@ -1,0 +1,37 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_cell_head_replay",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "source_head": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+  "host": "ai395",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "environment": {
+    "RUSTUP_HOME": "/home/qq/.rustup",
+    "CARGO_HOME": "/home/qq/hepta-chain-join-5ff3/cargo",
+    "CARGO_TARGET_DIR": "/home/qq/hepta-chain-join-5ff3/target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "started_utc": "2026-12-07T02:00:06Z",
+  "scope": "selected example and its package/dependency compilation, not full-workspace all-targets",
+  "exit_code": 0,
+  "wall_seconds": 43.32480177981779,
+  "finished_utc": "2026-12-07T02:00:50Z",
+  "log_sha256": "d0e169de58290e8636f48ae8158e58693487cb69ed65eeea5a52d9d6d4853a5b"
+}

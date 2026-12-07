@@ -1,0 +1,35 @@
+{
+  "command": [
+    "cargo",
+    "run",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_cell_head_replay",
+    "--",
+    "/tmp/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/replay-contract.json",
+    "b0320db9b7698002f833a8ea66b4a85bdd846836b77892b6848d8e777dc2f5be",
+    "/tmp/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/parent-artifact.json",
+    "/tmp/hepta-chain-join-5ff3/linux/native-producer-087a-actual-candidate.json"
+  ],
+  "source_head": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "candidate_origin": "immutable Hepta commit 087a70aac5b91e2ccd0b03f44f90a06ce812be06 qualification actual-candidate.json, separately fetched before CLI, matches original native owner payload",
+  "parent_origin": "byte-identical original parent fixture, previously independently matched original native owner retained payload",
+  "exit_code": 0,
+  "wall_seconds": 2.5929753809978138,
+  "stdout_sha256": "45c42e86b7e962a205bb2e511937e6055ab79a1ed663d0b10c3129208ac23cd9",
+  "stderr_sha256": "68c939f8719456f5502d46c1fb942f14d40dc76eb4d61774527dfb765e1c1b7f",
+  "exact_expected_rows": 6,
+  "original_native_candidate_sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+  "usefulness_or_settlement_claimed": false
+}

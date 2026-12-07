@@ -1,0 +1,52 @@
+{
+  "schema": "trnm-hepta-dense-head-replay-fixtures-v1",
+  "scope": "Byte-identical native Hepta dense-head fixtures and frozen data-only replay inputs. No permission, training-proof, utility, selection or settlement qualification.",
+  "producer_repository": "TrillionniumFoundation/hepta-private-ci",
+  "producer_fixture_commit": "19abea1ce8eada2716361c87f8113f1af3b7c227",
+  "producer_fixture_directory": "codex-rs/hepta-agentd/tests/fixtures/dense_cell_head_publication",
+  "source_blobs": {
+    "codex-rs/hepta-neuron/src/cell_head_artifact.rs": "20ee8d2cf3f5a5d62204f896baded66183c4aee7",
+    "codex-rs/hepta-neuron/src/cell_head.rs": "262a6c05683efccb30f416cda614493c39a5bec8",
+    "codex-rs/hepta-neuron/src/cell_action_head.rs": "48e4dd5d265799514f03e46f862d3157a77f2221",
+    "codex-rs/hepta-neuron/src/cell_activation_identity.rs": "9229b7d3dee8cec9908562d3ea79120752577e26",
+    "codex-rs/hepta-types/src/identity.rs": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f"
+  },
+  "files": [
+    {
+      "path": "parent-artifact.json",
+      "bytes": 572,
+      "sha256": "85faff104332293e0db9ae604f5422729088c3bf0cca5535cad5144af134388b",
+      "git_blob": "5d8de50a7d47cd6a35a2c6b22919bbc62bd3c8dd"
+    },
+    {
+      "path": "candidate-artifact.json",
+      "bytes": 659,
+      "sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+      "git_blob": "bed0c37fba6b48449c5472ae5b71d0f12d50acff"
+    },
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 4584,
+      "sha256": "41d83c059243958c36b51d8d3822e812d5b096bbeed713301092153df62e76ee",
+      "git_blob": "5bad8a5b79da0672e703977a625169aab47a6c71"
+    },
+    {
+      "path": "expected-predictions.json",
+      "bytes": 2472,
+      "sha256": "895adc778f662b1429d828787df46ea2e9e357fee77d00bfafd2ea2bae05b9eb",
+      "git_blob": "c9f724c0b31c243b2e8338d956a8c66be7c89286"
+    }
+  ],
+  "derived_contract": {
+    "path": "replay-contract.json",
+    "sha256": "b0320db9b7698002f833a8ea66b4a85bdd846836b77892b6848d8e777dc2f5be",
+    "origin": "Original parent/candidate byte pins, original source profile and candidate order, original six input rows; original Hepta binding tuple digests recomputed. No labels or success scores are admitted by this consumer."
+  },
+  "model_family": "cell-head-affine-q24-v1",
+  "input_profile": "cell-activation-identity-q24-v1",
+  "limitations": [
+    "Five authored training rows and one authored retention row; this is not an independent or prospective utility panel.",
+    "An artifact-byte digest and head binding are data identities, not an authenticated publisher, current source grant or original journal capability.",
+    "The consumer does not execute training, commit a checkpoint, adopt a model, consume a one-time operation or verify a chain payment."
+  ]
+}

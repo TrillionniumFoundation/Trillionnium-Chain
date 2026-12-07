@@ -1,0 +1,335 @@
+//! Data-only replay of the exact Hepta `cell-head-affine-q24-v1` artifact.
+//!
+//! The upstream codec, digest and toward-zero arithmetic are preserved. This is
+//! not the int257 Cell, ILM2, a training proof, a checkpoint or a payment receipt.
+//! A caller-retained contract SHA pins bytes; it authenticates no owner. No
+//! result can construct a VerifiedCell, grant FinalUse or enter settlement.
+//! Port source identities and unmodified producer fixtures are retained beside
+//! the tests in `tests/fixtures/hepta_dense_head_v1/PROVENANCE.json`.
+
+use serde::{de::DeserializeOwned, Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeSet;
+use trnm_pon_node::Result;
+
+pub const ARTIFACT_PROFILE: &str = "cell-head-affine-q24-v1";
+pub const PAIR_PROFILE: &str = "trnm-hepta-cell-head-pair-replay-v1";
+pub const MAX_BYTES: usize = 1_048_576;
+const MAX_ROWS: usize = 64;
+const Q24: i128 = 1 << 24;
+const BOUND: i64 = 8 * (1 << 24);
+const ACTION_PROFILE: &str = "cell-action-head-affine-q24-toward-zero-v1";
+const INPUT_RECIPE: &str = "witnessed-cell-sparse-activation-q24-v1";
+
+/// Field order is the original Hepta WireHead order, not sorted-key JSON.
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Head {
+    profile: String,
+    cell_id: String,
+    generation: u64,
+    encoder_digest: [u8; 32],
+    head_digest: [u8; 32],
+    input_width: usize,
+    action_width: usize,
+    weights_q24: Vec<i64>,
+    bias_q24: Vec<i64>,
+    abstain_threshold_q24: i64,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Row {
+    request_id: String,
+    input_q24: Vec<i64>,
+}
+
+/// Descriptive input only. Binding digests must be frozen independently of a
+/// producer's claim; even an exact match carries no permission or provenance.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Contract {
+    profile: String,
+    parent_sha256: [u8; 32],
+    candidate_sha256: [u8; 32],
+    source_profile_digest: [u8; 32],
+    parent_binding_digest: [u8; 32],
+    candidate_binding_digest: [u8; 32],
+    candidate_ids: Vec<String>,
+    rows: Vec<Row>,
+}
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct NumericalOutput {
+    logits_q24: Vec<i64>,
+    value_q24: i64,
+    uncertainty_q24: i64,
+    abstain: bool,
+}
+
+#[derive(Debug, Serialize)]
+struct ReplayedRow {
+    request_id: String,
+    parent: NumericalOutput,
+    candidate: NumericalOutput,
+}
+
+/// Not deserializable and contains no authority, eligibility or payment fields.
+/// Serialization is a historical numerical observation, never an owner token.
+#[derive(Debug, Serialize)]
+pub struct ReplayReport {
+    profile: &'static str,
+    contract_sha256: [u8; 32],
+    parent_sha256: [u8; 32],
+    candidate_sha256: [u8; 32],
+    parent_binding_digest: [u8; 32],
+    candidate_binding_digest: [u8; 32],
+    candidate_ids: Vec<String>,
+    rows: Vec<ReplayedRow>,
+}
+
+fn sha(raw: &[u8]) -> [u8; 32] {
+    Sha256::digest(raw).into()
+}
+
+fn ensure(ok: bool, message: &'static str) -> Result<()> {
+    if ok {
+        Ok(())
+    } else {
+        Err(message.into())
+    }
+}
+
+fn decode<T: DeserializeOwned + Serialize>(raw: &[u8]) -> Result<T> {
+    ensure(!raw.is_empty() && raw.len() <= MAX_BYTES, "HEAD_BYTES")?;
+    let value: T = serde_json::from_slice(raw)?;
+    ensure(serde_json::to_vec(&value)? == raw, "HEAD_CANONICAL_BYTES")?;
+    Ok(value)
+}
+
+fn stable_id(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 128
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"._-:".contains(&b))
+}
+
+fn vector_digest(digest: &mut Sha256, values: &[i64]) {
+    digest.update((values.len() as u64).to_be_bytes());
+    for value in values {
+        digest.update(value.to_be_bytes());
+    }
+}
+
+fn head_digest(head: &Head) -> [u8; 32] {
+    let mut digest = Sha256::new();
+    digest.update(b"hepta.neuron.cell-head.v1");
+    digest.update((head.cell_id.len() as u64).to_be_bytes());
+    digest.update(head.cell_id.as_bytes());
+    digest.update(head.generation.to_be_bytes());
+    digest.update(head.encoder_digest);
+    digest.update((head.input_width as u64).to_be_bytes());
+    digest.update((head.action_width as u64).to_be_bytes());
+    digest.update(head.abstain_threshold_q24.to_be_bytes());
+    vector_digest(&mut digest, &head.weights_q24);
+    vector_digest(&mut digest, &head.bias_q24);
+    digest.finalize().into()
+}
+
+fn model(raw: &[u8]) -> Result<Head> {
+    let head: Head = decode(raw)?;
+    ensure(head.profile == ARTIFACT_PROFILE, "HEAD_PROFILE")?;
+    ensure(
+        stable_id(&head.cell_id) && head.generation > 0,
+        "HEAD_IDENTITY",
+    )?;
+    ensure(
+        head.encoder_digest != [0; 32] && head.head_digest != [0; 32],
+        "HEAD_EMPTY_DIGEST",
+    )?;
+    ensure(
+        (1..=4096).contains(&head.input_width) && (1..=16).contains(&head.action_width),
+        "HEAD_SHAPE",
+    )?;
+    let rows = head.action_width + 2;
+    let parameters = rows * head.input_width; // bounded before multiplication
+    ensure(
+        parameters <= 262_144
+            && head.weights_q24.len() == parameters
+            && head.bias_q24.len() == rows,
+        "HEAD_SHAPE",
+    )?;
+    ensure(
+        head.weights_q24
+            .iter()
+            .chain(&head.bias_q24)
+            .all(|n| (-BOUND..=BOUND).contains(n))
+            && (0..=BOUND).contains(&head.abstain_threshold_q24),
+        "HEAD_PARAMETER_RANGE",
+    )?;
+    ensure(
+        head_digest(&head) == head.head_digest,
+        "HEAD_PARAMETER_DIGEST",
+    )?;
+    Ok(head)
+}
+
+fn identity_encoder(source: [u8; 32], width: usize) -> [u8; 32] {
+    let mut digest = Sha256::new();
+    digest.update(b"hepta.cell-activation-identity.feature-space.v1\0");
+    digest.update(b"cell-activation-identity-q24-v1\0");
+    digest.update(INPUT_RECIPE.as_bytes());
+    digest.update([0]);
+    digest.update(source);
+    digest.update((width as u64).to_le_bytes());
+    digest.finalize().into()
+}
+
+fn binding(head: &Head, artifact: [u8; 32], contract: &Contract) -> Result<[u8; 32]> {
+    // Exact upstream CellActionHeadBindingV1::for_head tuple and row order.
+    Ok(sha(&serde_json::to_vec(&(
+        ACTION_PROFILE,
+        INPUT_RECIPE,
+        artifact,
+        contract.source_profile_digest,
+        head.input_width,
+        &contract.candidate_ids,
+        &head.cell_id,
+        head.generation,
+        head.generation,
+        head.encoder_digest,
+        head.head_digest,
+        head.input_width,
+    ))?))
+}
+
+fn evaluate(head: &Head, input: &[i64]) -> Result<NumericalOutput> {
+    let mut scores = Vec::with_capacity(head.action_width + 2);
+    for (row, &bias) in head.bias_q24.iter().enumerate() {
+        let mut sum = i128::from(bias).checked_mul(Q24).ok_or("HEAD_ARITHMETIC")?;
+        for (&feature, &weight) in input
+            .iter()
+            .zip(&head.weights_q24[row * head.input_width..(row + 1) * head.input_width])
+        {
+            let product = i128::from(feature)
+                .checked_mul(i128::from(weight))
+                .ok_or("HEAD_ARITHMETIC")?;
+            sum = sum.checked_add(product).ok_or("HEAD_ARITHMETIC")?;
+        }
+        // Signed Rust integer division rounds toward zero, as in Hepta.
+        let score = i64::try_from(sum / Q24).map_err(|_| "HEAD_ARITHMETIC")?;
+        ensure((-BOUND..=BOUND).contains(&score), "HEAD_OUTPUT_RANGE")?;
+        scores.push(score);
+    }
+    let value_q24 = scores[head.action_width];
+    let uncertainty_q24 = scores[head.action_width + 1];
+    ensure(uncertainty_q24 >= 0, "HEAD_OUTPUT_RANGE")?;
+    Ok(NumericalOutput {
+        logits_q24: scores[..head.action_width].to_vec(),
+        value_q24,
+        uncertainty_q24,
+        abstain: uncertainty_q24 > head.abstain_threshold_q24,
+    })
+}
+
+/// Replay an action-only, consecutive-generation pair under frozen identity
+/// coordinates. The contract pin must come from the caller's retained input,
+/// not from the candidate being checked. This verifies content and arithmetic;
+/// it does not prove how training produced the candidate, source consent, a
+/// chain parent, CURRENT, independent utility, checkpoint adoption or FinalUse.
+pub fn replay_pair(
+    contract_raw: &[u8],
+    retained_contract_sha256: [u8; 32],
+    parent_raw: &[u8],
+    candidate_raw: &[u8],
+) -> Result<ReplayReport> {
+    ensure(
+        !contract_raw.is_empty()
+            && contract_raw.len() <= MAX_BYTES
+            && sha(contract_raw) == retained_contract_sha256,
+        "HEAD_CONTRACT_SHA256",
+    )?;
+    let contract: Contract = decode(contract_raw)?;
+    ensure(contract.profile == PAIR_PROFILE, "HEAD_PAIR_PROFILE")?;
+    ensure(
+        !parent_raw.is_empty()
+            && parent_raw.len() <= MAX_BYTES
+            && !candidate_raw.is_empty()
+            && candidate_raw.len() <= MAX_BYTES
+            && sha(parent_raw) == contract.parent_sha256
+            && sha(candidate_raw) == contract.candidate_sha256,
+        "HEAD_ARTIFACT_SHA256",
+    )?;
+    let parent = model(parent_raw)?;
+    let candidate = model(candidate_raw)?;
+    ensure(
+        parent.cell_id == candidate.cell_id
+            && parent.generation.checked_add(1) == Some(candidate.generation)
+            && parent.encoder_digest == candidate.encoder_digest
+            && parent.input_width == candidate.input_width
+            && parent.action_width == candidate.action_width,
+        "HEAD_PARENT_RELATION",
+    )?;
+    let frozen_start = parent.action_width * parent.input_width;
+    ensure(
+        parent.weights_q24[frozen_start..] == candidate.weights_q24[frozen_start..]
+            && parent.bias_q24[parent.action_width..]
+                == candidate.bias_q24[candidate.action_width..]
+            && parent.abstain_threshold_q24 == candidate.abstain_threshold_q24,
+        "HEAD_FROZEN_AUXILIARY",
+    )?;
+    ensure(
+        contract.source_profile_digest != [0; 32]
+            && (5..=256).contains(&parent.input_width)
+            && contract.candidate_ids.len() == parent.action_width
+            && contract.candidate_ids.iter().all(|s| stable_id(s))
+            && contract.candidate_ids.iter().collect::<BTreeSet<_>>().len()
+                == contract.candidate_ids.len()
+            && identity_encoder(contract.source_profile_digest, parent.input_width)
+                == parent.encoder_digest,
+        "HEAD_IDENTITY_COORDINATES",
+    )?;
+    ensure(
+        binding(&parent, contract.parent_sha256, &contract)? == contract.parent_binding_digest
+            && binding(&candidate, contract.candidate_sha256, &contract)?
+                == contract.candidate_binding_digest,
+        "HEAD_ORDERED_BINDING",
+    )?;
+    ensure((1..=MAX_ROWS).contains(&contract.rows.len()), "HEAD_ROWS")?;
+    let mut ids = BTreeSet::new();
+    for row in &contract.rows {
+        ensure(
+            stable_id(&row.request_id)
+                && ids.insert(&row.request_id)
+                && row.input_q24.len() == parent.input_width
+                && row.input_q24.iter().all(|n| (0..=BOUND).contains(n)),
+            "HEAD_INPUT",
+        )?;
+    }
+    let rows = contract
+        .rows
+        .iter()
+        .map(|row| {
+            Ok(ReplayedRow {
+                request_id: row.request_id.clone(),
+                parent: evaluate(&parent, &row.input_q24)?,
+                candidate: evaluate(&candidate, &row.input_q24)?,
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(ReplayReport {
+        profile: "trnm-hepta-cell-head-pair-replay-v1/result",
+        contract_sha256: retained_contract_sha256,
+        parent_sha256: contract.parent_sha256,
+        candidate_sha256: contract.candidate_sha256,
+        parent_binding_digest: contract.parent_binding_digest,
+        candidate_binding_digest: contract.candidate_binding_digest,
+        candidate_ids: contract.candidate_ids,
+        rows,
+    })
+}
+
+#[cfg(test)]
+#[path = "hepta_cell_head_v1_tests.rs"]
+mod tests;

@@ -1,0 +1,11 @@
+{
+  "command_context": "repo cwd: rust-toolchain.toml overrides outside-repo default 1.96.0 recorded at attempt-03 launcher",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "rust_toolchain_toml": "[toolchain]\nchannel = \"1.95.0\"\nprofile = \"minimal\"\ncomponents = [\"clippy\", \"rustfmt\"]\n",
+  "source_head": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "producer_blob": "bed0c37fba6b48449c5472ae5b71d0f12d50acff",
+  "producer_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/087a70aac5b91e2ccd0b03f44f90a06ce812be06/qualification/cell_parent_continuity_20261207_5ff3/artifacts/actual-candidate.json",
+  "producer_bytes": 659,
+  "producer_sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50"
+}

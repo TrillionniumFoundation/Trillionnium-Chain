@@ -1,0 +1,29 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_cell_head_replay",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/tmp/hepta-chain-join-5ff3/Trillionnium-Chain",
+  "source_head": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "environment": {
+    "RUSTUP_HOME": "/tmp/hepta-chain-join-5ff3/rustup",
+    "CARGO_HOME": "/tmp/hepta-chain-join-5ff3/cargo",
+    "CARGO_TARGET_DIR": "/tmp/hepta-chain-join-5ff3/target",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "started_utc": "2026-12-07T01:50:59Z",
+  "build_scope_note": "Same locked graph and source, opt-level3 and assertions retained. Disable compiler incremental cache and debug symbols, use one compiler job after default build rustc SIGKILL."
+}
