@@ -1,0 +1,358 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_two_record_route_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rc:u32 = call(r,o,w) {"function":"g2_route"}
+  ret(rc)
+end
+
+fn g2_route(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":2504}
+  max:usize = const() {"value":3528}
+  low:bool = compare.ge(n,min)
+  high:bool = compare.le(n,max)
+  span:bool = bool.and(low,high)
+  branch span shape(r,o,w,n) bad()
+block shape(sr:readbuf,so:mutbuf,sw:mutbuf,sn:usize)
+  za:usize = const() {"value":0}
+  zb:usize = const() {"value":4}
+  a:u64 = call(sr,za) {"function":"gev2_read_u32"}
+  b:u64 = call(sr,zb) {"function":"gev2_read_u32"}
+  al:usize = int.cast(a) {"mode":"wrap"}
+  bl:usize = int.cast(b) {"mode":"wrap"}
+  amin:u64 = const() {"value":133}
+  amax:u64 = const() {"value":645}
+  alow:bool = compare.ge(a,amin)
+  ahigh:bool = compare.le(a,amax)
+  blow:bool = compare.ge(b,amin)
+  bhigh:bool = compare.le(b,amax)
+  aval:bool = bool.and(alow,ahigh)
+  bval:bool = bool.and(blow,bhigh)
+  valid:bool = bool.and(aval,bval)
+  fixed:usize = const() {"value":2238}
+  sum:usize = int.add.wrap(al,bl)
+  wanted:usize = int.add.wrap(fixed,sum)
+  exact:bool = compare.eq(sn,wanted)
+  admitted:bool = bool.and(valid,exact)
+  branch admitted capacity(sr,so,sw,al,bl) bad()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,ca:usize,cb:usize)
+  olen:usize = buffer.len(co)
+  wlen:usize = buffer.len(cw)
+  omin:usize = const() {"value":66}
+  wmin:usize = const() {"value":1264}
+  ofit:bool = compare.ge(olen,omin)
+  wfit:bool = compare.ge(wlen,wmin)
+  room:bool = bool.and(ofit,wfit)
+  branch room owns_index(cr,co,cw,ca,cb) short()
+block owns_index(ir:readbuf,io:mutbuf,iw:mutbuf,ia:usize,ib:usize)
+  idx_bytes:usize = const() {"value":589840}
+  idx:buffer,idx_good:bool = buffer.try_new(idx_bytes)
+  branch idx_good owns_records(ir,io,iw,ia,ib,idx) oom1(idx)
+block owns_records(mr:readbuf,mo:mutbuf,mw:mutbuf,ma:usize,mb:usize,mi:buffer)
+  rec_bytes:usize = const() {"value":258}
+  recs:buffer,rec_good:bool = buffer.try_new(rec_bytes)
+  branch rec_good run(mr,mo,mw,ma,mb,mi,recs) oom2(mi,recs)
+block run(rr:readbuf,ro:mutbuf,rw:mutbuf,ra:usize,rb:usize,ri:buffer,rp:buffer)
+  idx_view:mutbuf = borrow.mut(ri)
+  zi:usize = const() {"value":0}
+  header_n:usize = const() {"value":16}
+  zbyte:u8 = const() {"value":0}
+  _ = buffer.fill_range(idx_view,zi,header_n,zbyte)
+  rec_view:mutbuf = borrow.mut(rp)
+  rc:u32 = call(rr,ro,rw,idx_view,rec_view,ra,rb) {"function":"g2_events"}
+  _ = loan.end(idx_view)
+  _ = loan.end(rec_view)
+  _ = owner.drop(ri)
+  _ = owner.drop(rp)
+  ret(rc)
+block oom1(x:buffer)
+  _ = owner.drop(x)
+  ec1:u32 = const() {"value":103}
+  ret(ec1)
+block oom2(y:buffer,z:buffer)
+  _ = owner.drop(y)
+  _ = owner.drop(z)
+  ec2:u32 = const() {"value":103}
+  ret(ec2)
+block bad()
+  bad_rc:u32 = const() {"value":101}
+  ret(bad_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+end
+
+fn g2_events(r:readbuf,o:mutbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,a:usize,b:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,a:usize,b:usize)
+  first:u64 = const() {"value":0}
+  at:usize = const() {"value":8}
+  jump loop(r,o,w,idx,rec,a,b,first,at)
+block loop(lr:readbuf,lo:mutbuf,lw:mutbuf,li:mutbuf,lc:mutbuf,la:usize,lb:usize,ln:u64,lt:usize)
+  p_end:u64 = const() {"value":2}
+  i_end:u64 = const() {"value":4}
+  first_bind:u64 = const() {"value":4}
+  is_prepare:bool = compare.lt(ln,p_end)
+  is_intent:bool = compare.lt(ln,i_end)
+  is_first_bind:bool = compare.eq(ln,first_bind)
+  pb:usize = const() {"value":866}
+  ib:usize = const() {"value":249}
+  bd:usize = select(is_first_bind,la,lb)
+  ii:usize = select(is_intent,ib,bd)
+  width:usize = select(is_prepare,pb,ii)
+  ptag:u8 = const() {"value":0}
+  itag:u8 = const() {"value":1}
+  btag:u8 = const() {"value":2}
+  subtag:u8 = select(is_intent,itag,btag)
+  want:u8 = select(is_prepare,ptag,subtag)
+  actual:u8 = buffer.load(lr,lt)
+  correct:bool = compare.eq(want,actual)
+  branch correct dispatch(lr,lo,lw,li,lc,la,lb,ln,lt,width,want) bad()
+block dispatch(dr:readbuf,do0:mutbuf,dw:mutbuf,di:mutbuf,dc:mutbuf,da:usize,db:usize,dn:u64,dt:usize,dwidth:usize,dtag:u8)
+  rc0:u32 = call(dr,dw,di,dc,dt,dwidth,dtag) {"function":"g2_one"}
+  zero:u32 = const() {"value":0}
+  result:bool = compare.eq(rc0,zero)
+  branch result next(dr,do0,dw,di,dc,da,db,dn,dt,dwidth) reject(rc0)
+block next(nr:readbuf,no:mutbuf,nw:mutbuf,ni:mutbuf,nc:mutbuf,na:usize,nb:usize,nn:u64,nt:usize,nsize:usize)
+  final:u64 = const() {"value":5}
+  one:u64 = const() {"value":1}
+  last:bool = compare.eq(nn,final)
+  later:u64 = int.add.wrap(nn,one)
+  pos:usize = int.add.wrap(nt,nsize)
+  branch last publish(no,nc) loop(nr,no,nw,ni,nc,na,nb,later,pos)
+block publish(po:mutbuf,pc:mutbuf)
+  z:u64 = const() {"value":0}
+  alt:u64 = const() {"value":129}
+  offset:u64 = const() {"value":33}
+  pub_width:u64 = const() {"value":33}
+  _a:u64 = call(pc,z,po,z,pub_width) {"function":"cp_wout"}
+  _b:u64 = call(pc,alt,po,offset,pub_width) {"function":"cp_wout"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+block reject(rejected:u32)
+  ret(rejected)
+end
+
+fn g2_one(r:readbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,off:usize,n:usize,tag:u8) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,off:usize,n:usize,tag:u8)
+  evt:buffer,got:bool = buffer.try_new(n)
+  branch got decode(r,w,idx,rec,off,n,tag,evt) oom1(evt)
+block decode(dr:readbuf,dw:mutbuf,di:mutbuf,dc:mutbuf,dp:usize,dn:usize,dt:u8,de:buffer)
+  codec_n:usize = const() {"value":49}
+  decoded:buffer,room:bool = buffer.try_new(codec_n)
+  branch room reads(dr,dw,di,dc,dp,dn,dt,de,decoded) oom2(de,decoded)
+block reads(rr:readbuf,rw:mutbuf,ri:mutbuf,rc:mutbuf,rp:usize,rn:usize,rt:u8,re:buffer,rdecoded:buffer)
+  evt_w:mutbuf = borrow.mut(re)
+  z:usize = const() {"value":0}
+  _ = buffer.copy_range(evt_w,rr,z,rp,rn)
+  _ = loan.end(evt_w)
+  evt_r:readbuf = borrow.read(re)
+  dec_w:mutbuf = borrow.mut(rdecoded)
+  status:u32 = call(evt_r,dec_w,rw) {"function":"gev2_codec"}
+  _ = loan.end(dec_w)
+  _ = loan.end(evt_r)
+  none:u32 = const() {"value":0}
+  okay:bool = compare.eq(status,none)
+  branch okay route(rw,ri,rc,rn,rt,re,rdecoded) fail(re,rdecoded,status)
+block route(tw:mutbuf,ti:mutbuf,tc:mutbuf,tn:usize,tt:u8,te:buffer,td:buffer)
+  event_read:readbuf = borrow.read(te)
+  derived:readbuf = borrow.read(td)
+  result:u32 = call(event_read,derived,tw,ti,tc,tn,tt) {"function":"g2_apply_route"}
+  _ = loan.end(derived)
+  _ = loan.end(event_read)
+  _ = owner.drop(te)
+  _ = owner.drop(td)
+  ret(result)
+block fail(fe:buffer,fd:buffer,exit:u32)
+  _ = owner.drop(fe)
+  _ = owner.drop(fd)
+  ret(exit)
+block oom1(x1:buffer)
+  _ = owner.drop(x1)
+  er1:u32 = const() {"value":103}
+  ret(er1)
+block oom2(x2:buffer,x3:buffer)
+  _ = owner.drop(x2)
+  _ = owner.drop(x3)
+  er2:u32 = const() {"value":103}
+  ret(er2)
+end
+
+fn g2_apply_route(e:readbuf,d:readbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,n:usize,tag:u8) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(e:readbuf,d:readbuf,w:mutbuf,idx:mutbuf,rec:mutbuf,n:usize,tag:u8)
+  z:u8 = const() {"value":0}
+  prep:bool = compare.eq(tag,z)
+  branch prep prepare(e,d,idx,rec) find(e,d,w,idx,rec,n,tag)
+block prepare(pe:readbuf,pd:readbuf,pi:mutbuf,pc:mutbuf)
+  request:u8 = const() {"value":3}
+  id_at:usize = const() {"value":1}
+  task_at:usize = const() {"value":218}
+  row:u64,prc:u32 = call(pd,pe,pi,request,id_at,task_at) {"function":"g2_index_request"}
+  zrc:u32 = const() {"value":0}
+  good:bool = compare.eq(prc,zrc)
+  branch good retain(pe,pd,pc,row) fail(prc)
+block retain(re:readbuf,rd:readbuf,rr:mutbuf,rrow:u64)
+  stride:u64 = const() {"value":129}
+  base:u64 = int.mul.wrap(rrow,stride)
+  idpos:u64 = const() {"value":1}
+  id_len:u64 = const() {"value":32}
+  bindpos:u64 = const() {"value":33}
+  bind_len:u64 = const() {"value":96}
+  original_fields:u64 = const() {"value":658}
+  id_dst:u64 = int.add.wrap(base,idpos)
+  bd_dst:u64 = int.add.wrap(base,bindpos)
+  abi:usize = int.cast(base) {"mode":"wrap"}
+  flag:u8 = const() {"value":1}
+  _ = buffer.store(rr,abi,flag)
+  _p:u64 = call(rd,idpos,rr,id_dst,id_len) {"function":"cp_copy"}
+  _q:u64 = call(re,original_fields,rr,bd_dst,bind_len) {"function":"cp_copy"}
+  jump success()
+block find(fe:readbuf,fd:readbuf,fw:mutbuf,fi:mutbuf,fr:mutbuf,fn0:usize,ft:u8)
+  query:u8 = const() {"value":0}
+  key_q:usize = const() {"value":1}
+  got_row:u64,code_q:u32 = call(fd,fd,fi,query,key_q,key_q) {"function":"g2_index_request"}
+  zero_q:u32 = const() {"value":0}
+  exists:bool = compare.eq(code_q,zero_q)
+  branch exists check(fe,fd,fw,fi,fr,fn0,ft,got_row) fail(code_q)
+block check(ce:readbuf,cd:readbuf,cw:mutbuf,ci:mutbuf,cr:mutbuf,cn:usize,ct:u8,crow:u64)
+  rec_n:u64 = const() {"value":129}
+  slot:u64 = int.mul.wrap(crow,rec_n)
+  spos:usize = int.cast(slot) {"mode":"wrap"}
+  flags:u8 = buffer.load(cr,spos)
+  intent:u8 = const() {"value":1}
+  want_bound:u8 = const() {"value":3}
+  is_intent:bool = compare.eq(ct,intent)
+  wanted:u8 = select(is_intent,intent,want_bound)
+  eligible:bool = compare.eq(flags,wanted)
+  branch eligible choice(ce,cd,cw,ci,cr,cn,is_intent,slot) stage()
+block choice(he:readbuf,hd:readbuf,hw:mutbuf,hi:mutbuf,hr:mutbuf,hn:usize,ht:bool,hs:u64)
+  branch ht reserve(hd,hi,hr,hs) bind_job(he,hw,hr,hn,hs)
+block reserve(sd:readbuf,si:mutbuf,sr:mutbuf,ss:u64)
+  op_offset:u64 = const() {"value":65}
+  source:u64 = int.add.wrap(ss,op_offset)
+  op_size:usize = const() {"value":32}
+  operation:buffer,room:bool = buffer.try_new(op_size)
+  branch room reserve_op(sd,si,sr,ss,source,operation) fail_alloc(operation)
+block reserve_op(od:readbuf,oi:mutbuf,orr:mutbuf,os:u64,of:u64,ob:buffer)
+  op_mut:mutbuf = borrow.mut(ob)
+  zero_o:u64 = const() {"value":0}
+  width_o:u64 = const() {"value":32}
+  _op:u64 = call(orr,of,op_mut,zero_o,width_o) {"function":"cp_wout"}
+  _ = loan.end(op_mut)
+  op_read:readbuf = borrow.read(ob)
+  code_o:u8 = const() {"value":4}
+  first_o:usize = const() {"value":0}
+  second_o:usize = const() {"value":1}
+  _row:u64,rc_o:u32 = call(op_read,od,oi,code_o,first_o,second_o) {"function":"g2_index_request"}
+  _ = loan.end(op_read)
+  _ = owner.drop(ob)
+  zr:u32 = const() {"value":0}
+  ok_o:bool = compare.eq(rc_o,zr)
+  branch ok_o latch(orr,os) fail(rc_o)
+block latch(lr:mutbuf,ls:u64)
+  lpos:usize = int.cast(ls) {"mode":"wrap"}
+  latch_flag:u8 = const() {"value":3}
+  _ = buffer.store(lr,lpos,latch_flag)
+  jump success()
+block bind_job(be:readbuf,bw:mutbuf,br:mutbuf,bn:usize,bs:u64)
+  prefix_n:usize = const() {"value":129}
+  total:usize = int.add.wrap(bn,prefix_n)
+  bind_in:buffer,have:bool = buffer.try_new(total)
+  branch have bind_out(be,bw,br,bn,bs,bind_in) fail_alloc(bind_in)
+block bind_out(qe:readbuf,qw:mutbuf,qr:mutbuf,qn:usize,qs:u64,qi:buffer)
+  out_n:usize = const() {"value":9}
+  out:buffer,have_out:bool = buffer.try_new(out_n)
+  branch have_out bind_run(qe,qw,qr,qn,qs,qi,out) fail_alloc2(qi,out)
+block bind_run(ke:readbuf,kw:mutbuf,kr:mutbuf,kn:usize,ks:u64,ki:buffer,ko:buffer)
+  frame:mutbuf = borrow.mut(ki)
+  part:u64 = const() {"value":129}
+  none:usize = const() {"value":0}
+  to_event:usize = const() {"value":129}
+  dz:u64 = const() {"value":0}
+  _pre:u64 = call(kr,ks,frame,dz,part) {"function":"cp_wout"}
+  _ = buffer.copy_range(frame,ke,to_event,none,kn)
+  _ = loan.end(frame)
+  arg:readbuf = borrow.read(ki)
+  result:mutbuf = borrow.mut(ko)
+  brc:u32 = call(arg,result,kw) {"function":"grl_apply"}
+  bind_flags:u8 = buffer.load(result,none)
+  _ = loan.end(arg)
+  _ = loan.end(result)
+  _ = owner.drop(ki)
+  _ = owner.drop(ko)
+  noerr:u32 = const() {"value":0}
+  agrees:bool = compare.eq(brc,noerr)
+  branch agrees publish(kr,ks,bind_flags) fail(brc)
+block publish(wr:mutbuf,ws:u64,wflags:u8)
+  at_w:usize = int.cast(ws) {"mode":"wrap"}
+  _ = buffer.store(wr,at_w,wflags)
+  jump success()
+block stage()
+  stage_rc:u32 = const() {"value":4}
+  ret(stage_rc)
+block fail(error:u32)
+  ret(error)
+block fail_alloc(a:buffer)
+  _ = owner.drop(a)
+  er_a:u32 = const() {"value":103}
+  ret(er_a)
+block fail_alloc2(b:buffer,c:buffer)
+  _ = owner.drop(b)
+  _ = owner.drop(c)
+  er_b:u32 = const() {"value":103}
+  ret(er_b)
+block success()
+  ret_ok:u32 = const() {"value":0}
+  ret(ret_ok)
+end
+
+fn g2_index_request(x:readbuf,y:readbuf,idx:mutbuf,tag:u8,a:usize,b:usize) -> (u64,u32) effects(alloc,read,write,trap) entry(entry)
+block entry(x:readbuf,y:readbuf,idx:mutbuf,tag:u8,a:usize,b:usize)
+  wlookup:usize = const() {"value":33}
+  wwrite:usize = const() {"value":65}
+  find:u8 = const() {"value":0}
+  lookup:bool = compare.eq(tag,find)
+  size:usize = select(lookup,wlookup,wwrite)
+  req:buffer,room:bool = buffer.try_new(size)
+  branch room get_out(x,y,idx,tag,a,b,lookup,req) alloc1(req)
+block get_out(gx:readbuf,gy:readbuf,gi:mutbuf,gt:u8,ga:usize,gb:usize,gl:bool,gr:buffer)
+  olen:usize = const() {"value":8}
+  out_buf:buffer,got:bool = buffer.try_new(olen)
+  branch got build(gx,gy,gi,gt,ga,gb,gl,gr,out_buf) alloc2(gr,out_buf)
+block build(bx:readbuf,by:readbuf,bi:mutbuf,bt:u8,ba:usize,bb:usize,bl:bool,br:buffer,bo:buffer)
+  req_mut:mutbuf = borrow.mut(br)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  width:usize = const() {"value":32}
+  _ = buffer.store(req_mut,zero,bt)
+  _ = buffer.copy_range(req_mut,bx,one,ba,width)
+  zero2:usize = const() {"value":0}
+  width2:usize = select(bl,zero2,width)
+  end2:usize = const() {"value":33}
+  _ = buffer.copy_range(req_mut,by,end2,bb,width2)
+  _ = loan.end(req_mut)
+  read_req:readbuf = borrow.read(br)
+  dst_out:mutbuf = borrow.mut(bo)
+  status:u32 = call(read_req,dst_out,bi) {"function":"gix_index"}
+  out_at:u64 = const() {"value":0}
+  answer:u64 = call(dst_out,out_at) {"function":"cp_get"}
+  _ = loan.end(read_req)
+  _ = loan.end(dst_out)
+  _ = owner.drop(br)
+  _ = owner.drop(bo)
+  ret(answer,status)
+block alloc1(z1:buffer)
+  _ = owner.drop(z1)
+  zv:u64 = const() {"value":0}
+  er:u32 = const() {"value":103}
+  ret(zv,er)
+block alloc2(q1:buffer,q2:buffer)
+  _ = owner.drop(q1)
+  _ = owner.drop(q2)
+  qv:u64 = const() {"value":0}
+  qer:u32 = const() {"value":103}
+  ret(qv,qer)
+end

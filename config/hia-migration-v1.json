@@ -5573,6 +5573,129 @@
         "hia/tests/rust_release_finality_load_order_reference.rs",
         "hia/tests/test_release_finality_load_order.py"
       ]
+    },
+    {
+      "id": "node/reorg-publication-events",
+      "node_integration_complete": false,
+      "scope": "Bounded native comparison of exact original ordered reorganization publication event readback from the same original SQLite transaction, including tested non-genesis detach/attach, mismatch refusal and original cold reopening. Test-only captured raw frames; no native veto, durable owner or production authority. The separate disposable test-only overlay also exercises native accept and veto before the actual original COMMIT and checks original cold facts; this is not a production Node hook.",
+      "source": "hia/src/node/reorg_publication_events.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_reorg_publication_events.py",
+        "hia/tests/rust_reorg_publication_events_probe.rs",
+        "hia/tests/test_node_history_reorg_publication_events_live.py",
+        "hia/tests/rust_reorg_publication_events_live.rs",
+        "hia/tests/reorg_publication_events_worker.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-availability-refusal",
+      "node_integration_complete": false,
+      "scope": "Native strict availability signature witness before bounded later malformed commit contents, in a private linked harness. Availability prefix does not prove a whole certificate. Other uncertain errors remain Unknown.",
+      "source": "hia/src/consensus/release_finality_availability_refusal.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_availability_order.py",
+        "hia/platform/release_finality_availability_shadow/build.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-availability-prepare",
+      "node_integration_complete": false,
+      "scope": "Conservative raw-load and semantic prefix witness feeds native availability-only preparation without first parsing inner commit contents. Excludes ambiguous grammar and production use.",
+      "source": "hia/src/consensus/release_finality_availability_prepare.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_availability_order.py",
+        "hia/platform/release_finality_availability_shadow/build.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-semantic-refusal",
+      "node_integration_complete": false,
+      "scope": "Conservative exact retained Committee, Context and Statement classes after a successful raw-load witness over the same bytes, with explicit Unknown elsewhere. Accepted prefix does not imply signature validity. No complete errors, live Node use or authority.",
+      "source": "hia/src/consensus/release_finality_semantic_refusal.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_semantic_refusal.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-payment-v2",
+      "node_integration_complete": false,
+      "scope": "Native linked two-record exact lifecycle through two interleavable Payment events, with original anchor, operation, task, subject, provider, gross and credit binding. Trusted test observations only; no actual transfer, durable owner or authority.",
+      "source": "hia/src/service_settlement/generation_two_record_payment_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_payment_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_payment_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-verified-settlement-v2",
+      "node_integration_complete": false,
+      "scope": "Native immutable two-record global prefix, interleaved Verified and Settlement, exact anchored clocks, bindings and globally shared operation collision handling. Qualification uses supplied synthetic proof observations, not proof execution, Payment, durability, or service authority.",
+      "source": "hia/src/service_settlement/generation_two_record_verified_settlement_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_verified_settlement_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_verified_settlement_v2.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-load-precedence",
+      "node_integration_complete": false,
+      "scope": "Conservative original ordered per-loan lexical Size/Canonical witness with exact bounded positive subset and explicit Unknown for all outside proof. No complete serde parity, signature, or activation claim.",
+      "source": "hia/src/consensus/release_finality_load_precedence.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_load_precedence.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-route-v2",
+      "node_integration_complete": false,
+      "scope": "Original two-record event routing and per-record stage status, using native event codec, owner-held duplicate ID/task/operation index and exact Bind reducer. Fixed Prepare/Intent/Bind interleaving envelope only; not general multi-record replay or durable authority.",
+      "source": "hia/src/service_settlement/generation_two_record_route_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_route_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_route_v2.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-public-result",
+      "node_integration_complete": false,
+      "scope": "Rederives context and statement identities from typed native projections, compares the exact pair pins, then verifies both phases before atomic publication of 402 public result bytes matching the actual original Node library. Does not publish trust or production authority.",
+      "source": "hia/src/consensus/release_finality_public_result.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_public_result.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-raw-capsule",
+      "node_integration_complete": false,
+      "scope": "Narrow input owner prepares an atomic public-result capsule directly from exact original raw bundle, committee and context. Existing legacy raw prepare ABI is unchanged. Separate linked native public-result stage verifies both phases and publishes original facts; no host subject parsing, trust, or production activation.",
+      "source": "hia/src/consensus/release_finality_raw_capsule.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_raw_capsule.py",
+        "hia/tests/test_release_finality_raw_capacity.py",
+        "hia/tests/test_release_finality_linked_shadow.py",
+        "hia/platform/release_finality_shadow/build.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-prefix-v2",
+      "node_integration_complete": false,
+      "scope": "Native guarded Prepare/Intent/Bind across two actual records in the measured ordered interleaving. Checks global evolving anchor, exact original clock/funding constraints, duplicate task/ID/shared operation, and exact Bind semantics. General multi-record and durable Node ownership are not claimed.",
+      "source": "hia/src/service_settlement/generation_two_record_prefix_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_prefix_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_prefix_v2.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5887,7 +6010,11 @@
         "service-settlement/read-only-store-uri",
         "service-settlement/generation-native-suffix-v2",
         "service-settlement/generation-native-lifecycle-v2",
-        "service-settlement/generation-replay-dispatch-v2"
+        "service-settlement/generation-replay-dispatch-v2",
+        "service-settlement/generation-two-record-route-v2",
+        "service-settlement/generation-two-record-prefix-v2",
+        "service-settlement/generation-two-record-verified-settlement-v2",
+        "service-settlement/generation-two-record-payment-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -6143,7 +6270,14 @@
         "consensus/release-finality-bundle-wire",
         "consensus/release-finality-load-exact",
         "consensus/release-finality-load-segments",
-        "consensus/release-finality-load-order"
+        "consensus/release-finality-load-order",
+        "consensus/release-finality-public-result",
+        "consensus/release-finality-raw-capsule",
+        "consensus/release-finality-load-precedence",
+        "consensus/release-finality-semantic-refusal",
+        "consensus/release-finality-availability-prepare",
+        "consensus/release-finality-availability-refusal",
+        "node/reorg-publication-events"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
@@ -8379,6 +8513,58 @@
         "hia/platform/generation_sqlite_owner_v4/policy_fixture.py",
         "hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_owner_v4.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-reconcile-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual fresh read-only native probe distinguishes exact pinned current committed head from a nonmatching current head, without writing or implying rollback or retry eligibility. Provider refuses unrelated identity/config; no recovery owner claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_reconcile_append_v2/reconcile.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_reconcile_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_reconcile_append_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-two-record-prefix-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Physical bounded no-follow SQLite snapshot carries the exact authenticated six original events through measured two-record global semantic replay while the transaction remains held. Only publishes candidate after actual read COMMIT and CLOSE. No arbitrary replay, real Node ownership, write, or pathname-swap claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_two_record_prefix_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_two_record_prefix_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_two_record_prefix_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-batch-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual qualification-only two-event atomic SQLite append: checked Borsh and linked roots, same writable handle, two INSERTs, one old-head CAS and COMMIT; original Rust cold checkpoints. Not a generalized semantic or durable Node owner.",
+      "sources": [
+        "hia/platform/generation_sqlite_batch_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_batch_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_batch_append_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-batch-reopen-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Real atomic two-event SQLite append and independent fresh read-only provider; exact identity/configuration/sequence/root and physical close before result. Actual postcommit cuts and changed/advanced head refuse success without implying rollback, generalized replay or live ownership.",
+      "sources": [
+        "hia/platform/generation_sqlite_batch_reopen_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_batch_reopen_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_batch_reopen_v2.py"
       ]
     }
   ],

@@ -215,6 +215,28 @@ def sources():
               ROOT / "hia/src/service_settlement/GENERATION_NATIVE_SUFFIX_V2.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_NODE_PUBLIC_DIFFERENTIAL.md",
               ROOT / "hia/src/service_settlement/GENERATION_NATIVE_LIFECYCLE_V2.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_PUBLIC_RESULT.md",
+              ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_ROUTE_V2.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_RAW_CAPSULE.md"]
+    paths += [ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_PREFIX_V2.md",
+              ROOT / "hia/platform/release_finality_shadow/README.md",
+              ROOT / "hia/platform/release_finality_shadow/bridge.c",
+              ROOT / "hia/platform/release_finality_shadow/build.py",
+              ROOT / "hia/platform/release_finality_shadow/exports.map"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_RAW_CAPACITY.md",
+              ROOT / "hia/platform/generation_sqlite_two_record_prefix_v2/README.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_PRECEDENCE.md",
+              ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_VERIFIED_SETTLEMENT_V2.md"]
+    paths += [ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_PAYMENT_V2.md",
+              ROOT / "hia/platform/generation_sqlite_batch_append_v2/README.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_SEMANTIC_REFUSAL.md"]
+    paths += [ROOT / "hia/platform/generation_sqlite_batch_reopen_v2/README.md",
+              ROOT / "hia/platform/release_finality_availability_shadow/README.md",
+              ROOT / "hia/platform/release_finality_availability_shadow/bridge.c",
+              ROOT / "hia/platform/release_finality_availability_shadow/build.py",
+              ROOT / "hia/platform/release_finality_availability_shadow/exports.map"]
+    paths += [ROOT / "hia/src/node/REORG_PUBLICATION_EVENTS.md"]
+    paths += [ROOT / "hia/tests/REORG_PUBLICATION_EVENTS_LIVE.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

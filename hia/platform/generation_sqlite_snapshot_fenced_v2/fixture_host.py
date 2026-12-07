@@ -48,6 +48,14 @@ def run(request, reader, provider):
                     result = ctypes.string_at(base + 4096, published).hex()
                 elif status not in (100, 102) or published:
                     raise ValueError("Invalid terminal state or premature publication")
+                if (status == 100 and request.get("confirm_terminal")
+                        and transcript and transcript[-1] == [18, 7, 24, sqlite3.SQLITE_DONE]):
+                    if phase != 29:
+                        raise ValueError("Native semantic refusal did not seal its continuation")
+                    frozen = bytes(state)
+                    repeated = step(inp, len(raw), state, CAP, work, CAP)
+                    if repeated != 100 or bytes(state) != frozen:
+                        raise ValueError("Native semantic refusal was not terminal")
                 break
             if published or op not in (2, 3, 5, 7, 8, 9, 15) or not 8 <= width <= 1544:
                 raise ValueError("Native request escaped read-only snapshot ABI")

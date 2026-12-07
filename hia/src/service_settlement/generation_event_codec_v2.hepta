@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_event_codec_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rc:u32 = call(r,o,w) {"function":"gev2_codec"}
+  ret(rc)
+end
+
+fn gev2_codec(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   code:u32,s1:u64,s2:u64 = call(r) {"function":"gev2_validate"}
   zero:u32 = const() {"value":0}
   valid:bool = compare.eq(code,zero)

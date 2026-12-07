@@ -174,3 +174,109 @@ HIA 调用里以原生前序结果驱动 Prepare → Intent → BindJob；真实
 [独立冷读确认](../../platform/generation_sqlite_reopen_append_v2/README.md)
 在写连接关闭后由新 SQLite 只读连接确认身份、配置、序号和根；拒绝发布不等于
 回滚已持久化的提交，恢复和生产接入仍未证明。
+
+### 第十五批：原子公开结果、双记录路由和只读对账
+
+[原子公开结果](../../src/consensus/RELEASE_FINALITY_PUBLIC_RESULT.md)
+由 HIA 重新派生绑定摘要，两阶段通过后才原子发布 402 字节结果，
+精确对照原 Node。没有输出信任或生产权限。
+[双记录路由](../../src/service_settlement/GENERATION_TWO_RECORD_ROUTE_V2.md)
+以原生解码、索引和 Bind 处理在限定有序历史里交错执行两记录；
+对照原 Rust 的全局 ID、任务、operation 冲突与记录内拒绝策略，
+不宣称一般多记录状态 owner。
+
+[中断后只读对账](../../platform/generation_sqlite_reconcile_append_v2/README.md)
+使用新连接检查指定配置、身份和预期 head。只能确认当前 head 是否精确匹配，
+不能证明较早写入从未发生，也不授予再次写入许可。
+同事务语义拒绝额外封存继续状态，重复调用不能读出被拒绝的原始快照。
+
+SQLite 写入测试载体现在每次在独立进程按摘要校验、封存并加载唯一指定的后端。
+不同后端不复用同进程 `/proc/self/fd` 加载路径，这一变化不修改原生写状态机。
+
+### 第十六批：原始终局输入直接生成原生交接帧
+
+[原始交接帧](../../src/consensus/RELEASE_FINALITY_RAW_CAPSULE.md) 从原始
+bundle、committee、context 生成完整原生公开结果输入，不经宿主解释或拼接
+任何主题字段。旧准备 ABI 仍按原字节输出；第二阶段核验两阶段证书，并与原
+Node 库 402 字节结果一致。仍是两个原生分区，不是已接管生产 Node 的证据。
+
+### 第十七批：单个私有终局调用、满委员会和双记录全局语义
+
+[私有链接桥](../../platform/release_finality_shadow/README.md) 把两段 HIA 机器码
+收在同一验证 ELF 里，只向测试宿主提供一个调用。C 桥只搬运和分配检查，
+不执行签名验证或授予任何权限；生产 Node、精确错误顺序和 API 兼容未迁移。
+新增 32 成员、两阶段各 32 签名及门槛 22 的原始 Rust 公共接口对照，两后端
+验证最大合法 commit view 和 402 字节输出，并拒绝不足、重复或损坏签名。
+
+[双记录原生语义](../../src/service_settlement/GENERATION_TWO_RECORD_PREFIX_V2.md)
+由原有 Rust 冷重开事件构造两记录受测顺序，检查全局 Anchor、两组时钟/截止、
+资金、共享 operation、记录及任务约束。它不覆盖一般多记录、原子持久
+owner 或生产接入。
+
+### 第十八批：真实 SQLite 双记录语义与原始终局输入上界
+
+[真实 SQLite 双记录语义](../../platform/generation_sqlite_two_record_prefix_v2/README.md)
+在实际有序查询已结束、事务仍持有时完成六事件原生语义回放。先前原 Rust
+状态机独立验证相同序列；测试持久化使用原 SQLite schema 和行哈希规则，
+不声称六行由原生产 API 写入。候选只在实际读 COMMIT 与 CLOSE 后发布；
+WAL 并发写者和合法结构但语义错误的行也经过拒绝控制。
+
+[原始终局输入上界](../../src/consensus/RELEASE_FINALITY_RAW_CAPACITY.md)
+钉住现有语法的最大有效帧 31,047 字节，带实际双阶段签名的见证已对照原 Rust。
+不把这个上界偷换成任意无效原始输入的错误或错误顺序相同。
+
+### 第十九批：原始终局输入错误顺序和交错验证/结算
+
+[输入顺序](../../src/consensus/RELEASE_FINALITY_LOAD_PRECEDENCE.md) 对照原 Rust
+公开入口，原生按三个独立输入的顺序区分受证的 Size、Canonical 和 Unknown。
+超出受证的数字、转义或序列化范围不误报拒绝类型。实际单输入 2 MiB 边界由
+支持该物理长度的 pinned Selfhost 复验，不能把较小 Direct ABI 当成相同覆盖。
+
+[双记录 Verified / Settlement](../../src/service_settlement/GENERATION_TWO_RECORD_VERIFIED_SETTLEMENT_V2.md)
+同一 HIA 调用处理两条记录的交错验证和结算，原 Rust 对照共享 operation、
+全局 anchor、时钟与状态绑定。证明结论是合成的受控输入，未执行证明验证、
+真实付款、持久化或生产切换。
+
+### 第二十批：双记录付款语义和真实两行原子提交
+
+[原生付款语义](../../src/service_settlement/GENERATION_TWO_RECORD_PAYMENT_V2.md)
+在同一原生生命周期内交错核验两条 Payment，检查全局 anchor、operation 和
+付款绑定。受控测试结论不是实际付款、外部证明验证或生产权限。
+
+[两行原子提交](../../platform/generation_sqlite_batch_append_v2/README.md)
+在同一 SQLite 写连接中执行两次 INSERT、一次旧 head 比较后更新和一次 COMMIT。
+独立读连接在提交前只看到旧 head，实际提交中断和冷重开由原 Rust 对照。
+范围仅为实测两行及其 Borsh/链根约束，不宣称一般语义写 owner。
+
+### 第二十一批：终局语义拒绝的原始错误分类
+
+[语义拒绝](../../src/consensus/RELEASE_FINALITY_SEMANTIC_REFUSAL.md) 在同一原始
+字节先通过原生输入顺序检查时，只对已受证的委员会、上下文和声明错误给出
+原 Rust 类别，歧义显式返回 Unknown。这个阶段接受不代表验签通过，
+也不构成生产接口的完整兼容。
+
+### 第二十二批：两事件冷重开与先验 availability 的拒绝顺序
+
+[批量提交冷确认](../../platform/generation_sqlite_batch_reopen_v2/README.md)
+先完成两行写事务并关闭，再用独立 SQLite 只读连接验证身份、配置、序号和根，
+只在新连接关闭后发布成功。提交后中断不给出假成功，当前 head 被合法推进
+也不能确认旧预期；实测用原 Rust 冷重开对照。
+
+[先验 availability](../../platform/release_finality_availability_shadow/README.md)
+用真实 HIA 阶段先验 availability 签名，可保留原 Rust 在已覆盖的复合错误中
+先报签名失败的顺序，不被后续畸形 commit 内容遮蔽。非对象 commit 等未受证输入
+仍返回 Unknown，前缀通过不是整份证书通过。
+
+### 第二十三批：原 Node 重组发布事件的有序核对
+
+[发布事件](../../src/node/REORG_PUBLICATION_EVENTS.md) 使用原 Rust 实际事务
+检查时捕获的非创世 fork 行，原生对照序号、类型、区块哈希、行数和顺序。
+只改变测试预期来触发原事务查询拒绝，不修改认证的读范围；原用例独立验证
+冷重开。HIA 对照当前在进程外，并未注册为生产事务的否决或发布权限。
+
+### 第二十四批：真实测试重组事务提交前的原生接受和否决
+
+[事务内实测](../../tests/REORG_PUBLICATION_EVENTS_LIVE.md) 将同一原生比较器接到
+一次性的原 Node 测试构建，在实际重组事务提交前取回绑定结果。匹配时原事务
+提交；不匹配时原事务回滚，并由独立冷读核对所有持久状态。提交前钩子仅在
+测试构建存在，生产环境和原文件未修改。

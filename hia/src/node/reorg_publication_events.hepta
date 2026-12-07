@@ -1,0 +1,53 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_reorg_publication_events_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  h:usize = const() {"value":2}
+  fits:bool = compare.ge(size,h)
+  branch fits counts(i,size) malformed()
+block counts(ci:readbuf,cs:usize)
+  eoff:usize = const() {"value":0}
+  aoff:usize = const() {"value":1}
+  eb:u8 = buffer.load(ci,eoff)
+  ab:u8 = buffer.load(ci,aoff)
+  cap:u8 = const() {"value":64}
+  ec:bool = compare.le(eb,cap)
+  ac:bool = compare.le(ab,cap)
+  caps:bool = bool.and(ec,ac)
+  es:usize = int.cast(eb) {"mode":"wrap"}
+  ast:usize = int.cast(ab) {"mode":"wrap"}
+  row:usize = const() {"value":48}
+  enz:usize = int.mul.wrap(es,row)
+  anz:usize = int.mul.wrap(ast,row)
+  header:usize = const() {"value":2}
+  abegin:usize = int.add.wrap(header,enz)
+  frame:usize = int.add.wrap(abegin,anz)
+  length_ok:bool = compare.eq(cs,frame)
+  valid:bool = bool.and(caps,length_ok)
+  same_count:bool = compare.eq(eb,ab)
+  branch valid compare_count(ci,header,abegin,enz,same_count) malformed()
+block compare_count(ki:readbuf,ke:usize,ka:usize,kn:usize,ok:bool)
+  branch ok pending(ki,ke,ka,kn) mismatch()
+block pending(pi:readbuf,pe:usize,pa:usize,pn:usize)
+  z:usize = const() {"value":0}
+  done:bool = compare.eq(pn,z)
+  branch done accepted() compare_row_byte(pi,pe,pa,pn)
+block compare_row_byte(ri:readbuf,re:usize,ra:usize,rn:usize)
+  x:u8 = buffer.load(ri,re)
+  y:u8 = buffer.load(ri,ra)
+  eq:bool = compare.eq(x,y)
+  unit:usize = const() {"value":1}
+  enext:usize = int.add.wrap(re,unit)
+  anext:usize = int.add.wrap(ra,unit)
+  left:usize = int.sub.wrap(rn,unit)
+  branch eq pending(ri,enext,anext,left) mismatch()
+block accepted()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block mismatch()
+  no:u32 = const() {"value":1}
+  ret(no)
+block malformed()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+end
