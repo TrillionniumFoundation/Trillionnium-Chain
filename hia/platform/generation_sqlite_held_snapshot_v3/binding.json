@@ -1,0 +1,8 @@
+{
+  "schema": "trnm.hia.held-snapshot-binding.v3",
+  "source": "platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+  "entry": "gsf_read",
+  "delegate": "platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+  "function": "gsh_fenced_step",
+  "body_sha256": "24fb4272f6e94fb922bc57f91f2c705508340b9816b5dddeae6c6809c3667a1c"
+}

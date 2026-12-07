@@ -1,0 +1,17 @@
+test_same_handle_write_rescan_and_postcommit_read (hia.tests.test_settlement_generation_sqlite_held_snapshot_v3.HeldGenerationSnapshotV3Tests.test_same_handle_write_rescan_and_postcommit_read) ... ERROR
+
+======================================================================
+ERROR: test_same_handle_write_rescan_and_postcommit_read (hia.tests.test_settlement_generation_sqlite_held_snapshot_v3.HeldGenerationSnapshotV3Tests.test_same_handle_write_rescan_and_postcommit_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_settlement_generation_sqlite_held_snapshot_v3.py", line 60, in test_same_handle_write_rescan_and_postcommit_read
+    run = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', '-m', 'hia.platform.generation_sqlite_held_snapshot_v3.fixture_host']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 1 test in 38.169s
+
+FAILED (errors=1)

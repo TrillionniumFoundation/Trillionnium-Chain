@@ -8298,6 +8298,21 @@
         "hia/platform/generation_sqlite_reopen_append_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_reopen_append_v2.py"
       ]
+    },
+    {
+      "id": "platform/generation-sqlite-held-snapshot-v3",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native held snapshot retains the actual READWRITE SQLite handle and BEGIN IMMEDIATE transaction after complete schema, metadata, raw Borsh and hash verification. It supports a same-transaction exact-header rescan and a fresh post-writer-COMMIT read transaction on the same connection, with actual full scan and close. Original Rust journals and cold reopen are compared on both emitters. The leaf alone does not establish complete committed-prefix or business replay acceptance; its coordinator must check these. One-MiB snapshot capacity, original connection setup, path-to-descriptor identity, recovery authority and live Node remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+        "hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+        "hia/platform/generation_sqlite_held_snapshot_v3/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_held_snapshot_v3.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
