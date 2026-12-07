@@ -1,4 +1,5 @@
 """Prove native two-event SQLite atomicity against the locked original cold owner."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -15,6 +16,7 @@ from hia.tests.native_support import NativeModule
 from hia.tests.test_settlement_generation_event_root_v2 import original
 from hia.tests.test_settlement_generation_sqlite_append_v2 import cold_probe
 from hia.tests.test_settlement_generation_sqlite_observation_v2 import CONFIG, ROOT, provider_dependencies
+from hia.tests.test_settlement_generation_sqlite_reconcile_append_v2 import SOURCE as RECONCILE
 from hia.tests.test_task_operation_binding_v2 import execute
 
 SOURCE = ROOT / "hia/platform/generation_sqlite_batch_reopen_v2/append.hepta"
@@ -63,7 +65,25 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
 
             for backend in ("direct", "selfhost"):
                 with self.subTest(backend=backend), NativeModule(
-                        SOURCE, byte_exports=("f0",), backend=backend) as reader:
+                        SOURCE, byte_exports=("f0",), backend=backend) as reader, NativeModule(
+                        RECONCILE, byte_exports=("f0",), backend=backend) as reconciler:
+                    def reconcile(db, seq, root, expected):
+                        before = hashlib.sha256(db.read_bytes()).digest()
+                        pins = journal + CONFIG + struct.pack("<Q", seq) + root
+                        request = {"reader": [str(reconciler.library), reconciler.artifact_sha256],
+                                   "provider": [str(provider), digest], "directory": str(fixture),
+                                   "database": str(db), "pins": pins.hex()}
+                        result = subprocess.run(
+                            [sys.executable, "-B", "-m",
+                             "hia.platform.generation_sqlite_reconcile_append_v2.fixture_host"],
+                            cwd=ROOT, input=json.dumps(request), text=True, capture_output=True, timeout=40)
+                        self.assertEqual((result.returncode, result.stderr), (0, ""), result.stderr)
+                        status, trace = json.loads(result.stdout)
+                        self.assertEqual(status, expected, trace)
+                        self.assertEqual((trace[0], trace[-1]), ([1, 2, 0], [23, 3, 0]))
+                        self.assertNotIn(10, {op for _, op, _ in trace})
+                        self.assertEqual(hashlib.sha256(db.read_bytes()).digest(), before)
+
                     for cut in (20, 70, 28, 32, 34, 101, 123, None):
                         db = fixture / f"{backend}-cut-{cut}.sqlite"
                         rewind(db)
@@ -107,6 +127,10 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
                             self.assertEqual((status, body), (106 if crossed else 100, None), trace)
                             self.assertEqual(trace[-1][0], damaged)
                             self.assertEqual(execute([probe, db]).stdout, final_point if crossed else before)
+                            if damaged in (31, 32, 123):
+                                for _ in range(2):
+                                    reconcile(db, 3, rows[2][2], 0 if crossed else 1)
+                                self.assertEqual(execute([probe, db]).stdout, final_point if crossed else before)
 
                     corrupt = fixture / f"{backend}-changed-root.sqlite"
                     rewind(corrupt)
@@ -125,4 +149,7 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
                         reader, evolved, frames=first_two,
                         perturb=[rows[2][1].hex(), rows[2][2].hex()])
                     self.assertEqual((status, body, trace[-1]), (106, None, [123, 3, 0]))
+                    self.assertEqual(execute([probe, evolved]).stdout, final_point)
+                    reconcile(evolved, 2, rows[1][2], 1)
+                    reconcile(evolved, 3, rows[2][2], 0)
                     self.assertEqual(execute([probe, evolved]).stdout, final_point)

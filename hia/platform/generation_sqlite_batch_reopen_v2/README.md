@@ -28,7 +28,11 @@ back or is safe to retry. A missing acknowledgement still needs read-only
 reconciliation; the code cannot report a status if the caller stops the
 continuation. The tests pass an intentionally shortened reply only after
 recording the actual provider reply, and the original Rust lookup confirms
-the durable state independently.
+the durable state independently. In a separate process with a fresh
+read-only SQLite handle, the native reconciliation probe reports exact
+head after the durable cases, nonmatching head after pre-COMMIT refusal,
+and distinguishes the proposed head from an authenticated later head.
+Repeated probes do not change the database and do not retry the write.
 
 This is finite two-event structural/hash-checked atomic write plus a
 point-in-time final-head check. It does not demonstrate arbitrary replay,

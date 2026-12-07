@@ -14,7 +14,8 @@ CAP = 32768
 
 def run_native(module, provider, digest, directory, db, pins):
     if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
-            or not directory.name.startswith("m12-sqlite-reopen-append-")
+            or not directory.name.startswith(("m12-sqlite-reopen-append-",
+                                              "m12-sqlite-batch-reopen-"))
             or db.parent != directory or db.is_symlink() or not db.is_file()):
         raise ValueError("Expected a disposable read-only reconciliation fixture")
     path = os.fsencode(db)
