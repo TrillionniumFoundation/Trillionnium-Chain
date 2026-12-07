@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_identity_index_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rc:u32 = call(r,o,w) {"function":"gix_index"}
+  ret(rc)
+end
+
+fn gix_index(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   one_len:usize = const() {"value":33}
   two_len:usize = const() {"value":65}

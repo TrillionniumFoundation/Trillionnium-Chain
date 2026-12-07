@@ -1,4 +1,5 @@
 """Physically compare the HIA qualification CAS with the original SQLite owner."""
+from functools import partial
 import hashlib
 import os
 from pathlib import Path
@@ -8,8 +9,8 @@ import struct
 import tempfile
 import unittest
 
-from hia.platform.generation_sqlite_append_v2.fixture_host import run_native
 from hia.platform.task_kernel.build_provider import ProviderBuild
+from hia.tests.generation_sqlite_append_transport import run_isolated
 from hia.platform.task_kernel.readback_provider import Reader, check_provider
 from hia.tests.locked_cargo_target import locked_cargo_build
 from hia.tests.native_support import NativeModule
@@ -19,6 +20,8 @@ from hia.tests.test_settlement_generation_sqlite_observation_v2 import (
     CONFIG, ROOT, provider_dependencies,
 )
 from hia.tests.test_task_operation_binding_v2 import execute
+
+run_native = partial(run_isolated, "plain")
 
 SOURCE = ROOT / "hia/platform/generation_sqlite_append_v2/append.hepta"
 APPEND = ROOT / "hia/src/service_settlement/generation_journal_append_v2.hepta"

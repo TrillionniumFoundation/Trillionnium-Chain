@@ -33,7 +33,7 @@ class SemanticGenerationSnapshotTests(unittest.TestCase):
                 req = {"reader": [str(reader.library), reader.artifact_sha256],
                        "provider": [str(provider), digest], "directory": str(fixture),
                        "database": str(database), "identity": journal.hex(),
-                       "rewind_fixture": rewind}
+                       "rewind_fixture": rewind, "confirm_terminal": True}
                 got = subprocess.run(
                     [sys.executable, "-B", "-m", "hia.platform.generation_sqlite_snapshot_fenced_v2.fixture_host"],
                     cwd=ROOT, input=json.dumps(req), text=True, capture_output=True, timeout=40)

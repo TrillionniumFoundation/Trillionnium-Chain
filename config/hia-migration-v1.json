@@ -5518,6 +5518,27 @@
         "hia/tests/rust_generation_replay_identity_index_v2_reference.rs",
         "hia/tests/test_settlement_generation_replay_identity_index_v2.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-route-v2",
+      "node_integration_complete": false,
+      "scope": "Original two-record event routing and per-record stage status, using native event codec, owner-held duplicate ID/task/operation index and exact Bind reducer. Fixed Prepare/Intent/Bind interleaving envelope only; not general multi-record replay or durable authority.",
+      "source": "hia/src/service_settlement/generation_two_record_route_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_route_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_route_v2.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-public-result",
+      "node_integration_complete": false,
+      "scope": "Rederives context and statement identities from typed native projections, compares the exact pair pins, then verifies both phases before atomic publication of 402 public result bytes matching the actual original Node library. Does not publish trust or production authority.",
+      "source": "hia/src/consensus/release_finality_public_result.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_public_result.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5832,7 +5853,8 @@
         "service-settlement/read-only-store-uri",
         "service-settlement/generation-native-suffix-v2",
         "service-settlement/generation-native-lifecycle-v2",
-        "service-settlement/generation-replay-dispatch-v2"
+        "service-settlement/generation-replay-dispatch-v2",
+        "service-settlement/generation-two-record-route-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -6083,7 +6105,8 @@
         "consensus/release-finality-committee-owner",
         "consensus/release-finality-pair",
         "consensus/release-finality-raw-prepare",
-        "consensus/release-finality-bundle"
+        "consensus/release-finality-bundle",
+        "consensus/release-finality-public-result"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
@@ -8243,6 +8266,19 @@
       "tests": [
         "hia/platform/generation_sqlite_reopen_append_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_reopen_append_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-reconcile-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual fresh read-only native probe distinguishes exact pinned current committed head from a nonmatching current head, without writing or implying rollback or retry eligibility. Provider refuses unrelated identity/config; no recovery owner claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_reconcile_append_v2/reconcile.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_reconcile_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_reconcile_append_v2.py"
       ]
     }
   ],

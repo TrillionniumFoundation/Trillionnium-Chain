@@ -174,3 +174,21 @@ HIA 调用里以原生前序结果驱动 Prepare → Intent → BindJob；真实
 [独立冷读确认](../../platform/generation_sqlite_reopen_append_v2/README.md)
 在写连接关闭后由新 SQLite 只读连接确认身份、配置、序号和根；拒绝发布不等于
 回滚已持久化的提交，恢复和生产接入仍未证明。
+
+### 第十五批：原子公开结果、双记录路由和只读对账
+
+[原子公开结果](../../src/consensus/RELEASE_FINALITY_PUBLIC_RESULT.md)
+由 HIA 重新派生绑定摘要，两阶段通过后才原子发布 402 字节结果，
+精确对照原 Node。没有输出信任或生产权限。
+[双记录路由](../../src/service_settlement/GENERATION_TWO_RECORD_ROUTE_V2.md)
+以原生解码、索引和 Bind 处理在限定有序历史里交错执行两记录；
+对照原 Rust 的全局 ID、任务、operation 冲突与记录内拒绝策略，
+不宣称一般多记录状态 owner。
+
+[中断后只读对账](../../platform/generation_sqlite_reconcile_append_v2/README.md)
+使用新连接检查指定配置、身份和预期 head。只能确认当前 head 是否精确匹配，
+不能证明较早写入从未发生，也不授予再次写入许可。
+同事务语义拒绝额外封存继续状态，重复调用不能读出被拒绝的原始快照。
+
+SQLite 写入测试载体现在每次在独立进程验签、封存并加载唯一指定的后端。
+不同后端不复用同进程 `/proc/self/fd` 加载路径，这一变化不修改原生写状态机。

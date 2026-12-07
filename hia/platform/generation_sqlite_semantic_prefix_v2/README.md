@@ -10,7 +10,8 @@ Prepare → Intent → BindJob prefix. Native HIA copies the pinned
 configuration and three authenticated Borsh event payloads from the
 private snapshot into an owned reducer input. It replays them in order
 without a host projection or host verdict. Failure withholds all
-published bytes and leaves the provider to release the held transaction.
+published bytes, clears the pending result and permanently seals the
+failed continuation. The provider can then release the held transaction.
 Success substitutes only the bound-record candidate, which the existing
 owner publishes after physical COMMIT and successful CLOSE. An accepted
 candidate is not a durable mutation, a payment, or a capability.
