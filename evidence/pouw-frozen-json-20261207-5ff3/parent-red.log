@@ -1,0 +1,203 @@
+test_changed_reference_refuses_before_source_snapshot_or_publication (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_changed_reference_refuses_before_source_snapshot_or_publication) ... FAIL
+test_object_key_order_does_not_change_the_frozen_contract (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_object_key_order_does_not_change_the_frozen_contract) ... ok
+test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) ... 
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='parent') ... FAIL
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='candidate') ... FAIL
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='timeout_seconds') ... FAIL
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='parent') ... FAIL
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='candidate') ... FAIL
+  test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='timeout_seconds') ... FAIL
+test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) ... 
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=True, changed=1) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=False, changed=0) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=1, changed=1.0) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=0.0, changed=-0.0) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=True, changed=1) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=False, changed=0) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=1, changed=1.0) ... FAIL
+  test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=0.0, changed=-0.0) ... FAIL
+test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) ... 
+  test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='parent') ... FAIL
+  test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='candidate') ... FAIL
+  test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='timeout_seconds') ... FAIL
+test_rehashed_float_timeout_cannot_replace_frozen_integer (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_rehashed_float_timeout_cannot_replace_frozen_integer) ... FAIL
+
+======================================================================
+FAIL: test_changed_reference_refuses_before_source_snapshot_or_publication (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_changed_reference_refuses_before_source_snapshot_or_publication)
+----------------------------------------------------------------------
+ValueError: missing paired evaluator
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 77, in test_changed_reference_refuses_before_source_snapshot_or_publication
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "frozen evaluation fields changed" does not match "missing paired evaluator"
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='parent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=False, field='timeout_seconds')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='parent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_model_or_timeout_changes_are_rejected (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_model_or_timeout_changes_are_rejected) (circuit=True, field='timeout_seconds')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 56, in test_type_equal_model_or_timeout_changes_are_rejected
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=True, changed=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=False, changed=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=1, changed=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=False, original=0.0, changed=-0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=True, changed=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=False, changed=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=1, changed=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_type_equal_references_cannot_replace_frozen_answers (test_dev_frozen_evaluation_identity.FrozenEvaluationIdentityTests.test_type_equal_references_cannot_replace_frozen_answers) (circuit=True, original=0.0, changed=-0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_frozen_evaluation_identity.py", line 42, in test_type_equal_references_cannot_replace_frozen_answers
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='parent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_loop_identity.py", line 57, in test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop
+    with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_loop_identity.py", line 57, in test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop
+    with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop (test_dev_loop_identity.LoopIdentityTests.test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop) (field='timeout_seconds')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_loop_identity.py", line 57, in test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop
+    with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_float_timeout_cannot_replace_frozen_integer (test_dev_circuit_evaluation.ArchivedAdmissionConsistencyTests.test_rehashed_float_timeout_cannot_replace_frozen_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-5ff3f98c/Trillionnium-Chain/scripts/test_dev_circuit_evaluation.py", line 659, in test_rehashed_float_timeout_cannot_replace_frozen_integer
+    with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.045s
+
+FAILED (failures=19)

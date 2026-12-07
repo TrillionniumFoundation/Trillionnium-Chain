@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from dev_circuit_evaluation import digest, read, require, sha, source_files
+from dev_circuit_evaluation import canonical, digest, read, require, sha, source_files
 
 ADMISSION = "trnm-isolated-bound-paired-evaluation-request-v2"
 DELIVERY = "trnm-isolated-bound-paired-evaluation-delivery-v2"
@@ -86,7 +86,8 @@ def validate(identity, expected, release, request, frozen, *, runtime=None):
             and release["scope"] in ("owner_intake", "engineering_fixture"), "unknown release scope")
     require(request["schema"] == "hepta.paired-cold.request.v1"
             and frozen["schema"] == "hepta.paired-cold.freeze.v1"
-            and all(frozen[key] == request[key] for key in ("parent", "candidate", "retention", "timeout_seconds"))
+            and all(canonical(frozen[key]) == canonical(request[key])
+                    for key in ("parent", "candidate", "retention", "timeout_seconds"))
             and digest(frozen) == release["freeze_sha256"]
             and digest(request) == release["request_sha256"], "freeze or request differs")
     parent, candidate = request["parent"], request["candidate"]
