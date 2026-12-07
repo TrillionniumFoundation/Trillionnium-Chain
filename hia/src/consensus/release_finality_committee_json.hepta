@@ -1,0 +1,412 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_raw_release_committee
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  work:usize = buffer.len(w)
+  need:usize = const() {"value":1088}
+  fits:bool = compare.ge(work,need)
+  branch fits parse(r,o,w) capacity()
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf)
+  width:usize = call(r_p,w_p) {"function":"rcr_parse"}
+  zero:usize = const() {"value":0}
+  ready:bool = compare.ne(width,zero)
+  branch ready cap(o_p,w_p,width) malformed()
+block cap(o_c:mutbuf,w_c:mutbuf,need_c:usize)
+  n:usize = buffer.len(o_c)
+  prefix:usize = const() {"value":8}
+  full:usize = int.add.checked(need_c,prefix)
+  okay:bool = compare.ge(n,full)
+  branch okay envelope(o_c,w_c,need_c,prefix) capacity()
+block envelope(o_env:mutbuf,w_env:mutbuf,width_env:usize,prefix_env:usize)
+  zero_env:usize = const() {"value":0}
+  width64:u64 = int.cast(width_env) {"mode":"wrap"}
+  _written_env:usize = call(o_env,zero_env,width64,prefix_env) {"function":"rfv_put"}
+  jump copy(o_env,w_env,width_env,zero_env)
+block copy(o_w:mutbuf,w_w:mutbuf,n_w:usize,i:usize)
+  a:u8 = buffer.load(w_w,i)
+  overhead:usize = const() {"value":8}
+  at_o:usize = int.add.checked(i,overhead)
+  _ = buffer.store(o_w,at_o,a)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i,one)
+  more:bool = compare.lt(next,n_w)
+  branch more copy(o_w,w_w,n_w,next) done()
+block done()
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block capacity()
+  short:u32 = const() {"value":2}
+  ret(short)
+end
+fn rcr_parse(r:readbuf,w:mutbuf) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf)
+  at:usize = const() {"value":0}
+  jump l0(r,w,at)
+block l0(r0:readbuf,w0:mutbuf,a0:usize)
+  x0:usize = call(r0,a0) {"function":"rcr_l0"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(x0,z0)
+  branch ok0 l1(r0,w0,x0) bad()
+block l1(r1:readbuf,w1:mutbuf,a1:usize)
+  slot1:usize = const() {"value":8}
+  x1:usize = call(r1,w1,a1,slot1) {"function":"rcr_decimal"}
+  z1:usize = const() {"value":0}
+  ok1:bool = compare.ne(x1,z1)
+  branch ok1 l2(r1,w1,x1) bad()
+block l2(r2:readbuf,w2:mutbuf,a2:usize)
+  x2:usize = call(r2,a2) {"function":"rcr_l1"}
+  z2:usize = const() {"value":0}
+  ok2:bool = compare.ne(x2,z2)
+  branch ok2 l3(r2,w2,x2) bad()
+block l3(r3:readbuf,w3:mutbuf,a3:usize)
+  slot3:usize = const() {"value":16}
+  x3:usize = call(r3,w3,a3,slot3) {"function":"rcr_decimal"}
+  z3:usize = const() {"value":0}
+  ok3:bool = compare.ne(x3,z3)
+  branch ok3 l4(r3,w3,x3) bad()
+block l4(r4:readbuf,w4:mutbuf,a4:usize)
+  x4:usize = call(r4,a4) {"function":"rcr_l2"}
+  z4:usize = const() {"value":0}
+  ok4:bool = compare.ne(x4,z4)
+  branch ok4 l5(r4,w4,x4) bad()
+block l5(r5:readbuf,w5:mutbuf,a5:usize)
+  slot5:usize = const() {"value":32}
+  x5:usize = call(r5,w5,a5,slot5) {"function":"rcr_hex32"}
+  z5:usize = const() {"value":0}
+  ok5:bool = compare.ne(x5,z5)
+  branch ok5 l6(r5,w5,x5) bad()
+block l6(r6:readbuf,w6:mutbuf,a6:usize)
+  x6:usize = call(r6,a6) {"function":"rcr_l3"}
+  z6:usize = const() {"value":0}
+  ok6:bool = compare.ne(x6,z6)
+  branch ok6 roster(r6,w6,x6) bad()
+block roster(r_ro:readbuf,w_ro:mutbuf,a_ro:usize)
+  first:usize = const() {"value":64}
+  jump key(r_ro,w_ro,a_ro,first)
+block key(r_k:readbuf,w_k:mutbuf,a_k:usize,d_k:usize)
+  nxt:usize = call(r_k,w_k,a_k,d_k) {"function":"rcr_hex32"}
+  z_k:usize = const() {"value":0}
+  ok_k:bool = compare.ne(nxt,z_k)
+  branch ok_k separator(r_k,w_k,nxt,d_k) bad()
+block separator(r_s:readbuf,w_s:mutbuf,a_s:usize,d_s:usize)
+  extent:usize = buffer.len(r_s)
+  present:bool = compare.lt(a_s,extent)
+  branch present inspect(r_s,w_s,a_s,d_s) bad()
+block inspect(r_i:readbuf,w_i:mutbuf,a_i:usize,d_i:usize)
+  v:u8 = buffer.load(r_i,a_i)
+  comma_byte:u8 = const() {"value":44}
+  comma:bool = compare.eq(v,comma_byte)
+  step:usize = const() {"value":32}
+  next_d:usize = int.add.checked(d_i,step)
+  branch comma more_keys(r_i,w_i,a_i,next_d) quorum_intro(r_i,w_i,a_i,next_d)
+block more_keys(r_m:readbuf,w_m:mutbuf,a_m:usize,d_m:usize)
+  last:usize = const() {"value":1088}
+  one_m:usize = const() {"value":1}
+  room:bool = compare.lt(d_m,last)
+  next_member:usize = int.add.checked(a_m,one_m)
+  branch room key(r_m,w_m,next_member,d_m) bad()
+block quorum_intro(r_q:readbuf,w_q:mutbuf,a_q:usize,used_q:usize)
+  b_q:usize = call(r_q,a_q) {"function":"rcr_l4"}
+  zero_q:usize = const() {"value":0}
+  ok_q:bool = compare.ne(b_q,zero_q)
+  branch ok_q quorum(r_q,w_q,b_q,used_q) bad()
+block quorum(r_n:readbuf,w_n:mutbuf,a_n:usize,used_n:usize)
+  dst_n:usize = const() {"value":24}
+  b_n:usize = call(r_n,w_n,a_n,dst_n) {"function":"rcr_decimal"}
+  zero_n:usize = const() {"value":0}
+  ok_n:bool = compare.ne(b_n,zero_n)
+  branch ok_n tail(r_n,w_n,b_n,used_n) bad()
+block tail(r_t:readbuf,w_t:mutbuf,a_t:usize,used_t:usize)
+  last_t:usize = call(r_t,a_t) {"function":"rcr_l5"}
+  n_t:usize = buffer.len(r_t)
+  complete:bool = compare.eq(last_t,n_t)
+  branch complete success(w_t,used_t) bad()
+block success(w_ok:mutbuf,total:usize)
+  start_ok:usize = const() {"value":0}
+  magic:u64 = const() {"value":3544385890686487634}
+  eight:usize = const() {"value":8}
+  _tag:usize = call(w_ok,start_ok,magic,eight) {"function":"rfv_put"}
+  ret(total)
+block bad()
+  reject:usize = const() {"value":0}
+  ret(reject)
+end
+fn rcr_chunk(r:readbuf,at:usize,word:u64,len:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize,word:u64,len:usize)
+  n:usize = buffer.len(r)
+  end:usize = int.add.checked(at,len)
+  fits:bool = compare.le(end,n)
+  branch fits scan(r,at,word,len) bad()
+block scan(r_s:readbuf,a:usize,w:u64,left:usize)
+  found:u8 = buffer.load(r_s,a)
+  target:u8 = int.cast(w) {"mode":"wrap"}
+  same:bool = compare.eq(found,target)
+  branch same next(r_s,a,w,left) bad()
+block next(r_n:readbuf,a_n:usize,w_n:u64,left_n:usize)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  a2:usize = int.add.checked(a_n,one)
+  rest:usize = int.sub.checked(left_n,one)
+  shift:u64 = int.shr.checked(w_n,eight)
+  more:bool = compare.gt(left_n,one)
+  branch more scan(r_n,a2,shift,rest) done(a2)
+block done(result:usize)
+  ret(result)
+block bad()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_decimal(r:readbuf,w:mutbuf,at:usize,dst:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,at:usize,dst:usize)
+  end:usize = buffer.len(r)
+  room:bool = compare.lt(at,end)
+  branch room first(r,w,at,dst,end) bad()
+block first(r_f:readbuf,w_f:mutbuf,a_f:usize,d_f:usize,n_f:usize)
+  byte:u8 = buffer.load(r_f,a_f)
+  low:u8 = const() {"value":48}
+  high:u8 = const() {"value":57}
+  lo:bool = compare.ge(byte,low)
+  hi:bool = compare.le(byte,high)
+  okay:bool = bool.and(lo,hi)
+  branch okay start(r_f,w_f,a_f,d_f,n_f,byte) bad()
+block start(r_b:readbuf,w_b:mutbuf,a_b:usize,d_b:usize,n_b:usize,b_b:u8)
+  ascii:u8 = const() {"value":48}
+  one:usize = const() {"value":1}
+  first_digit:u8 = int.sub.checked(b_b,ascii)
+  value:u64 = int.cast(first_digit) {"mode":"wrap"}
+  next_b:usize = int.add.checked(a_b,one)
+  leading:bool = compare.eq(b_b,ascii)
+  branch leading write(w_b,next_b,d_b,value) scan(r_b,w_b,next_b,d_b,n_b,value)
+block scan(r_s:readbuf,w_s:mutbuf,a_s:usize,d_s:usize,n_s:usize,x_s:u64)
+  more:bool = compare.lt(a_s,n_s)
+  branch more digit(r_s,w_s,a_s,d_s,n_s,x_s) write(w_s,a_s,d_s,x_s)
+block digit(r_d:readbuf,w_d:mutbuf,a_d:usize,d_d:usize,n_d:usize,x_d:u64)
+  b:u8 = buffer.load(r_d,a_d)
+  d0:u8 = const() {"value":48}
+  d9:u8 = const() {"value":57}
+  lower:bool = compare.ge(b,d0)
+  upper:bool = compare.le(b,d9)
+  numeric:bool = bool.and(lower,upper)
+  branch numeric bound(r_d,w_d,a_d,d_d,n_d,x_d,b) write(w_d,a_d,d_d,x_d)
+block bound(r_e:readbuf,w_e:mutbuf,a_e:usize,d_e:usize,n_e:usize,x_e:u64,b_e:u8)
+  quotient:u64 = const() {"value":922337203685477580}
+  okay_e:bool = compare.le(x_e,quotient)
+  branch okay_e append(r_e,w_e,a_e,d_e,n_e,x_e,b_e) bad()
+block append(r_g:readbuf,w_g:mutbuf,a_g:usize,d_g:usize,n_g:usize,x_g:u64,b_g:u8)
+  low_g:u8 = const() {"value":48}
+  ten:u64 = const() {"value":10}
+  one_g:usize = const() {"value":1}
+  max:u64 = const() {"value":9223372036854775807}
+  raw:u8 = int.sub.checked(b_g,low_g)
+  raw64:u64 = int.cast(raw) {"mode":"wrap"}
+  x10:u64 = int.mul.checked(x_g,ten)
+  x2:u64 = int.add.checked(x10,raw64)
+  a2:usize = int.add.checked(a_g,one_g)
+  fits:bool = compare.le(x2,max)
+  branch fits scan(r_g,w_g,a2,d_g,n_g,x2) bad()
+block write(w_p:mutbuf,a_p:usize,d_p:usize,x_p:u64)
+  width:usize = const() {"value":8}
+  _stored:usize = call(w_p,d_p,x_p,width) {"function":"rfv_put"}
+  ret(a_p)
+block bad()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_hex32(r:readbuf,w:mutbuf,at:usize,dst:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,at:usize,dst:usize)
+  n:usize = buffer.len(r)
+  width:usize = const() {"value":66}
+  end:usize = int.add.checked(at,width)
+  fits:bool = compare.le(end,n)
+  branch fits quotes(r,w,at,dst,end) bad()
+block quotes(r_q:readbuf,w_q:mutbuf,a_q:usize,d_q:usize,e_q:usize)
+  one:usize = const() {"value":1}
+  quote:u8 = const() {"value":34}
+  last:usize = int.sub.checked(e_q,one)
+  l:u8 = buffer.load(r_q,a_q)
+  z:u8 = buffer.load(r_q,last)
+  l_ok:bool = compare.eq(l,quote)
+  z_ok:bool = compare.eq(z,quote)
+  both:bool = bool.and(l_ok,z_ok)
+  first:usize = int.add.checked(a_q,one)
+  branch both hex(r_q,w_q,first,d_q,last,e_q) bad()
+block hex(r_h:readbuf,w_h:mutbuf,a_h:usize,d_h:usize,last_h:usize,end_h:usize)
+  one_h:usize = const() {"value":1}
+  second:usize = int.add.checked(a_h,one_h)
+  hi:u8 = buffer.load(r_h,a_h)
+  lo:u8 = buffer.load(r_h,second)
+  x:u8 = call(hi) {"function":"rcr_nibble"}
+  y:u8 = call(lo) {"function":"rcr_nibble"}
+  bound:u8 = const() {"value":15}
+  a_ok:bool = compare.le(x,bound)
+  b_ok:bool = compare.le(y,bound)
+  valid:bool = bool.and(a_ok,b_ok)
+  branch valid store(r_h,w_h,a_h,d_h,last_h,end_h,x,y) bad()
+block store(r_s:readbuf,w_s:mutbuf,a_s:usize,d_s:usize,last_s:usize,end_s:usize,x_s:u8,y_s:u8)
+  four:u8 = const() {"value":4}
+  shifted:u8 = int.shl.checked(x_s,four)
+  joined:u8 = bit.or(shifted,y_s)
+  _ = buffer.store(w_s,d_s,joined)
+  one_s:usize = const() {"value":1}
+  two_s:usize = const() {"value":2}
+  a2:usize = int.add.checked(a_s,two_s)
+  d2:usize = int.add.checked(d_s,one_s)
+  more:bool = compare.lt(a2,last_s)
+  branch more hex(r_s,w_s,a2,d2,last_s,end_s) done(end_s)
+block done(result:usize)
+  ret(result)
+block bad()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_nibble(b:u8) -> (u8) effects(trap) entry(entry)
+block entry(b:u8)
+  z:u8 = const() {"value":48}
+  nine:u8 = const() {"value":57}
+  lo:bool = compare.ge(b,z)
+  hi:bool = compare.le(b,nine)
+  digit:bool = bool.and(lo,hi)
+  branch digit decimal(b,z) letter(b)
+block decimal(b_d:u8,z_d:u8)
+  v:u8 = int.sub.checked(b_d,z_d)
+  ret(v)
+block letter(b_l:u8)
+  a:u8 = const() {"value":97}
+  f:u8 = const() {"value":102}
+  la:bool = compare.ge(b_l,a)
+  lf:bool = compare.le(b_l,f)
+  lower:bool = bool.and(la,lf)
+  branch lower convert(b_l) fail()
+block convert(b_c:u8)
+  bias:u8 = const() {"value":87}
+  n:u8 = int.sub.checked(b_c,bias)
+  ret(n)
+block fail()
+  sentinel:u8 = const() {"value":255}
+  ret(sentinel)
+end
+fn rcr_l0(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":2479340925145653883}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":58}
+  len8:usize = const() {"value":1}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  ret(t8)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_l1(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":6878241782302646828}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":16363363394482018}
+  len8:usize = const() {"value":7}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  ret(t8)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_l2(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":7598528521126224428}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":3809907}
+  len8:usize = const() {"value":3}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  ret(t8)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_l3(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":8243102914964169260}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":1530536563}
+  len8:usize = const() {"value":4}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  ret(t8)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_l4(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":8462949199982505053}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":3809901}
+  len8:usize = const() {"value":3}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  ret(t8)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcr_l5(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  p0:u64 = const() {"value":7020378893159965228}
+  len0:usize = const() {"value":8}
+  t0:usize = call(r,at,p0,len0) {"function":"rcr_chunk"}
+  z0:usize = const() {"value":0}
+  ok0:bool = compare.ne(t0,z0)
+  branch ok0 step0(r,t0) fail()
+block step0(r0:readbuf,a0:usize)
+  p8:u64 = const() {"value":3273393942021945890}
+  len8:usize = const() {"value":8}
+  t8:usize = call(r0,a0,p8,len8) {"function":"rcr_chunk"}
+  z8:usize = const() {"value":0}
+  ok8:bool = compare.ne(t8,z8)
+  branch ok8 step8(r0,t8) fail()
+block step8(r8:readbuf,a8:usize)
+  p16:u64 = const() {"value":3271147566505158002}
+  len16:usize = const() {"value":8}
+  t16:usize = call(r8,a8,p16,len16) {"function":"rcr_chunk"}
+  z16:usize = const() {"value":0}
+  ok16:bool = compare.ne(t16,z16)
+  branch ok16 step16(r8,t16) fail()
+block step16(r16:readbuf,a16:usize)
+  p24:u64 = const() {"value":7310596091285434211}
+  len24:usize = const() {"value":8}
+  t24:usize = call(r16,a16,p24,len24) {"function":"rcr_chunk"}
+  z24:usize = const() {"value":0}
+  ok24:bool = compare.ne(t24,z24)
+  branch ok24 step24(r16,t24) fail()
+block step24(r24:readbuf,a24:usize)
+  p32:u64 = const() {"value":137585828965733}
+  len32:usize = const() {"value":6}
+  t32:usize = call(r24,a24,p32,len32) {"function":"rcr_chunk"}
+  ret(t32)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end

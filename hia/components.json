@@ -1,5 +1,91 @@
 {
   "includes": {
+    "platform/generation_sqlite_append_v2/append.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_issue",
+          "gso_handle",
+          "gso_status"
+        ]
+      }
+    ],
+    "platform/generation_sqlite_snapshot_v2/snapshot.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_open",
+          "gso_prepare_trusted",
+          "gso_trusted_prep",
+          "gso_trusted_step",
+          "gso_trusted_end",
+          "gso_prepare_begin",
+          "gso_begin_prep",
+          "gso_begin_step",
+          "gso_query_step",
+          "gso_journal",
+          "gso_configuration",
+          "gso_count",
+          "gso_query_end",
+          "gso_prepare_commit",
+          "gso_commit_prep",
+          "gso_commit_step",
+          "gso_commit_end",
+          "gso_close",
+          "gso_status",
+          "gso_value",
+          "gso_same",
+          "gso_column",
+          "gso_handle",
+          "gso_issue"
+        ]
+      }
+    ],
+    "src/consensus/release_finality_subject_json.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put"
+        ]
+      }
+    ],
+    "src/consensus/release_finality_committee_json.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put"
+        ]
+      }
+    ],
     "src/service_settlement/generation_journal_append_v2.hepta": [
       {
         "source": "src/crypto/sha256_stream.hepta",

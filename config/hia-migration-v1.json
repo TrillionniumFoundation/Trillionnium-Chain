@@ -60,6 +60,26 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-committee-json",
+      "node_integration_complete": false,
+      "scope": "Exact supported canonical raw V2 committee grammar feeds native strict keys and original identity. Unsupported syntax is a private refusal, not an original error category. No raw bundle, trusted source, or Node integration.",
+      "source": "hia/src/consensus/release_finality_committee_json.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_committee_json.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-subject-json",
+      "node_integration_complete": false,
+      "scope": "Exact supported raw canonical V2 context and statement object projection, checked against retained exact readers and composed with native typed binding. No generic JSON parse, cross-object envelope or authority.",
+      "source": "hia/src/consensus/release_finality_subject_json.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_subject_json.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-committee-keys",
       "node_integration_complete": false,
       "scope": "Native strict canonical nonweak Ed25519 key admission and ordered distinct roster. Real original typed committee fixture flows through keys, native committee ID, binding and both HIA phases; no raw JSON isolation or Node authority.",
@@ -5869,6 +5889,8 @@
     },
     {
       "components": [
+        "consensus/release-finality-subject-json",
+        "consensus/release-finality-committee-json",
         "consensus/release-finality-committee-keys",
         "consensus/release-finality-committee-identity",
         "consensus/release-finality-bindings",
@@ -5950,6 +5972,33 @@
     }
   ],
   "native_foundations": [
+    {
+      "id": "service-settlement/generation-sqlite-snapshot-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Single native SQLite read-only transaction, exact pinned schema/JID and complete bounded ordered original physical rows with exact sequence/count/final stored root, publishes only after real cleanup. Composed row hash and Borsh test, no business-state owner or write.",
+      "sources": [
+        "hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_snapshot_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_snapshot_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private qualification-only native SQLite BEGIN IMMEDIATE, typed exact metadata and old-head bind, fixed INSERT and CAS with real changes and COMMIT/CLOSE. Original cold readback across precommit/postcommit interruption; no live authority, full replay or persistent Node.",
+      "sources": [
+        "hia/platform/generation_sqlite_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_append_v2.py",
+        "hia/tests/rust_generation_sqlite_append_v2_reference.rs"
+      ]
+    },
     {
       "id": "service-settlement/generation-sqlite-observation-v2",
       "node_integration_complete": false,

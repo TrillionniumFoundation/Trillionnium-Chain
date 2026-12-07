@@ -98,3 +98,17 @@ journal ID，读取元数据和可选的一行；真正 FINALIZE、COMMIT、CLOS
 完整定长 roster 的 Ed25519 非弱点和顺序检查，并以实际原始签名夹具串接原生
 key gate、委员会 ID、上下文绑定与 availability/commit。不得将型化测试
 串联解释为 production Node、完整原始 JSON 或持久 owner 已接通。
+
+### 第十批：完整读快照、实测 CAS 与原始 JSON 叶对象
+
+[读快照](../../platform/generation_sqlite_snapshot_v2/README.md) 在一个原生
+SQLite 事务中读取全部排序事件，实测原始数据、WAL 并发、容量和拒绝边界。
+测试把真实读取的值送入原生行哈希和 Borsh，不等于在持久 owner 内执行语义回放。
+[私有追加 CAS](../../platform/generation_sqlite_append_v2/README.md) 执行真实
+BEGIN IMMEDIATE、INSERT、CAS 和 COMMIT；原 Rust 冷重开对照了提交前回滚，
+及实际 COMMIT 后没有成功输出的状态。禁止对 live DB 用该测试入口。
+
+[原始委员会](../../src/consensus/RELEASE_FINALITY_COMMITTEE_JSON.md) 与
+[上下文 / statement](../../src/consensus/RELEASE_FINALITY_SUBJECT_JSON.md)
+直接接收原始规范 JSON 叶对象，不标准化或接受未知 shape；本地拒绝码
+不冒充原 Rust 全部错误类别。证书完整原始输入和两阶段 owner 仍须独立验收。
