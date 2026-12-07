@@ -164,6 +164,10 @@ def sources():
               ROOT / "hia/src/consensus/RELEASE_FINALITY_VOTE_VERIFY.md",
               ROOT / "hia/src/service_settlement/GENERATION_EVENT_CODEC_V2.md",
               ROOT / "hia/src/service_settlement/GENERATION_REPLAY_LOCAL_V2.md"]
+    # Bind the single-phase certificate and anchored journal transition ABIs.
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_CERTIFICATE.md",
+              ROOT / "hia/src/service_settlement/GENERATION_REPLAY_INTENT_V2.md",
+              ROOT / "hia/src/service_settlement/GENERATION_REPLAY_PREPARE_V2.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

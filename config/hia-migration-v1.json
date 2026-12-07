@@ -60,6 +60,39 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-certificate",
+      "node_integration_complete": false,
+      "scope": "Full bounded typed one-phase certificate: exact threshold, increasing distinct authorized signers and strict HIA Ed25519 on original transcript. Caller validates committee identity, quorum policy and context. No cross-phase, live Node, or production authority.",
+      "source": "hia/src/consensus/release_finality_certificate.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_certificate_reference.rs",
+        "hia/tests/test_release_finality_certificate.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-intent-v2",
+      "node_integration_complete": false,
+      "scope": "Exact original Intent reduction and refusal order over immutable event, anchor, own-store record and full bounded operation roster; emits candidate anchor, selected operation and updated flags. No SQLite installation or dispatch authority.",
+      "source": "hia/src/service_settlement/generation_replay_intent_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_intent_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_intent_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-prepare-v2",
+      "node_integration_complete": false,
+      "scope": "Original Prepare transition including anchor, statement, clock, full bounded record/task roster, funding, and original native statement ID; composes candidate with native Intent and BindJob for two cold-reopened histories. No durable ownership or funding authority.",
+      "source": "hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_prepare_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_prepare_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-vote-verify",
       "node_integration_complete": false,
       "scope": "Native strict Ed25519 verification of one typed Release Finality V2 vote using the original signed transcript, supplied committee, enclosing view and predecessor order. Not a full certificate threshold, trust establishment, Node integration or finality authority.",
@@ -5525,6 +5558,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-replay-prepare-v2",
+        "service-settlement/generation-replay-intent-v2",
         "service-settlement/generation-replay-local-v2",
         "service-settlement/generation-event-codec-v2",
         "service-settlement/generation-recovery-match-v3",
@@ -5731,6 +5766,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-certificate",
         "consensus/release-finality-vote-verify",
         "consensus/release-finality-vote-transcript",
         "consensus/release-finality-quorum",

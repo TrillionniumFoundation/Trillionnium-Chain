@@ -20,7 +20,7 @@ BIND = bytes([0x17]) * 32 + bytes([0x18]) * 32 + bytes([0x19]) * 32
 ID = bytes([0x39]) * 32
 
 
-def reference(output):
+def reference(output, *, adapter=REFERENCE):
     raw = ORIGINAL.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PINS[ORIGINAL]:
         raise ValueError("Original Generation V2 source changed")
@@ -56,7 +56,7 @@ use trnm_service_settlement::{native_budget::{NativeBudgetAnchorV1, NativeBudget
  NativeFundingOwnerV1, NativeFundingSourceV1, NativePaymentObservationV1, NativePaymentQueryV1},
  native_generation_budget_v2::{Hash, Result, PROFILE}};
 """
-    source.write_bytes(prelude + raw[begin:end] + REFERENCE.read_bytes())
+    source.write_bytes(prelude + raw[begin:end] + adapter.read_bytes())
     executable = output / "oracle"
     args = [rustc, "--edition=2024", "-Dwarnings"]
     for name, lib in libs.items():

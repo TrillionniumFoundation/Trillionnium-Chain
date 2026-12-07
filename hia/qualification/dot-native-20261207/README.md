@@ -37,3 +37,14 @@ Dot 验证磁盘耗尽而中止，不能当作通过；重新运行关闭 debug 
 [M08 单票验证](../../src/consensus/RELEASE_FINALITY_VOTE_VERIFY.md) 原生
 执行委员会成员/顺序、原签名消息和 strict Ed25519；两种后端各匹配
 117 个原证书路径用例，并通过 14 个 ABI/副作用检查。不接受整份证书。
+
+### 第五批：单阶段证书与 Prepare → Intent → BindJob
+
+[单阶段证书](../../src/consensus/RELEASE_FINALITY_CERTIFICATE.md)在已校验的
+委员会与上下文下，原生检查票数门槛、签名者严格顺序与每张签名。两种后端
+对照 52 个原 Rust 用例，含 22/32 精确门槛和 32 票完整签名验证。
+[M12 Prepare](../../src/service_settlement/GENERATION_REPLAY_PREPARE_V2.md)
+和 [Intent](../../src/service_settlement/GENERATION_REPLAY_INTENT_V2.md)
+保留原 State::apply 检查次序，用两份原 Rust 冷重开日志执行原生
+Prepare → Intent → BindJob 候选，可重放但未接管持久 owner。委员会信任、
+跨阶段签名证书与 Node 接线仍不在本批通过范围。
