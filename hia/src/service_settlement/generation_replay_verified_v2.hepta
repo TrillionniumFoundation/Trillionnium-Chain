@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_verified_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"grv_verified"}
+  ret(status)
+end
+
+fn grv_verified(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   min:usize = const() {"value":1420}
   max:usize = const() {"value":17259}

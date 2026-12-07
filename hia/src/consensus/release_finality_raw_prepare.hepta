@@ -1,0 +1,414 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_raw_prepare_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  lo:usize = const() {"value":35}
+  hi:usize = const() {"value":1048576}
+  lower:bool = compare.ge(n,lo)
+  upper:bool = compare.le(n,hi)
+  bounded:bool = bool.and(lower,upper)
+  branch bounded header(r,o,w,n) bad()
+block header(r_h:readbuf,o_h:mutbuf,w_h:mutbuf,n_h:usize)
+  zero:usize = const() {"value":0}
+  b_at:usize = const() {"value":8}
+  m_at:usize = const() {"value":16}
+  c_at:usize = const() {"value":24}
+  tag:u64 = call(r_h,zero) {"function":"rfv_read64"}
+  b:u64 = call(r_h,b_at) {"function":"rfv_read64"}
+  m:u64 = call(r_h,m_at) {"function":"rfv_read64"}
+  c:u64 = call(r_h,c_at) {"function":"rfv_read64"}
+  magic:u64 = const() {"value":3544385890837482578}
+  maximum:u64 = const() {"value":1048576}
+  known:bool = compare.eq(tag,magic)
+  bok:bool = compare.le(b,maximum)
+  mok:bool = compare.le(m,maximum)
+  cok:bool = compare.le(c,maximum)
+  valid0:bool = bool.and(known,bok)
+  valid1:bool = bool.and(mok,cok)
+  valid:bool = bool.and(valid0,valid1)
+  branch valid exact(r_h,o_h,w_h,n_h,b,m,c) bad()
+block exact(r_e:readbuf,o_e:mutbuf,w_e:mutbuf,n_e:usize,b_e:u64,m_e:u64,c_e:u64)
+  start:usize = const() {"value":32}
+  b_len:usize = int.cast(b_e) {"mode":"wrap"}
+  m_len:usize = int.cast(m_e) {"mode":"wrap"}
+  c_len:usize = int.cast(c_e) {"mode":"wrap"}
+  m0:usize = int.add.checked(start,b_len)
+  c0:usize = int.add.checked(m0,m_len)
+  end_e:usize = int.add.checked(c0,c_len)
+  same:bool = compare.eq(end_e,n_e)
+  cap:usize = buffer.len(w_e)
+  need:usize = const() {"value":140800}
+  fits:bool = compare.ge(cap,need)
+  branch same scratch(r_e,o_e,w_e,b_len,m0,m_len,c0,c_len,fits) bad()
+block scratch(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,b_s:usize,m_s:usize,ml_s:usize,c_s:usize,cl_s:usize,fits_s:bool)
+  branch fits_s allocate(r_s,o_s,w_s,b_s,m_s,ml_s,c_s,cl_s) short()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf,b_a:usize,m_a:usize,ml_a:usize,c_a:usize,cl_a:usize)
+  arena_size:usize = const() {"value":13731}
+  owned:buffer,ok_a:bool = buffer.try_new(arena_size)
+  branch ok_a run(r_a,o_a,w_a,b_a,m_a,ml_a,c_a,cl_a,owned) out_of_memory(owned)
+block run(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,b_p:usize,m_p:usize,ml_p:usize,c_p:usize,cl_p:usize,owned_p:buffer)
+  arena:mutbuf = borrow.mut(owned_p)
+  status:u32 = call(r_p,o_p,w_p,arena,b_p,m_p,ml_p,c_p,cl_p) {"function":"rprep_pipeline"}
+  _ = loan.end(arena)
+  _ = owner.drop(owned_p)
+  ret(status)
+block out_of_memory(failed:buffer)
+  _ = owner.drop(failed)
+  oom:u32 = const() {"value":3}
+  ret(oom)
+block bad()
+  invalid:u32 = const() {"value":1}
+  ret(invalid)
+block short()
+  space:u32 = const() {"value":2}
+  ret(space)
+end
+fn rprep_pipeline(r:readbuf,o:mutbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize)
+  jump part0(r,o,w,a,b,m,ml,c,cl)
+block part0(r0:readbuf,o0:mutbuf,w0:mutbuf,a0:mutbuf,b0:usize,m0:usize,ml0:usize,c0:usize,cl0:usize)
+  offset0:usize = const() {"value":32}
+  dest0:usize = const() {"value":0}
+  width0:usize = const() {"value":32}
+  op0:u64 = const() {"value":0}
+  code0:u32 = call(r0,w0,a0,offset0,b0,dest0,width0,op0) {"function":"rprep_raw"}
+  z0:u32 = const() {"value":0}
+  ok0:bool = compare.eq(code0,z0)
+  branch ok0 part1(r0,o0,w0,a0,b0,m0,ml0,c0,cl0) refused(code0)
+block part1(r1:readbuf,o1:mutbuf,w1:mutbuf,a1:mutbuf,b1:usize,m1:usize,ml1:usize,c1:usize,cl1:usize)
+  dest1:usize = const() {"value":32}
+  width1:usize = const() {"value":1096}
+  op1:u64 = const() {"value":1}
+  code1:u32 = call(r1,w1,a1,m1,ml1,dest1,width1,op1) {"function":"rprep_raw"}
+  z1:u32 = const() {"value":0}
+  ok1:bool = compare.eq(code1,z1)
+  branch ok1 part2(r1,o1,w1,a1,b1,m1,ml1,c1,cl1) refused(code1)
+block part2(r2:readbuf,o2:mutbuf,w2:mutbuf,a2:mutbuf,b2:usize,m2:usize,ml2:usize,c2:usize,cl2:usize)
+  dest2:usize = const() {"value":1128}
+  width2:usize = const() {"value":32}
+  op2:u64 = const() {"value":2}
+  code2:u32 = call(r2,w2,a2,m2,ml2,dest2,width2,op2) {"function":"rprep_raw"}
+  z2:u32 = const() {"value":0}
+  ok2:bool = compare.eq(code2,z2)
+  branch ok2 part3(r2,o2,w2,a2,b2,m2,ml2,c2,cl2) refused(code2)
+block part3(r3:readbuf,o3:mutbuf,w3:mutbuf,a3:mutbuf,b3:usize,m3:usize,ml3:usize,c3:usize,cl3:usize)
+  dest3:usize = const() {"value":1160}
+  width3:usize = const() {"value":145}
+  op3:u64 = const() {"value":3}
+  code3:u32 = call(r3,w3,a3,c3,cl3,dest3,width3,op3) {"function":"rprep_raw"}
+  z3:u32 = const() {"value":0}
+  ok3:bool = compare.eq(code3,z3)
+  branch ok3 part4(r3,o3,w3,a3,b3,m3,ml3,c3,cl3) refused(code3)
+block part4(r4:readbuf,o4:mutbuf,w4:mutbuf,a4:mutbuf,b4:usize,m4:usize,ml4:usize,c4:usize,cl4:usize)
+  span4:usize = const() {"value":16}
+  offset4:usize,length4:usize = call(a4,span4) {"function":"rprep_span"}
+  dest4:usize = const() {"value":1305}
+  width4:usize = const() {"value":145}
+  op4:u64 = const() {"value":3}
+  code4:u32 = call(r4,w4,a4,offset4,length4,dest4,width4,op4) {"function":"rprep_raw"}
+  z4:u32 = const() {"value":0}
+  ok4:bool = compare.eq(code4,z4)
+  branch ok4 part5(r4,o4,w4,a4,b4,m4,ml4,c4,cl4) refused(code4)
+block part5(r5:readbuf,o5:mutbuf,w5:mutbuf,a5:mutbuf,b5:usize,m5:usize,ml5:usize,c5:usize,cl5:usize)
+  span5:usize = const() {"value":24}
+  offset5:usize,length5:usize = call(a5,span5) {"function":"rprep_span"}
+  dest5:usize = const() {"value":1450}
+  width5:usize = const() {"value":201}
+  op5:u64 = const() {"value":4}
+  code5:u32 = call(r5,w5,a5,offset5,length5,dest5,width5,op5) {"function":"rprep_raw"}
+  z5:u32 = const() {"value":0}
+  ok5:bool = compare.eq(code5,z5)
+  branch ok5 bindings(r5,o5,w5,a5,b5,m5,ml5,c5,cl5) refused(code5)
+block part6(r6:readbuf,o6:mutbuf,w6:mutbuf,a6:mutbuf,b6:usize,m6:usize,ml6:usize,c6:usize,cl6:usize)
+  span6:usize = const() {"value":0}
+  offset6:usize,length6:usize = call(a6,span6) {"function":"rprep_span"}
+  dest6:usize = const() {"value":2291}
+  width6:usize = const() {"value":5720}
+  op6:u64 = const() {"value":6}
+  code6:u32 = call(r6,w6,a6,offset6,length6,dest6,width6,op6) {"function":"rprep_raw"}
+  z6:u32 = const() {"value":0}
+  ok6:bool = compare.eq(code6,z6)
+  branch ok6 part7(r6,o6,w6,a6,b6,m6,ml6,c6,cl6) refused(code6)
+block part7(r7:readbuf,o7:mutbuf,w7:mutbuf,a7:mutbuf,b7:usize,m7:usize,ml7:usize,c7:usize,cl7:usize)
+  span7:usize = const() {"value":8}
+  offset7:usize,length7:usize = call(a7,span7) {"function":"rprep_span"}
+  dest7:usize = const() {"value":8011}
+  width7:usize = const() {"value":5720}
+  op7:u64 = const() {"value":6}
+  code7:u32 = call(r7,w7,a7,offset7,length7,dest7,width7,op7) {"function":"rprep_raw"}
+  z7:u32 = const() {"value":0}
+  ok7:bool = compare.eq(code7,z7)
+  branch ok7 emit(o7,a7) refused(code7)
+block bindings(rb:readbuf,ob:mutbuf,wb:mutbuf,ab:mutbuf,bb:usize,mb:usize,mlb:usize,cb:usize,clb:usize)
+  binding:u32 = call(wb,ab) {"function":"rprep_binding"}
+  zero_b:u32 = const() {"value":0}
+  success_b:bool = compare.eq(binding,zero_b)
+  branch success_b part6(rb,ob,wb,ab,bb,mb,mlb,cb,clb) refused(binding)
+block emit(oe:mutbuf,ae:mutbuf)
+  result:u32 = call(oe,ae) {"function":"rprep_publish"}
+  ret(result)
+block refused(error:u32)
+  ret(error)
+end
+fn rprep_span(a:mutbuf,i:usize) -> (usize,usize) effects(read,trap) entry(entry)
+block entry(a:mutbuf,i:usize)
+  loan:readbuf = borrow.read(a)
+  both:u64 = call(loan,i) {"function":"rfv_read64"}
+  _ = loan.end(loan)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  at:u64 = bit.and(both,mask)
+  size:u64 = int.shr.checked(both,shift)
+  at0:usize = int.cast(at) {"mode":"wrap"}
+  n:usize = int.cast(size) {"mode":"wrap"}
+  header:usize = const() {"value":32}
+  ext:usize = int.add.checked(at0,header)
+  ret(ext,n)
+end
+fn rprep_raw(r:readbuf,w:mutbuf,a:mutbuf,at:usize,len:usize,dst:usize,width:usize,op:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,a:mutbuf,at:usize,len:usize,dst:usize,width:usize,op:u64)
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  ctx:bool = compare.eq(op,three)
+  stmt:bool = compare.eq(op,four)
+  subject:bool = bool.or(ctx,stmt)
+  one:usize = const() {"value":1}
+  zero:usize = const() {"value":0}
+  prefix:usize = select(subject,one,zero)
+  n:usize = int.add.checked(len,prefix)
+  source:buffer,got:bool = buffer.try_new(n)
+  branch got build(r,w,a,at,len,dst,width,op,prefix,stmt,source) mem(source)
+block build(r_b:readbuf,w_b:mutbuf,a_b:mutbuf,s_b:usize,n_b:usize,d_b:usize,f_b:usize,o_b:u64,p_b:usize,stmt_b:bool,source_b:buffer)
+  written:mutbuf = borrow.mut(source_b)
+  _copy:usize = call(r_b,written,s_b,p_b,n_b) {"function":"rfc_copy"}
+  zero_b:usize = const() {"value":0}
+  one_b:u8 = const() {"value":1}
+  zero_byte:u8 = const() {"value":0}
+  subject_tag:u8 = select(stmt_b,one_b,zero_byte)
+  is_subject:bool = compare.ne(p_b,zero_b)
+  branch is_subject tag(w_b,a_b,d_b,f_b,o_b,source_b,written,subject_tag) end_write(w_b,a_b,d_b,f_b,o_b,source_b,written)
+block tag(w_t:mutbuf,a_t:mutbuf,d_t:usize,f_t:usize,o_t:u64,source_t:buffer,written_t:mutbuf,byte_t:u8)
+  z_t:usize = const() {"value":0}
+  _ = buffer.store(written_t,z_t,byte_t)
+  jump end_write(w_t,a_t,d_t,f_t,o_t,source_t,written_t)
+block end_write(w_e:mutbuf,a_e:mutbuf,d_e:usize,f_e:usize,o_e:u64,source_e:buffer,written_e:mutbuf)
+  _ = loan.end(written_e)
+  result:buffer,result_ok:bool = buffer.try_new(f_e)
+  branch result_ok execute(w_e,a_e,d_e,f_e,o_e,source_e,result) mem2(source_e,result)
+block execute(w_x:mutbuf,a_x:mutbuf,d_x:usize,f_x:usize,o_x:u64,source_x:buffer,result_x:buffer)
+  rs:readbuf = borrow.read(source_x)
+  ro:mutbuf = borrow.mut(result_x)
+  code:u32 = call(rs,ro,w_x,o_x) {"function":"rprep_dispatch"}
+  _ = loan.end(ro)
+  _ = loan.end(rs)
+  _ = owner.drop(source_x)
+  z_x:u32 = const() {"value":0}
+  ok_x:bool = compare.eq(code,z_x)
+  branch ok_x publish(a_x,d_x,f_x,result_x) refused(result_x,code)
+block publish(a_p:mutbuf,d_p:usize,f_p:usize,result_p:buffer)
+  read:readbuf = borrow.read(result_p)
+  zero_p:usize = const() {"value":0}
+  _saved:usize = call(read,a_p,zero_p,d_p,f_p) {"function":"rfc_copy"}
+  _ = loan.end(read)
+  _ = owner.drop(result_p)
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block refused(result_r:buffer,code_r:u32)
+  _ = owner.drop(result_r)
+  ret(code_r)
+block mem2(source_m:buffer,result_m:buffer)
+  _ = owner.drop(result_m)
+  jump mem(source_m)
+block mem(owner_f:buffer)
+  _ = owner.drop(owner_f)
+  no_mem:u32 = const() {"value":3}
+  ret(no_mem)
+end
+fn rprep_dispatch(r:readbuf,o:mutbuf,w:mutbuf,op:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,op:u64)
+  zero:u64 = const() {"value":0}
+  spans:bool = compare.eq(op,zero)
+  branch spans split(r,o,w) sol(r,o,w,op)
+block split(r_s:readbuf,o_s:mutbuf,w_s:mutbuf)
+  a:u32 = call(r_s,o_s,w_s) {"function":"rfbe_extract"}
+  ret(a)
+block sol(r_i:readbuf,o_i:mutbuf,w_i:mutbuf,op_i:u64)
+  one:u64 = const() {"value":1}
+  committee:bool = compare.eq(op_i,one)
+  branch committee keys(r_i,o_i,w_i) guard(r_i,o_i,w_i,op_i)
+block keys(r_k:readbuf,o_k:mutbuf,w_k:mutbuf)
+  b:u32 = call(r_k,o_k,w_k) {"function":"rcj_committee_project"}
+  ret(b)
+block guard(r_g:readbuf,o_g:mutbuf,w_g:mutbuf,op_g:u64)
+  two:u64 = const() {"value":2}
+  owner:bool = compare.eq(op_g,two)
+  branch owner certify(r_g,o_g,w_g) select_subject(r_g,o_g,w_g,op_g)
+block certify(r_c:readbuf,o_c:mutbuf,w_c:mutbuf)
+  c:u32 = call(r_c,o_c,w_c) {"function":"rcco_admit"}
+  ret(c)
+block select_subject(r_j:readbuf,o_j:mutbuf,w_j:mutbuf,op_j:u64)
+  four:u64 = const() {"value":4}
+  subject:bool = compare.le(op_j,four)
+  branch subject subject_json(r_j,o_j,w_j) certificate(r_j,o_j,w_j)
+block subject_json(r_b:readbuf,o_b:mutbuf,w_b:mutbuf)
+  d:u32 = call(r_b,o_b,w_b) {"function":"rfsj_project_subject"}
+  ret(d)
+block certificate(r_f:readbuf,o_f:mutbuf,w_f:mutbuf)
+  e:u32 = call(r_f,o_f,w_f) {"function":"rcj_project_phase"}
+  ret(e)
+end
+fn rprep_binding(w:mutbuf,a:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(w:mutbuf,a:mutbuf)
+  size:usize = const() {"value":576}
+  req:buffer,ok:bool = buffer.try_new(size)
+  branch ok stage(w,a,req) mem(req)
+block stage(w_s:mutbuf,a_s:mutbuf,req_s:buffer)
+  raw:readbuf = borrow.read(a_s)
+  packed:mutbuf = borrow.mut(req_s)
+  at0:usize = const() {"value":0}
+  width0:usize = const() {"value":8}
+  magic0:u64 = const() {"value":3544385890569047122}
+  _magic0:usize = call(packed,at0,magic0,width0) {"function":"rfv_put"}
+  from1:usize = const() {"value":1160}
+  to1:usize = const() {"value":8}
+  len1:usize = const() {"value":1}
+  _copy1:usize = call(raw,packed,from1,to1,len1) {"function":"rfc_copy"}
+  from2:usize = const() {"value":1305}
+  to2:usize = const() {"value":9}
+  len2:usize = const() {"value":1}
+  _copy2:usize = call(raw,packed,from2,to2,len2) {"function":"rfc_copy"}
+  from3:usize = const() {"value":1450}
+  to3:usize = const() {"value":10}
+  len3:usize = const() {"value":1}
+  _copy3:usize = call(raw,packed,from3,to3,len3) {"function":"rfc_copy"}
+  from4:usize = const() {"value":72}
+  to4:usize = const() {"value":16}
+  len4:usize = const() {"value":32}
+  _copy4:usize = call(raw,packed,from4,to4,len4) {"function":"rfc_copy"}
+  from5:usize = const() {"value":1128}
+  to5:usize = const() {"value":48}
+  len5:usize = const() {"value":32}
+  _copy5:usize = call(raw,packed,from5,to5,len5) {"function":"rfc_copy"}
+  from6:usize = const() {"value":48}
+  to6:usize = const() {"value":80}
+  len6:usize = const() {"value":8}
+  _copy6:usize = call(raw,packed,from6,to6,len6) {"function":"rfc_copy"}
+  from7:usize = const() {"value":1161}
+  to7:usize = const() {"value":88}
+  len7:usize = const() {"value":144}
+  _copy7:usize = call(raw,packed,from7,to7,len7) {"function":"rfc_copy"}
+  from8:usize = const() {"value":1306}
+  to8:usize = const() {"value":232}
+  len8:usize = const() {"value":144}
+  _copy8:usize = call(raw,packed,from8,to8,len8) {"function":"rfc_copy"}
+  from9:usize = const() {"value":1451}
+  to9:usize = const() {"value":376}
+  len9:usize = const() {"value":200}
+  _copy9:usize = call(raw,packed,from9,to9,len9) {"function":"rfc_copy"}
+  _ = loan.end(packed)
+  _ = loan.end(raw)
+  out_size:usize = const() {"value":64}
+  ids:buffer,have_ids:bool = buffer.try_new(out_size)
+  branch have_ids execute(w_s,a_s,req_s,ids) mem2(req_s,ids)
+block execute(w_e:mutbuf,a_e:mutbuf,req_e:buffer,ids_e:buffer)
+  r:readbuf = borrow.read(req_e)
+  o:mutbuf = borrow.mut(ids_e)
+  result:u32 = call(r,o,w_e) {"function":"rfb_bind"}
+  _ = loan.end(o)
+  _ = loan.end(r)
+  _ = owner.drop(req_e)
+  zero_e:u32 = const() {"value":0}
+  ok_e:bool = compare.eq(result,zero_e)
+  branch ok_e publish(a_e,ids_e) refused(ids_e,result)
+block publish(a_p:mutbuf,ids_p:buffer)
+  loan:readbuf = borrow.read(ids_p)
+  src:usize = const() {"value":0}
+  dst:usize = const() {"value":2227}
+  width:usize = const() {"value":64}
+  _copy:usize = call(loan,a_p,src,dst,width) {"function":"rfc_copy"}
+  _ = loan.end(loan)
+  _ = owner.drop(ids_p)
+  verified:u32 = const() {"value":0}
+  ret(verified)
+block refused(ids_r:buffer,code:u32)
+  _ = owner.drop(ids_r)
+  ret(code)
+block mem2(req_m:buffer,ids_m:buffer)
+  _ = owner.drop(ids_m)
+  jump mem(req_m)
+block mem(req_f:buffer)
+  _ = owner.drop(req_f)
+  oom:u32 = const() {"value":3}
+  ret(oom)
+end
+fn rprep_publish(o:mutbuf,a:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,a:mutbuf)
+  raw:readbuf = borrow.read(a)
+  m_at:usize = const() {"value":32}
+  a_at:usize = const() {"value":2291}
+  c_at:usize = const() {"value":8011}
+  m64:u64 = call(raw,m_at) {"function":"rfv_read64"}
+  ac:u64 = call(raw,a_at) {"function":"rfv_read64"}
+  cc:u64 = call(raw,c_at) {"function":"rfv_read64"}
+  _ = loan.end(raw)
+  limit:u64 = const() {"value":32}
+  max_m:u64 = const() {"value":1088}
+  lo_m:u64 = const() {"value":96}
+  ma:bool = compare.ge(m64,lo_m)
+  mb:bool = compare.le(m64,max_m)
+  aa:bool = compare.le(ac,limit)
+  ca:bool = compare.le(cc,limit)
+  mok:bool = bool.and(ma,mb)
+  votes:bool = bool.and(aa,ca)
+  okay:bool = bool.and(mok,votes)
+  branch okay size(o,a,m64,ac,cc) private_error()
+block size(o_s:mutbuf,a_s:mutbuf,m_s:u64,ac_s:u64,cc_s:u64)
+  stride:u64 = const() {"value":176}
+  base:u64 = const() {"value":88}
+  ap:u64 = int.mul.checked(ac_s,stride)
+  cp:u64 = int.mul.checked(cc_s,stride)
+  an64:u64 = int.add.checked(ap,base)
+  cn64:u64 = int.add.checked(cp,base)
+  an:usize = int.cast(an64) {"mode":"wrap"}
+  cn:usize = int.cast(cn64) {"mode":"wrap"}
+  mn:usize = int.cast(m_s) {"mode":"wrap"}
+  start:usize = const() {"value":96}
+  start_a:usize = int.add.checked(start,mn)
+  start_c:usize = int.add.checked(start_a,an)
+  end:usize = int.add.checked(start_c,cn)
+  capacity:usize = buffer.len(o_s)
+  enough:bool = compare.ge(capacity,end)
+  branch enough publish(o_s,a_s,m_s,an64,mn,an,cn,start_a,start_c,end) short()
+block publish(o_p:mutbuf,a_p:mutbuf,raw_m:u64,raw_a:u64,m_p:usize,a_len:usize,c_len:usize,a_out:usize,c_out:usize,used_p:usize)
+  input:readbuf = borrow.read(a_p)
+  z:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  sixtyfour:usize = const() {"value":64}
+  magic:u64 = const() {"value":3544386027739565138}
+  pins:usize = const() {"value":2227}
+  committee:usize = const() {"value":40}
+  committee_out:usize = const() {"value":96}
+  avail:usize = const() {"value":2291}
+  commit:usize = const() {"value":8011}
+  used:usize = int.sub.checked(used_p,eight)
+  used64:u64 = int.cast(used) {"mode":"wrap"}
+  tag_at:usize = call(o_p,z,used64,eight) {"function":"rfv_put"}
+  _tag:usize = call(o_p,tag_at,magic,eight) {"function":"rfv_put"}
+  pin_dst:usize = const() {"value":16}
+  _pins:usize = call(input,o_p,pins,pin_dst,sixtyfour) {"function":"rfc_copy"}
+  m_at_p:usize = const() {"value":80}
+  a_at_p:usize = call(o_p,m_at_p,raw_m,eight) {"function":"rfv_put"}
+  _availability:usize = call(o_p,a_at_p,raw_a,eight) {"function":"rfv_put"}
+  _committee:usize = call(input,o_p,committee,committee_out,m_p) {"function":"rfc_copy"}
+  _a:usize = call(input,o_p,avail,a_out,a_len) {"function":"rfc_copy"}
+  _c:usize = call(input,o_p,commit,c_out,c_len) {"function":"rfc_copy"}
+  _ = loan.end(input)
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block private_error()
+  internal:u32 = const() {"value":4}
+  ret(internal)
+block short()
+  space:u32 = const() {"value":2}
+  ret(space)
+end

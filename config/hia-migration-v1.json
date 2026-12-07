@@ -60,6 +60,37 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-raw-prepare",
+      "node_integration_complete": false,
+      "scope": "One native raw-preparation partition derives the strict committee, IDs and two phase projections. Its single published frame feeds the separate native paired verifier; not a single-call raw verifier or production authority.",
+      "source": "hia/src/consensus/release_finality_raw_prepare.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_raw_prepare.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-pair",
+      "node_integration_complete": false,
+      "scope": "Linked native availability and commit verification against one private roster and bound pins; atomic publication after both original phases pass. No Node owner or externally established trust.",
+      "source": "hia/src/consensus/release_finality_pair.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_pair.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-native-suffix-v2",
+      "node_integration_complete": false,
+      "scope": "One linked native call sequences Verified, Settlement, and Payment over a held named record and explicitly trusted private observations. Original Rust State::apply parity; no durable state, independently verified verdict, or payment authority.",
+      "source": "hia/src/service_settlement/generation_native_suffix_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_native_suffix_v2_reference.rs",
+        "hia/tests/test_settlement_generation_native_suffix_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-committee",
       "node_integration_complete": false,
       "scope": "Complete original typed Release Finality V2 committee key encoding, point/weak-key and strict order checks, full quorum inequalities and native canonical SHA-256 identity. Raw JSON admission, independently trusted provenance, durable Node ownership and production authority remain outside scope.",
@@ -5764,7 +5795,8 @@
         "service-settlement/generation-recovery-context-v3",
         "service-settlement/generation-recovery-checkpoint-v3",
         "service-settlement/task-operation-binding-v2",
-        "service-settlement/read-only-store-uri"
+        "service-settlement/read-only-store-uri",
+        "service-settlement/generation-native-suffix-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -6012,7 +6044,9 @@
         "mempool/local-pool-policy",
         "consensus/release-finality-committee",
         "consensus/release-finality-phase-assemble",
-        "consensus/release-finality-committee-owner"
+        "consensus/release-finality-committee-owner",
+        "consensus/release-finality-pair",
+        "consensus/release-finality-raw-prepare"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
@@ -6075,6 +6109,19 @@
       "tests": [
         "hia/platform/generation_sqlite_snapshot_fenced_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_snapshot_fenced_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-fenced-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native no-follow path preflight precedes actual checked SQLite insert and CAS. Verified refusal cuts, physical close, and exact original cold readback. No descriptor-pinning or production capability.",
+      "sources": [
+        "hia/platform/generation_sqlite_fenced_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_fenced_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_fenced_append_v2.py"
       ]
     },
     {

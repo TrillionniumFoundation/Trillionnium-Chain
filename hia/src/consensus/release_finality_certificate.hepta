@@ -1,5 +1,11 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_certificate_v1
-fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfc_verify_phase"}
+  ret(status)
+end
+
+fn rfc_verify_phase(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
   n:usize = buffer.len(input)
   min:usize = const() {"value":208}

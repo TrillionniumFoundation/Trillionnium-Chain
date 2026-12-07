@@ -144,3 +144,17 @@ HIA 调用里以原生前序结果驱动 Prepare → Intent → BindJob；真实
 调用里完成原始解析、严格密钥、门槛和原始摘要。
 [证书帧](../../src/consensus/RELEASE_FINALITY_PHASE_ASSEMBLE.md) 由原生生成，原始链路
 对照 Rust 并通过两阶段签名；整个 release owner 和 Node 接入仍未替换。
+
+### 第十三批：原始双阶段分区、后缀回放与检查后写入
+
+[原始准备](../../src/consensus/RELEASE_FINALITY_RAW_PREPARE.md) 一次原生调用
+解析原始输入并产出唯一帧；[双阶段验证](../../src/consensus/RELEASE_FINALITY_PAIR.md)
+在同一组固定参数下原子验证两阶段。完整单体超过钉住编译器的 128 函数限制，
+因此这是两次原生调用，不是单体 owner。没有把证明或信任检查交给测试宿主。
+
+[原生后缀](../../src/service_settlement/GENERATION_NATIVE_SUFFIX_V2.md) 用前序
+原生结果驱动 Verified → Settlement → Payment；成功与拒绝样例对照
+原有 State::apply，尚未接入外部支付、证明或持久状态 owner。
+[检查后原子写入](../../platform/generation_sqlite_fenced_append_v2/README.md)
+在四项路径检查后才启动真实 SQLite 写入，并对照原 Rust 冷重开。
+现有预检不保证跨 lstat/open 的竞争免疫。

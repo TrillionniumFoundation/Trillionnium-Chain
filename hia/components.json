@@ -34308,6 +34308,445 @@
           "rfc_copy"
         ]
       }
+    ],
+    "src/consensus/release_finality_pair.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put",
+          "rfv_read64",
+          "rfv_prefix",
+          "rfv_phase",
+          "rfv_hex32",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_decimal",
+          "rfv_eq32"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_certificate.hepta",
+        "functions": [
+          "rfc_copy",
+          "rfc_verify_phase",
+          "rfc_vote",
+          "rfc_body"
+        ]
+      },
+      {
+        "source": "src/crypto/ed25519_group.hepta",
+        "functions": [
+          "ed_compare",
+          "ed_copy",
+          "ed_fe_add",
+          "ed_fe_mul",
+          "ed_fe_pow",
+          "ed_fe_sub",
+          "ed_init",
+          "ed_is_weak",
+          "ed_load64",
+          "ed_normalize",
+          "ed_point_add",
+          "ed_point_decode",
+          "ed_point_equal",
+          "ed_point_identity",
+          "ed_scalar_compare",
+          "ed_scalar_reduce",
+          "ed_store64",
+          "ed_unpack",
+          "ed_zero"
+        ]
+      },
+      {
+        "source": "src/crypto/sha512_arena.hepta",
+        "functions": [
+          "sha512_arena",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_work_load64",
+          "sha512_work_store64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ]
+      },
+      {
+        "source": "src/crypto/ed25519_verify_joint.hepta",
+        "functions": [
+          "ed_joint_verify"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_quorum.hepta",
+        "functions": [
+          "rfq_key_less"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_verify.hepta",
+        "functions": [
+          "rfs_verifier",
+          "rfs_decode",
+          "rfs_transcript",
+          "rfs_copy32",
+          "rfs_member",
+          "rfs_order"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_phase_assemble.hepta",
+        "functions": [
+          "rfpa_assemble"
+        ]
+      }
+    ],
+    "src/consensus/release_finality_raw_prepare.hepta": [
+      {
+        "source": "src/consensus/release_finality_bundle_spans.hepta",
+        "functions": [
+          "rfbe_extract",
+          "rfbe_object"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_subject_json.hepta",
+        "functions": [
+          "rfsj_literal",
+          "rfsj_project_subject",
+          "rfsj_nibble",
+          "rfsj_hash",
+          "rfsj_number",
+          "rfsj_next"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put",
+          "rfv_hex32",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_decimal",
+          "rfv_read64",
+          "rfv_eq32"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_json.hepta",
+        "functions": [
+          "rcj_committee_project",
+          "rcr_parse",
+          "rcr_chunk",
+          "rcr_decimal",
+          "rcr_hex32",
+          "rcr_nibble",
+          "rcr_l0",
+          "rcr_l1",
+          "rcr_l2",
+          "rcr_l3",
+          "rcr_l4",
+          "rcr_l5"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_owner.hepta",
+        "functions": [
+          "rcco_admit"
+        ]
+      },
+      {
+        "source": "src/crypto/ed25519_group.hepta",
+        "functions": [
+          "ed_compare",
+          "ed_copy",
+          "ed_fe_add",
+          "ed_fe_mul",
+          "ed_fe_pow",
+          "ed_fe_sub",
+          "ed_init",
+          "ed_is_weak",
+          "ed_load64",
+          "ed_normalize",
+          "ed_point_add",
+          "ed_point_decode",
+          "ed_point_equal",
+          "ed_point_identity",
+          "ed_scalar_compare",
+          "ed_scalar_reduce",
+          "ed_store64",
+          "ed_unpack",
+          "ed_zero"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_quorum.hepta",
+        "functions": [
+          "rfq_key_less"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_keys.hepta",
+        "functions": [
+          "rck_committee_keys",
+          "rck_key"
+        ]
+      },
+      {
+        "source": "src/peer_lease/values.hepta",
+        "functions": [
+          "pl_hash",
+          "pl_be"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_compress",
+          "tr_sha_rotr",
+          "tr_get",
+          "tr_put"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_identity.hepta",
+        "functions": [
+          "rci_committee_identity",
+          "rci_num",
+          "rci_encode",
+          "rci_l0",
+          "rci_l1",
+          "rci_l2",
+          "rci_l3",
+          "rci_l4",
+          "rci_l5",
+          "rci_quote",
+          "rci_comma"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_certificate.hepta",
+        "functions": [
+          "rfc_copy"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_bindings.hepta",
+        "functions": [
+          "rfb_bind",
+          "rfb_context_equal",
+          "rfb_hash",
+          "rfb_digest_eq",
+          "rfb_copy32",
+          "rfb_c0",
+          "rfb_c1",
+          "rfb_c2",
+          "rfb_c3",
+          "rfb_c4",
+          "rfb_c5",
+          "rfb_c6",
+          "rfb_s0",
+          "rfb_s1",
+          "rfb_s2",
+          "rfb_s3",
+          "rfb_s4",
+          "rfb_s5",
+          "rfb_s6",
+          "rfb_s7",
+          "rfb_s8",
+          "rfb_s9",
+          "rfb_stage_id",
+          "rfb_context",
+          "rfb_statement"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_certificate_json.hepta",
+        "functions": [
+          "rcj_project_phase",
+          "rcj_parse",
+          "rcj_body",
+          "rcj_row",
+          "rcj_phase",
+          "rcj_signature",
+          "rcj_open",
+          "rcj_votes",
+          "rcj_end",
+          "rcj_comma",
+          "rcj_ctx",
+          "rcj_phase_label",
+          "rcj_value",
+          "rcj_view",
+          "rcj_close",
+          "rcj_available",
+          "rcj_commit",
+          "rcj_sigh",
+          "rcj_signer"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_native_suffix_v2.hepta": [
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_span",
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read",
+          "tr_put"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_equal",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta",
+        "functions": [
+          "grv_verified"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta",
+        "functions": [
+          "grs_settlement"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta",
+        "functions": [
+          "grpay_payment"
+        ]
+      }
+    ],
+    "platform/generation_sqlite_fenced_append_v2/append.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_issue",
+          "gso_handle",
+          "gso_status"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_append_v2/append.hepta",
+        "functions": [
+          "gsa_responses",
+          "gsa_req2",
+          "gsa_req3",
+          "gsa_req4",
+          "gsa_req5",
+          "gsa_req6",
+          "gsa_req7",
+          "gsa_req8",
+          "gsa_req9",
+          "gsa_req10",
+          "gsa_req11",
+          "gsa_req12",
+          "gsa_req13",
+          "gsa_req14",
+          "gsa_req15",
+          "gsa_req16",
+          "gsa_req17",
+          "gsa_req18",
+          "gsa_req19",
+          "gsa_req20",
+          "gsa_req21",
+          "gsa_req22",
+          "gsa_req23",
+          "gsa_req24",
+          "gsa_req25",
+          "gsa_req26",
+          "gsa_req27",
+          "gsa_req28",
+          "gsa_req29",
+          "gsa_req30",
+          "gsa_req31",
+          "gsa_req32",
+          "gsa_req33",
+          "gsa_req34"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/state_import/export_row_validate.hepta",
+        "functions": [
+          "r_digest_match"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_span",
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_checked_append_v2/append.hepta",
+        "functions": [
+          "gca_proof",
+          "gca_borsh"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "functions": [
+          "gsp_issue"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

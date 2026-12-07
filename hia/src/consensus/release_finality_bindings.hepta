@@ -1,5 +1,11 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_bindings_v1
-fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfb_bind"}
+  ret(status)
+end
+
+fn rfb_bind(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
   n:usize = buffer.len(input)
   width:usize = const() {"value":576}

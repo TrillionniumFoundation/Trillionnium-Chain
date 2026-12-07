@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_bundle_spans_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfbe_extract"}
+  ret(status)
+end
+
+fn rfbe_extract(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   length:usize = buffer.len(r)
   lower:usize = const() {"value":2}
   upper:usize = const() {"value":32768}

@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_phase_assemble_v1
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfpa_assemble"}
+  ret(status)
+end
+
+fn rfpa_assemble(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   lo:usize = const() {"value":272}
   hi:usize = const() {"value":6896}

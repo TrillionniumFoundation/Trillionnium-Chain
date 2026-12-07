@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_certificate_json
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rcj_project_phase"}
+  ret(status)
+end
+
+fn rcj_project_phase(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   cap:usize = buffer.len(w)
   max:usize = const() {"value":2097152}

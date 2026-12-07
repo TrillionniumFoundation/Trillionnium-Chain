@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_subject_json_v1
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfsj_project_subject"}
+  ret(status)
+end
+
+fn rfsj_project_subject(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   min:usize = const() {"value":2}
   max:usize = const() {"value":769}
