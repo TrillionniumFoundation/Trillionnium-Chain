@@ -1,0 +1,149 @@
+{
+  "comparison_base": "b008799dfd1ee37239439498274dd18f229856e3",
+  "export_method": "git show exact immutable commit for every source; git diff exact commits; no working-tree contents",
+  "files": [
+    {
+      "bytes": 17714,
+      "diff_bytes": 948,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs.diff",
+      "diff_sha256": "f019e185758e36a12857702eb337e9ec6bf443138bb057c41dc7252adf05340c",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "git_blob": "6655f7971af6dc1cfbcc248f752cf734d4a5b0e2",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "dea1ea99a7bb8e2e25e4d283c8470a8c7779ce948911d7aa24f7edb451108ccd"
+    },
+    {
+      "bytes": 29612,
+      "diff_bytes": 5333,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs.diff",
+      "diff_sha256": "cf7ea4ad1fa63ca3fa5182c2545ee82d47e4e1d937c7987b220ed6c55e8ed9b2",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "git_blob": "e9eae93a415632378063ad61ce0fd00120a57ae0",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "sha256": "812b4499544f08b1931e9687859f93570c94703674cdb222bfdc64b2032297fe"
+    },
+    {
+      "bytes": 353,
+      "diff_bytes": 6773,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs.diff",
+      "diff_sha256": "b56b5dc0cc4f56df4c4de20026ca9ae8b86a7b63b9aa7ce64a5bd52e5f709f3c",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+      "git_blob": "f019780468893b7be5bf9e87f918f09a84685932",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+      "sha256": "d2c59c9e066e69b41fa639b837da80d97b0bbc201a9af9ce6ea45b9df059a63f"
+    },
+    {
+      "bytes": 5883,
+      "diff_bytes": 6397,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs.diff",
+      "diff_sha256": "c3a48579bb6d66dcd33f61407f231abebfd1c2dc6cd17a985820ea411ca791cb",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs",
+      "git_blob": "0598216cf069a01cacea8f74a5f4b00e66e7b4f5",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs",
+      "sha256": "c0e20b2ae38a50ac71e91f1eb91d20700fa5bf93abfdd4c096da51ae4e329f00"
+    },
+    {
+      "bytes": 30289,
+      "diff_bytes": 31487,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs.diff",
+      "diff_sha256": "3d7a29b918d6638cdfc53a579169372fff17e3207cd958a755881998daaa9a5b",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
+      "git_blob": "de9fd06e16c69459a7465ebeafd28ba18e2d98a7",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
+      "sha256": "587e3693b5ac8e0888eb00c0986042e37f82b6bd22a76b695f1a15e79c716e8a"
+    },
+    {
+      "bytes": 3578,
+      "diff_bytes": 3966,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_bridge.py.diff",
+      "diff_sha256": "3849e5cde98687261b9347bc796ea7b90fa6c265ed4e34596d2a621d5ad7be99",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_bridge.py",
+      "git_blob": "837cc9633d5c3c556750c9fb6385820c8a8d5c8a",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_bridge.py",
+      "sha256": "843724c96c788b1a58c474bc67e6f1907ff3b456686a09805143a8380f9bfd59"
+    },
+    {
+      "bytes": 5498,
+      "diff_bytes": 5990,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_tests.rs.diff",
+      "diff_sha256": "f313186faf5ea791b8cde8e76d49e4dde6c94a28d8c57dc01c2f391be103ef88",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_tests.rs",
+      "git_blob": "2d12e1886e7ac0e24c0757bfff06472a89a45112",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_tests.rs",
+      "sha256": "755fc095b789976a0ab4cd3add83f2405193363d0da1cf038c2448468a7bb114"
+    },
+    {
+      "bytes": 6371,
+      "diff_bytes": 6876,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs.diff",
+      "diff_sha256": "dc1ec63ec1d6e10ac179bd25f0fd367483d92ba5ccb03b528db7e10613c6e7bc",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs",
+      "git_blob": "dea6dc547fd4e55bc07897819b012c3ab0c5111d",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs",
+      "sha256": "dcec9c203175944ecdf4f3bfd6178928fbb659857f2c71575c03f1260b1a1d98"
+    },
+    {
+      "bytes": 15780,
+      "diff_bytes": 16486,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs.diff",
+      "diff_sha256": "ea926e3284ced5f86e970bf09b80717be8bb9cc3ef2b9bb0d514b631086b74b6",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+      "git_blob": "8f943b783f3fe1fc5d622008281de99eec8fe93f",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+      "sha256": "ea04e9649d4bd6c2a4978e5169ecc8562a83b5644d3a39fc2edd1054b851cd9c"
+    },
+    {
+      "bytes": 11043,
+      "diff_bytes": 11480,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md.diff",
+      "diff_sha256": "511217cd56732fd536901d7c1479bdd36413ab93ae1f58e606015a464533e62d",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "git_blob": "b516ef6d9d421c6434a61d94b51259b502f97055",
+      "path": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "sha256": "16e2c1afa4a45e31f5f8922820bb2b6359da3d3fbddd40b2c4690c7845409fbd"
+    },
+    {
+      "bytes": 498813,
+      "diff_bytes": 2775,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs.diff",
+      "diff_sha256": "f072662a570345da36b5e18ef83e5880e69d4e710e9212decaef2b7240d531d2",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "git_blob": "5610f0a48ffc2f447eeccffb6de157f298fe26d6",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "4a7cfd5c664d00b16924ed925a50d8c9d48086a38f489e194cafde9720837487"
+    },
+    {
+      "bytes": 30047,
+      "diff_bytes": 1494,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/config/pon/pq-corpus-current-source-v2.json.diff",
+      "diff_sha256": "e68957026afdcf15d2e435885fb7f7d5151819ee9932d57e70b638e9ad252a7c",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/config/pon/pq-corpus-current-source-v2.json",
+      "git_blob": "7d293649cc77b2ae81ec515e6313fe8bddecbc54",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "18a811474d614539fc8f9389c51edbc6be2bd6f4dcada4daa4f7342fc97ce904"
+    },
+    {
+      "bytes": 17471,
+      "diff_bytes": 985,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/scripts/ci/pq_corpus_current_v2.py.diff",
+      "diff_sha256": "de60cafe40e323ec712279de931427a8e07bb6662abfa0e810287160da121cb3",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/scripts/ci/pq_corpus_current_v2.py",
+      "git_blob": "63f07cf5ec27fd27970e386a67c8f6d2ba244de5",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "14b1c0af9f383d812dd79f0d75706bdfec6ef69908b81264ec40f650ee0e1046"
+    },
+    {
+      "bytes": 1277,
+      "diff_bytes": 1599,
+      "diff_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/diff/evidence/native-hepta-live-owned-target-20261207-5ff3/CANDIDATE.json.diff",
+      "diff_sha256": "d0b61ced97d974593dde41956d19bd535a51be9ce0c89f463bae5c85bb54ade8",
+      "exported_path": "/home/qq/hepta-chain-join-5ff3/stage6/live/source-export-1a51/source/evidence/native-hepta-live-owned-target-20261207-5ff3/CANDIDATE.json",
+      "git_blob": "7bea9929480de3c91bdaefd82ba06aa39b68caa2",
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/CANDIDATE.json",
+      "sha256": "3a98c597df2e9d7f0e74ef08de092e98ad27c48b95bf95b31f3b4b27e0cd2dae"
+    }
+  ],
+  "scope": "native unit tests, strict Clippy and actual ELF build passed; external live execution pending after original hardlink refusal",
+  "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+  "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca"
+}

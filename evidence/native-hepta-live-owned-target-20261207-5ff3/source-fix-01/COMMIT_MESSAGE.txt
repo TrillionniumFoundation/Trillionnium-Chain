@@ -1,0 +1,6 @@
+fix(chain): convert development driver wire and hex errors explicitly
+
+Preserve the first actual compile failure. Convert WireError through Debug
+and hex/key parsing through explicit strings at the development driver only.
+No owner, kernel cap, journal, fixed worker or permission behavior changes.
+Execution remains pending on this follow-up source.

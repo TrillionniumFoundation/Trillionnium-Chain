@@ -1,0 +1,67 @@
+{
+  "actual_owned_native_invocations": 5,
+  "all_expected_outcomes_observed": true,
+  "commands": 24,
+  "elf": {
+    "bytes": 13038592,
+    "deployed_nlink": 1,
+    "no_source_or_gate_change": true,
+    "path": "/home/qq/hepta-chain-join-5ff3/stage6/live/deployment-attempt-01/hepta-head-owned-target",
+    "profile": "test; debug0; incremental0; jobs2",
+    "same_exact_elf_bytes": true,
+    "sha256": "5c72647b6d9f69a84d6c867ca06faa98be552021bcb575cc8693467cde66f916",
+    "source_build_artifact": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_owned_target",
+    "source_build_nlink": 2,
+    "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+    "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca"
+  },
+  "harness_failure_preserved": "whole target directory snapshot preceded a read-only WAL-mode SQLite open; separate read control reproduced sidecars without changing database bytes; continuation used actual original fresh checkpoint and owner file hashes",
+  "normal_live_prediction": true,
+  "normal_raw_wait4_cpu_ns": 85840000,
+  "normal_raw_wall_ns": 134659677,
+  "normal_synthetic_declared_grade_delta": 1,
+  "restored_node_m12_original_begin": "New",
+  "retained_target_refused_redispatch_after_node_m12_restore": true,
+  "same_uid_owner_configuration_rehashed_different_executable_refused": true,
+  "schema": "trnm-hepta-head-live-owned-experiment-v1",
+  "scope": "Actual fixed native execution joined to local target once fence and real Node/M12 begin. Historical native artifacts/synthetic declared labels. No current Evaluation owner, independent usefulness, full cost, adoption or settlement.",
+  "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+  "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca",
+  "source_unchanged": true,
+  "synthetic_valid_metadata_actual_numerical_refusal_once": true,
+  "three_fresh_process_crash_controls": [
+    {
+      "actual_exit": 77,
+      "actual_owned_attempts": 0,
+      "checkpoint": {
+        "root": "0501a9f8e1e50eca5ada34ee9b2794b86949c7c4818676ae7a772117a2ebd2c8",
+        "sequence": 2
+      },
+      "no_new_attempt_or_owner_file": true,
+      "phase": "running",
+      "recovery_phase": "running_unresolved"
+    },
+    {
+      "actual_exit": 77,
+      "actual_owned_attempts": 1,
+      "checkpoint": {
+        "root": "dcb39361cfeaf7ce9cff7d738b3bf90c1c4274d643e9b9300bce31f3b3668bbf",
+        "sequence": 2
+      },
+      "no_new_attempt_or_owner_file": true,
+      "phase": "computed",
+      "recovery_phase": "running_unresolved"
+    },
+    {
+      "actual_exit": 77,
+      "actual_owned_attempts": 1,
+      "checkpoint": {
+        "root": "6c62f8574b114205c812ee4ca581f15ce5fd1ff4e9c5eca065939660e0d18127",
+        "sequence": 3
+      },
+      "no_new_attempt_or_owner_file": true,
+      "phase": "complete",
+      "recovery_phase": "complete"
+    }
+  ]
+}

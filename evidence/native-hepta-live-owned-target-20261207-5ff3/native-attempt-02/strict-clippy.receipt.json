@@ -1,0 +1,30 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_target",
+    "--example",
+    "hepta_head_process",
+    "--example",
+    "hepta_head_owned_target",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "elapsed_seconds": 1.265557840000838,
+  "exit_code": 101,
+  "finished_utc": "2026-12-07T05:31:33.111603+00:00",
+  "log_bytes": 2566,
+  "log_sha256": "5062d8611f4b8ad85d3569d8264f100dc8d2b96179f577e313d8079b7b99f650",
+  "source_head": "c22d4142c181714a7ffacced2f5a2889e6c667f1",
+  "started_utc": "2026-12-07T05:31:31.846022+00:00",
+  "timed_out": false
+}

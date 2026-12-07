@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "16e2c1afa4a45e31f5f8922820bb2b6359da3d3fbddd40b2c4690c7845409fbd",
+      "target": "../../docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md"
+    },
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "64f2e66887e52f4dccb31916892b313b84dca0845635ac63af9b3125dcd280fd",
+      "target": "native-attempt-03/native-tests.log"
+    },
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "5b314164c34a2496c60a53c96998a9b44145c8e3ae2e8fac5c4325cae67e0690",
+      "target": "native-attempt-03/strict-clippy.log"
+    },
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "ffe510dc91045226bc567cfaa8f84f546a3245b9f267230c9abcd5bec04a76f4",
+      "target": "native-attempt-03/binary-build.log"
+    },
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "16317039b26d330582dcfdc6934ce7c3c3704c8f4d169c2e2a0f087daa37f449",
+      "target": "owned-attempt-02/SUMMARY.json"
+    },
+    {
+      "document": "evidence/native-hepta-live-owned-target-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "dbc879d200711398fb487cc823a52739cdda250f9143c110a69c70390297a881",
+      "target": "owned-attempt-02/receipts.json"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "method": "primary documentation opened during implementation",
+      "target": "https://man7.org/linux/man-pages/man5/proc_pid_exe.5.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "method": "primary documentation opened during implementation",
+      "target": "https://man7.org/linux/man-pages/man2/poll.2.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "method": "primary documentation opened during implementation",
+      "target": "https://docs.python.org/3/using/cmdline.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+      "method": "primary documentation opened during implementation",
+      "target": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+    }
+  ]
+}

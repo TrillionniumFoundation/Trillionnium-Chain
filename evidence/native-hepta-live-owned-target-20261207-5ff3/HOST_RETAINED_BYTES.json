@@ -1,0 +1,38 @@
+{
+  "built_elf": {
+    "bytes": 13038592,
+    "path": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_owned_target",
+    "profile": "test; debug0; incremental0; jobs2",
+    "sha256": "5c72647b6d9f69a84d6c867ca06faa98be552021bcb575cc8693467cde66f916",
+    "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+    "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca"
+  },
+  "deployed_elf": {
+    "bytes": 13038592,
+    "deployed_nlink": 1,
+    "no_source_or_gate_change": true,
+    "path": "/home/qq/hepta-chain-join-5ff3/stage6/live/deployment-attempt-01/hepta-head-owned-target",
+    "profile": "test; debug0; incremental0; jobs2",
+    "same_exact_elf_bytes": true,
+    "sha256": "5c72647b6d9f69a84d6c867ca06faa98be552021bcb575cc8693467cde66f916",
+    "source_build_artifact": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_owned_target",
+    "source_build_nlink": 2,
+    "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+    "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca"
+  },
+  "files": [
+    {
+      "bytes": 697076,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage6/live/verification-attempt-01/cargo-metadata.raw.json",
+      "reason": "complete resolve/workspace graph exactly represented by retained parent",
+      "relative_path": "verification-attempt-01/cargo-metadata.raw.json",
+      "sha256": "f0ae0489d50c5962faaffbf9e3c959131c98762792f953e867fc869a295bc392"
+    }
+  ],
+  "original_source_bundle": {
+    "bytes": 707665,
+    "path": "/home/qq/hepta-chain-join-5ff3/stage6/live/SOURCE_BUNDLE.json",
+    "reason": "Exact original/follow-up source trees preserved in original Git history bundle; current source in repository.",
+    "sha256": "6d38135880a03db322dae071d2728aef39c51a55c8bb0bf611fa86ef08583edb"
+  }
+}

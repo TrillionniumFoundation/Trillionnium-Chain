@@ -1,0 +1,6 @@
+refactor(chain): keep owned target variants compact without lint exceptions
+
+Box the process observation and private fixed owner to satisfy strict Clippy
+large-enum checks. Preserve ownership, one-use consumption and wire bytes.
+Keep the actual passing native run and failed Clippy log from the parent.
+Execution remains pending on this immutable follow-up source.

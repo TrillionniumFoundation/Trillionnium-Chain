@@ -1,0 +1,62 @@
+diff --git a/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs b/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs
+index 0506f09..8f943b7 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs
+@@ -223,17 +223,21 @@ mod driver {
+                 contract: terms.clone(),
+             }
+             .encode()
+-            .map_err(|e| e.to_string())?,
++            .map_err(|e| format!("{e:?}"))?,
+             signature: [0; 64],
+         };
+-        let key =
+-            signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY", &[&0u64.to_le_bytes()])))?;
+-        envelope.signature = hex::decode(sign_hex(&key, &envelope.signing_digest()?))?
+-            .try_into()
+-            .map_err(|_| "HEAD_PROBE_SIGNATURE")?;
++        let key = signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY", &[&0u64.to_le_bytes()])))
++            .map_err(|e| e.to_string())?;
++        envelope.signature = hex::decode(sign_hex(
++            &key,
++            &envelope.signing_digest().map_err(|e| format!("{e:?}"))?,
++        ))
++        .map_err(|e| e.to_string())?
++        .try_into()
++        .map_err(|_| "HEAD_PROBE_SIGNATURE")?;
+         let packet = node.make_consensus_maintenance(
+             s.genesis(),
+-            vec![envelope.encode()?],
++            vec![envelope.encode().map_err(|e| format!("{e:?}"))?],
+             public(3)?,
+             11,
+             4096,
+@@ -284,8 +288,10 @@ mod driver {
+         let r = record(root)?;
+         let input = Inputs::from(&root.join("inputs"))?;
+         need(sha(&input.worker) == r.worker_sha256, "HEAD_PROBE_WORKER")?;
+-        let binding = NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?)
+-            .map_err(|e| e.to_string())?;
++        let binding = NativeTaskOperationBindingV2::decode(
++            &hex::decode(&r.binding_hex).map_err(|e| e.to_string())?,
++        )
++        .map_err(|e| e.to_string())?;
+         let mut node = Node::open_with_authenticated_state(&root.join("node"), settings()?, 1)?;
+         let mut operations =
+             NativeTaskOperationStoreV2::open(&root.join("operation.sqlite"), config()?)
+@@ -360,13 +366,13 @@ mod driver {
+             Some("run") if a.len()==3 || a.len()==7=>run(Path::new(&a[1]),&a[2],&a[3..]),
+             Some("inspect") if a.len()==2=>{
+                 let root=Path::new(&a[1]);let r=record(root)?;
+-                let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?).map_err(|e|e.to_string())?;
++                let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex).map_err(|e| e.to_string())?).map_err(|e|e.to_string())?;
+                 let target=HeadTarget::open_existing(&root.join("target"),config()?,r.target_id)?;
+                 println!("{}",serde_json::to_string(&target.observe(b.operation,None)?)?);Ok(())
+             },
+             Some("control-begin") if a.len()==2=>{
+                 let root=Path::new(&a[1]);let r=record(root)?;
+-                let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?).map_err(|e|e.to_string())?;
++                let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex).map_err(|e| e.to_string())?).map_err(|e|e.to_string())?;
+                 let mut node=Node::open_with_authenticated_state(&root.join("node"),settings()?,1)?;
+                 let mut operations=NativeTaskOperationStoreV2::open(&root.join("operation.sqlite"),config()?).map_err(|e|e.to_string())?;
+                 operations.reserve(&mut node,b.clone()).map_err(|e|e.to_string())?;

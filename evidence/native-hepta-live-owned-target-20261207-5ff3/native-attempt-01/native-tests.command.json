@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_target",
+    "--example",
+    "hepta_head_process",
+    "--example",
+    "hepta_head_owned_target",
+    "--",
+    "--nocapture"
+  ],
+  "source_head": "d06d1b78ae421735e90eb6cac7c7b8eb54da6c0e",
+  "started_utc": "2026-12-07T05:28:37.854745+00:00"
+}

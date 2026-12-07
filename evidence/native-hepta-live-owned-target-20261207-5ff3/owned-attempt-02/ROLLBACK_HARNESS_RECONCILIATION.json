@@ -1,0 +1,46 @@
+{
+  "current_m12_exact_backup_bytes": true,
+  "current_node_exact_backup_bytes": true,
+  "native_worker_reexecuted_to_resolve": false,
+  "original_pre_read_snapshot": "not persisted; not recreated or claimed recovered",
+  "original_whole_directory_assertion": "FAILED_AND_RETAINED",
+  "read_control": {
+    "after_explicit_close": {
+      "target.sqlite": {
+        "bytes": 20480,
+        "sha256": "09184ccc484df40be8030455607ef81f4ba26269097dd167926ea254cbfb8fd9"
+      },
+      "target.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      "target.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "after_read": {
+      "target.sqlite": {
+        "bytes": 20480,
+        "sha256": "09184ccc484df40be8030455607ef81f4ba26269097dd167926ea254cbfb8fd9"
+      },
+      "target.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      "target.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "before": {
+      "target.sqlite": {
+        "bytes": 20480,
+        "sha256": "09184ccc484df40be8030455607ef81f4ba26269097dd167926ea254cbfb8fd9"
+      }
+    },
+    "main_database_exact_bytes_unchanged": true
+  },
+  "replacement_invariant": "actual original fresh checkpoint equals target owner inspect after Node/M12 restoration, and actual owner files remain unchanged across cold reentry",
+  "source_changed": false
+}
