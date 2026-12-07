@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-committee-wire",
+      "node_integration_complete": false,
+      "scope": "Strict original raw canonical committee JSON admission, exact document-span isolation, native key/quorum checks and original committee identity derivation with atomic 88-byte output. Original Rust acceptance and successful values are matched; raw syntax and encoding failures use the documented local rejection code. Independent pin provenance, live Node authority and durable activation remain open.",
+      "source": "hia/src/consensus/release_finality_committee_wire.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_committee_wire_reference.rs",
+        "hia/tests/test_release_finality_committee_wire.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-replay-dispatch-v2",
       "node_integration_complete": false,
       "scope": "Single native dispatcher decodes actual raw Borsh Generation Journal V2 events, preserves all eight projected state bits, invokes the unchanged original reducers and returns candidate spans in the immutable request coordinate domain. Continuous original-reference histories and actual allocation failure paths are verified. Caller-supplied record projections remain inputs; durable SQLite ownership, trusted provenance and complete Node recovery remain open.",
@@ -6083,7 +6094,8 @@
         "consensus/release-finality-committee-owner",
         "consensus/release-finality-pair",
         "consensus/release-finality-raw-prepare",
-        "consensus/release-finality-bundle"
+        "consensus/release-finality-bundle",
+        "consensus/release-finality-committee-wire"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

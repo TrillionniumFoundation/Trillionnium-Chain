@@ -1,5 +1,102 @@
 {
   "includes": {
+    "src/consensus/release_finality_committee_wire.hepta": [
+      {
+        "source": "src/consensus/release_finality_bindings.hepta",
+        "functions": [
+          "rfb_copy32",
+          "rfb_hash"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_quorum.hepta",
+        "functions": [
+          "rfq_key_less"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_decimal",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_hex32",
+          "rfv_put",
+          "rfv_read64"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_verify.hepta",
+        "functions": [
+          "rfs_copy32"
+        ]
+      },
+      {
+        "source": "src/crypto/ed25519_group.hepta",
+        "functions": [
+          "ed_compare",
+          "ed_copy",
+          "ed_fe_add",
+          "ed_fe_mul",
+          "ed_fe_pow",
+          "ed_fe_sub",
+          "ed_init",
+          "ed_is_weak",
+          "ed_load64",
+          "ed_normalize",
+          "ed_point_add",
+          "ed_point_decode",
+          "ed_store64",
+          "ed_unpack",
+          "ed_zero"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_init"
+        ]
+      },
+      {
+        "source": "src/peer_lease/values.hepta",
+        "functions": [
+          "pl_be",
+          "pl_hash"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee.hepta",
+        "functions": [
+          "rfm_validate",
+          "rfm_canonical",
+          "rfm_literal0",
+          "rfm_literal1",
+          "rfm_literal2",
+          "rfm_literal3",
+          "rfm_literal4",
+          "rfm_literal5"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_json.hepta",
+        "functions": [
+          "rcr_parse",
+          "rcr_chunk",
+          "rcr_decimal",
+          "rcr_hex32",
+          "rcr_nibble",
+          "rcr_l0",
+          "rcr_l1",
+          "rcr_l2",
+          "rcr_l3",
+          "rcr_l4",
+          "rcr_l5"
+        ]
+      }
+    ],
     "src/service_settlement/generation_replay_dispatch_v2.hepta": [
       {
         "source": "src/service_settlement/generation_replay_prepare_v2.hepta",

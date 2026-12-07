@@ -162,6 +162,7 @@ def sources():
     # Complete native committee admission and derived identity.
     paths += [ROOT / "hia/src/service_settlement/GENERATION_REPLAY_DISPATCH_V2.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_BUNDLE.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_COMMITTEE_WIRE.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_COMMITTEE.md"]
     # M08 vote verification and M12 Borsh/reducer share the exact original inputs.
     paths += [ROOT / "trillionnium/crates/trnm-pon-node/tests/fixtures/release-finality-v2/committee.json",
