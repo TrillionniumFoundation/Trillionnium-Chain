@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "push",
+    "--porcelain",
+    "origin",
+    "e40ea8da9fd1ee83d8c886fdbbd2ad6f4433e16d:refs/heads/feature/chain-hepta-head-target-once-20261207-5ff3"
+  ],
+  "exit_code": 128,
+  "output": "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n",
+  "seconds": 3.236525606829673
+}

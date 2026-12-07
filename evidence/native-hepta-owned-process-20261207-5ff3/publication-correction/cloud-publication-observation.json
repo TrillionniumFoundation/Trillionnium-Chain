@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "push",
+    "--porcelain",
+    "origin",
+    "HEAD:refs/heads/feature/chain-hepta-head-target-once-20261207-5ff3"
+  ],
+  "credentials_changed": false,
+  "exit_code": 128,
+  "following_payload_preparation": "Cloud exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s. Actual process creation was not confirmed. No cloud successful push was observed.",
+  "observed_error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n",
+  "remote_ref_changed_by_failed_command": false,
+  "scope": "Transcription of observed cloud tool result; not a newly generated command log."
+}

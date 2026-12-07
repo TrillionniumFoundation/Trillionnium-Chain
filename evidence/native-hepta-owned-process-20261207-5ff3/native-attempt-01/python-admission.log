@@ -1,0 +1,12 @@
+test_authority_labels_and_alternate_program_fields_cannot_enter_request (__main__.Admission.test_authority_labels_and_alternate_program_fields_cannot_enter_request) ... ok
+test_bool_is_not_a_digest_byte (__main__.Admission.test_bool_is_not_a_digest_byte) ... ok
+test_changed_or_redirected_materials_are_refused_before_any_owner_launch (__main__.Admission.test_changed_or_redirected_materials_are_refused_before_any_owner_launch) ... ok
+test_duplicate_nonfinite_and_noncanonical_json_refuse_even_when_rehashed (__main__.Admission.test_duplicate_nonfinite_and_noncanonical_json_refuse_even_when_rehashed) ... ok
+test_existing_output_is_not_a_fresh_attempt (__main__.Admission.test_existing_output_is_not_a_fresh_attempt) ... ok
+test_labels_and_nested_objects_are_not_workload_wire_fields (__main__.Admission.test_labels_and_nested_objects_are_not_workload_wire_fields) ... ok
+test_numeric_identity_aliases_and_disabled_limits_refuse_before_job (__main__.Admission.test_numeric_identity_aliases_and_disabled_limits_refuse_before_job) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.093s
+
+OK

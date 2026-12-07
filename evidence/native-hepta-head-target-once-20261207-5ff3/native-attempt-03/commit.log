@@ -1,0 +1,7 @@
+[feature/chain-hepta-head-target-once-20261207-5ff3 193664c] feat(chain): checkpoint local native head target once fence
+ 9 files changed, 1968 insertions(+), 14 deletions(-)
+ create mode 100644 docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md
+ create mode 100644 evidence/native-hepta-head-target-once-20261207-5ff3/CANDIDATE.json
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs

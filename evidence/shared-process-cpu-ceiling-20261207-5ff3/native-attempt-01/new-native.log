@@ -1,0 +1,14 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized] target(s) in 1m 17s
+     Running tests/native_process_cpu_ceiling.rs (/home/qq/hepta-chain-join-5ff3/target/debug/deps/native_process_cpu_ceiling-df0c045fa6d163f6)
+
+running 3 tests
+test inherited_limit_child ... ignored, called explicitly in a fresh disposable process by inherited_limit_is_not_renewed
+test invalid_public_limits_cannot_turn_into_an_unlimited_or_mutated_process ... ok
+actual shared-limit child exit=ExitStatus(unix_wait_status(0))
+actual-shared-cpu-readback seconds=1 requested=30 reentry=30 core=0
+
+test inherited_limit_is_not_renewed ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,7 @@
+[feature/chain-hepta-owned-process-20261207-5ff3 d08a062] feat(chain): checkpoint fixed owned native head process
+ 8 files changed, 1036 insertions(+), 5 deletions(-)
+ create mode 100644 docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md
+ create mode 100644 evidence/native-hepta-owned-process-20261207-5ff3/CANDIDATE.json
+ create mode 100644 scripts/dev_hepta_head_owned.py
+ create mode 100644 scripts/test_dev_hepta_head_owned.py
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs

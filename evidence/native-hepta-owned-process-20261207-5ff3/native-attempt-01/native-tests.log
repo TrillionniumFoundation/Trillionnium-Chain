@@ -1,0 +1,28 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized] target(s) in 3.10s
+     Running unittests examples/hepta_head_process.rs (/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_process-52522b1b30619623)
+
+running 20 tests
+test hepta_cell_head_v1::tests::dense_artifact_does_not_enter_existing_integer_families ... ok
+test hepta_cell_head_v1::tests::successful_replay_accepts_zero_gain_without_creating_useful_work_evidence ... ok
+test hepta_cell_head_v1::tests::original_producer_bytes_replay_all_six_exact_q24_predictions ... ok
+test hepta_cell_head_v1::tests::independently_pinned_contract_and_artifact_replacements_are_refused ... ok
+test hepta_head_grading::tests::declared_action_rule_has_stable_ties_and_explicit_abstention ... ok
+test tests::cpu_argument_cannot_alias_or_disable_the_explicit_envelope ... ok
+test hepta_head_grading::tests::labels_and_permission_flags_are_not_worker_or_grader_wire_fields ... ok
+test hepta_head_grading::tests::grader_rejects_nan_float_bool_duplicate_and_noncanonical_identity ... ok
+test hepta_cell_head_v1::tests::original_codec_refuses_ambiguous_json_even_with_new_outer_byte_pin ... ok
+test hepta_head_grading::tests::label_separation_and_exact_native_action_counts ... ok
+test hepta_cell_head_v1::tests::parent_generation_coordinates_and_frozen_rows_are_algebraically_checked ... ok
+test hepta_head_grading::tests::worker_checks_exact_panel_schedule_and_repeated_effective_inputs ... ok
+test hepta_head_grading::tests::known_exposure_cannot_be_presented_as_new_future_input ... ok
+test hepta_head_grading::tests::zero_negative_and_retention_regression_remain_plain_observations ... ok
+test hepta_cell_head_v1::tests::input_admission_and_outputs_fail_without_clipping_or_error_to_zero ... ok
+test hepta_head_grading::tests::frozen_pair_generation_action_order_and_rule_cannot_be_retyped ... ok
+test hepta_head_grading::tests::retained_label_pin_prevents_candidate_side_label_replacement ... ok
+test hepta_head_grading::tests::grader_cannot_reassign_panels_rows_or_input_identities_even_if_rehashed ... ok
+test tests::workload_paths_refuse_links_special_files_and_oversized_bytes ... ok
+test hepta_cell_head_v1::tests::head_bounds_and_parameter_digest_survive_rehashed_transport ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
