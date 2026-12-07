@@ -1,0 +1,305 @@
+{
+  "profile": "trnm-hepta-cell-head-pair-replay-v1/result",
+  "contract_sha256": [
+    176,
+    50,
+    13,
+    185,
+    183,
+    105,
+    128,
+    2,
+    248,
+    51,
+    168,
+    234,
+    102,
+    180,
+    168,
+    91,
+    221,
+    132,
+    104,
+    54,
+    183,
+    120,
+    146,
+    182,
+    132,
+    141,
+    142,
+    119,
+    125,
+    194,
+    245,
+    190
+  ],
+  "parent_sha256": [
+    133,
+    250,
+    255,
+    16,
+    67,
+    50,
+    41,
+    62,
+    13,
+    185,
+    174,
+    96,
+    79,
+    84,
+    34,
+    114,
+    144,
+    136,
+    195,
+    191,
+    12,
+    202,
+    85,
+    53,
+    202,
+    213,
+    20,
+    74,
+    241,
+    52,
+    56,
+    139
+  ],
+  "candidate_sha256": [
+    16,
+    177,
+    127,
+    250,
+    162,
+    80,
+    136,
+    219,
+    182,
+    16,
+    189,
+    145,
+    212,
+    233,
+    66,
+    175,
+    103,
+    85,
+    71,
+    12,
+    111,
+    162,
+    183,
+    67,
+    229,
+    225,
+    225,
+    110,
+    6,
+    185,
+    31,
+    80
+  ],
+  "parent_binding_digest": [
+    48,
+    203,
+    139,
+    16,
+    243,
+    100,
+    96,
+    20,
+    183,
+    234,
+    57,
+    80,
+    139,
+    170,
+    209,
+    241,
+    212,
+    150,
+    255,
+    232,
+    196,
+    124,
+    247,
+    42,
+    61,
+    76,
+    213,
+    115,
+    235,
+    94,
+    225,
+    252
+  ],
+  "candidate_binding_digest": [
+    37,
+    142,
+    150,
+    13,
+    57,
+    145,
+    165,
+    216,
+    227,
+    244,
+    3,
+    111,
+    160,
+    230,
+    120,
+    178,
+    220,
+    105,
+    255,
+    69,
+    38,
+    184,
+    5,
+    2,
+    182,
+    239,
+    109,
+    5,
+    159,
+    250,
+    8,
+    143
+  ],
+  "candidate_ids": [
+    "route:a",
+    "route:b"
+  ],
+  "rows": [
+    {
+      "request_id": "operator-fixture-0",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          -1008599,
+          17785815
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    },
+    {
+      "request_id": "operator-fixture-1",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          4137800,
+          12639415
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    },
+    {
+      "request_id": "operator-fixture-2",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          11857401,
+          4919814
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    },
+    {
+      "request_id": "operator-fixture-3",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          17003801,
+          -226585
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    },
+    {
+      "request_id": "operator-fixture-4",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          1564600,
+          15212615
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    },
+    {
+      "request_id": "operator-fixture-5",
+      "parent": {
+        "logits_q24": [
+          8388608,
+          8388608
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      },
+      "candidate": {
+        "logits_q24": [
+          14430601,
+          2346614
+        ],
+        "value_q24": 0,
+        "uncertainty_q24": 16777216,
+        "abstain": false
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
-# Native Hepta dense-head numerical consumer — candidate checkpoint
+# Native Hepta dense-head numerical consumer — observed Linux execution
 
-Status at this commit: **Linux execution not yet validated; UNSETTLED**. This
-checkpoint preserves the exact proposed consumer and failed build observations
-before continuing on a Linux host. The original Chain main and all activation,
-independent-utility and reward gates remain unchanged.
+Status: **native numerical replay validated; UNSETTLED**. The exact source
+preserved at checkpoint `662f1fc5fa1b28ed14007e3ea9eacbb4766282e6` passed all
+eight Rust regressions on x86_64 Linux. The CLI then consumed the separately
+retrieved, actually published Hepta candidate and matched all six original Q24
+predictions. This closes a same-family byte/compute reader gap. It does not
+qualify training utility, adoption, consent, FinalUse, settlement or consensus.
 
 ## Concrete gap and candidate
 
@@ -37,6 +39,16 @@ a recorded patch, with tested codex-rs tree
 `f92c4da2b5b56b89f9792234228db60a2b1323c8`; it is not described as an unmodified
 19abea1 execution. See [producer source](NATIVE_PRODUCER_SOURCE_AT_ATTEMPT_05.json).
 
+The independent producer publication is retained at Hepta commit
+[`087a70aac5b91e2ccd0b03f44f90a06ce812be06`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/087a70aac5b91e2ccd0b03f44f90a06ce812be06).
+The actual candidate was fetched from that immutable publication, verified as the
+same 659 bytes, and supplied as a separate file to the Linux CLI. The actual
+tested producer tree and subsequent formatting are distinguished in its source
+record. See [retrieved source and bytes](linux/producer-published-source.json),
+[CLI receipt](linux/native-cli-attempt-01.receipt.json) and
+[all six numerical outputs](linux/native-cli-attempt-01.stdout.json).
+
+
 ## Minimal executable contract
 
 The caller retains the exact SHA256 of `replay-contract.json` before dispatch.
@@ -64,6 +76,9 @@ scores. The maximum pair execution is 64 rows, each at most 256 features and
 Run from the Chain repository root on a supported Linux build:
 
 ```sh
+# Resource settings used by the observed successful Linux build.
+export CARGO_BUILD_JOBS=1 CARGO_INCREMENTAL=0 CARGO_PROFILE_TEST_DEBUG=0
+
 cargo test --locked --manifest-path trillionnium/Cargo.toml \
   -p trnm-pon-node --example hepta_cell_head_replay
 
@@ -72,7 +87,7 @@ cargo run --locked --profile test --manifest-path trillionnium/Cargo.toml \
   trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/replay-contract.json \
   b0320db9b7698002f833a8ea66b4a85bdd846836b77892b6848d8e777dc2f5be \
   trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/parent-artifact.json \
-  trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/candidate-artifact.json
+  evidence/native-hepta-head-replay-20261207-5ff3/linux/native-producer-087a-actual-candidate.json
 ```
 
 The API returns a numerical report only. Its type is not deserializable and has
@@ -80,26 +95,60 @@ no authorization, adoption, usefulness or payment field. A zero-gain consecutive
 generation can legitimately replay successfully; that is covered by a regression
 so successful replay cannot be mistaken for a useful-learning acceptance.
 
-## Verification at this checkpoint
+## Observed verification and retained failures
 
-- Project preflight passed on the allowed development branch with 26 packages.
-- The new source was formatted with native Rust 1.95.0 on macOS.
-- The first offline build refused a missing pinned bitflags 2.11.0 dependency.
-- The subsequent locked build downloaded the exact dependencies, then failed in
-  existing `growth_reservation_io.rs`: Darwin dev_t/mode_t differ from Linux
-  metadata types. The new example did not execute. The existing SQLite boundary
-  also reports macOS UNQUALIFIED. Both original logs are retained; no platform
-  guard or unrelated filesystem logic was changed.
-- The eight authored Rust regressions remain **unexecuted** at this checkpoint.
-- Actual cloud source checks observed all 2,650 declared current-source paths
-  with status HOLD and `source_revision_bound=false`; 18 existing negative
-  source-integrity tests passed. Raw cloud logs are not available in this
-  checkpoint following another execution-environment disconnect. Their observed
-  results are distinguished from the preserved Mac logs in RESULT.json.
-- The distributed source inventory is regenerated for the nine new source/data
-  paths. Its existing current-source pin and the map/snapshot pins are refreshed
-  exactly. Historical frozen pins, path rosters and all qualification flags stay
-  unchanged. A stale inventory pin was observed to refuse before the refresh.
+The source code and fixtures were not changed after checkpoint 662f. Repository
+Rust is fixed at 1.95.0. The completed Linux run used one compiler job, disabled
+incremental compiler caching and disabled debug symbols; the checked-in test
+optimization overrides, debug assertions, integer checks, model limits and
+Cargo lock remain unchanged. The ordinary build was attempted first and its
+SIGKILL is retained, so this result does not claim a successful default-resource
+build or full-workspace qualification.
+
+| Observation | Result | Retained evidence |
+| --- | --- | --- |
+| Exact native regressions | 8 passed, 0 failed, 0 ignored, 0 filtered; 0.01 s tests | [run log](linux/native-tests-attempt-04.log), [receipt](linux/native-tests-attempt-04.receipt.json) |
+| Direct original-candidate CLI | Six of six exact original Q24 outputs | [stdout](linux/native-cli-attempt-01.stdout.json), [receipt](linux/native-cli-attempt-01.receipt.json) |
+| Source inventory and correspondence | PASS; 2,650 declared paths; HOLD; revision bound remains false | [inventory](linux/integrity-attempt-01-1.log), [correspondence](linux/integrity-attempt-01-2.log) |
+| Negative source controls | 18 passed | [raw log](linux/integrity-attempt-01-3.log) |
+| Locked Cargo graph | 26 workspace members, 135 resolved packages/nodes | [full metadata](linux/cargo-metadata-full.stdout.log), [resolved graph](linux/cargo-resolved-graph.json), [receipt](linux/cargo-resolved-graph.receipt.json) |
+| Formatting and unchanged manifest/lock/toolchain | PASS | [receipt](linux/graph-format-attempt-01.receipt.json) |
+| Strict scoped Clippy | PASS with `-D warnings` on exact checkpoint source, x86_64 Linux | [raw log](linux-ai395/clippy-attempt-02.log), [receipt](linux-ai395/clippy-attempt-02.receipt.json) |
+
+The first Mac offline build refused a missing locked bitflags 2.11.0 dependency.
+The second downloaded exact dependencies but stopped at the existing Darwin
+`growth_reservation_io.rs` dev_t/mode_t compilation errors. Its SQLite boundary
+also states macOS UNQUALIFIED. Neither run reached the new tests. The unchanged
+original logs remain [attempt 01](native-tests-attempt-01.log) and
+[attempt 02](native-tests-attempt-02.log).
+
+The first Linux build stopped when its rustc process received SIGKILL, before
+any test executed. Its [original log](linux/native-tests-attempt-03.log) and
+[launcher receipt](linux/native-tests-attempt-03.receipt.json) remain intact.
+That launcher's version probe was accidentally made outside the repository and
+recorded the installed default 1.96.0. The actual command ran inside the
+repository; the failure log records the 1.95.0 rustc path selected by the
+unchanged rust-toolchain.toml. This distinction is explicitly corrected in
+[repository toolchain observation](linux/actual-repository-toolchain-and-producer.json).
+The next receipt correctly probes within the repository and records 1.95.0.
+
+The scoped strict Clippy check was also SIGKILLed on the cloud host before
+completion; its [original log](linux/clippy-attempt-01.log) is retained. The same
+unchanged source then passed `-D warnings` on a separate x86_64 Linux host with
+a disk-backed task target and the fixed 1.95.0 toolchain. The command scope is
+the new example and package/dependency compilation, not all workspace targets.
+The [post-check source observation](linux-ai395/source-after-clippy.stdout.json)
+records a clean Git tree and exact source/fixture/manifest/lock blobs.
+Only that remaining lint check was run on the fallback host; the passed native
+tests were not repeated. The failed cloud build's own disposable compiler
+target was removed before its successful retry; source, lock and all run logs
+were retained.
+
+The nine new source/data paths enter the distributed inventory. Only that
+inventory's existing current-source pin and exact map/snapshot pins change.
+Historical frozen pins, declared path rosters and qualification flags remain
+unchanged. The earlier lost cloud logs are still identified as lost; the fresh
+Linux observations above have their own actual raw logs.
 
 ## Required acceptance beyond arithmetic
 

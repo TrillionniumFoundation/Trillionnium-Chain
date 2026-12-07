@@ -1,0 +1,54 @@
+[
+  {
+    "command": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.044253827996726613,
+    "log": "integrity-attempt-01-0.log",
+    "log_sha256": "d2e18efb9ffa99c8a2924c481b5ce83403fd17c43dce5456ee43beb8d752f3ff"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py",
+      "--check"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.05396000600012485,
+    "log": "integrity-attempt-01-1.log",
+    "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/pq_corpus_current_v2.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.5058755070058396,
+    "log": "integrity-attempt-01-2.log",
+    "log_sha256": "b00930daffd1514cc4dc347df9685e40a2cec6279e02ffeae887ace999195384"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_pq_corpus_current_v2.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.13691771500452887,
+    "log": "integrity-attempt-01-3.log",
+    "log_sha256": "568f9e7d580a053057ae5eab80b3abaf03ba99073ed1ee374f32186f18e303c8"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.19762173200433608,
+    "log": "integrity-attempt-01-4.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

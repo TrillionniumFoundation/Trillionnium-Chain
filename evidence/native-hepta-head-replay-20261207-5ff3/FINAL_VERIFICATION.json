@@ -1,0 +1,111 @@
+{
+  "source_checkpoint": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "code_and_fixture_hashes_match_checkpoint": true,
+  "markdown_local_links": [
+    {
+      "link": "../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/PROVENANCE.json",
+      "exists": true
+    },
+    {
+      "link": "NATIVE_PRODUCER_SOURCE_AT_ATTEMPT_05.json",
+      "exists": true
+    },
+    {
+      "link": "linux/producer-published-source.json",
+      "exists": true
+    },
+    {
+      "link": "linux/native-cli-attempt-01.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux/native-cli-attempt-01.stdout.json",
+      "exists": true
+    },
+    {
+      "link": "linux/native-tests-attempt-04.log",
+      "exists": true
+    },
+    {
+      "link": "linux/native-tests-attempt-04.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux/native-cli-attempt-01.stdout.json",
+      "exists": true
+    },
+    {
+      "link": "linux/native-cli-attempt-01.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux/integrity-attempt-01-1.log",
+      "exists": true
+    },
+    {
+      "link": "linux/integrity-attempt-01-2.log",
+      "exists": true
+    },
+    {
+      "link": "linux/integrity-attempt-01-3.log",
+      "exists": true
+    },
+    {
+      "link": "linux/cargo-metadata-full.stdout.log",
+      "exists": true
+    },
+    {
+      "link": "linux/cargo-resolved-graph.json",
+      "exists": true
+    },
+    {
+      "link": "linux/cargo-resolved-graph.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux/graph-format-attempt-01.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux-ai395/clippy-attempt-02.log",
+      "exists": true
+    },
+    {
+      "link": "linux-ai395/clippy-attempt-02.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "native-tests-attempt-01.log",
+      "exists": true
+    },
+    {
+      "link": "native-tests-attempt-02.log",
+      "exists": true
+    },
+    {
+      "link": "linux/native-tests-attempt-03.log",
+      "exists": true
+    },
+    {
+      "link": "linux/native-tests-attempt-03.receipt.json",
+      "exists": true
+    },
+    {
+      "link": "linux/actual-repository-toolchain-and-producer.json",
+      "exists": true
+    },
+    {
+      "link": "linux/clippy-attempt-01.log",
+      "exists": true
+    },
+    {
+      "link": "linux-ai395/source-after-clippy.stdout.json",
+      "exists": true
+    }
+  ],
+  "tracked_changes": [
+    "evidence/native-hepta-head-replay-20261207-5ff3/README.md",
+    "evidence/native-hepta-head-replay-20261207-5ff3/RESULT.json"
+  ],
+  "note": "Documentation and retained evidence added after the successful code run; no code, fixture, lock, map or inventory edits after checkpoint."
+}

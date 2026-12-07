@@ -1,0 +1,25 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_cell_head_replay",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "source_head": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "scope": "selected example and its package/dependency compilation, not full-workspace all-targets"
+}

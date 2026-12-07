@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "x86_64-unknown-linux-gnu",
+    "--manifest-path",
+    "trillionnium/Cargo.toml"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 6.287405331997434,
+  "raw_stdout_sha256": "b51260cf2b40a74c220611d7323efab237c33a9773de4a4c85925c47c79c31ad",
+  "raw_stderr_sha256": "fbe0861a3a47e39ef2a8cdf322901d216dd9e8bd725d903e8f19f2b2de79210b",
+  "packages": 135,
+  "workspace_members": 26,
+  "resolved_nodes": 135,
+  "graph_sha256": "0aba67c89d71f042a64b24f6c08a357261e5fc6bd9bbfb7edf199364a830af16"
+}
