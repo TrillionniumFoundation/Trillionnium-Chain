@@ -60,6 +60,37 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-committee-identity",
+      "node_integration_complete": false,
+      "scope": "Exact typed original committee identity and numerical policy over already strict-valid canonical ordered Ed25519 keys. No raw JSON intake, strict point check, trust provision or live Node.",
+      "source": "hia/src/consensus/release_finality_committee_identity.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_committee_identity.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-journal-row-v2",
+      "node_integration_complete": false,
+      "scope": "Original sequence and stored-root checks over one actual typed journal-row observation, valid native handoff to Borsh codec. No SQL transaction, replay state or persistence.",
+      "source": "hia/src/service_settlement/generation_journal_row_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_settlement_generation_journal_row_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-journal-boundary-v2",
+      "node_integration_complete": false,
+      "scope": "Original unfenced SQLite journal metadata gates and final replay head comparison with exact original read-only load differential. Caller supplies same-transaction values; no SQLite custody, fenced state equality or durable authority.",
+      "source": "hia/src/service_settlement/generation_journal_boundary_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_journal_boundary_v2_reference.rs",
+        "hia/tests/test_settlement_generation_journal_boundary_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-bindings",
       "node_integration_complete": false,
       "scope": "Typed original context and statement canonical SHA-256 identities with explicit independently held trust pins, native checked availability and commit composition against actual original bundle. Committee identity derivation, raw JSON ownership, live/production authority and native two-phase owner remain outside scope.",
@@ -5603,6 +5634,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-journal-boundary-v2",
+        "service-settlement/generation-journal-row-v2",
         "service-settlement/generation-replay-settlement-v2",
         "service-settlement/generation-replay-payment-v2",
         "service-settlement/generation-replay-verified-v2",
@@ -5814,6 +5847,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-committee-identity",
         "consensus/release-finality-bindings",
         "consensus/release-finality-certificate",
         "consensus/release-finality-vote-verify",

@@ -73,3 +73,14 @@ statement 摘要。用原始双阶段夹具先在 HIA 中派生摘要，再作�
 
 默认调试配置全工作区 Rust 测试因磁盘限制中止；无调试符号重跑仍在构建时
 随云执行槽断线而中止。局部锁定原始 Rust 对照的结果与该全量基线分开记录。
+
+### 第八批：原始日志的行、元数据、head 与委员会 ID
+
+[M12 元数据与 head](../../src/service_settlement/GENERATION_JOURNAL_BOUNDARY_V2.md)
+在两份冷重开和隔离测试副本上对照原 Rust 只读 load。
+[行检查](../../src/service_settlement/GENERATION_JOURNAL_ROW_V2.md) 逐步同借用
+校验原来六条提交的顺序、链根并接入原生 Borsh。没有宣称真实 SQLite
+事务 owner 或原 fenced state readback 已被替代。
+[M08 委员会 ID](../../src/consensus/RELEASE_FINALITY_COMMITTEE_IDENTITY.md)
+原生导出规范策略及委员会摘要；两种后端各对照 274 个原 Rust 用例。
+密钥严格准入、原始 JSON 与实际 Node 信任绑定仍需整合。

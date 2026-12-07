@@ -1,5 +1,42 @@
 {
   "includes": {
+    "src/consensus/release_finality_committee_identity.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_hex32",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_decimal",
+          "rfv_put",
+          "rfv_read64",
+          "rfv_eq32"
+        ]
+      },
+      {
+        "source": "src/peer_lease/values.hepta",
+        "functions": [
+          "pl_hash",
+          "pl_be"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_compress",
+          "tr_sha_rotr",
+          "tr_get",
+          "tr_put"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_quorum.hepta",
+        "functions": [
+          "rfq_key_less"
+        ]
+      }
+    ],
     "src/consensus/release_finality_bindings.hepta": [
       {
         "source": "src/consensus/release_finality_vote_transcript.hepta",
@@ -171,6 +208,52 @@
         "source": "src/consensus/release_finality_quorum.hepta",
         "functions": [
           "rfq_key_less"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_journal_row_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/state_import/export_row_validate.hepta",
+        "functions": [
+          "r_digest_match"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_journal_boundary_v2.hepta": [
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_equal"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read"
         ]
       }
     ],
