@@ -60,6 +60,39 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-quorum",
+      "node_integration_complete": false,
+      "scope": "Bounded original release-finality-v2 committee ordering and quorum arithmetic for caller-validated strict Ed25519 keys; no key-point or signature validation, committee context admission, finality or activation.",
+      "source": "hia/src/consensus/release_finality_quorum.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_quorum_reference.rs",
+        "hia/tests/test_release_finality_quorum.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-recovery-checkpoint-v3",
+      "node_integration_complete": false,
+      "scope": "Exact private generation recovery sequence and SHA-512 checkpoint value over supplied context, event count and event root; original store compared on disposable empty journals. No context derivation, journal replay, persistent owner, witness, rollback floor or recovery authority.",
+      "source": "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_recovery_checkpoint_v3_reference.rs",
+        "hia/tests/test_settlement_generation_recovery_checkpoint_v3.py"
+      ]
+    },
+    {
+      "id": "state_import/incremental_delta_derive_selectors",
+      "node_integration_complete": false,
+      "scope": "Ordered incremental delta derivation selects base deletions and target upserts with original row/order rules, private 8+8-row and 1 MiB caps. No root building, operation digest, SQLite owner, install or authority.",
+      "source": "hia/src/state_import/incremental_delta_derive_selectors.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_state_import_incremental_delta_derive_selectors_reference.rs",
+        "hia/tests/test_state_import_incremental_delta_derive_selectors.py"
+      ]
+    },
+    {
       "id": "service-settlement/task-operation-binding-v2",
       "node_integration_complete": false,
       "scope": "Exact original immutable NativeTaskOperationBindingV2 value validation, complete six-variant Borsh syntax and canonical encoding, and native SHA-256 ID. Only Contribution/Evaluation bindings are admissible; complete original errors and u64 boundaries are preserved. One-time begin, funding/target authority, durable Event state, contract observations, payment readback and production Node integration remain open.",
@@ -5393,6 +5426,7 @@
     },
     {
       "components": [
+        "service-settlement/generation-recovery-checkpoint-v3",
         "service-settlement/task-operation-binding-v2",
         "service-settlement/read-only-store-uri"
       ],
@@ -5416,6 +5450,7 @@
     },
     {
       "components": [
+        "state_import/incremental_delta_derive_selectors",
         "state_import/reserved_namespace",
         "state_import/finalized_export_header_digest",
         "state_import/export_row_validate",
@@ -5589,6 +5624,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-quorum",
         "transport/authenticated_request",
         "codec/json-number",
         "codec/json-value-wire",

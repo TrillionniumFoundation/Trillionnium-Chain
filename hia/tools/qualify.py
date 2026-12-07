@@ -143,6 +143,11 @@ def sources():
               ROOT / "trillionnium/crates/trnm-mempool/src/typed_admission.rs",
               ROOT / "trillionnium/crates/trnm-mempool/Cargo.toml",
               ROOT / "hia/src/mempool/OWNER.md"]
+    # Bind the original Release Finality source and the new private ABIs.
+    paths += [ROOT / "trillionnium/crates/trnm-pon-node/src/release_finality.rs",
+              ROOT / "hia/src/consensus/RELEASE_FINALITY_QUORUM.md",
+              ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_CHECKPOINT_V3.md",
+              ROOT / "hia/src/state_import/INCREMENTAL_DELTA_DERIVE_SELECTORS.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.
