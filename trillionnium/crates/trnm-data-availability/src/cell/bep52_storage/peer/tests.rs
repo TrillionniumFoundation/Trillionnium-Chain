@@ -504,8 +504,12 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
         )
         .unwrap();
     let mut source = None;
-    assert!(seed.load_chunk(0, &mut source, limits().deadline).is_err());
+    assert!(seed
+        .load_chunk(0, &mut source, limits().deadline, &mut None)
+        .is_err());
     assert!(source.is_none());
 }
 
+#[cfg(target_os = "linux")]
+mod source;
 mod window;

@@ -7,6 +7,9 @@ use crate::cell::{
 };
 use std::{net::TcpListener, thread};
 
+#[cfg(target_os = "linux")]
+mod source;
+
 fn config() -> CellCacheConfigV4 {
     CellCacheConfigV4 {
         max_database_bytes: 64 << 20,

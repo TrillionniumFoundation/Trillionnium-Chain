@@ -1,0 +1,101 @@
+{
+  "all_exits_zero": true,
+  "base": "56c873a4725846ffe743cdda9ba12e90f4013d4d",
+  "cloud_execution_claimed": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.03590362286195159,
+      "end_unix_seconds": 1796649772.919792,
+      "exit_code": 0,
+      "label": "attempt02-preflight",
+      "start_unix_seconds": 1796649772.8838885,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "515cd9b7867dcdc4bf062d45ae725178233fb10e1044831a0a4903613bf51c8f",
+      "test_summaries": []
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all"
+      ],
+      "elapsed_seconds": 8.480454710777849,
+      "end_unix_seconds": 1796649781.4005473,
+      "exit_code": 0,
+      "label": "attempt02-format",
+      "start_unix_seconds": 1796649772.9200926,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_summaries": []
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52",
+        "--",
+        "--test-threads=1"
+      ],
+      "elapsed_seconds": 22.948334561195225,
+      "end_unix_seconds": 1796649804.3496466,
+      "exit_code": 0,
+      "label": "attempt02-bep52",
+      "start_unix_seconds": 1796649781.4013128,
+      "stderr_sha256": "bfcd7f8343cda8726bdb26044c8df62bf15ebb2d3bb0522766af54ff3bf295a2",
+      "stdout_sha256": "6f735c6b66b619c2d635c4b24640770ce6859a95a8fdd8021d65f2508a13fa77",
+      "test_summaries": [
+        [
+          "ok",
+          "105",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsed_seconds": 14.857227131258696,
+      "end_unix_seconds": 1796649819.2069764,
+      "exit_code": 0,
+      "label": "attempt02-clippy",
+      "start_unix_seconds": 1796649804.3497498,
+      "stderr_sha256": "57ecb79ec422e4b191d8569f49118c281ef2f99732bd14528a3d6b7ca80ca6ae",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_summaries": []
+    }
+  ],
+  "full_da_regression_claimed": false,
+  "schema": "trnm-bt-source-work-native-observation-v1",
+  "source_manifest_sha256": "1bdca0029c9092320dbfe90b1a50d101976df85058d073d3b7d29bf271182fa7",
+  "sources_before_equal_after": true
+}
