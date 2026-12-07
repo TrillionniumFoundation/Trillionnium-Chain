@@ -57,3 +57,19 @@ Prepare → Intent → BindJob 候选，可重放但未接管持久 owner。委�
 Settlement、原生持久事务 owner 和真实外部证明／付款路径都没有通过整链验收。
 第五批首次合测恰逢本地验证分支切换，原 Cargo 隔离如预期拒绝变更，
 随后在同一已冻结源码树完整重跑 7/7 通过。
+
+### 第七批：八种候选回放与真实两阶段证书串联
+
+[Settlement](../../src/service_settlement/GENERATION_REPLAY_SETTLEMENT_V2.md)
+保留原状态拒绝次序，检查完整有界 operation roster 和原始结算线范围。
+八种事件均有 native Borsh 解码和候选 reducer；真实同事务 SQLite
+读写、完整状态 map、重放／提交故障切面仍需实装并单独证明。
+
+[原生绑定](../../src/consensus/RELEASE_FINALITY_BINDINGS.md)计算原始上下文和
+statement 摘要。用原始双阶段夹具先在 HIA 中派生摘要，再作为同一绑定
+分别校验 availability 和 commit；原 Rust 对照为 view 1、4+4 签名。
+篡改原始夹具中的 commit 签名会被拒绝，不产生成功输出。
+测试编排不是原生 owner，不建立委员会信任或授予生产权限。
+
+默认调试配置全工作区 Rust 测试因磁盘限制中止；无调试符号重跑仍在构建时
+随云执行槽断线而中止。局部锁定原始 Rust 对照的结果与该全量基线分开记录。

@@ -170,6 +170,9 @@ def sources():
               ROOT / "hia/src/service_settlement/GENERATION_REPLAY_PREPARE_V2.md"]
     paths += [ROOT / "hia/src/service_settlement/GENERATION_REPLAY_VERIFIED_V2.md",
               ROOT / "hia/src/service_settlement/GENERATION_REPLAY_PAYMENT_V2.md"]
+    paths += [ROOT / "trillionnium/crates/trnm-pon-node/tests/fixtures/release-finality-v2/context.json",
+              ROOT / "hia/src/consensus/RELEASE_FINALITY_BINDINGS.md",
+              ROOT / "hia/src/service_settlement/GENERATION_REPLAY_SETTLEMENT_V2.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

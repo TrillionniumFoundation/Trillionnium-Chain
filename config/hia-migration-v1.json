@@ -60,6 +60,29 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-bindings",
+      "node_integration_complete": false,
+      "scope": "Typed original context and statement canonical SHA-256 identities with explicit independently held trust pins, native checked availability and commit composition against actual original bundle. Committee identity derivation, raw JSON ownership, live/production authority and native two-phase owner remain outside scope.",
+      "source": "hia/src/consensus/release_finality_bindings.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_bindings_reference.rs",
+        "hia/tests/test_release_finality_bindings.py",
+        "hia/tests/test_release_finality_native_orchestration.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-settlement-v2",
+      "node_integration_complete": false,
+      "scope": "Original anchored Settlement replay and refusal order: context/record/clock, exact settlement state fence, complete bounded operation-census uniqueness, and retained original intent range. No TaskSettle wire signature verification, durable writer or payment authority.",
+      "source": "hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_settlement_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_settlement_v2.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-replay-verified-v2",
       "node_integration_complete": false,
       "scope": "Exact original Verified replay state fence and typed verdict/statement binding checks under own-store projections. Compares all original predicates and resource caps; emits candidate retained observation. Does not independently execute external proof verification or persist state.",
@@ -5580,6 +5603,7 @@
     },
     {
       "components": [
+        "service-settlement/generation-replay-settlement-v2",
         "service-settlement/generation-replay-payment-v2",
         "service-settlement/generation-replay-verified-v2",
         "service-settlement/generation-replay-prepare-v2",
@@ -5790,6 +5814,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-bindings",
         "consensus/release-finality-certificate",
         "consensus/release-finality-vote-verify",
         "consensus/release-finality-vote-transcript",

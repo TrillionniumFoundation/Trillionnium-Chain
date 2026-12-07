@@ -1,5 +1,36 @@
 {
   "includes": {
+    "src/consensus/release_finality_bindings.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_hex32",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_decimal",
+          "rfv_put",
+          "rfv_read64",
+          "rfv_eq32"
+        ]
+      },
+      {
+        "source": "src/peer_lease/values.hepta",
+        "functions": [
+          "pl_hash",
+          "pl_be"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_compress",
+          "tr_sha_rotr",
+          "tr_get",
+          "tr_put"
+        ]
+      }
+    ],
     "src/consensus/release_finality_certificate.hepta": [
       {
         "functions": [
@@ -140,6 +171,28 @@
         "source": "src/consensus/release_finality_quorum.hepta",
         "functions": [
           "rfq_key_less"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_replay_settlement_v2.hepta": [
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read",
+          "tr_put"
         ]
       }
     ],
