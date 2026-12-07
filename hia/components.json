@@ -1,5 +1,101 @@
 {
   "includes": {
+    "src/consensus/release_finality_value_exact.hepta": [
+      {
+        "source": "src/consensus/release_finality_load_exact.hepta",
+        "functions": [
+          "rle_load",
+          "rle_ascii",
+          "rle_frame_get",
+          "rle_frame_put",
+          "rle_string",
+          "rle_slot",
+          "rle_object_size",
+          "rle_measure"
+        ]
+      },
+      {
+        "source": "src/codec/json_value_wire.hepta",
+        "functions": [
+          "jv_hex",
+          "jv_hex4",
+          "jv_scalar",
+          "jv_string",
+          "jv_key_order",
+          "jv_skip",
+          "jv_literal",
+          "jv_parse"
+        ]
+      },
+      {
+        "functions": [
+          "jn_peek",
+          "jn_pow10",
+          "jn_parts",
+          "jn_parse",
+          "jf_format64",
+          "jf_odd",
+          "jf_power",
+          "jf_pow10_m",
+          "jf_pow10_hi",
+          "jf_pow10_lo",
+          "jf_fixup"
+        ],
+        "source": "src/codec/json_number.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_exponent",
+          "fp64_pack",
+          "fp64_from_u64",
+          "fp64_product_low",
+          "fp64_product_high",
+          "fp64_mul",
+          "fp64_div"
+        ],
+        "source": "src/math/binary64.hepta"
+      },
+      {
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "source": "src/state/json_string.hepta",
+        "functions": [
+          "json_short_escape"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_subject_json.hepta",
+        "functions": [
+          "rfsj_literal",
+          "rfsj_hash",
+          "rfsj_hex",
+          "rfsj_nibble",
+          "rfsj_number"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put"
+        ]
+      }
+    ],
     "platform/generation_sqlite_owner_v4/snapshot.hepta": [
       {
         "source": "platform/generation_sqlite_owner_v4/held_binding.hepta",

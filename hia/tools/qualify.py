@@ -75,6 +75,7 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_EXACT.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_ORDER.md"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_VALUE_EXACT.md"]
     paths += [ROOT / "hia/src/bench/main_diagnostics.json"]
     paths += [ROOT / "hia/src/verification/Q24_RIDGE_RESIDUAL.md",
               ROOT / "hia/qualification/q24_residual_48de/RUST_ORACLE_SOURCE.json",

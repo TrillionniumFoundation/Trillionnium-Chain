@@ -5573,6 +5573,17 @@
         "hia/tests/rust_release_finality_load_order_reference.rs",
         "hia/tests/test_release_finality_load_order.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-value-exact",
+      "node_integration_complete": false,
+      "scope": "Original finality load followed by exact admission against seven fixed Shape field sets, bounded unsigned integer or lowercase digest access. Reuses existing native grammar, number and hex helpers, preserves Size/Canonical before Shape/Integer/Digest, and atomically publishes actual child spans, u63 value or 32-byte digest. Both backends compare unchanged original helper errors and successful values; wider raw inputs are explicitly restricted to the existing Selfhost private profile. Full committee/context/statement/certificate/vote order and Node authority remain open.",
+      "source": "hia/src/consensus/release_finality_value_exact.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_value_exact_reference.rs",
+        "hia/tests/test_release_finality_value_exact.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6143,7 +6154,8 @@
         "consensus/release-finality-bundle-wire",
         "consensus/release-finality-load-exact",
         "consensus/release-finality-load-segments",
-        "consensus/release-finality-load-order"
+        "consensus/release-finality-load-order",
+        "consensus/release-finality-value-exact"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
