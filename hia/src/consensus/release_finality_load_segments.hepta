@@ -1,0 +1,76 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_load_segments_v1
+fn f0(first:readbuf,second:mutbuf,third:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(first:readbuf,second:mutbuf,third:mutbuf)
+  a:usize = buffer.len(first)
+  b:usize = buffer.len(second)
+  c:usize = buffer.len(third)
+  cap:usize = const() {"value":1048576}
+  ag:bool = compare.le(a,cap)
+  bg:bool = compare.le(b,cap)
+  cg:bool = compare.le(c,cap)
+  ab:bool = bool.and(ag,bg)
+  good:bool = bool.and(ab,cg)
+  branch good extent(first,second,third,a,b,c) frame_error()
+block extent(r_a:readbuf,r_b:mutbuf,r_c:mutbuf,n_a:usize,n_b:usize,n_c:usize)
+  pair:usize = int.add.checked(n_a,n_b)
+  total:usize = int.add.checked(pair,n_c)
+  maximum:usize = const() {"value":2097152}
+  bounded:bool = compare.le(total,maximum)
+  branch bounded allocate(r_a,r_b,r_c,n_a,pair,total) size_error()
+block allocate(a_a:readbuf,a_b:mutbuf,a_c:mutbuf,a_an:usize,a_pair:usize,a_total:usize)
+  owner:buffer,allocated:bool = buffer.try_new(a_total)
+  branch allocated workspace(a_a,a_b,a_c,a_an,a_pair,owner) allocation_first(owner)
+block workspace(w_a:readbuf,w_b:mutbuf,w_c:mutbuf,w_an:usize,w_pair:usize,w_owner:buffer)
+  capacity:usize = const() {"value":16384}
+  work:buffer,work_allocated:bool = buffer.try_new(capacity)
+  branch work_allocated copy(w_a,w_b,w_c,w_an,w_pair,w_owner,work) allocation_second(w_owner,work)
+block copy(c_a:readbuf,c_b:mutbuf,c_c:mutbuf,c_an:usize,c_pair:usize,c_owner:buffer,c_work:buffer)
+  target:mutbuf = borrow.mut(c_owner)
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(target,c_a,zero,zero,c_an)
+  b_end:usize = call(c_b,target,c_an) {"function":"rle_segment_copy"}
+  c_end:usize = call(c_c,target,c_pair) {"function":"rle_segment_copy"}
+  _ = loan.end(target)
+  raw:readbuf = borrow.read(c_owner)
+  scratch:mutbuf = borrow.mut(c_work)
+  code:u32 = call(raw,scratch) {"function":"rle_load"}
+  _ = loan.end(scratch)
+  _ = loan.end(raw)
+  _ = owner.drop(c_work)
+  _ = owner.drop(c_owner)
+  ret(code)
+block allocation_first(first_failed:buffer)
+  _ = owner.drop(first_failed)
+  no_first:u32 = const() {"value":4}
+  ret(no_first)
+block allocation_second(held_first:buffer,second_failed:buffer)
+  _ = owner.drop(second_failed)
+  _ = owner.drop(held_first)
+  no_second:u32 = const() {"value":4}
+  ret(no_second)
+block frame_error()
+  malformed:u32 = const() {"value":1}
+  ret(malformed)
+block size_error()
+  oversized:u32 = const() {"value":23}
+  ret(oversized)
+end
+fn rle_segment_copy(source:mutbuf,target:mutbuf,destination:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(source:mutbuf,target:mutbuf,destination:usize)
+  count:usize = buffer.len(source)
+  zero:usize = const() {"value":0}
+  jump byte(source,target,destination,count,zero)
+block byte(r:mutbuf,w:mutbuf,dst:usize,n:usize,i:usize)
+  more:bool = compare.lt(i,n)
+  branch more copy(r,w,dst,n,i) done(dst,n)
+block copy(r_c:mutbuf,w_c:mutbuf,dst_c:usize,n_c:usize,i_c:usize)
+  value:u8 = buffer.load(r_c,i_c)
+  at:usize = int.add.checked(dst_c,i_c)
+  _ = buffer.store(w_c,at,value)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i_c,one)
+  jump byte(r_c,w_c,dst_c,n_c,next)
+block done(dst_d:usize,n_d:usize)
+  end:usize = int.add.checked(dst_d,n_d)
+  ret(end)
+end

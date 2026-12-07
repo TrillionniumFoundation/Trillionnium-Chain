@@ -1,0 +1,23 @@
+test_original_size_canonical_last_wins_and_full_limit (hia.tests.test_release_finality_load_exact.ReleaseFinalityLoadExactTests.test_original_size_canonical_last_wins_and_full_limit) ... ERROR
+
+======================================================================
+ERROR: test_original_size_canonical_last_wins_and_full_limit (hia.tests.test_release_finality_load_exact.ReleaseFinalityLoadExactTests.test_original_size_canonical_last_wins_and_full_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_release_finality_load_exact.py", line 105, in test_original_size_canonical_last_wins_and_full_limit
+    observed=native.call('f0',[raw,output,scratch],timeout=90).require_returned()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 103, in call
+    return self.call_many([(function, arguments)], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 106, in call_many
+    return self._run_cases(cases, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 111, in _run_cases
+    raise ValueError("Test process timeout must be in (0,60] seconds")
+ValueError: Test process timeout must be in (0,60] seconds
+
+----------------------------------------------------------------------
+Ran 1 test in 3.612s
+
+FAILED (errors=1)

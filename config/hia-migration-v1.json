@@ -5540,6 +5540,28 @@
         "hia/tests/rust_generation_replay_identity_index_v2_reference.rs",
         "hia/tests/test_settlement_generation_replay_identity_index_v2.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-load-exact",
+      "node_integration_complete": false,
+      "scope": "Exact original single-document finality load Size/Canonical classification. Existing native JSON syntax, number and string kernels validate the entire input before retained last-key-wins object measurement, ASCII admission and normalized-size precedence. Ordinary entry publishes only the accepted raw length. No three-document ordering, semantic verifier error parity, signature authority or live Node is claimed.",
+      "source": "hia/src/consensus/release_finality_load_exact.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_load_exact_reference.rs",
+        "hia/tests/test_release_finality_load_exact.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-load-segments",
+      "node_integration_complete": false,
+      "scope": "Status-only native concatenation of three raw byte segments, each within the unchanged one-MiB public loan limit, into one owned original document before the exact finality load. Both emitters execute the real original two-MiB limit and limit-plus-one with all three external loans unchanged, including the two mutable ABI inputs. No host JSON or error verdict, expanded public loan limit, whole verifier or Node authority is introduced.",
+      "source": "hia/src/consensus/release_finality_load_segments.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_load_exact_reference.rs",
+        "hia/tests/test_release_finality_load_exact.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6107,7 +6129,9 @@
         "consensus/release-finality-raw-prepare",
         "consensus/release-finality-bundle",
         "consensus/release-finality-committee-wire",
-        "consensus/release-finality-bundle-wire"
+        "consensus/release-finality-bundle-wire",
+        "consensus/release-finality-load-exact",
+        "consensus/release-finality-load-segments"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
