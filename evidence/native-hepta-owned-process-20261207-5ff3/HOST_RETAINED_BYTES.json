@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 4329176,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/controls/noncooperative",
+      "reason": "actual ELF retained on execution host; exact source/build/identity retained in evidence",
+      "relative_path": "owned-attempt-01/controls/noncooperative",
+      "sha256": "bc3201412b72e094a156ce555489006a14084217f00816bc6baa3b5918bcf280"
+    },
+    {
+      "bytes": 696809,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage5/owned/verification-attempt-01/cargo-metadata.raw.json",
+      "reason": "complete resolve/workspace graph exactly represented by retained parent",
+      "relative_path": "verification-attempt-01/cargo-metadata.raw.json",
+      "sha256": "032a3f40d2d1b3345403d0492746efe3706588696ce948e58784a72c2f1121f2"
+    }
+  ],
+  "native_elf": {
+    "bytes": 5051624,
+    "cargo_compiler_artifact": {
+      "executable": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_process",
+      "features": [
+        "default"
+      ],
+      "filenames": [
+        "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_process"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "hepta_head_process",
+        "src_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+        "test": false
+      }
+    },
+    "device": 66306,
+    "inode": 77376731,
+    "path": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_process",
+    "sha256": "6a24cbb43eb3b8ccfb22bb1c6129d2e3367998684f3be81a15679d540cc0457a",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+    "source_tree": "3e4ef57df476b38d4979a42d80dd81171eb67efa"
+  }
+}

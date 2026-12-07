@@ -1,0 +1,696 @@
+{
+  "actual_command_receipts": [
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native.request.json",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native-job"
+      ],
+      "elapsed_seconds": 0.2144695478491485,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "finished_utc": "2026-12-07T04:16:06.753749+00:00",
+      "name": "01-native",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:06.539249+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1413,
+      "stdout_sha256": "a2c0cf8f71e7ac9b02cf2f0ececb8a82b7669c4e025ecf9bed852d050cf866fb",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "inspect",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native-job",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+      ],
+      "elapsed_seconds": 0.06461785407736897,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "finished_utc": "2026-12-07T04:16:06.819360+00:00",
+      "name": "02-cold-inspect",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:06.754710+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1227,
+      "stdout_sha256": "1db344807d348709ba60b22a715211fa431af3a1c3c744f54034fe886305f75c",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native.request.json",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native-job"
+      ],
+      "elapsed_seconds": 0.11471765022724867,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:06.935250+00:00",
+      "name": "03-same-job-refusal",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:06.820481+00:00",
+      "stderr_bytes": 1008,
+      "stderr_sha256": "f5f36da06742eb245965eab23005a53bf355bfd65c4fca15d222c64fa072408d",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/04-bad-head.request.json",
+        "--request-sha256",
+        "b0282c2c36f0e1a9e7eecd0e40146361c7c12763f813428a754ec64f5a8c30a8",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/04-bad-head-job"
+      ],
+      "elapsed_seconds": 0.21488739317283034,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:07.154241+00:00",
+      "name": "04-bad-head",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:06.939332+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1333,
+      "stdout_sha256": "672d246fe836118c9a408875f5af972f1798a49ffcabf5a213b421edda5839ea",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "debuginfo=0",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/controls/noncooperative.rs",
+        "-o",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/controls/noncooperative"
+      ],
+      "elapsed_seconds": 0.0640053958632052,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "finished_utc": "2026-12-07T04:16:07.218982+00:00",
+      "name": "05-busy-build",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:07.154951+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/06-busy-one.request.json",
+        "--request-sha256",
+        "f08fa9de893bce7a0220e10b5c7f68d9fb3f6b4713cef9f10e5f44299c443bba",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/06-busy-one-job"
+      ],
+      "elapsed_seconds": 1.2152732280083,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:08.439038+00:00",
+      "name": "06-busy-one",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:07.223748+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1336,
+      "stdout_sha256": "fd91f6d79d9f13d8d648c8ed21feaf90bb843e18e689ccf66b782d374d5ab6ae",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/07-busy-two.request.json",
+        "--request-sha256",
+        "ad8cff21edc25ba0728efc5c7bbeecf46f3e5acc322032589f7d482dcd680b41",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/07-busy-two-job"
+      ],
+      "elapsed_seconds": 2.217335545923561,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:10.659397+00:00",
+      "name": "07-busy-two",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:08.442036+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1336,
+      "stdout_sha256": "01d90b67474454c92ef0b819d779b5c33c3b867573777a3a2d758743b642b384",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "-c",
+        "import os,resource,sys;resource.setrlimit(resource.RLIMIT_CPU,(2,2));os.execve(sys.executable,[sys.executable,*sys.argv[1:]],dict(os.environ))",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/08-inherited.request.json",
+        "--request-sha256",
+        "0c82709603e4bdd3c21867a6613327107cfa639f76187d464aa18773565e6ef5",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/08-inherited-job"
+      ],
+      "elapsed_seconds": 0.21431848499923944,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "finished_utc": "2026-12-07T04:16:10.877184+00:00",
+      "name": "08-inherited",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:10.662841+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1413,
+      "stdout_sha256": "d552d6e7d644fc0af599d23b08330c2cbab6f529ba28c6f3fa790d5ae357eb2a",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "run",
+        "--request",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/09-label-injection.request.json",
+        "--request-sha256",
+        "d0e3411b358ef166438099545d72afaf81ea1ce0ae84562e167d0e082de14bf1",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/09-label-injection-job"
+      ],
+      "elapsed_seconds": 0.11462561413645744,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:10.992708+00:00",
+      "name": "09-label-injection",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:10.878059+00:00",
+      "stderr_bytes": 1236,
+      "stderr_sha256": "1279cc4b0e5f201e3930146d5e034416611d917aa2f402aaaf58d31850e38778",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "inspect",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/10-history-copy-job",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+      ],
+      "elapsed_seconds": 0.06451170705258846,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "finished_utc": "2026-12-07T04:16:11.058219+00:00",
+      "name": "10-history-copy-inspect",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:10.993681+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1227,
+      "stdout_sha256": "1db344807d348709ba60b22a715211fa431af3a1c3c744f54034fe886305f75c",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "inspect",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/10-history-copy-job",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+      ],
+      "elapsed_seconds": 0.1138637512922287,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:11.172565+00:00",
+      "name": "11-history-float-refusal",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:11.058674+00:00",
+      "stderr_bytes": 1000,
+      "stderr_sha256": "2d060a31124b4da37c19e923c74872ed8f039dad47db7284fc217d752a122bc3",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "inspect",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/12-history-kernel-job",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+      ],
+      "elapsed_seconds": 0.06453715683892369,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:11.238370+00:00",
+      "name": "12-history-kernel-refusal",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:11.173811+00:00",
+      "stderr_bytes": 1085,
+      "stderr_sha256": "57057eb0602ebf578569138c41fe714489224b6290037a80afaad572d0539431",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+        "inspect",
+        "--out",
+        "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/13-history-authority-job",
+        "--request-sha256",
+        "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+      ],
+      "elapsed_seconds": 0.1145231076516211,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "finished_utc": "2026-12-07T04:16:11.353976+00:00",
+      "name": "13-history-authority-refusal",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+      "started_utc": "2026-12-07T04:16:11.239429+00:00",
+      "stderr_bytes": 890,
+      "stderr_sha256": "03f44a6026ec8970bfd75deb170aff37cbab7d0a9161032b83092f590524c8eb",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    }
+  ],
+  "actual_owned_experiment": {
+    "actual_owned_invocations": 5,
+    "all_expected_outcomes_observed": true,
+    "busy_observations": [
+      {
+        "collector_cause": null,
+        "cpu_ns": 1053212000,
+        "kernel_seconds": 1,
+        "root_returncode": -9,
+        "wall_ns": 1100667814
+      },
+      {
+        "collector_cause": null,
+        "cpu_ns": 2078247000,
+        "kernel_seconds": 2,
+        "root_returncode": -9,
+        "wall_ns": 2116156178
+      }
+    ],
+    "cold_history_fresh_command_success": false,
+    "commands": 13,
+    "inherited_actual_seconds": 2,
+    "inherited_requested_seconds": 30,
+    "native_dense_refusals": 1,
+    "native_dense_successes": 2,
+    "noncooperative_busy_terminations": 2,
+    "normal_cpu_ns": 74929000,
+    "normal_kernel_seconds": 1,
+    "normal_native_preinput_cpu_ns": 21364394,
+    "normal_preexec_cpu_ns": 19869642,
+    "normal_same_pid": 2136614,
+    "normal_wall_ns": 123380677,
+    "same_job_retry_launched": false,
+    "same_original_prediction": true,
+    "scope": "Actual fixed preexec kernel seconds guard plus original owned wait4 cost observations. CPU meter includes collector/reaped descendants and excludes adapter/caller/GPU; guard covers same-process shim/native only. No ns/task-tree cap, real Evaluation owner, independent utility, Node/M12 join, FinalUse or settlement.",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  "cargo_graph": {
+    "command": [
+      "cargo",
+      "metadata",
+      "--locked",
+      "--format-version",
+      "1",
+      "--filter-platform",
+      "x86_64-unknown-linux-gnu",
+      "--manifest-path",
+      "trillionnium/Cargo.toml"
+    ],
+    "complete_resolve_exactly_equal_to_parent": true,
+    "exit_code": 0,
+    "metadata_bytes": 696809,
+    "metadata_sha256": "032a3f40d2d1b3345403d0492746efe3706588696ce948e58784a72c2f1121f2",
+    "parent_complete_graph": "evidence/native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/exact-resolved-graph.json",
+    "parent_graph_sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+    "resolved_nodes": 135,
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+    "unchanged_sources": [
+      {
+        "bytes": 2845,
+        "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+        "path": "trillionnium/Cargo.toml",
+        "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 42127,
+        "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+        "path": "trillionnium/Cargo.lock",
+        "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 2357,
+        "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+        "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 86,
+        "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "path": "rust-toolchain.toml",
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 28437,
+        "git_blob": "6251bc95b8bc9fb8e2242bcdd6db656a16f7808f",
+        "path": "scripts/dev_owned_evaluation.py",
+        "sha256": "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 48490,
+        "git_blob": "ab08314f46f218667faf0ccfaa4b8cf5c79ec338",
+        "path": "scripts/w1_owned_process_collector_v1.py",
+        "sha256": "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 7378,
+        "git_blob": "5cc0a4d1d5497fbf699645d5ae4e2e91130c9c95",
+        "path": "scripts/dev_owned_wait4_timeval.py",
+        "sha256": "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 3545,
+        "git_blob": "efb6e545d7419eb58970d5445a7c2e25a97a8707",
+        "path": "trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs",
+        "sha256": "1aed77019cbdc0c0aca4509ca481b29dd75fa29417f33c5730c9e9948b45dce5",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 11914,
+        "git_blob": "bf5ce54e791bdcc777fda64c81f288b2047cb29a",
+        "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+        "sha256": "0fdd3b08e13d09c63d5e4adf7a29d1caea316b01615b7d9091c1ff344d8b2cfe",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 15094,
+        "git_blob": "d874204dffc2844bfbb30240d3f9151f82873ebc",
+        "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+        "sha256": "0384629ed767e72d6891973439d851ccabf49df698143d68453e2562446b2f59",
+        "unchanged_from_parent": true
+      },
+      {
+        "bytes": 28858,
+        "git_blob": "0f80b683188dab7ef926c5b020f7fb4ab7f4bfc6",
+        "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+        "sha256": "2a63e22c24100023385203d08c3e4106fe222a76ffec0b936be634334b629587",
+        "unchanged_from_parent": true
+      }
+    ],
+    "workspace_members_exactly_equal_to_parent": true,
+    "workspace_packages": 26
+  },
+  "claim": {
+    "actual_external_input_files": true,
+    "actual_non_test_native_elf": true,
+    "actual_noncooperative_controls": 2,
+    "adoption": false,
+    "aggregate_task_tree_cap": false,
+    "all_retry_budget": false,
+    "current_hepta_source_permission": false,
+    "dense_target_connected": false,
+    "evaluation_purpose_authorization": false,
+    "final_use": false,
+    "full_physical_cost_completeness": false,
+    "guard_unit": "absolute kernel per-process RLIMIT_CPU seconds",
+    "independent_future_utility": false,
+    "independent_label_owner": false,
+    "inherited_limit_not_renewed": true,
+    "nanosecond_contract_cap": false,
+    "owner_installs_kernel_cpu_ceiling_before_native_input": true,
+    "pouw_settlement": false,
+    "production_activation": false,
+    "raw_wait4_meter_scope": "collector and descendants actually reaped; excludes admission/caller/GPU",
+    "remote_execution_attestation": false,
+    "same_process_cumulative_cpu_clock_order_observed": true,
+    "same_process_preexec_native_pid_observed": true,
+    "sealed_elf_fd_exec_used": true,
+    "source_correspondence_status": "HOLD",
+    "source_revision_bound": false,
+    "supervisor_preparation_cost_capped": false
+  },
+  "host_retained_bytes": [
+    {
+      "bytes": 4329176,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/controls/noncooperative",
+      "reason": "actual ELF retained on execution host; exact source/build/identity retained in evidence",
+      "relative_path": "owned-attempt-01/controls/noncooperative",
+      "sha256": "bc3201412b72e094a156ce555489006a14084217f00816bc6baa3b5918bcf280"
+    },
+    {
+      "bytes": 696809,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage5/owned/verification-attempt-01/cargo-metadata.raw.json",
+      "reason": "complete resolve/workspace graph exactly represented by retained parent",
+      "relative_path": "verification-attempt-01/cargo-metadata.raw.json",
+      "sha256": "032a3f40d2d1b3345403d0492746efe3706588696ce948e58784a72c2f1121f2"
+    }
+  ],
+  "known_limits": [
+    "Same-UID/admin and dynamic dependency/stdlib trust retained.",
+    "Job-path refusal is not a durable target/full-host rollback defense.",
+    "SIGKILL alone has no unique causal attribution.",
+    "No fresh PanelPrediction reconstructed from external or historical JSON."
+  ],
+  "native_receipts": {
+    "binary-build": {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--message-format=json-render-diagnostics",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_head_process"
+      ],
+      "elapsed_seconds": 23.948889933992177,
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T04:12:29.773468+00:00",
+      "log_bytes": 111385,
+      "log_sha256": "ddd7b735f3ae9fe08f2c5b825f31c606a7962d9ff2ad31a2d17a82211a2cd414",
+      "started_utc": "2026-12-07T04:12:05.824472+00:00",
+      "timed_out": false
+    },
+    "native-tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_head_process",
+        "--",
+        "--nocapture"
+      ],
+      "elapsed_seconds": 3.1691664727404714,
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T04:12:05.209113+00:00",
+      "log_bytes": 2448,
+      "log_sha256": "d4a289ad41d3267683d25c3ffdd735bccad339fd2176f4c17859c5653ff2c424",
+      "started_utc": "2026-12-07T04:12:02.039918+00:00",
+      "timed_out": false
+    },
+    "python-admission": {
+      "command": [
+        "python3",
+        "scripts/test_dev_hepta_head_owned.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.16394223971292377,
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T04:12:02.039707+00:00",
+      "log_bytes": 1136,
+      "log_sha256": "ab88369119f1497b186883b87305704544f16ad35cb51e25125f7e04a2f1f502",
+      "started_utc": "2026-12-07T04:12:01.875746+00:00",
+      "timed_out": false
+    },
+    "strict-clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--profile",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_head_process",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsed_seconds": 0.6148517210967839,
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T04:12:05.824247+00:00",
+      "log_bytes": 181,
+      "log_sha256": "e6ca19e18e6b8188623f40c8bdb233e175d010e7ed6d5f91ae2d42f606ada54a",
+      "started_utc": "2026-12-07T04:12:05.209368+00:00",
+      "timed_out": false
+    }
+  },
+  "native_tests": {
+    "native_example_failed": 0,
+    "native_example_passed": 20,
+    "native_new_argument_path_tests": 2,
+    "native_retained_codec_grading_tests": 18,
+    "python_admission_passed": 7,
+    "strict_clippy_passed": true
+  },
+  "original_grants": "Historical native artifacts only; expired grants and withdrawn ancestors are not renewed here.",
+  "other_checks": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.03125391388311982,
+      "exit_code": 0,
+      "log_bytes": 178,
+      "log_sha256": "3dbe8160c15b743d43deb0f51e75b3560ab70a95c34025133dbccfba851eddb4",
+      "name": "archive-preflight",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.0538209592923522,
+      "exit_code": 0,
+      "log_bytes": 35,
+      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+      "name": "source-inventory",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.8666142327710986,
+      "exit_code": 0,
+      "log_bytes": 7886,
+      "log_sha256": "24abc9a2656bfc147da7d092f13033db11e99972dd7736edf498946724449122",
+      "name": "source-correspondence",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.08221501484513283,
+      "exit_code": 0,
+      "log_bytes": 117,
+      "log_sha256": "26d6f36aeaf7fc5ed116deeda520c23a645ff07c7fa088b8a3e5f6138a0cf804",
+      "name": "negative-source-controls",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    },
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs"
+      ],
+      "elapsed_seconds": 0.04835244407877326,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "format",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "9f9d8830824f923767147ba40e6c3add5e0277c1",
+        "d08a0621a43e21827c1318187256b970b4975525"
+      ],
+      "elapsed_seconds": 0.015212836675345898,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "diff-check",
+      "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+    }
+  ],
+  "publication": "LOCAL_IMMUTABLE_GIT_ONLY_AT_ARCHIVE_TIME",
+  "schema": "trnm-owned-native-hepta-execution-observation-v1",
+  "scope": "Actual fixed preexec kernel process-seconds envelope and original owned wait4 observations for historical same-family dense output; no target/Node/M12 connection, current Evaluation permission, utility or payment.",
+  "source_commit": "d08a0621a43e21827c1318187256b970b4975525",
+  "source_parent": "9f9d8830824f923767147ba40e6c3add5e0277c1",
+  "source_tree": "3e4ef57df476b38d4979a42d80dd81171eb67efa",
+  "status": "NATIVE_OWNED_PROCESS_MEASURED_UNSETTLED",
+  "transport": "Read-only directory listing SSH failure after successful actual execution is preserved; no new execution was needed."
+}

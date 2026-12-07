@@ -1,0 +1,66 @@
+{
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qq/hepta-chain-join-5ff3/cargo",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qq/hepta-chain-join-5ff3/target",
+    "RUSTUP_HOME": "/home/qq/.rustup"
+  },
+  "host": "ai395",
+  "parent": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "publication": "Remote GitHub API returned403 rate limit; local immutable commit retained before executing tests. No alternate credentials used.",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "scope": "Actual local development Node/M12/target process-exit and two-store restore controls; no independent administrator, target rollback defense, current Hepta evaluation-purpose owner, physical meter or settlement.",
+  "source_files": [
+    {
+      "git_blob": "a7ee1af450d856e18c2f67d43fb356939ce942bd",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs",
+      "sha256": "828ad0cbb44a62671448e9c520695b0aba1eaa2ddbc3a5bd5254a2e8214df7a2"
+    },
+    {
+      "git_blob": "0f80b683188dab7ef926c5b020f7fb4ab7f4bfc6",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "sha256": "2a63e22c24100023385203d08c3e4106fe222a76ffec0b936be634334b629587"
+    },
+    {
+      "git_blob": "95c1eef9c7c42a19e4a5c57b1f8474de64c1dabd",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs",
+      "sha256": "ca4c045c1d276c1e4dc74cd893e2f161c60bffee1f65083870ace42192341a67"
+    },
+    {
+      "git_blob": "d874204dffc2844bfbb30240d3f9151f82873ebc",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "0384629ed767e72d6891973439d851ccabf49df698143d68453e2562446b2f59"
+    },
+    {
+      "git_blob": "f4a898f693cc70ac3b9f0bf7aa2080657f34e523",
+      "path": "docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd"
+    },
+    {
+      "git_blob": "a48c092e1efc711e93484ef85f92b4ca2c44ce3d",
+      "path": "evidence/native-hepta-head-target-once-20261207-5ff3/CANDIDATE.json",
+      "sha256": "e2c86c1e26a0bd521c984e0d8cc3849506cf47189acd9868b4c4b2eb31fd40bc"
+    },
+    {
+      "git_blob": "2c467643e5ec901ba5897c597abd6ef3d60737b5",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "e0ffc2df9f3741229f9ae99c2a47672cd3a4a767c08603c14b06f76f0c450b4d"
+    },
+    {
+      "git_blob": "802cf0f0e90e28670ac434bce08b954974e7043b",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "352ae0f8f11376c5653cda56ab9f14cb0f63aa5a99c2177434fa8136720333c2"
+    },
+    {
+      "git_blob": "afb15f074b01e7dbce84c16e44a296c5cd378d65",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "8ab93decca73614b3c6acc7a10b9ca06ad8d9ae4733b68dd347cf7cff5175f2d"
+    }
+  ],
+  "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f",
+  "source_tree": "e4d81603808669f77bb80705c7dfda4561e0e290"
+}

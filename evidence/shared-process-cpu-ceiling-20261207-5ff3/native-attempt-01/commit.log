@@ -1,0 +1,6 @@
+[feature/chain-process-cpu-ceiling-20261207-5ff3 bf263da] refactor(chain): share original disposable process CPU ceiling
+ 9 files changed, 325 insertions(+), 50 deletions(-)
+ create mode 100644 docs/development/LOCAL_PROCESS_CPU_CEILING_V1.md
+ create mode 100644 evidence/shared-process-cpu-ceiling-20261207-5ff3/CANDIDATE.json
+ create mode 100644 trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/tests/native_process_cpu_ceiling.rs

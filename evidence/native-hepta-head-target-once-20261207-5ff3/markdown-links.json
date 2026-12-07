@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "08781afa46ec291c51775382f57a94e4e93ef72a6c1ac0a25697bd1c17ab0565",
+      "target": "native-attempt-03/test.log"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "b0826ed05365deea7e55df63171f5190a207f6dabc070a4bec0c3de5fd7cbf30",
+      "target": "COMMIT_IDENTITY.json"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "3730c07e0e216fe5dfeff33044141aeb85c5db9fe4284d040ec02bb4e2108758",
+      "target": "verification-attempt-01/receipts.json"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "2ede4daecc16eb35ea3dcd88de671f1aafff5cc1382e5f380624a0a8167b1d4a",
+      "target": "verification-attempt-01/exact-cargo-graph-comparison.json"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+      "target": "../native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/exact-resolved-graph.json"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "9757bc06e60f8f2ae2c3fe085bf38f0311aad8978271d8722f826c67bdf176d5",
+      "target": "RESULT.json"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd",
+      "target": "../../docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md"
+    },
+    {
+      "document": "evidence/native-hepta-head-target-once-20261207-5ff3/README.md",
+      "method": "existing exact local file",
+      "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c",
+      "target": "../../docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md",
+      "method": "known published parent retained in Git; no remote quota probe",
+      "target": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/e3dced9803e91d8a3f98c0f573fe3d276d3a864d"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md",
+      "method": "existing exact local file",
+      "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c",
+      "target": "HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md"
+    }
+  ]
+}

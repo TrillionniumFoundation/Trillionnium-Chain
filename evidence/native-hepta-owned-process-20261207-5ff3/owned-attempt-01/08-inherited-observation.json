@@ -1,0 +1,101 @@
+{
+  "authority": {
+    "adoption_authorized": false,
+    "cost_completeness_verified": false,
+    "current_hepta_source_permission": false,
+    "evaluation_purpose_authorized": false,
+    "final_use_authorized": false,
+    "full_task_tree_cpu_cap": false,
+    "independent_label_owner": false,
+    "nanosecond_contract_cap": false,
+    "production_activation": false,
+    "settlement_authorized": false,
+    "useful_work_authorized": false
+  },
+  "collector_cause": null,
+  "collector_command_success": true,
+  "collector_pid": 2136735,
+  "cpu_ns": 76255000,
+  "job": "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/08-inherited-job",
+  "kernel": {
+    "capability_sets": {
+      "CapAmb": 0,
+      "CapEff": 0,
+      "CapInh": 34359738368,
+      "CapPrm": 0
+    },
+    "core_limits": [
+      0,
+      0
+    ],
+    "cpu_before_exec_ns": 21670414,
+    "elf_bytes": 5051624,
+    "installed_cpu_seconds": 2,
+    "memfd_seals": 15,
+    "monotonic_before_exec_ns": 3642732468539592,
+    "native_executable_sha256": "6a24cbb43eb3b8ccfb22bb1c6129d2e3367998684f3be81a15679d540cc0457a",
+    "no_new_privs": 1,
+    "process_id": 2136736,
+    "request_sha256": "0c82709603e4bdd3c21867a6613327107cfa639f76187d464aa18773565e6ef5",
+    "requested_cpu_seconds": 30,
+    "schema": "trnm-hepta-head-preexec-kernel-readback-v1"
+  },
+  "native_output_sha256": "dc5c932fc045d4da97a28045890931130c573a395fc0f8a417ee0ca1a02425fa",
+  "raw_wait4": {
+    "abi": {
+      "byteorder": "little",
+      "glibc_version": "2.43",
+      "layout": {
+        "c_int_bytes": 4,
+        "c_long_bytes": 8,
+        "pointer_bytes": 8,
+        "rusage_bytes": 144,
+        "rusage_offsets": {
+          "ru_idrss": 48,
+          "ru_inblock": 88,
+          "ru_isrss": 56,
+          "ru_ixrss": 40,
+          "ru_majflt": 72,
+          "ru_maxrss": 32,
+          "ru_minflt": 64,
+          "ru_msgrcv": 112,
+          "ru_msgsnd": 104,
+          "ru_nivcsw": 136,
+          "ru_nsignals": 120,
+          "ru_nswap": 80,
+          "ru_nvcsw": 128,
+          "ru_oublock": 96,
+          "ru_stime": 16,
+          "ru_utime": 0
+        },
+        "timeval_bytes": 16,
+        "timeval_offsets": {
+          "tv_sec": 0,
+          "tv_usec": 8
+        }
+      },
+      "machine": "x86_64",
+      "schema": "trnm-linux-glibc-lp64-rusage-v1",
+      "system": "linux"
+    },
+    "observed_monotonic_ns": 3642732488357099,
+    "options": 1,
+    "requested_pid": 2136735,
+    "returned_pid": 2136735,
+    "rusage_wire_hex": "000000000000000047e20000000000000000000000000000984700000000000050dd0000000000000000000000000000000000000000000000000000000000001f2900000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000001c000000000000000a00000000000000",
+    "schema": "trnm-owned-caller-wait4-timeval-v1",
+    "status": 0,
+    "system": {
+      "microseconds": 18328,
+      "seconds": 0
+    },
+    "user": {
+      "microseconds": 57927,
+      "seconds": 0
+    }
+  },
+  "root_pid": 2136736,
+  "root_returncode": 0,
+  "status": "COMPLETED_OUTPUT_SHAPE",
+  "wall_ns": 103960447
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/06-busy-one.request.json",
+    "--request-sha256",
+    "f08fa9de893bce7a0220e10b5c7f68d9fb3f6b4713cef9f10e5f44299c443bba",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/06-busy-one-job"
+  ],
+  "elapsed_seconds": 1.2152732280083,
+  "exit_code": 1,
+  "expected_exit": 1,
+  "finished_utc": "2026-12-07T04:16:08.439038+00:00",
+  "name": "06-busy-one",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:07.223748+00:00",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 1336,
+  "stdout_sha256": "fd91f6d79d9f13d8d648c8ed21feaf90bb843e18e689ccf66b782d374d5ab6ae",
+  "timed_out": false
+}

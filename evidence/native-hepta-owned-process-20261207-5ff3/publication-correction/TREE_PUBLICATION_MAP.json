@@ -1,0 +1,83 @@
+{
+  "draft_pr": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1074",
+  "raw_logs_correction": {
+    "all_original_manifest_entries_in_git": true,
+    "local_commit": "9ef3f2451bbcd19dbfe805dba07ee9b275b3031e",
+    "no_experimental_data_rewritten": true,
+    "original_missing_logs": 57,
+    "remote_commit": "7bcc5bba713dce3f7d920b190a30ebe6e5fa4f73",
+    "tree": "fc98f9389ef65ebed350665c0cf3238c6d233b17"
+  },
+  "root_actual_review": {
+    "bytes": 4570,
+    "path": "evidence/native-hepta-owned-process-20261207-5ff3/publication-correction/ROOT_REVIEW_ACTUAL_20261207.zh-CN.md",
+    "root_reran_tests": false,
+    "sha256": "3a56c6c67c93a1d0df9fba6c5c37d997387efdb9b72451f3377af63b403918ef"
+  },
+  "scope": "Connector metadata changes commit identities; every original source/evidence/correction tree SHA was returned exactly by create_tree. The original source was actually tested locally; remote mirror commits were not separately rerun.",
+  "stages": [
+    {
+      "exact_tree_match": true,
+      "local_commit": "193664cd8c9838efbc7baae804b3eae3c25f073f",
+      "local_parent": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+      "remote_commit": "6c0726958fce94f35a02bf0bdfbd8a7e7f53dc7b",
+      "remote_parent": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+      "stage": "stage4-source",
+      "tree": "e4d81603808669f77bb80705c7dfda4561e0e290"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "e40ea8da9fd1ee83d8c886fdbbd2ad6f4433e16d",
+      "local_parent": "193664cd8c9838efbc7baae804b3eae3c25f073f",
+      "remote_commit": "3e6402538e3ce585f185d62b0991a58df556c3d7",
+      "remote_parent": "6c0726958fce94f35a02bf0bdfbd8a7e7f53dc7b",
+      "stage": "stage4-evidence",
+      "tree": "799a42166401d6ea2b37e6126cd10d8c9186e6a0"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "bf263da2b34578fa15e99de1ec7c18427caf3e13",
+      "local_parent": "e40ea8da9fd1ee83d8c886fdbbd2ad6f4433e16d",
+      "remote_commit": "c464fb5b62483126d8d5b2ebbff77213d93f63fb",
+      "remote_parent": "3e6402538e3ce585f185d62b0991a58df556c3d7",
+      "stage": "stage5a-source",
+      "tree": "19ef13c6ccd36b70eebd51c3dcff2f0cfe9122bd"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "9f9d8830824f923767147ba40e6c3add5e0277c1",
+      "local_parent": "bf263da2b34578fa15e99de1ec7c18427caf3e13",
+      "remote_commit": "86dd30a30779eece3f808172e9327e2ff3ab596c",
+      "remote_parent": "c464fb5b62483126d8d5b2ebbff77213d93f63fb",
+      "stage": "stage5a-evidence",
+      "tree": "3feba21097e885cf08db941ab77130b38f321ecb"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "d08a0621a43e21827c1318187256b970b4975525",
+      "local_parent": "9f9d8830824f923767147ba40e6c3add5e0277c1",
+      "remote_commit": "ea34739336380c07b51f309ee57fd7c7a8054d70",
+      "remote_parent": "86dd30a30779eece3f808172e9327e2ff3ab596c",
+      "stage": "stage5b-source",
+      "tree": "3e4ef57df476b38d4979a42d80dd81171eb67efa"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "100022d8e884712e4af9a1e04bfa6355bb7c54b6",
+      "local_parent": "d08a0621a43e21827c1318187256b970b4975525",
+      "remote_commit": "e56629f918ce68d17b2d94d04c534de4421014c1",
+      "remote_parent": "ea34739336380c07b51f309ee57fd7c7a8054d70",
+      "stage": "stage5b-evidence",
+      "tree": "8497be64a3c3ef8a54a508b740e1f26ad3a8cf0d"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "9ef3f2451bbcd19dbfe805dba07ee9b275b3031e",
+      "local_parent": "100022d8e884712e4af9a1e04bfa6355bb7c54b6",
+      "remote_commit": "7bcc5bba713dce3f7d920b190a30ebe6e5fa4f73",
+      "remote_parent": "e56629f918ce68d17b2d94d04c534de4421014c1",
+      "stage": "archive-completeness-correction",
+      "tree": "fc98f9389ef65ebed350665c0cf3238c6d233b17"
+    }
+  ]
+}

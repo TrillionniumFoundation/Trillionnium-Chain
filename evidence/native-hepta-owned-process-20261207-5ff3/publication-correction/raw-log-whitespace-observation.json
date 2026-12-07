@@ -1,0 +1,6 @@
+{
+  "explanation": "Five original captured stdout/stderr log streams end in an extra blank line. Preserve exact original bytes and original manifest hashes. This is an archive-data whitespace observation, not a production-source formatting failure or a new test failure. No whitespace rule or hook was disabled. Original production-source format/diff gates remain in their unchanged test receipts.",
+  "full_archive_diff_check_exit": 2,
+  "full_archive_diff_check_output": "evidence/native-hepta-head-target-once-20261207-5ff3/native-attempt-02/sparse-include.log:6: new blank line at EOF.\nevidence/native-hepta-head-target-once-20261207-5ff3/native-attempt-03/test.log:54: new blank line at EOF.\nevidence/native-hepta-owned-process-20261207-5ff3/native-attempt-01/native-tests.log:28: new blank line at EOF.\nevidence/shared-process-cpu-ceiling-20261207-5ff3/native-attempt-01/new-native.log:14: new blank line at EOF.\nevidence/shared-process-cpu-ceiling-20261207-5ff3/native-attempt-01/retained-packet-native.log:12: new blank line at EOF.\n",
+  "new_publication_document_check_exit": 0
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--message-format=json-render-diagnostics",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_process"
+  ],
+  "started_utc": "2026-12-07T04:12:05.824472+00:00"
+}

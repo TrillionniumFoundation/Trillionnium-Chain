@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_process",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "started_utc": "2026-12-07T04:12:05.209368+00:00"
+}

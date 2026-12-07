@@ -90,51 +90,19 @@ pub(crate) fn supervise(args: &BTreeMap<String, String>) -> Result<Option<Value>
     result.map(Some)
 }
 
-#[cfg(target_os = "linux")]
 fn install_cpu_ceiling(seconds: u64) -> Result<()> {
-    use rustix::{
-        process::{getrlimit, setrlimit, Resource, Rlimit},
-        time::{clock_gettime_dynamic, ClockId, DynamicClockId},
+    use trnm_pon_node::process_cpu_ceiling::{
+        install_absolute_process_cpu_ceiling, CpuCeilingError,
     };
-    // RLIMIT_CPU is cumulative process user+system CPU, not wall time or one
-    // worker's CPU. Install an absolute value, never now+allowance. Re-entry or
-    // an inherited stricter limit can only tighten it. No custom signal handler
-    // or post-replay success path substitutes for the kernel hard limit.
-    let prior = getrlimit(Resource::Cpu);
-    let ceiling = seconds
-        .min(prior.current.unwrap_or(seconds))
-        .min(prior.maximum.unwrap_or(seconds));
-    if ceiling == 0 {
-        return Err("PACKET_OBSERVATION_CPU_BUDGET".into());
-    }
-    setrlimit(
-        Resource::Core,
-        Rlimit {
-            current: Some(0),
-            maximum: Some(0),
-        },
-    )
-    .map_err(|_| Error::from("PACKET_OBSERVATION_CPU_UNAVAILABLE"))?;
-    let limit = Rlimit {
-        current: Some(ceiling),
-        maximum: Some(ceiling),
-    };
-    setrlimit(Resource::Cpu, limit)
-        .map_err(|_| Error::from("PACKET_OBSERVATION_CPU_UNAVAILABLE"))?;
-    if getrlimit(Resource::Cpu) != limit {
-        return Err("PACKET_OBSERVATION_CPU_UNAVAILABLE".into());
-    }
-    let used = clock_gettime_dynamic(DynamicClockId::Known(ClockId::ProcessCPUTime))
-        .map_err(|_| Error::from("PACKET_OBSERVATION_CPU_UNAVAILABLE"))?;
-    if u64::try_from(used.tv_sec).map_or(true, |used| used >= ceiling) {
-        return Err("PACKET_OBSERVATION_CPU_BUDGET".into());
-    }
-    Ok(())
-}
-
-#[cfg(not(target_os = "linux"))]
-fn install_cpu_ceiling(_: u64) -> Result<()> {
-    Err("PACKET_OBSERVATION_CPU_UNSUPPORTED".into())
+    install_absolute_process_cpu_ceiling(seconds)
+        .map(|_| ())
+        .map_err(|error| {
+            Error::from(match error {
+                CpuCeilingError::Budget => "PACKET_OBSERVATION_CPU_BUDGET",
+                CpuCeilingError::Unavailable => "PACKET_OBSERVATION_CPU_UNAVAILABLE",
+                CpuCeilingError::Unsupported => "PACKET_OBSERVATION_CPU_UNSUPPORTED",
+            })
+        })
 }
 
 struct OwnedChild {

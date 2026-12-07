@@ -1,0 +1,30 @@
+{
+  "archive_note": "Original text and cursor/identity metadata retained; redundant hexadecimal rendering omitted.",
+  "archive_path": "/home/qq/.local/state/hepta-runtime-mac-worker/terminals/dpty-33ef0bdae1baedd1bb37e0d91ea0da97c171a8e861a1a354410a8a8ef114a0ec/output.log",
+  "available_end": 1276,
+  "chunk_sha256": "5ba63fecdcebda8e71f749af696a6ea6005ed833ed8602d0744785aedeaaa1b6",
+  "host": "ai395",
+  "next_offset": 1276,
+  "offset": 0,
+  "output_complete": true,
+  "persistent_across_runtime_restart": true,
+  "session_id": "dpty-33ef0bdae1baedd1bb37e0d91ea0da97c171a8e861a1a354410a8a8ef114a0ec",
+  "status": {
+    "boot": "b1620269-aaef-43e7-bf47-bc6eb1c1a447",
+    "bytes_seen": 1276,
+    "bytes_stored": 1276,
+    "capture_error": null,
+    "closed": false,
+    "created_unix_ms": 1796613732740,
+    "exit_code": 1,
+    "output_complete": true,
+    "owner_pid": 1870076,
+    "pid": 1870077,
+    "state": "exited"
+  },
+  "storage": "target_archive",
+  "text": "{\"event\": \"start\", \"name\": \"preflight\"}\r\n{\"command\": [\"bash\", \"scripts/project-preflight.sh\"], \"started_utc\": \"2026-12-07T03:22:12.768074+00:00\", \"exit_code\": 0, \"timed_out\": false, \"elapsed_seconds\": 0.03171269688755274, \"log_sha256\": \"5ce25c7a849cfeedfbcb5d8b7b36624eefd5d7d2e2d2d50577d9be394a69d432\", \"log_bytes\": 181, \"finished_utc\": \"2026-12-07T03:22:12.799790+00:00\"}\r\n{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-hepta-head-target-once-20261207-5ff3\", \"remote_policy_mutated\": false}\r\n\r\n{\"event\": \"start\", \"name\": \"sparse-include\"}\r\n{\"command\": [\"git\", \"sparse-checkout\", \"add\", \"--no-cone\", \"/evidence/native-hepta-head-target-once-20261207-5ff3/\"], \"started_utc\": \"2026-12-07T03:22:12.799891+00:00\", \"exit_code\": 129, \"timed_out\": false, \"elapsed_seconds\": 0.007354816887527704, \"log_sha256\": \"6de54081625877381a4ad620b8b9c4c86fcef671020244354ab4dfbd6d32711a\", \"log_bytes\": 262, \"finished_utc\": \"2026-12-07T03:22:12.807248+00:00\"}\r\nerror: unknown option `no-cone'\r\nusage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)\r\n\r\n    --skip-checks         skip some sanity checks on the given paths that might give false positives\r\n    --[no-]stdin          read patterns from standard in\r\n\r\n\r\n",
+  "text_is_lossy": false,
+  "truncated_before_offset": false,
+  "utf8_pending": false
+}

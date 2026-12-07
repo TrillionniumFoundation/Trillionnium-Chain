@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "863a9a3ac7fd0947961c007b908a15f542a3acd283546d6c9ca935e66542cba5",
+      "target": "production.diff"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "9a4a4137912141fe275e9bc3395c04ce33fb035ede62b78652c6efbdbd8ec24d",
+      "target": "COMMIT_IDENTITY.json"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "94f56432fa454b586416985567f9efbe6089b436082d6d3c3033067ab25953f6",
+      "target": "native-attempt-01/new-native.log"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "7342706dccca949c2bbffb56be48cbf6203c5f8a8d6e023f201385911e11aa43",
+      "target": "native-attempt-01/retained-packet-native.log"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "aa35e8f762dc54e724690023c99301498deb87116c2d6b51bc529cf44cb017a1",
+      "target": "native-attempt-01/strict-clippy.log"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "primary public documentation opened during source review",
+      "target": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "30d709fa594f55bab117b62a0609121ab44a523715aebae769dd1a2ac4c72fe2",
+      "target": "../../docs/development/LOCAL_PROCESS_CPU_CEILING_V1.md"
+    },
+    {
+      "document": "evidence/shared-process-cpu-ceiling-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd",
+      "target": "../../docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md"
+    },
+    {
+      "document": "docs/development/LOCAL_PROCESS_CPU_CEILING_V1.md",
+      "method": "primary public documentation opened during source review",
+      "target": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+    },
+    {
+      "document": "docs/development/LOCAL_PROCESS_CPU_CEILING_V1.md",
+      "method": "existing local file",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd",
+      "target": "HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md"
+    }
+  ]
+}

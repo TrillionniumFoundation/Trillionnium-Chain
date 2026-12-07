@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native.request.json",
+    "--request-sha256",
+    "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native-job"
+  ],
+  "name": "03-same-job-refusal",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:06.820481+00:00"
+}

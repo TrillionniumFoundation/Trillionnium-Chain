@@ -1,0 +1,66 @@
+{
+  "base_commit": "e40ea8da9fd1ee83d8c886fdbbd2ad6f4433e16d",
+  "branch": "feature/chain-process-cpu-ceiling-20261207-5ff3",
+  "mapping_updates": [
+    "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ],
+  "new_reviewed_replacements": [
+    "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs"
+  ],
+  "retained_packet_supervisor_and_tests_byte_identical": true,
+  "schema": "trnm-shared-process-cpu-candidate-v1",
+  "scope": "Shared original Linux RLIMIT_CPU primitive only. No dense worker activation, measured costs, task-tree/nanosecond budget, current data permission or settlement.",
+  "source_files": [
+    {
+      "bytes": 3545,
+      "git_blob": "efb6e545d7419eb58970d5445a7c2e25a97a8707",
+      "path": "trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs",
+      "sha256": "1aed77019cbdc0c0aca4509ca481b29dd75fa29417f33c5730c9e9948b45dce5"
+    },
+    {
+      "bytes": 2241,
+      "git_blob": "e09c4e323d9e4490769b1317751b5e33e676cb96",
+      "path": "trillionnium/crates/trnm-pon-node/tests/native_process_cpu_ceiling.rs",
+      "sha256": "96c92ae43e01bde23428d11496c42e6968cb2a85e74ca6f38a7ca4a161d200b9"
+    },
+    {
+      "bytes": 3049,
+      "git_blob": "63b1b4cd8eadc65173ef027f9fd75ca809bd5a09",
+      "path": "docs/development/LOCAL_PROCESS_CPU_CEILING_V1.md",
+      "sha256": "30d709fa594f55bab117b62a0609121ab44a523715aebae769dd1a2ac4c72fe2"
+    },
+    {
+      "bytes": 38498,
+      "git_blob": "113aa68ae44322733f67f22e09cb57461e4314eb",
+      "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "sha256": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+    },
+    {
+      "bytes": 10603,
+      "git_blob": "9e6be2e5b2b27d9267567002b1d66bff1f86ba80",
+      "path": "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs",
+      "sha256": "08ddff6dd7e559376c2ea1135dd5428d739ce2a7a7ab0453c7b4601cc14c9f52"
+    },
+    {
+      "bytes": 497109,
+      "git_blob": "b701dc7c4b7e49545e44d0673f4e43a5af18482f",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "c315564fa6abca1d82527a932ee8be540c5f413f7b20f9ab0f75528e151d1e07"
+    },
+    {
+      "bytes": 30047,
+      "git_blob": "37f72f7fb61f6bd46e35fe05b19d41d4a9cb12cf",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "9dcd7076c163ff99f365a0f26d8658470ad37d540d240b18d9ecfc34949941d8"
+    },
+    {
+      "bytes": 17471,
+      "git_blob": "c4fc4b2d3b2b0e5a072b96532c71072f18c2d208",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "5d6a4909c1f5736bc5738200d07d776911b1c4ac6ce79599beecc2a068b144e0"
+    }
+  ],
+  "status": "CODE_CANDIDATE_EXECUTION_PENDING"
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--test",
+    "native_process_cpu_ceiling",
+    "--",
+    "--nocapture"
+  ],
+  "elapsed_seconds": 77.54081859206781,
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T03:47:02.558489+00:00",
+  "log_bytes": 819,
+  "log_sha256": "94f56432fa454b586416985567f9efbe6089b436082d6d3c3033067ab25953f6",
+  "started_utc": "2026-12-07T03:45:45.017650+00:00",
+  "timed_out": false
+}

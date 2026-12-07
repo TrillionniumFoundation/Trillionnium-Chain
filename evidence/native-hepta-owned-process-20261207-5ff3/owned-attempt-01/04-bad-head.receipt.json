@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/04-bad-head.request.json",
+    "--request-sha256",
+    "b0282c2c36f0e1a9e7eecd0e40146361c7c12763f813428a754ec64f5a8c30a8",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/04-bad-head-job"
+  ],
+  "elapsed_seconds": 0.21488739317283034,
+  "exit_code": 1,
+  "expected_exit": 1,
+  "finished_utc": "2026-12-07T04:16:07.154241+00:00",
+  "name": "04-bad-head",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:06.939332+00:00",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 1333,
+  "stdout_sha256": "672d246fe836118c9a408875f5af972f1798a49ffcabf5a213b421edda5839ea",
+  "timed_out": false
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "command": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "elapsed_seconds": 0.03125391388311982,
+    "exit_code": 0,
+    "log_bytes": 178,
+    "log_sha256": "3dbe8160c15b743d43deb0f51e75b3560ab70a95c34025133dbccfba851eddb4",
+    "name": "archive-preflight",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py",
+      "--check"
+    ],
+    "elapsed_seconds": 0.0538209592923522,
+    "exit_code": 0,
+    "log_bytes": 35,
+    "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+    "name": "source-inventory",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.8666142327710986,
+    "exit_code": 0,
+    "log_bytes": 7886,
+    "log_sha256": "24abc9a2656bfc147da7d092f13033db11e99972dd7736edf498946724449122",
+    "name": "source-correspondence",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.08221501484513283,
+    "exit_code": 0,
+    "log_bytes": 117,
+    "log_sha256": "26d6f36aeaf7fc5ed116deeda520c23a645ff07c7fa088b8a3e5f6138a0cf804",
+    "name": "negative-source-controls",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  {
+    "command": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "--check",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs"
+    ],
+    "elapsed_seconds": 0.04835244407877326,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "format",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "9f9d8830824f923767147ba40e6c3add5e0277c1",
+      "d08a0621a43e21827c1318187256b970b4975525"
+    ],
+    "elapsed_seconds": 0.015212836675345898,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "diff-check",
+    "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+  }
+]

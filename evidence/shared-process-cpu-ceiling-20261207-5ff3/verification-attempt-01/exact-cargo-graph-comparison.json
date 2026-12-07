@@ -1,0 +1,74 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "x86_64-unknown-linux-gnu",
+    "--manifest-path",
+    "trillionnium/Cargo.toml"
+  ],
+  "complete_resolve_exactly_equal_to_parent": true,
+  "exit_code": 0,
+  "metadata_bytes": 696552,
+  "metadata_sha256": "6a13c510bdf77b9bf5c6dd2fdb5a6cadf53ebddf5a15ef0a78bffd02d1047b66",
+  "parent_complete_graph": "evidence/native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/exact-resolved-graph.json",
+  "parent_graph_sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+  "resolved_nodes": 135,
+  "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13",
+  "unchanged_sources": [
+    {
+      "bytes": 2845,
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 42127,
+      "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 2357,
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 28437,
+      "git_blob": "6251bc95b8bc9fb8e2242bcdd6db656a16f7808f",
+      "path": "scripts/dev_owned_evaluation.py",
+      "sha256": "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 48490,
+      "git_blob": "ab08314f46f218667faf0ccfaa4b8cf5c79ec338",
+      "path": "scripts/w1_owned_process_collector_v1.py",
+      "sha256": "781dcb4a9c9807652a278f74464e521fc85546ed4c6c9549ceab54bbe414ddaf",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 7378,
+      "git_blob": "5cc0a4d1d5497fbf699645d5ae4e2e91130c9c95",
+      "path": "scripts/dev_owned_wait4_timeval.py",
+      "sha256": "79996cac255461c3b51ccc07397b8cbf16259f250097a04f07c20e6f01d64998",
+      "unchanged_from_parent": true
+    }
+  ],
+  "workspace_members_exactly_equal_to_parent": true,
+  "workspace_packages": 26
+}

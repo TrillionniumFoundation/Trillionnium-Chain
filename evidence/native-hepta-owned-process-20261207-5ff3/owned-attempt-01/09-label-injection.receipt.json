@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/09-label-injection.request.json",
+    "--request-sha256",
+    "d0e3411b358ef166438099545d72afaf81ea1ce0ae84562e167d0e082de14bf1",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/09-label-injection-job"
+  ],
+  "elapsed_seconds": 0.11462561413645744,
+  "exit_code": 1,
+  "expected_exit": 1,
+  "finished_utc": "2026-12-07T04:16:10.992708+00:00",
+  "name": "09-label-injection",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:10.878059+00:00",
+  "stderr_bytes": 1236,
+  "stderr_sha256": "1279cc4b0e5f201e3930146d5e034416611d917aa2f402aaaf58d31850e38778",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false
+}

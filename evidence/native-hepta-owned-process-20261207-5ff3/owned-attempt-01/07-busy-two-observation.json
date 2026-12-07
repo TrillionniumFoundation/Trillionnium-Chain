@@ -1,0 +1,101 @@
+{
+  "authority": {
+    "adoption_authorized": false,
+    "cost_completeness_verified": false,
+    "current_hepta_source_permission": false,
+    "evaluation_purpose_authorized": false,
+    "final_use_authorized": false,
+    "full_task_tree_cpu_cap": false,
+    "independent_label_owner": false,
+    "nanosecond_contract_cap": false,
+    "production_activation": false,
+    "settlement_authorized": false,
+    "useful_work_authorized": false
+  },
+  "collector_cause": null,
+  "collector_command_success": false,
+  "collector_pid": 2136714,
+  "cpu_ns": 2078247000,
+  "job": "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/07-busy-two-job",
+  "kernel": {
+    "capability_sets": {
+      "CapAmb": 0,
+      "CapEff": 0,
+      "CapInh": 34359738368,
+      "CapPrm": 0
+    },
+    "core_limits": [
+      0,
+      0
+    ],
+    "cpu_before_exec_ns": 18469692,
+    "elf_bytes": 4329176,
+    "installed_cpu_seconds": 2,
+    "memfd_seals": 15,
+    "monotonic_before_exec_ns": 3642730231704459,
+    "native_executable_sha256": "bc3201412b72e094a156ce555489006a14084217f00816bc6baa3b5918bcf280",
+    "no_new_privs": 1,
+    "process_id": 2136715,
+    "request_sha256": "ad8cff21edc25ba0728efc5c7bbeecf46f3e5acc322032589f7d482dcd680b41",
+    "requested_cpu_seconds": 2,
+    "schema": "trnm-hepta-head-preexec-kernel-readback-v1"
+  },
+  "native_output_sha256": null,
+  "raw_wait4": {
+    "abi": {
+      "byteorder": "little",
+      "glibc_version": "2.43",
+      "layout": {
+        "c_int_bytes": 4,
+        "c_long_bytes": 8,
+        "pointer_bytes": 8,
+        "rusage_bytes": 144,
+        "rusage_offsets": {
+          "ru_idrss": 48,
+          "ru_inblock": 88,
+          "ru_isrss": 56,
+          "ru_ixrss": 40,
+          "ru_majflt": 72,
+          "ru_maxrss": 32,
+          "ru_minflt": 64,
+          "ru_msgrcv": 112,
+          "ru_msgsnd": 104,
+          "ru_nivcsw": 136,
+          "ru_nsignals": 120,
+          "ru_nswap": 80,
+          "ru_nvcsw": 128,
+          "ru_oublock": 96,
+          "ru_stime": 16,
+          "ru_utime": 0
+        },
+        "timeval_bytes": 16,
+        "timeval_offsets": {
+          "tv_sec": 0,
+          "tv_usec": 8
+        }
+      },
+      "machine": "x86_64",
+      "schema": "trnm-linux-glibc-lp64-rusage-v1",
+      "system": "linux"
+    },
+    "observed_monotonic_ns": 3642732270972595,
+    "options": 1,
+    "requested_pid": 2136714,
+    "returned_pid": 2136714,
+    "rusage_wire_hex": "020000000000000028a900000000000000000000000000007f8800000000000084dd0000000000000000000000000000000000000000000000000000000000008f2000000000000000000000000000000000000000000000000000000000000058000000000000000000000000000000000000000000000000000000000000007a000000000000001900000000000000",
+    "schema": "trnm-owned-caller-wait4-timeval-v1",
+    "status": 9,
+    "system": {
+      "microseconds": 34943,
+      "seconds": 0
+    },
+    "user": {
+      "microseconds": 43304,
+      "seconds": 2
+    }
+  },
+  "root_pid": 2136715,
+  "root_returncode": -9,
+  "status": "FAILED",
+  "wall_ns": 2116156178
+}

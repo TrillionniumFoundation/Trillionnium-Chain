@@ -1,0 +1,12 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized] target(s) in 3.27s
+     Running unittests src/main.rs (/home/qq/hepta-chain-join-5ff3/target/debug/deps/trnm_pon_node-b25eaee47034677c)
+
+running 4 tests
+test packet_observer_cli::tests::kernel_child_probe ... ok
+test packet_observer_cli::tests::child_output_cannot_grow_parent_memory_without_a_bound ... ok
+test packet_observer_cli::tests::wall_timeout_reaps_the_reader_and_private_snapshot ... ok
+test packet_observer_cli::tests::actual_scoped_workers_hit_one_absolute_kernel_cpu_ceiling ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.25s
+
