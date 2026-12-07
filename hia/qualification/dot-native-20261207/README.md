@@ -84,3 +84,17 @@ statement 摘要。用原始双阶段夹具先在 HIA 中派生摘要，再作�
 [M08 委员会 ID](../../src/consensus/RELEASE_FINALITY_COMMITTEE_IDENTITY.md)
 原生导出规范策略及委员会摘要；两种后端各对照 274 个原 Rust 用例。
 密钥严格准入、原始 JSON 与实际 Node 信任绑定仍需整合。
+
+### 第九批：真实 SQLite 读事务与严格委员会密钥
+
+[SQLite 原生读事务](../../platform/generation_sqlite_observation_v2/README.md)
+使用固定 SQLite 和现有 HIA provider，在只读事务中检查原始 schema、
+journal ID，读取元数据和可选的一行；真正 FINALIZE、COMMIT、CLOSE 后才发布。
+保留 WAL 并发写入控制。仍不是完整日志快照或持久写入 owner。
+[原生追加候选](../../src/service_settlement/GENERATION_JOURNAL_APPEND_V2.md)
+对照六次原始 SQLite 提交，计算精确旧／新序号与事件根，不执行实际 CAS 或写入。
+
+[M08 严格密钥准入](../../src/consensus/RELEASE_FINALITY_COMMITTEE_KEYS.md) 完成
+完整定长 roster 的 Ed25519 非弱点和顺序检查，并以实际原始签名夹具串接原生
+key gate、委员会 ID、上下文绑定与 availability/commit。不得将型化测试
+串联解释为 production Node、完整原始 JSON 或持久 owner 已接通。

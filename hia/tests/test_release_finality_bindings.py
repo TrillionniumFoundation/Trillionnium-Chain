@@ -36,12 +36,13 @@ def packed_context(obj):
             + struct.pack("<QQ", obj["epoch"], obj["height"]))
 
 
-def frame(committee, trusted, presented, statement):
+def frame(committee, trusted, presented, statement, *, committee_id=None):
     next_id = statement["next_committee"]
+    bound_committee = bytes.fromhex(identity(committee)) if committee_id is None else committee_id
     return (
         MAGIC + bytes((trusted["profile"] == PROFILE, presented["profile"] == PROFILE,
                        next_id is not None)) + bytes(5)
-        + bytes.fromhex(committee["genesis"]) + bytes.fromhex(identity(committee))
+        + bytes.fromhex(committee["genesis"]) + bound_committee
         + struct.pack("<Q", committee["epoch"]) + packed_context(trusted) + packed_context(presented)
         + b"".join(bytes.fromhex(statement[key])
                    for key in ("context", "model", "evaluation", "availability"))

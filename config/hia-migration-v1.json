@@ -60,6 +60,27 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-committee-keys",
+      "node_integration_complete": false,
+      "scope": "Native strict canonical nonweak Ed25519 key admission and ordered distinct roster. Real original typed committee fixture flows through keys, native committee ID, binding and both HIA phases; no raw JSON isolation or Node authority.",
+      "source": "hia/src/consensus/release_finality_committee_keys.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_committee_keys.py",
+        "hia/tests/test_release_finality_committee_pipeline.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-journal-append-v2",
+      "node_integration_complete": false,
+      "scope": "Original encoded event size, checked next sequence and max-records limit, original native chained root and old/new CAS values, compared to six actual original appends. No SQL mutation, authenticated write or ownership.",
+      "source": "hia/src/service_settlement/generation_journal_append_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_settlement_generation_journal_append_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-committee-identity",
       "node_integration_complete": false,
       "scope": "Exact typed original committee identity and numerical policy over already strict-valid canonical ordered Ed25519 keys. No raw JSON intake, strict point check, trust provision or live Node.",
@@ -5634,6 +5655,7 @@
     },
     {
       "components": [
+        "service-settlement/generation-journal-append-v2",
         "service-settlement/generation-journal-boundary-v2",
         "service-settlement/generation-journal-row-v2",
         "service-settlement/generation-replay-settlement-v2",
@@ -5847,6 +5869,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-committee-keys",
         "consensus/release-finality-committee-identity",
         "consensus/release-finality-bindings",
         "consensus/release-finality-certificate",
@@ -5927,6 +5950,19 @@
     }
   ],
   "native_foundations": [
+    {
+      "id": "service-settlement/generation-sqlite-observation-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Physical read-only transaction via original locked SQLite and native HIA provider: HIA drives exact schema, identity and one optional selected row; publishes typed observed bytes only after actual Finalize, Commit and Close. Cold original and held-WAL observations require true provider; no full journal or durable replay/write ownership.",
+      "sources": [
+        "hia/platform/generation_sqlite_observation_v2/observation.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_observation_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_observation_v2.py"
+      ]
+    },
     {
       "id": "state-import/private-sqlite-snapshot-owner",
       "node_integration_complete": false,

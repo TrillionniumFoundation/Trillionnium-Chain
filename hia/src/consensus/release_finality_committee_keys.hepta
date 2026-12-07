@@ -1,0 +1,78 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_keys_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":32}
+  max:usize = const() {"value":1024}
+  mask:usize = const() {"value":31}
+  zero:usize = const() {"value":0}
+  bits:usize = bit.and(n,mask)
+  aligned:bool = compare.eq(bits,zero)
+  lo:bool = compare.ge(n,min)
+  hi:bool = compare.le(n,max)
+  range:bool = bool.and(lo,hi)
+  branch aligned count(r,w,n,range) frame()
+block count(r_c:readbuf,w_c:mutbuf,n_c:usize,range_c:bool)
+  branch range_c cap(r_c,w_c,n_c) committee()
+block cap(r_a:readbuf,w_a:mutbuf,n_a:usize)
+  extent:usize = buffer.len(w_a)
+  required:usize = const() {"value":140800}
+  enough:bool = compare.ge(extent,required)
+  branch enough init(r_a,w_a,n_a) scratch()
+block init(r_i:readbuf,w_i:mutbuf,n_i:usize)
+  _initialized:u32 = call(w_i) {"function":"ed_init"}
+  base:usize = const() {"value":0}
+  jump validate(r_i,w_i,n_i,base)
+block validate(r_v:readbuf,w_v:mutbuf,n_v:usize,at:usize)
+  okay:bool = call(r_v,w_v,at) {"function":"rck_key"}
+  branch okay next_gate(r_v,w_v,n_v,at) committee()
+block next_gate(r_g:readbuf,w_g:mutbuf,n_g:usize,at_g:usize)
+  step:usize = const() {"value":32}
+  next:usize = int.add.checked(at_g,step)
+  more:bool = compare.lt(next,n_g)
+  branch more order(r_g,w_g,n_g,at_g,next) accept()
+block order(r_o:readbuf,w_o:mutbuf,n_o:usize,a:usize,b:usize)
+  asc:bool = call(r_o,a,b) {"function":"rfq_key_less"}
+  branch asc validate(r_o,w_o,n_o,b) committee()
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block frame()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block scratch()
+  cap_code:u32 = const() {"value":2}
+  ret(cap_code)
+block committee()
+  denied:u32 = const() {"value":17}
+  ret(denied)
+end
+fn rck_key(r:readbuf,w:mutbuf,start:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,start:usize)
+  zero:usize = const() {"value":0}
+  jump copy(r,w,start,zero)
+block copy(r_c:readbuf,w_c:mutbuf,start_c:usize,i:usize)
+  key_at:usize = const() {"value":140160}
+  src:usize = int.add.checked(start_c,i)
+  dest:usize = int.add.checked(key_at,i)
+  byte:u8 = buffer.load(r_c,src)
+  _ = buffer.store(w_c,dest,byte)
+  one:usize = const() {"value":1}
+  width:usize = const() {"value":32}
+  next:usize = int.add.checked(i,one)
+  more:bool = compare.lt(next,width)
+  branch more copy(r_c,w_c,start_c,next) decode(w_c,key_at)
+block decode(w_d:mutbuf,key_d:usize)
+  point:usize = const() {"value":134400}
+  result:u32 = call(w_d,point,key_d) {"function":"ed_point_decode"}
+  zero_code:u32 = const() {"value":0}
+  decoded:bool = compare.eq(result,zero_code)
+  branch decoded weak(w_d,point) refuse()
+block weak(w_w:mutbuf,point_w:usize)
+  bad:bool = call(w_w,point_w) {"function":"ed_is_weak"}
+  good:bool = bool.not(bad)
+  ret(good)
+block refuse()
+  no:bool = const() {"value":false}
+  ret(no)
+end
