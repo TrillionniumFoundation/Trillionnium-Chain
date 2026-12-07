@@ -1,0 +1,82 @@
+{
+  "after": {
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "log": "fixed-green.log",
+    "run": "fixed-green-run.json",
+    "skipped": 0,
+    "test_methods": 117,
+    "unittest_seconds": 0.961
+  },
+  "before": {
+    "exit_code": 1,
+    "failures_including_subtests": 19,
+    "log": "parent-red.log",
+    "run": "parent-red-run.json",
+    "test_methods": 6
+  },
+  "branch": "fix/chain-pouw-frozen-json-20261207-5ff3",
+  "consensus_credit_authorized": false,
+  "learning_improvement_qualified": false,
+  "logs": {
+    "diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixed-green.log": {
+      "bytes": 20977,
+      "sha256": "31ca36c50db76618bb2ae62bb5ff517712f7324348bcb16765e5aa8d4fa9286b"
+    },
+    "parent-red.log": {
+      "bytes": 19718,
+      "sha256": "4990dff2ee921196910d3f700acde28825a4a22decd084f5571bc02d694e97b6"
+    },
+    "project-preflight.log": {
+      "bytes": 171,
+      "sha256": "0bab8fe6826ee9df91e738cd94d1ab58e51ab7bcfe0f119703e5ace9cc2598b7"
+    }
+  },
+  "model_executions": 0,
+  "native_payments": 0,
+  "previous_observation": {
+    "expected_parent_failures_including_subtests": 19,
+    "failures": 0,
+    "raw_log_available": false,
+    "reason": "temporary cloud filesystem reset before publication; exact source patches restored from tool history and rerun",
+    "test_methods": 117,
+    "unittest_seconds": 0.767
+  },
+  "production_adoption": false,
+  "schema": "trnm-frozen-evaluation-json-audit-v1",
+  "scope": "canonical frozen evaluation relation and retained archive readback",
+  "source": {
+    "scripts/dev_circuit_evaluation.py": {
+      "git_blob": "ca0bdbea4d38709a73fd9a7391df7f5f4527ecda",
+      "parent_git_blob": "dd02d189568785814cc921cf9d4d089a500fe51b",
+      "sha256": "8c01a9cb0a8377e3b16d3569101261d95703434c3c14cc26045884c2a6050932"
+    },
+    "scripts/dev_loop_identity.py": {
+      "git_blob": "4df138d3b408aecd2afff57fa025492b3e35db19",
+      "parent_git_blob": "8aa4f9d347332d9562c53a554751af4acfce7497",
+      "sha256": "f11d8f9ba13712e744c56d82c27dc2b6c3e26cbe2a283b51f8a5602e1c12c94f"
+    },
+    "scripts/test_dev_circuit_evaluation.py": {
+      "git_blob": "f3b4e4d1c811bf905a3e09f3ad13b2e8e6d3d99d",
+      "parent_git_blob": "6b8d0ecaf3a6eff94c01e72d9e9cc03588ec8a3a",
+      "sha256": "928a7d2f4135c5f9eff066c17d64aed2dcc89f7ea606e571fffb76f29e152b1d"
+    },
+    "scripts/test_dev_frozen_evaluation_identity.py": {
+      "git_blob": "52fd926ddbd4cdcd527412ec9875e616d3fde5eb",
+      "parent_git_blob": null,
+      "sha256": "1aee07f89ceab81cdd57ceb46750921a1b8b473a2af0dfe82de15111fb8ce8b9"
+    },
+    "scripts/test_dev_loop_identity.py": {
+      "git_blob": "2e0fa4e63b9265861a4b93c5931aa213a9b2f733",
+      "parent_git_blob": "3186a0c96c703a2c09d97a3f3554d5214b68f5af",
+      "sha256": "0580c521a3ba421a36567b1076606dceef8f8dd2ffedf1fd82f73f41e68bacdd"
+    }
+  },
+  "source_parent": "4023a05c180a9913d6fe99de18db20a387019e39",
+  "training_updates": 0
+}

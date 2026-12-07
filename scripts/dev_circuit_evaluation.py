@@ -75,7 +75,9 @@ def check_inputs(materials, pins, *, request_path=None, frozen_path=None, circui
     require(frozen["schema"] == "hepta.paired-cold.freeze.v1" and
             request["schema"] == "hepta.paired-cold.request.v1", "incorrect evaluation schema")
     for key in ("candidate", "parent", "retention", "timeout_seconds"):
-        require(frozen[key] == request[key], "frozen evaluation fields changed")
+        # JSON identity and semantic grading distinguish true, 1 and 1.0;
+        # Python container equality would let those frozen values be replaced.
+        require(canonical(frozen[key]) == canonical(request[key]), "frozen evaluation fields changed")
     actual = dict(freeze=digest(frozen), request=digest(request), candidate=digest(request["candidate"]))
     require(actual == pins, "evaluation admission pins differ")
     schema = "hepta.frozen-circuit-bundle.v1" if circuit else "hepta.experimental-model.v1"

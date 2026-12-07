@@ -653,6 +653,12 @@ class ArchivedAdmissionConsistencyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
             evaluation.verify(self.capture)
 
+    def test_rehashed_float_timeout_cannot_replace_frozen_integer(self):
+        original = evaluation.read(self.capture / "FROZEN.json")["timeout_seconds"]
+        self.change_frozen("timeout_seconds", float(original))
+        with self.assertRaisesRegex(ValueError, "frozen evaluation fields changed"):
+            evaluation.verify(self.capture)
+
     def test_measured_cpu_cannot_exceed_the_rehashed_admission_cap(self):
         rehash_admission_statements(self.capture, lambda capture, admission: admission.update(cpu_limit_ns=1))
         with self.assertRaisesRegex(ValueError, "evaluation CPU cap exceeded or invalid"):

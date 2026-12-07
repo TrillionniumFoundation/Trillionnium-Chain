@@ -44,6 +44,19 @@ class LoopIdentityTests(unittest.TestCase):
         self.assertEqual(self.check(runtime=self.runtime), self.pin)
         self.assertFalse(self.identity["implementation"]["runtime_closure_complete"])
 
+    def test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop(self):
+        for field in ("parent", "candidate", "timeout_seconds"):
+            with self.subTest(field=field):
+                frozen = copy.deepcopy(self.frozen)
+                if field == "timeout_seconds":
+                    frozen[field] = float(frozen[field])
+                else:
+                    frozen[field]["runtime"]["threads"] = True
+                release = dict(self.release, freeze_sha256=digest(frozen))
+                identity = dict(self.identity, release=release, release_sha256=digest(release))
+                with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+                    loop.validate(identity, digest(identity), release, self.request, frozen)
+
     def test_retargeted_release_is_rejected_even_if_its_own_digest_is_recomputed(self):
         for key in ("study_sha256", "admission_sha256", "freeze_sha256", "candidate_sha256", "request_sha256"):
             with self.subTest(key=key):
