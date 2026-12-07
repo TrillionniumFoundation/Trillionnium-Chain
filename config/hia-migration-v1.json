@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-bundle",
+      "node_integration_complete": false,
+      "scope": "Single native typed committee, context and statement identity derivation followed by availability and commit signature/threshold verification and atomic publication. All internal trust comparisons consume native results from the same immutable request. Raw JSON, external pin provenance, live Node and durable finality/activation authority remain open.",
+      "source": "hia/src/consensus/release_finality_bundle.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_bundle_reference.rs",
+        "hia/tests/test_release_finality_bundle.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-native-lifecycle-v2",
       "node_integration_complete": false,
       "scope": "One native six-event lifecycle from exact original journal prefix into Verified, Settlement and Payment. Exact original apply accepts and refuses the measured single-record shape. Last three fixture events use supplied private inputs, not independent proof/payment authority or a durable multi-record owner.",
@@ -6059,7 +6070,8 @@
         "consensus/release-finality-phase-assemble",
         "consensus/release-finality-committee-owner",
         "consensus/release-finality-pair",
-        "consensus/release-finality-raw-prepare"
+        "consensus/release-finality-raw-prepare",
+        "consensus/release-finality-bundle"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
