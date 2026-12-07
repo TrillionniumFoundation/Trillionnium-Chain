@@ -1,6 +1,20 @@
 {
-  "raw_logs_correction": "Added after these six original tree mirrors; all original manifest files are verified before the correction commit.",
-  "scope": "Connector metadata changes commit identities; each original source/evidence tree SHA was returned exactly by create_tree. These remote commits mirror actual local tested source; they were not separately rerun.",
+  "draft_pr": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1074",
+  "raw_logs_correction": {
+    "all_original_manifest_entries_in_git": true,
+    "local_commit": "9ef3f2451bbcd19dbfe805dba07ee9b275b3031e",
+    "no_experimental_data_rewritten": true,
+    "original_missing_logs": 57,
+    "remote_commit": "7bcc5bba713dce3f7d920b190a30ebe6e5fa4f73",
+    "tree": "fc98f9389ef65ebed350665c0cf3238c6d233b17"
+  },
+  "root_actual_review": {
+    "bytes": 4570,
+    "path": "evidence/native-hepta-owned-process-20261207-5ff3/publication-correction/ROOT_REVIEW_ACTUAL_20261207.zh-CN.md",
+    "root_reran_tests": false,
+    "sha256": "3a56c6c67c93a1d0df9fba6c5c37d997387efdb9b72451f3377af63b403918ef"
+  },
+  "scope": "Connector metadata changes commit identities; every original source/evidence/correction tree SHA was returned exactly by create_tree. The original source was actually tested locally; remote mirror commits were not separately rerun.",
   "stages": [
     {
       "exact_tree_match": true,
@@ -55,6 +69,15 @@
       "remote_parent": "ea34739336380c07b51f309ee57fd7c7a8054d70",
       "stage": "stage5b-evidence",
       "tree": "8497be64a3c3ef8a54a508b740e1f26ad3a8cf0d"
+    },
+    {
+      "exact_tree_match": true,
+      "local_commit": "9ef3f2451bbcd19dbfe805dba07ee9b275b3031e",
+      "local_parent": "100022d8e884712e4af9a1e04bfa6355bb7c54b6",
+      "remote_commit": "7bcc5bba713dce3f7d920b190a30ebe6e5fa4f73",
+      "remote_parent": "e56629f918ce68d17b2d94d04c534de4421014c1",
+      "stage": "archive-completeness-correction",
+      "tree": "fc98f9389ef65ebed350665c0cf3238c6d233b17"
     }
   ]
 }
