@@ -1,0 +1,93 @@
+   Compiling typenum v1.20.1
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.6
+   Compiling zeroize v1.9.1
+   Compiling generic-array v0.14.7
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling sha2-asm v0.6.4
+   Compiling serde_core v1.0.229
+   Compiling digest v0.11.3
+   Compiling signature v3.0.0
+   Compiling bitflags v2.11.0
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.10.9
+   Compiling foldhash v0.2.0
+   Compiling subtle v2.6.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling hashbrown v0.17.1
+   Compiling libc v0.2.184
+   Compiling zmij v1.0.21
+   Compiling sha2 v0.11.1
+   Compiling ed25519 v3.0.0
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.0
+   Compiling serde_json v1.0.149
+   Compiling ed25519-dalek v3.0.0
+   Compiling serde v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling hashlink v0.12.2
+   Compiling libsqlite3-sys v0.39.1
+   Compiling keccak v0.2.2
+   Compiling smallvec v1.15.1
+   Compiling sponge-cursor v0.1.0
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling shake v0.1.0
+   Compiling thiserror v1.0.69
+   Compiling module-lattice v0.2.3
+   Compiling rusqlite v0.41.1
+   Compiling hex v0.4.3
+   Compiling trnm-protocol v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-protocol)
+   Compiling ml-dsa v0.1.1
+   Compiling borsh v1.8.1
+   Compiling anyhow v1.0.103
+   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-crypto-primitives)
+   Compiling linux-raw-sys v0.12.1
+   Compiling rustix v1.1.6
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling getrandom v0.4.2
+   Compiling trnm-task-kernel v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-task-kernel)
+   Compiling fs2 v0.4.3
+   Compiling getrandom v0.2.17
+   Compiling trnm-verification-profiles v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-verification-profiles)
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.3.0
+   Compiling tempfile v3.27.0
+   Compiling trnm-mvcc-fee v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-data-availability v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-service-settlement v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-service-settlement)
+   Compiling nix v0.30.1
+   Compiling trnm-release-bundle v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-release-bundle)
+   Compiling trnm-mempool v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-mempool)
+   Compiling trnm-transport v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-transport)
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized] target(s) in 1m 39s
+     Running unittests examples/hepta_head_grade.rs (/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_grade-3690d55056be5a12)
+
+running 18 tests
+test hepta_cell_head_v1::tests::dense_artifact_does_not_enter_existing_integer_families ... ok
+test hepta_cell_head_v1::tests::original_producer_bytes_replay_all_six_exact_q24_predictions ... ok
+test hepta_head_grading::tests::declared_action_rule_has_stable_ties_and_explicit_abstention ... ok
+test hepta_cell_head_v1::tests::successful_replay_accepts_zero_gain_without_creating_useful_work_evidence ... ok
+test hepta_cell_head_v1::tests::independently_pinned_contract_and_artifact_replacements_are_refused ... ok
+test hepta_head_grading::tests::label_separation_and_exact_native_action_counts ... ok
+test hepta_head_grading::tests::retained_label_pin_prevents_candidate_side_label_replacement ... ok
+test hepta_cell_head_v1::tests::parent_generation_coordinates_and_frozen_rows_are_algebraically_checked ... ok
+test hepta_head_grading::tests::labels_and_permission_flags_are_not_worker_or_grader_wire_fields ... ok
+test hepta_head_grading::tests::worker_checks_exact_panel_schedule_and_repeated_effective_inputs ... ok
+test hepta_cell_head_v1::tests::input_admission_and_outputs_fail_without_clipping_or_error_to_zero ... ok
+test hepta_head_grading::tests::grader_rejects_nan_float_bool_duplicate_and_noncanonical_identity ... ok
+test hepta_head_grading::tests::frozen_pair_generation_action_order_and_rule_cannot_be_retyped ... ok
+test hepta_head_grading::tests::known_exposure_cannot_be_presented_as_new_future_input ... ok
+test hepta_head_grading::tests::zero_negative_and_retention_regression_remain_plain_observations ... ok
+test hepta_cell_head_v1::tests::head_bounds_and_parameter_digest_survive_rehashed_transport ... ok
+test hepta_head_grading::tests::grader_cannot_reassign_panels_rows_or_input_identities_even_if_rehashed ... ok
+test hepta_cell_head_v1::tests::original_codec_refuses_ambiguous_json_even_with_new_outer_byte_pin ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

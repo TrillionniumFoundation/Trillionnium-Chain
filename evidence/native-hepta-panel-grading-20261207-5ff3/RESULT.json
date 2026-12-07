@@ -1,0 +1,227 @@
+{
+  "cargo_graph": {
+    "command": [
+      "cargo",
+      "metadata",
+      "--locked",
+      "--format-version",
+      "1",
+      "--filter-platform",
+      "x86_64-unknown-linux-gnu",
+      "--manifest-path",
+      "trillionnium/Cargo.toml"
+    ],
+    "elapsed_seconds": 0.07424815790727735,
+    "exit_code": 0,
+    "full_resolve_equal_to_parent_after_only_repository_path_normalization": true,
+    "graph_bytes": 204342,
+    "graph_sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+    "metadata_bytes": 696031,
+    "metadata_sha256": "ee783991415e85c61d856afbf88448404b22832e6b6b2f5c778bf4e9194d23fc",
+    "packages": 135,
+    "parent_evidence_source": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+    "resolved_nodes": 135,
+    "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+    "unfiltered_graph_distinction": "The separately retained all-platform metadata has183 packages; this same Linux filter as the parent has135. No lockfile/dependency change is involved.",
+    "workspace_packages": 26
+  },
+  "external_cli": {
+    "all_expected_outcomes_observed": true,
+    "commands": 5,
+    "native_gen3_expected_refusal": "DENSE_EVAL_KNOWN_FUTURE_INPUT",
+    "scope": "External CLI input and known-training leakage refusal only. Authored controls and historical revoked native evidence; no current evaluation owner, authenticated future arrival, independent usefulness, adoption, FinalUse or settlement.",
+    "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+    "synthetic_control_delta": 1
+  },
+  "interpretation": "Only typed computation, retained-label data binding and known-effective-input leakage refusal are verified. No permission, independent usefulness or settlement is derived from hashes, signatures, flags or synthetic controls.",
+  "native_tests": {
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 0,
+    "new_grading_tests": 10,
+    "passed": 18,
+    "receipt": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_head_grade",
+        "--",
+        "--nocapture"
+      ],
+      "elapsed_seconds": 99.44955942593515,
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T02:39:36.482137+00:00",
+      "log_bytes": 5421,
+      "log_sha256": "6443b4afda187777a1bace42dd07fb7c10363e329bd471194c2d29a238e5f0b0",
+      "scope": "selected native example + retained core tests; no live source/label owner or utility certification",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+      "started_utc": "2026-12-07T02:37:57.032551+00:00",
+      "timed_out": false
+    },
+    "unchanged_core_tests": 8
+  },
+  "open_boundaries": [
+    "Original evaluation-purpose source and Artifact owner lease",
+    "Independent current panel/label owner, authenticated future arrival and complete exposure",
+    "Real Node task binding plus independent target once fence across restore",
+    "Original physical cost and FinalUse owners",
+    "Native delivery/payment and independently measured useful-work qualification"
+  ],
+  "qualification_scope": {
+    "adoption": false,
+    "authenticated_future_arrival": false,
+    "complete_ancestor_exposure": false,
+    "current_source_evaluation_permission": false,
+    "independent_panel_or_label_owner": false,
+    "independent_usefulness": false,
+    "original_physical_meter_and_final_use": false,
+    "pouw_or_learning_reward": false,
+    "production_activation": false,
+    "target_durable_once_execution": false
+  },
+  "schema": "trnm-native-hepta-declared-panel-grading-result-v1",
+  "scoped_clippy": {
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--profile",
+      "test",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--example",
+      "hepta_head_grade",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "elapsed_seconds": 0.6147737530991435,
+    "exit_code": 0,
+    "finished_utc": "2026-12-07T02:39:37.097135+00:00",
+    "log_bytes": 181,
+    "log_sha256": "8cd761d37464472d6135940838d1680444144727ef3ebf362eb650be7b75c1ff",
+    "scope": "selected example/dependency compilation",
+    "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+    "started_utc": "2026-12-07T02:39:36.482342+00:00",
+    "timed_out": false
+  },
+  "source_checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.053769311867654324,
+      "exit_code": 0,
+      "log_bytes": 35,
+      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+      "name": "source-inventory",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.35244727367535233,
+      "exit_code": 0,
+      "log_bytes": 7822,
+      "log_sha256": "96428f60fc0a34ee1b65a3b90979dbf8fd16747346e3fa71a0c604bd421a294d",
+      "name": "source-correspondence",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.09508279524743557,
+      "exit_code": 0,
+      "log_bytes": 117,
+      "log_sha256": "26d6f36aeaf7fc5ed116deeda520c23a645ff07c7fa088b8a3e5f6138a0cf804",
+      "name": "negative-source-controls",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16"
+    },
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs"
+      ],
+      "elapsed_seconds": 0.04736207937821746,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "format",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "3db98d56c31e74bdd893ec78cf84ef8da7c1233b",
+        "HEAD"
+      ],
+      "elapsed_seconds": 0.004159323405474424,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "diff-check",
+      "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16"
+    }
+  ],
+  "source_commit": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "source_files": [
+    {
+      "git_blob": "673aae4fb350272ed108dc6d17fd1179a0e26281",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "sha256": "48ac996a6028f7da65f15205aa49c9acb7278636429a21023b9afd190fa418cf"
+    },
+    {
+      "git_blob": "4b54f18416e129bd434b458e9effe4d421992b26",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "5e439c559409f9af222b945d56341c76e72321744204c00e850bcdb3ec4e13ab"
+    },
+    {
+      "git_blob": "c75ef7e0caac35e01671e25c5167a2e246029e71",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "sha256": "833c380c36d269cad438dce5211c2b9704aa8aac3bcc057af53e8e3f6ee39835"
+    },
+    {
+      "git_blob": "ab1e4bb1c6e377fe1ce9176963aace950958c654",
+      "path": "docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md",
+      "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c"
+    },
+    {
+      "git_blob": "d1a99aa2c077553d15473d69179327553e238610",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "3079f8797a8cf74fe7055255bb97b6adcba28bb5531085b32402bf7414a39e6e"
+    },
+    {
+      "git_blob": "3742b5795c3f3550d6bb2d29c232b0a7fe66af5b",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "33e800cd79c55ac76e8b1740cb54f63f9a17cea963c869028fd8ca9574f703af"
+    },
+    {
+      "git_blob": "b191d085fe481f1cc4f46a887df8953c60c672ae",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "6a95d4e1448a02cf86f4d7a31c8a75fd814d23f2a60424d04842ea4d3ee319d6"
+    }
+  ],
+  "source_parent": "3db98d56c31e74bdd893ec78cf84ef8da7c1233b",
+  "status": "BOUNDED_ENGINEERING_PASS_LIVE_UTILITY_UNSETTLED"
+}

@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/CANDIDATE.json",
+      "target": "CANDIDATE.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/RESULT.json",
+      "target": "RESULT.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md",
+      "target": "../../docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/native-attempt-01/test.receipt.json",
+      "target": "native-attempt-01/test.receipt.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/native-attempt-01/test.log",
+      "target": "native-attempt-01/test.log"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/native-attempt-01/clippy.receipt.json",
+      "target": "native-attempt-01/clippy.receipt.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/native-attempt-01/clippy.log",
+      "target": "native-attempt-01/clippy.log"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/SUMMARY.json",
+      "target": "cli-attempt-01/SUMMARY.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/exact-resolved-graph.json",
+      "target": "graph-platform-attempt-01/exact-resolved-graph.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/receipt.json",
+      "target": "graph-platform-attempt-01/receipt.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/source-check-attempt-01/receipts.json",
+      "target": "source-check-attempt-01/receipts.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/execution-harnesses.json",
+      "target": "execution-harnesses.json"
+    },
+    {
+      "exists_in_candidate_or_evidence": true,
+      "resolved_path": "evidence/native-hepta-panel-grading-20261207-5ff3/transport-observations.json",
+      "target": "transport-observations.json"
+    }
+  ]
+}

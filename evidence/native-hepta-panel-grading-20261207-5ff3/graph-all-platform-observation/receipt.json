@@ -1,0 +1,67 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--format-version",
+    "1",
+    "--manifest-path",
+    "trillionnium/Cargo.toml"
+  ],
+  "elapsed_seconds": 3.5592332468368113,
+  "exit_code": 0,
+  "git_status": "",
+  "identities": [
+    {
+      "bytes": 2845,
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 42127,
+      "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 2357,
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 11914,
+      "git_blob": "bf5ce54e791bdcc777fda64c81f288b2047cb29a",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "sha256": "0fdd3b08e13d09c63d5e4adf7a29d1caea316b01615b7d9091c1ff344d8b2cfe",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 9620,
+      "git_blob": "a15d9bd243df7bf0c285c86e0fb39684731707b9",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
+      "sha256": "5a547f4248bdf55ba69001d3a1ce605aa6a09c6eac721a59ccdd8c921088b777",
+      "unchanged_from_parent": true
+    }
+  ],
+  "package_count": 183,
+  "published_graph_bytes": 280115,
+  "published_graph_sha256": "32bde68cea2afc8ed111df1d884aee2347ede0ca0ea57a7da2d5283edb7dcb45",
+  "raw_metadata_bytes": 877684,
+  "raw_metadata_sha256": "14cb04de0276a801adbf7f1884ca7f15fc1f88e7569d1c9ec38627103d5f348a",
+  "resolved_node_count": 183,
+  "scope": "Full exact resolve nodes/edges/features and package source identities retained. Raw Cargo metadata is also preserved on the durable host; no Cargo manifest/lock/toolchain edits.",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "workspace_package_count": 26
+}

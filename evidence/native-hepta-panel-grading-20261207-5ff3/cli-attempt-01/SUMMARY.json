@@ -1,0 +1,8 @@
+{
+  "all_expected_outcomes_observed": true,
+  "commands": 5,
+  "native_gen3_expected_refusal": "DENSE_EVAL_KNOWN_FUTURE_INPUT",
+  "scope": "External CLI input and known-training leakage refusal only. Authored controls and historical revoked native evidence; no current evaluation owner, authenticated future arrival, independent usefulness, adoption, FinalUse or settlement.",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "synthetic_control_delta": 1
+}

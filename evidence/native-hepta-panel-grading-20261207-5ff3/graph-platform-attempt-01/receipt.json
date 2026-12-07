@@ -1,0 +1,26 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "x86_64-unknown-linux-gnu",
+    "--manifest-path",
+    "trillionnium/Cargo.toml"
+  ],
+  "elapsed_seconds": 0.07424815790727735,
+  "exit_code": 0,
+  "full_resolve_equal_to_parent_after_only_repository_path_normalization": true,
+  "graph_bytes": 204342,
+  "graph_sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+  "metadata_bytes": 696031,
+  "metadata_sha256": "ee783991415e85c61d856afbf88448404b22832e6b6b2f5c778bf4e9194d23fc",
+  "packages": 135,
+  "parent_evidence_source": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
+  "resolved_nodes": 135,
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "unfiltered_graph_distinction": "The separately retained all-platform metadata has183 packages; this same Linux filter as the parent has135. No lockfile/dependency change is involved.",
+  "workspace_packages": 26
+}

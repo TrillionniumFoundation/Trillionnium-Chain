@@ -1,0 +1,32 @@
+{
+  "actual_exit_code": 0,
+  "all_inputs_external_files": true,
+  "command": [
+    "cargo",
+    "run",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_grade",
+    "--",
+    "predict",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/native-gen3-known-training-refusal/worker-request.json",
+    "c195bc90a436d17a797031efae00c6578e8da0049ebc99fd1f5502e9d001260a",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/native-gen3-known-training-refusal/pair-contract.json",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/native-gen3-known-training-refusal/parent.json",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/native-gen3-known-training-refusal/candidate.json"
+  ],
+  "elapsed_seconds": 0.05779242981225252,
+  "expected_error": null,
+  "expected_exit_code": 0,
+  "labels_frozen_before_prediction": true,
+  "observed_utc": "2026-12-07T02:41:41.983984+00:00",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "stderr_sha256": "ad1eaa1acdde2a41973ec3962386f75b426f4fbb617a1a1c3e2c0f285d12521e",
+  "stdout_sha256": "4a9e74a0a8360c25609c00d76bf1f4d57d7638a6e0bf2359e81387c3a14d59d9"
+}

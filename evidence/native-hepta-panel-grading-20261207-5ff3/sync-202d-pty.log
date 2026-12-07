@@ -1,0 +1,7 @@
+{"args": ["bash", "scripts/project-preflight.sh"], "returncode": 0, "output": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-hepta-prospective-intake-20261207-5ff3\", \"remote_policy_mutated\": false}\n"}
+{"args": ["git", "fetch", "--depth=2", "origin", "feature/chain-hepta-prospective-intake-20261207-5ff3"], "returncode": 0, "output": "From https://github.com/TrillionniumFoundation/Trillionnium-Chain\n * branch            feature/chain-hepta-prospective-intake-20261207-5ff3 -> FETCH_HEAD\n"}
+{"args": ["git", "reset", "--mixed", "202d949405c0180ecede671231e5e6f8d9e0cd16"], "returncode": 0, "output": ""}
+{"args": ["git", "status", "--porcelain"], "returncode": 0, "output": ""}
+{"args": ["git", "sparse-checkout", "set", "--no-cone", "--stdin"], "returncode": 0, "output": ""}
+{"args": ["git", "rev-parse", "HEAD"], "returncode": 0, "output": "202d949405c0180ecede671231e5e6f8d9e0cd16\n"}
+{"args": ["git", "status", "--porcelain"], "returncode": 0, "output": ""}
