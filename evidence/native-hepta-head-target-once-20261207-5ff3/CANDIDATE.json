@@ -1,0 +1,63 @@
+{
+  "base_commit": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+  "native_tests_executed": 0,
+  "planned_tests": {
+    "actual_child_process_exit_invocations": 5,
+    "child_helper_excluded_from_ordinary_selection": 1,
+    "native_retained": 18,
+    "target_parent_tests": 12
+  },
+  "schema": "trnm-hepta-head-local-target-candidate-v1",
+  "scope": "Actual local Node/M12 and target-owned durable mathematical computation; only Node/M12 restore is defended while target remains preserved. No independent administration, all-host rollback defense, current Hepta evaluation-purpose lease, independent panel, physical cost/cap enforcement, FinalUse or settlement.",
+  "source_files": [
+    {
+      "bytes": 1386,
+      "git_blob": "a7ee1af450d856e18c2f67d43fb356939ce942bd",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs",
+      "sha256": "828ad0cbb44a62671448e9c520695b0aba1eaa2ddbc3a5bd5254a2e8214df7a2"
+    },
+    {
+      "bytes": 28858,
+      "git_blob": "0f80b683188dab7ef926c5b020f7fb4ab7f4bfc6",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "sha256": "2a63e22c24100023385203d08c3e4106fe222a76ffec0b936be634334b629587"
+    },
+    {
+      "bytes": 29212,
+      "git_blob": "95c1eef9c7c42a19e4a5c57b1f8474de64c1dabd",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs",
+      "sha256": "ca4c045c1d276c1e4dc74cd893e2f161c60bffee1f65083870ace42192341a67"
+    },
+    {
+      "bytes": 15094,
+      "git_blob": "d874204dffc2844bfbb30240d3f9151f82873ebc",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "0384629ed767e72d6891973439d851ccabf49df698143d68453e2562446b2f59"
+    },
+    {
+      "bytes": 6299,
+      "git_blob": "f4a898f693cc70ac3b9f0bf7aa2080657f34e523",
+      "path": "docs/development/HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd"
+    },
+    {
+      "bytes": 496583,
+      "git_blob": "2c467643e5ec901ba5897c597abd6ef3d60737b5",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "e0ffc2df9f3741229f9ae99c2a47672cd3a4a767c08603c14b06f76f0c450b4d"
+    },
+    {
+      "bytes": 29740,
+      "git_blob": "802cf0f0e90e28670ac434bce08b954974e7043b",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "352ae0f8f11376c5653cda56ab9f14cb0f63aa5a99c2177434fa8136720333c2"
+    },
+    {
+      "bytes": 17403,
+      "git_blob": "afb15f074b01e7dbce84c16e44a296c5cd378d65",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "8ab93decca73614b3c6acc7a10b9ca06ad8d9ae4733b68dd347cf7cff5175f2d"
+    }
+  ],
+  "status": "CODE_CANDIDATE_EXECUTION_PENDING"
+}

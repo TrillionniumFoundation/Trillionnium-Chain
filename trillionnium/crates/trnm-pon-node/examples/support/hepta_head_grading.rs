@@ -211,16 +211,23 @@ fn selected(output: &Numerical, candidates: &[String]) -> Result<Option<String>>
     Ok(Some(candidates[best].clone()))
 }
 
-/// Worker-side input has artifacts, features, ordered actions and panel/row IDs.
-/// No retained labels, outcome scores or claimed permissions are accepted.
-/// The exact original codec runs before the read-only projection below.
-pub fn evaluate_panel(
+/// Canonical data admission only; this type carries no owner permission.
+pub struct AdmittedPanelRequest {
+    request: WorkerRequest,
+}
+impl AdmittedPanelRequest {
+    pub fn row_count(&self) -> usize {
+        self.request
+            .panels
+            .iter()
+            .map(|p| p.request_ids.len())
+            .sum()
+    }
+}
+pub fn admit_panel_request(
     request_raw: &[u8],
     retained_request_sha256: [u8; 32],
-    pair_contract_raw: &[u8],
-    parent_raw: &[u8],
-    candidate_raw: &[u8],
-) -> Result<PanelPrediction> {
+) -> Result<AdmittedPanelRequest> {
     let request: WorkerRequest = decode(request_raw, retained_request_sha256)?;
     ensure(
         request.profile == WORKER_PROFILE,
@@ -242,6 +249,22 @@ pub fn evaluate_panel(
                 <= 64,
         "DENSE_EVAL_PANEL_SCHEDULE",
     )?;
+    Ok(AdmittedPanelRequest { request })
+}
+
+/// Worker-side input has artifacts, features, ordered actions and panel/row IDs.
+/// No retained labels, outcome scores or claimed permissions are accepted.
+/// The exact original codec runs before the read-only projection below.
+pub fn evaluate_panel(
+    request_raw: &[u8],
+    retained_request_sha256: [u8; 32],
+    pair_contract_raw: &[u8],
+    parent_raw: &[u8],
+    candidate_raw: &[u8],
+) -> Result<PanelPrediction> {
+    let admitted = admit_panel_request(request_raw, retained_request_sha256)?;
+    let declared_rows = admitted.row_count();
+    let request = admitted.request;
     let checked = replay_pair(
         pair_contract_raw,
         request.pair_contract_sha256,
@@ -272,7 +295,9 @@ pub fn evaluate_panel(
         .flat_map(|p| p.request_ids.iter().map(move |id| (p.panel, id)))
         .collect();
     ensure(
-        schedule.len() == report.rows.len() && inputs.len() == report.rows.len(),
+        declared_rows == schedule.len()
+            && schedule.len() == report.rows.len()
+            && inputs.len() == report.rows.len(),
         "DENSE_EVAL_ROW_COUNT",
     )?;
     let mut seen_inputs = BTreeSet::new();
