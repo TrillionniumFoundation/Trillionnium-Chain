@@ -30,6 +30,12 @@ use crate::cell::{
 pub const CELL_BEP52_STORAGE_PEER_PROFILE_V2: &str = "cell-bep52-storage-native-wire-v2";
 const OUR_METADATA_ID: u8 = 1;
 
+mod parallel;
+pub use parallel::{
+    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+};
+
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
 mod source;
@@ -97,6 +103,44 @@ fn fetch_storage(
     session: &mut CellBep52PeerSessionV1,
     window: Option<CellBep52StorageRequestWindowV1>,
 ) -> CellResultV1<CellBep52StorageFetchReportV2> {
+    let (mut missing, mut report) = prepare_fetch(store, binding, peers, session)?;
+    for peer in peers {
+        if missing.is_empty() {
+            break;
+        }
+        session.check(session.deadline())?;
+        if session.refused_peer(*peer) {
+            continue;
+        }
+        session.connection()?;
+        if let Err(error) = fetch_peer(
+            store,
+            StorageFetchPlan { binding, window },
+            *peer,
+            local_peer_id,
+            session,
+            &mut missing,
+            &mut report,
+        ) {
+            session.record_peer_refusal(*peer, &error);
+        }
+        session.check(session.deadline())?;
+    }
+    require(
+        missing.is_empty(),
+        "BEP52 storage pinned chunks unavailable",
+    )?;
+    verify_complete(store, binding, session)?;
+    session.record_completed_fetch()?;
+    Ok(report)
+}
+
+fn prepare_fetch(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<(BTreeSet<CellDigestV1>, CellBep52StorageFetchReportV2)> {
     require(
         peers.len() <= 8 && peers.iter().collect::<BTreeSet<_>>().len() == peers.len(),
         "BEP52 storage endpoint count/duplicates",
@@ -136,35 +180,7 @@ fn fetch_storage(
         &manifest.encode(),
         Some(session.deadline()),
     )?;
-    for peer in peers {
-        if missing.is_empty() {
-            break;
-        }
-        session.check(session.deadline())?;
-        if session.refused_peer(*peer) {
-            continue;
-        }
-        session.connection()?;
-        if let Err(error) = fetch_peer(
-            store,
-            StorageFetchPlan { binding, window },
-            *peer,
-            local_peer_id,
-            session,
-            &mut missing,
-            &mut report,
-        ) {
-            session.record_peer_refusal(*peer, &error);
-        }
-        session.check(session.deadline())?;
-    }
-    require(
-        missing.is_empty(),
-        "BEP52 storage pinned chunks unavailable",
-    )?;
-    verify_complete(store, binding, session)?;
-    session.record_completed_fetch()?;
-    Ok(report)
+    Ok((missing, report))
 }
 
 fn verify_complete(
@@ -201,65 +217,7 @@ fn fetch_peer(
     report: &mut CellBep52StorageFetchReportV2,
 ) -> CellResultV1<()> {
     let binding = plan.binding;
-    let deadline = session.request_deadline()?;
-    let mut stream = TcpStream::connect_timeout(
-        &peer,
-        deadline
-            .saturating_duration_since(Instant::now())
-            .max(Duration::from_micros(1)),
-    )?;
-    stream.set_nodelay(true)?;
-    session.write_all(&mut stream, &handshake(binding, local_peer_id), deadline)?;
-    receive_handshake(&mut stream, binding, session, deadline)?;
-    session.send_frame(&mut stream, &extension_handshake(None), deadline)?;
-    let mut state = PeerState::new(binding.manifest().chunks().len());
-    let metadata_id = loop {
-        let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
-        if body.starts_with(&[20, 0]) {
-            let (id, size) = parse_extension_handshake(&body[2..])?;
-            require(
-                size == Some(binding.info_bytes().len() as u64),
-                "BEP52 storage metadata size pin",
-            )?;
-            break id.ok_or(CellErrorV1::Invalid(
-                "BEP52 storage metadata extension absent",
-            ))?;
-        }
-        state.control(&body)?;
-    };
-    let deadline = session.request_deadline()?;
-    session.send_frame(
-        &mut stream,
-        &metadata_message(metadata_id, 0, 0, None, &[]),
-        deadline,
-    )?;
-    loop {
-        let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
-        if body.starts_with(&[20, OUR_METADATA_ID]) {
-            let (kind, piece, size, metadata) = parse_metadata_body(&body[2..])?;
-            if kind > 2 {
-                continue;
-            }
-            require(
-                piece == 0 && kind == 1,
-                "BEP52 storage metadata correlation/refusal",
-            )?;
-            require(
-                size == Some(binding.info_bytes().len() as u64)
-                    && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
-                "BEP52 storage metadata total size",
-            )?;
-            require(
-                <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
-                "BEP52 storage full metadata infohash",
-            )?;
-            binding.verify_info_bytes(metadata)?;
-            break;
-        }
-        state.control(&body)?;
-    }
-    let deadline = session.request_deadline()?;
-    session.send_frame(&mut stream, &[2], deadline)?;
+    let (mut stream, mut state) = connect_peer(binding, peer, local_peer_id, session)?;
     for (index, chunk) in binding.manifest().chunks().iter().enumerate() {
         if !missing.contains(&chunk.sha256) || state.known_absent(index) {
             continue;
@@ -330,6 +288,74 @@ fn fetch_peer(
     session.send_frame(&mut stream, &[3], deadline)?;
     stream.shutdown(Shutdown::Write)?;
     Ok(())
+}
+
+fn connect_peer(
+    binding: &CellBep52StorageBindingV2,
+    peer: SocketAddr,
+    local_peer_id: [u8; 20],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<(TcpStream, PeerState)> {
+    let deadline = session.request_deadline()?;
+    let mut stream = TcpStream::connect_timeout(
+        &peer,
+        deadline
+            .saturating_duration_since(Instant::now())
+            .max(Duration::from_micros(1)),
+    )?;
+    stream.set_nodelay(true)?;
+    session.write_all(&mut stream, &handshake(binding, local_peer_id), deadline)?;
+    receive_handshake(&mut stream, binding, session, deadline)?;
+    session.send_frame(&mut stream, &extension_handshake(None), deadline)?;
+    let mut state = PeerState::new(binding.manifest().chunks().len());
+    let metadata_id = loop {
+        let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
+        if body.starts_with(&[20, 0]) {
+            let (id, size) = parse_extension_handshake(&body[2..])?;
+            require(
+                size == Some(binding.info_bytes().len() as u64),
+                "BEP52 storage metadata size pin",
+            )?;
+            break id.ok_or(CellErrorV1::Invalid(
+                "BEP52 storage metadata extension absent",
+            ))?;
+        }
+        state.control(&body)?;
+    };
+    let deadline = session.request_deadline()?;
+    session.send_frame(
+        &mut stream,
+        &metadata_message(metadata_id, 0, 0, None, &[]),
+        deadline,
+    )?;
+    loop {
+        let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
+        if body.starts_with(&[20, OUR_METADATA_ID]) {
+            let (kind, piece, size, metadata) = parse_metadata_body(&body[2..])?;
+            if kind > 2 {
+                continue;
+            }
+            require(
+                piece == 0 && kind == 1,
+                "BEP52 storage metadata correlation/refusal",
+            )?;
+            require(
+                size == Some(binding.info_bytes().len() as u64)
+                    && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+                "BEP52 storage metadata total size",
+            )?;
+            require(
+                <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
+                "BEP52 storage full metadata infohash",
+            )?;
+            binding.verify_info_bytes(metadata)?;
+            break;
+        }
+        state.control(&body)?;
+    }
+    let deadline = session.request_deadline()?;
+    session.send_frame(&mut stream, &[2], deadline)?;
+    Ok((stream, state))
 }
 
 /// Actual complete source readback, followed by bounded one-chunk serving.

@@ -18,6 +18,10 @@ use super::{
 mod peer;
 pub(in crate::cell) use peer::SourceWorkBudget;
 pub use peer::{
+    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+};
+pub use peer::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2,
     CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
     CELL_BEP52_STORAGE_PEER_PROFILE_V2, MAX_CELL_BEP52_REQUEST_WINDOW_V1,

@@ -1,0 +1,77 @@
+{
+  "added_inventory_paths": [
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+  ],
+  "before_guards": [
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py",
+        "--root",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer"
+      ],
+      "elapsed_seconds": 0.7398881861008704,
+      "exit_code": 2,
+      "label": "current-source-before-rebind",
+      "stderr_sha256": "5890d4d8123ece55cf4342454e33701853e00fe13fbe3825141b5a8ecbceb4fc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.05372557695955038,
+      "exit_code": 1,
+      "label": "inventory-before-refresh",
+      "stderr_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_blob_map_sha256": "4073424a633f7ca00f0bd06361bdc2f3d0a7df3ec0476aab6884bc9f5b943331",
+  "frozen_inputs_unchanged": true,
+  "map_sha256": "c215834d6e1ef890229e816a625c4cd6d712f9b6023516697e01c757bbc87537",
+  "native_tested_rust_unchanged": true,
+  "qualification_unchanged": true,
+  "refresh": {
+    "argv": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py"
+    ],
+    "elapsed_seconds": 0.06612029485404491,
+    "exit_code": 0,
+    "label": "inventory-refresh",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+  },
+  "schema": "trnm-bt-parallel-current-rebind-v1",
+  "updated_current_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ]
+}
