@@ -1,0 +1,74 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py",
+      "--check"
+    ],
+    "elapsed_seconds": 0.05114299524575472,
+    "exit_code": 0,
+    "log_bytes": 35,
+    "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+    "name": "source-inventory",
+    "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.36843296233564615,
+    "exit_code": 0,
+    "log_bytes": 7886,
+    "log_sha256": "0708cd89bf3f8b741da0ce6d1e44819700f63ba3c1f211e928b3e63abf227e9b",
+    "name": "source-correspondence",
+    "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.08206117199733853,
+    "exit_code": 0,
+    "log_bytes": 117,
+    "log_sha256": "26d6f36aeaf7fc5ed116deeda520c23a645ff07c7fa088b8a3e5f6138a0cf804",
+    "name": "negative-source-controls",
+    "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+  },
+  {
+    "command": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "--check",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs",
+      "trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs",
+      "trillionnium/crates/trnm-pon-node/tests/native_process_cpu_ceiling.rs"
+    ],
+    "elapsed_seconds": 0.040944199077785015,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "format",
+    "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "e40ea8da9fd1ee83d8c886fdbbd2ad6f4433e16d",
+      "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+    ],
+    "elapsed_seconds": 0.006907889619469643,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "diff-check",
+    "source_head": "bf263da2b34578fa15e99de1ec7c18427caf3e13"
+  }
+]

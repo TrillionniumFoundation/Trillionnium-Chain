@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--bin",
+    "trnm-pon-node",
+    "--test",
+    "native_process_cpu_ceiling",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "started_utc": "2026-12-07T03:47:06.128599+00:00"
+}
