@@ -15,6 +15,7 @@ from hia.tests.test_settlement_generation_recovery_checkpoint_v3 import (
 from hia.tests.test_task_operation_binding_v2 import execute
 
 SOURCE = ROOT / "hia/src/service_settlement/generation_recovery_context_v3.hepta"
+MATCH = SOURCE.with_name("generation_recovery_match_v3.hepta")
 REFERENCE = Path(__file__).with_name("rust_generation_recovery_context_v3_reference.rs")
 DOMAIN = b"TRNM/M12/full-generation-recovery/context/v3\0"
 
@@ -117,6 +118,45 @@ class GenerationRecoveryContextV3Tests(unittest.TestCase):
                     self.assertEqual(got.value, 0)
                     self.assertEqual(got.arguments[:2], [args[0], want + b"ooo"])
                     self.assertEqual(got.arguments[2][WORK:], b"w" * 8)
+
+            with self.subTest(backend=backend), NativeModule(
+                    MATCH, byte_exports=("f0",), backend=backend) as combined:
+                calls = [("f0", [data + count.to_bytes(8, "big") + root + point,
+                                  b"o" * 75, b"w" * (WORK + 8)])
+                         for data, _, count, root, point in cases]
+                for result, (_, args), (*_, point) in zip(
+                        combined.call_many(calls), calls, cases, strict=True):
+                    got = result.require_returned()
+                    self.assertEqual((got.value, got.arguments[:2]), (0, [args[0], point + b"ooo"]))
+                    self.assertEqual(got.arguments[2][WORK:], b"w" * 8)
+
+    def test_native_head_match_refuses_changed_fields_and_short_buffers(self):
+        raw = bytes(range(132))
+        root = bytes(range(200, 232))
+        original = raw + ((1 << 64) - 2).to_bytes(8, "big") + root
+        point = checkpoint_expected(expected(raw), (1 << 64) - 2, root)
+        good = original + point
+        cases = [(good, 75, WORK + 8, 0)]
+        for offset in (0, 31, 63, 96, 99, 100, 131, 132, 139, 140, 171,
+                       172, 179, 180, 211, 243):
+            changed = good[:offset] + bytes([good[offset] ^ 1]) + good[offset + 1:]
+            cases.append((changed, 75, WORK + 8, 1 if offset == 139 else 2))
+        cases += [(good[:-1], 72, WORK, 101), (good + b"x", 72, WORK, 101),
+                  (good, 71, WORK, 102), (good, 72, WORK - 1, 102)]
+        requests = [("f0", [data, b"o" * out, b"w" * work]) for data, out, work, _ in cases]
+        for backend in ("direct", "selfhost"):
+            with self.subTest(backend=backend), NativeModule(
+                    MATCH, byte_exports=("f0",), backend=backend) as combined:
+                for result, (_, args), (*_, status) in zip(
+                        combined.call_many(requests), requests, cases, strict=True):
+                    got = result.require_returned()
+                    self.assertEqual(got.value, status)
+                    self.assertEqual(got.arguments[0], args[0])
+                    self.assertEqual(got.arguments[1], args[1] if status else point + b"ooo")
+                    if status in (1, 101, 102):
+                        self.assertEqual(got.arguments[2], args[2])
+                    else:
+                        self.assertEqual(got.arguments[2][WORK:], args[2][WORK:])
 
     def test_refusals_do_not_write(self):
         base = bytes(132)

@@ -16,3 +16,13 @@ Dot 验证磁盘耗尽而中止，不能当作通过；重新运行关闭 debug 
 送入原生上下文，再把原生输出送到首批检查点内核，分别与原 Rust 输出对照。
 这些端到端**值计算**不授予 journal、permit、finality、Node 或生产 authority。
 26 个原始 Rust 包保留、0 退役，9 项整链资格门维持 OPEN。
+
+### 第三批：签名消息与非空 journal
+
+[Release Finality V2](../../src/consensus/RELEASE_FINALITY_VOTE_TRANSCRIPT.md)
+生成原始域和规范 JSON 签名消息，并保留整数与证书的拒绝次序。
+[事件根计算](../../src/service_settlement/GENERATION_EVENT_ROOT_V2.md)
+重放两份冷开后原 Rust SQLite 观测的六条实际已提交事件负载。
+[原生同调用恢复值检查](../../src/service_settlement/GENERATION_RECOVERY_MATCH_V3.md)
+无需 host 中间摘要，原生计算配置上下文与恢复检查点，只在全部匹配时发布。
+这些内核不执行 journal 语义回放、实际事务 fencing 或 live finality 验证。

@@ -60,6 +60,39 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-vote-transcript",
+      "node_integration_complete": false,
+      "scope": "Exact retained Release Finality V2 typed certificate-body refusal order and signed canonical JSON transcript. No incoming JSON parsing, signature authentication, trust establishment, Node integration or finality authority.",
+      "source": "hia/src/consensus/release_finality_vote_transcript.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_vote_transcript_reference.rs",
+        "hia/tests/test_release_finality_vote_transcript.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-event-root-v2",
+      "node_integration_complete": false,
+      "scope": "Bounded exact M12 generation journal SHA-256 event hash step, with original payloads from two cold-reopened SQLite journals and native chaining into V3 checkpoints. No Borsh event parsing, semantics, replay owner, SQLite transaction or recovery authority.",
+      "source": "hia/src/service_settlement/generation_event_root_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_event_root_v2_reference.rs",
+        "hia/tests/test_settlement_generation_event_root_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-recovery-match-v3",
+      "node_integration_complete": false,
+      "scope": "Single-call HIA composition of original V3 context and checkpoint hashes with exact expected-head comparison and fail-closed publication; not witness authentication, transaction binding, active fencing, or a journal owner.",
+      "source": "hia/src/service_settlement/generation_recovery_match_v3.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_recovery_context_v3_reference.rs",
+        "hia/tests/test_settlement_generation_recovery_context_v3.py"
+      ]
+    },
+    {
       "id": "checkpoint_store/external_journal_checkpoint_v1",
       "node_integration_complete": false,
       "scope": "Original 84-byte TRNMCPX1 checkpoint decoding with version, reserved bytes, domain checksum and count/root correspondence. No authenticated freshness, file/socket owner, recovery decision or production use.",
@@ -5459,6 +5492,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-recovery-match-v3",
+        "service-settlement/generation-event-root-v2",
         "service-settlement/generation-recovery-context-v3",
         "service-settlement/generation-recovery-checkpoint-v3",
         "service-settlement/task-operation-binding-v2",
@@ -5661,6 +5696,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-vote-transcript",
         "consensus/release-finality-quorum",
         "transport/authenticated_request",
         "codec/json-number",

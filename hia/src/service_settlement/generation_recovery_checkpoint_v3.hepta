@@ -38,25 +38,7 @@ block increment(ii:readbuf,io:mutbuf,iw:mutbuf,events:u64)
   sequence:u64 = int.add.wrap(events,one_u)
   branch valid domain(ii,io,iw,sequence) overflow()
 block domain(di:readbuf,do0:mutbuf,dw:mutbuf,ds:u64)
-  domain_base:u64 = const() {"value":0}
-  domain_offset0:u64 = const() {"value":0}
-  domain_word0:u64 = const() {"value":3616756841310999124}
-  _d0:u64 = call(dw,domain_base,domain_offset0,domain_word0) {"function":"sha512_store64"}
-  domain_offset1:u64 = const() {"value":8}
-  domain_word1:u64 = const() {"value":7306858864131270191}
-  _d1:u64 = call(dw,domain_base,domain_offset1,domain_word1) {"function":"sha512_store64"}
-  domain_offset2:u64 = const() {"value":16}
-  domain_word2:u64 = const() {"value":7957695015158965614}
-  _d2:u64 = call(dw,domain_base,domain_offset2,domain_word2) {"function":"sha512_store64"}
-  domain_offset3:u64 = const() {"value":24}
-  domain_word3:u64 = const() {"value":8243124913752601133}
-  _d3:u64 = call(dw,domain_base,domain_offset3,domain_word3) {"function":"sha512_store64"}
-  domain_offset4:u64 = const() {"value":32}
-  domain_word4:u64 = const() {"value":8100677641950146425}
-  _d4:u64 = call(dw,domain_base,domain_offset4,domain_word4) {"function":"sha512_store64"}
-  domain_offset5:u64 = const() {"value":40}
-  domain_word5:u64 = const() {"value":14485170001176943}
-  _d5:u64 = call(dw,domain_base,domain_offset5,domain_word5) {"function":"sha512_store64"}
+  _domain:u64 = call(dw) {"function":"generation_recovery_checkpoint_prefix"}
   index:usize = const() {"value":0}
   jump input_loop(di,do0,dw,ds,index)
 block input_loop(xi:readbuf,xo:mutbuf,xw:mutbuf,xs:u64,p:usize)
@@ -130,4 +112,29 @@ block short()
 block internal()
   status_internal:u32 = const() {"value":103}
   ret(status_internal)
+end
+
+fn generation_recovery_checkpoint_prefix(work:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(work:mutbuf)
+  domain_base:u64 = const() {"value":0}
+  domain_offset0:u64 = const() {"value":0}
+  domain_word0:u64 = const() {"value":3616756841310999124}
+  _d0:u64 = call(work,domain_base,domain_offset0,domain_word0) {"function":"sha512_store64"}
+  domain_offset1:u64 = const() {"value":8}
+  domain_word1:u64 = const() {"value":7306858864131270191}
+  _d1:u64 = call(work,domain_base,domain_offset1,domain_word1) {"function":"sha512_store64"}
+  domain_offset2:u64 = const() {"value":16}
+  domain_word2:u64 = const() {"value":7957695015158965614}
+  _d2:u64 = call(work,domain_base,domain_offset2,domain_word2) {"function":"sha512_store64"}
+  domain_offset3:u64 = const() {"value":24}
+  domain_word3:u64 = const() {"value":8243124913752601133}
+  _d3:u64 = call(work,domain_base,domain_offset3,domain_word3) {"function":"sha512_store64"}
+  domain_offset4:u64 = const() {"value":32}
+  domain_word4:u64 = const() {"value":8100677641950146425}
+  _d4:u64 = call(work,domain_base,domain_offset4,domain_word4) {"function":"sha512_store64"}
+  domain_offset5:u64 = const() {"value":40}
+  domain_word5:u64 = const() {"value":14485170001176943}
+  _d5:u64 = call(work,domain_base,domain_offset5,domain_word5) {"function":"sha512_store64"}
+  zero:u64 = const() {"value":0}
+  ret(zero)
 end

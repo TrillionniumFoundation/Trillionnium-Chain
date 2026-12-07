@@ -154,6 +154,11 @@ def sources():
               ROOT / "hia/src/checkpoint_store/EXTERNAL_JOURNAL_CHECKPOINT_V1.md",
               ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_CONTEXT_V3.md",
               ROOT / "hia/src/transport/PROOF_INGRESS_DECISION.md"]
+    # Bind the untouched release signature fixture and the private continuation ABIs.
+    paths += [ROOT / "trillionnium/crates/trnm-pon-node/tests/fixtures/release-finality-v2/bundle.json",
+              ROOT / "hia/src/consensus/RELEASE_FINALITY_VOTE_TRANSCRIPT.md",
+              ROOT / "hia/src/service_settlement/GENERATION_EVENT_ROOT_V2.md",
+              ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_MATCH_V3.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

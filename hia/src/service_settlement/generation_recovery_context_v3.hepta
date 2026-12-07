@@ -15,47 +15,11 @@ block capacity(ci:readbuf,co:mutbuf,cw:mutbuf)
   enough:bool = bool.and(out_ok,work_ok)
   branch enough prefix(ci,co,cw) short()
 block prefix(pi:readbuf,po:mutbuf,pw:mutbuf)
-  base:u64 = const() {"value":0}
-  offset0:u64 = const() {"value":0}
-  word0:u64 = const() {"value":3616756841310999124}
-  _p0:u64 = call(pw,base,offset0,word0) {"function":"sha512_store64"}
-  offset1:u64 = const() {"value":8}
-  word1:u64 = const() {"value":7306858864131270191}
-  _p1:u64 = call(pw,base,offset1,word1) {"function":"sha512_store64"}
-  offset2:u64 = const() {"value":16}
-  word2:u64 = const() {"value":7957695015158965614}
-  _p2:u64 = call(pw,base,offset2,word2) {"function":"sha512_store64"}
-  offset3:u64 = const() {"value":24}
-  word3:u64 = const() {"value":8243124913752601133}
-  _p3:u64 = call(pw,base,offset3,word3) {"function":"sha512_store64"}
-  offset4:u64 = const() {"value":32}
-  word4:u64 = const() {"value":8675468274863124345}
-  _p4:u64 = call(pw,base,offset4,word4) {"function":"sha512_store64"}
-  offset5:u64 = const() {"value":40}
-  word5:u64 = const() {"value":863383412}
-  _p5:u64 = call(pw,base,offset5,word5) {"function":"sha512_store64"}
-  offset6:u64 = const() {"value":48}
-  word6:u64 = const() {"value":429496729600}
-  _p6:u64 = call(pw,base,offset6,word6) {"function":"sha512_store64"}
-  first:usize = const() {"value":0}
-  jump copy(pi,po,pw,first)
-block copy(cr:readbuf,cout:mutbuf,cs:mutbuf,index:usize)
-  start:usize = const() {"value":53}
-  prior:usize = int.add.wrap(start,index)
-  value:u8 = buffer.load(cr,index)
-  _ = buffer.store(cs,prior,value)
-  one:usize = const() {"value":1}
-  length:usize = const() {"value":132}
-  next:usize = int.add.wrap(index,one)
-  finished:bool = compare.eq(next,length)
-  branch finished hash(cout,cs) copy(cr,cout,cs,next)
-block hash(ho:mutbuf,hw:mutbuf)
-  payload_length:usize = const() {"value":185}
-  hashed:u32 = call(hw,payload_length) {"function":"sha512_arena"}
+  hashed:u32 = call(pi,pw) {"function":"generation_recovery_hash_context"}
   width:u32 = const() {"value":64}
   first_out:usize = const() {"value":0}
   okay:bool = compare.eq(hashed,width)
-  branch okay emit(ho,hw,first_out) internal()
+  branch okay emit(po,pw,first_out) internal()
 block emit(eo:mutbuf,ew:mutbuf,eat:usize)
   location:usize = const() {"value":131168}
   reads:usize = int.add.wrap(location,eat)
@@ -78,4 +42,37 @@ block short()
 block internal()
   status_internal:u32 = const() {"value":103}
   ret(status_internal)
+end
+
+fn generation_recovery_hash_context(pi:readbuf,pw:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pi:readbuf,pw:mutbuf)
+  base:u64 = const() {"value":0}
+  offset0:u64 = const() {"value":0}
+  word0:u64 = const() {"value":3616756841310999124}
+  _p0:u64 = call(pw,base,offset0,word0) {"function":"sha512_store64"}
+  offset1:u64 = const() {"value":8}
+  word1:u64 = const() {"value":7306858864131270191}
+  _p1:u64 = call(pw,base,offset1,word1) {"function":"sha512_store64"}
+  offset2:u64 = const() {"value":16}
+  word2:u64 = const() {"value":7957695015158965614}
+  _p2:u64 = call(pw,base,offset2,word2) {"function":"sha512_store64"}
+  offset3:u64 = const() {"value":24}
+  word3:u64 = const() {"value":8243124913752601133}
+  _p3:u64 = call(pw,base,offset3,word3) {"function":"sha512_store64"}
+  offset4:u64 = const() {"value":32}
+  word4:u64 = const() {"value":8675468274863124345}
+  _p4:u64 = call(pw,base,offset4,word4) {"function":"sha512_store64"}
+  offset5:u64 = const() {"value":40}
+  word5:u64 = const() {"value":863383412}
+  _p5:u64 = call(pw,base,offset5,word5) {"function":"sha512_store64"}
+  offset6:u64 = const() {"value":48}
+  word6:u64 = const() {"value":429496729600}
+  _p6:u64 = call(pw,base,offset6,word6) {"function":"sha512_store64"}
+  dst:usize = const() {"value":53}
+  start:usize = const() {"value":0}
+  length:usize = const() {"value":132}
+  _ = buffer.copy_range(pw,pi,dst,start,length)
+  payload_length:usize = const() {"value":185}
+  hashed:u32 = call(pw,payload_length) {"function":"sha512_arena"}
+  ret(hashed)
 end
