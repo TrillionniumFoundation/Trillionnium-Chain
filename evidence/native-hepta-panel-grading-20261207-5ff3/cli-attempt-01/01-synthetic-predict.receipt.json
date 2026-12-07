@@ -1,0 +1,32 @@
+{
+  "actual_exit_code": 0,
+  "all_inputs_external_files": true,
+  "command": [
+    "cargo",
+    "run",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_grade",
+    "--",
+    "predict",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/synthetic-control/worker-request.json",
+    "c166a39efda187ad554db521a1478fafbb674094c97f163741fb410dadfce154",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/synthetic-control/pair-contract.json",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/synthetic-control/parent.json",
+    "/home/qq/hepta-chain-join-5ff3/stage3/cli-attempt-01/synthetic-control/candidate.json"
+  ],
+  "elapsed_seconds": 1.868353740312159,
+  "expected_error": null,
+  "expected_exit_code": 0,
+  "labels_frozen_before_prediction": true,
+  "observed_utc": "2026-12-07T02:41:41.809848+00:00",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "stderr_sha256": "cef9d53ab27b4f55a116a2dd9bf69af77fff591ce9b6759b182aea065e79bf7d",
+  "stdout_sha256": "298e12c418036cf90a105a4773db03619f87c8d62558c59da7a9e9c750dd0c77"
+}

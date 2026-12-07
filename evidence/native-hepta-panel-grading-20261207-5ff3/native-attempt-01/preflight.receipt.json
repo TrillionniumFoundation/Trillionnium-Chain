@@ -1,0 +1,15 @@
+{
+  "command": [
+    "bash",
+    "scripts/project-preflight.sh"
+  ],
+  "elapsed_seconds": 0.031894465908408165,
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T02:37:57.032440+00:00",
+  "log_bytes": 183,
+  "log_sha256": "6a40b290c77e611fefa53eb58132fd471a4390f020422f15be1e8404ba9972f5",
+  "scope": "repository preflight",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "started_utc": "2026-12-07T02:37:57.000532+00:00",
+  "timed_out": false
+}

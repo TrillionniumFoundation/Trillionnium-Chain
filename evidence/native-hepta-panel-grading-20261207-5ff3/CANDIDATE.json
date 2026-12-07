@@ -1,0 +1,61 @@
+{
+  "schema": "trnm-hepta-panel-grading-candidate-v1",
+  "status": "CODE_CANDIDATE_TEST_EXECUTION_PENDING",
+  "base_commit": "3db98d56c31e74bdd893ec78cf84ef8da7c1233b",
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "bytes": 1804,
+      "sha256": "48ac996a6028f7da65f15205aa49c9acb7278636429a21023b9afd190fa418cf",
+      "git_blob": "673aae4fb350272ed108dc6d17fd1179a0e26281"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "bytes": 14368,
+      "sha256": "5e439c559409f9af222b945d56341c76e72321744204c00e850bcdb3ec4e13ab",
+      "git_blob": "4b54f18416e129bd434b458e9effe4d421992b26"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "bytes": 14259,
+      "sha256": "833c380c36d269cad438dce5211c2b9704aa8aac3bcc057af53e8e3f6ee39835",
+      "git_blob": "c75ef7e0caac35e01671e25c5167a2e246029e71"
+    },
+    {
+      "path": "docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md",
+      "bytes": 13751,
+      "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c",
+      "git_blob": "ab1e4bb1c6e377fe1ce9176963aace950958c654"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "bytes": 495759,
+      "sha256": "3079f8797a8cf74fe7055255bb97b6adcba28bb5531085b32402bf7414a39e6e",
+      "git_blob": "d1a99aa2c077553d15473d69179327553e238610"
+    },
+    {
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 29740,
+      "sha256": "33e800cd79c55ac76e8b1740cb54f63f9a17cea963c869028fd8ca9574f703af",
+      "git_blob": "3742b5795c3f3550d6bb2d29c232b0a7fe66af5b"
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 17403,
+      "sha256": "6a95d4e1448a02cf86f4d7a31c8a75fd814d23f2a60424d04842ea4d3ee319d6",
+      "git_blob": "b191d085fe481f1cc4f46a887df8953c60c672ae"
+    }
+  ],
+  "authored_grading_regressions": 10,
+  "retained_native_core_regressions": 8,
+  "native_tests_executed": 0,
+  "scope": "Typed arithmetic and retained-label relation for declared panels only; no live evaluator integration or owner authorization.",
+  "open_boundaries": [
+    "original evaluation-purpose Hepta source/artifact lease",
+    "independent current panel and label owner with authenticated future arrival",
+    "complete original ancestor/source exposure coverage",
+    "native task plus independent target once-fence coupling",
+    "original physical cost and FinalUse/effect owners",
+    "native delivery/payment replay and independent useful-work qualification"
+  ]
+}

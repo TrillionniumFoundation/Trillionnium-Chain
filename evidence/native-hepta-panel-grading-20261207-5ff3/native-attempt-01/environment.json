@@ -1,0 +1,55 @@
+{
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qq/hepta-chain-join-5ff3/cargo",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qq/hepta-chain-join-5ff3/target",
+    "RUSTUP_HOME": "/home/qq/.rustup"
+  },
+  "host": "ai395",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "scope": "selected native example + retained core tests; no live source/label owner or utility certification",
+  "source_files": [
+    {
+      "git_blob": "673aae4fb350272ed108dc6d17fd1179a0e26281",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "sha256": "48ac996a6028f7da65f15205aa49c9acb7278636429a21023b9afd190fa418cf"
+    },
+    {
+      "git_blob": "4b54f18416e129bd434b458e9effe4d421992b26",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "5e439c559409f9af222b945d56341c76e72321744204c00e850bcdb3ec4e13ab"
+    },
+    {
+      "git_blob": "c75ef7e0caac35e01671e25c5167a2e246029e71",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "sha256": "833c380c36d269cad438dce5211c2b9704aa8aac3bcc057af53e8e3f6ee39835"
+    },
+    {
+      "git_blob": "ab1e4bb1c6e377fe1ce9176963aace950958c654",
+      "path": "docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md",
+      "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c"
+    },
+    {
+      "git_blob": "d1a99aa2c077553d15473d69179327553e238610",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "3079f8797a8cf74fe7055255bb97b6adcba28bb5531085b32402bf7414a39e6e"
+    },
+    {
+      "git_blob": "3742b5795c3f3550d6bb2d29c232b0a7fe66af5b",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "33e800cd79c55ac76e8b1740cb54f63f9a17cea963c869028fd8ca9574f703af"
+    },
+    {
+      "git_blob": "b191d085fe481f1cc4f46a887df8953c60c672ae",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "6a95d4e1448a02cf86f4d7a31c8a75fd814d23f2a60424d04842ea4d3ee319d6"
+    }
+  ],
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "transport": "persistent operator PTY, process outputs separately retained as original files"
+}

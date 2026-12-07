@@ -1,0 +1,24 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_grade",
+    "--",
+    "--nocapture"
+  ],
+  "elapsed_seconds": 99.44955942593515,
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T02:39:36.482137+00:00",
+  "log_bytes": 5421,
+  "log_sha256": "6443b4afda187777a1bace42dd07fb7c10363e329bd471194c2d29a238e5f0b0",
+  "scope": "selected native example + retained core tests; no live source/label owner or utility certification",
+  "source_head": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+  "started_utc": "2026-12-07T02:37:57.032551+00:00",
+  "timed_out": false
+}

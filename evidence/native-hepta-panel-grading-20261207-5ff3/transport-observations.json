@@ -1,0 +1,75 @@
+{
+  "scope": "Execution transport observations only; no cargo command was started by the two unknown process launches. The persistent PTY read separately confirmed unchanged parent HEAD and no candidate file before the guarded sync.",
+  "unknown_sync_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,json,subprocess,sys,hashlib\\nroot=pathlib.Path('/home/qq/hepta-chain-join-5ff3')\\nrepo=root/'Trillionnium-Chain'\\npayload=json.load(sys.stdin)\\ndef run(args,**kw):\\n p=subprocess.run(args,cwd=repo,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,**kw)\\n print(json.dumps({'args':args,'returncode':p.returncode,'output':p.stdout},ensure_ascii=False),flush=True)\\n if p.returncode: raise SystemExit(p.returncode)\\n return p.stdout\\nrun(['bash','scripts/project-preflight.sh'])\\nrun(['git','fetch','--depth=2','origin','feature/chain-hepta-prospective-intake-20261207-5ff3'])\\nfor f in payload['source']:\\n raw=(repo/f['path']).read_bytes()\\n assert hashlib.sha256(raw).hexdigest()==f['sha256'],f['path']\\nfor f in payload['new']:\\n p=repo/f['path'];p.parent.mkdir(parents=True,exist_ok=True)\\n assert not p.exists()\\n p.write_text(f['content'])\\nrun(['git','reset','--mixed','202d949405c0180ecede671231e5e6f8d9e0cd16'])\\nassert run(['git','status','--porcelain'])==''\\npins=json.loads((repo/'config/pon/pq-cross-branch-corpus-v1.json').read_text())['pinned_blobs']\\nmapping=json.loads((repo/'config/pon/pq-corpus-current-source-v2.json').read_text())\\nmissing=[p for p in set(pins).union(mapping['additions']) if not (repo/p).is_file()]\\npatterns=['/*','!/*/','/scripts/','/config/','/docs/','/trillionnium/','/evidence/native-hepta-head-replay-20261207-5ff3/','/evidence/native-hepta-panel-grading-20261207-5ff3/']+['/'+p for p in sorted(missing)]\\nrun(['git','sparse-checkout','set','--no-cone','--stdin'],input='\\\\n'.join(patterns)+'\\\\n')\\nprint(json.dumps({'materialized_declared_paths':len(missing),'head':run(['git','rev-parse','HEAD']).strip(),'status':run(['git','status','--porcelain'])}),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1796610823092,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a24e5993b4-e37d-15dcc\",\n    \"idempotency_key\": \"hepta-chain-stage3-sync-202d-sparse-5ff3-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a24e5993b4-e37d-15dcc\",\n    \"request_digest\": \"63d0394eb0caf2a92f69c0e04935d947c1c0886359f01688513c8cecbefa24db\",\n    \"request_fingerprint\": 7192311615047004841,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24e5993b4-e37d-15dcc\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a24e5993b4-e37d-15dcc\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "unknown_sync_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on ai395-lan failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a24e5993b4-e37d-15dcc'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_key_retry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,json,subprocess,sys,hashlib\\nroot=pathlib.Path('/home/qq/hepta-chain-join-5ff3')\\nrepo=root/'Trillionnium-Chain'\\npayload=json.load(sys.stdin)\\ndef run(args,**kw):\\n p=subprocess.run(args,cwd=repo,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,**kw)\\n print(json.dumps({'args':args,'returncode':p.returncode,'output':p.stdout},ensure_ascii=False),flush=True)\\n if p.returncode: raise SystemExit(p.returncode)\\n return p.stdout\\nrun(['bash','scripts/project-preflight.sh'])\\nrun(['git','fetch','--depth=2','origin','feature/chain-hepta-prospective-intake-20261207-5ff3'])\\nfor f in payload['source']:\\n raw=(repo/f['path']).read_bytes()\\n assert hashlib.sha256(raw).hexdigest()==f['sha256'],f['path']\\nfor f in payload['new']:\\n p=repo/f['path'];p.parent.mkdir(parents=True,exist_ok=True)\\n assert not p.exists()\\n p.write_text(f['content'])\\nrun(['git','reset','--mixed','202d949405c0180ecede671231e5e6f8d9e0cd16'])\\nassert run(['git','status','--porcelain'])==''\\npins=json.loads((repo/'config/pon/pq-cross-branch-corpus-v1.json').read_text())['pinned_blobs']\\nmapping=json.loads((repo/'config/pon/pq-corpus-current-source-v2.json').read_text())\\nmissing=[p for p in set(pins).union(mapping['additions']) if not (repo/p).is_file()]\\npatterns=['/*','!/*/','/scripts/','/config/','/docs/','/trillionnium/','/evidence/native-hepta-head-replay-20261207-5ff3/','/evidence/native-hepta-panel-grading-20261207-5ff3/']+['/'+p for p in sorted(missing)]\\nrun(['git','sparse-checkout','set','--no-cone','--stdin'],input='\\\\n'.join(patterns)+'\\\\n')\\nprint(json.dumps({'materialized_declared_paths':len(missing),'head':run(['git','rev-parse','HEAD']).strip(),'status':run(['git','status','--porcelain'])}),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1796610823092,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a24e5993b4-e37d-15dcc\",\n    \"idempotency_key\": \"hepta-chain-stage3-sync-202d-sparse-5ff3-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a24e5993b4-e37d-15dcc\",\n    \"request_digest\": \"63d0394eb0caf2a92f69c0e04935d947c1c0886359f01688513c8cecbefa24db\",\n    \"request_fingerprint\": 7192311615047004841,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24e5993b4-e37d-15dcc\"\n  },\n  \"launch\": null,\n  \"retried_launch\": false,\n  \"reused\": true,\n  \"status\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a24e5993b4-e37d-15dcc\",\n    \"outcome\": \"unknown\",\n    \"state\": \"status_unavailable\",\n    \"status_authoritative\": false\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "unknown_readonly_reconcile_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,subprocess,json\\nr=pathlib.Path('/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain')\\nprint(json.dumps({'exists':r.exists(),'head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip(),'status':subprocess.check_output(['git','status','--porcelain'],cwd=r,text=True),'candidate_exists':(r/'evidence/native-hepta-panel-grading-20261207-5ff3/CANDIDATE.json').exists()},ensure_ascii=False))\\n\"\n    ],\n    \"created_unix_ms\": 1796610858266,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a24e5a1d1a-e37d-15dd1\",\n    \"idempotency_key\": \"hepta-chain-stage3-reconcile-own-source-5ff3-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a24e5a1d1a-e37d-15dd1\",\n    \"request_digest\": \"0c2aab2e7d40f1a840c334eadabe0f8a25411d0ba27abdb6496464c4a4723c61\",\n    \"request_fingerprint\": 876701293635236264,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24e5a1d1a-e37d-15dd1\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a24e5a1d1a-e37d-15dd1\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "health": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"ai395\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 504.05112500000007,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "observed_readonly_pty": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"audit_recorded\":true,\"automatic_retry\":false,\"host\":\"ai395\",\"persistent_across_runtime_restart\":true,\"reused\":false,\"session_id\":\"dpty-e8d70e34afc5c5bc7334050b030806f3a60507d1f3ddec4fc0da2d28c937b081\",\"status\":{\"boot\":\"b1620269-aaef-43e7-bf47-bc6eb1c1a447\",\"bytes_seen\":0,\"bytes_stored\":0,\"capture_error\":null,\"created_unix_ms\":1796610941094,\"output_complete\":false,\"owner_pid\":1747089,\"pid\":1747091,\"state\":\"running\"}}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "successful_sync_pty": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"audit_recorded\":true,\"automatic_retry\":false,\"host\":\"ai395\",\"persistent_across_runtime_restart\":true,\"reused\":false,\"session_id\":\"dpty-d96e74bfb99a05a6f36163e22c01af78d06fa9c39f9c595e823bc53e570300b4\",\"status\":{\"boot\":\"b1620269-aaef-43e7-bf47-bc6eb1c1a447\",\"bytes_seen\":0,\"bytes_stored\":0,\"capture_error\":null,\"created_unix_ms\":1796610974654,\"output_complete\":false,\"owner_pid\":1748123,\"pid\":1748124,\"state\":\"running\"}}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
