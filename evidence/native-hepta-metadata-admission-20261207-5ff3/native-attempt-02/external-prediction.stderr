@@ -1,0 +1,26 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+warning: function `replay_pair` is never used
+   --> crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs:409:8
+    |
+409 | pub fn replay_pair(
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `row_count` is never used
+   --> crates/trnm-pon-node/examples/support/hepta_head_grading.rs:268:12
+    |
+267 | impl AdmittedPanelIdentity {
+    | -------------------------- method in this implementation
+268 |     pub fn row_count(&self) -> usize {
+    |            ^^^^^^^^^
+
+warning: function `admit_panel_identity` is never used
+   --> crates/trnm-pon-node/examples/support/hepta_head_grading.rs:335:8
+    |
+335 | pub fn admit_panel_identity(
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: `trnm-pon-node` (example "hepta_head_grade") generated 3 warnings
+    Finished `test` profile [unoptimized] target(s) in 1.81s
+     Running `/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_grade predict /home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/worker-request.json c195bc90a436d17a797031efae00c6578e8da0049ebc99fd1f5502e9d001260a /home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/pair-contract.json /home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/parent.json /home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/candidate.json`

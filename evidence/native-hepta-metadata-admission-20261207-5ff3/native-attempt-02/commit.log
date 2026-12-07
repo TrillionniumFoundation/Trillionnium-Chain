@@ -1,0 +1,4 @@
+[feature/chain-hepta-metadata-admission-20261207-5ff3 af6e466] refactor(chain): separate native head metadata admission from evaluation
+ 6 files changed, 438 insertions(+), 83 deletions(-)
+ create mode 100644 docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md
+ create mode 100644 evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json

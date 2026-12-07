@@ -1,0 +1,86 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized] target(s) in 7.37s
+     Running unittests examples/hepta_head_process.rs (/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_process-52522b1b30619623)
+
+running 23 tests
+test hepta_cell_head_v1::tests::dense_artifact_does_not_enter_existing_integer_families ... ok
+test hepta_head_grading::tests::declared_action_rule_has_stable_ties_and_explicit_abstention ... ok
+test hepta_cell_head_v1::tests::independently_pinned_contract_and_artifact_replacements_are_refused ... ok
+test hepta_cell_head_v1::tests::original_producer_bytes_replay_all_six_exact_q24_predictions ... ok
+test hepta_cell_head_v1::tests::metadata_admission_does_not_claim_numerical_output_success ... ok
+test hepta_cell_head_v1::tests::successful_replay_accepts_zero_gain_without_creating_useful_work_evidence ... ok
+test tests::cpu_argument_cannot_alias_or_disable_the_explicit_envelope ... ok
+test hepta_head_grading::tests::labels_and_permission_flags_are_not_worker_or_grader_wire_fields ... ok
+test hepta_head_grading::tests::grader_rejects_nan_float_bool_duplicate_and_noncanonical_identity ... ok
+test hepta_head_grading::tests::metadata_admission_still_rejects_panel_identity_aliases_and_duplicate_inputs ... ok
+test hepta_head_grading::tests::retained_label_pin_prevents_candidate_side_label_replacement ... ok
+test hepta_head_grading::tests::worker_checks_exact_panel_schedule_and_repeated_effective_inputs ... ok
+test hepta_head_grading::tests::grader_cannot_reassign_panels_rows_or_input_identities_even_if_rehashed ... ok
+test hepta_cell_head_v1::tests::parent_generation_coordinates_and_frozen_rows_are_algebraically_checked ... ok
+test hepta_cell_head_v1::tests::input_admission_and_outputs_fail_without_clipping_or_error_to_zero ... ok
+test hepta_head_grading::tests::label_separation_and_exact_native_action_counts ... ok
+test hepta_head_grading::tests::metadata_panel_identity_matches_original_prediction_without_outcome_fields ... ok
+test hepta_cell_head_v1::tests::original_codec_refuses_ambiguous_json_even_with_new_outer_byte_pin ... ok
+test hepta_head_grading::tests::known_exposure_cannot_be_presented_as_new_future_input ... ok
+test hepta_head_grading::tests::frozen_pair_generation_action_order_and_rule_cannot_be_retyped ... ok
+test hepta_head_grading::tests::zero_negative_and_retention_regression_remain_plain_observations ... ok
+test tests::workload_paths_refuse_links_special_files_and_oversized_bytes ... ok
+test hepta_cell_head_v1::tests::head_bounds_and_parameter_digest_survive_rehashed_transport ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/hepta_head_target.rs (/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_target-ae44b03d6d518ea5)
+
+running 34 tests
+test hepta_cell_head_v1::tests::dense_artifact_does_not_enter_existing_integer_families ... ok
+test hepta_cell_head_v1::tests::original_producer_bytes_replay_all_six_exact_q24_predictions ... ok
+test hepta_cell_head_v1::tests::successful_replay_accepts_zero_gain_without_creating_useful_work_evidence ... ok
+test hepta_cell_head_v1::tests::independently_pinned_contract_and_artifact_replacements_are_refused ... ok
+test hepta_cell_head_v1::tests::metadata_admission_does_not_claim_numerical_output_success ... ok
+test hepta_head_grading::tests::declared_action_rule_has_stable_ties_and_explicit_abstention ... ok
+test hepta_head_target::tests::child_exit_after_durable_boundary ... ignored, child-only entry invoked in fresh processes by every_durable_boundary_survives_process_exit
+test hepta_head_grading::tests::labels_and_permission_flags_are_not_worker_or_grader_wire_fields ... ok
+test hepta_head_grading::tests::metadata_admission_still_rejects_panel_identity_aliases_and_duplicate_inputs ... ok
+test hepta_head_grading::tests::label_separation_and_exact_native_action_counts ... ok
+test hepta_head_grading::tests::retained_label_pin_prevents_candidate_side_label_replacement ... ok
+test hepta_head_grading::tests::metadata_panel_identity_matches_original_prediction_without_outcome_fields ... ok
+test hepta_head_grading::tests::known_exposure_cannot_be_presented_as_new_future_input ... ok
+test hepta_head_grading::tests::grader_rejects_nan_float_bool_duplicate_and_noncanonical_identity ... ok
+test hepta_head_grading::tests::worker_checks_exact_panel_schedule_and_repeated_effective_inputs ... ok
+test hepta_cell_head_v1::tests::original_codec_refuses_ambiguous_json_even_with_new_outer_byte_pin ... ok
+test hepta_cell_head_v1::tests::parent_generation_coordinates_and_frozen_rows_are_algebraically_checked ... ok
+test hepta_head_grading::tests::zero_negative_and_retention_regression_remain_plain_observations ... ok
+test hepta_head_grading::tests::grader_cannot_reassign_panels_rows_or_input_identities_even_if_rehashed ... ok
+test hepta_head_grading::tests::frozen_pair_generation_action_order_and_rule_cannot_be_retyped ... ok
+test hepta_cell_head_v1::tests::input_admission_and_outputs_fail_without_clipping_or_error_to_zero ... ok
+test hepta_cell_head_v1::tests::head_bounds_and_parameter_digest_survive_rehashed_transport ... ok
+test hepta_head_target::tests::private_root_and_sidecar_aliases_are_rejected ... ok
+controlled child phase=intent exit=77 original stderr:
+controlled-process-exit phase=intent actual_worker_entries=0
+
+test hepta_head_target::tests::input_scope_cap_and_foreign_target_cannot_be_rebound ... ok
+test hepta_head_target::tests::concurrent_intents_reserve_only_one_local_attempt ... ok
+test hepta_head_target::tests::malformed_native_candidate_is_retained_as_refusal_and_never_retried ... ok
+test hepta_head_target::tests::two_open_target_handles_still_share_the_same_once_fence ... ok
+controlled child phase=node_begin exit=77 original stderr:
+controlled-process-exit phase=node_begin actual_worker_entries=0
+
+test hepta_head_target::tests::real_node_dispatch_calls_native_worker_once_and_keeps_m12_unsettled ... ok
+test hepta_head_target::tests::cold_reopen_reconciles_opaque_bytes_without_worker_or_fresh_prediction ... ok
+test hepta_head_target::tests::schema_roots_configuration_and_checkpoint_corruption_are_rejected ... ok
+test hepta_head_target::tests::restoring_only_node_and_m12_leaves_target_fence_intact ... ok
+test hepta_head_target::tests::task_claim_operation_and_exact_worker_reuse_refuse_before_another_dispatch ... ok
+test hepta_head_target::tests::full_signed_contract_mismatch_and_missing_native_task_do_not_execute ... ok
+controlled child phase=running exit=77 original stderr:
+controlled-process-exit phase=running actual_worker_entries=0
+
+controlled child phase=computed exit=77 original stderr:
+controlled-process-exit phase=computed actual_worker_entries=1
+
+controlled child phase=complete exit=77 original stderr:
+controlled-process-exit phase=complete actual_worker_entries=1
+
+test hepta_head_target::tests::every_durable_boundary_survives_process_exit ... ok
+
+test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.34s
+

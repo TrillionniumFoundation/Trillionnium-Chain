@@ -1,0 +1,82 @@
+{
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "changed_paths": [
+    "docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md",
+    "evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs"
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qq/hepta-chain-join-5ff3/cargo",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qq/hepta-chain-join-5ff3/target",
+    "RUSTUP_HOME": "/home/qq/.rustup"
+  },
+  "files": [
+    {
+      "bytes": 15231,
+      "git_blob": "e3dd707f0672c534354e9a6765cd4305c136340f",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "sha256": "3891faef144780c68bb5a0ed5f48c9ce75e9dc0aeefc80cec15650232b9e9180"
+    },
+    {
+      "bytes": 10900,
+      "git_blob": "23d182b206593b4e80a41ab97484915ab73cae68",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
+      "sha256": "83df8e2a31f14348c55658552469728db73dc8aa49fe489dc304d9b2f8f758cb"
+    },
+    {
+      "bytes": 17313,
+      "git_blob": "180462dd3288d84afb8b1927d353c7d849965afd",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "cdcbb425b9da58e71e590c76f93c9a68f79a1a3d9f6933440b1c398de6c42db1"
+    },
+    {
+      "bytes": 16702,
+      "git_blob": "9c62389e6dec56518859d4ff30014265995f2044",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "sha256": "4d3c81a1e7c4fb1d9540547858a414d24d49cd17dae1b90c0324263fd0e4e170"
+    },
+    {
+      "bytes": 2656,
+      "git_blob": "75dd360264dc62d8ec4b4e7d93fcfe44ab99b653",
+      "path": "docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md",
+      "sha256": "84721994cde8d663406da1d6c75f38b0997fd365e1392e5a4eaa7a051468b444"
+    },
+    {
+      "bytes": 497371,
+      "git_blob": "7d2cabc6fac533c7f3f54403b3021790ea27402a",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "b9cf6d76f53548d825d1664a670fc9dda6f409b845515d53f0f530f7ee0efbe5"
+    },
+    {
+      "bytes": 30047,
+      "git_blob": "1da8ac891fa0d0be20a0095d1856c87ab537aa75",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "81105808c3fb1860eb4fe9f64ab318d7c41a3aaad58bc75806ceb5a90637e403"
+    },
+    {
+      "bytes": 17471,
+      "git_blob": "b7b57f42f881fe637154cfadb54fcd451573c3d9",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "a732dd220c09ab6e796e5450ec764941bd160699ec81070b4fb267fa79d8dd26"
+    },
+    {
+      "bytes": 2709,
+      "git_blob": "df821ba8d02dbd7e9c96c0fb275d5b2d3bd822aa",
+      "path": "evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json",
+      "sha256": "244c1620ff447ff1a0e8417877ff22983b88018a3b3cadcc515480a9f335323a"
+    }
+  ],
+  "host": "ai395",
+  "parent": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "source_head": "af6e466ca45188d2fb64742227026329a104a412",
+  "source_tree": "fa3e3ce804899a8fb4c3e2d0b65037ca09dee7d1"
+}

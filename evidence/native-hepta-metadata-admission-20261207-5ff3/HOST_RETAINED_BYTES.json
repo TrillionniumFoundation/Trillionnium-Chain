@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "bytes": 696809,
+      "path": "/home/qq/hepta-chain-join-5ff3/stage6/metadata/verification-attempt-01/cargo-metadata.raw.json",
+      "reason": "complete resolve/workspace graph exactly represented by retained parent",
+      "relative_path": "verification-attempt-01/cargo-metadata.raw.json",
+      "sha256": "032a3f40d2d1b3345403d0492746efe3706588696ce948e58784a72c2f1121f2"
+    }
+  ],
+  "source_bundle": {
+    "bytes": 641095,
+    "path": "/home/qq/hepta-chain-join-5ff3/stage6/metadata/SOURCE_BUNDLE.json",
+    "reason": "each source is already frozen by exact Git tree and explicit manifest",
+    "sha256": "1cef27e5e0f180da87dbc4b26b9f36808dd73056081392c70a4783802ab9b1aa"
+  }
+}

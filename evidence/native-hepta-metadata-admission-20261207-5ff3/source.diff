@@ -1,0 +1,647 @@
+diff --git a/docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md b/docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md
+new file mode 100644
+index 0000000..75dd360
+--- /dev/null
++++ b/docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md
+@@ -0,0 +1,44 @@
++# Native head metadata admission before an owned invocation
++
++The current native pair codec checks both artifact parameters and numerical
++results in replay_pair. A future typed local process owner needs the same exact
++input identity before launching its fixed worker. Re-running replay_pair in the
++parent would also perform the complete Q24 calculation there, outside the
++worker's measured CPU scope.
++
++This candidate separates the original admission from its explicit numerical
++evaluation. admit_pair preserves the original canonical JSON, bounds, native
++digests, parent-generation relation, frozen auxiliary rows, identity encoder,
++ordered action binding and feature admission checks. It returns private,
++non-deserializable AdmittedHeadPair data. metadata exposes only its frozen
++input/parameter coordinates under trnm-hepta-head-pair-metadata-v1.
++
++AdmittedHeadPair::evaluate performs the original matrix arithmetic and output
++range checks. replay_pair remains the same callable wrapper and returns the
++same numerical result wire. No training, source, current publication or
++useful-work permission is attached to either path.
++
++The grading module adds admit_panel_identity with its distinct
++trnm-hepta-head-panel-identity-v1 schema. It checks the exact worker request,
++panel/row schedule, ordered actions, source/encoder context and repeated
++effective inputs without computing predicted actions. The existing evaluator
++uses that same admitted identity and then calls the numerical evaluation once.
++Labels still enter only the existing retained-label grader.
++
++Input/parameter bounds do not imply numerical success. The new regression
++constructs independently valid bounded parameters and features whose actual
++dot product exceeds the original output bound. Metadata admission succeeds;
++both explicit evaluation and replay_pair still reject HEAD_OUTPUT_RANGE. The
++metadata result contains no predicted action or numerical-success statement.
++It cannot be passed as a PanelPrediction to the grader.
++
++This extraction does not connect the Stage 4 target and Stage 5 owned worker.
++The next concrete process owner must freeze its approved implementation from
++the actual running executable, bind the exact invocation and input bytes,
++launch only after durable Intent/Running, and retain a non-deserializable
++one-use live result. A private JSON parser alone cannot supply that ownership.
++Cold records, caller-selected ELF hashes and writable kernel JSON remain data.
++
++Current Hepta Evaluation-purpose authorization, independent panel/label
++ownership, authenticated future arrival, full physical cost and task-tree
++caps, FinalUse, adoption and settlement remain open.
+diff --git a/evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json b/evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json
+new file mode 100644
+index 0000000..df821ba
+--- /dev/null
++++ b/evidence/native-hepta-metadata-admission-20261207-5ff3/CANDIDATE.json
+@@ -0,0 +1,58 @@
++{
++  "base_commit": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
++  "branch": "feature/chain-hepta-metadata-admission-20261207-5ff3",
++  "schema": "trnm-hepta-metadata-admission-candidate-v1",
++  "scope": "Metadata-only exact native head and panel identity admission; no matrix evaluation in admission, no live owner result, no target/process join, no current Evaluation, independent usefulness or settlement.",
++  "source_correspondence_scope": "Original declared-path guard plus exact source inventory; remains HOLD, no release qualification.",
++  "source_files": [
++    {
++      "bytes": 15231,
++      "git_blob": "e3dd707f0672c534354e9a6765cd4305c136340f",
++      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
++      "sha256": "3891faef144780c68bb5a0ed5f48c9ce75e9dc0aeefc80cec15650232b9e9180"
++    },
++    {
++      "bytes": 10900,
++      "git_blob": "23d182b206593b4e80a41ab97484915ab73cae68",
++      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
++      "sha256": "83df8e2a31f14348c55658552469728db73dc8aa49fe489dc304d9b2f8f758cb"
++    },
++    {
++      "bytes": 17313,
++      "git_blob": "180462dd3288d84afb8b1927d353c7d849965afd",
++      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
++      "sha256": "cdcbb425b9da58e71e590c76f93c9a68f79a1a3d9f6933440b1c398de6c42db1"
++    },
++    {
++      "bytes": 16702,
++      "git_blob": "9c62389e6dec56518859d4ff30014265995f2044",
++      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
++      "sha256": "4d3c81a1e7c4fb1d9540547858a414d24d49cd17dae1b90c0324263fd0e4e170"
++    },
++    {
++      "bytes": 2656,
++      "git_blob": "75dd360264dc62d8ec4b4e7d93fcfe44ab99b653",
++      "path": "docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md",
++      "sha256": "84721994cde8d663406da1d6c75f38b0997fd365e1392e5a4eaa7a051468b444"
++    },
++    {
++      "bytes": 497371,
++      "git_blob": "7d2cabc6fac533c7f3f54403b3021790ea27402a",
++      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
++      "sha256": "b9cf6d76f53548d825d1664a670fc9dda6f409b845515d53f0f530f7ee0efbe5"
++    },
++    {
++      "bytes": 30047,
++      "git_blob": "1da8ac891fa0d0be20a0095d1856c87ab537aa75",
++      "path": "config/pon/pq-corpus-current-source-v2.json",
++      "sha256": "81105808c3fb1860eb4fe9f64ab318d7c41a3aaad58bc75806ceb5a90637e403"
++    },
++    {
++      "bytes": 17471,
++      "git_blob": "b7b57f42f881fe637154cfadb54fcd451573c3d9",
++      "path": "scripts/ci/pq_corpus_current_v2.py",
++      "sha256": "a732dd220c09ab6e796e5450ec764941bd160699ec81070b4fb267fa79d8dd26"
++    }
++  ],
++  "status": "CODE_CANDIDATE_EXECUTION_PENDING"
++}
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs b/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs
+index bf5ce54..e3dd707 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs
+@@ -88,6 +88,96 @@ pub struct ReplayReport {
+     rows: Vec<ReplayedRow>,
+ }
+ 
++/// Checked pair metadata contains no numerical output or authority. Calling
++/// admission never evaluates a matrix row and cannot certify output bounds.
++#[derive(Clone, Debug, Serialize)]
++pub struct HeadInputMetadata {
++    pub(super) request_id: String,
++    pub(super) input_q24: Vec<i64>,
++}
++#[derive(Clone, Debug, Serialize)]
++pub struct HeadPairMetadata {
++    profile: &'static str,
++    pub(super) contract_sha256: [u8; 32],
++    pub(super) parent_sha256: [u8; 32],
++    pub(super) candidate_sha256: [u8; 32],
++    pub(super) parent_generation: u64,
++    pub(super) candidate_generation: u64,
++    pub(super) parent_binding_digest: [u8; 32],
++    pub(super) candidate_binding_digest: [u8; 32],
++    pub(super) candidate_ids: Vec<String>,
++    pub(super) source_profile_digest: [u8; 32],
++    pub(super) encoder_digest: [u8; 32],
++    pub(super) input_width: usize,
++    pub(super) rows: Vec<HeadInputMetadata>,
++}
++
++/// Data admission only. Private parameters cannot be replaced after validation.
++/// No Deserialize, current owner permission, numerical success or useful-work
++/// eligibility is represented by this type.
++pub struct AdmittedHeadPair {
++    contract: Contract,
++    parent: Head,
++    candidate: Head,
++    contract_sha256: [u8; 32],
++}
++impl AdmittedHeadPair {
++    pub fn metadata(&self) -> HeadPairMetadata {
++        HeadPairMetadata {
++            profile: "trnm-hepta-head-pair-metadata-v1",
++            contract_sha256: self.contract_sha256,
++            parent_sha256: self.contract.parent_sha256,
++            candidate_sha256: self.contract.candidate_sha256,
++            parent_generation: self.parent.generation,
++            candidate_generation: self.candidate.generation,
++            parent_binding_digest: self.contract.parent_binding_digest,
++            candidate_binding_digest: self.contract.candidate_binding_digest,
++            candidate_ids: self.contract.candidate_ids.clone(),
++            source_profile_digest: self.contract.source_profile_digest,
++            encoder_digest: self.parent.encoder_digest,
++            input_width: self.parent.input_width,
++            rows: self
++                .contract
++                .rows
++                .iter()
++                .map(|row| HeadInputMetadata {
++                    request_id: row.request_id.clone(),
++                    input_q24: row.input_q24.clone(),
++                })
++                .collect(),
++        }
++    }
++
++    /// The numerical work is explicit and remains subject to every original
++    /// arithmetic/output invariant. Metadata admission alone does not run this.
++    pub fn evaluate(&self) -> Result<ReplayReport> {
++        let contract = &self.contract;
++        let parent = &self.parent;
++        let candidate = &self.candidate;
++        let rows = contract
++            .rows
++            .iter()
++            .map(|row| {
++                Ok(ReplayedRow {
++                    request_id: row.request_id.clone(),
++                    parent: evaluate(parent, &row.input_q24)?,
++                    candidate: evaluate(candidate, &row.input_q24)?,
++                })
++            })
++            .collect::<Result<Vec<_>>>()?;
++        Ok(ReplayReport {
++            profile: "trnm-hepta-cell-head-pair-replay-v1/result",
++            contract_sha256: self.contract_sha256,
++            parent_sha256: contract.parent_sha256,
++            candidate_sha256: contract.candidate_sha256,
++            parent_binding_digest: contract.parent_binding_digest,
++            candidate_binding_digest: contract.candidate_binding_digest,
++            candidate_ids: contract.candidate_ids.clone(),
++            rows,
++        })
++    }
++}
++
+ fn sha(raw: &[u8]) -> [u8; 32] {
+     Sha256::digest(raw).into()
+ }
+@@ -233,17 +323,17 @@ fn evaluate(head: &Head, input: &[i64]) -> Result<NumericalOutput> {
+     })
+ }
+ 
+-/// Replay an action-only, consecutive-generation pair under frozen identity
++/// Admit an action-only, consecutive-generation pair under frozen identity
+ /// coordinates. The contract pin must come from the caller's retained input,
+-/// not from the candidate being checked. This verifies content and arithmetic;
++/// not from the candidate being checked. This verifies content and metadata;
+ /// it does not prove how training produced the candidate, source consent, a
+ /// chain parent, CURRENT, independent utility, checkpoint adoption or FinalUse.
+-pub fn replay_pair(
++pub fn admit_pair(
+     contract_raw: &[u8],
+     retained_contract_sha256: [u8; 32],
+     parent_raw: &[u8],
+     candidate_raw: &[u8],
+-) -> Result<ReplayReport> {
++) -> Result<AdmittedHeadPair> {
+     ensure(
+         !contract_raw.is_empty()
+             && contract_raw.len() <= MAX_BYTES
+@@ -307,29 +397,30 @@ pub fn replay_pair(
+             "HEAD_INPUT",
+         )?;
+     }
+-    let rows = contract
+-        .rows
+-        .iter()
+-        .map(|row| {
+-            Ok(ReplayedRow {
+-                request_id: row.request_id.clone(),
+-                parent: evaluate(&parent, &row.input_q24)?,
+-                candidate: evaluate(&candidate, &row.input_q24)?,
+-            })
+-        })
+-        .collect::<Result<Vec<_>>>()?;
+-    Ok(ReplayReport {
+-        profile: "trnm-hepta-cell-head-pair-replay-v1/result",
++    Ok(AdmittedHeadPair {
++        contract,
++        parent,
++        candidate,
+         contract_sha256: retained_contract_sha256,
+-        parent_sha256: contract.parent_sha256,
+-        candidate_sha256: contract.candidate_sha256,
+-        parent_binding_digest: contract.parent_binding_digest,
+-        candidate_binding_digest: contract.candidate_binding_digest,
+-        candidate_ids: contract.candidate_ids,
+-        rows,
+     })
+ }
+ 
++/// Original replay entry and numerical result wire remain unchanged.
++pub fn replay_pair(
++    contract_raw: &[u8],
++    retained_contract_sha256: [u8; 32],
++    parent_raw: &[u8],
++    candidate_raw: &[u8],
++) -> Result<ReplayReport> {
++    admit_pair(
++        contract_raw,
++        retained_contract_sha256,
++        parent_raw,
++        candidate_raw,
++    )?
++    .evaluate()
++}
++
+ #[cfg(test)]
+ #[path = "hepta_cell_head_v1_tests.rs"]
+ mod tests;
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs b/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs
+index a15d9bd..23d182b 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs
+@@ -267,3 +267,32 @@ fn successful_replay_accepts_zero_gain_without_creating_useful_work_evidence() {
+     let report = run(&c, &p_raw, &a_raw).unwrap();
+     assert!(report.rows.iter().all(|r| r.parent == r.candidate));
+ }
++
++#[test]
++fn metadata_admission_does_not_claim_numerical_output_success() {
++    let p: Head = serde_json::from_slice(PARENT).unwrap();
++    let mut a: Head = serde_json::from_slice(CANDIDATE).unwrap();
++    let mut c = contract();
++    // These parameters and features are individually in the original domain,
++    // but their actual dot product exceeds the permitted numerical output.
++    a.weights_q24[0] = BOUND;
++    a.head_digest = head_digest(&a);
++    c.rows[0].input_q24[0] = BOUND;
++    let (p_raw, a_raw) = repin(&mut c, &p, &a);
++    let raw = serde_json::to_vec(&c).unwrap();
++    let admitted = admit_pair(&raw, sha(&raw), &p_raw, &a_raw).unwrap();
++    let metadata = admitted.metadata();
++    assert_eq!(metadata.rows[0].input_q24[0], BOUND);
++    assert_eq!(metadata.parent_generation, 1);
++    assert_eq!(metadata.candidate_generation, 2);
++    let observation = serde_json::to_value(metadata).unwrap();
++    assert_eq!(observation["profile"], "trnm-hepta-head-pair-metadata-v1");
++    for key in ["logits_q24", "prediction", "useful", "authorized", "reward"] {
++        assert!(observation.get(key).is_none());
++    }
++    rejected(admitted.evaluate(), "HEAD_OUTPUT_RANGE");
++    rejected(
++        replay_pair(&raw, sha(&raw), &p_raw, &a_raw),
++        "HEAD_OUTPUT_RANGE",
++    );
++}
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs b/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs
+index d874204..180462d 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs
+@@ -5,7 +5,7 @@
+ //! grader, arrival time, current permission or once-only execution.
+ //! The worker entry takes no labels. The grader accepts only the opaque result
+ //! made by that entry, never a caller-deserialized prediction or success flag.
+-use super::hepta_cell_head_v1::{replay_pair, MAX_BYTES};
++use super::hepta_cell_head_v1::{admit_pair, HeadPairMetadata, MAX_BYTES};
+ use serde::{de::DeserializeOwned, Deserialize, Serialize};
+ use sha2::{Digest, Sha256};
+ use std::collections::BTreeSet;
+@@ -75,12 +75,6 @@ struct Exposure {
+ }
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+-struct InputRow {
+-    request_id: String,
+-    input_q24: Vec<i64>,
+-}
+-#[derive(Deserialize)]
+-#[serde(deny_unknown_fields)]
+ struct Numerical {
+     logits_q24: Vec<i64>,
+     value_q24: i64,
+@@ -252,9 +246,112 @@ pub fn admit_panel_request(
+     Ok(AdmittedPanelRequest { request })
+ }
+ 
++/// Frozen input identity only: no outcomes, labels, live execution or permission.
++#[derive(Debug, Serialize)]
++struct PanelInputIdentityRow {
++    panel: Panel,
++    request_id: String,
++    input_digest: [u8; 32],
++}
++
++/// This opaque value is deliberately distinct from PanelPrediction. Admission
++/// checks the exact codec and panel identities without running a Q24 dot product.
++#[derive(Debug, Serialize)]
++pub struct AdmittedPanelIdentity {
++    profile: &'static str,
++    worker_request_sha256: [u8; 32],
++    pair: PairIdentity,
++    action_rule: &'static str,
++    rows: Vec<PanelInputIdentityRow>,
++}
++impl AdmittedPanelIdentity {
++    pub fn row_count(&self) -> usize {
++        self.rows.len()
++    }
++}
++
++fn panel_identity(
++    admitted: AdmittedPanelRequest,
++    retained_request_sha256: [u8; 32],
++    metadata: HeadPairMetadata,
++) -> Result<AdmittedPanelIdentity> {
++    let declared_rows = admitted.row_count();
++    let request = admitted.request;
++    ensure(
++        request.pair_contract_sha256 == metadata.contract_sha256,
++        "DENSE_EVAL_NATIVE_IDENTITY",
++    )?;
++    let input_context = context(
++        metadata.source_profile_digest,
++        metadata.encoder_digest,
++        metadata.input_width as u64,
++    );
++    let schedule: Vec<_> = request
++        .panels
++        .iter()
++        .flat_map(|panel| panel.request_ids.iter().map(move |id| (panel.panel, id)))
++        .collect();
++    ensure(
++        declared_rows == schedule.len() && schedule.len() == metadata.rows.len(),
++        "DENSE_EVAL_ROW_COUNT",
++    )?;
++    let mut seen_inputs = BTreeSet::new();
++    let mut rows = Vec::with_capacity(metadata.rows.len());
++    for ((panel, id), input) in schedule.iter().zip(&metadata.rows) {
++        ensure(*id == &input.request_id, "DENSE_EVAL_ROW_ORDER")?;
++        let fingerprint = input_digest(input_context, &input.input_q24);
++        ensure(
++            seen_inputs.insert(fingerprint),
++            "DENSE_EVAL_REPEATED_EFFECTIVE_INPUT",
++        )?;
++        rows.push(PanelInputIdentityRow {
++            panel: *panel,
++            request_id: input.request_id.clone(),
++            input_digest: fingerprint,
++        });
++    }
++    Ok(AdmittedPanelIdentity {
++        profile: "trnm-hepta-head-panel-identity-v1",
++        worker_request_sha256: retained_request_sha256,
++        pair: PairIdentity {
++            pair_contract_sha256: metadata.contract_sha256,
++            parent_sha256: metadata.parent_sha256,
++            candidate_sha256: metadata.candidate_sha256,
++            parent_generation: metadata.parent_generation,
++            candidate_generation: metadata.candidate_generation,
++            parent_binding_digest: metadata.parent_binding_digest,
++            candidate_binding_digest: metadata.candidate_binding_digest,
++            candidate_ids: metadata.candidate_ids,
++            input_context_digest: input_context,
++        },
++        action_rule: RULE,
++        rows,
++    })
++}
++
++/// Metadata-only admission for a future concrete owned-process join. This type
++/// cannot be graded and can never stand in for a fresh PanelPrediction. Valid
++/// input/parameter ranges may still produce a rejected numerical output.
++pub fn admit_panel_identity(
++    request_raw: &[u8],
++    retained_request_sha256: [u8; 32],
++    pair_contract_raw: &[u8],
++    parent_raw: &[u8],
++    candidate_raw: &[u8],
++) -> Result<AdmittedPanelIdentity> {
++    let admitted = admit_panel_request(request_raw, retained_request_sha256)?;
++    let pair = admit_pair(
++        pair_contract_raw,
++        admitted.request.pair_contract_sha256,
++        parent_raw,
++        candidate_raw,
++    )?;
++    panel_identity(admitted, retained_request_sha256, pair.metadata())
++}
++
+ /// Worker-side input has artifacts, features, ordered actions and panel/row IDs.
+ /// No retained labels, outcome scores or claimed permissions are accepted.
+-/// The exact original codec runs before the read-only projection below.
++/// Exactly one explicit evaluation follows the original codec's admission.
+ pub fn evaluate_panel(
+     request_raw: &[u8],
+     retained_request_sha256: [u8; 32],
+@@ -263,48 +360,34 @@ pub fn evaluate_panel(
+     candidate_raw: &[u8],
+ ) -> Result<PanelPrediction> {
+     let admitted = admit_panel_request(request_raw, retained_request_sha256)?;
+-    let declared_rows = admitted.row_count();
+-    let request = admitted.request;
+-    let checked = replay_pair(
++    let pair = admit_pair(
+         pair_contract_raw,
+-        request.pair_contract_sha256,
++        admitted.request.pair_contract_sha256,
+         parent_raw,
+         candidate_raw,
+     )?;
++    let identity = panel_identity(admitted, retained_request_sha256, pair.metadata())?;
+     // Only serialization of the opaque, freshly computed core result enters
+     // this projection. No externally supplied prediction JSON is accepted.
+-    let report: NativeReport = serde_json::from_value(serde_json::to_value(checked)?)?;
++    let report: NativeReport = serde_json::from_value(serde_json::to_value(pair.evaluate()?)?)?;
+     ensure(
+-        report.profile == "trnm-hepta-cell-head-pair-replay-v1/result",
++        report.profile == "trnm-hepta-cell-head-pair-replay-v1/result"
++            && report.contract_sha256 == identity.pair.pair_contract_sha256
++            && report.parent_sha256 == identity.pair.parent_sha256
++            && report.candidate_sha256 == identity.pair.candidate_sha256
++            && report.parent_binding_digest == identity.pair.parent_binding_digest
++            && report.candidate_binding_digest == identity.pair.candidate_binding_digest
++            && report.candidate_ids == identity.pair.candidate_ids,
+         "DENSE_EVAL_NATIVE_PROFILE",
+     )?;
+-    let contract: serde_json::Value = serde_json::from_slice(pair_contract_raw)?;
+-    let parent: serde_json::Value = serde_json::from_slice(parent_raw)?;
+-    let candidate: serde_json::Value = serde_json::from_slice(candidate_raw)?;
+-    let input_context = context(
+-        serde_json::from_value(contract["source_profile_digest"].clone())?,
+-        serde_json::from_value(parent["encoder_digest"].clone())?,
+-        parent["input_width"]
+-            .as_u64()
+-            .ok_or("DENSE_EVAL_NATIVE_IDENTITY")?,
+-    );
+-    let inputs: Vec<InputRow> = serde_json::from_value(contract["rows"].clone())?;
+-    let schedule: Vec<_> = request
+-        .panels
+-        .iter()
+-        .flat_map(|p| p.request_ids.iter().map(move |id| (p.panel, id)))
+-        .collect();
+     ensure(
+-        declared_rows == schedule.len()
+-            && schedule.len() == report.rows.len()
+-            && inputs.len() == report.rows.len(),
++        report.rows.len() == identity.rows.len(),
+         "DENSE_EVAL_ROW_COUNT",
+     )?;
+-    let mut seen_inputs = BTreeSet::new();
+-    let mut rows = Vec::with_capacity(inputs.len());
+-    for ((expected, output), input) in schedule.iter().zip(&report.rows).zip(&inputs) {
++    let mut rows = Vec::with_capacity(report.rows.len());
++    for (expected, output) in identity.rows.iter().zip(&report.rows) {
+         ensure(
+-            expected.1 == &output.request_id && input.request_id == output.request_id,
++            expected.request_id == output.request_id,
+             "DENSE_EVAL_ROW_ORDER",
+         )?;
+         ensure(
+@@ -312,15 +395,10 @@ pub fn evaluate_panel(
+                 && output.parent.uncertainty_q24 == output.candidate.uncertainty_q24,
+             "DENSE_EVAL_FROZEN_AUXILIARY",
+         )?;
+-        let fingerprint = input_digest(input_context, &input.input_q24);
+-        ensure(
+-            seen_inputs.insert(fingerprint),
+-            "DENSE_EVAL_REPEATED_EFFECTIVE_INPUT",
+-        )?;
+         rows.push(PredictionRow {
+-            panel: expected.0,
+-            request_id: output.request_id.clone(),
+-            input_digest: fingerprint,
++            panel: expected.panel,
++            request_id: expected.request_id.clone(),
++            input_digest: expected.input_digest,
+             parent_action_id: selected(&output.parent, &report.candidate_ids)?,
+             candidate_action_id: selected(&output.candidate, &report.candidate_ids)?,
+         });
+@@ -328,21 +406,7 @@ pub fn evaluate_panel(
+     Ok(PanelPrediction {
+         profile: "trnm-hepta-head-panel-prediction-v1",
+         worker_request_sha256: retained_request_sha256,
+-        pair: PairIdentity {
+-            pair_contract_sha256: report.contract_sha256,
+-            parent_sha256: report.parent_sha256,
+-            candidate_sha256: report.candidate_sha256,
+-            parent_generation: parent["generation"]
+-                .as_u64()
+-                .ok_or("DENSE_EVAL_NATIVE_IDENTITY")?,
+-            candidate_generation: candidate["generation"]
+-                .as_u64()
+-                .ok_or("DENSE_EVAL_NATIVE_IDENTITY")?,
+-            parent_binding_digest: report.parent_binding_digest,
+-            candidate_binding_digest: report.candidate_binding_digest,
+-            candidate_ids: report.candidate_ids,
+-            input_context_digest: input_context,
+-        },
++        pair: identity.pair,
+         action_rule: RULE,
+         rows,
+     })
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs b/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs
+index c75ef7e..9c62389 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs
+@@ -433,3 +433,72 @@ fn declared_action_rule_has_stable_ties_and_explicit_abstention() {
+     output.logits_q24.clear();
+     assert!(selected(&output, &ids).is_err());
+ }
++
++#[test]
++fn metadata_panel_identity_matches_original_prediction_without_outcome_fields() {
++    let (pair, request) = ordinary();
++    let identity = admit_panel_identity(&request, sha(&request), &pair, PARENT, CANDIDATE).unwrap();
++    assert_eq!(identity.row_count(), 2);
++    let prediction = predict(&pair, &request);
++    assert_eq!(
++        identity.worker_request_sha256,
++        prediction.worker_request_sha256
++    );
++    assert_eq!(identity.pair, prediction.pair);
++    for (expected, computed) in identity.rows.iter().zip(&prediction.rows) {
++        assert_eq!(expected.panel, computed.panel);
++        assert_eq!(expected.request_id, computed.request_id);
++        assert_eq!(expected.input_digest, computed.input_digest);
++    }
++    let observation = serde_json::to_value(identity).unwrap();
++    assert_eq!(observation["profile"], "trnm-hepta-head-panel-identity-v1");
++    for row in observation["rows"].as_array().unwrap() {
++        for key in [
++            "parent_action_id",
++            "candidate_action_id",
++            "expected_action_id",
++            "correct",
++        ] {
++            assert!(row.get(key).is_none());
++        }
++    }
++    for key in [
++        "prediction",
++        "future_success_count_delta",
++        "useful",
++        "authorized",
++        "settlement",
++    ] {
++        assert!(observation.get(key).is_none());
++    }
++}
++
++#[test]
++fn metadata_admission_still_rejects_panel_identity_aliases_and_duplicate_inputs() {
++    let (pair, request) = ordinary();
++    let mut value: WorkerRequest = serde_json::from_slice(&request).unwrap();
++    value.panels[0].request_ids[0] = "foreign-row".into();
++    let replaced = serde_json::to_vec(&value).unwrap();
++    bad(
++        admit_panel_identity(&replaced, sha(&replaced), &pair, PARENT, CANDIDATE),
++        "DENSE_EVAL_ROW_ORDER",
++    );
++    let (duplicated_pair, duplicated_request) = prepared(vec![0; 14], vec![0; 14]);
++    bad(
++        admit_panel_identity(
++            &duplicated_request,
++            sha(&duplicated_request),
++            &duplicated_pair,
++            PARENT,
++            CANDIDATE,
++        ),
++        "DENSE_EVAL_REPEATED_EFFECTIVE_INPUT",
++    );
++    let mut swapped: WorkerRequest = serde_json::from_slice(&request).unwrap();
++    swapped.panels.swap(0, 1);
++    let swapped = serde_json::to_vec(&swapped).unwrap();
++    bad(
++        admit_panel_identity(&swapped, sha(&swapped), &pair, PARENT, CANDIDATE),
++        "DENSE_EVAL_PANEL_SCHEDULE",
++    );
++}
