@@ -35667,6 +35667,204 @@
           "gra_same"
         ]
       }
+    ],
+    "src/consensus/release_finality_raw_capsule.hepta": [
+      {
+        "source": "src/consensus/release_finality_bundle_spans.hepta",
+        "functions": [
+          "rfbe_extract",
+          "rfbe_object"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_subject_json.hepta",
+        "functions": [
+          "rfsj_literal",
+          "rfsj_project_subject",
+          "rfsj_nibble",
+          "rfsj_hash",
+          "rfsj_number",
+          "rfsj_next"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put",
+          "rfv_hex32",
+          "rfv_digit",
+          "rfv_digits",
+          "rfv_decimal",
+          "rfv_read64",
+          "rfv_eq32"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_json.hepta",
+        "functions": [
+          "rcj_committee_project",
+          "rcr_parse",
+          "rcr_chunk",
+          "rcr_decimal",
+          "rcr_hex32",
+          "rcr_nibble",
+          "rcr_l0",
+          "rcr_l1",
+          "rcr_l2",
+          "rcr_l3",
+          "rcr_l4",
+          "rcr_l5"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_owner.hepta",
+        "functions": [
+          "rcco_admit"
+        ]
+      },
+      {
+        "source": "src/crypto/ed25519_group.hepta",
+        "functions": [
+          "ed_compare",
+          "ed_copy",
+          "ed_fe_add",
+          "ed_fe_mul",
+          "ed_fe_pow",
+          "ed_fe_sub",
+          "ed_init",
+          "ed_is_weak",
+          "ed_load64",
+          "ed_normalize",
+          "ed_point_add",
+          "ed_point_decode",
+          "ed_point_equal",
+          "ed_point_identity",
+          "ed_scalar_compare",
+          "ed_scalar_reduce",
+          "ed_store64",
+          "ed_unpack",
+          "ed_zero"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_quorum.hepta",
+        "functions": [
+          "rfq_key_less"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_keys.hepta",
+        "functions": [
+          "rck_committee_keys",
+          "rck_key"
+        ]
+      },
+      {
+        "source": "src/peer_lease/values.hepta",
+        "functions": [
+          "pl_hash",
+          "pl_be"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_compress",
+          "tr_sha_rotr",
+          "tr_get",
+          "tr_put"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_committee_identity.hepta",
+        "functions": [
+          "rci_committee_identity",
+          "rci_num",
+          "rci_encode",
+          "rci_l0",
+          "rci_l1",
+          "rci_l2",
+          "rci_l3",
+          "rci_l4",
+          "rci_l5",
+          "rci_quote",
+          "rci_comma"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_certificate.hepta",
+        "functions": [
+          "rfc_copy"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_bindings.hepta",
+        "functions": [
+          "rfb_bind",
+          "rfb_context_equal",
+          "rfb_hash",
+          "rfb_digest_eq",
+          "rfb_copy32",
+          "rfb_c0",
+          "rfb_c1",
+          "rfb_c2",
+          "rfb_c3",
+          "rfb_c4",
+          "rfb_c5",
+          "rfb_c6",
+          "rfb_s0",
+          "rfb_s1",
+          "rfb_s2",
+          "rfb_s3",
+          "rfb_s4",
+          "rfb_s5",
+          "rfb_s6",
+          "rfb_s7",
+          "rfb_s8",
+          "rfb_s9",
+          "rfb_stage_id",
+          "rfb_context",
+          "rfb_statement"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_certificate_json.hepta",
+        "functions": [
+          "rcj_project_phase",
+          "rcj_parse",
+          "rcj_body",
+          "rcj_row",
+          "rcj_phase",
+          "rcj_signature",
+          "rcj_open",
+          "rcj_votes",
+          "rcj_end",
+          "rcj_comma",
+          "rcj_ctx",
+          "rcj_phase_label",
+          "rcj_value",
+          "rcj_view",
+          "rcj_close",
+          "rcj_available",
+          "rcj_commit",
+          "rcj_sigh",
+          "rcj_signer"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_raw_prepare.hepta",
+        "functions": [
+          "rprep_public",
+          "rprep_driver",
+          "rprep_pipeline",
+          "rprep_span",
+          "rprep_raw",
+          "rprep_dispatch",
+          "rprep_binding",
+          "rprep_publish"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

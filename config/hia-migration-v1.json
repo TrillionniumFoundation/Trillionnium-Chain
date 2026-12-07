@@ -5539,6 +5539,16 @@
       "tests": [
         "hia/tests/test_release_finality_public_result.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-raw-capsule",
+      "node_integration_complete": false,
+      "scope": "Narrow input owner prepares an atomic public-result capsule directly from exact original raw bundle, committee and context. Existing legacy raw prepare ABI is unchanged. Separate linked native public-result stage verifies both phases and publishes original facts; no host subject parsing, trust, or production activation.",
+      "source": "hia/src/consensus/release_finality_raw_capsule.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_raw_capsule.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6106,7 +6116,8 @@
         "consensus/release-finality-pair",
         "consensus/release-finality-raw-prepare",
         "consensus/release-finality-bundle",
-        "consensus/release-finality-public-result"
+        "consensus/release-finality-public-result",
+        "consensus/release-finality-raw-capsule"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
