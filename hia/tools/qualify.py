@@ -203,6 +203,8 @@ def sources():
               ROOT / "hia/platform/release_finality_shadow/bridge.c",
               ROOT / "hia/platform/release_finality_shadow/build.py",
               ROOT / "hia/platform/release_finality_shadow/exports.map"]
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_RAW_CAPACITY.md",
+              ROOT / "hia/platform/generation_sqlite_two_record_prefix_v2/README.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

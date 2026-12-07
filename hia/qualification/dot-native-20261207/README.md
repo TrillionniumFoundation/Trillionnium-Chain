@@ -212,3 +212,15 @@ Node 库 402 字节结果一致。仍是两个原生分区，不是已接管生�
 由原有 Rust 冷重开事件构造两记录受测顺序，检查全局 Anchor、两组时钟/截止、
 资金、共享 operation、记录及任务约束。它不覆盖一般多记录、原子持久
 owner 或生产接入。
+
+### 第十八批：真实 SQLite 双记录语义与原始终局输入上界
+
+[真实 SQLite 双记录语义](../../platform/generation_sqlite_two_record_prefix_v2/README.md)
+在实际有序查询已结束、事务仍持有时完成六事件原生语义回放。先前原 Rust
+状态机独立验证相同序列；测试持久化使用原 SQLite schema 和行哈希规则，
+不声称六行由原生产 API 写入。候选只在实际读 COMMIT 与 CLOSE 后发布；
+WAL 并发写者和合法结构但语义错误的行也经过拒绝控制。
+
+[原始终局输入上界](../../src/consensus/RELEASE_FINALITY_RAW_CAPACITY.md)
+钉住现有语法的最大有效帧 31,047 字节，带实际双阶段签名的见证已对照原 Rust。
+不把这个上界偷换成任意无效原始输入的错误或错误顺序相同。

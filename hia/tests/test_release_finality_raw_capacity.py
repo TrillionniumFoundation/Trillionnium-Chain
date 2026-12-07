@@ -79,6 +79,9 @@ class ReleaseFinalityRawCapacity(unittest.TestCase):
             sign_dir.mkdir()
             signer, sign_env, _, _ = build_original(sign_dir, reference=REFERENCE)
             raw_vectors = vectors(signer, sign_env)
+            max_raw = raw_vectors[0]
+            self.assertEqual(tuple(map(len, max_raw)), (28278, 2328, 409))
+            self.assertEqual(len(frame(*max_raw)), 31047)
             results = []
             for i, t in enumerate(raw_vectors):
                 files = []

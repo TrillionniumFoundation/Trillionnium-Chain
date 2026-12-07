@@ -35961,6 +35961,182 @@
           "gri_copy"
         ]
       }
+    ],
+    "platform/generation_sqlite_two_record_prefix_v2/snapshot.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_open",
+          "gso_prepare_trusted",
+          "gso_trusted_prep",
+          "gso_trusted_step",
+          "gso_trusted_end",
+          "gso_prepare_begin",
+          "gso_begin_prep",
+          "gso_begin_step",
+          "gso_query_step",
+          "gso_journal",
+          "gso_configuration",
+          "gso_count",
+          "gso_query_end",
+          "gso_prepare_commit",
+          "gso_commit_prep",
+          "gso_commit_step",
+          "gso_commit_end",
+          "gso_close",
+          "gso_status",
+          "gso_value",
+          "gso_same",
+          "gso_column",
+          "gso_handle",
+          "gso_issue"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+        "functions": [
+          "gss_response",
+          "gss_begin_end",
+          "gss_query_prep",
+          "gss_head",
+          "gss_sequence",
+          "gss_root",
+          "gss_payload",
+          "gss_next",
+          "gss_row_step",
+          "gss_compare"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+        "functions": [
+          "gsc_payload",
+          "gsc_copy32",
+          "gsc_matches"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_validate",
+          "gev2_span",
+          "gev2_read_u32",
+          "gev2_codec",
+          "gev2_prepare_id"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+        "functions": [
+          "gsa_payload"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "functions": [
+          "gsp_issue"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_identity_index_v2.hepta",
+        "functions": [
+          "gix_index",
+          "gix_find",
+          "gix_eq"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_two_record_route_v2.hepta",
+        "functions": [
+          "g2_route",
+          "g2_events",
+          "g2_one",
+          "g2_apply_route",
+          "g2_index_request"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+        "functions": [
+          "gsf_read",
+          "gsf_stat"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_two_record_prefix_v2.hepta",
+        "functions": [
+          "gtp_two_prefix",
+          "gtp_prefix",
+          "gtp_prepare",
+          "gtp_intent"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

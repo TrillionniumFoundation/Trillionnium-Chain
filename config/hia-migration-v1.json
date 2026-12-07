@@ -8306,6 +8306,19 @@
         "hia/platform/generation_sqlite_reconcile_append_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_reconcile_append_v2.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-two-record-prefix-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Physical bounded no-follow SQLite snapshot carries the exact authenticated six original events through measured two-record global semantic replay while the transaction remains held. Only publishes candidate after actual read COMMIT and CLOSE. No arbitrary replay, real Node ownership, write, or pathname-swap claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_two_record_prefix_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_two_record_prefix_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_two_record_prefix_v2.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
