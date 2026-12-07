@@ -60,6 +60,28 @@
   ],
   "components": [
     {
+      "id": "service-settlement/generation-replay-verified-v2",
+      "node_integration_complete": false,
+      "scope": "Exact original Verified replay state fence and typed verdict/statement binding checks under own-store projections. Compares all original predicates and resource caps; emits candidate retained observation. Does not independently execute external proof verification or persist state.",
+      "source": "hia/src/service_settlement/generation_replay_verified_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_verified_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_verified_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-payment-v2",
+      "node_integration_complete": false,
+      "scope": "Exact retained historical Payment observation replay and refusal order under original statement identity and own-store snapshots, including source, beneficiary and original whole obligation. No live settlement, authorization or durable write.",
+      "source": "hia/src/service_settlement/generation_replay_payment_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_payment_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_payment_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-certificate",
       "node_integration_complete": false,
       "scope": "Full bounded typed one-phase certificate: exact threshold, increasing distinct authorized signers and strict HIA Ed25519 on original transcript. Caller validates committee identity, quorum policy and context. No cross-phase, live Node, or production authority.",
@@ -5558,6 +5580,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-replay-payment-v2",
+        "service-settlement/generation-replay-verified-v2",
         "service-settlement/generation-replay-prepare-v2",
         "service-settlement/generation-replay-intent-v2",
         "service-settlement/generation-replay-local-v2",

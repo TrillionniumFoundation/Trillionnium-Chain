@@ -143,6 +143,50 @@
         ]
       }
     ],
+    "src/service_settlement/generation_replay_verified_v2.hepta": [
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_span",
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read",
+          "tr_put"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_replay_payment_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_equal",
+          "grl_put32"
+        ]
+      }
+    ],
     "src/service_settlement/generation_replay_prepare_v2.hepta": [
       {
         "source": "src/crypto/sha256_stream.hepta",

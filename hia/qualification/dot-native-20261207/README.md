@@ -48,3 +48,12 @@ Dot 验证磁盘耗尽而中止，不能当作通过；重新运行关闭 debug 
 保留原 State::apply 检查次序，用两份原 Rust 冷重开日志执行原生
 Prepare → Intent → BindJob 候选，可重放但未接管持久 owner。委员会信任、
 跨阶段签名证书与 Node 接线仍不在本批通过范围。
+
+### 第六批：历史 Verified 与 Payment 候选回放
+
+[Verified](../../src/service_settlement/GENERATION_REPLAY_VERIFIED_V2.md) 用锁定
+原 Rust 状态逻辑对照已交付的型化证明记录；[Payment](../../src/service_settlement/GENERATION_REPLAY_PAYMENT_V2.md)
+仅重放历史观察。现在八种事件已原生解码，七种具有 HIA 候选 reducer；
+Settlement、原生持久事务 owner 和真实外部证明／付款路径都没有通过整链验收。
+第五批首次合测恰逢本地验证分支切换，原 Cargo 隔离如预期拒绝变更，
+随后在同一已冻结源码树完整重跑 7/7 通过。

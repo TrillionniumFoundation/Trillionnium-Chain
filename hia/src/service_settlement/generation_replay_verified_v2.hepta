@@ -1,0 +1,240 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_verified_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":1420}
+  max:usize = const() {"value":17259}
+  low:bool = compare.ge(n,min)
+  high:bool = compare.le(n,max)
+  shape:bool = bool.and(low,high)
+  branch shape framing(r,o,n) bad()
+block framing(fr:readbuf,fo:mutbuf,fn0:usize)
+  tag_at:usize = const() {"value":875}
+  prior_at:usize = const() {"value":96}
+  flags_at:usize = const() {"value":273}
+  lane_at:usize = const() {"value":306}
+  tag:u8 = buffer.load(fr,tag_at)
+  prior_flag:u8 = buffer.load(fr,prior_at)
+  flags:u8 = buffer.load(fr,flags_at)
+  lane:u8 = buffer.load(fr,lane_at)
+  expected_tag:u8 = const() {"value":3}
+  max_prior:u8 = const() {"value":1}
+  max_flags:u8 = const() {"value":127}
+  zero_lane:u8 = const() {"value":0}
+  tag_ok:bool = compare.eq(tag,expected_tag)
+  prior_ok:bool = compare.le(prior_flag,max_prior)
+  flags_ok:bool = compare.le(flags,max_flags)
+  lane_ok:bool = compare.eq(lane,zero_lane)
+  first_ok:bool = bool.and(tag_ok,prior_ok)
+  last_ok:bool = bool.and(flags_ok,lane_ok)
+  all_ok:bool = bool.and(first_ok,last_ok)
+  branch all_ok shape_strings(fr,fo,fn0,prior_flag,flags) bad()
+block shape_strings(xr:readbuf,xo:mutbuf,xn:usize,xp:u8,xf:u8)
+  first_string:usize = const() {"value":1316}
+  text:bool = const() {"value":true}
+  xok:bool,xend:usize,_xspan:u64 = call(xr,xn,first_string,text) {"function":"gev2_span"}
+  branch xok shape_second(xr,xo,xn,xp,xf,xend,text) bad()
+block shape_second(yr:readbuf,yo:mutbuf,yn:usize,yp:u8,yf:u8,yfirst:usize,ytext:bool)
+  yok:bool,yend:usize,_yspan:u64 = call(yr,yn,yfirst,ytext) {"function":"gev2_span"}
+  fixed_tail:usize = const() {"value":96}
+  final_end:usize = int.add.wrap(yend,fixed_tail)
+  trailing_ok:bool = compare.eq(yn,final_end)
+  yready:bool = bool.and(yok,trailing_ok)
+  branch yready capacity(yr,yo,yn,yp,yf) bad()
+block capacity(cr:readbuf,co:mutbuf,cn:usize,cp:u8,cf:u8)
+  olen:usize = buffer.len(co)
+  required:usize = const() {"value":217}
+  room:bool = compare.ge(olen,required)
+  branch room config(cr,co,cn,cp,cf) short()
+block config(ar:readbuf,ao:mutbuf,an:usize,ap:u8,af:u8)
+  event_anchor:u64 = const() {"value":908}
+  config_at:u64 = const() {"value":0}
+  words:u64 = const() {"value":12}
+  matching:bool = call(ar,event_anchor,config_at,words) {"function":"gri_equal"}
+  branch matching prior(ar,ao,an,ap,af) context()
+block prior(pr:readbuf,po:mutbuf,pn:usize,pp:u8,pf:u8)
+  present:u8 = const() {"value":1}
+  have_prior:bool = compare.eq(pp,present)
+  branch have_prior new_anchor(pr,po,pn,pf) record(pr,po,pn,pf)
+block new_anchor(nr:readbuf,no:mutbuf,nn:usize,nf:u8)
+  event_gen_at:u64 = const() {"value":1076}
+  prior_gen_at:u64 = const() {"value":265}
+  eg:u64 = call(nr,event_gen_at) {"function":"tr_read"}
+  pg:u64 = call(nr,prior_gen_at) {"function":"tr_read"}
+  newer:bool = compare.gt(eg,pg)
+  branch newer record(nr,no,nn,nf) same_anchor(nr,no,nn,nf)
+block same_anchor(sr:readbuf,so:mutbuf,sn:usize,sf:u8)
+  event_base:u64 = const() {"value":908}
+  prior_base:u64 = const() {"value":97}
+  anchor_words:u64 = const() {"value":22}
+  exact_prior:bool = call(sr,event_base,prior_base,anchor_words) {"function":"gri_equal"}
+  branch exact_prior record(sr,so,sn,sf) stale()
+block record(rr:readbuf,ro:mutbuf,rn:usize,rf:u8)
+  present_mask:u8 = const() {"value":1}
+  present_bits:u8 = bit.and(rf,present_mask)
+  have_record:bool = compare.eq(present_bits,present_mask)
+  event_id:u64 = const() {"value":876}
+  own_id:u64 = const() {"value":274}
+  key_words:u64 = const() {"value":4}
+  same_id:bool = call(rr,event_id,own_id,key_words) {"function":"gri_equal"}
+  found:bool = bool.and(have_record,same_id)
+  branch found domain(rr,ro,rn,rf) missing()
+block domain(dr:readbuf,do0:mutbuf,dn:usize,df:u8)
+  event_domain:u64 = const() {"value":1084}
+  own_domain:u64 = const() {"value":691}
+  words_domain:u64 = const() {"value":4}
+  agree:bool = call(dr,event_domain,own_domain,words_domain) {"function":"gri_equal"}
+  branch agree original_deadline(dr,do0,dn,df) clock()
+block original_deadline(wr:readbuf,wo:mutbuf,wn:usize,wf:u8)
+  event_now_at:u64 = const() {"value":1116}
+  winner_at:u64 = const() {"value":723}
+  deadline_at:u64 = const() {"value":731}
+  now:u64 = call(wr,event_now_at) {"function":"tr_read"}
+  winner:u64 = call(wr,winner_at) {"function":"tr_read"}
+  due:u64 = call(wr,deadline_at) {"function":"tr_read"}
+  lo:bool = compare.ge(now,winner)
+  hi:bool = compare.lt(now,due)
+  in_time:bool = bool.and(lo,hi)
+  branch in_time dispatch(wr,wo,wn,wf) deadline()
+block dispatch(gr:readbuf,go:mutbuf,gn:usize,gf:u8)
+  fmask:u8 = const() {"value":62}
+  ready_flags:u8 = const() {"value":6}
+  state:u8 = bit.and(gf,fmask)
+  open:bool = compare.eq(state,ready_flags)
+  height_at:u64 = const() {"value":1068}
+  chain_at:u64 = const() {"value":739}
+  height:u64 = call(gr,height_at) {"function":"tr_read"}
+  chain:u64 = call(gr,chain_at) {"function":"tr_read"}
+  timely:bool = compare.lt(height,chain)
+  allowed:bool = bool.and(open,timely)
+  branch allowed bind_fixed(gr,go,gn,gf) fence()
+block bind_fixed(br:readbuf,bo:mutbuf,bn:usize,bf:u8)
+  original_fields:u64 = const() {"value":435}
+  verdict_fields:u64 = const() {"value":1156}
+  field_words:u64 = const() {"value":20}
+  bind_ok:bool = call(br,original_fields,verdict_fields,field_words) {"function":"gri_equal"}
+  branch bind_ok bind_profile(br,bo,bn,bf) verdict()
+block bind_profile(zr:readbuf,zo:mutbuf,zn:usize,zf:u8)
+  accepted_size:usize = const() {"value":1462}
+  total_equal:bool = compare.eq(zn,accepted_size)
+  branch total_equal profile_constants(zr,zo,zf) verdict()
+block profile_constants(fr2:readbuf,fo2:mutbuf,ff2:u8)
+  profile_pos0:u64 = const() {"value":1316}
+  profile_want0:u64 = const() {"value":7885365840114090021}
+  profile_raw0:u64 = call(fr2,profile_pos0) {"function":"tr_read"}
+  profile_ok0:bool = compare.eq(profile_raw0,profile_want0)
+  profile_pos1:u64 = const() {"value":1324}
+  profile_want1:u64 = const() {"value":7166187371181995821}
+  profile_raw1:u64 = call(fr2,profile_pos1) {"function":"tr_read"}
+  profile_ok1:bool = compare.eq(profile_raw1,profile_want1)
+  profile_and1:bool = bool.and(profile_ok0,profile_ok1)
+  profile_pos2:u64 = const() {"value":1332}
+  profile_want2:u64 = const() {"value":3257842164917546288}
+  profile_raw2:u64 = call(fr2,profile_pos2) {"function":"tr_read"}
+  profile_ok2:bool = compare.eq(profile_raw2,profile_want2)
+  profile_and2:bool = bool.and(profile_and1,profile_ok2)
+  profile_pos3:u64 = const() {"value":1340}
+  profile_want3:u64 = const() {"value":7957689470423363440}
+  profile_raw3:u64 = call(fr2,profile_pos3) {"function":"tr_read"}
+  profile_ok3:bool = compare.eq(profile_raw3,profile_want3)
+  profile_and3:bool = bool.and(profile_and2,profile_ok3)
+  profile_pos4:u64 = const() {"value":1348}
+  profile_want4:u64 = const() {"value":8515583869547326770}
+  profile_raw4:u64 = call(fr2,profile_pos4) {"function":"tr_read"}
+  profile_ok4:bool = compare.eq(profile_raw4,profile_want4)
+  profile_and4:bool = bool.and(profile_and3,profile_ok4)
+  profile_pos5:u64 = const() {"value":1356}
+  profile_want5:u64 = const() {"value":3471768437842249010}
+  profile_raw5:u64 = call(fr2,profile_pos5) {"function":"tr_read"}
+  profile_ok5:bool = compare.eq(profile_raw5,profile_want5)
+  profile_and5:bool = bool.and(profile_and4,profile_ok5)
+  profile_pos6:u64 = const() {"value":1364}
+  profile_want6:u64 = const() {"value":13870}
+  profile_raw6:u64 = call(fr2,profile_pos6) {"function":"tr_read"}
+  profile_mask6:u64 = const() {"value":65535}
+  profile_trim6:u64 = bit.and(profile_raw6,profile_mask6)
+  profile_ok6:bool = compare.eq(profile_trim6,profile_want6)
+  profile_and6:bool = bool.and(profile_and5,profile_ok6)
+  branch profile_and6 verifier(fr2,fo2,ff2) verdict()
+block verifier(vr:readbuf,vo:mutbuf,vf:u8)
+  original_verifier:u64 = const() {"value":627}
+  verdict_verifier:u64 = const() {"value":1366}
+  verifier_words:u64 = const() {"value":4}
+  verifier_match:bool = call(vr,original_verifier,verdict_verifier,verifier_words) {"function":"gri_equal"}
+  branch verifier_match evidence(vr,vo,vf) verdict()
+block evidence(er2:readbuf,eo2:mutbuf,ef2:u8)
+  ea:u64 = const() {"value":1398}
+  eb:u64 = const() {"value":1406}
+  ec:u64 = const() {"value":1414}
+  ed:u64 = const() {"value":1422}
+  va:u64 = call(er2,ea) {"function":"tr_read"}
+  vb:u64 = call(er2,eb) {"function":"tr_read"}
+  vc:u64 = call(er2,ec) {"function":"tr_read"}
+  vd:u64 = call(er2,ed) {"function":"tr_read"}
+  vl:u64 = bit.or(va,vb)
+  vh:u64 = bit.or(vc,vd)
+  vall:u64 = bit.or(vl,vh)
+  evzero:u64 = const() {"value":0}
+  ev_found:bool = compare.ne(vall,evzero)
+  branch ev_found caps(er2,eo2,ef2,evzero) verdict()
+block caps(kr:readbuf,ko:mutbuf,kf:u8,ki:u64)
+  caps_base:u64 = const() {"value":843}
+  consumed_base:u64 = const() {"value":1430}
+  cap_at:u64 = int.add.wrap(caps_base,ki)
+  consumed_at:u64 = int.add.wrap(consumed_base,ki)
+  cap:u64 = call(kr,cap_at) {"function":"tr_read"}
+  consumed:u64 = call(kr,consumed_at) {"function":"tr_read"}
+  cap_good:bool = compare.le(consumed,cap)
+  branch cap_good cap_next(kr,ko,kf,ki) verdict()
+block cap_next(jr:readbuf,jo:mutbuf,jf:u8,ji:u64)
+  last_cap:u64 = const() {"value":24}
+  cap_stride:u64 = const() {"value":8}
+  cap_done:bool = compare.eq(ji,last_cap)
+  next_cap:u64 = int.add.wrap(ji,cap_stride)
+  branch cap_done publish(jr,jo,jf) caps(jr,jo,jf,next_cap)
+block publish(qr:readbuf,qo:mutbuf,qf:u8)
+  verified_bit:u8 = const() {"value":8}
+  updated:u8 = bit.or(qf,verified_bit)
+  zero_out:usize = const() {"value":0}
+  out_anchor:usize = const() {"value":1}
+  out_record:usize = const() {"value":177}
+  anchor_base:usize = const() {"value":908}
+  id_base:usize = const() {"value":876}
+  anchor_size:usize = const() {"value":176}
+  key_size:usize = const() {"value":32}
+  span_at:u64 = const() {"value":209}
+  span_word:u64 = const() {"value":1451698947172}
+  _ = buffer.store(qo,zero_out,updated)
+  _a:usize = call(qr,qo,anchor_base,out_anchor,anchor_size) {"function":"gri_copy"}
+  _id:usize = call(qr,qo,id_base,out_record,key_size) {"function":"gri_copy"}
+  _span:u64 = call(qo,span_at,span_word) {"function":"tr_put"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block verdict()
+  err_binding:u32 = const() {"value":7}
+  ret(err_binding)
+block context()
+  err_context:u32 = const() {"value":1}
+  ret(err_context)
+block stale()
+  err_stale:u32 = const() {"value":2}
+  ret(err_stale)
+block missing()
+  err_missing:u32 = const() {"value":3}
+  ret(err_missing)
+block clock()
+  err_clock:u32 = const() {"value":4}
+  ret(err_clock)
+block deadline()
+  err_deadline:u32 = const() {"value":5}
+  ret(err_deadline)
+block fence()
+  err_fence:u32 = const() {"value":6}
+  ret(err_fence)
+block bad()
+  err_shape:u32 = const() {"value":101}
+  ret(err_shape)
+block short()
+  err_short:u32 = const() {"value":102}
+  ret(err_short)
+end
