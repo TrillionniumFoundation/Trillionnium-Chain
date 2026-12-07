@@ -1,0 +1,233 @@
+[
+  {
+    "label": "00-preflight-before",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.030819392763078213
+  },
+  {
+    "label": "01-head-before",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0014151548966765404
+  },
+  {
+    "label": "02-status-before",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.026867546141147614
+  },
+  {
+    "label": "03-fetch-local-bundle",
+    "argv": [
+      "git",
+      "fetch",
+      "/home/qq/work/chain-panel-ledger-b611/source-v2.bundle",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.024605153128504753
+  },
+  {
+    "label": "04-fast-forward-own-branch",
+    "argv": [
+      "git",
+      "merge",
+      "--ff-only",
+      "FETCH_HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.054380605928599834
+  },
+  {
+    "label": "05-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0012689009308815002
+  },
+  {
+    "label": "06-status",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.030001155100762844
+  },
+  {
+    "label": "07-preflight",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.026564157102257013
+  },
+  {
+    "label": "08-original-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.000579426996409893
+  },
+  {
+    "label": "09-tree",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0024401461705565453
+  },
+  {
+    "label": "10-native-tree",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD:trillionnium"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0012976801954209805
+  },
+  {
+    "label": "11-ledger-regression",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_dev_clustered_usefulness.py",
+      "-v"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.08365527912974358
+  },
+  {
+    "label": "12-negative-source-integrity",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/ci",
+      "-p",
+      "test_ci_source_integrity.py",
+      "-v"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 1.8346215318888426
+  },
+  {
+    "label": "13-pycompile",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "py_compile",
+      "scripts/dev_retained_panel_ledger.py",
+      "scripts/qualify_retained_panel_ledger.py"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.030909010209143162
+  },
+  {
+    "label": "14-diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.008836470078676939
+  },
+  {
+    "label": "15-corrected-retention",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/qualify_retained_panel_ledger.py",
+      "--repo",
+      "/home/qq/work/chain-panel-ledger-b611/source",
+      "--binary",
+      "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v3",
+      "--output",
+      "/home/qq/work/chain-panel-ledger-b611/campaign-v2/retention-first",
+      "--workers",
+      "1",
+      "--cases",
+      "retention"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 45.671599455177784
+  },
+  {
+    "label": "16-remaining-real-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/qualify_retained_panel_ledger.py",
+      "--repo",
+      "/home/qq/work/chain-panel-ledger-b611/source",
+      "--binary",
+      "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v3",
+      "--output",
+      "/home/qq/work/chain-panel-ledger-b611/campaign-v2/remaining",
+      "--workers",
+      "2",
+      "--cases",
+      "positive",
+      "mixed",
+      "missing-cost",
+      "cost-upper",
+      "process-refusal",
+      "concurrent",
+      "cross-trial-reuse",
+      "crash-after-enrollment",
+      "crash-after-attempt-intent",
+      "crash-after-execute",
+      "crash-before-ledger",
+      "crash-after-ledger",
+      "changed-enrolled-source"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 307.15731369517744
+  }
+]

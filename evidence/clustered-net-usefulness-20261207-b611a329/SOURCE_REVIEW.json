@@ -1,0 +1,31 @@
+{
+  "schema": "trnm-clustered-usefulness-source-review-v1",
+  "reviewed_source_commit": "2cc0d488ad0a7ed673f55f69ba07ba0191898825",
+  "reviewed_source_sha256": "60c79abdf881330ae641ed94d42c48526dae29bf6908872d7cddd441d35fd776",
+  "reviewed_document_sha256": "abf10cb41a770520ae2cc229251329f4d0f5c0d73c00583e9024347674d7ae86",
+  "reviewers": [
+    {
+      "agent": "/root",
+      "scope": "Read the complete dev_clustered_usefulness.py implementation and its specification paragraph by paragraph; checked the conservative supermartingale under the stated global-filtration, genuine closed-cluster and valid cost-envelope premises; inspected local transactions, duplicate identities and non-refunded alpha allocations.",
+      "result": "No blocking mathematical or local-state issue found within this stated review scope.",
+      "test_execution_claim": "This review does not claim an independently executed full test suite. Actual task-agent executions have separate original logs."
+    },
+    {
+      "agent": "/root/editing_theory",
+      "scope": "Read the complete earlier module (b70e8b7957f1ea1073e019e3891746e8814649c366a7316619fca5fd9b1fb5f8); checked interval directions, bounded nonnegative factor, full global-filtration requirement and the conditional alpha-union argument. The later change adds explicit rational_encoding fields to returned observations only.",
+      "result": "No mathematical blocker identified; global filtration must include other candidates' revealed feedback and cluster selection.",
+      "test_execution_claim": "No independent tests or complete crash/concurrency verification were performed by this reviewer."
+    }
+  ],
+  "not_certified": [
+    "complete repository semantic audit",
+    "authentic prospective sampling or independent users",
+    "semantic duplicate or Sybil independence",
+    "physical complete-cost measurement",
+    "whole-host or remote rollback resistance",
+    "real model benefit, native production integration, adoption or FinalUse",
+    "useful-work rewards, economic truth or consensus security"
+  ],
+  "authorization_flags_changed": false,
+  "production_or_reward_qualification": false
+}

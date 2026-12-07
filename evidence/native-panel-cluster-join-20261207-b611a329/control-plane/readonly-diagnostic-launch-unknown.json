@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport json\\np=Path('/home/qq/work/chain-panel-ledger-b611/campaign-v1/remaining/retention')\\nfor f in sorted(p.rglob('*')):\\n if f.is_file() and not any(x.endswith(('.sqlite3','.db','.sqlite3-wal','.sqlite3-shm')) for x in f.parts):\\n  print(json.dumps({'path':str(f.relative_to(p)),'size':f.stat().st_size}))\\nfor f in sorted((p/'commands').glob('*.json')):\\n print('COMMAND',f.name,f.read_text())\\nfor name in ['FAILURE.json','native/RESULTS.json']:\\n f=p/name\\n if f.exists():print(name,f.read_text())\\n\"\n    ],\n    \"created_unix_ms\": 1796639347950,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a2500cd4ee-e37d-17488\",\n    \"idempotency_key\": \"chain-panel-cluster-join-b611-retention-diagnostic-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2500cd4ee-e37d-17488\",\n    \"request_digest\": \"788e8732417ea6d02f1efb9a737796e41e80f7b99f84a33860cac64974c7f76b\",\n    \"request_fingerprint\": 8687029381161199312,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2500cd4ee-e37d-17488\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2500cd4ee-e37d-17488\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

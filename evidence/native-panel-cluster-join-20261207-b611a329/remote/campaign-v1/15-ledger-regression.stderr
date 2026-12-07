@@ -1,0 +1,17 @@
+test_arithmetic_and_type_domain (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_arithmetic_and_type_domain) ... ok
+test_conservative_complete_cost_interval_prevents_false_net_gain (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_conservative_complete_cost_interval_prevents_false_net_gain) ... ok
+test_correlated_members_count_as_one_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_correlated_members_count_as_one_cluster) ... ok
+test_exact_boundary_and_terminal_no_more_sampling (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_exact_boundary_and_terminal_no_more_sampling) ... ok
+test_exposed_member_cannot_be_reused_by_another_candidate (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_exposed_member_cannot_be_reused_by_another_candidate) ... ok
+test_independent_sqlite_connection_cannot_double_spend_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_independent_sqlite_connection_cannot_double_spend_cluster) ... ok
+test_interval_direction_and_equal_cluster_weight (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_interval_direction_and_equal_cluster_weight) ... ok
+test_maximum_cluster_exhaustion_is_not_no_gain_proof_or_refund (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_maximum_cluster_exhaustion_is_not_no_gain_proof_or_refund) ... ok
+test_member_relabel_does_not_reset_risk_allocation (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_member_relabel_does_not_reset_risk_allocation) ... ok
+test_missing_unfavorable_member_cannot_close_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_missing_unfavorable_member_cannot_close_cluster) ... ok
+test_pending_commit_and_budget_survive_real_process_exit (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_pending_commit_and_budget_survive_real_process_exit) ... ok
+test_replay_after_reopen_is_idempotent_but_changed_result_refuses (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_replay_after_reopen_is_idempotent_but_changed_result_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.034s
+
+OK
