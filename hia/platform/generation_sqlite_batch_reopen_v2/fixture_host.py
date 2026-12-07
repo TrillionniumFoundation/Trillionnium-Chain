@@ -13,13 +13,15 @@ from hia.platform.state_import_sqlite.qualification_host import bind, sealed_lib
 EXTENT = 65536
 
 
-def run_native(module, provider, provider_sha, directory, db, frames, *, cut_after=None, perturb=None):
+def run_native(module, provider, provider_sha, directory, db, frames, *, cut_after=None, perturb=None, invalid_reply_after=None):
     """Return actual native status and transcript, without host-selected SQL."""
     if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
             or not directory.name.startswith(("m12-sqlite-batch-reopen-",
                                               "m12-sqlite-owner-batch-handoff-"))
             or db.parent != directory):
         raise ValueError("Expected a private disposable SQLite fixture")
+    if invalid_reply_after not in (None, 28, 31, 32, 33, 34, 101, 123):
+        raise ValueError("Unsupported qualification-only response boundary")
     pathname = os.fsencode(db)
     a, b = (frame + pathname for frame in frames)
     raw = struct.pack("<QQ", len(a), len(b)) + a + b
@@ -47,7 +49,7 @@ def run_native(module, provider, provider_sha, directory, db, frames, *, cut_aft
                 if status != 198:
                     if status == 0 and (phase, op, published) == (123, 3, 40):
                         result = state.raw[20652:20692]
-                    elif status != 100 or published:
+                    elif status not in (100, 106) or published:
                         raise ValueError("Unexpected terminal state")
                     break
                 if published or op not in (2, 3, 5, 6, 7, 8, 9, 10, 15) or not 8 <= length <= 16408:
@@ -94,6 +96,10 @@ def run_native(module, provider, provider_sha, directory, db, frames, *, cut_aft
                         count = reader.execute("SELECT count(*) FROM native_generation_events_v2").fetchone()[0]
                     reader.close()
                     independent.append([phase, seen[0], seen[1].hex(), count])
+                if invalid_reply_after == phase:
+                    # Preserve the real reply in the transcript, but present a
+                    # malformed one-byte response to the next continuation.
+                    raw = raw[:1]
                 if cut_after == phase:
                     status = 199
                     break
@@ -125,7 +131,8 @@ def main():
     status, result, trace, statements, independent = run_native(
         module, Path(r["provider"][0]), r["provider"][1], Path(r["directory"]),
         Path(r["database"]), [bytes.fromhex(frame) for frame in r["frames"]],
-        cut_after=r.get("cut_after"), perturb=r.get("perturb"))
+        cut_after=r.get("cut_after"), perturb=r.get("perturb"),
+        invalid_reply_after=r.get("invalid_reply_after"))
     json.dump([status, None if result is None else result.hex(), trace, statements, independent], sys.stdout)
 
 

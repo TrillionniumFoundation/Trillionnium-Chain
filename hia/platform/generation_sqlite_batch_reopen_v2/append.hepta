@@ -16,7 +16,8 @@ block continuing(kr:readbuf,ks:mutbuf,kp:u64)
   branch reopened readback(kr,ks,kp) callback(kr,ks,kp)
 block readback(ar0:readbuf,as1:mutbuf,ap:u64)
   accepted_read:u32 = call(ar0,as1,ap) {"function":"gra_read"}
-  ret(accepted_read)
+  read_code:u32 = call(ap,accepted_read) {"function":"bra_result"}
+  ret(read_code)
 block frame(fr:readbuf,fs:mutbuf,fw:mutbuf)
   n:usize = buffer.len(fr)
   lo:usize = const() {"value":460}
@@ -75,7 +76,11 @@ block callback(cr:readbuf,cs:mutbuf,cp:u64)
   width:usize = buffer.len(cr)
   scalar:usize = const() {"value":24}
   sized:bool = compare.eq(width,scalar)
-  branch sized dispatch(cr,cs,cp,width) bad()
+  branch sized dispatch(cr,cs,cp,width) bad_callback(cp)
+block bad_callback(bp:u64)
+  bad_reply:u32 = const() {"value":100}
+  bad_code:u32 = call(bp,bad_reply) {"function":"bra_result"}
+  ret(bad_code)
 block dispatch(qr:readbuf,qs:mutbuf,qp:u64,qn:usize)
   start_repeat:u64 = const() {"value":66}
   repeat:bool = compare.ge(qp,start_repeat)
@@ -97,7 +102,9 @@ block close_check(jr:readbuf,js:mutbuf,jp:u64,jn:usize)
   branch writer_closed fresh_open(jr,js,jn) regular(jr,js,jp,jn)
 block fresh_open(mr:readbuf,ms:mutbuf,mn:usize)
   reopened_code:u32 = call(mr,ms,mn) {"function":"gra_open"}
-  ret(reopened_code)
+  reopen_phase:u64 = const() {"value":34}
+  opened_status:u32 = call(reopen_phase,reopened_code) {"function":"bra_result"}
+  ret(opened_status)
 block repeat_insert(ir:readbuf,is:mutbuf,in0:usize)
   zero_i:u64 = const() {"value":0}
   status_i:bool = call(ir,in0,zero_i) {"function":"gso_status"}
@@ -142,10 +149,33 @@ block save_lift(ys:mutbuf,yr:u32)
   ret(yr)
 block regular(zr:readbuf,zs:mutbuf,zp:u64,zn:usize)
   status0:u32 = call(zr,zs,zp,zn) {"function":"gsa_responses"}
-  ret(status0)
+  reply:u32 = call(zp,status0) {"function":"bra_result"}
+  ret(reply)
 block ret_status(ret_code:u32)
   ret(ret_code)
 block bad()
   failed:u32 = const() {"value":100}
   ret(failed)
+end
+
+fn bra_result(p:u64,r:u32) -> (u32) effects() entry(entry)
+block entry(p:u64,r:u32)
+  refused:u32 = const() {"value":100}
+  problem:bool = compare.eq(r,refused)
+  branch problem classify(p,r) unchanged(r)
+block classify(cp:u64,cr:u32)
+  first:u64 = const() {"value":32}
+  last:u64 = const() {"value":34}
+  readback:u64 = const() {"value":100}
+  issued:bool = compare.ge(cp,first)
+  still_writer:bool = compare.le(cp,last)
+  commit_window:bool = bool.and(issued,still_writer)
+  in_observer:bool = compare.ge(cp,readback)
+  uncertain:bool = bool.or(commit_window,in_observer)
+  branch uncertain ambiguous() unchanged(cr)
+block ambiguous()
+  result:u32 = const() {"value":106}
+  ret(result)
+block unchanged(ur:u32)
+  ret(ur)
 end

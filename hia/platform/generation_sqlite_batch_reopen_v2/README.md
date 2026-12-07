@@ -20,6 +20,16 @@ journal with the exact third original event. Neither case may acknowledge
 the older proposed head; the genuinely evolved head matches the original
 cold observer.
 
+A refusal before the SQLite COMMIT step is issued returns **100**. From
+the issued step through writer closure and fresh readback, a refused or
+malformed response returns **106**, with no candidate published. This
+conservatively means the write may already be durable, not that it rolled
+back or is safe to retry. A missing acknowledgement still needs read-only
+reconciliation; the code cannot report a status if the caller stops the
+continuation. The tests pass an intentionally shortened reply only after
+recording the actual provider reply, and the original Rust lookup confirms
+the durable state independently.
+
 This is finite two-event structural/hash-checked atomic write plus a
 point-in-time final-head check. It does not demonstrate arbitrary replay,
 recoverability or authorization to retry, path-swap resistance, or

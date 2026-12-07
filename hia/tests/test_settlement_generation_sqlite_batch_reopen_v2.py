@@ -49,10 +49,11 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
                                    (count, rows[count-1][2] if count else bytes(32)))
                 writer.close()
 
-            def invoke(native, db, frames=(first, last), cut=None, perturb=None):
+            def invoke(native, db, frames=(first, last), cut=None, perturb=None, invalid_reply_after=None):
                 request = {"image": [str(native.library), native.artifact_sha256],
                            "provider": [str(provider), digest], "directory": str(fixture),
                            "database": str(db), "cut_after": cut, "perturb": perturb,
+                           "invalid_reply_after": invalid_reply_after,
                            "frames": [frame.hex() for frame in frames]}
                 result = subprocess.run(
                     [sys.executable, "-B", "-m", "hia.platform.generation_sqlite_batch_reopen_v2.fixture_host"],
@@ -96,10 +97,21 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
                         check.close()
                         self.assertEqual(held, rows if went_durable else rows[:1])
 
+                    for damaged in (28, 31, 32, 33, 34, 101, 123):
+                        with self.subTest(malformed_reply_phase=damaged):
+                            db = fixture / f"{backend}-damaged-{damaged}.sqlite"
+                            rewind(db)
+                            before = execute([probe, db]).stdout
+                            status, body, trace, _, _ = invoke(reader, db, invalid_reply_after=damaged)
+                            crossed = damaged >= 32
+                            self.assertEqual((status, body), (106 if crossed else 100, None), trace)
+                            self.assertEqual(trace[-1][0], damaged)
+                            self.assertEqual(execute([probe, db]).stdout, final_point if crossed else before)
+
                     corrupt = fixture / f"{backend}-changed-root.sqlite"
                     rewind(corrupt)
                     status, body, trace, _, _ = invoke(reader, corrupt, perturb="root")
-                    self.assertEqual((status, body, trace[-1]), (100, None, [123, 3, 0]))
+                    self.assertEqual((status, body, trace[-1]), (106, None, [123, 3, 0]))
                     with sqlite3.connect(corrupt) as con:
                         state = con.execute(
                             "SELECT sequence,root FROM native_generation_meta_v2 WHERE singleton=1").fetchone()
@@ -112,5 +124,5 @@ class GenerationSqliteBatchReopenTests(unittest.TestCase):
                     status, body, trace, _, _ = invoke(
                         reader, evolved, frames=first_two,
                         perturb=[rows[2][1].hex(), rows[2][2].hex()])
-                    self.assertEqual((status, body, trace[-1]), (100, None, [123, 3, 0]))
+                    self.assertEqual((status, body, trace[-1]), (106, None, [123, 3, 0]))
                     self.assertEqual(execute([probe, evolved]).stdout, final_point)

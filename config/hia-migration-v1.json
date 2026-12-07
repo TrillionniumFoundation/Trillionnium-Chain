@@ -8558,13 +8558,14 @@
       "id": "service-settlement/generation-sqlite-batch-reopen-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Real atomic two-event SQLite append and independent fresh read-only provider; exact identity/configuration/sequence/root and physical close before result. Actual postcommit cuts and changed/advanced head refuse success without implying rollback, generalized replay or live ownership.",
+      "scope": "Real atomic two-event SQLite append and independent fresh read-only provider; exact identity/configuration/sequence/root and physical close before result. Distinguishes refusal before the SQLite COMMIT step from ambiguous post-step failures; actual cuts and advanced heads publish no success and never authorize retry. No generalized replay or live ownership.",
       "sources": [
         "hia/platform/generation_sqlite_batch_reopen_v2/append.hepta"
       ],
       "tests": [
         "hia/platform/generation_sqlite_batch_reopen_v2/fixture_host.py",
-        "hia/tests/test_settlement_generation_sqlite_batch_reopen_v2.py"
+        "hia/tests/test_settlement_generation_sqlite_batch_reopen_v2.py",
+        "hia/tests/test_settlement_generation_sqlite_owner_batch_handoff.py"
       ]
     }
   ],
