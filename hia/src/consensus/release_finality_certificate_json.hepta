@@ -1,0 +1,411 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_certificate_json
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  cap:usize = buffer.len(w)
+  max:usize = const() {"value":2097152}
+  work:usize = const() {"value":5720}
+  bounded:bool = compare.le(n,max)
+  room:bool = compare.ge(cap,work)
+  branch bounded size(r,o,w,n,room) malformed()
+block size(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:usize,room_s:bool)
+  branch room_s parse(r_s,o_s,w_s,n_s) short()
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,n_p:usize)
+  used:usize = call(r_p,w_p,n_p) {"function":"rcj_parse"}
+  z:usize = const() {"value":0}
+  good:bool = compare.ne(used,z)
+  branch good capacity(o_p,w_p,used) malformed()
+block capacity(o_c:mutbuf,w_c:mutbuf,used_c:usize)
+  out:usize = buffer.len(o_c)
+  fit:bool = compare.ge(out,used_c)
+  start:usize = const() {"value":0}
+  branch fit copy(o_c,w_c,used_c,start) short()
+block copy(o_o:mutbuf,w_o:mutbuf,len:usize,i:usize)
+  byte:u8 = buffer.load(w_o,i)
+  _ = buffer.store(o_o,i,byte)
+  one:usize = const() {"value":1}
+  id:usize = int.add.checked(i,one)
+  more:bool = compare.lt(id,len)
+  branch more copy(o_o,w_o,len,id) done()
+block done()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block malformed()
+  nope:u32 = const() {"value":1}
+  ret(nope)
+block short()
+  small:u32 = const() {"value":2}
+  ret(small)
+end
+fn rcj_parse(r:readbuf,w:mutbuf,n:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,n:usize)
+  start:usize = const() {"value":0}
+  ok:bool,p:usize = call(r,start,n) {"function":"rcj_open"}
+  branch ok body(r,w,n,p) bad()
+block body(r_b:readbuf,w_b:mutbuf,n_b:usize,p_b:usize)
+  dest:usize = const() {"value":8}
+  ok_b:bool,p_end:usize = call(r_b,w_b,p_b,n_b,dest) {"function":"rcj_body"}
+  branch ok_b votes(r_b,w_b,n_b,p_end) bad()
+block votes(r_v:readbuf,w_v:mutbuf,n_v:usize,p_v:usize)
+  ok_v:bool,begin:usize = call(r_v,p_v,n_v) {"function":"rcj_votes"}
+  zero:u64 = const() {"value":0}
+  first:usize = const() {"value":88}
+  branch ok_v maybe_end(r_v,w_v,n_v,begin,first,zero) bad()
+block maybe_end(r_e:readbuf,w_e:mutbuf,n_e:usize,p_e:usize,d_e:usize,c_e:u64)
+  closed:bool,last:usize = call(r_e,p_e,n_e) {"function":"rcj_end"}
+  full:bool = compare.eq(last,n_e)
+  exact:bool = bool.and(closed,full)
+  branch exact finish(w_e,d_e,c_e) limit(r_e,w_e,n_e,p_e,d_e,c_e)
+block limit(r_l:readbuf,w_l:mutbuf,n_l:usize,p_l:usize,d_l:usize,c_l:u64)
+  max:u64 = const() {"value":32}
+  fits:bool = compare.lt(c_l,max)
+  branch fits row(r_l,w_l,n_l,p_l,d_l,c_l) bad()
+block row(r_r:readbuf,w_r:mutbuf,n_r:usize,p_r:usize,d_r:usize,c_r:u64)
+  row_ok:bool,after:usize = call(r_r,w_r,p_r,n_r,d_r) {"function":"rcj_row"}
+  branch row_ok advance(r_r,w_r,n_r,after,d_r,c_r) bad()
+block advance(r_a:readbuf,w_a:mutbuf,n_a:usize,p_a:usize,d_a:usize,c_a:u64)
+  step:usize = const() {"value":176}
+  one:u64 = const() {"value":1}
+  d2:usize = int.add.checked(d_a,step)
+  c2:u64 = int.add.checked(c_a,one)
+  comma:bool,p2:usize = call(r_a,p_a,n_a) {"function":"rcj_comma"}
+  branch comma limit(r_a,w_a,n_a,p2,d2,c2) close(r_a,w_a,n_a,p_a,d2,c2)
+block close(r_c:readbuf,w_c:mutbuf,n_c:usize,p_c:usize,d_c:usize,c_c:u64)
+  sign:bool,after_c:usize = call(r_c,p_c,n_c) {"function":"rcj_end"}
+  end_ok:bool = compare.eq(after_c,n_c)
+  exact_c:bool = bool.and(sign,end_ok)
+  branch exact_c finish(w_c,d_c,c_c) bad()
+block finish(w_f:mutbuf,used:usize,count:u64)
+  zero_f:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  _saved:usize = call(w_f,zero_f,count,eight) {"function":"rfv_put"}
+  ret(used)
+block bad()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcj_body(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  jump op0(r,w,p,n,out)
+block op0(r0:readbuf,w0:mutbuf,p0:usize,n0:usize,d0:usize)
+  ok0:bool,a0:usize = call(r0,p0,n0) {"function":"rcj_ctx"}
+  branch ok0 op1(r0,w0,a0,n0,d0) bad()
+block op1(r1:readbuf,w1:mutbuf,p1:usize,n1:usize,d1:usize)
+  off1:usize = const() {"value":16}
+  to1:usize = int.add.checked(d1,off1)
+  ok1:bool,a1:usize = call(r1,w1,p1,n1,to1) {"function":"rfsj_hash"}
+  branch ok1 op2(r1,w1,a1,n1,d1) bad()
+block op2(r2:readbuf,w2:mutbuf,p2:usize,n2:usize,d2:usize)
+  ok2:bool,a2:usize = call(r2,p2,n2) {"function":"rcj_phase_label"}
+  branch ok2 op3(r2,w2,a2,n2,d2) bad()
+block op3(r3:readbuf,w3:mutbuf,p3:usize,n3:usize,d3:usize)
+  off3:usize = const() {"value":0}
+  to3:usize = int.add.checked(d3,off3)
+  ok3:bool,a3:usize = call(r3,w3,p3,n3,to3) {"function":"rcj_phase"}
+  branch ok3 op4(r3,w3,a3,n3,d3) bad()
+block op4(r4:readbuf,w4:mutbuf,p4:usize,n4:usize,d4:usize)
+  ok4:bool,a4:usize = call(r4,p4,n4) {"function":"rcj_value"}
+  branch ok4 op5(r4,w4,a4,n4,d4) bad()
+block op5(r5:readbuf,w5:mutbuf,p5:usize,n5:usize,d5:usize)
+  off5:usize = const() {"value":48}
+  to5:usize = int.add.checked(d5,off5)
+  ok5:bool,a5:usize = call(r5,w5,p5,n5,to5) {"function":"rfsj_hash"}
+  branch ok5 op6(r5,w5,a5,n5,d5) bad()
+block op6(r6:readbuf,w6:mutbuf,p6:usize,n6:usize,d6:usize)
+  ok6:bool,a6:usize = call(r6,p6,n6) {"function":"rcj_view"}
+  branch ok6 op7(r6,w6,a6,n6,d6) bad()
+block op7(r7:readbuf,w7:mutbuf,p7:usize,n7:usize,d7:usize)
+  off7:usize = const() {"value":8}
+  to7:usize = int.add.checked(d7,off7)
+  min7:u64 = const() {"value":0}
+  ok7:bool,a7:usize = call(r7,w7,p7,n7,to7,min7) {"function":"rfsj_number"}
+  branch ok7 op8(r7,w7,a7,n7,d7) bad()
+block op8(r8:readbuf,w8:mutbuf,p8:usize,n8:usize,d8:usize)
+  ok8:bool,a8:usize = call(r8,p8,n8) {"function":"rcj_close"}
+  ret(ok8,a8)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_row(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  jump op0(r,w,p,n,out)
+block op0(r0:readbuf,w0:mutbuf,p0:usize,n0:usize,d0:usize)
+  ok0:bool,a0:usize = call(r0,p0,n0) {"function":"rcj_open"}
+  branch ok0 op1(r0,w0,a0,n0,d0) bad()
+block op1(r1:readbuf,w1:mutbuf,p1:usize,n1:usize,d1:usize)
+  off1:usize = const() {"value":0}
+  to1:usize = int.add.checked(d1,off1)
+  ok1:bool,a1:usize = call(r1,w1,p1,n1,to1) {"function":"rcj_body"}
+  branch ok1 op2(r1,w1,a1,n1,d1) bad()
+block op2(r2:readbuf,w2:mutbuf,p2:usize,n2:usize,d2:usize)
+  ok2:bool,a2:usize = call(r2,p2,n2) {"function":"rcj_sigh"}
+  branch ok2 op3(r2,w2,a2,n2,d2) bad()
+block op3(r3:readbuf,w3:mutbuf,p3:usize,n3:usize,d3:usize)
+  off3:usize = const() {"value":112}
+  to3:usize = int.add.checked(d3,off3)
+  ok3:bool,a3:usize = call(r3,w3,p3,n3,to3) {"function":"rcj_signature"}
+  branch ok3 op4(r3,w3,a3,n3,d3) bad()
+block op4(r4:readbuf,w4:mutbuf,p4:usize,n4:usize,d4:usize)
+  ok4:bool,a4:usize = call(r4,p4,n4) {"function":"rcj_signer"}
+  branch ok4 op5(r4,w4,a4,n4,d4) bad()
+block op5(r5:readbuf,w5:mutbuf,p5:usize,n5:usize,d5:usize)
+  off5:usize = const() {"value":80}
+  to5:usize = int.add.checked(d5,off5)
+  ok5:bool,a5:usize = call(r5,w5,p5,n5,to5) {"function":"rfsj_hash"}
+  branch ok5 op6(r5,w5,a5,n5,d5) bad()
+block op6(r6:readbuf,w6:mutbuf,p6:usize,n6:usize,d6:usize)
+  ok6:bool,a6:usize = call(r6,p6,n6) {"function":"rcj_close"}
+  ret(ok6,a6)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_phase(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  available:bool,a:usize = call(r,p,n) {"function":"rcj_available"}
+  zero:u64 = const() {"value":0}
+  branch available update(w,out,a,zero) fallback(r,w,p,n,out)
+block fallback(r_f:readbuf,w_f:mutbuf,p_f:usize,n_f:usize,out_f:usize)
+  commit:bool,c:usize = call(r_f,p_f,n_f) {"function":"rcj_commit"}
+  one:u64 = const() {"value":1}
+  branch commit update(w_f,out_f,c,one) bad()
+block update(w_u:mutbuf,d:usize,after:usize,tag:u64)
+  width:usize = const() {"value":8}
+  _tag:usize = call(w_u,d,tag,width) {"function":"rfv_put"}
+  yes:bool = const() {"value":true}
+  ret(yes,after)
+block bad()
+  no:bool = const() {"value":false}
+  z:usize = const() {"value":0}
+  ret(no,z)
+end
+fn rcj_signature(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  width:usize = const() {"value":130}
+  end0:usize = int.add.wrap(p,width)
+  room:bool = compare.le(end0,n)
+  branch room quotes(r,w,p,end0,out) bad()
+block quotes(qr:readbuf,qw:mutbuf,qp:usize,qe:usize,qo:usize)
+  quote:u8 = const() {"value":34}
+  one:usize = const() {"value":1}
+  last:usize = int.sub.wrap(qe,one)
+  a:u8 = buffer.load(qr,qp)
+  b:u8 = buffer.load(qr,last)
+  qa:bool = compare.eq(a,quote)
+  qb:bool = compare.eq(b,quote)
+  quoted:bool = bool.and(qa,qb)
+  begin:usize = int.add.wrap(qp,one)
+  branch quoted pair(qr,qw,begin,last,qo,qe) bad()
+block pair(pr:readbuf,pw:mutbuf,pa:usize,pm:usize,po:usize,pe:usize)
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(pa,step)
+  first:u8 = buffer.load(pr,pa)
+  second:u8 = buffer.load(pr,next)
+  upper:u8 = call(first) {"function":"rfsj_nibble"}
+  lower:u8 = call(second) {"function":"rfsj_nibble"}
+  max:u8 = const() {"value":15}
+  ok_a:bool = compare.le(upper,max)
+  ok_b:bool = compare.le(lower,max)
+  both:bool = bool.and(ok_a,ok_b)
+  branch both save(pr,pw,next,pm,po,pe,upper,lower) bad()
+block save(sr:readbuf,sw:mutbuf,sa:usize,sm:usize,so:usize,se:usize,sh:u8,sl:u8)
+  four:u8 = const() {"value":4}
+  hi:u8 = int.shl.checked(sh,four)
+  data:u8 = bit.or(hi,sl)
+  _ = buffer.store(sw,so,data)
+  one_s:usize = const() {"value":1}
+  advance:usize = int.add.wrap(sa,one_s)
+  target:usize = int.add.wrap(so,one_s)
+  finished:bool = compare.eq(advance,sm)
+  branch finished good(se) pair(sr,sw,advance,sm,target,se)
+block good(e:usize)
+  yes:bool = const() {"value":true}
+  ret(yes,e)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_open(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":4189044075680375419}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_votes(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":2482439370371899948}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":23354}
+  len1:usize = const() {"value":2}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_end(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":32093}
+  len0:usize = const() {"value":2}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_comma(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":44}
+  len0:usize = const() {"value":1}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_ctx(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":8675468274863121019}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":3809908}
+  len1:usize = const() {"value":3}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_phase_label(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":2478514032138527276}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":58}
+  len1:usize = const() {"value":1}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_value(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":2478516278289375788}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":58}
+  len1:usize = const() {"value":1}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_view(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":4189041880852734508}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_close(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":125}
+  len0:usize = const() {"value":1}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_available(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":7089066488320385314}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":37905039453289}
+  len1:usize = const() {"value":6}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_commit(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":2482725213296354082}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  ret(ok0,a0)
+end
+fn rcj_sigh(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":8386105371570414124}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":249685176949}
+  len1:usize = const() {"value":5}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_signer(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  jump part0(r,p,n)
+block part0(r0:readbuf,p0:usize,n0:usize)
+  v0:u64 = const() {"value":8243116083401400876}
+  len0:usize = const() {"value":8}
+  ok0:bool,a0:usize = call(r0,p0,n0,v0,len0) {"function":"rfsj_literal"}
+  branch ok0 part1(r0,a0,n0) bad()
+block part1(r1:readbuf,p1:usize,n1:usize)
+  v1:u64 = const() {"value":14882}
+  len1:usize = const() {"value":2}
+  ok1:bool,a1:usize = call(r1,p1,n1,v1,len1) {"function":"rfsj_literal"}
+  ret(ok1,a1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end

@@ -1,0 +1,202 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_bundle_spans_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  length:usize = buffer.len(r)
+  lower:usize = const() {"value":2}
+  upper:usize = const() {"value":32768}
+  low:bool = compare.ge(length,lower)
+  high:bool = compare.le(length,upper)
+  bounded:bool = bool.and(low,high)
+  branch bounded capacity(r,o,w,length) refusal()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cn:usize)
+  nout:usize = buffer.len(co)
+  nwork:usize = buffer.len(cw)
+  need:usize = const() {"value":32}
+  out_ok:bool = compare.ge(nout,need)
+  work_ok:bool = compare.ge(nwork,need)
+  ready:bool = bool.and(out_ok,work_ok)
+  start:usize = const() {"value":0}
+  branch ready p0(cr,co,cw,start,cn) short()
+block p0(r0:readbuf,o0:mutbuf,w0:mutbuf,at0:usize,len0:usize)
+  word0:u64 = const() {"value":7020101786482582139}
+  width0:usize = const() {"value":8}
+  seen0:bool,next0:usize = call(r0,at0,len0,word0,width0) {"function":"rfsj_literal"}
+  branch seen0 p1(r0,o0,w0,next0,len0) refusal()
+block p1(r1:readbuf,o1:mutbuf,w1:mutbuf,at1:usize,len1:usize)
+  word1:u64 = const() {"value":4189044144299862370}
+  width1:usize = const() {"value":8}
+  seen1:bool,next1:usize = call(r1,at1,len1,word1,width1) {"function":"rfsj_literal"}
+  branch seen1 p2(r1,o1,w1,next1,len1) refusal()
+block p2(r2:readbuf,o2:mutbuf,w2:mutbuf,at2:usize,len2:usize)
+  seen2:bool,next2:usize = call(r2,at2,len2) {"function":"rfbe_object"}
+  branch seen2 save2(r2,o2,w2,at2,next2,len2) refusal()
+block save2(sr2:readbuf,so2:mutbuf,sw2:mutbuf,sp2:usize,se2:usize,sn2:usize)
+  dst2:usize = const() {"value":0}
+  dstlen2:usize = const() {"value":4}
+  four2:usize = const() {"value":4}
+  off2:u64 = int.cast(sp2) {"mode":"wrap"}
+  size2:usize = int.sub.wrap(se2,sp2)
+  size64_2:u64 = int.cast(size2) {"mode":"wrap"}
+  _off2:usize = call(sw2,dst2,off2,four2) {"function":"rfv_put"}
+  _sz2:usize = call(sw2,dstlen2,size64_2,four2) {"function":"rfv_put"}
+  jump p3(sr2,so2,sw2,se2,sn2)
+block p3(r3:readbuf,o3:mutbuf,w3:mutbuf,at3:usize,len3:usize)
+  word3:u64 = const() {"value":8388356097741890092}
+  width3:usize = const() {"value":8}
+  seen3:bool,next3:usize = call(r3,at3,len3,word3,width3) {"function":"rfsj_literal"}
+  branch seen3 p4(r3,o3,w3,next3,len3) refusal()
+block p4(r4:readbuf,o4:mutbuf,w4:mutbuf,at4:usize,len4:usize)
+  word4:u64 = const() {"value":14882}
+  width4:usize = const() {"value":2}
+  seen4:bool,next4:usize = call(r4,at4,len4,word4,width4) {"function":"rfsj_literal"}
+  branch seen4 p5(r4,o4,w4,next4,len4) refusal()
+block p5(r5:readbuf,o5:mutbuf,w5:mutbuf,at5:usize,len5:usize)
+  seen5:bool,next5:usize = call(r5,at5,len5) {"function":"rfbe_object"}
+  branch seen5 save5(r5,o5,w5,at5,next5,len5) refusal()
+block save5(sr5:readbuf,so5:mutbuf,sw5:mutbuf,sp5:usize,se5:usize,sn5:usize)
+  dst5:usize = const() {"value":8}
+  dstlen5:usize = const() {"value":12}
+  four5:usize = const() {"value":4}
+  off5:u64 = int.cast(sp5) {"mode":"wrap"}
+  size5:usize = int.sub.wrap(se5,sp5)
+  size64_5:u64 = int.cast(size5) {"mode":"wrap"}
+  _off5:usize = call(sw5,dst5,off5,four5) {"function":"rfv_put"}
+  _sz5:usize = call(sw5,dstlen5,size64_5,four5) {"function":"rfv_put"}
+  jump p6(sr5,so5,sw5,se5,sn5)
+block p6(r6:readbuf,o6:mutbuf,w6:mutbuf,at6:usize,len6:usize)
+  word6:u64 = const() {"value":8675468274863120940}
+  width6:usize = const() {"value":8}
+  seen6:bool,next6:usize = call(r6,at6,len6,word6,width6) {"function":"rfsj_literal"}
+  branch seen6 p7(r6,o6,w6,next6,len6) refusal()
+block p7(r7:readbuf,o7:mutbuf,w7:mutbuf,at7:usize,len7:usize)
+  word7:u64 = const() {"value":3809908}
+  width7:usize = const() {"value":3}
+  seen7:bool,next7:usize = call(r7,at7,len7,word7,width7) {"function":"rfsj_literal"}
+  branch seen7 p8(r7,o7,w7,next7,len7) refusal()
+block p8(r8:readbuf,o8:mutbuf,w8:mutbuf,at8:usize,len8:usize)
+  seen8:bool,next8:usize = call(r8,at8,len8) {"function":"rfbe_object"}
+  branch seen8 save8(r8,o8,w8,at8,next8,len8) refusal()
+block save8(sr8:readbuf,so8:mutbuf,sw8:mutbuf,sp8:usize,se8:usize,sn8:usize)
+  dst8:usize = const() {"value":16}
+  dstlen8:usize = const() {"value":20}
+  four8:usize = const() {"value":4}
+  off8:u64 = int.cast(sp8) {"mode":"wrap"}
+  size8:usize = int.sub.wrap(se8,sp8)
+  size64_8:u64 = int.cast(size8) {"mode":"wrap"}
+  _off8:usize = call(sw8,dst8,off8,four8) {"function":"rfv_put"}
+  _sz8:usize = call(sw8,dstlen8,size64_8,four8) {"function":"rfv_put"}
+  jump p9(sr8,so8,sw8,se8,sn8)
+block p9(r9:readbuf,o9:mutbuf,w9:mutbuf,at9:usize,len9:usize)
+  word9:u64 = const() {"value":7882834684696273452}
+  width9:usize = const() {"value":8}
+  seen9:bool,next9:usize = call(r9,at9,len9,word9,width9) {"function":"rfsj_literal"}
+  branch seen9 p10(r9,o9,w9,next9,len9) refusal()
+block p10(r10:readbuf,o10:mutbuf,w10:mutbuf,at10:usize,len10:usize)
+  word10:u64 = const() {"value":249686158949}
+  width10:usize = const() {"value":5}
+  seen10:bool,next10:usize = call(r10,at10,len10,word10,width10) {"function":"rfsj_literal"}
+  branch seen10 p11(r10,o10,w10,next10,len10) refusal()
+block p11(r11:readbuf,o11:mutbuf,w11:mutbuf,at11:usize,len11:usize)
+  seen11:bool,next11:usize = call(r11,at11,len11) {"function":"rfbe_object"}
+  branch seen11 save11(r11,o11,w11,at11,next11,len11) refusal()
+block save11(sr11:readbuf,so11:mutbuf,sw11:mutbuf,sp11:usize,se11:usize,sn11:usize)
+  dst11:usize = const() {"value":24}
+  dstlen11:usize = const() {"value":28}
+  four11:usize = const() {"value":4}
+  off11:u64 = int.cast(sp11) {"mode":"wrap"}
+  size11:usize = int.sub.wrap(se11,sp11)
+  size64_11:u64 = int.cast(size11) {"mode":"wrap"}
+  _off11:usize = call(sw11,dst11,off11,four11) {"function":"rfv_put"}
+  _sz11:usize = call(sw11,dstlen11,size64_11,four11) {"function":"rfv_put"}
+  jump p12(sr11,so11,sw11,se11,sn11)
+block p12(r12:readbuf,o12:mutbuf,w12:mutbuf,at12:usize,len12:usize)
+  word12:u64 = const() {"value":125}
+  width12:usize = const() {"value":1}
+  seen12:bool,next12:usize = call(r12,at12,len12,word12,width12) {"function":"rfsj_literal"}
+  branch seen12 seal(r12,o12,w12,next12,len12) refusal()
+block seal(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,p_s:usize,n_s:usize)
+  exact:bool = compare.eq(p_s,n_s)
+  begin_publish:usize = const() {"value":0}
+  branch exact publish(o_s,w_s,begin_publish) refusal()
+block publish(po:mutbuf,pw:mutbuf,pi:usize)
+  byte:u8 = buffer.load(pw,pi)
+  _ = buffer.store(po,pi,byte)
+  one:usize = const() {"value":1}
+  out_size:usize = const() {"value":32}
+  next_out:usize = int.add.wrap(pi,one)
+  complete:bool = compare.eq(next_out,out_size)
+  branch complete success() publish(po,pw,next_out)
+block success()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block refusal()
+  malformed:u32 = const() {"value":101}
+  ret(malformed)
+block short()
+  capacity_rc:u32 = const() {"value":102}
+  ret(capacity_rc)
+end
+
+fn rfbe_object(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  room:bool = compare.lt(p,n)
+  branch room start(r,p,n) bad()
+block start(sr:readbuf,sp:usize,sn:usize)
+  c:u8 = buffer.load(sr,sp)
+  brace:u8 = const() {"value":123}
+  is_object:bool = compare.eq(c,brace)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(sp,one)
+  quoted:bool = const() {"value":false}
+  branch is_object loop(sr,next,sn,one,quoted) bad()
+block loop(lr:readbuf,lp:usize,ln:usize,ld:usize,lq:bool)
+  more:bool = compare.lt(lp,ln)
+  branch more common(lr,lp,ln,ld,lq) bad()
+block common(cr:readbuf,cp:usize,cn:usize,cd:usize,cq:bool)
+  byte_c:u8 = buffer.load(cr,cp)
+  minimum:u8 = const() {"value":33}
+  maximum:u8 = const() {"value":126}
+  escape:u8 = const() {"value":92}
+  low:bool = compare.ge(byte_c,minimum)
+  high:bool = compare.le(byte_c,maximum)
+  not_escape:bool = compare.ne(byte_c,escape)
+  printable:bool = bool.and(low,high)
+  allowed:bool = bool.and(printable,not_escape)
+  one_c:usize = const() {"value":1}
+  after:usize = int.add.wrap(cp,one_c)
+  branch allowed quote(cr,after,cn,cd,cq,byte_c) bad()
+block quote(qr:readbuf,qp:usize,qn:usize,qd:usize,qq:bool,qb:u8)
+  mark:u8 = const() {"value":34}
+  toggle:bool = compare.eq(qb,mark)
+  changed:bool = bool.not(qq)
+  branch toggle loop(qr,qp,qn,qd,changed) brace_gate(qr,qp,qn,qd,qq,qb)
+block brace_gate(gr:readbuf,gp:usize,gn:usize,gd:usize,gq:bool,gb:u8)
+  branch gq loop(gr,gp,gn,gd,gq) syntax(gr,gp,gn,gd,gq,gb)
+block syntax(yr:readbuf,yp:usize,yn:usize,yd:usize,yq:bool,yb:u8)
+  left:u8 = const() {"value":123}
+  right:u8 = const() {"value":125}
+  opening:bool = compare.eq(yb,left)
+  closing:bool = compare.eq(yb,right)
+  branch opening opened(yr,yp,yn,yd,yq) close_gate(yr,yp,yn,yd,yq,closing)
+block opened(zr:readbuf,zp:usize,zn:usize,zd:usize,zq:bool)
+  inc:usize = const() {"value":1}
+  max_depth:usize = const() {"value":8}
+  deeper:usize = int.add.wrap(zd,inc)
+  fit:bool = compare.le(deeper,max_depth)
+  branch fit loop(zr,zp,zn,deeper,zq) bad()
+block close_gate(hr:readbuf,hp:usize,hn:usize,hd:usize,hq:bool,hc:bool)
+  branch hc closed(hr,hp,hn,hd,hq) loop(hr,hp,hn,hd,hq)
+block closed(dr:readbuf,dp:usize,dn:usize,dd:usize,dq:bool)
+  dec:usize = const() {"value":1}
+  zero_d:usize = const() {"value":0}
+  shallow:usize = int.sub.wrap(dd,dec)
+  done:bool = compare.eq(shallow,zero_d)
+  branch done good(dp) loop(dr,dp,dn,shallow,dq)
+block good(ep:usize)
+  yes:bool = const() {"value":true}
+  ret(yes,ep)
+block bad()
+  no:bool = const() {"value":false}
+  none:usize = const() {"value":0}
+  ret(no,none)
+end

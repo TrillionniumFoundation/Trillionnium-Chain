@@ -60,6 +60,26 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-certificate-json",
+      "node_integration_complete": false,
+      "scope": "Raw canonical original supported one-phase body and nested vote grammar with bounded typed projection; exact original and existing native signature/threshold verification. No independent pin or owner claim.",
+      "source": "hia/src/consensus/release_finality_certificate_json.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_certificate_json.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-bundle-spans",
+      "node_integration_complete": false,
+      "scope": "Exact raw outer canonical layout and spans feeding original raw leaf, committee, bindings and both signature-phase comparisons. Test orchestration only, not one opaque native owner, raw protocol activation, or general JSON.",
+      "source": "hia/src/consensus/release_finality_bundle_spans.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_raw_pipeline.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-committee-json",
       "node_integration_complete": false,
       "scope": "Exact supported canonical raw V2 committee grammar feeds native strict keys and original identity. Unsupported syntax is a private refusal, not an original error category. No raw bundle, trusted source, or Node integration.",
@@ -5889,6 +5909,8 @@
     },
     {
       "components": [
+        "consensus/release-finality-bundle-spans",
+        "consensus/release-finality-certificate-json",
         "consensus/release-finality-subject-json",
         "consensus/release-finality-committee-json",
         "consensus/release-finality-committee-keys",
@@ -5972,6 +5994,42 @@
     }
   ],
   "native_foundations": [
+    {
+      "id": "service-settlement/generation-sqlite-snapshot-checked-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Real SQLite held ordered snapshot, original same-transaction header/payload event SHA-256 and immutable accepted previous root. No Borsh/semantic state authority in this variant.",
+      "sources": [
+        "hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_snapshot_checked_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-snapshot-admitted-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Real held ordered SQLite read plus native same-transaction original event SHA-256 and Borsh syntax admission on actual provider BLOBs before advancing/publishing; rehashed malformed rows refused. No event reducer or durable business state authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_snapshot_admitted_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-checked-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private qualification-only same-loan original Borsh syntax and hash candidate admission before real physical SQLite begin/metadata/INSERT/CAS/COMMIT. Disposable fixture cuts and locked original cold readback, no live authority or native full semantic replay owner.",
+      "sources": [
+        "hia/platform/generation_sqlite_checked_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_checked_append_v2.py"
+      ]
+    },
     {
       "id": "service-settlement/generation-sqlite-snapshot-v2",
       "node_integration_complete": false,

@@ -112,3 +112,19 @@ BEGIN IMMEDIATE、INSERT、CAS 和 COMMIT；原 Rust 冷重开对照了提交前
 [上下文 / statement](../../src/consensus/RELEASE_FINALITY_SUBJECT_JSON.md)
 直接接收原始规范 JSON 叶对象，不标准化或接受未知 shape；本地拒绝码
 不冒充原 Rust 全部错误类别。证书完整原始输入和两阶段 owner 仍须独立验收。
+
+### 第十一批：从原始证书到原生验证，同事务日志准入
+
+[证书解析](../../src/consensus/RELEASE_FINALITY_CERTIFICATE_JSON.md) 和
+[原始外层](../../src/consensus/RELEASE_FINALITY_BUNDLE_SPANS.md) 将真实原始
+三份输入送过原生叶解析、绑定与两个签名阶段，再与原 Rust 对照；拒绝
+改签名、改变独立 context 和异常外层。测试中的载体只搬运原生输出与精确输入，
+不决定业务结果。不宣称已经成为一个原生 Node owner。
+合测首次跨 manifest 编辑时，编译器正确拒绝变化；以隔离冻结树重测。
+
+[同事务哈希检查](../../platform/generation_sqlite_snapshot_checked_v2/README.md)
+与 [Borsh 准入](../../platform/generation_sqlite_snapshot_admitted_v2/README.md)
+在实际 SQLite BLOB 尚未推进到下一行时验证；重新计算合法根但损坏的 Borsh
+也会拒绝。 [检查后写入](../../platform/generation_sqlite_checked_append_v2/README.md)
+在任何实际写动作前原生检查 Borsh 和链根，再走私有真实 CAS 的原 Rust 冷重开
+对照。原始全部语义状态归属和 live Node 路径仍未被替换。
