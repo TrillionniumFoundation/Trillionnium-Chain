@@ -62,12 +62,15 @@
     {
       "id": "node/reorg-publication-events",
       "node_integration_complete": false,
-      "scope": "Bounded native comparison of exact original ordered reorganization publication event readback from the same original SQLite transaction, including tested non-genesis detach/attach, mismatch refusal and original cold reopening. Test-only captured raw frames; no native veto, durable owner or production authority.",
+      "scope": "Bounded native comparison of exact original ordered reorganization publication event readback from the same original SQLite transaction, including tested non-genesis detach/attach, mismatch refusal and original cold reopening. Test-only captured raw frames; no native veto, durable owner or production authority. The separate disposable test-only overlay also exercises native accept and veto before the actual original COMMIT and checks original cold facts; this is not a production Node hook.",
       "source": "hia/src/node/reorg_publication_events.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_node_history_reorg_publication_events.py",
-        "hia/tests/rust_reorg_publication_events_probe.rs"
+        "hia/tests/rust_reorg_publication_events_probe.rs",
+        "hia/tests/test_node_history_reorg_publication_events_live.py",
+        "hia/tests/rust_reorg_publication_events_live.rs",
+        "hia/tests/reorg_publication_events_worker.py"
       ]
     },
     {
