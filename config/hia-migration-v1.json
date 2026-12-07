@@ -60,13 +60,25 @@
   ],
   "components": [
     {
+      "id": "service-settlement/generation-native-lifecycle-v2",
+      "node_integration_complete": false,
+      "scope": "One native six-event lifecycle from exact original journal prefix into Verified, Settlement and Payment. Exact original apply accepts and refuses the measured single-record shape. Last three fixture events use supplied private inputs, not independent proof/payment authority or a durable multi-record owner.",
+      "source": "hia/src/service_settlement/generation_native_lifecycle_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_native_lifecycle_v2_reference.rs",
+        "hia/tests/test_settlement_generation_native_lifecycle_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-raw-prepare",
       "node_integration_complete": false,
       "scope": "One native raw-preparation partition derives the strict committee, IDs and two phase projections. Its single published frame feeds the separate native paired verifier; not a single-call raw verifier or production authority.",
       "source": "hia/src/consensus/release_finality_raw_prepare.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_release_finality_raw_prepare.py"
+        "hia/tests/test_release_finality_raw_prepare.py",
+        "hia/tests/test_release_finality_node_public.py"
       ]
     },
     {
@@ -5796,7 +5808,8 @@
         "service-settlement/generation-recovery-checkpoint-v3",
         "service-settlement/task-operation-binding-v2",
         "service-settlement/read-only-store-uri",
-        "service-settlement/generation-native-suffix-v2"
+        "service-settlement/generation-native-suffix-v2",
+        "service-settlement/generation-native-lifecycle-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -8181,6 +8194,31 @@
         "hia/platform/state_import_derive/rust_reference.rs",
         "hia/tests/test_state_import_derive_owner.py",
         "hia/platform/state_import_derive/artifact_reader.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-semantic-prefix-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original Prepare, Intent, BindJob semantics derived from one admitted physical held read transaction. Candidate published only after actual read COMMIT and CLOSE. No general replay, write, authority or owner activation.",
+      "sources": [
+        "hia/platform/generation_sqlite_semantic_prefix_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_semantic_prefix_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-reopen-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual checked SQLite writer and independent no-longer-held read-only reopen with exact configuration, identity, sequence and root; withholds success on changed or cut readback. A refused postcommit confirmation may hide a durable write; no live recovery or authority claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_reopen_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_reopen_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_reopen_append_v2.py"
       ]
     }
   ],

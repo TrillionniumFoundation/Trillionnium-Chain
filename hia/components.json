@@ -34747,6 +34747,417 @@
           "gsp_issue"
         ]
       }
+    ],
+    "src/service_settlement/generation_native_lifecycle_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_read_u32",
+          "gev2_prepare_id",
+          "gev2_span"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta",
+        "functions": [
+          "grv_verified"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta",
+        "functions": [
+          "grs_settlement"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta",
+        "functions": [
+          "grpay_payment"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_native_prefix_v2.hepta",
+        "functions": [
+          "grx_prefix"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_native_suffix_v2.hepta",
+        "functions": [
+          "gns_suffix",
+          "gns_run_v",
+          "gns_run_s",
+          "gns_run_p"
+        ]
+      }
+    ],
+    "platform/generation_sqlite_semantic_prefix_v2/snapshot.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_open",
+          "gso_prepare_trusted",
+          "gso_trusted_prep",
+          "gso_trusted_step",
+          "gso_trusted_end",
+          "gso_prepare_begin",
+          "gso_begin_prep",
+          "gso_begin_step",
+          "gso_query_step",
+          "gso_journal",
+          "gso_configuration",
+          "gso_count",
+          "gso_query_end",
+          "gso_prepare_commit",
+          "gso_commit_prep",
+          "gso_commit_step",
+          "gso_commit_end",
+          "gso_close",
+          "gso_status",
+          "gso_value",
+          "gso_same",
+          "gso_column",
+          "gso_handle",
+          "gso_issue"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+        "functions": [
+          "gss_response",
+          "gss_begin_end",
+          "gss_query_prep",
+          "gss_head",
+          "gss_sequence",
+          "gss_root",
+          "gss_payload",
+          "gss_next",
+          "gss_row_step",
+          "gss_compare"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+        "functions": [
+          "gsc_payload",
+          "gsc_copy32",
+          "gsc_matches"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_validate",
+          "gev2_span",
+          "gev2_read_u32",
+          "gev2_prepare_id"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+        "functions": [
+          "gsa_payload"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "functions": [
+          "gsp_issue"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+        "functions": [
+          "gsf_read",
+          "gsf_stat"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_put"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_native_prefix_v2.hepta",
+        "functions": [
+          "grx_prefix"
+        ]
+      }
+    ],
+    "platform/generation_sqlite_reopen_append_v2/append.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_issue",
+          "gso_handle",
+          "gso_status",
+          "gso_response",
+          "gso_prepare_trusted",
+          "gso_prepare_begin",
+          "gso_prepare_query",
+          "gso_prepare_commit",
+          "gso_trusted_prep",
+          "gso_trusted_step",
+          "gso_begin_prep",
+          "gso_begin_step",
+          "gso_query_bind",
+          "gso_query_done",
+          "gso_commit_prep",
+          "gso_commit_step",
+          "gso_open",
+          "gso_trusted_end",
+          "gso_begin_end",
+          "gso_query_end",
+          "gso_query_prep",
+          "gso_query_step",
+          "gso_commit_end",
+          "gso_close",
+          "gso_journal",
+          "gso_configuration",
+          "gso_count",
+          "gso_head",
+          "gso_sequence",
+          "gso_root",
+          "gso_payload",
+          "gso_column",
+          "gso_value",
+          "gso_same"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_append_v2/append.hepta",
+        "functions": [
+          "gsa_responses",
+          "gsa_req2",
+          "gsa_req3",
+          "gsa_req4",
+          "gsa_req5",
+          "gsa_req6",
+          "gsa_req7",
+          "gsa_req8",
+          "gsa_req9",
+          "gsa_req10",
+          "gsa_req11",
+          "gsa_req12",
+          "gsa_req13",
+          "gsa_req14",
+          "gsa_req15",
+          "gsa_req16",
+          "gsa_req17",
+          "gsa_req18",
+          "gsa_req19",
+          "gsa_req20",
+          "gsa_req21",
+          "gsa_req22",
+          "gsa_req23",
+          "gsa_req24",
+          "gsa_req25",
+          "gsa_req26",
+          "gsa_req27",
+          "gsa_req28",
+          "gsa_req29",
+          "gsa_req30",
+          "gsa_req31",
+          "gsa_req32",
+          "gsa_req33",
+          "gsa_req34"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/state_import/export_row_validate.hepta",
+        "functions": [
+          "r_digest_match"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_span",
+          "gev2_read_u32"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_checked_append_v2/append.hepta",
+        "functions": [
+          "gca_proof",
+          "gca_borsh"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "functions": [
+          "gsp_issue"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_fenced_append_v2/append.hepta",
+        "functions": [
+          "gfa_stat"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

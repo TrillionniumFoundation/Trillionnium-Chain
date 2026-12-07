@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_native_suffix_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rc:u32 = call(r,o,w) {"function":"gns_suffix"}
+  ret(rc)
+end
+
+fn gns_suffix(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   low:usize = const() {"value":2073}
   high:usize = const() {"value":34011}

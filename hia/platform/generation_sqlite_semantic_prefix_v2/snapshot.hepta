@@ -1,0 +1,122 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_semantic_prefix_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  n:usize = buffer.len(s)
+  cap:usize = const() {"value":1048576}
+  fits:bool = compare.eq(n,cap)
+  branch fits dispatch(r,s,w) refuse()
+block dispatch(dr:readbuf,ds:mutbuf,dw:mutbuf)
+  phase_slot:u64 = const() {"value":0}
+  phase:u64 = call(ds,phase_slot) {"function":"cp_get"}
+  response:u32 = call(dr,ds,dw) {"function":"gsf_read"}
+  next_phase:u64 = call(ds,phase_slot) {"function":"cp_get"}
+  row_step:u64 = const() {"value":18}
+  finalize:u64 = const() {"value":19}
+  need:u32 = const() {"value":198}
+  from_step:bool = compare.eq(phase,row_step)
+  to_finalize:bool = compare.eq(next_phase,finalize)
+  pending:bool = compare.eq(response,need)
+  final_step:bool = bool.and(from_step,to_finalize)
+  before_finalize:bool = bool.and(final_step,pending)
+  branch before_finalize replay(ds,dw) return_response(response)
+block replay(rs:mutbuf,rw:mutbuf)
+  result:u32 = call(rs,rw) {"function":"gssm_prefix"}
+  ret(result)
+block return_response(rc:u32)
+  ret(rc)
+block refuse()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+fn gssm_prefix(s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(s:mutbuf,w:mutbuf)
+  count_slot:u64 = const() {"value":4228}
+  count:u64 = call(s,count_slot) {"function":"cp_get"}
+  three:u64 = const() {"value":3}
+  correct:bool = compare.eq(count,three)
+  branch correct dimensions(s,w) reject()
+block dimensions(ds:mutbuf,dw:mutbuf)
+  a_at:u64 = const() {"value":4308}
+  b_at:u64 = const() {"value":5222}
+  c_at:u64 = const() {"value":5519}
+  cursor_at:u64 = const() {"value":96}
+  a_len:u64 = call(ds,a_at) {"function":"cp_get"}
+  b_len:u64 = call(ds,b_at) {"function":"cp_get"}
+  c_len:u64 = call(ds,c_at) {"function":"cp_get"}
+  cursor:u64 = call(ds,cursor_at) {"function":"cp_get"}
+  a_width:u64 = const() {"value":866}
+  b_width:u64 = const() {"value":249}
+  c_min:u64 = const() {"value":133}
+  c_max:u64 = const() {"value":645}
+  a_exact:bool = compare.eq(a_len,a_width)
+  b_exact:bool = compare.eq(b_len,b_width)
+  c_ge:bool = compare.ge(c_len,c_min)
+  c_le:bool = compare.le(c_len,c_max)
+  ab:bool = bool.and(a_exact,b_exact)
+  cr:bool = bool.and(c_ge,c_le)
+  sized:bool = bool.and(ab,cr)
+  c_start:u64 = const() {"value":5527}
+  end_at:u64 = int.add.wrap(c_start,c_len)
+  end_exact:bool = compare.eq(cursor,end_at)
+  valid:bool = bool.and(sized,end_exact)
+  branch valid alloc_in(ds,dw,c_len) reject()
+block alloc_in(is:mutbuf,iw:mutbuf,ic:u64)
+  base:u64 = const() {"value":1215}
+  in_u64:u64 = int.add.wrap(base,ic)
+  in_n:usize = int.cast(in_u64) {"mode":"wrap"}
+  input:buffer,ok:bool = buffer.try_new(in_n)
+  branch ok alloc_out(is,iw,ic,input) drop_one(input)
+block alloc_out(os:mutbuf,ow:mutbuf,oc:u64,oi:buffer)
+  base_out:u64 = const() {"value":216}
+  out_u64:u64 = int.add.wrap(base_out,oc)
+  out_n:usize = int.cast(out_u64) {"mode":"wrap"}
+  output:buffer,ok_out:bool = buffer.try_new(out_n)
+  branch ok_out materialize(os,ow,oc,oi,output,out_u64) drop_two(oi,output)
+block materialize(ms:mutbuf,mw:mutbuf,mc:u64,mi:buffer,mo:buffer,mn:u64)
+  target:mutbuf = borrow.mut(mi)
+  cfg_from:u64 = const() {"value":4128}
+  cfg_to:u64 = const() {"value":0}
+  cfg_size:u64 = const() {"value":100}
+  a_from:u64 = const() {"value":4316}
+  a_to:u64 = const() {"value":100}
+  a_size:u64 = const() {"value":866}
+  b_from:u64 = const() {"value":5230}
+  b_to:u64 = const() {"value":966}
+  b_size:u64 = const() {"value":249}
+  c_from:u64 = const() {"value":5527}
+  c_to:u64 = const() {"value":1215}
+  _cfg:u64 = call(ms,cfg_from,target,cfg_to,cfg_size) {"function":"cp_wout"}
+  _a:u64 = call(ms,a_from,target,a_to,a_size) {"function":"cp_wout"}
+  _b:u64 = call(ms,b_from,target,b_to,b_size) {"function":"cp_wout"}
+  _c:u64 = call(ms,c_from,target,c_to,mc) {"function":"cp_wout"}
+  _ = loan.end(target)
+  input_loan:readbuf = borrow.read(mi)
+  output_loan:mutbuf = borrow.mut(mo)
+  status:u32 = call(input_loan,output_loan,mw) {"function":"grx_prefix"}
+  _ = loan.end(output_loan)
+  _ = loan.end(input_loan)
+  _ = owner.drop(mi)
+  zero_status:u32 = const() {"value":0}
+  verified:bool = compare.eq(status,zero_status)
+  branch verified keep(ms,mo,mn) drop_one(mo)
+block keep(ks:mutbuf,ko:buffer,kn:u64)
+  result:readbuf = borrow.read(ko)
+  zero_at:u64 = const() {"value":0}
+  result_at:u64 = const() {"value":4096}
+  held_extent:u64 = const() {"value":56}
+  _result_end:u64 = call(result,zero_at,ks,result_at,kn) {"function":"cp_copy"}
+  _ = loan.end(result)
+  _ = owner.drop(ko)
+  _pending:u64 = call(ks,held_extent,kn) {"function":"cp_put"}
+  continuation:u32 = const() {"value":198}
+  ret(continuation)
+block drop_two(ai:buffer,ao:buffer)
+  _ = owner.drop(ai)
+  jump drop_one(ao)
+block drop_one(x:buffer)
+  _ = owner.drop(x)
+  jump reject()
+block reject()
+  status_bad:u32 = const() {"value":100}
+  ret(status_bad)
+end

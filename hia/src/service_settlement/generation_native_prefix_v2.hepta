@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_native_three_event_replay_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"grx_prefix"}
+  ret(status)
+end
+
+fn grx_prefix(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   low_limit:usize = const() {"value":1348}
   hi:usize = const() {"value":1860}

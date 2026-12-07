@@ -158,3 +158,19 @@ HIA 调用里以原生前序结果驱动 Prepare → Intent → BindJob；真实
 [检查后原子写入](../../platform/generation_sqlite_fenced_append_v2/README.md)
 在四项路径检查后才启动真实 SQLite 写入，并对照原 Rust 冷重开。
 现有预检不保证跨 lstat/open 的竞争免疫。
+
+### 第十四批：真实 Node 公开接口对照、同一 SQLite 事务中的语义与新连接确认
+
+[Node 公开接口差分](../../src/consensus/RELEASE_FINALITY_NODE_PUBLIC_DIFFERENTIAL.md)
+调用原 Node 库的真实公开入口，对照完整的 402 字节结果事实；不是新增 CLI
+或把 HIA 切到生产 Node。
+[原生生命周期](../../src/service_settlement/GENERATION_NATIVE_LIFECYCLE_V2.md)
+单次 HIA 调用对照六事件 Rust 状态机。前三个事件来自原始冷重开数据库，后三个
+来自受控测试输入，未授予证明、付款或生产权限。
+
+[同事务语义回放](../../platform/generation_sqlite_semantic_prefix_v2/README.md)
+在原 SQLite 有序语句完成但尚未释放时回放三个原始事件；合法 Borsh 和根无法
+绕过语义检查；候选结果只在真实关闭后发布。
+[独立冷读确认](../../platform/generation_sqlite_reopen_append_v2/README.md)
+在写连接关闭后由新 SQLite 只读连接确认身份、配置、序号和根；拒绝发布不等于
+回滚已持久化的提交，恢复和生产接入仍未证明。

@@ -1,5 +1,11 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_snapshot_fenced_v2
-fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"gsf_read"}
+  ret(status)
+end
+
+fn gsf_read(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(r:readbuf,s:mutbuf,w:mutbuf)
   capacity:usize = buffer.len(s)
   required:usize = const() {"value":1048576}
