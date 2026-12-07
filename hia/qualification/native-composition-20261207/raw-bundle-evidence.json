@@ -1,0 +1,102 @@
+{
+  "artifacts": {
+    "direct": {
+      "sha256": "40d9753e5790723ae6b9fc088bcab526b4d31135fc037e26c0045c41ae8a6c3e"
+    },
+    "selfhost": {
+      "path": "/tmp/release-finality-bundle-wire-reuse.so",
+      "receipt": "/tmp/release-finality-bundle-wire-reuse-build.json",
+      "sha256": "f45ef0e91a8310cea85f571d5409167c984faf41cce0f34425d51492375d89f6"
+    }
+  },
+  "compatibility": {
+    "certificate_json": {
+      "abi_controls_per_backend": 2,
+      "original_cases_per_backend": 36,
+      "result": "PASS",
+      "tests": 1
+    },
+    "raw_pipeline": {
+      "result": "PASS",
+      "seconds": 16.487,
+      "tests": 2
+    },
+    "subject": {
+      "result": "PASS",
+      "seconds": 4.454,
+      "tests": 2
+    },
+    "typed_bundle": {
+      "abi_controls_per_backend": 29,
+      "original_cases_per_backend": 83,
+      "result": "PASS",
+      "seconds": 46.071,
+      "tests": 1
+    }
+  },
+  "compatibility_logs": [
+    "/tmp/release-finality-subject-refactor-tests.log",
+    "/tmp/release-finality-canonical-reuse-tests.log",
+    "/tmp/release-finality-spans-reuse-tests.log",
+    "/tmp/release-finality-bundle-wrapper-tests.log"
+  ],
+  "component_manifest_fragment": "/tmp/finality_bundle_wire_includes.json",
+  "core": {
+    "blocks": 774,
+    "functions": 128,
+    "operations": 6196
+  },
+  "failed_observations": [
+    {
+      "log": "/tmp/release-finality-bundle-wire-reuse-build.log",
+      "reason": "CLI first call omitted explicit compiler flags; corrected attempt2."
+    },
+    {
+      "log": "/tmp/release-finality-canonical-reuse-tests.log",
+      "reason": "Certificate tests passed, but guessed nonexistent bundle_spans module import failed; actual raw_pipeline tests separately passed."
+    }
+  ],
+  "independent_adversarial_audit": {
+    "live_owners_after_return": 0,
+    "native_calls": 30,
+    "original_rust_cases_per_backend": 15,
+    "output_atomicity": true,
+    "path": "/tmp/finality-security-audit/frozen-raw-adversarial-observations.json",
+    "result": "PASS"
+  },
+  "independent_allocation_audit": {
+    "all_failed_status": 4,
+    "allocation_failures_per_backend": 27,
+    "live_owners_after_return": 0,
+    "native_calls": 54,
+    "output_unchanged": true,
+    "path": "/tmp/finality-security-audit/frozen-raw-wire-allocation-observations.json",
+    "result": "PASS"
+  },
+  "live_node_integrated": false,
+  "production_activation": false,
+  "raw_tests": {
+    "final_log": "/tmp/release-finality-bundle-wire-final-tests.log",
+    "hex_helper_controls_per_backend": 45,
+    "local_abi_controls_per_backend": 14,
+    "native_calls": 671,
+    "original_raw_comparisons_per_backend": 273,
+    "real_large_input_controls_selfhost": 7,
+    "result": "PASS",
+    "seconds": 68.569,
+    "skips": 0,
+    "tests": 3
+  },
+  "schema": "trnm.hia.release-finality-bundle-wire-local-evidence.v1",
+  "source_inputs": {
+    "hia/src/consensus/RELEASE_FINALITY_BUNDLE.md": "28b1399968184c717b57cc427936e2e8bc15105dcbdf587a6970376d0560ea8f",
+    "hia/src/consensus/RELEASE_FINALITY_BUNDLE_WIRE.md": "e9d64f3746b23150a892fa2f1b83d623691b9aab4bc94ba7c0425a5809df0ab6",
+    "hia/src/consensus/release_finality_bundle.hepta": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31",
+    "hia/src/consensus/release_finality_bundle_wire.hepta": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+    "hia/src/consensus/release_finality_certificate_json.hepta": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b",
+    "hia/src/consensus/release_finality_subject_json.hepta": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc",
+    "hia/tests/rust_release_finality_bundle_wire_reference.rs": "af852fb010a40eb88f8b17afc9ea253c1c6b72c63c5f32777ae2042f8a1c6992",
+    "hia/tests/test_release_finality_bundle_wire.py": "1f050d4f7f41c38fe2c5366090570944266b928af83b5d70d22846c68082fcb2"
+  },
+  "whole_chain_native": false
+}

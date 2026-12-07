@@ -12,7 +12,8 @@ This is the typed, bounded computation behind the retained
 The caller must obtain the committee and context pins independently of the
 untrusted bundle. Those pins are carried beside the presented fields in the
 private input below; proximity in a buffer does not establish their provenance.
-Canonical raw JSON admission, input custody, live Node integration, vote/lock
+The [raw entry](RELEASE_FINALITY_BUNDLE_WIRE.md) adds canonical JSON admission.
+Input custody, live Node integration, vote/lock
 ownership, storage, and activation remain separate obligations. Success carries
 the same statement facts as the retained reader. It does not establish model
 quality, retention, installation permission, independent committee operators,
@@ -20,9 +21,9 @@ or production finality.
 
 ## Composition and publication
 
-The formal component manifest imports `rfm_validate`, `rfb_verify` and
-`rfc_verify`, together with their explicitly selected canonical helpers.
-`rfb_verify` and `rfc_verify` are the original component entry bodies with a
+The formal component manifest imports `rfm_validate`, `rfb_bind` and
+`rfc_verify_phase`, together with their explicitly selected canonical helpers.
+`rfb_bind` and `rfc_verify_phase` are the original component entry bodies with a
 named callable entry; their existing `f0` interfaces remain thin HIA wrappers.
 There is no host-language success decision or alternate hash/signature route.
 

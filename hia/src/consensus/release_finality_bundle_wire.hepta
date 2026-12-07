@@ -1,0 +1,437 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_bundle_wire_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  status:u32 = call(input,output,scratch) {"function":"rfx_verify"}
+  ret(status)
+end
+fn rfx_verify(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  minimum:usize = const() {"value":35}
+  maximum:usize = const() {"value":6291488}
+  low:bool = compare.ge(n,minimum)
+  high:bool = compare.le(n,maximum)
+  valid:bool = bool.and(low,high)
+  branch valid header(input,output,scratch,n) malformed()
+block header(r_h:readbuf,o_h:mutbuf,w_h:mutbuf,n_h:usize)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  twentyfour:usize = const() {"value":24}
+  magic:u64 = call(r_h,zero) {"function":"rfv_read64"}
+  m:u64 = call(r_h,eight) {"function":"rfv_read64"}
+  c:u64 = call(r_h,sixteen) {"function":"rfv_read64"}
+  b:u64 = call(r_h,twentyfour) {"function":"rfv_read64"}
+  expected:u64 = const() {"value":3544385890921368658}
+  none:u64 = const() {"value":0}
+  cap:u64 = const() {"value":2097152}
+  magic_ok:bool = compare.eq(magic,expected)
+  ml:bool = compare.gt(m,none)
+  cl:bool = compare.gt(c,none)
+  bl:bool = compare.gt(b,none)
+  mh:bool = compare.le(m,cap)
+  ch:bool = compare.le(c,cap)
+  bh:bool = compare.le(b,cap)
+  mok:bool = bool.and(ml,mh)
+  cok:bool = bool.and(cl,ch)
+  bok:bool = bool.and(bl,bh)
+  left:bool = bool.and(magic_ok,mok)
+  right:bool = bool.and(cok,bok)
+  okay:bool = bool.and(left,right)
+  branch okay extent(r_h,o_h,w_h,n_h,m,c,b) malformed()
+block extent(r_e:readbuf,o_e:mutbuf,w_e:mutbuf,n_e:usize,m_e:u64,c_e:u64,b_e:u64)
+  overhead:u64 = const() {"value":32}
+  pair:u64 = int.add.checked(m_e,c_e)
+  bodies:u64 = int.add.checked(pair,b_e)
+  total:u64 = int.add.checked(bodies,overhead)
+  actual:u64 = int.cast(n_e) {"mode":"wrap"}
+  same:bool = compare.eq(total,actual)
+  branch same output_gate(r_e,o_e,w_e) malformed()
+block output_gate(r_o:readbuf,o_o:mutbuf,w_o:mutbuf)
+  out_n:usize = buffer.len(o_o)
+  out_min:usize = const() {"value":120}
+  room_o:bool = compare.ge(out_n,out_min)
+  branch room_o scratch_gate(r_o,o_o,w_o) output_error()
+block scratch_gate(r_w:readbuf,o_w:mutbuf,w_w:mutbuf)
+  work_n:usize = buffer.len(w_w)
+  work_min:usize = const() {"value":140800}
+  room_w:bool = compare.ge(work_n,work_min)
+  branch room_w allocate(r_w,o_w,w_w) scratch_error()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf)
+  maximum_stage:usize = const() {"value":13056}
+  stage:buffer,allocated:bool = buffer.try_new(maximum_stage)
+  branch allocated parse(r_a,o_a,w_a,stage) allocation_error(stage)
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,stage_p:buffer)
+  target:mutbuf = borrow.mut(stage_p)
+  status:u32,used:usize = call(r_p,target,w_p) {"function":"rfx_parse"}
+  _ = loan.end(target)
+  zero_p:u32 = const() {"value":0}
+  parsed:bool = compare.eq(status,zero_p)
+  branch parsed exact(o_p,w_p,stage_p,used) discard(stage_p,status)
+block exact(o_e2:mutbuf,w_e2:mutbuf,stage_e2:buffer,used_e2:usize)
+  exact_owner:buffer,exact_allocated:bool = buffer.try_new(used_e2)
+  branch exact_allocated copy(o_e2,w_e2,stage_e2,used_e2,exact_owner) allocation_second(stage_e2,exact_owner)
+block copy(o_c2:mutbuf,w_c2:mutbuf,stage_c2:buffer,used_c2:usize,exact_c2:buffer)
+  source:readbuf = borrow.read(stage_c2)
+  target_c:mutbuf = borrow.mut(exact_c2)
+  zero_c:usize = const() {"value":0}
+  _ = buffer.copy_range(target_c,source,zero_c,zero_c,used_c2)
+  _ = loan.end(target_c)
+  _ = loan.end(source)
+  _ = owner.drop(stage_c2)
+  held:readbuf = borrow.read(exact_c2)
+  answer:u32 = call(held,o_c2,w_c2) {"function":"rfu_verify"}
+  _ = loan.end(held)
+  _ = owner.drop(exact_c2)
+  ret(answer)
+block discard(stage_d:buffer,code_d:u32)
+  _ = owner.drop(stage_d)
+  ret(code_d)
+block allocation_error(stage_a:buffer)
+  _ = owner.drop(stage_a)
+  a_code:u32 = const() {"value":4}
+  ret(a_code)
+block allocation_second(stage_s:buffer,exact_s:buffer)
+  _ = owner.drop(exact_s)
+  _ = owner.drop(stage_s)
+  s_code:u32 = const() {"value":4}
+  ret(s_code)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block output_error()
+  out_code:u32 = const() {"value":2}
+  ret(out_code)
+block scratch_error()
+  scratch_code:u32 = const() {"value":3}
+  ret(scratch_code)
+end
+fn rfx_parse(input:readbuf,stage:mutbuf,scratch:mutbuf) -> (u32,usize) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,stage:mutbuf,scratch:mutbuf)
+  m_capacity:usize = const() {"value":1096}
+  committee:buffer,allocated:bool = buffer.try_new(m_capacity)
+  branch allocated committee_parse(input,stage,scratch,committee) allocation_error(committee)
+block committee_parse(r_m:readbuf,s_m:mutbuf,w_m:mutbuf,m_m:buffer)
+  raw_size_at:usize = const() {"value":8}
+  raw_size:u64 = call(r_m,raw_size_at) {"function":"rfv_read64"}
+  count:usize = int.cast(raw_size) {"mode":"wrap"}
+  start:usize = const() {"value":32}
+  finish:usize = int.add.checked(start,count)
+  parsed:mutbuf = borrow.mut(m_m)
+  status:u32,m_extent:usize = call(r_m,parsed,start,finish) {"function":"rfw_parse_span"}
+  _ = loan.end(parsed)
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(status,zero)
+  branch success initialize(r_m,s_m,w_m,m_m,m_extent,finish) committee_error(m_m,status)
+block initialize(r_i:readbuf,s_i:mutbuf,w_i:mutbuf,m_i:buffer,m_size:usize,c_start:usize)
+  zero_i:usize = const() {"value":0}
+  word:usize = const() {"value":8}
+  magic:u64 = const() {"value":3544385890887814226}
+  _magic_end:usize = call(s_i,zero_i,magic,word) {"function":"rfv_put"}
+  size_word:u64 = int.cast(m_size) {"mode":"wrap"}
+  _m_end:usize = call(s_i,word,size_word,word) {"function":"rfv_put"}
+  flags_at:usize = const() {"value":32}
+  flags:u64 = const() {"value":257}
+  reserved_at:usize = call(s_i,flags_at,flags,word) {"function":"rfv_put"}
+  reserved:u64 = const() {"value":0}
+  _head_end:usize = call(s_i,reserved_at,reserved,word) {"function":"rfv_put"}
+  m_at:usize = const() {"value":48}
+  m_held:readbuf = borrow.read(m_i)
+  _ = buffer.copy_range(s_i,m_held,m_at,zero_i,m_size)
+  _ = loan.end(m_held)
+  _ = owner.drop(m_i)
+  context_at:usize = int.add.checked(m_at,m_size)
+  raw_context_size_at:usize = const() {"value":16}
+  raw_context_size:u64 = call(r_i,raw_context_size_at) {"function":"rfv_read64"}
+  context_size:usize = int.cast(raw_context_size) {"mode":"wrap"}
+  context_end:usize = int.add.checked(c_start,context_size)
+  mode:u8 = const() {"value":0}
+  c_result:u32 = call(r_i,s_i,w_i,c_start,context_end,context_at,mode) {"function":"rfx_subject"}
+  good_status:u32 = const() {"value":0}
+  c_good:bool = compare.eq(c_result,good_status)
+  branch c_good bundle_start(r_i,s_i,w_i,m_size,context_end) failed(c_result)
+block bundle_start(r_bs:readbuf,s_bs:mutbuf,w_bs:mutbuf,m_bs:usize,p_bs:usize)
+  raw_total:usize = buffer.len(r_bs)
+  bundle_raw_size:usize = int.sub.checked(raw_total,p_bs)
+  raw_cap:usize = const() {"value":32768}
+  fits:bool = compare.le(bundle_raw_size,raw_cap)
+  branch fits bundle_allocate(r_bs,s_bs,w_bs,m_bs,p_bs,bundle_raw_size) malformed()
+block bundle_allocate(r_ba:readbuf,s_ba:mutbuf,w_ba:mutbuf,m_ba:usize,p_ba:usize,n_ba:usize)
+  raw_bundle:buffer,raw_ready:bool = buffer.try_new(n_ba)
+  branch raw_ready spans_allocate(r_ba,s_ba,w_ba,m_ba,p_ba,n_ba,raw_bundle) allocation_error(raw_bundle)
+block spans_allocate(r_sa:readbuf,s_sa:mutbuf,w_sa:mutbuf,m_sa:usize,p_sa:usize,n_sa:usize,b_sa:buffer)
+  span_bytes:usize = const() {"value":32}
+  spans:buffer,spans_ready:bool = buffer.try_new(span_bytes)
+  branch spans_ready populate(r_sa,s_sa,w_sa,m_sa,p_sa,n_sa,b_sa,spans) allocation_pair(b_sa,spans)
+block populate(r_pop:readbuf,s_pop:mutbuf,w_pop:mutbuf,m_pop:usize,p_pop:usize,n_pop:usize,b_pop:buffer,x_pop:buffer)
+  copied:mutbuf = borrow.mut(b_pop)
+  zero_pop:usize = const() {"value":0}
+  _ = buffer.copy_range(copied,r_pop,zero_pop,p_pop,n_pop)
+  _ = loan.end(copied)
+  raw_held:readbuf = borrow.read(b_pop)
+  spans_target:mutbuf = borrow.mut(x_pop)
+  spans_status:u32 = call(raw_held,spans_target,w_pop) {"function":"rfbe_extract"}
+  _ = loan.end(spans_target)
+  _ = loan.end(raw_held)
+  good_pop:u32 = const() {"value":0}
+  bad_pop:u32 = const() {"value":1}
+  span_ok:bool = compare.eq(spans_status,good_pop)
+  branch span_ok availability(s_pop,w_pop,m_pop,b_pop,x_pop) discard_pair(b_pop,x_pop,bad_pop)
+block availability(s_av:mutbuf,w_av:mutbuf,m_av:usize,b_av:buffer,x_av:buffer)
+  prefix_av:usize = const() {"value":536}
+  typed_av:usize = int.add.checked(prefix_av,m_av)
+  first_span:usize = const() {"value":0}
+  offsets_av:readbuf = borrow.read(x_av)
+  pair_av:u64 = call(offsets_av,first_span) {"function":"rfv_read64"}
+  _ = loan.end(offsets_av)
+  source_av:readbuf = borrow.read(b_av)
+  code_av:u32,count_av:usize = call(source_av,s_av,pair_av,typed_av) {"function":"rfx_certificate"}
+  _ = loan.end(source_av)
+  zero_av:u32 = const() {"value":0}
+  accepted_av:bool = compare.eq(code_av,zero_av)
+  branch accepted_av commit(s_av,w_av,m_av,b_av,x_av,count_av,typed_av) discard_pair(b_av,x_av,code_av)
+block commit(s_cv:mutbuf,w_cv:mutbuf,m_cv:usize,b_cv:buffer,x_cv:buffer,a_cv:usize,d_cv:usize)
+  vote_size:usize = const() {"value":176}
+  body_size:usize = const() {"value":80}
+  votes_size:usize = int.mul.checked(a_cv,vote_size)
+  phase_size:usize = int.add.checked(votes_size,body_size)
+  typed_cv:usize = int.add.checked(d_cv,phase_size)
+  second_span:usize = const() {"value":8}
+  offsets_cv:readbuf = borrow.read(x_cv)
+  pair_cv:u64 = call(offsets_cv,second_span) {"function":"rfv_read64"}
+  _ = loan.end(offsets_cv)
+  source_cv:readbuf = borrow.read(b_cv)
+  code_cv:u32,count_cv:usize = call(source_cv,s_cv,pair_cv,typed_cv) {"function":"rfx_certificate"}
+  _ = loan.end(source_cv)
+  zero_cv:u32 = const() {"value":0}
+  accepted_cv:bool = compare.eq(code_cv,zero_cv)
+  branch accepted_cv context(s_cv,w_cv,m_cv,b_cv,x_cv,a_cv,count_cv) discard_pair(b_cv,x_cv,code_cv)
+block context(s_ctx:mutbuf,w_ctx:mutbuf,m_ctx:usize,b_ctx:buffer,x_ctx:buffer,a_ctx:usize,c_ctx:usize)
+  span_at:usize = const() {"value":16}
+  offsets_ctx:readbuf = borrow.read(x_ctx)
+  pair_ctx:u64 = call(offsets_ctx,span_at) {"function":"rfv_read64"}
+  _ = loan.end(offsets_ctx)
+  mask_ctx:u64 = const() {"value":4294967295}
+  shift_ctx:u64 = const() {"value":32}
+  low_ctx:u64 = bit.and(pair_ctx,mask_ctx)
+  high_ctx:u64 = int.shr.checked(pair_ctx,shift_ctx)
+  start_ctx:usize = int.cast(low_ctx) {"mode":"wrap"}
+  size_ctx:usize = int.cast(high_ctx) {"mode":"wrap"}
+  end_ctx:usize = int.add.checked(start_ctx,size_ctx)
+  prefix_ctx:usize = const() {"value":192}
+  typed_ctx:usize = int.add.checked(prefix_ctx,m_ctx)
+  mode_ctx:u8 = const() {"value":0}
+  source_ctx:readbuf = borrow.read(b_ctx)
+  code_ctx:u32 = call(source_ctx,s_ctx,w_ctx,start_ctx,end_ctx,typed_ctx,mode_ctx) {"function":"rfx_subject"}
+  _ = loan.end(source_ctx)
+  zero_ctx:u32 = const() {"value":0}
+  accepted_ctx:bool = compare.eq(code_ctx,zero_ctx)
+  branch accepted_ctx statement(s_ctx,w_ctx,m_ctx,b_ctx,x_ctx,a_ctx,c_ctx) discard_pair(b_ctx,x_ctx,code_ctx)
+block statement(s_stmt:mutbuf,w_stmt:mutbuf,m_stmt:usize,b_stmt:buffer,x_stmt:buffer,a_stmt:usize,c_stmt:usize)
+  span_at_stmt:usize = const() {"value":24}
+  offsets_stmt:readbuf = borrow.read(x_stmt)
+  pair_stmt:u64 = call(offsets_stmt,span_at_stmt) {"function":"rfv_read64"}
+  _ = loan.end(offsets_stmt)
+  mask_stmt:u64 = const() {"value":4294967295}
+  shift_stmt:u64 = const() {"value":32}
+  low_stmt:u64 = bit.and(pair_stmt,mask_stmt)
+  high_stmt:u64 = int.shr.checked(pair_stmt,shift_stmt)
+  start_stmt:usize = int.cast(low_stmt) {"mode":"wrap"}
+  size_stmt:usize = int.cast(high_stmt) {"mode":"wrap"}
+  end_stmt:usize = int.add.checked(start_stmt,size_stmt)
+  prefix_stmt:usize = const() {"value":336}
+  typed_stmt:usize = int.add.checked(prefix_stmt,m_stmt)
+  mode_stmt:u8 = const() {"value":1}
+  source_stmt:readbuf = borrow.read(b_stmt)
+  code_stmt:u32 = call(source_stmt,s_stmt,w_stmt,start_stmt,end_stmt,typed_stmt,mode_stmt) {"function":"rfx_subject"}
+  _ = loan.end(source_stmt)
+  zero_stmt:u32 = const() {"value":0}
+  accepted_stmt:bool = compare.eq(code_stmt,zero_stmt)
+  branch accepted_stmt publish_size(s_stmt,m_stmt,b_stmt,x_stmt,a_stmt,c_stmt) discard_pair(b_stmt,x_stmt,code_stmt)
+block publish_size(s_ps:mutbuf,m_ps:usize,b_ps:buffer,x_ps:buffer,a_ps:usize,c_ps:usize)
+  _ = owner.drop(x_ps)
+  _ = owner.drop(b_ps)
+  a_at:usize = const() {"value":16}
+  word_ps:usize = const() {"value":8}
+  a_u64:u64 = int.cast(a_ps) {"mode":"wrap"}
+  c_u64:u64 = int.cast(c_ps) {"mode":"wrap"}
+  c_at_ps:usize = call(s_ps,a_at,a_u64,word_ps) {"function":"rfv_put"}
+  _after_counts:usize = call(s_ps,c_at_ps,c_u64,word_ps) {"function":"rfv_put"}
+  header_ps:usize = const() {"value":696}
+  vote_ps:usize = const() {"value":176}
+  counts:usize = int.add.checked(a_ps,c_ps)
+  vote_bytes:usize = int.mul.checked(counts,vote_ps)
+  prefix_ps:usize = int.add.checked(header_ps,m_ps)
+  total_ps:usize = int.add.checked(prefix_ps,vote_bytes)
+  success_ps:u32 = const() {"value":0}
+  ret(success_ps,total_ps)
+block allocation_error(owner_a:buffer)
+  _ = owner.drop(owner_a)
+  no_allocation:u32 = const() {"value":4}
+  jump failed(no_allocation)
+block allocation_pair(owner_ap:buffer,spans_ap:buffer)
+  no_pair:u32 = const() {"value":4}
+  jump discard_pair(owner_ap,spans_ap,no_pair)
+block discard_pair(owner_dp:buffer,spans_dp:buffer,status_dp:u32)
+  _ = owner.drop(spans_dp)
+  _ = owner.drop(owner_dp)
+  jump failed(status_dp)
+block committee_error(owner_ce:buffer,status_ce:u32)
+  _ = owner.drop(owner_ce)
+  jump failed(status_ce)
+block malformed()
+  bad:u32 = const() {"value":1}
+  jump failed(bad)
+block failed(code_f:u32)
+  no_length:usize = const() {"value":0}
+  ret(code_f,no_length)
+end
+fn rfx_subject(input:readbuf,stage:mutbuf,scratch:mutbuf,start:usize,end:usize,destination:usize,mode:u8) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,stage:mutbuf,scratch:mutbuf,start:usize,end:usize,destination:usize,mode:u8)
+  raw:usize = int.sub.wrap(end,start)
+  cap:usize = const() {"value":768}
+  limit:usize = buffer.len(input)
+  ordered:bool = compare.le(start,end)
+  bounded:bool = compare.le(end,limit)
+  small:bool = compare.le(raw,cap)
+  inside:bool = bool.and(ordered,bounded)
+  usable:bool = bool.and(inside,small)
+  branch usable allocate(input,stage,scratch,start,raw,destination,mode) malformed()
+block allocate(r_a:readbuf,s_a:mutbuf,w_a:mutbuf,at_a:usize,n_a:usize,d_a:usize,m_a:u8)
+  one:usize = const() {"value":1}
+  full:usize = int.add.checked(n_a,one)
+  owned:buffer,allocated:bool = buffer.try_new(full)
+  branch allocated allocate_result(r_a,s_a,w_a,at_a,n_a,d_a,m_a,owned) allocation_error(owned)
+block allocate_result(r_ar:readbuf,s_ar:mutbuf,w_ar:mutbuf,at_ar:usize,n_ar:usize,d_ar:usize,m_ar:u8,owned_ar:buffer)
+  result_bytes:usize = const() {"value":201}
+  result:buffer,result_allocated:bool = buffer.try_new(result_bytes)
+  branch result_allocated populate(r_ar,s_ar,w_ar,at_ar,n_ar,d_ar,m_ar,owned_ar,result) allocation_second(owned_ar,result)
+block populate(r_p:readbuf,s_p:mutbuf,w_p:mutbuf,at_p:usize,n_p:usize,d_p:usize,m_p:u8,owned_p:buffer,result_p:buffer)
+  loan:mutbuf = borrow.mut(owned_p)
+  zero:usize = const() {"value":0}
+  one_p:usize = const() {"value":1}
+  _ = buffer.store(loan,zero,m_p)
+  _ = buffer.copy_range(loan,r_p,one_p,at_p,n_p)
+  _ = loan.end(loan)
+  held:readbuf = borrow.read(owned_p)
+  output:mutbuf = borrow.mut(result_p)
+  status:u32 = call(held,output,w_p) {"function":"rfsj_project_subject"}
+  _ = loan.end(output)
+  _ = loan.end(held)
+  _ = owner.drop(owned_p)
+  okay:u32 = const() {"value":0}
+  accepted:bool = compare.eq(status,okay)
+  branch accepted publish(s_p,d_p,m_p,result_p) parse_error(result_p)
+block publish(s_o:mutbuf,d_o:usize,m_o:u8,result_o:buffer)
+  source:readbuf = borrow.read(result_o)
+  one_o:usize = const() {"value":1}
+  context_size:usize = const() {"value":144}
+  statement_size:usize = const() {"value":200}
+  statement_mode:u8 = const() {"value":1}
+  is_statement:bool = compare.eq(m_o,statement_mode)
+  bytes:usize = select(is_statement,statement_size,context_size)
+  _ = buffer.copy_range(s_o,source,d_o,one_o,bytes)
+  zero_o:usize = const() {"value":0}
+  presence:u8 = buffer.load(source,zero_o)
+  _ = loan.end(source)
+  _ = owner.drop(result_o)
+  branch is_statement flag(s_o,presence) success()
+block flag(s_f:mutbuf,presence_f:u8)
+  flag_at:usize = const() {"value":34}
+  _ = buffer.store(s_f,flag_at,presence_f)
+  jump success()
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block parse_error(result_bad:buffer)
+  _ = owner.drop(result_bad)
+  bad_result:u32 = const() {"value":1}
+  ret(bad_result)
+block allocation_error(owned_bad:buffer)
+  _ = owner.drop(owned_bad)
+  no_result:u32 = const() {"value":4}
+  ret(no_result)
+block allocation_second(owned_second:buffer,result_second:buffer)
+  _ = owner.drop(result_second)
+  _ = owner.drop(owned_second)
+  no_second:u32 = const() {"value":4}
+  ret(no_second)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
+fn rfx_certificate(input:readbuf,stage:mutbuf,pair:u64,destination:usize) -> (u32,usize) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,stage:mutbuf,pair:u64,destination:usize)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  offset64:u64 = bit.and(pair,mask)
+  length64:u64 = int.shr.checked(pair,shift)
+  first:usize = int.cast(offset64) {"mode":"wrap"}
+  size:usize = int.cast(length64) {"mode":"wrap"}
+  last:usize = int.add.checked(first,size)
+  total:usize = buffer.len(input)
+  zero:usize = const() {"value":0}
+  nonempty:bool = compare.gt(size,zero)
+  bounded:bool = compare.le(last,total)
+  valid:bool = bool.and(nonempty,bounded)
+  branch valid allocate(input,stage,first,size,destination) malformed()
+block allocate(r_a:readbuf,s_a:mutbuf,at_a:usize,n_a:usize,d_a:usize)
+  raw:buffer,allocated:bool = buffer.try_new(n_a)
+  branch allocated result_allocate(r_a,s_a,at_a,n_a,d_a,raw) allocation_error(raw)
+block result_allocate(r_ra:readbuf,s_ra:mutbuf,at_ra:usize,n_ra:usize,d_ra:usize,raw_ra:buffer)
+  result_size:usize = const() {"value":5720}
+  result:buffer,result_allocated:bool = buffer.try_new(result_size)
+  branch result_allocated parse(r_ra,s_ra,at_ra,n_ra,d_ra,raw_ra,result) allocation_pair(raw_ra,result)
+block parse(r_p:readbuf,s_p:mutbuf,at_p:usize,n_p:usize,d_p:usize,raw_p:buffer,result_p:buffer)
+  target:mutbuf = borrow.mut(raw_p)
+  start:usize = const() {"value":0}
+  _ = buffer.copy_range(target,r_p,start,at_p,n_p)
+  _ = loan.end(target)
+  held:readbuf = borrow.read(raw_p)
+  projected:mutbuf = borrow.mut(result_p)
+  used:usize = call(held,projected,n_p) {"function":"rcj_parse"}
+  _ = loan.end(projected)
+  _ = loan.end(held)
+  _ = owner.drop(raw_p)
+  none:usize = const() {"value":0}
+  good:bool = compare.ne(used,none)
+  branch good capacity(s_p,d_p,result_p,used) parse_error(result_p)
+block capacity(s_c:mutbuf,d_c:usize,result_c:buffer,used_c:usize)
+  output_size:usize = buffer.len(s_c)
+  overhead:usize = const() {"value":8}
+  bytes_c:usize = int.sub.checked(used_c,overhead)
+  remaining:usize = int.sub.wrap(output_size,d_c)
+  start_ok:bool = compare.le(d_c,output_size)
+  fits:bool = compare.le(bytes_c,remaining)
+  room:bool = bool.and(start_ok,fits)
+  branch room publish(s_c,d_c,result_c,bytes_c) parse_error(result_c)
+block publish(s_o:mutbuf,d_o:usize,result_o:buffer,bytes_o:usize)
+  source:readbuf = borrow.read(result_o)
+  count_at:usize = const() {"value":0}
+  data_at:usize = const() {"value":8}
+  count64:u64 = call(source,count_at) {"function":"rfv_read64"}
+  count:usize = int.cast(count64) {"mode":"wrap"}
+  _ = buffer.copy_range(s_o,source,d_o,data_at,bytes_o)
+  _ = loan.end(source)
+  _ = owner.drop(result_o)
+  success:u32 = const() {"value":0}
+  ret(success,count)
+block parse_error(result_bad:buffer)
+  _ = owner.drop(result_bad)
+  jump malformed()
+block allocation_error(raw_bad:buffer)
+  _ = owner.drop(raw_bad)
+  allocation_status:u32 = const() {"value":4}
+  jump failed(allocation_status)
+block allocation_pair(raw_pair:buffer,result_pair:buffer)
+  _ = owner.drop(result_pair)
+  _ = owner.drop(raw_pair)
+  pair_status:u32 = const() {"value":4}
+  jump failed(pair_status)
+block malformed()
+  bad:u32 = const() {"value":1}
+  jump failed(bad)
+block failed(status_f:u32)
+  no_count:usize = const() {"value":0}
+  ret(status_f,no_count)
+end

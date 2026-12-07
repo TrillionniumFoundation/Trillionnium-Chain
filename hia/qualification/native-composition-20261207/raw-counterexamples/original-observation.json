@@ -1,0 +1,75 @@
+{
+  "original_source_sha256": "5a70f3985c511a5bec6b107e9184ea5f5a6f533aa4be647b9ced23be0b7232df",
+  "test_generator_sha256": "a8aa6589a17f1a0534e87d6a68d771c6c5c447df90eda6388b615cf1a7b58d37",
+  "combined_source_sha256": "9d67d6db4274f2a555a133cf0c1d3d8b808b7f6d0c29fbb19cd2f8cd670dea71",
+  "dependency_sha256": {
+    "hex": "dc5c09bd83920cc7cf13b0e94712d1ba3d4425a57bbbbb9aae63e0307f78e369",
+    "serde_json": "708dbd565b2d93553bc57cd5dc30a769efd5e2325ba70ff2257b0dd33bdea026",
+    "sha2": "87ea045d8861ccfa95726225bf16d22efc8102f1ae02056163cab51328744a76",
+    "trnm_crypto_primitives": "468f72cdd5a3be98abe5adc44ecaa258d1383bae53887b07452b281f9f665d6e"
+  },
+  "oracle_sha256": "505ee9c3e77baf9fbdd157f4a8dc6b22a5be097edf7b9c45896c7a0f51ba4429",
+  "oracle_stdout_sha256": "8d7335ddda7ab214cff4bbe6fd6b8203cae98852798e1326f661c5e3d0f9154b",
+  "original_cases": [
+    {
+      "label": "valid",
+      "original_status": 0
+    },
+    {
+      "label": "swap_whole_phases",
+      "original_status": 20
+    },
+    {
+      "label": "enclosing_phase_alias",
+      "original_status": 20
+    },
+    {
+      "label": "nested_phase_alias",
+      "original_status": 20
+    },
+    {
+      "label": "enclosing_wrong_resigned",
+      "original_status": 20
+    },
+    {
+      "label": "nested_wrong_resigned",
+      "original_status": 20
+    },
+    {
+      "label": "independent_commit",
+      "original_status": 20
+    },
+    {
+      "label": "replacement_valid_committee",
+      "original_status": 18
+    },
+    {
+      "label": "invalid_outer_shape",
+      "original_status": 25
+    },
+    {
+      "label": "invalid_availability_shape",
+      "original_status": 25
+    },
+    {
+      "label": "invalid_presented_context",
+      "original_status": 18
+    },
+    {
+      "label": "invalid_statement_shape",
+      "original_status": 25
+    },
+    {
+      "label": "invalid_commit_signature_shape",
+      "original_status": 22
+    },
+    {
+      "label": "committee_borrows_context_tail",
+      "original_status": 24
+    },
+    {
+      "label": "context_borrows_bundle_tail",
+      "original_status": 24
+    }
+  ]
+}

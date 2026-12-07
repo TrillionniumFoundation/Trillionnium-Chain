@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-bundle-wire",
+      "node_integration_complete": false,
+      "scope": "One native entry admits three original raw canonical documents, derives committee/context/statement identities, verifies both actual signature phases, and atomically publishes the full result. All grammar is reused from existing canonical leaves and every document span is isolated. Original Rust acceptance and successful 120-byte output match; raw failure subcategories use the documented local code. Independent provenance, file custody, live Node and durable activation remain open.",
+      "source": "hia/src/consensus/release_finality_bundle_wire.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_bundle_wire_reference.rs",
+        "hia/tests/test_release_finality_bundle_wire.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-committee-wire",
       "node_integration_complete": false,
       "scope": "Strict original raw canonical committee JSON admission, exact document-span isolation, native key/quorum checks and original committee identity derivation with atomic 88-byte output. Original Rust acceptance and successful values are matched; raw syntax and encoding failures use the documented local rejection code. Independent pin provenance, live Node authority and durable activation remain open.",
@@ -6095,7 +6106,8 @@
         "consensus/release-finality-pair",
         "consensus/release-finality-raw-prepare",
         "consensus/release-finality-bundle",
-        "consensus/release-finality-committee-wire"
+        "consensus/release-finality-committee-wire",
+        "consensus/release-finality-bundle-wire"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

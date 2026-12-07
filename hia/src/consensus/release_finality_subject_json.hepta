@@ -4,7 +4,6 @@ block entry(r:readbuf,o:mutbuf,w:mutbuf)
   status:u32 = call(r,o,w) {"function":"rfsj_project_subject"}
   ret(status)
 end
-
 fn rfsj_project_subject(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
@@ -342,10 +341,38 @@ end
 
 fn rfsj_hash(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
-  width:usize = const() {"value":66}
-  end0:usize = int.add.wrap(p,width)
-  room:bool = compare.le(end0,n)
-  branch room quotes(r,w,p,end0,out) bad()
+  count:usize = const() {"value":32}
+  accepted:bool,after:usize = call(r,w,p,n,out,count) {"function":"rfsj_hex"}
+  ret(accepted,after)
+end
+
+fn rfsj_hex(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize,count:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize,count:usize)
+  hash_size:usize = const() {"value":32}
+  signature_size:usize = const() {"value":64}
+  hash:bool = compare.eq(count,hash_size)
+  signature:bool = compare.eq(count,signature_size)
+  admitted:bool = bool.or(hash,signature)
+  branch admitted capacity(r,w,p,n,out,count) bad()
+block capacity(cr:readbuf,cw:mutbuf,cp:usize,cn:usize,co:usize,cc:usize)
+  two:usize = const() {"value":2}
+  hex_width:usize = int.mul.checked(cc,two)
+  width:usize = int.add.checked(hex_width,two)
+  end0:usize = int.add.wrap(cp,width)
+  rlen:usize = buffer.len(cr)
+  wlen:usize = buffer.len(cw)
+  input_start:bool = compare.le(cp,cn)
+  input_end:bool = compare.le(cn,rlen)
+  output_start:bool = compare.le(co,wlen)
+  input_left:usize = int.sub.wrap(cn,cp)
+  output_left:usize = int.sub.wrap(wlen,co)
+  input_fits:bool = compare.ge(input_left,width)
+  output_fits:bool = compare.ge(output_left,cc)
+  source_domain:bool = bool.and(input_start,input_end)
+  source_room:bool = bool.and(source_domain,input_fits)
+  target_room:bool = bool.and(output_start,output_fits)
+  room:bool = bool.and(source_room,target_room)
+  branch room quotes(cr,cw,cp,end0,co) bad()
 block quotes(qr:readbuf,qw:mutbuf,qp:usize,qe:usize,qo:usize)
   quote:u8 = const() {"value":34}
   one:usize = const() {"value":1}

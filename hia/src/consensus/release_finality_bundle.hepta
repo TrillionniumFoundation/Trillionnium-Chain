@@ -1,6 +1,11 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_bundle_v1
 fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  status:u32 = call(input,output,scratch) {"function":"rfu_verify"}
+  ret(status)
+end
+fn rfu_verify(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
   total:usize = buffer.len(input)
   minimum:usize = const() {"value":768}
   maximum:usize = const() {"value":13056}
