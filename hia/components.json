@@ -1,5 +1,91 @@
 {
   "includes": {
+    "src/service_settlement/generation_replay_dispatch_v2.hepta": [
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_read_u32",
+          "gev2_prepare_id",
+          "gev2_span",
+          "gev2_validate"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta",
+        "functions": [
+          "grv_verified"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta",
+        "functions": [
+          "grs_settlement"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta",
+        "functions": [
+          "grpay_payment"
+        ]
+      }
+    ],
     "src/consensus/release_finality_bundle.hepta": [
       {
         "source": "src/consensus/release_finality_bindings.hepta",

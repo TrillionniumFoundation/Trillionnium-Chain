@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "service-settlement/generation-replay-dispatch-v2",
+      "node_integration_complete": false,
+      "scope": "Single native dispatcher decodes actual raw Borsh Generation Journal V2 events, preserves all eight projected state bits, invokes the unchanged original reducers and returns candidate spans in the immutable request coordinate domain. Continuous original-reference histories and actual allocation failure paths are verified. Caller-supplied record projections remain inputs; durable SQLite ownership, trusted provenance and complete Node recovery remain open.",
+      "source": "hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_dispatch_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-bundle",
       "node_integration_complete": false,
       "scope": "Single native typed committee, context and statement identity derivation followed by availability and commit signature/threshold verification and atomic publication. All internal trust comparisons consume native results from the same immutable request. Raw JSON, external pin provenance, live Node and durable finality/activation authority remain open.",
@@ -5820,7 +5831,8 @@
         "service-settlement/task-operation-binding-v2",
         "service-settlement/read-only-store-uri",
         "service-settlement/generation-native-suffix-v2",
-        "service-settlement/generation-native-lifecycle-v2"
+        "service-settlement/generation-native-lifecycle-v2",
+        "service-settlement/generation-replay-dispatch-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
