@@ -1,0 +1,155 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-s",
+    "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/libtorrent_interop_runner_v1.py",
+    "--native",
+    "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+    "--output",
+    "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop"
+  ],
+  "artifacts": [
+    {
+      "bytes": 148,
+      "path": "attempt02-interop/export/cell.cbm2",
+      "sha256": "fb7a1b51cbf31944ae9d59fbe84d40b49caafb30c0698212376b58fc1107700f"
+    },
+    {
+      "bytes": 155,
+      "path": "attempt02-interop/export/cell.info",
+      "sha256": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006"
+    },
+    {
+      "bytes": 347,
+      "path": "attempt02-interop/export/cell.tcm1",
+      "sha256": "60c74366fbef94a41886645a4bfd91cf000eea340c88877a03952c75f0c588fc"
+    },
+    {
+      "bytes": 314,
+      "path": "attempt02-interop/export/cell.torrent",
+      "sha256": "d1eb4fcbcd9bae421d6b3150fbf2360a4ec72a0872fe019a77e53f249dcf8547"
+    },
+    {
+      "bytes": 1363,
+      "path": "attempt02-interop/export/fixture.json",
+      "sha256": "dc501ef5791d131018165fb1a9de4affc1e836450be2fae4f2b8d6a69e9e450a"
+    },
+    {
+      "bytes": 8388860,
+      "path": "attempt02-interop/export/payload/cell.bin",
+      "sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4"
+    },
+    {
+      "bytes": 0,
+      "path": "attempt02-interop/export.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1368,
+      "path": "attempt02-interop/export.stdout.log",
+      "sha256": "c586eb636e156745b2b6f9c0886fef5ff98648ce6b335965400a6f8d4e770e4b"
+    },
+    {
+      "bytes": 3337,
+      "path": "attempt02-interop/result.json",
+      "sha256": "71bcfb4eb2180367d2b97709550c7b44a3d1f5ce2cbec43b81400e1883b4abe4"
+    },
+    {
+      "bytes": 5050,
+      "path": "attempt02-interop/third-party-events.jsonl",
+      "sha256": "d5c56d35b45c5a314dac985ba5c973aeb5b67f2fda502a066a2e5c91598d2663"
+    }
+  ],
+  "elapsed_seconds": 1.5992066808976233,
+  "end_unix_seconds": 1796660216.997972,
+  "exit_code": 1,
+  "lock_unchanged": true,
+  "native_elf_unchanged": true,
+  "result": {
+    "cases": [
+      {
+        "case": "native_to_libtorrent",
+        "outcome": "NOT_EXECUTED",
+        "passed": false,
+        "reason": "suite prerequisite or original suite deadline failed"
+      },
+      {
+        "case": "libtorrent_to_native",
+        "outcome": "NOT_EXECUTED",
+        "passed": false,
+        "reason": "suite prerequisite or original suite deadline failed"
+      },
+      {
+        "case": "wrong_torrent_refused",
+        "outcome": "NOT_EXECUTED",
+        "passed": false,
+        "reason": "suite prerequisite or original suite deadline failed"
+      }
+    ],
+    "identities_after": {
+      "module_sha256": "fa4d406a3e3fc0cd583c30e669ded7119dc6dd3e2df78adc469a09cc0de751e4",
+      "native_sha256": "7bc4724f038d2634e37ab2ced96ffdfd498e10a80faa641e0c725ab87959ab27"
+    },
+    "identities_before": {
+      "module_sha256": "fa4d406a3e3fc0cd583c30e669ded7119dc6dd3e2df78adc469a09cc0de751e4",
+      "native_sha256": "7bc4724f038d2634e37ab2ced96ffdfd498e10a80faa641e0c725ab87959ab27"
+    },
+    "identity": {
+      "chunks": [
+        {
+          "bytes": 4194304,
+          "index": 0,
+          "sha256": "e7b73609f510e02ab77bda5ea11065f167a28b017abeea68df5a8312e35e939d"
+        },
+        {
+          "bytes": 4194304,
+          "index": 1,
+          "sha256": "de780fa1eb6e0e3b602d117f8825b0d1a467c0222b3be85ebb3e9c23581a7882"
+        },
+        {
+          "bytes": 252,
+          "index": 2,
+          "sha256": "4b6451b71b9609013d3c064a14d4b552f5397bb3dd1ba9cc661e30b7ed84e877"
+        }
+      ],
+      "full_v2_info_hash": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006",
+      "manifest_encoding_sha256": "60c74366fbef94a41886645a4bfd91cf000eea340c88877a03952c75f0c588fc",
+      "manifest_id": "a324fbe99b7d537abbb2de70c08ff7a77aefff55f4603463a2cf50829b55575e",
+      "mapping_id": "9aaf9c80c116e0938a35146bcbfb9c59eb788a8adb37d1952baed7b56619e19f",
+      "metainfo_sha256": "d1eb4fcbcd9bae421d6b3150fbf2360a4ec72a0872fe019a77e53f249dcf8547",
+      "original_chunk_bytes": 4194304,
+      "payload_bytes": 8388860,
+      "payload_sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4",
+      "pieces_root": "8e6df1a8bfa5e2a38d2a4b3d01af633ef3d29e4921d784acb1703d7ea3677c9c",
+      "release_plan_commitment": "d1fb0e1261c1a529b5f1650536540dcb902a460f30002e39938c7b4f43720ce9e56c54b7277713434a69d694f93b2cf591cf99a76dbe4d090fe34d3e3d96309c",
+      "tensor_contract": "0cb2b44df1e35da89a277b4b764946fee9dc40141fb63f9ac0fb2dc0ff4d8a12"
+    },
+    "native_commands": [
+      {
+        "argv": [
+          "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+          "export",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop/export"
+        ],
+        "end_unix_seconds": 1796660216.795263,
+        "ended_monotonic": 3685978.451058053,
+        "exit_code": 0,
+        "label": "export",
+        "start_unix_seconds": 1796660215.5294206,
+        "started_monotonic": 3685977.18521474,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1368,
+        "stdout_sha256": "c586eb636e156745b2b6f9c0886fef5ff98648ce6b335965400a6f8d4e770e4b"
+      }
+    ],
+    "passed": false,
+    "production_activation": false,
+    "qualification": "HOLD_NO_GO",
+    "schema": "trnm-libtorrent-native-interop-v1"
+  },
+  "source_unchanged": true,
+  "start_unix_seconds": 1796660215.3987641,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,55 @@
+{
+  "added_inventory_paths": [
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs"
+  ],
+  "before_guards": [
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py",
+        "--root",
+        "/home/qq/chain-closure-7dcacf/bt-interop"
+      ],
+      "elapsed_seconds": 0.054473364260047674,
+      "exit_code": 2,
+      "label": "current-source-before-rebind",
+      "stderr_sha256": "3c0b59601ea380ef00b60bacd03f3f38e107dd1a94a07dbf2422c75a98a27915",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.09350301790982485,
+      "exit_code": 1,
+      "label": "inventory-before-refresh",
+      "stderr_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_blob_map_sha256": "150d4796a0fd4227fab93f84da45c39ef6a087c0ff7689b2ab2388fd33e608f1",
+  "frozen_inputs_unchanged": true,
+  "map_sha256": "354059ddb8b94877bd38569adeb5074ac30c7ebc60d16b645ae15c216c88dcdb",
+  "native_tested_source_unchanged": true,
+  "qualification_unchanged": true,
+  "refresh": {
+    "argv": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py"
+    ],
+    "elapsed_seconds": 0.06104871118441224,
+    "exit_code": 0,
+    "label": "inventory-refresh",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+  },
+  "schema": "trnm-libtorrent-current-source-rebind-v1",
+  "updated_current_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer/libtorrent_runner.py",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ]
+}

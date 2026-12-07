@@ -1,0 +1,16 @@
+{
+  "label": "attempt01-rustfmt",
+  "argv": [
+    "/home/qq/.cargo/bin/rustfmt",
+    "+1.95.0",
+    "--edition",
+    "2021",
+    "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs"
+  ],
+  "start_unix_seconds": 1796660024.6012666,
+  "end_unix_seconds": 1796660024.6925125,
+  "elapsed_seconds": 0.09124797815456986,
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

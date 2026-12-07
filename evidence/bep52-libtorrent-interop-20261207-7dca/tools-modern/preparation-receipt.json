@@ -1,0 +1,88 @@
+{
+  "global_install": false,
+  "native_code_changed": false,
+  "peer_sessions_started": 0,
+  "records": [
+    {
+      "actual_bytes": 35668434,
+      "actual_sha256": "6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182",
+      "end_unix_seconds": 1796660821.78609,
+      "expected_bytes": 35668434,
+      "expected_sha256": "6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182",
+      "kind": "download",
+      "name": "cpython-3.13.18+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "publisher_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.13.18%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "start_unix_seconds": 1796660802.463114
+    },
+    {
+      "actual_bytes": 6251752,
+      "actual_sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+      "end_unix_seconds": 1796660828.81413,
+      "expected_bytes": 6251752,
+      "expected_sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+      "kind": "download",
+      "name": "libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "publisher_url": "https://files.pythonhosted.org/packages/ed/7e/b6a3cf2ffa14b50d1642dfa0300ec3171f5aeca207e30e37a69c987029d5/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "start_unix_seconds": 1796660822.2981536
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-I",
+        "-c",
+        "import json,platform,sys;print(json.dumps({'version':sys.version,'executable':sys.executable,'platform':platform.platform()}))"
+      ],
+      "end_unix_seconds": 1796660828.8991308,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "standalone-python-identity",
+      "start_unix_seconds": 1796660828.814742,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "216fc2adf54c3568421acccaffc3f8a56e488c468b329f5fcf616699c65f864f"
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "install",
+        "--no-input",
+        "--no-deps",
+        "--no-index",
+        "--no-cache-dir",
+        "--no-compile",
+        "--target",
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/libtorrent-2.0.13",
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/downloads/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      ],
+      "end_unix_seconds": 1796660829.6977713,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "pip-install-frozen-wheel",
+      "start_unix_seconds": 1796660828.899372,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0bc13e1e4f5afb355a2f51a90cfbba5774fc35f51e97c2febdbfccb0ff950f58"
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-s",
+        "-c",
+        "import json,libtorrent as lt,sys;print(json.dumps({'version':lt.version,'module':lt.__file__,'python':sys.version,'flag_pad_file':getattr(lt.file_storage,'flag_pad_file',None)}))"
+      ],
+      "end_unix_seconds": 1796660829.7146182,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "modern-libtorrent-import",
+      "start_unix_seconds": 1796660829.697998,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e604f97e7638cf5a7ef8d2da0e39daf16443aed4d4361c4c9027551e32a43ee6"
+    }
+  ],
+  "schema": "trnm-libtorrent-modern-tools-v1",
+  "status": "READY_NOT_INTEROPERABILITY_TESTED",
+  "task_prefix": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools"
+}

@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "c215834d6e1ef890229e816a625c4cd6d712f9b6023516697e01c757bbc87537"
-EXPECTED_CURRENT_BLOBS_SHA256 = "4073424a633f7ca00f0bd06361bdc2f3d0a7df3ec0476aab6884bc9f5b943331"
+EXPECTED_MAP_SHA256 = "354059ddb8b94877bd38569adeb5074ac30c7ebc60d16b645ae15c216c88dcdb"
+EXPECTED_CURRENT_BLOBS_SHA256 = "150d4796a0fd4227fab93f84da45c39ef6a087c0ff7689b2ab2388fd33e608f1"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -130,6 +130,8 @@ EXPECTED_ADDED_PATHS = frozenset((
     "scripts/ci/test_cpq1_current_gate.py",
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer/libtorrent_runner.py",
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",

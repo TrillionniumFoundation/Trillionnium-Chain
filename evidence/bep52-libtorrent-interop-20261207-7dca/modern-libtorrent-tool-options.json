@@ -1,0 +1,51 @@
+{
+  "pypi": {
+    "2.0.13": {
+      "metadata_sha256": "817923a16309b9ec417d75aff1e746c3929356dee1add81821c5f3777117b43a",
+      "metadata_url": "https://pypi.org/pypi/libtorrent/2.0.13/json",
+      "wheel_candidates": [
+        {
+          "filename": "libtorrent-2.0.13-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "68b5c849f54b18d9be8d186d9c84e29b0c2927664ad19353742c10373a12ca9e",
+          "size": 6251517,
+          "upload_time_iso_8601": "2026-06-08T21:16:41.061209Z",
+          "url": "https://files.pythonhosted.org/packages/2c/e9/70cdb9c2da61252cf5fad8ab36165887835c4f6a112c1a9647d8d4e0c91d/libtorrent-2.0.13-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        },
+        {
+          "filename": "libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+          "size": 6251752,
+          "upload_time_iso_8601": "2026-06-08T21:16:57.319837Z",
+          "url": "https://files.pythonhosted.org/packages/ed/7e/b6a3cf2ffa14b50d1642dfa0300ec3171f5aeca207e30e37a69c987029d5/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        }
+      ]
+    },
+    "2.1.3": {
+      "metadata_sha256": "7f60bd3de059a7411cbfbce7c1c45c915ef78d44d64c6734da521cbec6d100aa",
+      "metadata_url": "https://pypi.org/pypi/libtorrent/2.1.3/json",
+      "wheel_candidates": [
+        {
+          "filename": "libtorrent-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "ab98faefe0d2be0517767264099dec2baeee3814e2c87fa81bc9da510f0a7fc7",
+          "size": 8312623,
+          "upload_time_iso_8601": "2026-11-23T20:51:37.984224Z",
+          "url": "https://files.pythonhosted.org/packages/7a/e0/1bd6a396c2aabd7e46b0178f796677aa1063dab20427dc4c384e94268a9a/libtorrent-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        },
+        {
+          "filename": "libtorrent-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "eabedd26b6b340c72fb14d8dbad27a3b45bfc4abdb44a35d4f70455e28222fa7",
+          "size": 8312481,
+          "upload_time_iso_8601": "2026-11-23T20:51:55.685410Z",
+          "url": "https://files.pythonhosted.org/packages/f3/4f/64c0e3bd3f03bb48bef8d6f1f0b0a8447ca8f9b20edb6a5a1a2df917a85d/libtorrent-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        }
+      ]
+    }
+  },
+  "python_candidates": {
+    "conda": null,
+    "python3.12": null,
+    "python3.13": null,
+    "python3.14": "/usr/bin/python3.14",
+    "uv": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "code": "\nimport hashlib,json,pathlib,libtorrent as lt\nroot=pathlib.Path('/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop/export')\nexpected=json.loads((root/'fixture.json').read_text())\ndata=(root/'cell.torrent').read_bytes(); info=lt.torrent_info(str(root/'cell.torrent'))\nh=info.info_hashes(); v2=h.v2\ndecoded=lt.bdecode(data); files=info.files()\nr={'has_v2':h.has_v2(),'has_v1':h.has_v1(),'v2_str':str(v2),'v2_repr':repr(v2),'v2_type':type(v2).__name__,'v2_methods':[x for x in dir(v2) if not x.startswith('_')],'total_size':info.total_size(),'expected_payload_bytes':expected['payload_bytes'],'expected_info_hash':expected['full_v2_info_hash'],'info_bencode_sha256':hashlib.sha256(lt.bencode(decoded[b'info'])).hexdigest(),'original_info_bytes_sha256':hashlib.sha256((root/'cell.info').read_bytes()).hexdigest(),'torrent_bytes_sha256':hashlib.sha256(data).hexdigest(),'num_pieces':info.num_pieces(),'piece_length':info.piece_length(),'files':[{'index':i,'path':files.file_path(i),'size':files.file_size(i),'offset':files.file_offset(i),'pad':files.pad_file_at(i)} for i in range(files.num_files())]}\nif hasattr(v2,'to_bytes'):r['v2_to_bytes_hex']=v2.to_bytes().hex()\nprint(json.dumps(r,sort_keys=True))\n",
+  "start_unix_seconds": 1796660280.9359953,
+  "end_unix_seconds": 1796660281.0443335,
+  "exit_code": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "d080e0052e49d1e8cd2a849579ae32387fdf30308905e1e031da754f0209a292",
+  "sessions_created": 0,
+  "source_changed": false
+}
