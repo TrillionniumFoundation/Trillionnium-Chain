@@ -415,13 +415,13 @@ pub fn evaluate_panel(
 /// Grader-side entry. The caller must independently retain the label and
 /// exposure pins. This validates their data relationship, not who retained
 /// them or whether the known-exposure record is complete. No owner hook exists.
-pub fn grade_with_retained_labels(
-    prediction: &PanelPrediction,
+fn checked_label_plan(
+    identity: &AdmittedPanelIdentity,
     plan_raw: &[u8],
     retained_plan_sha256: [u8; 32],
     exposure_raw: &[u8],
     retained_exposure_sha256: [u8; 32],
-) -> Result<GradeObservation> {
+) -> Result<GraderPlan> {
     let plan: GraderPlan = decode(plan_raw, retained_plan_sha256)?;
     let exposure: Exposure = decode(exposure_raw, retained_exposure_sha256)?;
     ensure(
@@ -429,12 +429,12 @@ pub fn grade_with_retained_labels(
         "DENSE_EVAL_GRADER_PROFILE",
     )?;
     ensure(
-        plan.worker_request_sha256 == prediction.worker_request_sha256
-            && plan.pair == prediction.pair
+        plan.worker_request_sha256 == identity.worker_request_sha256
+            && plan.pair == identity.pair
             && plan.action_rule == RULE
-            && prediction.action_rule == RULE
+            && identity.action_rule == RULE
             && plan.known_inputs_sha256 == retained_exposure_sha256
-            && exposure.input_context_digest == prediction.pair.input_context_digest,
+            && exposure.input_context_digest == identity.pair.input_context_digest,
         "DENSE_EVAL_FROZEN_GRADER_IDENTITY",
     )?;
     ensure(
@@ -444,12 +444,10 @@ pub fn grade_with_retained_labels(
         "DENSE_EVAL_EXPOSURE_SET",
     )?;
     ensure(
-        plan.rows.len() == prediction.rows.len(),
+        plan.rows.len() == identity.rows.len(),
         "DENSE_EVAL_GRADER_ROWS",
     )?;
-    let mut future = Counts::default();
-    let mut retention = Counts::default();
-    for (label, observed) in plan.rows.iter().zip(&prediction.rows) {
+    for (label, observed) in plan.rows.iter().zip(&identity.rows) {
         ensure(
             label.panel == observed.panel
                 && label.request_id == observed.request_id
@@ -457,7 +455,7 @@ pub fn grade_with_retained_labels(
             "DENSE_EVAL_GRADER_ROW_BINDING",
         )?;
         ensure(
-            prediction
+            identity
                 .pair
                 .candidate_ids
                 .contains(&label.expected_action_id),
@@ -472,6 +470,79 @@ pub fn grade_with_retained_labels(
                 "DENSE_EVAL_KNOWN_FUTURE_INPUT",
             )?;
         }
+    }
+    Ok(plan)
+}
+
+/// Metadata-only validation before a panel commitment or target Intent.
+/// This constructs no prediction and performs no model calculation.
+pub(crate) fn validate_retained_labels(
+    identity: &AdmittedPanelIdentity,
+    plan_raw: &[u8],
+    exposure_raw: &[u8],
+) -> Result<()> {
+    checked_label_plan(
+        identity,
+        plan_raw,
+        sha(plan_raw),
+        exposure_raw,
+        sha(exposure_raw),
+    )?;
+    Ok(())
+}
+
+/// Counts disclosed only after the new retained owner durably retires its panel.
+/// Neither the low-entropy plan hash nor the private exposure hash is published.
+#[derive(Debug, Serialize)]
+pub struct RetainedGradeCounts {
+    future: Counts,
+    retention: Counts,
+    future_success_count_delta: i64,
+    old_parent_successes_preserved: bool,
+}
+impl GradeObservation {
+    pub(crate) fn retained_counts(self) -> RetainedGradeCounts {
+        RetainedGradeCounts {
+            future: self.future,
+            retention: self.retention,
+            future_success_count_delta: self.future_success_count_delta,
+            old_parent_successes_preserved: self.old_parent_successes_preserved,
+        }
+    }
+}
+
+pub fn grade_with_retained_labels(
+    prediction: &PanelPrediction,
+    plan_raw: &[u8],
+    retained_plan_sha256: [u8; 32],
+    exposure_raw: &[u8],
+    retained_exposure_sha256: [u8; 32],
+) -> Result<GradeObservation> {
+    let identity = AdmittedPanelIdentity {
+        profile: "trnm-hepta-head-panel-identity-v1",
+        worker_request_sha256: prediction.worker_request_sha256,
+        pair: prediction.pair.clone(),
+        action_rule: prediction.action_rule,
+        rows: prediction
+            .rows
+            .iter()
+            .map(|row| PanelInputIdentityRow {
+                panel: row.panel,
+                request_id: row.request_id.clone(),
+                input_digest: row.input_digest,
+            })
+            .collect(),
+    };
+    let plan = checked_label_plan(
+        &identity,
+        plan_raw,
+        retained_plan_sha256,
+        exposure_raw,
+        retained_exposure_sha256,
+    )?;
+    let mut future = Counts::default();
+    let mut retention = Counts::default();
+    for (label, observed) in plan.rows.iter().zip(&prediction.rows) {
         let counts = if observed.panel == Panel::Future {
             &mut future
         } else {

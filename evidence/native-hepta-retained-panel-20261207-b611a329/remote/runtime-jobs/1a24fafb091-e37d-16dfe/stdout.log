@@ -1,0 +1,3 @@
+{"source_exists": true, "new_panel_file_exists": false, "target_exists": false}
+{"cmd": ["git", "-C", "/home/qq/work/chain-retained-panel-b611/source", "status", "--short"], "rc": 0, "stdout": "", "stderr": ""}
+{"cmd": ["systemctl", "--user", "show", "hepta-runtime-job-1a24faee830-e37d-16df2", "--property=LoadState,ActiveState,MainPID"], "rc": 0, "stdout": "LoadState=not-found\nActiveState=inactive\nMainPID=0\n", "stderr": ""}

@@ -1,0 +1,126 @@
+{
+  "actual_campaign_v3_checks": 28,
+  "actual_campaign_v3_commands": 115,
+  "blinding_secrets_included": false,
+  "final_actual_wire_checks": 2,
+  "final_actual_wire_variant": "process_refusal",
+  "full_repository_source_gate": "failed: inherited sparse checkout omits tracked historical evidence",
+  "groups": {
+    "campaign-v1": {
+      "command_groups": {
+        "prepare": {
+          "command_wall_seconds_sum": 0.24438832513988018,
+          "commands": 1,
+          "nonzero_or_unknown": 1
+        }
+      },
+      "command_walls_can_overlap": true,
+      "distinct_retained_process_cost_receipts": 0,
+      "full_physical_cost_coverage": false,
+      "observed_owned_cpu_ns_sum": 0,
+      "scope": "collector wait4 plus reaped descendants; excludes caller preparation, training and GPU",
+      "unknown_cpu_receipts": 0
+    },
+    "campaign-v2": {
+      "command_groups": {
+        "panel-prepare": {
+          "command_wall_seconds_sum": 141.62481984356418,
+          "commands": 23,
+          "nonzero_or_unknown": 0
+        },
+        "panel-revoke": {
+          "command_wall_seconds_sum": 0.008516712114214897,
+          "commands": 1,
+          "nonzero_or_unknown": 0
+        },
+        "panel-run": {
+          "command_wall_seconds_sum": 421.27463121851906,
+          "commands": 34,
+          "nonzero_or_unknown": 30
+        },
+        "panel-status": {
+          "command_wall_seconds_sum": 0.08975588995963335,
+          "commands": 16,
+          "nonzero_or_unknown": 0
+        },
+        "prepare": {
+          "command_wall_seconds_sum": 290.24797526560724,
+          "commands": 23,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "command_walls_can_overlap": true,
+      "distinct_retained_process_cost_receipts": 10,
+      "full_physical_cost_coverage": false,
+      "observed_owned_cpu_ns_sum": 4358210000,
+      "scope": "collector wait4 plus reaped descendants; excludes caller preparation, training and GPU",
+      "unknown_cpu_receipts": 0
+    },
+    "campaign-v3": {
+      "command_groups": {
+        "panel-prepare": {
+          "command_wall_seconds_sum": 167.31215988006443,
+          "commands": 27,
+          "nonzero_or_unknown": 0
+        },
+        "panel-revoke": {
+          "command_wall_seconds_sum": 0.009707077872008085,
+          "commands": 1,
+          "nonzero_or_unknown": 0
+        },
+        "panel-run": {
+          "command_wall_seconds_sum": 589.7987254038453,
+          "commands": 43,
+          "nonzero_or_unknown": 34
+        },
+        "panel-status": {
+          "command_wall_seconds_sum": 0.08993753604590893,
+          "commands": 17,
+          "nonzero_or_unknown": 0
+        },
+        "prepare": {
+          "command_wall_seconds_sum": 349.2916785944253,
+          "commands": 27,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "command_walls_can_overlap": true,
+      "distinct_retained_process_cost_receipts": 15,
+      "full_physical_cost_coverage": false,
+      "observed_owned_cpu_ns_sum": 6519430000,
+      "scope": "collector wait4 plus reaped descendants; excludes caller preparation, training and GPU",
+      "unknown_cpu_receipts": 0
+    },
+    "validation-v2/final-wire": {
+      "command_groups": {
+        "panel-prepare": {
+          "command_wall_seconds_sum": 12.80382310692221,
+          "commands": 2,
+          "nonzero_or_unknown": 0
+        },
+        "panel-run": {
+          "command_wall_seconds_sum": 66.33954869164154,
+          "commands": 4,
+          "nonzero_or_unknown": 2
+        },
+        "prepare": {
+          "command_wall_seconds_sum": 26.27775971684605,
+          "commands": 2,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "command_walls_can_overlap": true,
+      "distinct_retained_process_cost_receipts": 2,
+      "full_physical_cost_coverage": false,
+      "observed_owned_cpu_ns_sum": 912735000,
+      "scope": "collector wait4 plus reaped descendants; excludes caller preparation, training and GPU",
+      "unknown_cpu_receipts": 0
+    }
+  },
+  "independent_evaluation": false,
+  "private_label_databases_included": false,
+  "schema": "native-retained-panel-public-evidence-v1",
+  "settlement": false,
+  "source_base": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+  "useful_work_authorized": false
+}

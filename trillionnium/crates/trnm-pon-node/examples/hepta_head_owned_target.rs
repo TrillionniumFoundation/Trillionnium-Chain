@@ -11,6 +11,7 @@ pub mod hepta_head_target;
 #[cfg(target_os = "linux")]
 mod driver {
     use super::{hepta_head_grading as grading, hepta_head_target::*};
+    use retained_panel::{PanelCommitment, RetainedPanelOwner};
     use serde::{Deserialize, Serialize};
     use sha2::{Digest, Sha256};
     use std::{
@@ -360,8 +361,122 @@ mod driver {
         println!("{}", serde_json::to_string(&output)?);
         Ok(())
     }
+    fn panel_commitment(root: &Path) -> Result<PanelCommitment> {
+        let raw = read(&root.join("PANEL.json"))?;
+        let value: PanelCommitment = serde_json::from_slice(&raw)?;
+        need(
+            serde_json::to_vec(&value)? == raw,
+            "HEAD_PANEL_PUBLIC_CANONICAL",
+        )?;
+        Ok(value)
+    }
+    fn panel_prepare(root: &Path, labels: &Path, exposure: &Path) -> Result<()> {
+        let r = record(root)?;
+        let input = Inputs::from(&root.join("inputs"))?;
+        let binding = NativeTaskOperationBindingV2::decode(
+            &hex::decode(&r.binding_hex).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string())?;
+        let target = HeadTarget::open_existing(&root.join("target"), config()?, r.target_id)?;
+        let panel = RetainedPanelOwner::create(
+            &root.join("retained-panel"),
+            &target,
+            &binding,
+            &r.terms,
+            &input.borrowed(),
+            &read(labels)?,
+            &read(exposure)?,
+        )?;
+        write(
+            &root.join("PANEL.json"),
+            &serde_json::to_vec(&panel.commitment())?,
+        )?;
+        println!("{}", serde_json::to_string(&panel.status()?)?);
+        Ok(())
+    }
+    fn panel_boundary(root: &Path, requested: &str, at: &str) -> Result<()> {
+        if requested == at {
+            eprintln!("actual process exit after retained panel phase {at}");
+            std::process::exit(77);
+        }
+        if requested == format!("revoke-{at}") {
+            let mut other = RetainedPanelOwner::open_existing(
+                &root.join("retained-panel"),
+                panel_commitment(root)?,
+            )?;
+            other.revoke()?;
+            eprintln!("actual second-connection revocation after {at}");
+        }
+        Ok(())
+    }
+    fn panel_run(root: &Path, phase: &str) -> Result<()> {
+        need(
+            matches!(
+                phase.strip_prefix("revoke-").unwrap_or(phase),
+                "finish" | "reserved" | "running" | "computed" | "complete" | "graded"
+            ),
+            "HEAD_PANEL_PROBE_PHASE",
+        )?;
+        let r = record(root)?;
+        let input = Inputs::from(&root.join("inputs"))?;
+        need(sha(&input.worker) == r.worker_sha256, "HEAD_PROBE_WORKER")?;
+        let binding = NativeTaskOperationBindingV2::decode(
+            &hex::decode(&r.binding_hex).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string())?;
+        let mut target = HeadTarget::open_existing(&root.join("target"), config()?, r.target_id)?;
+        let mut panel = RetainedPanelOwner::open_existing(
+            &root.join("retained-panel"),
+            panel_commitment(root)?,
+        )?;
+        let reserved = panel.reserve(&target, &binding, &r.terms, &input.borrowed())?;
+        panel_boundary(root, phase, "reserved")?;
+        // The panel winner alone enters the original Node writer. A competing
+        // request must lose at the panel fence, not acquire a writer beforehand.
+        let mut node = Node::open_with_authenticated_state(&root.join("node"), settings()?, 1)?;
+        let mut operations =
+            NativeTaskOperationStoreV2::open(&root.join("operation.sqlite"), config()?)
+                .map_err(|e| e.to_string())?;
+        let pending = reserved.begin(
+            &mut target,
+            &mut node,
+            &mut operations,
+            &binding,
+            &r.terms,
+            &input.borrowed(),
+        )?;
+        // Running is durable. The private computation no longer borrows Node;
+        // keep its writer out of the expensive process/grade interval.
+        drop(node);
+        panel_boundary(root, phase, "running")?;
+        let computed = pending.compute()?;
+        panel_boundary(root, phase, "computed")?;
+        let completed = computed.persist()?;
+        panel_boundary(root, phase, "complete")?;
+        let graded = completed.grade()?;
+        panel_boundary(root, phase, "graded")?;
+        let observation = graded.release()?;
+        assert_unsettled(&operations, &binding)?;
+        println!(
+            "{}",
+            serde_json::to_string(&serde_json::json!({
+                "status": "RETAINED_PANEL_UNQUALIFIED_OBSERVATION", "observation": observation,
+                "m12_unsettled": true, "evaluation_source_permission": false,
+                "independent_panel_administration": false,
+            }))?
+        );
+        Ok(())
+    }
     pub(super) fn main(a: &[String]) -> Result<()> {
         match a.first().map(String::as_str) {
+            Some("panel-prepare") if a.len()==4=>panel_prepare(Path::new(&a[1]),Path::new(&a[2]),Path::new(&a[3])),
+            Some("panel-run") if a.len()==3=>panel_run(Path::new(&a[1]),&a[2]),
+            Some("panel-status") | Some("panel-revoke") if a.len()==2=>{
+                let root=Path::new(&a[1]);
+                let mut panel=RetainedPanelOwner::open_existing(&root.join("retained-panel"),panel_commitment(root)?)?;
+                if a[0]=="panel-revoke" { panel.revoke()?; }
+                println!("{}",serde_json::to_string(&panel.status()?)?);Ok(())
+            },
             Some("prepare") if a.len()==3=>prepare(Path::new(&a[1]),Path::new(&a[2])),
             Some("run") if a.len()==3 || a.len()==7=>run(Path::new(&a[1]),&a[2],&a[3..]),
             Some("inspect") if a.len()==2=>{
@@ -379,7 +494,7 @@ mod driver {
                 let replay=operations.begin(&mut node,b.claim).map_err(|e|e.to_string())?;
                 println!("{{\"actual_original_node_begin\":\"{replay:?}\",\"fresh_prediction\":false}}");Ok(())
             },
-            _=>Err("usage: hepta_head_owned_target prepare ROOT INPUTS | run ROOT finish|running|computed|complete [LABELS SHA EXPOSURE SHA] | inspect ROOT | control-begin ROOT".into()),
+            _=>Err("usage: hepta_head_owned_target prepare ROOT INPUTS | run ROOT finish|running|computed|complete [LABELS SHA EXPOSURE SHA] | inspect ROOT | control-begin ROOT | panel-prepare ROOT LABELS EXPOSURE | panel-run ROOT finish|reserved|running|computed|complete|graded|revoke-PHASE | panel-status ROOT | panel-revoke ROOT".into()),
         }
     }
 }

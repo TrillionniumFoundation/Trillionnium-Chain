@@ -1,0 +1,4 @@
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 26, "branch": "fix/chain-retained-panel-b611", "remote_policy_mutated": false}
+{"command": ["/usr/bin/python3", "scripts/qualify_hepta_retained_panel.py", "--repo", "/home/qq/work/chain-retained-panel-b611/source", "--binary", "/home/qq/work/chain-retained-panel-b611/target/debug/examples/hepta_head_owned_target", "--output", "/home/qq/work/chain-retained-panel-b611/campaign-v1"], "script_sha256": "4747765deee302e5f24a8327dcd21bad4a4c95bc81b727040fdf31dc51b783be"}
+{"name": "old_bare_plan_hash_enumerable", "assignments": 4, "unique_matches": 1}
+{"campaign_returncode": 1}
