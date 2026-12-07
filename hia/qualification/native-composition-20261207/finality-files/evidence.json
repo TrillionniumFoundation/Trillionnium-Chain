@@ -1,0 +1,828 @@
+{
+  "allocator_audit": {
+    "all_failed_outputs_unchanged": true,
+    "all_failures_status": 4,
+    "all_inputs_unchanged": true,
+    "all_live_allocations_after": 0,
+    "baseline_calls": 2,
+    "fd_census": "real fcntl(F_GETFD) 0..1023, ordinary low fixture descriptors, identical counts before/after",
+    "forced_failures": 56,
+    "independent_agent_review": false,
+    "native_allocations_per_call": 28,
+    "native_public_observations": 58,
+    "report": "observations/file-allocation-observations.json",
+    "result": "PASS"
+  },
+  "boundaries": {
+    "durable_accepted_record_or_recovery": false,
+    "external_acceptance_input": false,
+    "file_snapshot": "Observed initial/final held-file metadata; no atomic snapshot against arbitrary concurrent writer",
+    "full_u64_native_return_preserved": true,
+    "independent_agent_review": false,
+    "independent_pin_provenance_established": false,
+    "late_close_eio": "Explicit fault injection after successful real close, no fabricated kernel EIO claim",
+    "live_node_integrated": false,
+    "native_limits_widened": false,
+    "native_step_extents": [
+      160,
+      64,
+      16384
+    ],
+    "output_atomicity": "Caller memory only; CLI fixed bounded record, no durable atomic file install",
+    "owner_backends": [
+      "selfhost",
+      "direct"
+    ],
+    "per_document_limit": 2097152,
+    "private_raw_input_maximum": 6291488,
+    "production_activation": false,
+    "public_extent_maximum": 1048576,
+    "raw_algorithm_duplicated": false,
+    "raw_backend_for_both": "selfhost",
+    "source_backend_fallback_used": false
+  },
+  "final_suite": {
+    "additional_real_direct_high_word_abi_control": 1,
+    "command": "python -m unittest hia.tests.test_release_finality_files -v",
+    "final_link_mutation_refusals": 4,
+    "log": "observations/release-finality-files-tests.final.log",
+    "methods": 3,
+    "native_public_observations": 117,
+    "per_backend": {
+      "io_controls": 12,
+      "local_frame_capacity_controls": 9,
+      "real_files_original_verifier_comparisons": 32,
+      "real_native_cli_comparisons": 5
+    },
+    "result": "PASS",
+    "seconds": 60.047,
+    "skips": 0
+  },
+  "includes_fragment_sha256": "e1c2bc0f021ead03c835028500727272fcf13f4382a4d52be8a0dee3b317d5ec",
+  "native_path": "three Unix paths -> HIA bounded descriptor owner -> fixed Selfhost raw verifier -> one 120-byte publication",
+  "native_receipts": {
+    "direct": {
+      "build_receipt_sha256": "d73f6169fe857e6d36b9bca1ea0e8021f79ee8854ab56261f63c0cf8449718dd",
+      "directory": "/tmp/release-finality-files-final-direct",
+      "receipt": {
+        "artifact_sha256": "d876fbc3d1077d4a9880886ec236384c39e1d96a7f15d6f230d193ffe6d6b10c",
+        "dynamic": {
+          "exports": [
+            "trnm_release_finality_files_v1"
+          ],
+          "imports": [
+            "__errno_location",
+            "abort",
+            "calloc",
+            "close",
+            "free",
+            "fstat",
+            "memcpy",
+            "openat",
+            "read"
+          ],
+          "needed": [
+            "libc.so.6"
+          ]
+        },
+        "executable_native_readback": {
+          "checked_foreign_calls": 195,
+          "checked_native_text_bytes": 397355,
+          "exact_call_targets": true,
+          "exact_native_instructions": true,
+          "private_functions": 21
+        },
+        "executable_sha256": "cd89e9c8029fa7e616f4a2114e114108b3b4a2822efc0a0e34dd10c92d918e5f",
+        "external_acceptance_input": false,
+        "full_u64_native_returns": true,
+        "independent_pin_source_established": false,
+        "live_node_integrated": false,
+        "observed": false,
+        "owner_backend": "direct",
+        "production_activation": false,
+        "public_maximum_extent": 1048576,
+        "raw_backend": "selfhost",
+        "raw_private_input_maximum": 6291488,
+        "result": "PASS",
+        "retained_file_cli_exists": false,
+        "retained_public_verifier": "trillionnium/crates/trnm-pon-node/src/release_finality.rs::verify_certificate",
+        "schema": "trnm.hia.release-finality-files-link.v1",
+        "shared_native_readback": {
+          "checked_foreign_calls": 195,
+          "checked_native_text_bytes": 397355,
+          "exact_call_targets": true,
+          "exact_native_instructions": true,
+          "private_functions": 21
+        },
+        "sources": {
+          "hia/components.json": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859",
+          "hia/platform/release_finality_files/build.py": "17da8c3cef55d16a42854021c06006b48fa998cef2a0b30d9b558bceabf77cbb",
+          "hia/platform/release_finality_files/carrier.c": "265ec0d8247b8c6cdfe1cb1bb32a4cca36c5cf1ea95512f028e93a4ea2145711",
+          "hia/platform/release_finality_files/cli.c": "28c7b8e5c3fe00206463ea80ae5ea7504c50b77d36ff2882332d928a4cf02dd3",
+          "hia/platform/release_finality_files/exports.map": "2f09f5ab8d88c598f1a4ff824d67765cf3e813715877dea35189722a260f4a70",
+          "hia/platform/release_finality_files/link_readback.py": "604e49d835180ae868931d92267f6b89722fc85b71588feeb70fc8115448e1b7",
+          "hia/platform/release_finality_files/owner.hepta": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03",
+          "hia/platform/task_kernel/readback_provider.py": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d",
+          "hia/src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+          "hia/src/consensus/release_finality_bindings.hepta": "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4",
+          "hia/src/consensus/release_finality_bundle.hepta": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31",
+          "hia/src/consensus/release_finality_bundle_spans.hepta": "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f",
+          "hia/src/consensus/release_finality_bundle_wire.hepta": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+          "hia/src/consensus/release_finality_certificate.hepta": "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520",
+          "hia/src/consensus/release_finality_certificate_json.hepta": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b",
+          "hia/src/consensus/release_finality_committee.hepta": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33",
+          "hia/src/consensus/release_finality_committee_json.hepta": "4a9827c8bde9660f5507dac6182dbec8405261f6dbfa73d040d1fa019cb81ee1",
+          "hia/src/consensus/release_finality_committee_wire.hepta": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a",
+          "hia/src/consensus/release_finality_quorum.hepta": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176",
+          "hia/src/consensus/release_finality_subject_json.hepta": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc",
+          "hia/src/consensus/release_finality_vote_transcript.hepta": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace",
+          "hia/src/consensus/release_finality_vote_verify.hepta": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42",
+          "hia/src/crypto/ed25519_group.hepta": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3",
+          "hia/src/crypto/ed25519_verify_joint.hepta": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41",
+          "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+          "hia/src/crypto/sha512_arena.hepta": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02",
+          "hia/src/peer_lease/values.hepta": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+        },
+        "step_extents": [
+          160,
+          64,
+          16384
+        ],
+        "tools_sha256": {
+          "cc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+          "ld": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "nm": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1",
+          "objcopy": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580",
+          "readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+        },
+        "units": {
+          "raw": {
+            "backend": "selfhost",
+            "functions": 128,
+            "operations": 6196,
+            "private_object_sha256": "952759db4d78641a14fb6ef6b729b50e7107eb342a772357d59cb9b761a413d6",
+            "private_symbol": "trnm_finality_files_raw",
+            "receipt": {
+              "artifact_bytes": 365320,
+              "artifact_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+              "borrowed_entry_profile": "legacy-f0-private-buffers",
+              "chain_migration": {
+                "backend": "selfhost",
+                "composed_source_sha256": "e1eed81314ba8cb496e3fad9545d3a3502a35682947bb1d71bdeb958ae385f86",
+                "core_sha256": "9b7d1b8611d7c7768dc094ce2d9fc0d0f459739ea0ea85032f40f6e0371ddad6",
+                "hosted_build_driver": true,
+                "inputs": [
+                  {
+                    "path": "src/consensus/release_finality_bundle_wire.hepta",
+                    "sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d"
+                  },
+                  {
+                    "path": "components.json",
+                    "sha256": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bundle.hepta",
+                    "sha256": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bindings.hepta",
+                    "sha256": "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_transcript.hepta",
+                    "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+                  },
+                  {
+                    "path": "src/peer_lease/values.hepta",
+                    "sha256": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+                  },
+                  {
+                    "path": "src/crypto/sha256_stream.hepta",
+                    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+                  },
+                  {
+                    "path": "src/codec/json_primitives.hepta",
+                    "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_certificate.hepta",
+                    "sha256": "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520"
+                  },
+                  {
+                    "path": "src/crypto/ed25519_group.hepta",
+                    "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+                  },
+                  {
+                    "path": "src/crypto/sha512_arena.hepta",
+                    "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+                  },
+                  {
+                    "path": "src/crypto/ed25519_verify_joint.hepta",
+                    "sha256": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_quorum.hepta",
+                    "sha256": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_verify.hepta",
+                    "sha256": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee.hepta",
+                    "sha256": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee_wire.hepta",
+                    "sha256": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee_json.hepta",
+                    "sha256": "4a9827c8bde9660f5507dac6182dbec8405261f6dbfa73d040d1fa019cb81ee1"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_subject_json.hepta",
+                    "sha256": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_certificate_json.hepta",
+                    "sha256": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bundle_spans.hepta",
+                    "sha256": "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f"
+                  }
+                ],
+                "source_sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+                "toolchain_repository": "TrillionniumFoundation/Hepta",
+                "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+                "whole_chain_native": false
+              },
+              "claims": {
+                "direct_machine_code": true,
+                "external_linker_used": false,
+                "fallback_used": false,
+                "python_emitter_used": false,
+                "self_hosted": true,
+                "whole_native_delivery_qualified": false
+              },
+              "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+              "compiler_wire_sha256": "bf343be66210023499283e5287ace7d34e91230e505957da1100378a2d3ce2ae",
+              "exports": [
+                "f0"
+              ],
+              "kind": "object",
+              "object_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+              "ok": true,
+              "output": "/tmp/release-finality-files-final-direct/raw.o",
+              "output_profile_selection": "selfhost_elf",
+              "schema": "trnm.hia.selfhost-build.v1",
+              "status": "native_emitted_not_executed"
+            },
+            "text_sha256": "364438b747334b5a55ca2e7a91cf24f12db8c8497b6d9222ccd65cf5f2432a85"
+          },
+          "step": {
+            "backend": "direct",
+            "functions": 19,
+            "operations": 529,
+            "private_object_sha256": "9c5ce3c57f04d00fd3ab32e86e7be4cafd18ae6e02f2c965b3783168e086ac0e",
+            "private_symbol": "trnm_finality_files_step",
+            "receipt": {
+              "artifact_bytes": 38952,
+              "artifact_sha256": "9b36975ee740fae336af62a5848f785d7e3376ab8de2d7256e7e371b9f9671d8",
+              "binary_inventory": {
+                "defined": [
+                  "f0"
+                ],
+                "undefined": [
+                  "abort",
+                  "memcpy"
+                ]
+              },
+              "build_host": {
+                "byteorder": "little",
+                "long_bits": 64,
+                "machine": "x86_64",
+                "pointer_bits": 64,
+                "size_t_bits": 64,
+                "system": "Linux"
+              },
+              "chain_migration": {
+                "backend": "direct",
+                "composed_source_sha256": "81824bc06f8ad1936b4401d48fd33212c752834d793ca0f37fdfb09e053217bd",
+                "core_sha256": "d9f6d037d4713d83f8c5f63ae2e1bba199310695746e994e4476549f75a41a2a",
+                "hosted_build_driver": true,
+                "inputs": [
+                  {
+                    "path": "platform/release_finality_files/owner.hepta",
+                    "sha256": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03"
+                  },
+                  {
+                    "path": "components.json",
+                    "sha256": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_transcript.hepta",
+                    "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+                  },
+                  {
+                    "path": "src/crypto/sha256_stream.hepta",
+                    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+                  }
+                ],
+                "source_sha256": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03",
+                "toolchain_repository": "TrillionniumFoundation/Hepta",
+                "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+                "whole_chain_native": false
+              },
+              "claims": {
+                "assembler_used": false,
+                "backend_refinement_proved": false,
+                "c_codegen_used": false,
+                "direct_machine_code": true,
+                "external_linker_used": false,
+                "fallback_used": false,
+                "foreign_buffer_entrypoints_exposed": true,
+                "llvm_codegen_used": false,
+                "llvm_ir_used": false,
+                "native_execution_qualified": false,
+                "rust_codegen_used": false,
+                "rust_reference_required": false,
+                "self_hosted": false,
+                "source_ast_required": false,
+                "standalone_core_reverified": true,
+                "whole_language_soundness_proved": false
+              },
+              "core_sha256": "d9f6d037d4713d83f8c5f63ae2e1bba199310695746e994e4476549f75a41a2a",
+              "exports": [
+                "f0"
+              ],
+              "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+              "flags": [],
+              "foreign_buffer_exports": [
+                [
+                  "f0",
+                  1048576
+                ]
+              ],
+              "function_frames": {
+                "f0": 1408,
+                "ffo_close": 288,
+                "ffo_closed": 864,
+                "ffo_eof": 528,
+                "ffo_init": 1024,
+                "ffo_issue": 320,
+                "ffo_metadata_equal": 384,
+                "ffo_open": 320,
+                "ffo_opened": 384,
+                "ffo_paths": 768,
+                "ffo_post_stat": 336,
+                "ffo_read": 384,
+                "ffo_read_result": 640,
+                "ffo_stat": 720,
+                "ffo_terminal": 160,
+                "ffo_verified": 352,
+                "rfv_read64": 288,
+                "tr_get": 576,
+                "tr_put": 480
+              },
+              "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+              "implicit_profitability_optimizer_used": false,
+              "input_sha256": "d9f6d037d4713d83f8c5f63ae2e1bba199310695746e994e4476549f75a41a2a",
+              "kind": "object",
+              "machine_plan_sha256": null,
+              "machine_text_bytes": 34408,
+              "machine_text_sha256": "5d66cecdca4a13054b273df628a916c23a3366a592a56011739c88d5ae605f64",
+              "object_sha256": "9b36975ee740fae336af62a5848f785d7e3376ab8de2d7256e7e371b9f9671d8",
+              "ok": true,
+              "output": "/tmp/release-finality-files-final-direct/step.o",
+              "parent_death_guarded_linker": false,
+              "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+              "runtime_assumptions": [
+                "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+                "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+                "free releases a live allocation; libc memory functions implement their standard byte semantics",
+                "abort terminates execution; traps do not promise cleanup",
+                "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+                "foreign caller supplies live, correctly sized allocations for the synchronous call",
+                "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+                "numeric guards do not prove allocation provenance or pointer liveness"
+              ],
+              "schema": "hepta.hia.program.direct-native.v1",
+              "status": "native_emitted_not_executed",
+              "supported_core_schemas": [
+                "hepta.hia.program.v1",
+                "hepta.hia.program.v2",
+                "hepta.hia.program.v3",
+                "hepta.hia.program.v4",
+                "hepta.hia.program.v5",
+                "hepta.hia.program.v6",
+                "hepta.hia.program.v7",
+                "hepta.hia.program.v8"
+              ],
+              "supported_opcodes": [
+                "bit.and",
+                "bit.not",
+                "bit.or",
+                "bit.xor",
+                "bool.and",
+                "bool.not",
+                "bool.or",
+                "borrow.mut",
+                "borrow.read",
+                "buffer.copy",
+                "buffer.copy_range",
+                "buffer.fill",
+                "buffer.fill_range",
+                "buffer.len",
+                "buffer.load",
+                "buffer.move_within",
+                "buffer.new",
+                "buffer.store",
+                "buffer.swap",
+                "buffer.try_new",
+                "call",
+                "chain.empty",
+                "chain.head_mut",
+                "chain.head_read",
+                "chain.is_empty",
+                "chain.pop",
+                "chain.try_push",
+                "compare.eq",
+                "compare.ge",
+                "compare.gt",
+                "compare.le",
+                "compare.lt",
+                "compare.ne",
+                "const",
+                "int.add.checked",
+                "int.add.wrap",
+                "int.cast",
+                "int.div.checked",
+                "int.mul.checked",
+                "int.mul.wrap",
+                "int.neg.checked",
+                "int.rem.checked",
+                "int.shl.checked",
+                "int.shr.checked",
+                "int.sub.checked",
+                "int.sub.wrap",
+                "loan.end",
+                "owner.drop",
+                "owner.move",
+                "select"
+              ],
+              "target": "x86_64-unknown-linux-gnu",
+              "toolchain": null
+            },
+            "text_sha256": "5d66cecdca4a13054b273df628a916c23a3366a592a56011739c88d5ae605f64"
+          }
+        }
+      }
+    },
+    "selfhost": {
+      "build_receipt_sha256": "4b3c7c0cc2a1fc06a8b16ab7d55efbecd724cebab6739141047f4c6ba984aa24",
+      "directory": "/tmp/release-finality-files-final-selfhost",
+      "receipt": {
+        "artifact_sha256": "3f20e8d3cbf2bc760f88193941172e5e5ac8d4b38611b7ac63992b40dc465626",
+        "dynamic": {
+          "exports": [
+            "trnm_release_finality_files_v1"
+          ],
+          "imports": [
+            "__errno_location",
+            "calloc",
+            "close",
+            "free",
+            "fstat",
+            "openat",
+            "read"
+          ],
+          "needed": [
+            "libc.so.6"
+          ]
+        },
+        "executable_native_readback": {
+          "checked_foreign_calls": 69,
+          "checked_native_text_bytes": 395675,
+          "exact_call_targets": true,
+          "exact_native_instructions": true,
+          "private_functions": 2
+        },
+        "executable_sha256": "a1c38694bdf8a962d3ebd61c74673a9411d87a06695fceb71599d6fc518ee0bb",
+        "external_acceptance_input": false,
+        "full_u64_native_returns": true,
+        "independent_pin_source_established": false,
+        "live_node_integrated": false,
+        "observed": false,
+        "owner_backend": "selfhost",
+        "production_activation": false,
+        "public_maximum_extent": 1048576,
+        "raw_backend": "selfhost",
+        "raw_private_input_maximum": 6291488,
+        "result": "PASS",
+        "retained_file_cli_exists": false,
+        "retained_public_verifier": "trillionnium/crates/trnm-pon-node/src/release_finality.rs::verify_certificate",
+        "schema": "trnm.hia.release-finality-files-link.v1",
+        "shared_native_readback": {
+          "checked_foreign_calls": 69,
+          "checked_native_text_bytes": 395675,
+          "exact_call_targets": true,
+          "exact_native_instructions": true,
+          "private_functions": 2
+        },
+        "sources": {
+          "hia/components.json": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859",
+          "hia/platform/release_finality_files/build.py": "17da8c3cef55d16a42854021c06006b48fa998cef2a0b30d9b558bceabf77cbb",
+          "hia/platform/release_finality_files/carrier.c": "265ec0d8247b8c6cdfe1cb1bb32a4cca36c5cf1ea95512f028e93a4ea2145711",
+          "hia/platform/release_finality_files/cli.c": "28c7b8e5c3fe00206463ea80ae5ea7504c50b77d36ff2882332d928a4cf02dd3",
+          "hia/platform/release_finality_files/exports.map": "2f09f5ab8d88c598f1a4ff824d67765cf3e813715877dea35189722a260f4a70",
+          "hia/platform/release_finality_files/link_readback.py": "604e49d835180ae868931d92267f6b89722fc85b71588feeb70fc8115448e1b7",
+          "hia/platform/release_finality_files/owner.hepta": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03",
+          "hia/platform/task_kernel/readback_provider.py": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d",
+          "hia/src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+          "hia/src/consensus/release_finality_bindings.hepta": "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4",
+          "hia/src/consensus/release_finality_bundle.hepta": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31",
+          "hia/src/consensus/release_finality_bundle_spans.hepta": "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f",
+          "hia/src/consensus/release_finality_bundle_wire.hepta": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+          "hia/src/consensus/release_finality_certificate.hepta": "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520",
+          "hia/src/consensus/release_finality_certificate_json.hepta": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b",
+          "hia/src/consensus/release_finality_committee.hepta": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33",
+          "hia/src/consensus/release_finality_committee_json.hepta": "4a9827c8bde9660f5507dac6182dbec8405261f6dbfa73d040d1fa019cb81ee1",
+          "hia/src/consensus/release_finality_committee_wire.hepta": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a",
+          "hia/src/consensus/release_finality_quorum.hepta": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176",
+          "hia/src/consensus/release_finality_subject_json.hepta": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc",
+          "hia/src/consensus/release_finality_vote_transcript.hepta": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace",
+          "hia/src/consensus/release_finality_vote_verify.hepta": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42",
+          "hia/src/crypto/ed25519_group.hepta": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3",
+          "hia/src/crypto/ed25519_verify_joint.hepta": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41",
+          "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+          "hia/src/crypto/sha512_arena.hepta": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02",
+          "hia/src/peer_lease/values.hepta": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+        },
+        "step_extents": [
+          160,
+          64,
+          16384
+        ],
+        "tools_sha256": {
+          "cc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+          "ld": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "nm": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1",
+          "objcopy": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580",
+          "readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+        },
+        "units": {
+          "raw": {
+            "backend": "selfhost",
+            "functions": 128,
+            "operations": 6196,
+            "private_object_sha256": "952759db4d78641a14fb6ef6b729b50e7107eb342a772357d59cb9b761a413d6",
+            "private_symbol": "trnm_finality_files_raw",
+            "receipt": {
+              "artifact_bytes": 365320,
+              "artifact_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+              "borrowed_entry_profile": "legacy-f0-private-buffers",
+              "chain_migration": {
+                "backend": "selfhost",
+                "composed_source_sha256": "e1eed81314ba8cb496e3fad9545d3a3502a35682947bb1d71bdeb958ae385f86",
+                "core_sha256": "9b7d1b8611d7c7768dc094ce2d9fc0d0f459739ea0ea85032f40f6e0371ddad6",
+                "hosted_build_driver": true,
+                "inputs": [
+                  {
+                    "path": "src/consensus/release_finality_bundle_wire.hepta",
+                    "sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d"
+                  },
+                  {
+                    "path": "components.json",
+                    "sha256": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bundle.hepta",
+                    "sha256": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bindings.hepta",
+                    "sha256": "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_transcript.hepta",
+                    "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+                  },
+                  {
+                    "path": "src/peer_lease/values.hepta",
+                    "sha256": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+                  },
+                  {
+                    "path": "src/crypto/sha256_stream.hepta",
+                    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+                  },
+                  {
+                    "path": "src/codec/json_primitives.hepta",
+                    "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_certificate.hepta",
+                    "sha256": "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520"
+                  },
+                  {
+                    "path": "src/crypto/ed25519_group.hepta",
+                    "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+                  },
+                  {
+                    "path": "src/crypto/sha512_arena.hepta",
+                    "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+                  },
+                  {
+                    "path": "src/crypto/ed25519_verify_joint.hepta",
+                    "sha256": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_quorum.hepta",
+                    "sha256": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_verify.hepta",
+                    "sha256": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee.hepta",
+                    "sha256": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee_wire.hepta",
+                    "sha256": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_committee_json.hepta",
+                    "sha256": "4a9827c8bde9660f5507dac6182dbec8405261f6dbfa73d040d1fa019cb81ee1"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_subject_json.hepta",
+                    "sha256": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_certificate_json.hepta",
+                    "sha256": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_bundle_spans.hepta",
+                    "sha256": "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f"
+                  }
+                ],
+                "source_sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+                "toolchain_repository": "TrillionniumFoundation/Hepta",
+                "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+                "whole_chain_native": false
+              },
+              "claims": {
+                "direct_machine_code": true,
+                "external_linker_used": false,
+                "fallback_used": false,
+                "python_emitter_used": false,
+                "self_hosted": true,
+                "whole_native_delivery_qualified": false
+              },
+              "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+              "compiler_wire_sha256": "bf343be66210023499283e5287ace7d34e91230e505957da1100378a2d3ce2ae",
+              "exports": [
+                "f0"
+              ],
+              "kind": "object",
+              "object_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+              "ok": true,
+              "output": "/tmp/release-finality-files-final-selfhost/raw.o",
+              "output_profile_selection": "selfhost_elf",
+              "schema": "trnm.hia.selfhost-build.v1",
+              "status": "native_emitted_not_executed"
+            },
+            "text_sha256": "364438b747334b5a55ca2e7a91cf24f12db8c8497b6d9222ccd65cf5f2432a85"
+          },
+          "step": {
+            "backend": "selfhost",
+            "functions": 19,
+            "operations": 529,
+            "private_object_sha256": "7bf1c1bb61e431a843d5b2a4bc7d70d57d16c889d0f690c30b1ef6f80be64669",
+            "private_symbol": "trnm_finality_files_step",
+            "receipt": {
+              "artifact_bytes": 33304,
+              "artifact_sha256": "7d76c7cb158121ae6a36c8def2239b86703fe180b9ac14c6457a85328ec6551a",
+              "borrowed_entry_profile": "legacy-f0-private-buffers",
+              "chain_migration": {
+                "backend": "selfhost",
+                "composed_source_sha256": "81824bc06f8ad1936b4401d48fd33212c752834d793ca0f37fdfb09e053217bd",
+                "core_sha256": "d9f6d037d4713d83f8c5f63ae2e1bba199310695746e994e4476549f75a41a2a",
+                "hosted_build_driver": true,
+                "inputs": [
+                  {
+                    "path": "platform/release_finality_files/owner.hepta",
+                    "sha256": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03"
+                  },
+                  {
+                    "path": "components.json",
+                    "sha256": "676b0664c6a349b262d8dafeec1d0acea0dda818379ddd1b100a42fd894f4859"
+                  },
+                  {
+                    "path": "src/consensus/release_finality_vote_transcript.hepta",
+                    "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+                  },
+                  {
+                    "path": "src/crypto/sha256_stream.hepta",
+                    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+                  }
+                ],
+                "source_sha256": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03",
+                "toolchain_repository": "TrillionniumFoundation/Hepta",
+                "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+                "whole_chain_native": false
+              },
+              "claims": {
+                "direct_machine_code": true,
+                "external_linker_used": false,
+                "fallback_used": false,
+                "python_emitter_used": false,
+                "self_hosted": true,
+                "whole_native_delivery_qualified": false
+              },
+              "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+              "compiler_wire_sha256": "73c3760b9672216520b7d38f119f024c13f324e0ed79fba7b3be4e632641014e",
+              "exports": [
+                "f0"
+              ],
+              "kind": "object",
+              "object_sha256": "7d76c7cb158121ae6a36c8def2239b86703fe180b9ac14c6457a85328ec6551a",
+              "ok": true,
+              "output": "/tmp/release-finality-files-final-selfhost/step.o",
+              "output_profile_selection": "selfhost_elf",
+              "schema": "trnm.hia.selfhost-build.v1",
+              "status": "native_emitted_not_executed"
+            },
+            "text_sha256": "3c5d4751abdbc9bdb6ac9fcd8196862a85581e4008659c27d3f67551929a920f"
+          }
+        }
+      }
+    }
+  },
+  "original_io_adapter_is_new_test_only_contract": true,
+  "preserved_failed_observations": [
+    {
+      "log": "observations/release-finality-files-initial.log",
+      "reason": "Pure-module shared ELF checker rejects new __errno_location I/O import; scoped file-I/O import and loader profile added without weakening existing checker."
+    },
+    {
+      "log": "observations/release-finality-files-tests.attempt1.log",
+      "reason": "Missing explicit test signer timeout; new final-image reader covered only exported symbol extent and missed private Selfhost .text relocation. Reader now covers entire original .text and all relocations, with regression rejection tests."
+    }
+  ],
+  "raw_selfhost_object_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+  "raw_source_sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+  "result": "PASS",
+  "retained_api": "trillionnium/crates/trnm-pon-node/src/release_finality.rs::verify_certificate",
+  "retained_file_cli_exists": false,
+  "schema": "trnm.hia.release-finality-files-evidence.v1",
+  "source_frozen_raw_commit": "e458bed0c6fd34853b8472dc02312603f7fb41d9",
+  "source_manifest": {
+    "hia/platform/release_finality_files/README.md": {
+      "bytes": 10061,
+      "sha256": "64924350de3573460ee3822176a599b6670262ffff01f17074a10e71cb37ce6b"
+    },
+    "hia/platform/release_finality_files/build.py": {
+      "bytes": 13074,
+      "sha256": "17da8c3cef55d16a42854021c06006b48fa998cef2a0b30d9b558bceabf77cbb"
+    },
+    "hia/platform/release_finality_files/carrier.c": {
+      "bytes": 7538,
+      "sha256": "265ec0d8247b8c6cdfe1cb1bb32a4cca36c5cf1ea95512f028e93a4ea2145711"
+    },
+    "hia/platform/release_finality_files/cli.c": {
+      "bytes": 1917,
+      "sha256": "28c7b8e5c3fe00206463ea80ae5ea7504c50b77d36ff2882332d928a4cf02dd3"
+    },
+    "hia/platform/release_finality_files/exports.map": {
+      "bytes": 59,
+      "sha256": "2f09f5ab8d88c598f1a4ff824d67765cf3e813715877dea35189722a260f4a70"
+    },
+    "hia/platform/release_finality_files/link_readback.py": {
+      "bytes": 5285,
+      "sha256": "604e49d835180ae868931d92267f6b89722fc85b71588feeb70fc8115448e1b7"
+    },
+    "hia/platform/release_finality_files/observer.c": {
+      "bytes": 5273,
+      "sha256": "d51a5bc360bae0ac1f4f69b1b622dbab9f7245690a60f71d0ccf8ab0e1d28035"
+    },
+    "hia/platform/release_finality_files/original_files.rs": {
+      "bytes": 5143,
+      "sha256": "d5bf4a86f9128662565ae65c245f19cad785ccfd62a4663b9bea63db3a550a84"
+    },
+    "hia/platform/release_finality_files/owner.hepta": {
+      "bytes": 22739,
+      "sha256": "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03"
+    },
+    "hia/tests/test_release_finality_files.py": {
+      "bytes": 13531,
+      "sha256": "4667d12fa9c690b74345c74c8c8b7a2ac6b72d9d6331ee67f138816fc6de34fe"
+    }
+  },
+  "source_snapshot": "/tmp/trnm-hia-e0aa4b-files-ready",
+  "total_final_native_public_observations": 175
+}

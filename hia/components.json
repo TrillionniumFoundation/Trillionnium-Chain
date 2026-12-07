@@ -1,5 +1,20 @@
 {
   "includes": {
+    "platform/release_finality_files/owner.hepta": [
+      {
+        "source": "src/consensus/release_finality_vote_transcript.hepta",
+        "functions": [
+          "rfv_read64"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put"
+        ]
+      }
+    ],
     "platform/generation_sqlite_owner_v2/owner.hepta": [
       {
         "source": "platform/generation_sqlite_owner_v2/dispatch_binding.hepta",

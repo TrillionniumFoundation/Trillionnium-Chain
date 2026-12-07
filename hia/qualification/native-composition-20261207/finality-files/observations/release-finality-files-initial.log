@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/release_finality_files/build.py", line 192, in <module>
+    main()
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/release_finality_files/build.py", line 186, in main
+    built = LinkedFiles(arguments.backend, output=arguments.output)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/release_finality_files/build.py", line 153, in __init__
+    dynamic = inspect_owned_shared_elf(image, (ENTRY,))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/elf_shared_abi.py", line 197, in inspect_owned_shared_elf
+    _fail("unreviewed external import: " + name)
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/elf_shared_abi.py", line 17, in _fail
+    raise ELFSharedABIRejected("E_LLVM_OWNED_DYNSYM: " + reason)
+hepta.elf_shared_abi.ELFSharedABIRejected: E_LLVM_OWNED_DYNSYM: unreviewed external import: __errno_location

@@ -165,6 +165,10 @@ def sources():
               ROOT / "hia/platform/generation_sqlite_owner_v2/bindings.json",
               ROOT / "hia/platform/generation_sqlite_owner_v2/exports.map"]
     paths += [ROOT / "hia/src/service_settlement/GENERATION_REPLAY_DISPATCH_V2.md"]
+    paths += [ROOT / "hia/platform/release_finality_files/carrier.c",
+              ROOT / "hia/platform/release_finality_files/cli.c",
+              ROOT / "hia/platform/release_finality_files/observer.c",
+              ROOT / "hia/platform/release_finality_files/exports.map"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_BUNDLE_WIRE.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_BUNDLE.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_COMMITTEE_WIRE.md"]

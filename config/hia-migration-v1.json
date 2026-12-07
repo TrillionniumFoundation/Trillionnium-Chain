@@ -6147,6 +6147,20 @@
   ],
   "native_foundations": [
     {
+      "id": "platform/release-finality-files",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Read-only native Unix path owner admits all three paths, controls bounded descriptor reads, actual EOF, metadata and close sequencing, then invokes the frozen complete raw verifier and atomically publishes 120 bytes. Both owner emitters use the explicitly source-bound Selfhost large-input raw leaf without widening Direct ABI limits. Tests compare a new clearly identified Rust file adapter calling the unchanged retained public byte verifier, actual CLI, I/O controls and complete final native text/call readback. This is a new file contract; independent pin provenance, atomic file snapshots, live Node, durable acceptance and activation remain open.",
+      "sources": [
+        "hia/platform/release_finality_files/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/release_finality_files/build.py",
+        "hia/platform/release_finality_files/original_files.rs",
+        "hia/tests/test_release_finality_files.py"
+      ]
+    },
+    {
       "id": "platform/generation-sqlite-owner-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
