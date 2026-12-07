@@ -1,0 +1,150 @@
+{
+  "intent": {
+    "schema": "trnm-clustered-net-usefulness-exact-study-v1",
+    "sources": {
+      "study_clustered_usefulness.py": "9f2f55d6b8d7f277a469f168b330b2ce5582b4d173c5ed5f3a0f91e9d898101c",
+      "dev_clustered_usefulness.py": "60c79abdf881330ae641ed94d42c48526dae29bf6908872d7cddd441d35fd776",
+      "test_dev_clustered_usefulness.py": "3a6836294089970874736e964db73df349332f5051fa7045330a2771218a30dd"
+    },
+    "clusters": 24,
+    "copies_per_cluster": [
+      1,
+      4,
+      8,
+      64
+    ],
+    "alpha": {
+      "numerator": "1",
+      "denominator": "40",
+      "decimal": 0.025
+    },
+    "minimum_updates": 20,
+    "model_fits": 0,
+    "model_forwards": 0,
+    "actual_independent_users": 0
+  },
+  "cluster_correlation_counterexample": [
+    {
+      "copies": 1,
+      "false_crossing_probability": {
+        "numerator": "4067",
+        "denominator": "524288",
+        "decimal": 0.0077571868896484375
+      },
+      "conditionally_valid": true
+    },
+    {
+      "copies": 4,
+      "false_crossing_probability": {
+        "numerator": "4867655",
+        "denominator": "16777216",
+        "decimal": 0.29013484716415405
+      },
+      "conditionally_valid": false
+    },
+    {
+      "copies": 8,
+      "false_crossing_probability": {
+        "numerator": "4013471",
+        "denominator": "8388608",
+        "decimal": 0.4784430265426636
+      },
+      "conditionally_valid": false
+    },
+    {
+      "copies": 64,
+      "false_crossing_probability": {
+        "numerator": "2941717",
+        "denominator": "4194304",
+        "decimal": 0.7013599872589111
+      },
+      "conditionally_valid": false
+    }
+  ],
+  "independent_enumeration_checks": 4,
+  "paths_per_check": 256,
+  "quality_one_minus_actual_extra_cost_one_is_null": {
+    "incorrect_omitted_cost": {
+      "schema": "trnm-conditional-clustered-net-usefulness-v1/observation",
+      "rational_encoding": "signed-hex-ratio",
+      "trial_sha256": "dd252257c0f21bc86577e1cf3ea85ee3a70617a72f967b9e502322bb57a51bda",
+      "ordinal": 1,
+      "alpha": [
+        "1",
+        "28"
+      ],
+      "exact_wealth": [
+        "56bc75e2d631",
+        "10000000000"
+      ],
+      "closed_clusters": 20,
+      "first_crossing": 20,
+      "conditional_status": "crossed",
+      "sampling_authenticity_verified": false,
+      "complete_cost_authenticity_verified": false,
+      "remote_rollback_resistance": false,
+      "sybil_independence_verified": false,
+      "evaluation_permission_issued": false,
+      "useful_work_authorized": false,
+      "adoption_authorized": false,
+      "settlement_authorized": false
+    },
+    "valid_complete_cost": {
+      "schema": "trnm-conditional-clustered-net-usefulness-v1/observation",
+      "rational_encoding": "signed-hex-ratio",
+      "trial_sha256": "dd252257c0f21bc86577e1cf3ea85ee3a70617a72f967b9e502322bb57a51bda",
+      "ordinal": 1,
+      "alpha": [
+        "1",
+        "28"
+      ],
+      "exact_wealth": [
+        "1",
+        "1"
+      ],
+      "closed_clusters": 24,
+      "first_crossing": null,
+      "conditional_status": "exhausted",
+      "sampling_authenticity_verified": false,
+      "complete_cost_authenticity_verified": false,
+      "remote_rollback_resistance": false,
+      "sybil_independence_verified": false,
+      "evaluation_permission_issued": false,
+      "useful_work_authorized": false,
+      "adoption_authorized": false,
+      "settlement_authorized": false
+    },
+    "valid_enclosing_cost_interval": {
+      "schema": "trnm-conditional-clustered-net-usefulness-v1/observation",
+      "rational_encoding": "signed-hex-ratio",
+      "trial_sha256": "dd252257c0f21bc86577e1cf3ea85ee3a70617a72f967b9e502322bb57a51bda",
+      "ordinal": 1,
+      "alpha": [
+        "1",
+        "28"
+      ],
+      "exact_wealth": [
+        "1",
+        "1"
+      ],
+      "closed_clusters": 24,
+      "first_crossing": null,
+      "conditional_status": "exhausted",
+      "sampling_authenticity_verified": false,
+      "complete_cost_authenticity_verified": false,
+      "remote_rollback_resistance": false,
+      "sybil_independence_verified": false,
+      "evaluation_permission_issued": false,
+      "useful_work_authorized": false,
+      "adoption_authorized": false,
+      "settlement_authorized": false
+    }
+  },
+  "wall_seconds": 0.7195930180000687,
+  "process_cpu_seconds": 0.44703599999999993,
+  "physical_cost_provenance_verified": false,
+  "sybil_identity_verified": false,
+  "external_rollback_witness": false,
+  "native_chain_connected": false,
+  "public_reward_qualified": false
+}

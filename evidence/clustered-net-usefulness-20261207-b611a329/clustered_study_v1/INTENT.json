@@ -1,0 +1,24 @@
+{
+  "schema": "trnm-clustered-net-usefulness-exact-study-v1",
+  "sources": {
+    "study_clustered_usefulness.py": "0756e9975f79cd560af08148b7b004dc293bc311ff5e74000e86c84d73831492",
+    "dev_clustered_usefulness.py": "b70e8b7957f1ea1073e019e3891746e8814649c366a7316619fca5fd9b1fb5f8",
+    "test_dev_clustered_usefulness.py": "3a6836294089970874736e964db73df349332f5051fa7045330a2771218a30dd"
+  },
+  "clusters": 24,
+  "copies_per_cluster": [
+    1,
+    4,
+    8,
+    64
+  ],
+  "alpha": {
+    "numerator": "1",
+    "denominator": "40",
+    "decimal": 0.025
+  },
+  "minimum_updates": 20,
+  "model_fits": 0,
+  "model_forwards": 0,
+  "actual_independent_users": 0
+}
