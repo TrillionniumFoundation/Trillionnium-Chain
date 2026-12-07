@@ -8364,6 +8364,22 @@
         "hia/tests/rust_generation_sqlite_owner_v3_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_owner_v3.py"
       ]
+    },
+    {
+      "id": "platform/generation-sqlite-owner-v4",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Existing-database connection profile extends the frozen held journal owner with actual sqlite3_busy_timeout(5000), trusted_schema OFF and synchronous FULL before original schema admission, then WAL before the held business transaction. HIA reads and checks the real timeout, FULL and WAL responses on the same handle; the carrier only permits the additional mechanical opcode and retains byte-bound v3 ownership. Both emitters are compared with the unchanged original full open and public bind_job under actual locks, early release, WAL failure, foreign/empty/missing databases and all eight raw events. New database and parent initialization, full capacity, public Replay methods, recovery authority and Node integration remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+        "hia/platform/generation_sqlite_owner_v4/held_binding.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_owner_v4/build.py",
+        "hia/platform/generation_sqlite_owner_v4/policy_fixture.py",
+        "hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+        "hia/tests/test_settlement_generation_sqlite_owner_v4.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

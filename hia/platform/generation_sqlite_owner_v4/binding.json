@@ -1,0 +1,14 @@
+{
+  "schema": "trnm.hia.generation-owner-configured-bindings.v4",
+  "held_entry": {
+    "source": "platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+    "entry": "f0",
+    "delegate": "platform/generation_sqlite_owner_v4/held_binding.hepta",
+    "function": "gcf_held_step",
+    "body_sha256": "9ce22c95ae994fb8f130fe4a1a28926e12d4a8ce9ba4d5b73181c3ad28500a4f"
+  },
+  "carrier_source": "platform/generation_sqlite_owner_v3/carrier.c",
+  "carrier_sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203",
+  "original_generation_source": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+  "original_generation_sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+}
