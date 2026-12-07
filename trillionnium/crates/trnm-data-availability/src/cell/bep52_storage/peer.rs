@@ -30,6 +30,15 @@ use crate::cell::{
 pub const CELL_BEP52_STORAGE_PEER_PROFILE_V2: &str = "cell-bep52-storage-native-wire-v2";
 const OUR_METADATA_ID: u8 = 1;
 
+mod window;
+pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
+
+#[derive(Clone, Copy)]
+struct StorageFetchPlan<'a> {
+    binding: &'a CellBep52StorageBindingV2,
+    window: Option<CellBep52StorageRequestWindowV1>,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellBep52StorageFetchReportV2 {
     pub manifest_id: CellDigestV1,
@@ -58,6 +67,32 @@ pub fn fetch_cell_bep52_storage_v2(
     peers: &[SocketAddr],
     local_peer_id: [u8; 20],
     session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageFetchReportV2> {
+    fetch_storage(store, binding, peers, local_peer_id, session, None)
+}
+
+/// Opt into a bounded request pipeline while retaining the original complete
+/// chunk/publication/payload checks and the same caller-owned session.
+/// Unlike the legacy single-request path, a correlated reject closes this peer;
+/// its private incomplete chunk is discarded and all wire costs stay charged.
+pub fn fetch_cell_bep52_storage_windowed_v2(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    window: CellBep52StorageRequestWindowV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageFetchReportV2> {
+    fetch_storage(store, binding, peers, local_peer_id, session, Some(window))
+}
+
+fn fetch_storage(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    session: &mut CellBep52PeerSessionV1,
+    window: Option<CellBep52StorageRequestWindowV1>,
 ) -> CellResultV1<CellBep52StorageFetchReportV2> {
     require(
         peers.len() <= 8 && peers.iter().collect::<BTreeSet<_>>().len() == peers.len(),
@@ -109,7 +144,7 @@ pub fn fetch_cell_bep52_storage_v2(
         session.connection()?;
         if let Err(error) = fetch_peer(
             store,
-            binding,
+            StorageFetchPlan { binding, window },
             *peer,
             local_peer_id,
             session,
@@ -155,13 +190,14 @@ fn verify_complete(
 
 fn fetch_peer(
     store: &CellStoreV1,
-    binding: &CellBep52StorageBindingV2,
+    plan: StorageFetchPlan<'_>,
     peer: SocketAddr,
     local_peer_id: [u8; 20],
     session: &mut CellBep52PeerSessionV1,
     missing: &mut BTreeSet<CellDigestV1>,
     report: &mut CellBep52StorageFetchReportV2,
 ) -> CellResultV1<()> {
+    let binding = plan.binding;
     let deadline = session.request_deadline()?;
     let mut stream = TcpStream::connect_timeout(
         &peer,
@@ -227,46 +263,58 @@ fn fetch_peer(
         }
         // A single original chunk is the only payload staging buffer. Leaves
         // are not independently published or turned into new CRP records.
-        let mut bytes = Vec::with_capacity(chunk.size as usize);
-        let mut rejected = false;
-        while bytes.len() < chunk.size as usize {
-            let deadline = session.request_deadline()?;
-            while state.choked {
-                state.control(&session.read_frame(&mut stream, deadline, false)?.unwrap())?;
-            }
-            let begin = bytes.len() as u32;
-            let length = (chunk.size - begin).min(CELL_BEP52_LEAF_BYTES_V2);
-            let request = block_request(6, index as u32, begin, length);
-            session.send_frame(&mut stream, &request, deadline)?;
-            loop {
-                let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
-                if body.first() == Some(&7) {
-                    require(
-                        body.len() == 9 + length as usize
-                            && read_u32(&body[1..5]) == index as u32
-                            && read_u32(&body[5..9]) == begin,
-                        "BEP52 storage piece correlation/length",
-                    )?;
-                    bytes.extend_from_slice(&body[9..]);
+        let bytes = if let Some(window) = plan.window {
+            window::receive_chunk(
+                &mut stream,
+                index as u32,
+                chunk.size,
+                &mut state,
+                window,
+                session,
+            )?
+        } else {
+            let mut bytes = Vec::with_capacity(chunk.size as usize);
+            let mut rejected = false;
+            while bytes.len() < chunk.size as usize {
+                let deadline = session.request_deadline()?;
+                while state.choked {
+                    state.control(&session.read_frame(&mut stream, deadline, false)?.unwrap())?;
+                }
+                let begin = bytes.len() as u32;
+                let length = (chunk.size - begin).min(CELL_BEP52_LEAF_BYTES_V2);
+                let request = block_request(6, index as u32, begin, length);
+                session.send_frame(&mut stream, &request, deadline)?;
+                loop {
+                    let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
+                    if body.first() == Some(&7) {
+                        require(
+                            body.len() == 9 + length as usize
+                                && read_u32(&body[1..5]) == index as u32
+                                && read_u32(&body[5..9]) == begin,
+                            "BEP52 storage piece correlation/length",
+                        )?;
+                        bytes.extend_from_slice(&body[9..]);
+                        break;
+                    }
+                    if body.first() == Some(&16) {
+                        require(
+                            body.len() == request.len() && body[1..] == request[1..],
+                            "BEP52 storage reject correlation",
+                        )?;
+                        rejected = true;
+                        break;
+                    }
+                    state.control(&body)?;
+                }
+                if rejected {
                     break;
                 }
-                if body.first() == Some(&16) {
-                    require(
-                        body.len() == request.len() && body[1..] == request[1..],
-                        "BEP52 storage reject correlation",
-                    )?;
-                    rejected = true;
-                    break;
-                }
-                state.control(&body)?;
             }
             if rejected {
-                break;
+                continue;
             }
-        }
-        if rejected {
-            continue;
-        }
+            bytes
+        };
         binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))?;
         session.check(session.deadline())?;
         store.put_chunk_with_deadline(chunk, &bytes, Some(session.deadline()))?;

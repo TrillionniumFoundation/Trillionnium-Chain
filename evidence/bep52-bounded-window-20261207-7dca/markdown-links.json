@@ -1,0 +1,35 @@
+{
+  "checked_links": [
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "implementation-source.json"
+    },
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "bt-window-source-manifest.json"
+    },
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "bt-window-da17-only-manifest.json"
+    },
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "retained-setup-failures.json"
+    },
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "first-review-gates.json"
+    },
+    {
+      "source": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "target": "../../evidence/bep52-bounded-window-20261207-7dca/README.md"
+    },
+    {
+      "source": "evidence/bep52-bounded-window-20261207-7dca/README.md",
+      "target": "raw-logs.json"
+    }
+  ],
+  "passed": true,
+  "schema": "trnm-bt-changed-markdown-links-v1",
+  "scope": "new evidence README and appended plan section only"
+}

@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "elapsed_seconds": 17.175809693988413,
+  "exit_code": 0,
+  "full_repository_gate_claimed": false,
+  "passed": true,
+  "schema": "trnm-bep52-window-clippy-observation-v1",
+  "source_before_after_equal": true,
+  "source_manifest_sha256": "0306cff1565b057439f3b5d622ec12b52b50e6c4b4ff50db18fa1248adc37d2c",
+  "stderr": {
+    "bytes": 2169,
+    "sha256": "fb7712c3687faaf84f4f96a4d43357504a68dd8590c65b298bfd087e89459905"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

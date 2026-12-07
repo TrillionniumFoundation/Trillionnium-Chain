@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--doc",
+    "--all-features",
+    "--",
+    "--test-threads=1"
+  ],
+  "elapsed_seconds": 1.2291420339606702,
+  "exit_code": 0,
+  "full_repository_gate_claimed": false,
+  "label": "da-doc-v1",
+  "passed": true,
+  "schema": "trnm-bep52-window-retained-regression-v1",
+  "source_before_after_equal": true,
+  "source_manifest_sha256": "0306cff1565b057439f3b5d622ec12b52b50e6c4b4ff50db18fa1248adc37d2c",
+  "stderr": {
+    "bytes": 109,
+    "sha256": "da16bd7d3bfe4585c7d7edbc2832f9e11c1d139493f8550d1e18dee623744690"
+  },
+  "stdout": {
+    "bytes": 2102,
+    "sha256": "9a34d75dd121c72ca7e9b11bc1ba03ed13b9882a28a8f2db1da4ea956ba164e6"
+  },
+  "test_summaries": [
+    [
+      "ok",
+      "17",
+      "0",
+      "0"
+    ]
+  ]
+}

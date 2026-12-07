@@ -507,3 +507,5 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
     assert!(seed.load_chunk(0, &mut source, limits().deadline).is_err());
     assert!(source.is_none());
 }
+
+mod window;

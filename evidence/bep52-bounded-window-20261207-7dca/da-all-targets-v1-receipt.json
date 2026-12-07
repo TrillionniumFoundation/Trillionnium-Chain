@@ -1,0 +1,173 @@
+{
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "--test-threads=1"
+  ],
+  "elapsed_seconds": 148.47545220702887,
+  "exit_code": 0,
+  "full_repository_gate_claimed": false,
+  "label": "da-all-targets-v1",
+  "passed": true,
+  "schema": "trnm-bep52-window-retained-regression-v1",
+  "source_before_after_equal": true,
+  "source_manifest_sha256": "0306cff1565b057439f3b5d622ec12b52b50e6c4b4ff50db18fa1248adc37d2c",
+  "stderr": {
+    "bytes": 3353,
+    "sha256": "f1c0f608b4252882df95ed496c37fdf84594584e1a0d5333f913051310e52d81"
+  },
+  "stdout": {
+    "bytes": 115421,
+    "sha256": "1581bd970dcafc30443068c59bcca7a3c5d047dd3411a94b10515bfa2537853f"
+  },
+  "test_summaries": [
+    [
+      "ok",
+      "951",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "13",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "7",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "11",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "11",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0"
+    ]
+  ]
+}

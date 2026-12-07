@@ -1,0 +1,31 @@
+{
+  "cloud_execution_claimed": false,
+  "failures": [
+    {
+      "exit_code": 1,
+      "job_id": "1a25064d042-e37d-17e1a",
+      "phase": "setup after successful worktree and preflight",
+      "reason": "rg not installed; subsequent read-only inspection used git grep/git ls-files"
+    },
+    {
+      "exit_code": 101,
+      "followup": "same lockfile cargo fetch --locked passed; locked offline metadata then passed",
+      "job_id": "1a2506798b7-e37d-17e61",
+      "phase": "first locked offline cargo metadata",
+      "raw_log": "metadata.stderr.log.gz",
+      "raw_log_encoding": "gzip",
+      "reason": "bitflags v2.11.0 not present in local cache"
+    },
+    {
+      "exit_code": 1,
+      "followup": "normal git read-tree -mu HEAD materialized the exact sparse checkout; same archive then rebuilt and passed 17 DA tests in job 1a250827fbf-e37d-180c0",
+      "job_id": "1a250801689-e37d-1807d",
+      "phase": "first sparse package validation setup; compiler not reached",
+      "reason": "git worktree --no-checkout left the index unpopulated; preflight shell exited 127 because scripts/project-preflight.sh was not yet materialized"
+    }
+  ],
+  "schema": "trnm-bep52-window-retained-setup-failures-v1",
+  "transient_tool_observations": [
+    "Some independent read-only SSH observations returned status 255/connection closed; original process identities were resumed, not replaced."
+  ]
+}
