@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "352ae0f8f11376c5653cda56ab9f14cb0f63aa5a99c2177434fa8136720333c2"
-EXPECTED_CURRENT_BLOBS_SHA256 = "6a10402ad3fb03d015122289a0fb045eb06ad9ebc7217b35ec86339962eda4f0"
+EXPECTED_MAP_SHA256 = "9dcd7076c163ff99f365a0f26d8658470ad37d540d240b18d9ecfc34949941d8"
+EXPECTED_CURRENT_BLOBS_SHA256 = "567f20cb0394b7bd6a69b591ad3737ea23446c5d8fbac0dd07dd1da66c2e4655"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -90,6 +90,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs",
     "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs",
     "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs",
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli.rs",
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli_witness.rs",
