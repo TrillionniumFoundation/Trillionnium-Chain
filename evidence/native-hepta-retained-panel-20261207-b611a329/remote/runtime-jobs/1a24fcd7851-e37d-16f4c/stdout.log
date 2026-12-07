@@ -1,0 +1,44 @@
+{"command": ["bash", "scripts/project-preflight.sh"]}
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 26, "branch": "fix/chain-retained-panel-b611", "remote_policy_mutated": false}
+{"rc": 0}
+{"command": ["/home/qq/.cargo/bin/rustfmt", "--edition", "2021", "--config", "skip_children=true", "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs"]}
+{"rc": 0}
+{"command": ["bash", "scripts/project-preflight.sh"]}
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 26, "branch": "fix/chain-retained-panel-b611", "remote_policy_mutated": false}
+{"rc": 0}
+{"command": ["git", "diff", "--check"]}
+{"rc": 0}
+{"command": ["/home/qq/.cargo/bin/cargo", "build", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "-j", "4", "-p", "trnm-pon-node", "--example", "hepta_head_owned_target"]}
+{"rc": 0}
+{"binary": "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v2", "binary_sha256": "5874684014bca3978a3403eb737438f0658c086a59308ac4868568fd8ce7ee38", "source_sha256": {"trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs": "e9fac320cb53a0c6b612ff7c8c531550c48fa14fd1ff04da26fb437ca83da9b0", "scripts/qualify_hepta_retained_panel.py": "7f1866851875a802b9ce3669c3bcec47a26a2ca5518623b0956a4364ab59139e"}}
+{"command": ["/usr/bin/python3", "scripts/qualify_hepta_retained_panel.py", "--repo", "/home/qq/work/chain-retained-panel-b611/source", "--binary", "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v2", "--output", "/home/qq/work/chain-retained-panel-b611/campaign-v3"]}
+{"name": "old_bare_plan_hash_enumerable", "assignments": 4, "unique_matches": 1}
+{"name": "actual_numerical_refusal_retires_panel", "no_grade": true, "actual_process_attempts": 1}
+{"name": "actual_concurrent_reservation", "process_returncodes": [0, 1], "actual_process_attempts": 1}
+{"name": "actual_private_process_grade_once", "future_delta": 1, "actual_process_attempts": 1}
+{"name": "negative", "future_delta": -1, "retention_preserved": true, "no_qualification": true}
+{"name": "zero", "future_delta": 0, "retention_preserved": true, "no_qualification": true}
+{"name": "retention-failure", "future_delta": 1, "retention_preserved": false, "no_qualification": true}
+{"name": "cold_crash_reserved", "no_new_grade": true, "actual_process_attempts": 0}
+{"name": "cold_crash_running", "no_new_grade": true, "actual_process_attempts": 0}
+{"name": "cold_crash_computed", "no_new_grade": true, "actual_process_attempts": 1}
+{"name": "cold_crash_complete", "no_new_grade": true, "actual_process_attempts": 1}
+{"name": "cold_crash_graded", "no_new_grade": true, "actual_process_attempts": 1}
+{"name": "revoked_before_reserve", "actual_process_attempts": 0}
+{"name": "second_connection_revoke_reserved", "no_public_grade": true, "actual_process_attempts": 0}
+{"name": "second_connection_revoke_running", "no_public_grade": true, "actual_process_attempts": 0}
+{"name": "second_connection_revoke_computed", "no_public_grade": true, "actual_process_attempts": 1}
+{"name": "second_connection_revoke_complete", "no_public_grade": true, "actual_process_attempts": 1}
+{"name": "second_connection_revoke_graded", "no_public_grade": true, "actual_process_attempts": 1}
+{"name": "exact_binding_budget", "actual_process_attempts": 0}
+{"name": "exact_binding_dispute_deadline", "actual_process_attempts": 0}
+{"name": "exact_binding_fee_schedule", "actual_process_attempts": 0}
+{"name": "exact_binding_claim", "actual_process_attempts": 0}
+{"name": "exact_binding_operation", "actual_process_attempts": 0}
+{"name": "retained_bytes_changed_labels", "actual_process_attempts": 0}
+{"name": "retained_bytes_changed_exposure", "actual_process_attempts": 0}
+{"name": "selective_rollback_panel", "no_new_grade": true, "whole_host_rollback_resistance": false}
+{"name": "selective_rollback_target", "no_new_grade": true, "whole_host_rollback_resistance": false}
+{"name": "selective_rollback_node-m12", "no_new_grade": true, "whole_host_rollback_resistance": false}
+{"result": "PASS", "checks": 28, "commands": 115}
+{"rc": 0}

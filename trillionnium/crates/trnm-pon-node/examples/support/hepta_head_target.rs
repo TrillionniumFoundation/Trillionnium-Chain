@@ -814,6 +814,8 @@ impl HeadTarget {
 #[path = "hepta_head_target_owned.rs"]
 mod owned;
 #[cfg(target_os = "linux")]
+pub use owned::retained_panel;
+#[cfg(target_os = "linux")]
 pub use owned::{
     ComputedOwnedAttempt, OwnedDispatch, OwnedTargetExecution, PendingOwnedAttempt,
     PersistedOwnedAttempt,

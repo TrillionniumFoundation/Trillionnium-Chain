@@ -1,0 +1,7 @@
+{"command": ["bash", "scripts/project-preflight.sh"], "rc": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-retained-panel-b611\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"command": ["git", "status", "--short"], "rc": 0, "stdout": "", "stderr": ""}
+{"command": ["/home/qq/.cargo/bin/rustfmt", "--edition", "2021", "--config", "skip_children=true", "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs", "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs", "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs", "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs", "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs", "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_retained_panel.rs"], "rc": 0, "stdout": "", "stderr": ""}
+{"command": ["bash", "scripts/project-preflight.sh"], "rc": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-retained-panel-b611\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"command": ["git", "diff", "--check"], "rc": 0, "stdout": "", "stderr": ""}
+{"build_command": ["/home/qq/.cargo/bin/cargo", "build", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "-j", "4", "-p", "trnm-pon-node", "--example", "hepta_head_owned_target"]}
+{"build_rc": 101}

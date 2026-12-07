@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/qq/work/chain-retained-panel-b611/source/scripts/qualify_hepta_retained_panel.py", line 293, in <module>
+    main()
+    ~~~~^^
+  File "/home/qq/work/chain-retained-panel-b611/source/scripts/qualify_hepta_retained_panel.py", line 289, in main
+    Campaign(a.repo, a.binary, a.output).run()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/qq/work/chain-retained-panel-b611/source/scripts/qualify_hepta_retained_panel.py", line 152, in run
+    positive = self.prepare("positive")
+  File "/home/qq/work/chain-retained-panel-b611/source/scripts/qualify_hepta_retained_panel.py", line 125, in prepare
+    self.call("prepare", root, source)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/work/chain-retained-panel-b611/source/scripts/qualify_hepta_retained_panel.py", line 117, in call
+    assert r.returncode == expected if expected is not None else r.returncode != 0, (args, r.returncode, r.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('prepare', PosixPath('/home/qq/work/chain-retained-panel-b611/campaign-v1/positive'), PosixPath('/home/qq/work/chain-retained-panel-b611/campaign-v1/inputs')), 1, 'Error: Error { code: None, kind: Unclassified, message: "HEAD_LIVE_FILE_ALIAS", source: None, request_history_budget: false }\n')

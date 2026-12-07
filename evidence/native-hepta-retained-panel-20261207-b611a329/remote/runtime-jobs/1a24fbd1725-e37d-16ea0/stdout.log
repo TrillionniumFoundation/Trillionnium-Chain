@@ -1,0 +1,58 @@
+{"index": 0, "command": ["bash", "scripts/project-preflight.sh"]}
+{"index": 0, "returncode": 0, "stdout_bytes": 160, "stderr_bytes": 0}
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 26, "branch": "fix/chain-retained-panel-b611", "remote_policy_mutated": false}
+
+{"index": 1, "command": ["/home/qq/.cargo/bin/cargo", "metadata", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "--no-deps", "--format-version", "1"]}
+{"index": 1, "returncode": 0, "stdout_bytes": 191229, "stderr_bytes": 0}
+{"index": 2, "command": ["/home/qq/.cargo/bin/cargo", "test", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "-j", "4", "-p", "trnm-pon-node", "--example", "hepta_head_owned_target"]}
+{"index": 2, "returncode": 0, "stdout_bytes": 4492, "stderr_bytes": 1766}
+
+running 41 tests
+test hepta_cell_head_v1::tests::dense_artifact_does_not_enter_existing_integer_families ... ok
+test hepta_cell_head_v1::tests::independently_pinned_contract_and_artifact_replacements_are_refused ... ok
+test hepta_cell_head_v1::tests::metadata_admission_does_not_claim_numerical_output_success ... ok
+test hepta_cell_head_v1::tests::original_producer_bytes_replay_all_six_exact_q24_predictions ... ok
+test hepta_cell_head_v1::tests::original_codec_refuses_ambiguous_json_even_with_new_outer_byte_pin ... ok
+test hepta_cell_head_v1::tests::successful_replay_accepts_zero_gain_without_creating_useful_work_evidence ... ok
+test hepta_head_grading::process_entry::tests::cpu_argument_cannot_alias_or_disable_the_explicit_envelope ... ok
+test hepta_cell_head_v1::tests::parent_generation_coordinates_and_frozen_rows_are_algebraically_checked ... ok
+test hepta_cell_head_v1::tests::input_admission_and_outputs_fail_without_clipping_or_error_to_zero ... ok
+test hepta_cell_head_v1::tests::head_bounds_and_parameter_digest_survive_rehashed_transport ... ok
+test hepta_head_grading::process_entry::tests::workload_paths_refuse_links_special_files_and_oversized_bytes ... ok
+test hepta_head_grading::process_owner::tests::private_wire_does_not_accept_a_prior_prediction_as_a_process_return ... ok
+test hepta_head_grading::process_owner::tests::private_wire_rejects_duplicate_bool_float_nan_and_authority_fields ... ok
+test hepta_head_grading::tests::declared_action_rule_has_stable_ties_and_explicit_abstention ... ok
+test hepta_head_grading::process_owner::tests::private_wire_checks_exact_panel_row_action_and_generation_without_recomputing ... ok
+test hepta_head_grading::tests::frozen_pair_generation_action_order_and_rule_cannot_be_retyped ... ok
+test hepta_head_grading::tests::grader_rejects_nan_float_bool_duplicate_and_noncanonical_identity ... ok
+test hepta_head_grading::tests::grader_cannot_reassign_panels_rows_or_input_identities_even_if_rehashed ... ok
+test hepta_head_grading::tests::known_exposure_cannot_be_presented_as_new_future_input ... ok
+test hepta_head_grading::tests::label_separation_and_exact_native_action_counts ... ok
+test hepta_head_grading::tests::labels_and_permission_flags_are_not_worker_or_grader_wire_fields ... ok
+test hepta_head_grading::tests::metadata_admission_still_rejects_panel_identity_aliases_and_duplicate_inputs ... ok
+test hepta_head_grading::tests::metadata_panel_identity_matches_original_prediction_without_outcome_fields ... ok
+test hepta_head_grading::tests::retained_label_pin_prevents_candidate_side_label_replacement ... ok
+test hepta_head_grading::tests::worker_checks_exact_panel_schedule_and_repeated_effective_inputs ... ok
+test hepta_head_target::tests::child_exit_after_durable_boundary ... ignored, child-only entry invoked in fresh processes by every_durable_boundary_survives_process_exit
+test hepta_head_grading::tests::zero_negative_and_retention_regression_remain_plain_observations ... ok
+test hepta_head_target::tests::concurrent_intents_reserve_only_one_local_attempt ... ok
+test hepta_head_target::tests::cold_reopen_reconciles_opaque_bytes_without_worker_or_fresh_prediction ... ok
+test hepta_head_target::tests::full_signed_contract_mismatch_and_missing_native_task_do_not_execute ... ok
+test hepta_head_target::tests::input_scope_cap_and_foreign_target_cannot_be_rebound ... ok
+test hepta_head_target::tests::malformed_native_candidate_is_retained_as_refusal_and_never_retried ... ok
+test hepta_head_target::tests::private_root_and_sidecar_aliases_are_rejected ... ok
+test hepta_head_target::tests::real_node_dispatch_calls_native_worker_once_and_keeps_m12_unsettled ... ok
+test hepta_head_target::tests::every_durable_boundary_survives_process_exit ... ok
+test hepta_head_target::tests::restoring_only_node_and_m12_leaves_target_fence_intact ... ok
+test hepta_head_target::tests::schema_roots_configuration_and_checkpoint_corruption_are_rejected ... ok
+test hepta_head_target::tests::two_open_target_handles_still_share_the_same_once_fence ... ok
+test hepta_head_target::tests::task_claim_operation_and_exact_worker_reuse_refuse_before_another_dispatch ... ok
+test hepta_head_grading::process_owner::tests::limits_and_owner_paths_cannot_disable_or_alias_the_fixed_profile ... ok
+test hepta_head_grading::process_owner::tests::fixed_owner_refuses_canonical_retarget_or_rehashed_implementation_selection ... ok
+
+test result: ok. 40 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+
+{"index": 3, "command": ["/home/qq/.cargo/bin/cargo", "clippy", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "-j", "4", "-p", "trnm-pon-node", "--example", "hepta_head_owned_target", "--", "-D", "warnings"]}
+{"index": 3, "returncode": 0, "stdout_bytes": 0, "stderr_bytes": 3352}
+

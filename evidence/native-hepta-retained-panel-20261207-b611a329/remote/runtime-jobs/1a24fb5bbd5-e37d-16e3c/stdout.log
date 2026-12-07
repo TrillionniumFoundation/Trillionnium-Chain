@@ -1,0 +1,8 @@
+{"command": ["bash", "scripts/project-preflight.sh"]}
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 26, "branch": "fix/chain-retained-panel-b611", "remote_policy_mutated": false}
+{"returncode": 0}
+{"command": ["/home/qq/.cargo/bin/rustc", "--version"]}
+rustc 1.95.0 (59807616e 2026-04-14)
+{"returncode": 0}
+{"command": ["/home/qq/.cargo/bin/cargo", "build", "--manifest-path", "trillionnium/Cargo.toml", "--locked", "--offline", "-j", "4", "-p", "trnm-pon-node", "--example", "hepta_head_owned_target"]}
+{"returncode": 0}

@@ -1,0 +1,10 @@
+{
+  "command": "PYTHONPATH=scripts/ci python3 -m unittest -v test_ci_source_integrity",
+  "tool_chunk_id": "1a4a06",
+  "returncode": 1,
+  "tests_run": 43,
+  "errors": 16,
+  "reason": "ModuleNotFoundError: No module named bounded_process; this sparse local checkout did not include formal/pon-nakamoto-v1/bounded_process.py, which ci_observation.py already adds to sys.path",
+  "initial_diagnosis_corrected": "The initial guess that scripts was missing from PYTHONPATH was incorrect; adding scripts left the same 16 errors. Both failed observations are retained.",
+  "source_changed_to_address": false
+}

@@ -1,0 +1,4 @@
+# These exact raw test outputs end with an intentional blank line. Preserve bytes.
+remote/runtime-jobs/1a24fbd1725-e37d-16ea0/stdout.log -whitespace
+remote/validation-v1/2.stdout -whitespace
+remote/validation-v2/05-original-example-tests.stdout -whitespace

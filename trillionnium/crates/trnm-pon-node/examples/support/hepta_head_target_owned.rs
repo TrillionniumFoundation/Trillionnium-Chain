@@ -7,6 +7,9 @@ use super::super::hepta_head_grading::{
 };
 use super::*;
 
+#[path = "hepta_head_retained_panel.rs"]
+pub mod retained_panel;
+
 pub enum OwnedTargetExecution {
     Fresh {
         prediction: PanelPrediction,

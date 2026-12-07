@@ -254,6 +254,10 @@ impl FixedProcessOwner {
         result.verify(target_id)?;
         Ok(result)
     }
+    /// Exact installed policy data, not a permission or attestation.
+    pub(crate) fn policy_digest(&self) -> Result<Hash> {
+        Ok(sha(&canonical(&self.configuration)?))
+    }
     fn verify(&self, target_id: Hash) -> Result<()> {
         let c = &self.configuration;
         ensure(

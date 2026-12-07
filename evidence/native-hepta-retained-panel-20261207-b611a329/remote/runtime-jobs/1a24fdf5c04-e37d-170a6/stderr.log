@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 127, in <module>
+    assert all(r['returncode']==0 for r in results), 'one or more original source gates failed'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: one or more original source gates failed

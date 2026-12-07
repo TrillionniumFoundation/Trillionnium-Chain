@@ -1,0 +1,5 @@
+{"command": ["bash", "scripts/project-preflight.sh"], "rc": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-hepta-retained-panel-20261207-5ff3\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"command": ["git", "-C", "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain", "worktree", "add", "-b", "fix/chain-retained-panel-b611", "/home/qq/work/chain-retained-panel-b611/source", "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d"], "rc": 0, "stdout": "HEAD is now at b1b0bf4 docs(chain): retain independent review of actual live target seam\n", "stderr": "Preparing worktree (new branch 'fix/chain-retained-panel-b611')\n"}
+{"command": ["bash", "scripts/project-preflight.sh"], "rc": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-retained-panel-b611\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"command": ["/home/qq/.cargo/bin/cargo", "--version"], "rc": 0, "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)\n", "stderr": ""}
+{"cargo_home_exists": true}
