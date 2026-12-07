@@ -499,6 +499,18 @@ pub fn grade_with_retained_labels(
         old_parent_successes_preserved: preserved,
     })
 }
+#[path = "hepta_head_process_entry.rs"]
+pub mod process_entry;
+#[cfg(target_os = "linux")]
+#[path = "hepta_head_process_owner.rs"]
+#[allow(
+    dead_code,
+    reason = "Shared grading examples compile without the concrete target route; the target example exercises this module."
+)]
+pub(crate) mod process_owner;
+#[cfg(target_os = "linux")]
+pub use process_owner::{ProcessLimits, ProcessObservation};
+
 #[cfg(test)]
 #[path = "hepta_head_grading_tests.rs"]
 mod tests;
