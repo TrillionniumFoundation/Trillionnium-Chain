@@ -60,6 +60,27 @@
   ],
   "components": [
     {
+      "id": "service-settlement/generation-two-record-verified-settlement-v2",
+      "node_integration_complete": false,
+      "scope": "Native immutable two-record global prefix, interleaved Verified and Settlement, exact anchored clocks, bindings and globally shared operation collision handling. Qualification uses supplied synthetic proof observations, not proof execution, Payment, durability, or service authority.",
+      "source": "hia/src/service_settlement/generation_two_record_verified_settlement_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_verified_settlement_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_verified_settlement_v2.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-load-precedence",
+      "node_integration_complete": false,
+      "scope": "Conservative original ordered per-loan lexical Size/Canonical witness with exact bounded positive subset and explicit Unknown for all outside proof. No complete serde parity, signature, or activation claim.",
+      "source": "hia/src/consensus/release_finality_load_precedence.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_load_precedence.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-replay-dispatch-v2",
       "node_integration_complete": false,
       "scope": "Single native dispatcher decodes actual raw Borsh Generation Journal V2 events, preserves all eight projected state bits, invokes the unchanged original reducers and returns candidate spans in the immutable request coordinate domain. Continuous original-reference histories and actual allocation failure paths are verified. Caller-supplied record projections remain inputs; durable SQLite ownership, trusted provenance and complete Node recovery remain open.",
@@ -5879,7 +5900,8 @@
         "service-settlement/generation-native-lifecycle-v2",
         "service-settlement/generation-replay-dispatch-v2",
         "service-settlement/generation-two-record-route-v2",
-        "service-settlement/generation-two-record-prefix-v2"
+        "service-settlement/generation-two-record-prefix-v2",
+        "service-settlement/generation-two-record-verified-settlement-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -6132,7 +6154,8 @@
         "consensus/release-finality-raw-prepare",
         "consensus/release-finality-bundle",
         "consensus/release-finality-public-result",
-        "consensus/release-finality-raw-capsule"
+        "consensus/release-finality-raw-capsule",
+        "consensus/release-finality-load-precedence"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

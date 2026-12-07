@@ -36137,6 +36137,183 @@
           "gtp_intent"
         ]
       }
+    ],
+    "src/consensus/release_finality_load_precedence.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put"
+        ]
+      },
+      {
+        "source": "src/codec/json_value_wire.hepta",
+        "functions": [
+          "jv_hex",
+          "jv_hex4",
+          "jv_key_order",
+          "jv_literal",
+          "jv_parse",
+          "jv_scalar",
+          "jv_skip",
+          "jv_string"
+        ]
+      },
+      {
+        "source": "src/codec/json_number.hepta",
+        "functions": [
+          "jf_fixup",
+          "jf_format64",
+          "jf_odd",
+          "jf_pow10_hi",
+          "jf_pow10_lo",
+          "jf_pow10_m",
+          "jf_power",
+          "jn_parse",
+          "jn_parts",
+          "jn_peek",
+          "jn_pow10"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/math/binary64.hepta",
+        "functions": [
+          "fp64_div",
+          "fp64_exponent",
+          "fp64_from_u64",
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_mul",
+          "fp64_pack",
+          "fp64_product_high",
+          "fp64_product_low"
+        ]
+      }
+    ],
+    "src/service_settlement/generation_two_record_verified_settlement_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_codec",
+          "gev2_validate",
+          "gev2_span",
+          "gev2_read_u32",
+          "gev2_prepare_id"
+        ]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_identity_index_v2.hepta",
+        "functions": [
+          "gix_index",
+          "gix_find",
+          "gix_eq"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_two_record_route_v2.hepta",
+        "functions": [
+          "g2_route",
+          "g2_events",
+          "g2_one",
+          "g2_apply_route",
+          "g2_index_request"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_two_record_prefix_v2.hepta",
+        "functions": [
+          "gtp_two_prefix",
+          "gtp_prefix",
+          "gtp_prepare",
+          "gtp_intent"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta",
+        "functions": [
+          "grv_verified"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta",
+        "functions": [
+          "grs_settlement"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

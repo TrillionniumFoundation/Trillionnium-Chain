@@ -224,3 +224,15 @@ WAL 并发写者和合法结构但语义错误的行也经过拒绝控制。
 [原始终局输入上界](../../src/consensus/RELEASE_FINALITY_RAW_CAPACITY.md)
 钉住现有语法的最大有效帧 31,047 字节，带实际双阶段签名的见证已对照原 Rust。
 不把这个上界偷换成任意无效原始输入的错误或错误顺序相同。
+
+### 第十九批：原始终局输入错误顺序和交错验证/结算
+
+[输入顺序](../../src/consensus/RELEASE_FINALITY_LOAD_PRECEDENCE.md) 对照原 Rust
+公开入口，原生按三个独立输入的顺序区分受证的 Size、Canonical 和 Unknown。
+超出受证的数字、转义或序列化范围不误报拒绝类型。实际单输入 2 MiB 边界由
+支持该物理长度的 pinned Selfhost 复验，不能把较小 Direct ABI 当成相同覆盖。
+
+[双记录 Verified / Settlement](../../src/service_settlement/GENERATION_TWO_RECORD_VERIFIED_SETTLEMENT_V2.md)
+同一 HIA 调用处理两条记录的交错验证和结算，原 Rust 对照共享 operation、
+全局 anchor、时钟与状态绑定。证明结论是合成的受控输入，未执行证明验证、
+真实付款、持久化或生产切换。
