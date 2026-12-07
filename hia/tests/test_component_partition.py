@@ -684,7 +684,15 @@ class ComponentPartitions(unittest.TestCase):
         expected = [value for value in old["general-c"]
                     if value.split(".")[2].startswith(("test_release_", "test_sqlite_"))]
         self.assertEqual(moved, expected)
-        self.assertEqual(sum(value.split(".")[2].startswith("test_release_") for value in moved), 31)
+        # Preserve the original measured 31 release methods while requiring the
+        # subsequently added finality family to move completely in the same plan.
+        # A fixed historical total otherwise rejects every new finality test.
+        release = [value for value in moved if value.split(".")[2].startswith("test_release_")]
+        finality = [value for value in release
+                    if value.split(".")[2].startswith("test_release_finality_")]
+        self.assertEqual(len(release) - len(finality), 31)
+        self.assertEqual(finality, sorted(value for value in ids
+                         if value.split(".")[2].startswith("test_release_finality_")))
         sqlite = [value for value in moved if value.split(".")[2].startswith("test_sqlite_")]
         metadata = [value for value in sqlite if ".test_sqlite_node_metadata." in value]
         self.assertEqual(metadata, [

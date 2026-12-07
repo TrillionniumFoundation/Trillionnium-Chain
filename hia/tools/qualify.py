@@ -159,6 +159,8 @@ def sources():
               ROOT / "hia/src/consensus/RELEASE_FINALITY_VOTE_TRANSCRIPT.md",
               ROOT / "hia/src/service_settlement/GENERATION_EVENT_ROOT_V2.md",
               ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_MATCH_V3.md"]
+    # Complete native committee admission and derived identity.
+    paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_COMMITTEE.md"]
     # M08 vote verification and M12 Borsh/reducer share the exact original inputs.
     paths += [ROOT / "trillionnium/crates/trnm-pon-node/tests/fixtures/release-finality-v2/committee.json",
               ROOT / "hia/src/consensus/RELEASE_FINALITY_VOTE_VERIFY.md",

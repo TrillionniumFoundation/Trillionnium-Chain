@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-committee",
+      "node_integration_complete": false,
+      "scope": "Complete original typed Release Finality V2 committee key encoding, point/weak-key and strict order checks, full quorum inequalities and native canonical SHA-256 identity. Raw JSON admission, independently trusted provenance, durable Node ownership and production authority remain outside scope.",
+      "source": "hia/src/consensus/release_finality_committee.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_committee_reference.rs",
+        "hia/tests/test_release_finality_committee.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-certificate-json",
       "node_integration_complete": false,
       "scope": "Raw canonical original supported one-phase body and nested vote grammar with bounded typed projection; exact original and existing native signature/threshold verification. No independent pin or owner claim.",
@@ -5955,7 +5966,8 @@
         "consensus/asert-target",
         "consensus/work-schedule-profile",
         "mempool/raw-bindings-owner",
-        "mempool/local-pool-policy"
+        "mempool/local-pool-policy",
+        "consensus/release-finality-committee"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
