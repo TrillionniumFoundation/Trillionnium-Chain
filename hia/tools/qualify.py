@@ -210,6 +210,11 @@ def sources():
     paths += [ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_PAYMENT_V2.md",
               ROOT / "hia/platform/generation_sqlite_batch_append_v2/README.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_SEMANTIC_REFUSAL.md"]
+    paths += [ROOT / "hia/platform/generation_sqlite_batch_reopen_v2/README.md",
+              ROOT / "hia/platform/release_finality_availability_shadow/README.md",
+              ROOT / "hia/platform/release_finality_availability_shadow/bridge.c",
+              ROOT / "hia/platform/release_finality_availability_shadow/build.py",
+              ROOT / "hia/platform/release_finality_availability_shadow/exports.map"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

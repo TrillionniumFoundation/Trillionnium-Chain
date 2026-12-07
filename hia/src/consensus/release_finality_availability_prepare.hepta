@@ -1,0 +1,134 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_availability_prepare_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  wn:usize = buffer.len(w)
+  min:usize = const() {"value":32}
+  max:usize = const() {"value":1048576}
+  wr:usize = const() {"value":140800}
+  lower:bool = compare.ge(n,min)
+  upper:bool = compare.le(n,max)
+  work:bool = compare.ge(wn,wr)
+  range:bool = bool.and(lower,upper)
+  ready:bool = bool.and(range,work)
+  branch ready header(r,o,w,n,min) unknown()
+block header(hr:readbuf,ho:mutbuf,hw:mutbuf,hn:usize,hstart:usize)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  tag:u64 = call(hr,p0) {"function":"rfv_read64"}
+  b:u64 = call(hr,p8) {"function":"rfv_read64"}
+  m:u64 = call(hr,p16) {"function":"rfv_read64"}
+  c:u64 = call(hr,p24) {"function":"rfv_read64"}
+  magic:u64 = const() {"value":3544385890837482578}
+  good:bool = compare.eq(tag,magic)
+  limit:u64 = int.cast(hn) {"mode":"wrap"}
+  wb:bool = compare.le(b,limit)
+  wm:bool = compare.le(m,limit)
+  wc:bool = compare.le(c,limit)
+  gb:bool = bool.and(wb,wm)
+  gc:bool = bool.and(wc,good)
+  frame:bool = bool.and(gb,gc)
+  branch frame offsets(hr,ho,hw,hn,hstart,b,m,c) unknown()
+block offsets(pr:readbuf,po:mutbuf,pw:mutbuf,pn:usize,ps:usize,pb:u64,pm:u64,pc:u64)
+  bl:usize = int.cast(pb) {"mode":"wrap"}
+  ml:usize = int.cast(pm) {"mode":"wrap"}
+  cl:usize = int.cast(pc) {"mode":"wrap"}
+  ms:usize = int.add.checked(ps,bl)
+  cs:usize = int.add.checked(ms,ml)
+  end:usize = int.add.checked(cs,cl)
+  exact:bool = compare.eq(end,pn)
+  branch exact allocate(pr,po,pw,bl,ms,ml,cs,cl) unknown()
+block allocate(ar:readbuf,ao:mutbuf,aw:mutbuf,ab:usize,am:usize,aml:usize,ac:usize,acl:usize)
+  size:usize = const() {"value":8011}
+  arena:buffer,available:bool = buffer.try_new(size)
+  branch available run(ar,ao,aw,ab,am,aml,ac,acl,arena) failed(arena)
+block run(rr:readbuf,ro:mutbuf,rw:mutbuf,rb:usize,rm:usize,rml:usize,rc:usize,rcl:usize,ra:buffer)
+  inner:mutbuf = borrow.mut(ra)
+  code:u32 = call(rr,ro,rw,inner,rb,rm,rml,rc,rcl) {"function":"rfap_project"}
+  _ = loan.end(inner)
+  _ = owner.drop(ra)
+  ret(code)
+block failed(fa:buffer)
+  _ = owner.drop(fa)
+  jump unknown()
+block unknown()
+  u:u32 = const() {"value":3}
+  ret(u)
+end
+
+fn rfap_project(r:readbuf,o:mutbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize)
+  prefix:u32 = call(r,w,a,b,m,ml,c,cl) {"function":"rfsr_classify"}
+  z:u32 = const() {"value":0}
+  allowed:bool = compare.eq(prefix,z)
+  branch allowed availability(r,o,w,a) unsupported()
+block availability(qr:readbuf,qo:mutbuf,qw:mutbuf,qa:mutbuf)
+  slot:usize = const() {"value":0}
+  start:usize,len:usize = call(qa,slot) {"function":"rprep_span"}
+  dst:usize = const() {"value":2291}
+  width:usize = const() {"value":5720}
+  op:u64 = const() {"value":6}
+  status:u32 = call(qr,qw,qa,start,len,dst,width,op) {"function":"rprep_raw"}
+  good:u32 = const() {"value":0}
+  ready:bool = compare.eq(status,good)
+  branch ready dimensions(qo,qa) unsupported()
+block dimensions(do:mutbuf,da:mutbuf)
+  input:readbuf = borrow.read(da)
+  m_at:usize = const() {"value":32}
+  a_at:usize = const() {"value":2291}
+  roster64:u64 = call(input,m_at) {"function":"rfv_read64"}
+  votes64:u64 = call(input,a_at) {"function":"rfv_read64"}
+  _ = loan.end(input)
+  min:u64 = const() {"value":96}
+  max:u64 = const() {"value":1088}
+  cap:u64 = const() {"value":32}
+  low:bool = compare.ge(roster64,min)
+  high:bool = compare.le(roster64,max)
+  valid:bool = compare.le(votes64,cap)
+  bounds:bool = bool.and(low,high)
+  both:bool = bool.and(bounds,valid)
+  branch both extent(do,da,roster64,votes64) unsupported()
+block extent(eo:mutbuf,ea:mutbuf,roster:u64,votes:u64)
+  msize:usize = int.cast(roster) {"mode":"wrap"}
+  count:usize = int.cast(votes) {"mode":"wrap"}
+  stride:usize = const() {"value":176}
+  rows:usize = int.mul.checked(count,stride)
+  phase_head:usize = const() {"value":88}
+  phase_n:usize = int.add.checked(rows,phase_head)
+  output_header:usize = const() {"value":96}
+  phase_at:usize = int.add.checked(output_header,msize)
+  used:usize = int.add.checked(phase_at,phase_n)
+  available:usize = buffer.len(eo)
+  fit:bool = compare.ge(available,used)
+  branch fit publish(eo,ea,roster,msize,phase_at,phase_n,used) unsupported()
+block publish(po:mutbuf,pa:mutbuf,d_m64:u64,d_m:usize,d_at:usize,d_n:usize,d_used:usize)
+  raw:readbuf = borrow.read(pa)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  eighty:usize = const() {"value":80}
+  roster_dst:usize = const() {"value":96}
+  sixtyfour:usize = const() {"value":64}
+  payload_used:usize = int.sub.checked(d_used,eight)
+  used64:u64 = int.cast(payload_used) {"mode":"wrap"}
+  phase64:u64 = int.cast(d_n) {"mode":"wrap"}
+  magic:u64 = const() {"value":3544385890552269906}
+  pins_at:usize = const() {"value":2227}
+  roster_at:usize = const() {"value":40}
+  phase_src:usize = const() {"value":2291}
+  _size:usize = call(po,zero,used64,eight) {"function":"rfv_put"}
+  _magic:usize = call(po,eight,magic,eight) {"function":"rfv_put"}
+  _pins:usize = call(raw,po,pins_at,sixteen,sixtyfour) {"function":"rfc_copy"}
+  phlen_at:usize = call(po,eighty,d_m64,eight) {"function":"rfv_put"}
+  _plen:usize = call(po,phlen_at,phase64,eight) {"function":"rfv_put"}
+  _roster:usize = call(raw,po,roster_at,roster_dst,d_m) {"function":"rfc_copy"}
+  _phase:usize = call(raw,po,phase_src,d_at,d_n) {"function":"rfc_copy"}
+  _ = loan.end(raw)
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block unsupported()
+  unknown:u32 = const() {"value":3}
+  ret(unknown)
+end

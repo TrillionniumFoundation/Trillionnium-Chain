@@ -254,3 +254,15 @@ WAL 并发写者和合法结构但语义错误的行也经过拒绝控制。
 字节先通过原生输入顺序检查时，只对已受证的委员会、上下文和声明错误给出
 原 Rust 类别，歧义显式返回 Unknown。这个阶段接受不代表验签通过，
 也不构成生产接口的完整兼容。
+
+### 第二十二批：两事件冷重开与先验 availability 的拒绝顺序
+
+[批量提交冷确认](../../platform/generation_sqlite_batch_reopen_v2/README.md)
+先完成两行写事务并关闭，再用独立 SQLite 只读连接验证身份、配置、序号和根，
+只在新连接关闭后发布成功。提交后中断不给出假成功，当前 head 被合法推进
+也不能确认旧预期；实测用原 Rust 冷重开对照。
+
+[先验 availability](../../platform/release_finality_availability_shadow/README.md)
+用真实 HIA 阶段先验 availability 签名，可保留原 Rust 在已覆盖的复合错误中
+先报签名失败的顺序，不被后续畸形 commit 内容遮蔽。非对象 commit 等未受证输入
+仍返回 Unknown，前缀通过不是整份证书通过。

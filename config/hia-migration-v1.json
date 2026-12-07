@@ -60,6 +60,28 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-availability-refusal",
+      "node_integration_complete": false,
+      "scope": "Native strict availability signature witness before bounded later malformed commit contents, in a private linked harness. Availability prefix does not prove a whole certificate. Other uncertain errors remain Unknown.",
+      "source": "hia/src/consensus/release_finality_availability_refusal.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_availability_order.py",
+        "hia/platform/release_finality_availability_shadow/build.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-availability-prepare",
+      "node_integration_complete": false,
+      "scope": "Conservative raw-load and semantic prefix witness feeds native availability-only preparation without first parsing inner commit contents. Excludes ambiguous grammar and production use.",
+      "source": "hia/src/consensus/release_finality_availability_prepare.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_availability_order.py",
+        "hia/platform/release_finality_availability_shadow/build.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-semantic-refusal",
       "node_integration_complete": false,
       "scope": "Conservative exact retained Committee, Context and Statement classes after a successful raw-load witness over the same bytes, with explicit Unknown elsewhere. Accepted prefix does not imply signature validity. No complete errors, live Node use or authority.",
@@ -6178,7 +6200,9 @@
         "consensus/release-finality-public-result",
         "consensus/release-finality-raw-capsule",
         "consensus/release-finality-load-precedence",
-        "consensus/release-finality-semantic-refusal"
+        "consensus/release-finality-semantic-refusal",
+        "consensus/release-finality-availability-prepare",
+        "consensus/release-finality-availability-refusal"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
@@ -8377,6 +8401,19 @@
       "tests": [
         "hia/platform/generation_sqlite_batch_append_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_batch_append_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-batch-reopen-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Real atomic two-event SQLite append and independent fresh read-only provider; exact identity/configuration/sequence/root and physical close before result. Actual postcommit cuts and changed/advanced head refuse success without implying rollback, generalized replay or live ownership.",
+      "sources": [
+        "hia/platform/generation_sqlite_batch_reopen_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_batch_reopen_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_batch_reopen_v2.py"
       ]
     }
   ],
