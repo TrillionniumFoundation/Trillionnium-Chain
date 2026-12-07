@@ -1,0 +1,10 @@
+[feature/chain-hepta-live-owned-target-20261207-5ff3 d06d1b7] feat(chain): join fixed live native owner to durable target phases
+ 14 files changed, 2123 insertions(+), 215 deletions(-)
+ create mode 100644 docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md
+ create mode 100644 evidence/native-hepta-live-owned-target-20261207-5ff3/CANDIDATE.json
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_bridge.py
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_tests.rs
+ create mode 100644 trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs

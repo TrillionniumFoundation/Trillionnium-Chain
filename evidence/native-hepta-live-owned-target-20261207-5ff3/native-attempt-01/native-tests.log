@@ -1,0 +1,153 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+error[E0599]: `WireError` doesn't implement `std::fmt::Display`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:226:28
+    |
+226 |             .map_err(|e| e.to_string())?,
+    |                            ^^^^^^^^^ method cannot be called on `WireError` due to unsatisfied trait bounds
+    |
+   ::: crates/trnm-protocol/src/pon_wire.rs:12:1
+    |
+ 12 | pub enum WireError {
+    | ------------------ doesn't satisfy `WireError: ToString` or `WireError: std::fmt::Display`
+    |
+    = note: the following trait bounds were not satisfied:
+            `WireError: std::fmt::Display`
+            which is required by `WireError: ToString`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:230:94
+    |
+153 |     fn prepare(root: &Path, input_root: &Path) -> Result<()> {
+    |                                                   ---------- expected `trnm_pon_node::Error` because of this
+...
+230 |             signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY", &[&0u64.to_le_bytes()])))?;
+    |             ---------------------------------------------------------------------------------^ the trait `From<anyhow::Error>` is not implemented for `trnm_pon_node::Error`
+    |             |
+    |             this can't be annotated with `?` because it has type `Result<_, anyhow::Error>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:231:83
+    |
+153 |     fn prepare(root: &Path, input_root: &Path) -> Result<()> {
+    |                                                   ---------- expected `trnm_pon_node::Error` because of this
+...
+231 |         envelope.signature = hex::decode(sign_hex(&key, &envelope.signing_digest()?))?
+    |                                                                   ----------------^ the trait `From<WireError>` is not implemented for `trnm_pon_node::Error`
+    |                                                                   |
+    |                                                                   this can't be annotated with `?` because it has type `Result<_, WireError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:231:86
+    |
+153 |     fn prepare(root: &Path, input_root: &Path) -> Result<()> {
+    |                                                   ---------- expected `trnm_pon_node::Error` because of this
+...
+231 |         envelope.signature = hex::decode(sign_hex(&key, &envelope.signing_digest()?))?
+    |                              --------------------------------------------------------^ the trait `From<FromHexError>` is not implemented for `trnm_pon_node::Error`
+    |                              |
+    |                              this can't be annotated with `?` because it has type `Result<_, FromHexError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:236:35
+    |
+153 |     fn prepare(root: &Path, input_root: &Path) -> Result<()> {
+    |                                                   ---------- expected `trnm_pon_node::Error` because of this
+...
+236 |             vec![envelope.encode()?],
+    |                           --------^ the trait `From<WireError>` is not implemented for `trnm_pon_node::Error`
+    |                           |
+    |                           this can't be annotated with `?` because it has type `Result<_, WireError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:287:88
+    |
+278 |     fn run(root: &Path, phase: &str, labels: &[String]) -> Result<()> {
+    |                                                            ---------- expected `trnm_pon_node::Error` because of this
+...
+287 |         let binding = NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?)
+    |                                                             ---------------------------^ the trait `From<FromHexError>` is not implemented for `trnm_pon_node::Error`
+    |                                                             |
+    |                                                             this can't be annotated with `?` because it has type `Result<_, FromHexError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:363:88
+    |
+357 |     pub(super) fn main(a: &[String]) -> Result<()> {
+    |                                         ---------- expected `trnm_pon_node::Error` because of this
+...
+363 |                 let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?).map_err(|e|e.to_string())?;
+    |                                                             ---------------------------^ the trait `From<FromHexError>` is not implemented for `trnm_pon_node::Error`
+    |                                                             |
+    |                                                             this can't be annotated with `?` because it has type `Result<_, FromHexError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+error[E0277]: `?` couldn't convert the error to `trnm_pon_node::Error`
+   --> crates/trnm-pon-node/examples/hepta_head_owned_target.rs:369:88
+    |
+357 |     pub(super) fn main(a: &[String]) -> Result<()> {
+    |                                         ---------- expected `trnm_pon_node::Error` because of this
+...
+369 |                 let b=NativeTaskOperationBindingV2::decode(&hex::decode(&r.binding_hex)?).map_err(|e|e.to_string())?;
+    |                                                             ---------------------------^ the trait `From<FromHexError>` is not implemented for `trnm_pon_node::Error`
+    |                                                             |
+    |                                                             this can't be annotated with `?` because it has type `Result<_, FromHexError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: the following other types implement trait `From<T>`:
+              `trnm_pon_node::Error` implements `From<&str>`
+              `trnm_pon_node::Error` implements `From<rusqlite::Error>`
+              `trnm_pon_node::Error` implements `From<serde_json::Error>`
+              `trnm_pon_node::Error` implements `From<std::io::Error>`
+              `trnm_pon_node::Error` implements `From<std::string::String>`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `trnm-pon-node` (example "hepta_head_owned_target" test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

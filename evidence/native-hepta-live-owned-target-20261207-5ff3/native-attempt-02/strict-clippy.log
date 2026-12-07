@@ -1,0 +1,51 @@
+    Checking trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)
+error: large size difference between variants
+  --> crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs:10:1
+   |
+10 | /   pub enum OwnedTargetExecution {
+11 | | /     Fresh {
+12 | | |         prediction: PanelPrediction,
+13 | | |         observation: ProcessObservation,
+14 | | |         checkpoint: TargetCheckpoint,
+15 | | |     },
+   | | |_____- the largest variant contains at least 872 bytes
+16 | | /     Refused {
+17 | | |         error_sha256: Hash,
+18 | | |         observation: ProcessObservation,
+19 | | |         checkpoint: TargetCheckpoint,
+20 | | |     },
+   | | |_____- the second-largest variant contains at least 584 bytes
+21 | |       Historical(HistoricalExecution),
+22 | |   }
+   | |___^ the entire enum is at least 872 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+13 -         observation: ProcessObservation,
+13 +         observation: Box<ProcessObservation>,
+   |
+
+error: large size difference between variants
+  --> crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs:23:1
+   |
+23 | / pub enum OwnedDispatch<'target, 'input> {
+24 | |     Pending(PendingOwnedAttempt<'target, 'input>),
+   | |     --------------------------------------------- the largest variant contains at least 768 bytes
+25 | |     Historical(HistoricalExecution),
+   | |     ------------------------------- the second-largest variant contains at least 280 bytes
+26 | | }
+   | |_^ the entire enum is at least 768 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#large_enum_variant
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+24 -     Pending(PendingOwnedAttempt<'target, 'input>),
+24 +     Pending(Box<PendingOwnedAttempt<'target, 'input>>),
+   |
+
+error: could not compile `trnm-pon-node` (example "hepta_head_target" test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `trnm-pon-node` (example "hepta_head_owned_target" test) due to 2 previous errors

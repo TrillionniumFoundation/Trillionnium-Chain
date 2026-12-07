@@ -267,3 +267,32 @@ fn successful_replay_accepts_zero_gain_without_creating_useful_work_evidence() {
     let report = run(&c, &p_raw, &a_raw).unwrap();
     assert!(report.rows.iter().all(|r| r.parent == r.candidate));
 }
+
+#[test]
+fn metadata_admission_does_not_claim_numerical_output_success() {
+    let p: Head = serde_json::from_slice(PARENT).unwrap();
+    let mut a: Head = serde_json::from_slice(CANDIDATE).unwrap();
+    let mut c = contract();
+    // These parameters and features are individually in the original domain,
+    // but their actual dot product exceeds the permitted numerical output.
+    a.weights_q24[0] = BOUND;
+    a.head_digest = head_digest(&a);
+    c.rows[0].input_q24[0] = BOUND;
+    let (p_raw, a_raw) = repin(&mut c, &p, &a);
+    let raw = serde_json::to_vec(&c).unwrap();
+    let admitted = admit_pair(&raw, sha(&raw), &p_raw, &a_raw).unwrap();
+    let metadata = admitted.metadata();
+    assert_eq!(metadata.rows[0].input_q24[0], BOUND);
+    assert_eq!(metadata.parent_generation, 1);
+    assert_eq!(metadata.candidate_generation, 2);
+    let observation = serde_json::to_value(metadata).unwrap();
+    assert_eq!(observation["profile"], "trnm-hepta-head-pair-metadata-v1");
+    for key in ["logits_q24", "prediction", "useful", "authorized", "reward"] {
+        assert!(observation.get(key).is_none());
+    }
+    rejected(admitted.evaluate(), "HEAD_OUTPUT_RANGE");
+    rejected(
+        replay_pair(&raw, sha(&raw), &p_raw, &a_raw),
+        "HEAD_OUTPUT_RANGE",
+    );
+}

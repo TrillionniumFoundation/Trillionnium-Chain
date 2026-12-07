@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "document": "evidence/native-hepta-metadata-admission-20261207-5ff3/README.md",
+      "sha256": "953e25211b951ba72a179ef577a4730e8280266dd4ae0aeed7d72aa6f447bf04",
+      "target": "native-attempt-02/native-tests.log"
+    },
+    {
+      "document": "evidence/native-hepta-metadata-admission-20261207-5ff3/README.md",
+      "sha256": "b4e50c84c8d2b37fbc93d07fb194d3d2a439236d82a190be2bb53144088b7f79",
+      "target": "native-attempt-02/strict-clippy.log"
+    },
+    {
+      "document": "evidence/native-hepta-metadata-admission-20261207-5ff3/README.md",
+      "sha256": "79a69822e74dd7f175fa3c94f1db137bd6a81b474c22b727cabc0a50e42a4ddf",
+      "target": "native-attempt-02/external-prediction.receipt.json"
+    },
+    {
+      "document": "evidence/native-hepta-metadata-admission-20261207-5ff3/README.md",
+      "sha256": "84721994cde8d663406da1d6c75f38b0997fd365e1392e5a4eaa7a051468b444",
+      "target": "../../docs/development/HEPTA_HEAD_METADATA_ADMISSION_V1.md"
+    }
+  ]
+}

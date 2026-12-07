@@ -1,0 +1,24 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_target",
+    "--example",
+    "hepta_head_process",
+    "--",
+    "--nocapture"
+  ],
+  "elapsed_seconds": 7.775995126925409,
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T05:05:50.308519+00:00",
+  "log_bytes": 7161,
+  "log_sha256": "953e25211b951ba72a179ef577a4730e8280266dd4ae0aeed7d72aa6f447bf04",
+  "started_utc": "2026-12-07T05:05:42.532496+00:00",
+  "timed_out": false
+}

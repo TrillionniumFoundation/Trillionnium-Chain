@@ -1,0 +1,33 @@
+{
+  "command": [
+    "cargo",
+    "run",
+    "--locked",
+    "--profile",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--example",
+    "hepta_head_grade",
+    "--",
+    "predict",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/worker-request.json",
+    "c195bc90a436d17a797031efae00c6578e8da0049ebc99fd1f5502e9d001260a",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/pair-contract.json",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/parent.json",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/candidate.json"
+  ],
+  "exit_code": 0,
+  "reference_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/04-native-gen3-predict.stdout",
+  "reference_sha256": "4a9e74a0a8360c25609c00d76bf1f4d57d7638a6e0bf2359e81387c3a14d59d9",
+  "same_exact_stdout_bytes": true,
+  "scope": "Historical native gen2/gen3 arithmetic output equivalence; no current source permission or new independent utility.",
+  "seconds": 1.8519195709377527,
+  "source_head": "af6e466ca45188d2fb64742227026329a104a412",
+  "stderr_bytes": 1835,
+  "stderr_sha256": "dca0e96d33440d058fa867ee608449ceeaa81e3d908998cbe8c8278c67fea957",
+  "stdout_bytes": 4623,
+  "stdout_sha256": "4a9e74a0a8360c25609c00d76bf1f4d57d7638a6e0bf2359e81387c3a14d59d9"
+}

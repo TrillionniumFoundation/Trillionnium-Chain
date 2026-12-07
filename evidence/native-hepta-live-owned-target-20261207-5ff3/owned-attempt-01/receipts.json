@@ -1,0 +1,21 @@
+[
+  {
+    "command": [
+      "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_owned_target",
+      "prepare",
+      "/home/qq/hepta-chain-join-5ff3/stage6/live/owned-attempt-01/cases/normal",
+      "/home/qq/hepta-chain-join-5ff3/stage6/live/owned-attempt-01/external-inputs"
+    ],
+    "elapsed_seconds": 0.06372836697846651,
+    "elf_sha256": "5c72647b6d9f69a84d6c867ca06faa98be552021bcb575cc8693467cde66f916",
+    "exit_code": 1,
+    "expected_exit": 0,
+    "name": "01-normal-prepare",
+    "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+    "stderr_bytes": 126,
+    "stderr_sha256": "7bcbd163ccb224e6d3ea9a951830b7c07e6b5006adb1235564e9fc4cddb04cd7",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  }
+]

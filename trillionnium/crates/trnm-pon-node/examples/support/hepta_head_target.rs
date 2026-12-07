@@ -9,7 +9,12 @@ use super::hepta_head_grading::{admit_panel_request, evaluate_panel, PanelPredic
 use rusqlite::{params, Connection, OpenFlags, TransactionBehavior};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeMap, fs, path::Path, time::Duration};
+use std::{
+    collections::BTreeMap,
+    fs,
+    path::{Path, PathBuf},
+    time::Duration,
+};
 use trnm_pon_node::{Error, Node, Result};
 use trnm_protocol::funded_service_task_v1::FundedServiceContractV1;
 use trnm_service_settlement::native_budget::{
@@ -460,6 +465,7 @@ pub enum TargetExecution {
 pub struct HeadTarget {
     db: Connection,
     cfg: Configuration,
+    root: PathBuf,
 }
 impl HeadTarget {
     pub fn create(root: &Path, cfg: NativeBudgetConfigV1) -> Result<Self> {
@@ -512,6 +518,7 @@ impl HeadTarget {
         let result = Self {
             db,
             cfg: configuration,
+            root: root.to_owned(),
         };
         result.history(None)?;
         Ok(result)
@@ -537,6 +544,7 @@ impl HeadTarget {
         let result = Self {
             db,
             cfg: configuration,
+            root: root.to_owned(),
         };
         result.history(None)?;
         Ok(result)
@@ -716,39 +724,11 @@ impl HeadTarget {
         terms: &FundedServiceContractV1,
         input: &TargetInput<'_>,
     ) -> Result<TargetExecution> {
-        let (identity, rows) = input.identity()?;
-        if !self.retain_intent(binding, terms, identity.clone(), rows)? {
+        if !self.start_once(node, operations, binding, terms, input)? {
             return Ok(TargetExecution::Historical(
                 self.observe(binding.operation, None)?,
             ));
         }
-        #[cfg(test)]
-        tests::after_boundary("intent");
-        operations
-            .reserve(node, binding.clone())
-            .map_err(owner_error)?;
-        let reserved = operations.snapshot(binding.claim).map_err(owner_error)?;
-        self.check_current(&reserved.reserved, binding, terms, &identity)?;
-        ensure(
-            operations.begin(node, binding.claim).map_err(owner_error)?
-                == NativeBudgetReplayV1::New,
-            "HEAD_TARGET_NODE_BEGIN_NOT_NEW",
-        )?;
-        #[cfg(test)]
-        tests::after_boundary("node_begin");
-        let begun = operations.snapshot(binding.claim).map_err(owner_error)?;
-        let begun = begun
-            .begun
-            .as_ref()
-            .ok_or("HEAD_TARGET_MISSING_NODE_BEGIN")?;
-        ensure(begun.new_execution, "HEAD_TARGET_NODE_BEGIN_NOT_NEW")?;
-        let anchor = self.check_current(&begun.contract, binding, terms, &identity)?;
-        self.append(Event::Running {
-            operation: binding.operation,
-            anchor,
-        })?;
-        #[cfg(test)]
-        tests::after_boundary("running");
         #[cfg(test)]
         tests::worker_entered();
         let outcome = evaluate_panel(
@@ -788,7 +768,57 @@ impl HeadTarget {
             }
         }
     }
+    fn start_once(
+        &mut self,
+        node: &mut Node,
+        operations: &mut NativeTaskOperationStoreV2,
+        binding: &NativeTaskOperationBindingV2,
+        terms: &FundedServiceContractV1,
+        input: &TargetInput<'_>,
+    ) -> Result<bool> {
+        let (identity, rows) = input.identity()?;
+        if !self.retain_intent(binding, terms, identity.clone(), rows)? {
+            return Ok(false);
+        }
+        #[cfg(test)]
+        tests::after_boundary("intent");
+        operations
+            .reserve(node, binding.clone())
+            .map_err(owner_error)?;
+        let reserved = operations.snapshot(binding.claim).map_err(owner_error)?;
+        self.check_current(&reserved.reserved, binding, terms, &identity)?;
+        ensure(
+            operations.begin(node, binding.claim).map_err(owner_error)?
+                == NativeBudgetReplayV1::New,
+            "HEAD_TARGET_NODE_BEGIN_NOT_NEW",
+        )?;
+        #[cfg(test)]
+        tests::after_boundary("node_begin");
+        let begun = operations.snapshot(binding.claim).map_err(owner_error)?;
+        let begun = begun
+            .begun
+            .as_ref()
+            .ok_or("HEAD_TARGET_MISSING_NODE_BEGIN")?;
+        ensure(begun.new_execution, "HEAD_TARGET_NODE_BEGIN_NOT_NEW")?;
+        let anchor = self.check_current(&begun.contract, binding, terms, &identity)?;
+        self.append(Event::Running {
+            operation: binding.operation,
+            anchor,
+        })?;
+        #[cfg(test)]
+        tests::after_boundary("running");
+        Ok(true)
+    }
 }
+#[cfg(target_os = "linux")]
+#[path = "hepta_head_target_owned.rs"]
+mod owned;
+#[cfg(target_os = "linux")]
+pub use owned::{
+    ComputedOwnedAttempt, OwnedDispatch, OwnedTargetExecution, PendingOwnedAttempt,
+    PersistedOwnedAttempt,
+};
+
 #[cfg(test)]
 #[path = "hepta_head_target_tests.rs"]
 mod tests;

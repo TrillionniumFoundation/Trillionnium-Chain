@@ -1,0 +1,22 @@
+{
+  "bundle_bytes": 81764,
+  "bundle_sha256": "fa5655925efccefab9841e4caf115a9422819e3fe4cd25d98252f65aaa9147a8",
+  "corrected_command": [
+    "git",
+    "bundle",
+    "create",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-live-owned-target-20261207-5ff3/original-local-source-history.bundle",
+    "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2..HEAD"
+  ],
+  "original_capture": "transport-observations/archive-bundle-ref-failure-terminal.json",
+  "original_command": [
+    "git",
+    "bundle",
+    "create",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/evidence/native-hepta-live-owned-target-20261207-5ff3/original-local-source-history.bundle",
+    "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2..1a51f678f476e42da9dfd2628f9bb45bef0d79a5"
+  ],
+  "original_result": "fatal: Refusing to create empty bundle.",
+  "source_head_rechecked_before_bundle": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+  "source_or_test_rerun": false
+}
