@@ -10,12 +10,12 @@ use super::*;
 pub enum OwnedTargetExecution {
     Fresh {
         prediction: PanelPrediction,
-        observation: ProcessObservation,
+        observation: Box<ProcessObservation>,
         checkpoint: TargetCheckpoint,
     },
     Refused {
         error_sha256: Hash,
-        observation: ProcessObservation,
+        observation: Box<ProcessObservation>,
         checkpoint: TargetCheckpoint,
     },
     Historical(HistoricalExecution),
@@ -28,7 +28,7 @@ pub enum OwnedDispatch<'target, 'input> {
 /// Dropping a phase does not rewind the target or authorize another dispatch.
 pub struct PendingOwnedAttempt<'target, 'input> {
     target: &'target mut HeadTarget,
-    owner: FixedProcessOwner,
+    owner: Box<FixedProcessOwner>,
     operation: Hash,
     inputs: [&'input [u8]; 4],
     identity: AdmittedPanelIdentity,
@@ -44,9 +44,7 @@ pub struct PersistedOwnedAttempt {
 }
 impl<'target> PendingOwnedAttempt<'target, '_> {
     pub fn compute(self) -> Result<ComputedOwnedAttempt<'target>> {
-        let live = self
-            .owner
-            .execute(self.operation, self.inputs, self.identity)?;
+        let live = (*self.owner).execute(self.operation, self.inputs, self.identity)?;
         Ok(ComputedOwnedAttempt {
             target: self.target,
             operation: self.operation,
@@ -86,12 +84,12 @@ impl PersistedOwnedAttempt {
         match (prediction, refusal) {
             (Some(prediction), None) => Ok(OwnedTargetExecution::Fresh {
                 prediction,
-                observation,
+                observation: Box::new(observation),
                 checkpoint: self.checkpoint,
             }),
             (None, Some(error_sha256)) => Ok(OwnedTargetExecution::Refused {
                 error_sha256,
-                observation,
+                observation: Box::new(observation),
                 checkpoint: self.checkpoint,
             }),
             _ => Err("HEAD_LIVE_OUTCOME".into()),
@@ -154,7 +152,7 @@ impl HeadTarget {
         }
         Ok(OwnedDispatch::Pending(PendingOwnedAttempt {
             target: self,
-            owner,
+            owner: Box::new(owner),
             operation: binding.operation,
             inputs: [input.worker, input.pair, input.parent, input.candidate],
             identity,
