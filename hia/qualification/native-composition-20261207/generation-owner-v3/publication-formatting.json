@@ -1,0 +1,11 @@
+{
+  "schema": "trnm.hia.publication-formatting.v1",
+  "path": "hia/tests/test_settlement_generation_sqlite_owner_v3.py",
+  "change": "remove one extra trailing newline only",
+  "old_sha256": "faf47484658fc11801f5c966bb04cfe23edb6f8e420e107acba12bc626fc9426",
+  "new_sha256": "17c45bed39817db9a3fca435cecb3d9581609cdf32ab9bf0d7879c0991423df3",
+  "old_bytes": 22016,
+  "new_bytes": 22015,
+  "reconstruct_development_source": "append exactly one LF (0a) byte to the published source",
+  "removed_suffix_hex": "0a"
+}

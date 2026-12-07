@@ -8313,6 +8313,21 @@
         "hia/platform/generation_sqlite_held_snapshot_v3/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_held_snapshot_v3.py"
       ]
+    },
+    {
+      "id": "platform/generation-sqlite-owner-v3",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Bounded raw-event coordinator holds one actual SQLite BEGIN IMMEDIATE connection through complete native journal replay, proposal, INSERT and CAS, validates exact full raw metadata and rows in the same write transaction, then commits and performs a fresh complete scan on that connection. It verifies the entire committed prefix and replays all actual post-commit rows from empty business maps, admitting only a legal concurrent suffix. Actual blocked writers, post-commit suffixes, COMMIT BUSY, process termination and unchanged original Rust cold load are exercised on both emitters. One-MiB snapshot and finite operation census, full connection initialization, public make/Replay, recovery floor, rollback/reorg and live Node remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_owner_v3/owner.hepta",
+        "hia/platform/generation_sqlite_owner_v3/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_owner_v3/build.py",
+        "hia/tests/rust_generation_sqlite_owner_v3_reference.rs",
+        "hia/tests/test_settlement_generation_sqlite_owner_v3.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
