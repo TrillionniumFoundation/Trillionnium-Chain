@@ -1,0 +1,33 @@
+{
+  "current_source_permission": false,
+  "retained_chain_material_commit": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+  "scope": "Historical original native gen2/gen3 payloads; known authored training/retention rows. Original grants expired/ancestors revoked. This is actual process and arithmetic measurement, not current Evaluation permission or independent future utility.",
+  "settlement": false,
+  "source_files": [
+    {
+      "bytes": 361,
+      "role": "worker",
+      "sha256": "c195bc90a436d17a797031efae00c6578e8da0049ebc99fd1f5502e9d001260a",
+      "source_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/worker-request.json"
+    },
+    {
+      "bytes": 1128,
+      "role": "pair",
+      "sha256": "17451d51b38c84433d2874cd3c1eda57fa04b56bd1aa22b8ae74a7e29803828e",
+      "source_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/pair-contract.json"
+    },
+    {
+      "bytes": 659,
+      "role": "parent",
+      "sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+      "source_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/parent.json"
+    },
+    {
+      "bytes": 691,
+      "role": "candidate",
+      "sha256": "0ad7061e67085f0ae212ecd01f6bd832c1be08a3a5132fe39f733efadbdfdf63",
+      "source_path": "evidence/native-hepta-panel-grading-20261207-5ff3/cli-attempt-01/native-gen3-known-training-refusal/candidate.json"
+    }
+  ],
+  "upstream_evidence_commit": "0eeb9b34e476bca592b528e55aec21c9d3ce96e7"
+}

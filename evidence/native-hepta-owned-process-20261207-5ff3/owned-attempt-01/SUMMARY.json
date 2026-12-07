@@ -1,0 +1,37 @@
+{
+  "actual_owned_invocations": 5,
+  "all_expected_outcomes_observed": true,
+  "busy_observations": [
+    {
+      "collector_cause": null,
+      "cpu_ns": 1053212000,
+      "kernel_seconds": 1,
+      "root_returncode": -9,
+      "wall_ns": 1100667814
+    },
+    {
+      "collector_cause": null,
+      "cpu_ns": 2078247000,
+      "kernel_seconds": 2,
+      "root_returncode": -9,
+      "wall_ns": 2116156178
+    }
+  ],
+  "cold_history_fresh_command_success": false,
+  "commands": 13,
+  "inherited_actual_seconds": 2,
+  "inherited_requested_seconds": 30,
+  "native_dense_refusals": 1,
+  "native_dense_successes": 2,
+  "noncooperative_busy_terminations": 2,
+  "normal_cpu_ns": 74929000,
+  "normal_kernel_seconds": 1,
+  "normal_native_preinput_cpu_ns": 21364394,
+  "normal_preexec_cpu_ns": 19869642,
+  "normal_same_pid": 2136614,
+  "normal_wall_ns": 123380677,
+  "same_job_retry_launched": false,
+  "same_original_prediction": true,
+  "scope": "Actual fixed preexec kernel seconds guard plus original owned wait4 cost observations. CPU meter includes collector/reaped descendants and excludes adapter/caller/GPU; guard covers same-process shim/native only. No ns/task-tree cap, real Evaluation owner, independent utility, Node/M12 join, FinalUse or settlement.",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525"
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "-c",
+    "import os,resource,sys;resource.setrlimit(resource.RLIMIT_CPU,(2,2));os.execve(sys.executable,[sys.executable,*sys.argv[1:]],dict(os.environ))",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/08-inherited.request.json",
+    "--request-sha256",
+    "0c82709603e4bdd3c21867a6613327107cfa639f76187d464aa18773565e6ef5",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/08-inherited-job"
+  ],
+  "name": "08-inherited",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:10.662841+00:00"
+}

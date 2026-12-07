@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "b35685354765f1ca59b4e9b19f9c0309a72e4b2b6a64223a8ce9b96c30e8f832",
+      "target": "COMMIT_IDENTITY.json"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "a0492137f389ca0ed40c86916b514ead2a3398aaaeac0e1d5def1277d807e3da",
+      "target": "ELF_IDENTITY.json"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "7896aa3341d61a6b306a29e624f805feb27f2933bf385bf9e125c785bc8f60dc",
+      "target": "production.diff"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "e31679de37f95bf2570d1416e47cec8270ac032ab8bba3058466cbfc188b1038",
+      "target": "../../docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "d2ce0f7cd92bdc3c6c99a2dffda91c0890f66eda0c50f53218a34a14ecdd051d",
+      "target": "harnesses/owned_experiment.py"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "a73d1f7c84741e88a0dcf35ca81bba59f4d0a83dd731a30b111d2dd89075f48b",
+      "target": "owned-attempt-01/receipts.json"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "9c4b00edd3a10d2c75bab608f56b51c94c5aba89380adcb5ccbce58e8d33ca47",
+      "target": "owned-attempt-01/SUMMARY.json"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/wait4.2.html"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "primary public source opened during review",
+      "target": "https://docs.kernel.org/userspace-api/no_new_privs.html"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/memfd_create.2.html"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "ab88369119f1497b186883b87305704544f16ad35cb51e25125f7e04a2f1f502",
+      "target": "native-attempt-01/python-admission.log"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "d4a289ad41d3267683d25c3ffdd735bccad339fd2176f4c17859c5653ff2c424",
+      "target": "native-attempt-01/native-tests.log"
+    },
+    {
+      "document": "evidence/native-hepta-owned-process-20261207-5ff3/README.md",
+      "method": "existing local file",
+      "sha256": "e6ca19e18e6b8188623f40c8bdb233e175d010e7ed6d5f91ae2d42f606ada54a",
+      "target": "native-attempt-01/strict-clippy.log"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "method": "primary public source opened during review",
+      "target": "https://docs.kernel.org/userspace-api/no_new_privs.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/memfd_create.2.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "method": "primary public source opened during review",
+      "target": "https://man7.org/linux/man-pages/man2/wait4.2.html"
+    },
+    {
+      "document": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "method": "existing local file",
+      "sha256": "e82d8a4d67ececb2cf8dac51f24f8f4e767997794e052d7d36c0d3af2e388dcd",
+      "target": "HEPTA_HEAD_LOCAL_TARGET_ONCE_V1.md"
+    }
+  ]
+}

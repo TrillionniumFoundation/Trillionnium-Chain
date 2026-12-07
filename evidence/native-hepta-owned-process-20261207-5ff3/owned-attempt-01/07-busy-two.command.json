@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "run",
+    "--request",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/07-busy-two.request.json",
+    "--request-sha256",
+    "ad8cff21edc25ba0728efc5c7bbeecf46f3e5acc322032589f7d482dcd680b41",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/07-busy-two-job"
+  ],
+  "name": "07-busy-two",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:08.442036+00:00"
+}

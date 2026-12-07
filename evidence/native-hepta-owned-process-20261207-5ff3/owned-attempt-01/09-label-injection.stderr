@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py", line 502, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py", line 496, in main
+    result = execute(args.out, owned.read_bytes(args.request, 65536), args.request_sha256)
+  File "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py", line 365, in execute
+    value = request(request_raw, retained_request_sha256, owned)
+  File "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py", line 157, in request
+    require(type(value) is dict and set(value) == {
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "schema", "cpu_ceiling_seconds", "wall_limit_ns", "native_executable", "inputs"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "HEAD_OWNED_REQUEST_FIELDS")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py", line 115, in require
+    raise ValueError(reason)
+ValueError: HEAD_OWNED_REQUEST_FIELDS

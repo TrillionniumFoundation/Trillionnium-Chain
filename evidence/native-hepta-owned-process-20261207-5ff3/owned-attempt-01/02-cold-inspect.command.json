@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/bin/python3.14",
+    "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/scripts/dev_hepta_head_owned.py",
+    "inspect",
+    "--out",
+    "/home/qq/hepta-chain-join-5ff3/stage5/owned/owned-attempt-01/01-native-job",
+    "--request-sha256",
+    "d64f901b625089382f6efd76bae55359b9265acefcd69db657f67a0b258eb19b"
+  ],
+  "name": "02-cold-inspect",
+  "source_head": "d08a0621a43e21827c1318187256b970b4975525",
+  "started_utc": "2026-12-07T04:16:06.754710+00:00"
+}
