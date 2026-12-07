@@ -31,8 +31,9 @@ durably writes one whole-run intent, then each member's attempt intent. It
 rechecks the frozen sources and invokes the actual `panel-run ROOT finish`.
 The existing bounded process owner retains the original command outcome and
 combined stdout/stderr, keeping the leader unreaped through group cleanup.
-The output file and receipt are fsynced. Escaped sessions or unknown cleanup
-remain outside that owner's scope and cannot qualify a completed cluster.
+The output file and receipt are fsynced. Escaped sessions and kernel cleanup
+latency remain outside that owner's scope; completion does not establish those
+properties. A known cleanup error or unknown command cannot complete a cluster.
 
 The actual native call still performs the original Node/M12 admission, fixed
 process execution, private completion, retained-label grade and one-grade
@@ -42,9 +43,11 @@ receipt is a historical fact; no bridge method imports it as a new native phase.
 
 ## Loss and complete-cost rule
 
-The frozen primary loss is each panel's future error fraction. A candidate that
-loses any retained parent success receives candidate loss one. The parent's
-loss remains its measured future error fraction. This predeclared penalty
+The frozen primary loss is each panel's future error fraction. The native
+retention predicate requires at least one joint parent/candidate success and
+zero parent-only successes. If either condition fails, candidate loss is one.
+In particular, an all-wrong retention panel cannot establish preserved success.
+The parent's loss remains its measured future error fraction. This penalty
 prevents a positive future count from concealing failed retention. It is a
 particular research estimand, not a model adoption rule.
 
@@ -63,8 +66,10 @@ rounds down to microseconds and subtracts four microseconds. Native CPU is neste
 within the outer child measurement, so their maximum is used instead of adding
 them. The earlier metadata-command span is disjoint and added once. These
 observations can refute a supplied cap; they do not establish full coverage or
-prove an upper bound. Unmetered controller intervals and outside costs remain
-obligations of the explicitly conditional external envelope.
+prove an upper bound. These spans exclude binary/source hashing outside the
+command, other controller work, target preparation, installation and external
+training/search. Those costs remain obligations of the explicitly conditional
+complete-cost envelope and cannot be authenticated by the observed lower bound.
 
 Missing envelopes, a contradicted upper bound, a numerical/operational refusal,
 an unknown command, changed enrolled input, or incomplete membership leave the

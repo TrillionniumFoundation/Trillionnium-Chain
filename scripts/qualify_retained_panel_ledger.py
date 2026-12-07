@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import traceback
 
 from dev_clustered_usefulness import LocalEvidenceLedger, canonical, pair, unpair
 from dev_retained_panel_ledger import NativePanelJoin, observed_cpu_lower
@@ -133,6 +134,14 @@ class Case:
             assert self.row(run)[1] == observed and all(self.attempts(root) == 1 for root in roots)
             facts = dict(closed_clusters=1, actual_worker_attempts=len(roots), complete_members=len(roots),
                          lower_bound=json.loads(row["lower_bound"]), replay_no_new_execution=True)
+            if name == "retention":
+                actual = json.loads((run / "member-00.result.json").read_bytes())
+                counts = actual["actual_native_output"]["observation"]["counts"]
+                assert counts["retention"] == dict(neither=1, parent_only=0, candidate_only=0, both=0)
+                assert counts["old_parent_successes_preserved"] is False
+                assert actual["conditional_measurement"]["candidate_loss"] == [["1", "1"], ["1", "1"]]
+                facts.update(nonvacuous_native_retention_checked=True, retention_counts=counts["retention"],
+                             candidate_loss_penalized_to_one=True)
         elif name in {"missing-cost", "cost-upper", "process-refusal"}:
             root = self.panel("first", "numerical" if name == "process-refusal" else "positive")
             run = self.enroll([root], spec=self.spec([root], missing=name == "missing-cost", low=name == "cost-upper"))
@@ -255,7 +264,8 @@ def main():
                 results.append(result)
                 print(canonical(result), flush=True)
             except Exception as error:
-                failure = dict(name=name, error_type=type(error).__name__, error=str(error))
+                failure = dict(name=name, error_type=type(error).__name__, error=str(error),
+                               traceback=traceback.format_exc())
                 failures.append(failure)
                 save(args.output / name / "FAILURE.json", failure)
                 print(canonical(failure), flush=True)

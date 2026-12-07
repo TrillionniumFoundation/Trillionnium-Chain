@@ -183,7 +183,8 @@ def command(binary, root, verb, output):
     result.update(stdout_stderr_combined=True, output_sha256=digest(raw),
                   resource_observations={"before": before, "after": resources()},
                   complete_cost_authenticity_verified=False)
-    # Float rusage observations are retained separately, not used as exact bounds.
+    # Keep raw rusage observations; the later conservative lower bound covers
+    # only this measured span and never establishes complete physical cost.
     save(output.with_suffix(".json"), result)
     value = strict_json(raw) if result["exit_code"] == 0 else None
     return result, value
@@ -299,7 +300,9 @@ def counts_loss(counts):
                 and 0 < sum(row.values()) <= 65536, "JOIN_PAIRED_COUNTS")
         return row
     future, retention = checked(counts["future"]), checked(counts["retention"])
-    preserved = retention["parent_only"] == 0
+    # Match the native grader's nonvacuous retention predicate exactly. A
+    # panel where neither system succeeds cannot establish preserved success.
+    preserved = retention["both"] > 0 and retention["parent_only"] == 0
     require(counts["old_parent_successes_preserved"] is preserved
             and counts["future_success_count_delta"] == future["candidate_only"] - future["parent_only"],
             "JOIN_COUNT_CONSISTENCY")
