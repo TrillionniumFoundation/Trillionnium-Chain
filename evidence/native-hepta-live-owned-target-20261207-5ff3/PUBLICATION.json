@@ -1,0 +1,167 @@
+{
+  "schema": "chain-local-execution-api-publication-v1",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "branch": "feature/chain-hepta-live-owned-target-20261207-5ff3",
+  "base": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
+  "actual_tested_local_source": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+  "actual_tested_source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca",
+  "published_equal_tree_source": "bb7bb98ee78b32122a15c9a4fcaa6906786041c0",
+  "new_remote_commit_separately_executed": false,
+  "reason": "GitHub API creates new commit metadata; every returned complete tree SHA exactly equals the original local Git tree. Original source history is retained as a Git bundle.",
+  "stages": [
+    {
+      "stage": "stage6a-source",
+      "local_parent": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
+      "local_commit": "af6e466ca45188d2fb64742227026329a104a412",
+      "remote_parent": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
+      "remote_commit": "d645e5f69639314467217fc1def590c34228711c",
+      "tree": "fa3e3ce804899a8fb4c3e2d0b65037ca09dee7d1",
+      "equal_tree": true,
+      "files": 6
+    },
+    {
+      "stage": "stage6a-evidence",
+      "local_parent": "af6e466ca45188d2fb64742227026329a104a412",
+      "local_commit": "b008799dfd1ee37239439498274dd18f229856e3",
+      "remote_parent": "d645e5f69639314467217fc1def590c34228711c",
+      "remote_commit": "63e5f873bf8b87ef149d5ef235c62accd1a90b7f",
+      "tree": "4b85e18574354da5db195a08de87783187c8320d",
+      "equal_tree": true,
+      "files": 57
+    },
+    {
+      "stage": "stage6b-initial-source",
+      "local_parent": "b008799dfd1ee37239439498274dd18f229856e3",
+      "local_commit": "d06d1b78ae421735e90eb6cac7c7b8eb54da6c0e",
+      "remote_parent": "63e5f873bf8b87ef149d5ef235c62accd1a90b7f",
+      "remote_commit": "375f2bbcfe8365ef01b94a12fb4e4e384f73879b",
+      "tree": "1fd3780875d499c4fee2b5daffd9a054e6ac5461",
+      "equal_tree": true,
+      "files": 14
+    },
+    {
+      "stage": "stage6b-driver-fix",
+      "local_parent": "d06d1b78ae421735e90eb6cac7c7b8eb54da6c0e",
+      "local_commit": "c22d4142c181714a7ffacced2f5a2889e6c667f1",
+      "remote_parent": "375f2bbcfe8365ef01b94a12fb4e4e384f73879b",
+      "remote_commit": "9ef403a04b6027681c5452db891420cbc128c25d",
+      "tree": "b16876d49634dbc90ade44cefc3b7309cb666a09",
+      "equal_tree": true,
+      "files": 1
+    },
+    {
+      "stage": "stage6b-variant-fix",
+      "local_parent": "c22d4142c181714a7ffacced2f5a2889e6c667f1",
+      "local_commit": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+      "remote_parent": "9ef403a04b6027681c5452db891420cbc128c25d",
+      "remote_commit": "bb7bb98ee78b32122a15c9a4fcaa6906786041c0",
+      "tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca",
+      "equal_tree": true,
+      "files": 1
+    },
+    {
+      "stage": "stage6b-evidence",
+      "local_parent": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+      "local_commit": "af8f772a094b9bab910e8a4b5a02e520bb00a2ba",
+      "remote_parent": "bb7bb98ee78b32122a15c9a4fcaa6906786041c0",
+      "remote_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "tree": "3c09bdba52c349abbb99a95c4298b14216aaf3d9",
+      "equal_tree": true,
+      "files": 164
+    }
+  ],
+  "original_local_source_history_bundle": {
+    "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/original-local-source-history.bundle",
+    "bytes": 81764,
+    "git_blob": "5879083c9c22b8c430250bcd34309ddce60333c9"
+  },
+  "runtime_archive": {
+    "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/runtime-evidence.tar.gz",
+    "bytes": 430379,
+    "git_blob": "a8b4572858b282946ac8d545b4e0a81fc2ff951e"
+  },
+  "full_content_and_git_blob_readbacks": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
+      "git_blob": "de9fd06e16c69459a7465ebeafd28ba18e2d98a7",
+      "sha256": "587e3693b5ac8e0888eb00c0986042e37f82b6bd22a76b695f1a15e79c716e8a",
+      "bytes": 30289,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_bridge.py",
+      "git_blob": "837cc9633d5c3c556750c9fb6385820c8a8d5c8a",
+      "sha256": "843724c96c788b1a58c474bc67e6f1907ff3b456686a09805143a8380f9bfd59",
+      "bytes": 3578,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs",
+      "git_blob": "dea6dc547fd4e55bc07897819b012c3ab0c5111d",
+      "sha256": "dcec9c203175944ecdf4f3bfd6178928fbb659857f2c71575c03f1260b1a1d98",
+      "bytes": 6371,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/SUMMARY.json",
+      "git_blob": "224aef41086b293923d46cf644e729e26a53c605",
+      "sha256": "16317039b26d330582dcfdc6934ce7c3c3704c8f4d169c2e2a0f087daa37f449",
+      "bytes": 2871,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/receipts.json",
+      "git_blob": "59ae6535d6f654340cd7913a3af1190dda0b9cc0",
+      "sha256": "dbc879d200711398fb487cc823a52739cdda250f9143c110a69c70390297a881",
+      "bytes": 19451,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/RESULT.json",
+      "git_blob": "41c1cbb668eeda6838387f6dd7e1bb286274956b",
+      "sha256": "2428e612f039381f0b98215951d8649cf8f5a8cd798c7ddedb2e03e34c9747a7",
+      "bytes": 16686,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/native-attempt-03/native-tests.log",
+      "git_blob": "73547925b02b84743c120f65deeeacfbffade2d3",
+      "sha256": "64f2e66887e52f4dccb31916892b313b84dca0845635ac63af9b3125dcd280fd",
+      "bytes": 13959,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/native-attempt-03/strict-clippy.log",
+      "git_blob": "e3491e8d7c3f03d5ac35a7ba8f0acbe15fb52e51",
+      "sha256": "5b314164c34a2496c60a53c96998a9b44145c8e3ae2e8fac5c4325cae67e0690",
+      "bytes": 181,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/source-fix-02/SOURCE_MANIFEST.json",
+      "git_blob": "403202e4c56f61b14a420116759a7a460c0c4423",
+      "sha256": "9822c705bd3fc35cc0e346e5ff95814b1034d9f1e1d6a5e4a962f7e247037ce4",
+      "bytes": 3551,
+      "read_at_commit": "932491a8f0b513d955195c141c6f55ab16407a38",
+      "content_equal": true,
+      "git_blob_equal": true
+    }
+  ],
+  "qualification": "LOCAL_EXECUTION_ONLY; UNSETTLED; HOLD; no current Evaluation-purpose or independent prospective utility is issued"
+}
