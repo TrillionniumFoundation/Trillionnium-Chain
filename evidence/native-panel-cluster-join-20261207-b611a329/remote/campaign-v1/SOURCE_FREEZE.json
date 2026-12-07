@@ -1,0 +1,19 @@
+{
+  "head": "96f51153f4219ce69fe2b687b20a2f77d87f22c5",
+  "tree": "0ce7f3dda87d997d258943584a7987b646c8143d",
+  "native_tree": "d21ff04b3a13589daaaf05ce146c7fd21a3fbb88",
+  "native_binary": "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v3",
+  "native_binary_sha256": "f60eb8e8c1681f47fe71e2c51dd5a57183e637a19df8bcaaa2804614d6b48803",
+  "native_build_source": "/home/qq/work/chain-retained-panel-b611/source",
+  "native_rust_sources_match_final_retained_panel": true,
+  "source_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "1fd429ee2d18c48752657dce7339ab2245b5aefd4bac6f7280b7362e35dd2854",
+    "scripts/qualify_retained_panel_ledger.py": "3c051f14386dcbef7830421fb158825a593c9b2ddcb06ee9439faa83d1d06581",
+    "scripts/dev_clustered_usefulness.py": "60c79abdf881330ae641ed94d42c48526dae29bf6908872d7cddd441d35fd776",
+    "scripts/qualify_hepta_retained_panel.py": "ef54fa657593e16b91cd3227a6493fd23641dc0b9de2889e0f88f7073fbb92b5",
+    "scripts/ci/ci_observation.py": "389154c792fd3c734621278fb4188e9863ff599efb0c9b863316f540a94eab4a",
+    "formal/pon-nakamoto-v1/bounded_process.py": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4"
+  },
+  "original_head_before": "08774a5312daeb0949a9c809feccf9cc9a3c5e9b",
+  "original_head_after": "08774a5312daeb0949a9c809feccf9cc9a3c5e9b"
+}

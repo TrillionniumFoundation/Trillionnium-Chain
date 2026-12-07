@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""Actual local retained-panel execution joined to a conditional evidence ledger.
+
+The reviewed native ELF and same-UID host are trusted. External complete-cost
+envelopes remain supplied assumptions, never authenticated physical meters.
+This file issues no Evaluation grant, useful-work permission or settlement.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+from fractions import Fraction
+import fcntl
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import resource
+import stat
+import sys
+import time
+
+from dev_clustered_usefulness import (
+    Interval, LocalEvidenceLedger, Measurement, Terms, canonical, fraction,
+    pair, pin, require, unpair,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts/ci"))
+from ci_observation import run as owned_run
+
+PROFILE = "trnm-local-native-panel-cluster-join-v1"
+LOSS_RULE = "future-error-with-candidate-max-loss-on-retention-failure-v1"
+COST_RULE = "candidate-charged-complete-pipeline-including-joint-evaluation-v1"
+MAX_BYTES = 2_097_152
+SOURCES = ("scripts/dev_retained_panel_ledger.py", "scripts/dev_clustered_usefulness.py",
+           "scripts/ci/ci_observation.py", "formal/pon-nakamoto-v1/bounded_process.py")
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def wire(value):
+    return canonical(value).encode()
+
+
+def identity(value):
+    return digest(wire(value))
+
+
+def strict_json(raw):
+    def unique(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, "JOIN_DUPLICATE_KEY")
+            result[key] = value
+        return result
+    def nonfinite(_):
+        raise ValueError("JOIN_NONFINITE")
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=nonfinite)
+
+
+def stamp(value):
+    # Reading may update atime; identity and content-change fields must stay fixed.
+    return (value.st_dev, value.st_ino, value.st_mode, value.st_nlink, value.st_uid,
+            value.st_gid, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+
+
+def read(path, limit=MAX_BYTES):
+    require(path.is_absolute() and path.resolve(strict=True) == path, "JOIN_CANONICAL_PATH")
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW), "rb") as stream:
+        before = os.fstat(stream.fileno())
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= limit,
+                "JOIN_REGULAR_BOUNDED_FILE")
+        raw = stream.read(limit + 1)
+        after = os.fstat(stream.fileno())
+        require(stamp(before) == stamp(after) and len(raw) == before.st_size, "JOIN_FILE_CHANGED")
+        return raw
+
+
+def file_digest(path):
+    require(path.is_absolute() and path.resolve(strict=True) == path, "JOIN_CANONICAL_BINARY")
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW), "rb") as stream:
+        before = os.fstat(stream.fileno())
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+                and 0 < before.st_size <= 512 * 1024 * 1024, "JOIN_BINARY_FILE")
+        require(stream.read(4) == b"\x7fELF", "JOIN_NATIVE_ELF_REQUIRED")
+        stream.seek(0)
+        h = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+        require(stamp(os.fstat(stream.fileno())) == stamp(before), "JOIN_BINARY_CHANGED")
+        return h.hexdigest()
+
+
+def sync_dir(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def save(path, value):
+    raw = wire(value)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    sync_dir(path.parent)
+
+
+def source_pins():
+    return {name: digest(read(ROOT / name)) for name in SOURCES}
+
+
+def hash_array(value):
+    require(type(value) is list and len(value) == 32
+            and all(type(x) is int and 0 <= x <= 255 for x in value), "JOIN_HASH_BYTES")
+    return bytes(value).hex()
+
+
+def commitment_id(value):
+    require(set(value) == {"profile", "owner_id", "context_sha256", "hidden_labels_commitment"}
+            and value["profile"] == "trnm-hepta-head-retained-panel-owner-v1", "JOIN_PANEL_COMMITMENT")
+    for key in ("owner_id", "context_sha256", "hidden_labels_commitment"):
+        hash_array(value[key])
+    # Trial/cluster IDs deliberately do not let one panel acquire a new identity.
+    return identity({"profile": PROFILE + "/member", "commitment": value})
+
+
+def interval(value, cap):
+    require(type(value) is list and len(value) == 2, "JOIN_COST_INTERVAL")
+    result = Interval(fraction(unpair(value[0])), fraction(unpair(value[1])))
+    result.checked(cap)
+    return result
+
+
+def resources():
+    me, children = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
+    return dict(self_user_seconds=me.ru_utime, self_system_seconds=me.ru_stime,
+                waited_child_user_seconds=children.ru_utime, waited_child_system_seconds=children.ru_stime)
+
+
+def observed_cpu_lower(receipt):
+    """Conservative microsecond lower bound on this nonoverlapping command span.
+
+    Keep raw float observations. Expand each endpoint by four binary64 ULPs
+    before exact subtraction, then round down and subtract four microseconds.
+    This accommodates the timeval-to-float conversion; it is not a whole-cost
+    or independent meter attestation. Self and waited-child counters are disjoint.
+    """
+    r = receipt["resource_observations"]
+    total = Fraction(0)
+    for key, before in r["before"].items():
+        after = r["after"][key]
+        require(all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 10**9
+                    for v in (before, after)), "JOIN_RUSAGE_RANGE")
+        lo, hi = float(after), float(before)
+        for _ in range(4):
+            lo, hi = math.nextafter(lo, -math.inf), math.nextafter(hi, math.inf)
+        total += max(Fraction(0), Fraction(lo) - Fraction(hi))
+    micros = total * 1_000_000
+    return Fraction(max(0, micros.numerator // micros.denominator - 4), 1_000_000)
+
+
+def command(binary, root, verb, output):
+    """Run the actual fixed native route; a caller cannot supply an output blob."""
+    before = resources()
+    argv = [str(binary), verb, str(root)] + (["finish"] if verb == "panel-run" else [])
+    result = owned_run(argv, output.with_suffix(".log"), timeout=60,
+                       env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"}, cwd=ROOT)
+    fd = os.open(output.with_suffix(".log"), os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync_dir(output.parent)
+    raw = read(output.with_suffix(".log"))
+    result.update(stdout_stderr_combined=True, output_sha256=digest(raw),
+                  resource_observations={"before": before, "after": resources()},
+                  complete_cost_authenticity_verified=False)
+    # Keep raw rusage observations; the later conservative lower bound covers
+    # only this measured span and never establishes complete physical cost.
+    save(output.with_suffix(".json"), result)
+    value = strict_json(raw) if result["exit_code"] == 0 else None
+    return result, value
+
+
+def describe(root, binary_pin):
+    require(root.is_absolute() and root.resolve(strict=True) == root
+            and root.stat().st_mode & 0o077 == 0, "JOIN_PRIVATE_TARGET_ROOT")
+    paths = ["PANEL.json", "PROBE.json", "target/process-owner/OWNER.json",
+             "inputs/worker.json", "inputs/pair.json", "inputs/parent.json", "inputs/candidate.json"]
+    raw = {name: read(root / name) for name in paths}
+    panel = strict_json(raw["PANEL.json"])
+    owner = strict_json(raw["target/process-owner/OWNER.json"])
+    require(owner["schema"] == "trnm-hepta-head-fixed-process-owner-v1"
+            and hash_array(owner["native"]["sha256"]) == binary_pin, "JOIN_INSTALLED_NATIVE_POLICY")
+    runtime = {key: owner[key] for key in ("adapter_sha256", "bridge_sha256", "limits")}
+    runtime.update(native_sha256=binary_pin, python_sha256=hash_array(owner["python"]["sha256"]))
+    systems = {arm: identity({"profile": PROFILE + "/system", "runtime": runtime,
+                             "artifact_sha256": digest(raw["inputs/" + arm + ".json"])})
+               for arm in ("parent", "candidate")}
+    return dict(root=str(root), commitment=panel, member_sha256=commitment_id(panel),
+                source_sha256={name: digest(value) for name, value in raw.items()}, systems=systems)
+
+
+@contextmanager
+def run_lock(root):
+    path = root / "LOCK"
+    fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        m = os.fstat(fd)
+        require(stat.S_ISREG(m.st_mode) and m.st_nlink == 1 and m.st_mode & 0o077 == 0,
+                "JOIN_PRIVATE_LOCK")
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("JOIN_RUN_BUSY") from error
+        yield
+    finally:
+        os.close(fd)
+
+
+def crash(requested, at):
+    if requested == at:
+        os._exit(77)
+
+
+def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None):
+    require(sys.platform == "linux", "JOIN_LINUX_NATIVE_REQUIRED")
+    pin(binary_pin)
+    require(file_digest(binary) == binary_pin, "JOIN_BINARY_PIN")
+    require(run_root.is_absolute() and run_root.parent.resolve(strict=True) == run_root.parent,
+            "JOIN_RUN_ROOT")
+    require(ledger_path.resolve(strict=True) == ledger_path, "JOIN_LEDGER_PATH")
+    cap = fraction(unpair(spec["cost_cap"]))
+    require(cap > 0 and type(spec["members"]) is list and 1 <= len(spec["members"]) <= 64,
+            "JOIN_MEMBERS_OR_CAP")
+    run_root.mkdir(mode=0o700)
+    save(run_root / "LOCK", {})
+    sync_dir(run_root.parent)
+    members = []
+    for i, row in enumerate(spec["members"]):
+        descriptor = describe(Path(row["root"]), binary_pin)
+        receipt, status = command(binary, Path(row["root"]), "panel-status", run_root / f"preflight-{i:02d}")
+        require(receipt["exit_code"] == 0 and status["commitment"] == descriptor["commitment"]
+                and status["phase"] == "ready" and status["revoked"] is False
+                and status["historical_result_sha256"] is None, "JOIN_PANEL_NOT_FRESH")
+        costs = row["external_complete_cost_bounds"]
+        if costs is not None:
+            require(set(costs) == {"parent", "candidate", "declared_source_sha256"}, "JOIN_COST_FIELDS")
+            pin(costs["declared_source_sha256"])
+            for arm in ("parent", "candidate"):
+                interval(costs[arm], cap)
+        descriptor["external_complete_cost_bounds"] = costs
+        members.append(descriptor)
+    require(all(m["systems"] == members[0]["systems"] for m in members), "JOIN_MIXED_SYSTEMS")
+    ids = tuple(m["member_sha256"] for m in members)
+    require(len(set(ids)) == len(ids), "JOIN_DUPLICATE_PANEL")
+    terms = Terms(members[0]["systems"]["parent"], members[0]["systems"]["candidate"],
+                  pin(spec["sampling_rule_sha256"]),
+                  identity(dict(profile=PROFILE, loss=LOSS_RULE, allocation=COST_RULE,
+                                unit="cpu_seconds", external_rule=pin(spec["complete_cost_rule_sha256"]))),
+                  cost_weight=fraction(unpair(spec["cost_weight"])), cost_cap=cap,
+                  net_margin=fraction(unpair(spec["net_margin"])),
+                  minimum_clusters=spec["minimum_clusters"], maximum_clusters=spec["maximum_clusters"])
+    terms_wire = terms.wire()
+    trial = identity(terms_wire)
+    manifest = dict(profile=PROFILE, ledger=str(ledger_path), run_root=str(run_root),
+                    binary=str(binary), binary_sha256=binary_pin, source_sha256=source_pins(),
+                    terms=terms_wire, trial_sha256=trial, members=members,
+                    cost_envelopes="caller-supplied conditional assumptions; not physical attestations",
+                    evaluation_permission_issued=False, settlement_authorized=False)
+    # Complete durable manifest precedes the atomic entire-membership commit.
+    save(run_root / "MANIFEST.json", manifest)
+    cluster = identity({"profile": PROFILE + "/cluster", "manifest_sha256": identity(manifest),
+                        "ordered_members": ids})
+    ledger = LocalEvidenceLedger(ledger_path)
+    try:
+        require(ledger.reserve(terms) == trial, "JOIN_TRIAL_ID")
+        ordinal = ledger.commit_cluster(trial, cluster, ids)
+        crash(stop_at, "after-enrollment")
+        save(run_root / "ENROLLED.json", dict(trial_sha256=trial, cluster_sha256=cluster,
+                                              ordinal=ordinal, manifest_sha256=identity(manifest)))
+        return dict(profile=PROFILE, trial_sha256=trial, cluster_sha256=cluster,
+                    members=list(ids), budget=ledger.budget_observation())
+    finally:
+        ledger.close()
+
+
+def counts_loss(counts):
+    def checked(row):
+        require(set(row) == {"neither", "parent_only", "candidate_only", "both"}
+                and all(type(n) is int and 0 <= n <= 65536 for n in row.values())
+                and 0 < sum(row.values()) <= 65536, "JOIN_PAIRED_COUNTS")
+        return row
+    future, retention = checked(counts["future"]), checked(counts["retention"])
+    # Match the native grader's nonvacuous retention predicate exactly. A
+    # panel where neither system succeeds cannot establish preserved success.
+    preserved = retention["both"] > 0 and retention["parent_only"] == 0
+    require(counts["old_parent_successes_preserved"] is preserved
+            and counts["future_success_count_delta"] == future["candidate_only"] - future["parent_only"],
+            "JOIN_COUNT_CONSISTENCY")
+    n = sum(future.values())
+    parent = Fraction(future["neither"] + future["candidate_only"], n)
+    candidate = Fraction(future["neither"] + future["parent_only"], n) if preserved else Fraction(1)
+    return Interval(parent, parent), Interval(candidate, candidate)
+
+
+def measurement(manifest, member, actual, command_receipt, preflight_receipt):
+    require(actual["status"] == "RETAINED_PANEL_UNQUALIFIED_OBSERVATION"
+            and actual["m12_unsettled"] is True
+            and actual["evaluation_source_permission"] is False
+            and actual["independent_panel_administration"] is False, "JOIN_ACTUAL_SCOPE")
+    observed = actual["observation"]
+    require(observed["commitment"] == member["commitment"], "JOIN_ACTUAL_PANEL_CHANGED")
+    process = observed["process"]
+    require(process["schema"] == "trnm-hepta-head-live-owned-observation-v1"
+            and hash_array(process["native_elf_sha256"]) == manifest["binary_sha256"]
+            and type(process["cpu_ns"]) is int and process["cpu_ns"] >= 0, "JOIN_ACTUAL_PROCESS")
+    if observed["outcome"] == "process_refusal":
+        return None, "actual_process_refusal"
+    require(observed["outcome"] == "declared_counts", "JOIN_ACTUAL_OUTCOME")
+    parent_loss, candidate_loss = counts_loss(observed["counts"])
+    costs = member["external_complete_cost_bounds"]
+    if costs is None:
+        return None, "complete_cost_envelope_missing"
+    cap = unpair(manifest["terms"]["cost_cap"])
+    pc, cc = interval(costs["parent"], cap), interval(costs["candidate"], cap)
+    # Whole joint evaluation is charged to this candidate by the frozen rule.
+    # This measured part is only a lower bound. It cannot create a missing cap.
+    # Nested native CPU overlaps the outer waited-child measurement: take max,
+    # not their sum. The prior metadata command is a disjoint charged span.
+    observed_lower = (max(Fraction(process["cpu_ns"], 1_000_000_000),
+                          observed_cpu_lower(command_receipt))
+                      + observed_cpu_lower(preflight_receipt))
+    if observed_lower > cc.upper:
+        return None, "actual_owned_cpu_exceeds_supplied_complete_cost_upper"
+    cc = Interval(max(cc.lower, observed_lower), cc.upper)
+    return Measurement(member["member_sha256"], parent_loss, candidate_loss, pc, cc), None
+
+
+class NativePanelJoin:
+    """One local execution continuation, with no import/regrade/retry method."""
+    def __init__(self, root):
+        require(root.is_absolute() and root.resolve(strict=True) == root
+                and root.stat().st_mode & 0o077 == 0, "JOIN_PRIVATE_RUN_ROOT")
+        self.root = root
+        raw = read(root / "MANIFEST.json")
+        self.manifest = strict_json(raw)
+        m = self.manifest
+        require(wire(m) == raw and m["profile"] == PROFILE and m["run_root"] == str(root),
+                "JOIN_MANIFEST")
+        require(m["source_sha256"] == source_pins(), "JOIN_CONTROLLER_SOURCE_CHANGED")
+        self.members = tuple(row["member_sha256"] for row in m["members"])
+        require(all(commitment_id(row["commitment"]) == row["member_sha256"] for row in m["members"]),
+                "JOIN_MEMBER_ID_CHANGED")
+        self.trial = identity(m["terms"])
+        require(self.trial == m["trial_sha256"], "JOIN_TRIAL_CHANGED")
+        self.cluster = identity({"profile": PROFILE + "/cluster", "manifest_sha256": identity(m),
+                                 "ordered_members": self.members})
+        self.ledger = LocalEvidenceLedger(Path(m["ledger"]))
+
+    def close(self):
+        self.ledger.close()
+
+    def enrollment(self):
+        t = self.ledger.db.execute("SELECT * FROM trials WHERE id=?", (self.trial,)).fetchone()
+        c = self.ledger.db.execute("SELECT * FROM clusters WHERE id=?", (self.cluster,)).fetchone()
+        if t is None or c is None:
+            return None
+        require(t["terms"] == canonical(self.manifest["terms"]) and c["trial"] == self.trial
+                and c["members"] == canonical(list(self.members)), "JOIN_LEDGER_BINDING")
+        return c
+
+    def status(self):
+        c = self.enrollment()
+        return dict(profile=PROFILE, trial_sha256=self.trial, cluster_sha256=self.cluster,
+                    enrollment_committed=c is not None,
+                    cluster_state=c["state"] if c is not None else "not_enrolled",
+                    run_intent_present=(self.root / "RUN_STARTED.json").exists(),
+                    final_record_present=(self.root / "FINISHED.json").exists(),
+                    retained_command_receipts=[strict_json(read(p)) for p in sorted(self.root.glob("member-??.json"))],
+                    ledger=self.ledger.observation(self.trial) if c is not None else None,
+                    budget=self.ledger.budget_observation(),
+                    complete_cost_authenticity_verified=False, evaluation_permission_issued=False,
+                    useful_work_authorized=False, settlement_authorized=False)
+
+    def execute(self, stop_at=None):
+        with run_lock(self.root):
+            c = self.enrollment()
+            require(c is not None, "JOIN_NO_COMMITTED_MEMBERSHIP")
+            if c["state"] == "complete" or (self.root / "RUN_STARTED.json").exists():
+                return dict(status="HISTORICAL_NO_NEW_EXECUTION", observation=self.status())
+            marker = self.root / "ENROLLED.json"
+            if not marker.exists():
+                return dict(status="UNRESOLVED_ENROLLMENT_NO_EXECUTION", observation=self.status())
+            enrolled = strict_json(read(marker))
+            require(enrolled == dict(trial_sha256=self.trial, cluster_sha256=self.cluster,
+                                     ordinal=c["ordinal"], manifest_sha256=identity(self.manifest)),
+                    "JOIN_ENROLLMENT_MARKER")
+            save(self.root / "RUN_STARTED.json", dict(profile=PROFILE, cluster_sha256=self.cluster,
+                                                       manifest_sha256=identity(self.manifest)))
+            measurements, blocked = [], []
+            m = self.manifest
+            for i, member in enumerate(m["members"]):
+                stem = self.root / f"member-{i:02d}"
+                save(stem.with_suffix(".intent.json"), dict(member_sha256=member["member_sha256"],
+                    manifest_sha256=identity(m), external_complete_cost_bounds=member["external_complete_cost_bounds"]))
+                crash(stop_at, "after-attempt-intent")
+                try:
+                    require(file_digest(Path(m["binary"])) == m["binary_sha256"], "JOIN_BINARY_CHANGED")
+                    current = describe(Path(member["root"]), m["binary_sha256"])
+                    expected = {key: value for key, value in member.items() if key != "external_complete_cost_bounds"}
+                    require(current == expected and source_pins() == m["source_sha256"], "JOIN_ENROLLED_SOURCE_CHANGED")
+                    receipt, actual = command(Path(m["binary"]), Path(member["root"]), "panel-run", stem)
+                    # All actual output/cost data is retained before this real exit.
+                    crash(stop_at, "after-execute")
+                    preflight = strict_json(read(self.root / f"preflight-{i:02d}.json"))
+                    value, reason = (measurement(m, member, actual, receipt, preflight) if actual is not None
+                                     else (None, "actual_native_command_failed_or_unknown"))
+                    save(stem.with_suffix(".result.json"), dict(actual_native_output=actual,
+                        actual_command_receipt=receipt, conditional_measurement=value.wire() if value else None,
+                        unresolved_reason=reason, external_complete_cost_bounds=member["external_complete_cost_bounds"],
+                        complete_cost_authenticity_verified=False, evaluation_permission_issued=False))
+                    if value is None:
+                        blocked.append(dict(member=member["member_sha256"], reason=reason))
+                    else:
+                        measurements.append(value)
+                    if receipt["timed_out"]:
+                        blocked.append(dict(unstarted_members=list(self.members[i+1:]),
+                                            reason="prior_actual_timeout_no_further_dispatch"))
+                        break
+                except Exception as error:
+                    save(stem.with_suffix(".failure.json"), dict(error_type=type(error).__name__,
+                        error=str(error), costs_unobserved_are_not_zero=True,
+                        complete_cost_authenticity_verified=False))
+                    blocked.append(dict(member=member["member_sha256"], reason=str(error),
+                                        unstarted_members=list(self.members[i+1:])))
+                    break
+            if blocked:
+                save(self.root / "FINISHED.json", dict(status="UNRESOLVED_CONSUMED_INTENTS", blocked=blocked,
+                    no_member_removed=True, no_risk_refund=True, costs_unobserved_are_not_zero=True))
+                return dict(status="UNRESOLVED_CONSUMED_INTENTS", blocked=blocked, observation=self.status())
+            require(len(measurements) == len(self.members), "JOIN_COMPLETE_MEMBERS_REQUIRED")
+            save(self.root / "COMPLETION_INTENT.json", dict(cluster_sha256=self.cluster,
+                measurements=[value.wire() for value in measurements], conditional_cost_assumptions=True))
+            crash(stop_at, "before-ledger")
+            observation = self.ledger.complete_cluster(self.trial, self.cluster, tuple(measurements))
+            crash(stop_at, "after-ledger")
+            save(self.root / "FINISHED.json", dict(status="CONDITIONAL_CLUSTER_COMPLETED",
+                observation=observation, native_execution=True, complete_cost_authenticity_verified=False))
+            return dict(status="CONDITIONAL_CLUSTER_COMPLETED", observation=self.status())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    prepare = sub.add_parser("enroll")
+    prepare.add_argument("--ledger", type=Path, required=True)
+    prepare.add_argument("--run", type=Path, required=True)
+    prepare.add_argument("--binary", type=Path, required=True)
+    prepare.add_argument("--binary-sha256", required=True)
+    prepare.add_argument("--spec", type=Path, required=True)
+    prepare.add_argument("--stop-at", choices=["after-enrollment"])
+    for name in ("run", "status"):
+        child = sub.add_parser(name)
+        child.add_argument("--run", type=Path, required=True)
+        if name == "run":
+            child.add_argument("--stop-at", choices=["after-attempt-intent", "after-execute", "before-ledger", "after-ledger"])
+    args = parser.parse_args()
+    if args.action == "enroll":
+        result = enroll(args.ledger, args.run, args.binary, args.binary_sha256,
+                        strict_json(read(args.spec)), args.stop_at)
+    else:
+        joined = NativePanelJoin(args.run)
+        try:
+            result = joined.execute(args.stop_at) if args.action == "run" else joined.status()
+        finally:
+            joined.close()
+    print(canonical(result), flush=True)
+
+
+if __name__ == "__main__":
+    main()

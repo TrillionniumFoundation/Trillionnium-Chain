@@ -1,0 +1,1246 @@
+{
+  "blinding_secrets_included": false,
+  "complete_cost_authenticity_verified": false,
+  "evaluation_permission_issued": false,
+  "final_actual_cases": 14,
+  "final_source_commit": "729eb88de61b20a3c88a86d64c83564879d652d8",
+  "groups": {
+    "campaign-v1": {
+      "actual_outer_command_observations": [
+        {
+          "elapsed_ns": 25435278313,
+          "exit_code": 0,
+          "path": "campaign-v1/first-positive/positive/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.019396,
+              "self_user_seconds": 0.140627,
+              "waited_child_system_seconds": 0.867045,
+              "waited_child_user_seconds": 24.470964
+            },
+            "before": {
+              "self_system_seconds": 0.016055,
+              "self_user_seconds": 0.114392,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 6426326,
+          "exit_code": 0,
+          "path": "campaign-v1/first-positive/positive/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.023989999999999997,
+              "self_user_seconds": 0.106958,
+              "waited_child_system_seconds": 0.002179,
+              "waited_child_user_seconds": 0.0032679999999999996
+            },
+            "before": {
+              "self_system_seconds": 0.023915,
+              "self_user_seconds": 0.106625,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5595105,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/changed-enrolled-source/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.023365,
+              "self_user_seconds": 0.109511,
+              "waited_child_system_seconds": 0.001872,
+              "waited_child_user_seconds": 0.0028079999999999997
+            },
+            "before": {
+              "self_system_seconds": 0.022897,
+              "self_user_seconds": 0.109511,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25740864756,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/concurrent/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.024149999999999998,
+              "self_user_seconds": 0.147443,
+              "waited_child_system_seconds": 0.975201,
+              "waited_child_user_seconds": 24.720397
+            },
+            "before": {
+              "self_system_seconds": 0.018033,
+              "self_user_seconds": 0.11520999999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5487909,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/concurrent/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.015153999999999999,
+              "self_user_seconds": 0.12183999999999999,
+              "waited_child_system_seconds": 0.001155,
+              "waited_child_user_seconds": 0.0034649999999999998
+            },
+            "before": {
+              "self_system_seconds": 0.015153999999999999,
+              "self_user_seconds": 0.121234,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25733260674,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/cost-upper/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.022874,
+              "self_user_seconds": 0.13604,
+              "waited_child_system_seconds": 0.9794529999999999,
+              "waited_child_user_seconds": 24.703049
+            },
+            "before": {
+              "self_system_seconds": 0.018989,
+              "self_user_seconds": 0.112937,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5437181,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/cost-upper/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.016047,
+              "self_user_seconds": 0.119351,
+              "waited_child_system_seconds": 0.001847,
+              "waited_child_user_seconds": 0.00277
+            },
+            "before": {
+              "self_system_seconds": 0.016002,
+              "self_user_seconds": 0.119017,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5983802,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-attempt-intent/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.015108,
+              "self_user_seconds": 0.118851,
+              "waited_child_system_seconds": 0.00105,
+              "waited_child_user_seconds": 0.004203
+            },
+            "before": {
+              "self_system_seconds": 0.015066,
+              "self_user_seconds": 0.118521,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5364653,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-enrollment/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.029033,
+              "self_user_seconds": 0.11148,
+              "waited_child_system_seconds": 0.0010379999999999999,
+              "waited_child_user_seconds": 0.003116
+            },
+            "before": {
+              "self_system_seconds": 0.029033,
+              "self_user_seconds": 0.11112699999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25644401235,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-execute/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.023357,
+              "self_user_seconds": 0.146289,
+              "waited_child_system_seconds": 0.9400689999999999,
+              "waited_child_user_seconds": 24.610309
+            },
+            "before": {
+              "self_system_seconds": 0.017898,
+              "self_user_seconds": 0.11833099999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5669013,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-execute/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.026851,
+              "self_user_seconds": 0.111383,
+              "waited_child_system_seconds": 0.000995,
+              "waited_child_user_seconds": 0.003981999999999999
+            },
+            "before": {
+              "self_system_seconds": 0.026777,
+              "self_user_seconds": 0.111076,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25516071076,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-ledger/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.025685,
+              "self_user_seconds": 0.148973,
+              "waited_child_system_seconds": 0.948938,
+              "waited_child_user_seconds": 24.427591
+            },
+            "before": {
+              "self_system_seconds": 0.020024999999999998,
+              "self_user_seconds": 0.115149,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5704702,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-after-ledger/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.02093,
+              "self_user_seconds": 0.11404199999999999,
+              "waited_child_system_seconds": 0.003036,
+              "waited_child_user_seconds": 0.0020239999999999998
+            },
+            "before": {
+              "self_system_seconds": 0.02093,
+              "self_user_seconds": 0.113621,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25502163270,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-before-ledger/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.018271,
+              "self_user_seconds": 0.144951,
+              "waited_child_system_seconds": 0.912554,
+              "waited_child_user_seconds": 24.507391
+            },
+            "before": {
+              "self_system_seconds": 0.014905,
+              "self_user_seconds": 0.11626399999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5675232,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/crash-before-ledger/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.015891,
+              "self_user_seconds": 0.11818999999999999,
+              "waited_child_system_seconds": 0.0010429999999999999,
+              "waited_child_user_seconds": 0.004175
+            },
+            "before": {
+              "self_system_seconds": 0.015841,
+              "self_user_seconds": 0.117819,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25757639144,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/cross-trial-reuse/first-run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.031575,
+              "self_user_seconds": 0.15423199999999998,
+              "waited_child_system_seconds": 0.959127,
+              "waited_child_user_seconds": 24.734082
+            },
+            "before": {
+              "self_system_seconds": 0.020114,
+              "self_user_seconds": 0.11465299999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5427571,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/cross-trial-reuse/first-run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.018126,
+              "self_user_seconds": 0.11827299999999999,
+              "waited_child_system_seconds": 0.001078,
+              "waited_child_user_seconds": 0.003235
+            },
+            "before": {
+              "self_system_seconds": 0.018126,
+              "self_user_seconds": 0.117825,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5372234,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/cross-trial-reuse/second-run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.023953,
+              "self_user_seconds": 0.110784,
+              "waited_child_system_seconds": 0.001001,
+              "waited_child_user_seconds": 0.003003
+            },
+            "before": {
+              "self_system_seconds": 0.023884,
+              "self_user_seconds": 0.110467,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25533047445,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/missing-cost/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.02947,
+              "self_user_seconds": 0.13261599999999998,
+              "waited_child_system_seconds": 0.8895,
+              "waited_child_user_seconds": 24.596155
+            },
+            "before": {
+              "self_system_seconds": 0.023060999999999998,
+              "self_user_seconds": 0.10829,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5399913,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/missing-cost/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.0141,
+              "self_user_seconds": 0.119853,
+              "waited_child_system_seconds": 0.000995,
+              "waited_child_user_seconds": 0.002986
+            },
+            "before": {
+              "self_system_seconds": 0.014062999999999999,
+              "self_user_seconds": 0.119542,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25646811210,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/mixed/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.023993999999999998,
+              "self_user_seconds": 0.145231,
+              "waited_child_system_seconds": 0.892775,
+              "waited_child_user_seconds": 24.692362
+            },
+            "before": {
+              "self_system_seconds": 0.019007,
+              "self_user_seconds": 0.11404399999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 25557953399,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/mixed/run/member-01.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.034995,
+              "self_user_seconds": 0.26570299999999997,
+              "waited_child_system_seconds": 1.761181,
+              "waited_child_user_seconds": 49.327162
+            },
+            "before": {
+              "self_system_seconds": 0.031225,
+              "self_user_seconds": 0.237083,
+              "waited_child_system_seconds": 0.892775,
+              "waited_child_user_seconds": 24.692362
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5456190,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/mixed/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.013040999999999999,
+              "self_user_seconds": 0.123389,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.004144
+            },
+            "before": {
+              "self_system_seconds": 0.012995999999999999,
+              "self_user_seconds": 0.122968,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5290136,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/mixed/run/preflight-01.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.013087999999999999,
+              "self_user_seconds": 0.12407,
+              "waited_child_system_seconds": 0.0018189999999999999,
+              "waited_child_user_seconds": 0.0059629999999999996
+            },
+            "before": {
+              "self_system_seconds": 0.013087999999999999,
+              "self_user_seconds": 0.123842,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.004144
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25702421777,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/process-refusal/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.02086,
+              "self_user_seconds": 0.148476,
+              "waited_child_system_seconds": 0.9495549999999999,
+              "waited_child_user_seconds": 24.706617
+            },
+            "before": {
+              "self_system_seconds": 0.017105,
+              "self_user_seconds": 0.119736,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5750450,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/process-refusal/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.013996999999999999,
+              "self_user_seconds": 0.11956499999999999,
+              "waited_child_system_seconds": 0.001914,
+              "waited_child_user_seconds": 0.002871
+            },
+            "before": {
+              "self_system_seconds": 0.013996999999999999,
+              "self_user_seconds": 0.118979,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25638829429,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/retention/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.014823,
+              "self_user_seconds": 0.146997,
+              "waited_child_system_seconds": 0.923176,
+              "waited_child_user_seconds": 24.637804
+            },
+            "before": {
+              "self_system_seconds": 0.012079,
+              "self_user_seconds": 0.118778,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5763169,
+          "exit_code": 0,
+          "path": "campaign-v1/remaining/retention/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.019247999999999998,
+              "self_user_seconds": 0.114479,
+              "waited_child_system_seconds": 0.001803,
+              "waited_child_user_seconds": 0.002705
+            },
+            "before": {
+              "self_system_seconds": 0.019166,
+              "self_user_seconds": 0.11398799999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        }
+      ],
+      "bridge_command_groups": {
+        "enroll": {
+          "command_wall_seconds_sum": 2.4392624078318477,
+          "commands": 15,
+          "nonzero_or_unknown": 2
+        },
+        "run": {
+          "command_wall_seconds_sum": 309.8320576688275,
+          "commands": 25,
+          "nonzero_or_unknown": 6
+        },
+        "status": {
+          "command_wall_seconds_sum": 0.11828833492472768,
+          "commands": 3,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "cases": [
+        "positive",
+        "changed-enrolled-source",
+        "concurrent",
+        "cost-upper",
+        "crash-after-attempt-intent",
+        "crash-after-enrollment",
+        "crash-after-execute",
+        "crash-after-ledger",
+        "crash-before-ledger",
+        "cross-trial-reuse",
+        "missing-cost",
+        "mixed",
+        "process-refusal",
+        "retention"
+      ],
+      "command_walls_can_overlap": true,
+      "complete_physical_cost_coverage": false,
+      "distinct_retained_process_cost_receipts": 12,
+      "native_command_groups": {
+        "panel-prepare": {
+          "command_wall_seconds_sum": 92.7554380572401,
+          "commands": 15,
+          "nonzero_or_unknown": 0
+        },
+        "prepare": {
+          "command_wall_seconds_sum": 190.28926385520026,
+          "commands": 15,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "nested_cpu_components_must_not_be_added": true,
+      "observed_owned_cpu_ns_sum": 5535843000,
+      "unknown_cpu_receipts": 0
+    },
+    "campaign-v2": {
+      "actual_outer_command_observations": [
+        {
+          "elapsed_ns": 25773729928,
+          "exit_code": 0,
+          "path": "campaign-v2/retention-first/retention/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.024154,
+              "self_user_seconds": 0.151282,
+              "waited_child_system_seconds": 0.883695,
+              "waited_child_user_seconds": 24.795905
+            },
+            "before": {
+              "self_system_seconds": 0.018973999999999998,
+              "self_user_seconds": 0.117839,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5561547,
+          "exit_code": 0,
+          "path": "campaign-v2/retention-first/retention/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.017624,
+              "self_user_seconds": 0.12149599999999999,
+              "waited_child_system_seconds": 0.002218,
+              "waited_child_user_seconds": 0.002218
+            },
+            "before": {
+              "self_system_seconds": 0.017069,
+              "self_user_seconds": 0.12149599999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 10772161,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/changed-enrolled-source/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.036626,
+              "self_user_seconds": 0.11372199999999999,
+              "waited_child_system_seconds": 0.0023669999999999997,
+              "waited_child_user_seconds": 0.0035499999999999998
+            },
+            "before": {
+              "self_system_seconds": 0.03623,
+              "self_user_seconds": 0.11372199999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25508609443,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/concurrent/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.032705,
+              "self_user_seconds": 0.14465999999999998,
+              "waited_child_system_seconds": 0.9815919999999999,
+              "waited_child_user_seconds": 24.4551
+            },
+            "before": {
+              "self_system_seconds": 0.025352,
+              "self_user_seconds": 0.116619,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 6123461,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/concurrent/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.033019,
+              "self_user_seconds": 0.112065,
+              "waited_child_system_seconds": 0.0026149999999999997,
+              "waited_child_user_seconds": 0.0026149999999999997
+            },
+            "before": {
+              "self_system_seconds": 0.032894,
+              "self_user_seconds": 0.11164199999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25571360284,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/cost-upper/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.031439,
+              "self_user_seconds": 0.14965,
+              "waited_child_system_seconds": 0.970945,
+              "waited_child_user_seconds": 24.477907
+            },
+            "before": {
+              "self_system_seconds": 0.024898,
+              "self_user_seconds": 0.118516,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5519352,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/cost-upper/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.022285,
+              "self_user_seconds": 0.125611,
+              "waited_child_system_seconds": 0.00109,
+              "waited_child_user_seconds": 0.00327
+            },
+            "before": {
+              "self_system_seconds": 0.022237999999999997,
+              "self_user_seconds": 0.125341,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 6019255,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-attempt-intent/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.030867,
+              "self_user_seconds": 0.115504,
+              "waited_child_system_seconds": 0.002813,
+              "waited_child_user_seconds": 0.002813
+            },
+            "before": {
+              "self_system_seconds": 0.030782,
+              "self_user_seconds": 0.115185,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5368619,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-enrollment/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.036895,
+              "self_user_seconds": 0.107614,
+              "waited_child_system_seconds": 0.0021319999999999998,
+              "waited_child_user_seconds": 0.0021319999999999998
+            },
+            "before": {
+              "self_system_seconds": 0.036548,
+              "self_user_seconds": 0.107614,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 34781593317,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-execute/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.062571,
+              "self_user_seconds": 0.18289999999999998,
+              "waited_child_system_seconds": 1.278099,
+              "waited_child_user_seconds": 33.439711
+            },
+            "before": {
+              "self_system_seconds": 0.049185,
+              "self_user_seconds": 0.13952499999999998,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 11147815,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-execute/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.041995,
+              "self_user_seconds": 0.131986,
+              "waited_child_system_seconds": 0.0031609999999999997,
+              "waited_child_user_seconds": 0.004215
+            },
+            "before": {
+              "self_system_seconds": 0.041874,
+              "self_user_seconds": 0.131605,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 27190224213,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-ledger/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.035157,
+              "self_user_seconds": 0.15192899999999998,
+              "waited_child_system_seconds": 1.022725,
+              "waited_child_user_seconds": 26.033202
+            },
+            "before": {
+              "self_system_seconds": 0.027856,
+              "self_user_seconds": 0.11938599999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5410380,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-after-ledger/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.033554,
+              "self_user_seconds": 0.11744099999999999,
+              "waited_child_system_seconds": 0.002497,
+              "waited_child_user_seconds": 0.001665
+            },
+            "before": {
+              "self_system_seconds": 0.033465,
+              "self_user_seconds": 0.11713,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 35167910298,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-before-ledger/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.046811,
+              "self_user_seconds": 0.177124,
+              "waited_child_system_seconds": 1.307569,
+              "waited_child_user_seconds": 33.805372
+            },
+            "before": {
+              "self_system_seconds": 0.033081,
+              "self_user_seconds": 0.133326,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 11143736,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/crash-before-ledger/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.033712,
+              "self_user_seconds": 0.130415,
+              "waited_child_system_seconds": 0.002065,
+              "waited_child_user_seconds": 0.00826
+            },
+            "before": {
+              "self_system_seconds": 0.033104999999999996,
+              "self_user_seconds": 0.130415,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25597492922,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/cross-trial-reuse/first-run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.042193999999999995,
+              "self_user_seconds": 0.143206,
+              "waited_child_system_seconds": 0.98996,
+              "waited_child_user_seconds": 24.503683
+            },
+            "before": {
+              "self_system_seconds": 0.033225,
+              "self_user_seconds": 0.111757,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 6144530,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/cross-trial-reuse/first-run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.019031,
+              "self_user_seconds": 0.118194,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0045579999999999996
+            },
+            "before": {
+              "self_system_seconds": 0.018959,
+              "self_user_seconds": 0.11774699999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 6034193,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/cross-trial-reuse/second-run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.031618,
+              "self_user_seconds": 0.114232,
+              "waited_child_system_seconds": 0.0022719999999999997,
+              "waited_child_user_seconds": 0.003408
+            },
+            "before": {
+              "self_system_seconds": 0.031521,
+              "self_user_seconds": 0.113885,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25452748956,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/missing-cost/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.028628999999999998,
+              "self_user_seconds": 0.141903,
+              "waited_child_system_seconds": 0.9307829999999999,
+              "waited_child_user_seconds": 24.447589
+            },
+            "before": {
+              "self_system_seconds": 0.021960999999999998,
+              "self_user_seconds": 0.111803,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5504211,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/missing-cost/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.020498,
+              "self_user_seconds": 0.115285,
+              "waited_child_system_seconds": 0.002168,
+              "waited_child_user_seconds": 0.002168
+            },
+            "before": {
+              "self_system_seconds": 0.020498,
+              "self_user_seconds": 0.11478999999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25390923323,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/mixed/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.040818,
+              "self_user_seconds": 0.131383,
+              "waited_child_system_seconds": 0.8435579999999999,
+              "waited_child_user_seconds": 24.421153
+            },
+            "before": {
+              "self_system_seconds": 0.032026,
+              "self_user_seconds": 0.103084,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 25612947360,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/mixed/run/member-01.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.063063,
+              "self_user_seconds": 0.262762,
+              "waited_child_system_seconds": 1.7852329999999998,
+              "waited_child_user_seconds": 48.893102
+            },
+            "before": {
+              "self_system_seconds": 0.052044,
+              "self_user_seconds": 0.22205799999999998,
+              "waited_child_system_seconds": 0.8435579999999999,
+              "waited_child_user_seconds": 24.421153
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5415125,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/mixed/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.022126999999999997,
+              "self_user_seconds": 0.11365199999999999,
+              "waited_child_system_seconds": 0.0008889999999999999,
+              "waited_child_user_seconds": 0.0035559999999999997
+            },
+            "before": {
+              "self_system_seconds": 0.022064999999999998,
+              "self_user_seconds": 0.11333399999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 5246790,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/mixed/run/preflight-01.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.022232,
+              "self_user_seconds": 0.11419599999999999,
+              "waited_child_system_seconds": 0.0025859999999999998,
+              "waited_child_user_seconds": 0.005253
+            },
+            "before": {
+              "self_system_seconds": 0.022199,
+              "self_user_seconds": 0.114024,
+              "waited_child_system_seconds": 0.0008889999999999999,
+              "waited_child_user_seconds": 0.0035559999999999997
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25437448377,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/positive/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.025116,
+              "self_user_seconds": 0.152018,
+              "waited_child_system_seconds": 0.84317,
+              "waited_child_user_seconds": 24.454281
+            },
+            "before": {
+              "self_system_seconds": 0.017185,
+              "self_user_seconds": 0.116254,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5456502,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/positive/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.024954999999999998,
+              "self_user_seconds": 0.110802,
+              "waited_child_system_seconds": 0.00107,
+              "waited_child_user_seconds": 0.003212
+            },
+            "before": {
+              "self_system_seconds": 0.0249,
+              "self_user_seconds": 0.11055899999999999,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        },
+        {
+          "elapsed_ns": 25566596863,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/process-refusal/run/member-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.022064,
+              "self_user_seconds": 0.150771,
+              "waited_child_system_seconds": 0.958255,
+              "waited_child_user_seconds": 24.484997
+            },
+            "before": {
+              "self_system_seconds": 0.018056,
+              "self_user_seconds": 0.122385,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-run"
+        },
+        {
+          "elapsed_ns": 5574380,
+          "exit_code": 0,
+          "path": "campaign-v2/remaining/process-refusal/run/preflight-00.json",
+          "resource_observations": {
+            "after": {
+              "self_system_seconds": 0.030753,
+              "self_user_seconds": 0.115447,
+              "waited_child_system_seconds": 0.0030789999999999997,
+              "waited_child_user_seconds": 0.0020529999999999997
+            },
+            "before": {
+              "self_system_seconds": 0.030753,
+              "self_user_seconds": 0.115077,
+              "waited_child_system_seconds": 0.0,
+              "waited_child_user_seconds": 0.0
+            }
+          },
+          "verb": "panel-status"
+        }
+      ],
+      "bridge_command_groups": {
+        "enroll": {
+          "command_wall_seconds_sum": 2.7614640444517136,
+          "commands": 15,
+          "nonzero_or_unknown": 2
+        },
+        "run": {
+          "command_wall_seconds_sum": 355.3411532291211,
+          "commands": 26,
+          "nonzero_or_unknown": 6
+        },
+        "status": {
+          "command_wall_seconds_sum": 0.10752312606200576,
+          "commands": 3,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "cases": [
+        "retention",
+        "changed-enrolled-source",
+        "concurrent",
+        "cost-upper",
+        "crash-after-attempt-intent",
+        "crash-after-enrollment",
+        "crash-after-execute",
+        "crash-after-ledger",
+        "crash-before-ledger",
+        "cross-trial-reuse",
+        "missing-cost",
+        "mixed",
+        "positive",
+        "process-refusal"
+      ],
+      "command_walls_can_overlap": true,
+      "complete_physical_cost_coverage": false,
+      "distinct_retained_process_cost_receipts": 12,
+      "native_command_groups": {
+        "panel-prepare": {
+          "command_wall_seconds_sum": 97.70219272561371,
+          "commands": 15,
+          "nonzero_or_unknown": 0
+        },
+        "prepare": {
+          "command_wall_seconds_sum": 202.19282402237877,
+          "commands": 15,
+          "nonzero_or_unknown": 0
+        }
+      },
+      "nested_cpu_components_must_not_be_added": true,
+      "observed_owned_cpu_ns_sum": 5898922000,
+      "unknown_cpu_receipts": 0
+    }
+  },
+  "independent_sampling": false,
+  "initial_campaign_passed": false,
+  "initial_failure": "retention predicate missed native both>0; refused with JOIN_COUNT_CONSISTENCY and left pending",
+  "private_label_databases_included": false,
+  "schema": "native-panel-cluster-join-public-evidence-v1",
+  "settlement_authorized": false,
+  "useful_work_authorized": false
+}

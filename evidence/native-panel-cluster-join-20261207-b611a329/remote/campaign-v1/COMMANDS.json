@@ -1,0 +1,270 @@
+[
+  {
+    "label": "00-original-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.0030473838560283184
+  },
+  {
+    "label": "01-worktree-config",
+    "argv": [
+      "git",
+      "config",
+      "--get",
+      "extensions.worktreeConfig"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.001856885850429535
+  },
+  {
+    "label": "02-preflight-original",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/home/qq/work/chain-retained-panel-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.02603633375838399
+  },
+  {
+    "label": "03-import",
+    "argv": [
+      "git",
+      "fetch",
+      "/home/qq/work/chain-panel-ledger-b611/source-v1.bundle",
+      "HEAD:refs/heads/fix/chain-panel-cluster-join-b611"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.07919769361615181
+  },
+  {
+    "label": "04-worktree",
+    "argv": [
+      "git",
+      "worktree",
+      "add",
+      "--no-checkout",
+      "/home/qq/work/chain-panel-ledger-b611/source",
+      "fix/chain-panel-cluster-join-b611"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.0022272118367254734
+  },
+  {
+    "label": "05-sparse",
+    "argv": [
+      "git",
+      "config",
+      "--worktree",
+      "core.sparseCheckout",
+      "true"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0013581328094005585
+  },
+  {
+    "label": "06-sparse-mode",
+    "argv": [
+      "git",
+      "config",
+      "--worktree",
+      "core.sparseCheckoutCone",
+      "false"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0009388667531311512
+  },
+  {
+    "label": "07-sparse-path",
+    "argv": [
+      "git",
+      "rev-parse",
+      "--git-path",
+      "info/sparse-checkout"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.000688465777784586
+  },
+  {
+    "label": "08-checkout",
+    "argv": [
+      "git",
+      "read-tree",
+      "--reset",
+      "-u",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.26077915308997035
+  },
+  {
+    "label": "09-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.001879044808447361
+  },
+  {
+    "label": "10-status",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.11345226131379604
+  },
+  {
+    "label": "11-preflight",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.030673672910779715
+  },
+  {
+    "label": "12-tree",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0025956500321626663
+  },
+  {
+    "label": "13-native-tree",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD:trillionnium"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.0022667208686470985
+  },
+  {
+    "label": "14-original-head-after",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain",
+    "returncode": 0,
+    "wall_seconds": 0.0012384671717882156
+  },
+  {
+    "label": "15-ledger-regression",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_dev_clustered_usefulness.py",
+      "-v"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.07589063793420792
+  },
+  {
+    "label": "16-pycompile",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "py_compile",
+      "scripts/dev_retained_panel_ledger.py",
+      "scripts/qualify_retained_panel_ledger.py"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.028535586781799793
+  },
+  {
+    "label": "17-diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 0.009699443355202675
+  },
+  {
+    "label": "18-first-positive",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/qualify_retained_panel_ledger.py",
+      "--repo",
+      "/home/qq/work/chain-panel-ledger-b611/source",
+      "--binary",
+      "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v3",
+      "--output",
+      "/home/qq/work/chain-panel-ledger-b611/campaign-v1/first-positive",
+      "--workers",
+      "1",
+      "--cases",
+      "positive"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 0,
+    "wall_seconds": 44.84810310835019
+  },
+  {
+    "label": "19-remaining-real-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/qualify_retained_panel_ledger.py",
+      "--repo",
+      "/home/qq/work/chain-panel-ledger-b611/source",
+      "--binary",
+      "/home/qq/work/chain-retained-panel-b611/hepta_head_owned_target-v3",
+      "--output",
+      "/home/qq/work/chain-panel-ledger-b611/campaign-v1/remaining",
+      "--workers",
+      "2",
+      "--cases",
+      "mixed",
+      "retention",
+      "missing-cost",
+      "cost-upper",
+      "process-refusal",
+      "concurrent",
+      "cross-trial-reuse",
+      "crash-after-enrollment",
+      "crash-after-attempt-intent",
+      "crash-after-execute",
+      "crash-before-ledger",
+      "crash-after-ledger",
+      "changed-enrolled-source"
+    ],
+    "cwd": "/home/qq/work/chain-panel-ledger-b611/source",
+    "returncode": 1,
+    "wall_seconds": 288.68541169399396
+  }
+]

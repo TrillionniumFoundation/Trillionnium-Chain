@@ -1,0 +1,90 @@
+{
+  "checked_documents": [
+    "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+    "evidence/native-panel-cluster-join-20261207-b611a329/SOURCE_REVIEW.md",
+    "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md"
+  ],
+  "local_links": [
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v2/SOURCE_FREEZE.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v2/frozen-source"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "control-plane/final-campaign-authoritative-status.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/runtime-jobs/1a250104694-e37d-174d7"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v2/COMMANDS.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v2/RESULTS.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v2"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v1/remaining/retention/run/member-00.log"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v1/remaining/retention/run/FINISHED.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/campaign-v1"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "control-plane/initial-campaign-authoritative-status.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/OBSERVED_COSTS_AND_SCOPE.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "control-plane"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "remote/MANIFEST.json"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "SOURCE_REVIEW.md"
+    },
+    {
+      "source": "evidence/native-panel-cluster-join-20261207-b611a329/README.md",
+      "target": "../../docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md"
+    },
+    {
+      "source": "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md",
+      "target": "HEPTA_HEAD_RETAINED_PANEL_V1.md"
+    },
+    {
+      "source": "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md",
+      "target": "CLUSTERED_NET_USEFULNESS_V1.md"
+    },
+    {
+      "source": "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md",
+      "target": "../../scripts/dev_retained_panel_ledger.py"
+    },
+    {
+      "source": "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md",
+      "target": "../../scripts/qualify_retained_panel_ledger.py"
+    }
+  ],
+  "full_repository_gate_passed": false
+}

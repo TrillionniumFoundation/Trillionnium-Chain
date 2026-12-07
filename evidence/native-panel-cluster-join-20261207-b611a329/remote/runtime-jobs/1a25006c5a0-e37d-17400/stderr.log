@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 80, in <module>
+    run('19-remaining-real-controls',command+['--output',str(OUT/'remaining'),'--workers','2','--cases',*remaining],SOURCE,timeout=1400)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 33, in run
+    assert p.returncode==0,label
+           ^^^^^^^^^^^^^^^
+AssertionError: 19-remaining-real-controls
