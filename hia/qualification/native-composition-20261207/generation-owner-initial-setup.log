@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/task_kernel/build_provider.py", line 175, in run
+    environment_fence(os.environ)
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/task_kernel/build_provider.py", line 113, in environment_fence
+    need(not (tool_override or native_override) or not value or
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/task_kernel/build_provider.py", line 79, in need
+    raise ValueError(message)
+ValueError: External native build override refused: LD_LIBRARY_PATH

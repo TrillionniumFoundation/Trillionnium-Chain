@@ -6147,6 +6147,22 @@
   ],
   "native_foundations": [
     {
+      "id": "platform/generation-sqlite-owner-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Opaque bounded raw-event owner reads the actual fenced SQLite journal, derives all projected state and operation/task indices in HIA, applies the proposal and constructs the native append/CAS from the actual observed head. All provider and HIA images are privately linked with exact machine readback; publication requires the actual closed result. Tests include original public cold reopen, all eight events, real stale CAS, COMMIT BUSY and crash recovery. This two-transaction owner retains explicit one-MiB snapshot and operation-census limits. Single-transaction/full readback, original full capacity, recovery authority, rollback/reorg and live Node remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_owner_v2/owner.hepta",
+        "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+        "hia/platform/generation_sqlite_owner_v2/append_binding.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_owner_v2/build.py",
+        "hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+        "hia/tests/test_settlement_generation_sqlite_owner_v2.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-sqlite-path-preflight-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,

@@ -1,0 +1,138 @@
+{
+  "binary_artifacts_recorded_separately": "review-checkpoint.json",
+  "files": [
+    {
+      "bytes": 10149,
+      "path": "REVIEW_CHECKPOINT.md",
+      "sha256": "7f97a2b6fa66c7b9ba319a1f96e7cf145ea158160f1cc3238a4301c1fd5f0479"
+    },
+    {
+      "bytes": 1899,
+      "path": "cold-original-reference-current.rs",
+      "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+    },
+    {
+      "bytes": 256,
+      "path": "crash-before-commit-expectation-range.log",
+      "sha256": "31682b96df3cde5d9ea215403d8a4299049a4723acbdf2f1a4667b991f9e5a14"
+    },
+    {
+      "bytes": 1081,
+      "path": "crash-before-commit.log",
+      "sha256": "97faf596ae1aee050ae15b531282f5c75ad5c37489fb23e039c9163519000bfb"
+    },
+    {
+      "bytes": 4911,
+      "path": "crash_before_commit.py",
+      "sha256": "fb4831ad6ae6f48bd3bd94b1db03b0f44b7e0bfd1b00e7ad49db201e25bbb7d1"
+    },
+    {
+      "bytes": 39710,
+      "path": "linked-direct-corrected-build.json",
+      "sha256": "bff201e19d844542c6881c0f4a386670cfa8e28c8e9339ad2b02b4fcb687e181"
+    },
+    {
+      "bytes": 21767,
+      "path": "linked-selfhost-corrected-build.json",
+      "sha256": "c78685323c622ae47116052e0218194e6470bca240acdf5292c20a9e64f3ba67"
+    },
+    {
+      "bytes": 21940,
+      "path": "linked-selfhost-observed-build.json",
+      "sha256": "d25616ace7baccca06d7f8544ada23e55461824cd68077aefe1762e91d39b973"
+    },
+    {
+      "bytes": 21746,
+      "path": "linked-selfhost-v2-build.json",
+      "sha256": "0359b4f6b6f80a84788389c3d4ec5452bd3564552a74d986f36af6b942d86013"
+    },
+    {
+      "bytes": 28590,
+      "path": "original-state/oracle.rs",
+      "sha256": "7397afbfc84985c65775664ef3f9972c77faaa9b6a991dda4fb21848d9c7f49e"
+    },
+    {
+      "bytes": 34550,
+      "path": "owner-after-fixes.hepta",
+      "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+    },
+    {
+      "bytes": 34550,
+      "path": "owner-before-retain-fix.hepta",
+      "sha256": "645c86fb7ec5da79ebe9166ffe52f1efe0758ad3e140387959408459b4aab6a0"
+    },
+    {
+      "bytes": 5679,
+      "path": "phase31-crash-regression.json",
+      "sha256": "815f81697f112ee92469a0214635c086f620590b5ba497a57b6472a96672669c"
+    },
+    {
+      "bytes": 2600,
+      "path": "phase31-physical-trace.bin",
+      "sha256": "19e69f0dc9cde106d2e75edb1abb1d1bb80c2c8fb8d8c0f9605a4568207e8cdd"
+    },
+    {
+      "bytes": 662,
+      "path": "replay-fixed-incorrect-cold-expectation.log",
+      "sha256": "d5d7ab35e77ca65da79adfa491fe783df274cab5cf70d29b5777f044264b2e51"
+    },
+    {
+      "bytes": 179,
+      "path": "replay-fixed.log",
+      "sha256": "380e63e23e7c80977c7cda780ba9d5478e0e1aa288e6b686f73796bd5214ee73"
+    },
+    {
+      "bytes": 5166,
+      "path": "replay_fixed.py",
+      "sha256": "f146b5c0a2894b34572ea8b8de13b694f6f5e796f1701c0ea45d731b9b6d85c5"
+    },
+    {
+      "bytes": 230,
+      "path": "retain-counterexample.log",
+      "sha256": "fae3e777d2a6f2a72670413138de7fb53d141d02a427b141a385dca5e06e05cd"
+    },
+    {
+      "bytes": 20388,
+      "path": "retain-offset-counterexample.json",
+      "sha256": "05468896188d214dc147a9ac98f6dbbc995f9a0a5a63534fd68bcac90ce78353"
+    },
+    {
+      "bytes": 5523,
+      "path": "retain-offset-fixed-regression.json",
+      "sha256": "8f941baa72ae964fc6b6ece27959b29de3d8f0b5482ed28668fea1c097eb167d"
+    },
+    {
+      "bytes": 3915,
+      "path": "retain_counterexample.py",
+      "sha256": "a92a758f357a8780bbfd286588ad3e88d3e3a911b98ce95686be6b0e650714d5"
+    },
+    {
+      "bytes": 4360,
+      "path": "review-checkpoint.json",
+      "sha256": "8f36ee21c37ca0feb1ea2714a8ab18ac71b501bc788755ac6978e83bfc5c92a1"
+    },
+    {
+      "bytes": 16637,
+      "path": "snapshot-abi-counterexample.json",
+      "sha256": "c24474cb0312af0813a97d7f02540b9c415c4dfb07abac62eae25ec1f49aa91f"
+    },
+    {
+      "bytes": 2591,
+      "path": "snapshot-abi-fixed-regression.json",
+      "sha256": "0333ad8bf2f5475c650e6a81f9a929d78aa52c96110d4d4f637e8553fd218a0a"
+    },
+    {
+      "bytes": 872,
+      "path": "snapshot-abi-fixed-worker.py",
+      "sha256": "287641ddf537180bd0a63768fa68163da5a05bf9afb298a21c2695ef55a7b20b"
+    },
+    {
+      "bytes": 521,
+      "path": "snapshot-abi-worker.py",
+      "sha256": "5e7988813588d0cd0609c06aa00ac110b20247fb4dcc032b34d0a25345bde102"
+    }
+  ],
+  "manifest_excludes_itself": true,
+  "root": "/tmp/generation-owner-independent-audit",
+  "schema": "trnm.generation-owner.independent-review-artifacts.v1"
+}

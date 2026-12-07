@@ -1,0 +1,12 @@
+{"generation_owner": "actual_provider_and_four_linked_images", "images": {"selfhost": "504bba22fed46194f3c52d76751388e05601ea28d9c9883d104d3d573adbea8e", "direct": "fac6f37ea458bf613abbe55e416a4cd7b9f8533aec34a71761143e60a4006f58"}, "operations": {"selfhost": 4103, "direct": 4103}}
+test_actual_sigkill_before_and_after_commit_with_cold_retry (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_actual_sigkill_before_and_after_commit_with_cold_retry) ... ok
+test_all_eight_events_replay_complete_original_histories (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_all_eight_events_replay_complete_original_histories) ... ok
+test_multiple_records_task_and_operation_census (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_multiple_records_task_and_operation_census) ... ok
+test_raw_history_refusals_configuration_and_real_capacity (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_raw_history_refusals_configuration_and_real_capacity) ... ok
+test_stale_snapshot_cas_and_actual_failed_commit_are_not_publication (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_stale_snapshot_cas_and_actual_failed_commit_are_not_publication) ... ok
+test_static_provider_binding_rejects_instruction_and_call_substitution (hia.tests.test_settlement_generation_sqlite_owner_v2.GenerationSqliteOwnerV2Tests.test_static_provider_binding_rejects_instruction_and_call_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 74.236s
+
+OK
