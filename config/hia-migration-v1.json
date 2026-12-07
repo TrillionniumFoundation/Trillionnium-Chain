@@ -60,6 +60,16 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-semantic-refusal",
+      "node_integration_complete": false,
+      "scope": "Conservative exact retained Committee, Context and Statement classes after a successful raw-load witness over the same bytes, with explicit Unknown elsewhere. Accepted prefix does not imply signature validity. No complete errors, live Node use or authority.",
+      "source": "hia/src/consensus/release_finality_semantic_refusal.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_semantic_refusal.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-two-record-payment-v2",
       "node_integration_complete": false,
       "scope": "Native linked two-record exact lifecycle through two interleavable Payment events, with original anchor, operation, task, subject, provider, gross and credit binding. Trusted test observations only; no actual transfer, durable owner or authority.",
@@ -6167,7 +6177,8 @@
         "consensus/release-finality-bundle",
         "consensus/release-finality-public-result",
         "consensus/release-finality-raw-capsule",
-        "consensus/release-finality-load-precedence"
+        "consensus/release-finality-load-precedence",
+        "consensus/release-finality-semantic-refusal"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
