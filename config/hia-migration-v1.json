@@ -5412,6 +5412,47 @@
         "hia/tests/q24_ridge_residual_reference.rs",
         "hia/tests/compare_q24_ridge_oracle.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-committee-owner",
+      "node_integration_complete": false,
+      "scope": "One linked native call over immutable canonical raw independently pinned committee JSON, strict key checks, exact original quorum and identity, publishes only on complete success. No release-bundle owner or trust source.",
+      "source": "hia/src/consensus/release_finality_committee_owner.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_committee_owner.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-phase-assemble",
+      "node_integration_complete": false,
+      "scope": "Exact native typed certificate frame construction from immutable native decoded certificate rows, admitted roster and bound pins; both original phases verified and tamper refused. No signature admission in assembler itself.",
+      "source": "hia/src/consensus/release_finality_phase_assemble.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_finality_phase_assemble.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-native-prefix-v2",
+      "node_integration_complete": false,
+      "scope": "Single linked HIA Prepare/Intent/BindJob over an empty-start one-record original history, private owned spans and native outputs only; genuine SQLite snapshot feeds it and semantic refusal distinguished from shape/hash. Not full replay owner or durable mutation.",
+      "source": "hia/src/service_settlement/generation_native_prefix_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_settlement_generation_native_prefix_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-identity-index-v2",
+      "node_integration_complete": false,
+      "scope": "Bounded native owner-held immutable-key table with atomic record/task pair and shared op insertion and lookup, exact Rust BTreeMap and original journal IDs at 4096/8192 capacity. No persistence, business replay or service timing qualification.",
+      "source": "hia/src/service_settlement/generation_replay_identity_index_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_identity_index_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_identity_index_v2.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5706,6 +5747,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-replay-identity-index-v2",
+        "service-settlement/generation-native-prefix-v2",
         "service-settlement/generation-journal-append-v2",
         "service-settlement/generation-journal-boundary-v2",
         "service-settlement/generation-journal-row-v2",
@@ -5967,7 +6010,9 @@
         "consensus/work-schedule-profile",
         "mempool/raw-bindings-owner",
         "mempool/local-pool-policy",
-        "consensus/release-finality-committee"
+        "consensus/release-finality-committee",
+        "consensus/release-finality-phase-assemble",
+        "consensus/release-finality-committee-owner"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
@@ -6006,6 +6051,32 @@
     }
   ],
   "native_foundations": [
+    {
+      "id": "service-settlement/generation-sqlite-path-preflight-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native no-follow filesystem preflight over exact main, journal, WAL and SHM names; real retained filesystem status/links/absence with pinned provider. No lstat/open stability or Node authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_path_preflight_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_path_preflight_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-snapshot-fenced-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native retained exact same-path lstat fence joined directly to real read-only SQLite ordered snapshot, event hash and Borsh checks. Path link refusal before OPEN, true held WAL controls. No descriptor-race or business replay/Node claim.",
+      "sources": [
+        "hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_snapshot_fenced_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_snapshot_fenced_v2.py"
+      ]
+    },
     {
       "id": "service-settlement/generation-sqlite-snapshot-checked-v2",
       "node_integration_complete": false,

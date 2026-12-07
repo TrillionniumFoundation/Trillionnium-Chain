@@ -1,0 +1,105 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_owner_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  cap_w:usize = buffer.len(w)
+  cap_o:usize = buffer.len(o)
+  raw_max:usize = const() {"value":2097152}
+  min_w:usize = const() {"value":140800}
+  min_o:usize = const() {"value":32}
+  r_ok:bool = compare.le(n,raw_max)
+  w_ok:bool = compare.ge(cap_w,min_w)
+  o_ok:bool = compare.ge(cap_o,min_o)
+  ready:bool = bool.and(w_ok,o_ok)
+  branch r_ok capacity(r,o,w,ready) malformed()
+block capacity(r_c:readbuf,o_c:mutbuf,w_c:mutbuf,ready_c:bool)
+  branch ready_c allocate(r_c,o_c,w_c) short()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf)
+  cap:usize = const() {"value":1096}
+  owned:buffer,allocated:bool = buffer.try_new(cap)
+  branch allocated parse(r_a,o_a,w_a,owned) allocation_failed(owned)
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,owned_p:buffer)
+  loan_p:mutbuf = borrow.mut(owned_p)
+  code:u32 = call(r_p,loan_p,w_p) {"function":"rcj_committee_project"}
+  _ = loan.end(loan_p)
+  zero_p:u32 = const() {"value":0}
+  success:bool = compare.eq(code,zero_p)
+  branch success extent(o_p,w_p,owned_p) one_refusal(owned_p,code)
+block extent(o_e:mutbuf,w_e:mutbuf,owned_e:buffer)
+  loan_e:readbuf = borrow.read(owned_e)
+  zero_e:usize = const() {"value":0}
+  typed_size:u64 = call(loan_e,zero_e) {"function":"rfv_read64"}
+  _ = loan.end(loan_e)
+  min:u64 = const() {"value":96}
+  max:u64 = const() {"value":1088}
+  mask:u64 = const() {"value":31}
+  zero_u:u64 = const() {"value":0}
+  lower:bool = compare.ge(typed_size,min)
+  upper:bool = compare.le(typed_size,max)
+  bits:u64 = bit.and(typed_size,mask)
+  aligned:bool = compare.eq(bits,zero_u)
+  bounded:bool = bool.and(lower,upper)
+  fit:bool = bool.and(bounded,aligned)
+  width:usize = int.cast(typed_size) {"mode":"wrap"}
+  fault:u32 = const() {"value":4}
+  branch fit allocate_keys(o_e,w_e,owned_e,width) one_refusal(owned_e,fault)
+block allocate_keys(o_k:mutbuf,w_k:mutbuf,owned_k:buffer,width_k:usize)
+  header:usize = const() {"value":64}
+  key_count_bytes:usize = int.sub.checked(width_k,header)
+  keys:buffer,key_allocation:bool = buffer.try_new(key_count_bytes)
+  branch key_allocation copy_keys(o_k,w_k,owned_k,width_k,keys,key_count_bytes) second_allocation_failed(owned_k,keys)
+block copy_keys(o_b:mutbuf,w_b:mutbuf,owned_b:buffer,width_b:usize,keys_b:buffer,key_bytes:usize)
+  loan_project:readbuf = borrow.read(owned_b)
+  loan_keys:mutbuf = borrow.mut(keys_b)
+  start_key:usize = const() {"value":72}
+  dst:usize = const() {"value":0}
+  _copied:usize = call(loan_project,loan_keys,start_key,dst,key_bytes) {"function":"rfc_copy"}
+  _ = loan.end(loan_keys)
+  _ = loan.end(loan_project)
+  jump key_admission(o_b,w_b,owned_b,width_b,keys_b)
+block key_admission(o_v:mutbuf,w_v:mutbuf,owned_v:buffer,width_v:usize,keys_v:buffer)
+  read_keys:readbuf = borrow.read(keys_v)
+  private_out:mutbuf = borrow.mut(owned_v)
+  admitted:u32 = call(read_keys,private_out,w_v) {"function":"rck_committee_keys"}
+  _ = loan.end(private_out)
+  _ = loan.end(read_keys)
+  _ = owner.drop(keys_v)
+  zero_v:u32 = const() {"value":0}
+  okay:bool = compare.eq(admitted,zero_v)
+  branch okay allocate_typed(o_v,w_v,owned_v,width_v) one_refusal(owned_v,admitted)
+block allocate_typed(o_t:mutbuf,w_t:mutbuf,owned_t:buffer,width_t:usize)
+  typed:buffer,have_typed:bool = buffer.try_new(width_t)
+  branch have_typed copy_typed(o_t,w_t,owned_t,typed,width_t) second_allocation_failed(owned_t,typed)
+block copy_typed(o_f:mutbuf,w_f:mutbuf,owned_f:buffer,typed_f:buffer,width_f:usize)
+  source:readbuf = borrow.read(owned_f)
+  destination:mutbuf = borrow.mut(typed_f)
+  start:usize = const() {"value":8}
+  zero_f:usize = const() {"value":0}
+  _typed_bytes:usize = call(source,destination,start,zero_f,width_f) {"function":"rfc_copy"}
+  _ = loan.end(destination)
+  _ = loan.end(source)
+  _ = owner.drop(owned_f)
+  jump identify(o_f,w_f,typed_f)
+block identify(o_i:mutbuf,w_i:mutbuf,typed_i:buffer)
+  typed_read:readbuf = borrow.read(typed_i)
+  digest:u32 = call(typed_read,o_i,w_i) {"function":"rci_committee_identity"}
+  _ = loan.end(typed_read)
+  _ = owner.drop(typed_i)
+  ret(digest)
+block one_refusal(owned_r:buffer,code_r:u32)
+  _ = owner.drop(owned_r)
+  ret(code_r)
+block second_allocation_failed(owner1:buffer,owner2:buffer)
+  _ = owner.drop(owner2)
+  jump allocation_failed(owner1)
+block allocation_failed(failed_owner:buffer)
+  _ = owner.drop(failed_owner)
+  no_alloc:u32 = const() {"value":3}
+  ret(no_alloc)
+block malformed()
+  syntax:u32 = const() {"value":1}
+  ret(syntax)
+block short()
+  insufficient:u32 = const() {"value":2}
+  ret(insufficient)
+end

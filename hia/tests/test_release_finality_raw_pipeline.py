@@ -39,8 +39,8 @@ def canonical(value):
 
 
 def raw_pipeline(steps, bundle, committee, context):
-    modules = ("bundle_spans", "committee_json", "committee_keys", "committee_identity",
-               "subject_json", "bindings", "certificate_json", "certificate")
+    modules = ("bundle_spans", "committee_json", "committee_owner", "subject_json",
+               "bindings", "certificate_json", "phase_assemble", "certificate")
 
     class Refused(Exception):
         pass
@@ -62,9 +62,7 @@ def raw_pipeline(steps, bundle, committee, context):
         committee_frame = stage("committee_json", committee, 1096, 1088)
         width, = struct.unpack_from("<Q", committee_frame)
         typed = committee_frame[8:8+width]
-        member_bytes = typed[64:]
-        stage("committee_keys", member_bytes, 0, 140800)
-        committee_id = stage("committee_identity", typed, 32, 4096)
+        committee_id = stage("committee_owner", committee, 32, 140800)
         trusted = stage("subject_json", b"\0"+context, 145, 145)
         presented = stage("subject_json", b"\0"+parts[2], 145, 145)
         statement = stage("subject_json", b"\1"+parts[3], 201, 201)
@@ -75,10 +73,9 @@ def raw_pipeline(steps, bundle, committee, context):
         for expected, raw_certificate in enumerate(parts[:2]):
             wire = stage("certificate_json", raw_certificate, 5720, 5720)
             n, = struct.unpack_from("<Q", wire)
-            body, votes = wire[8:88], wire[88:88+176*n]
-            request = (b"RLFC0001" + body[:1] + bytes([expected]) + bytes(6)
-                       + body[8:] + ids + typed[24:32] + struct.pack("<QQ", len(member_bytes)//32, n)
-                       + member_bytes + votes)
+            payload = wire[:88+176*n]
+            assembly = b"RLFJ0001" + struct.pack("<Q", expected) + ids + struct.pack("<Q", width) + typed + payload
+            request = stage("phase_assemble", assembly, len(assembly)-64, 0)
             phases.append(struct.unpack("<QQ", stage("certificate", request, 16, 140800)))
         return f"ok {ids[32:].hex()} {phases[1][0]} {phases[0][1]} {phases[1][1]}"
     except Refused:
@@ -116,8 +113,8 @@ class ReleaseFinalityRawPipelineTests(unittest.TestCase):
         expected = result.stdout.splitlines()
         self.assertTrue(expected[0].startswith("ok "))
         self.assertEqual(expected[1:], ["denied"]*(len(fixtures)-1))
-        order = ("bundle_spans","committee_json","committee_keys","committee_identity",
-                 "subject_json","bindings","certificate_json","certificate")
+        order = ("bundle_spans","committee_json","committee_owner","subject_json",
+                 "bindings","certificate_json","phase_assemble","certificate")
         for backend in ("direct", "selfhost"):
             with self.subTest(backend=backend), ExitStack() as ctx:
                 stages = [ctx.enter_context(NativeModule(

@@ -1,0 +1,205 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_identity_index_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  one_len:usize = const() {"value":33}
+  two_len:usize = const() {"value":65}
+  one:bool = compare.eq(n,one_len)
+  two:bool = compare.eq(n,two_len)
+  frame:bool = bool.or(one,two)
+  branch frame command(r,o,w,one,two) malformed()
+block command(cr:readbuf,co:mutbuf,cw:mutbuf,co1:bool,co2:bool)
+  tag_pos:usize = const() {"value":0}
+  tag:u8 = buffer.load(cr,tag_pos)
+  largest_lookup:u8 = const() {"value":2}
+  largest:u8 = const() {"value":4}
+  lookup:bool = compare.le(tag,largest_lookup)
+  known:bool = compare.le(tag,largest)
+  exact:bool = select(lookup,co1,co2)
+  valid:bool = bool.and(known,exact)
+  branch valid capacity(cr,co,cw,tag,lookup) malformed()
+block capacity(sr:readbuf,so:mutbuf,sw:mutbuf,st:u8,sl:bool)
+  olen:usize = buffer.len(so)
+  wlen:usize = buffer.len(sw)
+  osize:usize = const() {"value":8}
+  wsize:usize = const() {"value":589840}
+  ofit:bool = compare.ge(olen,osize)
+  wfit:bool = compare.eq(wlen,wsize)
+  both:bool = bool.and(ofit,wfit)
+  branch both counts(sr,so,sw,st,sl) short()
+block counts(qr:readbuf,qo:mutbuf,qw:mutbuf,qt:u8,ql:bool)
+  rcount_at:u64 = const() {"value":0}
+  ocount_at:u64 = const() {"value":8}
+  rc:u64 = call(qw,rcount_at) {"function":"cp_get"}
+  oc:u64 = call(qw,ocount_at) {"function":"cp_get"}
+  max_r:u64 = const() {"value":4096}
+  max_o:u64 = const() {"value":8192}
+  rgood:bool = compare.le(rc,max_r)
+  ogood:bool = compare.le(oc,max_o)
+  okay:bool = bool.and(rgood,ogood)
+  branch okay dispatch(qr,qo,qw,qt,ql,rc,oc) malformed()
+block dispatch(dr:readbuf,do0:mutbuf,dw:mutbuf,dt:u8,dl:bool,drc:u64,doc:u64)
+  branch dl lookup_mode(dr,do0,dw,dt,drc,doc) add_mode(dr,do0,dw,dt,drc,doc)
+block lookup_mode(lr:readbuf,lo:mutbuf,lw:mutbuf,lt:u8,lrc:u64,loc:u64)
+  record_tag:u8 = const() {"value":0}
+  task_tag:u8 = const() {"value":1}
+  rec:bool = compare.eq(lt,record_tag)
+  task:bool = compare.eq(lt,task_tag)
+  record_or_task:bool = bool.or(rec,task)
+  branch record_or_task lookup_record(lr,lo,lw,lrc,rec) lookup_operation(lr,lo,lw,lrc,loc)
+block lookup_record(krr:readbuf,kro:mutbuf,krw:mutbuf,krc:u64,krid:bool)
+  rb:u64 = const() {"value":16}
+  tb:u64 = const() {"value":48}
+  start_r:u64 = select(krid,rb,tb)
+  stride_r:u64 = const() {"value":64}
+  key_r:u64 = const() {"value":1}
+  row_r:u64 = call(krr,krw,key_r,start_r,stride_r,krc) {"function":"gix_find"}
+  got_r:bool = compare.lt(row_r,krc)
+  branch got_r publish(kro,row_r) missing()
+block lookup_operation(kor:readbuf,koo:mutbuf,kow:mutbuf,korc:u64,koc:u64)
+  start_o:u64 = const() {"value":262160}
+  stride_o:u64 = const() {"value":40}
+  key_o:u64 = const() {"value":1}
+  idx_o:u64 = call(kor,kow,key_o,start_o,stride_o,koc) {"function":"gix_find"}
+  got_o:bool = compare.lt(idx_o,koc)
+  branch got_o operation_value(koo,kow,korc,idx_o) missing()
+block operation_value(vout:mutbuf,vwork:mutbuf,vrc:u64,vi:u64)
+  dest:u64 = const() {"value":262192}
+  vstride:u64 = const() {"value":40}
+  delta:u64 = int.mul.wrap(vi,vstride)
+  field:u64 = int.add.wrap(dest,delta)
+  row:u64 = call(vwork,field) {"function":"cp_get"}
+  exists:bool = compare.lt(row,vrc)
+  branch exists publish(vout,row) malformed()
+block add_mode(ar:readbuf,ao:mutbuf,aw:mutbuf,at:u8,arc:u64,aoc:u64)
+  add_record:u8 = const() {"value":3}
+  is_record:bool = compare.eq(at,add_record)
+  branch is_record new_record(ar,ao,aw,arc) new_operation(ar,ao,aw,arc,aoc)
+block new_record(rr:readbuf,ro:mutbuf,rw:mutbuf,rrc:u64)
+  rec_base:u64 = const() {"value":16}
+  rec_stride:u64 = const() {"value":64}
+  rec_pos:u64 = const() {"value":1}
+  existing_r:u64 = call(rr,rw,rec_pos,rec_base,rec_stride,rrc) {"function":"gix_find"}
+  duplicate_r:bool = compare.lt(existing_r,rrc)
+  branch duplicate_r duplicate() task_unique(rr,ro,rw,rrc)
+block task_unique(ur:readbuf,uo:mutbuf,uw:mutbuf,urc:u64)
+  task_base:u64 = const() {"value":48}
+  task_stride:u64 = const() {"value":64}
+  task_pos:u64 = const() {"value":33}
+  existing_t:u64 = call(ur,uw,task_pos,task_base,task_stride,urc) {"function":"gix_find"}
+  duplicate_t:bool = compare.lt(existing_t,urc)
+  branch duplicate_t duplicate() record_cap(ur,uo,uw,urc)
+block record_cap(yr:readbuf,yo:mutbuf,yw:mutbuf,yrc:u64)
+  rlimit:u64 = const() {"value":4096}
+  room_r:bool = compare.lt(yrc,rlimit)
+  branch room_r insert_record(yr,yo,yw,yrc) full()
+block insert_record(ir:readbuf,io:mutbuf,iw:mutbuf,irc:u64)
+  first:u64 = const() {"value":16}
+  step:u64 = const() {"value":64}
+  src:u64 = const() {"value":1}
+  rel:u64 = int.mul.wrap(irc,step)
+  at_r:u64 = int.add.wrap(first,rel)
+  _data:u64 = call(ir,src,iw,at_r,step) {"function":"cp_copy"}
+  cnt:u64 = const() {"value":0}
+  inc:u64 = const() {"value":1}
+  next_r:u64 = int.add.wrap(irc,inc)
+  _rc:u64 = call(iw,cnt,next_r) {"function":"cp_put"}
+  jump publish(io,irc)
+block new_operation(nr:readbuf,no:mutbuf,nw:mutbuf,nrc:u64,noc:u64)
+  nbase:u64 = const() {"value":16}
+  nstride:u64 = const() {"value":64}
+  nkey:u64 = const() {"value":33}
+  owner:u64 = call(nr,nw,nkey,nbase,nstride,nrc) {"function":"gix_find"}
+  found:bool = compare.lt(owner,nrc)
+  branch found operation_unique(nr,no,nw,noc,owner) missing()
+block operation_unique(gr:readbuf,go:mutbuf,gw:mutbuf,goc:u64,grow:u64)
+  gbase:u64 = const() {"value":262160}
+  gstride:u64 = const() {"value":40}
+  gkey:u64 = const() {"value":1}
+  existing_o:u64 = call(gr,gw,gkey,gbase,gstride,goc) {"function":"gix_find"}
+  duplicate_o:bool = compare.lt(existing_o,goc)
+  branch duplicate_o duplicate() operation_cap(gr,go,gw,goc,grow)
+block operation_cap(fr:readbuf,fo:mutbuf,fw:mutbuf,foc:u64,frow:u64)
+  olimit:u64 = const() {"value":8192}
+  room_o:bool = compare.lt(foc,olimit)
+  branch room_o insert_operation(fr,fo,fw,foc,frow) full()
+block insert_operation(zr:readbuf,zo:mutbuf,zw:mutbuf,zoc:u64,zrow:u64)
+  zbase:u64 = const() {"value":262160}
+  zstride:u64 = const() {"value":40}
+  zsrc:u64 = const() {"value":1}
+  zwidth:u64 = const() {"value":32}
+  zrel:u64 = int.mul.wrap(zoc,zstride)
+  zat:u64 = int.add.wrap(zbase,zrel)
+  zval:u64 = int.add.wrap(zat,zwidth)
+  _insert:u64 = call(zr,zsrc,zw,zat,zwidth) {"function":"cp_copy"}
+  _row:u64 = call(zw,zval,zrow) {"function":"cp_put"}
+  zout:u64 = const() {"value":8}
+  zone:u64 = const() {"value":1}
+  znext:u64 = int.add.wrap(zoc,zone)
+  _oc:u64 = call(zw,zout,znext) {"function":"cp_put"}
+  jump publish(zo,zrow)
+block publish(po:mutbuf,prow:u64)
+  out_at:u64 = const() {"value":0}
+  _out:u64 = call(po,out_at,prow) {"function":"cp_put"}
+  okay_rc:u32 = const() {"value":0}
+  ret(okay_rc)
+block missing()
+  missing_rc:u32 = const() {"value":1}
+  ret(missing_rc)
+block duplicate()
+  duplicate_rc:u32 = const() {"value":2}
+  ret(duplicate_rc)
+block full()
+  full_rc:u32 = const() {"value":3}
+  ret(full_rc)
+block malformed()
+  bad_rc:u32 = const() {"value":101}
+  ret(bad_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+end
+
+fn gix_find(r:readbuf,w:mutbuf,key:u64,base:u64,stride:u64,count:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,key:u64,base:u64,stride:u64,count:u64)
+  zero:u64 = const() {"value":0}
+  jump scan(r,w,key,base,stride,count,zero)
+block scan(sr:readbuf,sw:mutbuf,sk:u64,sb:u64,ss:u64,sn:u64,si:u64)
+  more:bool = compare.lt(si,sn)
+  branch more match(sr,sw,sk,sb,ss,sn,si) finish(sn)
+block match(mr:readbuf,mw:mutbuf,mk:u64,mb:u64,ms:u64,mn:u64,mi:u64)
+  equal:bool = call(mr,mw,mk,mb) {"function":"gix_eq"}
+  branch equal finish(mi) advance(mr,mw,mk,mb,ms,mn,mi)
+block advance(ar:readbuf,aw:mutbuf,ak:u64,ab:u64,as0:u64,an:u64,ai:u64)
+  one:u64 = const() {"value":1}
+  ib:u64 = int.add.wrap(ab,as0)
+  ii:u64 = int.add.wrap(ai,one)
+  jump scan(ar,aw,ak,ib,as0,an,ii)
+block finish(result:u64)
+  ret(result)
+end
+
+fn gix_eq(r:readbuf,w:mutbuf,a:u64,b:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,a:u64,b:u64)
+  four:u64 = const() {"value":4}
+  jump word(r,w,a,b,four)
+block word(rr:readbuf,ww:mutbuf,aa:u64,bb:u64,n:u64)
+  x:u64 = call(rr,aa) {"function":"tr_read"}
+  y:u64 = call(ww,bb) {"function":"cp_get"}
+  same:bool = compare.eq(x,y)
+  branch same advance(rr,ww,aa,bb,n) mismatch()
+block advance(ar:readbuf,aw:mutbuf,ap:u64,ab:u64,an:u64)
+  step:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  last:bool = compare.eq(an,one)
+  next_n:u64 = int.sub.wrap(an,one)
+  next_a:u64 = int.add.wrap(ap,step)
+  next_b:u64 = int.add.wrap(ab,step)
+  branch last matched() word(ar,aw,next_a,next_b,next_n)
+block matched()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block mismatch()
+  no:bool = const() {"value":false}
+  ret(no)
+end

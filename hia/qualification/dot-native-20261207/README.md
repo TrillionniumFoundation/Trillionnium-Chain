@@ -128,3 +128,19 @@ BEGIN IMMEDIATE、INSERT、CAS 和 COMMIT；原 Rust 冷重开对照了提交前
 也会拒绝。 [检查后写入](../../platform/generation_sqlite_checked_append_v2/README.md)
 在任何实际写动作前原生检查 Borsh 和链根，再走私有真实 CAS 的原 Rust 冷重开
 对照。原始全部语义状态归属和 live Node 路径仍未被替换。
+
+### 第十二批：原生语义前缀、真正文件检查与原子委员会
+
+[原生三事件回放](../../src/service_settlement/GENERATION_NATIVE_PREFIX_V2.md) 在同一个
+HIA 调用里以原生前序结果驱动 Prepare → Intent → BindJob；真实 SQLite 快照
+直接喂给该调用。Borsh 合法且重新计算正确根但记录 ID 错误仍在语义阶段拒绝。
+[本地索引](../../src/service_settlement/GENERATION_REPLAY_IDENTITY_INDEX_V2.md)
+对照 Rust BTreeMap 达到 4,096 记录和 8,192 operation 的有限容量，不宣称服务预算。
+
+[文件预检](../../platform/generation_sqlite_path_preflight_v2/README.md) 和
+[读入串接](../../platform/generation_sqlite_snapshot_fenced_v2/README.md)
+在实际打开 SQLite 之前原生检查四个同路径条目；不能证明 lstat/open 间竞争免疫。
+[原子委员会](../../src/consensus/RELEASE_FINALITY_COMMITTEE_OWNER.md) 在一条 HIA
+调用里完成原始解析、严格密钥、门槛和原始摘要。
+[证书帧](../../src/consensus/RELEASE_FINALITY_PHASE_ASSEMBLE.md) 由原生生成，原始链路
+对照 Rust 并通过两阶段签名；整个 release owner 和 Node 接入仍未替换。

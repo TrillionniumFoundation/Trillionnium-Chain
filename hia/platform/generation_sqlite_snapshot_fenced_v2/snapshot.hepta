@@ -1,0 +1,166 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_snapshot_fenced_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  capacity:usize = buffer.len(s)
+  required:usize = const() {"value":1048576}
+  fits:bool = compare.eq(capacity,required)
+  wcap:usize = buffer.len(w)
+  wneed:usize = const() {"value":1328}
+  wfits:bool = compare.ge(wcap,wneed)
+  all:bool = bool.and(fits,wfits)
+  branch all start(r,s,w) bad()
+block start(sr:readbuf,ss:mutbuf,sw:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(ss,zero) {"function":"cp_get"}
+  fresh:bool = compare.eq(phase,zero)
+  branch fresh init(sr,ss) continuation(sr,ss,sw,phase)
+block init(ir:readbuf,is:mutbuf)
+  n:usize = buffer.len(ir)
+  min:usize = const() {"value":33}
+  max:usize = const() {"value":544}
+  enough:bool = compare.ge(n,min)
+  bounded:bool = compare.le(n,max)
+  shape:bool = bool.and(enough,bounded)
+  start_at:usize = const() {"value":32}
+  branch shape scan(ir,is,n,start_at) bad()
+block scan(sr0:readbuf,ss0:mutbuf,sn0:usize,si0:usize)
+  byte:u8 = buffer.load(sr0,si0)
+  nul:u8 = const() {"value":0}
+  clear:bool = compare.ne(byte,nul)
+  branch clear advance(sr0,ss0,sn0,si0) bad()
+block advance(ar:readbuf,as0:mutbuf,an:usize,ai:usize)
+  advance_one:usize = const() {"value":1}
+  more:usize = int.add.wrap(ai,advance_one)
+  done:bool = compare.eq(more,an)
+  branch done stage_path(ar,as0,an) scan(ar,as0,an,more)
+block stage_path(or0:readbuf,os:mutbuf,on:usize)
+  zero_open:u64 = const() {"value":0}
+  pin:u64 = const() {"value":64}
+  pin_n:u64 = const() {"value":32}
+  _pin:u64 = call(or0,zero_open,os,pin,pin_n) {"function":"cp_copy"}
+  n64:u64 = int.cast(on) {"mode":"wrap"}
+  path_n:u64 = int.sub.wrap(n64,pin_n)
+  method:u64 = const() {"value":256}
+  reserved:u64 = const() {"value":264}
+  path_at:u64 = const() {"value":280}
+  _type:u64 = call(os,method,zero_open) {"function":"cp_put"}
+  _spare:u64 = call(os,reserved,zero_open) {"function":"cp_put"}
+  _extent:u64 = call(os,pin_n,path_n) {"function":"cp_put"}
+  _path:u64 = call(or0,pin_n,os,path_at,path_n) {"function":"cp_copy"}
+  first:u64 = const() {"value":30}
+  pending:u32 = call(os,first,path_n) {"function":"gsp_issue"}
+  ret(pending)
+block continuation(hr:readbuf,hs:mutbuf,hw:mutbuf,hp:u64)
+  filesystem:u64 = const() {"value":30}
+  unstarted:bool = compare.ge(hp,filesystem)
+  branch unstarted inspect(hr,hs,hp) response(hr,hs,hw,hp)
+block inspect(xr:readbuf,xs:mutbuf,xp:u64)
+  state:u32 = call(xr,xs,xp) {"function":"gsf_stat"}
+  ret(state)
+block response(rr:readbuf,rs:mutbuf,rw:mutbuf,rp:u64)
+  available:usize = buffer.len(rr)
+  header:usize = const() {"value":24}
+  present:bool = compare.ge(available,header)
+  branch present route(rr,rs,rw,rp,available) bad()
+block route(br:readbuf,bs:mutbuf,bw:mutbuf,bp:u64,bn:usize)
+  payload_phase:u64 = const() {"value":17}
+  needs_hash:bool = compare.eq(bp,payload_phase)
+  branch needs_hash check(br,bs,bw,bn) dispatch(br,bs,bp,bn)
+block check(cr:readbuf,cs:mutbuf,cw:mutbuf,cn:usize)
+  checked:u32 = call(cr,cs,cw,cn) {"function":"gsa_payload"}
+  ret(checked)
+block dispatch(dr:readbuf,ds:mutbuf,dp:u64,dn:usize)
+  response_code:u32 = call(dr,ds,dp,dn) {"function":"gss_response"}
+  ret(response_code)
+block bad()
+  reject:u32 = const() {"value":100}
+  ret(reject)
+end
+fn gsf_stat(r:readbuf,s:mutbuf,p:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,p:u64)
+  jump response(r,s,p)
+block response(fr:readbuf,fs:mutbuf,phase:u64)
+  actual:usize = buffer.len(fr)
+  expected:usize = const() {"value":24}
+  sized:bool = compare.eq(actual,expected)
+  last_phase:u64 = const() {"value":33}
+  nextable:bool = compare.le(phase,last_phase)
+  valid:bool = bool.and(sized,nextable)
+  branch valid classify(fr,fs,phase) bad()
+block classify(cr:readbuf,cs:mutbuf,cp:u64)
+  zero_f:u64 = const() {"value":0}
+  e:u64 = call(cr,zero_f) {"function":"tr_read"}
+  found:bool = compare.eq(e,zero_f)
+  branch found check_mode(cr,cs,cp) absent(cr,cs,cp,e)
+block check_mode(mr:readbuf,ms:mutbuf,mp:u64)
+  mode_at:u64 = const() {"value":8}
+  mask:u64 = const() {"value":61440}
+  regular:u64 = const() {"value":32768}
+  mode:u64 = call(mr,mode_at) {"function":"tr_read"}
+  type:u64 = bit.and(mode,mask)
+  file:bool = compare.eq(type,regular)
+  branch file accepted(ms,mp) bad()
+block absent(xr:readbuf,xs:mutbuf,xp:u64,xe:u64)
+  noent:u64 = const() {"value":2}
+  missing:bool = compare.eq(xe,noent)
+  mode_slot:u64 = const() {"value":8}
+  size_slot:u64 = const() {"value":16}
+  mode_x:u64 = call(xr,mode_slot) {"function":"tr_read"}
+  size_x:u64 = call(xr,size_slot) {"function":"tr_read"}
+  zero_x:u64 = const() {"value":0}
+  empty_mode:bool = compare.eq(mode_x,zero_x)
+  empty_size:bool = compare.eq(size_x,zero_x)
+  empty_response:bool = bool.and(empty_mode,empty_size)
+  absent_file:bool = bool.and(missing,empty_response)
+  branch absent_file accepted(xs,xp) bad()
+block accepted(ts:mutbuf,tp:u64)
+  last:u64 = const() {"value":33}
+  done:bool = compare.eq(tp,last)
+  branch done open(ts) suffix(ts,tp)
+block suffix(us:mutbuf,up:u64)
+  first_return:u64 = const() {"value":30}
+  second_return:u64 = const() {"value":31}
+  journal:bool = compare.eq(up,first_return)
+  wal:bool = compare.eq(up,second_return)
+  jtail:u64 = const() {"value":7809644666712713773}
+  wtail:u64 = const() {"value":1818326829}
+  stail:u64 = const() {"value":1835561773}
+  ws:u64 = select(wal,wtail,stail)
+  tail:u64 = select(journal,jtail,ws)
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  add:u64 = select(journal,eight,four)
+  extent_at:u64 = const() {"value":32}
+  old:u64 = call(us,extent_at) {"function":"cp_get"}
+  dest_base:u64 = const() {"value":280}
+  dest:u64 = int.add.wrap(dest_base,old)
+  _tail:u64 = call(us,dest,tail) {"function":"cp_put"}
+  one_u:u64 = const() {"value":1}
+  phase_u:u64 = int.add.wrap(up,one_u)
+  extent:u64 = int.add.wrap(old,add)
+  status_u:u32 = call(us,phase_u,extent) {"function":"gsp_issue"}
+  ret(status_u)
+block open(s0:mutbuf)
+  saved_extent:u64 = const() {"value":32}
+  size:u64 = call(s0,saved_extent) {"function":"cp_get"}
+  off_src:usize = const() {"value":280}
+  off_dst:usize = const() {"value":272}
+  n:usize = int.cast(size) {"mode":"wrap"}
+  _ = buffer.move_within(s0,off_dst,off_src,n)
+  flags:u64 = const() {"value":16777217}
+  flags_at:u64 = const() {"value":256}
+  n_at:u64 = const() {"value":264}
+  _flags:u64 = call(s0,flags_at,flags) {"function":"cp_put"}
+  _len:u64 = call(s0,n_at,size) {"function":"cp_put"}
+  clear:u64 = const() {"value":0}
+  _clear:u64 = call(s0,saved_extent,clear) {"function":"cp_put"}
+  open_header:u64 = const() {"value":16}
+  open_n:u64 = int.add.wrap(size,open_header)
+  open_stage:u64 = const() {"value":1}
+  op_open:u64 = const() {"value":2}
+  issued:u32 = call(s0,open_stage,op_open,open_n) {"function":"gso_issue"}
+  ret(issued)
+block bad()
+  refused:u32 = const() {"value":100}
+  ret(refused)
+end

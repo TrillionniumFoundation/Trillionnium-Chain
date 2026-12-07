@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_prepare_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  outcome:u32 = call(r,o,w) {"function":"grp_prepare"}
+  ret(outcome)
+end
+
+fn grp_prepare(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   length:usize = buffer.len(r)
   frame_base:usize = const() {"value":1147}
   complete:bool = compare.ge(length,frame_base)

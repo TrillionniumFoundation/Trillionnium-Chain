@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_raw_release_committee
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rcj_committee_project"}
+  ret(status)
+end
+
+fn rcj_committee_project(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   work:usize = buffer.len(w)
   need:usize = const() {"value":1088}
   fits:bool = compare.ge(work,need)

@@ -24,3 +24,7 @@ context/statement bindings and both raw-to-typed certificate verifiers. Test
 Python only marshals exact native result spans and constant frame fields.
 Negative controls reject altered signature, noncanonical input and wrong
 independent context. This is not one native runtime owner or live Node wiring.
+
+The current integration uses one linked native committee admission call for
+the identity, and the native phase-frame assembler for the verified typed
+certificate frames. No host-calculated committee ID or phase frame is used.
