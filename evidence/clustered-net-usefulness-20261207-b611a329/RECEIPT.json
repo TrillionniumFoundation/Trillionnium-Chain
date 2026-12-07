@@ -1,0 +1,16 @@
+{
+  "base_sha": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+  "source_sha256": {
+    "scripts/dev_clustered_usefulness.py": "60c79abdf881330ae641ed94d42c48526dae29bf6908872d7cddd441d35fd776",
+    "scripts/test_dev_clustered_usefulness.py": "3a6836294089970874736e964db73df349332f5051fa7045330a2771218a30dd",
+    "scripts/study_clustered_usefulness.py": "9f2f55d6b8d7f277a469f168b330b2ce5582b4d173c5ed5f3a0f91e9d898101c",
+    "docs/development/CLUSTERED_NET_USEFULNESS_V1.md": "abf10cb41a770520ae2cc229251329f4d0f5c0d73c00583e9024347674d7ae86"
+  },
+  "tests_exit_code": 0,
+  "test_wall_seconds": 0.16293046100008723,
+  "source_algorithms_reviewed_by": "editing_theory subagent",
+  "independent_review_scope": "Mathematical interval/e-process argument and full module read; no independent test execution or complete concurrency review",
+  "ai395_job": "1a24f99f277-e37d-16d19",
+  "ai395_source": "Before explicit rational_encoding output label; actual source digests are retained separately",
+  "production_or_reward_qualification": false
+}
