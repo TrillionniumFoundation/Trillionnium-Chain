@@ -1,0 +1,250 @@
+[
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/main.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 9303,
+    "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/config.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 26022,
+    "sha256": "d3f3ac989c5a1e6bea64f21518a13f0943ffe1c4b60757038f4cb37100129974"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/runtime.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 22617,
+    "sha256": "85241e698b5e42bbf31f0c6a9d699953586f84228df22df653152d3730f8c0a2"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 19217,
+    "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 9801,
+    "sha256": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 21017,
+    "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 5128,
+    "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 9475,
+    "sha256": "98a40cc3fbbaca0826c8fa8445796e44aeb8eab386a877f35521b5601f2a7779"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 11574,
+    "sha256": "e87743fe8484342beb620c694b3f77b98470f38d9b30b9c822fba87202a1a806"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 46627,
+    "sha256": "ff3d8352ab97d00fda3f870eaa324d88abb5ecccae32630a525f4c852132e0d2"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 10134,
+    "sha256": "60cc3509369718b199f1b459a71a0db27417e81a350375bb586d6bed1ff57348"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 6589,
+    "sha256": "ae571d26a7cc578994c84fbb19c1db7a4c383b425818196d3bf4a703874ce274"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 14932,
+    "sha256": "68810557743c557ddb3f2124607e4246b94e7c9a0e8522e7ee607ce88fc286c2"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/cell_head_reserved_memory_owner.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 6162,
+    "sha256": "ef5f99ecefd894511b596c3343f3f4ca28499be258516a460d53e7478b3f44b1"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 10673,
+    "sha256": "69dad06a98907a4ad7505a90622d13808b409790e505fbd665b55275c2d3a606"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 4046,
+    "sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 66237,
+    "sha256": "be62125d34134051881bb31d79952b496dc5d5013a12f84b9958fdef0118dec8"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 8723,
+    "sha256": "b16305ee9662776e9126f0070e25554a10c6ecd36911bc6188137d570b7482e0"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 11046,
+    "sha256": "1b2d0da1cf1177a9bc84354df0d036956ea06cf68b40157e033aa636d494b276"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 15134,
+    "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 21167,
+    "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 8608,
+    "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 5489,
+    "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 49530,
+    "sha256": "76435056702f3b6f4bb9d26a0dc3eabc8baeed1ea0a188511b298f5df3e18489"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 32002,
+    "sha256": "1b6274ef3eba00d8eb9cbfae4a6b48d8769a40247340f89112d28831a7177dda"
+  },
+  {
+    "repository": "hepta-private-ci",
+    "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+    "read_commit": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+    "unchanged_at": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+    "bytes": 15976,
+    "sha256": "f2b62b6078ae68362ea8d1731097b853d44963998729c64ad06cac7ea68c6a23"
+  },
+  {
+    "repository": "Trillionnium-Chain",
+    "path": "scripts/dev_circuit_evaluation.py",
+    "source_commit": "47bf9c623ba0fd3385199bcb5ec3f330ee8b876e",
+    "source_tree": "0472eb0ea1655c5e764a064545713b92cc59c761",
+    "bytes": 59583,
+    "sha256": "4a77dc1b1cc565caa708396077356f7262466b84b2ccc7da4a58599f985845a8"
+  },
+  {
+    "repository": "Trillionnium-Chain",
+    "path": "scripts/dev_intake_evaluation.py",
+    "source_commit": "47bf9c623ba0fd3385199bcb5ec3f330ee8b876e",
+    "source_tree": "0472eb0ea1655c5e764a064545713b92cc59c761",
+    "bytes": 14330,
+    "sha256": "7b6106677dd4062384fc30c40b59359e9fb0ed9b0efe6d0b6c3414212583709a"
+  },
+  {
+    "repository": "Trillionnium-Chain",
+    "path": "scripts/dev_loop_identity.py",
+    "source_commit": "47bf9c623ba0fd3385199bcb5ec3f330ee8b876e",
+    "source_tree": "0472eb0ea1655c5e764a064545713b92cc59c761",
+    "bytes": 10536,
+    "sha256": "0c5250bf78f61b7eb9cfdfbac1177c9f6c008f11086bd2b57f2edf840e61c4ad"
+  },
+  {
+    "repository": "Trillionnium-Chain",
+    "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs",
+    "source_commit": "47bf9c623ba0fd3385199bcb5ec3f330ee8b876e",
+    "source_tree": "0472eb0ea1655c5e764a064545713b92cc59c761",
+    "bytes": 31391,
+    "sha256": "a8fe2e6d1bcde0968d76666846ecabf436943ad95f48a4bfd7dc092dc0e71257"
+  },
+  {
+    "repository": "Trillionnium-Chain",
+    "path": "docs/development/specs/pon/NATIVE_TASK_OPERATION_V2.md",
+    "source_commit": "47bf9c623ba0fd3385199bcb5ec3f330ee8b876e",
+    "source_tree": "0472eb0ea1655c5e764a064545713b92cc59c761",
+    "bytes": 12021,
+    "sha256": "02af7853143404aeb27aef55641419fee858fbaef25046b93f497cdffb185470"
+  }
+]

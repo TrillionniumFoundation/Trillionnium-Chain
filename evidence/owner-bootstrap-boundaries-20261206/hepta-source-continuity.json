@@ -1,0 +1,153 @@
+{
+  "base": "8f3ad9ed419dd9017fdf13c117a752649bfd8ead",
+  "head": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+  "status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge.rs",
+      "status": "modified",
+      "blob": "6708fa4ef5a83b46c7ecde17ec39da991ad08269"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_tests.rs",
+      "status": "modified",
+      "blob": "4c99d7b9884150e38211dc8ed17ecfb555bd8ddf"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/AUDIT.zh-CN.md",
+      "status": "added",
+      "blob": "8cfab8b7bf4a764a911a764460c5c74f2ba55f06"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/BASELINE.json",
+      "status": "added",
+      "blob": "75e7ce842d8cd005601b6f696c44eca5d06bfa9e"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/BRANCH_CONTENT_COMPARISON.json",
+      "status": "added",
+      "blob": "5894f5cf847927a1e4877e5d0a9c36cac96aec5b"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/NATIVE_JOBS.json",
+      "status": "added",
+      "blob": "5adaa0fc2273a76408aeec826cb7c98124e50b47"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/README.zh-CN.md",
+      "status": "added",
+      "blob": "6e717630082dff3e6e2b757d70d1e2caad656423"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/final-diff.patch",
+      "status": "added",
+      "blob": "9bf0ceef3c970e4d0d5a2dce97261db39029146d"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/final-source-verification.json",
+      "status": "added",
+      "blob": "7fb23dc7063feff9257018ae70a97b5cf506f4c7"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fix/receipt.json",
+      "status": "added",
+      "blob": "e64ff6d7d43a1076f56e7fdce4fbece3aba4a428"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fix/stderr.log",
+      "status": "added",
+      "blob": "7c91d31cd9a6d91e6f0e98bdf2650e262641b8cb"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fix/stdout.log",
+      "status": "added",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fmt/receipt.json",
+      "status": "added",
+      "blob": "83db99a783c11af62dc316d18e68ed13bbbdef20"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fmt/source-after.json",
+      "status": "added",
+      "blob": "dfbd81d18c8a4cec6b866aaa6172fcd2d388c8bd"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fmt/stderr.log",
+      "status": "added",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/fmt/stdout.log",
+      "status": "added",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/formatter-only.diff",
+      "status": "added",
+      "blob": "c25ea2842b61ef53081e655d6bbcd7f0f925a58b"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/install-receipt.json",
+      "status": "added",
+      "blob": "ee121d07f92ff3cdb6b4c47f8c1e3e2f77bdab87"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/native-runner.py",
+      "status": "added",
+      "blob": "6a130c5bf236165ced8d02ea467d35b5014ee10f"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/regression-before/receipt.json",
+      "status": "added",
+      "blob": "e109f93150ba02dcf424f0f5052b8fbf541e40f8"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/regression-before/source-before.json",
+      "status": "added",
+      "blob": "c87569829ecf42bc5ac3f9a4c4574914939cfd69"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/regression-before/stderr.log",
+      "status": "added",
+      "blob": "e4e29aca7b82e686850cf3b14296b8f2930846d4"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/regression-before/stdout.log",
+      "status": "added",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/source-fix-install.json",
+      "status": "added",
+      "blob": "a2cbd58e74163982cbaea96a1fea5e6452eadd4c"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/test-after/receipt.json",
+      "status": "added",
+      "blob": "efcd13b14ab4ce957949c586dd2a2444541565b0"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/test-after/source-before.json",
+      "status": "added",
+      "blob": "460f1aa680e5261ae015a1dcfb01bc2d0f423897"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/test-after/stderr.log",
+      "status": "added",
+      "blob": "c5ffceda9d94f3e3436eeccc705ec5a9c87c6454"
+    },
+    {
+      "path": "qualification/cell_edge_backend_status_20261206_dcd2/test-after/stdout.log",
+      "status": "added",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "source_files_changed": [
+    "codex-rs/hepta-neuron/src/cell_edge.rs",
+    "codex-rs/hepta-neuron/src/cell_edge_tests.rs"
+  ]
+}

@@ -17581,3 +17581,44 @@ This closes retained-runtime consistency and publication refusal gaps. It does
 not establish tokenizer decoding, witnessed execution, complete cost, independent
 cross-user learning, production adoption, useful-work rewards or consensus
 qualification. Ordinary authenticated Cold/Adopt/FinalUse remains open.
+
+
+## 2026-12-06: compose the retained Circuit timing and per-Cell runtime guards
+
+Continue #1068 `36827a4cc7a36c8202de453a3b849f44d10e6f35` and integrate the
+original serial timing and zero internal-verifier relation from #1066
+`2c90edce4b2afc9f269e1d693708a1ce8a5c4ac3`. The preceding #1068 still accepted
+39 timing counterexamples despite its independent runtime cap repair. Preserve
+its per-Cell token limits, exact integer types, native-chat profile and refusal
+before COST/DELIVERY publication. The combined Circuit, intake, payment and
+loop identity suites pass 111 methods without skips; the six original timing
+methods produce 39 expected failures on the unchanged #1068 implementation.
+
+The [composed guard audit](../../evidence/circuit-composed-guards-20261206/README.md)
+retains the raw red and green logs, source identities and remaining system
+blockers. These are evidence-consistency tests with no model calls, training
+steps or native payments. Independent cross-user benefit, authenticated real
+Cold/Adopt/FinalUse, full dependency closure, public reward eligibility and
+all 13 joint-consensus obligations remain open. Default main and the learning
+and HIA candidates remain distinct. Update only this already-declared plan's
+current source correspondence and its derived hashes; preserve frozen paths,
+all qualification fields and previous failures.
+
+## 2026-12-06: locate the actual cross-repository owner and process boundaries
+
+The [owner/bootstrap audit](../../evidence/owner-bootstrap-boundaries-20261206/README.md)
+pins Chain #1070, Hepta #8052/#8053 and the separate #8045 Python producer.
+Chain's real paired evaluator requires a Python package absent from the current
+native candidate. The original package deliberately refuses owner intake until
+the original-turn verifier exists. Preserve both the missing-module failure and
+the historical compatibility attempts; do not restore the old research stack
+or relabel its fixtures as current execution. The ordinary native worker calls
+plain inference, while its existing durable-learning adapter requires a
+process-local SharedTerminal handle and independently authorized owners. The
+native cross-consumer tabular route remains a revalidated DENY_ALL preview;
+strict SourceSet heads, tabular terminal artifacts and Python Circuit bundles
+are different model families. Record the exact authority inputs and next
+connection order before claiming actual A-to-B-to-C use. No product wiring,
+training gain, FinalUse, useful-work reward or consensus obligation is closed
+by this audit. Rebind only the existing plan's current-source correspondence;
+preserve the frozen roster, prior failures and HOLD qualifications.
