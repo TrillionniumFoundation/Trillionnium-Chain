@@ -26,3 +26,14 @@ Dot 验证磁盘耗尽而中止，不能当作通过；重新运行关闭 debug 
 [原生同调用恢复值检查](../../src/service_settlement/GENERATION_RECOVERY_MATCH_V3.md)
 无需 host 中间摘要，原生计算配置上下文与恢复检查点，只在全部匹配时发布。
 这些内核不执行 journal 语义回放、实际事务 fencing 或 live finality 验证。
+
+### 第四批：Borsh 解码、局部事件回放、严格签名验证
+
+[八种 M12 事件解码](../../src/service_settlement/GENERATION_EVENT_CODEC_V2.md)
+逐项对照锁定原 Rust Borsh，包括两份冷重开的真实日志。
+[局部回放](../../src/service_settlement/GENERATION_REPLAY_LOCAL_V2.md)
+用原始 `State::apply` 对照 BindJob、Failure 和 Cancel；由同一不可变事件
+提供更新字段，保留拒绝次序。这不替代 SQLite 和其余五个事件阶段。
+[M08 单票验证](../../src/consensus/RELEASE_FINALITY_VOTE_VERIFY.md) 原生
+执行委员会成员/顺序、原签名消息和 strict Ed25519；两种后端各匹配
+117 个原证书路径用例，并通过 14 个 ABI/副作用检查。不接受整份证书。

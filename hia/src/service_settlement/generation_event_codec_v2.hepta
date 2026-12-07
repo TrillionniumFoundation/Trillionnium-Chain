@@ -1,0 +1,300 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_event_codec_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  code:u32,s1:u64,s2:u64 = call(r) {"function":"gev2_validate"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(code,zero)
+  branch valid capacity(r,o,w,s1,s2) refusal(code)
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cs1:u64,cs2:u64)
+  nout:usize = buffer.len(co)
+  nwork:usize = buffer.len(cw)
+  min_out:usize = const() {"value":49}
+  min_work:usize = const() {"value":1264}
+  fit_out:bool = compare.ge(nout,min_out)
+  fit_work:bool = compare.ge(nwork,min_work)
+  fit:bool = bool.and(fit_out,fit_work)
+  branch fit source(cr,co,cw,cs1,cs2) short()
+block source(sr:readbuf,so:mutbuf,sw:mutbuf,ss1:u64,ss2:u64)
+  first:usize = const() {"value":0}
+  tag:u8 = buffer.load(sr,first)
+  zero_tag:u8 = const() {"value":0}
+  prepare:bool = compare.eq(tag,zero_tag)
+  branch prepare hash(sr,so,sw,ss1,ss2,tag) publish(sr,so,sw,ss1,ss2,tag,prepare)
+block hash(hr:readbuf,ho:mutbuf,hw:mutbuf,hs1:u64,hs2:u64,ht:u8)
+  ready:bool = call(hr,hw) {"function":"gev2_prepare_id"}
+  branch ready publish(hr,ho,hw,hs1,hs2,ht,ready) internal()
+block publish(pr:readbuf,po:mutbuf,pw:mutbuf,ps1:u64,ps2:u64,pt:u8,ph:bool)
+  tag_at:usize = const() {"value":0}
+  id_at:usize = const() {"value":1}
+  span_one:u64 = const() {"value":33}
+  span_two:u64 = const() {"value":41}
+  _ = buffer.store(po,tag_at,pt)
+  _one:u64 = call(po,span_one,ps1) {"function":"tr_put"}
+  _two:u64 = call(po,span_two,ps2) {"function":"tr_put"}
+  branch ph digest_id(po,pw,id_at) existing_id(pr,po,id_at)
+block digest_id(do0:mutbuf,dw:mutbuf,di:usize)
+  dbase:usize = const() {"value":1167}
+  dpos:usize = int.add.wrap(dbase,di)
+  dbyte:u8 = buffer.load(dw,dpos)
+  _ = buffer.store(do0,di,dbyte)
+  dstep:usize = const() {"value":1}
+  dstop:usize = const() {"value":32}
+  dnext:usize = int.add.wrap(di,dstep)
+  ddone:bool = compare.eq(di,dstop)
+  branch ddone success() digest_id(do0,dw,dnext)
+block existing_id(er:readbuf,eo:mutbuf,ei:usize)
+  ebyte:u8 = buffer.load(er,ei)
+  _ = buffer.store(eo,ei,ebyte)
+  estep:usize = const() {"value":1}
+  estop:usize = const() {"value":32}
+  enext:usize = int.add.wrap(ei,estep)
+  edone:bool = compare.eq(ei,estop)
+  branch edone success() existing_id(er,eo,enext)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block refusal(code_r:u32)
+  ret(code_r)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+block internal()
+  hash_rc:u32 = const() {"value":103}
+  ret(hash_rc)
+end
+
+fn gev2_validate(r:readbuf) -> (u32,u64,u64) effects(read,trap) entry(entry)
+block entry(r:readbuf)
+  n:usize = buffer.len(r)
+  zero:usize = const() {"value":0}
+  cap:usize = const() {"value":16384}
+  not_empty:bool = compare.gt(n,zero)
+  within:bool = compare.le(n,cap)
+  framed:bool = bool.and(not_empty,within)
+  branch framed classify(r,n,zero) bad()
+block classify(cr:readbuf,cn:usize,cz:usize)
+  tag:u8 = buffer.load(cr,cz)
+  jump dispatch0(cr,cn,tag)
+block dispatch0(r0:readbuf,n0:usize,tag0:u8)
+  want0:u8 = const() {"value":0}
+  match0:bool = compare.eq(tag0,want0)
+  branch match0 prepare(r0,n0) dispatch1(r0,n0,tag0)
+block dispatch1(r1:readbuf,n1:usize,tag1:u8)
+  want1:u8 = const() {"value":1}
+  match1:bool = compare.eq(tag1,want1)
+  branch match1 intent(n1) dispatch2(r1,n1,tag1)
+block dispatch2(r2:readbuf,n2:usize,tag2:u8)
+  want2:u8 = const() {"value":2}
+  match2:bool = compare.eq(tag2,want2)
+  branch match2 bind_job(r2,n2) dispatch3(r2,n2,tag2)
+block dispatch3(r3:readbuf,n3:usize,tag3:u8)
+  want3:u8 = const() {"value":3}
+  match3:bool = compare.eq(tag3,want3)
+  branch match3 verified(r3,n3) dispatch4(r3,n3,tag3)
+block dispatch4(r4:readbuf,n4:usize,tag4:u8)
+  want4:u8 = const() {"value":4}
+  match4:bool = compare.eq(tag4,want4)
+  branch match4 failure(r4,n4) dispatch5(r4,n4,tag4)
+block dispatch5(r5:readbuf,n5:usize,tag5:u8)
+  want5:u8 = const() {"value":5}
+  match5:bool = compare.eq(tag5,want5)
+  branch match5 cancel(n5) dispatch6(r5,n5,tag5)
+block dispatch6(r6:readbuf,n6:usize,tag6:u8)
+  want6:u8 = const() {"value":6}
+  match6:bool = compare.eq(tag6,want6)
+  branch match6 settlement(r6,n6) dispatch7(r6,n6,tag6)
+block dispatch7(r7:readbuf,n7:usize,tag7:u8)
+  want7:u8 = const() {"value":7}
+  match7:bool = compare.eq(tag7,want7)
+  branch match7 payment(r7,n7) bad()
+block prepare(pr:readbuf,pn:usize)
+  pwant:usize = const() {"value":866}
+  pexact:bool = compare.eq(pn,pwant)
+  branch pexact prepare_lane(pr) bad()
+block prepare_lane(plr:readbuf)
+  lane_at:usize = const() {"value":217}
+  lane:u8 = buffer.load(plr,lane_at)
+  lane_zero:u8 = const() {"value":0}
+  lane_valid:bool = compare.eq(lane,lane_zero)
+  branch lane_valid fixed() bad()
+block intent(in_n:usize)
+  in_want:usize = const() {"value":249}
+  in_exact:bool = compare.eq(in_n,in_want)
+  branch in_exact fixed() bad()
+block cancel(can_n:usize)
+  can_want:usize = const() {"value":65}
+  can_exact:bool = compare.eq(can_n,can_want)
+  branch can_exact fixed() bad()
+block bind_job(br:readbuf,bn:usize)
+  bpos:usize = const() {"value":129}
+  btail:usize = const() {"value":0}
+  btext:bool = const() {"value":true}
+  bvalid:bool,bend:usize,bspan:u64 = call(br,bn,bpos,btext) {"function":"gev2_span"}
+  bexact:bool = compare.eq(bend,bn)
+  bok:bool = bool.and(bvalid,bexact)
+  bnone:u64 = int.cast(btail) {"mode":"wrap"}
+  branch bok good(bspan,bnone) bad()
+block verified(vr:readbuf,vn:usize)
+  vpos:usize = const() {"value":441}
+  vtext:bool = const() {"value":true}
+  vvalid:bool,vend:usize,vspan:u64 = call(vr,vn,vpos,vtext) {"function":"gev2_span"}
+  branch vvalid verified_second(vr,vn,vend,vspan,vtext) bad()
+block verified_second(vr2:readbuf,vn2:usize,vpos2:usize,vspan1:u64,vtext2:bool)
+  v2valid:bool,v2end:usize,vspan2:u64 = call(vr2,vn2,vpos2,vtext2) {"function":"gev2_span"}
+  vtail:usize = const() {"value":96}
+  vtotal:usize = int.add.wrap(v2end,vtail)
+  vexact:bool = compare.eq(vtotal,vn2)
+  vok:bool = bool.and(v2valid,vexact)
+  branch vok good(vspan1,vspan2) bad()
+block failure(fr:readbuf,fn0:usize)
+  fmin:usize = const() {"value":67}
+  fmax:usize = const() {"value":99}
+  fbase:bool = compare.eq(fn0,fmin)
+  fwide:bool = compare.eq(fn0,fmax)
+  fshape:bool = bool.or(fbase,fwide)
+  branch fshape failure_tags(fr,fwide) bad()
+block failure_tags(ftr:readbuf,fhas:bool)
+  fkind_at:usize = const() {"value":33}
+  foption_at:usize = const() {"value":66}
+  fkind:u8 = buffer.load(ftr,fkind_at)
+  fopt:u8 = buffer.load(ftr,foption_at)
+  fkind_max:u8 = const() {"value":3}
+  fzero:u8 = const() {"value":0}
+  fone:u8 = const() {"value":1}
+  fopt_expected:u8 = select(fhas,fone,fzero)
+  fkind_ok:bool = compare.le(fkind,fkind_max)
+  fopt_ok:bool = compare.eq(fopt,fopt_expected)
+  fok:bool = bool.and(fkind_ok,fopt_ok)
+  branch fok fixed() bad()
+block settlement(sr:readbuf,sn:usize)
+  spos:usize = const() {"value":281}
+  stext:bool = const() {"value":false}
+  svalid:bool,send:usize,sspan:u64 = call(sr,sn,spos,stext) {"function":"gev2_span"}
+  sexact:bool = compare.eq(send,sn)
+  sok:bool = bool.and(svalid,sexact)
+  snone:u64 = const() {"value":0}
+  branch sok good(sspan,snone) bad()
+block payment(par:readbuf,pan:usize)
+  pawant:usize = const() {"value":354}
+  paexact:bool = compare.eq(pan,pawant)
+  branch paexact payment_source(par) bad()
+block payment_source(psr:readbuf)
+  pat:usize = const() {"value":209}
+  ptag:u8 = buffer.load(psr,pat)
+  plast:u8 = const() {"value":3}
+  pok:bool = compare.le(ptag,plast)
+  branch pok fixed() bad()
+block fixed()
+  no_span:u64 = const() {"value":0}
+  jump good(no_span,no_span)
+block good(a:u64,b:u64)
+  ok:u32 = const() {"value":0}
+  ret(ok,a,b)
+block bad()
+  bad_rc:u32 = const() {"value":101}
+  no_body:u64 = const() {"value":0}
+  ret(bad_rc,no_body,no_body)
+end
+
+fn gev2_span(r:readbuf,n:usize,p:usize,text:bool) -> (bool,usize,u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,n:usize,p:usize,text:bool)
+  count_width:usize = const() {"value":4}
+  at:usize = int.add.wrap(p,count_width)
+  have_count:bool = compare.le(at,n)
+  branch have_count read_count(r,n,p,at,text) bad()
+block read_count(rr:readbuf,rn:usize,rp:usize,ra:usize,rt:bool)
+  width:u64 = call(rr,rp) {"function":"gev2_read_u32"}
+  left:usize = int.sub.wrap(rn,ra)
+  left64:u64 = int.cast(left) {"mode":"wrap"}
+  fits:bool = compare.le(width,left64)
+  branch fits framing(rr,ra,width,rt) bad()
+block framing(fr:readbuf,fa:usize,fw:u64,ft:bool)
+  size:usize = int.cast(fw) {"mode":"wrap"}
+  end_at:usize = int.add.wrap(fa,size)
+  pos_word:u64 = int.cast(fa) {"mode":"wrap"}
+  bits:u64 = const() {"value":32}
+  hi:u64 = int.shl.checked(fw,bits)
+  span:u64 = bit.or(pos_word,hi)
+  branch ft validate_text(fr,fa,size,end_at,span) good(end_at,span)
+block validate_text(tr:readbuf,ta:usize,ts:usize,te:usize,tp:u64)
+  valid:bool = call(tr,ta,ts) {"function":"utf8"}
+  branch valid good(te,tp) bad()
+block good(e:usize,s:u64)
+  okay:bool = const() {"value":true}
+  ret(okay,e,s)
+block bad()
+  nope:bool = const() {"value":false}
+  no_end:usize = const() {"value":0}
+  no_span:u64 = const() {"value":0}
+  ret(nope,no_end,no_span)
+end
+
+fn gev2_read_u32(r:readbuf,p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize)
+  z:u64 = const() {"value":0}
+  jump read_byte(r,p,z,z)
+block read_byte(rr:readbuf,rp:usize,shift:u64,v:u64)
+  byte:u8 = buffer.load(rr,rp)
+  word:u64 = int.cast(byte) {"mode":"wrap"}
+  shifted:u64 = int.shl.checked(word,shift)
+  out:u64 = bit.or(shifted,v)
+  last:u64 = const() {"value":24}
+  stride:u64 = const() {"value":8}
+  step:usize = const() {"value":1}
+  more_p:usize = int.add.wrap(rp,step)
+  more_shift:u64 = int.add.wrap(shift,stride)
+  end:bool = compare.eq(shift,last)
+  branch end done(out) read_byte(rr,more_p,more_shift,out)
+block done(ans:u64)
+  ret(ans)
+end
+
+fn gev2_prepare_id(r:readbuf,w:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf)
+  init_rc:u64 = call(w) {"function":"tr_sha_init"}
+  zero:u64 = const() {"value":0}
+  init_ok:bool = compare.eq(init_rc,zero)
+  branch init_ok prefix(r,w) bad()
+block prefix(pr:readbuf,pw:mutbuf)
+  pos0:u64 = const() {"value":1208}
+  word0:u64 = const() {"value":33}
+  _p0:u64 = call(pw,pos0,word0) {"function":"tr_put"}
+  pos1:u64 = const() {"value":1216}
+  word1:u64 = const() {"value":8587631623715185006}
+  _p1:u64 = call(pw,pos1,word1) {"function":"tr_put"}
+  pos2:u64 = const() {"value":1224}
+  word2:u64 = const() {"value":7021786293846093105}
+  _p2:u64 = call(pw,pos2,word2) {"function":"tr_put"}
+  pos3:u64 = const() {"value":1232}
+  word3:u64 = const() {"value":7022364357940963700}
+  _p3:u64 = call(pw,pos3,word3) {"function":"tr_put"}
+  pos4:u64 = const() {"value":1240}
+  word4:u64 = const() {"value":8515590487924368756}
+  _p4:u64 = call(pw,pos4,word4) {"function":"tr_put"}
+  pos5:u64 = const() {"value":1248}
+  word5:u64 = const() {"value":145714}
+  _p5:u64 = call(pw,pos5,word5) {"function":"tr_put"}
+  pos6:u64 = const() {"value":1256}
+  word6:u64 = const() {"value":0}
+  _p6:u64 = call(pw,pos6,word6) {"function":"tr_put"}
+  pref_width:u64 = const() {"value":49}
+  pref_rc:u64 = call(pw,pos0,pref_width) {"function":"tr_sha_update_work"}
+  pref_zero:u64 = const() {"value":0}
+  pref_ok:bool = compare.eq(pref_rc,pref_zero)
+  branch pref_ok statement(pr,pw) bad()
+block statement(sr:readbuf,sw:mutbuf)
+  stmt_pos:u64 = const() {"value":217}
+  stmt_width:u64 = const() {"value":569}
+  stmt_rc:u64 = call(sr,stmt_pos,stmt_width,sw) {"function":"tr_sha_update"}
+  stmt_zero:u64 = const() {"value":0}
+  stmt_ok:bool = compare.eq(stmt_rc,stmt_zero)
+  branch stmt_ok finalize(sw) bad()
+block finalize(fw:mutbuf)
+  final_rc:u64 = call(fw) {"function":"tr_sha_final"}
+  final_zero:u64 = const() {"value":0}
+  final_ok:bool = compare.eq(final_rc,final_zero)
+  ret(final_ok)
+block bad()
+  false_v:bool = const() {"value":false}
+  ret(false_v)
+end

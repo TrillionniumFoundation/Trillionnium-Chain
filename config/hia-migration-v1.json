@@ -60,6 +60,39 @@
   ],
   "components": [
     {
+      "id": "consensus/release-finality-vote-verify",
+      "node_integration_complete": false,
+      "scope": "Native strict Ed25519 verification of one typed Release Finality V2 vote using the original signed transcript, supplied committee, enclosing view and predecessor order. Not a full certificate threshold, trust establishment, Node integration or finality authority.",
+      "source": "hia/src/consensus/release_finality_vote_verify.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_vote_verify_reference.rs",
+        "hia/tests/test_release_finality_vote_verify.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-event-codec-v2",
+      "node_integration_complete": false,
+      "scope": "All eight original M12 generation journal Borsh variants, UTF-8 and exact framing; emits original record identity and ranges over the same immutable loan. Six original durable payloads from two cold-reopened SQLite journals. No reducer, store or authority.",
+      "source": "hia/src/service_settlement/generation_event_codec_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_event_codec_v2_reference.rs",
+        "hia/tests/test_settlement_generation_event_codec_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-replay-local-v2",
+      "node_integration_complete": false,
+      "scope": "Original no-anchor M12 BindJob, Failure and Cancel transitions from an own-store record projection, checked original Borsh values and precise refusal order. Output selects the retained value with no transaction, anchored events, payment or authority.",
+      "source": "hia/src/service_settlement/generation_replay_local_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_replay_local_v2_reference.rs",
+        "hia/tests/test_settlement_generation_replay_local_v2.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-vote-transcript",
       "node_integration_complete": false,
       "scope": "Exact retained Release Finality V2 typed certificate-body refusal order and signed canonical JSON transcript. No incoming JSON parsing, signature authentication, trust establishment, Node integration or finality authority.",
@@ -5492,6 +5525,8 @@
     },
     {
       "components": [
+        "service-settlement/generation-replay-local-v2",
+        "service-settlement/generation-event-codec-v2",
         "service-settlement/generation-recovery-match-v3",
         "service-settlement/generation-event-root-v2",
         "service-settlement/generation-recovery-context-v3",
@@ -5696,6 +5731,7 @@
     },
     {
       "components": [
+        "consensus/release-finality-vote-verify",
         "consensus/release-finality-vote-transcript",
         "consensus/release-finality-quorum",
         "transport/authenticated_request",

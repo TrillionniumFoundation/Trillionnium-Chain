@@ -33,7 +33,7 @@ def run(args, *, env, timeout, stdin=None):
     )
 
 
-def build_original(directory):
+def build_original(directory, *, reference=REFERENCE):
     cargo, rustc = os.environ.get("CARGO", "cargo"), os.environ.get("RUSTC", "rustc")
     env = {
         **os.environ, "RUSTC": rustc, "CARGO_BUILD_JOBS": "2",
@@ -102,7 +102,7 @@ def build_original(directory):
         (library,) = selected
         rust_args.extend(("--extern", f"{name}={library}"))
         input_hashes[name] = sha(library)
-    original, adapter = ORIGINAL.read_bytes(), REFERENCE.read_bytes()
+    original, adapter = ORIGINAL.read_bytes(), reference.read_bytes()
     combined = directory / "retained_vote_fixture.rs"
     # Adapter contains no release logic and cannot replace an original function.
     compiled = original + b"\n" + adapter
