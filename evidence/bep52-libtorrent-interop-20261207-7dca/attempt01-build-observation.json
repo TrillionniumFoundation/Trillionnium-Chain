@@ -1,0 +1,14 @@
+{
+  "status": "BUILT_NOT_INTEROPERABILITY_TESTED",
+  "source": {
+    "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs": "e04f4d64f4056ca35ab2458d57fc9142d45fd46f59ddd87dd374b7f9aa006cf7",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6"
+  },
+  "native_elf": {
+    "path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+    "bytes": 65118976,
+    "sha256": "7bc4724f038d2634e37ab2ced96ffdfd498e10a80faa641e0c725ab87959ab27"
+  },
+  "performance_elf_unchanged": true,
+  "disk_free_after": 384959741952
+}

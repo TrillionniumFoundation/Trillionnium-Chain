@@ -1,0 +1,189 @@
+{
+  "schema": "trnm-libtorrent-failed-source-wire-alert-extract-v1",
+  "source_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/third-party-events.jsonl",
+  "selected": [
+    {
+      "at_monotonic": 3686188.206505589,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] >>> OUTGOING_CONNECTION [ ep: 127.0.0.1:38495 type: TCP seed: 0 p: 0x76d08800d780 local: 0.0.0.0:0 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.239516985,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] *** ENCRYPTION [ outgoing encryption policy: disabled ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.239529885,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] >>> HANDSHAKE [ sent peer_id: 2d4c54323043302d7678484c74626d6852217474 client: libtorrent 2.0.12 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.239535354,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] ==> HANDSHAKE [ ih: 898adeba106be50f387fedf270b93bfe56761ec2 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692307596,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] <== HANDSHAKE [ BitTorrent protocol ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692322516,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] <<< HANDSHAKE [ info_hash received ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692328156,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: Unknown ] [127.0.0.1:38495] <<< HANDSHAKE [ received peer_id: 2d4356323030312d736565642d70656572303031 client: CV 2.0.0.1 ascii: \"-CV2001-seed-peer001\" ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692350335,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> EXTENDED_HANDSHAKE [ { 'complete_ago': -1, 'm': { 'lt_donthave': 7, 'share_mode': 8, 'upload_only': 3, 'ut_holepunch': 4, 'ut_metadata': 2, 'ut_pex': 1 }, 'metadata_size': 155, 'p': 44687, 'reqq': 2000, 'v': 'libtorrent/2.0.12.0', 'yourip': '7f000001' } ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692361684,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] <== HANDSHAKE [ connection ready ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692377284,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] *** BITFIELD [ not sending bitfield, have none ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692406153,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] <== EXTENDED_HANDSHAKE [ { 'm': { 'ut_metadata': 1 }, 'metadata_size': 155 } ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692412982,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] <== BITFIELD [ 111 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692424452,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> INTERESTED [  ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.69247473,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] <== UNCHOKE [  ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.69248013,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] *** PIECE_PICKER [ dlq: 0 rqq: 0 target: 4 req: 4 endgame: 0 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692495259,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] *** PIECE_PICKER [ prefer_contiguous: 0 picked: 4 ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692501069,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] requested block (piece: 2 block: 0)",
+      "phase": "native_to_libtorrent",
+      "type": "block_downloading_alert"
+    },
+    {
+      "at_monotonic": 3686188.692508679,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] requested block (piece: 0 block: 0)",
+      "phase": "native_to_libtorrent",
+      "type": "block_downloading_alert"
+    },
+    {
+      "at_monotonic": 3686188.692514539,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] requested block (piece: 0 block: 1)",
+      "phase": "native_to_libtorrent",
+      "type": "block_downloading_alert"
+    },
+    {
+      "at_monotonic": 3686188.692520018,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] requested block (piece: 0 block: 2)",
+      "phase": "native_to_libtorrent",
+      "type": "block_downloading_alert"
+    },
+    {
+      "at_monotonic": 3686188.692535958,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> REQUEST [ piece: 2 s: 0 l: 4000 ds: 0B/s dqs: 4 rqs: 1 blk: single ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692541998,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> REQUEST [ piece: 0 s: 0 l: 4000 ds: 0B/s dqs: 4 rqs: 2 blk: single ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692547807,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> REQUEST [ piece: 0 s: 4000 l: 4000 ds: 0B/s dqs: 4 rqs: 3 blk: single ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692553767,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> REQUEST [ piece: 0 s: 8000 l: 4000 ds: 0B/s dqs: 4 rqs: 4 blk: single ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692588706,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] *** PEER_ERROR [ op: 1 ERROR: (libtorrent:65) invalid reject message ]",
+      "phase": "native_to_libtorrent",
+      "type": "peer_log_alert"
+    },
+    {
+      "at_monotonic": 3686188.692594806,
+      "event": "libtorrent_alert",
+      "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] peer error [bittorrent] [libtorrent]: invalid reject message",
+      "phase": "native_to_libtorrent",
+      "type": "peer_error_alert"
+    }
+  ],
+  "selection": "native_to_libtorrent phase; request/reject/hash/piece/interest/unchoke/handshake/error/bitfield peer logs"
+}

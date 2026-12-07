@@ -1,0 +1,213 @@
+{
+  "global_install": false,
+  "identity": {
+    "file": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/root/usr/lib/python3/dist-packages/libtorrent.cpython-314-x86_64-linux-gnu.so",
+    "module_sha256": "fa4d406a3e3fc0cd583c30e669ded7119dc6dd3e2df78adc469a09cc0de751e4",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "version": "2.0.12.0",
+    "version_info": []
+  },
+  "maintainer_scripts_executed": false,
+  "packages": [
+    {
+      "file": "python3-libtorrent_2.0.12-1_amd64.deb",
+      "name": "python3-libtorrent",
+      "sha256": "e08e4334a02cf0860ac999662d19bc0ee6f8ea664f68a114ba9b422daf1688fa",
+      "version": "2.0.12-1"
+    },
+    {
+      "file": "libtorrent-rasterbar2.0t64_2.0.12-1_amd64.deb",
+      "name": "libtorrent-rasterbar2.0t64",
+      "sha256": "652765efc969fa318189e5b1f95ad3ba9eeb64d0e633e9c0faa7e35650cddf21",
+      "version": "2.0.12-1"
+    },
+    {
+      "file": "libboost-python1.90.0_1.90.0-6ubuntu1_amd64.deb",
+      "name": "libboost-python1.90.0",
+      "sha256": "5473d2730a3eacd2c2c5dbdfe91a06d978583296c7bb7802d1aca7685b2f518f",
+      "version": "1.90.0-6ubuntu1"
+    }
+  ],
+  "records": [
+    {
+      "argv": [
+        "apt-get",
+        "--print-uris",
+        "download",
+        "python3-libtorrent=2.0.12-1"
+      ],
+      "ended": 1796659850.5138206,
+      "exit_code": 0,
+      "label": "python3-libtorrent-uri",
+      "started": 1796659850.1918435,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "27492f72137506a72851a63ba977deab244304c1871a8640aba75b79c9480e2b"
+    },
+    {
+      "argv": [
+        "apt-get",
+        "download",
+        "python3-libtorrent=2.0.12-1"
+      ],
+      "ended": 1796659857.8980746,
+      "exit_code": 0,
+      "label": "python3-libtorrent-download",
+      "started": 1796659850.5140564,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "14bf02be427df2e54e33cfbe017597ad0bba9219264f81ed6b696d6d154c88ef"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--contents",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/python3-libtorrent_2.0.12-1_amd64.deb"
+      ],
+      "ended": 1796659857.909235,
+      "exit_code": 0,
+      "label": "python3-libtorrent-contents",
+      "started": 1796659857.8991222,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d911724a2cbf2f8e8ee1a5c8ef40d60337437814fec19551ee1254500bf6a561"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/python3-libtorrent_2.0.12-1_amd64.deb",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/root"
+      ],
+      "ended": 1796659857.9150634,
+      "exit_code": 0,
+      "label": "python3-libtorrent-extract",
+      "started": 1796659857.9093645,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "apt-get",
+        "--print-uris",
+        "download",
+        "libtorrent-rasterbar2.0t64=2.0.12-1"
+      ],
+      "ended": 1796659858.125691,
+      "exit_code": 0,
+      "label": "libtorrent-rasterbar2.0t64-uri",
+      "started": 1796659857.915184,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1ab7fb7c0c47d166cd773d872c84807675768716f9a82b041d2dcd041c126b3"
+    },
+    {
+      "argv": [
+        "apt-get",
+        "download",
+        "libtorrent-rasterbar2.0t64=2.0.12-1"
+      ],
+      "ended": 1796659865.126842,
+      "exit_code": 0,
+      "label": "libtorrent-rasterbar2.0t64-download",
+      "started": 1796659858.1259682,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7f513376d203b275b74d1e6513e27abfb5797d9034d796d54561092592554c4c"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--contents",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/libtorrent-rasterbar2.0t64_2.0.12-1_amd64.deb"
+      ],
+      "ended": 1796659865.1378603,
+      "exit_code": 0,
+      "label": "libtorrent-rasterbar2.0t64-contents",
+      "started": 1796659865.1283848,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6851b098c98ef70714e1f73f4d8a2eeff841b4d325c35abaa8c1831a0f7f4621"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/libtorrent-rasterbar2.0t64_2.0.12-1_amd64.deb",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/root"
+      ],
+      "ended": 1796659865.1461964,
+      "exit_code": 0,
+      "label": "libtorrent-rasterbar2.0t64-extract",
+      "started": 1796659865.138056,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "apt-get",
+        "--print-uris",
+        "download",
+        "libboost-python1.90.0=1.90.0-6ubuntu1"
+      ],
+      "ended": 1796659865.312922,
+      "exit_code": 0,
+      "label": "libboost-python1.90.0-uri",
+      "started": 1796659865.1462977,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "85746c30d9479501a01baeb5c5986012a30e128ed496dd1965cdaa63cdb5d0b0"
+    },
+    {
+      "argv": [
+        "apt-get",
+        "download",
+        "libboost-python1.90.0=1.90.0-6ubuntu1"
+      ],
+      "ended": 1796659872.7173078,
+      "exit_code": 0,
+      "label": "libboost-python1.90.0-download",
+      "started": 1796659865.3131382,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "88fef7c45b9a6211f55a81dc3c19bddebf6e3c12b4a470ec6e30f62144677c44"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--contents",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/libboost-python1.90.0_1.90.0-6ubuntu1_amd64.deb"
+      ],
+      "ended": 1796659872.7222457,
+      "exit_code": 0,
+      "label": "libboost-python1.90.0-contents",
+      "started": 1796659872.717868,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c475caae32721d413598ab06732d87612e6e933db8d4b8c88ba91122be161987"
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/packages/libboost-python1.90.0_1.90.0-6ubuntu1_amd64.deb",
+        "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/root"
+      ],
+      "ended": 1796659872.7283006,
+      "exit_code": 0,
+      "label": "libboost-python1.90.0-extract",
+      "started": 1796659872.724243,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-s",
+        "-c",
+        "import json,libtorrent as lt,sys; print(json.dumps({'python':sys.version,'file':lt.__file__,'version':lt.version,'version_info':list(getattr(lt,'version_info',()))}))"
+      ],
+      "ended": 1796659872.750438,
+      "exit_code": 0,
+      "label": "import-libtorrent",
+      "started": 1796659872.728433,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3b26323957c086091c2246240cf7fc6bbc56b656829d19534ed09d1399697d35"
+    }
+  ],
+  "schema": "trnm-third-party-libtorrent-local-package-v1",
+  "status": "READY_NOT_INTEROPERABILITY_TESTED",
+  "tasks_network_sessions_started": 0,
+  "trust_scope": "normal configured Ubuntu apt metadata/checks and explicit observed SHA-256; upstream client behavior still requires actual bidirectional tests"
+}

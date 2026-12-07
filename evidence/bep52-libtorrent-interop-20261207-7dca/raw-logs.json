@@ -1,0 +1,897 @@
+{
+  "entries": [
+    {
+      "gzip_bytes": 281,
+      "gzip_file": "attempt01-build.stderr.log.gz",
+      "gzip_sha256": "73bd7ce5c19a698e1424ac214c4f8f98440ebda05a2de63fc540a25fc1ec4779",
+      "name": "attempt01-build.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt01-build.stderr.log",
+      "uncompressed_bytes": 680,
+      "uncompressed_sha256": "0cf04c11577c4585c2fa5d6068fc4c1764cd757828d9524da2ac5b0d8b57f50d"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-build.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-build.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt01-build.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-rustfmt.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-rustfmt.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt01-rustfmt.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-rustfmt.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-rustfmt.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt01-rustfmt.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-interop.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-interop.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-interop.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-interop.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-metadata-diagnostic-v2.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-metadata-diagnostic-v2.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-metadata-diagnostic-v2.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 489,
+      "gzip_file": "attempt02-metadata-diagnostic.stderr.log.gz",
+      "gzip_sha256": "366f1423c24aa1004ffe21a7b16907f92b32b310009b467ba980a707f197a70e",
+      "name": "attempt02-metadata-diagnostic.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-metadata-diagnostic.stderr.log",
+      "uncompressed_bytes": 1621,
+      "uncompressed_sha256": "d080e0052e49d1e8cd2a849579ae32387fdf30308905e1e031da754f0209a292"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-interop.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-interop.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-interop.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-interop.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-interop.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-interop.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-interop.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-interop.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 205,
+      "gzip_file": "attempt05-clippy.stderr.log.gz",
+      "gzip_sha256": "0cad7ea2de96197fbaefa5cbe2f7a4829875729947b5f51d884d0c5120c9dd85",
+      "name": "attempt05-clippy.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-clippy.stderr.log",
+      "uncompressed_bytes": 442,
+      "uncompressed_sha256": "7057dec55aee22290b7f448a0f6012723c3814e66fb0f0834d3374e1fc664829"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-clippy.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 904,
+      "gzip_file": "attempt05-da-all-targets.stderr.log.gz",
+      "gzip_sha256": "144cb49621d4317dc07f8233ff0d81ac39401b54588ec550cead59577792c7cf",
+      "name": "attempt05-da-all-targets.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-da-all-targets.stderr.log",
+      "uncompressed_bytes": 5127,
+      "uncompressed_sha256": "249140624e8213683bf956aab9ce9ec4c9ef84b7e880de070ef0ba13a7399c76"
+    },
+    {
+      "gzip_bytes": 24907,
+      "gzip_file": "attempt05-da-all-targets.stdout.log.gz",
+      "gzip_sha256": "e57d711ec26c3070a4fb7692c67b0e68954e5065a962e7ef0250c4ca98a6bfd4",
+      "name": "attempt05-da-all-targets.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-da-all-targets.stdout.log",
+      "uncompressed_bytes": 118537,
+      "uncompressed_sha256": "37e249900569b55ac3b7c486845f0bde1422586ec025d439eb7def8b55f27f9e"
+    },
+    {
+      "gzip_bytes": 118,
+      "gzip_file": "attempt05-da-doc.stderr.log.gz",
+      "gzip_sha256": "ccb110cb3ae342a7575ace77e1e8bcf5345c0dec4e1134143890d69d1fdefac9",
+      "name": "attempt05-da-doc.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-da-doc.stderr.log",
+      "uncompressed_bytes": 109,
+      "uncompressed_sha256": "ac938435f8a793166e3d19957d4ce183de0b06eb82866549ac5528165d20b8c8"
+    },
+    {
+      "gzip_bytes": 468,
+      "gzip_file": "attempt05-da-doc.stdout.log.gz",
+      "gzip_sha256": "8588948bb2854252ae07384dc0c2ee0275de2f73b2fccd36dd16fa968c2990bd",
+      "name": "attempt05-da-doc.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-da-doc.stdout.log",
+      "uncompressed_bytes": 2102,
+      "uncompressed_sha256": "a0ec0f03bafa03bbfe8ede2ba303ed602f51437fe1b58962a9d2a2821fc7de77"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-fmt.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-fmt.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-fmt.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-fmt.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-fmt.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-fmt.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-metadata.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-metadata.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-metadata.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 11014,
+      "gzip_file": "attempt05-metadata.stdout.log.gz",
+      "gzip_sha256": "38437ae09ea8c6175a477fb557fb60894b701673ec6ea8a5d4efa61c55a288ca",
+      "name": "attempt05-metadata.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-metadata.stdout.log",
+      "uncompressed_bytes": 188241,
+      "uncompressed_sha256": "5dc7a1f75cba6cdb49309cba468e54ef168cab3952d87190e3b3ffba1e155c70"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-preflight.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 153,
+      "gzip_file": "attempt05-preflight.stdout.log.gz",
+      "gzip_sha256": "87280123c2ffbec430ed59e2ee6231cfc16bf87d71b56779f3c03d44d3634f39",
+      "name": "attempt05-preflight.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt05-preflight.stdout.log",
+      "uncompressed_bytes": 165,
+      "uncompressed_sha256": "6076ee2acfb6cb8ec4e9557d75ba4f8cec8e7c433e0d4a625c667a6e10165f34"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "current-source-after-rebind.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "current-source-after-rebind.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/current-source-after-rebind.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 2463,
+      "gzip_file": "current-source-after-rebind.stdout.log.gz",
+      "gzip_sha256": "1d173ce1fcd4ced6d89af81f89729887a8113ddd3cc216f0276435c67700b339",
+      "name": "current-source-after-rebind.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/current-source-after-rebind.stdout.log",
+      "uncompressed_bytes": 10021,
+      "uncompressed_sha256": "b6d00af98df2f7b9af839f3792c2d8eb055324f1a758170169eb95589e0b3a8b"
+    },
+    {
+      "gzip_bytes": 324,
+      "gzip_file": "current-source-before-rebind.stderr.log.gz",
+      "gzip_sha256": "5c5c9f08076912a8eaf802bb952daf2850c3c311207db4f38475a0a0330406ad",
+      "name": "current-source-before-rebind.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/current-source-before-rebind.stderr.log",
+      "uncompressed_bytes": 489,
+      "uncompressed_sha256": "3c0b59601ea380ef00b60bacd03f3f38e107dd1a94a07dbf2422c75a98a27915"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "current-source-before-rebind.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "current-source-before-rebind.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/current-source-before-rebind.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-after-refresh.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-after-refresh.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-after-refresh.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 55,
+      "gzip_file": "inventory-after-refresh.stdout.log.gz",
+      "gzip_sha256": "ae4b3dff72002a6d1723756a5f6fb9d24fa7e0307930b3f9138fff57129632bc",
+      "name": "inventory-after-refresh.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-after-refresh.stdout.log",
+      "uncompressed_bytes": 35,
+      "uncompressed_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "gzip_bytes": 83,
+      "gzip_file": "inventory-before-refresh.stderr.log.gz",
+      "gzip_sha256": "3b30fbcc5356b340173b90f632039e28a827e5cf2643a762329c3fd05a076c0e",
+      "name": "inventory-before-refresh.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-before-refresh.stderr.log",
+      "uncompressed_bytes": 76,
+      "uncompressed_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-before-refresh.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-before-refresh.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-before-refresh.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-refresh.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-refresh.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-refresh.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 55,
+      "gzip_file": "inventory-refresh.stdout.log.gz",
+      "gzip_sha256": "ae4b3dff72002a6d1723756a5f6fb9d24fa7e0307930b3f9138fff57129632bc",
+      "name": "inventory-refresh.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/inventory-refresh.stdout.log",
+      "uncompressed_bytes": 35,
+      "uncompressed_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "gzip_bytes": 496,
+      "gzip_file": "negative-current-source.stderr.log.gz",
+      "gzip_sha256": "21915ab62e4579e26ecc5fb2ca12b9e3d95a9b262757a5b9f9fd91559466e65c",
+      "name": "negative-current-source.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-current-source.stderr.log",
+      "uncompressed_bytes": 2599,
+      "uncompressed_sha256": "7229e96d70463bdbdabe33b78dae1fe012f62d8297ea50c59cd88af0f5b42a13"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "negative-current-source.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "negative-current-source.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-current-source.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 2459,
+      "gzip_file": "negative-frozen-source.stderr.log.gz",
+      "gzip_sha256": "8967af51a7e9fa596b3dcf88c94dc617ecc4efc0907b282e2e9792da2aea2564",
+      "name": "negative-frozen-source.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-frozen-source.stderr.log",
+      "uncompressed_bytes": 19042,
+      "uncompressed_sha256": "5d7fc0b1114c7528b79dfc7f912f2b612025841b60656630ef1227b40e8bdb54"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "negative-frozen-source.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "negative-frozen-source.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-frozen-source.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 1147,
+      "gzip_file": "negative-git-source.stderr.log.gz",
+      "gzip_sha256": "4207b34807734675169612f8a0ba739bc69f9044ff1f0b16565062e5dc76165b",
+      "name": "negative-git-source.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-git-source.stderr.log",
+      "uncompressed_bytes": 7102,
+      "uncompressed_sha256": "99b8b6ea2ce549aeb70d512a5adc592f740846ad0c2e74eb279fbfe9b01261b6"
+    },
+    {
+      "gzip_bytes": 150,
+      "gzip_file": "negative-git-source.stdout.log.gz",
+      "gzip_sha256": "c7deb61e85705ff63fdd37e797285de12d5412734dbe7e93f2a00bf4270b66b2",
+      "name": "negative-git-source.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/negative-git-source.stdout.log",
+      "uncompressed_bytes": 484,
+      "uncompressed_sha256": "650a33e28fb7d9e7b0f80b83b99c2cc0ec020200e5405de70f8d74dc64eed349"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "post-inventory-fmt.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "post-inventory-fmt.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/post-inventory-fmt.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "post-inventory-fmt.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "post-inventory-fmt.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/post-inventory-fmt.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "review-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "review-preflight.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/review-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 153,
+      "gzip_file": "review-preflight.stdout.log.gz",
+      "gzip_sha256": "87280123c2ffbec430ed59e2ee6231cfc16bf87d71b56779f3c03d44d3634f39",
+      "name": "review-preflight.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/review-preflight.stdout.log",
+      "uncompressed_bytes": 165,
+      "uncompressed_sha256": "6076ee2acfb6cb8ec4e9557d75ba4f8cec8e7c433e0d4a625c667a6e10165f34"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "source-diff-check.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "source-diff-check.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/source-diff-check.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "source-diff-check.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "source-diff-check.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/source-diff-check.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-interop/export.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-interop/export.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop/export.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 833,
+      "gzip_file": "attempt02-interop/export.stdout.log.gz",
+      "gzip_sha256": "db7b0cb321434a93c4cb52d1c6beed7fbeaecbffdedd403753f9552664fb028c",
+      "name": "attempt02-interop/export.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop/export.stdout.log",
+      "uncompressed_bytes": 1368,
+      "uncompressed_sha256": "c586eb636e156745b2b6f9c0886fef5ff98648ce6b335965400a6f8d4e770e4b"
+    },
+    {
+      "gzip_bytes": 1877,
+      "gzip_file": "attempt02-interop/third-party-events.jsonl.gz",
+      "gzip_sha256": "71845092aadace38058eb66296b841694c4a3289dbdd7200724f6e60ca69dc25",
+      "name": "attempt02-interop/third-party-events.jsonl",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt02-interop/third-party-events.jsonl",
+      "uncompressed_bytes": 5050,
+      "uncompressed_sha256": "d5c56d35b45c5a314dac985ba5c973aeb5b67f2fda502a066a2e5c91598d2663"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-interop/export.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-interop/export.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 833,
+      "gzip_file": "attempt03-interop/export.stdout.log.gz",
+      "gzip_sha256": "5a63b5976586fa896350122c4b20431cf1534561eef146dd4e08001268fa1067",
+      "name": "attempt03-interop/export.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export.stdout.log",
+      "uncompressed_bytes": 1368,
+      "uncompressed_sha256": "c4bfe9f6b68b593e8dc61a44acb8228a44b872a60cceaa36455aa4839841e600"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-interop/libtorrent_to_native.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-interop/libtorrent_to_native.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/libtorrent_to_native.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 1051,
+      "gzip_file": "attempt03-interop/libtorrent_to_native.stdout.log.gz",
+      "gzip_sha256": "2ddad622f588c2e3b4547cabb61eefc230d10c5ac64654415250941342cfa3bd",
+      "name": "attempt03-interop/libtorrent_to_native.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/libtorrent_to_native.stdout.log",
+      "uncompressed_bytes": 1873,
+      "uncompressed_sha256": "1a0104f7c99619817227ed70cc475e2e883dfcbc8ea57d1b283ff74a33619df8"
+    },
+    {
+      "gzip_bytes": 82,
+      "gzip_file": "attempt03-interop/native-source.stderr.log.gz",
+      "gzip_sha256": "3ee63654aa56de2ccd1b8ab864ce8be6c1941593bdb812f401b3295b17ef378e",
+      "name": "attempt03-interop/native-source.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/native-source.stderr.log",
+      "uncompressed_bytes": 69,
+      "uncompressed_sha256": "1d6181d2aef8b9b6ccbf38d0ba5db2c4087c5172f3f48806277e2a5ac3365213"
+    },
+    {
+      "gzip_bytes": 1162,
+      "gzip_file": "attempt03-interop/native-source.stdout.log.gz",
+      "gzip_sha256": "83bd837b992ac2a6ec013628b85acbbdc04e9ef9d6f385bf2603d6df1a470c8c",
+      "name": "attempt03-interop/native-source.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/native-source.stdout.log",
+      "uncompressed_bytes": 2075,
+      "uncompressed_sha256": "992e78938e967e4f74b357d409bc3f84581cffb7cf732105385b6b6b4af05ef3"
+    },
+    {
+      "gzip_bytes": 45848,
+      "gzip_file": "attempt03-interop/third-party-events.jsonl.gz",
+      "gzip_sha256": "0185b252de7bc799c309eab3223050f2c57c719e8ec826b183f3a47a3168908d",
+      "name": "attempt03-interop/third-party-events.jsonl",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/third-party-events.jsonl",
+      "uncompressed_bytes": 1114053,
+      "uncompressed_sha256": "fa6b3b1f4a39950e9aae3fd0035e6705bee4a2a7a40b0bb613d3d468a6e1f89f"
+    },
+    {
+      "gzip_bytes": 78,
+      "gzip_file": "attempt03-interop/wrong_torrent_refused.stderr.log.gz",
+      "gzip_sha256": "de0b0620a43dc6385b7479caefe38fd2f409bb2d817ae0ddc6d89f9c6a0d785f",
+      "name": "attempt03-interop/wrong_torrent_refused.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/wrong_torrent_refused.stderr.log",
+      "uncompressed_bytes": 58,
+      "uncompressed_sha256": "67b90f3c388129f4bb7d5449bfbe070e6d566d7cf252f5de2b0ece7f4b2347c0"
+    },
+    {
+      "gzip_bytes": 212,
+      "gzip_file": "attempt03-interop/wrong_torrent_refused.stdout.log.gz",
+      "gzip_sha256": "f130f20ae44e08987678ba1fd36ed8ad019cfb8a973a7fecffeb51953419e41d",
+      "name": "attempt03-interop/wrong_torrent_refused.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/wrong_torrent_refused.stdout.log",
+      "uncompressed_bytes": 298,
+      "uncompressed_sha256": "d7118b26a4a107429e9a323a84c5400f918d0566e997a0a8e2e151b7951d19a5"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-interop/export.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-interop/export.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/export.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 833,
+      "gzip_file": "attempt04-interop/export.stdout.log.gz",
+      "gzip_sha256": "796e86c8575ec828c7d8af086cad34dd45a82d4fcd8949ead712f626ad752864",
+      "name": "attempt04-interop/export.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/export.stdout.log",
+      "uncompressed_bytes": 1368,
+      "uncompressed_sha256": "ec8bb1e5fb68c0ab67f08dd79577e610c315d812c6eb23c56bd3ecdae44e40bb"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-interop/libtorrent_to_native.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-interop/libtorrent_to_native.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/libtorrent_to_native.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 1051,
+      "gzip_file": "attempt04-interop/libtorrent_to_native.stdout.log.gz",
+      "gzip_sha256": "507d1bcb131e72995b4df9157e422865a9942b12a8835014223e9bfc60fd2b4b",
+      "name": "attempt04-interop/libtorrent_to_native.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/libtorrent_to_native.stdout.log",
+      "uncompressed_bytes": 1873,
+      "uncompressed_sha256": "29c6eed016862f3b20bcdef1f49ce143cc93a791423d44ad1110367fb82ae1b8"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-interop/native-source.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-interop/native-source.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/native-source.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 1139,
+      "gzip_file": "attempt04-interop/native-source.stdout.log.gz",
+      "gzip_sha256": "10741916224cc018309bc60b238cf4b884895ae31f1a1374eccb266acbf855a9",
+      "name": "attempt04-interop/native-source.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/native-source.stdout.log",
+      "uncompressed_bytes": 2050,
+      "uncompressed_sha256": "1449dc3191ef3711e0f8c34c58846d3bc4a6f539c17bf73019d2d98c827bc7fa"
+    },
+    {
+      "gzip_bytes": 87162,
+      "gzip_file": "attempt04-interop/third-party-events.jsonl.gz",
+      "gzip_sha256": "f3d602be0253e5851bff145786875cbb7a7b0158d3d5681b2e80bca8d9f275d2",
+      "name": "attempt04-interop/third-party-events.jsonl",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/third-party-events.jsonl",
+      "uncompressed_bytes": 2077557,
+      "uncompressed_sha256": "7149572ed163155df438a124888e80f330bdaf3bae27cbe66e33da44baf59bbf"
+    },
+    {
+      "gzip_bytes": 78,
+      "gzip_file": "attempt04-interop/wrong_torrent_refused.stderr.log.gz",
+      "gzip_sha256": "de0b0620a43dc6385b7479caefe38fd2f409bb2d817ae0ddc6d89f9c6a0d785f",
+      "name": "attempt04-interop/wrong_torrent_refused.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/wrong_torrent_refused.stderr.log",
+      "uncompressed_bytes": 58,
+      "uncompressed_sha256": "67b90f3c388129f4bb7d5449bfbe070e6d566d7cf252f5de2b0ece7f4b2347c0"
+    },
+    {
+      "gzip_bytes": 213,
+      "gzip_file": "attempt04-interop/wrong_torrent_refused.stdout.log.gz",
+      "gzip_sha256": "b5531debdf8d640fb55f91a770e7ea79134422e06f93640a0d5463b4a7eeea33",
+      "name": "attempt04-interop/wrong_torrent_refused.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/wrong_torrent_refused.stdout.log",
+      "uncompressed_bytes": 298,
+      "uncompressed_sha256": "15d0b160bab2ddbbbd888371e8079abf87321c8c4599f9331ed2f9896f9ff6eb"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/import-libtorrent.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/import-libtorrent.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/import-libtorrent.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 233,
+      "gzip_file": "tools-ubuntu/import-libtorrent.stdout.log.gz",
+      "gzip_sha256": "9e3b4066002512963cba1e9793414964f00cc379e1dfb0638c00a06cbcf3039c",
+      "name": "tools-ubuntu/import-libtorrent.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/import-libtorrent.stdout.log",
+      "uncompressed_bytes": 277,
+      "uncompressed_sha256": "3b26323957c086091c2246240cf7fc6bbc56b656829d19534ed09d1399697d35"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-contents.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libboost-python1.90.0-contents.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-contents.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 235,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-contents.stdout.log.gz",
+      "gzip_sha256": "99f6a8edb0f77f5ee268b93e5b9cd2189e84d60e7c126f74a81a835c60aac495",
+      "name": "tools-ubuntu/libboost-python1.90.0-contents.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-contents.stdout.log",
+      "uncompressed_bytes": 1008,
+      "uncompressed_sha256": "c475caae32721d413598ab06732d87612e6e933db8d4b8c88ba91122be161987"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-download.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libboost-python1.90.0-download.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-download.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 141,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-download.stdout.log.gz",
+      "gzip_sha256": "2697b845145fff787af3fc8b063b0608debb4eb7c36b95a88837ada9629d7906",
+      "name": "tools-ubuntu/libboost-python1.90.0-download.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-download.stdout.log",
+      "uncompressed_bytes": 147,
+      "uncompressed_sha256": "88fef7c45b9a6211f55a81dc3c19bddebf6e3c12b4a470ec6e30f62144677c44"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-extract.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libboost-python1.90.0-extract.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-extract.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-extract.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libboost-python1.90.0-extract.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-extract.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-uri.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libboost-python1.90.0-uri.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-uri.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 214,
+      "gzip_file": "tools-ubuntu/libboost-python1.90.0-uri.stdout.log.gz",
+      "gzip_sha256": "0a2a44ed6a4abab5913d1d7b28177616769cc3c59026714330ac0034affd3a1c",
+      "name": "tools-ubuntu/libboost-python1.90.0-uri.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libboost-python1.90.0-uri.stdout.log",
+      "uncompressed_bytes": 298,
+      "uncompressed_sha256": "85746c30d9479501a01baeb5c5986012a30e128ed496dd1965cdaa63cdb5d0b0"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-contents.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-contents.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-contents.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 300,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-contents.stdout.log.gz",
+      "gzip_sha256": "a08bb1586220e8f4b2744cd734b49925fa3691ceba2384fc18ef75061175b4c3",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-contents.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-contents.stdout.log",
+      "uncompressed_bytes": 1371,
+      "uncompressed_sha256": "6851b098c98ef70714e1f73f4d8a2eeff841b4d325c35abaa8c1831a0f7f4621"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-download.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-download.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-download.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 142,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-download.stdout.log.gz",
+      "gzip_sha256": "9695a1002946ba14452fe5a6e6b00d9ea64ac8463fd09063012c9ba07a3b50bf",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-download.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-download.stdout.log",
+      "uncompressed_bytes": 152,
+      "uncompressed_sha256": "7f513376d203b275b74d1e6513e27abfb5797d9034d796d54561092592554c4c"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-extract.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-extract.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-extract.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-extract.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-extract.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-extract.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-uri.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-uri.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-uri.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 216,
+      "gzip_file": "tools-ubuntu/libtorrent-rasterbar2.0t64-uri.stdout.log.gz",
+      "gzip_sha256": "d40089a841bcd4fac21c53ef6159c1d09c7157aa72a43650efa8a5a1fc791ff9",
+      "name": "tools-ubuntu/libtorrent-rasterbar2.0t64-uri.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/libtorrent-rasterbar2.0t64-uri.stdout.log",
+      "uncompressed_bytes": 313,
+      "uncompressed_sha256": "c1ab7fb7c0c47d166cd773d872c84807675768716f9a82b041d2dcd041c126b3"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-contents.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/python3-libtorrent-contents.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-contents.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 294,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-contents.stdout.log.gz",
+      "gzip_sha256": "bef56bbc4797d89157d71d2e70c160b641370ad6c974451993dc24af68960b89",
+      "name": "tools-ubuntu/python3-libtorrent-contents.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-contents.stdout.log",
+      "uncompressed_bytes": 1340,
+      "uncompressed_sha256": "d911724a2cbf2f8e8ee1a5c8ef40d60337437814fec19551ee1254500bf6a561"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-download.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/python3-libtorrent-download.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-download.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 139,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-download.stdout.log.gz",
+      "gzip_sha256": "281645fafc249fcc1e05680d67e922d9ee6e9ed70e0c668871186c829d0fdf1f",
+      "name": "tools-ubuntu/python3-libtorrent-download.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-download.stdout.log",
+      "uncompressed_bytes": 141,
+      "uncompressed_sha256": "14bf02be427df2e54e33cfbe017597ad0bba9219264f81ed6b696d6d154c88ef"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-extract.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/python3-libtorrent-extract.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-extract.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-extract.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/python3-libtorrent-extract.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-extract.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-uri.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-ubuntu/python3-libtorrent-uri.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-uri.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 217,
+      "gzip_file": "tools-ubuntu/python3-libtorrent-uri.stdout.log.gz",
+      "gzip_sha256": "eb703d8829be79b4ebd1668d2a1618c46d5072d7c2961a8748e3fb07e165d1df",
+      "name": "tools-ubuntu/python3-libtorrent-uri.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-interop-tools/python3-libtorrent-uri.stdout.log",
+      "uncompressed_bytes": 296,
+      "uncompressed_sha256": "27492f72137506a72851a63ba977deab244304c1871a8640aba75b79c9480e2b"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-modern/modern-libtorrent-import.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-modern/modern-libtorrent-import.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/modern-libtorrent-import.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 226,
+      "gzip_file": "tools-modern/modern-libtorrent-import.stdout.log.gz",
+      "gzip_sha256": "7695be9d4b1214f512f6273ec606ce96964f874513b756a98f7a375393293559",
+      "name": "tools-modern/modern-libtorrent-import.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/modern-libtorrent-import.stdout.log",
+      "uncompressed_bytes": 279,
+      "uncompressed_sha256": "e604f97e7638cf5a7ef8d2da0e39daf16443aed4d4361c4c9027551e32a43ee6"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-modern/pip-install-frozen-wheel.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-modern/pip-install-frozen-wheel.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/pip-install-frozen-wheel.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 178,
+      "gzip_file": "tools-modern/pip-install-frozen-wheel.stdout.log.gz",
+      "gzip_sha256": "784eb5753e5e983cf4144bd27bfefd23f61c6f8813dd40803b9006afd4975bbc",
+      "name": "tools-modern/pip-install-frozen-wheel.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/pip-install-frozen-wheel.stdout.log",
+      "uncompressed_bytes": 227,
+      "uncompressed_sha256": "0bc13e1e4f5afb355a2f51a90cfbba5774fc35f51e97c2febdbfccb0ff950f58"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "tools-modern/standalone-python-identity.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "tools-modern/standalone-python-identity.stderr.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/standalone-python-identity.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 221,
+      "gzip_file": "tools-modern/standalone-python-identity.stdout.log.gz",
+      "gzip_sha256": "b537c6cf8af51125c7a11ca9b623f945f6435b87b7524b8b731e328b4f064aa6",
+      "name": "tools-modern/standalone-python-identity.stdout.log",
+      "original_path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/standalone-python-identity.stdout.log",
+      "uncompressed_bytes": 253,
+      "uncompressed_sha256": "216fc2adf54c3568421acccaffc3f8a56e488c468b329f5fcf616699c65f864f"
+    }
+  ],
+  "original_bytes_preserved": true,
+  "schema": "trnm-libtorrent-lossless-log-index-v1"
+}

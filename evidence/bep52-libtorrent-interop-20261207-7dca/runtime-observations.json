@@ -1,0 +1,764 @@
+{
+  "note": "Authoritative terminal statuses and selected launch fields. request_fingerprint omitted because the tool JSON parser may round integers outside the JavaScript safe range; request_digest is preserved.",
+  "records": {
+    "attempt02": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660213996,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2514b38ec-e37d-18e32",
+          "idempotency_key": "bt-third-party-interop-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2514b38ec-e37d-18e32",
+          "request_digest": "2b686e9b5493469064c44e5c38c600bda94a6526c206755120d905cc2e04a2f3",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2514b38ec-e37d-18e32"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2514b38ec-e37d-18e32"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660217175,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2514b38ec-e37d-18e32",
+        "launch_nonce": "502fb99dd09f102736f3a1320219310f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3875,
+            "stored": 3875
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "attempt03": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660422482,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2514e6752-e37d-18e55",
+          "idempotency_key": "bt-third-party-interop-20261207-7dca-v2",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2514e6752-e37d-18e55",
+          "request_digest": "a5152ad0c939b5c5ab18c1084e08748930a78ce024b7198036294728d62bcc82",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2514e6752-e37d-18e55"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2514e6752-e37d-18e55"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660500423,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2514e6752-e37d-18e55",
+        "launch_nonce": "a4649d87b557f255db47cad4e922cd25",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 8071,
+            "stored": 8071
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "attempt04": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660929098,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a25156224a-e37d-18eb6",
+          "idempotency_key": "bt-third-party-interop-20261207-7dca-v3",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25156224a-e37d-18eb6",
+          "request_digest": "926a644ac7539d3354961095af38f017e72d6c3445c42a41526adce897c33853",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a25156224a-e37d-18eb6"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a25156224a-e37d-18eb6"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660938686,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25156224a-e37d-18eb6",
+        "launch_nonce": "991dfd7777d49a0d3cbc46ab15c320ad",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 8426,
+            "stored": 8426
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "attempt05": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796661147570,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2515977b2-e37d-18edc",
+          "idempotency_key": "bt-third-party-full-native-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2515977b2-e37d-18edc",
+          "request_digest": "6549f74befbc4afd9848902610d728db0b6021695f8eb030f95e94bc89573ba5",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2515977b2-e37d-18edc"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2515977b2-e37d-18edc"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796661340469,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2515977b2-e37d-18edc",
+        "launch_nonce": "33f3461bb795544105d9a6b53cdfa1f5",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 4580,
+            "stored": 4580
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "evidence_assembly_attempt01": {
+      "note": "Evidence assembly stopped before staging/commit because the intentionally retained failed metadata diagnostic produced an empty stdout file named .json. The successor preserves those zero bytes; it does not synthesize valid JSON or rerun the failed diagnostic.",
+      "read": {
+        "audit_recorded": true,
+        "job_id": "1a25166e1b4-e37d-18f6d",
+        "stderr": {
+          "eof": true,
+          "next_offset": 601,
+          "offset": 0,
+          "size": 601,
+          "text": "Traceback (most recent call last):\n  File \"<stdin>\", line 28, in <module>\n  File \"/usr/lib/python3.14/json/__init__.py\", line 352, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 165,
+          "offset": 0,
+          "size": 165,
+          "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-bt-interop-20261207-7dca\", \"remote_policy_mutated\": false}\n"
+        }
+      },
+      "status": {
+        "at_unix_ms": 1796662027538,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a25166e1b4-e37d-18f6d",
+        "launch_nonce": "06c7f6af088c222a635f6a3a6a6946f4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 601,
+            "stored": 601
+          },
+          "stdout": {
+            "seen": 165,
+            "stored": 165
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "metadata_diag_v1": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660280112,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2514c3b30-e37d-18e3e",
+          "idempotency_key": "bt-third-party-metadata-diagnostic-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2514c3b30-e37d-18e3e",
+          "request_digest": "1db7d0a9bfe1e15dba70839ebfc6dba54c579416490ef8009ad3ff8ceec13860",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2514c3b30-e37d-18e3e"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2514c3b30-e37d-18e3e"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660281073,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2514c3b30-e37d-18e3e",
+        "launch_nonce": "16964179e3c63c2cda4da851fbfcd5f7",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1623,
+            "stored": 1623
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "metadata_diag_v2": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660302036,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2514c90d4-e37d-18e40",
+          "idempotency_key": "bt-third-party-metadata-diagnostic-20261207-7dca-v2",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2514c90d4-e37d-18e40",
+          "request_digest": "4ed358df91bd25f4ae554079d405e1399c4ac418de51138ffb153d11480077da",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2514c90d4-e37d-18e40"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2514c90d4-e37d-18e40"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660302785,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2514c90d4-e37d-18e40",
+        "launch_nonce": "12e2c75fc68bb5aa23056d5eea65f570",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1011,
+            "stored": 1011
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "modern_tools": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660801590,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a251543036-e37d-18e9e",
+          "idempotency_key": "bt-third-party-modern-tools-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a251543036-e37d-18e9e",
+          "request_digest": "faf259d983773cfb1481ebd68f21a6f7b18cb69b0913380785ed3465ff0bd702",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a251543036-e37d-18e9e"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a251543036-e37d-18e9e"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660829836,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a251543036-e37d-18e9e",
+        "launch_nonce": "a3b2892e237063c2612bad80c0786b06",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 6075,
+            "stored": 6075
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "native_build": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796660023289,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a251484ff9-e37d-18e09",
+          "idempotency_key": "bt-third-party-native-build-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a251484ff9-e37d-18e09",
+          "request_digest": "b3b7b0e858843ecd6a6c78cbf5b63ea44c823b827a78ad04d661b4776858b375",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a251484ff9-e37d-18e09"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a251484ff9-e37d-18e09"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796660036922,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a251484ff9-e37d-18e09",
+        "launch_nonce": "18ac43a246337d6877a3d695175cb02d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1920,
+            "stored": 1920
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "source_gates": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796661593034,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-interop",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2516043ca-e37d-18f22",
+          "idempotency_key": "bt-third-party-rebind-gates-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2516043ca-e37d-18f22",
+          "request_digest": "c66837d93a497d53080d4828bc319a343f376b182c179fc9e489613c3a4dc995",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2516043ca-e37d-18f22"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2516043ca-e37d-18f22"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796661728070,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2516043ca-e37d-18f22",
+        "launch_nonce": "117d9414158d65828169dfc6d10b78ca",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 6983,
+            "stored": 6983
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "ubuntu_tools": {
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796659849452,
+          "cwd": "/home/qq/chain-closure-7dcacf/bt-multi-peer",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a25145a8ec-e37d-18de8",
+          "idempotency_key": "bt-third-party-tools-20261207-7dca-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25145a8ec-e37d-18de8",
+          "request_digest": "d298ccc97029f3f2ca33ab552e80ca1539a5b833bf61e2f12de5e640a507617a",
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a25145a8ec-e37d-18de8"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a25145a8ec-e37d-18de8"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1796659872783,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25145a8ec-e37d-18de8",
+        "launch_nonce": "baed420efd4466427579e084a47db906",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 12970,
+            "stored": 12970
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  },
+  "schema": "trnm-bep52-interop-durable-runtime-observations-v1"
+}

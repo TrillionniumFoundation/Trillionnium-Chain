@@ -1,0 +1,373 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-s",
+    "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/libtorrent_interop_runner_v2.py",
+    "--native",
+    "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+    "--output",
+    "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop"
+  ],
+  "artifacts": [
+    {
+      "bytes": 321,
+      "path": "attempt03-interop/different-info-hash.torrent",
+      "sha256": "8a2f38c0563676fd06eae956c710f0d758aa797c7e3a2bf1b11d10ce647be516"
+    },
+    {
+      "bytes": 148,
+      "path": "attempt03-interop/export/cell.cbm2",
+      "sha256": "fb7a1b51cbf31944ae9d59fbe84d40b49caafb30c0698212376b58fc1107700f"
+    },
+    {
+      "bytes": 155,
+      "path": "attempt03-interop/export/cell.info",
+      "sha256": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006"
+    },
+    {
+      "bytes": 347,
+      "path": "attempt03-interop/export/cell.tcm1",
+      "sha256": "60c74366fbef94a41886645a4bfd91cf000eea340c88877a03952c75f0c588fc"
+    },
+    {
+      "bytes": 314,
+      "path": "attempt03-interop/export/cell.torrent",
+      "sha256": "d1eb4fcbcd9bae421d6b3150fbf2360a4ec72a0872fe019a77e53f249dcf8547"
+    },
+    {
+      "bytes": 1363,
+      "path": "attempt03-interop/export/fixture.json",
+      "sha256": "dc501ef5791d131018165fb1a9de4affc1e836450be2fae4f2b8d6a69e9e450a"
+    },
+    {
+      "bytes": 8388860,
+      "path": "attempt03-interop/export/payload/cell.bin",
+      "sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4"
+    },
+    {
+      "bytes": 0,
+      "path": "attempt03-interop/export.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1368,
+      "path": "attempt03-interop/export.stdout.log",
+      "sha256": "c4bfe9f6b68b593e8dc61a44acb8228a44b872a60cceaa36455aa4839841e600"
+    },
+    {
+      "bytes": 8425472,
+      "path": "attempt03-interop/libtorrent_to_native-native-destination/cache.sqlite",
+      "sha256": "0c1da7b7ca241da09dc9a3f5f64e9206ffc280f0dc8e28c5c715a12d2dbe661f"
+    },
+    {
+      "bytes": 32768,
+      "path": "attempt03-interop/libtorrent_to_native-native-destination/cache.sqlite-shm",
+      "sha256": "ad11a7df5cba0a3065e0760dec555f5f29d33931eb5cd4ea06c9df76e1393cad"
+    },
+    {
+      "bytes": 12392,
+      "path": "attempt03-interop/libtorrent_to_native-native-destination/cache.sqlite-wal",
+      "sha256": "74589eab9c801467c8ea55b9c9c492880891e91c4ddafa949f4a68696d84523d"
+    },
+    {
+      "bytes": 0,
+      "path": "attempt03-interop/libtorrent_to_native-native-destination/cache.sqlite-writer-lock-v4",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8388860,
+      "path": "attempt03-interop/libtorrent_to_native-native-destination/cell.bin",
+      "sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4"
+    },
+    {
+      "bytes": 8388860,
+      "path": "attempt03-interop/libtorrent_to_native-seed/cell.bin",
+      "sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4"
+    },
+    {
+      "bytes": 0,
+      "path": "attempt03-interop/libtorrent_to_native.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1873,
+      "path": "attempt03-interop/libtorrent_to_native.stdout.log",
+      "sha256": "1a0104f7c99619817227ed70cc475e2e883dfcbc8ea57d1b283ff74a33619df8"
+    },
+    {
+      "bytes": 1551,
+      "path": "attempt03-interop/native-source-ready.json",
+      "sha256": "0d66155235dc2e3e3944777793631666e52907b144982c2298c9bb3bae2ff6bc"
+    },
+    {
+      "bytes": 69,
+      "path": "attempt03-interop/native-source.stderr.log",
+      "sha256": "1d6181d2aef8b9b6ccbf38d0ba5db2c4087c5172f3f48806277e2a5ac3365213"
+    },
+    {
+      "bytes": 2075,
+      "path": "attempt03-interop/native-source.stdout.log",
+      "sha256": "992e78938e967e4f74b357d409bc3f84581cffb7cf732105385b6b6b4af05ef3"
+    },
+    {
+      "bytes": 8453,
+      "path": "attempt03-interop/result.json",
+      "sha256": "77091b1a62f71d27c0a46e4d3483d7d5c5f4662a3d91d4d84ec527da158624b9"
+    },
+    {
+      "bytes": 1114053,
+      "path": "attempt03-interop/third-party-events.jsonl",
+      "sha256": "fa6b3b1f4a39950e9aae3fd0035e6705bee4a2a7a40b0bb613d3d468a6e1f89f"
+    },
+    {
+      "bytes": 28672,
+      "path": "attempt03-interop/wrong_torrent_refused-native-destination/cache.sqlite",
+      "sha256": "0d736f2b7440b91e6722914a99b1b8ce4c626d3d10d0851d29207978afdf5328"
+    },
+    {
+      "bytes": 32768,
+      "path": "attempt03-interop/wrong_torrent_refused-native-destination/cache.sqlite-shm",
+      "sha256": "ecf15dc0c0c9c732cf0aeea48cafc8c29b6b0bb0ce43fb45382066c580bcfdb4"
+    },
+    {
+      "bytes": 12392,
+      "path": "attempt03-interop/wrong_torrent_refused-native-destination/cache.sqlite-wal",
+      "sha256": "0cd51374935999e4fa907bf07d35756d7219a77d99865dbe58e814d3b164772d"
+    },
+    {
+      "bytes": 0,
+      "path": "attempt03-interop/wrong_torrent_refused-native-destination/cache.sqlite-writer-lock-v4",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8388860,
+      "path": "attempt03-interop/wrong_torrent_refused-seed/cell.bin",
+      "sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4"
+    },
+    {
+      "bytes": 58,
+      "path": "attempt03-interop/wrong_torrent_refused.stderr.log",
+      "sha256": "67b90f3c388129f4bb7d5449bfbe070e6d566d7cf252f5de2b0ece7f4b2347c0"
+    },
+    {
+      "bytes": 298,
+      "path": "attempt03-interop/wrong_torrent_refused.stdout.log",
+      "sha256": "d7118b26a4a107429e9a323a84c5400f918d0566e997a0a8e2e151b7951d19a5"
+    }
+  ],
+  "elapsed_seconds": 76.9032731661573,
+  "end_unix_seconds": 1796660500.3024616,
+  "exit_code": 1,
+  "lock_unchanged": true,
+  "native_elf_unchanged": true,
+  "result": {
+    "cases": [
+      {
+        "case": "native_to_libtorrent",
+        "end_unix_seconds": 1796660496.058053,
+        "error": "native_to_libtorrent fixed deadline",
+        "error_type": "TimeoutError",
+        "outcome": "FAILED_OBSERVATION",
+        "passed": false,
+        "start_unix_seconds": 1796660424.7645102
+      },
+      {
+        "case": "libtorrent_to_native",
+        "end_unix_seconds": 1796660498.9286184,
+        "native_exit": 0,
+        "native_returned": {
+          "error": null,
+          "event": "fetch_returned",
+          "network": {
+            "completed_fetches": 1,
+            "connections": 1,
+            "received_bytes": 8396034,
+            "received_messages": 518,
+            "refused_connections": 0,
+            "sent_bytes": 8855,
+            "sent_messages": 516
+          },
+          "report": {
+            "cached_chunks_at_entry": 0,
+            "downloaded_bytes": 8388860,
+            "downloaded_chunks": 3,
+            "payload_bytes": 8388860,
+            "peak_active_peers": 1,
+            "peak_staged_payload_bytes": 4194304,
+            "supplying_peers": 1
+          },
+          "verified_cached_objects_after": 3,
+          "wall_ns": 938566059
+        },
+        "original_info_hash": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006",
+        "outcome": "PASS_LOCAL_OBSERVATION",
+        "passed": true,
+        "seed_info_hash": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006",
+        "seed_status": {
+          "is_seeding": true,
+          "num_peers": 0,
+          "total_done": 8388860,
+          "total_payload_download": 0,
+          "total_payload_upload": 8388860,
+          "total_wanted_done": 8388860
+        },
+        "start_unix_seconds": 1796660496.0580857
+      },
+      {
+        "case": "wrong_torrent_refused",
+        "end_unix_seconds": 1796660500.2444508,
+        "native_exit": 1,
+        "native_returned": {
+          "error": "cell: BEP52 storage pinned chunks unavailable",
+          "event": "fetch_returned",
+          "network": {
+            "completed_fetches": 0,
+            "connections": 1,
+            "received_bytes": 0,
+            "received_messages": 0,
+            "refused_connections": 1,
+            "sent_bytes": 68,
+            "sent_messages": 0
+          },
+          "report": null,
+          "verified_cached_objects_after": 0,
+          "wall_ns": 1592811
+        },
+        "original_info_hash": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006",
+        "outcome": "PASS_LOCAL_OBSERVATION",
+        "passed": true,
+        "seed_info_hash": "40627c9a956d776c0af52608dbad04584669760ad68b28a8fea42435399a1c5d",
+        "seed_status": {
+          "is_seeding": true,
+          "num_peers": 0,
+          "total_done": 8388860,
+          "total_payload_download": 0,
+          "total_payload_upload": 0,
+          "total_wanted_done": 8388860
+        },
+        "start_unix_seconds": 1796660498.9286494
+      }
+    ],
+    "identities_after": {
+      "module_sha256": "fa4d406a3e3fc0cd583c30e669ded7119dc6dd3e2df78adc469a09cc0de751e4",
+      "native_sha256": "7bc4724f038d2634e37ab2ced96ffdfd498e10a80faa641e0c725ab87959ab27"
+    },
+    "identities_before": {
+      "module_sha256": "fa4d406a3e3fc0cd583c30e669ded7119dc6dd3e2df78adc469a09cc0de751e4",
+      "native_sha256": "7bc4724f038d2634e37ab2ced96ffdfd498e10a80faa641e0c725ab87959ab27"
+    },
+    "identity": {
+      "chunks": [
+        {
+          "bytes": 4194304,
+          "index": 0,
+          "sha256": "e7b73609f510e02ab77bda5ea11065f167a28b017abeea68df5a8312e35e939d"
+        },
+        {
+          "bytes": 4194304,
+          "index": 1,
+          "sha256": "de780fa1eb6e0e3b602d117f8825b0d1a467c0222b3be85ebb3e9c23581a7882"
+        },
+        {
+          "bytes": 252,
+          "index": 2,
+          "sha256": "4b6451b71b9609013d3c064a14d4b552f5397bb3dd1ba9cc661e30b7ed84e877"
+        }
+      ],
+      "full_v2_info_hash": "898adeba106be50f387fedf270b93bfe56761ec2ad1edb699b3db34d341e9006",
+      "manifest_encoding_sha256": "60c74366fbef94a41886645a4bfd91cf000eea340c88877a03952c75f0c588fc",
+      "manifest_id": "a324fbe99b7d537abbb2de70c08ff7a77aefff55f4603463a2cf50829b55575e",
+      "mapping_id": "9aaf9c80c116e0938a35146bcbfb9c59eb788a8adb37d1952baed7b56619e19f",
+      "metainfo_sha256": "d1eb4fcbcd9bae421d6b3150fbf2360a4ec72a0872fe019a77e53f249dcf8547",
+      "original_chunk_bytes": 4194304,
+      "payload_bytes": 8388860,
+      "payload_sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4",
+      "pieces_root": "8e6df1a8bfa5e2a38d2a4b3d01af633ef3d29e4921d784acb1703d7ea3677c9c",
+      "release_plan_commitment": "d1fb0e1261c1a529b5f1650536540dcb902a460f30002e39938c7b4f43720ce9e56c54b7277713434a69d694f93b2cf591cf99a76dbe4d090fe34d3e3d96309c",
+      "tensor_contract": "0cb2b44df1e35da89a277b4b764946fee9dc40141fb63f9ac0fb2dc0ff4d8a12"
+    },
+    "native_commands": [
+      {
+        "argv": [
+          "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+          "export",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export"
+        ],
+        "end_unix_seconds": 1796660424.7526157,
+        "ended_monotonic": 3686186.408410612,
+        "exit_code": 0,
+        "label": "export",
+        "start_unix_seconds": 1796660423.4866204,
+        "started_monotonic": 3686185.142414859,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1368,
+        "stdout_sha256": "c4bfe9f6b68b593e8dc61a44acb8228a44b872a60cceaa36455aa4839841e600"
+      },
+      {
+        "argv": [
+          "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+          "serve",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/native-source-ready.json"
+        ],
+        "end_unix_seconds": 1796660496.0563953,
+        "ended_monotonic": 3686257.712189495,
+        "exit_code": 1,
+        "label": "native-source",
+        "start_unix_seconds": 1796660424.764601,
+        "started_monotonic": 3686186.420395194,
+        "stderr_bytes": 69,
+        "stderr_sha256": "1d6181d2aef8b9b6ccbf38d0ba5db2c4087c5172f3f48806277e2a5ac3365213",
+        "stdout_bytes": 2075,
+        "stdout_sha256": "992e78938e967e4f74b357d409bc3f84581cffb7cf732105385b6b6b4af05ef3"
+      },
+      {
+        "argv": [
+          "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+          "fetch",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export",
+          "127.0.0.1:36937",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/libtorrent_to_native-native-destination"
+        ],
+        "end_unix_seconds": 1796660498.9206667,
+        "ended_monotonic": 3686260.576460958,
+        "exit_code": 0,
+        "label": "libtorrent_to_native",
+        "start_unix_seconds": 1796660496.0900478,
+        "started_monotonic": 3686257.745841736,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1873,
+        "stdout_sha256": "1a0104f7c99619817227ed70cc475e2e883dfcbc8ea57d1b283ff74a33619df8"
+      },
+      {
+        "argv": [
+          "/home/qq/chain-closure-7dcacf/bt-multi-peer/trillionnium/target/bt-parallel-build/debug/examples/bep52_interop_observer",
+          "fetch",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/export",
+          "127.0.0.1:43347",
+          "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/wrong_torrent_refused-native-destination"
+        ],
+        "end_unix_seconds": 1796660500.2407773,
+        "ended_monotonic": 3686261.896571431,
+        "exit_code": 1,
+        "label": "wrong_torrent_refused",
+        "start_unix_seconds": 1796660498.9605246,
+        "started_monotonic": 3686260.61631925,
+        "stderr_bytes": 58,
+        "stderr_sha256": "67b90f3c388129f4bb7d5449bfbe070e6d566d7cf252f5de2b0ece7f4b2347c0",
+        "stdout_bytes": 298,
+        "stdout_sha256": "d7118b26a4a107429e9a323a84c5400f918d0566e997a0a8e2e151b7951d19a5"
+      }
+    ],
+    "passed": false,
+    "production_activation": false,
+    "qualification": "HOLD_NO_GO",
+    "schema": "trnm-libtorrent-native-interop-v1"
+  },
+  "source_unchanged": true,
+  "start_unix_seconds": 1796660423.399188,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

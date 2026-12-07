@@ -1,0 +1,153 @@
+{
+  "complete_wire_capture_claimed": false,
+  "native_source_changed": false,
+  "schema": "trnm-libtorrent-exact-tail-request-comparison-v1",
+  "versions": {
+    "2.0.12": {
+      "alerts_dropped_observed": [
+        {
+          "at_monotonic": 3686259.011036603,
+          "event": "libtorrent_alert",
+          "message": "dropped alerts: peer_log incoming_request block_uploaded ",
+          "phase": "libtorrent_to_native",
+          "type": "alerts_dropped_alert"
+        },
+        {
+          "at_monotonic": 3686259.219237869,
+          "event": "libtorrent_alert",
+          "message": "dropped alerts: peer_log incoming_request block_uploaded ",
+          "phase": "libtorrent_to_native",
+          "type": "alerts_dropped_alert"
+        }
+      ],
+      "artifact": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-interop/third-party-events.jsonl",
+      "event_count": 4326,
+      "lossless_gzip": {
+        "bytes": 45848,
+        "path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt03-third-party-events.jsonl.gz",
+        "sha256": "0185b252de7bc799c309eab3223050f2c57c719e8ec826b183f3a47a3168908d"
+      },
+      "raw_bytes": 1114053,
+      "raw_sha256": "fa6b3b1f4a39950e9aae3fd0035e6705bee4a2a7a40b0bb613d3d468a6e1f89f",
+      "tail_requests_or_peer_errors": [
+        {
+          "at_monotonic": 3686188.692535958,
+          "event": "libtorrent_alert",
+          "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] [127.0.0.1:38495] ==> REQUEST [ piece: 2 s: 0 l: 4000 ds: 0B/s dqs: 4 rqs: 1 blk: single ]",
+          "phase": "native_to_libtorrent",
+          "type": "peer_log_alert"
+        },
+        {
+          "at_monotonic": 3686188.692594806,
+          "event": "libtorrent_alert",
+          "message": "cell.bin peer [ 127.0.0.1:38495 client: CV 2.0.0.1 ] peer error [bittorrent] [libtorrent]: invalid reject message",
+          "phase": "native_to_libtorrent",
+          "type": "peer_error_alert"
+        }
+      ],
+      "type_counts": {
+        "add_torrent_alert": 3,
+        "alert": 287,
+        "alerts_dropped_alert": 2,
+        "block_downloading_alert": 4,
+        "block_uploaded_alert": 191,
+        "cache_flushed_alert": 2,
+        "case_result": 3,
+        "file_completed_alert": 2,
+        "incoming_connection_alert": 2,
+        "listen_succeeded_alert": 6,
+        "log_alert": 71,
+        "native_command": 4,
+        "native_source_ready": 1,
+        "peer_connect_alert": 2,
+        "peer_disconnected_alert": 1,
+        "peer_error_alert": 1,
+        "peer_log_alert": 3618,
+        "picker_log_alert": 1,
+        "piece_finished_alert": 6,
+        "preregistered": 1,
+        "state_changed_alert": 7,
+        "stats_alert": 64,
+        "suite_result": 1,
+        "third_party_metadata_verified": 1,
+        "torrent_added_alert": 3,
+        "torrent_checked_alert": 3,
+        "torrent_finished_alert": 2,
+        "torrent_log_alert": 37
+      }
+    },
+    "2.0.13": {
+      "alerts_dropped_observed": [
+        {
+          "at_monotonic": 3686695.732245246,
+          "event": "libtorrent_alert",
+          "message": "dropped alerts: piece_finished block_finished block_downloading torrent_log peer_log picker_log ",
+          "phase": "native_to_libtorrent",
+          "type": "alerts_dropped_alert"
+        },
+        {
+          "at_monotonic": 3686697.321869426,
+          "event": "libtorrent_alert",
+          "message": "dropped alerts: peer_log incoming_request block_uploaded ",
+          "phase": "libtorrent_to_native",
+          "type": "alerts_dropped_alert"
+        },
+        {
+          "at_monotonic": 3686697.505949156,
+          "event": "libtorrent_alert",
+          "message": "dropped alerts: peer_log incoming_request block_uploaded ",
+          "phase": "libtorrent_to_native",
+          "type": "alerts_dropped_alert"
+        }
+      ],
+      "artifact": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-interop/third-party-events.jsonl",
+      "event_count": 8039,
+      "lossless_gzip": {
+        "bytes": 87162,
+        "path": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-observations/attempt04-third-party-events.jsonl.gz",
+        "sha256": "f3d602be0253e5851bff145786875cbb7a7b0158d3d5681b2e80bca8d9f275d2"
+      },
+      "raw_bytes": 2077557,
+      "raw_sha256": "7149572ed163155df438a124888e80f330bdaf3bae27cbe66e33da44baf59bbf",
+      "tail_requests_or_peer_errors": [
+        {
+          "at_monotonic": 3686695.730898515,
+          "event": "libtorrent_alert",
+          "message": "cell.bin peer [ 127.0.0.1:45621 client: CV 2.0.0.1 ] [127.0.0.1:45621] ==> REQUEST [ piece: 2 s: 0 l: fc ds: 0B/s dqs: 133 rqs: 128 blk: single ]",
+          "phase": "native_to_libtorrent",
+          "type": "peer_log_alert"
+        }
+      ],
+      "type_counts": {
+        "add_torrent_alert": 3,
+        "alert": 264,
+        "alerts_dropped_alert": 3,
+        "block_downloading_alert": 324,
+        "block_finished_alert": 390,
+        "block_uploaded_alert": 251,
+        "cache_flushed_alert": 3,
+        "case_result": 3,
+        "file_completed_alert": 3,
+        "incoming_connection_alert": 2,
+        "listen_succeeded_alert": 6,
+        "log_alert": 47,
+        "native_command": 4,
+        "native_source_ready": 1,
+        "peer_connect_alert": 2,
+        "peer_disconnected_alert": 2,
+        "peer_log_alert": 6495,
+        "picker_log_alert": 161,
+        "piece_finished_alert": 7,
+        "preregistered": 1,
+        "state_changed_alert": 9,
+        "stats_alert": 5,
+        "suite_result": 1,
+        "third_party_metadata_verified": 1,
+        "torrent_added_alert": 3,
+        "torrent_checked_alert": 3,
+        "torrent_finished_alert": 3,
+        "torrent_log_alert": 42
+      }
+    }
+  }
+}

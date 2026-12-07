@@ -1,0 +1,128 @@
+{
+  "global_install": false,
+  "module_elf_sha256": "c1c943760fe9becfc41f91a0d5d20fcdda991d1556b87b0deb214b15376a3c22",
+  "module_identity": {
+    "flag_pad_file": 1,
+    "module": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/libtorrent-2.0.13/libtorrent/__init__.cpython-313-x86_64-linux-gnu.so",
+    "python": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]",
+    "version": "2.0.13.0"
+  },
+  "native_code_changed": false,
+  "packages": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/libtorrent-2.0.13",
+  "peer_sessions_started": 0,
+  "python": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+  "python_elf_sha256": "f8335a00f9cf375fcb1b0b207a550266c5ba95707f6c168d335d817a6e8ca980",
+  "python_identity": {
+    "executable": "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "version": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]"
+  },
+  "qualification": "HOLD_NO_GO",
+  "records": [
+    {
+      "actual_bytes": 35668434,
+      "actual_sha256": "6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182",
+      "end_unix_seconds": 1796660821.78609,
+      "expected_bytes": 35668434,
+      "expected_sha256": "6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182",
+      "kind": "download",
+      "name": "cpython-3.13.18+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "publisher_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.13.18%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "start_unix_seconds": 1796660802.463114
+    },
+    {
+      "actual_bytes": 6251752,
+      "actual_sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+      "end_unix_seconds": 1796660828.81413,
+      "expected_bytes": 6251752,
+      "expected_sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+      "kind": "download",
+      "name": "libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "publisher_url": "https://files.pythonhosted.org/packages/ed/7e/b6a3cf2ffa14b50d1642dfa0300ec3171f5aeca207e30e37a69c987029d5/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "start_unix_seconds": 1796660822.2981536
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-I",
+        "-c",
+        "import json,platform,sys;print(json.dumps({'version':sys.version,'executable':sys.executable,'platform':platform.platform()}))"
+      ],
+      "end_unix_seconds": 1796660828.8991308,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "standalone-python-identity",
+      "start_unix_seconds": 1796660828.814742,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "216fc2adf54c3568421acccaffc3f8a56e488c468b329f5fcf616699c65f864f"
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "install",
+        "--no-input",
+        "--no-deps",
+        "--no-index",
+        "--no-cache-dir",
+        "--no-compile",
+        "--target",
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/libtorrent-2.0.13",
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/downloads/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      ],
+      "end_unix_seconds": 1796660829.6977713,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "pip-install-frozen-wheel",
+      "start_unix_seconds": 1796660828.899372,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0bc13e1e4f5afb355a2f51a90cfbba5774fc35f51e97c2febdbfccb0ff950f58"
+    },
+    {
+      "argv": [
+        "/home/qq/chain-closure-7dcacf/bt-interop/trillionnium/target/bt-interop-modern-tools/python/bin/python3.13",
+        "-s",
+        "-c",
+        "import json,libtorrent as lt,sys;print(json.dumps({'version':lt.version,'module':lt.__file__,'python':sys.version,'flag_pad_file':getattr(lt.file_storage,'flag_pad_file',None)}))"
+      ],
+      "end_unix_seconds": 1796660829.7146182,
+      "exit_code": 0,
+      "kind": "command",
+      "label": "modern-libtorrent-import",
+      "start_unix_seconds": 1796660829.697998,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e604f97e7638cf5a7ef8d2da0e39daf16443aed4d4361c4c9027551e32a43ee6"
+    }
+  ],
+  "schema": "trnm-libtorrent-modern-tools-ready-v1",
+  "source_release": {
+    "asset": {
+      "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.13.18%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "created_at": "2026-12-01T17:34:48Z",
+      "digest": "sha256:6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182",
+      "id": 818492920,
+      "name": "cpython-3.13.18+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "size": 35668434,
+      "updated_at": "2026-12-01T17:34:51Z"
+    },
+    "companion_checksum_assets": [],
+    "metadata_sha256": "9f03e59108da800e4416a1553713a9fd011e948a7fcff44c3ab81ac3bc65a128",
+    "published_at": "2026-12-01T17:37:37Z",
+    "release_id": 465129970,
+    "tag": "20261201",
+    "target_commitish": "f629dd15aab2fc16cfaf0ac089b620702e08d379"
+  },
+  "status": "READY_NOT_INTEROPERABILITY_TESTED",
+  "trust_scope": "Publisher HTTPS metadata SHA-256 matched exact archive and wheel bytes; no claim of independent reproducible builds or attestation verification",
+  "wheel": {
+    "filename": "libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "9f94b00d2b8da2c32f719d2c4ac191403c6b8bb7af150e2d9506f68534c40477",
+    "size": 6251752,
+    "upload_time_iso_8601": "2026-06-08T21:16:57.319837Z",
+    "url": "https://files.pythonhosted.org/packages/ed/7e/b6a3cf2ffa14b50d1642dfa0300ec3171f5aeca207e30e37a69c987029d5/libtorrent-2.0.13-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  }
+}
