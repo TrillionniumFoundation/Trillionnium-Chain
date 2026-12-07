@@ -77,11 +77,12 @@ pub use bep52_peer::{
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
 pub use bep52_storage::{
-    fetch_cell_bep52_storage_v2, CellBep52LeafLocationV2, CellBep52LeafProofV2,
-    CellBep52StorageAssemblerV2, CellBep52StorageBindingV2, CellBep52StorageFetchReportV2,
-    CellBep52StorageSeedV2, CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2,
-    CELL_BEP52_STORAGE_PEER_PROFILE_V2, CELL_BEP52_STORAGE_PROFILE_V2,
-    MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+    fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,
+    CellBep52LeafProofV2, CellBep52StorageAssemblerV2, CellBep52StorageBindingV2,
+    CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
+    CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2, CELL_BEP52_STORAGE_PEER_PROFILE_V2,
+    CELL_BEP52_STORAGE_PROFILE_V2, MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2,
+    MAX_CELL_BEP52_REQUEST_WINDOW_V1, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2, MAX_CELL_BEP52_STORAGE_METAINFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_PIECES_V2,
 };

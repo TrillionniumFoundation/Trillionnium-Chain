@@ -1,0 +1,57 @@
+{
+  "base_commit": "fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2",
+  "files": [
+    {
+      "base_blob": "5dfe1c4fe26b53940cdfedea887bab08cc6bcd26",
+      "bytes": 15282,
+      "git_blob": "59264807bf01f315734ef463c2034e96cc31424e",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "sha256": "b85f53b659170b66b508feaba7b352b471a572b64fdbc124e42d4ecfa77e9d7a"
+    },
+    {
+      "base_blob": "7e6e6cfe54a5484f7471fad7f657de5c98766e03",
+      "bytes": 26725,
+      "git_blob": "02315545deff822b7502fc1cf7f134b571f01708",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "sha256": "c677ef245a6a3f736d097ed57544a83c8e4fcb6c876c34366618cbbe7009074e"
+    },
+    {
+      "base_blob": "8d72f106ad0dbcbeeedefb7d75fa98aad7c83a83",
+      "bytes": 24916,
+      "git_blob": "2d477ef3be754c8e064c166a41dd0914fa13d8e4",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "sha256": "1ba52966ff359b8c1ba30dcd8172311d9428f25c89420f2fc0f7bfb97c46408f"
+    },
+    {
+      "base_blob": "c297ce187ba0e6603fe6ca92832e6d6a26abf9f0",
+      "bytes": 17859,
+      "git_blob": "247c779bcd24f5d050b4f82832c57b4750bdae83",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+      "sha256": "5259c3df6785ba97a1fc9f1d10e2da280b340537fc7dee59780e98d56e843a31"
+    },
+    {
+      "base_blob": null,
+      "bytes": 18802,
+      "git_blob": "9cf72f0fea3d67786894c83abcfd2b78575ae26a",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "sha256": "35656c008c27a23fecf9451d6b8fc0242dc0bdc00a8f1f950f391f35c2a1ed2f"
+    },
+    {
+      "base_blob": null,
+      "bytes": 4718,
+      "git_blob": "d19f0b0041345fda5de3b13e74ce8806e182ba55",
+      "mode": 420,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+      "sha256": "d42ff898c3591f7e919d99e62f4702e7f0d77e002b513f4c3790c82a0b1bb25e"
+    }
+  ],
+  "full_repository_gate_claimed": false,
+  "rust_source_changed_after_native_tests": false,
+  "schema": "trnm-bep52-window-implementation-source-v1",
+  "source_snapshot_sha256": "0306cff1565b057439f3b5d622ec12b52b50e6c4b4ff50db18fa1248adc37d2c"
+}

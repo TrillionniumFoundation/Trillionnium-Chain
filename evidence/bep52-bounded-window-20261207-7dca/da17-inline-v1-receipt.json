@@ -1,0 +1,53 @@
+{
+  "schema": "trnm-bt-da17-inline-native-v1",
+  "archive": {
+    "bytes": 1525616,
+    "file": "bt-window-da17-only.tar.xz",
+    "sha256": "b69490e9a60a12635a32f3a053975def16578d031d4cada607f28a9dafcc08af"
+  },
+  "manifest_sha256": "925577afab8ea73bfd6db6e0c49cf16962458c958c98746b601bcef43fbdfa1a",
+  "base_commit": "fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2",
+  "git_checkout": "/home/qq/chain-closure-7dcacf/bt-inline-proof",
+  "branch": "fix/chain-bt-inline-20261207-7dca",
+  "actual_sparse_git_checkout": true,
+  "omitted_files_absent_before_after": true,
+  "included_source_before_after_equal": true,
+  "included_files": 800,
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52_storage::peer::tests",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 29.665890518575907,
+  "test_summaries": [
+    [
+      "ok",
+      "17",
+      "0",
+      "0"
+    ]
+  ],
+  "expected_tests": 17,
+  "passed": true,
+  "full_repository_gate_claimed": false,
+  "crypto_own_unit_tests_claimed": false,
+  "stdout": {
+    "bytes": 2129,
+    "sha256": "af64b19c5d5f67e7fd5cbdbc1ff1d2131060e18188366fb7dfa4aa017d382390"
+  },
+  "stderr": {
+    "bytes": 3190,
+    "sha256": "5d9df2e902c13f3d749315a7046de6d063396a278416583f23328d085c63bc6c"
+  }
+}

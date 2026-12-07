@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52_storage::peer::tests",
+    "--",
+    "--test-threads=1"
+  ],
+  "base_commit": "fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2",
+  "cargo_exit": 0,
+  "development_overlay": true,
+  "elapsed_seconds": 34.80195338698104,
+  "full_repository_gate_claimed": false,
+  "passed": true,
+  "schema": "trnm-bep52-window-native-observation-v1",
+  "source_before_after_equal": true,
+  "source_manifest_sha256": "0306cff1565b057439f3b5d622ec12b52b50e6c4b4ff50db18fa1248adc37d2c",
+  "stderr": {
+    "bytes": 3172,
+    "sha256": "78bedffef0e852eb7368b4b695437042a29db0a228375db9aa8c7a6c10ae75a9"
+  },
+  "stdout": {
+    "bytes": 2129,
+    "sha256": "d5f5b3d407f9f3c84c2cf77d7fe0dc432f3d52ae194c5bdfb1000dd3a6d0ae4f"
+  },
+  "test_summaries": [
+    [
+      "ok",
+      "17",
+      "0",
+      "0"
+    ]
+  ]
+}

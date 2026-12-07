@@ -17622,3 +17622,31 @@ connection order before claiming actual A-to-B-to-C use. No product wiring,
 training gain, FinalUse, useful-work reward or consensus obligation is closed
 by this audit. Rebind only the existing plan's current-source correspondence;
 preserve the frozen roster, prior failures and HOLD qualifications.
+
+## 2026-12-07: bound native BEP52 request pipelining without weakening original checks
+
+Continue the existing Rust integration candidate at
+`fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2`. Add an explicit storage fetch API
+with a validated 1..=64 request window, exact pending coordinates and lengths,
+and the earliest original request deadline. Keep one original chunk staged,
+at most 4 MiB, and preserve the full metadata, TCM1 SHA-256, BEP52 root, CAS
+publication and ordered complete-payload checks. Partial and rejected wire
+costs, refused peers and cancellation remain on the same caller-owned session.
+
+The [native window observation](../../evidence/bep52-bounded-window-20261207-7dca/README.md)
+retains real TCP positive and adversarial controls, including eight requests
+observed before any reply, out-of-order replies, malformed/duplicate replies,
+correlated rejects, full-chunk corruption, partial cache retention, fixed
+deadlines, latched cancellation and a wrong complete-payload digest. The
+17-peer-test group, 93-test BEP52 group, complete 1,020-test DA all-target and
+all-feature run, 17 doc tests and strict all-target/all-feature Clippy pass
+on unchanged implementation bytes. Counts overlap and are not added together.
+A separately unpacked original-byte source closure also rebuilds and passes
+the 17 peer tests; initial dependency/setup failures remain recorded.
+
+Update the current-source correspondence and generated native source inventory
+for the two added modules; preserve the frozen PQ V1 inputs and all historical
+HOLD/qualification fields. The old single-request API and complete-release
+owner default remain unchanged. WAN throughput, complete-release opt-in,
+multi-peer parallelism, source read/hash/CPU budgets, cloud repetition and
+production/PoN/Hepta qualification require their own evidence.
