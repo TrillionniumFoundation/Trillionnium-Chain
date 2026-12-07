@@ -1,0 +1,32 @@
+{
+  "schema": "trnm.hia.binding-v2.link-repair.v1",
+  "base_commit": "10af43f143b74bc3a244c9fba6d606852b83bcbe",
+  "source": "hia/tests/test_task_operation_binding_v2.py",
+  "root_cause": "The reference adapter searched the requested service artifact top-level debug directory but omitted debug/deps, which holds the selected Borsh dependency and transitive proc-macro libraries.",
+  "change": "Supply the distinct parent directories of both actual selected Cargo artifacts to rustc.",
+  "observed_formal_result": {
+    "status": "PASS",
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "seconds": 75.17302236899923,
+    "six_source_inputs_unchanged": true
+  },
+  "original_cargo_limits": {
+    "timeout_seconds": 160,
+    "jobs": 2,
+    "locked": true,
+    "offline": true
+  },
+  "adapter_timeout_seconds": 60,
+  "backends": [
+    "direct",
+    "selfhost"
+  ],
+  "evidence_observation": "The runner passively records the successful Cargo execute return using the Python profiling API; no argv, return values, assertions, test selection, timeout or code-generation flags are replaced.",
+  "historical_runs": "executor-reset-observation.json retains pre-reset outcomes separately; their lost logs/artifacts do not qualify the recovered source.",
+  "full_service_qualification": "Prior UnixListener::bind errno1 failure is preserved; not rerun or upgraded by this fix.",
+  "whole_chain_qualification": false,
+  "retained_dependency_artifacts": "The actual 132 dependency artifacts were hash-checked after the formal run; a subsequent executor reset removed their /tmp copies. Their identity manifest and the actual formal stdout/stderr remain. This directory is not a complete native evidence archive."
+}

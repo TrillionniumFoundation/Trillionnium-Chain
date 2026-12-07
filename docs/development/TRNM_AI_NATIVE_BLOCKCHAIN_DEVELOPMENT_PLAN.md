@@ -1,3 +1,9 @@
+## 2026-12-06 — BindingV2 正式 fresh-build 链接修复
+
+修复原始 Rust 对照 adapter 漏传 `debug/deps` 搜索路径的问题；现在从本次真实 Cargo artifact 的父目录去重取得完整依赖搜索路径。locked/offline、2 jobs、160 秒 Cargo 与60秒 adapter 限制、原有测试与断言全部保留。恢复后的全新 Cargo 构建和 Direct/Selfhost 正式3项测试在75.173秒通过，0失败/0错误/0跳过；真实编译输出、测试日志、6项输入前后身份和132份依赖逐hash读回见[本轮记录](../../hia/qualification/binding-v2-link-repair-20261206/README.md)。
+
+本轮执行器随后再次重置，临时完整产物已丢失；保全的实际通过日志不冒充可重放的完整原生产物归档。此前cc1被Killed、漏依赖导致0测试、Service UnixListener权限失败和重置记录继续保留。此提交只修复正式对照构建入口，原Rust源码/锁文件和原预算不变；9项整链门及26包退役仍待闭合。
+
 ## 2026-12-06 — TaskOperationBinding V2 全值内核及主源码图对照
 
 [BindingV2 原生值内核](../../hia/platform/service_settlement/TASK_OPERATION_BINDING_V2.md)完成原 six-variant Borsh 语法、Contribution/Evaluation 准入、六个非零 hash、完整 canonical209字节和原 domain-separated SHA-256 ID。Repair四个u64的完整语法必须先于语义拒绝，512/513字节界限、错误次序、u64最大值以及短输出/工作区拒绝原子性均保留。SHA完全由现有HIA内核执行，host不提供接受标志或预计算ID。

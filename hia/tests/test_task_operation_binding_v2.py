@@ -79,8 +79,12 @@ def original_adapter(out):
     for name, path in selected.items():
         argv += ["--extern", f"{name}={path}"]
     binary = out / "original"
-    argv += ["-L", f"dependency={selected['trnm_service_settlement'].parent}",
-             "-L", native, str(ADAPTER), "-o", str(binary)]
+    # Cargo publishes the requested crate at debug/ and dependency crates at
+    # debug/deps/. Retain both actual artifact directories so rustc can locate
+    # the transitive rlibs and proc-macro libraries from this fresh build.
+    for directory in sorted({path.parent for path in selected.values()}):
+        argv += ["-L", f"dependency={directory}"]
+    argv += ["-L", native, str(ADAPTER), "-o", str(binary)]
     execute(argv, timeout=60)
     if any(path.read_bytes() != raw for path, raw in before.items()):
         raise AssertionError("Original BindingV2 source changed during link")

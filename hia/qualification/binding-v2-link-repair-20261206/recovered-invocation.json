@@ -1,0 +1,23 @@
+{
+  "head": "10af43f143b74bc3a244c9fba6d606852b83bcbe",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_task_operation_binding_v2"
+  ],
+  "cargo_timeout_seconds": 160,
+  "cargo_jobs": 2,
+  "adapter_timeout_seconds": 60,
+  "environment": {
+    "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+    "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+    "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+    "HIA_TOOLCHAIN_ROOT": "/workspace/scratch/1e67c7876368/Hepta-toolchain",
+    "HIA_NATIVE_COMPILER": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/native-compiler",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "TMPDIR": "/tmp/trnm-validation-recovered-4b8f869f271b",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
