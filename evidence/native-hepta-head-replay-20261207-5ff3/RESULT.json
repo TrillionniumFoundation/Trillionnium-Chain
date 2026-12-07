@@ -1,0 +1,187 @@
+{
+  "schema": "trnm-hepta-dense-head-replay-checkpoint-v1",
+  "status": "LINUX_EXECUTION_PENDING_UNSETTLED",
+  "chain_parent": "70cc862b073defb1e3e252f0c3420abe3ca11b81",
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_cell_head_replay.rs",
+      "bytes": 1081,
+      "sha256": "5fe962871fa6dbabeba531c0cdaa9adf960d2dfe33eaa0ab09dcdb0541ef046a",
+      "git_blob": "adef804d027133dd766aa45a547c162a51cd22de"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
+      "bytes": 9620,
+      "sha256": "5a547f4248bdf55ba69001d3a1ce605aa6a09c6eac721a59ccdd8c921088b777",
+      "git_blob": "a15d9bd243df7bf0c285c86e0fb39684731707b9"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "bytes": 11914,
+      "sha256": "0fdd3b08e13d09c63d5e4adf7a29d1caea316b01615b7d9091c1ff344d8b2cfe",
+      "git_blob": "bf5ce54e791bdcc777fda64c81f288b2047cb29a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/replay-contract.json",
+      "bytes": 1574,
+      "sha256": "b0320db9b7698002f833a8ea66b4a85bdd846836b77892b6848d8e777dc2f5be",
+      "git_blob": "30077c1c4106cdb007a21b9437ccc30a0b48094a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/expected-predictions.json",
+      "bytes": 2472,
+      "sha256": "895adc778f662b1429d828787df46ea2e9e357fee77d00bfafd2ea2bae05b9eb",
+      "git_blob": "c9f724c0b31c243b2e8338d956a8c66be7c89286"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/frozen-inputs.json",
+      "bytes": 4584,
+      "sha256": "41d83c059243958c36b51d8d3822e812d5b096bbeed713301092153df62e76ee",
+      "git_blob": "5bad8a5b79da0672e703977a625169aab47a6c71"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/candidate-artifact.json",
+      "bytes": 659,
+      "sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+      "git_blob": "bed0c37fba6b48449c5472ae5b71d0f12d50acff"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/parent-artifact.json",
+      "bytes": 572,
+      "sha256": "85faff104332293e0db9ae604f5422729088c3bf0cca5535cad5144af134388b",
+      "git_blob": "5d8de50a7d47cd6a35a2c6b22919bbc62bd3c8dd"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/PROVENANCE.json",
+      "bytes": 2786,
+      "sha256": "9c1af088656b873ea7d8e2763fdba1732c8b38e97b2cc904d6766da13c7a7378",
+      "git_blob": "15e4045fb1b8345ea5dbff6fba86126b81e1f8ca"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "bytes": 494933,
+      "sha256": "ffce15091f91ebf87e55a0586f02ee156eecbd4793bc6c1247b5b79c234549a4",
+      "git_blob": "bbc2aa3ec34a2f421aaab2dd44d0aaf84857c19d"
+    },
+    {
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 29740,
+      "sha256": "18a686bbdc329927f81577485c59f395ba793d21888d3aff9ea3e088fb56477d",
+      "git_blob": "888a54f4f5cd4141d524aa9e0515c86c855d275a"
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 17403,
+      "sha256": "99ca4eb926a1773e3e4e6abc79e8a8a1c7c46b6c9aba196ed0ea202e2edaa10e",
+      "git_blob": "15d2142604158d21bff6c8a24afabe68db3f0cc0"
+    }
+  ],
+  "mac_attempts": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_cell_head_replay",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 101,
+      "reason": "missing pinned offline dependency bitflags 2.11.0",
+      "native_tests_executed": 0,
+      "log": "native-tests-attempt-01.log"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_cell_head_replay",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 101,
+      "elapsed_seconds": 102.50878715515137,
+      "reason": "existing parent growth_reservation_io.rs Darwin dev_t/mode_t compile errors; platform remains UNQUALIFIED",
+      "native_tests_executed": 0,
+      "log": "native-tests-attempt-02.log"
+    }
+  ],
+  "cloud_observed_checks": {
+    "raw_logs_available_in_this_checkpoint": false,
+    "reason": "execution environment disconnected before raw cloud logs were persisted",
+    "source_before_inventory_refresh": {
+      "status": "HOLD",
+      "declared_paths": 2650,
+      "source_revision_bound": false
+    },
+    "stale_inventory_pin": {
+      "exit_code": 2,
+      "reason_contains": "distributed_source_inventory.rs"
+    },
+    "source_after_exact_pin_refresh": {
+      "status": "HOLD",
+      "declared_paths": 2650,
+      "source_revision_bound": false
+    },
+    "negative_source_integrity_tests": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 0.053
+    },
+    "diff_check": "PASS",
+    "project_preflight": "PASS, 26 packages"
+  },
+  "scope": {
+    "arithmetic_parser_candidate": true,
+    "native_execution_validated": false,
+    "current_source_permission": false,
+    "checkpoint_commit": false,
+    "candidate_adopted": false,
+    "independent_usefulness": false,
+    "final_use": false,
+    "operation_consumed": false,
+    "settlement": false,
+    "consensus_credit": false,
+    "production_activation": false
+  },
+  "actual_native_payload_readback": {
+    "observation": "read-only exact bytes from original Artifact-owner paths; source grant expired and ancestor withdrawn",
+    "files": [
+      {
+        "path": "/Users/qianqi/hepta-continuation-5ff3/attempt-05/data/artifact-owner/payloads/frozen-genesis-cell-head-85faff104332293e0db9ae604f5422729088c3bf0cca5535cad5144af134388b.bin",
+        "size": 572,
+        "sha256": "85faff104332293e0db9ae604f5422729088c3bf0cca5535cad5144af134388b",
+        "version": "16777233:672588270:572:1796606378472960209:1796606378472960209"
+      },
+      {
+        "path": "/Users/qianqi/hepta-continuation-5ff3/attempt-05/data/artifact-owner/payloads/one-fitted-dense-cell-head-10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50.bin",
+        "size": 659,
+        "sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+        "version": "16777233:672588290:659:1796606378966795073:1796606378966795073"
+      },
+      {
+        "path": "/Users/qianqi/hepta-continuation-5ff3/attempt-05/data/actual-candidate.json",
+        "size": 659,
+        "sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+        "version": "16777233:672588287:659:1796606378789616725:1796606378789616725"
+      }
+    ],
+    "parent_equals_pinned_fixture": true,
+    "candidate_equals_pinned_fixture": true,
+    "actual_candidate_json_equals_owner_payload": true,
+    "producer_source_record": "NATIVE_PRODUCER_SOURCE_AT_ATTEMPT_05.json"
+  }
+}
