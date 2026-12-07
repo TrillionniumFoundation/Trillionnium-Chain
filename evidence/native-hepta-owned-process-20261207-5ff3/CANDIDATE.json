@@ -1,0 +1,52 @@
+{
+  "base_commit": "9f9d8830824f923767147ba40e6c3add5e0277c1",
+  "branch": "feature/chain-hepta-owned-process-20261207-5ff3",
+  "original_owned_measurement_collector_raw_wait4_unchanged": true,
+  "schema": "trnm-hepta-head-owned-process-candidate-v1",
+  "scope": "Fixed pre-exec per-process seconds CPU ceiling and actual owned wait4 observation. No Node/M12 join, nanosecond/task-tree cap, full cost, Evaluation-purpose, labels, FinalUse or settlement.",
+  "source_files": [
+    {
+      "bytes": 6039,
+      "git_blob": "f197874a3f93f9009540a93d7ff03468b204278b",
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+      "sha256": "97d31e1394e25fdf3c25d59024c5cd521af0c8b85eee6ad20fdd7d589e8a0610"
+    },
+    {
+      "bytes": 27636,
+      "git_blob": "30af85cfb21056bf8664f9c9e75f1cf44a9895a6",
+      "path": "scripts/dev_hepta_head_owned.py",
+      "sha256": "2e6f246da2a917fcca464853e6cc7e8b8a6e1c65a4687c212ccbc62906021bba"
+    },
+    {
+      "bytes": 6397,
+      "git_blob": "c8a1158773eb854ec493bc246fa41ca6d446ef2d",
+      "path": "scripts/test_dev_hepta_head_owned.py",
+      "sha256": "ccb0f069d87b91fb24973d91f63706ed23ce8f6a3e6e01124d4b7beaf40e0ec1"
+    },
+    {
+      "bytes": 8056,
+      "git_blob": "6bb1c16a58f684e16f958f1f97fd86844c56490d",
+      "path": "docs/development/HEPTA_HEAD_OWNED_PROCESS_V1.md",
+      "sha256": "e31679de37f95bf2570d1416e47cec8270ac032ab8bba3058466cbfc188b1038"
+    },
+    {
+      "bytes": 497371,
+      "git_blob": "7d2cabc6fac533c7f3f54403b3021790ea27402a",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "b9cf6d76f53548d825d1664a670fc9dda6f409b845515d53f0f530f7ee0efbe5"
+    },
+    {
+      "bytes": 30047,
+      "git_blob": "1da8ac891fa0d0be20a0095d1856c87ab537aa75",
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "81105808c3fb1860eb4fe9f64ab318d7c41a3aaad58bc75806ceb5a90637e403"
+    },
+    {
+      "bytes": 17471,
+      "git_blob": "b7b57f42f881fe637154cfadb54fcd451573c3d9",
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "a732dd220c09ab6e796e5450ec764941bd160699ec81070b4fb267fa79d8dd26"
+    }
+  ],
+  "status": "CODE_CANDIDATE_EXECUTION_PENDING"
+}
