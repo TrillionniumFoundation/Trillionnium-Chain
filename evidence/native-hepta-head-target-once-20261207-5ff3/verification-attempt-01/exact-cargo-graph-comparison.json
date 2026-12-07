@@ -1,0 +1,94 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "x86_64-unknown-linux-gnu",
+    "--manifest-path",
+    "trillionnium/Cargo.toml"
+  ],
+  "complete_resolve_exactly_equal_to_parent": true,
+  "elapsed_seconds": 0.1026110602542758,
+  "exit_code": 0,
+  "identities": [
+    {
+      "bytes": 2845,
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 42127,
+      "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 2357,
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 11914,
+      "git_blob": "bf5ce54e791bdcc777fda64c81f288b2047cb29a",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "sha256": "0fdd3b08e13d09c63d5e4adf7a29d1caea316b01615b7d9091c1ff344d8b2cfe",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 9620,
+      "git_blob": "a15d9bd243df7bf0c285c86e0fb39684731707b9",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs",
+      "sha256": "5a547f4248bdf55ba69001d3a1ce605aa6a09c6eac721a59ccdd8c921088b777",
+      "unchanged_from_parent": true
+    },
+    {
+      "bytes": 14259,
+      "git_blob": "c75ef7e0caac35e01671e25c5167a2e246029e71",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "sha256": "833c380c36d269cad438dce5211c2b9704aa8aac3bcc057af53e8e3f6ee39835",
+      "unchanged_from_parent": true
+    }
+  ],
+  "metadata_bytes": 696286,
+  "metadata_sha256": "519eb2e608089c9793f6ddff45691417c52e9c26dd315027e31ad21f1e0b0809",
+  "native_example_targets": [
+    {
+      "name": "hepta_cell_head_replay",
+      "src_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/examples/hepta_cell_head_replay.rs"
+    },
+    {
+      "name": "hepta_head_grade",
+      "src_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs"
+    },
+    {
+      "name": "hepta_head_target",
+      "src_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs"
+    },
+    {
+      "name": "hepta_task_fixture",
+      "src_path": "/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/examples/hepta_task_fixture.rs"
+    }
+  ],
+  "packages": 135,
+  "parent_complete_graph": "evidence/native-hepta-panel-grading-20261207-5ff3/graph-platform-attempt-01/exact-resolved-graph.json",
+  "parent_graph_sha256": "7ebef0d7d10c1d52eeec3c7e1784debd7d459d1d2ff379481991bc2a22095380",
+  "resolved_nodes": 135,
+  "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f",
+  "workspace_members_exactly_equal_to_parent": true,
+  "workspace_packages": 26
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "sparse-checkout",
+    "add",
+    "--no-cone",
+    "/evidence/native-hepta-head-target-once-20261207-5ff3/"
+  ],
+  "elapsed_seconds": 0.007354816887527704,
+  "exit_code": 129,
+  "finished_utc": "2026-12-07T03:22:12.807248+00:00",
+  "log_bytes": 262,
+  "log_sha256": "6de54081625877381a4ad620b8b9c4c86fcef671020244354ab4dfbd6d32711a",
+  "started_utc": "2026-12-07T03:22:12.799891+00:00",
+  "timed_out": false
+}

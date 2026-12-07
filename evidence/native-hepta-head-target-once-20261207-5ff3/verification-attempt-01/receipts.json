@@ -1,0 +1,96 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py",
+      "--check"
+    ],
+    "elapsed_seconds": 0.05218602390959859,
+    "exit_code": 0,
+    "log_bytes": 35,
+    "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+    "name": "source-inventory",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.6759685641154647,
+    "exit_code": 0,
+    "log_bytes": 7822,
+    "log_sha256": "5c4263699bbe8b98b9f38231356a1c075b2372a43cc5cfc144a9aa73ad54d3ec",
+    "name": "source-correspondence",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_pq_corpus_current_v2.py"
+    ],
+    "elapsed_seconds": 0.07745814975351095,
+    "exit_code": 0,
+    "log_bytes": 117,
+    "log_sha256": "c7ad40a18fdf84fca22385aa3a849365d3087b42bf0446420e6ed6d95d44b996",
+    "name": "negative-source-controls",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  },
+  {
+    "command": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "--check",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs",
+      "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs",
+      "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs"
+    ],
+    "elapsed_seconds": 0.049637963995337486,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "format",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  },
+  {
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--profile",
+      "test",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--example",
+      "hepta_head_grade",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "elapsed_seconds": 0.3965669069439173,
+    "exit_code": 0,
+    "log_bytes": 181,
+    "log_sha256": "9b9f84089f65ea19ad7898ceb44ecabb15cd41841a55938079f13f619908c9f3",
+    "name": "retained-grader-clippy",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+      "HEAD"
+    ],
+    "elapsed_seconds": 0.005890639033168554,
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "diff-check",
+    "source_head": "193664cd8c9838efbc7baae804b3eae3c25f073f"
+  }
+]
