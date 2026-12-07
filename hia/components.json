@@ -16,6 +16,22 @@
         "source": "src/crypto/sha512_arena.hepta"
       }
     ],
+    "src/service_settlement/generation_recovery_context_v3.hepta": [
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_work_load64",
+          "sha512_work_store64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      }
+    ],
     "src/service_settlement/task_operation_binding_v2.hepta": [
       {
         "source": "src/crypto/sha256_stream.hepta",
@@ -19842,6 +19858,32 @@
       }
     ],
     "src/bench/workload.hepta": [],
+    "src/checkpoint_store/external_journal_checkpoint_v1.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/state_import/export_row_validate.hepta",
+        "functions": [
+          "r_digest_match"
+        ]
+      }
+    ],
     "src/checkpoint/value_v2.hepta": [
       {
         "functions": [

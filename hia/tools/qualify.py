@@ -148,6 +148,12 @@ def sources():
               ROOT / "hia/src/consensus/RELEASE_FINALITY_QUORUM.md",
               ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_CHECKPOINT_V3.md",
               ROOT / "hia/src/state_import/INCREMENTAL_DELTA_DERIVE_SELECTORS.md"]
+    # Bind the retained checkpoint decoder and these private HIA ABIs.
+    paths += [ROOT / "trillionnium/crates/trnm-checkpoint-store/src/journal_checkpoint_v1.rs",
+              ROOT / "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+              ROOT / "hia/src/checkpoint_store/EXTERNAL_JOURNAL_CHECKPOINT_V1.md",
+              ROOT / "hia/src/service_settlement/GENERATION_RECOVERY_CONTEXT_V3.md",
+              ROOT / "hia/src/transport/PROOF_INGRESS_DECISION.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

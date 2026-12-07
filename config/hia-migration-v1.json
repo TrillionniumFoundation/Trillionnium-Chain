@@ -60,6 +60,39 @@
   ],
   "components": [
     {
+      "id": "checkpoint_store/external_journal_checkpoint_v1",
+      "node_integration_complete": false,
+      "scope": "Original 84-byte TRNMCPX1 checkpoint decoding with version, reserved bytes, domain checksum and count/root correspondence. No authenticated freshness, file/socket owner, recovery decision or production use.",
+      "source": "hia/src/checkpoint_store/external_journal_checkpoint_v1.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_external_journal_checkpoint_v1_reference.rs",
+        "hia/tests/test_external_journal_checkpoint_v1.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-recovery-context-v3",
+      "node_integration_complete": false,
+      "scope": "Original V3 recovery context value from the exact fixed ConfigurationV2 Borsh fields and durable journal identity, then composed with the native checkpoint value in differential qualification. No trusted configuration, journal replay, owner, witness or recovery authority.",
+      "source": "hia/src/service_settlement/generation_recovery_context_v3.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_recovery_context_v3_reference.rs",
+        "hia/tests/test_settlement_generation_recovery_context_v3.py"
+      ]
+    },
+    {
+      "id": "transport/proof-ingress-decision",
+      "node_integration_complete": false,
+      "scope": "Bounded typed held-roster proof ingress decision with stopped, lane-specific duplication/capacity, and public peer quota precedence. No permit issuance, state mutation, synchronization, recovery capability, or live Node path.",
+      "source": "hia/src/transport/proof_ingress_decision.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_transport_proof_ingress_decision_reference.rs",
+        "hia/tests/test_transport_proof_ingress_decision.py"
+      ]
+    },
+    {
       "id": "consensus/release-finality-quorum",
       "node_integration_complete": false,
       "scope": "Bounded original release-finality-v2 committee ordering and quorum arithmetic for caller-validated strict Ed25519 keys; no key-point or signature validation, committee context admission, finality or activation.",
@@ -5426,6 +5459,7 @@
     },
     {
       "components": [
+        "service-settlement/generation-recovery-context-v3",
         "service-settlement/generation-recovery-checkpoint-v3",
         "service-settlement/task-operation-binding-v2",
         "service-settlement/read-only-store-uri"
@@ -5511,7 +5545,9 @@
       "state": "partially-ported"
     },
     {
-      "components": [],
+      "components": [
+        "checkpoint_store/external_journal_checkpoint_v1"
+      ],
       "legacy_path": "trillionnium/crates/trnm-checkpoint-store",
       "module": "M03",
       "package": "trnm-checkpoint-store",
@@ -5584,6 +5620,7 @@
     },
     {
       "components": [
+        "transport/proof-ingress-decision",
         "transport/replay"
       ],
       "legacy_path": "trillionnium/crates/trnm-transport",
