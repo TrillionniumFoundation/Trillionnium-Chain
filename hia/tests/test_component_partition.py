@@ -863,6 +863,13 @@ class ComponentPartitions(unittest.TestCase):
         before[part.RELEASE_SQLITE_SHARD] = sorted(before[part.RELEASE_SQLITE_SHARD] + root_state)
         future_root_state = "hia.tests.test_root_state_codec_future.Example.test_original"
         self.assertEqual(part.group_for(future_root_state, plan), part.group_for(future_root_state, prior))
+        binding = [case for case in ids if case.split(".")[2] == "test_task_operation_binding_v2"]
+        self.assertEqual(len(binding), 3)
+        self.assertTrue(all(case in before["general-c"] for case in binding))
+        before["general-c"] = [case for case in before["general-c"] if case not in binding]
+        before["general-settlement"] = sorted(before["general-settlement"] + binding)
+        future_binding = "hia.tests.test_task_operation_binding_v2_future.Example.test_original"
+        self.assertEqual(part.group_for(future_binding, plan), part.group_for(future_binding, prior))
         self.assertEqual(after, before)
         self.assertEqual(part.descriptor(ids, "all", prior)["discovered_sha256"],
                          part.descriptor(ids, "all", plan)["discovered_sha256"])

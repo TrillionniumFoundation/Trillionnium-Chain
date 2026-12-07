@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "service-settlement/task-operation-binding-v2",
+      "node_integration_complete": false,
+      "scope": "Exact original immutable NativeTaskOperationBindingV2 value validation, complete six-variant Borsh syntax and canonical encoding, and native SHA-256 ID. Only Contribution/Evaluation bindings are admissible; complete original errors and u64 boundaries are preserved. One-time begin, funding/target authority, durable Event state, contract observations, payment readback and production Node integration remain open.",
+      "source": "hia/src/service_settlement/task_operation_binding_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_task_operation_binding_v2_reference.rs",
+        "hia/tests/test_task_operation_binding_v2.py"
+      ]
+    },
+    {
       "id": "data-availability/availability-certificate-verify",
       "node_integration_complete": false,
       "scope": "Bounded offline standard schema-1 DA certificate verification, original canonical envelope and signed author, full strict ordered attestor binding, checked committee threshold and reconstructed original identity. Not live authorization or voting.",
@@ -5382,6 +5393,7 @@
     },
     {
       "components": [
+        "service-settlement/task-operation-binding-v2",
         "service-settlement/read-only-store-uri"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",

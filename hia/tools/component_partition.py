@@ -339,6 +339,9 @@ def group_for(identifier, plan=LEGACY_PLAN):
         # exact f6 hosted job already used 1102 of the original 1200 seconds.
         if previous == "general-c" and module == "test_root_state_codec":
             return RELEASE_SQLITE_SHARD
+        # Keep this complete new value fixture with the shared locked Service oracle.
+        if previous == "general-c" and module == "test_task_operation_binding_v2":
+            return "general-settlement"
         for receiver, donor in RUNTIME_MARGIN_MOVES:
             if previous == donor and module in RUNTIME_MARGIN_MODULES[receiver]:
                 return receiver

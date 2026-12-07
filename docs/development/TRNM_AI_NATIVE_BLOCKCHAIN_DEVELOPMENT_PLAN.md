@@ -1,3 +1,13 @@
+## 2026-12-06 — TaskOperationBinding V2 全值内核及主源码图对照
+
+[BindingV2 原生值内核](../../hia/platform/service_settlement/TASK_OPERATION_BINDING_V2.md)完成原 six-variant Borsh 语法、Contribution/Evaluation 准入、六个非零 hash、完整 canonical209字节和原 domain-separated SHA-256 ID。Repair四个u64的完整语法必须先于语义拒绝，512/513字节界限、错误次序、u64最大值以及短输出/工作区拒绝原子性均保留。SHA完全由现有HIA内核执行，host不提供接受标志或预计算ID。
+
+[实际原始/原生对照及完整归档](../../hia/qualification/task-operation-binding-v2-20261206/README.md)包含两次独立范围：原focused11.883194855秒、主源码图fresh Direct/Selfhost13.295114465秒，各执行6,628次native调用。每backend2,697decode、60个真实validate/encode/id、557容量/拒绝用例；独立reader逐份读取109完整records和2,764原始命令，对3,314native结果、完整输出尾部、输入与拒绝scratch核对PASS。主图两份新产物与原focused各自字节相同，20份源/原始产物及Git head/tree前后相同。两个完整XZ归档4,477,396和508,908字节，各56/51个regular成员的内容、mode、完整XZ校验均独立PASS；早期Core/diagnostic失败保留。
+
+主工作树正式unittest三次均在original locked offline Cargo的bundled SQLite编译失败：cc1被Killed、Cargo101，分别0tests/32.409秒、9.579秒、13.364秒，host根因未建立。第三次仅记录并调整GCC内部GC阈值，未改代码生成/源码/feature/160秒Cargo限/2jobs/断言，仍FAIL。主图native对照明确复用实际保全的原Rust adapter，未替代fresh Cargo gate、未修改setUpClass或将零测试认定成功；此前完整Service原Unix socket fixture失败也仍FAIL。53项CI分组/完整清单检查通过46.495秒，3个新正式方法完整进入已有general-settlement，预算不变。
+
+新登记 **443 kernels /120 native foundations /776 HIA sources**，明确归属原Service包；26原包保留、0退役、9项整链门OPEN。此值边界不产生one-time begin/funding/target/payment/Node authority；六事件私有owner、持久SQLite接线与完整Service资格继续独立实装及验证。
+
 ## 2026-12-06 — SQLite 同进程私有 snapshot 候选接线
 
 [新的 snapshot owner](../../hia/platform/state_import_snapshot/README.md)把已检查的真实 SQLite read transaction、metadata 与完整 target rowset 放入同一原生进程。HIA 私有 coordinator 决定全部 SQL continuation、逐行开始/分块/结束、最终 rows_digest/count 核对及 seal；完整候选只在实际 FINALIZE、COMMIT、CLOSE 全部成功后发布。四个 opaque public entry 仅提供不可变 metadata、完整行、独立结果释放与 owner 销毁；640字节 public input 上限不缩减原16MiB行值输出。

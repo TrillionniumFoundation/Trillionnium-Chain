@@ -1,0 +1,113 @@
+{
+  "schema": "trnm.hia.task-operation-binding-v2.checkpoint.v1",
+  "status": "SCOPED_VALUE_DIFFERENTIAL_PASS_FORMAL_BUILD_BLOCKED",
+  "base_published_head": "1437fab616399a3141ce1b698a33ceb4f8e37801",
+  "source_state": "dirty candidate whose exact canonical input files and actual native artifacts are retained",
+  "focused": {
+    "status": "PASS",
+    "elapsed_seconds": 11.883194854999601,
+    "actual_native_calls": 6628,
+    "native_backends": [
+      "direct",
+      "selfhost"
+    ],
+    "original": "actual original crate methods via previously linked retained adapter",
+    "report": "focused-report.json",
+    "independent_readback": "focused-independent-readback.json",
+    "fresh_original_cargo_build": false
+  },
+  "canonical_graph": {
+    "status": "PASS",
+    "elapsed_ns": 13295114465,
+    "actual_native_calls": 6628,
+    "actual_original_commands_per_backend": 2764,
+    "native_backends": [
+      "direct",
+      "selfhost"
+    ],
+    "source_artifact_fence": "PASS",
+    "source_and_original_artifact_files_rehashed": 20,
+    "fresh_native_builds": true,
+    "fresh_original_cargo_build": false,
+    "formal_gate_replaced": false,
+    "report": "canonical-report.json",
+    "independent_readback": "canonical-independent-readback.json"
+  },
+  "formal_unit": {
+    "status": "FAIL",
+    "actual_tests_executed": 0,
+    "failed_at": "setUpClass original locked offline Cargo build: bundled SQLite C compiler cc1 terminated with Killed, Cargo exit101",
+    "host_cause_established": false,
+    "automatic_approval_rejection_observed": false,
+    "cargo_timeout_seconds": 160,
+    "cargo_build_jobs": 2,
+    "attempts": [
+      {
+        "attempt": 1,
+        "elapsed_seconds": 32.409,
+        "record": "formal-attempt-01.log",
+        "gc_flags": null
+      },
+      {
+        "attempt": 2,
+        "elapsed_seconds": 9.579,
+        "record": "formal-attempt-02.log",
+        "gc_flags": null
+      },
+      {
+        "attempt": 3,
+        "elapsed_seconds": 13.364,
+        "record": "formal-attempt-03.stderr",
+        "invocation_result": "formal-attempt-03-result.json",
+        "gc_flags": "--param=ggc-min-expand=10 --param=ggc-min-heapsize=16384",
+        "gcc_documentation": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Optimize-Options.html"
+      }
+    ],
+    "unchanged_assertions_and_source": true,
+    "temporary_cargo_targets": "The unmodified unit helper removed its private targets at process exit; complete emitted failure logs are retained. No failed target archive is claimed."
+  },
+  "ci_partition_and_inventory": {
+    "status": "PASS",
+    "tests": 53,
+    "elapsed_seconds": 46.495,
+    "record": "ci-inventory.txt",
+    "new_mandatory_methods": 3,
+    "new_module_shard": "general-settlement",
+    "prior_shard": "general-c",
+    "original_job_budget_changed": false
+  },
+  "archives": [
+    {
+      "file": "focused.tar.xz",
+      "bytes": 4477396,
+      "sha256": "8ae07a201461b42f5f088b923beb6741151add571a7a9de05bde0d2a5df3730d",
+      "data_files": 55,
+      "total_regular_members": 56,
+      "independent_readback": "focused-archive-independent-readback.json"
+    },
+    {
+      "file": "canonical.tar.xz",
+      "bytes": 508908,
+      "sha256": "40425bd5c78cebc87d79b89d7e009dfd90d1e6413641091284c677d4d9b219d7",
+      "data_files": 50,
+      "total_regular_members": 51,
+      "independent_readback": "canonical-archive-independent-readback.json"
+    }
+  ],
+  "initial_core_and_diagnostic_failures_preserved": true,
+  "full_service_qualification": "FAIL in separate original UnixListener fixture; not upgraded",
+  "one_time_begin_authority": false,
+  "funding_or_target_authority": false,
+  "event_owner_qualification_included": false,
+  "durable_sqlite_owner_included": false,
+  "production_node_qualified": false,
+  "rust_retirement_authorized": false,
+  "migration_inventory": {
+    "kernels": 443,
+    "native_foundations": 120,
+    "hia_sources": 776,
+    "retained_original_packages": 26,
+    "retired_packages": 0,
+    "open_whole_chain_gates": 9
+  }
+}

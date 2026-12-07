@@ -1,5 +1,21 @@
 {
   "includes": {
+    "src/service_settlement/task_operation_binding_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ]
+      }
+    ],
     "platform/state_import_snapshot/coordinator.hepta": [
       {
         "functions": [

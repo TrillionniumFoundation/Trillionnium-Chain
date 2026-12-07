@@ -1,0 +1,277 @@
+{
+  "diagnostic-01/core-failure.json": {
+    "bytes": 346,
+    "mode": 420,
+    "sha256": "984db388612a94158cfd718ea5f3bcb59ca868f3cc4b992ba97259066c553e76"
+  },
+  "diagnostic-01/hia/components.json": {
+    "bytes": 503,
+    "mode": 420,
+    "sha256": "8aaf52b80cc1ff3bb9c23be435460f0b358a683f7675fef5eb62e1f90f894e58"
+  },
+  "diagnostic-01/hia/src/crypto/sha256_stream.hepta": {
+    "bytes": 115632,
+    "mode": 420,
+    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+  },
+  "diagnostic-01/hia/src/service_settlement/task_operation_binding_v2.hepta": {
+    "bytes": 8202,
+    "mode": 420,
+    "sha256": "c5580c3028d38a58192c54114bae1e1ae353134bb56a5615a3634f2152a14555"
+  },
+  "diagnostic-01/original": {
+    "bytes": 25182520,
+    "mode": 493,
+    "sha256": "244d79f54d6f45af007e5b7707e17a8fd7d3ffa4f8b4e4c8c5cd5d8c153de2c5"
+  },
+  "diagnostic-01/original-link-inputs.after.json": {
+    "bytes": 32511,
+    "mode": 420,
+    "sha256": "a7445c60bf3710afe039fa112dbda5015b5effd26eb96da71bc35d61452cc62f"
+  },
+  "diagnostic-01/original-link-inputs.before.json": {
+    "bytes": 32511,
+    "mode": 420,
+    "sha256": "a7445c60bf3710afe039fa112dbda5015b5effd26eb96da71bc35d61452cc62f"
+  },
+  "diagnostic-01/original-link-provenance.json": {
+    "bytes": 545,
+    "mode": 420,
+    "sha256": "48f3ec2c1952406221ad38577eb614786a7a359aa88c0112ff92b70ee2d1ce3a"
+  },
+  "diagnostic-01/original-link.command.json": {
+    "bytes": 847,
+    "mode": 420,
+    "sha256": "927d9424752bd61c7ff0848538cc9818b161b2d127bf62fc836ad4a20029b5c7"
+  },
+  "diagnostic-01/original-link.result.json": {
+    "bytes": 61,
+    "mode": 420,
+    "sha256": "b166e55a1324288bab6af71e4970f3778ef7a954ca891a7aefa002d2a0551b0d"
+  },
+  "diagnostic-01/original-link.stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic-01/original-link.stdout": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic-01/original-prior-cargo-events.raw": {
+    "bytes": 94576,
+    "mode": 420,
+    "sha256": "b669fcc832f4bea7b6f0ef26d6e7d7bc97886258b27a0d4dc8fa349a2dacb2c8"
+  },
+  "diagnostic-01/original-smoke.stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic-01/original-smoke.stdin": {
+    "bytes": 3534,
+    "mode": 420,
+    "sha256": "e1695391152374bdf2438fe1b0170f226656c6263693b62ea77b517bea0ddb5b"
+  },
+  "diagnostic-01/original-smoke.stdout": {
+    "bytes": 930,
+    "mode": 420,
+    "sha256": "98ab833ee5f9cd5870203b1e6f1ba83b13b9cecbc6ca89b3c7baf021bf9fbdea"
+  },
+  "diagnostic-02/diagnostic-display-failure.json": {
+    "bytes": 186,
+    "mode": 420,
+    "sha256": "39adba6282e27d374a99452d9e946fda121b7cfac038f18cdda2ccb47155deb8"
+  },
+  "diagnostic-02/direct.build.json": {
+    "bytes": 6364,
+    "mode": 420,
+    "sha256": "7c1704f239622eadf77e4dcf9a4e17fe3274d18c6398300f378fd871e7a5e509"
+  },
+  "diagnostic-02/direct.core.json": {
+    "bytes": 712331,
+    "mode": 420,
+    "sha256": "54322dfdcc70c1e89461d4e679ed2a7aa7817d62992bde4bda55241b637d0e3f"
+  },
+  "diagnostic-02/direct.so": {
+    "bytes": 92128,
+    "mode": 493,
+    "sha256": "f9e7905acfac734a3d33745268f3c0ab793d2f411ed99bb9791ea1441d926205"
+  },
+  "diagnostic-02/hia/components.json": {
+    "bytes": 503,
+    "mode": 420,
+    "sha256": "8aaf52b80cc1ff3bb9c23be435460f0b358a683f7675fef5eb62e1f90f894e58"
+  },
+  "diagnostic-02/hia/src/crypto/sha256_stream.hepta": {
+    "bytes": 115632,
+    "mode": 420,
+    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+  },
+  "diagnostic-02/hia/src/service_settlement/task_operation_binding_v2.hepta": {
+    "bytes": 9012,
+    "mode": 420,
+    "sha256": "5ca3978b121283f286a9a241da6460a1faa8a13700f339b26012087e54001f07"
+  },
+  "diagnostic-02/selfhost.build.json": {
+    "bytes": 1953,
+    "mode": 420,
+    "sha256": "a9ef728bfc43af633d698e80d8f9dc70c9197e2a04f493c5cc59c02a1883e7de"
+  },
+  "diagnostic-02/selfhost.core.json": {
+    "bytes": 712331,
+    "mode": 420,
+    "sha256": "54322dfdcc70c1e89461d4e679ed2a7aa7817d62992bde4bda55241b637d0e3f"
+  },
+  "diagnostic-02/selfhost.so": {
+    "bytes": 86888,
+    "mode": 493,
+    "sha256": "120fea3b192b4d13094c988edce0e53f2d5ea92cbb556e2ce4359911255ae031"
+  },
+  "focused-01/direct.observations.jsonl.xz": {
+    "bytes": 265424,
+    "mode": 420,
+    "sha256": "296abd8766914dbe9bf82486b16ce2d5a7eaf11e52455d8b54269d8c96a4edc7"
+  },
+  "focused-01/independent-readback.json": {
+    "bytes": 583,
+    "mode": 420,
+    "sha256": "050beb11f290ff5f3ce46168a93bb3503bbea58dd6f89a0c36059a11b40cebce"
+  },
+  "focused-01/invocation.json": {
+    "bytes": 976,
+    "mode": 420,
+    "sha256": "e028ac070c9ab39076a631690b1ae923b6ab49dd3e0725ef4eca3a7e1019bcbb"
+  },
+  "focused-01/report.json": {
+    "bytes": 13498,
+    "mode": 420,
+    "sha256": "1965594609d653c43628cb053a963e7679f5c3f6890d415001c4577194a991dc"
+  },
+  "focused-01/selfhost.observations.jsonl.xz": {
+    "bytes": 265424,
+    "mode": 420,
+    "sha256": "296abd8766914dbe9bf82486b16ce2d5a7eaf11e52455d8b54269d8c96a4edc7"
+  },
+  "focused-01/source-and-artifacts.after.json": {
+    "bytes": 4911,
+    "mode": 420,
+    "sha256": "41884a4787a1ae1d7076fc9b5960f012225ebf34eb0fa48c9f15ea0bf592961c"
+  },
+  "focused-01/source-and-artifacts.before.json": {
+    "bytes": 4911,
+    "mode": 420,
+    "sha256": "41884a4787a1ae1d7076fc9b5960f012225ebf34eb0fa48c9f15ea0bf592961c"
+  },
+  "source/hia/platform/service_settlement/TASK_OPERATION_BINDING_V2.md": {
+    "bytes": 6042,
+    "mode": 420,
+    "sha256": "b6bec38ade0bfdb4fb9124d3b2d5047337678090f75d56cabcb0ac9814f3cd51"
+  },
+  "source/hia/src/crypto/sha256_stream.hepta": {
+    "bytes": 115632,
+    "mode": 420,
+    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+  },
+  "source/hia/src/service_settlement/task_operation_binding_v2.hepta": {
+    "bytes": 9012,
+    "mode": 420,
+    "sha256": "5ca3978b121283f286a9a241da6460a1faa8a13700f339b26012087e54001f07"
+  },
+  "source/hia/tests/locked_cargo_target.py": {
+    "bytes": 5526,
+    "mode": 420,
+    "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+  },
+  "source/hia/tests/native_support.py": {
+    "bytes": 11826,
+    "mode": 420,
+    "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+  },
+  "source/hia/tests/rust_task_operation_binding_v2_reference.rs": {
+    "bytes": 2787,
+    "mode": 420,
+    "sha256": "26e4765aee0c97bfbc3b9d4f0da455a455a8d744e22b18aa670568056a8fb141"
+  },
+  "source/hia/tests/test_task_operation_binding_v2.py": {
+    "bytes": 15496,
+    "mode": 420,
+    "sha256": "cb39198360177afa18e38f4e84b8e9e41d238dcaf3a69d1d2f00d2312dac55f8"
+  },
+  "source/hia/toolchain.lock.json": {
+    "bytes": 221,
+    "mode": 420,
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "source/hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "mode": 420,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "source/rust-toolchain.toml": {
+    "bytes": 86,
+    "mode": 420,
+    "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+  },
+  "source/trillionnium/Cargo.lock": {
+    "bytes": 42397,
+    "mode": 420,
+    "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+  },
+  "source/trillionnium/Cargo.toml": {
+    "bytes": 2280,
+    "mode": 420,
+    "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+  },
+  "source/trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+    "bytes": 71463,
+    "mode": 420,
+    "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+  },
+  "source/trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs": {
+    "bytes": 41272,
+    "mode": 420,
+    "sha256": "ff74be236b76a82053f647f31547bb673a4546c7965869909d86c94345e07a5e"
+  },
+  "staging/build_diagnostic.py": {
+    "bytes": 4846,
+    "mode": 420,
+    "sha256": "b4d93ec8b9dfa235b734c507169854f4d344d2079d5a593762357f61597b9645"
+  },
+  "staging/generate_binding.py": {
+    "bytes": 9627,
+    "mode": 420,
+    "sha256": "7a1afe80fd87e04505fab20e2f89e9fbaa2f98990fb930db3d4ea6852d17843d"
+  },
+  "staging/includes-fragment.json": {
+    "bytes": 405,
+    "mode": 420,
+    "sha256": "0b93619db24ed2ffacc9b9101a8641f6b3b79fc97065d0a670b2138b6e085e3b"
+  },
+  "staging/read_observations.py": {
+    "bytes": 5228,
+    "mode": 420,
+    "sha256": "24c976bcb86eae9a1b33b27b21a0aa0eacf669ca0a99eb4f128303b267e25711"
+  },
+  "staging/registration-proposal.json": {
+    "bytes": 2979,
+    "mode": 420,
+    "sha256": "cfcf9dc3879d88971ba2ef6fce0ff01cc0f7e28b92670fdb6401075200ae74ce"
+  },
+  "staging/run_focused.py": {
+    "bytes": 5473,
+    "mode": 420,
+    "sha256": "86add90d455a25d0898140b5a5366f3d68eae1e9fa08cb7daba3cde5daef6f0f"
+  },
+  "staging/source-manifest-final.json": {
+    "bytes": 962,
+    "mode": 420,
+    "sha256": "83662a89ae788176415fddd86c8b7e9182522c15a9950ed85717d3ac4ec564f7"
+  },
+  "staging/source-manifest.json": {
+    "bytes": 765,
+    "mode": 420,
+    "sha256": "273fcb7aff3f7946a2845403fe7499fe444345c7980479721ab9c22c473544c5"
+  }
+}
