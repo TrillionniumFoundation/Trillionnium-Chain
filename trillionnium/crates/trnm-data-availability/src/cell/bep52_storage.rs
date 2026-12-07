@@ -16,11 +16,13 @@ use super::{
 };
 
 mod peer;
+pub(in crate::cell) use peer::SourceWorkBudget;
 pub use peer::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2,
     CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
     CELL_BEP52_STORAGE_PEER_PROFILE_V2, MAX_CELL_BEP52_REQUEST_WINDOW_V1,
 };
+pub use peer::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
 
 pub const CELL_BEP52_STORAGE_PROFILE_V2: &str = "cell-bep52-storage-binding-v2";
 pub const CELL_BEP52_LEAF_BYTES_V2: u32 = 16_384;

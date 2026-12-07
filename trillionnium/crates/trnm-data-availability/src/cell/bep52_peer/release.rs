@@ -16,6 +16,9 @@ const MAX_CONNECTIONS: u64 = 1024;
 const MAX_MESSAGES: u64 = 8_500_000;
 const MAX_WIRE_BYTES: u64 = 2 * MAX_CELL_BEP52_RELEASE_PAYLOAD_V2 + 64 * 1024 * 1024;
 
+mod source;
+pub use source::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
+
 /// The actual complete TCV1 union plus every storage-to-BEP52 mapping.
 /// The owner obtains the returned commitment independently of a peer's hints.
 /// Possession of this data does not grant selection, funding or execution.

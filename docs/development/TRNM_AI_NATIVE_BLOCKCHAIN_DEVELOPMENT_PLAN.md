@@ -17650,3 +17650,35 @@ HOLD/qualification fields. The old single-request API and complete-release
 owner default remain unchanged. WAN throughput, complete-release opt-in,
 multi-peer parallelism, source read/hash/CPU budgets, cloud repetition and
 production/PoN/Hepta qualification require their own evidence.
+
+## 2026-12-07: retain bounded source work across native BEP52 release members
+
+Continue the bounded-window candidate at
+56c873a4725846ffe743cdda9ba12e90f4013d4d. Add the explicit
+CellBep52ReleaseSourceSessionV1 owner, consuming the existing release transport
+reservation and retaining non-cloneable chunk-load, logical blob-read,
+chunk-hash-input and actual Linux thread-CPU accounting across members and
+failed connections. Keep connection admission before full source preparation,
+the independent current plan/context pins, cancellation and original deadline,
+complete payload/TCM1/BEP52 checks and failure charges. Legacy serving remains
+unchanged. Unsupported or faulty CPU clocks refuse this explicit profile.
+
+The [source-work observation](../../evidence/bep52-source-work-20261207-7dca/README.md)
+retains the actual one-byte and cross-piece hash amplification controls, normal
+windowed transfer, corrupt 4 MiB CAS row under a one-byte manifest tail, missing
+data, complete-payload corruption, CPU exhaustion/thread scope and complete-release
+owner reuse. The unchanged final Rust bytes pass 1,032 DA all-target/all-feature
+tests (963 library plus 69 other), 17 doc tests, strict all-target/all-feature
+Clippy, locked/offline metadata for 26 packages and formatting. The 105-test
+BEP52 group is a subset, not an additional denominator. Preserve the earlier
+104-test source and the formally fenced launch-unknown observation.
+
+The two-maximum-blob reservation bounds logical CAS reads, including corrupt-row
+repair; it is not a physical disk-byte measurement. CPU checks are cooperative
+and exclude caller accept/wait and work between calls. Product admission still
+must retain the source owner for the complete authorized operation and bound
+concurrent owners: a new owner per external small request would allocate fresh
+budgets. Persistent/global admission, hard CPU enforcement, fair bandwidth,
+multi-peer execution, performance experiments and production/PoN/Hepta
+qualification remain separate work. Rebind only current source correspondence
+and the five added module entries; preserve frozen PQ V1 and every HOLD field.

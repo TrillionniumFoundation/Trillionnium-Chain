@@ -32,6 +32,9 @@ const OUR_METADATA_ID: u8 = 1;
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
+mod source;
+pub(in crate::cell) use source::SourceWorkBudget;
+pub use source::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
 
 #[derive(Clone, Copy)]
 struct StorageFetchPlan<'a> {
@@ -362,6 +365,16 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         Ok(Self { store, binding })
     }
 
+    pub(in crate::cell) fn prepare_metered(
+        store: &'a CellStoreV1,
+        binding: &'a CellBep52StorageBindingV2,
+        limits: CellReleaseLimitsV1,
+        session: &mut CellBep52PeerSessionV1,
+        work: &mut SourceWorkBudget,
+    ) -> CellResultV1<Self> {
+        source::prepare_metered(store, binding, limits, session, work)
+    }
+
     pub fn serve_connection(
         &self,
         stream: TcpStream,
@@ -376,11 +389,21 @@ impl<'a> CellBep52StorageSeedV2<'a> {
     /// reading source bytes. This entry point must not reserve it a second time.
     pub(in crate::cell) fn serve_admitted_connection(
         &self,
-        mut stream: TcpStream,
+        stream: TcpStream,
         local_peer_id: [u8; 20],
         session: &mut CellBep52PeerSessionV1,
     ) -> CellResultV1<()> {
-        let result = self.serve_inner(&mut stream, local_peer_id, session);
+        self.serve_admitted_connection_with_work(stream, local_peer_id, session, None)
+    }
+
+    pub(in crate::cell) fn serve_admitted_connection_with_work(
+        &self,
+        mut stream: TcpStream,
+        local_peer_id: [u8; 20],
+        session: &mut CellBep52PeerSessionV1,
+        mut work: Option<&mut SourceWorkBudget>,
+    ) -> CellResultV1<()> {
+        let result = self.serve_inner(&mut stream, local_peer_id, session, &mut work);
         if let Err(error) = &result {
             session.record_connection_refusal(stream.peer_addr().ok(), error);
         }
@@ -392,10 +415,13 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         stream: &mut TcpStream,
         local_peer_id: [u8; 20],
         session: &mut CellBep52PeerSessionV1,
+        work: &mut Option<&mut SourceWorkBudget>,
     ) -> CellResultV1<()> {
+        source::checkpoint(work)?;
         stream.set_nodelay(true)?;
         let deadline = session.request_deadline()?;
         receive_handshake(stream, self.binding, session, deadline)?;
+        source::checkpoint(work)?;
         session.write_all(stream, &handshake(self.binding, local_peer_id), deadline)?;
         session.send_frame(
             stream,
@@ -415,10 +441,12 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         let mut state = PeerState::new(count);
         let mut source = None;
         loop {
+            source::checkpoint(work)?;
             let deadline = session.request_deadline()?;
             let Some(body) = session.read_frame(stream, deadline, true)? else {
                 return Ok(());
             };
+            source::checkpoint(work)?;
             match body.first().copied() {
                 None => (),
                 Some(20) if body.get(1) == Some(&0) => {
@@ -446,6 +474,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                     } else {
                         metadata_message(remote, 2, piece, None, &[])
                     };
+                    source::checkpoint(work)?;
                     session.send_frame(stream, &response, deadline)?;
                 }
                 Some(2 | 3) => {
@@ -472,7 +501,8 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                         session.send_frame(stream, &rejection, deadline)?;
                         continue;
                     }
-                    let chunk = self.load_chunk(index as usize, &mut source, session.deadline())?;
+                    let chunk =
+                        self.load_chunk(index as usize, &mut source, session.deadline(), work)?;
                     session.check(deadline)?;
                     let mut response = Vec::with_capacity(9 + length as usize);
                     response.push(7);
@@ -480,6 +510,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                     response.extend_from_slice(&begin.to_be_bytes());
                     response
                         .extend_from_slice(&chunk.bytes[begin as usize..(begin + length) as usize]);
+                    source::checkpoint(work)?;
                     session.send_frame(stream, &response, deadline)?;
                 }
                 Some(8) => {
@@ -487,8 +518,9 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                 }
                 Some(21) => {
                     require(body.len() == 49, "BEP52 storage hash request length")?;
-                    let response = self.hash_reply(&body, &mut source, session.deadline())?;
+                    let response = self.hash_reply(&body, &mut source, session.deadline(), work)?;
                     session.check(deadline)?;
+                    source::checkpoint(work)?;
                     session.send_frame(stream, &response, deadline)?;
                 }
                 _ => state.control(&body)?,
@@ -501,8 +533,10 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         index: usize,
         source: &'b mut Option<SourceChunk>,
         deadline: Instant,
+        work: &mut Option<&mut SourceWorkBudget>,
     ) -> CellResultV1<&'b SourceChunk> {
         check_deadline(deadline)?;
+        source::checkpoint(work)?;
         if source.as_ref().is_none_or(|chunk| chunk.index != index) {
             // Release the previous payload before allocating the next one.
             // The owner keeps at most one 4-MiB storage chunk, including while
@@ -514,6 +548,9 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                 .chunks()
                 .get(index)
                 .ok_or(CellErrorV1::Invalid("BEP52 storage seed chunk index"))?;
+            if let Some(work) = work.as_deref_mut() {
+                work.chunk(expected.size, subtree_width(self.binding.manifest()), false)?;
+            }
             let bytes = self
                 .store
                 .chunk_with_deadline(expected.sha256, Some(deadline))?
@@ -521,6 +558,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
             let levels = self
                 .binding
                 .checked_chunk_levels(index as u32, &bytes, Some(deadline))?;
+            source::checkpoint(work)?;
             *source = Some(SourceChunk {
                 index,
                 bytes,
@@ -536,7 +574,9 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         index: usize,
         source: &mut Option<SourceChunk>,
         deadline: Instant,
+        work: &mut Option<&mut SourceWorkBudget>,
     ) -> CellResultV1<CellDigestV1> {
+        source::checkpoint(work)?;
         let piece_height = subtree_width(self.binding.manifest()).trailing_zeros();
         if height >= piece_height {
             return self
@@ -550,9 +590,12 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         let nodes_per_piece = 1usize << (piece_height - height);
         let piece = index / nodes_per_piece;
         if piece >= self.binding.manifest().chunks().len() {
+            if let Some(work) = work.as_deref_mut() {
+                work.hashes(u64::from(height) * 64)?;
+            }
             return Ok(zero_subtree(height));
         }
-        let chunk = self.load_chunk(piece, source, deadline)?;
+        let chunk = self.load_chunk(piece, source, deadline, work)?;
         Ok(chunk.levels[height as usize][index % nodes_per_piece])
     }
 
@@ -563,6 +606,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         request: &[u8],
         source: &mut Option<SourceChunk>,
         deadline: Instant,
+        work: &mut Option<&mut SourceWorkBudget>,
     ) -> CellResultV1<Vec<u8>> {
         let base = read_u32(&request[33..37]);
         let index = read_u32(&request[37..41]) as usize;
@@ -593,7 +637,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         response[0] = 22;
         for offset in index..index + length {
             check_deadline(deadline)?;
-            response.extend_from_slice(&self.hash_at(base, offset, source, deadline)?);
+            response.extend_from_slice(&self.hash_at(base, offset, source, deadline, work)?);
         }
         let implied = length.trailing_zeros();
         for height in implied..=proofs {
@@ -603,6 +647,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                 (index >> height) ^ 1,
                 source,
                 deadline,
+                work,
             )?);
         }
         Ok(response)

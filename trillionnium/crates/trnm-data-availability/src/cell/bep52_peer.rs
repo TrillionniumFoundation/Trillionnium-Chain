@@ -36,6 +36,7 @@ pub use release::{
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
+pub use release::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 #[cfg(test)]
 mod tests;
 

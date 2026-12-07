@@ -1,0 +1,69 @@
+{
+  "added_inventory_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs"
+  ],
+  "before_guards": [
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py",
+        "--root",
+        "/home/qq/chain-closure-7dcacf/bt-source-budget"
+      ],
+      "elapsed_seconds": 0.5772634260356426,
+      "exit_code": 2,
+      "label": "current-source-before-rebind",
+      "stderr_sha256": "5890d4d8123ece55cf4342454e33701853e00fe13fbe3825141b5a8ecbceb4fc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.08754045376554132,
+      "exit_code": 1,
+      "label": "inventory-before-refresh",
+      "stderr_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_blob_map_sha256": "8e3ba23de44986ed5fd16faaa81db0364b6f401f5c43ae7b55fb0228b3d89a21",
+  "frozen_inputs_unchanged": true,
+  "map_sha256": "7c604764f3dbf2a6fa781a9b8199d3688a4c2fb442165d9ce0f67bf1e18c4c3c",
+  "native_tested_rust_unchanged": true,
+  "qualification_unchanged": true,
+  "refresh": {
+    "argv": [
+      "python3",
+      "scripts/refresh_distributed_source_inventory.py"
+    ],
+    "elapsed_seconds": 0.05917386105284095,
+    "exit_code": 0,
+    "label": "inventory-refresh",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+  },
+  "schema": "trnm-bt-source-work-current-rebind-v1",
+  "updated_current_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ]
+}

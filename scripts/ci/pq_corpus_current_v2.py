@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "1f6f1760665a77ba7d39ce008b3491dd5641942362f5ab1293c0440f7be75ede"
-EXPECTED_CURRENT_BLOBS_SHA256 = "e1a4c5155801fcad52ce02e30963acf0b40867760529b446e40d2cb8e6a29ad6"
+EXPECTED_MAP_SHA256 = "7c604764f3dbf2a6fa781a9b8199d3688a4c2fb442165d9ce0f67bf1e18c4c3c"
+EXPECTED_CURRENT_BLOBS_SHA256 = "8e3ba23de44986ed5fd16faaa81db0364b6f401f5c43ae7b55fb0228b3d89a21"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -82,6 +82,9 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/Cargo.toml",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
     "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
@@ -128,6 +131,11 @@ EXPECTED_ADDED_PATHS = frozenset((
     "scripts/test_pon_history_kernel_cpu_observation.py",
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
     "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
