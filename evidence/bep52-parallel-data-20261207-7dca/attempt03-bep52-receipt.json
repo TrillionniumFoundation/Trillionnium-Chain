@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52",
+    "--",
+    "--test-threads=1"
+  ],
+  "start_unix_seconds": 1796653813.0534341,
+  "end_unix_seconds": 1796653844.7637067,
+  "exit_code": 0,
+  "timeout": null,
+  "stdout_sha256": "44a20da1520b6a17b2bcee8da1f6de62ef2320cc0aeada7984f9a012c0e02898",
+  "test_summaries": [
+    [
+      "ok",
+      "115",
+      "0",
+      "0"
+    ]
+  ],
+  "stderr_sha256": "1a146846d9ccd90d674bbb75b45257d8b7ee18b05478f33b4b2ce91a74ba4126"
+}

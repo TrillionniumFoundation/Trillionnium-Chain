@@ -1,0 +1,81 @@
+{
+  "records": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "start_unix_seconds": 1796653439.2968822,
+      "end_unix_seconds": 1796653439.329182,
+      "exit_code": 0,
+      "timeout": null,
+      "stdout_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811",
+      "test_summaries": [],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all"
+      ],
+      "start_unix_seconds": 1796653439.3297224,
+      "end_unix_seconds": 1796653448.2079372,
+      "exit_code": 0,
+      "timeout": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_summaries": [],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52",
+        "--",
+        "--test-threads=1"
+      ],
+      "start_unix_seconds": 1796653448.9526212,
+      "end_unix_seconds": 1796653505.2989504,
+      "exit_code": 0,
+      "timeout": null,
+      "stdout_sha256": "8802e41ba3d10a84f34c8df7be1f081f95ba07a373b3e56de4c8c58bbabd1fa7",
+      "test_summaries": [
+        [
+          "ok",
+          "113",
+          "0",
+          "0"
+        ]
+      ],
+      "stderr_sha256": "0795dcce96b8a56ae662ce4f4ca26d5baf68d08f5fe257c50280f8560599a568"
+    }
+  ],
+  "source": {
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": "064110049d278b0aeded402590cdcd9e54b8ae0b400952caef939c033726328a",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs": "323be2a2862d4cc516219ebc1888fa2821d755a83084994adebf54c233cac5da",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs": "726e4ebc1d1533bd0311784a7fd5043d42e87d83f74b5da1bbb215cb075b09d9",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": "4b5b3d57767fcf9c0fd1e11929ecfe71e63b61847474792c140ad003ca944e01",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs": "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs": "343554dac8dff500877aa1d22e4e43378050c9d4e47d510e644d06b64fcbea3e",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs": "c3c56e131a5ab0bf4db903af27bc448fcbe45f54f7f8c610c5e55c6fcf45e149",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": "665b25cef046f7a8e1b24a97f6842cbfab5a7c29c1d6d465724a44a62ddf034e",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": "20ef097201cba9ebaf138493d3a2327e7a00db935792fc16ae391b1290de14e6",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs": "15a0c52cab4dbae3316c8e7ede9f22e201f8351a26339b14d156f4cb2da71952",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "325261a2c2991f3f4381d2749f36df77b0bd8153b56c9466177f65cd0f92b7bf",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "f768c3783da28de67b6d17f7d54f55a2a40814c0db204962ab99a39c8c21f86a"
+  },
+  "cloud_execution_claimed": false
+}

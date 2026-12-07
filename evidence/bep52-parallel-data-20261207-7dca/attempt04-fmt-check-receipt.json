@@ -1,0 +1,20 @@
+{
+  "label": "attempt04-fmt-check",
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "fmt",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "start_unix_seconds": 1796654894.1023238,
+  "end_unix_seconds": 1796654901.7780507,
+  "exit_code": 0,
+  "timeout": null,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_summaries": [],
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

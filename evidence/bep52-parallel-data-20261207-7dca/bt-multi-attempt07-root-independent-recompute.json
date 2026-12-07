@@ -1,0 +1,628 @@
+{
+  "checks": [
+    "raw identity",
+    "16 source identities",
+    "unique complete preregistered matrix",
+    "goodput arithmetic",
+    "all 16 summary group statistics",
+    "every source state transition and operation identity",
+    "no budget replenishment across rows",
+    "source/client wire byte equality",
+    "final source snapshots and per-peer budget ceilings"
+  ],
+  "expected_cells": 48,
+  "groups": [
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 85.053102,
+          "median": 73.211647,
+          "minimum": 69.705796
+        },
+        "complete_wall_ms": {
+          "maximum": 10922.44382,
+          "median": 10765.041008,
+          "minimum": 10747.407146
+        },
+        "goodput_mib_s": {
+          "maximum": 0.74436558430537,
+          "median": 0.743146263358851,
+          "minimum": 0.7324368183383341
+        },
+        "process_cpu_ms": {
+          "maximum": 400.069835,
+          "median": 321.268365,
+          "minimum": 304.711712
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 81.232859,
+          "median": 67.560605,
+          "minimum": 65.294378
+        }
+      },
+      "mode": "legacy_w1",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 80.922413,
+          "median": 80.198799,
+          "minimum": 65.79358
+        },
+        "complete_wall_ms": {
+          "maximum": 10882.943738,
+          "median": 10860.02932,
+          "minimum": 10712.115963
+        },
+        "goodput_mib_s": {
+          "maximum": 0.746817904850196,
+          "median": 0.736646261651161,
+          "minimum": 0.7350952272284916
+        },
+        "process_cpu_ms": {
+          "maximum": 381.206697,
+          "median": 373.819839,
+          "minimum": 280.377363
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 84.158958,
+          "median": 79.895989,
+          "minimum": 65.731454
+        }
+      },
+      "mode": "legacy_w1",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 42.069278,
+          "median": 40.974908,
+          "minimum": 39.869687
+        },
+        "complete_wall_ms": {
+          "maximum": 1425.854067,
+          "median": 1424.770327,
+          "minimum": 1421.120672
+        },
+        "goodput_mib_s": {
+          "maximum": 5.6293600942003605,
+          "median": 5.614940070267199,
+          "minimum": 5.610672357818509
+        },
+        "process_cpu_ms": {
+          "maximum": 103.728784,
+          "median": 101.388167,
+          "minimum": 101.22937
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 38.493336,
+          "median": 37.052623,
+          "minimum": 35.66888
+        }
+      },
+      "mode": "window_w8",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 43.646467,
+          "median": 43.608522,
+          "minimum": 38.389504
+        },
+        "complete_wall_ms": {
+          "maximum": 1450.427658,
+          "median": 1448.786384,
+          "minimum": 1411.86643
+        },
+        "goodput_mib_s": {
+          "maximum": 5.666258386779549,
+          "median": 5.521863049204361,
+          "minimum": 5.515614622952812
+        },
+        "process_cpu_ms": {
+          "maximum": 120.895961,
+          "median": 116.747419,
+          "minimum": 93.635488
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 40.746281,
+          "median": 39.47472,
+          "minimum": 37.539709
+        }
+      },
+      "mode": "window_w8",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 41.802537,
+          "median": 39.10774,
+          "minimum": 37.353984
+        },
+        "complete_wall_ms": {
+          "maximum": 317.447167,
+          "median": 310.538937,
+          "minimum": 297.194077
+        },
+        "goodput_mib_s": {
+          "maximum": 26.918436870462934,
+          "median": 25.76166479245725,
+          "minimum": 25.201043926783573
+        },
+        "process_cpu_ms": {
+          "maximum": 97.412508,
+          "median": 90.616529,
+          "minimum": 83.659838
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 34.382501,
+          "median": 34.247834,
+          "minimum": 33.193203
+        }
+      },
+      "mode": "window_w64",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 42.158039,
+          "median": 40.336865,
+          "minimum": 38.726055
+        },
+        "complete_wall_ms": {
+          "maximum": 328.808649,
+          "median": 318.760567,
+          "minimum": 318.559723
+        },
+        "goodput_mib_s": {
+          "maximum": 25.113030375155116,
+          "median": 25.097207208820155,
+          "minimum": 24.330260242029095
+        },
+        "process_cpu_ms": {
+          "maximum": 98.541887,
+          "median": 97.099948,
+          "minimum": 84.52259
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 37.154884,
+          "median": 34.158673,
+          "minimum": 33.046431
+        }
+      },
+      "mode": "window_w64",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 36.375086,
+          "median": 35.655166,
+          "minimum": 35.228575
+        },
+        "complete_wall_ms": {
+          "maximum": 273.160857,
+          "median": 269.433325,
+          "minimum": 266.146884
+        },
+        "goodput_mib_s": {
+          "maximum": 30.058589752266275,
+          "median": 29.691946977976833,
+          "minimum": 29.286772958103587
+        },
+        "process_cpu_ms": {
+          "maximum": 105.687793,
+          "median": 100.27871,
+          "minimum": 98.223037
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 51.358574,
+          "median": 50.650385,
+          "minimum": 49.540361
+        }
+      },
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 38.750055,
+          "median": 38.510656,
+          "minimum": 38.182677
+        },
+        "complete_wall_ms": {
+          "maximum": 278.782433,
+          "median": 273.557149,
+          "minimum": 271.290551
+        },
+        "goodput_mib_s": {
+          "maximum": 29.488679095203725,
+          "median": 29.244346306592046,
+          "minimum": 28.696212720117842
+        },
+        "process_cpu_ms": {
+          "maximum": 107.721226,
+          "median": 103.921836,
+          "minimum": 101.262864
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 52.267858,
+          "median": 50.12899,
+          "minimum": 49.281491
+        }
+      },
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_mib": 8,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 302.808529,
+          "median": 251.718729,
+          "minimum": 248.581697
+        },
+        "complete_wall_ms": {
+          "maximum": 42954.846615,
+          "median": 42412.433136,
+          "minimum": 42381.056482
+        },
+        "goodput_mib_s": {
+          "maximum": 0.7550543251226165,
+          "median": 0.7544957370728669,
+          "minimum": 0.7449683218942161
+        },
+        "process_cpu_ms": {
+          "maximum": 1294.572228,
+          "median": 979.090652,
+          "minimum": 938.48639
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 276.216049,
+          "median": 230.980677,
+          "minimum": 223.321467
+        }
+      },
+      "mode": "legacy_w1",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 255.205893,
+          "median": 213.803281,
+          "minimum": 181.944955
+        },
+        "complete_wall_ms": {
+          "maximum": 42395.778483,
+          "median": 41984.615723,
+          "minimum": 41729.396819
+        },
+        "goodput_mib_s": {
+          "maximum": 0.7668454959653271,
+          "median": 0.7621839440218997,
+          "minimum": 0.7547921313163636
+        },
+        "process_cpu_ms": {
+          "maximum": 992.221271,
+          "median": 728.268594,
+          "minimum": 525.707122
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 239.635089,
+          "median": 195.919507,
+          "minimum": 164.362051
+        }
+      },
+      "mode": "legacy_w1",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 176.587715,
+          "median": 175.827944,
+          "minimum": 165.920417
+        },
+        "complete_wall_ms": {
+          "maximum": 5689.958863,
+          "median": 5624.097615,
+          "minimum": 5545.427452
+        },
+        "goodput_mib_s": {
+          "maximum": 5.770519996336614,
+          "median": 5.689801669631938,
+          "minimum": 5.6239422411444595
+        },
+        "process_cpu_ms": {
+          "maximum": 477.901247,
+          "median": 468.656622,
+          "minimum": 405.427911
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 160.008261,
+          "median": 156.836652,
+          "minimum": 145.905519
+        }
+      },
+      "mode": "window_w8",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 174.433897,
+          "median": 161.644762,
+          "minimum": 160.377088
+        },
+        "complete_wall_ms": {
+          "maximum": 5638.381646,
+          "median": 5508.088951,
+          "minimum": 5483.558245
+        },
+        "goodput_mib_s": {
+          "maximum": 5.835626899591727,
+          "median": 5.809637477657357,
+          "minimum": 5.675387373378946
+        },
+        "process_cpu_ms": {
+          "maximum": 471.763026,
+          "median": 372.369679,
+          "minimum": 357.774175
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 159.427458,
+          "median": 145.471646,
+          "minimum": 137.094483
+        }
+      },
+      "mode": "window_w8",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 180.216067,
+          "median": 162.167036,
+          "minimum": 161.71681
+        },
+        "complete_wall_ms": {
+          "maximum": 1155.648001,
+          "median": 1118.115943,
+          "minimum": 1105.791868
+        },
+        "goodput_mib_s": {
+          "maximum": 28.938538007045643,
+          "median": 28.61957223697328,
+          "minimum": 27.690092460948236
+        },
+        "process_cpu_ms": {
+          "maximum": 390.702683,
+          "median": 360.564768,
+          "minimum": 355.515105
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 143.208197,
+          "median": 134.470438,
+          "minimum": 134.187688
+        }
+      },
+      "mode": "window_w64",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 182.255014,
+          "median": 162.757481,
+          "minimum": 157.430467
+        },
+        "complete_wall_ms": {
+          "maximum": 1161.22644,
+          "median": 1125.84202,
+          "minimum": 1110.918878
+        },
+        "goodput_mib_s": {
+          "maximum": 28.804983544442024,
+          "median": 28.42317077488367,
+          "minimum": 27.55707147005712
+        },
+        "process_cpu_ms": {
+          "maximum": 405.528212,
+          "median": 362.394923,
+          "minimum": 344.991522
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 147.632035,
+          "median": 135.61458,
+          "minimum": 132.253624
+        }
+      },
+      "mode": "window_w64",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": true
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 144.781074,
+          "median": 144.03634,
+          "minimum": 140.303883
+        },
+        "complete_wall_ms": {
+          "maximum": 768.95537,
+          "median": 768.059037,
+          "minimum": 748.895539
+        },
+        "goodput_mib_s": {
+          "maximum": 42.72959088891034,
+          "median": 41.66346395062337,
+          "minimum": 41.61489892449805
+        },
+        "process_cpu_ms": {
+          "maximum": 395.87929,
+          "median": 390.907005,
+          "minimum": 363.669275
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 195.6136,
+          "median": 194.411115,
+          "minimum": 187.210766
+        }
+      },
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": false
+    },
+    {
+      "metrics": {
+        "client_thread_cpu_ms": {
+          "maximum": 149.422315,
+          "median": 148.96119,
+          "minimum": 140.414704
+        },
+        "complete_wall_ms": {
+          "maximum": 784.409429,
+          "median": 771.582413,
+          "minimum": 759.124786
+        },
+        "goodput_mib_s": {
+          "maximum": 42.15380737153272,
+          "median": 41.47321071715511,
+          "minimum": 40.795022110831866
+        },
+        "process_cpu_ms": {
+          "maximum": 401.889657,
+          "median": 395.82992,
+          "minimum": 395.459157
+        },
+        "source_thread_cpu_sum_ms": {
+          "maximum": 208.45774,
+          "median": 200.69705,
+          "minimum": 196.808688
+        }
+      },
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_mib": 32,
+      "source_budget_on": true
+    }
+  ],
+  "limits": [
+    "Receipt claims are checked, not independently re-executed.",
+    "Only the supplied raw and receipts establish this local observation.",
+    "No independent host, administrator, WAN, full model or default activation claim.",
+    "No physical IO, peak RSS or explicitly recorded downloaded_chunks field.",
+    "Final candidate commit and complete build graph remain separate acceptance gates."
+  ],
+  "observed_cells": 48,
+  "observed_failure_cells": 0,
+  "observed_unknown_cells_in_attempt07": 0,
+  "other_attempts": "Not combined; attempt03 retains its unknown terminal outcome.",
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "raw_sha256": "3e57179afabf501026e8ffed98b2a898fe77306f81e4acf4e530aac2418bcb85",
+  "receipt_sha256": "75ac72c991d355f1a36a23a1e6b482a2e795de6f052729aba5f8d3997ff94d52",
+  "schema": "bt-attempt07-independent-recompute-v1",
+  "script_sha256": "0e20f0413dce4597fa580b3faa64dd8d09ce5a8d1a8a259f0da4693722488102",
+  "source_hashes_checked": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "sha256": "5e5b78dc07b8b035d4c2a20c34d324f77508cade35ac78dee176cddc9b9be381"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
+      "sha256": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+      "sha256": "6a516cd0e7d0fe50bac6fc4c1c63ba210892568fe5a0b6aa29c0c4ebe73c3f3a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "sha256": "064110049d278b0aeded402590cdcd9e54b8ae0b400952caef939c033726328a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "sha256": "323be2a2862d4cc516219ebc1888fa2821d755a83084994adebf54c233cac5da"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+      "sha256": "726e4ebc1d1533bd0311784a7fd5043d42e87d83f74b5da1bbb215cb075b09d9"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "sha256": "4b5b3d57767fcf9c0fd1e11929ecfe71e63b61847474792c140ad003ca944e01"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+      "sha256": "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+      "sha256": "343554dac8dff500877aa1d22e4e43378050c9d4e47d510e644d06b64fcbea3e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
+      "sha256": "c3c56e131a5ab0bf4db903af27bc448fcbe45f54f7f8c610c5e55c6fcf45e149"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "sha256": "665b25cef046f7a8e1b24a97f6842cbfab5a7c29c1d6d465724a44a62ddf034e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "sha256": "20ef097201cba9ebaf138493d3a2327e7a00db935792fc16ae391b1290de14e6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
+      "sha256": "15a0c52cab4dbae3316c8e7ede9f22e201f8351a26339b14d156f4cb2da71952"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "sha256": "325261a2c2991f3f4381d2749f36df77b0bd8153b56c9466177f65cd0f92b7bf"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+      "sha256": "f3f8c37ccd03980fe7fc103027a5de92d7f8eb0ded173ddfcdcbb9c8081f4e49"
+    }
+  ],
+  "status": "PASS_EVIDENCE_ARITHMETIC_AND_INTERNAL_ACCOUNTING_ONLY"
+}

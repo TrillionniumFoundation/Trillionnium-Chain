@@ -1,0 +1,693 @@
+{
+  "entries": [
+    {
+      "gzip_bytes": 1057,
+      "gzip_file": "attempt01-bep52.stderr.log.gz",
+      "gzip_sha256": "de0eba0f5f5713eed6f35508bc653cfe6c8eb4605bfc122ea28731ce212b3173",
+      "name": "attempt01-bep52.stderr.log",
+      "uncompressed_bytes": 3189,
+      "uncompressed_sha256": "0795dcce96b8a56ae662ce4f4ca26d5baf68d08f5fe257c50280f8560599a568"
+    },
+    {
+      "gzip_bytes": 3269,
+      "gzip_file": "attempt01-bep52.stdout.log.gz",
+      "gzip_sha256": "a8a3013ddc30307d05714f07e99f96769bfe1fa318bf50e1d5049bc117f0c242",
+      "name": "attempt01-bep52.stdout.log",
+      "uncompressed_bytes": 12850,
+      "uncompressed_sha256": "8802e41ba3d10a84f34c8df7be1f081f95ba07a373b3e56de4c8c58bbabd1fa7"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-format.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-format.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-format.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-format.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt01-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt01-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt01-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt01-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 739,
+      "gzip_file": "attempt02-clippy.stderr.log.gz",
+      "gzip_sha256": "e3a6d0f647f393d57c4f453b888afbfbca1f95fdeae27c9a83489e833d8baba8",
+      "name": "attempt02-clippy.stderr.log",
+      "uncompressed_bytes": 2181,
+      "uncompressed_sha256": "101288016215afbed59e6cb48316d5103d4b612af21f1f972b20a01af04c4f30"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-format.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-format.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-format.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-format.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt02-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt02-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt02-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt02-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 244,
+      "gzip_file": "attempt03-bep52.stderr.log.gz",
+      "gzip_sha256": "3311a05aa1f92c3f88b528c60490879eb328fd36cdbcf1df7a43f07e18ceb6dd",
+      "name": "attempt03-bep52.stderr.log",
+      "uncompressed_bytes": 331,
+      "uncompressed_sha256": "1a146846d9ccd90d674bbb75b45257d8b7ee18b05478f33b4b2ce91a74ba4126"
+    },
+    {
+      "gzip_bytes": 3310,
+      "gzip_file": "attempt03-bep52.stdout.log.gz",
+      "gzip_sha256": "f1fbd1a227ddf682ee81b165bb169eb9135bf171a6d0c3379eb155e67e0a47eb",
+      "name": "attempt03-bep52.stdout.log",
+      "uncompressed_bytes": 13141,
+      "uncompressed_sha256": "44a20da1520b6a17b2bcee8da1f6de62ef2320cc0aeada7984f9a012c0e02898"
+    },
+    {
+      "gzip_bytes": 831,
+      "gzip_file": "attempt03-da-all-targets.stderr.log.gz",
+      "gzip_sha256": "86f5aa26c2646dd2b61b45385b551e65b566f6959ed9a829fb295031d07c5ea6",
+      "name": "attempt03-da-all-targets.stderr.log",
+      "uncompressed_bytes": 3637,
+      "uncompressed_sha256": "6e358a5764706abc1880b0799039b16fa5f793928a2f540d67cd58e7f780b9d5"
+    },
+    {
+      "gzip_bytes": 24907,
+      "gzip_file": "attempt03-da-all-targets.stdout.log.gz",
+      "gzip_sha256": "47411722c364a53cd31be03e8549feefa76cec3bbef55355c5b612cc5914e93c",
+      "name": "attempt03-da-all-targets.stdout.log",
+      "uncompressed_bytes": 118367,
+      "uncompressed_sha256": "81fe9760a34d26b3f07c0748490229abf7391005d4fa1c7929e8ac2a3e923434"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-format.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-format.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-format.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-format.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt03-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt03-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt03-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt03-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 207,
+      "gzip_file": "attempt04-clippy.stderr.log.gz",
+      "gzip_sha256": "64470f2423f5317b1ef5bf32271e17ca0cd5bc3380f551c24ff1885a108ffa13",
+      "name": "attempt04-clippy.stderr.log",
+      "uncompressed_bytes": 451,
+      "uncompressed_sha256": "189040efdc6b20be3e65e80652f25eec721987d97cef8b27e32835670033468e"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 866,
+      "gzip_file": "attempt04-da-all-targets.stderr.log.gz",
+      "gzip_sha256": "7ae9583046e08826d3b5e25be43a0e77244c1d574a68d79244a05a3286798c20",
+      "name": "attempt04-da-all-targets.stderr.log",
+      "uncompressed_bytes": 3883,
+      "uncompressed_sha256": "3979cfc2a38ea85d718d26e0c5bab2017637b586b5424ce4eca903807e65026b"
+    },
+    {
+      "gzip_bytes": 24906,
+      "gzip_file": "attempt04-da-all-targets.stdout.log.gz",
+      "gzip_sha256": "09957c403473f584ff99261c73c32c721f493b4ea4f33394983d84b1212fa353",
+      "name": "attempt04-da-all-targets.stdout.log",
+      "uncompressed_bytes": 118367,
+      "uncompressed_sha256": "5fdd30b6f29a43e0cb09c864e30b79fa27d5777ce9773f23462d6a508cfb4ff0"
+    },
+    {
+      "gzip_bytes": 118,
+      "gzip_file": "attempt04-da-doc.stderr.log.gz",
+      "gzip_sha256": "7120efe6906d0690e1a789f0dc5cecf8f5c5962906063cbfcd75ea7f1ceae7f6",
+      "name": "attempt04-da-doc.stderr.log",
+      "uncompressed_bytes": 109,
+      "uncompressed_sha256": "79464a05563281d81523eab557576099f404d8f30ef3b40f38869d5d81c9d4db"
+    },
+    {
+      "gzip_bytes": 467,
+      "gzip_file": "attempt04-da-doc.stdout.log.gz",
+      "gzip_sha256": "71579f6fccd7523a7530c260e93280f8aa4d10b7ce29c8010505b8ab78ab7015",
+      "name": "attempt04-da-doc.stdout.log",
+      "uncompressed_bytes": 2102,
+      "uncompressed_sha256": "aae09ff26289c594a0e3a73c088402081dfd40dd6dc4dd0e4d0561820126a90c"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-fmt-check.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-fmt-check.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-fmt-check.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-fmt-check.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-metadata.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-metadata.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 11001,
+      "gzip_file": "attempt04-metadata.stdout.log.gz",
+      "gzip_sha256": "ebc168fa8f409126aa9039b83409e9d72284b416647a0f028e7010ac1278e7df",
+      "name": "attempt04-metadata.stdout.log",
+      "uncompressed_bytes": 189779,
+      "uncompressed_sha256": "5353b906a9293f2a205c35917f956fbb60b8c8b260d89e80f1f1cf549ec2473a"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt04-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt04-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt04-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt04-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 461,
+      "gzip_file": "attempt05-clippy.stderr.log.gz",
+      "gzip_sha256": "54eb3756d6e24bfb30b405ff5a4640b24467eb443539abc72d59e168f8700555",
+      "name": "attempt05-clippy.stderr.log",
+      "uncompressed_bytes": 920,
+      "uncompressed_sha256": "737ac30a871e22b849316761fb2d339e87f404ed9b431a65ae8305a87f6c51a8"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-format.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-format.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-format.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-format.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt05-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt05-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt05-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt05-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 172,
+      "gzip_file": "attempt06-clippy.stderr.log.gz",
+      "gzip_sha256": "8d1739dbceb711aa4af33efe258d2e73ed7e99839462bf6438ca7879c340887a",
+      "name": "attempt06-clippy.stderr.log",
+      "uncompressed_bytes": 204,
+      "uncompressed_sha256": "545f615d6c95c361b78d8b0702cfe1677a66d13eb0d5f60cfeed4f2faec4f470"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt06-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt06-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt06-format.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt06-format.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt06-format.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt06-format.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt06-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt06-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt06-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt06-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 974,
+      "gzip_file": "attempt06-release-build.stderr.log.gz",
+      "gzip_sha256": "152a606eef7b629c91fb089d39417c45467d1cbde7e3cdc72bb0a8df8cae0c9d",
+      "name": "attempt06-release-build.stderr.log",
+      "uncompressed_bytes": 3053,
+      "uncompressed_sha256": "e497a97cbc24a552826cfdcca7b460111b053c1e512b66dba2a8ceabd6dd70af"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt06-release-build.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt06-release-build.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt07-performance.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt07-performance.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 11222,
+      "gzip_file": "attempt07-performance.stdout.jsonl.gz",
+      "gzip_sha256": "daad15fe6956dcc01c3a8d855c73305cd157af2d0b58aa8529b0368eeccab2fe",
+      "name": "attempt07-performance.stdout.jsonl",
+      "uncompressed_bytes": 165139,
+      "uncompressed_sha256": "3e57179afabf501026e8ffed98b2a898fe77306f81e4acf4e530aac2418bcb85"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt07-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt07-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt07-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt07-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 91,
+      "gzip_file": "attempt08-clippy.stderr.log.gz",
+      "gzip_sha256": "4deb5223fe60774e85f4da827d70555d209c7f9d140875ed932c92e4131a7e80",
+      "name": "attempt08-clippy.stderr.log",
+      "uncompressed_bytes": 72,
+      "uncompressed_sha256": "59639588a6f1826f129cbcd121edc07279dab94786f5fa5bde6b3439b2e845cc"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt08-clippy.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt08-clippy.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 836,
+      "gzip_file": "attempt08-da-all-targets.stderr.log.gz",
+      "gzip_sha256": "ba8e6543f027a5e18b01233ec4bb058f76d4bb39c98a8df5f6d3cf12d0893128",
+      "name": "attempt08-da-all-targets.stderr.log",
+      "uncompressed_bytes": 3636,
+      "uncompressed_sha256": "c7be1a4e92932223657a206fbd835f8f9c5e6645564daf7dcb109e6cc4b1df06"
+    },
+    {
+      "gzip_bytes": 24911,
+      "gzip_file": "attempt08-da-all-targets.stdout.log.gz",
+      "gzip_sha256": "a4349133ffe61c5308ae83e419e1b874092077a8b19db0e259e1c377fe5af73f",
+      "name": "attempt08-da-all-targets.stdout.log",
+      "uncompressed_bytes": 118367,
+      "uncompressed_sha256": "0ea7ded89c1e09b4f38b27dde0d9072e898a64d0698e9d14cde3c8a1afd18ef1"
+    },
+    {
+      "gzip_bytes": 118,
+      "gzip_file": "attempt08-da-doc.stderr.log.gz",
+      "gzip_sha256": "1a91b55c4fcb12b666f3df802f2a6c12c390ac825fb80207f4dc189dd4eb9ec9",
+      "name": "attempt08-da-doc.stderr.log",
+      "uncompressed_bytes": 109,
+      "uncompressed_sha256": "83174e0a85c685f8d5d6e97a2dbf8c14338277c717167ae3f791aef094672d40"
+    },
+    {
+      "gzip_bytes": 467,
+      "gzip_file": "attempt08-da-doc.stdout.log.gz",
+      "gzip_sha256": "aa4c0aef9d65cdfcdc8d5907558fc9ecda763068d1a6ffa0d66a8518da9ba054",
+      "name": "attempt08-da-doc.stdout.log",
+      "uncompressed_bytes": 2102,
+      "uncompressed_sha256": "8542e6a07d245987b1a26dc3439c633fb27460072ecfbf483cc82956a8c59293"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt08-fmt-check.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt08-fmt-check.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt08-fmt-check.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt08-fmt-check.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt08-metadata.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt08-metadata.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 11001,
+      "gzip_file": "attempt08-metadata.stdout.log.gz",
+      "gzip_sha256": "ebc168fa8f409126aa9039b83409e9d72284b416647a0f028e7010ac1278e7df",
+      "name": "attempt08-metadata.stdout.log",
+      "uncompressed_bytes": 189779,
+      "uncompressed_sha256": "5353b906a9293f2a205c35917f956fbb60b8c8b260d89e80f1f1cf549ec2473a"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "attempt08-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "attempt08-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "attempt08-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "attempt08-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "current-source-after-rebind.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "current-source-after-rebind.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 2436,
+      "gzip_file": "current-source-after-rebind.stdout.log.gz",
+      "gzip_sha256": "f4c2374877c8655c014f19d88f3a455ae725b8b9707f353a50cd21020fdb16c4",
+      "name": "current-source-after-rebind.stdout.log",
+      "uncompressed_bytes": 9841,
+      "uncompressed_sha256": "d1352f9f54f7687f7a60ff4522854e00b39acd7a19f1181e311a3f5a984a46d5"
+    },
+    {
+      "gzip_bytes": 296,
+      "gzip_file": "current-source-before-rebind.stderr.log.gz",
+      "gzip_sha256": "32c2cc06372711397b6d49879301511f3488a0a0afef8a5209863ccc4f86947b",
+      "name": "current-source-before-rebind.stderr.log",
+      "uncompressed_bytes": 481,
+      "uncompressed_sha256": "5890d4d8123ece55cf4342454e33701853e00fe13fbe3825141b5a8ecbceb4fc"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "current-source-before-rebind.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "current-source-before-rebind.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-after-refresh.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-after-refresh.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 55,
+      "gzip_file": "inventory-after-refresh.stdout.log.gz",
+      "gzip_sha256": "ae4b3dff72002a6d1723756a5f6fb9d24fa7e0307930b3f9138fff57129632bc",
+      "name": "inventory-after-refresh.stdout.log",
+      "uncompressed_bytes": 35,
+      "uncompressed_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "gzip_bytes": 83,
+      "gzip_file": "inventory-before-refresh.stderr.log.gz",
+      "gzip_sha256": "3b30fbcc5356b340173b90f632039e28a827e5cf2643a762329c3fd05a076c0e",
+      "name": "inventory-before-refresh.stderr.log",
+      "uncompressed_bytes": 76,
+      "uncompressed_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-before-refresh.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-before-refresh.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "inventory-refresh.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "inventory-refresh.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 55,
+      "gzip_file": "inventory-refresh.stdout.log.gz",
+      "gzip_sha256": "ae4b3dff72002a6d1723756a5f6fb9d24fa7e0307930b3f9138fff57129632bc",
+      "name": "inventory-refresh.stdout.log",
+      "uncompressed_bytes": 35,
+      "uncompressed_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "gzip_bytes": 497,
+      "gzip_file": "negative-current-source.stderr.log.gz",
+      "gzip_sha256": "faf30915f3c436a00265ced0bec1bf578133125ca8c0e87f911aa39bd5947dfa",
+      "name": "negative-current-source.stderr.log",
+      "uncompressed_bytes": 2599,
+      "uncompressed_sha256": "65326e5671a4f3d3bc1286ce271f76b9fd2c4393b1c7f4eceb025768d0c7621f"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "negative-current-source.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "negative-current-source.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 2458,
+      "gzip_file": "negative-frozen-source.stderr.log.gz",
+      "gzip_sha256": "e1af5c41be20d8dfa725dbf4ca44170b5d23be25462e0dccb30ba784d3c9d556",
+      "name": "negative-frozen-source.stderr.log",
+      "uncompressed_bytes": 19042,
+      "uncompressed_sha256": "70241b04a7405b9cef4dfe5ab590da77d74ad476beafb911111a12185f62eca8"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "negative-frozen-source.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "negative-frozen-source.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 1148,
+      "gzip_file": "negative-git-source.stderr.log.gz",
+      "gzip_sha256": "e0008583e24d2126f46902ac443e4715a106832d3c2f2fe7076813b9ed6b896b",
+      "name": "negative-git-source.stderr.log",
+      "uncompressed_bytes": 7102,
+      "uncompressed_sha256": "99fd6667b428a1a24774b4d71fd90d2e6d3228877b509e5c157aa90d47dfb44c"
+    },
+    {
+      "gzip_bytes": 151,
+      "gzip_file": "negative-git-source.stdout.log.gz",
+      "gzip_sha256": "561f5c24fd71b263437494671d1c422c8b48ed41fd1524a90ed37f9ddbb509b8",
+      "name": "negative-git-source.stdout.log",
+      "uncompressed_bytes": 484,
+      "uncompressed_sha256": "38c5312ffb88fd7153704c99b436d0d3023dd5e5609cda64dd91f0926b1d6d17"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "post-inventory-fmt.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "post-inventory-fmt.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "post-inventory-fmt.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "post-inventory-fmt.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "review-preflight.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "review-preflight.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 155,
+      "gzip_file": "review-preflight.stdout.log.gz",
+      "gzip_sha256": "d78cb4dd0fd509d6479c3ba8dc44f0e743177c2c394d7b6036d3b5cdf4f25094",
+      "name": "review-preflight.stdout.log",
+      "uncompressed_bytes": 168,
+      "uncompressed_sha256": "47e311789434872f7a18c8e735fc9393a3154f54107af2d0e6e81f28bcb82811"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "source-diff-check.stderr.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "source-diff-check.stderr.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gzip_bytes": 20,
+      "gzip_file": "source-diff-check.stdout.log.gz",
+      "gzip_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "name": "source-diff-check.stdout.log",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "implementation_patch": {
+    "gzip_file": "implementation-parallel-v1.patch.gz",
+    "gzip_sha256": "bd3473fa8342cc6967e722d7a1d11bbeca6678ca6d5b582bd50156667846a2ab",
+    "original_bytes": 102012,
+    "original_sha256": "b64815b4c1b7a83591d89768379dc7649cb6b12b5bd16725af68590bb7996244"
+  },
+  "original_bytes_preserved": true,
+  "retained_empty_partial_receipts": [
+    {
+      "bytes": 0,
+      "original_name": "attempt03-da-all-targets-receipt.json",
+      "retained_file": "attempt03-da-all-targets-receipt.json.empty",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_result": "unknown"
+    }
+  ],
+  "schema": "trnm-bt-parallel-lossless-logs-v1"
+}

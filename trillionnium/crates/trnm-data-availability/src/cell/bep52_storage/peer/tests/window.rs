@@ -1,6 +1,8 @@
 //! Real native TCP controls for the explicit bounded request window.
 use super::*;
 
+mod parallel_controls;
+
 fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {
     CellBep52StorageRequestWindowV1::new(maximum).unwrap()
 }

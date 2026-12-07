@@ -1,0 +1,25 @@
+{
+  "label": "attempt05-clippy",
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "start_unix_seconds": 1796655232.468659,
+  "end_unix_seconds": 1796655232.6832108,
+  "exit_code": 101,
+  "timeout": null,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "737ac30a871e22b849316761fb2d339e87f404ed9b431a65ae8305a87f6c51a8"
+}

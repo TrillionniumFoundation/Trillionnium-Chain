@@ -1,0 +1,20 @@
+{
+  "distinct_rows": 48,
+  "final_sources": 4,
+  "independent_ledger_checks": [
+    "all pre-registered mode/arm/repeat tuples distinct",
+    "constant payload and manifest identity per size",
+    "goodput recalculated from complete wall time",
+    "two suppliers in every two-peer row",
+    "same operation id per persistent owner",
+    "every next network/work before equals prior after",
+    "connections/counters monotonic and within original per-owner caps",
+    "CPU/read/hash/load deltas equal retained cumulative changes",
+    "no source owner refusal or CPU-clock fault",
+    "final owners exactly match last per-call states"
+  ],
+  "inference_limit": "checks self-recorded counters and observed original content/wire gates; not an independent OS attestation or proof of globally enforced quota",
+  "raw_stdout_sha256": "3e57179afabf501026e8ffed98b2a898fe77306f81e4acf4e530aac2418bcb85",
+  "schema": "trnm-bt-performance-immutable-ledger-audit-v1",
+  "status": "PASS"
+}

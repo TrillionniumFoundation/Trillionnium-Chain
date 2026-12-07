@@ -1,0 +1,30 @@
+{
+  "label": "attempt08-da-doc",
+  "argv": [
+    "/home/qq/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--doc",
+    "--all-features"
+  ],
+  "start_unix_seconds": 1796656220.5973802,
+  "end_unix_seconds": 1796656221.2118812,
+  "exit_code": 0,
+  "timeout": null,
+  "stdout_sha256": "8542e6a07d245987b1a26dc3439c633fb27460072ecfbf483cc82956a8c59293",
+  "test_summaries": [
+    [
+      "ok",
+      "17",
+      "0",
+      "0"
+    ]
+  ],
+  "stderr_sha256": "83174e0a85c685f8d5d6e97a2dbf8c14338277c717167ae3f791aef094672d40"
+}
