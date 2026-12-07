@@ -236,3 +236,14 @@ WAL 并发写者和合法结构但语义错误的行也经过拒绝控制。
 同一 HIA 调用处理两条记录的交错验证和结算，原 Rust 对照共享 operation、
 全局 anchor、时钟与状态绑定。证明结论是合成的受控输入，未执行证明验证、
 真实付款、持久化或生产切换。
+
+### 第二十批：双记录付款语义和真实两行原子提交
+
+[原生付款语义](../../src/service_settlement/GENERATION_TWO_RECORD_PAYMENT_V2.md)
+在同一原生生命周期内交错核验两条 Payment，检查全局 anchor、operation 和
+付款绑定。受控测试结论不是实际付款、外部证明验证或生产权限。
+
+[两行原子提交](../../platform/generation_sqlite_batch_append_v2/README.md)
+在同一 SQLite 写连接中执行两次 INSERT、一次旧 head 比较后更新和一次 COMMIT。
+独立读连接在提交前只看到旧 head，实际提交中断和冷重开由原 Rust 对照。
+范围仅为实测两行及其 Borsh/链根约束，不宣称一般语义写 owner。

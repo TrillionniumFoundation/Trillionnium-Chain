@@ -60,6 +60,17 @@
   ],
   "components": [
     {
+      "id": "service-settlement/generation-two-record-payment-v2",
+      "node_integration_complete": false,
+      "scope": "Native linked two-record exact lifecycle through two interleavable Payment events, with original anchor, operation, task, subject, provider, gross and credit binding. Trusted test observations only; no actual transfer, durable owner or authority.",
+      "source": "hia/src/service_settlement/generation_two_record_payment_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_payment_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_payment_v2.py"
+      ]
+    },
+    {
       "id": "service-settlement/generation-two-record-verified-settlement-v2",
       "node_integration_complete": false,
       "scope": "Native immutable two-record global prefix, interleaved Verified and Settlement, exact anchored clocks, bindings and globally shared operation collision handling. Qualification uses supplied synthetic proof observations, not proof execution, Payment, durability, or service authority.",
@@ -5901,7 +5912,8 @@
         "service-settlement/generation-replay-dispatch-v2",
         "service-settlement/generation-two-record-route-v2",
         "service-settlement/generation-two-record-prefix-v2",
-        "service-settlement/generation-two-record-verified-settlement-v2"
+        "service-settlement/generation-two-record-verified-settlement-v2",
+        "service-settlement/generation-two-record-payment-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
@@ -8341,6 +8353,19 @@
       "tests": [
         "hia/platform/generation_sqlite_two_record_prefix_v2/fixture_host.py",
         "hia/tests/test_settlement_generation_sqlite_two_record_prefix_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-batch-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual qualification-only two-event atomic SQLite append: checked Borsh and linked roots, same writable handle, two INSERTs, one old-head CAS and COMMIT; original Rust cold checkpoints. Not a generalized semantic or durable Node owner.",
+      "sources": [
+        "hia/platform/generation_sqlite_batch_append_v2/append.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_batch_append_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_batch_append_v2.py"
       ]
     }
   ],
