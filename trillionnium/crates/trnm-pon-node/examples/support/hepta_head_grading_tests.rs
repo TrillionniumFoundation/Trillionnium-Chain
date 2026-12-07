@@ -433,3 +433,72 @@ fn declared_action_rule_has_stable_ties_and_explicit_abstention() {
     output.logits_q24.clear();
     assert!(selected(&output, &ids).is_err());
 }
+
+#[test]
+fn metadata_panel_identity_matches_original_prediction_without_outcome_fields() {
+    let (pair, request) = ordinary();
+    let identity = admit_panel_identity(&request, sha(&request), &pair, PARENT, CANDIDATE).unwrap();
+    assert_eq!(identity.row_count(), 2);
+    let prediction = predict(&pair, &request);
+    assert_eq!(
+        identity.worker_request_sha256,
+        prediction.worker_request_sha256
+    );
+    assert_eq!(identity.pair, prediction.pair);
+    for (expected, computed) in identity.rows.iter().zip(&prediction.rows) {
+        assert_eq!(expected.panel, computed.panel);
+        assert_eq!(expected.request_id, computed.request_id);
+        assert_eq!(expected.input_digest, computed.input_digest);
+    }
+    let observation = serde_json::to_value(identity).unwrap();
+    assert_eq!(observation["profile"], "trnm-hepta-head-panel-identity-v1");
+    for row in observation["rows"].as_array().unwrap() {
+        for key in [
+            "parent_action_id",
+            "candidate_action_id",
+            "expected_action_id",
+            "correct",
+        ] {
+            assert!(row.get(key).is_none());
+        }
+    }
+    for key in [
+        "prediction",
+        "future_success_count_delta",
+        "useful",
+        "authorized",
+        "settlement",
+    ] {
+        assert!(observation.get(key).is_none());
+    }
+}
+
+#[test]
+fn metadata_admission_still_rejects_panel_identity_aliases_and_duplicate_inputs() {
+    let (pair, request) = ordinary();
+    let mut value: WorkerRequest = serde_json::from_slice(&request).unwrap();
+    value.panels[0].request_ids[0] = "foreign-row".into();
+    let replaced = serde_json::to_vec(&value).unwrap();
+    bad(
+        admit_panel_identity(&replaced, sha(&replaced), &pair, PARENT, CANDIDATE),
+        "DENSE_EVAL_ROW_ORDER",
+    );
+    let (duplicated_pair, duplicated_request) = prepared(vec![0; 14], vec![0; 14]);
+    bad(
+        admit_panel_identity(
+            &duplicated_request,
+            sha(&duplicated_request),
+            &duplicated_pair,
+            PARENT,
+            CANDIDATE,
+        ),
+        "DENSE_EVAL_REPEATED_EFFECTIVE_INPUT",
+    );
+    let mut swapped: WorkerRequest = serde_json::from_slice(&request).unwrap();
+    swapped.panels.swap(0, 1);
+    let swapped = serde_json::to_vec(&swapped).unwrap();
+    bad(
+        admit_panel_identity(&swapped, sha(&swapped), &pair, PARENT, CANDIDATE),
+        "DENSE_EVAL_PANEL_SCHEDULE",
+    );
+}

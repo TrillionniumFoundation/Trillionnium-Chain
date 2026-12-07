@@ -88,6 +88,96 @@ pub struct ReplayReport {
     rows: Vec<ReplayedRow>,
 }
 
+/// Checked pair metadata contains no numerical output or authority. Calling
+/// admission never evaluates a matrix row and cannot certify output bounds.
+#[derive(Clone, Debug, Serialize)]
+pub struct HeadInputMetadata {
+    pub(super) request_id: String,
+    pub(super) input_q24: Vec<i64>,
+}
+#[derive(Clone, Debug, Serialize)]
+pub struct HeadPairMetadata {
+    profile: &'static str,
+    pub(super) contract_sha256: [u8; 32],
+    pub(super) parent_sha256: [u8; 32],
+    pub(super) candidate_sha256: [u8; 32],
+    pub(super) parent_generation: u64,
+    pub(super) candidate_generation: u64,
+    pub(super) parent_binding_digest: [u8; 32],
+    pub(super) candidate_binding_digest: [u8; 32],
+    pub(super) candidate_ids: Vec<String>,
+    pub(super) source_profile_digest: [u8; 32],
+    pub(super) encoder_digest: [u8; 32],
+    pub(super) input_width: usize,
+    pub(super) rows: Vec<HeadInputMetadata>,
+}
+
+/// Data admission only. Private parameters cannot be replaced after validation.
+/// No Deserialize, current owner permission, numerical success or useful-work
+/// eligibility is represented by this type.
+pub struct AdmittedHeadPair {
+    contract: Contract,
+    parent: Head,
+    candidate: Head,
+    contract_sha256: [u8; 32],
+}
+impl AdmittedHeadPair {
+    pub fn metadata(&self) -> HeadPairMetadata {
+        HeadPairMetadata {
+            profile: "trnm-hepta-head-pair-metadata-v1",
+            contract_sha256: self.contract_sha256,
+            parent_sha256: self.contract.parent_sha256,
+            candidate_sha256: self.contract.candidate_sha256,
+            parent_generation: self.parent.generation,
+            candidate_generation: self.candidate.generation,
+            parent_binding_digest: self.contract.parent_binding_digest,
+            candidate_binding_digest: self.contract.candidate_binding_digest,
+            candidate_ids: self.contract.candidate_ids.clone(),
+            source_profile_digest: self.contract.source_profile_digest,
+            encoder_digest: self.parent.encoder_digest,
+            input_width: self.parent.input_width,
+            rows: self
+                .contract
+                .rows
+                .iter()
+                .map(|row| HeadInputMetadata {
+                    request_id: row.request_id.clone(),
+                    input_q24: row.input_q24.clone(),
+                })
+                .collect(),
+        }
+    }
+
+    /// The numerical work is explicit and remains subject to every original
+    /// arithmetic/output invariant. Metadata admission alone does not run this.
+    pub fn evaluate(&self) -> Result<ReplayReport> {
+        let contract = &self.contract;
+        let parent = &self.parent;
+        let candidate = &self.candidate;
+        let rows = contract
+            .rows
+            .iter()
+            .map(|row| {
+                Ok(ReplayedRow {
+                    request_id: row.request_id.clone(),
+                    parent: evaluate(parent, &row.input_q24)?,
+                    candidate: evaluate(candidate, &row.input_q24)?,
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok(ReplayReport {
+            profile: "trnm-hepta-cell-head-pair-replay-v1/result",
+            contract_sha256: self.contract_sha256,
+            parent_sha256: contract.parent_sha256,
+            candidate_sha256: contract.candidate_sha256,
+            parent_binding_digest: contract.parent_binding_digest,
+            candidate_binding_digest: contract.candidate_binding_digest,
+            candidate_ids: contract.candidate_ids.clone(),
+            rows,
+        })
+    }
+}
+
 fn sha(raw: &[u8]) -> [u8; 32] {
     Sha256::digest(raw).into()
 }
@@ -233,17 +323,17 @@ fn evaluate(head: &Head, input: &[i64]) -> Result<NumericalOutput> {
     })
 }
 
-/// Replay an action-only, consecutive-generation pair under frozen identity
+/// Admit an action-only, consecutive-generation pair under frozen identity
 /// coordinates. The contract pin must come from the caller's retained input,
-/// not from the candidate being checked. This verifies content and arithmetic;
+/// not from the candidate being checked. This verifies content and metadata;
 /// it does not prove how training produced the candidate, source consent, a
 /// chain parent, CURRENT, independent utility, checkpoint adoption or FinalUse.
-pub fn replay_pair(
+pub fn admit_pair(
     contract_raw: &[u8],
     retained_contract_sha256: [u8; 32],
     parent_raw: &[u8],
     candidate_raw: &[u8],
-) -> Result<ReplayReport> {
+) -> Result<AdmittedHeadPair> {
     ensure(
         !contract_raw.is_empty()
             && contract_raw.len() <= MAX_BYTES
@@ -307,27 +397,28 @@ pub fn replay_pair(
             "HEAD_INPUT",
         )?;
     }
-    let rows = contract
-        .rows
-        .iter()
-        .map(|row| {
-            Ok(ReplayedRow {
-                request_id: row.request_id.clone(),
-                parent: evaluate(&parent, &row.input_q24)?,
-                candidate: evaluate(&candidate, &row.input_q24)?,
-            })
-        })
-        .collect::<Result<Vec<_>>>()?;
-    Ok(ReplayReport {
-        profile: "trnm-hepta-cell-head-pair-replay-v1/result",
+    Ok(AdmittedHeadPair {
+        contract,
+        parent,
+        candidate,
         contract_sha256: retained_contract_sha256,
-        parent_sha256: contract.parent_sha256,
-        candidate_sha256: contract.candidate_sha256,
-        parent_binding_digest: contract.parent_binding_digest,
-        candidate_binding_digest: contract.candidate_binding_digest,
-        candidate_ids: contract.candidate_ids,
-        rows,
     })
+}
+
+/// Original replay entry and numerical result wire remain unchanged.
+pub fn replay_pair(
+    contract_raw: &[u8],
+    retained_contract_sha256: [u8; 32],
+    parent_raw: &[u8],
+    candidate_raw: &[u8],
+) -> Result<ReplayReport> {
+    admit_pair(
+        contract_raw,
+        retained_contract_sha256,
+        parent_raw,
+        candidate_raw,
+    )?
+    .evaluate()
 }
 
 #[cfg(test)]
