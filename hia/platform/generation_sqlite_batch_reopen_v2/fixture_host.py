@@ -1,4 +1,4 @@
-"""Qualification-only physical transport for one disposable two-event M12 CAS and fresh read.."""
+"""Qualification-only physical transport for one disposable two-event M12 CAS and fresh read."""
 import ctypes
 import json
 import os
@@ -16,7 +16,8 @@ EXTENT = 65536
 def run_native(module, provider, provider_sha, directory, db, frames, *, cut_after=None, perturb=None):
     """Return actual native status and transcript, without host-selected SQL."""
     if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
-            or not directory.name.startswith("m12-sqlite-batch-reopen-")
+            or not directory.name.startswith(("m12-sqlite-batch-reopen-",
+                                              "m12-sqlite-owner-batch-handoff-"))
             or db.parent != directory):
         raise ValueError("Expected a private disposable SQLite fixture")
     pathname = os.fsencode(db)
