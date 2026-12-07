@@ -198,6 +198,11 @@ def sources():
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_PUBLIC_RESULT.md",
               ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_ROUTE_V2.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_RAW_CAPSULE.md"]
+    paths += [ROOT / "hia/src/service_settlement/GENERATION_TWO_RECORD_PREFIX_V2.md",
+              ROOT / "hia/platform/release_finality_shadow/README.md",
+              ROOT / "hia/platform/release_finality_shadow/bridge.c",
+              ROOT / "hia/platform/release_finality_shadow/build.py",
+              ROOT / "hia/platform/release_finality_shadow/exports.map"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
     # reference; bind its bytes and both pre-existing integer vector corpora.

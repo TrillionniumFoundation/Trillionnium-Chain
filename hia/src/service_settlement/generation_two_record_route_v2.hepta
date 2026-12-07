@@ -1,6 +1,12 @@
 hia-asm.v1 hepta.hia.program.v8 trnm_generation_two_record_route_v2
 fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  rc:u32 = call(r,o,w) {"function":"g2_route"}
+  ret(rc)
+end
+
+fn g2_route(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
   n:usize = buffer.len(r)
   min:usize = const() {"value":2504}
   max:usize = const() {"value":3528}

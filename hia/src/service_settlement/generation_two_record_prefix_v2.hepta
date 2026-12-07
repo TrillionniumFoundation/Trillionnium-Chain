@@ -1,0 +1,324 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_two_record_prefix_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  low:usize = const() {"value":2604}
+  high:usize = const() {"value":3628}
+  lo:bool = compare.ge(n,low)
+  hi:bool = compare.le(n,high)
+  valid:bool = bool.and(lo,hi)
+  branch valid shape(r,o,w,n) malformed()
+block shape(sr:readbuf,so:mutbuf,sw:mutbuf,sn:usize)
+  apos:usize = const() {"value":100}
+  bpos:usize = const() {"value":104}
+  a:u64 = call(sr,apos) {"function":"gev2_read_u32"}
+  b:u64 = call(sr,bpos) {"function":"gev2_read_u32"}
+  minb:u64 = const() {"value":133}
+  maxb:u64 = const() {"value":645}
+  alo:bool = compare.ge(a,minb)
+  ahi:bool = compare.le(a,maxb)
+  blo:bool = compare.ge(b,minb)
+  bhi:bool = compare.le(b,maxb)
+  aok:bool = bool.and(alo,ahi)
+  bok:bool = bool.and(blo,bhi)
+  both:bool = bool.and(aok,bok)
+  fixed:u64 = const() {"value":2338}
+  pair:u64 = int.add.wrap(a,b)
+  wanted:u64 = int.add.wrap(pair,fixed)
+  actual:u64 = int.cast(sn) {"mode":"wrap"}
+  exact:bool = compare.eq(wanted,actual)
+  shape_ok:bool = bool.and(both,exact)
+  branch shape_ok capacity(sr,so,sw,sn) malformed()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cn:usize)
+  out_n:usize = buffer.len(co)
+  work_n:usize = buffer.len(cw)
+  min_o:usize = const() {"value":66}
+  min_w:usize = const() {"value":1264}
+  out_ok:bool = compare.ge(out_n,min_o)
+  work_ok:bool = compare.ge(work_n,min_w)
+  room:bool = bool.and(out_ok,work_ok)
+  branch room allocate(cr,co,cw,cn) short()
+block allocate(ar:readbuf,ao:mutbuf,aw:mutbuf,an:usize)
+  state_n:usize = const() {"value":514}
+  state:buffer,have:bool = buffer.try_new(state_n)
+  branch have precheck(ar,ao,aw,an,state) oom(state)
+block precheck(pr:readbuf,po:mutbuf,pw:mutbuf,pn:usize,ps:buffer)
+  state_view:mutbuf = borrow.mut(ps)
+  clear_at:usize = const() {"value":0}
+  clear_n:usize = const() {"value":514}
+  clear_val:u8 = const() {"value":0}
+  _ = buffer.fill_range(state_view,clear_at,clear_n,clear_val)
+  prefix_code:u32 = call(pr,pw,state_view) {"function":"gtp_prefix"}
+  _ = loan.end(state_view)
+  _ = owner.drop(ps)
+  okay:u32 = const() {"value":0}
+  good:bool = compare.eq(prefix_code,okay)
+  branch good route_allocate(pr,po,pw,pn) refuse(prefix_code)
+block route_allocate(rr:readbuf,ro:mutbuf,rw:mutbuf,rn:usize)
+  cfg_bytes:usize = const() {"value":100}
+  route_n:usize = int.sub.wrap(rn,cfg_bytes)
+  route_owner:buffer,got_route:bool = buffer.try_new(route_n)
+  branch got_route route(rr,ro,rw,route_n,route_owner) oom(route_owner)
+block route(tr:readbuf,to:mutbuf,tw:mutbuf,tn:usize,tx:buffer)
+  frame:mutbuf = borrow.mut(tx)
+  route_at:usize = const() {"value":100}
+  route_zero:usize = const() {"value":0}
+  _ = buffer.copy_range(frame,tr,route_zero,route_at,tn)
+  _ = loan.end(frame)
+  route_in:readbuf = borrow.read(tx)
+  route_rc:u32 = call(route_in,to,tw) {"function":"g2_route"}
+  _ = loan.end(route_in)
+  _ = owner.drop(tx)
+  ret(route_rc)
+block refuse(frc:u32)
+  ret(frc)
+block malformed()
+  bad_rc:u32 = const() {"value":101}
+  ret(bad_rc)
+block short()
+  small_rc:u32 = const() {"value":102}
+  ret(small_rc)
+block oom(x:buffer)
+  _ = owner.drop(x)
+  oom_rc:u32 = const() {"value":103}
+  ret(oom_rc)
+end
+
+fn gtp_prefix(r:readbuf,w:mutbuf,s:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,s:mutbuf)
+  prep0:usize = const() {"value":108}
+  first:bool = const() {"value":false}
+  rc0:u32 = call(r,w,s,prep0,first) {"function":"gtp_prepare"}
+  zero0:u32 = const() {"value":0}
+  okay0:bool = compare.eq(rc0,zero0)
+  branch okay0 prep_two(r,w,s) reject(rc0)
+block prep_two(pr:readbuf,pw:mutbuf,ps:mutbuf)
+  prep1:usize = const() {"value":974}
+  second:bool = const() {"value":true}
+  rc1:u32 = call(pr,pw,ps,prep1,second) {"function":"gtp_prepare"}
+  zero1:u32 = const() {"value":0}
+  okay1:bool = compare.eq(rc1,zero1)
+  branch okay1 intent_one(pr,pw,ps) reject(rc1)
+block intent_one(ir:readbuf,iw:mutbuf,is:mutbuf)
+  pos_i:usize = const() {"value":1840}
+  early:bool = const() {"value":false}
+  irc:u32 = call(ir,iw,is,pos_i,early) {"function":"gtp_intent"}
+  iz:u32 = const() {"value":0}
+  okay_i:bool = compare.eq(irc,iz)
+  branch okay_i intent_two(ir,iw,is) reject(irc)
+block intent_two(jr:readbuf,jw:mutbuf,js:mutbuf)
+  pos_j:usize = const() {"value":2089}
+  late:bool = const() {"value":true}
+  jrc:u32 = call(jr,jw,js,pos_j,late) {"function":"gtp_intent"}
+  ret(jrc)
+block reject(rrc:u32)
+  ret(rrc)
+end
+
+fn gtp_prepare(r:readbuf,w:mutbuf,s:mutbuf,pos:usize,second:bool) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,s:mutbuf,pos:usize,second:bool)
+  first_n:usize = const() {"value":1147}
+  last_n:usize = const() {"value":1211}
+  size:usize = select(second,last_n,first_n)
+  alloc_in:buffer,got_in:bool = buffer.try_new(size)
+  branch got_in out_alloc(r,w,s,pos,second,alloc_in) oom1(alloc_in)
+block out_alloc(lr:readbuf,lw:mutbuf,ls:mutbuf,l_pos:usize,l_second:bool,li:buffer)
+  out_size:usize = const() {"value":240}
+  alloc_out:buffer,got_out:bool = buffer.try_new(out_size)
+  branch got_out fill(lr,lw,ls,l_pos,l_second,li,alloc_out) oom2(li,alloc_out)
+block fill(fr:readbuf,fw:mutbuf,fs:mutbuf,f_pos:usize,f_second:bool,fi:buffer,fo:buffer)
+  arg:mutbuf = borrow.mut(fi)
+  pa:usize = const() {"value":0}
+  pbytes:usize = const() {"value":866}
+  cfg_n:usize = const() {"value":100}
+  presence:usize = const() {"value":966}
+  prior_at:u64 = const() {"value":967}
+  prior_w:u64 = const() {"value":176}
+  roster_at:u64 = const() {"value":1147}
+  roster_old:u64 = const() {"value":176}
+  roster_n:u64 = const() {"value":64}
+  _ = buffer.copy_range(arg,fr,pa,f_pos,pbytes)
+  _ = buffer.copy_range(arg,fr,pbytes,pa,cfg_n)
+  hp:u8 = const() {"value":1}
+  hn:u8 = const() {"value":0}
+  has:u8 = select(f_second,hp,hn)
+  _ = buffer.store(arg,presence,has)
+  countoffs:usize = const() {"value":1143}
+  count1:usize = const() {"value":1}
+  count0:usize = const() {"value":0}
+  count:usize = select(f_second,count1,count0)
+  _c:usize = call(arg,countoffs,count) {"function":"grl_put32"}
+  z64:u64 = const() {"value":0}
+  prior_n:u64 = select(f_second,prior_w,z64)
+  roster_count:u64 = select(f_second,roster_n,z64)
+  _a:u64 = call(fs,z64,arg,prior_at,prior_n) {"function":"cp_wout"}
+  _r:u64 = call(fs,roster_old,arg,roster_at,roster_count) {"function":"cp_wout"}
+
+  _ = loan.end(arg)
+  in_read:readbuf = borrow.read(fi)
+  out_mut:mutbuf = borrow.mut(fo)
+  rc:u32 = call(in_read,out_mut,fw) {"function":"grp_prepare"}
+  _ = loan.end(out_mut)
+  _ = loan.end(in_read)
+  _ = owner.drop(fi)
+  none:u32 = const() {"value":0}
+  good:bool = compare.eq(rc,none)
+  branch good save(fr,fs,f_pos,f_second,fo) reject(fo,rc)
+block save(sr:readbuf,ss:mutbuf,sp:usize,ssecond:bool,sout:buffer)
+  view:readbuf = borrow.read(sout)
+  zero_s:u64 = const() {"value":0}
+  beg0:u64 = const() {"value":176}
+  beg1:u64 = const() {"value":329}
+  header_w:u64 = const() {"value":64}
+  anchor_at_s:u64 = const() {"value":64}
+  anchor_len_s:u64 = const() {"value":176}
+  clock_add:u64 = const() {"value":64}
+  clock_len:u64 = const() {"value":56}
+  op_add:u64 = const() {"value":120}
+  op_len:u64 = const() {"value":32}
+  flag_add:u64 = const() {"value":152}
+  base_s:u64 = select(ssecond,beg1,beg0)
+  clock_dst:u64 = int.add.wrap(base_s,clock_add)
+  op_dst:u64 = int.add.wrap(base_s,op_add)
+  flag_at:u64 = int.add.wrap(base_s,flag_add)
+  clock_data:usize = const() {"value":602}
+  op_data:usize = const() {"value":690}
+  clock_in:usize = int.add.wrap(sp,clock_data)
+  op_in:usize = int.add.wrap(sp,op_data)
+  ci64:u64 = int.cast(clock_in) {"mode":"wrap"}
+  oi64:u64 = int.cast(op_in) {"mode":"wrap"}
+  flag_index:usize = int.cast(flag_at) {"mode":"wrap"}
+  ready:u8 = const() {"value":1}
+  _ = buffer.store(ss,flag_index,ready)
+  _h:u64 = call(view,zero_s,ss,base_s,header_w) {"function":"cp_copy"}
+  _a2:u64 = call(view,anchor_at_s,ss,zero_s,anchor_len_s) {"function":"cp_copy"}
+  _c2:u64 = call(sr,ci64,ss,clock_dst,clock_len) {"function":"cp_copy"}
+  _o2:u64 = call(sr,oi64,ss,op_dst,op_len) {"function":"cp_copy"}
+  _ = loan.end(view)
+  _ = owner.drop(sout)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+
+block reject(rejected:buffer,original:u32)
+  _ = owner.drop(rejected)
+  base_error:u32 = const() {"value":1000}
+  final_error:u32 = int.add.wrap(original,base_error)
+  ret(final_error)
+block oom1(x1:buffer)
+  _ = owner.drop(x1)
+  e1:u32 = const() {"value":103}
+  ret(e1)
+block oom2(x2:buffer,x3:buffer)
+  _ = owner.drop(x2)
+  _ = owner.drop(x3)
+  e2:u32 = const() {"value":103}
+  ret(e2)
+end
+
+fn gtp_intent(r:readbuf,w:mutbuf,s:mutbuf,pos:usize,second:bool) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,s:mutbuf,pos:usize,second:bool)
+  first_n:usize = const() {"value":647}
+  last_n:usize = const() {"value":679}
+  size:usize = select(second,last_n,first_n)
+  alloc_in:buffer,got_in:bool = buffer.try_new(size)
+  branch got_in out_alloc(r,w,s,pos,second,alloc_in) oom1(alloc_in)
+block out_alloc(lr:readbuf,lw:mutbuf,ls:mutbuf,l_pos:usize,l_second:bool,li:buffer)
+  out_size:usize = const() {"value":241}
+  alloc_out:buffer,got_out:bool = buffer.try_new(out_size)
+  branch got_out fill(lr,lw,ls,l_pos,l_second,li,alloc_out) oom2(li,alloc_out)
+block fill(fr:readbuf,fw:mutbuf,fs:mutbuf,f_pos:usize,f_second:bool,fi:buffer,fo:buffer)
+  arg:mutbuf = borrow.mut(fi)
+  zero_i:usize = const() {"value":0}
+  ev_w:usize = const() {"value":249}
+  cfg_w:usize = const() {"value":96}
+  present_i:usize = const() {"value":345}
+  flags_i:usize = const() {"value":522}
+  count_at_i:usize = const() {"value":643}
+  start0:u64 = const() {"value":176}
+  start1:u64 = const() {"value":329}
+  key_len_i:u64 = const() {"value":32}
+  anchor_dst_i:u64 = const() {"value":346}
+  anchor_n_i:u64 = const() {"value":176}
+  record_dst_i:u64 = const() {"value":523}
+  clock_rel_i:u64 = const() {"value":64}
+  clock_dst_i:u64 = const() {"value":555}
+  clock_w_i:u64 = const() {"value":56}
+  operation_rel_i:u64 = const() {"value":120}
+  operation_dst_i:u64 = const() {"value":611}
+  flag_rel_i:u64 = const() {"value":152}
+  operation_src_i:u64 = const() {"value":482}
+  operation_keys_i:u64 = const() {"value":647}
+  _ = buffer.copy_range(arg,fr,zero_i,f_pos,ev_w)
+  _ = buffer.copy_range(arg,fr,ev_w,zero_i,cfg_w)
+  key_rel:usize = const() {"value":1}
+  key_in:usize = int.add.wrap(f_pos,key_rel)
+  key64:u64 = int.cast(key_in) {"mode":"wrap"}
+  a_ok:bool = call(fr,fs,key64,start0) {"function":"gix_eq"}
+  b_ok:bool = call(fr,fs,key64,start1) {"function":"gix_eq"}
+  present_r:bool = bool.or(a_ok,b_ok)
+  chosen:u64 = select(b_ok,start1,start0)
+  slot_flag:u64 = int.add.wrap(chosen,flag_rel_i)
+  flag_i:usize = int.cast(slot_flag) {"mode":"wrap"}
+  lookup_flag:u8 = buffer.load(fs,flag_i)
+  no_flags:u8 = const() {"value":0}
+  yes_prior:u8 = const() {"value":1}
+  checked_flag:u8 = select(present_r,lookup_flag,no_flags)
+  _ = buffer.store(arg,present_i,yes_prior)
+  _ = buffer.store(arg,flags_i,checked_flag)
+  clock_from:u64 = int.add.wrap(chosen,clock_rel_i)
+  operation_from:u64 = int.add.wrap(chosen,operation_rel_i)
+  zword:u64 = const() {"value":0}
+  _ah:u64 = call(fs,zword,arg,anchor_dst_i,anchor_n_i) {"function":"cp_wout"}
+  _id:u64 = call(fs,chosen,arg,record_dst_i,key_len_i) {"function":"cp_wout"}
+  _clock:u64 = call(fs,clock_from,arg,clock_dst_i,clock_w_i) {"function":"cp_wout"}
+  _op:u64 = call(fs,operation_from,arg,operation_dst_i,key_len_i) {"function":"cp_wout"}
+  onect:usize = const() {"value":1}
+  zeroct:usize = const() {"value":0}
+  op_count:usize = select(f_second,onect,zeroct)
+  op_copy:u64 = select(f_second,key_len_i,zword)
+  _count:usize = call(arg,count_at_i,op_count) {"function":"grl_put32"}
+  _list:u64 = call(fs,operation_src_i,arg,operation_keys_i,op_copy) {"function":"cp_wout"}
+
+  _ = loan.end(arg)
+  in_read:readbuf = borrow.read(fi)
+  out_mut:mutbuf = borrow.mut(fo)
+  rc:u32 = call(in_read,out_mut,fw) {"function":"gri_intent"}
+  _ = loan.end(out_mut)
+  _ = loan.end(in_read)
+  _ = owner.drop(fi)
+  none:u32 = const() {"value":0}
+  good:bool = compare.eq(rc,none)
+  branch good save(fs,fo,flag_i) reject(fo,rc)
+block save(ss:mutbuf,sout:buffer,sflag:usize)
+  view:readbuf = borrow.read(sout)
+  z_s:usize = const() {"value":0}
+  result_flags:u8 = buffer.load(view,z_s)
+  _ = buffer.store(ss,sflag,result_flags)
+  anchor_s:u64 = const() {"value":1}
+  zero_s:u64 = const() {"value":0}
+  anchor_len_s:u64 = const() {"value":176}
+  op_s:u64 = const() {"value":177}
+  op_dst_s:u64 = const() {"value":482}
+  op_len_s:u64 = const() {"value":32}
+  _h2:u64 = call(view,anchor_s,ss,zero_s,anchor_len_s) {"function":"cp_copy"}
+  _o2:u64 = call(view,op_s,ss,op_dst_s,op_len_s) {"function":"cp_copy"}
+  _ = loan.end(view)
+  _ = owner.drop(sout)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+
+block reject(rejected:buffer,original:u32)
+  _ = owner.drop(rejected)
+  base_error:u32 = const() {"value":2000}
+  final_error:u32 = int.add.wrap(original,base_error)
+  ret(final_error)
+block oom1(x1:buffer)
+  _ = owner.drop(x1)
+  e1:u32 = const() {"value":103}
+  ret(e1)
+block oom2(x2:buffer,x3:buffer)
+  _ = owner.drop(x2)
+  _ = owner.drop(x3)
+  e2:u32 = const() {"value":103}
+  ret(e2)
+end

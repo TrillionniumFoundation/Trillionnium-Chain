@@ -5547,7 +5547,21 @@
       "source": "hia/src/consensus/release_finality_raw_capsule.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_release_finality_raw_capsule.py"
+        "hia/tests/test_release_finality_raw_capsule.py",
+        "hia/tests/test_release_finality_raw_capacity.py",
+        "hia/tests/test_release_finality_linked_shadow.py",
+        "hia/platform/release_finality_shadow/build.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-two-record-prefix-v2",
+      "node_integration_complete": false,
+      "scope": "Native guarded Prepare/Intent/Bind across two actual records in the measured ordered interleaving. Checks global evolving anchor, exact original clock/funding constraints, duplicate task/ID/shared operation, and exact Bind semantics. General multi-record and durable Node ownership are not claimed.",
+      "source": "hia/src/service_settlement/generation_two_record_prefix_v2.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_generation_two_record_prefix_v2_reference.rs",
+        "hia/tests/test_settlement_generation_two_record_prefix_v2.py"
       ]
     }
   ],
@@ -5864,7 +5878,8 @@
         "service-settlement/generation-native-suffix-v2",
         "service-settlement/generation-native-lifecycle-v2",
         "service-settlement/generation-replay-dispatch-v2",
-        "service-settlement/generation-two-record-route-v2"
+        "service-settlement/generation-two-record-route-v2",
+        "service-settlement/generation-two-record-prefix-v2"
       ],
       "legacy_path": "trillionnium/crates/trnm-service-settlement",
       "module": "M12",
