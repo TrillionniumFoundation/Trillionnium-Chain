@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-dense-evaluation-owner-contract-source-index-v1",
+  "status": "DESIGN_ONLY_NO_EVALUATION_PERMISSION",
+  "chain": {
+    "tested_local_source": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+    "equal_tree_remote_source": "bb7bb98ee78b32122a15c9a4fcaa6906786041c0",
+    "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca",
+    "existing_owner_files": [
+      {
+        "path": "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs",
+        "bytes": 35276,
+        "sha256": "def56632cf8c61a84c64a05aa9c8554ed7ab2a9e9d7eabce54ee8991919f1264",
+        "git_blob": "bbb71082655df1405d65a54909da921b616314ac"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs",
+        "bytes": 28456,
+        "sha256": "dcdb348bab08bc75f39cdf3c86ce9c0b5ab00530cddf09f572f5544d5e680a92",
+        "git_blob": "0d05d7cb955092467e67f5dce368ee4ec73b9f87"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/store/evaluation_round_observation.rs",
+        "bytes": 27684,
+        "sha256": "1561b4ff2fd87ad760521624ecf00b4b017b2032e0399a913a433aa28d43b048",
+        "git_blob": "36eb876aa8d72bbfc59bceeeed10442e63b062e6"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs",
+        "bytes": 23208,
+        "sha256": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+        "git_blob": "8b11e42cc07f31cf98846696119a7f62792b89f5"
+      },
+      {
+        "path": "trillionnium/crates/trnm-mvcc-fee/src/public_evaluation.rs",
+        "bytes": 33869,
+        "sha256": "cb2d527090ad4a2cf119a778b9854bde35fc12ee8e82f7f7d3218fc91fd5eca1",
+        "git_blob": "662ec394bffc84f568bca0f117456aa13f03e8b5"
+      },
+      {
+        "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v2.rs",
+        "bytes": 10733,
+        "sha256": "a1ea641665dc38f8e4dc88d4d2c86358f0b8daa64ee56984e8ba36cd93cf5bd8",
+        "git_blob": "5f835457eef4bcd560cdcc6973a0a57922309f6a"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs",
+        "bytes": 27133,
+        "sha256": "7013e82d3f04d8bb5b16be0e05b0b89d9ae842d4aad8f8bb271d2c14781f2182",
+        "git_blob": "8eb8638b78e8260d316aa15c84c7a95f7ac5e6ed"
+      }
+    ]
+  },
+  "hepta": {
+    "commit": "d2e533911721428ff6ea361841da10ce13eabf38",
+    "path": "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs",
+    "git_blob": "b1e38ca4b76e1a2c4736a4767642898dfcfcc4cc",
+    "reviewed": "full file, 12117 UTF-8 characters",
+    "permission": "ParentUse only; not Evaluation"
+  },
+  "proposed_local_slice": {
+    "retained_panel_precommit": true,
+    "actual_linear_execution_join": true,
+    "independent_source_evaluation_implemented": false,
+    "independent_panel_administration_established": false,
+    "future_utility_proven": false,
+    "adoption": false,
+    "settlement": false
+  },
+  "new_mixed_owner_stage8": "reported in progress by cell task; no tested identity cited or qualification assumed"
+}
