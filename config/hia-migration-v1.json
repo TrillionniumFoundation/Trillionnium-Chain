@@ -5796,6 +5796,17 @@
         "hia/tests/rust_worker_pipe_collection_round.rs",
         "hia/tests/test_worker_pipe_collection_round.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-availability-first-vote",
+      "node_integration_complete": false,
+      "scope": "Ordered native original availability through strict first-vote verification over exact canonical body bytes, checking original first failure before later vote semantics. Pinned Rust differential on both backends and no change to pinned compiler limits. No later vote, whole certificate, commit or production acceptance.",
+      "source": "hia/src/consensus/release_finality_availability_first_vote.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_first_vote_reference.rs",
+        "hia/tests/test_release_finality_availability_first_vote.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6386,7 +6397,8 @@
         "node/reorg-publication-fence",
         "consensus/release-finality-context-order",
         "consensus/release-finality-statement-order",
-        "consensus/release-finality-availability-header-order"
+        "consensus/release-finality-availability-header-order",
+        "consensus/release-finality-availability-first-vote"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
