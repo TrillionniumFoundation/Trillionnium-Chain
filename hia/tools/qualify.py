@@ -366,6 +366,9 @@ def sources():
         "hia/src/release_bundle/RAW_ARTIFACT_SHA256.md",
         "hia/src/release_bundle/SHA512_TRANSCRIPT_BOOTSTRAP.md")]
     paths += [ROOT / "hia/src/transport/PQ_OUTER_ENVELOPE.md",
+              ROOT / "hia/src/transport/PQ_OUTER_PREFLIGHT.md",
+              ROOT / "trillionnium/crates/trnm-protocol/Cargo.toml",
+              ROOT / "trillionnium/crates/trnm-protocol/src/lib.rs",
               ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network.rs",
               ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_profile.rs",
               ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_endpoint.rs",

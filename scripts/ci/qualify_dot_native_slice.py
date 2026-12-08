@@ -61,6 +61,7 @@ SUITES = {
         "test_worker_pipe_drain_quantum.WorkerPipeDrainQuantumTests.test_matches_original_drain_on_real_pipes_and_bounded_read_outcomes",
     ),
     "pq-transport": (
+        "test_pq_outer_preflight.PqOuterPreflightTests.test_original_protocol_and_both_native_paths",
         "test_pq_outer_envelope.PqOuterEnvelopeTests.test_original_decoder_and_native_output_contract",
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
