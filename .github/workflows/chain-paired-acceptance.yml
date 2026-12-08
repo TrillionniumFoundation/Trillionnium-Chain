@@ -3,36 +3,24 @@ name: Bound paired identity and cost controls
 on:
   pull_request:
     paths:
-      - scripts/dev_circuit_evaluation.py
-      - scripts/dev_funded_owned_evaluation.py
-      - scripts/dev_owned_evaluation.py
-      - scripts/w1_owned_process_collector_v1.py
-      - scripts/dev_evaluation_payment.py
-      - scripts/cell_learning_business_economics.py
-      - scripts/cell_adoption_readback.py
-      - scripts/dev_historical_evaluation.py
-      - scripts/dev_intake_evaluation.py
-      - scripts/dev_loop_identity.py
-      - scripts/dev_runtime_artifacts.py
-      - scripts/test_dev_*.py
-      - scripts/pft_candidate_readback.py
-      - scripts/test_pft_candidate_readback.py
-      - scripts/pft_normal_equation_readback.py
-      - scripts/pft_normal_equation_historical_readback.py
-      - scripts/test_pft_normal_equation_readback.py
-      - scripts/pft_raw_statistics_readback.py
-      - scripts/test_pft_raw_statistics_readback.py
-      - config/pon/pft-raw-statistics-profile-v1.json
-      - scripts/test_pft_file_inputs.py
-      - scripts/pft_reference_consumption.py
-      - scripts/pft_reference_historical_readback.py
-      - scripts/test_pft_reference_consumption.py
+      - scripts/**
+      - config/**
+      - formal/pon-nakamoto-v1/**
+      - trillionnium/**
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - .gitignore
+      - .gitattributes
+      - .github/workflows/chain-paired-acceptance.yml
       - evidence/pft-candidate-readback-20261128/**
       - evidence/pft-normal-equation-readback-20261128/**
       - evidence/pft-file-input-boundary-20261128/**
       - evidence/pft-reference-consumption-20261128/**
       - evidence/funded-owned-evaluation-20261130-d965/ci-f311e000/**
-      - .github/workflows/chain-paired-acceptance.yml
+      - evidence/cell-circuit-funded-evaluation-20261123/**
+      - evidence/cell-released-pair-funded-evaluation-20261123/**
+      - evidence/cell-historical-funded-evaluation-20261123/**
+      - evidence/cell-inline-source-preflight-20261123/**
 
 permissions:
   contents: read
@@ -52,6 +40,7 @@ jobs:
             scripts
             config
             trillionnium
+            formal/pon-nakamoto-v1
             evidence/cell-circuit-funded-evaluation-20261123
             evidence/cell-released-pair-funded-evaluation-20261123
             evidence/cell-historical-funded-evaluation-20261123

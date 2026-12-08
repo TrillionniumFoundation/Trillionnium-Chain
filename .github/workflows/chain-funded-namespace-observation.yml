@@ -3,25 +3,25 @@ name: Original funded namespace and native evaluation
 on:
   pull_request:
     paths:
+      - scripts/**
+      - config/**
+      - formal/pon-nakamoto-v1/**
+      - trillionnium/**
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - .gitignore
+      - .gitattributes
       - .github/workflows/chain-funded-namespace-observation.yml
-      - scripts/dev_circuit_evaluation.py
-      - scripts/dev_funded_owned_evaluation.py
-      - scripts/dev_owned_evaluation.py
-      - scripts/dev_owned_wait4_timeval.py
-      - scripts/w1_owned_process_collector_v1.py
-      - scripts/dev_loop_identity.py
-      - scripts/dev_intake_evaluation.py
-      - scripts/dev_runtime_artifacts.py
-      - scripts/dev_evaluation_payment.py
-      - scripts/cell_learning_business_economics.py
-      - scripts/cell_adoption_readback.py
-      - scripts/test_dev_*.py
-      - scripts/test_dev_funded_owned_evaluation.py
-      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs
-      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
-      - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs
       - evidence/funded-owned-evaluation-20261130-d965/**
       - evidence/funded-owned-raw-timeval-20261201-d965/**
+      - evidence/cell-circuit-funded-evaluation-20261123/**
+      - evidence/cell-released-pair-funded-evaluation-20261123/**
+      - evidence/cell-historical-funded-evaluation-20261123/**
+      - evidence/cell-inline-source-preflight-20261123/**
+      - evidence/pft-candidate-readback-20261128/**
+      - evidence/pft-normal-equation-readback-20261128/**
+      - evidence/pft-file-input-boundary-20261128/**
+      - evidence/pft-reference-consumption-20261128/**
 
 permissions:
   contents: read
@@ -94,6 +94,7 @@ jobs:
             scripts
             config
             trillionnium
+            formal/pon-nakamoto-v1
             evidence/funded-owned-evaluation-20261130-d965
             evidence/funded-owned-raw-timeval-20261201-d965
             evidence/cell-circuit-funded-evaluation-20261123
