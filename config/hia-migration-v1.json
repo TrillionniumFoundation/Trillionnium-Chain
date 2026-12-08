@@ -1122,7 +1122,7 @@
     {
       "id": "state_import/cutover_observation_join",
       "node_integration_complete": false,
-      "scope": "M13 single immutable canonical attestation and caller-observation seam joining original shape, checked signer fold, threshold and commitment pins. Observations untrusted; no actual verifier, quorum authority, installation, or activation.",
+      "scope": "M13 immutable attestation and caller-observation seam with original bounded stable roster sorting, shape, checked signer fold, threshold and commitment pins. Observations untrusted; no actual verifier, quorum authority, installation, or activation.",
       "source": "hia/src/state_import/cutover_observation_join.hepta",
       "state": "native-kernel-implemented",
       "tests": [

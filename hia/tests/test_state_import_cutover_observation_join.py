@@ -19,6 +19,8 @@ WORKSPACE = ROOT / "trillionnium/Cargo.toml"
 BIND = (SOURCE, REFERENCE, ORIGINAL, ORIGINAL.parents[1] / "Cargo.toml",
         WORKSPACE, WORKSPACE.with_name("Cargo.lock"))
 TAG = b"NCOJ0001"
+SORT_TAG = b"NCOJ0002"
+SORT_WORK = 9648
 PROJECTION = b"".join(bytes([i])*32 for i in (1, 2, 3))
 WORK = 1448
 MAX = (1 << 64) - 1
@@ -69,9 +71,9 @@ def signer(n, weight=1, tag=1, ids=PROJECTION, signature=b"\x33"*32):
     return n.to_bytes(32, "big") + ids + signature + struct.pack("<Q", tag) + struct.pack(">Q", weight)
 
 
-def frame(case, pins):
+def frame(case, pins, tag=TAG):
     ids, required, rows = case
-    return (TAG + struct.pack("<Q", len(rows)) + ids + pins[:8]
+    return (tag + struct.pack("<Q", len(rows)) + ids + pins[:8]
             + struct.pack(">Q", required) + pins[8:] + b"".join(rows))
 
 
@@ -159,3 +161,67 @@ class StateImportCutoverObservationJoin(unittest.TestCase):
                 print(json.dumps({"backend": backend, "artifact": module.artifact_sha256,
                                   "native_cases": len(capsules), "max_signers": 1024,
                                   "publication": False}, sort_keys=True), flush=True)
+
+    def test_native_stable_original_order_and_equal_signer_precedence(self):
+        def shaped(rows, required=1, ids=PROJECTION):
+            return ids, required, tuple(rows)
+
+        eligible = signer(1, weight=2)
+        refuse = signer(1, tag=2, weight=MAX)
+        three = (signer(1, 5), signer(2, 7), signer(3, 12))
+        bad_low = signer(1, signature=bytes(32), tag=2)
+        bad_high = signer(5, signature=bytes(32))
+        data = [
+            (shaped(three, 24), 0, 3),
+            (shaped((three[2], three[0], three[1]), 24), 0, 3),
+            (shaped((three[2], three[1], three[0]), 25), 106, 3),
+            (shaped((signer(2, tag=2), bad_low)), 100, 0),
+            (shaped((bad_high, signer(1, tag=2))), 104, 1),
+            (shaped((signer(2), refuse, eligible)), 104, 1),
+            (shaped((signer(2), eligible, refuse)), 100, 1),
+            (shaped((bad_high, signer(2, MAX), signer(1))), 108, 2),
+            (shaped((bad_high, signer(2, MAX, tag=2), signer(1))), 104, 2),
+            (shaped(three, 0), 100, 0),
+            (shaped(tuple(signer(i) for i in range(1024, 0, -1)), 1024), 0, 1024),
+            (shaped(tuple(signer(i) for i in range(1, 1025)), 1024), 0, 1024),
+            (shaped(tuple(signer(i) for i in range(1025, 0, -1)), 1024), 100, 0),
+        ]
+        rng = random.Random(0x4D3133534F5254)
+        for n in (5, 7, 16, 31, 48, 101, 134):
+            ids = rng.randbytes(96)
+            weights = [rng.randrange(1, 1<<35) for _ in range(n)]
+            rows = [signer(i+1, w, ids=ids, signature=rng.randbytes(32))
+                    for i, w in enumerate(weights)]
+            rng.shuffle(rows)
+            data.append((shaped(rows, sum(weights), ids), 0, n))
+        observed = original([case for case, _, _ in data])
+        self.assertEqual(observed[0], observed[1])
+        self.assertEqual(observed[10], observed[11])
+        calls = []
+        out, scratch = b"P"*61, b"w"*(SORT_WORK + 21)
+        for (case, status, count), actual in zip(data, observed, strict=True):
+            self.assertEqual(struct.unpack("<II", actual[:8]), (status, count))
+            packet = frame(case, actual[8:] if status == 0 else b"z"*72, SORT_TAG)
+            calls.append((packet, out, scratch, status))
+        shuffled, _, _, _ = calls[1]
+        calls.extend(((shuffled, out, scratch[:SORT_WORK-1], 102),
+                      (shuffled, b"", scratch, 0),
+                      (shuffled[:-1], out, scratch, 100),
+                      (SORT_TAG+bytes(183), out, scratch, 100)))
+        for backend in ("direct", "selfhost"):
+            with self.subTest(backend=backend), NativeModule(SOURCE, byte_exports=("f0",),
+                                                             backend=backend) as native:
+                for i in range(0, len(calls), 3):
+                    batch = calls[i:i+3]
+                    seen = native.call_many([("f0", [raw, o, w]) for raw, o, w, _ in batch], timeout=60)
+                    for (raw, o, w, status), actual in zip(batch, seen, strict=True):
+                        actual.require_returned()
+                        self.assertEqual(actual.value, status)
+                        self.assertEqual(actual.arguments[:2], [raw, o])
+                        self.assertEqual(actual.arguments[2][SORT_WORK:], w[SORT_WORK:])
+                        if status == 102:
+                            self.assertEqual(actual.arguments[2], w)
+                print(json.dumps({"backend": backend, "artifact": native.artifact_sha256,
+                                  "stable_order_cases": len(calls), "reverse_roster": 1024,
+                                  "shape_and_observations_only": True},
+                                 sort_keys=True), flush=True)
