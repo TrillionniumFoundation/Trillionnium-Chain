@@ -1,3 +1,4 @@
+use rusqlite::{Connection, OpenFlags};
 use std::{
     env,
     io::{self, Read, Write},
@@ -7,6 +8,27 @@ use trnm_service_settlement::native_generation_budget_v2::{
     ConfigurationV2, NativeGenerationStoreV2,
 };
 
+fn checkpoint(path: &Path, mut output: impl Write) -> io::Result<()> {
+    let db = Connection::open_with_flags(
+        path,
+        OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )
+    .unwrap();
+    let count: i64 = db
+        .query_row("SELECT count(*) FROM sqlite_schema", [], |row| row.get(0))
+        .unwrap();
+    assert!(count > 0);
+    let observation: (i32, i32, i32) = db
+        .query_row("PRAGMA wal_checkpoint(PASSIVE)", [], |row| {
+            Ok((row.get(0)?, row.get(1)?, row.get(2)?))
+        })
+        .unwrap();
+    for value in [observation.0, observation.1, observation.2] {
+        output.write_all(&value.to_le_bytes())?;
+    }
+    output.flush()
+}
+
 fn main() -> io::Result<()> {
     let mut args = env::args_os().skip(1);
     let file = args.next().unwrap();
@@ -14,6 +36,7 @@ fn main() -> io::Result<()> {
         None => 0,
         Some(flag) if flag == "--hold" && args.next().is_none() => 1,
         Some(flag) if flag == "--cancel-once" && args.next().is_none() => 2,
+        Some(flag) if flag == "--checkpoint" && args.next().is_none() => 3,
         Some(_) => {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
@@ -21,6 +44,9 @@ fn main() -> io::Result<()> {
             ));
         }
     };
+    if mode == 3 {
+        return checkpoint(Path::new(&file), io::stdout().lock());
+    }
     let cfg = ConfigurationV2 {
         network: [1; 32],
         parameters: [2; 32],

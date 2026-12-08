@@ -118,3 +118,35 @@ the fresh observation sees the exact new head on the same three physical
 objects; after the Rust writer releases, an independently started original
 cold read reproduces the new V3 checkpoint. These tests do not modify the
 original Rust store implementation, deployed data or any default writer.
+
+## Passive WAL checkpoint progress with a physically held reader
+
+The private read-only observer can also report the pinned WAL reader's
+actual SQLite read-lock slot and header maximum frame. It checks that the
+local Unix SHM connection really holds the corresponding shared lock.
+After read COMMIT the read-mark API refuses and leaves its output untouched.
+
+`wal_checkpoint.hepta` is a comparison-only 488-byte ABI. It accepts three
+unchanged 144-byte physical triad samples (original held, after the partial
+checkpoint still held, and freshly opened after release), then the
+two identical pairs of little-endian u64 slot/frame marks from the held
+reader. The final 24 bytes hold two triples of SQLite little-endian i32
+`busy, log_frames, checkpointed_frames` observations. For this bounded
+same-WAL-generation case, both statuses must be zero, the positive WAL
+log size may not change, the partial count must not cross the old reader
+frame, and the completed count must equal the log size after release.
+This excludes negative/absent and overflowing counts. No buffer is written
+and a successful shape does not itself prove a transaction occurred.
+
+Two distinct original Rust journals run separate unchanged store writer
+processes and append real Cancel records. Another isolated Rust fixture
+connection uses the same pinned bundled SQLite (not a store API) to execute
+actual `PRAGMA wal_checkpoint(PASSIVE)` while the read is held and again after
+its read COMMIT/CLOSE. Success of the first PRAGMA is not conflated with
+completion: the old raw main pages remain visible without WAL, while the
+full second checkpoint publishes the new raw main pages. The physical
+samples, original Rust cold checkpoint, and both HIA emitters are checked.
+No database write or checkpoint is exposed by the HIA observer; all write
+activity is confined to the test fixtures. This does not represent a force
+checkpoint, WAL/SHM replacement, durability guarantee, ownership transfer
+or production recovery rule.

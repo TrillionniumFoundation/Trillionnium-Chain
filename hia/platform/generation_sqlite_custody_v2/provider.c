@@ -232,29 +232,57 @@ int trnm_custody_end_read(Custody *c) {
     return 1;
 }
 
-/* Observe main, WAL and shared memory from actual live SQLite objects,
- * not from a pathname stat or the pager's rollback journal fallback.
- * Single-threaded, fixed-TU use only; no pointers or fds are exposed. */
-int trnm_custody_sample_sidecars(Custody *c, uint64_t out[18]) {
-    if (!out || !anchored_read(c))
-        return 0;
+typedef struct {
+    unixFile *main_file;
+    unixFile *wal_file;
+    unixShmNode *shm_node;
+    Wal *wal;
+} ReadWal;
+
+static int active_wal(Custody *c, ReadWal *out) {
+    if (!anchored_read(c)) return 0;
     unixFile *main = actual_db_file(c->db);
     Btree *tree = c->db->aDb[0].pBt;
     if (!main || !tree || !main->pShm || !main->pShm->pShmNode) return 0;
     Pager *pager = sqlite3BtreePager(tree);
     Wal *wal = pager->pWal;
     unixShmNode *shm = main->pShm->pShmNode;
-    if (!wal || wal->readLock < 0 || wal->pDbFd != (sqlite3_file *)main
-        || wal->pVfs != main->pVfs || shm->pInode != main->pInode ||
-        !wal->pWalFd || wal->pWalFd->pMethods != &nolockIoMethods)
+    if (!wal || wal->readLock < 0 || wal->readLock >= WAL_NREADER
+        || wal->pDbFd != (sqlite3_file *)main
+        || wal->pVfs != main->pVfs || shm->pInode != main->pInode
+        || !wal->pWalFd || wal->pWalFd->pMethods != &nolockIoMethods)
         return 0;
     unixFile *wf = (unixFile *)wal->pWalFd;
     if (wf->pVfs != main->pVfs || !(wf->ctrlFlags & UNIXFILE_NOLOCK)) return 0;
+    *out = (ReadWal){.main_file=main, .wal_file=wf, .shm_node=shm, .wal=wal};
+    return 1;
+}
+
+/* Positive observations come from the actual ordinary read transaction,
+ * with the connection's own active VFS shared lock, not reconstructed
+ * checkpoint progress or a claim about an independent process. */
+int trnm_custody_read_wal_mark(Custody *c, uint64_t out[2]) {
+    ReadWal state;
+    if (!out || !active_wal(c, &state)) return 0;
+    int lock = state.wal->readLock;
+    if (!(state.main_file->pShm->sharedMask & (1u << WAL_READ_LOCK(lock))))
+        return 0;
+    uint64_t row[2] = {(uint64_t)lock, (uint64_t)state.wal->hdr.mxFrame};
+    memcpy(out, row, sizeof(row));
+    return 1;
+}
+
+/* Observe main, WAL and shared memory from actual live SQLite objects,
+ * not from a pathname stat or the pager's rollback journal fallback.
+ * Single-threaded, fixed-TU use only; no pointers or fds are exposed. */
+int trnm_custody_sample_sidecars(Custody *c, uint64_t out[18]) {
+    ReadWal state;
+    if (!out || !active_wal(c, &state)) return 0;
     uint64_t rows[18];
     if (!trnm_custody_sample(c, rows)
-        || !sample_fd(c->wal_anchor, rows+6) || !sample_fd(wf->h, rows+8)
+        || !sample_fd(c->wal_anchor, rows+6) || !sample_fd(state.wal_file->h, rows+8)
         || !sample_current(c, "-wal", rows+10)
-        || !sample_fd(c->shm_anchor, rows+12) || !sample_fd(shm->hShm, rows+14)
+        || !sample_fd(c->shm_anchor, rows+12) || !sample_fd(state.shm_node->hShm, rows+14)
         || !sample_current(c, "-shm", rows+16))
         return 0;
     memcpy(out, rows, sizeof(rows));
