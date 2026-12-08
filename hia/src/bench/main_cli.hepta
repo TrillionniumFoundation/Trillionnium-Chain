@@ -86,8 +86,8 @@ block terminator_token(tn_i:readbuf,tn_o:mutbuf,tn_n:u64,tn_p:u64,tn_k:u64)
   branch tn_good terminator_frame(tn_i,tn_o,tn_n,tn_p,tn_end,tn_after,tn_left) fail()
 block terminator_frame(tfr_i:readbuf,tfr_o:mutbuf,tfr_n:u64,tfr_p:u64,tfr_end:u64,tfr_after:u64,tfr_left:u64)
   tfr_valid:bool = call(tfr_i,tfr_n,tfr_after,tfr_left) {"function":"bc_tail_frame"}
-  branch tfr_valid terminator_echo(tfr_i,tfr_o,tfr_p,tfr_end) fail()
-block terminator_echo(ter_i:readbuf,ter_o:mutbuf,ter_p:u64,ter_e:u64)
+  branch tfr_valid positional_echo(tfr_i,tfr_o,tfr_p,tfr_end) fail()
+block positional_echo(ter_i:readbuf,ter_o:mutbuf,ter_p:u64,ter_e:u64)
   ter_dest:u64 = const() {"value":96}
   ter_ascii:bool = call(ter_i,ter_o,ter_p,ter_e,ter_dest) {"function":"bc_numeric_echo"}
   ter_at:u64 = const() {"value":72}
@@ -117,13 +117,11 @@ block free_arg(i_fa:readbuf,o_fa:mutbuf,n_fa:u64,p_fa:u64,k_fa:u64,e_fa:u64,eq_f
   past_fa:u64 = int.add.wrap(e_fa,one_fa)
   span_fa:u64 = int.sub.wrap(e_fa,p_fa)
   count_fa:bool = compare.le(initial_argc_fa,max_args_fa)
-  has_token:bool = compare.ge(span_fa,one_fa)
   bounded_tok:bool = compare.le(span_fa,cap_fa)
   marked_fa:bool = call(o_fa) {"function":"bc_marked"}
   ordinary_fa:bool = bool.not(marked_fa)
   valid_scope:bool = bool.and(count_fa,ordinary_fa)
-  valid_span:bool = bool.and(has_token,bounded_tok)
-  finite:bool = bool.and(valid_scope,valid_span)
+  finite:bool = bool.and(valid_scope,bounded_tok)
   left_fa:u64 = int.sub.wrap(k_fa,one_fa)
   branch finite free_tail(i_fa,o_fa,n_fa,p_fa,e_fa,eq_fa,past_fa,left_fa) fail()
 block free_tail(i_ft:readbuf,o_ft:mutbuf,n_ft:u64,p_ft:u64,e_ft:u64,eq_ft:u64,past_ft:u64,left_ft:u64)
@@ -134,7 +132,7 @@ block free_kind(i_fk:readbuf,o_fk:mutbuf,p_fk:u64,e_fk:u64,eq_fk:u64)
   lead_fk:u8 = buffer.load(i_fk,at_fk)
   dash_fk:u8 = const() {"value":45}
   starts_dash:bool = compare.eq(lead_fk,dash_fk)
-  branch starts_dash free_dash(i_fk,o_fk,p_fk,e_fk,eq_fk) free_positional(i_fk,o_fk,p_fk,e_fk,eq_fk)
+  branch starts_dash free_dash(i_fk,o_fk,p_fk,e_fk,eq_fk) positional_echo(i_fk,o_fk,p_fk,e_fk)
 block free_dash(sh0_fd_i:readbuf,sh0_fd_o:mutbuf,sh0_fd_p:u64,sh0_fd_e:u64,sh0_fd_eq:u64)
   sh0_one_fd:u64 = const() {"value":1}
   sh0_q_fd:u64 = int.add.wrap(sh0_fd_p,sh0_one_fd)
@@ -171,9 +169,6 @@ block free_unicode_copy(uc_i:readbuf,uc_o:mutbuf,uc_p:u64,uc_e:u64)
 block free_dash_echo(sh3_de_i:readbuf,sh3_de_o:mutbuf,sh3_de_p:u64,sh3_de_e:u64)
   sh3_kind_de:u64 = const() {"value":90}
   jump free_save(sh3_de_i,sh3_de_o,sh3_de_p,sh3_de_e,sh3_kind_de)
-block free_positional(i_px:readbuf,o_px:mutbuf,p_px:u64,e_px:u64,eq_px:u64)
-  bare_px:bool = compare.eq(e_px,eq_px)
-  branch bare_px free_plain(i_px,o_px,p_px,e_px) fail()
 block free_long(i_fl:readbuf,o_fl:mutbuf,p_fl:u64,e_fl:u64,eq_fl:u64)
   two_fl:u64 = const() {"value":2}
   name_size_fl:u64 = int.sub.wrap(eq_fl,p_fl)
@@ -208,9 +203,6 @@ block free_assignment_help(bh_i:readbuf,bh_o:mutbuf,bh_p:u64,bh_e:u64,bh_eq:u64,
 block free_flag(i_ff:readbuf,o_ff:mutbuf,p_ff:u64,e_ff:u64)
   kind_ff:u64 = const() {"value":91}
   jump free_echo(i_ff,o_ff,p_ff,e_ff,kind_ff)
-block free_plain(i_fp:readbuf,o_fp:mutbuf,p_fp:u64,e_fp:u64)
-  kind_fp:u64 = const() {"value":90}
-  jump free_echo(i_fp,o_fp,p_fp,e_fp,kind_fp)
 block free_echo(i_fe:readbuf,o_fe:mutbuf,p_fe:u64,e_fe:u64,code_fe:u64)
   safe_fe:bool = call(i_fe,p_fe,e_fe) {"function":"bc_free_grammar"}
   branch safe_fe free_save(i_fe,o_fe,p_fe,e_fe,code_fe) fail()
@@ -374,7 +366,16 @@ block detached_peek_terminator(dt_i:readbuf,dt_o:mutbuf,dt_n:u64,dt_p:u64,dt_e:u
   dt_has_tail:bool = compare.gt(dt_left,dt_zero)
   dt_literal:bool = bool.and(dt_endopt,dt_has_tail)
   dt_after:u64 = int.add.wrap(dt_end,dt_one)
-  branch dt_literal terminator_tail(dt_i,dt_o,dt_n,dt_after,dt_left) value(dt_i,dt_o,dt_n,dt_p,dt_e,dt_k,dt_f)
+  branch dt_literal terminator_tail(dt_i,dt_o,dt_n,dt_after,dt_left) detached_peek_positional(dt_i,dt_o,dt_n,dt_p,dt_e,dt_k,dt_f,dt_next,dt_end,dt_span)
+block detached_peek_positional(dpos_i:readbuf,dpos_o:mutbuf,dpos_n:u64,dpos_p:u64,dpos_e:u64,dpos_k:u64,dpos_f:u64,dpos_next:u64,dpos_end:u64,dpos_span:u64)
+  dpos_at:usize = int.cast(dpos_next) {"mode":"wrap"}
+  dpos_first:u8 = buffer.load(dpos_i,dpos_at)
+  dpos_dash:u8 = const() {"value":45}
+  dpos_one:u64 = const() {"value":1}
+  dpos_lead:bool = compare.eq(dpos_first,dpos_dash)
+  dpos_longer:bool = compare.gt(dpos_span,dpos_one)
+  dpos_option:bool = bool.and(dpos_lead,dpos_longer)
+  branch dpos_option value(dpos_i,dpos_o,dpos_n,dpos_p,dpos_e,dpos_k,dpos_f) free_arg(dpos_i,dpos_o,dpos_n,dpos_next,dpos_k,dpos_end,dpos_end)
 block attached_flag(af_i:readbuf,af_o:mutbuf,af_n:u64,af_p:u64,af_e:u64,af_eq:u64,af_left:u64,af_field:u64)
   af_zero:u64 = const() {"value":0}
   af_one:u64 = const() {"value":1}

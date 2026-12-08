@@ -663,8 +663,31 @@ class NativeBenchMain(unittest.TestCase):
             for owner, image in (("rust", self.original), ("hia", self.native)):
                 result, _ = self.actual(f"free-arg-flag-tip-{idx}-{owner}", image, args)
                 self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", exact), args)
+        # Ordinary non-option tokens are literal byte strings at this boundary,
+        # not identifiers or assignments. Once selected, the suffix only frames.
+        texts = (b"", b" ", b"two words", b"=value", b"file=/tmp/bench",
+                 b"quote' and \"", b"~!:$[]/\\@", b"x" + b" y" * 63)
+        prefixes = ((), (b"--keys", b"2", b"--txs=4"), (b"--profile", b"--persist-profile"))
+        suffixes = ((), (b"--help", b"opaque-\xff"), (b"--txs=invalid", b"--"))
+        for pi, prefix in enumerate(prefixes):
+            for ti, token in enumerate(texts):
+                args = (*prefix, token, *suffixes[(pi + ti) % len(suffixes)])
+                exact = b"error: unexpected argument '" + token + suffix
+                for owner, image in (("rust", self.original), ("hia", self.native)):
+                    result, _ = self.actual(f"free-literal-{pi}-{ti}-{owner}", image, args)
+                    self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                     (2, b"", exact), args)
+        earlier = ((b"--txs", b"two words", b"=later"), (b"--workload", b"", b"two words"),
+                   (b"--txs", b"invalid", b"-"), (b"--keys", b"", b""),
+                   (b"--txs", b"two words", b"--help"), (b"--txs=bad", b"two words"),
+                   (b"--help", b"two words"), (b"--keys=1", b"--keys=2", b"two words"))
+        for i, args in enumerate(earlier):
+            old, _ = self.actual(f"free-literal-earlier-{i}-rust", self.original, args)
+            new, _ = self.actual(f"free-literal-earlier-{i}-hia", self.native, args)
+            self.assertEqual((new.returncode, new.stdout, new.stderr),
+                             (old.returncode, old.stdout, old.stderr), args)
         for idx, args in enumerate(((b"A" * 128,), (b"--" + b"Z" * 126,),
-                                    (b"",), (b"two words",), (b"two\nlines",), (b"bad\xff",),
+                                    (b"two\nlines",), (b"bad\xff",), (b"first\x7f",),
                                     (b"---unknown",),
                                     (b"--txs", b"--worklod"),
                                     (b"--reader-high-water-v1", b"logfile"))):
@@ -694,11 +717,20 @@ class NativeBenchMain(unittest.TestCase):
             self.assertTrue(bare.stderr.startswith(b"error: unexpected argument '" + option + b"' found"))
             self.assertEqual((old.returncode, old.stdout, old.stderr), (2, b"", bare.stderr), attached)
             self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", bare.stderr), attached)
+        # Without a leading double hyphen, the equals sign belongs to the
+        # literal positional token, not to an option value to be omitted.
+        positional = (b"logfile=value",)
+        for owner, image in (("rust", self.original), ("hia", self.native)):
+            result, _ = self.actual(f"assign-positional-{owner}", image, positional)
+            self.assertEqual((result.returncode, result.stdout, result.stderr),
+                             (2, b"", b"error: unexpected argument 'logfile=value' found\n\n"
+                              b"Usage: trnm-bench [OPTIONS]\n\n"
+                              b"For more information, try '--help'.\n"))
         for idx, args in enumerate((
                 (b"--unknown=" + b"Z" * (128 - len(b"--unknown=")),),
                 (b"--unknown=x\ny",), (b"--unknown=\tfoo",), (b"--unknown=\x7f",),
                 (b"--unknown=\xff",), (b"--=missing-name",), (b"--bad?=name",),
-                (b"logfile=value",), (b"---unknown=value",),
+                (b"---unknown=value",),
                 (b"--reader-high-water-v1=true",),
                 (b"--txs", b"--unknown=1"))):
             new, _ = self.actual(f"assign-{idx}-outside", self.native, args)

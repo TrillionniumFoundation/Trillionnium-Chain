@@ -164,10 +164,16 @@ possible-value list and optional suggestion. The HIA scorer uses the
 normalization producing the same binary64 round-to-nearest-even divisions
 and additions in the same order. The best score must be strictly greater than
 0.7 after rounding; exact ties favor the later original roster entry.
-The first unrecognized positional identifier or bare long option can emit
+The first unrecognized positional token or bare long option can emit
 the original unexpected-argument diagnostic. The token (including
-an option's leading `--`) must fit 127 bytes; the identifier is
-`[A-Za-z0-9_][A-Za-z0-9_-]*`. The long-option diagnostic uses the same
+an option's leading `--`) must fit 127 bytes. An ordinary positional token
+is echoed in full if every byte is printable ASCII, including empty tokens,
+spaces, punctuation and literal equals signs. It uses the original
+`[OPTIONS]` usage and never gets a suggestion. When a split value has been
+consumed but not committed, an immediately following positional token
+(including a lone hyphen) still wins before its validation; an already
+validated attached value or help keeps its earlier priority. A bare unknown long-option
+name remains limited to `[A-Za-z0-9_][A-Za-z0-9_-]*`. The long-option diagnostic uses the same
 Jaro scorer over the locked command's ten long options in parser order,
 including the automatic help flag. When it selects an option, the diagnostic
 adds the original suggestion and that flag's specific usage, with a value
