@@ -599,16 +599,73 @@ class NativeBenchMain(unittest.TestCase):
         controls = ((b"--txs", b"bad", b"--help"), (b"--txs", b"bad", b"-hrest"),
                     (b"--txs", b"bad", b"--"), (b"--txs", b"bad", b"--keys=2", b"--zzzz"),
                     (b"--txs", b"bad", b"--profile=false"), (b"--txs=bad", b"--zzzz"),
-                    (b"--txs", b"--zzzz"), (b"--txs", b"-x"), (b"--txs", b"-1"))
+                    (b"--txs", b"-x"), (b"--txs", b"-1"))
         for i, args in enumerate(controls):
             old, _ = self.actual(f"split-unknown-control-{i}-rust", self.original, args)
             new, _ = self.actual(f"split-unknown-control-{i}-hia", self.native, args)
-            if args == (b"--txs", b"--zzzz"):
-                # The unrelated missing-split-value branch is still fenced.
-                self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
-            else:
+            self.assertEqual((new.returncode, new.stdout, new.stderr),
+                             (old.returncode, old.stdout, old.stderr), args)
+        self.assertFalse(self.run_path.exists())
+
+    def test_actual_missing_split_value_unknown_long_precedence(self):
+        # Previously out-of-scope errors now retain exact original diagnostics,
+        # with the same deny, no stdout and no side-effect contract.
+        end = b"\n\nFor more information, try '--help'.\n"
+        exacts = (
+            ((b"--txs", b"--worklod"),
+             b"error: unexpected argument '--worklod' found\n\n"
+             b"  tip: a similar argument exists: '--workload'\n\n"
+             b"Usage: trnm-bench --workload <WORKLOAD>" + end),
+            ((b"--txs", b"--unknown=1"),
+             b"error: unexpected argument '--unknown' found\n\nUsage: trnm-bench [OPTIONS]" + end),
+            ((b"--txs", b"--zzzz"),
+             b"error: unexpected argument '--zzzz' found\n\nUsage: trnm-bench [OPTIONS]" + end),
+            ((b"--workload", b"--misspelled"),
+             b"error: unexpected argument '--misspelled' found\n\nUsage: trnm-bench [OPTIONS]" + end),
+        )
+        for i, (args, expected) in enumerate(exacts):
+            for owner, image in (("rust", self.original), ("hia", self.native)):
+                result, _ = self.actual(f"pending-long-exact-{i}-{owner}", image, args)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (2, b"", expected), args)
+        # No value was consumed: do not add the pending option to usage or
+        # remove a previous occurrence of the same field.
+        heads = ((b"--keys",), (b"--strategy",), (b"--workload",),
+                 (b"--keys=1", b"--keys"), (b"--profile", b"--keys=1", b"--keys"),
+                 (b"--write-every=2", b"--read-fanout=1", b"--determinism-repeats"))
+        options = (b"--zzzz", b"--tx=elide", b"--kys", b"--worklod",
+                   b"--read-fanut", b"--write-evry", b"--hel=", b"--unknown=" + b"A" * 117)
+        tails = ((), (b"--help", b"opaque-\xff"), (b"--txs=not-a-number", b"--"))
+        for pi, head in enumerate(heads):
+            for oi, option in enumerate(options):
+                args = (*head, option, *tails[(pi + oi) % len(tails)])
+                old, _ = self.actual(f"pending-long-{pi}-{oi}-rust", self.original, args)
+                new, _ = self.actual(f"pending-long-{pi}-{oi}-hia", self.native, args)
+                self.assertEqual((old.returncode, old.stdout), (2, b""), args)
                 self.assertEqual((new.returncode, new.stdout, new.stderr),
-                                 (old.returncode, old.stdout, old.stderr), args)
+                                 (2, b"", old.stderr), args)
+        for i, args in enumerate(((b"--txs", b"--keys=2"), (b"--txs", b"--help"),
+                                  (b"--txs", b"--"), (b"--txs", b"--profile=false"),
+                                  (b"--txs", b"--help=true"), (b"--txs", b"-x"))):
+            old, _ = self.actual(f"pending-long-control-{i}-rust", self.original, args)
+            new, _ = self.actual(f"pending-long-control-{i}-hia", self.native, args)
+            self.assertEqual((new.returncode, new.stdout, new.stderr),
+                             (old.returncode, old.stdout, old.stderr), args)
+        refusals = (
+            ((b"--txs", b"--" + b"Z" * 126), {}),
+            ((b"--txs", b"--unknown=" + b"A" * 118), {}),
+            ((b"--txs", b"--unknown=\xff"), {}),
+            ((b"--txs", b"--unknown=\n"), {}),
+            ((b"--txs", b"--=missing-name"), {}),
+            ((b"--txs", b"---unknown"), {}),
+            ((b"--txs", b"--reader-high-water-v1"), {}),
+            ((b"--reader-high-water-v1", b"--txs", b"--unknown"), {}),
+            ((b"--txs", b"--unknown", *([b"unread"] * 16)), {}),
+            ((b"--txs", b"--unknown"), {b"HIA_BENCH_TEST_ONLY": b"synthetic"}),
+        )
+        for i, (args, env) in enumerate(refusals):
+            new, _ = self.actual(f"pending-long-refuse-{i}", self.native, args, env=env)
+            self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
         self.assertFalse(self.run_path.exists())
 
     def test_actual_boolean_long_attached_value_diagnostics(self):
@@ -729,7 +786,6 @@ class NativeBenchMain(unittest.TestCase):
         for idx, args in enumerate(((b"A" * 128,), (b"--" + b"Z" * 126,),
                                     (b"two\nlines",), (b"bad\xff",), (b"first\x7f",),
                                     (b"---unknown",),
-                                    (b"--txs", b"--worklod"),
                                     (b"--reader-high-water-v1", b"logfile"))):
             rejected, _ = self.actual(f"free-arg-outside-{idx}", self.native, args)
             self.assertEqual((rejected.returncode, rejected.stdout, rejected.stderr), (2, b"", OUTSIDE), args)
@@ -771,8 +827,7 @@ class NativeBenchMain(unittest.TestCase):
                 (b"--unknown=x\ny",), (b"--unknown=\tfoo",), (b"--unknown=\x7f",),
                 (b"--unknown=\xff",), (b"--=missing-name",), (b"--bad?=name",),
                 (b"---unknown=value",),
-                (b"--reader-high-water-v1=true",),
-                (b"--txs", b"--unknown=1"))):
+                (b"--reader-high-water-v1=true",))):
             new, _ = self.actual(f"assign-{idx}-outside", self.native, args)
             self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
         denied, _ = self.actual("assign-env-outside", self.native, (b"--tx=4",),
@@ -833,7 +888,6 @@ class NativeBenchMain(unittest.TestCase):
         self.assertEqual((old.returncode, old.stderr), (0, b""))
         self.assertEqual((new.returncode, new.stdout, new.stderr), (0, old.stdout, b""))
         for idx, args in enumerate((
-                (b"--txs", b"--worklod"),
                 (b"--reader-high-water-v1", b"--unknown"), (b"--profile", b"--" + b"Z"*126),
                 (b"--profile", b"--unknown\xff"))):
             new, _ = self.actual(f"prior-cli-outside-{idx}", self.native, args)
@@ -1303,7 +1357,7 @@ class NativeBenchMain(unittest.TestCase):
         self.assertGreater(suggestion_count, 100)
         for i, (args, env) in enumerate((
                 ((b"--workload=\xff",), {}), ((b"--strategy=\x1brust",), {}),
-                ((b"--workload", b"x" * 128), {}), ((b"--workload", b"--misspelled"), {}),
+                ((b"--workload", b"x" * 128), {}),
                 ((b"--reader-high-water-v1", b"--strategy=writ-first"), {}),
                 ((b"--strategy=writ-first",), {b"HIA_BENCH_TEST_ONLY": b"synthetic"}),
                 ((b"--workload=mixed", b"--strategy=auto-adaptive"), {}),

@@ -331,13 +331,19 @@ block pending_long(i_plg:readbuf,o_plg:mutbuf,n_plg:u64,p_plg:u64,e_plg:u64,k_pl
   field_plg:u64 = call(i_plg,p_plg,e_plg,equal_plg) {"function":"bc_attached_field"}
   zero_plg:u64 = const() {"value":0}
   needs_diag_plg:bool = compare.ne(field_plg,zero_plg)
-  branch needs_diag_plg attached_flag(i_plg,o_plg,n_plg,p_plg,e_plg,equal_plg,k_plg,field_plg) pending_known(i_plg,o_plg,p_plg,equal_plg,f_plg)
-block pending_known(pk_i:readbuf,pk_o:mutbuf,pk_p:u64,pk_eq:u64,pk_f:u64)
+  branch needs_diag_plg attached_flag(i_plg,o_plg,n_plg,p_plg,e_plg,equal_plg,k_plg,field_plg) pending_known(i_plg,o_plg,n_plg,p_plg,e_plg,equal_plg,k_plg,f_plg)
+block pending_known(pk_i:readbuf,pk_o:mutbuf,pk_n:u64,pk_p:u64,pk_e:u64,pk_eq:u64,pk_k:u64,pk_f:u64)
   pk_size:u64 = int.sub.wrap(pk_eq,pk_p)
   pk_opt:u64 = call(pk_i,pk_p,pk_size) {"function":"bc_option"}
   pk_bound:u64 = const() {"value":9}
   pk_known:bool = compare.lt(pk_opt,pk_bound)
-  branch pk_known missing(pk_o,pk_f) fail()
+  branch pk_known missing(pk_o,pk_f) pending_unknown(pk_i,pk_o,pk_n,pk_p,pk_e,pk_eq,pk_k,pk_opt)
+block pending_unknown(pu_i:readbuf,pu_o:mutbuf,pu_n:u64,pu_p:u64,pu_e:u64,pu_eq:u64,pu_k:u64,pu_opt:u64)
+  pu_corrected:u64 = const() {"value":9}
+  pu_one:u64 = const() {"value":1}
+  pu_unknown:bool = compare.gt(pu_opt,pu_corrected)
+  pu_count:u64 = int.add.wrap(pu_k,pu_one)
+  branch pu_unknown free_arg(pu_i,pu_o,pu_n,pu_p,pu_count,pu_e,pu_eq) fail()
 block detached_value(dv_i:readbuf,dv_o:mutbuf,dv_n:u64,dv_p:u64,dv_e:u64,dv_k:u64,dv_f:u64)
   dv_zero:u64 = const() {"value":0}
   dv_has_next:bool = compare.gt(dv_k,dv_zero)

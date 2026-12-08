@@ -176,6 +176,8 @@ validated attached value or help keeps its earlier priority. An immediately
 following unknown dash option also wins before split-value validation. For
 a supported long unknown, usage includes an otherwise unseen pending field
 or filters that field's earlier occurrence when it would be a duplicate.
+If no value was consumed at all, an immediately unknown long option also
+wins, but the pending field does not change usage history in either direction.
 A supported unknown short uses the generic usage as before. A bare unknown long-option
 name remains limited to `[A-Za-z0-9_][A-Za-z0-9_-]*`. The long-option diagnostic uses the same
 Jaro scorer over the locked command's ten long options in parser order,
