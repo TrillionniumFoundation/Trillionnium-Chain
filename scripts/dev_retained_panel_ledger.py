@@ -70,7 +70,9 @@ def stamp(value):
 
 def read(path, limit=MAX_BYTES):
     require(path.is_absolute() and path.resolve(strict=True) == path, "JOIN_CANONICAL_PATH")
-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW), "rb") as stream:
+    # Reject nonregular input through its actual descriptor without waiting for
+    # a FIFO writer before fstat can enforce the existing file-type boundary.
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
         before = os.fstat(stream.fileno())
         require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= limit,
                 "JOIN_REGULAR_BOUNDED_FILE")
@@ -82,7 +84,7 @@ def read(path, limit=MAX_BYTES):
 
 def file_digest(path):
     require(path.is_absolute() and path.resolve(strict=True) == path, "JOIN_CANONICAL_BINARY")
-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW), "rb") as stream:
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
         before = os.fstat(stream.fileno())
         require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
                 and 0 < before.st_size <= 512 * 1024 * 1024, "JOIN_BINARY_FILE")
