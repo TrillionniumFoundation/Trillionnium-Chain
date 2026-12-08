@@ -5718,6 +5718,17 @@
         "hia/tests/rust_release_finality_committee_header_order_reference.rs",
         "hia/tests/test_release_finality_committee_header_order.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-committee-roster-order",
+      "node_integration_complete": false,
+      "scope": "Native ordered document loads and committee header, then roster length before entries, strict per-member digest, Ed25519 key and preceding order checks, and original overflow-safe quorum arithmetic. Both native backends compare with retained Rust on bounded fixtures. No certificate acceptance, trusted context authority or production Node claim.",
+      "source": "hia/src/consensus/release_finality_committee_roster_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_committee_roster_order_reference.rs",
+        "hia/tests/test_release_finality_committee_roster_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6301,7 +6312,8 @@
         "consensus/release-finality-availability-refusal",
         "node/reorg-publication-events",
         "consensus/release-finality-value-exact",
-        "consensus/release-finality-committee-header-order"
+        "consensus/release-finality-committee-header-order",
+        "consensus/release-finality-committee-roster-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
