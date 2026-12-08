@@ -82,3 +82,39 @@ This is a momentary observation, not atomic namespace fencing, a WAL lock
 attestation, durable restart custody, a new owner or a write/activation
 decision. Read transactions can participate in ordinary SQLite SHM locking.
 No persistence or production owner was changed.
+
+## Original writer commits while the native read is held
+
+`trnm_custody_read_head` reuses the fixed typed event-head query **inside the
+currently held transaction**, finalizing the statement without ending that
+transaction. `trnm_custody_end_read` executes actual read `COMMIT`; only on
+successful autocommit/idle readback does it release the two sidecar anchors.
+Subsequent head or sidecar requests refuse without writing output unless a
+new held read has been started. The test separately closes and reopens the
+SQLite connection to observe the advanced view.
+
+`handoff.hepta` accepts a 552-byte comparison-only frame: three 184-byte
+samples, each consisting of the preceding 144-byte physical identity ABI
+followed by a big-endian u64 V2 event sequence and 32-byte stored event root.
+The samples are ordered as before an independent append, while the same read
+is still held after that append, and after an actual read COMMIT/CLOSE and a
+fresh read. The two held samples must match completely; the fresh sample
+must match all physical identities and show exactly one higher sequence
+within the SQLite signed integer range, with a different event root. Both
+buffers remain unchanged for acceptance and refusal. This is a narrow
+comparison, not an authenticated receipt; the caller can supply fabricated
+values, and the leaf does not itself establish transaction or path custody.
+
+The isolated test runs the original Rust store in a separate process on each
+of two original nonempty histories. It submits a real original Cancel for the
+already-bound task and checks the actual new V3 checkpoint independent of
+the HIA reader. While that reader still sees the old V2 head, an additional
+read-only connection explicitly observes the committed new row and the
+unchanged prefix. The existing native event hash recomputes the committed
+event-chain value from the exact original input and raw new payload
+independently on both emitters; this checks the stored root but does not
+authenticate a caller or receipt. After read COMMIT and real SQLite close,
+the fresh observation sees the exact new head on the same three physical
+objects; after the Rust writer releases, an independently started original
+cold read reproduces the new V3 checkpoint. These tests do not modify the
+original Rust store implementation, deployed data or any default writer.

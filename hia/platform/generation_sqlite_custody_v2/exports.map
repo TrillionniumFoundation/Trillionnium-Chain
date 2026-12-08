@@ -3,5 +3,6 @@
             trnm_custody_new; trnm_custody_db_open; trnm_custody_db_close;
             trnm_custody_sample; trnm_custody_free;
             trnm_custody_hold_sidecars; trnm_custody_sample_sidecars;
+            trnm_custody_read_head; trnm_custody_end_read;
     local: *;
 };

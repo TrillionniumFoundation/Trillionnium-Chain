@@ -40842,6 +40842,21 @@
           "load64"
         ]
       }
+    ],
+    "platform/generation_sqlite_custody_v2/handoff.hepta": [
+      {
+        "source": "platform/generation_sqlite_custody_v2/sidecars.hepta",
+        "functions": [
+          "triad",
+          "different"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "load64"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

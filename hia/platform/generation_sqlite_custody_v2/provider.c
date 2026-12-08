@@ -159,22 +159,13 @@ static int sample_current(Custody *c, const char suffix[5], uint64_t out[2]) {
     return close(fd) == 0 && ok;
 }
 
-/* Begin a real read transaction while the already-existing sidecars
- * are anchored. Hold it until db_close. Emit only the stored event-head
- * sequence and root; this does not produce the original V3 recovery digest. */
-int trnm_custody_hold_sidecars(Custody *c, uint8_t out[40]) {
-    if (!c || !out || !c->db || c->wal_anchor >= 0 || c->shm_anchor >= 0
-        || !sqlite3_get_autocommit(c->db) || sqlite3_db_readonly(c->db, "main") != 1)
-        return 0;
-    int wal = current_sidecar(c, "-wal"), shm = current_sidecar(c, "-shm");
-    uint64_t identity[2];
-    int ok = sample_fd(wal, identity) && sample_fd(shm, identity);
-    if (!ok || sqlite3_exec(c->db, "BEGIN", NULL, NULL, NULL) != SQLITE_OK)
-        goto refuse;
+/* No write or snapshot change; publish raw metadata only once the bounded
+ * statement has produced one typed row and actually finalized. */
+static int read_event_head(sqlite3 *db, uint8_t out[40]) {
     sqlite3_stmt *query = NULL;
-    uint8_t checkpoint[40];
-    ok = sqlite3_prepare_v2(c->db, "SELECT sequence,root FROM native_generation_meta_v2 WHERE singleton=1",
-                            -1, &query, NULL) == SQLITE_OK
+    uint8_t head[40];
+    int ok = sqlite3_prepare_v2(db, "SELECT sequence,root FROM native_generation_meta_v2 WHERE singleton=1",
+                              -1, &query, NULL) == SQLITE_OK
       && sqlite3_step(query) == SQLITE_ROW
       && sqlite3_column_type(query, 0) == SQLITE_INTEGER
       && sqlite3_column_int64(query, 0) >= 0
@@ -184,21 +175,37 @@ int trnm_custody_hold_sidecars(Custody *c, uint8_t out[40]) {
         uint64_t sequence = (uint64_t)sqlite3_column_int64(query, 0);
         const void *root = sqlite3_column_blob(query, 1);
         if (root) {
-            for (int i = 0; i < 8; i++) checkpoint[7-i] = (uint8_t)(sequence >> (8*i));
-            memcpy(checkpoint+8, root, 32);
+            for (int i = 0; i < 8; i++) head[7-i] = (uint8_t)(sequence >> (8*i));
+            memcpy(head+8, root, 32);
             ok = sqlite3_step(query) == SQLITE_DONE;
         } else {
             ok = 0;
         }
     }
     int finalized = sqlite3_finalize(query);
-    if (!ok || finalized != SQLITE_OK || sqlite3_txn_state(c->db, "main") != SQLITE_TXN_READ) {
+    if (!ok || finalized != SQLITE_OK || sqlite3_txn_state(db, "main") != SQLITE_TXN_READ)
+        return 0;
+    memcpy(out, head, sizeof(head));
+    return 1;
+}
+
+/* Begin a real read transaction while the existing sidecars are anchored.
+ * The raw event-head bytes do not produce the original V3 recovery digest. */
+int trnm_custody_hold_sidecars(Custody *c, uint8_t out[40]) {
+    if (!c || !out || !c->db || c->wal_anchor >= 0 || c->shm_anchor >= 0
+        || !sqlite3_get_autocommit(c->db) || sqlite3_db_readonly(c->db, "main") != 1)
+        return 0;
+    int wal = current_sidecar(c, "-wal"), shm = current_sidecar(c, "-shm");
+    uint64_t identity[2];
+    if (!sample_fd(wal, identity) || !sample_fd(shm, identity)
+        || sqlite3_exec(c->db, "BEGIN", NULL, NULL, NULL) != SQLITE_OK)
+        goto refuse;
+    if (!read_event_head(c->db, out)) {
         sqlite3_exec(c->db, "ROLLBACK", NULL, NULL, NULL);
         goto refuse;
     }
     c->wal_anchor = wal;
     c->shm_anchor = shm;
-    memcpy(out, checkpoint, sizeof(checkpoint));
     return 1;
 refuse:
     if (wal >= 0) close(wal);
@@ -206,12 +213,30 @@ refuse:
     return 0;
 }
 
+static int anchored_read(const Custody *c) {
+    return c && c->db && c->wal_anchor >= 0 && c->shm_anchor >= 0
+        && sqlite3_txn_state(c->db, "main") == SQLITE_TXN_READ;
+}
+
+int trnm_custody_read_head(Custody *c, uint8_t out[40]) {
+    return out && anchored_read(c) && read_event_head(c->db, out);
+}
+
+/* Real read COMMIT releases these ephemeral anchor roles. No write owner
+ * or cross-transaction authority can be obtained from this result. */
+int trnm_custody_end_read(Custody *c) {
+    if (!anchored_read(c) || sqlite3_exec(c->db, "COMMIT", NULL, NULL, NULL) != SQLITE_OK
+        || sqlite3_txn_state(c->db, "main") != SQLITE_TXN_NONE || !sqlite3_get_autocommit(c->db))
+        return 0;
+    release_sidecars(c);
+    return 1;
+}
+
 /* Observe main, WAL and shared memory from actual live SQLite objects,
  * not from a pathname stat or the pager's rollback journal fallback.
  * Single-threaded, fixed-TU use only; no pointers or fds are exposed. */
 int trnm_custody_sample_sidecars(Custody *c, uint64_t out[18]) {
-    if (!c || !out || !c->db || c->wal_anchor < 0 || c->shm_anchor < 0
-        || sqlite3_txn_state(c->db, "main") != SQLITE_TXN_READ)
+    if (!out || !anchored_read(c))
         return 0;
     unixFile *main = actual_db_file(c->db);
     Btree *tree = c->db->aDb[0].pBt;
