@@ -15,7 +15,7 @@ def main(backend):
         out.write(b"PRE0")
         out.flush()
         wire = sys.stdin.buffer.read(6147)
-        if len(wire) != 290 or wire[:2] != b"\x03\x03":
+        if len(wire) < 2 or wire[0] != wire[1] or wire[0] not in (3, 5) or len(wire) != 2 + 96 * wire[0]:
             raise ValueError("unexpected real publication frame")
         args = (wire, b"output sentinel", b"scratch sentinel")
         result = native.call("f0", args)

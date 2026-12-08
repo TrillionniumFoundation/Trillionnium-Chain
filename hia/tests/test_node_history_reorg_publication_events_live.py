@@ -13,6 +13,8 @@ HOOK = (b"            #[cfg(test)]\n"
         b"            reorg_readback_tests::compare_live_publication_events(self, target, g, &expected)?;\n")
 SELECTOR = ("store::reorg_readback_tests::"
             "native_reorg_publication_gate_preserves_cold_facts")
+FIVE_SELECTOR = ("store::reorg_readback_tests::"
+                 "native_reorg_publication_retries_exact_five_rows_after_veto")
 
 
 def overlay(directory):
@@ -59,8 +61,14 @@ class NodeHistoryReorgPublicationEventsLive(unittest.TestCase):
                                                 TRNM_TEST_PUB_ROOT=str(prior.ROOT),
                                                 TRNM_TEST_PUB_PYTHON=sys.executable))
                     self.assertEqual(report.count(f"HIA_LIVE_PUBLICATION {mode} {code}".encode()), 1)
+                five = run(FIVE_SELECTOR, dict(TRNM_TEST_PUB_BACKEND=backend,
+                                               TRNM_TEST_PUB_ROOT=str(prior.ROOT),
+                                               TRNM_TEST_PUB_PYTHON=sys.executable))
+                markers = [line.partition(b"HIA_LIVE_PUBLICATION_FIVE ")[2]
+                           for line in five.splitlines() if b"HIA_LIVE_PUBLICATION_FIVE " in line]
+                self.assertEqual(markers, [b"1", b"0"])
                 print(f"Original Node publication {backend}: native status 0 commits; "
-                      "status 1 rolls back every staged publication fact, cold read-only equality",
+                      "status 1 preserves cold facts; five-row retry commits, held WAL reader stays pinned",
                       flush=True)
             for path, raw in pinned:
                 self.assertEqual(path.read_bytes(), raw)

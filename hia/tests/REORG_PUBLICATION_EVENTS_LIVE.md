@@ -19,3 +19,18 @@ publication and normal checkpoint recovery still execute the original owner.
 
 The test proves a disposable pre-COMMIT veto, not a production owner,
 service deadline, independent SQLite authority, or production activation.
+
+A second case forks above a real height-one common ancestor. It detaches two
+blocks newest-first and attaches three oldest-first, and checks the five
+exact ordinal/kind/block tuples on a newly opened read-only connection.
+While the original writer has staged the target, a separately held SQLite
+WAL read transaction still sees every pending-state table fact. A native
+refusal changes only the typed comparison input. Cold state is unchanged,
+and the test explicitly retries that confirmed rollback using matching rows.
+The held reader remains on its old snapshot even after the retry commits;
+a fresh reader sees the five events, target/generation/slot, and completed
+intent, and the previous generation's events are preserved.
+
+The bounded retry is a test of the original owner after a verified rollback.
+It is not automatic retry guidance and says nothing about ambiguous COMMIT
+or a production cutover.
