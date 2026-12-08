@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -33,6 +34,39 @@ def rust_oracle_names(group):
     if group not in (*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS, "all"):
         raise ValueError("Unknown component shard")
     return (*RUST_ORACLES, ML_DSA_ORACLE) if group in ("ml-dsa", "all") else RUST_ORACLES
+
+
+ORACLE_FENCE_SCHEMA = "trnm.hia.native-qualification.v2"
+
+
+def oracle_snapshot(group, environ=None):
+    """Bind the executable bytes and local file identity before and after a shard."""
+    from hia.tests.native_support import unlinked_path
+
+    env = os.environ if environ is None else environ
+    result = {}
+    def fingerprint(info):
+        return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
+                info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    for key in rust_oracle_names(group):
+        if not env.get(key):
+            continue
+        path = unlinked_path(env[key])
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o111
+                    or info.st_nlink != 1 or info.st_size <= 0):
+                raise ValueError("Original Rust oracle must be a nonempty unlinked executable: " + key)
+            identity = fingerprint(info)
+            checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+            if identity != fingerprint(os.fstat(stream.fileno())) or identity != fingerprint(path.lstat()):
+                raise ValueError("Original Rust oracle changed during measurement: " + key)
+        result[key] = (str(path), identity, checksum)
+    return result
+
+
+def oracle_records(snapshot):
+    return {key: {"executable_sha256": value[2]} for key, value in snapshot.items()}
 
 
 def pinned_rust_oracles(group, environ=None):
@@ -766,6 +800,10 @@ def main():
     if args.require_rust_oracle and missing:
         parser.error("The independent Rust oracles are required: " + ", ".join(missing))
     pinned_oracles = pinned_rust_oracles(args.shard)
+    oracles_before = oracle_snapshot(args.shard)
+    oracle_before_records = oracle_records(oracles_before)
+    if args.require_rust_oracle and set(oracles_before) != set(oracle_names):
+        parser.error("Original Rust oracle roster changed before execution")
     actual_lineage = lineage()
     head_before = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if actual_lineage is not None and actual_lineage["git_head"] != head_before:
@@ -848,13 +886,19 @@ def main():
     compiler_matches = compiler_matches and all(
         pins <= {compiler_binding["compiler_sha256"]}
         for _, pins in (validate_linked_build(record, before) for record in linked_builds.values()))
-    oracle_records = {key: {"executable_sha256": digest(Path(os.environ[key]).read_bytes())}
-                      for key in oracle_names if os.environ.get(key)}
-    pins_unchanged = all(oracle_records.get(key) == {"executable_sha256": wanted}
-                         for key, wanted in pinned_oracles.items())
-    accepted = accepted and compiler_matches and pins_unchanged
-    reference = os.environ.get("TRNM_HIA_RUST_REFERENCE")
-    report = {"schema": "trnm.hia.native-qualification.v1",
+    oracle_failure = None
+    try:
+        oracles_after = oracle_snapshot(args.shard)
+    except (OSError, ValueError) as exc:
+        oracles_after = {}
+        oracle_failure = str(exc)
+    oracle_after_records = oracle_records(oracles_after)
+    oracles_unchanged = oracle_failure is None and oracles_before == oracles_after
+    pins_unchanged = all(oracle_before_records.get(key) == oracle_after_records.get(key)
+                         == {"executable_sha256": wanted} for key, wanted in pinned_oracles.items())
+    accepted = accepted and compiler_matches and pins_unchanged and oracles_unchanged
+    reference = oracle_after_records.get("TRNM_HIA_RUST_REFERENCE")
+    report = {"schema": ORACLE_FENCE_SCHEMA,
         "observed_at": datetime.now(timezone.utc).isoformat(),
         "status": "PASS" if accepted and not result.skipped else "PASS_WITH_SKIPS" if accepted else "FAIL",
         "source_commit_observed": head_before,
@@ -873,9 +917,10 @@ def main():
         "builds": builds, "linked_builds": list(linked_builds.values()),
         "wall_seconds": time.monotonic() - started,
         "rust_reference": None if reference is None else {
-            "executable_sha256": digest(Path(reference).read_bytes()),
+            "executable_sha256": reference["executable_sha256"],
             "compiler": subprocess.check_output(["rustc", "-Vv"], text=True)},
-        "rust_oracles": oracle_records,
+        "rust_oracles": oracle_after_records, "rust_oracles_before": oracle_before_records,
+        "rust_oracles_unchanged": oracles_unchanged, "rust_oracle_measurement_failure": oracle_failure,
         "pinned_rust_oracles": pinned_oracles,
         "pinned_rust_oracles_unchanged": pins_unchanged,
         "rust_libraries": {key: {"rlib_sha256": digest(Path(os.environ[key]).read_bytes())}

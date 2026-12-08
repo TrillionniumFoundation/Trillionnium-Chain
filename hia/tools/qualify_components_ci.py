@@ -124,10 +124,12 @@ def source_receipt(value, expected_head):
     return value["tested_tree"]
 
 
-def validate_report(value, group, expected, sources, identifiers, compiler_binding, plan=LEGACY_PLAN):
+def validate_report(value, group, expected, sources, identifiers, compiler_binding, plan=LEGACY_PLAN,
+                    *, require_oracle_fence=False):
     validate_lineage(expected)
-    need(type(value) is dict and value.get("schema") == "trnm.hia.native-qualification.v1",
-         "Wrong native component report")
+    schemas = (qualify.ORACLE_FENCE_SCHEMA,) if require_oracle_fence else (
+        "trnm.hia.native-qualification.v1", qualify.ORACLE_FENCE_SCHEMA)
+    need(type(value) is dict and value.get("schema") in schemas, "Wrong native component report")
     validate_lineage(value.get("lineage"))
     need(same(value["lineage"], expected), "Different component head, run or attempt")
     need(value.get("status") == "PASS"
@@ -189,6 +191,12 @@ def validate_report(value, group, expected, sources, identifiers, compiler_bindi
              and type(oracle["executable_sha256"]) is str
              and re.fullmatch(r"[0-9a-f]{64}", oracle["executable_sha256"]) is not None,
              "Missing original Rust binary identity")
+    if value.get("schema") == qualify.ORACLE_FENCE_SCHEMA:
+        need(value.get("rust_oracles_unchanged") is True
+             and "rust_oracle_measurement_failure" in value
+             and value["rust_oracle_measurement_failure"] is None
+             and same(value.get("rust_oracles_before"), oracles),
+             "Original Rust oracle executable fence differs before and after execution")
     pins = value.get("pinned_rust_oracles")
     expected_pins = {qualify.ML_DSA_ORACLE} if group == "ml-dsa" else set()
     need(type(pins) is dict and set(pins) == expected_pins
@@ -247,7 +255,8 @@ def read_bundle(directory, group, expected, sources, identifiers, compiler_bindi
     need(actual_directories == expected_directories, "Downloaded component artifact has extra directories")
     before = {name: identity(directory / name) for name in sorted(expected_files)}
     value = read(directory / "hia-observations/qualification.json")
-    selected = validate_report(value, group, expected, sources, identifiers, compiler_binding, plan)
+    selected = validate_report(value, group, expected, sources, identifiers, compiler_binding, plan,
+                               require_oracle_fence=consumer_source is not None)
     source = read(directory / "hia-observations/source.json")
     after = read(directory / "hia-observations/source-after.json")
     tree = source_receipt(source, expected["git_head"])
