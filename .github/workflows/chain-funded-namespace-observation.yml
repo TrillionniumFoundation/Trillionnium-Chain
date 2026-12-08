@@ -15,6 +15,13 @@ on:
       - evidence/funded-owned-evaluation-20261130-d965/**
       - evidence/funded-owned-raw-timeval-20261201-d965/**
       - evidence/cell-circuit-funded-evaluation-20261123/**
+      - evidence/cell-released-pair-funded-evaluation-20261123/**
+      - evidence/cell-historical-funded-evaluation-20261123/**
+      - evidence/cell-inline-source-preflight-20261123/**
+      - evidence/pft-candidate-readback-20261128/**
+      - evidence/pft-normal-equation-readback-20261128/**
+      - evidence/pft-file-input-boundary-20261128/**
+      - evidence/pft-reference-consumption-20261128/**
 
 permissions:
   contents: read
