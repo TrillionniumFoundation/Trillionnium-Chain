@@ -70,6 +70,8 @@ SUITES = {
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
     "model": (
+        "test_held_fixed_dataset_value.HeldFixedDatasetValueTests.test_exact_values_and_unchanged_loans_for_invalid_held_rows",
+        "test_held_fixed_dataset_value.HeldFixedDatasetValueTests.test_full_formal_frozen_bundle_against_actual_locked_train_and_held_inference",
         "test_cct_ordinary_input_reader.CctOrdinaryInputReaderTests.test_rejects_bad_frame_cross_span_reads_and_out_of_domain_before_publish",
         "test_cct_ordinary_input_reader.CctOrdinaryInputReaderTests.test_true_stock_cct_emitted_parameters_to_locked_original_ordinary",
         "test_cell_train_held_paired_score.CellTrainHeldPairedScore.test_handoff_refuses_wrong_prediction_or_shape_without_writing",

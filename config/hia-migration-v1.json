@@ -5872,6 +5872,16 @@
       "tests": [
         "hia/tests/test_cct_ordinary_input_reader.py"
       ]
+    },
+    {
+      "id": "model/held-fixed-dataset-value",
+      "node_integration_complete": false,
+      "scope": "Native exact rational candidate/reference/marginal and empirical upper gap from genuinely trained held predictions and independently declared labels. Matches original pinned formal complete frozen bundle and locked Rust upstream; fixed-dataset outcome does not authorize adoption, reward, subsequent production task or cold recovery.",
+      "source": "hia/src/model/held_fixed_dataset_value.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_fixed_dataset_value.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6472,7 +6482,8 @@
         "consensus/release-finality-public-raw-order",
         "transport/pq-tpq1-header",
         "model/held-prediction-score-frame",
-        "model/cct-ordinary-input-reader"
+        "model/cct-ordinary-input-reader",
+        "model/held-fixed-dataset-value"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
