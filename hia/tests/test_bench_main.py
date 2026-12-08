@@ -571,6 +571,31 @@ class NativeBenchMain(unittest.TestCase):
             self.assertEqual((result.returncode,result.stdout,result.stderr),(2,b"",OUTSIDE),args)
         self.assertFalse(self.run_path.exists())
 
+    def test_actual_unicode_positional_diagnostics(self):
+        literals = tuple(s.encode() for s in (
+            "é", "中文", "🙂", "x🙂é中文", "e\u0301", "é='two words'",
+            "x" * 123 + "🙂", "é" * 63 + "x",
+        ))
+        prefix = b"error: unexpected argument '"
+        suffix = b"' found\n\nUsage: trnm-bench [OPTIONS]\n\nFor more information, try '--help'.\n"
+        for i, value in enumerate(literals):
+            for j, lead in enumerate(((), (b"--profile",), (b"--",),
+                                      (b"--txs", b"--"), (b"--keys=1", b"--"))):
+                args = (*lead, value, b"--help", b"opaque-\xff")
+                expected = (2, b"", prefix + value + suffix)
+                old, _ = self.actual(f"unicode-positional-{i}-{j}-rust", self.original, args)
+                new, _ = self.actual(f"unicode-positional-{i}-{j}-hia", self.native, args)
+                self.assertEqual((old.returncode, old.stdout, old.stderr), expected, args)
+                self.assertEqual((new.returncode, new.stdout, new.stderr), expected, args)
+        invalid = (b"\xff", "é".encode() + b"\x1b", "x\u009f".encode(), "é" * 64)
+        for i, value in enumerate(invalid):
+            token = value.encode() if isinstance(value, str) else value
+            for j, lead in enumerate(((), (b"--",))):
+                args = (*lead, token, b"--profile")
+                new, _ = self.actual(f"unicode-positional-invalid-{i}-{j}", self.native, args)
+                self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
+        self.assertFalse(self.run_path.exists())
+
     def test_actual_split_value_unknown_dash_precedence(self):
         # A short unknown uses generic usage. For a long unknown, clap
         # builds usage using the pending split option's syntactic presence:

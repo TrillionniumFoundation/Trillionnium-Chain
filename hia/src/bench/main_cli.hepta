@@ -88,13 +88,8 @@ block terminator_frame(tfr_i:readbuf,tfr_o:mutbuf,tfr_n:u64,tfr_p:u64,tfr_end:u6
   tfr_valid:bool = call(tfr_i,tfr_n,tfr_after,tfr_left) {"function":"bc_tail_frame"}
   branch tfr_valid positional_echo(tfr_i,tfr_o,tfr_p,tfr_end) fail()
 block positional_echo(ter_i:readbuf,ter_o:mutbuf,ter_p:u64,ter_e:u64)
-  ter_dest:u64 = const() {"value":96}
-  ter_ascii:bool = call(ter_i,ter_o,ter_p,ter_e,ter_dest) {"function":"bc_numeric_echo"}
-  ter_at:u64 = const() {"value":72}
-  ter_len:u64 = int.sub.wrap(ter_e,ter_p)
-  _ter_saved:u64 = call(ter_o,ter_at,ter_len) {"function":"bench_put"}
-  ter_diag:u64 = const() {"value":90}
-  branch ter_ascii free_return(ter_diag) fail()
+  ter_text:bool = call(ter_i,ter_p,ter_e) {"function":"bc_diagnostic_text"}
+  branch ter_text free_unicode_copy(ter_i,ter_o,ter_p,ter_e) fail()
 block help(o_he:mutbuf)
   marked_he:bool = call(o_he) {"function":"bc_marked"}
   branch marked_he fail() help_plain()

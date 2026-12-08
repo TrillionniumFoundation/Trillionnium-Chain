@@ -218,14 +218,17 @@ the suffix, and none of its bytes is added to a diagnostic. The existing
 17-token process intake limit is unchanged. In the ordinary lane the first
 token following a nonfinal `--` is instead classified literally, even when it
 spells an option, help, another terminator or an assignment. Its complete
-printable ASCII text (including empty, spaces and punctuation) is echoed in
-the original unexpected-argument stderr with `[OPTIONS]`, not a suggestion.
+UTF-8 text without ASCII or C1 controls (including empty, spaces and
+punctuation) is echoed in the original unexpected-argument stderr with
+`[OPTIONS]`, not a suggestion.
 The remaining tokens affect only framing. The locked parser reports this
 literal before a split value is committed; earlier committed errors and bare
 help retain precedence. Final `--` still leaves a pending value missing.
 The same 127-byte token limit and diagnostic destination-stream and environment
 fences apply. Corrected-mode diagnostics and malformed or nonprintable bytes
-in the selected token remain refused by this candidate.
+in the selected token remain refused by this candidate. The same UTF-8 policy
+applies to bare positional tokens, without expanding long option names or
+enum values.
 For a single-dash token with a printable ASCII short name, the diagnostic
 shows just the hyphen and that first unrecognized name, including punctuation
 or a digit. The original uses `[OPTIONS]`, even when earlier options completed.

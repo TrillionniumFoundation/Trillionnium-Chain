@@ -85,6 +85,18 @@ class BenchUnicodeDiagnostics(unittest.TestCase):
                            2048, b"")
                           for code in NUMERIC_CODES for index, tail in enumerate(bad)])
 
+    def test_positionals_use_complete_bounded_text(self):
+        valid = (b"", "é".encode(), "--🙂é中文".encode(), b"x" * 123 + "🙂".encode())
+        bad = (b"valid\x1b", b"valid\xff", "é\u0080".encode(), b"ab\xe2\x82")
+        cases = []
+        for i, value in enumerate(valid):
+            expected = self.expected(90, value)
+            cases.extend(((f"exact-{i}", self.framed(90, value), len(expected), expected),
+                          (f"short-{i}", self.framed(90, value), len(expected) - 1, b"")))
+        cases.extend((f"bad-{i}", self.framed(90, value), 2048, b"")
+                     for i, value in enumerate(bad))
+        self.check_cases(cases)
+
     def test_unicode_numeric_policy_does_not_expand_enum_echo(self):
         values = [text.encode("utf-8") for text in ("é", "mixedé", "中文", "🙂", "\ufffd")]
         cases = []
