@@ -1,0 +1,145 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_upgrade_canary_receipt_binding
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  exact:usize = const() {"value":512}
+  shape:bool = compare.eq(size,exact)
+  branch shape header(i,o) malformed()
+block header(a:readbuf,ao:mutbuf)
+  zero:u64 = const() {"value":0}
+  snapshot_at:u64 = const() {"value":288}
+  signed:u64 = call(a,zero) {"function":"cost_read64"}
+  snapshot:u64 = call(a,snapshot_at) {"function":"cost_read64"}
+  signed_tag:u64 = const() {"value":3544423372866932821}
+  snapshot_tag:u64 = const() {"value":3544386019536162901}
+  signed_ok:bool = compare.eq(signed,signed_tag)
+  snapshot_ok:bool = compare.eq(snapshot,snapshot_tag)
+  matched:bool = bool.and(signed_ok,snapshot_ok)
+  branch matched identities(a,ao) malformed()
+block identities(b:readbuf,bo:mutbuf)
+  attempt_a:u64 = const() {"value":32}
+  attempt_e:u64 = const() {"value":320}
+  attempt_ok:bool = call(b,attempt_a,attempt_e) {"function":"equal_digest"}
+  body_a:u64 = const() {"value":64}
+  body_e:u64 = const() {"value":352}
+  body_ok:bool = call(b,body_a,body_e) {"function":"equal_digest"}
+  context_a:u64 = const() {"value":96}
+  context_e:u64 = const() {"value":384}
+  context_ok:bool = call(b,context_a,context_e) {"function":"equal_digest"}
+  parent_a:u64 = const() {"value":128}
+  parent_e:u64 = const() {"value":416}
+  parent_ok:bool = call(b,parent_a,parent_e) {"function":"equal_digest"}
+  plan_a:u64 = const() {"value":160}
+  plan_e:u64 = const() {"value":448}
+  plan_ok:bool = call(b,plan_a,plan_e) {"function":"equal_digest"}
+  signer_a:u64 = const() {"value":192}
+  signer_e:u64 = const() {"value":480}
+  signer_ok:bool = call(b,signer_a,signer_e) {"function":"equal_digest"}
+  ab:bool = bool.and(attempt_ok,body_ok)
+  cp:bool = bool.and(context_ok,parent_ok)
+  ps:bool = bool.and(plan_ok,signer_ok)
+  combined:bool = bool.and(ab,cp)
+  bound:bool = bool.and(combined,ps)
+  branch bound time_values(b,bo) not_bound()
+block time_values(t:readbuf,to:mutbuf)
+  receipt_at:u64 = const() {"value":8}
+  expiry_at:u64 = const() {"value":16}
+  freeze_at:u64 = const() {"value":296}
+  earliest_at:u64 = const() {"value":304}
+  reading_at:u64 = const() {"value":312}
+  issued:u64 = call(t,receipt_at) {"function":"cost_read64"}
+  expires:u64 = call(t,expiry_at) {"function":"cost_read64"}
+  freeze:u64 = call(t,freeze_at) {"function":"cost_read64"}
+  minimum:u64 = call(t,earliest_at) {"function":"cost_read64"}
+  current:u64 = call(t,reading_at) {"function":"cost_read64"}
+  hi:u64 = const() {"value":9223372036854775807}
+  expiry_domain:bool = compare.le(expires,hi)
+  freeze_ok:bool = compare.le(freeze,issued)
+  event_ok:bool = compare.le(minimum,issued)
+  issued_ok:bool = compare.le(issued,current)
+  expiry_ok:bool = compare.le(current,expires)
+  earliest_ok:bool = bool.and(freeze_ok,event_ok)
+  end_ok:bool = bool.and(issued_ok,expiry_ok)
+  window:bool = bool.and(earliest_ok,end_ok)
+  window_ok:bool = bool.and(window,expiry_domain)
+  branch window_ok conditions(t,to) time_bad()
+block conditions(c:readbuf,co:mutbuf)
+  a_at:usize = const() {"value":24}
+  c_at:usize = const() {"value":25}
+  i_at:usize = const() {"value":26}
+  w_at:usize = const() {"value":27}
+  reserved_at:u64 = const() {"value":28}
+  reserved_len:u64 = const() {"value":4}
+  reserved:u64 = call(c,reserved_at,reserved_len) {"function":"cost_read_le"}
+  reserved_zero:u64 = const() {"value":0}
+  reserved_ok:bool = compare.eq(reserved,reserved_zero)
+  cond_a:u8 = buffer.load(c,a_at)
+  m:u8 = buffer.load(c,c_at)
+  n:u8 = buffer.load(c,i_at)
+  cond_w:u8 = buffer.load(c,w_at)
+  aaa:bool = call(cond_a) {"function":"receipt_condition_valid"}
+  mmm:bool = call(m) {"function":"receipt_condition_valid"}
+  nnn:bool = call(n) {"function":"receipt_condition_valid"}
+  www:bool = call(cond_w) {"function":"receipt_condition_valid"}
+  am:bool = bool.and(aaa,mmm)
+  nw:bool = bool.and(nnn,www)
+  codes:bool = bool.and(am,nw)
+  fields:bool = bool.and(reserved_ok,codes)
+  branch fields room(co,cond_a,m,n,cond_w) condition_bad()
+block room(o_:mutbuf,ra:u8,rm:u8,rn:u8,rw:u8)
+  len:usize = buffer.len(o_)
+  one_out:usize = const() {"value":1}
+  fit:bool = compare.le(one_out,len)
+  branch fit publish(o_,ra,rm,rn,rw) short()
+block publish(p:mutbuf,pa:u8,pm:u8,pn:u8,pw:u8)
+  reviewed:u8 = const() {"value":1}
+  fresh:u8 = const() {"value":2}
+  complete:u8 = const() {"value":3}
+  observed:u8 = const() {"value":4}
+  adoption:bool = compare.eq(pa,observed)
+  cost:bool = compare.eq(pm,complete)
+  independence:bool = compare.eq(pn,reviewed)
+  window_p:bool = compare.eq(pw,fresh)
+  zero_p:u8 = const() {"value":0}
+  a_mask:u8 = const() {"value":1}
+  c_mask:u8 = const() {"value":2}
+  i_mask:u8 = const() {"value":4}
+  w_mask:u8 = const() {"value":8}
+  abit:u8 = select(adoption,a_mask,zero_p)
+  cbit:u8 = select(cost,c_mask,zero_p)
+  ibit:u8 = select(independence,i_mask,zero_p)
+  wbit:u8 = select(window_p,w_mask,zero_p)
+  ac:u8 = bit.or(abit,cbit)
+  iw:u8 = bit.or(ibit,wbit)
+  bitmap:u8 = bit.or(ac,iw)
+  out_at:usize = const() {"value":0}
+  _ = buffer.store(p,out_at,bitmap)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  code_malformed:u32 = const() {"value":100}
+  ret(code_malformed)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block not_bound()
+  code_not_bound:u32 = const() {"value":110}
+  ret(code_not_bound)
+block time_bad()
+  code_time_bad:u32 = const() {"value":111}
+  ret(code_time_bad)
+block condition_bad()
+  code_condition_bad:u32 = const() {"value":112}
+  ret(code_condition_bad)
+
+end
+
+fn receipt_condition_valid(v:u8) -> (bool) effects() entry(entry)
+block entry(v:u8)
+  one:u8 = const() {"value":1}
+  eight:u8 = const() {"value":8}
+  lo:bool = compare.le(one,v)
+  hi:bool = compare.le(v,eight)
+  ok:bool = bool.and(lo,hi)
+  ret(ok)
+end

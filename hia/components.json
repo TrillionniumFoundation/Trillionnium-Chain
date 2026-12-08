@@ -1,5 +1,15 @@
 {
   "includes": {
+    "src/model/upgrade_canary_receipt_binding.hepta": [
+      {
+        "source": "src/model/upgrade_canary_prerequisite.hepta",
+        "functions": [
+          "cost_read64",
+          "cost_read_le",
+          "equal_digest"
+        ]
+      }
+    ],
     "src/model/upgrade_canary_signing_record.hepta": [
       {
         "source": "src/model/upgrade_canary_prerequisite.hepta",

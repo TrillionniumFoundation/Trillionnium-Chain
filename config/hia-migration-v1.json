@@ -5966,6 +5966,16 @@
         "hia/tests/test_upgrade_canary_signing_record.py",
         "hia/tests/test_upgrade_canary_signature_value.py"
       ]
+    },
+    {
+      "id": "model/upgrade-canary-receipt-binding",
+      "node_integration_complete": false,
+      "scope": "Compare six exact signed receipt identities including signer, ordered receipt times, and four condition bits to original canary _receipt using an independent expected snapshot and actual native strict Ed25519 composition. No durable snapshot authority, network identity, receipt transition, or adoption.",
+      "source": "hia/src/model/upgrade_canary_receipt_binding.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_receipt_binding.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
