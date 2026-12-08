@@ -7734,7 +7734,7 @@
       "id": "platform/pq-public-authentication",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native HIA public owned-seed PQ signing, pinned-SPKI/raw verification, TPQ1 authentication, profile views and cumulative verification budgets with 55 exports, independent result lifetimes and actual allocation-failure controls. Six real native child families retain the 240-second execution limit and one 3-second cleanup limit; 49 independent reader controls reject incomplete evidence. Frozen development evidence is separate from the integrated current-source qualification. OpenSSL owned-key construction, TUF, constant-time qualification, live Node integration and whole-crypto retirement remain OPEN.",
+      "scope": "Native HIA public owned-seed PQ signing, pinned-SPKI/raw verification, TPQ1 authentication, profile views and cumulative verification budgets with 55 exports, independent result lifetimes and actual allocation-failure controls. Six real native child families retain the 240-second execution limit and one 3-second cleanup limit; 49 independent reader controls reject incomplete evidence. Frozen development evidence is separate from the integrated current-source qualification. OpenSSL owned-key construction, TUF, constant-time qualification, live Node integration and whole-crypto retirement remain OPEN. A private differential connects both native raw envelope emitters to the genuine owned native ML-DSA-65 verifier and unchanged portable Rust, with independently provisioned fixture pins. No live transport, TLS, identity authority or replay state.",
       "sources": [
         "hia/platform/pq_auth/owned_emitter.hepta",
         "hia/src/crypto/pq_auth_owner.hepta",
@@ -7748,7 +7748,9 @@
         "hia/platform/pq_auth/qualification/integrity.py",
         "hia/tests/rust_pq_auth_reference.rs",
         "hia/tests/rust_pq_profile_reference.rs",
-        "hia/platform/pq_auth/qualification/supervision_controls.py"
+        "hia/platform/pq_auth/qualification/supervision_controls.py",
+        "hia/tests/rust_pq_outer_owned_reference.rs",
+        "hia/tests/test_pq_outer_owned.py"
       ]
     },
     {
