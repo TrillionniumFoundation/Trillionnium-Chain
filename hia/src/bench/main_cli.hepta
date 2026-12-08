@@ -375,7 +375,32 @@ block detached_peek_positional(dpos_i:readbuf,dpos_o:mutbuf,dpos_n:u64,dpos_p:u6
   dpos_lead:bool = compare.eq(dpos_first,dpos_dash)
   dpos_longer:bool = compare.gt(dpos_span,dpos_one)
   dpos_option:bool = bool.and(dpos_lead,dpos_longer)
-  branch dpos_option value(dpos_i,dpos_o,dpos_n,dpos_p,dpos_e,dpos_k,dpos_f) free_arg(dpos_i,dpos_o,dpos_n,dpos_next,dpos_k,dpos_end,dpos_end)
+  branch dpos_option detached_peek_dash(dpos_i,dpos_o,dpos_n,dpos_p,dpos_e,dpos_k,dpos_f,dpos_next,dpos_end) free_arg(dpos_i,dpos_o,dpos_n,dpos_next,dpos_k,dpos_end,dpos_end)
+block detached_peek_dash(dpd_i:readbuf,dpd_o:mutbuf,dpd_n:u64,dpd_p:u64,dpd_e:u64,dpd_k:u64,dpd_f:u64,dpd_next:u64,dpd_end:u64)
+  dpd_one:u64 = const() {"value":1}
+  dpd_q:u64 = int.add.wrap(dpd_next,dpd_one)
+  dpd_kind:u64 = call(dpd_i,dpd_q) {"function":"bc_short_kind"}
+  dpd_help:u64 = const() {"value":2}
+  dpd_long:u64 = const() {"value":3}
+  dpd_is_help:bool = compare.eq(dpd_kind,dpd_help)
+  dpd_is_long:bool = compare.eq(dpd_kind,dpd_long)
+  branch dpd_is_help value(dpd_i,dpd_o,dpd_n,dpd_p,dpd_e,dpd_k,dpd_f) detached_peek_option(dpd_i,dpd_o,dpd_n,dpd_p,dpd_e,dpd_k,dpd_f,dpd_next,dpd_end,dpd_is_long)
+block detached_peek_option(dpo_i:readbuf,dpo_o:mutbuf,dpo_n:u64,dpo_p:u64,dpo_e:u64,dpo_k:u64,dpo_f:u64,dpo_next:u64,dpo_end:u64,dpo_long:bool)
+  branch dpo_long detached_peek_long_name(dpo_i,dpo_o,dpo_n,dpo_p,dpo_e,dpo_k,dpo_f,dpo_next,dpo_end) free_arg(dpo_i,dpo_o,dpo_n,dpo_next,dpo_k,dpo_end,dpo_end)
+block detached_peek_long_name(dln_i:readbuf,dln_o:mutbuf,dln_n:u64,dln_p:u64,dln_e:u64,dln_k:u64,dln_f:u64,dln_next:u64,dln_end:u64)
+  dln_eq:u64 = call(dln_i,dln_next,dln_end) {"function":"bc_equal"}
+  dln_width:u64 = int.sub.wrap(dln_eq,dln_next)
+  dln_option:u64 = call(dln_i,dln_next,dln_width) {"function":"bc_option"}
+  dln_special:u64 = call(dln_i,dln_next,dln_width) {"function":"bc_special"}
+  dln_limit:u64 = const() {"value":9}
+  dln_zero:u64 = const() {"value":0}
+  dln_known:bool = compare.le(dln_option,dln_limit)
+  dln_reserved:bool = compare.ne(dln_special,dln_zero)
+  dln_regular:bool = bool.or(dln_known,dln_reserved)
+  branch dln_regular value(dln_i,dln_o,dln_n,dln_p,dln_e,dln_k,dln_f) detached_unknown_long(dln_i,dln_o,dln_n,dln_k,dln_f,dln_next,dln_end,dln_eq)
+block detached_unknown_long(dul_i:readbuf,dul_o:mutbuf,dul_n:u64,dul_k:u64,dul_f:u64,dul_next:u64,dul_end:u64,dul_eq:u64)
+  _dul_usage:u64 = call(dul_o,dul_f) {"function":"bc_pending_usage"}
+  jump free_arg(dul_i,dul_o,dul_n,dul_next,dul_k,dul_end,dul_eq)
 block attached_flag(af_i:readbuf,af_o:mutbuf,af_n:u64,af_p:u64,af_e:u64,af_eq:u64,af_left:u64,af_field:u64)
   af_zero:u64 = const() {"value":0}
   af_one:u64 = const() {"value":1}
@@ -1653,6 +1678,54 @@ block record(o_r:mutbuf,f_r:u64)
 block ignore()
   zero:u64 = const() {"value":0}
   ret(zero)
+end
+
+fn bc_pending_usage(o:mutbuf,field:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,field:u64)
+  at:u64 = const() {"value":80}
+  history:u64 = call(o,at) {"function":"bench_get"}
+  roster:u64 = const() {"value":22086584625}
+  four:u64 = const() {"value":4}
+  mask:u64 = const() {"value":15}
+  zero:u64 = const() {"value":0}
+  shift:u64 = int.mul.wrap(field,four)
+  word:u64 = int.shr.checked(roster,shift)
+  index:u64 = bit.and(word,mask)
+  count:u64 = bit.and(history,mask)
+  order:u64 = int.shr.checked(history,four)
+  jump look(o,field,index,count,order,zero,zero)
+block look(lo_o:mutbuf,lo_f:u64,lo_index:u64,lo_k:u64,lo_order:u64,lo_acc:u64,lo_count:u64)
+  lo_zero:u64 = const() {"value":0}
+  lo_done:bool = compare.eq(lo_k,lo_zero)
+  branch lo_done append(lo_o,lo_f) check(lo_o,lo_f,lo_index,lo_k,lo_order,lo_acc,lo_count)
+block check(ch_o:mutbuf,ch_f:u64,ch_index:u64,ch_k:u64,ch_order:u64,ch_acc:u64,ch_count:u64)
+  ch_mask:u64 = const() {"value":15}
+  ch_four:u64 = const() {"value":4}
+  ch_one:u64 = const() {"value":1}
+  ch_current:u64 = bit.and(ch_order,ch_mask)
+  ch_rest:u64 = int.shr.checked(ch_order,ch_four)
+  ch_left:u64 = int.sub.wrap(ch_k,ch_one)
+  ch_same:bool = compare.eq(ch_current,ch_index)
+  ch_next:u64 = int.add.wrap(ch_count,ch_one)
+  ch_shift:u64 = int.mul.wrap(ch_next,ch_four)
+  ch_word:u64 = int.shl.checked(ch_current,ch_shift)
+  ch_kept:u64 = bit.or(ch_acc,ch_word)
+  branch ch_same remove(ch_o,ch_left,ch_rest,ch_acc,ch_count) look(ch_o,ch_f,ch_index,ch_left,ch_rest,ch_kept,ch_next)
+block remove(rm_o:mutbuf,rm_left:u64,rm_rest:u64,rm_acc:u64,rm_count:u64)
+  rm_one:u64 = const() {"value":1}
+  rm_four:u64 = const() {"value":4}
+  rm_at:u64 = const() {"value":80}
+  rm_remaining:u64 = int.add.wrap(rm_left,rm_count)
+  rm_next:u64 = int.add.wrap(rm_count,rm_one)
+  rm_shift:u64 = int.mul.wrap(rm_next,rm_four)
+  rm_suffix:u64 = int.shl.checked(rm_rest,rm_shift)
+  rm_clean:u64 = bit.or(rm_acc,rm_suffix)
+  rm_word:u64 = bit.or(rm_clean,rm_remaining)
+  rm_saved:u64 = call(rm_o,rm_at,rm_word) {"function":"bench_put"}
+  ret(rm_saved)
+block append(ap_o:mutbuf,ap_f:u64)
+  ap_updated:u64 = call(ap_o,ap_f) {"function":"bc_record_usage"}
+  ret(ap_updated)
 end
 
 fn bc_usage_for_echo(o:mutbuf,kind:u64,w:u64) -> (bool) effects(read,write,trap) entry(entry)

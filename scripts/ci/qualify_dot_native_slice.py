@@ -46,6 +46,7 @@ SUITES = {
         "test_state_import_sqlite_checked_write.StateImportSqliteCheckedWrite.test_original_all_write_modes_retain_checked_path_and_transaction_behavior",
     ),
     "bench": (
+        "test_bench_main.NativeBenchMain.test_actual_split_value_unknown_dash_precedence",
         "test_bench_main.NativeBenchMain.test_actual_printable_arguments_after_end_of_options",
     ),
     "worker": (

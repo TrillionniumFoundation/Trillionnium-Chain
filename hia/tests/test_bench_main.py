@@ -571,6 +571,46 @@ class NativeBenchMain(unittest.TestCase):
             self.assertEqual((result.returncode,result.stdout,result.stderr),(2,b"",OUTSIDE),args)
         self.assertFalse(self.run_path.exists())
 
+    def test_actual_split_value_unknown_dash_precedence(self):
+        # A short unknown uses generic usage. For a long unknown, clap
+        # builds usage using the pending split option's syntactic presence:
+        # append an unseen pending option or omit an earlier duplicate.
+        prefixes = ((b"--txs", b"bad"), (b"--txs", b"3"),
+                    (b"--workload", b"unknown"), (b"--keys", b""),
+                    (b"--profile", b"--txs", b"bad"),
+                    (b"--keys=1", b"--txs", b"bad"),
+                    (b"--keys=1", b"--txs=3", b"--keys", b"2"),
+                    (b"--write-every=4", b"--keys=1", b"--txs", b"bad"))
+        unknown = (b"--zzzz", b"--tx=opaque", b"--kys", b"--worklod", b"--write-evry",
+                   b"-x", b"-Xopaque", b"-\xc3\xa9opaque")
+        tails = ((), (b"--help", b"opaque-\xff"), (b"--txs=not-a-number", b"--"))
+        for pi, prefix in enumerate(prefixes):
+            for ui, token in enumerate(unknown):
+                args = (*prefix, token, *tails[(pi + ui) % len(tails)])
+                old, _ = self.actual(f"split-unknown-{pi}-{ui}-rust", self.original, args)
+                new, _ = self.actual(f"split-unknown-{pi}-{ui}-hia", self.native, args)
+                self.assertEqual((old.returncode, old.stdout), (2, b""), args)
+                self.assertTrue(old.stderr.startswith(b"error: unexpected argument '"), args)
+                self.assertEqual((new.returncode, new.stdout, new.stderr),
+                                 (2, b"", old.stderr), args)
+        # An actual recognized option, attached value, help cluster, or
+        # terminal marker must not cause the uncommitted field to be added
+        # to an unknown-option diagnostic.
+        controls = ((b"--txs", b"bad", b"--help"), (b"--txs", b"bad", b"-hrest"),
+                    (b"--txs", b"bad", b"--"), (b"--txs", b"bad", b"--keys=2", b"--zzzz"),
+                    (b"--txs", b"bad", b"--profile=false"), (b"--txs=bad", b"--zzzz"),
+                    (b"--txs", b"--zzzz"), (b"--txs", b"-x"), (b"--txs", b"-1"))
+        for i, args in enumerate(controls):
+            old, _ = self.actual(f"split-unknown-control-{i}-rust", self.original, args)
+            new, _ = self.actual(f"split-unknown-control-{i}-hia", self.native, args)
+            if args == (b"--txs", b"--zzzz"):
+                # The unrelated missing-split-value branch is still fenced.
+                self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
+            else:
+                self.assertEqual((new.returncode, new.stdout, new.stderr),
+                                 (old.returncode, old.stdout, old.stderr), args)
+        self.assertFalse(self.run_path.exists())
+
     def test_actual_boolean_long_attached_value_diagnostics(self):
         flags = (b"--profile", b"--persist-profile", b"--help")
         prefixes = ((), (b"--keys=1",), (b"--keys", b"1"),

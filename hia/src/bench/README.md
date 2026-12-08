@@ -172,7 +172,11 @@ spaces, punctuation and literal equals signs. It uses the original
 `[OPTIONS]` usage and never gets a suggestion. When a split value has been
 consumed but not committed, an immediately following positional token
 (including a lone hyphen) still wins before its validation; an already
-validated attached value or help keeps its earlier priority. A bare unknown long-option
+validated attached value or help keeps its earlier priority. An immediately
+following unknown dash option also wins before split-value validation. For
+a supported long unknown, usage includes an otherwise unseen pending field
+or filters that field's earlier occurrence when it would be a duplicate.
+A supported unknown short uses the generic usage as before. A bare unknown long-option
 name remains limited to `[A-Za-z0-9_][A-Za-z0-9_-]*`. The long-option diagnostic uses the same
 Jaro scorer over the locked command's ten long options in parser order,
 including the automatic help flag. When it selects an option, the diagnostic
