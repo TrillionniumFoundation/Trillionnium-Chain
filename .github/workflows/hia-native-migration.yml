@@ -2769,6 +2769,7 @@ jobs:
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
             --partition-plan split-sqlite-node-cold-margin-v1 \
+            --consumer-source "$RUNNER_TEMP/component-readback/source.json" \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
@@ -2805,7 +2806,10 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/component-readback/readback.log"
       - name: Verify candidate sources remained unchanged
         if: always()
-        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/component-readback/source-after.json"
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/component-readback/source-after.json"
+          cmp "$RUNNER_TEMP/component-readback/source.json" "$RUNNER_TEMP/component-readback/source-after.json"
       - name: Preserve exact component coverage readback including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

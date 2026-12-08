@@ -614,6 +614,8 @@ class ComponentPartitions(unittest.TestCase):
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
         self.assertEqual(len(needs), 32)
+        self.assertIn('--consumer-source "$RUNNER_TEMP/component-readback/source.json"', reader)
+        self.assertIn('cmp "$RUNNER_TEMP/component-readback/source.json" "$RUNNER_TEMP/component-readback/source-after.json"', reader)
         self.assertIn(" --partition-plan " + part.SQLITE_COLD_NODE_PLAN + " ", reader)
         self.assertEqual(part.source_plan(root), part.SQLITE_COLD_NODE_PLAN)
         self.assertEqual(jobs[expected[part.SQLITE_HELD_NODE_SHARD]].replace(
@@ -1248,7 +1250,8 @@ class ComponentReadback(unittest.TestCase):
     def make_bundle(self, root, group, plan=part.LEGACY_PLAN):
         directory = root / group
         value = complete_report(group, plan)
-        source = {"kind": "head", "candidate": "a" * 40, "tested_commit": "a" * 40,
+        source = {"schema": "trnm-ci-source-v1", "kind": "head", "candidate": "a" * 40,
+                  "tested_commit": "a" * 40, "base": None, "prospective_merge": None,
                   "tested_tree": "f" * 40, "tracked_worktree_verified": True,
                   "tests_executed_by_identity_check": False,
                   "tracked_entries": 3, "tracked_bytes": 99}
@@ -2143,6 +2146,32 @@ class ComponentReadback(unittest.TestCase):
                     path.write_text(json.dumps(value))
             with self.assertRaisesRegex(ValueError, "actual consumer Git tree"):
                 ci.verify_all(bundles, LINEAGE, SOURCES, IDS, COMPILER, "f" * 40)
+
+    def test_all_producers_must_match_the_independent_whole_tracked_source_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundles = {group: self.make_bundle(Path(tmp), group) for group in part.GROUPS}
+            consumer = json.loads((bundles["general"] / "hia-observations/source.json").read_text())
+
+            def verify(source):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, IDS, COMPILER, "f" * 40,
+                                     consumer_source=source)
+
+            self.assertIs(verify(consumer)["whole_tracked_source_fence_matched"], True)
+            for field, value in (("tested_tree", "0" * 40), ("schema", "fixture"),
+                                 ("prospective_merge", "f" * 40), ("base", "b" * 40),
+                                 ("tracked_entries", True)):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    verify({**consumer, field: value})
+            # Every producer can have internally consistent before/after receipts
+            # and the right Git objects yet disagree with the actual consumer extent.
+            for field, value in (("tracked_entries", 1), ("tracked_bytes", 1)):
+                for path in bundles.values():
+                    for filename in ("source.json", "source-after.json"):
+                        (path / "hia-observations" / filename).write_text(
+                            json.dumps({**consumer, field: value}))
+                with self.subTest(field=field), self.assertRaisesRegex(
+                        ValueError, "differs from exact consumer source fence"):
+                    verify(consumer)
 
     def test_artifact_bytes_roster_and_source_fences_are_independently_checked(self):
         with tempfile.TemporaryDirectory() as tmp:

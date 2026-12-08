@@ -54,6 +54,9 @@ READBACK_SCHEMAS = {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                     DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
                     RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA,
                     SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA}
+SOURCE_FIELDS = {"schema", "kind", "tested_commit", "tested_tree", "candidate", "base",
+                 "prospective_merge", "tracked_worktree_verified", "tracked_entries",
+                 "tracked_bytes", "tests_executed_by_identity_check"}
 FILES = {
     "hia-observations/source.json", "hia-observations/source-after.json",
     "hia-observations/qualification.json", "hia-observations/qualification.log",
@@ -105,8 +108,10 @@ def read(path):
 
 
 def source_receipt(value, expected_head):
-    need(type(value) is dict and value.get("kind") == "head"
-         and value.get("candidate") == value.get("tested_commit") == expected_head,
+    need(type(value) is dict and set(value) == SOURCE_FIELDS
+         and value.get("schema") == "trnm-ci-source-v1" and value.get("kind") == "head"
+         and value.get("candidate") == value.get("tested_commit") == expected_head
+         and value.get("base") is None and value.get("prospective_merge") is None,
          "Different committed component source")
     need(value.get("tracked_worktree_verified") is True
          and value.get("tests_executed_by_identity_check") is False,
@@ -225,7 +230,8 @@ def verify_log(raw, value):
          "Actual qualifier stdout differs from its report")
 
 
-def read_bundle(directory, group, expected, sources, identifiers, compiler_binding, plan=LEGACY_PLAN):
+def read_bundle(directory, group, expected, sources, identifiers, compiler_binding, plan=LEGACY_PLAN,
+                *, consumer_source=None):
     directory = Path(directory)
     need(directory.is_dir() and not directory.is_symlink(), "Missing downloaded component bundle")
     actual, actual_directories = set(), set()
@@ -247,6 +253,8 @@ def read_bundle(directory, group, expected, sources, identifiers, compiler_bindi
     tree = source_receipt(source, expected["git_head"])
     source_receipt(after, expected["git_head"])
     need(same(source, after), "Whole tracked source changed around component execution")
+    if consumer_source is not None:
+        need(same(source, consumer_source), "Component receipt differs from exact consumer source fence")
     bootstrap = read(directory / "hia-bootstrap/bootstrap.json")
     need(bootstrap.get("status") == "PASS"
          and bootstrap.get("compiler_sha256") == compiler_binding["compiler_sha256"]
@@ -268,12 +276,16 @@ def read_bundle(directory, group, expected, sources, identifiers, compiler_bindi
             "original_oracles": value["rust_oracles"], "sha256_word_evidence": word_evidence}
 
 
-def verify_all(bundles, expected, sources, identifiers, compiler_binding, expected_tree, plan=LEGACY_PLAN):
+def verify_all(bundles, expected, sources, identifiers, compiler_binding, expected_tree, plan=LEGACY_PLAN,
+               *, consumer_source=None):
     groups = groups_for(plan)
     need(type(bundles) is dict and set(bundles) == set(groups),
          "Exactly all component partitions are required")
-    records = {group: read_bundle(bundles[group], group, expected, sources,
-                                 identifiers, compiler_binding, plan) for group in groups}
+    if consumer_source is not None:
+        need(source_receipt(consumer_source, expected["git_head"]) == expected_tree,
+             "Consumer source fence differs from its actual Git tree")
+    records = {group: read_bundle(bundles[group], group, expected, sources, identifiers,
+                                  compiler_binding, plan, consumer_source=consumer_source) for group in groups}
     selected = [name for group in groups for name in records[group]["selected_tests"]]
     need(len(selected) == len(set(selected)) and sorted(selected) == sorted(identifiers),
          "Missing or repeated tests across component jobs")
@@ -286,6 +298,7 @@ def verify_all(bundles, expected, sources, identifiers, compiler_binding, expect
             "source_set_sha256": object_hash(sources), "partitions": records,
             "complete_disjoint_coverage": True, "actual_runtime_reexecuted": False,
             "source_tree": expected_tree, "rust_build_event_chain_revalidated": False,
+            "whole_tracked_source_fence_matched": consumer_source is not None,
             "whole_chain_native": False, "old_stack_can_be_removed": False,
             "production_activation": False}
 
@@ -303,6 +316,7 @@ def main(argv=None):
     for group in possible_groups:
         parser.add_argument("--" + group, type=Path)
     parser.add_argument("--partition-plan", choices=PLANS)
+    parser.add_argument("--consumer-source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     if sys.flags.optimize or os.environ.get("PYTHONOPTIMIZE") not in (None, "", "0"):
@@ -331,7 +345,9 @@ def main(argv=None):
         binding = read(binding_path)
         compiler = {"binding_sha256": identity(binding_path)["sha256"],
                     "compiler_sha256": binding["compiler_sha256"]}
-        report = verify_all(supplied, expected, sources, identifiers, compiler, tree, plan)
+        consumer_source = read(args.consumer_source)
+        report = verify_all(supplied, expected, sources, identifiers, compiler, tree, plan,
+                            consumer_source=consumer_source)
         need(sources == qualify.sources(), "Source changed during independent component readback")
     except BaseException as error:
         report.update(status="FAIL", failure={"error": repr(error), "traceback": traceback.format_exc()})
