@@ -8591,6 +8591,19 @@
         "hia/tests/test_settlement_generation_sqlite_batch_reopen_v2.py",
         "hia/tests/test_settlement_generation_sqlite_owner_batch_handoff.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-reconcile-history-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "One actual read-only SQLite snapshot checks the complete ordered event hash history, recognizes exact current head and exact historical inclusion separately, and publishes only after query, physical read commit and close. Cold Rust readback, real WAL snapshots and dropped acknowledgement controls; no retry, rollback, state replay, or live Node authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_reconcile_history_v2/reconcile.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_reconcile_history_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_reconcile_history_v2.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

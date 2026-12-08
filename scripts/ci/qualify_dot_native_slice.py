@@ -23,6 +23,7 @@ SUITES = {
         "test_release_finality_value_exact.ReleaseFinalityValueExactTests.test_original_shape_number_digest_and_values",
     ),
     "settlement": (
+        "test_settlement_generation_sqlite_reconcile_history_v2.GenerationSqliteReconcileHistoryTests.test_exact_historical_roots_survive_lost_ack_not_corrupt_suffix",
         "test_settlement_generation_sqlite_owner_batch_handoff.GenerationSqliteOwnerBatchHandoffTests.test_owner_v4_publishes_prefix_then_batch_cold_reopens_same_journal",
         "test_settlement_generation_sqlite_batch_reopen_v2.GenerationSqliteBatchReopenTests.test_two_physical_appends_with_fresh_observer_before_result",
         "test_settlement_generation_sqlite_reconcile_append_v2.ReconcileGenerationAppendTests.test_physical_post_commit_ambiguity_absence_and_evolved_head",
