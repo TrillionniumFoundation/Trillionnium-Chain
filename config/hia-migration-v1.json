@@ -6031,6 +6031,28 @@
       "tests": [
         "hia/tests/test_upgrade_canary_event_value.py"
       ]
+    },
+    {
+      "id": "state/integer-evolution-binding",
+      "node_integration_complete": false,
+      "scope": "Rebuild the complete candidate from canonical ILF3 factors and actual ILM3 parent bytes, recompute parent/candidate content IDs and the original normalized update/contribution domains, then compare declared bindings and publish all hashes and model bytes atomically. Actual unchanged original M06 producer comparison; caller context consistency does not establish live State, sender, adoption, evidence or durable authority.",
+      "source": "hia/src/state/integer_evolution_binding.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_integer_evolution_binding.py",
+        "hia/tests/rust_integer_evolution_binding_reference.rs"
+      ]
+    },
+    {
+      "id": "types/relay-auth-preflight",
+      "node_integration_complete": false,
+      "scope": "Complete reachable original RelayAuthVerifier private field preflight for all four constructors: exact original error order, Unicode trim, field byte bounds, configured chain and canonical payload-hash text. Executes against the complete unchanged original relay source with real locked dependencies; no payload digest, signature, clock, replay owner, message authorization or Node admission.",
+      "source": "hia/src/types/relay_auth_preflight.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_relay_auth_preflight.py",
+        "hia/tests/rust_relay_auth_preflight_reference.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6043,7 +6065,8 @@
         "types/request-status",
         "types/transfer",
         "types/transcript",
-        "types/relay-auth-values"
+        "types/relay-auth-values",
+        "types/relay-auth-preflight"
       ],
       "legacy_path": "trillionnium/crates/trnm-types",
       "module": "M00",
@@ -6320,7 +6343,8 @@
         "state/integer-model-select",
         "state/integer-model-project",
         "state/integer-model-load",
-        "state/integer-evolution-derive"
+        "state/integer-evolution-derive",
+        "state/integer-evolution-binding"
       ],
       "legacy_path": "trillionnium/crates/trnm-mvcc-fee",
       "module": "M06",
@@ -9050,6 +9074,21 @@
       ],
       "tests": [
         "hia/tests/test_service_budget_exit_frontier.py"
+      ]
+    },
+    {
+      "id": "platform/integer-linear-checked",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite static Linux x86-64 private consumer takes two complete raw adapters, runs the actual native integer verifier twice in anonymous private memory, and only after dual success compares full context and all 771 coordinates with the original same_declared_update relation. HIA emitter and selfhost machine code, no runtime host language or caller-supplied checked result. No ordinary Node integration, authenticated parent custody, adoption/reward authority or original package retirement.",
+      "sources": [
+        "hia/platform/integer_linear_checked/compare.hepta",
+        "hia/platform/integer_linear_checked/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/integer_linear_checked/build.py",
+        "hia/tests/test_integer_linear_checked.py",
+        "hia/tests/rust_integer_linear_checked_reference.rs"
       ]
     }
   ],

@@ -1,0 +1,41 @@
+{
+  "schema": "trnm.hia.native-owner-bindings-integration.v1",
+  "observed_at_utc": "2026-12-08T05:00:15.471205+00:00",
+  "qualified_port_commit": "4d6c4b56acc0556dffe2d0f26c775d4ceb5d490a",
+  "concurrent_parent": "997ed6c25bb22f4cf5fced26978aaaff80a5d6f0",
+  "qualification_scope": "Prior native and original-library observations belong to the immutable qualified port commit; all seven native source/import closures are byte-identical after integration. This record separately binds the integrated source checks.",
+  "original_rust_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+  "unchanged_native_compositions": 7,
+  "integrated_source_tests": {
+    "passed": 61,
+    "failed": 0,
+    "seconds": 59.928,
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-q",
+      "hia.tests.test_native_support",
+      "hia.tests.test_component_partition",
+      "hia.tests.test_migration_inventory"
+    ]
+  },
+  "observations": {
+    "report.json": "6cf0eb7907cac41c72c938dbe3185881dcc8317e3f8a462c14ad0d8cae8fd19f",
+    "integration-closure.json": "47ef4c619732d93712c1e7961325f06e0109ed8b11d2ea2e0d78b74a06aa6d7f",
+    "integration-source-tests.log.txt": "0f1af42a0b3d593c66ec7a757498b9c3f872fbed4e0ca7b04c40189fd0fccb6b"
+  },
+  "inventory": {
+    "native_kernels": 531,
+    "native_foundations": 149,
+    "hia_sources": 903,
+    "retained_original_packages": 26,
+    "accepted_retirements": 0,
+    "whole_chain_native": false,
+    "production_activation": false,
+    "open_system_gates": 9
+  },
+  "shared_branch_push": "pending_exact_fast_forward_lease",
+  "shared_branch_ci": "not_yet_observed"
+}

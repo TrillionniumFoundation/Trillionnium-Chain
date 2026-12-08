@@ -1,0 +1,91 @@
+{
+  "schema": "trnm.hia.value-port-integration-closure.v1",
+  "qualified_commit": "4d6c4b56acc0556dffe2d0f26c775d4ceb5d490a",
+  "concurrent_parent": "997ed6c25bb22f4cf5fced26978aaaff80a5d6f0",
+  "all_native_inputs_and_selected_imports_unchanged": true,
+  "components": [
+    {
+      "source": "src/verification/integer_linear_verify.hepta",
+      "composed_sha256": "a5289c6b22bdce5166b68e309aecf8ab40d22eb3cf1ab720543ff10da8e382da",
+      "unchanged_sources": {
+        "src/verification/integer_linear_verify.hepta": "8028837407549b493bad0a5fb66e94c1f662c12feb1264c7b763f1ca91e93745",
+        "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "src/release_bundle/artifact_header.hepta": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9",
+        "src/verification/integer_linear_context.hepta": "f4ce28f24228b985d13b7f9c3ec60c132d12170b9f7519aa702099bab37f25e2",
+        "src/release_bundle/sbom_digest.hepta": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d",
+        "src/release_bundle/exact_source.hepta": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340",
+        "src/release_bundle/bundle_binding.hepta": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f",
+        "src/verification/integer_linear_normal.hepta": "f154cd3de2fc51d14a02cf61792d20ba098436f1da77da9050737eaec25e00da"
+      }
+    },
+    {
+      "source": "src/state/integer_evolution_derive.hepta",
+      "composed_sha256": "4b2dcd4b42e74869a9ef23b80e453115e4a2f678289ce6f49b4432b5c3ed0b75",
+      "unchanged_sources": {
+        "src/state/integer_evolution_derive.hepta": "3e562205109ffa6676e00b02d348268249fb13029d3732aff976db09a038c696",
+        "src/protocol/ilf3.hepta": "2fcd0b8a53ab356731e029f1772a61a579132c753fa9c6cc5a4409d232c6d26b",
+        "src/state/integer_model_codec.hepta": "30ccfa5d66d1314fbadfecd56da746c85bc9e7132dd05732085e790a10ee2e71",
+        "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "src/release_bundle/artifact_header.hepta": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9",
+        "src/release_bundle/sbom_digest.hepta": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d",
+        "src/release_bundle/exact_source.hepta": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340",
+        "src/release_bundle/bundle_binding.hepta": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+      }
+    },
+    {
+      "source": "src/types/relay_auth_values.hepta",
+      "composed_sha256": "fcfb136122eb00249e6397fc09aa5e243730da836a18b9d400023a8896a68148",
+      "unchanged_sources": {
+        "src/types/relay_auth_values.hepta": "4b959fc5e3617e22ed7d36dd43e354658b0a42789a3c1c7360d03e23242da926",
+        "src/control_plane/core.hepta": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
+        "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+        "src/bench/text.hepta": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d",
+        "src/bench/workload.hepta": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+      }
+    },
+    {
+      "source": "src/state/integer_evolution_binding.hepta",
+      "composed_sha256": "685744b67f6a8f2a373afe406d25fb8a31138caf8fd7768b632e765f1c1da71b",
+      "unchanged_sources": {
+        "src/state/integer_evolution_binding.hepta": "5773534f902612b2d0ceb2d1a6e3f9cee5e3163dd4047c5bdbde987035de4b65",
+        "src/state/integer_evolution_derive.hepta": "3e562205109ffa6676e00b02d348268249fb13029d3732aff976db09a038c696",
+        "src/protocol/ilf3.hepta": "2fcd0b8a53ab356731e029f1772a61a579132c753fa9c6cc5a4409d232c6d26b",
+        "src/state/integer_model_codec.hepta": "30ccfa5d66d1314fbadfecd56da746c85bc9e7132dd05732085e790a10ee2e71",
+        "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "src/release_bundle/artifact_header.hepta": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9",
+        "src/release_bundle/sbom_digest.hepta": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d",
+        "src/release_bundle/exact_source.hepta": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340",
+        "src/release_bundle/bundle_binding.hepta": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+      }
+    },
+    {
+      "source": "src/types/relay_auth_preflight.hepta",
+      "composed_sha256": "27391ebc7333deff4f9fa514d7725235aed338773aa429514300628cfe03407e",
+      "unchanged_sources": {
+        "src/types/relay_auth_preflight.hepta": "c42d1dd6d163c6180bb950ad3ba95a230f2d40f50783f1c65ffa8bca7dae3581",
+        "src/control_plane/core.hepta": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
+        "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+        "src/types/relay_auth_values.hepta": "4b959fc5e3617e22ed7d36dd43e354658b0a42789a3c1c7360d03e23242da926",
+        "src/bench/text.hepta": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d",
+        "src/bench/workload.hepta": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3",
+        "src/oracle/values.hepta": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+      }
+    },
+    {
+      "source": "platform/integer_linear_checked/compare.hepta",
+      "composed_sha256": "af80b080308cf0d8fbad632da5747dd0da0225a13ccbc9907abfc0198a9db628",
+      "unchanged_sources": {
+        "platform/integer_linear_checked/compare.hepta": "af80b080308cf0d8fbad632da5747dd0da0225a13ccbc9907abfc0198a9db628"
+      }
+    },
+    {
+      "source": "platform/integer_linear_checked/emitter.hepta",
+      "composed_sha256": "c18b76853ab92d7fdda265e738e78fba134cb7016e2fc9a13763eed9648f31aa",
+      "unchanged_sources": {
+        "platform/integer_linear_checked/emitter.hepta": "c18b76853ab92d7fdda265e738e78fba134cb7016e2fc9a13763eed9648f31aa"
+      }
+    }
+  ]
+}

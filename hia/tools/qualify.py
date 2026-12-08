@@ -111,7 +111,9 @@ def sources():
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
     paths += [ROOT / "hia/src/verification/INTEGER_LINEAR_VERIFY.md",
               ROOT / "hia/src/state/INTEGER_EVOLUTION_DERIVE.md",
-              ROOT / "hia/src/types/RELAY_AUTH_VALUES.md"]
+              ROOT / "hia/src/types/RELAY_AUTH_VALUES.md",
+              ROOT / "hia/src/state/INTEGER_EVOLUTION_BINDING.md",
+              ROOT / "hia/src/types/RELAY_AUTH_PREFLIGHT.md"]
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]

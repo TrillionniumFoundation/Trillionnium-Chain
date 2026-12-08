@@ -1,5 +1,48 @@
 # Current HIA rewrite audit
 
+## 2026-12-07 private comparison and original model/Relay bindings
+
+This increment is based on concurrent integration
+`550f7b0efc0ceddae6df44154cfd7ffd425d176b`, which already contains the
+previous value ports at `809f2e1cffd50941286b676e0ce055963821e07e`.
+All concurrent manifest entries, source changes and tests are preserved.
+The original Rust tree remains `07aa0e024e9133f8ea152e0d868e5995ba3a8660`.
+
+The private static integer-linear consumer creates both checked results by
+running the actual native verifier in anonymous private process memory. Only
+dual success permits comparison of complete context and all 771 coordinates.
+The source-bound HIA emitter retains the exact verifier and comparator images;
+the builder captures and rechecks its direct Python inputs and compiler binding.
+The independent comparison invokes the actual original private checked objects'
+`same_declared_update`, including different factorizations of equal coordinates.
+
+The model binding recomputes parent and candidate content IDs, normalized update
+and sender contribution from actual ILF3/ILM3 bytes and explicit context. The
+complete unchanged original M06 `build_witness` supplies expected identities;
+the native candidate bytes are checked through the original content identity,
+independent Python framing and both native emitters. This does not authenticate
+which consistent caller-supplied parent/context tuple the Node should accept.
+
+Relay field preflight calls the unchanged original private field method for its
+independent reference. It preserves all four constructor behaviors, complete
+Unicode trim semantics, byte bounds and first-error order. It neither hashes the
+payload nor verifies a signature, time, sequence or nonce history. These omitted
+authority operations cannot be replaced by a successful field-check status.
+
+The qualified value-port snapshot contains 529 kernels, 148 foundations and 898 HIA
+sources; all 26 original packages remain, zero retirements are accepted and all
+nine whole-project gates remain OPEN. Counts do not measure completion. Exact
+test logs and remaining boundaries accompany this increment's
+[development qualification](qualification/native-owner-bindings-20261207/report.json).
+The final combined native run passes 42 tests; the integrated partition,
+source-integrity and migration run passes 59 tests. Independent additional
+corpora execute 2,464 native comparisons without a mismatch. All 414 retained
+library tests pass with the same 10 existing ignored tests; workspace formatting
+and strict all-target/all-feature Clippy pass. Clippy's build-script warning
+still labels the SQLite boundary unqualified in this environment.
+The first value-port push's native migration workflow was
+cancelled after the concurrent integration; no CI success is inferred from it.
+
 ## 2026-12-07 complete original value-method continuation
 
 The continuation from `4540befa36f45428256c844a6a3b4ab110abaa53`
