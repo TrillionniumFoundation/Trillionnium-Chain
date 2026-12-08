@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "scripts/ci/pq_corpus_current_v2.py",
+    "--root",
+    "/home/qq/work/chain-owner-paired-7846-20261208/source"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_ns": 3773186505,
+  "log": "current-source.log",
+  "executed": true,
+  "process_exit_code": 0
+}

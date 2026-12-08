@@ -1,0 +1,18 @@
+{
+  "job_id": "1a253ee99d9-e37d-1a741",
+  "host": "ai395",
+  "idempotency_key": "chain-7846-signed-commit-review-01",
+  "request_digest": "596db71a250cdb22276e27b40c461c9b0871f7cfdf9bee23dec11e57653135c8",
+  "intended_scope": "Read-only git diff and retained evidence; no source writes, workload dispatch, or external publication.",
+  "original_status_error": "Original remote job directory absent; no replacement launch.",
+  "retirement_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1796704526483,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 66306,\n    \"inode\": 114590850,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 820,\n  \"fence_sha256\": \"a89d412265ed0de1336a2b877f32ce21304636a2c2dbbc3bcd9e98c8e83d57bc\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a253ee99d9-e37d-1a741\",\n  \"job_id\": \"1a253ee99d9-e37d-1a741\",\n  \"launch_lock_identity\": {\n    \"device\": 66306,\n    \"inode\": 114590851,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"request_digest\": \"596db71a250cdb22276e27b40c461c9b0871f7cfdf9bee23dec11e57653135c8\",\n  \"retirement_observed_unix_ms\": 1796704526547,\n  \"retirement_publication_confirmed\": true,\n  \"reused_retirement\": false,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"unit\": \"hepta-runtime-job-1a253ee99d9-e37d-1a741\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

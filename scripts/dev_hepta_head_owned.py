@@ -21,6 +21,10 @@ HISTORICAL = "trnm-hepta-head-owned-history-v1"
 OWNED_SHA256 = "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81"
 INPUT_NAMES = {"worker": "worker.json", "pair": "pair.json",
                "parent": "parent.json", "candidate": "candidate.json"}
+PAIR_PROFILES = {
+    "trnm-hepta-cell-head-pair-replay-v1",
+    "trnm-hepta-cell-head-signed-dual-pair-replay-v1",
+}
 NO_AUTHORITY = {key: False for key in (
     "evaluation_purpose_authorized", "current_hepta_source_permission",
     "independent_label_owner", "full_task_tree_cpu_cap", "nanosecond_contract_cap",
@@ -191,7 +195,7 @@ def no_label_shapes(inputs, owned):
     require(type(pair) is dict and set(pair) == {
         "profile", "parent_sha256", "candidate_sha256", "source_profile_digest",
         "parent_binding_digest", "candidate_binding_digest", "candidate_ids", "rows"}
-        and pair["profile"] == "trnm-hepta-cell-head-pair-replay-v1",
+        and type(pair["profile"]) is str and pair["profile"] in PAIR_PROFILES,
         "HEAD_OWNED_PAIR_FIELDS")
     fields = {"profile", "cell_id", "generation", "encoder_digest", "head_digest",
               "input_width", "action_width", "weights_q24", "bias_q24",

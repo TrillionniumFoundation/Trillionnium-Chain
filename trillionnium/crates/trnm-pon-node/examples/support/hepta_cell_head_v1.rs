@@ -14,12 +14,17 @@ use trnm_pon_node::Result;
 
 pub const ARTIFACT_PROFILE: &str = "cell-head-affine-q24-v1";
 pub const PAIR_PROFILE: &str = "trnm-hepta-cell-head-pair-replay-v1";
+/// Independent signed-identity producer ABI. The unsigned V1 domain is unchanged.
+pub const SIGNED_DUAL_PAIR_PROFILE: &str = "trnm-hepta-cell-head-signed-dual-pair-replay-v1";
 pub const MAX_BYTES: usize = 1_048_576;
 const MAX_ROWS: usize = 64;
 const Q24: i128 = 1 << 24;
 const BOUND: i64 = 8 * (1 << 24);
 const ACTION_PROFILE: &str = "cell-action-head-affine-q24-toward-zero-v1";
 const INPUT_RECIPE: &str = "witnessed-cell-sparse-activation-q24-v1";
+
+#[path = "hepta_cell_head_signed_dual.rs"]
+mod signed_dual;
 
 /// Field order is the original Hepta WireHead order, not sorted-key JSON.
 #[derive(Debug, Serialize, Deserialize)]
@@ -122,9 +127,21 @@ pub struct AdmittedHeadPair {
     contract_sha256: [u8; 32],
 }
 impl AdmittedHeadPair {
+    pub(super) fn result_profile(&self) -> &'static str {
+        if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+            "trnm-hepta-cell-head-signed-dual-pair-replay-v1/result"
+        } else {
+            "trnm-hepta-cell-head-pair-replay-v1/result"
+        }
+    }
+
     pub fn metadata(&self) -> HeadPairMetadata {
         HeadPairMetadata {
-            profile: "trnm-hepta-head-pair-metadata-v1",
+            profile: if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+                "trnm-hepta-signed-dual-head-pair-metadata-v1"
+            } else {
+                "trnm-hepta-head-pair-metadata-v1"
+            },
             contract_sha256: self.contract_sha256,
             parent_sha256: self.contract.parent_sha256,
             candidate_sha256: self.contract.candidate_sha256,
@@ -166,7 +183,7 @@ impl AdmittedHeadPair {
             })
             .collect::<Result<Vec<_>>>()?;
         Ok(ReplayReport {
-            profile: "trnm-hepta-cell-head-pair-replay-v1/result",
+            profile: self.result_profile(),
             contract_sha256: self.contract_sha256,
             parent_sha256: contract.parent_sha256,
             candidate_sha256: contract.candidate_sha256,
@@ -277,6 +294,9 @@ fn identity_encoder(source: [u8; 32], width: usize) -> [u8; 32] {
 }
 
 fn binding(head: &Head, artifact: [u8; 32], contract: &Contract) -> Result<[u8; 32]> {
+    if contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+        return signed_dual::binding(head, artifact, contract);
+    }
     // Exact upstream CellActionHeadBindingV1::for_head tuple and row order.
     Ok(sha(&serde_json::to_vec(&(
         ACTION_PROFILE,
@@ -341,7 +361,14 @@ pub fn admit_pair(
         "HEAD_CONTRACT_SHA256",
     )?;
     let contract: Contract = decode(contract_raw)?;
-    ensure(contract.profile == PAIR_PROFILE, "HEAD_PAIR_PROFILE")?;
+    ensure(
+        matches!(
+            contract.profile.as_str(),
+            PAIR_PROFILE | SIGNED_DUAL_PAIR_PROFILE
+        ),
+        "HEAD_PAIR_PROFILE",
+    )?;
+    let signed_dual = contract.profile == SIGNED_DUAL_PAIR_PROFILE;
     ensure(
         !parent_raw.is_empty()
             && parent_raw.len() <= MAX_BYTES
@@ -369,15 +396,24 @@ pub fn admit_pair(
             && parent.abstain_threshold_q24 == candidate.abstain_threshold_q24,
         "HEAD_FROZEN_AUXILIARY",
     )?;
+    let width_allowed = if signed_dual {
+        (1..=4096).contains(&parent.input_width)
+    } else {
+        (5..=256).contains(&parent.input_width)
+    };
+    let expected_encoder = if signed_dual {
+        signed_dual::identity_encoder(contract.source_profile_digest, parent.input_width)
+    } else {
+        identity_encoder(contract.source_profile_digest, parent.input_width)
+    };
     ensure(
         contract.source_profile_digest != [0; 32]
-            && (5..=256).contains(&parent.input_width)
+            && width_allowed
             && contract.candidate_ids.len() == parent.action_width
             && contract.candidate_ids.iter().all(|s| stable_id(s))
             && contract.candidate_ids.iter().collect::<BTreeSet<_>>().len()
                 == contract.candidate_ids.len()
-            && identity_encoder(contract.source_profile_digest, parent.input_width)
-                == parent.encoder_digest,
+            && expected_encoder == parent.encoder_digest,
         "HEAD_IDENTITY_COORDINATES",
     )?;
     ensure(
@@ -393,7 +429,13 @@ pub fn admit_pair(
             stable_id(&row.request_id)
                 && ids.insert(&row.request_id)
                 && row.input_q24.len() == parent.input_width
-                && row.input_q24.iter().all(|n| (0..=BOUND).contains(n)),
+                && row.input_q24.iter().all(|n| {
+                    if signed_dual {
+                        (-BOUND..=BOUND).contains(n)
+                    } else {
+                        (0..=BOUND).contains(n)
+                    }
+                }),
             "HEAD_INPUT",
         )?;
     }
@@ -424,3 +466,7 @@ pub fn replay_pair(
 #[cfg(test)]
 #[path = "hepta_cell_head_v1_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "hepta_cell_head_signed_dual_tests.rs"]
+mod signed_dual_tests;

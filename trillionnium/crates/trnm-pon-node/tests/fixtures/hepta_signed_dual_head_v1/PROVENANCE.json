@@ -1,0 +1,58 @@
+{
+  "profile": "hepta-signed-dual-producer-fixture-provenance-v1",
+  "source_base": "888d2235616b92b0a8d39b834eca68b414ba2bdb plus producer TESTED_SOURCE_01_MANIFEST changes; see exact runtime source identity",
+  "raw_parent_sha256": "2f9994d995a81079a885af40dc1e315b50b62d537ea0e5c0be1c5ee9254c8742",
+  "raw_candidate_sha256": "df4073304bc15d456997e6305aa9eb300cc5a9ab4dee357259323b04a70d4765",
+  "all_15_exposed": true,
+  "independent_future_holdout": false,
+  "evaluation_source_permission": false,
+  "purpose": "Exact signed identity recipe/binding and numerical parity; no original owner capability transfer",
+  "old_profile_refusal": "actual-01 prepare refused HEAD_IDENTITY_COORDINATES; retained unchanged",
+  "files": [
+    {
+      "path": "EXACT_SIGNED_IDENTITY_ABI.json",
+      "bytes": 1157,
+      "sha256": "a42cdd4da5c234b02ca64b8501222492b7eedcc76bc9f266e3d1597858e3db56"
+    },
+    {
+      "path": "RUNTIME_SOURCE_IDENTITY.json",
+      "bytes": 776,
+      "sha256": "55b4ef3c6bc50788d399d0bad0f3d227a0d540020a628f8468b94cbff1ecb895"
+    },
+    {
+      "path": "TESTED_SOURCE_01_MANIFEST.json",
+      "bytes": 6556,
+      "sha256": "621bd7be0fd49f35a40a90ece6e6351cac1c5213abb4a5af1f40bf0278cfc05d"
+    },
+    {
+      "path": "all-exposed-domain.json",
+      "bytes": 23318,
+      "sha256": "aa34e66422f222c6372311e83fd37e18a6f309ac7f2221fce9c10754e76274ae"
+    },
+    {
+      "path": "candidate-artifact.json",
+      "bytes": 1046,
+      "sha256": "df4073304bc15d456997e6305aa9eb300cc5a9ab4dee357259323b04a70d4765"
+    },
+    {
+      "path": "parent-artifact.json",
+      "bytes": 1046,
+      "sha256": "2f9994d995a81079a885af40dc1e315b50b62d537ea0e5c0be1c5ee9254c8742"
+    },
+    {
+      "path": "replay-contract.json",
+      "bytes": 2080,
+      "sha256": "8f01d3298f6908d4a77076c97c92e1315934d2414ac64b231ceb1802ef257bd1"
+    },
+    {
+      "path": "upstream_source/cell_head_dual_identity.rs.txt",
+      "bytes": 5562,
+      "sha256": "4769f9e4f7ae50d874ec81619205c3f8c40bc290936b91837d40686e62b089f4"
+    },
+    {
+      "path": "upstream_source/cell_head_dual_update_binding.rs.txt",
+      "bytes": 3701,
+      "sha256": "9dd9eae48630045adca693f323dc50e6f996cfe9c7fd8d6072e75a22bd0aa3b3"
+    }
+  ]
+}

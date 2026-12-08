@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_corpus_current_v2.py"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_ns": 397854264,
+  "log": "current-source-negative-controls.log",
+  "executed": true,
+  "process_exit_code": 0
+}

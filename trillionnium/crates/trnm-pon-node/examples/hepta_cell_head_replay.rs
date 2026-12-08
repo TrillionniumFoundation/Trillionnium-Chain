@@ -1,6 +1,11 @@
 //! Explicit offline numerical replay. No Node, owner or payment is opened.
 use std::{env, fs::File, io::Read};
 #[path = "support/hepta_cell_head_v1.rs"]
+#[allow(
+    dead_code,
+    unused_imports,
+    reason = "This example uses a subset of the shared numerical family; the full owned-target example and its tests exercise these routes."
+)]
 mod hepta_cell_head_v1;
 use hepta_cell_head_v1::{replay_pair, MAX_BYTES};
 
