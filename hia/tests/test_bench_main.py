@@ -275,7 +275,7 @@ class NativeBenchMain(unittest.TestCase):
                 index+=1
             ordinary=(*mode,b"--txs=32",b"--keys=5",b"--write-every=32",b"--read-fanout=8")
             fences=(
-                ((*ordinary,b"--profile"),{}),((*ordinary,b"--persist-profile"),{}),
+                ((*ordinary,b"--persist-profile"),{}),
                 (ordinary,{b"HIA_BENCH_TEST_ONLY":b"synthetic"}),(ordinary,{b"LANG":b"C"}),
                 (ordinary,{b"TRNM_HOT_BUCKETS":b"8"}),
                 ((*mode,b"--txs=20001",b"--keys=1"),{}),
@@ -325,7 +325,7 @@ class NativeBenchMain(unittest.TestCase):
             fences=(
                 (allowed+(b"--determinism-repeats=2",),{}),
                 (allowed+(b"--determinism-repeats=1000",),{}),
-                (allowed+(b"--profile",),{}),(allowed+(b"--persist-profile",),{}),
+                (allowed+(b"--persist-profile",),{}),
                 (allowed,{b"LANG":b"C"}),(allowed,{b"TRNM_HOT_BUCKETS":b"8"}),
                 ((*prefix,b"--txs=20001",b"--keys=1"),{}),
                 ((*prefix,b"--txs=20000",b"--keys=2001",b"--write-every=20000"),{}),
@@ -341,6 +341,50 @@ class NativeBenchMain(unittest.TestCase):
                 fail,_=self.actual(f"large-footprint-{kind.decode()}-over-{owner}",image,args,prepare=ceiling)
                 self.assertEqual((fail.returncode,fail.stdout,fail.stderr),(2,b"",REPEAT),args)
         self.assertFalse(self.run_path.exists())
+
+    def test_ordinary_mixed_hot_footprint_real_profile_parity(self):
+        cases = (
+            (0, 0, 0, 0, 1000), (32, 1, 8, 3, 2), (64, 64, 8, 64, 2),
+            (65, 1, 8, 7, 1), (64, 65, 8, 64, 1),
+            (20_000, 1, 8, 7, 1), (20_000, 2_000, 8, 20_000, 1),
+            (20_000, 2_000, 8, (1 << 64) - 1, 0),
+        )
+        for kind, display in ((b"mixed", b"Mixed"), (b"hot-streak", b"HotStreak")):
+            mode = (b"--workload=" + kind, b"--strategy=footprint-desc", b"--profile")
+            for i, (n, k, fanout, stride, repeat) in enumerate(cases):
+                args = (*mode, f"--txs={n}".encode(), f"--keys={k}".encode(),
+                        f"--read-fanout={fanout}".encode(), f"--write-every={stride}".encode(),
+                        f"--determinism-repeats={repeat}".encode())
+                if i % 2:
+                    args += (b"--persist-profile",)
+                pair = []
+                for owner, image in (("rust", self.original), ("hia", self.native)):
+                    self.reset_profile_path()
+                    suffix = f"{kind.decode()}-{i}-{owner}"
+                    result, duration = self.actual("footprint-profile-" + suffix, image, args)
+                    stdout, _, persisted = self.profile_comparable(result, duration, "file")
+                    fields = dict(line.split(b"=", 1) for line in stdout.splitlines() if b"=" in line)
+                    self.assertEqual((fields[b"workload"], fields[b"strategy"]), (display, b"FootprintDesc"))
+                    self.assertEqual(fields[b"determinism.replay_match"], b"true" if repeat else b"not-requested")
+                    self.assertNotIn(b"schedule_semantics", persisted)
+                    pair.append(stdout)
+                self.assertEqual(pair[0], pair[1], args)
+            self.reset_profile_path()
+            safe = (*mode, b"--txs=32", b"--keys=2", b"--write-every=32", b"--read-fanout=8")
+            refused = (
+                (mode, {}), ((*safe, b"--reader-high-water-v1"), {}),
+                (safe, {b"LANG": b"C"}),
+                ((*mode, b"--txs=20001", b"--keys=1"), {}),
+                ((*mode, b"--txs=64", b"--keys=2001", b"--write-every=64"), {}),
+                ((*mode, b"--txs=64", b"--keys=2", b"--write-every=63"), {}),
+                ((*mode, b"--txs=64", b"--keys=1", b"--read-fanout=9"), {}),
+                ((*mode, b"--txs=65", b"--keys=1", b"--determinism-repeats=2"), {}),
+            )
+            for i, (args, env) in enumerate(refused):
+                result, _ = self.actual(f"footprint-profile-refused-{kind.decode()}-{i}",
+                                        self.native, args, env=env)
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE), args)
+                self.assertFalse(self.run_path.exists())
 
     def test_ordinary_mixed_hot_default_policies_no_file(self):
         # Both policy words reach the unchanged real scheduler. Keep the actual
@@ -1579,6 +1623,10 @@ class NativeBenchMain(unittest.TestCase):
         self.reset_profile_path()
         unbound, _ = build(self.root / "native-unbound")
         result, _ = self.actual("profile-native-unbound", unbound, PROFILE_ARGS)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
+        footprint = (b"--workload=mixed", b"--strategy=footprint-desc",
+                     b"--txs=32", b"--keys=2", b"--write-every=32", b"--profile")
+        result, _ = self.actual("profile-native-unbound-footprint", unbound, footprint)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
         self.assertFalse(self.run_path.exists())
 

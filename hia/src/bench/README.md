@@ -419,15 +419,24 @@ Ordinary Mixed/HotStreak FootprintDesc admits up to the existing limits of
 one-writer compatibility predicate described above. With more than 64
 transactions or keys, it admits at most one deterministic replay, matching
 the existing full-size ordinary Classic FootprintDesc replay limit. The
-small-domain replay bound is unchanged. Output remains unmarked, the
-environment must be empty and neither `--profile` nor `--persist-profile`
-is admitted. This does not enlarge any arena or change the existing Classic
-and corrected-mode paths. Footprint ordering does not affect the compatibility
+small-domain replay bound is unchanged. Output remains unmarked and the
+environment must be empty. Footprint ordering does not affect the compatibility
 proof: prior reads before the sole writer are at group zero, and no later
 writer can consult a reader counter on a different object. With one key,
-reader groups do not regress. The bounded actual test compares the original
-and native stdout, both digests and replay status, including zero
-normalizations, one-key writer repeats, edge dimensions and scope refusals.
+reader groups do not regress.
+
+Within this same ordinary Mixed/HotStreak scope, an explicit `--profile`
+uses the existing isolated, bound profile owner. An optional
+`--persist-profile` alongside it preserves the default publication;
+`--persist-profile` alone remains outside the scope. This does not change
+the file destination, file guards, any arena, or the existing Classic and
+corrected-mode paths. The [real process differential](../../tests/test_bench_main.py)
+compares the full deterministic profile, digests and replay status against
+the unmodified locked Rust CLI, including fanout eight, the 20,000/2,000
+single-writer edge and 1,000 replays on a normalized one-transaction case.
+It verifies each independently observed clock and actual profile file's
+contents and self-reported extent before normalization. An unbound image
+still refuses before publication.
 
 The same ELF takes real clocks, runs the real native scheduler and replay,
 renders `schedule_semantics=reader-high-water-v1` in stdout and the
