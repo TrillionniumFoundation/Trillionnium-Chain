@@ -1062,8 +1062,16 @@ jobs:
         run: source scripts/ci/build_original_rust_component_policies.sh
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Prepare the pinned original signed canary comparator
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/hia-canary-python"
+          pin="$(grep -Ex 'cryptography==[0-9]+\.[0-9]+\.[0-9]+' formal/pon-nakamoto-v1/requirements.txt)"
+          [[ "$pin" != *$'\n'* ]]
+          "$RUNNER_TEMP/hia-canary-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: "$pin"
       - name: Execute every assigned native HIA and independent reference case
         env:
+          TRNM_HIA_FORMAL_RECEIPT_PYTHON: ${{ runner.temp }}/hia-canary-python/bin/python
           TRNM_HIA_TASK_METADATA_ARTIFACT_DIR: ${{ runner.temp }}/hia-task-metadata-boundaries
           TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR: ${{ runner.temp }}/hia-observations/sha256-word-boundaries
         run: |
@@ -2769,6 +2777,7 @@ jobs:
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
             --partition-plan split-sqlite-node-cold-margin-v1 \
+            --consumer-source "$RUNNER_TEMP/component-readback/source.json" \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
             --general-b "$RUNNER_TEMP/component-general-b-download" \
@@ -2805,7 +2814,10 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/component-readback/readback.log"
       - name: Verify candidate sources remained unchanged
         if: always()
-        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/component-readback/source-after.json"
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/component-readback/source-after.json"
+          cmp "$RUNNER_TEMP/component-readback/source.json" "$RUNNER_TEMP/component-readback/source-after.json"
       - name: Preserve exact component coverage readback including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

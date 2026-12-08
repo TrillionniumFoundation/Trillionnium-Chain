@@ -1,0 +1,133 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_state_import_cutover_signer_fold
+fn f0(raw:readbuf,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,out:mutbuf,work:mutbuf)
+  size:usize = buffer.len(raw)
+  head:usize = const() {"value":16}
+  enough:bool = compare.ge(size,head)
+  branch enough header(raw,out,work,size) bad()
+block header(r:readbuf,o:mutbuf,w:mutbuf,n:usize)
+  zero:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  magic:u64 = call(r,zero) {"function":"tr_read"}
+  need:u64 = const() {"value":3544385890854257486}
+  tagged:bool = compare.eq(magic,need)
+  count:u64 = call(r,eight) {"function":"tr_read"}
+  positive:bool = compare.gt(count,zero)
+  maximum:u64 = const() {"value":1024}
+  bounded:bool = compare.le(count,maximum)
+  count_ok:bool = bool.and(positive,bounded)
+  valid:bool = bool.and(tagged,count_ok)
+  branch valid extent(r,o,w,n,count) bad()
+block extent(er:readbuf,eo:mutbuf,ew:mutbuf,en:usize,ec:u64)
+  record:u64 = const() {"value":40}
+  items:u64 = int.mul.wrap(ec,record)
+  first:u64 = const() {"value":16}
+  end:u64 = int.add.wrap(first,items)
+  wire:u64 = int.cast(en) {"mode":"wrap"}
+  exact:bool = compare.eq(end,wire)
+  branch exact capacity(er,eo,ew,ec,items,first) bad()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cc:u64,bytes_n:u64,cursor:u64)
+  out_n:usize = buffer.len(co)
+  work_n:usize = buffer.len(cw)
+  min_out:usize = const() {"value":40}
+  min_work:usize = const() {"value":1248}
+  fits_out:bool = compare.ge(out_n,min_out)
+  fits_work:bool = compare.ge(work_n,min_work)
+  fits:bool = bool.and(fits_out,fits_work)
+  start:u64 = const() {"value":0}
+  branch fits row(cr,co,cw,cc,bytes_n,cursor,start,start) short()
+block row(rr:readbuf,ro:mutbuf,rw:mutbuf,left:u64,feed_n:u64,at:u64,previous:u64,total:u64)
+  oct:u64 = const() {"value":8}
+  dword:u64 = const() {"value":16}
+  three:u64 = const() {"value":24}
+  signing:u64 = const() {"value":32}
+  at8:u64 = int.add.wrap(at,oct)
+  at16:u64 = int.add.wrap(at,dword)
+  at24:u64 = int.add.wrap(at,three)
+  i0:u64 = call(rr,at) {"function":"tr_read"}
+  i1:u64 = call(rr,at8) {"function":"tr_read"}
+  i2:u64 = call(rr,at16) {"function":"tr_read"}
+  i3:u64 = call(rr,at24) {"function":"tr_read"}
+  q0:u64 = bit.or(i0,i1)
+  q1:u64 = bit.or(i2,i3)
+  union:u64 = bit.or(q0,q1)
+  nil:u64 = const() {"value":0}
+  nonzero:bool = compare.ne(union,nil)
+  weight_offset:u64 = int.add.wrap(at,signing)
+  weight_at:usize = int.cast(weight_offset) {"mode":"wrap"}
+  weight:u64 = call(rr,weight_at) {"function":"cp_be64"}
+  weighted:bool = compare.ne(weight,nil)
+  valid_row:bool = bool.and(nonzero,weighted)
+  branch valid_row order(rr,ro,rw,left,feed_n,at,previous,total,weight) bad()
+block order(xr:readbuf,xo:mutbuf,xw:mutbuf,xl:u64,xb:u64,xa:u64,xp:u64,xt:u64,xv:u64)
+  z:u64 = const() {"value":0}
+  is_first:bool = compare.eq(xp,z)
+  branch is_first sum(xr,xo,xw,xl,xb,xa,xt,xv) strict(xr,xo,xw,xl,xb,xa,xp,xt,xv)
+block strict(sr:readbuf,so:mutbuf,sw:mutbuf,sl:u64,sb:u64,sa:u64,sp:u64,st:u64,sv:u64)
+  width:u64 = const() {"value":32}
+  relation:u32 = call(sr,sp,width,sa,width) {"function":"step_lex"}
+  before:u32 = const() {"value":2}
+  ordered:bool = compare.eq(relation,before)
+  branch ordered sum(sr,so,sw,sl,sb,sa,st,sv) bad()
+block sum(ar:readbuf,ao:mutbuf,aw:mutbuf,al:u64,ab:u64,aa:u64,old:u64,delta:u64)
+  combined:u64 = int.add.wrap(old,delta)
+  overflow:bool = compare.lt(combined,old)
+  branch overflow weight_overflow() next(ar,ao,aw,al,ab,aa,combined)
+block next(nr:readbuf,no:mutbuf,nw:mutbuf,nl:u64,nb:u64,na:u64,nt:u64)
+  one:u64 = const() {"value":1}
+  more:u64 = int.sub.wrap(nl,one)
+  width_n:u64 = const() {"value":40}
+  after:u64 = int.add.wrap(na,width_n)
+  last:bool = compare.eq(nl,one)
+  branch last hash(nr,no,nw,nb,nt) row(nr,no,nw,more,nb,after,na,nt)
+block hash(hr:readbuf,ho:mutbuf,hw:mutbuf,hb:u64,ht:u64)
+  start_hash:u64 = call(hw) {"function":"tr_sha_init"}
+  domain_at0:u64 = const() {"value":1208}
+  domain_word0:u64 = const() {"value":7451607104633074292}
+  ignored0:u64 = call(hw,domain_at0,domain_word0) {"function":"tr_put"}
+  domain_at8:u64 = const() {"value":1216}
+  domain_word8:u64 = const() {"value":7146771083473215858}
+  ignored1:u64 = call(hw,domain_at8,domain_word8) {"function":"tr_put"}
+  domain_at16:u64 = const() {"value":1224}
+  domain_word16:u64 = const() {"value":8299415468417971317}
+  ignored2:u64 = call(hw,domain_at16,domain_word16) {"function":"tr_put"}
+  domain_at24:u64 = const() {"value":1232}
+  domain_word24:u64 = const() {"value":8515870880569386857}
+  ignored3:u64 = call(hw,domain_at24,domain_word24) {"function":"tr_put"}
+  domain_at32:usize = const() {"value":1240}
+  domain_last:u8 = const() {"value":48}
+  _ = buffer.store(hw,domain_at32,domain_last)
+  domain_at:u64 = const() {"value":1208}
+  domain_n:u64 = const() {"value":33}
+  domain_hash:u64 = call(hw,domain_at,domain_n) {"function":"tr_sha_update_work"}
+  data_at:u64 = const() {"value":16}
+  signer_hash:u64 = call(hr,data_at,hb,hw) {"function":"tr_sha_update"}
+  finished:u64 = call(hw) {"function":"tr_sha_final"}
+  s0:u64 = bit.or(start_hash,domain_hash)
+  s1:u64 = bit.or(signer_hash,finished)
+  status:u64 = bit.or(s0,s1)
+  zhash:u64 = const() {"value":0}
+  okay:bool = compare.eq(status,zhash)
+  branch okay publish(ho,hw,ht) internal()
+block publish(po:mutbuf,pw:mutbuf,pt:u64)
+  first_word:u64 = const() {"value":0}
+  ignored4:u64 = call(po,first_word,pt) {"function":"tr_put"}
+  digest_at:u64 = const() {"value":1168}
+  digest_dest:u64 = const() {"value":8}
+  digest_bytes:u64 = const() {"value":32}
+  ignored5:u64 = call(pw,digest_at,po,digest_dest,digest_bytes) {"function":"cp_wout"}
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+block short()
+  capacity_error:u32 = const() {"value":102}
+  ret(capacity_error)
+block internal()
+  hash_error:u32 = const() {"value":103}
+  ret(hash_error)
+block weight_overflow()
+  excessive:u32 = const() {"value":108}
+  ret(excessive)
+end

@@ -138,6 +138,7 @@ def sources():
         "trillionnium/crates/trnm-state-import/src/lib.rs",
         "hia/src/state_import/README.md",
         "hia/src/state_import/CUTOVER_AGREEMENT_DIGEST.md",
+        "hia/src/state_import/CUTOVER_SIGNER_FOLD.md",
         "trillionnium/crates/trnm-transport/src/lib.rs",
         "trillionnium/crates/trnm-transport/src/proof_admission.rs",
         "trillionnium/crates/trnm-verification-profiles/src/closed_round.rs",

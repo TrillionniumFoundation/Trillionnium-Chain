@@ -1,0 +1,51 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_state_import_cutover_attestation_shape
+fn f0(raw:readbuf,unused:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,unused:mutbuf,work:mutbuf)
+  size:usize = buffer.len(raw)
+  length:usize = const() {"value":264}
+  exact:bool = compare.eq(size,length)
+  branch exact marker(raw) refuse()
+block marker(mr:readbuf)
+  start:u64 = const() {"value":0}
+  actual:u64 = call(mr,start) {"function":"tr_read"}
+  wanted:u64 = const() {"value":3544385890853929806}
+  tagged:bool = compare.eq(actual,wanted)
+  branch tagged projection(mr) refuse()
+block projection(pr:readbuf)
+  at_plan:u64 = const() {"value":8}
+  nz_plan:bool = call(pr,at_plan) {"function":"mp_nonzero"}
+  at_root:u64 = const() {"value":40}
+  nz_root:bool = call(pr,at_root) {"function":"mp_nonzero"}
+  at_genesis:u64 = const() {"value":72}
+  nz_genesis:bool = call(pr,at_genesis) {"function":"mp_nonzero"}
+  first:bool = bool.and(nz_plan,nz_root)
+  bound:bool = bool.and(first,nz_genesis)
+  branch bound row(pr,at_plan,at_root,at_genesis) refuse()
+block row(rr:readbuf,plan:u64,root:u64,genesis:u64)
+  thirty_two:u64 = const() {"value":32}
+  same:u32 = const() {"value":0}
+  at_signer:u64 = const() {"value":104}
+  nz_signer:bool = call(rr,at_signer) {"function":"mp_nonzero"}
+  at_attested_plan:u64 = const() {"value":136}
+  at_attested_root:u64 = const() {"value":168}
+  at_attested_genesis:u64 = const() {"value":200}
+  at_signature:u64 = const() {"value":232}
+  nz_signature:bool = call(rr,at_signature) {"function":"mp_nonzero"}
+  cmp_plan:u32 = call(rr,plan,thirty_two,at_attested_plan,thirty_two) {"function":"step_lex"}
+  eq_plan:bool = compare.eq(cmp_plan,same)
+  cmp_root:u32 = call(rr,root,thirty_two,at_attested_root,thirty_two) {"function":"step_lex"}
+  eq_root:bool = compare.eq(cmp_root,same)
+  cmp_genesis:u32 = call(rr,genesis,thirty_two,at_attested_genesis,thirty_two) {"function":"step_lex"}
+  eq_genesis:bool = compare.eq(cmp_genesis,same)
+  eq_pair:bool = bool.and(eq_plan,eq_root)
+  eq_all:bool = bool.and(eq_pair,eq_genesis)
+  nz_pair:bool = bool.and(nz_signer,nz_signature)
+  admitted:bool = bool.and(eq_all,nz_pair)
+  branch admitted eligible() refuse()
+block eligible()
+  admitted_status:u32 = const() {"value":0}
+  ret(admitted_status)
+block refuse()
+  refused_status:u32 = const() {"value":100}
+  ret(refused_status)
+end

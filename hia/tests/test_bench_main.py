@@ -275,7 +275,7 @@ class NativeBenchMain(unittest.TestCase):
                 index+=1
             ordinary=(*mode,b"--txs=32",b"--keys=5",b"--write-every=32",b"--read-fanout=8")
             fences=(
-                ((*ordinary,b"--profile"),{}),((*ordinary,b"--persist-profile"),{}),
+                ((*ordinary,b"--persist-profile"),{}),
                 (ordinary,{b"HIA_BENCH_TEST_ONLY":b"synthetic"}),(ordinary,{b"LANG":b"C"}),
                 (ordinary,{b"TRNM_HOT_BUCKETS":b"8"}),
                 ((*mode,b"--txs=20001",b"--keys=1"),{}),
@@ -325,7 +325,7 @@ class NativeBenchMain(unittest.TestCase):
             fences=(
                 (allowed+(b"--determinism-repeats=2",),{}),
                 (allowed+(b"--determinism-repeats=1000",),{}),
-                (allowed+(b"--profile",),{}),(allowed+(b"--persist-profile",),{}),
+                (allowed+(b"--persist-profile",),{}),
                 (allowed,{b"LANG":b"C"}),(allowed,{b"TRNM_HOT_BUCKETS":b"8"}),
                 ((*prefix,b"--txs=20001",b"--keys=1"),{}),
                 ((*prefix,b"--txs=20000",b"--keys=2001",b"--write-every=20000"),{}),
@@ -341,6 +341,50 @@ class NativeBenchMain(unittest.TestCase):
                 fail,_=self.actual(f"large-footprint-{kind.decode()}-over-{owner}",image,args,prepare=ceiling)
                 self.assertEqual((fail.returncode,fail.stdout,fail.stderr),(2,b"",REPEAT),args)
         self.assertFalse(self.run_path.exists())
+
+    def test_ordinary_mixed_hot_footprint_real_profile_parity(self):
+        cases = (
+            (0, 0, 0, 0, 1000), (32, 1, 8, 3, 2), (64, 64, 8, 64, 2),
+            (65, 1, 8, 7, 1), (64, 65, 8, 64, 1),
+            (20_000, 1, 8, 7, 1), (20_000, 2_000, 8, 20_000, 1),
+            (20_000, 2_000, 8, (1 << 64) - 1, 0),
+        )
+        for kind, display in ((b"mixed", b"Mixed"), (b"hot-streak", b"HotStreak")):
+            mode = (b"--workload=" + kind, b"--strategy=footprint-desc", b"--profile")
+            for i, (n, k, fanout, stride, repeat) in enumerate(cases):
+                args = (*mode, f"--txs={n}".encode(), f"--keys={k}".encode(),
+                        f"--read-fanout={fanout}".encode(), f"--write-every={stride}".encode(),
+                        f"--determinism-repeats={repeat}".encode())
+                if i % 2:
+                    args += (b"--persist-profile",)
+                pair = []
+                for owner, image in (("rust", self.original), ("hia", self.native)):
+                    self.reset_profile_path()
+                    suffix = f"{kind.decode()}-{i}-{owner}"
+                    result, duration = self.actual("footprint-profile-" + suffix, image, args)
+                    stdout, _, persisted = self.profile_comparable(result, duration, "file")
+                    fields = dict(line.split(b"=", 1) for line in stdout.splitlines() if b"=" in line)
+                    self.assertEqual((fields[b"workload"], fields[b"strategy"]), (display, b"FootprintDesc"))
+                    self.assertEqual(fields[b"determinism.replay_match"], b"true" if repeat else b"not-requested")
+                    self.assertNotIn(b"schedule_semantics", persisted)
+                    pair.append(stdout)
+                self.assertEqual(pair[0], pair[1], args)
+            self.reset_profile_path()
+            safe = (*mode, b"--txs=32", b"--keys=2", b"--write-every=32", b"--read-fanout=8")
+            refused = (
+                (mode, {}), ((*safe, b"--reader-high-water-v1"), {}),
+                (safe, {b"LANG": b"C"}),
+                ((*mode, b"--txs=20001", b"--keys=1"), {}),
+                ((*mode, b"--txs=64", b"--keys=2001", b"--write-every=64"), {}),
+                ((*mode, b"--txs=64", b"--keys=2", b"--write-every=63"), {}),
+                ((*mode, b"--txs=64", b"--keys=1", b"--read-fanout=9"), {}),
+                ((*mode, b"--txs=65", b"--keys=1", b"--determinism-repeats=2"), {}),
+            )
+            for i, (args, env) in enumerate(refused):
+                result, _ = self.actual(f"footprint-profile-refused-{kind.decode()}-{i}",
+                                        self.native, args, env=env)
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE), args)
+                self.assertFalse(self.run_path.exists())
 
     def test_ordinary_mixed_hot_default_policies_no_file(self):
         # Both policy words reach the unchanged real scheduler. Keep the actual
@@ -571,6 +615,31 @@ class NativeBenchMain(unittest.TestCase):
             self.assertEqual((result.returncode,result.stdout,result.stderr),(2,b"",OUTSIDE),args)
         self.assertFalse(self.run_path.exists())
 
+    def test_actual_unicode_positional_diagnostics(self):
+        literals = tuple(s.encode() for s in (
+            "é", "中文", "🙂", "x🙂é中文", "e\u0301", "é='two words'",
+            "x" * 123 + "🙂", "é" * 63 + "x",
+        ))
+        prefix = b"error: unexpected argument '"
+        suffix = b"' found\n\nUsage: trnm-bench [OPTIONS]\n\nFor more information, try '--help'.\n"
+        for i, value in enumerate(literals):
+            for j, lead in enumerate(((), (b"--profile",), (b"--",),
+                                      (b"--txs", b"--"), (b"--keys=1", b"--"))):
+                args = (*lead, value, b"--help", b"opaque-\xff")
+                expected = (2, b"", prefix + value + suffix)
+                old, _ = self.actual(f"unicode-positional-{i}-{j}-rust", self.original, args)
+                new, _ = self.actual(f"unicode-positional-{i}-{j}-hia", self.native, args)
+                self.assertEqual((old.returncode, old.stdout, old.stderr), expected, args)
+                self.assertEqual((new.returncode, new.stdout, new.stderr), expected, args)
+        invalid = (b"\xff", "é".encode() + b"\x1b", "x\u009f".encode(), "é" * 64)
+        for i, value in enumerate(invalid):
+            token = value.encode() if isinstance(value, str) else value
+            for j, lead in enumerate(((), (b"--",))):
+                args = (*lead, token, b"--profile")
+                new, _ = self.actual(f"unicode-positional-invalid-{i}-{j}", self.native, args)
+                self.assertEqual((new.returncode, new.stdout, new.stderr), (2, b"", OUTSIDE), args)
+        self.assertFalse(self.run_path.exists())
+
     def test_actual_split_value_unknown_dash_precedence(self):
         # A short unknown uses generic usage. For a long unknown, clap
         # builds usage using the pending split option's syntactic presence:
@@ -684,7 +753,9 @@ class NativeBenchMain(unittest.TestCase):
                  (b"--txs=bad", b"--", b"opaque"), (b"\xff",))
         for fi, flag in enumerate(flags):
             values = (b"", b"false", b"=true", b" quote's \\ value --help ",
-                      b"V" * (127 - len(flag) - 1))
+                      b"V" * (127 - len(flag) - 1), "é".encode(),
+                      "🙂中文e\u0301=' words '".encode(),
+                      b"x" * (127 - len(flag) - 1 - 4) + "🙂".encode())
             for pi, prefix in enumerate(prefixes):
                 for vi, value in enumerate(values):
                     args = (*prefix, flag+b"="+value, *tails[(pi+vi) % len(tails)])
@@ -700,8 +771,11 @@ class NativeBenchMain(unittest.TestCase):
                     ((flag+b"="+b"V"*(128-len(flag)-1),), {}),
                     ((flag+b"=\xff",), {}),
                     ((flag+b"=\x1b",), {}),
-                    ((b"--reader-high-water-v1",flag+b"=true"), {}),
-                    ((flag+b"=false",), {b"LANG": b"C"}),
+                    ((flag+b"=prefix\xe2\x82",), {}),
+                    ((flag+"=🙂\u009f".encode(),), {}),
+                    ((flag+b"="+b"x"*(128-len(flag)-1-4)+"🙂".encode(),), {}),
+                    ((b"--reader-high-water-v1",flag+"=🙂".encode()), {}),
+                    ((flag+"=🙂".encode(),), {b"LANG": b"C"}),
                     ((b"--txs", flag+b"=false"), {b"HIA_BENCH_TEST_ONLY":b"opaque"}),
                     ((flag+b"=x",)+(b"ignored",)*17, {}))):
                 refused, _ = self.actual(f"attached-boolean-{fi}-refusal-{j}", self.native, args, env=env)
@@ -1549,6 +1623,10 @@ class NativeBenchMain(unittest.TestCase):
         self.reset_profile_path()
         unbound, _ = build(self.root / "native-unbound")
         result, _ = self.actual("profile-native-unbound", unbound, PROFILE_ARGS)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
+        footprint = (b"--workload=mixed", b"--strategy=footprint-desc",
+                     b"--txs=32", b"--keys=2", b"--write-every=32", b"--profile")
+        result, _ = self.actual("profile-native-unbound-footprint", unbound, footprint)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
         self.assertFalse(self.run_path.exists())
 

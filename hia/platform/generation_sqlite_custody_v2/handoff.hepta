@@ -1,0 +1,99 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_read_handoff_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  all_bytes:usize = const() {"value":552}
+  valid:bool = compare.eq(n,all_bytes)
+  branch valid custody(r) refuse()
+block custody(c:readbuf)
+  m:usize = const() {"value":0}
+  a:usize = const() {"value":48}
+  b:usize = const() {"value":96}
+  tm:bool = call(c,m) {"function":"triad"}
+  ta:bool = call(c,a) {"function":"triad"}
+  tb:bool = call(c,b) {"function":"triad"}
+  dm:bool = call(c,m,a) {"function":"different"}
+  da:bool = call(c,m,b) {"function":"different"}
+  db:bool = call(c,a,b) {"function":"different"}
+  ab:bool = bool.and(ta,tb)
+  matched:bool = bool.and(tm,ab)
+  adj:bool = bool.and(dm,da)
+  distinct:bool = bool.and(adj,db)
+  all_ok:bool = bool.and(matched,distinct)
+  branch all_ok retained(c,m) refuse()
+block retained(q:readbuf,start:usize)
+  held:usize = const() {"value":184}
+  fresh:usize = const() {"value":368}
+  identities:usize = const() {"value":144}
+  full_held:bool = call(q,start,held,held) {"function":"equal_words"}
+  same_scope:bool = call(q,start,fresh,identities) {"function":"equal_words"}
+  stable:bool = bool.and(full_held,same_scope)
+  branch stable step(q) refuse()
+block step(t:readbuf)
+  old_pos:usize = const() {"value":144}
+  fresh_pos:usize = const() {"value":512}
+  old:u64 = call(t,old_pos) {"function":"read_be64"}
+  fresh_seq:u64 = call(t,fresh_pos) {"function":"read_be64"}
+  max:u64 = const() {"value":9223372036854775806}
+  fits:bool = compare.le(old,max)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(old,one)
+  exact:bool = compare.eq(fresh_seq,next)
+  advanced:bool = bool.and(fits,exact)
+  branch advanced root(t) refuse()
+block root(h:readbuf)
+  old_root:usize = const() {"value":152}
+  fresh_root:usize = const() {"value":520}
+  root_bytes:usize = const() {"value":32}
+  same_root:bool = call(h,old_root,fresh_root,root_bytes) {"function":"equal_words"}
+  branch same_root refuse() accept()
+block refuse()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn equal_words(rr:readbuf,l:usize,r:usize,n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(rr:readbuf,l:usize,r:usize,n:usize)
+  zero:usize = const() {"value":0}
+  jump compare_word(rr,l,r,n,zero)
+block compare_word(rr_c:readbuf,l_c:usize,r_c:usize,n_c:usize,i_c:usize)
+  p:usize = int.add.wrap(l_c,i_c)
+  q:usize = int.add.wrap(r_c,i_c)
+  a:u64 = call(rr_c,p) {"function":"load64"}
+  b:u64 = call(rr_c,q) {"function":"load64"}
+  equal:bool = compare.eq(a,b)
+  branch equal advance(rr_c,l_c,r_c,n_c,i_c) unmatched()
+block advance(rr_a:readbuf,l_a:usize,r_a:usize,n_a:usize,i_a:usize)
+  eight:usize = const() {"value":8}
+  next:usize = int.add.wrap(i_a,eight)
+  done:bool = compare.eq(next,n_a)
+  branch done matched() compare_word(rr_a,l_a,r_a,n_a,next)
+block matched()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block unmatched()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn read_be64(rb:readbuf,pos:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(rb:readbuf,pos:usize)
+  first:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump each(rb,pos,first,zero)
+block each(rb_e:readbuf,pos_e:usize,i_e:usize,value_e:u64)
+  p:usize = int.add.wrap(pos_e,i_e)
+  raw:u8 = buffer.load(rb_e,p)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  high:u64 = int.shl.checked(value_e,bits)
+  new_value:u64 = bit.or(high,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(i_e,one)
+  eight:usize = const() {"value":8}
+  done:bool = compare.eq(next,eight)
+  branch done value(new_value) each(rb_e,pos_e,next,new_value)
+block value(out:u64)
+  ret(out)
+end

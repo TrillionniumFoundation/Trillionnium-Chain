@@ -190,8 +190,8 @@ must be empty or printable ASCII. Only the name before the first `=` is
 scored and printed, as in the locked CLI. An attached value on an original
 no-value long flag (`--profile`, `--persist-profile` or `--help`) is not
 accepted: it reports Clap's exact unexpected-value message, with the selected
-printable ASCII value (including empty) and its original compact or grouped
-usage. The grouped usage tracks previously committed options. If a split
+valid UTF-8 value (including empty, excluding ASCII and C1 controls) and its
+original compact or grouped usage. The grouped usage tracks previously committed options. If a split
 value is still pending in the locked parser, the attached-value error wins
 before that split value is committed or validated, including malformed and
 duplicate split values. Earlier committed validation errors and bare help
@@ -218,14 +218,17 @@ the suffix, and none of its bytes is added to a diagnostic. The existing
 17-token process intake limit is unchanged. In the ordinary lane the first
 token following a nonfinal `--` is instead classified literally, even when it
 spells an option, help, another terminator or an assignment. Its complete
-printable ASCII text (including empty, spaces and punctuation) is echoed in
-the original unexpected-argument stderr with `[OPTIONS]`, not a suggestion.
+UTF-8 text without ASCII or C1 controls (including empty, spaces and
+punctuation) is echoed in the original unexpected-argument stderr with
+`[OPTIONS]`, not a suggestion.
 The remaining tokens affect only framing. The locked parser reports this
 literal before a split value is committed; earlier committed errors and bare
 help retain precedence. Final `--` still leaves a pending value missing.
 The same 127-byte token limit and diagnostic destination-stream and environment
 fences apply. Corrected-mode diagnostics and malformed or nonprintable bytes
-in the selected token remain refused by this candidate.
+in the selected token remain refused by this candidate. The same UTF-8 policy
+applies to bare positional tokens, without expanding long option names or
+enum values.
 For a single-dash token with a printable ASCII short name, the diagnostic
 shows just the hyphen and that first unrecognized name, including punctuation
 or a digit. The original uses `[OPTIONS]`, even when earlier options completed.
@@ -416,15 +419,24 @@ Ordinary Mixed/HotStreak FootprintDesc admits up to the existing limits of
 one-writer compatibility predicate described above. With more than 64
 transactions or keys, it admits at most one deterministic replay, matching
 the existing full-size ordinary Classic FootprintDesc replay limit. The
-small-domain replay bound is unchanged. Output remains unmarked, the
-environment must be empty and neither `--profile` nor `--persist-profile`
-is admitted. This does not enlarge any arena or change the existing Classic
-and corrected-mode paths. Footprint ordering does not affect the compatibility
+small-domain replay bound is unchanged. Output remains unmarked and the
+environment must be empty. Footprint ordering does not affect the compatibility
 proof: prior reads before the sole writer are at group zero, and no later
 writer can consult a reader counter on a different object. With one key,
-reader groups do not regress. The bounded actual test compares the original
-and native stdout, both digests and replay status, including zero
-normalizations, one-key writer repeats, edge dimensions and scope refusals.
+reader groups do not regress.
+
+Within this same ordinary Mixed/HotStreak scope, an explicit `--profile`
+uses the existing isolated, bound profile owner. An optional
+`--persist-profile` alongside it preserves the default publication;
+`--persist-profile` alone remains outside the scope. This does not change
+the file destination, file guards, any arena, or the existing Classic and
+corrected-mode paths. The [real process differential](../../tests/test_bench_main.py)
+compares the full deterministic profile, digests and replay status against
+the unmodified locked Rust CLI, including fanout eight, the 20,000/2,000
+single-writer edge and 1,000 replays on a normalized one-transaction case.
+It verifies each independently observed clock and actual profile file's
+contents and self-reported extent before normalization. An unbound image
+still refuses before publication.
 
 The same ELF takes real clocks, runs the real native scheduler and replay,
 renders `schedule_semantics=reader-high-water-v1` in stdout and the

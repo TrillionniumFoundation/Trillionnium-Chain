@@ -88,13 +88,8 @@ block terminator_frame(tfr_i:readbuf,tfr_o:mutbuf,tfr_n:u64,tfr_p:u64,tfr_end:u6
   tfr_valid:bool = call(tfr_i,tfr_n,tfr_after,tfr_left) {"function":"bc_tail_frame"}
   branch tfr_valid positional_echo(tfr_i,tfr_o,tfr_p,tfr_end) fail()
 block positional_echo(ter_i:readbuf,ter_o:mutbuf,ter_p:u64,ter_e:u64)
-  ter_dest:u64 = const() {"value":96}
-  ter_ascii:bool = call(ter_i,ter_o,ter_p,ter_e,ter_dest) {"function":"bc_numeric_echo"}
-  ter_at:u64 = const() {"value":72}
-  ter_len:u64 = int.sub.wrap(ter_e,ter_p)
-  _ter_saved:u64 = call(ter_o,ter_at,ter_len) {"function":"bench_put"}
-  ter_diag:u64 = const() {"value":90}
-  branch ter_ascii free_return(ter_diag) fail()
+  ter_text:bool = call(ter_i,ter_p,ter_e) {"function":"bc_diagnostic_text"}
+  branch ter_text free_unicode_copy(ter_i,ter_o,ter_p,ter_e) fail()
 block help(o_he:mutbuf)
   marked_he:bool = call(o_he) {"function":"bc_marked"}
   branch marked_he fail() help_plain()
@@ -194,12 +189,11 @@ block free_assignment(i_fx:readbuf,o_fx:mutbuf,p_fx:u64,name_fx:u64,e_fx:u64,eq_
   unknown_fx:bool = compare.eq(special_fx,zero_fx)
   tail_ascii:bool = call(i_fx,tail_fx,e_fx) {"function":"bc_ascii_assignment"}
   assignment_ok:bool = bool.and(unknown_fx,tail_ascii)
-  branch assignment_ok free_flag(i_fx,o_fx,name_fx,eq_fx) free_assignment_help(i_fx,o_fx,p_fx,e_fx,eq_fx,special_fx,tail_ascii)
-block free_assignment_help(bh_i:readbuf,bh_o:mutbuf,bh_p:u64,bh_e:u64,bh_eq:u64,bh_special:u64,bh_ascii:bool)
+  branch assignment_ok free_flag(i_fx,o_fx,name_fx,eq_fx) free_assignment_help(i_fx,o_fx,e_fx,eq_fx,special_fx)
+block free_assignment_help(bh_i:readbuf,bh_o:mutbuf,bh_e:u64,bh_eq:u64,bh_special:u64)
   bh_one:u64 = const() {"value":1}
   bh_help:bool = compare.eq(bh_special,bh_one)
-  bh_admit:bool = bool.and(bh_help,bh_ascii)
-  branch bh_admit attached_flag_save(bh_i,bh_o,bh_eq,bh_e,bh_one) fail()
+  branch bh_help attached_flag_save(bh_i,bh_o,bh_eq,bh_e,bh_one) fail()
 block free_flag(i_ff:readbuf,o_ff:mutbuf,p_ff:u64,e_ff:u64)
   kind_ff:u64 = const() {"value":91}
   jump free_echo(i_ff,o_ff,p_ff,e_ff,kind_ff)
@@ -426,11 +420,14 @@ block attached_flag(af_i:readbuf,af_o:mutbuf,af_n:u64,af_p:u64,af_e:u64,af_eq:u6
   branch af_valid attached_flag_save(af_i,af_o,af_eq,af_e,af_field) fail()
 block attached_flag_save(as_i:readbuf,as_o:mutbuf,as_eq:u64,as_e:u64,as_field:u64)
   as_one:u64 = const() {"value":1}
-  as_dest:u64 = const() {"value":96}
   as_start:u64 = int.add.wrap(as_eq,as_one)
-  as_ascii:bool = call(as_i,as_o,as_start,as_e,as_dest) {"function":"bc_numeric_echo"}
-  as_len:u64 = int.sub.wrap(as_e,as_start)
-  branch as_ascii attached_flag_code(as_o,as_len,as_field) fail()
+  as_text:bool = call(as_i,as_start,as_e) {"function":"bc_diagnostic_text"}
+  branch as_text attached_flag_copy(as_i,as_o,as_start,as_e,as_field) fail()
+block attached_flag_copy(fc_i:readbuf,fc_o:mutbuf,fc_start:u64,fc_e:u64,fc_field:u64)
+  fc_dest:u64 = const() {"value":96}
+  _fc:u64 = call(fc_i,fc_o,fc_start,fc_e,fc_dest) {"function":"bc_unicode_copy"}
+  fc_len:u64 = int.sub.wrap(fc_e,fc_start)
+  jump attached_flag_code(fc_o,fc_len,fc_field)
 block attached_flag_code(ac_o:mutbuf,ac_len:u64,ac_field:u64)
   ac_zero:u64 = const() {"value":0}
   ac_one:u64 = const() {"value":1}
@@ -697,56 +694,62 @@ block strategy_semantics(o_ss:mutbuf)
   ss_denied:bool = bool.or(ss_other_denied,ss_mark_denied)
   ss_nonclassic:bool = bool.not(ss_classic)
   ss_new_check:bool = bool.and(ss_adaptive_or_greedy,ss_nonclassic)
-  ss_check_no_file:bool = bool.or(ss_check_footprint,ss_new_check)
-  branch ss_denied fail() ordinary_no_file_check(o_ss,ss_check_no_file,ss_classic,ss_seen)
-block ordinary_no_file_check(of_o:mutbuf,of_check:bool,of_classic:bool,of_seen:u64)
-  branch of_check ordinary_no_file(of_o,of_classic,of_seen) repeat_bound(of_o)
-block ordinary_no_file(op_o:mutbuf,op_classic:bool,op_seen:u64)
+  ss_check_bounds:bool = bool.or(ss_check_footprint,ss_new_check)
+  ss_profile_scope:bool = bool.and(ss_check_footprint,ss_nonclassic)
+  branch ss_denied fail() ordinary_bounded_check(o_ss,ss_check_bounds,ss_classic,ss_seen,ss_profile_scope)
+block ordinary_bounded_check(of_o:mutbuf,of_check:bool,of_classic:bool,of_seen:u64,of_profile_scope:bool)
+  branch of_check ordinary_bounded(of_o,of_classic,of_seen,of_profile_scope) repeat_bound(of_o)
+block ordinary_bounded(op_o:mutbuf,op_classic:bool,op_seen:u64,op_profile_scope:bool)
   op_zero:u64 = const() {"value":0}
   op_at8:u64 = const() {"value":8}
+  op_profile:u64 = const() {"value":8}
   op_profile_flags:u64 = const() {"value":136}
   op_limit:u64 = const() {"value":64}
   op_flags:u64 = bit.and(op_seen,op_profile_flags)
   op_no_profile:bool = compare.eq(op_flags,op_zero)
+  op_active:u64 = bit.and(op_seen,op_profile)
+  op_has_profile:bool = compare.ne(op_active,op_zero)
+  op_with_profile:bool = bool.and(op_has_profile,op_profile_scope)
+  op_profile_ok:bool = bool.or(op_no_profile,op_with_profile)
   op_txs:u64 = call(op_o,op_zero) {"function":"bench_get"}
   op_keys:u64 = call(op_o,op_at8) {"function":"bench_get"}
   op_txs_ok:bool = compare.le(op_txs,op_limit)
   op_keys_ok:bool = compare.le(op_keys,op_limit)
   op_small:bool = bool.and(op_txs_ok,op_keys_ok)
-  branch op_no_profile ordinary_no_file_shape(op_o,op_small,op_classic,op_txs,op_keys) fail()
-block ordinary_no_file_shape(fs_o:mutbuf,fs_small:bool,fs_classic:bool,fs_txs:u64,fs_keys:u64)
-  branch fs_small ordinary_no_file_small(fs_o,fs_classic) ordinary_no_file_large(fs_o,fs_classic,fs_txs,fs_keys)
-block ordinary_no_file_small(ft_o:mutbuf,ft_classic:bool)
+  branch op_profile_ok ordinary_bounded_shape(op_o,op_small,op_classic,op_txs,op_keys) fail()
+block ordinary_bounded_shape(fs_o:mutbuf,fs_small:bool,fs_classic:bool,fs_txs:u64,fs_keys:u64)
+  branch fs_small ordinary_bounded_small(fs_o,fs_classic) ordinary_bounded_large(fs_o,fs_classic,fs_txs,fs_keys)
+block ordinary_bounded_small(ft_o:mutbuf,ft_classic:bool)
   small_ft:bool = const() {"value":false}
-  branch ft_classic repeat_bound(ft_o) ordinary_no_file_parity(ft_o,small_ft)
-block ordinary_no_file_parity(fp_o2:mutbuf,large_fp:bool)
+  branch ft_classic repeat_bound(ft_o) ordinary_bounded_parity(ft_o,small_ft)
+block ordinary_bounded_parity(fp_o2:mutbuf,large_fp:bool)
   fan_at_fp:u64 = const() {"value":32}
   fan_limit_fp:u64 = const() {"value":8}
   fan_fp:u64 = call(fp_o2,fan_at_fp) {"function":"bench_get"}
   fan_ok_fp:bool = compare.le(fan_fp,fan_limit_fp)
   shape_fp:bool = call(fp_o2) {"function":"bc_parity_shape"}
   admitted_fp:bool = bool.and(fan_ok_fp,shape_fp)
-  branch admitted_fp ordinary_no_file_replay(fp_o2,large_fp) fail()
-block ordinary_no_file_replay(ofr_o:mutbuf,ofr_large:bool)
-  branch ofr_large ordinary_no_file_limited_repeat(ofr_o) repeat_bound(ofr_o)
-block ordinary_no_file_large(large_o:mutbuf,large_classic:bool,large_txs:u64,large_keys:u64)
-  branch large_classic ordinary_footprint_default(large_o,large_txs,large_keys) ordinary_no_file_large_parity(large_o,large_txs,large_keys)
-block ordinary_no_file_large_parity(lp_o:mutbuf,lp_txs:u64,lp_keys:u64)
+  branch admitted_fp ordinary_bounded_replay(fp_o2,large_fp) fail()
+block ordinary_bounded_replay(ofr_o:mutbuf,ofr_large:bool)
+  branch ofr_large ordinary_bounded_limited_repeat(ofr_o) repeat_bound(ofr_o)
+block ordinary_bounded_large(large_o:mutbuf,large_classic:bool,large_txs:u64,large_keys:u64)
+  branch large_classic ordinary_footprint_default(large_o,large_txs,large_keys) ordinary_bounded_large_parity(large_o,large_txs,large_keys)
+block ordinary_bounded_large_parity(lp_o:mutbuf,lp_txs:u64,lp_keys:u64)
   cap_lp_n:u64 = const() {"value":20000}
   cap_lp_k:u64 = const() {"value":2000}
   fits_lp_n:bool = compare.le(lp_txs,cap_lp_n)
   fits_lp_k:bool = compare.le(lp_keys,cap_lp_k)
   both_lp:bool = bool.and(fits_lp_n,fits_lp_k)
   yes_lp:bool = const() {"value":true}
-  branch both_lp ordinary_no_file_parity(lp_o,yes_lp) fail()
+  branch both_lp ordinary_bounded_parity(lp_o,yes_lp) fail()
 block ordinary_footprint_default(fd_o:mutbuf,fd_txs:u64,fd_keys:u64)
   fd_default_txs:u64 = const() {"value":20000}
   fd_default_keys:u64 = const() {"value":2000}
   fd_txs_match:bool = compare.eq(fd_txs,fd_default_txs)
   fd_keys_match:bool = compare.eq(fd_keys,fd_default_keys)
   fd_default:bool = bool.and(fd_txs_match,fd_keys_match)
-  branch fd_default ordinary_no_file_limited_repeat(fd_o) fail()
-block ordinary_no_file_limited_repeat(fr_o:mutbuf)
+  branch fd_default ordinary_bounded_limited_repeat(fd_o) fail()
+block ordinary_bounded_limited_repeat(fr_o:mutbuf)
   fr_repeat_at:u64 = const() {"value":16}
   fr_one:u64 = const() {"value":1}
   fr_cap:u64 = const() {"value":1000}

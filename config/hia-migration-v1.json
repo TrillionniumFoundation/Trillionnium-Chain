@@ -642,7 +642,7 @@
     {
       "id": "state_import/incremental_delta_validate",
       "node_integration_complete": false,
-      "scope": "M13 complete original pure IncrementalStateDeltaV0 validation in one bounded immutable borrowed 0\u20138 row frame: both checkpoint contexts, exact header digest, actual rows and Merkle equality; no context authority, application root, SQLite or production routing",
+      "scope": "M13 complete original pure IncrementalStateDeltaV0 validation in one bounded immutable borrowed 0–8 row frame: both checkpoint contexts, exact header digest, actual rows and Merkle equality; no context authority, application root, SQLite or production routing",
       "source": "hia/src/state_import/incremental_delta_validate.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -653,7 +653,7 @@
     {
       "id": "state_import/incremental_delta_header_validate",
       "node_integration_complete": false,
-      "scope": "M13 original paired typed checkpoint context and non-authoritative incremental delta header digest, count and relationship validation for a bounded 0\u20138 operation header; no operation row replay, verified contexts, application root, SQLite or production routing",
+      "scope": "M13 original paired typed checkpoint context and non-authoritative incremental delta header digest, count and relationship validation for a bounded 0–8 operation header; no operation row replay, verified contexts, application root, SQLite or production routing",
       "source": "hia/src/state_import/incremental_delta_header_validate.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -1471,7 +1471,7 @@
     {
       "id": "state/routed-int257-factor-preparation",
       "node_integration_complete": false,
-      "scope": "Private exact Int257 factor rank, shape, ranges and original per-cell B\u00d7A delta comparison; original rank and position counts only.",
+      "scope": "Private exact Int257 factor rank, shape, ranges and original per-cell B×A delta comparison; original rank and position counts only.",
       "source": "hia/src/state/routed_int257_factor_preparation.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -2189,7 +2189,7 @@
     {
       "id": "node/sqlite-auth-delta-root",
       "node_integration_complete": false,
-      "scope": "Private finite 0\u20138 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
+      "scope": "Private finite 0–8 original canonical typed row Auth delta root, uses actual Rust original canonical preimages and unchanged domain/index/hash definition, no Record publication, callback, readback or authority transfer.",
       "source": "hia/src/node/sqlite_auth_delta_root.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -3776,7 +3776,7 @@
     {
       "id": "data-availability/cell-tensor-reader-readback-spans",
       "node_integration_complete": false,
-      "scope": "Complete immutable Safetensors value readback from 1-MiB JSON with original 16384 tensor and 1024 metadata limits, checked same-header compact spans, bounded interval sorting and actual native container SHA, \u22642-MiB logical frame. No live reader, storage, or authority.",
+      "scope": "Complete immutable Safetensors value readback from 1-MiB JSON with original 16384 tensor and 1024 metadata limits, checked same-header compact spans, bounded interval sorting and actual native container SHA, ≤2-MiB logical frame. No live reader, storage, or authority.",
       "source": "hia/src/data_availability/cell_tensor_reader_readback_spans.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -3836,7 +3836,7 @@
     {
       "id": "data-availability/cell-runtime-files-root",
       "node_integration_complete": false,
-      "scope": "Private exact runtime-files metadata transcript and SHA-256 over 1\u2013256 caller-supplied immutable rows; no path I/O, segments, materialization or authority.",
+      "scope": "Private exact runtime-files metadata transcript and SHA-256 over 1–256 caller-supplied immutable rows; no path I/O, segments, materialization or authority.",
       "source": "hia/src/data_availability/cell_runtime_files_root.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4389,7 +4389,7 @@
     {
       "id": "bench/no-profile-cli",
       "node_integration_complete": false,
-      "scope": "Finite full-width unsigned parsing, terminal double-dash, workload selector/fanout/stride, bare profile/persist flags, bounded original strategy subset (including unmarked empty-env Classic AutoAdaptive and the original ten-field decision report, plus empty-env unmarked Classic AggressiveGreedy fast path, with ordinary unprofiled output or existing privately bound profile and replay) and inclusive 0\u20131000 replay admission. Unmarked Mixed/HotStreak preserve their proved compatibility fence; explicit reader-high-water-v1 admits only proved corrected defaults including Mixed FootprintDesc. Plain help and admitted missing/duplicate outcomes are wired to a separate native renderer. The opt-in pinned Linux named artifact reuses this entry and its private file guard without installation. Complete CLI, other strategies and general environment remain open. Bounded printable positional tokens and split-lookahead diagnostics now match exact retained Rust stderr, exit status and no-output behavior. After a consumed split value, bounded following unknown-dash diagnostics retain exact original first-error and Usage order, including duplicate options. For a missing split value followed by a bounded valid unknown long option, the native diagnostic now matches the actual original Bench CLI without publishing a result or writing files.",
+      "scope": "Finite full-width unsigned parsing, terminal double-dash, workload selector/fanout/stride, bare profile/persist flags, bounded original strategy subset (including unmarked empty-env Classic AutoAdaptive and the original ten-field decision report, plus empty-env unmarked Classic AggressiveGreedy fast path, with ordinary unprofiled output or existing privately bound profile and replay) and inclusive 0–1000 replay admission. Unmarked Mixed/HotStreak preserve their proved compatibility fence; explicit reader-high-water-v1 admits only proved corrected defaults including Mixed FootprintDesc. Plain help and admitted missing/duplicate outcomes are wired to a separate native renderer. The opt-in pinned Linux named artifact reuses this entry and its private file guard without installation. Complete CLI, other strategies and general environment remain open. Bounded printable positional tokens and split-lookahead diagnostics now match exact retained Rust stderr, exit status and no-output behavior. After a consumed split value, bounded following unknown-dash diagnostics retain exact original first-error and Usage order, including duplicate options. For a missing split value followed by a bounded valid unknown long option, the native diagnostic now matches the actual original Bench CLI without publishing a result or writing files.",
       "source": "hia/src/bench/main_cli.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4735,7 +4735,7 @@
     {
       "id": "release-bundle/builder-provenance-ordered-256",
       "node_integration_complete": false,
-      "scope": "Separate read-only original V0 typed provenance canonical digest at 0\u2013256 private slots, using bounded native index heapsort and original member transcript. No validation, authority, signing or production routing; old 64-slot modes unchanged.",
+      "scope": "Separate read-only original V0 typed provenance canonical digest at 0–256 private slots, using bounded native index heapsort and original member transcript. No validation, authority, signing or production routing; old 64-slot modes unchanged.",
       "source": "hia/src/release_bundle/builder_provenance_ordered_256.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4746,7 +4746,7 @@
     {
       "id": "release-bundle/artifact-set-ordered-256",
       "node_integration_complete": false,
-      "scope": "Separate read-only original V0 typed artifact sorted aggregate at 0\u2013256 private slots, sharing bounded mergesort with SBOM and reusing original canonical member hashing. No membership admission or verification; existing 64-slot ABIs unchanged.",
+      "scope": "Separate read-only original V0 typed artifact sorted aggregate at 0–256 private slots, sharing bounded mergesort with SBOM and reusing original canonical member hashing. No membership admission or verification; existing 64-slot ABIs unchanged.",
       "source": "hia/src/release_bundle/artifact_set_ordered_256.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4757,7 +4757,7 @@
     {
       "id": "release-bundle/sbom-ordered-256",
       "node_integration_complete": false,
-      "scope": "Separate read-only original V0 typed SBOM ordered aggregate at 0\u2013256 private slots, with bounded index mergesort and original canonical member hashing. No release verification or trust; existing 64-slot ABI unchanged.",
+      "scope": "Separate read-only original V0 typed SBOM ordered aggregate at 0–256 private slots, with bounded index mergesort and original canonical member hashing. No release verification or trust; existing 64-slot ABI unchanged.",
       "source": "hia/src/release_bundle/sbom_ordered_256.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -4768,7 +4768,7 @@
     {
       "id": "release-bundle/root-successor-identity-v3",
       "node_integration_complete": false,
-      "scope": "Read-only canonical original RootStatementV3 values and SHA-512 operation identity for all five actions: Normal, Revoke, Rotate, Recover and PolicyChange. Exact nested errors, bounded ReleaseIntent and 1\u20136 ordered nonzero revocations; no signatures, authority, state application or production routing.",
+      "scope": "Read-only canonical original RootStatementV3 values and SHA-512 operation identity for all five actions: Normal, Revoke, Rotate, Recover and PolicyChange. Exact nested errors, bounded ReleaseIntent and 1–6 ordered nonzero revocations; no signatures, authority, state application or production routing.",
       "source": "hia/src/release_bundle/root_successor_identity_v3.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -5265,7 +5265,7 @@
     {
       "id": "worker-agent/journal-audit-dto",
       "node_integration_complete": false,
-      "scope": "Bounded complete parsing of the nine required ordinary Worker journal fields in declaration order, with no options or the complete ordered null suffix, emitting WJL1. Real native WJF1\u2192WJD1\u2192WAT2 and unchanged locked CLI three-artifact parity. Generic Serde, non-null metadata, authority, files and dispatch unchanged.",
+      "scope": "Bounded complete parsing of the nine required ordinary Worker journal fields in declaration order, with no options or the complete ordered null suffix, emitting WJL1. Real native WJF1→WJD1→WAT2 and unchanged locked CLI three-artifact parity. Generic Serde, non-null metadata, authority, files and dispatch unchanged.",
       "source": "hia/src/worker_agent/journal_audit_dto.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -5935,6 +5935,80 @@
         "hia/tests/test_integer_evolution_derive.py",
         "hia/tests/rust_integer_evolution_derive_reference.rs"
       ]
+    },
+    {
+      "id": "state_import/cutover_agreement_pin",
+      "node_integration_complete": false,
+      "scope": "M13 private dry comparison of the original unsigned threshold and derived agreement-domain commitment over supplied untrusted values. No signature, quorum authority, installation, or activation.",
+      "source": "hia/src/state_import/cutover_agreement_pin.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_agreement_pin.py",
+        "hia/tests/rust_state_import_cutover_agreement_pin_reference.rs"
+      ]
+    },
+    {
+      "id": "state_import/cutover_attestation_shape",
+      "node_integration_complete": false,
+      "scope": "M13 private exact original single cutover attestation structural and projection binding guard before external verification. No callback, signatures, weights, quorum, installation, or authority.",
+      "source": "hia/src/state_import/cutover_attestation_shape.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_attestation_shape.py",
+        "hia/tests/rust_state_import_cutover_attestation_shape_reference.rs"
+      ]
+    },
+    {
+      "id": "state_import/cutover_signer_fold",
+      "node_integration_complete": false,
+      "scope": "M13 private original weighted ordered signer commitment on supplied values, nonzero and checked-weight constraints. No attestation verification, quorum decision, installation, or authority.",
+      "source": "hia/src/state_import/cutover_signer_fold.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_signer_fold.py",
+        "hia/tests/rust_state_import_cutover_signer_fold_reference.rs"
+      ]
+    },
+    {
+      "id": "model/upgrade-canary-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Compare private canary timing, frozen identity, exact gain, declared use and safety, and supplied operation replay against the pinned original policy. Report independent parent, control and benefit facts without authenticating receipts or history or conferring eligibility, adoption or rewards.",
+      "source": "hia/src/model/upgrade_canary_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_prerequisite.py"
+      ]
+    },
+    {
+      "id": "model/upgrade-canary-body",
+      "node_integration_complete": false,
+      "scope": "Emit exact original canonical canary observation and body-domain SHA-256 commitment from typed observation fields; compare both against the actual signed original fixture and changed-body refusals. No record, signature, owner, history, adoption, or issuance authority.",
+      "source": "hia/src/model/upgrade_canary_body.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_body.py"
+      ]
+    },
+    {
+      "id": "model/upgrade-canary-signing-record",
+      "node_integration_complete": false,
+      "scope": "Emit canonical canary owner receipt record and exact original signing-domain SHA-256 from typed fields. Native signed handoff feeds unchanged signer, signature and native digest to the actual strict Ed25519 backend in qualification. Verify agreement with the original strict verifier including value changes, weak points and a valid unpinned signer. No signer or attempt pin, receipt freshness, or adoption authority.",
+      "source": "hia/src/model/upgrade_canary_signing_record.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_signing_record.py",
+        "hia/tests/test_upgrade_canary_signature_value.py"
+      ]
+    },
+    {
+      "id": "model/upgrade-canary-receipt-binding",
+      "node_integration_complete": false,
+      "scope": "Compare six exact signed receipt identities including signer, ordered receipt times, and four condition bits to original canary _receipt using an independent expected snapshot and actual native strict Ed25519 composition. No durable snapshot authority, network identity, receipt transition, or adoption.",
+      "source": "hia/src/model/upgrade_canary_receipt_binding.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_receipt_binding.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6301,7 +6375,10 @@
         "state_import/migration_plan",
         "state_import/checkpoint_context",
         "state_import/handoff_commitments",
-        "state_import/cutover_agreement_digest"
+        "state_import/cutover_agreement_digest",
+        "state_import/cutover_agreement_pin",
+        "state_import/cutover_attestation_shape",
+        "state_import/cutover_signer_fold"
       ],
       "legacy_path": "trillionnium/crates/trnm-state-import",
       "module": "M13",
@@ -6985,7 +7062,7 @@
       "id": "state_import/sqlite-empty-delta-staging",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "M13 native BEGIN IMMEDIATE empty, single operations, fixed three-record mixed and variable 1\u20138 ordered DELETE/INSERT/UPDATE transitions for reviewed disposable local staging; exact preimages, persisted digests and original Rust cold reopen differential; variable and empty routes verify original canonical delta before OPEN, exact empty retry is idempotent; no production authority or application-root recomputation",
+      "scope": "M13 native BEGIN IMMEDIATE empty, single operations, fixed three-record mixed and variable 1–8 ordered DELETE/INSERT/UPDATE transitions for reviewed disposable local staging; exact preimages, persisted digests and original Rust cold reopen differential; variable and empty routes verify original canonical delta before OPEN, exact empty retry is idempotent; no production authority or application-root recomputation",
       "sources": [
         "hia/platform/state_import_sqlite/empty_write.hepta",
         "hia/platform/state_import_sqlite/delete_delta.hepta",
@@ -8149,7 +8226,7 @@
       "id": "platform/service-settlement-preview-live-batch",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Private supported Receipt\u2192Rollup two-command preview over an actual held one-operation original committed head and existing native Engine. Checks each ordered tentative successor and original duplicate/maturity policy; returns neither receipt unless both transitions succeed and SQLite closes. No generic mixed, production, voting, deployment, or post-close reread.",
+      "scope": "Private supported Receipt→Rollup two-command preview over an actual held one-operation original committed head and existing native Engine. Checks each ordered tentative successor and original duplicate/maturity policy; returns neither receipt unless both transitions succeed and SQLite closes. No generic mixed, production, voting, deployment, or post-close reread.",
       "sources": [
         "hia/platform/service_settlement/preview_live_batch.hepta"
       ],
@@ -8203,7 +8280,7 @@
       "id": "platform/service-settlement-live-variable-cursor-dispatch",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "One native fixture entry selects already qualified measured one/two linear receipts, three-stage Rollup, four-stage mixed and measured linear cursor routes from checked original metadata, then requires each route\u2019s strict original command and marker shapes. Checked [0,2] original same-block geometry selects the unchanged fixed ABI at exact legacy dimensions or strictly bounded measured same-block framing, without falling back to a linear pair. No new history capacity, production, recovery or authority.",
+      "scope": "One native fixture entry selects already qualified measured one/two linear receipts, three-stage Rollup, four-stage mixed and measured linear cursor routes from checked original metadata, then requires each route’s strict original command and marker shapes. Checked [0,2] original same-block geometry selects the unchanged fixed ABI at exact legacy dimensions or strictly bounded measured same-block framing, without falling back to a linear pair. No new history capacity, production, recovery or authority.",
       "sources": [
         "hia/platform/service_settlement/held_cursor_variable_dispatch.hepta"
       ],
@@ -8895,13 +8972,17 @@
       "id": "service-settlement/generation-sqlite-custody-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native equality of independently observed dev/inode among actual held SQLite main descriptor, retained no-follow OS anchor and current path through real close/open. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
+      "scope": "Native equality of independently observed dev/inode among actual held SQLite main, WAL, and SHM descriptors, retained no-follow OS anchors and current names. Main observation spans real close/open; sidecars are sampled only during a live read transaction. Observes actual snapshot stability across one unchanged Rust append and exact head advancement after an actual read COMMIT, close and reopen. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
       "sources": [
-        "hia/platform/generation_sqlite_custody_v2/custody.hepta"
+        "hia/platform/generation_sqlite_custody_v2/custody.hepta",
+        "hia/platform/generation_sqlite_custody_v2/sidecars.hepta",
+        "hia/platform/generation_sqlite_custody_v2/handoff.hepta"
       ],
       "tests": [
         "hia/platform/generation_sqlite_custody_v2/build.py",
         "hia/tests/test_settlement_generation_sqlite_custody_v2.py",
+        "hia/tests/test_settlement_generation_sqlite_sidecar_custody.py",
+        "hia/tests/test_settlement_generation_sqlite_read_handoff.py",
         "hia/tests/rust_generation_restart_epoch_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_restart_epoch.py"
       ]
@@ -8918,6 +8999,18 @@
         "hia/platform/service_budget_wait4/qualify.py",
         "hia/platform/service_budget_wait4/test_observe.py",
         "hia/tests/test_service_budget_wait4.py"
+      ]
+    },
+    {
+      "id": "platform/service-budget-proc-stat",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite Linux owned-task diagnostic stat projection on actual held multithreaded child; compares original proc observer and pinned HIA without granting task identity, RSS credit, reaping, or original service budget acceptance.",
+      "sources": [
+        "hia/platform/service_budget_proc_stat/stat.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_service_budget_proc_stat.py"
       ]
     }
   ],
