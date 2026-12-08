@@ -26244,6 +26244,26 @@
         "source": "src/control_plane/core.hepta"
       }
     ],
+    "src/state_import/cutover_attestation_shape.hepta": [
+      {
+        "functions": [
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_nonzero"
+        ],
+        "source": "src/state_import/migration_plan.hepta"
+      },
+      {
+        "functions": [
+          "step_lex"
+        ],
+        "source": "src/state_import/export_order_step.hepta"
+      }
+    ],
     "src/state_import/cutover_signer_fold.hepta": [
       {
         "functions": [

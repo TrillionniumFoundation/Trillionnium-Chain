@@ -1098,6 +1098,17 @@
       ]
     },
     {
+      "id": "state_import/cutover_attestation_shape",
+      "node_integration_complete": false,
+      "scope": "M13 private exact original single cutover attestation structural and projection binding guard before external verification. No callback, signatures, weights, quorum, installation, or authority.",
+      "source": "hia/src/state_import/cutover_attestation_shape.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_attestation_shape.py",
+        "hia/tests/rust_state_import_cutover_attestation_shape_reference.rs"
+      ]
+    },
+    {
       "id": "state_import/cutover_signer_fold",
       "node_integration_complete": false,
       "scope": "M13 private original weighted ordered signer commitment on supplied values, nonzero and checked-weight constraints. No attestation verification, quorum decision, installation, or authority.",
@@ -6298,6 +6309,7 @@
         "state_import/checkpoint_context",
         "state_import/handoff_commitments",
         "state_import/cutover_agreement_digest",
+        "state_import/cutover_attestation_shape",
         "state_import/cutover_signer_fold"
       ],
       "legacy_path": "trillionnium/crates/trnm-state-import",
