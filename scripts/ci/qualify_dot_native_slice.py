@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Run the Dot HIA production-parity slices on one complete immutable checkout."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+from verify_ci_source import verify
+
+ROOT = Path(__file__).resolve().parents[2]
+SUITES = {
+    "finality": (
+        "test_release_finality_load_order.ReleaseFinalityLoadOrderTests.test_original_public_multiple_error_precedence",
+        "test_release_finality_public_result.ReleaseFinalityPublicResultTests.test_native_rebound_public_facts_published_only_after_both_phases",
+        "test_release_finality_value_exact.ReleaseFinalityValueExactTests.test_original_shape_number_digest_and_values",
+    ),
+    "settlement": (
+        "test_settlement_generation_sqlite_owner_batch_handoff.GenerationSqliteOwnerBatchHandoffTests.test_owner_v4_publishes_prefix_then_batch_cold_reopens_same_journal",
+        "test_settlement_generation_sqlite_batch_reopen_v2.GenerationSqliteBatchReopenTests.test_two_physical_appends_with_fresh_observer_before_result",
+        "test_settlement_generation_sqlite_reconcile_append_v2.ReconcileGenerationAppendTests.test_physical_post_commit_ambiguity_absence_and_evolved_head",
+    ),
+    "node": (
+        "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
+    ),
+}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "node": 1200}
+CHILD = r"""
+import sys
+import unittest
+if sys.flags.optimize:
+    raise SystemExit(2)
+case = sys.argv[1]
+suite = unittest.defaultTestLoader.loadTestsFromName(case)
+members = list(suite)
+while len(members) == 1 and isinstance(members[0], unittest.TestSuite):
+    members = list(members[0])
+if len(members) != 1 or members[0].id() != case:
+    print("Exact named test is missing or not unique", file=sys.stderr)
+    raise SystemExit(2)
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+if not (result.wasSuccessful() and result.testsRun == 1 and not result.skipped
+        and not result.expectedFailures and not result.unexpectedSuccesses):
+    raise SystemExit(1)
+"""
+
+
+def observation(path: Path) -> dict:
+    with path.open("rb") as stream:
+        sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {"name": path.name, "bytes": path.stat().st_size, "sha256": sha256}
+
+
+def execute(case: str, output: Path, seconds: int, environment: dict) -> dict:
+    log = output / (case + ".log")
+    start = time.monotonic()
+    timed_out = False
+    with log.open("xb") as stream:
+        worker = subprocess.Popen(
+            [sys.executable, "-E", "-s", "-B", "-c", CHILD, case],
+            cwd=ROOT, env=environment, stdin=subprocess.DEVNULL, stdout=stream,
+            stderr=subprocess.STDOUT, start_new_session=True,
+        )
+        try:
+            worker.wait(timeout=seconds)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
+            try:
+                os.killpg(worker.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            worker.wait()
+            if isinstance(error, KeyboardInterrupt):
+                raise
+            timed_out = True
+    return {
+        "case": case,
+        "exit_code": worker.returncode,
+        "timed_out": timed_out,
+        "elapsed_seconds": round(time.monotonic() - start, 3),
+        "passed": worker.returncode == 0 and not timed_out,
+        "log": observation(log),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expected-head", required=True)
+    parser.add_argument("--suite", choices=tuple(SUITES) + ("all",), required=True)
+    parser.add_argument("--output", type=Path, required=True, help="new directory outside checkout")
+    args = parser.parse_args()
+    if sys.flags.optimize:
+        parser.error("optimized Python is not supported")
+    output = args.output.absolute()
+    if output.resolve().is_relative_to(ROOT):
+        parser.error("logs must be outside the verified checkout")
+    # Refuse inherited Git redirections, user site packages and disabled assertions.
+    for key in os.environ:
+        if key.startswith("GIT_"):
+            parser.error(f"remove inherited Git override: {key}")
+    environment = {
+        key: value for key, value in os.environ.items()
+        if not key.startswith("PYTHON")
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    choices = tuple(SUITES) if args.suite == "all" else (args.suite,)
+    cases = [(suite, f"hia.tests.{case}") for suite in choices for case in SUITES[suite]]
+    if len(cases) != len({case for _, case in cases}):
+        raise ValueError("qualifying roster has duplicated cases")
+
+    before = verify("head", args.expected_head, root=ROOT)
+    output.mkdir(mode=0o700, exist_ok=False)
+    receipt = {
+        "schema": "trnm.dot-native-slice.v1",
+        "expected_head": args.expected_head,
+        "suite": args.suite,
+        "roster": [case for _, case in cases],
+        "source_before": before,
+        "source_after": None,
+        "observations": [],
+        "passed": False,
+        "production_activation": False,
+    }
+    try:
+        for suite, case in cases:
+            result = execute(case, output, CASE_LIMIT_SECONDS[suite], environment)
+            receipt["observations"].append(result)
+            print(f"{'PASS' if result['passed'] else 'FAIL'} {case}", flush=True)
+        after = verify("head", args.expected_head, root=ROOT)
+        receipt["source_after"] = after
+        receipt["passed"] = (after == before and len(receipt["observations"]) == len(cases)
+                             and all(row["passed"] for row in receipt["observations"]))
+    finally:
+        with (output / "qualification.json").open("x", encoding="utf-8") as stream:
+            json.dump(receipt, stream, sort_keys=True, indent=2)
+            stream.write("\n")
+    return 0 if receipt["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
