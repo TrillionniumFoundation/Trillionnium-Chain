@@ -5733,7 +5733,7 @@
     {
       "id": "node/reorg-publication-fence",
       "node_integration_complete": false,
-      "scope": "One HIA call compares typed staged active and reorg metadata before ordered event rows. Exact test-only transaction handoff exercises metadata and row vetoes before actual Rust COMMIT, durable rollback, held WAL reader and cold checked retry. No SQLite authority, ambiguous-COMMIT recovery or production activation.",
+      "scope": "One HIA call compares typed staged active and reorg metadata before ordered event rows. Exact test-only transaction handoff exercises metadata and row vetoes before actual Rust COMMIT, durable rollback, held WAL reader and cold checked retry. No SQLite authority, ambiguous-COMMIT recovery or production activation. A separate cold original process verifies idempotent recovery after native acceptance, actual COMMIT and a simulated interrupted response at the original published boundary.",
       "source": "hia/src/node/reorg_publication_fence.hepta",
       "state": "native-kernel-implemented",
       "tests": [

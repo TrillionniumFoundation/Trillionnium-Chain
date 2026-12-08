@@ -42,3 +42,19 @@ then consumes the actual staged active and reorg metadata plus event rows.
 Changing only the expected cursor returns status 2; changing only the
 expected event returns status 1. Each is independently verified rolled back
 before the matching request returns status 0 and commits.
+
+A separate run uses the original `published` fault cut after the native
+comparison returns 0 and the original SQLite transaction commits. The
+original activation returns a test error instead of a success response.
+After that original test process exits, a different process first opens
+the retained temporary database read-only and verifies all table facts and
+both event generations. It then opens the unchanged authenticated Node,
+checks the completed intent, and calls the original recovery path with no
+native observer armed. Active tip/generation/slot, exact ordered events,
+and the full typed table digest must remain unchanged: recovery does not
+re-publish. The temporary database path and typed expectations go only to
+the original Rust reader, never to HIA.
+
+This tests an observed post-COMMIT error and cold restart. It does not
+simulate power loss, an uncertain SQLite COMMIT outcome, or automatic
+retry advice.

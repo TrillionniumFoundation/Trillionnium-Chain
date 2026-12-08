@@ -295,6 +295,8 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
     // nor the original Node code are changed. Explicitly retry only this
     // isolated, independently confirmed rolled-back transaction.
     let native_fence = std::env::var_os("TRNM_TEST_PUB_NATIVE_FENCE").is_some();
+    let interrupted_ack = std::env::var("TRNM_TEST_PUB_ACK").ok().as_deref() == Some("interrupt");
+    assert!(!interrupted_ack || native_fence);
     let controls = if native_fence {
         vec![PublicationControl::Fence, PublicationControl::EventAt(3), PublicationControl::Match]
     } else { vec![PublicationControl::EventAt(3), PublicationControl::Match] };
@@ -303,7 +305,18 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
         assert_eq!(snapshot.facts, all_pending_facts);
         PUBLICATION_NATIVE.with(|hook|
             *hook.borrow_mut() = Some(PublicationExchange::start(control, native_fence, expected.len(), Some(snapshot))));
-        let outcome = f.node.recover();
+        let mut receipt_cuts = 0;
+        let outcome = if interrupted_ack && matches!(control, PublicationControl::Match) {
+            // Exercise the original post-COMMIT fault fence, not a mock
+            // receipt or a mutation of an original SQLite write.
+            f.node.activate_with_fault(target, Some(&mut |point| {
+                if point == "published" {
+                    receipt_cuts += 1;
+                    return Err(Error::from("PUB_COMMITTED_RESPONSE_INTERRUPTED").local_integrity());
+                }
+                Ok(())
+            }))
+        } else { f.node.recover() };
         let mut exchange = PUBLICATION_NATIVE.with(|hook| hook.borrow_mut().take().unwrap());
         let status = control.status();
         let reject = status != 0;
@@ -329,7 +342,12 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
             assert_eq!(facts(&cold), all_pending_facts);
             assert!(committed_publication_events(&cold, generation).is_empty());
         } else {
-            assert_eq!(outcome.unwrap(), target);
+            if interrupted_ack {
+                assert_eq!(receipt_cuts, 1);
+                assert_eq!(outcome.unwrap_err().to_string(), "PUB_COMMITTED_RESPONSE_INTERRUPTED");
+            } else {
+                assert_eq!(outcome.unwrap(), target);
+            }
             assert_eq!((tip, observed_generation, state_slot, done), (target.to_vec(), generation, generation, 1));
             assert_eq!(committed_publication_events(&cold, generation), expected);
             assert_ne!(facts(&cold), all_pending_facts);
@@ -337,8 +355,71 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
         println!("HIA_LIVE_PUBLICATION_FIVE {}", exchange.status.unwrap());
     }
     let after = facts(&f.node.db);
-    drop(f.node);
-    let reopened = Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
-    assert_eq!(facts(&reopened), after);
-    assert_eq!(committed_publication_events(&reopened, generation), expected);
+    if interrupted_ack {
+        let digest = publication_facts_digest(&after);
+        let directory = f.directory.keep();
+        drop(f.node);
+        // Only the separate original Rust process receives this temporary
+        // path and typed test expectations. The native worker never does.
+        let receipt = serde_json::json!({
+            "directory": directory, "writer_pid": std::process::id(),
+            "old": old.0, "target": target, "generation": generation,
+            "previous_events": previous_events, "events": expected, "facts_digest": digest,
+        });
+        println!("HIA_LIVE_PUBLICATION_COLD_REQUEST {receipt}");
+    } else {
+        drop(f.node);
+        let reopened = Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+        assert_eq!(facts(&reopened), after);
+        assert_eq!(committed_publication_events(&reopened, generation), expected);
+    }
+}
+
+fn publication_facts_digest(rows: &BTreeMap<String, Vec<Vec<String>>>) -> String {
+    hex::encode(hash(
+        b"HIA-NODE-PUBLICATION-COLD-RESTART-V1",
+        &[&serde_json::to_vec(rows).unwrap()],
+    ))
+}
+
+#[test]
+fn native_reorg_publication_restart_after_interrupted_response() {
+    let text = std::env::var("TRNM_TEST_PUB_COLD_REQUEST").unwrap();
+    assert!(text.len() <= 4096);
+    let request: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let directory = std::path::PathBuf::from(request["directory"].as_str().unwrap());
+    let writer_pid = request["writer_pid"].as_u64().unwrap();
+    assert_ne!(writer_pid, u64::from(std::process::id()));
+    assert!(directory.is_absolute());
+    assert!(std::env::var_os("TRNM_TEST_PUB_BACKEND").is_none());
+    assert!(PUBLICATION_NATIVE.with(|slot| slot.borrow().is_none()));
+    let old: Hash = serde_json::from_value(request["old"].clone()).unwrap();
+    let target: Hash = serde_json::from_value(request["target"].clone()).unwrap();
+    let generation = request["generation"].as_u64().unwrap();
+    let expected: Vec<(u64, u64, Vec<u8>)> = serde_json::from_value(request["events"].clone()).unwrap();
+    let previous = serde_json::from_value::<Vec<(u64, u64, Vec<u8>)>>(request["previous_events"].clone()).unwrap();
+    let expected_digest = request["facts_digest"].as_str().unwrap();
+    assert_eq!(expected.len(), 5);
+    let path = directory.join("native.sqlite");
+    let first = Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+    assert_eq!(publication_facts_digest(&facts(&first)), expected_digest);
+    assert_eq!(committed_publication_events(&first, generation), expected);
+    assert_eq!(committed_publication_events(&first, generation - 1), previous);
+    drop(first);
+
+    let settings = Settings::development_with_profiles(
+        Some(1), "native-public-evaluation-dev-v1", continuity_v1::PROFILE,
+    ).unwrap();
+    let mut reopened = Node::open_with_authenticated_state(&directory, settings, 1).unwrap();
+    let active_before_recover = reopened.read_active().unwrap();
+    assert_eq!((active_before_recover.0, active_before_recover.1), (target, generation));
+    assert_eq!(reopened.slot().unwrap(), generation);
+    reopened.check_reorg_row(old, target, generation, 5, 1).unwrap();
+    assert_eq!(reopened.recover().unwrap(), target);
+    assert!(PUBLICATION_NATIVE.with(|slot| slot.borrow().is_none()));
+    assert_eq!(reopened.read_active().unwrap(), active_before_recover);
+    assert_eq!(publication_facts_digest(&facts(&reopened.db)), expected_digest);
+    assert_eq!(committed_publication_events(&reopened.db, generation), expected);
+    assert_eq!(committed_publication_events(&reopened.db, generation - 1), previous);
+    println!("HIA_LIVE_PUBLICATION_REOPENED {}", std::process::id());
 }

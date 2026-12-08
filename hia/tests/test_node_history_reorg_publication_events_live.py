@@ -1,4 +1,5 @@
 """Native publication readback as a veto in a disposable original transaction."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -17,6 +18,8 @@ SELECTOR = ("store::reorg_readback_tests::"
             "native_reorg_publication_gate_preserves_cold_facts")
 FIVE_SELECTOR = ("store::reorg_readback_tests::"
                  "native_reorg_publication_retries_exact_five_rows_after_veto")
+COLD_SELECTOR = ("store::reorg_readback_tests::"
+                 "native_reorg_publication_restart_after_interrupted_response")
 
 
 def overlay(directory):
@@ -124,9 +127,38 @@ class NodeHistoryReorgPublicationEventsLive(unittest.TestCase):
                 marks = [line.partition(b"HIA_LIVE_PUBLICATION_FIVE ")[2]
                          for line in fence.splitlines() if b"HIA_LIVE_PUBLICATION_FIVE " in line]
                 self.assertEqual(marks, [b"2", b"1", b"0"])
+                with tempfile.TemporaryDirectory(prefix="trnm-reorg-cold-inbox-") as inbox:
+                    interrupted = run(FIVE_SELECTOR, dict(TRNM_TEST_PUB_BACKEND=backend,
+                                                           TRNM_TEST_PUB_ROOT=str(prior.ROOT),
+                                                           TRNM_TEST_PUB_PYTHON=sys.executable,
+                                                           TRNM_TEST_PUB_NATIVE_FENCE="1",
+                                                           TRNM_TEST_PUB_ACK="interrupt",
+                                                           TMPDIR=inbox))
+                    fence_marker = b"HIA_LIVE_PUBLICATION_FIVE "
+                    self.assertEqual([line.partition(fence_marker)[2]
+                                      for line in interrupted.splitlines() if fence_marker in line],
+                                     [b"2", b"1", b"0"])
+                    cold_marker = b"HIA_LIVE_PUBLICATION_COLD_REQUEST "
+                    [record] = [line.partition(cold_marker)[2] for line in interrupted.splitlines()
+                                if cold_marker in line]
+                    self.assertLessEqual(len(record), 4096)
+                    cold = json.loads(record)
+                    self.assertEqual(set(cold), {"directory", "writer_pid", "old", "target",
+                                                 "generation", "previous_events", "events", "facts_digest"})
+                    folder = Path(cold["directory"])
+                    self.assertEqual(folder.resolve(strict=True), folder)
+                    self.assertEqual(folder.parent, Path(inbox).resolve(strict=True))
+                    self.assertTrue((folder / "native.sqlite").is_file())
+                    check = run(COLD_SELECTOR,
+                                dict(TRNM_TEST_PUB_COLD_REQUEST=record.decode("ascii")))
+                    reopened_marker = b"HIA_LIVE_PUBLICATION_REOPENED "
+                    [reader] = [int(line.partition(reopened_marker)[2])
+                                for line in check.splitlines() if reopened_marker in line]
+                    self.assertNotEqual(reader, cold["writer_pid"])
                 abi = check_publication_fence_private_abi(backend)
                 print(f"Original Node publication {backend}: native status 0 commits; "
-                      f"fence 2 and row 1 veto, held WAL reader stays pinned, {abi} ABI controls",
+                      f"fence 2 and row 1 veto, held WAL reader stays pinned, "
+                      f"interrupted response verified in separate original process, {abi} ABI controls",
                       flush=True)
             for path, raw in pinned:
                 self.assertEqual(path.read_bytes(), raw)
