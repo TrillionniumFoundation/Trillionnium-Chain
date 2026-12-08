@@ -1,12 +1,17 @@
 {
   "profile": "bep52-choke-evidence-file-manifest-v1",
   "base_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
-  "scope": "all regular files in this evidence directory before manifest creation; no qualification promotion",
+  "scope": "all regular files in this evidence directory excluding this manifest; no qualification promotion",
   "files": [
     {
+      "path": "evidence/bep52-choke-progress-20261208-7846/.gitattributes",
+      "bytes": 96,
+      "sha256": "e974e939dd8d6e133f50068dc47ebd437c558ea476147e9b34623dcf58c5da2a"
+    },
+    {
       "path": "evidence/bep52-choke-progress-20261208-7846/README.md",
-      "bytes": 3567,
-      "sha256": "53af532b270981a5e3dc2646109b22c972105d5a821a2c789a94aed842df6fc8"
+      "bytes": 3789,
+      "sha256": "0419473459dd0c5dad89d8f14a58737f02714ed2e76731c369ee2a4813fb21f3"
     },
     {
       "path": "evidence/bep52-choke-progress-20261208-7846/baseline-native-receipt.json",

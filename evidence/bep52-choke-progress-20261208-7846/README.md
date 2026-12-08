@@ -61,3 +61,7 @@ security bound or production activation asserted.
 The exact candidate sources and all failed/intermediate observations are
 committed together; the later commit identifier and push/PR receipts are kept
 outside this self-referencing evidence tree and in the draft pull request.
+
+Raw process logs retain their exact trailing spaces and final newlines. The
+local .gitattributes disables whitespace normalization checks only for these
+raw .log evidence files; production source checks remain unchanged.
