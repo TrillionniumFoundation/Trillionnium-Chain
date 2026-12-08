@@ -183,6 +183,30 @@ class Admission(unittest.TestCase):
                 with self.subTest(role=role, key=key), self.assertRaises(ValueError):
                     head.no_label_shapes(altered, self.owned)
 
+    def test_unique_maximum_wire_requires_matching_explicit_worker_and_pair(self):
+        fixture = FIXTURE.with_name("hepta_unique_maximum_controls_v1")
+        inputs = {"parent": (fixture / "parent-artifact.json").read_bytes(),
+                  "candidate": (fixture / "candidate-artifact.json").read_bytes(),
+                  "pair": (fixture / "replay-contract.json").read_bytes(),
+                  "worker": (fixture / "worker-request.json").read_bytes()}
+        _, pair, parent, _, schedule = head.no_label_shapes(inputs, self.owned)
+        self.assertEqual(pair["profile"], head.UNIQUE_PAIR_PROFILE)
+        self.assertEqual(parent["input_width"], 3072)
+        self.assertEqual(len(schedule), 7)
+        altered = dict(inputs)
+        worker = json.loads(altered["worker"])
+        worker["profile"] = "trnm-hepta-head-panel-input-v1"
+        altered["worker"] = self.owned.canonical(worker)
+        with self.assertRaisesRegex(ValueError, "ACTION_CONTRACT"):
+            head.no_label_shapes(altered, self.owned)
+        for role in inputs:
+            altered = dict(inputs)
+            value = json.loads(altered[role])
+            value["evaluation_purpose_authorized"] = True
+            altered[role] = self.owned.canonical(value)
+            with self.subTest(role=role), self.assertRaises(ValueError):
+                head.no_label_shapes(altered, self.owned)
+
 
 if __name__ == "__main__":
     unittest.main()

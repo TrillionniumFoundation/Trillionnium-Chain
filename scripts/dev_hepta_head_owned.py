@@ -24,7 +24,12 @@ INPUT_NAMES = {"worker": "worker.json", "pair": "pair.json",
 PAIR_PROFILES = {
     "trnm-hepta-cell-head-pair-replay-v1",
     "trnm-hepta-cell-head-signed-dual-pair-replay-v1",
+    "trnm-hepta-cell-head-signed-dual-unique-maximum-pair-replay-v1",
 }
+UNIQUE_WORKER_PROFILE = "trnm-hepta-head-unique-maximum-panel-input-v1"
+UNIQUE_PAIR_PROFILE = "trnm-hepta-cell-head-signed-dual-unique-maximum-pair-replay-v1"
+UNIQUE_PREDICTION_PROFILE = "trnm-hepta-head-unique-maximum-panel-prediction-v1"
+UNIQUE_ACTION_RULE = "cell-head-action-unique-maximum-or-uncertainty-abstain-v1"
 NO_AUTHORITY = {key: False for key in (
     "evaluation_purpose_authorized", "current_hepta_source_permission",
     "independent_label_owner", "full_task_tree_cpu_cap", "nanosecond_contract_cap",
@@ -190,13 +195,15 @@ def no_label_shapes(inputs, owned):
                                        for name in ("worker", "pair", "parent", "candidate")]
     require(type(worker) is dict and set(worker) == {
         "profile", "pair_contract_sha256", "panels"}
-        and worker["profile"] == "trnm-hepta-head-panel-input-v1",
+        and worker["profile"] in ("trnm-hepta-head-panel-input-v1", UNIQUE_WORKER_PROFILE),
         "HEAD_OWNED_WORKER_FIELDS")
     require(type(pair) is dict and set(pair) == {
         "profile", "parent_sha256", "candidate_sha256", "source_profile_digest",
         "parent_binding_digest", "candidate_binding_digest", "candidate_ids", "rows"}
         and type(pair["profile"]) is str and pair["profile"] in PAIR_PROFILES,
         "HEAD_OWNED_PAIR_FIELDS")
+    require((worker["profile"] == UNIQUE_WORKER_PROFILE)
+            == (pair["profile"] == UNIQUE_PAIR_PROFILE), "HEAD_OWNED_ACTION_CONTRACT")
     fields = {"profile", "cell_id", "generation", "encoder_digest", "head_digest",
               "input_width", "action_width", "weights_q24", "bias_q24",
               "abstain_threshold_q24"}
@@ -322,13 +329,18 @@ def validate_output(job, value, inputs, owned):
                           kernel["installed_cpu_seconds"] * 1_000_000_000 - 1),
         "HEAD_OWNED_OUTPUT_PROFILE")
     prediction = output["prediction"]
+    _, pair, parent, candidate, schedule = no_label_shapes(inputs, owned)
+    unique_maximum = pair["profile"] == UNIQUE_PAIR_PROFILE
+    prediction_profile = (UNIQUE_PREDICTION_PROFILE if unique_maximum
+                          else "trnm-hepta-head-panel-prediction-v1")
+    action_rule = (UNIQUE_ACTION_RULE if unique_maximum
+                   else "argmax-lowest-unless-abstain-v1")
     require(type(prediction) is dict and set(prediction) == {
         "profile", "worker_request_sha256", "pair", "action_rule", "rows"}
-        and prediction["profile"] == "trnm-hepta-head-panel-prediction-v1"
-        and prediction["action_rule"] == "argmax-lowest-unless-abstain-v1"
+        and prediction["profile"] == prediction_profile
+        and prediction["action_rule"] == action_rule
         and digest_array(prediction["worker_request_sha256"], owned) ==
             value["inputs"]["worker"]["sha256"], "HEAD_OWNED_PREDICTION_IDENTITY")
-    _, pair, parent, candidate, schedule = no_label_shapes(inputs, owned)
     identity = prediction["pair"]
     require(type(identity) is dict and set(identity) == {
         "pair_contract_sha256", "parent_sha256", "candidate_sha256",

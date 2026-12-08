@@ -1,0 +1,48 @@
+{
+  "profile": "synthetic-unique-maximum-interface-controls-v1",
+  "artificial_parameters": true,
+  "training_occurred": false,
+  "user_data": false,
+  "teacher_data": false,
+  "all_seven_inputs_exposed": true,
+  "independent_future_holdout": false,
+  "source_permission": false,
+  "width": 3072,
+  "actions": 4,
+  "source_profile_digest": "f38595bb67e24803754193d71d6b4d52e1855e054c86be54b74c8651d27d50fc",
+  "encoder_digest": "d0e64a9c0a44f6de865d40c3469ae46a7b9c21dd4120cdfd42d1b02ba0a228b3",
+  "action_rule": "cell-head-action-unique-maximum-or-uncertainty-abstain-v1",
+  "purpose": "Numerical/action-contract/size/owner-fence controls only; no episode utility claim",
+  "files": [
+    {
+      "path": "candidate-artifact.json",
+      "bytes": 37395,
+      "sha256": "7b3509d5ec14122c20814a57f9f2062afffc0343670e2ce9495ec2a44ecfa765"
+    },
+    {
+      "path": "known-inputs-all-exposed.json",
+      "bytes": 1026,
+      "sha256": "67c20266a2906b1cf350371abbfc5bf05ef41937312609aae7a7adeb395e3241"
+    },
+    {
+      "path": "labels-all-exposed.json",
+      "bytes": 2903,
+      "sha256": "b3294fb106c956ff0a33dfdb57718b7fc2fd2c9a7932cc059ae162f38e2a7c68"
+    },
+    {
+      "path": "parent-artifact.json",
+      "bytes": 37359,
+      "sha256": "74697ace2c5613364957d4d733eb9a07d0db5c2d9c081a3bdca31c899e4444d1"
+    },
+    {
+      "path": "replay-contract.json",
+      "bytes": 44234,
+      "sha256": "ed08ac9036e283c7be8ff3db6be382b769036fffbd1f6e6b63374a9e2cf39e59"
+    },
+    {
+      "path": "worker-request.json",
+      "bytes": 453,
+      "sha256": "791c28ae03c9a268395be97f4cd60df9769014f96972aa6de929f778eee047dd"
+    }
+  ]
+}

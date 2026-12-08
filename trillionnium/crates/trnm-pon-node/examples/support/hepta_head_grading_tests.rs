@@ -427,11 +427,17 @@ fn declared_action_rule_has_stable_ties_and_explicit_abstention() {
         uncertainty_q24: 0,
         abstain: false,
     };
-    assert_eq!(selected(&output, &ids).unwrap(), Some("a".into()));
+    assert_eq!(
+        selected(&output, &ids, ActionContract::LowestMaximum).unwrap(),
+        Some("a".into())
+    );
     output.abstain = true;
-    assert_eq!(selected(&output, &ids).unwrap(), None);
+    assert_eq!(
+        selected(&output, &ids, ActionContract::LowestMaximum).unwrap(),
+        None
+    );
     output.logits_q24.clear();
-    assert!(selected(&output, &ids).is_err());
+    assert!(selected(&output, &ids, ActionContract::LowestMaximum).is_err());
 }
 
 #[test]

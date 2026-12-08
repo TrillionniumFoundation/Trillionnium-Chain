@@ -1,0 +1,16 @@
+{
+  "children_system_seconds": 0.040255999999999986,
+  "children_user_seconds": 0.06659599999999966,
+  "command": [
+    "cargo",
+    "metadata",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--format-version",
+    "1"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 1404334147,
+  "exit_code": 0
+}

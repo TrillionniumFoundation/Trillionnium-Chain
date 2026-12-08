@@ -26,6 +26,7 @@ use trnm_service_settlement::native_budget::{
 };
 type Hash = [u8; 32];
 const PROFILE: &str = "trnm-hepta-head-local-target-v1";
+const UNIQUE_PROFILE: &str = "trnm-hepta-head-unique-maximum-local-target-v1";
 const APP_ID: i64 = 0x4848_5431;
 const EVENT_BYTES: usize = 262_144;
 const META: &str = "CREATE TABLE head_target_meta(singleton INTEGER PRIMARY KEY CHECK(singleton=1),configuration BLOB NOT NULL,sequence INTEGER NOT NULL,root BLOB NOT NULL CHECK(length(root)=32)) STRICT";
@@ -78,7 +79,7 @@ struct Configuration {
 impl Configuration {
     fn check(&self, cfg: &NativeBudgetConfigV1, expected: Hash) -> Result<()> {
         ensure(
-            self.profile == PROFILE
+            matches!(self.profile.as_str(), PROFILE | UNIQUE_PROFILE)
                 && self.target_id == expected
                 && expected != [0; 32]
                 && self.network == cfg.network
@@ -194,8 +195,13 @@ struct State {
 fn scope(cfg: &Configuration, input: &InputIdentity) -> Result<Hash> {
     Ok(digest(b"invocation", &[&cfg.target_id, &canonical(input)?]))
 }
-fn output_spec() -> Hash {
-    digest(b"output", &[b"trnm-hepta-head-panel-prediction-v1"])
+fn output_spec(cfg: &Configuration) -> Hash {
+    let profile: &[u8] = if cfg.profile == UNIQUE_PROFILE {
+        b"trnm-hepta-head-unique-maximum-panel-prediction-v1"
+    } else {
+        b"trnm-hepta-head-panel-prediction-v1"
+    };
+    digest(b"output", &[profile])
 }
 fn work_kind() -> Hash {
     digest(b"work", &[b"unqualified-declared-panel-computation"])
@@ -213,7 +219,7 @@ fn check_terms(
             && terms.request == input.worker
             && terms.model == input.candidate
             && terms.input == input.pair
-            && terms.output_spec == output_spec()
+            && terms.output_spec == output_spec(cfg)
             && terms.qualified_work == work_kind()
             && terms.evaluation_protocol == scope(cfg, input)?
             && binding.target_scope == terms.evaluation_protocol
@@ -469,6 +475,13 @@ pub struct HeadTarget {
 }
 impl HeadTarget {
     pub fn create(root: &Path, cfg: NativeBudgetConfigV1) -> Result<Self> {
+        Self::create_for_profile(root, cfg, PROFILE)
+    }
+    /// Separate opt-in target contract; an old target cannot adopt this rule.
+    pub fn create_unique_maximum(root: &Path, cfg: NativeBudgetConfigV1) -> Result<Self> {
+        Self::create_for_profile(root, cfg, UNIQUE_PROFILE)
+    }
+    fn create_for_profile(root: &Path, cfg: NativeBudgetConfigV1, profile: &str) -> Result<Self> {
         ensure(cfg!(target_os = "linux"), "HEAD_TARGET_LINUX_ONLY")?;
         ensure(
             root.is_absolute() && root.file_name().is_some(),
@@ -477,7 +490,7 @@ impl HeadTarget {
         let mut id = [0; 32];
         getrandom::getrandom(&mut id).map_err(|_| "HEAD_TARGET_RANDOM")?;
         let configuration = Configuration {
-            profile: PROFILE.into(),
+            profile: profile.into(),
             target_id: id,
             network: cfg.network,
             parameters: cfg.parameters,
@@ -614,13 +627,21 @@ impl HeadTarget {
         terms: &mut FundedServiceContractV1,
     ) -> Result<()> {
         let (identity, _) = input.identity()?;
+        self.check_input_action_profile(input)?;
         terms.request = identity.worker;
         terms.model = identity.candidate;
         terms.input = identity.pair;
-        terms.output_spec = output_spec();
+        terms.output_spec = output_spec(&self.cfg);
         terms.qualified_work = work_kind();
         terms.evaluation_protocol = scope(&self.cfg, &identity)?;
         Ok(())
+    }
+    fn check_input_action_profile(&self, input: &TargetInput<'_>) -> Result<()> {
+        let request = admit_panel_request(input.worker, input.worker_sha256)?;
+        ensure(
+            request.uses_unique_maximum() == (self.cfg.profile == UNIQUE_PROFILE),
+            "HEAD_TARGET_ACTION_PROFILE",
+        )
     }
     pub fn observe(
         &self,
@@ -700,7 +721,7 @@ impl HeadTarget {
                 && observed.request == input.worker
                 && observed.model == input.candidate
                 && observed.input == input.pair
-                && observed.output_spec == output_spec()
+                && observed.output_spec == output_spec(&self.cfg)
                 && observed.provider == binding.beneficiary
                 && observed.amount == terms.budget
                 && observed.remaining == terms.budget
@@ -777,6 +798,7 @@ impl HeadTarget {
         input: &TargetInput<'_>,
     ) -> Result<bool> {
         let (identity, rows) = input.identity()?;
+        self.check_input_action_profile(input)?;
         if !self.retain_intent(binding, terms, identity.clone(), rows)? {
             return Ok(false);
         }

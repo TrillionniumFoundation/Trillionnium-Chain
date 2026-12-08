@@ -17744,3 +17744,39 @@ cost. M12 remains unsettled, Evaluation permission is false, and no independent
 future holdout or useful-work authorization is invented. The new example
 family has its own source-byte manifest; rebind only the existing declared
 plan correspondence, preserve frozen PQ inputs and all thirteen consensus HOLDs.
+
+## 2026-12-08: bind a separate unique-maximum semantic action contract
+
+Continue signed-dual successor draft #1084 at fc8d63f75e93726b650bcd70f484d51b1f6f7de8.
+Add explicit unique-maximum pair, worker, identity, prediction, grader and target
+configuration namespaces matching the producer's named unique-maximum-or-uncertainty
+abstain rule. Bind output_spec to the actual target configuration and reject mixed
+worker/target families before Intent or Node/M12 entry. Preserve the older first-max
+target, exact signed Q24 arithmetic, canonical bindings, whole-process owner and
+all source/panel/once/cost guards. Keep the 1 MiB pair and 64 paired-row limits.
+
+First validate clearly artificial 3072-wide, four-action controls: an exact tie,
+one-Q24-unit distinctions, negative input and uncertainty abstention, namespace
+confusion, oversized dense input, known overlap, duplicate effective inputs,
+Negative/NoGain counts and durable replay. These are interface controls, not
+learned examples or future evaluation. Actual teacher-trained artifacts must be
+received unchanged with their own source profile and derived encoder before a
+new native replay is claimed. Full six-action episode success, endogenous state
+visits, source purpose and complete costs require the independent whole-episode
+verifier; no state-accuracy-to-episode-utility substitution is allowed. Preserve
+all thirteen joint-consensus OPEN/HOLD obligations and no settlement.
+
+#### Unique-maximum fixed-owner actual control evidence (2026-12-08, 7846)
+
+The explicit signed-dual unique-maximum family now passes 53 native tests,
+10 adapter groups and strict package Clippy. The actual fixed-owner process
+retains all seven artificial exposed 3072-input controls: 4 Gain, 2 NoGain,
+1 Negative. Its actual TSC1 output specification binds the new family; known
+input overlap, duplicate effective input and a 1,773,040-byte pair are refused.
+Cold replay is historical only and M12 remains unsettled. The exact tested
+source and all observations are retained under
+`evidence/unique-maximum-owner-20261208-7846/`. The mathematical action/identity
+boundary is in `formal/pon-nakamoto-v1/UNIQUE_MAXIMUM_ACTION_CONTRACT_V1.md`.
+These are protocol controls, not semantic training, independent Evaluation
+or episode utility. All thirteen joint consensus obligations stay OPEN /
+HOLD_NO_GO.

@@ -4,6 +4,43 @@ use super::super::{
     admit_panel_identity, evaluate_panel, Assignment, WorkerRequest, WORKER_PROFILE,
 };
 use super::*;
+
+#[test]
+fn unique_private_frame_cannot_substitute_old_profile_or_rule() {
+    const P: &[u8] = include_bytes!(
+        "../../tests/fixtures/hepta_unique_maximum_controls_v1/parent-artifact.json"
+    );
+    const C: &[u8] = include_bytes!(
+        "../../tests/fixtures/hepta_unique_maximum_controls_v1/candidate-artifact.json"
+    );
+    const PAIR: &[u8] = include_bytes!(
+        "../../tests/fixtures/hepta_unique_maximum_controls_v1/replay-contract.json"
+    );
+    const W: &[u8] =
+        include_bytes!("../../tests/fixtures/hepta_unique_maximum_controls_v1/worker-request.json");
+    let identity = || admit_panel_identity(W, sha(W), PAIR, P, C).unwrap();
+    let prediction = evaluate_panel(W, sha(W), PAIR, P, C).unwrap();
+    let mut output = WireOutput {
+        profile: "trnm-hepta-head-process-output-v1".into(),
+        process_id: 123,
+        kernel_process_cpu_seconds: 1,
+        process_cpu_before_input_ns: 1,
+        prediction: serde_json::from_value(serde_json::to_value(prediction).unwrap()).unwrap(),
+    };
+    let accepted = prediction_from_live_output(identity(), &wire(&output), 1).unwrap();
+    assert_eq!(accepted.rows[0].candidate_action_id, None);
+    output.prediction.profile = "trnm-hepta-head-panel-prediction-v1".into();
+    assert!(prediction_from_live_output(identity(), &wire(&output), 1)
+        .unwrap_err()
+        .to_string()
+        .contains("HEAD_LIVE_NATIVE_IDENTITY"));
+    output.prediction.profile = "trnm-hepta-head-unique-maximum-panel-prediction-v1".into();
+    output.prediction.action_rule = "argmax-lowest-unless-abstain-v1".into();
+    assert!(prediction_from_live_output(identity(), &wire(&output), 1)
+        .unwrap_err()
+        .to_string()
+        .contains("HEAD_LIVE_NATIVE_IDENTITY"));
+}
 const PARENT: &[u8] =
     include_bytes!("../../tests/fixtures/hepta_dense_head_v1/parent-artifact.json");
 const CANDIDATE: &[u8] =

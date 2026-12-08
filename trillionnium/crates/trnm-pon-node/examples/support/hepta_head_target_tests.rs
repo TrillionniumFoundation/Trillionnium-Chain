@@ -1,4 +1,158 @@
 use super::*;
+
+fn unique_inputs() -> Inputs {
+    Inputs {
+        worker: include_bytes!(
+            "../../tests/fixtures/hepta_unique_maximum_controls_v1/worker-request.json"
+        )
+        .to_vec(),
+        pair: include_bytes!(
+            "../../tests/fixtures/hepta_unique_maximum_controls_v1/replay-contract.json"
+        )
+        .to_vec(),
+        parent: include_bytes!(
+            "../../tests/fixtures/hepta_unique_maximum_controls_v1/parent-artifact.json"
+        )
+        .to_vec(),
+        candidate: include_bytes!(
+            "../../tests/fixtures/hepta_unique_maximum_controls_v1/candidate-artifact.json"
+        )
+        .to_vec(),
+    }
+}
+
+#[test]
+fn unique_target_configuration_cannot_retype_a_legacy_target_or_worker() {
+    let temp = TempDir::new().unwrap();
+    let legacy = HeadTarget::create(&temp.path().join("legacy"), configuration()).unwrap();
+    let unique =
+        HeadTarget::create_unique_maximum(&temp.path().join("unique"), configuration()).unwrap();
+    let semantic = unique_inputs();
+    let old = inputs("old-action-contract");
+    error_contains(
+        legacy.bind_contract(&semantic.borrowed(), &mut terms()),
+        "HEAD_TARGET_ACTION_PROFILE",
+    );
+    error_contains(
+        unique.bind_contract(&old.borrowed(), &mut terms()),
+        "HEAD_TARGET_ACTION_PROFILE",
+    );
+    assert_eq!(legacy.checkpoint().unwrap().sequence, 0);
+    assert_eq!(unique.checkpoint().unwrap().sequence, 0);
+    assert_ne!(output_spec(&legacy.cfg), output_spec(&unique.cfg));
+    let mut declared = terms();
+    unique
+        .bind_contract(&semantic.borrowed(), &mut declared)
+        .unwrap();
+    assert_eq!(declared.output_spec, output_spec(&unique.cfg));
+    let id = unique.target_id();
+    drop(unique);
+    let reopened =
+        HeadTarget::open_existing(&temp.path().join("unique"), configuration(), id).unwrap();
+    assert_eq!(reopened.cfg.profile, UNIQUE_PROFILE);
+    reopened
+        .bind_contract(&semantic.borrowed(), &mut terms())
+        .unwrap();
+    error_contains(
+        reopened.bind_contract(&old.borrowed(), &mut terms()),
+        "HEAD_TARGET_ACTION_PROFILE",
+    );
+}
+
+#[test]
+fn unique_target_real_node_binds_output_contract_and_preserves_cold_once_fence() {
+    let temp = TempDir::new().unwrap();
+    let mut node = open_node(&temp.path().join("node"));
+    let mut operations =
+        NativeTaskOperationStoreV2::open(&temp.path().join("operation.sqlite"), configuration())
+            .unwrap();
+    let mut target =
+        HeadTarget::create_unique_maximum(&temp.path().join("target"), configuration()).unwrap();
+    let input = unique_inputs();
+    let (terms, mut binding, _) = reserve_chain(
+        &mut node,
+        &target,
+        &input,
+        1,
+        [32; 32],
+        [31; 32],
+        settings().genesis(),
+    );
+    binding.resource_cap = NativeBudgetResourcesV1::Evaluation {
+        evaluation_cpu_ns: 1_000_000_000,
+        evaluated_examples: 7,
+    };
+    let before = calls();
+    let mut wrong = terms.clone();
+    wrong.output_spec = digest(b"output", &[b"trnm-hepta-head-panel-prediction-v1"]);
+    error_contains(
+        target.execute(
+            &mut node,
+            &mut operations,
+            &binding,
+            &wrong,
+            &input.borrowed(),
+        ),
+        "HEAD_TARGET_CONTRACT_INPUT",
+    );
+    assert_eq!(target.checkpoint().unwrap().sequence, 0);
+    assert_eq!(calls(), before);
+    let value = match target
+        .execute(
+            &mut node,
+            &mut operations,
+            &binding,
+            &terms,
+            &input.borrowed(),
+        )
+        .unwrap()
+    {
+        TargetExecution::Fresh {
+            prediction,
+            checkpoint,
+        } => {
+            assert_eq!(checkpoint.sequence, 3);
+            serde_json::to_value(prediction).unwrap()
+        }
+        TargetExecution::Historical(_) => panic!("first unique execution was not fresh"),
+    };
+    assert_eq!(
+        value["profile"],
+        "trnm-hepta-head-unique-maximum-panel-prediction-v1"
+    );
+    assert_eq!(
+        value["rows"][0]["candidate_action_id"],
+        serde_json::Value::Null
+    );
+    assert_eq!(value["rows"][1]["candidate_action_id"], "patch:A");
+    assert_eq!(calls(), before + 1);
+    let snapshot = operations.snapshot(binding.claim).unwrap();
+    assert!(
+        snapshot.begun.is_some()
+            && snapshot.costs.is_none()
+            && snapshot.completion.is_none()
+            && snapshot.delivery.is_none()
+            && snapshot.payment.is_none()
+    );
+    assert_eq!(snapshot.reserved.remaining, 2000);
+    let id = target.target_id();
+    drop(target);
+    let mut target =
+        HeadTarget::open_existing(&temp.path().join("target"), configuration(), id).unwrap();
+    assert!(matches!(
+        target
+            .execute(
+                &mut node,
+                &mut operations,
+                &binding,
+                &terms,
+                &input.borrowed()
+            )
+            .unwrap(),
+        TargetExecution::Historical(_)
+    ));
+    assert_eq!(calls(), before + 1);
+}
 use std::{cell::Cell, path::PathBuf, process::Command};
 use tempfile::TempDir;
 use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};

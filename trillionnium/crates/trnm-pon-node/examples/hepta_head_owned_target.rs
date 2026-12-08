@@ -181,7 +181,11 @@ mod driver {
         let _operations =
             NativeTaskOperationStoreV2::open(&root.join("operation.sqlite"), config()?)
                 .map_err(|e| e.to_string())?;
-        let mut target = HeadTarget::create(&root.join("target"), config()?)?;
+        let mut target = if admitted.uses_unique_maximum() {
+            HeadTarget::create_unique_maximum(&root.join("target"), config()?)?
+        } else {
+            HeadTarget::create(&root.join("target"), config()?)?
+        };
         target.install_fixed_process_owner(grading::ProcessLimits::new(1, 10_000_000_000)?)?;
         let mut terms = FundedServiceContractV1 {
             request: [81; 32],

@@ -1,0 +1,13 @@
+{
+  "children_system_seconds": 0.19953299999999996,
+  "children_user_seconds": 0.41991399999999945,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/ci/pq_corpus_current_v2.py",
+    "--root",
+    "/home/qq/work/chain-owner-paired-7846-20261208/source"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 16812067833,
+  "exit_code": 0
+}
