@@ -5832,12 +5832,13 @@
     {
       "id": "consensus/release-finality-public-raw-order",
       "node_integration_complete": false,
-      "scope": "Native raw three-document verification preserves both original certificate phases, original failure order, and exact 402-byte public result. Does not own the trusted pin, service, or production call path.",
+      "scope": "Native raw three-document verification preserves both original certificate phases, original failure order, and exact 402-byte public result. Does not own the trusted pin, service, or production call path. Separate qualification-only executable calls both locked Node and HIA on the same three raw files and compares an independent fixture next-committee pin only against the original result. No live authenticated pin owner.",
       "source": "hia/src/consensus/release_finality_public_raw_order.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/rust_release_finality_public_raw_order_reference.rs",
-        "hia/tests/test_release_finality_public_raw_order.py"
+        "hia/tests/test_release_finality_public_raw_order.py",
+        "hia/tests/test_release_finality_raw_shadow.py"
       ]
     },
     {

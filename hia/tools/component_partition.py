@@ -116,7 +116,7 @@ FINALITY_OWNER_MODULES = frozenset((
     "phase_assemble", "public_result", "semantic_refusal",
 ))
 FINALITY_RAW_MODULES = frozenset((
-    "public_raw_order", "raw_capacity", "raw_capsule", "raw_pipeline", "raw_prepare",
+    "public_raw_order", "raw_capacity", "raw_capsule", "raw_pipeline", "raw_prepare", "raw_shadow",
 ))
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"

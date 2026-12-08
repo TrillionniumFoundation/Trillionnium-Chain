@@ -60,7 +60,7 @@ fn main() -> std::io::Result<()> {
 """
 
 
-def build_public_probe(tmp):
+def build_public_probe(tmp, *, adapter_source=ADAPTER, native_object=None):
     cargo, rustc = os.environ.get("CARGO", "cargo"), os.environ.get("RUSTC", "rustc")
     env = {**os.environ, "RUSTC": rustc, "CARGO_BUILD_JOBS": "2",
            "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"}
@@ -82,10 +82,11 @@ def build_public_probe(tmp):
         raise ValueError("Expected retained Node default-feature library")
     (lib,) = [Path(f) for f in artifact["filenames"] if f.endswith(".rlib")]
     adapter, probe = tmp/"public_probe.rs", tmp/"public_probe"
-    adapter.write_text(ADAPTER)
+    adapter.write_text(adapter_source)
+    link = [] if native_object is None else ["-C", f"link-arg={native_object}"]
     subprocess.run([
         rustc, "--edition=2021", "-O", str(adapter), "--extern", f"trnm_pon_node={lib}",
-        "-L", f"dependency={target/'debug/deps'}", "-o", str(probe),
+        "-L", f"dependency={target/'debug/deps'}", *link, "-o", str(probe),
     ], check=True, capture_output=True, env=env, timeout=45)
     return probe, env, sha(lib)
 
