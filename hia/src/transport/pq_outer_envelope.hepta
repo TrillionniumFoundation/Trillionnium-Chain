@@ -1,4 +1,4 @@
-hia-asm.v1 hepta.hia.program.v8 trnm_pq_outer_envelope_v1
+hia-asm.v1 hepta.hia.program.v8 trnm_pq_outer_envelope_v2
 fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
   extent:usize = buffer.len(input)
@@ -11,7 +11,7 @@ block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
 block direction(r:readbuf,w:mutbuf,n:usize)
   tag_at:usize = const() {"value":0}
   tag:u8 = buffer.load(r,tag_at)
-  tag_last:u8 = const() {"value":1}
+  tag_last:u8 = const() {"value":5}
   selected:bool = compare.le(tag,tag_last)
   branch selected magic(r,w,n,tag) local_shape()
 block magic(rm:readbuf,wm:mutbuf,nm:usize,tm:u8)
@@ -24,13 +24,31 @@ block magic(rm:readbuf,wm:mutbuf,nm:usize,tm:u8)
   c:u8 = buffer.load(rm,ic)
   d:u8 = buffer.load(rm,id)
   ea:u8 = const() {"value":80}
-  eb:u8 = const() {"value":78}
-  eq:u8 = const() {"value":81}
-  ep:u8 = const() {"value":80}
-  ed:u8 = const() {"value":50}
-  request:u8 = const() {"value":0}
-  is_req:bool = compare.eq(tm,request)
-  ec:u8 = select(is_req,eq,ep)
+  legacy_b:u8 = const() {"value":78}
+  tls_b:u8 = const() {"value":81}
+  legacy_d:u8 = const() {"value":50}
+  tls_d:u8 = const() {"value":49}
+  legacy_end:u8 = const() {"value":1}
+  loopback_end:u8 = const() {"value":3}
+  low_bit:u8 = const() {"value":1}
+  zero_tag:u8 = const() {"value":0}
+  direction_bit:u8 = bit.and(tm,low_bit)
+  is_req:bool = compare.eq(direction_bit,zero_tag)
+  legacy:bool = compare.le(tm,legacy_end)
+  no_endpoint:bool = compare.le(tm,loopback_end)
+  eb:u8 = select(legacy,legacy_b,tls_b)
+  ed:u8 = select(legacy,legacy_d,tls_d)
+  legacy_req:u8 = const() {"value":81}
+  legacy_rsp:u8 = const() {"value":80}
+  loopback_req:u8 = const() {"value":84}
+  loopback_rsp:u8 = const() {"value":83}
+  endpoint_req:u8 = const() {"value":69}
+  endpoint_rsp:u8 = const() {"value":82}
+  legacy_c:u8 = select(is_req,legacy_req,legacy_rsp)
+  loopback_c:u8 = select(is_req,loopback_req,loopback_rsp)
+  endpoint_c:u8 = select(is_req,endpoint_req,endpoint_rsp)
+  tls_c:u8 = select(no_endpoint,loopback_c,endpoint_c)
+  ec:u8 = select(legacy,legacy_c,tls_c)
   ok_a:bool = compare.eq(a,ea)
   ok_b:bool = compare.eq(b,eb)
   ok_c:bool = compare.eq(c,ec)

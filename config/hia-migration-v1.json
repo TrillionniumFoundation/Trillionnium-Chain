@@ -5822,7 +5822,7 @@
     {
       "id": "transport/pq-outer-envelope",
       "node_integration_complete": false,
-      "scope": "Native structural PNQ2/PNP2 PQ envelope parsing in original wire gate order with actual retained Rust comparison. Exposes borrowed extent only, without cryptography, trusted peer selection, TLS, network ownership or production authorization.",
+      "scope": "Native structural PNQ2/PNP2 PQ envelope parsing in original wire gate order with actual retained Rust comparison. Exposes borrowed extent only, without cryptography, trusted peer selection, TLS, network ownership or production authorization. Owner-selected loopback-TLS and pinned-endpoint envelopes now preserve exact request/response magic and cross-profile rejection; parsing establishes neither TLS negotiation nor authenticated identity.",
       "source": "hia/src/transport/pq_outer_envelope.hepta",
       "state": "native-kernel-implemented",
       "tests": [

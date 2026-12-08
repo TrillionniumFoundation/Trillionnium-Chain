@@ -360,6 +360,8 @@ def sources():
         "hia/src/release_bundle/SHA512_TRANSCRIPT_BOOTSTRAP.md")]
     paths += [ROOT / "hia/src/transport/PQ_OUTER_ENVELOPE.md",
               ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network.rs",
+              ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_profile.rs",
+              ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_endpoint.rs",
               ROOT / "trillionnium/crates/trnm-protocol/src/pq_frame.rs",
               ROOT / "trillionnium/crates/trnm-protocol/src/pq_legacy_profile.rs"]
     # The genuine original M12 Store uses frozen trust bytes from this corpus.
