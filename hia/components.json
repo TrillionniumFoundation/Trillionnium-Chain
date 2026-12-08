@@ -39884,6 +39884,161 @@
           "gpo_equal"
         ]
       }
+    ],
+    "platform/generation_sqlite_pair_owner_v2/owner.hepta": [
+      {
+        "source": "platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+        "functions": [
+          "gpo_dispatch"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_dispatch_v2.hepta",
+        "functions": [
+          "grd_shape",
+          "grd_payment_identity",
+          "grd_result_size",
+          "grd_projection_size",
+          "grd_apply",
+          "grd_project",
+          "grd_project_prepare",
+          "grd_project_intent",
+          "grd_project_local",
+          "grd_project_rich",
+          "grd_project_payment",
+          "grd_publish"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta",
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_event_codec_v2.hepta",
+        "functions": [
+          "gev2_read_u32",
+          "gev2_prepare_id",
+          "gev2_span",
+          "gev2_validate"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_local_v2.hepta",
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta",
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta",
+        "functions": [
+          "grv_verified"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "utf8"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta",
+        "functions": [
+          "grs_settlement"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta",
+        "functions": [
+          "grpay_payment"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_owner_v2/append_binding.hepta",
+        "functions": [
+          "gpo_canonical_append"
+        ]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_owner_v2/owner.hepta",
+        "functions": [
+          "gpo_retain",
+          "gpo_append",
+          "gpo_cas_frame",
+          "gpo_replay",
+          "gpo_replay_error",
+          "gpo_select",
+          "gpo_put32",
+          "gpo_project",
+          "gpo_issue",
+          "gpo_equal"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_owner_v3/owner.hepta",
+        "functions": [
+          "gho_snapshot",
+          "gho_prepare_append",
+          "gho_appended",
+          "gho_append_terminal",
+          "gho_repeat",
+          "gho_commit_frame",
+          "gho_committed",
+          "gho_post_replay",
+          "gho_start",
+          "gho_fold_read"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

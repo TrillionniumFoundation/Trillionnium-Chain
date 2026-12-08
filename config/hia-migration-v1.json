@@ -8718,6 +8718,20 @@
       "tests": [
         "hia/tests/test_settlement_generation_sqlite_pair_semantic_gate_v2.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-pair-owner-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Bounded native same-transaction semantic replay of two proposals, both checked before SQL append, two physical inserts and head CAS updates, one SQLite COMMIT and fresh full semantic close/readback. Both native backends match original Rust cold state, including an actual interrupted first insert with no partial durability. Second event capped at 14000 bytes; test-only linked carrier, no production authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_pair_owner_v2/build.py",
+        "hia/platform/generation_sqlite_pair_owner_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_pair_owner_v2.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
