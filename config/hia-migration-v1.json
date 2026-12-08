@@ -5729,6 +5729,18 @@
         "hia/tests/rust_release_finality_committee_roster_order_reference.rs",
         "hia/tests/test_release_finality_committee_roster_order.py"
       ]
+    },
+    {
+      "id": "node/reorg-publication-fence",
+      "node_integration_complete": false,
+      "scope": "One HIA call compares typed staged active and reorg metadata before ordered event rows. Exact test-only transaction handoff exercises metadata and row vetoes before actual Rust COMMIT, durable rollback, held WAL reader and cold checked retry. No SQLite authority, ambiguous-COMMIT recovery or production activation.",
+      "source": "hia/src/node/reorg_publication_fence.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_node_history_reorg_publication_events_live.py",
+        "hia/tests/rust_reorg_publication_events_live.rs",
+        "hia/tests/reorg_publication_events_worker.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6313,7 +6325,8 @@
         "node/reorg-publication-events",
         "consensus/release-finality-value-exact",
         "consensus/release-finality-committee-header-order",
-        "consensus/release-finality-committee-roster-order"
+        "consensus/release-finality-committee-roster-order",
+        "node/reorg-publication-fence"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

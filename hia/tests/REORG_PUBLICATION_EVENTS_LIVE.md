@@ -34,3 +34,11 @@ intent, and the previous generation's events are preserved.
 The bounded retry is a test of the original owner after a verified rollback.
 It is not automatic retry guidance and says nothing about ambiguous COMMIT
 or a production cutover.
+
+The five-row fixture additionally exercises the
+[combined native fence](../src/node/REORG_PUBLICATION_FENCE.md). The original
+Node still runs its earlier integrity checks; the private HIA comparator
+then consumes the actual staged active and reorg metadata plus event rows.
+Changing only the expected cursor returns status 2; changing only the
+expected event returns status 1. Each is independently verified rolled back
+before the matching request returns status 0 and commits.

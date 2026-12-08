@@ -5,7 +5,25 @@ use std::sync::mpsc as publication_mpsc;
 use std::thread as publication_thread;
 
 const PUBLICATION_EVENT_ROW: usize = 48;
-const PUBLICATION_MAX_EXTENT: usize = 2 + 2 * 64 * PUBLICATION_EVENT_ROW;
+const PUBLICATION_FENCE_LEN: usize = 216;
+const PUBLICATION_MAX_EXTENT: usize = 2 + PUBLICATION_FENCE_LEN + 2 * 64 * PUBLICATION_EVENT_ROW;
+
+#[derive(Clone, Copy)]
+enum PublicationControl {
+    Match,
+    EventAt(usize),
+    Fence,
+}
+
+impl PublicationControl {
+    fn status(self) -> u8 {
+        match self {
+            Self::Match => 0,
+            Self::EventAt(_) => 1,
+            Self::Fence => 2,
+        }
+    }
+}
 
 struct PublicationSnapshot {
     db: Connection,
@@ -31,17 +49,25 @@ struct PublicationExchange {
     request: Option<publication_mpsc::SyncSender<Vec<u8>>>,
     reply: publication_mpsc::Receiver<Vec<u8>>,
     status: Option<u8>,
-    reject_at: Option<usize>,
+    control: PublicationControl,
+    native_fence: bool,
     event_count: usize,
     snapshot: Option<PublicationSnapshot>,
 }
 
 impl PublicationExchange {
-    fn start(reject_at: Option<usize>, event_count: usize, snapshot: Option<PublicationSnapshot>) -> Self {
-        assert!((1..=64).contains(&event_count) && reject_at.is_none_or(|i| i < event_count));
+    fn start(control: PublicationControl, native_fence: bool, event_count: usize,
+             snapshot: Option<PublicationSnapshot>) -> Self {
+        assert!((1..=64).contains(&event_count));
+        match control {
+            PublicationControl::Fence => assert!(native_fence),
+            PublicationControl::EventAt(i) => assert!(i < event_count),
+            PublicationControl::Match => {},
+        }
         let mut child = PublicationCommand::new(std::env::var_os("TRNM_TEST_PUB_PYTHON").unwrap())
             .args(["-B", "-m", "hia.tests.reorg_publication_events_worker"])
             .arg(std::env::var_os("TRNM_TEST_PUB_BACKEND").unwrap())
+            .arg(if native_fence { "fence" } else { "events" })
             .current_dir(std::env::var_os("TRNM_TEST_PUB_ROOT").unwrap())
             .stdin(PublicationStdio::piped()).stdout(PublicationStdio::piped())
             .stderr(PublicationStdio::inherit()).spawn().unwrap();
@@ -62,20 +88,23 @@ impl PublicationExchange {
                 let _ = response.send(receipt);
             }
         });
-        let handle = Self { child, io:Some(io), request:Some(request), reply, status:None, reject_at, event_count, snapshot };
+        let handle = Self { child, io:Some(io), request:Some(request), reply, status:None, control, native_fence, event_count, snapshot };
         assert_eq!(handle.reply.recv_timeout(std::time::Duration::from_secs(60)).unwrap(), b"PRE0");
         handle
     }
 
     fn query(&mut self, frame: Vec<u8>) -> Result<()> {
-        assert_eq!(frame.len(), 2 + 2 * self.event_count * PUBLICATION_EVENT_ROW);
+        let width = if self.native_fence { PUBLICATION_FENCE_LEN } else { 0 };
+        assert_eq!(frame.len(), 2 + width + 2 * self.event_count * PUBLICATION_EVENT_ROW);
         self.request.take().unwrap().send(frame.clone()).map_err(|_|Error::from("HIA_PUBLICATION_SEND"))?;
         let receipt = self.reply.recv_timeout(std::time::Duration::from_secs(2))
             .map_err(|_| Error::from("HIA_PUBLICATION_TIMEOUT"))?;
         ensure(receipt.len() == 5 + frame.len(), "HIA_PUBLICATION_SHAPE")?;
         ensure(&receipt[..4] == b"PRE1" && receipt[5..] == frame, "HIA_PUBLICATION_BINDING")?;
         self.status = Some(receipt[4]);
-        ensure(receipt[4] == 0, "HIA_PUBLICATION_NATIVE_REFUSAL").map_err(Error::local_integrity)
+        let code = if receipt[4] == 2 { "HIA_PUBLICATION_NATIVE_FENCE_REFUSAL" }
+            else { "HIA_PUBLICATION_NATIVE_REFUSAL" };
+        ensure(receipt[4] == 0, code).map_err(Error::local_integrity)
     }
 }
 
@@ -94,16 +123,23 @@ thread_local! {
 }
 
 pub(super) fn compare_live_publication_events(
-    node: &Node, target: Hash, generation: u64, expected: &[(u64, u64, Hash)]
+    node: &Node, old: Hash, target: Hash, generation: u64, expected: &[(u64, u64, Hash)]
 ) -> Result<()> {
     PUBLICATION_NATIVE.with(|pending| {
         let mut slot = pending.borrow_mut();
         let Some(exchange) = slot.as_mut() else { return Ok(()); };
         assert!(!node.db.is_autocommit());
-        assert_eq!(node.active()?, (target, generation));
-        assert_eq!(node.slot()?, generation);
-        let done: u64 = node.db.query_row("SELECT done FROM reorg WHERE singleton=1", [], |r| r.get(0))?;
-        assert_eq!(done, 1);
+        let (active, active_gen) = node.active()?;
+        let active_slot = node.slot()?;
+        let (reorg_old, reorg_new, reorg_gen, cursor, done): ReorgRow = node.db.query_row(
+            "SELECT old_tip,new_tip,generation,cursor,done FROM reorg WHERE singleton=1",
+            [], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?, row.get(4)?)),
+        )?;
+        if !exchange.native_fence {
+            assert_eq!((active, active_gen), (target, generation));
+            assert_eq!(active_slot, generation);
+            assert_eq!(done, 1);
+        }
         let mut sql = node.db.prepare(
             "SELECT ordinal,kind,block FROM events WHERE generation=? ORDER BY ordinal",
         )?;
@@ -118,11 +154,31 @@ pub(super) fn compare_live_publication_events(
         }
         let count = u8::try_from(exchange.event_count).unwrap();
         let mut frame = vec![count, count];
+        if exchange.native_fence {
+            assert_eq!((reorg_old.len(), reorg_new.len()), (32, 32));
+            frame.extend(old);
+            frame.extend(target);
+            frame.extend(generation.to_le_bytes());
+            let expected_cursor = u64::from(count);
+            let typed_cursor = if matches!(exchange.control, PublicationControl::Fence) {
+                expected_cursor + 1
+            } else { expected_cursor };
+            frame.extend(typed_cursor.to_le_bytes());
+            frame.extend(active);
+            frame.extend(active_gen.to_le_bytes());
+            frame.extend(active_slot.to_le_bytes());
+            frame.extend(reorg_old);
+            frame.extend(reorg_new);
+            frame.extend(reorg_gen.to_le_bytes());
+            frame.extend(cursor.to_le_bytes());
+            frame.extend(done.to_le_bytes());
+            assert_eq!(frame.len(), 2 + PUBLICATION_FENCE_LEN);
+        }
         for (index, (ordinal, kind, id)) in expected.iter().enumerate() {
             frame.extend(ordinal.to_le_bytes());
             frame.extend(kind.to_le_bytes());
             let mut view = *id;
-            if exchange.reject_at == Some(index) { view[0] ^= 1; }
+            if matches!(exchange.control, PublicationControl::EventAt(i) if i == index) { view[0] ^= 1; }
             frame.extend(view);
         }
         for (ordinal, kind, id) in actual {
@@ -158,7 +214,8 @@ fn native_reorg_publication_gate_preserves_cold_facts() {
     assert_eq!(checkpoint.to_string(), "PUB_STAGED");
     assert_eq!(f.node.read_active().unwrap(), old);
     let before = facts(&f.node.db);
-    PUBLICATION_NATIVE.with(|hook| *hook.borrow_mut() = Some(PublicationExchange::start(reject.then_some(1), 3, None)));
+    PUBLICATION_NATIVE.with(|hook| *hook.borrow_mut() = Some(PublicationExchange::start(if reject { PublicationControl::EventAt(1) }
+        else { PublicationControl::Match }, false, 3, None)));
     let outcome = f.node.recover();
     let mut exchange = PUBLICATION_NATIVE.with(|hook| hook.borrow_mut().take().unwrap());
     assert_eq!(exchange.status, Some(if reject {1} else {0}));
@@ -237,15 +294,20 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
     // The failure is a typed comparison control; neither the SQL event rows
     // nor the original Node code are changed. Explicitly retry only this
     // isolated, independently confirmed rolled-back transaction.
-    for reject_at in [Some(3), None] {
+    let native_fence = std::env::var_os("TRNM_TEST_PUB_NATIVE_FENCE").is_some();
+    let controls = if native_fence {
+        vec![PublicationControl::Fence, PublicationControl::EventAt(3), PublicationControl::Match]
+    } else { vec![PublicationControl::EventAt(3), PublicationControl::Match] };
+    for control in controls {
         let snapshot = PublicationSnapshot::begin(&path);
         assert_eq!(snapshot.facts, all_pending_facts);
         PUBLICATION_NATIVE.with(|hook|
-            *hook.borrow_mut() = Some(PublicationExchange::start(reject_at, expected.len(), Some(snapshot))));
+            *hook.borrow_mut() = Some(PublicationExchange::start(control, native_fence, expected.len(), Some(snapshot))));
         let outcome = f.node.recover();
         let mut exchange = PUBLICATION_NATIVE.with(|hook| hook.borrow_mut().take().unwrap());
-        let reject = reject_at.is_some();
-        assert_eq!(exchange.status, Some(u8::from(reject)));
+        let status = control.status();
+        let reject = status != 0;
+        assert_eq!(exchange.status, Some(status));
         assert!(exchange.child.wait().unwrap().success());
         assert!(f.node.db.is_autocommit());
         // A pinned WAL snapshot never advances by itself, even when a fresh
@@ -260,7 +322,9 @@ fn native_reorg_publication_retries_exact_five_rows_after_veto() {
         ).unwrap();
         let done: u64 = cold.query_row("SELECT done FROM reorg WHERE singleton=1", [], |row| row.get(0)).unwrap();
         if reject {
-            assert_eq!(outcome.unwrap_err().to_string(), "HIA_PUBLICATION_NATIVE_REFUSAL");
+            let expected_error = if status == 2 { "HIA_PUBLICATION_NATIVE_FENCE_REFUSAL" }
+                else { "HIA_PUBLICATION_NATIVE_REFUSAL" };
+            assert_eq!(outcome.unwrap_err().to_string(), expected_error);
             assert_eq!((tip, observed_generation, state_slot, done), (old.0.to_vec(), old.1, old_slot, 0));
             assert_eq!(facts(&cold), all_pending_facts);
             assert!(committed_publication_events(&cold, generation).is_empty());
