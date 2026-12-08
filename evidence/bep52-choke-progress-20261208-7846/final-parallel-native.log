@@ -1,0 +1,27 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-owner-paired-7846-20261208/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.76s
+     Running unittests src/lib.rs (/home/qq/work/chain-owner-paired-7846-20261208/target/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 19 tests
+test cell::bep52_peer::release::tests::parallel::parallel_member_api_keeps_nine_member_plan_context_and_one_connection_reservation ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_cached_chunks_still_require_the_ordered_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_choke_during_last_piece_keeps_its_own_wait_deadline ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_data_phase_refuses_malformed_and_corrupt_replies_without_publication ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_initial_choke_cannot_block_another_admitted_peer ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_keepalives_and_other_replies_cannot_renew_the_oldest_request ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_peers_both_observe_requests_before_either_can_reply ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_window_accepts_reverse_replies_and_the_original_short_tail ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_only_choked_peer_keeps_original_deadline_and_spent_budget ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_partial_body_peer_times_out_without_losing_other_verified_chunks ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_peers_share_the_actual_receive_allowance_and_refusals_on_retry ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap ... ok
+test cell::discovery::pq::auth::tests::authenticated_v3_parallel_database_profile_is_refused_without_reinterpretation ... ok
+test cell::discovery::pq::auth::tests::authenticated_v3_parallel_profile_magic_never_enables_wire_or_domain_fallback ... ok
+test cell::network::dedup_tests::repeated_missing_chunks_use_one_request_per_object_with_serial_and_parallel_workers ... ok
+test cell::release_tests::release_fetch_parallel_response_budget_is_exact_and_one_byte_short_is_typed ... ok
+test cell::tests::parallel_fetch_uses_exact_response_budget_and_cache_needs_no_network_bytes ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 958 filtered out; finished in 2.08s
+

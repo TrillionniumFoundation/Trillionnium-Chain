@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/usr/bin/git",
+    "sparse-checkout",
+    "add",
+    "tests"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 5714760207,
+  "executed": true,
+  "exit_code": 0,
+  "log": "materialize-tests-for-format.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

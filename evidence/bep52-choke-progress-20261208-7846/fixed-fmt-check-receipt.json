@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "fmt",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 7751997016,
+  "executed": true,
+  "exit_code": 1,
+  "log": "fixed-fmt-check.log",
+  "process_exit_code": 1,
+  "timed_out": false
+}

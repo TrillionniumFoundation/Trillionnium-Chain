@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "clippy",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 14986051506,
+  "executed": true,
+  "exit_code": 0,
+  "log": "fixed-clippy.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

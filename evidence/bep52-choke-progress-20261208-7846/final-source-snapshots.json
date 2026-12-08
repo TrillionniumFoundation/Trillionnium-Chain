@@ -1,0 +1,21 @@
+{
+  "base_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "snapshot_sha256": {
+    "baseline-parallel.rs.txt": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9",
+    "fixed-parallel.rs.txt": "324929517dbc5f37dddf6afe2071c2173358de60773ad32058ae29e58e71e97b",
+    "intermediate-0.rs.txt": "e13aa523190dfad017e801d8508c4a25ef9ecfd20c066ba9945d652e87b39bd3",
+    "intermediate-1.rs.txt": "d3fe0aa154bfe564bfc96fd9b1f2247cbc697634358be5e2619fc69d3dc76721",
+    "intermediate-2.rs.txt": "9e23cb69982d0f46706ac351eda2d6ded0423392b3646bf13447b61c2b40a3ed"
+  },
+  "source_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+  ],
+  "source_scope": "listed actual implementation and tests; not full dependency closure",
+  "tested_source_files_sha256": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "324929517dbc5f37dddf6afe2071c2173358de60773ad32058ae29e58e71e97b",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "d3fe0aa154bfe564bfc96fd9b1f2247cbc697634358be5e2619fc69d3dc76721",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "9e23cb69982d0f46706ac351eda2d6ded0423392b3646bf13447b61c2b40a3ed"
+  }
+}

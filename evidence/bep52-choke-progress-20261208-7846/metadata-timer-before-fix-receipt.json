@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 11404469966,
+  "executed": true,
+  "exit_code": 101,
+  "log": "metadata-timer-before-fix.log",
+  "process_exit_code": 101,
+  "production_sha256": "e13aa523190dfad017e801d8508c4a25ef9ecfd20c066ba9945d652e87b39bd3",
+  "timed_out": false
+}

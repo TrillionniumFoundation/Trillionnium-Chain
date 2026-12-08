@@ -54,7 +54,7 @@ struct ActivePeer {
     incoming: IncomingFrame,
     outgoing: VecDeque<(u32, OutgoingFrame)>,
     chunk: Option<ChunkStaging>,
-    initial_unchoke_deadline: Instant,
+    initial_unchoke_deadline: Option<Instant>,
 }
 
 impl ActivePeer {
@@ -98,7 +98,17 @@ impl ActivePeer {
             }
             chunk.deadline(session)?
         } else if self.state.choked {
-            self.initial_unchoke_deadline
+            match self.initial_unchoke_deadline {
+                Some(deadline) => deadline,
+                None => {
+                    // Metadata admission for other peers is still serial.
+                    // Start this phase once it can actually be serviced,
+                    // always within the unchanged owner deadline.
+                    let deadline = session.request_deadline()?;
+                    self.initial_unchoke_deadline = Some(deadline);
+                    deadline
+                }
+            }
         } else {
             session.deadline()
         };
@@ -115,14 +125,17 @@ impl ActivePeer {
         let (body, made_progress) = self.incoming.step(&mut self.stream, session, deadline)?;
         progress |= made_progress;
         if let Some(body) = body {
+            let was_choked = self.state.choked;
             if let Some(chunk) = &mut self.chunk {
                 chunk.accept(&body, &mut self.state, session)?;
             } else {
-                let was_choked = self.state.choked;
                 self.state.control(&body)?;
-                if !was_choked && self.state.choked {
-                    self.initial_unchoke_deadline = session.request_deadline()?;
-                }
+            }
+            if !was_choked && self.state.choked {
+                // This choke can be observed before the last outstanding
+                // piece completes. Preserve its own wait at the next chunk;
+                // existing chunk request deadlines are never changed here.
+                self.initial_unchoke_deadline = Some(session.request_deadline()?);
             }
         }
         Ok(progress)
@@ -152,14 +165,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             }
             session.connection()?;
             let connection = (|| {
-                let (mut stream, mut state) = connect_peer(binding, *peer, local_peer_id, session)?;
-                let initial_unchoke_deadline = session.request_deadline()?;
-                while state.choked {
-                    let body = session
-                        .read_frame(&mut stream, initial_unchoke_deadline, false)?
-                        .unwrap();
-                    state.control(&body)?;
-                }
+                let (stream, state) = connect_peer(binding, *peer, local_peer_id, session)?;
+                // Unchoke belongs to the nonblocking data phase: one admitted
+                // choked peer must not stop every already-ready peer. Keep its
+                // original deadline and the single shared session reservation.
                 stream.set_nonblocking(true)?;
                 Ok(ActivePeer {
                     address: *peer,
@@ -168,7 +177,7 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                     incoming: IncomingFrame::default(),
                     outgoing: VecDeque::new(),
                     chunk: None,
-                    initial_unchoke_deadline,
+                    initial_unchoke_deadline: None,
                 })
             })();
             match connection {

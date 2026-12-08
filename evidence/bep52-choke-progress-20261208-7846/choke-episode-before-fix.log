@@ -1,0 +1,19 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-owner-paired-7846-20261208/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.16s
+     Running unittests src/lib.rs (/home/qq/work/chain-owner-paired-7846-20261208/target/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 1 test
+
+thread 'cell::bep52_storage::peer::tests::window::parallel_controls::parallel_choke_during_last_piece_keeps_its_own_wait_deadline' (2902236) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs:710:5:
+result=Err(Invalid("BEP52 storage pinned chunks unavailable")); peer=Err(Io(Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_choke_during_last_piece_keeps_its_own_wait_deadline ... FAILED
+
+failures:
+
+failures:
+    cell::bep52_storage::peer::tests::window::parallel_controls::parallel_choke_during_last_piece_keeps_its_own_wait_deadline
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 976 filtered out; finished in 0.46s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`

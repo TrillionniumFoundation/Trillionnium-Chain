@@ -1,0 +1,23 @@
+test_changed_source_cannot_reuse_reviewed_pins (test_pq_corpus_current_v2.CurrentCorpusTests.test_changed_source_cannot_reuse_reviewed_pins) ... ok
+test_current_map_symlink_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_current_map_symlink_refuses) ... ok
+test_duplicate_json_key_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_duplicate_json_key_refuses) ... ok
+test_frozen_corpus_tampering_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_frozen_corpus_tampering_refuses) ... ok
+test_frozen_guard_source_tampering_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_frozen_guard_source_tampering_refuses) ... ok
+test_map_changed_during_inspection_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_map_changed_during_inspection_refuses) ... ok
+test_missing_or_extra_addition_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_missing_or_extra_addition_refuses) ... ok
+test_missing_original_source_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_missing_original_source_refuses) ... ok
+test_new_nested_pq_source_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_new_nested_pq_source_refuses) ... ok
+test_original_v1_entry_still_refuses_changed_source (test_pq_corpus_current_v2.CurrentCorpusTests.test_original_v1_entry_still_refuses_changed_source) ... ok
+test_qualification_cannot_be_promoted (test_pq_corpus_current_v2.CurrentCorpusTests.test_qualification_cannot_be_promoted) ... ok
+test_reports_are_recomputed_against_current_source (test_pq_corpus_current_v2.CurrentCorpusTests.test_reports_are_recomputed_against_current_source) ... ok
+test_reviewed_current_fixture_remains_hold (test_pq_corpus_current_v2.CurrentCorpusTests.test_reviewed_current_fixture_remains_hold) ... ok
+test_source_and_checkout_symlinks_refuse (test_pq_corpus_current_v2.CurrentCorpusTests.test_source_and_checkout_symlinks_refuse) ... ok
+test_supplied_self_hash_cannot_replace_independent_snapshot (test_pq_corpus_current_v2.CurrentCorpusTests.test_supplied_self_hash_cannot_replace_independent_snapshot) ... ok
+test_unchanged_source_cannot_be_relabelled_as_replacement (test_pq_corpus_current_v2.CurrentCorpusTests.test_unchanged_source_cannot_be_relabelled_as_replacement) ... ok
+test_unreviewed_replacement_roster_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_unreviewed_replacement_roster_refuses) ... ok
+test_wrong_original_blob_refuses (test_pq_corpus_current_v2.CurrentCorpusTests.test_wrong_original_blob_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.026s
+
+OK

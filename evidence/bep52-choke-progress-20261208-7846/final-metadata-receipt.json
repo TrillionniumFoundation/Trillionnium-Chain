@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "metadata",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "--no-deps",
+    "--format-version",
+    "1"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 25868535,
+  "executed": true,
+  "exit_code": 0,
+  "log": "final-metadata.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

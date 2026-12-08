@@ -1,0 +1,19 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-owner-paired-7846-20261208/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.96s
+     Running unittests src/lib.rs (/home/qq/work/chain-owner-paired-7846-20261208/target/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 1 test
+
+thread 'cell::bep52_storage::peer::tests::window::parallel_controls::parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke' (2898157) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs:644:5:
+ready peer made 0 requests; result=Err(Invalid("BEP52 storage pinned chunks unavailable")); good=Err(Io(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })); withheld=Ok(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke ... FAILED
+
+failures:
+
+failures:
+    cell::bep52_storage::peer::tests::window::parallel_controls::parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 975 filtered out; finished in 0.41s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`

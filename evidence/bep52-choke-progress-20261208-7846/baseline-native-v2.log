@@ -1,0 +1,19 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-owner-paired-7846-20261208/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.01s
+     Running unittests src/lib.rs (/home/qq/work/chain-owner-paired-7846-20261208/target/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 1 test
+
+thread 'cell::bep52_storage::peer::tests::window::parallel_controls::parallel_initial_choke_cannot_block_another_admitted_peer' (2888761) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs:502:5:
+ready peer made 0 requests; result=Err(Invalid("BEP52 original deadline")); good=Ok(()); choked=Ok(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_initial_choke_cannot_block_another_admitted_peer ... FAILED
+
+failures:
+
+failures:
+    cell::bep52_storage::peer::tests::window::parallel_controls::parallel_initial_choke_cannot_block_another_admitted_peer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 973 filtered out; finished in 3.02s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`
