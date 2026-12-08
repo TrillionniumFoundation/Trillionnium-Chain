@@ -111,8 +111,8 @@ python3 -B -m hia.tests.qualify_bench_named_target --output "$base/smoke"
 
 The [native build](../../platform/bench/main_build.py) produces a static Linux
 x86-64 ELF for the **bounded Original / WriteFirst / WriteLast / HotBucketInterleave**
-process, ordinary Classic AutoAdaptive, [Classic AggressiveGreedy fast path](#ordinary-classic-aggressivegreedy-fast-path), explicitly corrected Mixed FootprintDesc, and bounded no-file Mixed/HotStreak lanes for FootprintDesc
-and [both original default policies](#ordinary-mixed-and-hotstreak-default-policies-without-files). It reads real argv at
+process, ordinary Classic AutoAdaptive, [Classic AggressiveGreedy fast path](#ordinary-classic-aggressivegreedy-fast-path), [ordinary FootprintDesc](#ordinary-footprintdesc-profile), explicitly corrected Mixed FootprintDesc, and the bounded no-file Mixed/HotStreak lanes for
+[both original default policies](#ordinary-mixed-and-hotstreak-default-policies-without-files). It reads real argv at
 `_start`. Startup accepts either the [passive launcher names](#passive-classic-launcher-environment)
 for ordinary no-profile Classic Original, or the separate HotBucketInterleave
 [single-variable startup policy](#hot-bucket-startup-environment). This is an isolated candidate, not an activated general replacement
@@ -414,6 +414,8 @@ profile bytes and real file effects, separate clocks, replay, and refusal of
 unmarked 20,000-transaction defaults, nonexact corrected shapes, and nonempty
 environments. This corrected path is distinct from the bounded ordinary path.
 
+### Ordinary FootprintDesc profile
+
 Ordinary Mixed/HotStreak FootprintDesc admits up to the existing limits of
 20,000 transactions, 2,000 keys and fanout eight, under the one-key or
 one-writer compatibility predicate described above. With more than 64
@@ -425,12 +427,17 @@ proof: prior reads before the sole writer are at group zero, and no later
 writer can consult a reader counter on a different object. With one key,
 reader groups do not regress.
 
-Within this same ordinary Mixed/HotStreak scope, an explicit `--profile`
-uses the existing isolated, bound profile owner. An optional
+For ordinary Classic, the same profile owner admits only its existing
+no-file shapes: at most 64 transactions and 64 keys, or exactly 20,000
+transactions and 2,000 keys. The latter retains at most one replay. It
+compares the real Classic profile and persisted file against locked Rust,
+with independent grouping and finite fixed-four conflict checks.
+
+Within these ordinary Classic, Mixed and HotStreak scopes, an explicit
+`--profile` uses the existing isolated, bound profile owner. An optional
 `--persist-profile` alongside it preserves the default publication;
 `--persist-profile` alone remains outside the scope. This does not change
-the file destination, file guards, any arena, or the existing Classic and
-corrected-mode paths. The [real process differential](../../tests/test_bench_main.py)
+the file destination, file guards, any arena or the corrected-mode path. The [real process differential](../../tests/test_bench_main.py)
 compares the full deterministic profile, digests and replay status against
 the unmodified locked Rust CLI, including fanout eight, the 20,000/2,000
 single-writer edge and 1,000 replays on a normalized one-transaction case.
