@@ -39198,6 +39198,45 @@
         ],
         "source": "src/crypto/ed25519_group.hepta"
       }
+    ],
+    "platform/generation_sqlite_initialize_v2/initialize.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "functions": [
+          "gsp_issue"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "functions": [
+          "gso_issue",
+          "gso_handle",
+          "gso_column",
+          "gso_value",
+          "gso_same"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_owner_v4/snapshot.hepta",
+        "functions": [
+          "gcf_scalar",
+          "gcf_handle"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
