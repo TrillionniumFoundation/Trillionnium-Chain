@@ -508,6 +508,20 @@ pub fn authenticated_request_bytes(
     Ok(serde_json::to_vec(&envelope)?)
 }
 
+#[cfg(feature = "hia-classical-auth-native")]
+#[path = "ingress/hia_classical_auth.rs"]
+mod hia_classical_auth;
+
+#[cfg(all(test, feature = "hia-classical-auth-native"))]
+fn authenticate_request(
+    bytes: &[u8],
+    settings: &Settings,
+    server: &AuthenticatedServer,
+) -> Result<VerifiedAuthenticatedRequest> {
+    hia_classical_auth::authenticate(bytes, settings, server, &mut |_| Ok(()))
+}
+
+#[cfg(not(feature = "hia-classical-auth-native"))]
 fn authenticate_request(
     bytes: &[u8],
     settings: &Settings,
@@ -1925,8 +1939,16 @@ fn serve_inner(
                         Ok(())
                     };
                     if let Some(authentication) = authentication.as_ref() {
-                        let request = match authenticate_request(&bytes, &settings, authentication)
-                        {
+                        #[cfg(not(feature = "hia-classical-auth-native"))]
+                        let authenticated = authenticate_request(&bytes, &settings, authentication);
+                        #[cfg(feature = "hia-classical-auth-native")]
+                        let authenticated = hia_classical_auth::authenticate(
+                            &bytes,
+                            &settings,
+                            authentication,
+                            &mut progress,
+                        );
+                        let request = match authenticated {
                             Ok(request) => request,
                             Err(error) => {
                                 metrics

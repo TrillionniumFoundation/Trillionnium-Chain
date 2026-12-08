@@ -37,6 +37,10 @@ jobs:
           python3 hia/tools/check_migration.py
       - name: Refuse optimized-Python bootstrap false-positive evidence
         run: python3 -m unittest discover -s scripts/ci -p 'test_hia_workflow_bootstrap.py' -v
+      - name: Refuse incomplete or stale Node ingress CI and receipt evidence
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s scripts/ci -p 'test_node_authenticated_ingress_ci.py' -v 2>&1 | tee "$RUNNER_TEMP/hia-source-observations/node-ingress-source-controls.log"
       - name: Refuse incomplete or stale additional-owner CI evidence
         run: python3 -m unittest discover -s scripts/ci -p 'test_additional_owner_binding.py' -v
       - name: Verify the bounded Settlement evidence companion
@@ -3192,6 +3196,345 @@ jobs:
             !${{ runner.temp }}/hia-transport/original-rust/cargo-target/**
             !${{ runner.temp }}/hia-transport/original-rust/isolated-source/**
           if-no-files-found: error
+          retention-days: 30
+
+  native-node-authenticated-ingress-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRNM_NODE_AUTH_STAGE: original
+      CARGO_BUILD_JOBS: "1"
+      CARGO_INCREMENTAL: "0"
+      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Prepare exact compiler and allowed local Node qualification branch
+        run: source scripts/ci/prepare_node_authenticated_ingress.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Build the complete original Node producer in the unchanged test profile
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.platform.node_authenticated_ingress.qualify --stage original \
+            --output "$RUNNER_TEMP/hia-node-ingress-original" \
+            --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-original" \
+            2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
+      - name: Verify exact Node candidate sources after success or failure
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-ingress-observations/source-after.json"
+      - name: Publish the complete source-bound producer for the mandatory consumer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-bundle-original-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-original/bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain complete Node observations and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-observations-original-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-node-ingress-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/hia-node-ingress-original/
+            !${{ runner.temp }}/hia-node-ingress-original/original-source/**
+            !${{ runner.temp }}/hia-node-ingress-original/current-source/**
+            !${{ runner.temp }}/hia-node-ingress-original/cargo-target/**
+            !${{ runner.temp }}/hia-node-ingress-original/node-tests*
+            !${{ runner.temp }}/hia-node-ingress-original/bundle/**
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+  native-node-authenticated-ingress-default:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRNM_NODE_AUTH_STAGE: default
+      CARGO_BUILD_JOBS: "1"
+      CARGO_INCREMENTAL: "0"
+      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Prepare exact compiler and allowed local Node qualification branch
+        run: source scripts/ci/prepare_node_authenticated_ingress.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Build the complete default Node producer in the unchanged test profile
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.platform.node_authenticated_ingress.qualify --stage default \
+            --output "$RUNNER_TEMP/hia-node-ingress-default" \
+            --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-default" \
+            2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
+      - name: Verify exact Node candidate sources after success or failure
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-ingress-observations/source-after.json"
+      - name: Publish the complete source-bound producer for the mandatory consumer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-bundle-default-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-default/bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain complete Node observations and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-observations-default-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-node-ingress-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/hia-node-ingress-default/
+            !${{ runner.temp }}/hia-node-ingress-default/original-source/**
+            !${{ runner.temp }}/hia-node-ingress-default/current-source/**
+            !${{ runner.temp }}/hia-node-ingress-default/cargo-target/**
+            !${{ runner.temp }}/hia-node-ingress-default/node-tests*
+            !${{ runner.temp }}/hia-node-ingress-default/bundle/**
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+  native-node-authenticated-ingress-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRNM_NODE_AUTH_STAGE: native
+      CARGO_BUILD_JOBS: "1"
+      CARGO_INCREMENTAL: "0"
+      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Prepare exact compiler and allowed local Node qualification branch
+        run: source scripts/ci/prepare_node_authenticated_ingress.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Prepare the pinned static provider required by existing all-features code
+        run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Build the complete native Node producer in the unchanged test profile
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.platform.node_authenticated_ingress.qualify --stage native \
+            --output "$RUNNER_TEMP/hia-node-ingress-native" \
+            --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-native" \
+            2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
+      - name: Verify exact Node candidate sources after success or failure
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-ingress-observations/source-after.json"
+      - name: Publish the complete source-bound producer for the mandatory consumer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-bundle-native-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-native/bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain complete Node observations and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-observations-native-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-node-ingress-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/hia-node-ingress-native/
+            !${{ runner.temp }}/hia-node-ingress-native/original-source/**
+            !${{ runner.temp }}/hia-node-ingress-native/current-source/**
+            !${{ runner.temp }}/hia-node-ingress-native/cargo-target/**
+            !${{ runner.temp }}/hia-node-ingress-native/node-tests*
+            !${{ runner.temp }}/hia-node-ingress-native/bundle/**
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+  native-node-authenticated-ingress-compare:
+    needs: [native-node-authenticated-ingress-original, native-node-authenticated-ingress-default, native-node-authenticated-ingress-native]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRNM_NODE_AUTH_STAGE: compare
+      CARGO_BUILD_JOBS: "1"
+      CARGO_INCREMENTAL: "0"
+      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Require all three producer jobs to succeed
+        env:
+          ORIGINAL_RESULT: ${{ needs.native-node-authenticated-ingress-original.result }}
+          DEFAULT_RESULT: ${{ needs.native-node-authenticated-ingress-default.result }}
+          NATIVE_RESULT: ${{ needs.native-node-authenticated-ingress-native.result }}
+        run: |
+          set -euo pipefail
+          test "$ORIGINAL_RESULT" = success
+          test "$DEFAULT_RESULT" = success
+          test "$NATIVE_RESULT" = success
+      - name: Prepare exact compiler and allowed local Node qualification branch
+        run: source scripts/ci/prepare_node_authenticated_ingress.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Download the exact original producer from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-node-ingress-bundle-original-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-bundle-original
+      - name: Download the exact default producer from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-node-ingress-bundle-default-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-bundle-default
+      - name: Download the exact native producer from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-node-ingress-bundle-native-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-node-ingress-bundle-native
+      - name: Independently admit all producers and execute complete owner comparisons
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.platform.node_authenticated_ingress.qualify --stage compare \
+            --output "$RUNNER_TEMP/hia-node-ingress-compare" \
+            --original-bundle "$RUNNER_TEMP/hia-node-ingress-bundle-original" \
+            --default-bundle "$RUNNER_TEMP/hia-node-ingress-bundle-default" \
+            --native-bundle "$RUNNER_TEMP/hia-node-ingress-bundle-native" \
+            2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
+      - name: Verify exact Node candidate sources after success or failure
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-ingress-observations/source-after.json"
+      - name: Retain complete Node observations and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-node-ingress-observations-compare-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-node-ingress-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/hia-node-ingress-compare/
+            !${{ runner.temp }}/hia-node-ingress-compare/original-source/**
+            !${{ runner.temp }}/hia-node-ingress-compare/current-source/**
+            !${{ runner.temp }}/hia-node-ingress-compare/cargo-target/**
+            !${{ runner.temp }}/hia-node-ingress-compare/node-tests*
+            !${{ runner.temp }}/hia-node-ingress-compare/bundle/**
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
           retention-days: 30
 
   native-node-delta:

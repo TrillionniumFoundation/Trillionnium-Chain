@@ -142,6 +142,10 @@ def sources():
     # Bind the mandatory CI reader, its retained real bytes and negative controls.
     paths += [ROOT / "scripts/ci/fetch_original_rust_component_inputs.sh",
               ROOT / "scripts/ci/test_hia_workflow_bootstrap.py",
+              ROOT / "scripts/ci/test_node_authenticated_ingress_ci.py",
+              ROOT / "scripts/ci/prepare_node_authenticated_ingress.sh",
+              ROOT / "scripts/ci/prepare_pq_provider.sh",
+              ROOT / "hia/platform/node_authenticated_ingress/INTEGRATION.md",
               ROOT / "scripts/ci/test_release_pq_hosted_evidence.py",
               ROOT / "scripts/ci/fixtures/release-held-owner-readback-v1.json.xz"]
     # The real detached-checkout control executes the original boundary script.

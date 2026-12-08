@@ -62,6 +62,10 @@ SOURCE_BIND_JOBS = ORIGINAL_RUST_PREP_JOBS | {
     "native-components-state-root", "native-components-research", "native-platform",
     "native-host", "native-executor", "native-transport", "native-node-delta",
     "native-response", "native-node-settings",
+    "native-node-authenticated-ingress-original",
+    "native-node-authenticated-ingress-default",
+    "native-node-authenticated-ingress-native",
+    "native-node-authenticated-ingress-compare",
 }
 M06_M09_JOBS = ORIGINAL_RUST_PREP_JOBS - {
     "native-components-general-c", "native-components-general-release-sqlite",
@@ -125,6 +129,10 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-executor",
     "native-rs46-original",
     "native-transport",
+    "native-node-authenticated-ingress-original",
+    "native-node-authenticated-ingress-default",
+    "native-node-authenticated-ingress-native",
+    "native-node-authenticated-ingress-compare",
     "native-node-delta",
     "native-response",
     "native-node-settings",

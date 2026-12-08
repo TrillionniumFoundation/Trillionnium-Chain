@@ -1959,7 +1959,7 @@
     {
       "id": "transport/authenticated_request",
       "node_integration_complete": false,
-      "scope": "All five classical request variants through 2 MiB framing, original serde admission and canonical/auth order, complete domain hashing and strict Ed25519; trusted owner settings and service deadline integration remain open",
+      "scope": "All five classical request variants through 2 MiB framing, original serde admission and canonical/auth order, complete domain hashing and strict Ed25519. The optional actual Node authentication hook, validated private owner configuration and worker deadline/stop boundary are qualified separately as platform/node-authenticated-ingress; full native Node, PQ transport, socket/replay/dispatch ownership and package retirement remain open.",
       "source": "hia/src/transport/authenticated_request.hepta",
       "state": "native-kernel-implemented",
       "tests": [
@@ -9174,6 +9174,21 @@
         "hia/platform/model_state_owner/test_integrity.py",
         "hia/platform/model_state_owner/rust_reference.rs",
         "hia/platform/model_state_owner/derive_observer.rs"
+      ]
+    },
+    {
+      "id": "platform/node-authenticated-ingress",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional hia-classical-auth-native feature connects the actual retained Node socket authentication caller and private validated Settings/AuthenticatedServer identity, allowlist and generation to the complete fixed HIA classical request verifier. Only successful 384-byte metadata rebinding and complete canary checks construct the private verified request; native refusals, worker faults, owner stop and deadline failures cannot fall back to Rust verification success. Complete frozen original/default/all-features Node comparison exercises real socket, replay, dispatch and restart observations; the two HIA sources listed here are explicit failure fixtures for that actual worker boundary. Socket ownership, SQLite durable replay, RPC dispatch, client response verification and signing remain retained Rust owners. This is a classical authentication slice, with no full native Node, PQ transport, production activation or package retirement.",
+      "sources": [
+        "hia/platform/node_authenticated_ingress/fault_hang.hepta",
+        "hia/platform/node_authenticated_ingress/fault_io_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_authenticated_ingress/build.py",
+        "hia/platform/node_authenticated_ingress/qualify.py",
+        "hia/platform/node_authenticated_ingress/rust_reference.rs"
       ]
     }
   ],

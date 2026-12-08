@@ -1,0 +1,13 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_auth_worker_fault_only_hang
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  jump loop(r,o,w)
+block loop(loop_r:readbuf,loop_o:mutbuf,loop_w:mutbuf)
+  n:usize = buffer.len(loop_r)
+  z:usize = const() {"value":0}
+  empty:bool = compare.eq(n,z)
+  branch empty loop(loop_r,loop_o,loop_w) done()
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

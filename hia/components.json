@@ -41718,7 +41718,9 @@
         "source": "platform/execution_state/value.hepta"
       }
     ],
-    "platform/model_state_owner/emitter.hepta": []
+    "platform/model_state_owner/emitter.hepta": [],
+    "platform/node_authenticated_ingress/fault_hang.hepta": [],
+    "platform/node_authenticated_ingress/fault_io_emitter.hepta": []
   },
   "schema": "trnm.hia.component-includes.v1"
 }

@@ -1,3 +1,32 @@
+## Node 实际认证入口：v6 合入与完整三配置再认证
+
+本批基于已发布的 `f0fbe485d8fcb8385d419605f4cd77efcf1bdfb9`，
+把 `hia-classical-auth-native` 接入真实 Node 的 classical request 验证入口。
+私有 Settings/server 产生验证上下文；完整请求经过 HIA 验证、384 字节结果绑定和
+进程完整性检查后，才进入原 durable replay、SQLite 和 RPC dispatcher。
+原 socket owner、响应签名和 durable commit 仍承担其原有职责。默认 feature 关闭，
+原生拒绝没有 Rust 成功回退，整套 Node 的原生替换尚未完成。
+
+[实现及四阶段 CI](../../hia/platform/node_authenticated_ingress/INTEGRATION.md)记录
+冻结的 14 文件作者版及其实际原始观察：36 次保留方法、三配置各 99 个完整观察、
+7 个真实故障方法、4 个 bundle 拒绝控制、21 个环境覆盖拒绝、5 个 Cargo 配置拒绝
+以及 2 个真实 ignored/zero-match libtest 控制。它们仅属于原作者版输入。
+本次刷新真实嵌入源码清单，并只重绑已审查改动的 current-source corpus pins。
+原始对照始终固定在 `a7d586f371f160b55bd31c90f03f67294acf6a5f`；
+此批 Rust ingress/Cargo/inventory 有实际改动，不延用上一批“原 Rust subtree 不变”的结论。
+
+[合入源码报告](../../hia/qualification/node-ingress-integration-20261208/README.md)
+分别记录 original/default/native 的真实完整构建和 compare 结果。仅在本次全部输入
+重新固定、三份 bundle 完整准入和全部运行时门通过后才记本次局部 PASS；
+旧作者版 bundle、build-only 状态、排队中的远端 CI 均不能替代它。
+固定 Cargo graph、原编译优化/debug/assertions/overflow checks、20 分钟 CI 上限、
+全部原故障与负例门继续执行。真实托管结果单独记录其 head/run/attempt。
+
+当前整链状态仍是 26 原包、0 退役、9 项整链门 OPEN；whole-chain-native、
+old-stack-removal 和 production-activation 仍为 false。
+实际客户端响应验证、Settings 安装到私有连续 State/Prepare、持久 owner 接线及
+未满足原接受条件的其他模块继续在本唯一计划下推进；本入口切片不授予这些资格。
+
 ## 2026-12-08 — 完整初始 Release／持有文件 owner 与连续 Model State owner
 
 [源码及实际认证](../../hia/qualification/native-owner-recovery-20261208/README.md)从a7d586f继续。Release在私有内存准入完整初始根及所有角色，执行真实File duplicate/read/EOF、独立完整CCH1 claim、原V0全签名校验和private checkpoint更新；原callback实际调用8次。每次仍建立新owner，V0不签CCH1，fixture初始化与时间不产生生产authority。
