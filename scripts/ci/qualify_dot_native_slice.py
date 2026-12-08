@@ -17,6 +17,7 @@ from verify_ci_source import verify
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {
     "finality": (
+        "test_release_finality_committee_header_order.ReleaseFinalityCommitteeHeaderOrderTests.test_canonical_load_and_original_committee_header_precedence",
         "test_release_finality_load_order.ReleaseFinalityLoadOrderTests.test_original_public_multiple_error_precedence",
         "test_release_finality_public_result.ReleaseFinalityPublicResultTests.test_native_rebound_public_facts_published_only_after_both_phases",
         "test_release_finality_value_exact.ReleaseFinalityValueExactTests.test_original_shape_number_digest_and_values",

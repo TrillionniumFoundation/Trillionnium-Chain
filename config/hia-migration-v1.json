@@ -5707,6 +5707,17 @@
         "hia/tests/rust_release_finality_value_exact_reference.rs",
         "hia/tests/test_release_finality_value_exact.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-committee-header-order",
+      "node_integration_complete": false,
+      "scope": "One HIA entry preserves all three original document loads before committee Shape, schema, genesis, epoch, fault bound and quorum checks. Publishes 56 exact original helper bytes only on success. Both native backends match the original Rust oracle on finite coverage; full member validation, certificate phases and Node authority remain open.",
+      "source": "hia/src/consensus/release_finality_committee_header_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_committee_header_order_reference.rs",
+        "hia/tests/test_release_finality_committee_header_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6289,7 +6300,8 @@
         "consensus/release-finality-availability-prepare",
         "consensus/release-finality-availability-refusal",
         "node/reorg-publication-events",
-        "consensus/release-finality-value-exact"
+        "consensus/release-finality-value-exact",
+        "consensus/release-finality-committee-header-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
