@@ -34,7 +34,8 @@ class LinkedAvailability(NativeModule):
         self.functions = {ENTRY: {"params": [{"type": "readbuf"}, {"type": "mutbuf"}],
                                   "returns": ["u32"]}}
         try:
-            paths, units = [], {}
+            paths, units, unit_build_receipts = [], {}, {}
+            bridge_inputs = {name: sha((HERE / name).read_bytes()) for name in ("bridge.c", "exports.map")}
             for name, stem in UNITS.items():
                 obj, bound = root/f"{stem}.o", root/f"{stem}.bound.o"
                 options = ({"compiler": os.environ.get("HIA_NATIVE_COMPILER"),
@@ -64,6 +65,7 @@ class LinkedAvailability(NativeModule):
                     text.append(dst.read_bytes())
                 if not text[0] or text[0] != text[1]:
                     raise ValueError("Link preparation changed native text")
+                unit_build_receipts[name] = receipt
                 units[name] = {"sha256": sha(original), "text_sha256": sha(text[0]),
                                "imports": sorted(mine["undefined"])}
                 paths.append(bound)
@@ -81,7 +83,14 @@ class LinkedAvailability(NativeModule):
                      "-lc", "-o", self.library])
             image = self.library.read_bytes()
             self.artifact_sha256 = sha(image)
-            self.receipt = {"units": units, "dynamic": inspect_owned_shared_elf(image,(ENTRY,))}
+            if {name: sha((HERE / name).read_bytes()) for name in bridge_inputs} != bridge_inputs:
+                raise ValueError("Link inputs changed")
+            self.receipt = {"schema": "trnm.hia.release-finality-availability-linked.v1",
+                            "scope": "qualification-only", "backend": backend,
+                            "bridge_inputs": bridge_inputs, "units": units,
+                            "unit_build_receipts": unit_build_receipts,
+                            "artifact_sha256": self.artifact_sha256,
+                            "dynamic": inspect_owned_shared_elf(image, (ENTRY,))}
         except BaseException:
             self._temporary.cleanup()
             raise

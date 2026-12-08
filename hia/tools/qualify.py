@@ -16,6 +16,7 @@ import sys
 import time
 from types import SimpleNamespace
 import unittest
+from weakref import WeakKeyDictionary
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -64,6 +65,8 @@ def sources():
         directory = ROOT / "hia" / name
         paths += sorted(directory.rglob("*.py"))
         paths += sorted(directory.rglob("*.rs"))
+        paths += sorted(directory.rglob("*.c"))
+        paths += sorted(directory.rglob("exports.map"))
         paths += sorted(directory.rglob("abi.json"))
         # Bind complete standalone import closures and native assembly inputs.
         paths += sorted(directory.rglob("*includes.json"))
@@ -550,6 +553,178 @@ def direct_native_build_record(source, source_root, output, receipt, source_inpu
     return value
 
 
+# Schema, entry path and exact role roster are fixed independently of the build
+# receipt. In the file owner only "step" follows the selected backend; the raw
+# verifier is always the frozen Selfhost leaf.
+LINKED_PROFILES = {
+    "trnm.hia.release-finality-files-link.v1": (
+        "release_finality_files", "trnm_release_finality_files_v1", {
+            "step": "platform/release_finality_files/owner.hepta",
+            "raw": "src/consensus/release_finality_bundle_wire.hepta",
+        }),
+    "trnm.hia.release-finality-shadow-linked.v1": (
+        "release_finality_shadow", "trnm_release_finality_shadow_v1", {
+            "prepare": "src/consensus/release_finality_raw_capsule.hepta",
+            "result": "src/consensus/release_finality_public_result.hepta",
+        }),
+    "trnm.hia.release-finality-availability-linked.v1": (
+        "release_finality_availability_shadow", "trnm_availability_shadow_v1", {
+            "trnm_availability_" + role: "src/consensus/release_finality_" + stem + ".hepta"
+            for role, stem in (("load", "load_precedence"), ("prepare", "availability_prepare"),
+                               ("refuse", "availability_refusal"))
+        }),
+    "trnm.hia.release-shadow-linked.v1": (
+        "release_pq_shadow", "trnm_release_shadow_v1", {
+            role: "src/release_bundle/" + stem + ".hepta" for role, stem in (
+                ("unsigned", "unsigned_candidate"), ("identity", "pq_role_identity"),
+                ("locator", "pq_signature_set"), ("message", "pq_signing_message"),
+                ("quorum", "pq_bundle_callback_quorum"), ("state", "pq_bundle_checkpoint"))
+        }),
+}
+FILE_LINK = "trnm.hia.release-finality-files-link.v1"
+EMITTERS = ("direct", "selfhost")
+
+
+def _linked_profile(schema):
+    if type(schema) is not str or schema not in LINKED_PROFILES:
+        raise ValueError("Unknown linked native build receipt")
+    platform, export, roles = LINKED_PROFILES[schema]
+    return "hia/platform/" + platform + "/", export, roles
+
+
+def _linked_sources(schema, directory, observed):
+    if schema == FILE_LINK:
+        return {directory + name for name in ("build.py", "carrier.c", "cli.c", "exports.map",
+                "link_readback.py")} | {"hia/platform/task_kernel/readback_provider.py"} | (
+                {directory + "observer.c"} if observed else set())
+    return {directory + name for name in ("build.py", "bridge.c", "exports.map")}
+
+
+def validate_linked_build(build, source_inputs):
+    """Validate a linked artifact, not a synthetic single-source native build.
+
+    Returns the emitter classification and actual Selfhost object compiler pins.
+    The classification describes only HIA roles, never the C/ELF bridge.
+    """
+    if type(build) is not dict or set(build) != {
+        "schema", "scope", "artifact_sha256", "exports", "owner_backend",
+        "backend", "observed_io", "link_sources", "units",
+    } or build["scope"] != "qualification-only":
+        raise ValueError("Malformed linked artifact provenance")
+    schema = build["schema"]
+    directory, export, roles = _linked_profile(schema)
+    _sha256(build["artifact_sha256"])
+    observed, owner = build["observed_io"], build["owner_backend"]
+    if (build["exports"] != [export] or owner not in EMITTERS or type(observed) is not bool
+            or (observed and schema != FILE_LINK)):
+        raise ValueError("Linked native owner or export differs")
+    inputs = build["link_sources"]
+    if type(inputs) is not dict or set(inputs) != _linked_sources(schema, directory, observed):
+        raise ValueError("Linked native source roster differs")
+    for source, pin in inputs.items():
+        if source_inputs.get(source) != _sha256(pin):
+            raise ValueError("Linked native source differs from the qualification source map")
+    units = build["units"]
+    if type(units) is not dict or set(units) != set(roles):
+        raise ValueError("Linked native phase roster differs")
+    emitters, compilers = set(), set()
+    for role, source in roles.items():
+        unit = units[role]
+        if type(unit) is not dict or set(unit) != {
+            "source", "object_sha256", "compiler_sha256", "chain_migration",
+        } or unit["source"] != "hia/" + source:
+            raise ValueError("Linked native phase entry differs")
+        validate_build_provenance(unit, source_inputs)
+        _sha256(unit["object_sha256"])
+        expected = "selfhost" if schema == FILE_LINK and role == "raw" else owner
+        if unit["chain_migration"]["backend"] != expected:
+            raise ValueError("Linked native phase emitter differs")
+        emitters.add(expected)
+        if expected == "selfhost":
+            compilers.add(_sha256(unit["compiler_sha256"]))
+        elif unit["compiler_sha256"] is not None:
+            raise ValueError("Direct linked phase unexpectedly names a Selfhost compiler")
+    backend = owner if len(emitters) == 1 else "mixed"
+    if build["backend"] != backend:
+        raise ValueError("Linked native emitter classification differs")
+    return backend, compilers
+
+
+def linked_build_record(module, source_inputs):
+    """Capture genuine receipts for each private object and the invoked ELF."""
+    receipt = module.receipt
+    schema = receipt.get("schema")
+    directory, _, roles = _linked_profile(schema)
+    platform = directory.split("/")[-2]
+    class_name = {
+        "release_finality_files": "LinkedFiles",
+        "release_finality_shadow": "LinkedShadow",
+        "release_finality_availability_shadow": "LinkedAvailability",
+        "release_pq_shadow": "LinkedShadow",
+    }[platform]
+    if (type(module).__module__, type(module).__name__) != (
+            "hia.platform." + platform + ".build", class_name):
+        raise ValueError("Linked receipt does not belong to a registered artifact builder")
+    if schema == FILE_LINK:
+        owner, observed = receipt.get("owner_backend"), receipt.get("observed")
+        if receipt.get("result") != "PASS" or receipt.get("raw_backend") != "selfhost":
+            raise ValueError("Unsuccessful or malformed file owner receipt")
+        source_pins = receipt.get("sources", {})
+    else:
+        owner, observed = receipt.get("backend"), False
+        if receipt.get("scope") != "qualification-only":
+            raise ValueError("Unbounded linked native receipt")
+        source_pins = {directory + k: v for k, v in receipt["bridge_inputs"].items()}
+        source_pins[directory + "build.py"] = source_inputs.get(directory + "build.py")
+    link_sources = {path: source_pins.get(path) for path in _linked_sources(schema, directory, observed)}
+    for path, pin in link_sources.items():
+        _read_bound(ROOT / path, pin)
+    _read_bound(module.library, receipt.get("artifact_sha256"))
+    if module.artifact_sha256 != receipt["artifact_sha256"]:
+        raise ValueError("Linked native library differs from the builder receipt")
+
+    units = receipt.get("units")
+    if type(units) is not dict or set(units) != set(roles):
+        raise ValueError("Linked native build has incomplete phase receipts")
+    actual_receipts = ({role: phase["receipt"] for role, phase in units.items()}
+                       if schema == FILE_LINK else receipt.get("unit_build_receipts"))
+    if type(actual_receipts) is not dict or set(actual_receipts) != set(roles):
+        raise ValueError("Linked native build omitted actual phase build identities")
+    role_records = {}
+    for role, source in roles.items():
+        phase = units[role]
+        original = actual_receipts[role]
+        expected = "selfhost" if schema == FILE_LINK and role == "raw" else owner
+        if (original.get("ok") is not True or original.get("kind") != "object"
+                or original.get("claims", {}).get("fallback_used") is not False
+                or "f0" not in original.get("exports", ())
+                or original.get("artifact_sha256") != original.get("object_sha256")):
+            raise ValueError("Linked phase did not emit the claimed native object")
+        if schema == FILE_LINK:
+            if phase["backend"] != expected:
+                raise ValueError("Linked file object role differs")
+            artifact_pin = original["artifact_sha256"]
+        else:
+            artifact_pin = phase["sha256" if "sha256" in phase else "raw_sha256"]
+        object_path = Path(original["output"])
+        if (object_path.parent != module.library.parent or object_path == module.library
+                or artifact_pin != original["artifact_sha256"]):
+            raise ValueError("Linked phase object identity differs")
+        _read_bound(object_path, artifact_pin)
+        for row in _migration_inputs(original):
+            _read_bound(ROOT / "hia" / row["path"], row["sha256"])
+        role_records[role] = {"source": "hia/" + source, "object_sha256": artifact_pin,
+                              "compiler_sha256": original.get("compiler_sha256"),
+                              "chain_migration": original["chain_migration"]}
+    value = {"schema": schema, "scope": "qualification-only",
+             "artifact_sha256": module.artifact_sha256, "exports": sorted(module.exports),
+             "owner_backend": owner, "observed_io": observed,
+             "backend": "mixed" if schema == FILE_LINK and owner == "direct" else owner,
+             "link_sources": link_sources, "units": role_records}
+    validate_linked_build(value, source_inputs)
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -575,9 +750,11 @@ def main():
     from hia.tests.native_support import NativeModule
     from hia.tools import toolchain
     builds, calls = [], Counter()
+    linked_builds, linked_modules = {}, WeakKeyDictionary()
     original_init, original_many = NativeModule.__init__, NativeModule.call_many
     original_build = toolchain.build_native
     module_build = ContextVar("hia_component_native_module_build", default=False)
+    regular_modules = WeakKeyDictionary()
 
     def record_init(self, *values, **options):
         token = module_build.set(True)
@@ -586,7 +763,9 @@ def main():
         finally:
             module_build.reset(token)
         try:
-            builds.append(native_build_record(self, before))
+            recorded = native_build_record(self, before)
+            builds.append(recorded)
+            regular_modules[self] = (recorded["artifact_sha256"], recorded["chain_migration"]["backend"])
         except BaseException:
             self.close()
             raise
@@ -599,8 +778,22 @@ def main():
         return receipt, document
 
     def record_many(self, cases, **options):
+        migration = self.receipt.get("chain_migration")
+        if type(migration) is dict and migration.get("backend") in EMITTERS and self in regular_modules:
+            backend = migration["backend"]
+            if regular_modules[self] != (self.artifact_sha256, backend):
+                raise ValueError("Native runner identity changed after its recorded build")
+        else:
+            if self not in linked_modules:
+                linked = linked_build_record(self, before)
+                identity = digest(json.dumps(linked, sort_keys=True, separators=(",", ":")).encode())
+                linked_builds[identity] = linked
+                linked_modules[self] = linked
+            linked = linked_modules[self]
+            if self.artifact_sha256 != linked["artifact_sha256"]:
+                raise ValueError("Linked runner identity changed after its recorded build")
+            backend = linked["backend"]
         results = original_many(self, cases, **options)
-        backend = self.receipt["chain_migration"]["backend"]
         for result in results:
             calls[(backend, result.status)] += 1
         return results
@@ -627,6 +820,9 @@ def main():
     compiler_binding = json.loads(binding_path.read_text())
     compiler_matches = all(b["compiler_sha256"] == compiler_binding["compiler_sha256"]
         for b in builds if b["chain_migration"]["backend"] == "selfhost")
+    compiler_matches = compiler_matches and all(
+        pins <= {compiler_binding["compiler_sha256"]}
+        for _, pins in (validate_linked_build(record, before) for record in linked_builds.values()))
     oracle_records = {key: {"executable_sha256": digest(Path(os.environ[key]).read_bytes())}
                       for key in oracle_names if os.environ.get(key)}
     pins_unchanged = all(oracle_records.get(key) == {"executable_sha256": wanted}
@@ -649,7 +845,8 @@ def main():
         "native_calls_through_shared_runner": [{"backend": b, "outcome": s, "count": count}
                                                for (b, s), count in sorted(calls.items())],
         "additional_raw_abi_probes": "The crypto, closed-round, state-root and executor suites also execute explicit native pointer/capacity probes outside the shared-runner counts. M05 lane-owner tests retain actual private contexts across raw native calls, compare complete public-operation histories with the original Rust crate and exercise a real allocator refusal. State-root executes the original 65536-row limit in a separately bounded native child; executor executes an 8192-transaction arena with real misalignment. RS46 executes the original 4 MiB chunk and 6292022-byte six-shard input through its separately bounded native runner; these byte calls are outside the shared-runner counts. Escrow and governance execute complete private mutable sessions through bounded native runners, including real allocation failures; their calls and complete original comparisons remain in dedicated raw artifacts outside shared-runner counts. Peer-lease values use another bounded native runner and retain both the complete actual original crate baseline and all private value comparisons in their own artifact. Oracle values and serde_json use separate sealed native children; their calls, four complete original crate configurations, checked-overflow traps and raw comparisons remain in a dedicated artifact outside shared-runner counts. Control-plane value, private-registry and local signature-guard suites retain their actual original Rust and native observations in separate artifacts; the new local Ed25519 provider profile does not establish production identity. Reactor synthetic API contracts are separate native ELF calls, not real OS fault injection. Complete OS reactor, persistence, executor-original, transport-original and RS46-original controls run in their own mandatory workflow steps. Work's deterministic hardware-scheduled handshake regression and complete native runtime regression have dedicated actual process and raw evidence.",
-        "builds": builds, "wall_seconds": time.monotonic() - started,
+        "builds": builds, "linked_builds": list(linked_builds.values()),
+        "wall_seconds": time.monotonic() - started,
         "rust_reference": None if reference is None else {
             "executable_sha256": digest(Path(reference).read_bytes()),
             "compiler": subprocess.check_output(["rustc", "-Vv"], text=True)},

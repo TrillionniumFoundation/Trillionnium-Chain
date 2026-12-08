@@ -205,7 +205,29 @@ class ReleaseFinalityFileTests(unittest.TestCase):
                 "full_direct_abi_refusal_exercised": backend == "direct"}, sort_keys=True), flush=True)
 
     def test_final_link_rejects_changed_native_bytes_and_call_target(self):
+        from hia.tools import qualify
+        source_inputs = qualify.sources()
+        compiler_binding = json.loads((qualify.ROOT / "hia/qualification/compiler-binding.json").read_text())
         for backend, native in self.native.items():
+            evidence = qualify.linked_build_record(native, source_inputs)
+            self.assertEqual(qualify.validate_linked_build(evidence, source_inputs), (
+                "mixed" if backend == "direct" else "selfhost", {compiler_binding["compiler_sha256"]}))
+            wrong = copy.deepcopy(evidence)
+            wrong["units"]["raw"]["chain_migration"]["backend"] = "direct"
+            with self.assertRaisesRegex(ValueError, "phase emitter"):
+                qualify.validate_linked_build(wrong, source_inputs)
+            wrong = copy.deepcopy(evidence)
+            wrong["backend"] = "direct"
+            with self.assertRaisesRegex(ValueError, "emitter classification"):
+                qualify.validate_linked_build(wrong, source_inputs)
+            wrong = copy.deepcopy(evidence)
+            del wrong["units"]["raw"]
+            with self.assertRaisesRegex(ValueError, "phase roster"):
+                qualify.validate_linked_build(wrong, source_inputs)
+            wrong = copy.deepcopy(evidence)
+            wrong["link_sources"]["hia/platform/release_finality_files/carrier.c"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "source map"):
+                qualify.validate_linked_build(wrong, source_inputs)
             objects = [(native.library.parent/name).read_bytes()
                        for name in ("step-private.o", "raw-private.o")]
             raw = native.library.read_bytes()

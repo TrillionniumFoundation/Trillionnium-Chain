@@ -142,7 +142,7 @@ def validate_report(value, group, expected, sources, identifiers, compiler_bindi
          and value.get("retained_compiler_binding_sha256") == compiler_binding["binding_sha256"],
          "Component compiler differs from the retained cold-qualified image")
     builds = value.get("builds")
-    need(type(builds) is list and builds, "No actual native component builds")
+    need(type(builds) is list, "Malformed actual native component builds")
     native = []
     for build in builds:
         need(type(build) is dict and type(build.get("chain_migration")) is dict,
@@ -152,6 +152,26 @@ def validate_report(value, group, expected, sources, identifiers, compiler_bindi
             native.append(build)
             need(build.get("compiler_sha256") == compiler_binding["compiler_sha256"],
                  "Actual component build used a different compiler")
+    linked = value.get("linked_builds", [])
+    need(type(linked) is list and (builds or linked), "No actual native component builds")
+    linked_backends = set()
+    for build in linked:
+        backend, pins = qualify.validate_linked_build(build, sources)
+        linked_backends.add(backend)
+        need(pins <= {compiler_binding["compiler_sha256"]},
+             "Actual linked phase used a different compiler")
+        if pins:
+            native.append(build)
+    if "linked_builds" in value or "native_calls_through_shared_runner" in value:
+        calls = value.get("native_calls_through_shared_runner")
+        need(type(calls) is list and all(type(row) is dict and set(row) == {
+                 "backend", "outcome", "count"} and row["backend"] in (*qualify.EMITTERS, "mixed")
+             and (row["backend"] != "mixed" or "mixed" in linked_backends)
+             and row["outcome"] in ("returned", "timeout", "trapped", "faulted", "batch_failed")
+             and type(row["count"]) is int and row["count"] > 0
+             for row in calls) and linked_backends <= {row["backend"] for row in calls}
+             and len({(row["backend"], row["outcome"]) for row in calls}) == len(calls),
+             "Linked artifact classification differs from shared runner observations")
     need(native, "No actual self-hosted component builds")
     oracles = value.get("rust_oracles")
     need(type(oracles) is dict and set(oracles) == set(qualify.rust_oracle_names(group)),

@@ -50,7 +50,7 @@ class LinkedShadow(NativeModule):
         exports = HERE / "exports.map"
         source_hashes = {p.name: sha(p.read_bytes()) for p in (glue, exports)}
         try:
-            entries, objects = {}, []
+            entries, objects, unit_build_receipts = {}, [], {}
             for phase, stem in UNITS.items():
                 source = HIA_ROOT / "src" / "consensus" / (stem + ".hepta")
                 original, renamed = out / (phase + "-f0.o"), out / (phase + "-private.o")
@@ -80,6 +80,7 @@ class LinkedShadow(NativeModule):
                 text = original_text.read_bytes()
                 if not text or text != renamed_text.read_bytes():
                     raise ValueError("Private-symbol binding changed native machine bytes")
+                unit_build_receipts[phase] = receipt
                 entries[phase] = {"raw_sha256": receipt["artifact_sha256"], "text_sha256": sha(text),
                                   "linked_sha256": sha(renamed.read_bytes()), "symbol": tag,
                                   "local_scalar_exports": local,
@@ -118,7 +119,8 @@ class LinkedShadow(NativeModule):
                             "backend": backend, "bridge_language": "C", "bridge_inputs": source_hashes,
                             "bridge_object_sha256": bridge_sha256,
                             "bridge_symbols": bridge_symbols, "platform_tools": hashes,
-                            "units": entries, "artifact_sha256": self.artifact_sha256,
+                            "units": entries, "unit_build_receipts": unit_build_receipts,
+                            "artifact_sha256": self.artifact_sha256,
                             "exports": [ENTRY], "dynamic": dynamic, "production_authority": False,
                             "pure_hia_owner": False, "externally_reusable_token": False}
         except BaseException:
