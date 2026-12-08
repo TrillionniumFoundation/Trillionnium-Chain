@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "native_window",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 775217984,
+  "executed": true,
+  "exit_code": 0,
+  "log": "fixed-window-native.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

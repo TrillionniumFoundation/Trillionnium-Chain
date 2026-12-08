@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "parallel_initial_choke_cannot_block_another_admitted_peer",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 23068233946,
+  "executed": true,
+  "exit_code": 101,
+  "log": "baseline-native-v2.log",
+  "process_exit_code": 101,
+  "timed_out": false
+}

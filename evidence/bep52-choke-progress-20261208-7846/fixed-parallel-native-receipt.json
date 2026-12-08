@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "parallel_",
+    "--",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 7557826515,
+  "executed": true,
+  "exit_code": 0,
+  "log": "fixed-parallel-native.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

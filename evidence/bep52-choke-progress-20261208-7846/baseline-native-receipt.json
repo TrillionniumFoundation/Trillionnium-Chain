@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/home/qq/.cargo/bin/cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "parallel_initial_choke_cannot_block_another_admitted_peer",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 28828467252,
+  "executed": true,
+  "exit_code": 101,
+  "expected_test_result": "real regression failure before production fix",
+  "log": "baseline-native.log",
+  "process_exit_code": 101,
+  "production_sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9",
+  "resource_after": {
+    "children_sys": 4.705716,
+    "children_user": 44.971529,
+    "self_sys": 0.021556,
+    "self_user": 0.048500999999999996
+  },
+  "resource_before": {
+    "children_sys": 0.0,
+    "children_user": 0.0,
+    "self_sys": 0.006261,
+    "self_user": 0.01774
+  },
+  "timed_out": false
+}

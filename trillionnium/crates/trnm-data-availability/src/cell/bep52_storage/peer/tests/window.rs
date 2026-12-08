@@ -22,6 +22,32 @@ where
         + Send
         + 'static,
 {
+    scripted_peer_with_admission(f, reservation, Admission::Unchoke, script)
+}
+
+#[derive(Clone, Copy)]
+enum Admission {
+    Unchoke,
+    Choked,
+    WithholdMetadata,
+}
+
+fn scripted_peer_with_admission<F>(
+    f: &Fixture,
+    reservation: CellBep52PeerLimitsV1,
+    admission: Admission,
+    script: F,
+) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>)
+where
+    F: FnOnce(
+            &mut TcpStream,
+            &mut CellBep52PeerSessionV1,
+            &CellBep52StorageBindingV2,
+            &[u8],
+        ) -> CellResultV1<()>
+        + Send
+        + 'static,
+{
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     listener.set_nonblocking(true).unwrap();
     let address = listener.local_addr().unwrap();
@@ -71,6 +97,10 @@ where
                     kind == 0 && piece == 0 && size.is_none() && bytes.is_empty(),
                     "window fixture metadata request",
                 )?;
+                if matches!(admission, Admission::WithholdMetadata) {
+                    drain_closed(&mut stream, &mut session);
+                    return Ok(());
+                }
                 let info = binding.info_bytes();
                 session.send_frame(
                     &mut stream,
@@ -79,7 +109,9 @@ where
                 )?;
             } else {
                 require(body == [2], "window fixture interest")?;
-                session.send_frame(&mut stream, &[1], deadline)?;
+                if matches!(admission, Admission::Unchoke) {
+                    session.send_frame(&mut stream, &[1], deadline)?;
+                }
                 break;
             }
         }

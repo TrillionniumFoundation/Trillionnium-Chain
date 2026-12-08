@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "from pathlib import Path; import subprocess; p=Path('/home/qq/work/chain-owner-paired-7846-20261208/setup/source-integrity-sparse-patterns.txt'); subprocess.run(['/usr/bin/git','sparse-checkout','set','--no-cone','--stdin'],input=p.read_bytes(),check=True)"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 998246890,
+  "executed": true,
+  "exit_code": 0,
+  "log": "materialize-source-pins.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

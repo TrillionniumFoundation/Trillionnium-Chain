@@ -445,3 +445,273 @@ fn parallel_keepalives_and_other_replies_cannot_renew_the_oldest_request() {
     assert_eq!(session.usage().refused_connections, 1);
     assert!(session.refusals()[0].1.contains("BEP52 original deadline"));
 }
+
+#[test]
+fn parallel_initial_choke_cannot_block_another_admitted_peer() {
+    for good_first in [true, false] {
+        initial_choke_does_not_block(good_first);
+    }
+}
+
+fn initial_choke_does_not_block(good_first: bool) {
+    let f = fixture(65_536, 65_536);
+    let mut reservation = limits();
+    reservation.deadline = Instant::now() + Duration::from_secs(8);
+    reservation.request_timeout = Duration::from_secs(5);
+    let requested = Arc::new(AtomicUsize::new(0));
+    let good_requested = requested.clone();
+    let (good, good_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            loop {
+                let deadline = session.deadline();
+                let Some(body) = session.read_frame(stream, deadline, true)? else {
+                    break;
+                };
+                require(body.first() == Some(&6), "choke fairness expected request")?;
+                good_requested.fetch_add(1, Ordering::SeqCst);
+                send(stream, session, &piece(&body, binding, payload))?;
+            }
+            Ok(())
+        });
+    let bad_requested = requested.clone();
+    let (choked, choked_worker) = scripted_peer_with_admission(
+        &f,
+        reservation,
+        Admission::Choked,
+        move |stream, session, _, _| {
+            // Metadata has completed, but this peer never unchokes. Actual
+            // keepalives demonstrate that traffic is not data availability.
+            while bad_requested.load(Ordering::SeqCst) == 0 {
+                let deadline = session.deadline();
+                if session.send_frame(stream, &[], deadline).is_err() {
+                    return Ok(());
+                }
+                thread::sleep(Duration::from_millis(5));
+            }
+            drain_closed(stream, session);
+            Ok(())
+        },
+    );
+    let destination =
+        CellStoreV1::open(&f.directory.path().join("initial-choke.sqlite"), config()).unwrap();
+    let mut client_limits = reservation;
+    client_limits.deadline = Instant::now() + Duration::from_secs(3);
+    client_limits.request_timeout = Duration::from_secs(3);
+    let original_deadline = client_limits.deadline;
+    let mut session = CellBep52PeerSessionV1::new([179; 32], client_limits).unwrap();
+    let peers = if good_first {
+        [good, choked]
+    } else {
+        [choked, good]
+    };
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &peers,
+        *b"-CV2001-read-peer001",
+        policy(2, 4),
+        &mut session,
+    );
+    let good_result = good_worker.join().unwrap();
+    let choked_result = choked_worker.join().unwrap();
+    assert!(
+        result.is_ok(),
+        "ready peer made {} requests; result={result:?}; good={good_result:?}; choked={choked_result:?}",
+        requested.load(Ordering::SeqCst)
+    );
+    good_result.unwrap();
+    choked_result.unwrap();
+    let report = result.unwrap();
+    assert_eq!(requested.load(Ordering::SeqCst), 4);
+    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
+    assert_eq!(report.fetch.downloaded_bytes, 65_536);
+    assert_eq!(report.peak_active_peers, 2);
+    assert_eq!(report.peak_staged_payload_bytes, 65_536);
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert!(session.usage().received_bytes > 65_536);
+    assert_eq!(session.deadline(), original_deadline);
+    destination.verify_complete(f.binding.manifest()).unwrap();
+}
+
+#[test]
+fn parallel_only_choked_peer_keeps_original_deadline_and_spent_budget() {
+    let f = fixture(65_536, 65_536);
+    let mut reservation = limits();
+    reservation.deadline = Instant::now() + Duration::from_secs(5);
+    let (choked, worker) = scripted_peer_with_admission(
+        &f,
+        reservation,
+        Admission::Choked,
+        |stream, session, _, _| {
+            for _ in 0..1000 {
+                let deadline = session.deadline();
+                if session.send_frame(stream, &[], deadline).is_err() {
+                    return Ok(());
+                }
+                thread::sleep(Duration::from_millis(2));
+            }
+            drain_closed(stream, session);
+            Ok(())
+        },
+    );
+    let destination =
+        CellStoreV1::open(&f.directory.path().join("only-choked.sqlite"), config()).unwrap();
+    let mut client_limits = reservation;
+    client_limits.deadline = Instant::now() + Duration::from_millis(400);
+    client_limits.request_timeout = Duration::from_millis(400);
+    let original_deadline = client_limits.deadline;
+    let mut session = CellBep52PeerSessionV1::new([180; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[choked],
+        *b"-CV2001-read-peer001",
+        policy(1, 4),
+        &mut session,
+    );
+    worker.join().unwrap().unwrap();
+    assert!(result.is_err());
+    assert_eq!(session.deadline(), original_deadline);
+    assert_eq!(session.usage().connection_attempts, 1);
+    assert_eq!(session.usage().completed_fetches, 0);
+    assert!(session.usage().received_bytes > 0);
+    assert!(session.usage().sent_bytes > 0);
+    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
+    let spent = session.usage().clone();
+    assert!(fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[choked],
+        *b"-CV2001-read-peer001",
+        policy(1, 4),
+        &mut session,
+    )
+    .is_err());
+    assert_eq!(*session.usage(), spent);
+}
+
+#[test]
+fn parallel_metadata_refusal_cannot_expire_an_unserviced_healthy_unchoke() {
+    let f = fixture(65_536, 65_536);
+    let mut reservation = limits();
+    reservation.deadline = Instant::now() + Duration::from_secs(5);
+    reservation.request_timeout = Duration::from_secs(2);
+    let requested = Arc::new(AtomicUsize::new(0));
+    let observed = requested.clone();
+    let (good, good_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            loop {
+                let deadline = session.deadline();
+                let Some(body) = session.read_frame(stream, deadline, true)? else {
+                    break;
+                };
+                require(
+                    body.first() == Some(&6),
+                    "metadata fairness expected request",
+                )?;
+                observed.fetch_add(1, Ordering::SeqCst);
+                send(stream, session, &piece(&body, binding, payload))?;
+            }
+            Ok(())
+        });
+    let (withheld, withheld_worker) = scripted_peer_with_admission(
+        &f,
+        reservation,
+        Admission::WithholdMetadata,
+        |_, _, _, _| unreachable!("metadata is deliberately unavailable"),
+    );
+    let destination = CellStoreV1::open(
+        &f.directory.path().join("metadata-fairness.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let mut client_limits = reservation;
+    client_limits.deadline = Instant::now() + Duration::from_secs(3);
+    client_limits.request_timeout = Duration::from_millis(400);
+    let original_deadline = client_limits.deadline;
+    let mut session = CellBep52PeerSessionV1::new([181; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[good, withheld],
+        *b"-CV2001-read-peer001",
+        policy(2, 4),
+        &mut session,
+    );
+    let good_result = good_worker.join().unwrap();
+    let withheld_result = withheld_worker.join().unwrap();
+    assert!(
+        result.is_ok(),
+        "ready peer made {} requests; result={result:?}; good={good_result:?}; withheld={withheld_result:?}",
+        requested.load(Ordering::SeqCst)
+    );
+    good_result.unwrap();
+    withheld_result.unwrap();
+    assert_eq!(requested.load(Ordering::SeqCst), 4);
+    assert_eq!(
+        result.unwrap().fetch.supplying_peers,
+        BTreeSet::from([good])
+    );
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().refused_connections, 1);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(session.deadline(), original_deadline);
+    assert_eq!(session.refusals()[0].0, withheld);
+    assert!(session.refusals()[0].1.contains("BEP52 original deadline"));
+    destination.verify_complete(f.binding.manifest()).unwrap();
+}
+
+#[test]
+fn parallel_choke_during_last_piece_keeps_its_own_wait_deadline() {
+    let f = fixture(65_536 + 251, 65_536);
+    let mut reservation = limits();
+    reservation.deadline = Instant::now() + Duration::from_secs(5);
+    reservation.request_timeout = Duration::from_secs(2);
+    let (address, worker) = scripted_peer(&f, reservation, |stream, session, binding, payload| {
+        for index in 0..4 {
+            let body = request(stream, session)?;
+            if index == 3 {
+                // Choke is observed while an already-issued request is
+                // outstanding. That request retains its original deadline.
+                send(stream, session, &[0])?;
+            }
+            thread::sleep(Duration::from_millis(100));
+            send(stream, session, &piece(&body, binding, payload))?;
+        }
+        // Total first-chunk service exceeds the first unchoke timeout.
+        // This is a distinct, recent choke episode, not a clock renewal.
+        thread::sleep(Duration::from_millis(50));
+        send(stream, session, &[1])?;
+        let tail = request(stream, session)?;
+        assert_eq!(parse_block_request(&tail)?.0, 1);
+        send(stream, session, &piece(&tail, binding, payload))?;
+        drain_closed(stream, session);
+        Ok(())
+    });
+    let destination = CellStoreV1::open(
+        &f.directory.path().join("choked-chunk-boundary.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let mut client_limits = reservation;
+    client_limits.request_timeout = Duration::from_millis(300);
+    let original_deadline = client_limits.deadline;
+    let mut session = CellBep52PeerSessionV1::new([182; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[address],
+        *b"-CV2001-read-peer001",
+        policy(1, 1),
+        &mut session,
+    );
+    let peer_result = worker.join().unwrap();
+    assert!(result.is_ok(), "result={result:?}; peer={peer_result:?}");
+    peer_result.unwrap();
+    assert_eq!(result.unwrap().fetch.downloaded_chunks, 2);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(session.usage().refused_connections, 0);
+    assert_eq!(session.deadline(), original_deadline);
+    destination.verify_complete(f.binding.manifest()).unwrap();
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/git",
+    "sparse-checkout",
+    "add",
+    "tests/fixtures/cell-content-graph-v3",
+    ".github"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 8170802149,
+  "executed": true,
+  "exit_code": 0,
+  "log": "materialize-required-fixture.log",
+  "process_exit_code": 0,
+  "timed_out": false
+}

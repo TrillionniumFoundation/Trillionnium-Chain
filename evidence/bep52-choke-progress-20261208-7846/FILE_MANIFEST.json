@@ -1,0 +1,277 @@
+{
+  "profile": "bep52-choke-evidence-file-manifest-v1",
+  "base_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "scope": "all regular files in this evidence directory before manifest creation; no qualification promotion",
+  "files": [
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/README.md",
+      "bytes": 3567,
+      "sha256": "53af532b270981a5e3dc2646109b22c972105d5a821a2c789a94aed842df6fc8"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/baseline-native-receipt.json",
+      "bytes": 967,
+      "sha256": "3f93b430d99f0ec795b01219698cec2a02445d368924c71d1aca385dd84b0e3a"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/baseline-native-v2-receipt.json",
+      "bytes": 521,
+      "sha256": "05ea7ce066344e1ac48e1a895c9ce8836ff5e64eaf078958aa5c62e6f4d6d022"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/baseline-native-v2.log",
+      "bytes": 1254,
+      "sha256": "340f514b1b2692d983d2e5b58d5ac8ffd62091aae36548962f5c9318a5382bf8"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/baseline-native.log",
+      "bytes": 3719,
+      "sha256": "a3d356678aa422827712c94799f92574d1d01fc05f0b1c0862d19d5a5de622f4"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/baseline-source.json",
+      "bytes": 475,
+      "sha256": "788cbc978c7ab64560dfc9a8ff095147143bf31fc764cf5ee2d6cef28733e390"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/choke-episode-before-fix-receipt.json",
+      "bytes": 529,
+      "sha256": "5e2366b0701e1f9152b6fbae3f66e6f3829186ffa18ae9d999eb329dc473ed8b"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/choke-episode-before-fix.log",
+      "bytes": 1295,
+      "sha256": "a9877312c977b1eced2be168236bc5eb27d3c035219243a4a515ac41a630326c"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-clippy-receipt.json",
+      "bytes": 462,
+      "sha256": "121a553f4c09ad1f2e496df00ca8fa24f6393d47e5d5510ac16a6f0f3e741c34"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-clippy.log",
+      "bytes": 214,
+      "sha256": "64fcc1e4c63e46477eb96ad18e55004d3808eccc82de4da74c51e99a2cc9ad7e"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-current-source-receipt.json",
+      "bytes": 304,
+      "sha256": "883636422f9699b676913fdd50262966c0c037eb9f9376a090e98b00e7da0e92"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-current-source.log",
+      "bytes": 10021,
+      "sha256": "3fcb4c417eb318063eebb9b84b895a23985f3368447a1c5af049eca21804a816"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-fmt-check-receipt.json",
+      "bytes": 370,
+      "sha256": "34ab34608b84dcccd1c55839d7cd5ade0e732f1e5543eb544161ae7cf1250834"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-fmt-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-metadata-receipt.json",
+      "bytes": 417,
+      "sha256": "30aa145788b1f81d5011ae69bc5202282e1e9677e6d9a2c1538828670e51b3d0"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-metadata.log",
+      "bytes": 196011,
+      "sha256": "13fbaf6254f7c3d6aba21f848f8aa00fd51f15f24cf878de8470abb1395102b6"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-parallel-native-receipt.json",
+      "bytes": 495,
+      "sha256": "072aa4dde193474386ad7a50b46e5bb40e46e5299aef911735d7df0a515d3246"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-parallel-native.log",
+      "bytes": 3046,
+      "sha256": "73aec9dde9db6d9a54a29d64993f7160f9584beb0ce9f7152a31aefa1e98ba3b"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-preflight-receipt.json",
+      "bytes": 285,
+      "sha256": "1277902b53af3e576a6a3365fbeb70ef61f69dd64848e957a6bcda97a1e6e083"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-preflight.log",
+      "bytes": 169,
+      "sha256": "d7626d4726cf3ba66884537fb17d0d6a797e9c97b3ff2fff5fb5516babe955f3"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-source-negative-controls-receipt.json",
+      "bytes": 397,
+      "sha256": "7c27c6663728db427bdc527782ab62e7415c3b8a8671e324a3217ce8f467a3af"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-source-negative-controls.log",
+      "bytes": 2599,
+      "sha256": "65326e5671a4f3d3bc1286ce271f76b9fd2c4393b1c7f4eceb025768d0c7621f"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-source-snapshots.json",
+      "bytes": 1526,
+      "sha256": "1ad71cce82dd8c28a0a75ecc3ab40bc75000a24d1ea38f6d1ce07912a164381d"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-whitespace-receipt.json",
+      "bytes": 281,
+      "sha256": "66620da54499f863e11fd76dfa288d6db5a3976983dd279f897979ba93f1bf05"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-window-native-receipt.json",
+      "bytes": 477,
+      "sha256": "f3e6f08fcc7463d6fdf1c6ca4c2e73838c60ad82854c262cc1065fca541b734c"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/final-window-native.log",
+      "bytes": 1221,
+      "sha256": "230bee1e8eceb32b7da48b4d1daf031496772902e1c0826cf53ebfa4509a0f26"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-clippy-receipt.json",
+      "bytes": 463,
+      "sha256": "2dbc39025c44a5bbd0acb158ddef535022dad3a63057fd828c5b22c682253307"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-clippy.log",
+      "bytes": 2211,
+      "sha256": "d1caed4ac19bd31f574e39ca343d3d8eed98696356ec9d7917fb1871c3d520fa"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-fmt-check-receipt.json",
+      "bytes": 370,
+      "sha256": "867408ab978fc4373e5376208084e8a3296c5027827c60c67ef2149c4fb10937"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-fmt-check.log",
+      "bytes": 610,
+      "sha256": "4a23c4ff1d99a4742d1bd58fa64f96907a94e9f75c0747496cef3f7e3dc82b16"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-parallel-native-receipt.json",
+      "bytes": 495,
+      "sha256": "b4f46bfa80a6eb05bbd6c8cd04f622cadfac35e043a3b5120b6a2f45d5b7a4a8"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-parallel-native.log",
+      "bytes": 2769,
+      "sha256": "ebc805edb0258c2fb442427440ed3b2384451fc93580325c3ecc3d9e4a016dfd"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-source.json",
+      "bytes": 435,
+      "sha256": "99138b90b7925b589aaf176be4c459367e7159be306db0ea6967bd9a5f7760fc"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-window-native-receipt.json",
+      "bytes": 477,
+      "sha256": "b76ddd69dbb65963d9a10fc615cbd249969e705c2d9b51d6a41312716ff473e9"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/fixed-window-native.log",
+      "bytes": 1221,
+      "sha256": "ae3ea671d5d09fb7e319f5a2810aa1b5669618767dcff2c79fbd3c13d2309b30"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-required-fixture-receipt.json",
+      "bytes": 360,
+      "sha256": "e1ed82e7da8bff925d478b2a2fdc5823ee10cba1df0af9fbf6677bdc899f04e4"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-required-fixture.log",
+      "bytes": 96,
+      "sha256": "294906e0bfaa074ea850ee478914fa2b4c97471a0f002c8a7cf0227cb2c06863"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-source-pins-receipt.json",
+      "bytes": 539,
+      "sha256": "2cbac1e6950e09f2d087aaa3c989973ac284e43201c89589463ce75af951a5af"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-source-pins.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-tests-for-format-receipt.json",
+      "bytes": 314,
+      "sha256": "af9c02308052ae30d4d14f6979624fe2be8004275ec65c56418cb9a092660773"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/materialize-tests-for-format.log",
+      "bytes": 96,
+      "sha256": "294906e0bfaa074ea850ee478914fa2b4c97471a0f002c8a7cf0227cb2c06863"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/metadata-timer-before-fix-receipt.json",
+      "bytes": 631,
+      "sha256": "bfe4a3c672d79313fc4e40910c6b7d3838128359b71b5be562e9bca5cb065d41"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/metadata-timer-before-fix.log",
+      "bytes": 1387,
+      "sha256": "330b2cd7359d40e329752023ae00f1475bd342bc9f92fe473bea3cf51cd3b858"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/metadata-timer-regression-source.json",
+      "bytes": 426,
+      "sha256": "2fe9f79df201ad1b88fbec23367f26eb4033f22032ffc848151638f351d88d88"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/original-production-final-controls-receipt.json",
+      "bytes": 603,
+      "sha256": "f908c3735b8d6794e292c99e8e3a9bd391ba35fe4eb913df902186645c1fcd48"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/original-production-final-controls.log",
+      "bytes": 4217,
+      "sha256": "7d3caf8babdc0e0f99707b4da3b85c9ca501ad2fef42d676e661ccb8612a1cb6"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/preflight-before-baseline-v2-receipt.json",
+      "bytes": 298,
+      "sha256": "a660c66d0ad549027de494c3b1b45c5241ed3fc790e4d29367cec3cf766af402"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/preflight-before-baseline-v2.log",
+      "bytes": 169,
+      "sha256": "d7626d4726cf3ba66884537fb17d0d6a797e9c97b3ff2fff5fb5516babe955f3"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/source-snapshots/baseline-parallel.rs.txt",
+      "bytes": 10054,
+      "sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/source-snapshots/fixed-parallel.rs.txt",
+      "bytes": 10672,
+      "sha256": "324929517dbc5f37dddf6afe2071c2173358de60773ad32058ae29e58e71e97b"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/source-snapshots/intermediate-0.rs.txt",
+      "bytes": 10030,
+      "sha256": "e13aa523190dfad017e801d8508c4a25ef9ecfd20c066ba9945d652e87b39bd3"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/source-snapshots/intermediate-1.rs.txt",
+      "bytes": 19668,
+      "sha256": "d3fe0aa154bfe564bfc96fd9b1f2247cbc697634358be5e2619fc69d3dc76721"
+    },
+    {
+      "path": "evidence/bep52-choke-progress-20261208-7846/source-snapshots/intermediate-2.rs.txt",
+      "bytes": 27726,
+      "sha256": "9e23cb69982d0f46706ac351eda2d6ded0423392b3646bf13447b61c2b40a3ed"
+    }
+  ]
+}
