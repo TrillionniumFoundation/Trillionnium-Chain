@@ -34,6 +34,7 @@ SUITES = {
         "test_release_finality_value_exact.ReleaseFinalityValueExactTests.test_original_shape_number_digest_and_values",
     ),
     "settlement": (
+        "test_settlement_generation_sqlite_custody_v2.GenerationSqliteCustodyTests.test_held_os_anchor_and_actual_sqlite_fd_reject_same_byte_replacement",
         "test_settlement_generation_sqlite_pair_owner_v2.GenerationSqlitePairOwnerTests.test_ordered_pair_commits_together_and_reversed_pair_never_appends",
         "test_settlement_generation_sqlite_pair_semantic_gate_v2.GenerationSqlitePairSemanticGateTests.test_two_genuine_proposals_share_retained_state_and_refuse_reversal",
         "test_settlement_generation_sqlite_init_business_refusal.GenerationSqliteInitBusinessRefusalTests.test_genuine_bind_is_refused_before_append_at_empty_and_prepared_heads",

@@ -40673,6 +40673,14 @@
           "rav_verify"
         ]
       }
+    ],
+    "platform/generation_sqlite_custody_v2/custody.hepta": [
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "load64"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
