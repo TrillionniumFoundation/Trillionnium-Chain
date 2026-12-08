@@ -11,6 +11,31 @@ sets the migration sequence. The [migration inventory](../config/hia-migration-v
 accounts for every original package and native source. The [audit](AUDIT.md)
 retains source-specific findings, failures and remaining obligations.
 
+## Private verification consumer and complete value bindings, 2026-12-07
+
+The continuation of `809f2e1cffd50941286b676e0ce055963821e07e` adds three
+complete original operations and preserves the concurrent work merged in
+`550f7b0efc0ceddae6df44154cfd7ffd425d176b`:
+
+- The [private integer-linear consumer](platform/integer_linear_checked/README.md)
+  reads two raw adapters, verifies both with actual HIA code inside its own
+  process, then compares their full context and all 771 coordinates. A failed
+  verification cannot publish an equality result. Its static executable has
+  no host-language runtime or caller-supplied checked-value input.
+- The [integer evolution bindings](src/state/INTEGER_EVOLUTION_BINDING.md)
+  reconstruct the complete candidate from actual parent bytes and factors,
+  recompute all four original identities and compare them with the witness.
+  Complete model publication occurs only after every check succeeds.
+- The [Relay field preflight](src/types/RELAY_AUTH_PREFLIGHT.md) preserves all
+  original constructors, Unicode trimming, field limits and exact error
+  precedence. Its zero status means only that these field checks passed.
+
+The combined inventory has 529 kernels, 148 foundations and 898 HIA sources.
+The unchanged original Cargo libraries remain the independent references.
+Caller-pinned model context still needs an authenticated State owner; Relay
+signature, trusted time and replay ownership remain separate obligations.
+All original packages and all nine whole-project gates remain open.
+
 ## Complete verification and model value methods, 2026-12-07
 
 Three additional native components now execute actual original operations:

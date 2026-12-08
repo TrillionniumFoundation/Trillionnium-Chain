@@ -1,0 +1,41 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling trnm-verification-profiles v0.1.0 (/workspace/scratch/77729e81c62e/chain-hia/trillionnium/crates/trnm-verification-profiles)
+    Finished `dev` profile [unoptimized] target(s) in 1.58s
+test_different_factors_and_rank_are_compared_by_actual_ba (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_different_factors_and_rank_are_compared_by_actual_ba) ... ok
+test_failed_raw_verification_never_becomes_a_checked_value (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_failed_raw_verification_never_becomes_a_checked_value) ... ok
+test_fragmented_stream_and_argument_refusal (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_fragmented_stream_and_argument_refusal) ... ok
+test_restarts_and_raw_edits_cannot_reuse_previous_success (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_restarts_and_raw_edits_cannot_reuse_previous_success) ... ok
+test_same_declared_update_uses_complete_coordinates_and_context (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_same_declared_update_uses_complete_coordinates_and_context) ... ok
+test_transport_refusals_are_not_semantic_success (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_transport_refusals_are_not_semantic_success) ... ok
+test_a_new_consistent_parent_and_context_is_another_value_not_owner_authority (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_a_new_consistent_parent_and_context_is_another_value_not_owner_authority) ... ok
+test_equivalent_factor_bases_ranks_and_allocation_roots_keep_normalized_identity (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_equivalent_factor_bases_ranks_and_allocation_roots_keep_normalized_identity) ... ok
+test_every_declared_identity_byte_is_compared_with_actual_native_computation (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_every_declared_identity_byte_is_compared_with_actual_native_computation) ... ok
+test_exact_capacities_suffix_canaries_and_refusal_output_atomicity (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_exact_capacities_suffix_canaries_and_refusal_output_atomicity) ... ok
+test_full_original_producer_for_every_target_rank_and_maximum_operation_budget (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_full_original_producer_for_every_target_rank_and_maximum_operation_budget) ... ok
+test_parent_and_context_tampering_cannot_reuse_old_computed_identities (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_parent_and_context_tampering_cannot_reuse_old_computed_identities) ... ok
+test_parent_binding_precedes_numeric_failure_and_computed_binding_follows_it (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_parent_binding_precedes_numeric_failure_and_computed_binding_follows_it) ... ok
+test_real_numeric_result_is_shared_with_the_prior_native_derivation (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_real_numeric_result_is_shared_with_the_prior_native_derivation) ... ok
+test_sender_round_network_and_parameter_domains_bind_their_original_fields (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_sender_round_network_and_parameter_domains_bind_their_original_fields) ... ok
+{"complete_original_m06_build": true, "native": {"direct": "de62a110ad434325ef9c4b7794f6685401887e4d0be196a84a0542c92042622e", "selfhost": "4d4dd35330def812b8f98edf9388f5c2748cba0e630bb66230c6f0b66fef5d48"}, "original_cases": 221, "proof_sha256": "4a05d3e44810528e7474a8f679b67c147db5b1c425711a8ea6e071e9de68b05e", "source_count": 219, "source_overlay": false}
+test_byte_bounds_and_typed_method_differences_from_serde (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_byte_bounds_and_typed_method_differences_from_serde) ... ok
+test_constructor_version_type_and_exact_chain_identity (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_constructor_version_type_and_exact_chain_identity) ... ok
+test_hash_shape_only_and_absence_of_signature_or_replay_authority (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_hash_shape_only_and_absence_of_signature_or_replay_authority) ... ok
+test_malformed_frame_utf8_overflow_and_unchanged_output (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_malformed_frame_utf8_overflow_and_unchanged_output) ... ok
+test_original_error_priority_for_independent_simultaneous_faults (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_original_error_priority_for_independent_simultaneous_faults) ... ok
+test_payload_limits_and_full_private_profile (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_payload_limits_and_full_private_profile) ... ok
+test_seeded_typed_mutations_against_original (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_seeded_typed_mutations_against_original) ... ok
+test_unicode_trim_internal_whitespace_and_delimiter_rules (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_unicode_trim_internal_whitespace_and_delimiter_rules) ... ok
+{"relay_preflight": {"native_artifacts": {"direct": "4d8f9a4f79f9374b2f70f51fd72fe93fd6816214e369aca45e82dcadfdcadbf2", "selfhost": "3fa4c16e10d3afa7fe57b33c22a37529e489ea1a15c29a29020d3a143f0b54a1"}, "native_cases": 3818, "native_worker_processes": 188, "original_cases": 1531, "original_processes": 18, "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"}}
+
+----------------------------------------------------------------------
+Ran 23 tests in 33.346s
+
+OK

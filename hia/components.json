@@ -40967,6 +40967,99 @@
         ],
         "source": "src/protocol/state_root.hepta"
       }
+    ],
+    "src/state/integer_evolution_binding.hepta": [
+      {
+        "functions": [
+          "ie_next",
+          "ie_validate_operation",
+          "ie_delta",
+          "ie_coefficient_at",
+          "ie_i16",
+          "ie_write_operation"
+        ],
+        "source": "src/state/integer_evolution_derive.hepta"
+      },
+      {
+        "functions": [
+          "validate_ilf3",
+          "ilf3_coefficients"
+        ],
+        "source": "src/protocol/ilf3.hepta"
+      },
+      {
+        "functions": [
+          "im_decode_at",
+          "im_graph",
+          "im_same_digest",
+          "im_coeffs",
+          "im_prefix"
+        ],
+        "source": "src/state/integer_model_codec.hepta"
+      },
+      {
+        "functions": [
+          "rac_read_le",
+          "rac_copy"
+        ],
+        "source": "src/release_bundle/artifact_header.hepta"
+      },
+      {
+        "functions": [
+          "sb_append_digest"
+        ],
+        "source": "src/release_bundle/sbom_digest.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "src/types/relay_auth_preflight.hepta": [
+      {
+        "functions": [
+          "cp_read",
+          "cp_get",
+          "cp_put"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "ra_word",
+          "ra_supported"
+        ],
+        "source": "src/types/relay_auth_values.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ],
+        "source": "src/oracle/values.hepta"
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

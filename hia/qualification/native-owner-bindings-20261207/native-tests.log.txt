@@ -1,0 +1,72 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling trnm-verification-profiles v0.1.0 (/workspace/scratch/77729e81c62e/chain-hia/trillionnium/crates/trnm-verification-profiles)
+    Finished `dev` profile [unoptimized] target(s) in 1.89s
+test_all_ranks_slots_complete_original_and_independent_hashes (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_all_ranks_slots_complete_original_and_independent_hashes) ... ok
+test_budget_context_length_and_compound_error_order (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_budget_context_length_and_compound_error_order) ... ok
+test_canonical_parser_error_priority_and_raw_truncation (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_canonical_parser_error_priority_and_raw_truncation) ... ok
+test_full_coordinate_cancellation_and_factorization_identity (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_full_coordinate_cancellation_and_factorization_identity) ... ok
+test_numeric_boundaries_and_last_coordinate_are_not_shortcuts (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_numeric_boundaries_and_last_coordinate_are_not_shortcuts) ... ok
+test_output_atomicity_capacity_and_input_scratch_guards (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_output_atomicity_capacity_and_input_scratch_guards) ... ok
+test_all_targets_ranks_masks_and_complete_original_witness_derivation (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_all_targets_ranks_masks_and_complete_original_witness_derivation) ... ok
+test_candidate_bytes_chain_into_existing_native_ilm3_codec (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_candidate_bytes_chain_into_existing_native_ilm3_codec) ... ok
+test_empty_scratch_exact_output_size_and_no_partial_publication (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_empty_scratch_exact_output_size_and_no_partial_publication) ... ok
+test_graph_only_transitions_and_semantic_noop_refusals (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_graph_only_transitions_and_semantic_noop_refusals) ... ok
+test_opaque_authority_fields_do_not_become_numeric_admission_checks (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_opaque_authority_fields_do_not_become_numeric_admission_checks) ... ok
+test_original_wire_and_model_rejections_precede_all_output_writes (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_original_wire_and_model_rejections_precede_all_output_writes) ... ok
+test_signed_delta_model_bounds_late_failures_and_error_order (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_signed_delta_model_bounds_late_failures_and_error_order) ... ok
+{"cases": 194, "complete_original_m06_build": true, "native": {"direct": "e4809d7bd179d0a0fd05c4d1d34380fee5b6662e1c02f2249556d3a7c923c360", "selfhost": "2334153cb11b30a01f660f12a986a39a61ba268640aa725456525f45d7c4e30a"}, "proof_sha256": "5049fdcbe7c86aad6a6d77b245215005d2fc9db3cf0d3f819bc02795728f9375", "source_count": 218, "source_overlay": false}
+test_all_original_message_kinds_and_exact_case_sensitive_matches (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_all_original_message_kinds_and_exact_case_sensitive_matches) ... ok
+test_complete_framing_unicode_refusal_and_output_atomicity (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_complete_framing_unicode_refusal_and_output_atomicity) ... ok
+test_maximum_profiles_and_real_original_larger_contrast (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_maximum_profiles_and_real_original_larger_contrast) ... ok
+test_original_current_and_legacy_signing_domains_all_integer_widths (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_original_current_and_legacy_signing_domains_all_integer_widths) ... ok
+test_payload_sha256_raw_bytes_and_block_padding_edges (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_payload_sha256_raw_bytes_and_block_padding_edges) ... ok
+test_typed_unicode_delimiters_empty_and_ignored_fields_match_original (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_typed_unicode_delimiters_empty_and_ignored_fields_match_original) ... ok
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling trnm-verification-profiles v0.1.0 (/workspace/scratch/77729e81c62e/chain-hia/trillionnium/crates/trnm-verification-profiles)
+    Finished `dev` profile [unoptimized] target(s) in 1.57s
+test_different_factors_and_rank_are_compared_by_actual_ba (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_different_factors_and_rank_are_compared_by_actual_ba) ... ok
+test_failed_raw_verification_never_becomes_a_checked_value (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_failed_raw_verification_never_becomes_a_checked_value) ... ok
+test_fragmented_stream_and_argument_refusal (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_fragmented_stream_and_argument_refusal) ... ok
+test_restarts_and_raw_edits_cannot_reuse_previous_success (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_restarts_and_raw_edits_cannot_reuse_previous_success) ... ok
+test_same_declared_update_uses_complete_coordinates_and_context (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_same_declared_update_uses_complete_coordinates_and_context) ... ok
+test_transport_refusals_are_not_semantic_success (hia.tests.test_integer_linear_checked.IntegerLinearChecked.test_transport_refusals_are_not_semantic_success) ... ok
+test_a_new_consistent_parent_and_context_is_another_value_not_owner_authority (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_a_new_consistent_parent_and_context_is_another_value_not_owner_authority) ... ok
+test_equivalent_factor_bases_ranks_and_allocation_roots_keep_normalized_identity (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_equivalent_factor_bases_ranks_and_allocation_roots_keep_normalized_identity) ... ok
+test_every_declared_identity_byte_is_compared_with_actual_native_computation (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_every_declared_identity_byte_is_compared_with_actual_native_computation) ... ok
+test_exact_capacities_suffix_canaries_and_refusal_output_atomicity (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_exact_capacities_suffix_canaries_and_refusal_output_atomicity) ... ok
+test_full_original_producer_for_every_target_rank_and_maximum_operation_budget (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_full_original_producer_for_every_target_rank_and_maximum_operation_budget) ... ok
+test_parent_and_context_tampering_cannot_reuse_old_computed_identities (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_parent_and_context_tampering_cannot_reuse_old_computed_identities) ... ok
+test_parent_binding_precedes_numeric_failure_and_computed_binding_follows_it (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_parent_binding_precedes_numeric_failure_and_computed_binding_follows_it) ... ok
+test_real_numeric_result_is_shared_with_the_prior_native_derivation (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_real_numeric_result_is_shared_with_the_prior_native_derivation) ... ok
+test_sender_round_network_and_parameter_domains_bind_their_original_fields (hia.tests.test_integer_evolution_binding.IntegerEvolutionBinding.test_sender_round_network_and_parameter_domains_bind_their_original_fields) ... ok
+{"complete_original_m06_build": true, "native": {"direct": "de62a110ad434325ef9c4b7794f6685401887e4d0be196a84a0542c92042622e", "selfhost": "4d4dd35330def812b8f98edf9388f5c2748cba0e630bb66230c6f0b66fef5d48"}, "original_cases": 221, "proof_sha256": "f1a00d98afdf8d6ee3f62559f6cbe5f9995f05a7ccc0d0f9be46014da7250fba", "source_count": 219, "source_overlay": false}
+test_byte_bounds_and_typed_method_differences_from_serde (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_byte_bounds_and_typed_method_differences_from_serde) ... ok
+test_constructor_version_type_and_exact_chain_identity (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_constructor_version_type_and_exact_chain_identity) ... ok
+test_hash_shape_only_and_absence_of_signature_or_replay_authority (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_hash_shape_only_and_absence_of_signature_or_replay_authority) ... ok
+test_malformed_frame_utf8_overflow_and_unchanged_output (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_malformed_frame_utf8_overflow_and_unchanged_output) ... ok
+test_original_error_priority_for_independent_simultaneous_faults (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_original_error_priority_for_independent_simultaneous_faults) ... ok
+test_payload_limits_and_full_private_profile (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_payload_limits_and_full_private_profile) ... ok
+test_seeded_typed_mutations_against_original (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_seeded_typed_mutations_against_original) ... ok
+test_unicode_trim_internal_whitespace_and_delimiter_rules (hia.tests.test_relay_auth_preflight.RelayAuthPreflightTests.test_unicode_trim_internal_whitespace_and_delimiter_rules) ... ok
+{"relay_preflight": {"native_artifacts": {"direct": "4d8f9a4f79f9374b2f70f51fd72fe93fd6816214e369aca45e82dcadfdcadbf2", "selfhost": "3fa4c16e10d3afa7fe57b33c22a37529e489ea1a15c29a29020d3a143f0b54a1"}, "native_cases": 3818, "native_worker_processes": 188, "original_cases": 1531, "original_processes": 18, "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"}}
+
+----------------------------------------------------------------------
+Ran 42 tests in 59.834s
+
+OK

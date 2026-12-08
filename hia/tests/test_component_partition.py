@@ -246,6 +246,12 @@ class ComponentPartitions(unittest.TestCase):
             "hia/src/verification/INTEGER_LINEAR_VERIFY.md",
             "hia/src/state/INTEGER_EVOLUTION_DERIVE.md",
             "hia/src/types/RELAY_AUTH_VALUES.md",
+            "hia/src/state/INTEGER_EVOLUTION_BINDING.md",
+            "hia/src/types/RELAY_AUTH_PREFLIGHT.md",
+            "hia/platform/integer_linear_checked/build.py",
+            "hia/platform/integer_linear_checked/compare.hepta",
+            "hia/platform/integer_linear_checked/emitter.hepta",
+            "hia/platform/integer_linear_checked/README.md",
         ):
             with self.subTest(name=name):
                 expected = hashlib.sha256((ci.qualify.ROOT / name).read_bytes()).hexdigest()
