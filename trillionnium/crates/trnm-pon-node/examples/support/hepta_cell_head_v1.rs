@@ -16,6 +16,9 @@ pub const ARTIFACT_PROFILE: &str = "cell-head-affine-q24-v1";
 pub const PAIR_PROFILE: &str = "trnm-hepta-cell-head-pair-replay-v1";
 /// Independent signed-identity producer ABI. The unsigned V1 domain is unchanged.
 pub const SIGNED_DUAL_PAIR_PROFILE: &str = "trnm-hepta-cell-head-signed-dual-pair-replay-v1";
+/// Explicit signed-dual family whose action projection requires a unique maximum.
+pub const SIGNED_DUAL_UNIQUE_PAIR_PROFILE: &str =
+    "trnm-hepta-cell-head-signed-dual-unique-maximum-pair-replay-v1";
 pub const MAX_BYTES: usize = 1_048_576;
 const MAX_ROWS: usize = 64;
 const Q24: i128 = 1 << 24;
@@ -116,6 +119,11 @@ pub struct HeadPairMetadata {
     pub(super) input_width: usize,
     pub(super) rows: Vec<HeadInputMetadata>,
 }
+impl HeadPairMetadata {
+    pub(super) fn uses_unique_maximum(&self) -> bool {
+        self.profile == "trnm-hepta-signed-dual-unique-maximum-head-pair-metadata-v1"
+    }
+}
 
 /// Data admission only. Private parameters cannot be replaced after validation.
 /// No Deserialize, current owner permission, numerical success or useful-work
@@ -128,7 +136,9 @@ pub struct AdmittedHeadPair {
 }
 impl AdmittedHeadPair {
     pub(super) fn result_profile(&self) -> &'static str {
-        if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+        if self.contract.profile == SIGNED_DUAL_UNIQUE_PAIR_PROFILE {
+            "trnm-hepta-cell-head-signed-dual-unique-maximum-pair-replay-v1/result"
+        } else if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
             "trnm-hepta-cell-head-signed-dual-pair-replay-v1/result"
         } else {
             "trnm-hepta-cell-head-pair-replay-v1/result"
@@ -137,7 +147,9 @@ impl AdmittedHeadPair {
 
     pub fn metadata(&self) -> HeadPairMetadata {
         HeadPairMetadata {
-            profile: if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+            profile: if self.contract.profile == SIGNED_DUAL_UNIQUE_PAIR_PROFILE {
+                "trnm-hepta-signed-dual-unique-maximum-head-pair-metadata-v1"
+            } else if self.contract.profile == SIGNED_DUAL_PAIR_PROFILE {
                 "trnm-hepta-signed-dual-head-pair-metadata-v1"
             } else {
                 "trnm-hepta-head-pair-metadata-v1"
@@ -294,7 +306,10 @@ fn identity_encoder(source: [u8; 32], width: usize) -> [u8; 32] {
 }
 
 fn binding(head: &Head, artifact: [u8; 32], contract: &Contract) -> Result<[u8; 32]> {
-    if contract.profile == SIGNED_DUAL_PAIR_PROFILE {
+    if matches!(
+        contract.profile.as_str(),
+        SIGNED_DUAL_PAIR_PROFILE | SIGNED_DUAL_UNIQUE_PAIR_PROFILE
+    ) {
         return signed_dual::binding(head, artifact, contract);
     }
     // Exact upstream CellActionHeadBindingV1::for_head tuple and row order.
@@ -364,11 +379,14 @@ pub fn admit_pair(
     ensure(
         matches!(
             contract.profile.as_str(),
-            PAIR_PROFILE | SIGNED_DUAL_PAIR_PROFILE
+            PAIR_PROFILE | SIGNED_DUAL_PAIR_PROFILE | SIGNED_DUAL_UNIQUE_PAIR_PROFILE
         ),
         "HEAD_PAIR_PROFILE",
     )?;
-    let signed_dual = contract.profile == SIGNED_DUAL_PAIR_PROFILE;
+    let signed_dual = matches!(
+        contract.profile.as_str(),
+        SIGNED_DUAL_PAIR_PROFILE | SIGNED_DUAL_UNIQUE_PAIR_PROFILE
+    );
     ensure(
         !parent_raw.is_empty()
             && parent_raw.len() <= MAX_BYTES

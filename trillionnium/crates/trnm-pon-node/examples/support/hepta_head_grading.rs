@@ -15,6 +15,13 @@ pub const WORKER_PROFILE: &str = "trnm-hepta-head-panel-input-v1";
 pub const GRADER_PROFILE: &str = "trnm-hepta-head-retained-labels-v1";
 pub const EXPOSURE_PROFILE: &str = "trnm-hepta-head-known-inputs-v1";
 const RULE: &str = "argmax-lowest-unless-abstain-v1";
+pub const UNIQUE_WORKER_PROFILE: &str = "trnm-hepta-head-unique-maximum-panel-input-v1";
+pub const UNIQUE_GRADER_PROFILE: &str = "trnm-hepta-head-unique-maximum-retained-labels-v1";
+pub const UNIQUE_RULE: &str = "cell-head-action-unique-maximum-or-uncertainty-abstain-v1";
+
+#[path = "hepta_head_action_contract.rs"]
+mod action_contract;
+use action_contract::ActionContract;
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, Eq, PartialEq)]
 #[serde(rename_all = "snake_case")]
@@ -188,7 +195,11 @@ fn input_digest(context: [u8; 32], input: &[i64]) -> [u8; 32] {
     }
     h.finalize().into()
 }
-fn selected(output: &Numerical, candidates: &[String]) -> Result<Option<String>> {
+fn selected(
+    output: &Numerical,
+    candidates: &[String],
+    contract: ActionContract,
+) -> Result<Option<String>> {
     ensure(
         !output.logits_q24.is_empty() && output.logits_q24.len() == candidates.len(),
         "DENSE_EVAL_ACTION_WIDTH",
@@ -202,6 +213,16 @@ fn selected(output: &Numerical, candidates: &[String]) -> Result<Option<String>>
             best = index;
         }
     }
+    if contract == ActionContract::UniqueMaximum
+        && output
+            .logits_q24
+            .iter()
+            .filter(|&&value| value == output.logits_q24[best])
+            .count()
+            != 1
+    {
+        return Ok(None);
+    }
     Ok(Some(candidates[best].clone()))
 }
 
@@ -210,6 +231,9 @@ pub struct AdmittedPanelRequest {
     request: WorkerRequest,
 }
 impl AdmittedPanelRequest {
+    pub(super) fn uses_unique_maximum(&self) -> bool {
+        self.request.profile == UNIQUE_WORKER_PROFILE
+    }
     pub fn row_count(&self) -> usize {
         self.request
             .panels
@@ -223,10 +247,7 @@ pub fn admit_panel_request(
     retained_request_sha256: [u8; 32],
 ) -> Result<AdmittedPanelRequest> {
     let request: WorkerRequest = decode(request_raw, retained_request_sha256)?;
-    ensure(
-        request.profile == WORKER_PROFILE,
-        "DENSE_EVAL_WORKER_PROFILE",
-    )?;
+    ActionContract::for_worker(&request.profile)?;
     ensure(
         request.panels.len() == 2
             && request.panels[0].panel == Panel::Future
@@ -265,6 +286,9 @@ pub struct AdmittedPanelIdentity {
     rows: Vec<PanelInputIdentityRow>,
 }
 impl AdmittedPanelIdentity {
+    pub fn uses_unique_maximum(&self) -> bool {
+        self.action_rule == UNIQUE_RULE
+    }
     pub fn row_count(&self) -> usize {
         self.rows.len()
     }
@@ -277,6 +301,8 @@ fn panel_identity(
 ) -> Result<AdmittedPanelIdentity> {
     let declared_rows = admitted.row_count();
     let request = admitted.request;
+    let contract = ActionContract::for_worker(&request.profile)?;
+    contract.check_pair(metadata.uses_unique_maximum())?;
     ensure(
         request.pair_contract_sha256 == metadata.contract_sha256,
         "DENSE_EVAL_NATIVE_IDENTITY",
@@ -311,7 +337,7 @@ fn panel_identity(
         });
     }
     Ok(AdmittedPanelIdentity {
-        profile: "trnm-hepta-head-panel-identity-v1",
+        profile: contract.identity_profile(),
         worker_request_sha256: retained_request_sha256,
         pair: PairIdentity {
             pair_contract_sha256: metadata.contract_sha256,
@@ -324,7 +350,7 @@ fn panel_identity(
             candidate_ids: metadata.candidate_ids,
             input_context_digest: input_context,
         },
-        action_rule: RULE,
+        action_rule: contract.rule(),
         rows,
     })
 }
@@ -368,6 +394,7 @@ pub fn evaluate_panel(
     )?;
     let expected_report_profile = pair.result_profile();
     let identity = panel_identity(admitted, retained_request_sha256, pair.metadata())?;
+    let contract = ActionContract::for_identity(identity.profile, identity.action_rule)?;
     // Only serialization of the opaque, freshly computed core result enters
     // this projection. No externally supplied prediction JSON is accepted.
     let report: NativeReport = serde_json::from_value(serde_json::to_value(pair.evaluate()?)?)?;
@@ -400,15 +427,15 @@ pub fn evaluate_panel(
             panel: expected.panel,
             request_id: expected.request_id.clone(),
             input_digest: expected.input_digest,
-            parent_action_id: selected(&output.parent, &report.candidate_ids)?,
-            candidate_action_id: selected(&output.candidate, &report.candidate_ids)?,
+            parent_action_id: selected(&output.parent, &report.candidate_ids, contract)?,
+            candidate_action_id: selected(&output.candidate, &report.candidate_ids, contract)?,
         });
     }
     Ok(PanelPrediction {
-        profile: "trnm-hepta-head-panel-prediction-v1",
+        profile: contract.prediction_profile(),
         worker_request_sha256: retained_request_sha256,
         pair: identity.pair,
-        action_rule: RULE,
+        action_rule: contract.rule(),
         rows,
     })
 }
@@ -423,17 +450,17 @@ fn checked_label_plan(
     exposure_raw: &[u8],
     retained_exposure_sha256: [u8; 32],
 ) -> Result<GraderPlan> {
+    let contract = ActionContract::for_identity(identity.profile, identity.action_rule)?;
     let plan: GraderPlan = decode(plan_raw, retained_plan_sha256)?;
     let exposure: Exposure = decode(exposure_raw, retained_exposure_sha256)?;
     ensure(
-        plan.profile == GRADER_PROFILE && exposure.profile == EXPOSURE_PROFILE,
+        plan.profile == contract.grader_profile() && exposure.profile == EXPOSURE_PROFILE,
         "DENSE_EVAL_GRADER_PROFILE",
     )?;
     ensure(
         plan.worker_request_sha256 == identity.worker_request_sha256
             && plan.pair == identity.pair
-            && plan.action_rule == RULE
-            && identity.action_rule == RULE
+            && plan.action_rule == contract.rule()
             && plan.known_inputs_sha256 == retained_exposure_sha256
             && exposure.input_context_digest == identity.pair.input_context_digest,
         "DENSE_EVAL_FROZEN_GRADER_IDENTITY",
@@ -519,8 +546,9 @@ pub fn grade_with_retained_labels(
     exposure_raw: &[u8],
     retained_exposure_sha256: [u8; 32],
 ) -> Result<GradeObservation> {
+    let contract = ActionContract::for_prediction(prediction.profile, prediction.action_rule)?;
     let identity = AdmittedPanelIdentity {
-        profile: "trnm-hepta-head-panel-identity-v1",
+        profile: contract.identity_profile(),
         worker_request_sha256: prediction.worker_request_sha256,
         pair: prediction.pair.clone(),
         action_rule: prediction.action_rule,
@@ -559,12 +587,12 @@ pub fn grade_with_retained_labels(
     let delta = future.candidate_only as i64 - future.parent_only as i64;
     let preserved = retention.both > 0 && retention.parent_only == 0;
     Ok(GradeObservation {
-        profile: "trnm-hepta-head-declared-panel-grade-v1",
+        profile: contract.grade_profile(),
         worker_request_sha256: prediction.worker_request_sha256,
         grader_plan_sha256: retained_plan_sha256,
         known_inputs_sha256: retained_exposure_sha256,
         pair: prediction.pair.clone(),
-        action_rule: RULE,
+        action_rule: contract.rule(),
         future,
         retention,
         future_success_count_delta: delta,
@@ -586,3 +614,7 @@ pub use process_owner::{ProcessLimits, ProcessObservation};
 #[cfg(test)]
 #[path = "hepta_head_grading_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "hepta_head_unique_maximum_tests.rs"]
+mod unique_maximum_tests;

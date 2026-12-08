@@ -1,0 +1,230 @@
+{
+  "base": "fc8d63f75e93726b650bcd70f484d51b1f6f7de8",
+  "branch": "fix/chain-semantic-unique-max-20261208-7846",
+  "excludes_self_reference": true,
+  "existing_pq_roster_does_not_cover_all_new_example_source": true,
+  "files": [
+    {
+      "bytes": 37015,
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "sha256": "da7da058456282c2007114e12354341a700a145720557fc8398404c2076724b7"
+    },
+    {
+      "bytes": 1314953,
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "01fa91b2e5ad3d06549685877434c9487c7b45ec903beb00b7153b578efa5433"
+    },
+    {
+      "bytes": 453,
+      "path": "evidence/unique-maximum-owner-20261208-7846/INSTALL_RECEIPT.json",
+      "sha256": "0a9e92152e75cb1e32403c1ad83812a5d120910933a13a8d7fe581d2d68867fe"
+    },
+    {
+      "bytes": 4065,
+      "path": "evidence/unique-maximum-owner-20261208-7846/NATIVE_BUILD_IDENTITY.json",
+      "sha256": "731be774678a88138b7bc965a91cca03d7d56266352ccae0a6dfb5cb31176a97"
+    },
+    {
+      "bytes": 101776,
+      "path": "evidence/unique-maximum-owner-20261208-7846/NATIVE_OBSERVATIONS.tar.xz",
+      "sha256": "1ba0f69f31f7ed2e68ede43aae314bfcf65cdb34434b9b61046a434cb8bedc7d"
+    },
+    {
+      "bytes": 19975,
+      "path": "evidence/unique-maximum-owner-20261208-7846/OBSERVATION_MANIFEST.json",
+      "sha256": "418de0cbf4634c25c3e3ec9f4b54d77574e3b4a533e0572d9a3f202681dfb4a0"
+    },
+    {
+      "bytes": 2698,
+      "path": "evidence/unique-maximum-owner-20261208-7846/README.md",
+      "sha256": "08654cb8f983e00b36113b41f72f9fb46a6ab5a89f4dadab867cb7ee1694f373"
+    },
+    {
+      "bytes": 23281,
+      "path": "evidence/unique-maximum-owner-20261208-7846/RESULT.json",
+      "sha256": "4c9d3881a1948a11f5f9b7a42f981daaec36201a0cf9248ec403859b3f9e8c12"
+    },
+    {
+      "bytes": 849,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/RESULT.json",
+      "sha256": "5e8381495838990066205b850744d0ccab9916d1b4b1dd7f48e8324565d2e6da"
+    },
+    {
+      "bytes": 365,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/locked-cargo-graph-receipt.json",
+      "sha256": "2bdd9e4b9deb1b7c2e533274b2117b5bf700655ffc2e7fd629ecf655121720a9"
+    },
+    {
+      "bytes": 865236,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/locked-cargo-graph.log",
+      "sha256": "d136c482735b4ac028bf2d52c4fb771fdb6320abe863a8882673a5a9d6bbaf2f"
+    },
+    {
+      "bytes": 273,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/preflight-before-final-docs-receipt.json",
+      "sha256": "0f1f206f07e174e4f8b25fb330619b6cc7bdc640a55da3aee79d77772e372fec"
+    },
+    {
+      "bytes": 174,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/preflight-before-final-docs.log",
+      "sha256": "17f59b726b450512237360c9c26ee66b40fd4e6846e8834157c4071730fcf2f1"
+    },
+    {
+      "bytes": 374,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/source-integrity-declared-receipt.json",
+      "sha256": "d0494d4ee522212fc77d0f6e0ecc967105323ff8deb493b1f1ddab1128fe44c2"
+    },
+    {
+      "bytes": 10021,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/source-integrity-declared.log",
+      "sha256": "9f51ff2ec09c0471d9fa239d4a788adf7591c6cba7a04cb89058eba4288978a5"
+    },
+    {
+      "bytes": 371,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/source-integrity-negatives-receipt.json",
+      "sha256": "ca5396217e65a84e01ea63802199963ecf388eb53c362cd3004ca64c39f1c9f9"
+    },
+    {
+      "bytes": 117,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/source-integrity-negatives.log",
+      "sha256": "26d6f36aeaf7fc5ed116deeda520c23a645ff07c7fa088b8a3e5f6138a0cf804"
+    },
+    {
+      "bytes": 270,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/whitespace-receipt.json",
+      "sha256": "7ee0513a5bb890882478648cd460afb2b090499c8f13b1d8c6309e0b93739c25"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/whitespace.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 325,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/workspace-format-receipt.json",
+      "sha256": "89afd16f185efa62367fbcffe962bfda20a8a3a39e5aea1be2905a4c4ede41c2"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/unique-maximum-owner-20261208-7846/final-gates/workspace-format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6466,
+      "path": "evidence/unique-maximum-owner-20261208-7846/make_synthetic_controls.py",
+      "sha256": "8e5a0ce9214613b86ccb974aa9b84d95077220d6e603819cf37490b95a6ebabd"
+    },
+    {
+      "bytes": 8973,
+      "path": "evidence/unique-maximum-owner-20261208-7846/run_actual_fixed_owner.py",
+      "sha256": "4d05fa627f75e1b2159a9452d8e828f1b216811c33dc1c44d0c508a203b64948"
+    },
+    {
+      "bytes": 6637,
+      "path": "formal/pon-nakamoto-v1/UNIQUE_MAXIMUM_ACTION_CONTRACT_V1.md",
+      "sha256": "2c79689793c38266e8bc87af9d4e35fbda4a9300a13a2b5b4374bfcc4863af50"
+    },
+    {
+      "bytes": 19706,
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "sha256": "980834bc6f12500cb33ecdd8cfd5d17c42feaeeb5184d40e421dfcfee6edd1b7"
+    },
+    {
+      "bytes": 28597,
+      "path": "scripts/dev_hepta_head_owned.py",
+      "sha256": "18d2d77d3405d3d8c8462343b3ad3cee089c40a84ef89d6282fdf2ff17e2392e"
+    },
+    {
+      "bytes": 10714,
+      "path": "scripts/test_dev_hepta_head_owned.py",
+      "sha256": "28782395219a5321eb43a587fa8e484db9643061feff56406b81a1f0909c0e5b"
+    },
+    {
+      "bytes": 21178,
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+      "sha256": "d47d59c79c89cbba131457245d19efcd7760df37c338bb1637872a77a4d39bf1"
+    },
+    {
+      "bytes": 17630,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "sha256": "70c422f4f9425acf429a962eafad09c646ba7b525b1959c8e1eb026ef75b2c3a"
+    },
+    {
+      "bytes": 2755,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_action_contract.rs",
+      "sha256": "e38fcb74b13fa5a09d6cb6da911fbbfbf39cc7f0b2de9f6ea138ddc953b399f9"
+    },
+    {
+      "bytes": 21192,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "c7b83e766ce87a06d9475eb09843f0b442885c098b06b446568ab49058f813a1"
+    },
+    {
+      "bytes": 16839,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading_tests.rs",
+      "sha256": "783aef12ddbc8359c6274d3a8c47fcc291257cc2e17833f792b6b39cfe67bf78"
+    },
+    {
+      "bytes": 30541,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
+      "sha256": "0fa7cb87b24e6545c7670c1d34cb9bbac542aac7b42cff4004c233a7978e55c6"
+    },
+    {
+      "bytes": 7260,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_tests.rs",
+      "sha256": "5b06ff329e082fcfcd312c7d800454849931362d01918ea21b31b24ee935b4c7"
+    },
+    {
+      "bytes": 30792,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+      "sha256": "54e82739c949fe69a2e15018c06a8bbe095a95c9aa8d0fe97f11370c45011f6c"
+    },
+    {
+      "bytes": 34285,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs",
+      "sha256": "8755699abcb691145512afa37774a7bb1242dad538cdb6f2e489705e74e9a367"
+    },
+    {
+      "bytes": 7754,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_unique_maximum_tests.rs",
+      "sha256": "1bfc9273fc4b227cdf987d25952bf9cab22788632bd40cb2548300a36fd6c164"
+    },
+    {
+      "bytes": 1637,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/PROVENANCE.json",
+      "sha256": "4ec1a23922d507500f435f46c9310a916cfde300e28de350b28f20871d8bad63"
+    },
+    {
+      "bytes": 37395,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/candidate-artifact.json",
+      "sha256": "7b3509d5ec14122c20814a57f9f2062afffc0343670e2ce9495ec2a44ecfa765"
+    },
+    {
+      "bytes": 1026,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/known-inputs-all-exposed.json",
+      "sha256": "67c20266a2906b1cf350371abbfc5bf05ef41937312609aae7a7adeb395e3241"
+    },
+    {
+      "bytes": 2903,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/labels-all-exposed.json",
+      "sha256": "b3294fb106c956ff0a33dfdb57718b7fc2fd2c9a7932cc059ae162f38e2a7c68"
+    },
+    {
+      "bytes": 37359,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/parent-artifact.json",
+      "sha256": "74697ace2c5613364957d4d733eb9a07d0db5c2d9c081a3bdca31c899e4444d1"
+    },
+    {
+      "bytes": 44234,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/replay-contract.json",
+      "sha256": "ed08ac9036e283c7be8ff3db6be382b769036fffbd1f6e6b63374a9e2cf39e59"
+    },
+    {
+      "bytes": 453,
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/worker-request.json",
+      "sha256": "791c28ae03c9a268395be97f4cd60df9769014f96972aa6de929f778eee047dd"
+    }
+  ],
+  "profile": "unique-maximum-source-and-evidence-identity-v1",
+  "qualification": "HOLD_NO_GO"
+}

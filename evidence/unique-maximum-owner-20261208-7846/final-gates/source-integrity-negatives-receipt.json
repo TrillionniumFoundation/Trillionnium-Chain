@@ -1,0 +1,17 @@
+{
+  "children_system_seconds": 0.017557000000000017,
+  "children_user_seconds": 0.0681630000000002,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_corpus_current_v2.py"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "elapsed_ns": 131241761,
+  "exit_code": 0
+}

@@ -4,7 +4,9 @@
 //! current Python image. No caller selects an ELF, command, return code or
 //! prediction archive. Same-UID administrator, kernel and dynamic library trust
 //! remain explicit; the mutable kernel JSON is not remote attestation.
-use super::{AdmittedPanelIdentity, PairIdentity, Panel, PanelPrediction, PredictionRow, RULE};
+use super::{
+    ActionContract, AdmittedPanelIdentity, PairIdentity, Panel, PanelPrediction, PredictionRow,
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -606,6 +608,7 @@ fn prediction_from_live_output(
     raw: &[u8],
     seconds: u64,
 ) -> Result<PanelPrediction> {
+    let contract = ActionContract::for_identity(identity.profile, identity.action_rule)?;
     ensure(
         !raw.is_empty() && raw.len() <= 1_048_576 && raw.last() == Some(&b'\n'),
         "HEAD_LIVE_NATIVE_BYTES",
@@ -622,11 +625,10 @@ fn prediction_from_live_output(
     )?;
     let p = output.prediction;
     ensure(
-        p.profile == "trnm-hepta-head-panel-prediction-v1"
+        p.profile == contract.prediction_profile()
             && p.worker_request_sha256 == identity.worker_request_sha256
             && p.pair == identity.pair
-            && p.action_rule == RULE
-            && identity.action_rule == RULE
+            && p.action_rule == contract.rule()
             && p.rows.len() == identity.rows.len(),
         "HEAD_LIVE_NATIVE_IDENTITY",
     )?;
@@ -655,10 +657,10 @@ fn prediction_from_live_output(
         });
     }
     Ok(PanelPrediction {
-        profile: "trnm-hepta-head-panel-prediction-v1",
+        profile: contract.prediction_profile(),
         worker_request_sha256: p.worker_request_sha256,
         pair: p.pair,
-        action_rule: RULE,
+        action_rule: contract.rule(),
         rows,
     })
 }
