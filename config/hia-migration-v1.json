@@ -5862,6 +5862,16 @@
       "tests": [
         "hia/tests/test_cell_train_held_paired_score.py"
       ]
+    },
+    {
+      "id": "model/cct-ordinary-input-reader",
+      "node_integration_complete": false,
+      "scope": "Native reader consumes complete actual CCT input/report with independently bounded held rows, validates framing and context ranges, and emits exact original Int257 ordinary packet without host coefficient extraction. Verified against locked original Rust CCT and ordinary for active, inactive tail and dry observations; multi-call offline, no adoption/recovery or authority.",
+      "source": "hia/src/model/cct_ordinary_input_reader.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cct_ordinary_input_reader.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6316,7 +6326,8 @@
         "state/routed-int257-factor-preparation",
         "state/routed-int257-model-commitment",
         "crypto/slh-dsa-sha2-256s",
-        "model/held-prediction-score-frame"
+        "model/held-prediction-score-frame",
+        "model/cct-ordinary-input-reader"
       ],
       "legacy_path": "trillionnium/crates/trnm-crypto-primitives",
       "module": "M01",
@@ -6460,7 +6471,8 @@
         "transport/pq-outer-envelope",
         "consensus/release-finality-public-raw-order",
         "transport/pq-tpq1-header",
-        "model/held-prediction-score-frame"
+        "model/held-prediction-score-frame",
+        "model/cct-ordinary-input-reader"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
