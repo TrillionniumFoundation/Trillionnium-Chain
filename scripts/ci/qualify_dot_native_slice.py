@@ -71,6 +71,7 @@ SUITES = {
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
     "model": (
+        "test_upgrade_canary_body.UpgradeCanaryBodyTests.test_exact_original_signed_canary_body_and_separation",
         "test_upgrade_canary_prerequisite.UpgradeCanaryPrerequisiteTests.test_signed_original_observation_prerequisites_and_atomic_refusal",
         "test_held_upgrade_evalue_prerequisite.HeldUpgradeEvaluePrerequisiteTests.test_genuine_margin_stream_and_all_four_exact_evidence_controls",
         "test_held_upgrade_evalue_prerequisite.HeldUpgradeEvaluePrerequisiteTests.test_original_allowance_with_exact_equality_late_sequence_and_zero_factors",

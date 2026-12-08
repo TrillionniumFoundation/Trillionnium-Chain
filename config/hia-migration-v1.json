@@ -5923,6 +5923,16 @@
       "tests": [
         "hia/tests/test_upgrade_canary_prerequisite.py"
       ]
+    },
+    {
+      "id": "model/upgrade-canary-body",
+      "node_integration_complete": false,
+      "scope": "Emit exact original canonical canary observation and body-domain SHA-256 commitment from typed observation fields; compare both against the actual signed original fixture and changed-body refusals. No record, signature, owner, history, adoption, or issuance authority.",
+      "source": "hia/src/model/upgrade_canary_body.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_body.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

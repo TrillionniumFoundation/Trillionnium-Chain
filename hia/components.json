@@ -1,5 +1,25 @@
 {
   "includes": {
+    "src/model/upgrade_canary_body.hepta": [
+      {
+        "source": "src/model/upgrade_canary_prerequisite.hepta",
+        "functions": [
+          "pes_gcd",
+          "cost_read64",
+          "cost_read_le"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_arena.hepta",
+        "functions": [
+          "sha256_arena",
+          "sha256_padding_byte",
+          "sha256_rotr32",
+          "sha256_work_load64",
+          "sha256_work_store64"
+        ]
+      }
+    ],
     "platform/generation_sqlite_owner_v4/snapshot.hepta": [
       {
         "source": "platform/generation_sqlite_owner_v4/held_binding.hepta",
