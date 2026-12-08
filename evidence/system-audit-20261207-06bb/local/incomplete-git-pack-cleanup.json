@@ -1,0 +1,12 @@
+{
+  "schema": "trnm-owned-incomplete-git-pack-cleanup-v1",
+  "diagnostic_sha256": "102381fd4857087b1b4cd50c38546fd1367bc7a5210c4c0e5e7d5aec474a3c0c",
+  "removed_exact_path": "/workspace/scratch/06bb2df7942e/chain-audit/.git/objects/pack/tmp_pack_5jPSgm",
+  "removed_bytes": 1800970240,
+  "all_three_agents_confirmed_no_local_git_processes": true,
+  "possible_origin": "A completed broad Git grep in a partial clone may have lazily requested many blobs; not conclusively attributed. No project failure inferred.",
+  "registered_pack_entries_unchanged": 512,
+  "head_unchanged": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "unique_commits_refs_source_and_evidence_deleted": false,
+  "available_bytes_after": 2062200832
+}

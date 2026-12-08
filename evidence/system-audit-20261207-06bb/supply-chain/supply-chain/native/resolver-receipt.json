@@ -1,0 +1,45 @@
+{
+  "source": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "scope": "Exact complete Cargo manifests/locks and original auto/explicit target entrypoint bytes, resolver-only. No source stubs; child modules/evidence omitted because no compilation occurs. Not a build or full-source qualification.",
+  "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\nrelease: 1.95.0\ncommit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850\ncommit-date: 2026-03-21\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.15.0-DEV (sys:0.4.83+curl-8.15.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]",
+  "compiler_invocations": 0,
+  "cache_seed_count": 153,
+  "records": [
+    {
+      "label": "resolve-trillionnium",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "update",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/Cargo.toml",
+        "-p",
+        "serde_json@1.0.149",
+        "--precise",
+        "1.0.157"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ns": 31346699771,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3fd792a5adac4321a094ed505fe1a8619fdfbde115165a4c5a1d31ffe5d5fa31"
+    },
+    {
+      "label": "resolve-tests",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "update",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz/Cargo.toml",
+        "-p",
+        "serde_json@1.0.149",
+        "--precise",
+        "1.0.157"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ns": 26515030044,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "264c1c995571c827ffe5e09500f0ac2532fce5543c1f33ce3859bf94e898428f"
+    }
+  ]
+}

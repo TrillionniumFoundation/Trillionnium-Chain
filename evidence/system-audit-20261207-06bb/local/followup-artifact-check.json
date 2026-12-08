@@ -1,0 +1,61 @@
+{
+  "schema": "trnm-followup-changed-artifact-check-v1",
+  "base_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "scope": "Changed files only; link existence includes exact tracked paths omitted by sparse checkout. Full repository gate remains separate.",
+  "counts": {
+    "json": 110,
+    "toml": 13,
+    "markdown": 28,
+    "local_links": 695
+  },
+  "errors": [
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/docs/protocol/pon-nakamoto-v1/details/DYNAMIC_PARTICIPATION_V1.md",
+      "error": "('missing', '../../../../formal/pon-nakamoto-v1/dynamic_participation_v1.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/dynamic_participation_v1.py')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/docs/protocol/pon-nakamoto-v1/details/FIXED_PROBABILITY_COST_CONTRACT_V1.md",
+      "error": "('missing', '../../../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/docs/protocol/pon-nakamoto-v1/details/JOINT_CONSENSUS_DAA_AUDIT_20261108.md",
+      "error": "('missing', '../../../../formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/CREDIT_ENVELOPE_CONTRACT_V1.md",
+      "error": "('missing', 'credit_envelope_contract.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/credit_envelope_contract.py')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/NATIVE_RISK_LEDGER_V1.md",
+      "error": "('missing', '../../trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/WORK_SCALE_SECURITY_CONTRACT_V1.md",
+      "error": "('missing', 'work_scale_contract.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-3489/source/formal/pon-nakamoto-v1/work_scale_contract.py')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/docs/protocol/pon-nakamoto-v1/details/DYNAMIC_PARTICIPATION_V1.md",
+      "error": "('missing', '../../../../formal/pon-nakamoto-v1/dynamic_participation_v1.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/dynamic_participation_v1.py')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/docs/protocol/pon-nakamoto-v1/details/FIXED_PROBABILITY_COST_CONTRACT_V1.md",
+      "error": "('missing', '../../../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/docs/protocol/pon-nakamoto-v1/details/JOINT_CONSENSUS_DAA_AUDIT_20261108.md",
+      "error": "('missing', '../../../../formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/CREDIT_ENVELOPE_CONTRACT_V1.md",
+      "error": "('missing', 'credit_envelope_contract.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/credit_envelope_contract.py')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/NATIVE_RISK_LEDGER_V1.md",
+      "error": "('missing', '../../trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs')"
+    },
+    {
+      "path": "evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/WORK_SCALE_SECURITY_CONTRACT_V1.md",
+      "error": "('missing', 'work_scale_contract.py', 'evidence/system-audit-20261207-06bb/followup-independent-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/work_scale_contract.py')"
+    }
+  ]
+}

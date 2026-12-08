@@ -1,0 +1,12 @@
+{
+  "base": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "patch": "serde-json-1.0.157-minimal.patch",
+  "patch_sha256": "880153c4ddfc2ee76a1018b0b691d364f9777079a14a086beb021265374742dd",
+  "patch_bytes": 1665,
+  "files": {
+    "trillionnium/Cargo.lock": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+    "tests/fuzz/Cargo.lock": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694",
+    "tests/fuzz/Cargo.toml": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5"
+  },
+  "provenance": "Actual Cargo1.95 resolver job1a253a98c5e-e37d-1a2ab; lock bytes independently match recovered resolver hashes; no other package records or edges changed"
+}

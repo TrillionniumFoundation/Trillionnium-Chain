@@ -1,0 +1,72 @@
+{
+  "schema": "trnm-fixed-commit-gate-evidence-v1",
+  "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "scope": "Original failed full lanes and separately bounded passed checks; neither aggregate green nor final corrected-commit qualification.",
+  "files": [
+    {
+      "path": "34890752-independent-red-evidence.tar.gz",
+      "bytes": 151995,
+      "sha256": "ba738f3cb8d540ee1858fdae1cbba13c87b10d1c8b2e4b05a34e6821c2ac6d0e"
+    },
+    {
+      "path": "34890752-corpus-supply-original-evidence.tar.gz",
+      "bytes": 654253,
+      "sha256": "c9919bd5289b265e025fe248212086e64e041966432b097cc81252529b005822"
+    },
+    {
+      "path": "34890752-independent-red-overview.json",
+      "bytes": 18960,
+      "sha256": "7c44a3754d04f7a63a378b657e147a975597aee7c59d3d665bdd253958456b2b"
+    },
+    {
+      "path": "empty-json-literal-references-34890752.json",
+      "bytes": 33551,
+      "sha256": "56711e74ec59413a43837a8ef00368f3dac46418bd2da65b88ea78904d12883f"
+    },
+    {
+      "path": "original-json-toml-diagnostic-34890752.json",
+      "bytes": 1201,
+      "sha256": "10294bf4f8b2072943e0fcf6a0113dcd826f0a7aca5032255a66af42bc7bc876"
+    },
+    {
+      "path": "GATE_PREPARATION.zh-CN.md",
+      "bytes": 12436,
+      "sha256": "728bdec23792828f1b563d3582e1d922f885ade5a5fb50d108aa6e5a0b2a7ea0"
+    },
+    {
+      "path": "frozen-source-identity-34890752.json",
+      "bytes": 423,
+      "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+    },
+    {
+      "path": "metadata-26-package-34890752.json",
+      "bytes": 4496,
+      "sha256": "55caae2ad28bccbff1800cbd7d11897e40d3ad9a28008bf3bca28ab3eb2a23b5"
+    },
+    {
+      "path": "run_original_lane.py",
+      "bytes": 7912,
+      "sha256": "8daf7713bf9f0975848ba6983635076d1f13b0a9a30eb2247891f6b5c4794500"
+    },
+    {
+      "path": "run_independent_checks.py",
+      "bytes": 5450,
+      "sha256": "9e4215f13a8836e5da60a613d784555f7459db279ea144e66275dd1243452a03"
+    },
+    {
+      "path": "prerequisite-original-receipts.manifest.json",
+      "bytes": 1475,
+      "sha256": "e2b4a190bfc04628920723cf5d48bba31135bbbb3676a2a8091fe45fd40660dc"
+    },
+    {
+      "path": "prerequisite-original-receipts.tar.gz",
+      "bytes": 77812,
+      "sha256": "1eb6a64d12880c36545a0169b80d029e6ce2e3cf09b1d8a8f3480d3a5a3f3c2d"
+    },
+    {
+      "path": "prerequisite-provider-tool-identities.json",
+      "bytes": 5054,
+      "sha256": "3f27bd66cc0741eb01e345fc7fa60229a88d74bb0f5dcdf081897c2caf33a380"
+    }
+  ]
+}

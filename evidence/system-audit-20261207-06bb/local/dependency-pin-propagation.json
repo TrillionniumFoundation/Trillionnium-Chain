@@ -1,0 +1,272 @@
+{
+  "files": [
+    {
+      "changes": [
+        {
+          "json_path": [
+            "source_files",
+            "config/pon/pq-proof-profile-binding-v1.json",
+            "sha256"
+          ],
+          "new": "a8f7e27a868f812735c8f2d23ac84d0f70f37d290af56c104b96494c43fb056f",
+          "old": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546"
+        }
+      ],
+      "new_bytes": 72224,
+      "new_sha256": "b1abccf60e832e081a140a357cfb5358a89fbc9403b3b6607d366462216ef212",
+      "old_bytes": 72224,
+      "old_sha256": "4c7c493c4dbc39dca0ecf5834a4cea02d9e33bd8db96fb84a5c99b7643d4b639",
+      "path": "config/pon/hash-use-contract-v1.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "source_sha256",
+            "trillionnium/Cargo.lock"
+          ],
+          "new": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+          "old": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+        }
+      ],
+      "new_bytes": 10339,
+      "new_sha256": "cced276b1ecee5b80d3abab72cb8bddc6b7a33a04b3b8139d3ee63202807608c",
+      "old_bytes": 10339,
+      "old_sha256": "fc54008059ea37e74bcaef9da314275c12ff82c8ebb8b23977e3c7a10165e355",
+      "path": "config/pon/joint-consensus-qualification-v1.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "mapping_contract",
+            "bytes"
+          ],
+          "new": 53633,
+          "old": 52806
+        },
+        {
+          "json_path": [
+            "mapping_contract",
+            "sha256"
+          ],
+          "new": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+          "old": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176"
+        }
+      ],
+      "new_bytes": 2378,
+      "new_sha256": "a8f7e27a868f812735c8f2d23ac84d0f70f37d290af56c104b96494c43fb056f",
+      "old_bytes": 2378,
+      "old_sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546",
+      "path": "config/pon/pq-proof-profile-binding-v1.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "source_files_sha256",
+            "trillionnium/Cargo.lock"
+          ],
+          "new": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+          "old": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+        }
+      ],
+      "new_bytes": 54959,
+      "new_sha256": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de",
+      "old_bytes": 54959,
+      "old_sha256": "eaded3db988e2bd73d7025be56685f200a4eed90ce88b54bfd79aa415197188c",
+      "path": "config/pon/pq-root-dependency-register-v3.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "input_manifests",
+            "root",
+            "sha256"
+          ],
+          "new": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de",
+          "old": "eaded3db988e2bd73d7025be56685f200a4eed90ce88b54bfd79aa415197188c"
+        }
+      ],
+      "new_bytes": 13647,
+      "new_sha256": "39e0eaf102b9012d1945d7e2900efb0741f1a7b9a1913604f23a1adc7afa4385",
+      "old_bytes": 13647,
+      "old_sha256": "45aa8db62287b365039abd74c44b2b6023a825901ba1010e99a6af200de7f263",
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "sources",
+            1,
+            "current_sha256"
+          ],
+          "new": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+          "old": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+        }
+      ],
+      "new_bytes": 6997,
+      "new_sha256": "80a50929f607292c5c5e75647435a8d2a2b3da6334744a20d01e3ca16785f26b",
+      "old_bytes": 6997,
+      "old_sha256": "3bca9ef1cd01e6e1fc404e4d3e9d7a1849e0cee74ac8e21a5f23f254cd296dbf",
+      "path": "config/pon/w1-lifetime-current-source-v2.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "local_path_closure",
+            "files",
+            24,
+            "sha256"
+          ],
+          "new": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+          "old": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+        },
+        {
+          "json_path": [
+            "reviewed_changes",
+            "serde_json_security_20261207"
+          ],
+          "new": "Reviewed audit continuation from a1ec973d8be0927f2ad3ee877074f67cc8e27770 updates only serde_json 1.0.149 to 1.0.157 in the original native and fuzz locked graphs, and the existing exact fuzz manifest pin, for RUSTSEC-2026-0649 and RUSTSEC-2026-0650. Other package records, dependency edges and declared features are unchanged. Rebind only the native lock within this selected local closure. Preserve historical proof material, all relation and framing source, original historical reader/contract, parameters, limits, current-use refusals and unresolved obligations. Feature-dependent parser semantics and exact native runs require their separate evidence. This map supplies no execution attestation, complete external implementation review, security theorem or production qualification.",
+          "old": {
+            "absent": true
+          }
+        }
+      ],
+      "new_bytes": 53633,
+      "new_sha256": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+      "old_bytes": 52806,
+      "old_sha256": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176",
+      "path": "config/pon/w1-qrom-implementation-current-v2.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "source_inputs",
+            0,
+            "bytes"
+          ],
+          "new": 53633,
+          "old": 52806
+        },
+        {
+          "json_path": [
+            "source_inputs",
+            0,
+            "sha256"
+          ],
+          "new": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+          "old": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176"
+        }
+      ],
+      "new_bytes": 25703,
+      "new_sha256": "7348e648ee173aa342c49ff0e9742f3c7bdce5dd373141237b05a73b73595058",
+      "old_bytes": 25703,
+      "old_sha256": "78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e",
+      "path": "config/pon/w1-stark-route-registry-v1.json"
+    },
+    {
+      "changes": [
+        {
+          "json_path": [
+            "mapping_contract",
+            "bytes"
+          ],
+          "new": 53633,
+          "old": 52806
+        },
+        {
+          "json_path": [
+            "mapping_contract",
+            "sha256"
+          ],
+          "new": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+          "old": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176"
+        }
+      ],
+      "new_bytes": 1366,
+      "new_sha256": "b9014d73dc3c7659f736b5ce3e3af81b0aafddf7a90eb5bf7cc700ff5f1b1714",
+      "old_bytes": 1366,
+      "old_sha256": "6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5",
+      "path": "config/pon/w1-upstream-security-v1.json"
+    },
+    {
+      "changes": [
+        {
+          "new_literal": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de",
+          "old_literal": "eaded3db988e2bd73d7025be56685f200a4eed90ce88b54bfd79aa415197188c"
+        }
+      ],
+      "new_bytes": 28724,
+      "new_sha256": "d9aab190d20b29073f67ff8b41c84716d0d753eadd8bfc8834ca0452d44cb764",
+      "old_bytes": 28724,
+      "old_sha256": "5d8e68b1659cf5d8ee4e80bf960a06d7c740ff0a6b64c09f0e65442117b04ea8",
+      "path": "scripts/ci/pq_lifetime_composition.py"
+    },
+    {
+      "changes": [
+        {
+          "new_literal": "'bytes': 53633,",
+          "old_literal": "'bytes': 52806,"
+        },
+        {
+          "new_literal": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+          "old_literal": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176"
+        }
+      ],
+      "new_bytes": 22431,
+      "new_sha256": "75bf93362ae76d716a52949185e0264d43797b5daf99bb45bbac8b990689ed43",
+      "old_bytes": 22431,
+      "old_sha256": "6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64",
+      "path": "scripts/ci/test_pq_proof_profile_binding.py"
+    },
+    {
+      "changes": [
+        {
+          "new_literal": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+          "old_literal": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+        }
+      ],
+      "new_bytes": 10621,
+      "new_sha256": "176bc807ffcaed5c53cededbf76b0ddf2a3a3888cfe7bc4d29401b61d35f483c",
+      "old_bytes": 10621,
+      "old_sha256": "938402cc53e76d0f5f4fffa8d69762583de1350c6ce2e19b5c09fc2abe73d05a",
+      "path": "scripts/ci/test_w1_lifetime_current_observation.py"
+    },
+    {
+      "changes": [
+        {
+          "new_literal": "80a50929f607292c5c5e75647435a8d2a2b3da6334744a20d01e3ca16785f26b",
+          "old_literal": "3bca9ef1cd01e6e1fc404e4d3e9d7a1849e0cee74ac8e21a5f23f254cd296dbf"
+        }
+      ],
+      "new_bytes": 9776,
+      "new_sha256": "edd7ec0ed912606190c20753b6af0d4d1ddeeebc56f935e4e7aea9d10528e761",
+      "old_bytes": 9776,
+      "old_sha256": "daa88c24d6d68c6c44e87fb05d1c23bd81db9ea8ab35ddbc53530e08ae0133e5",
+      "path": "scripts/w1_lifetime_current_observation.py"
+    },
+    {
+      "changes": [
+        {
+          "new_literal": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+          "old_literal": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176"
+        }
+      ],
+      "new_bytes": 17150,
+      "new_sha256": "3c8adfa5faf8328b5c6199cca61b5000299f08d5afd4269d663d2e0aa37696da",
+      "old_bytes": 17150,
+      "old_sha256": "d06d276193ae4df540466e7c8bb5cccad28a937178c25ddecc33348c12eb9c33",
+      "path": "scripts/w1_qrom_current_implementation_audit.py"
+    }
+  ],
+  "frozen_inputs_unchanged": true,
+  "new_native_lock_sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+  "old_native_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "schema": "trnm-audit-serde-current-pin-propagation-v1",
+  "scope": "Exact current pin and derived guard changes plus one review note; no historical, schema, qualification, budget or acceptance-logic changes."
+}

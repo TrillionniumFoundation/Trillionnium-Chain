@@ -561,7 +561,7 @@ def learning_issues(learning, records, planned_effects):
                 issues.append("ITERATION_MISMATCH:" + stage)
             if row["record"]["stage"] != stage:
                 issues.append("STAGE_KIND_MISMATCH:" + stage)
-            if stage in ("cold_fetch", "installation", "load", "next_task") and any(
+            if stage in ("selection", "cold_fetch", "installation", "load", "next_task") and any(
                     row["record"][part + "_sha256"] != learning["selected_" + part]
                     for part in ("manifest", "bundle")):
                 issues.append("STAGE_VERSION_MISMATCH:" + stage)
@@ -771,7 +771,7 @@ def stage_qualification_gaps(review_result):
                                       for issue in row["raw_result_conflicts"]) and
                               record["iteration_id"] == learning["iteration_id"] and
                               record["stage"] == stage)
-        if context_consistent and stage in ("cold_fetch", "installation", "load", "next_task"):
+        if context_consistent and stage in ("selection", "cold_fetch", "installation", "load", "next_task"):
             context_consistent = all(record[part + "_sha256"] == learning["selected_" + part]
                                      for part in ("manifest", "bundle"))
         indicators, blockers = {}, []

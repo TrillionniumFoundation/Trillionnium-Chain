@@ -1,0 +1,44 @@
+{
+  "base": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "scope": "Exact original AuthSession, AuthenticatedResponse, ResponseAuthority and Account definitions; codec-only synthetic field values. No Node execution, signature generation or verification.",
+  "originals": {
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": "27558e289630cd9692006a4f13f4bcbf4558ddf258414ebb08ede4096f3c82b1",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs": "194abe80589fe23007780dd0ae2a0efd6c1c761baa5a3bb69e7410cce6d47766"
+  },
+  "ranges": [
+    [
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      306,
+      317
+    ],
+    [
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      329,
+      340
+    ],
+    [
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      349,
+      358
+    ],
+    [
+      "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+      86,
+      91
+    ]
+  ],
+  "case_count": 43,
+  "known_non_equivalence_control": "-0 under arbitrary_precision",
+  "main_sha256": "bd4323f0c60e9befdaf8c4b77151e18e7b4fd0c40fbd896dff0c9f12264a450f",
+  "cases_sha256": "ff45550d85de54d267497ddae6ae6873e1534166abca2f20e5fdc0a2cff08787",
+  "1.0.149": {
+    "external_packages": 11,
+    "lock_sha256": "a2ef9d6ab9bc3e4cafac3c31ddca715ff5e5721211e12a895551233739eb368e",
+    "original_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+  },
+  "1.0.157": {
+    "external_packages": 11,
+    "lock_sha256": "21d7759c1506cd5b4059674ae60351f9d0c7e9ee381b149b564b56540e2deff6",
+    "original_lock_sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da"
+  }
+}

@@ -17,6 +17,233 @@ fn parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap() {
 }
 
 #[test]
+fn parallel_uses_admitted_peer_when_no_connection_allowance_remains() {
+    let f = fixture(131_072, 65_536);
+    let reservation = limits();
+    let (good, worker) = start_seed(&f.cache, &f.binding, reservation);
+    let unused = TcpListener::bind("127.0.0.1:0").unwrap();
+    unused.set_nonblocking(true).unwrap();
+    let unused_address = unused.local_addr().unwrap();
+    let destination = CellStoreV1::open(
+        &f.directory.path().join("connection-budget.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let mut client_limits = reservation;
+    client_limits.max_connections = 1;
+    let mut session = CellBep52PeerSessionV1::new([180; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[good, unused_address],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    );
+    worker.join().unwrap().unwrap();
+    let report = result.expect("an admitted complete supplier needs no second connection");
+    assert_eq!(report.peak_active_peers, 1);
+    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
+    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
+    assert_eq!(session.usage().connection_attempts, 1);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(session.usage().refused_connections, 0);
+    assert_eq!(
+        unused.accept().unwrap_err().kind(),
+        std::io::ErrorKind::WouldBlock
+    );
+    destination.verify_complete(f.binding.manifest()).unwrap();
+
+    // A cold destination cannot turn the same exhausted owner into a fresh
+    // reservation. No additional TCP connection or socket byte is consumed.
+    let cold = CellStoreV1::open(
+        &f.directory.path().join("connection-budget-cold.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let before = session.usage().clone();
+    assert!(fetch_cell_bep52_storage_parallel_v1(
+        &cold,
+        &f.binding,
+        &[unused_address],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    )
+    .is_err());
+    assert_eq!(*session.usage(), before);
+    assert_eq!(cold.cache_usage().unwrap().chunk_rows, 0);
+    assert_eq!(
+        unused.accept().unwrap_err().kind(),
+        std::io::ErrorKind::WouldBlock
+    );
+}
+
+#[test]
+fn parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload() {
+    use std::io::Read;
+    use std::sync::Mutex;
+
+    let f = fixture(131_072, 65_536);
+    let reservation = limits();
+    let started = Instant::now();
+    let first_request = Arc::new(Mutex::new(None));
+    let observed = Arc::clone(&first_request);
+    let (good, good_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            loop {
+                let deadline = session.deadline();
+                let Some(body) = session.read_frame(stream, deadline, true)? else {
+                    break;
+                };
+                require(body.first() == Some(&6), "setup observer request")?;
+                observed.lock().unwrap().get_or_insert(started.elapsed());
+                send(stream, session, &piece(&body, binding, payload))?;
+            }
+            Ok(())
+        });
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let slow = listener.local_addr().unwrap();
+    let slow_worker = thread::spawn(move || -> std::io::Result<Duration> {
+        let mut stream = loop {
+            match listener.accept() {
+                Ok((stream, _)) => break stream,
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    if started.elapsed() > Duration::from_secs(2) {
+                        return Err(std::io::Error::new(
+                            std::io::ErrorKind::TimedOut,
+                            "setup observer accept deadline",
+                        ));
+                    }
+                    thread::sleep(Duration::from_millis(1));
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        stream.set_read_timeout(Some(Duration::from_secs(1)))?;
+        stream.read_exact(&mut [0; 68])?;
+        let handshake_received = started.elapsed();
+        // Withhold the handshake beyond the original 200 ms per-request
+        // timeout. This records setup latency; it does not require future
+        // implementations to preserve the current head-of-line delay.
+        thread::sleep(Duration::from_millis(600));
+        Ok(handshake_received)
+    });
+    let destination =
+        CellStoreV1::open(&f.directory.path().join("slow-setup.sqlite"), config()).unwrap();
+    let mut client_limits = reservation;
+    client_limits.deadline = started + Duration::from_secs(2);
+    client_limits.request_timeout = Duration::from_millis(200);
+    client_limits.max_connections = 2;
+    let mut session = CellBep52PeerSessionV1::new([181; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[good, slow],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    );
+    let completion = started.elapsed();
+    let good_result = good_worker.join().unwrap();
+    let handshake_received = slow_worker.join().unwrap().unwrap();
+    let first = *first_request.lock().unwrap();
+    println!(
+        "{}",
+        serde_json::json!({
+            "schema":"trnm-bep52-setup-observation-v2",
+            "setup_mode":if cfg!(unix) { "nonblocking_interleaved" } else { "serial" },
+            "first_good_request_ns":first.map(|at| at.as_nanos()),
+            "slow_handshake_received_ns":handshake_received.as_nanos(),
+            "completion_ns":completion.as_nanos(),
+            "request_timeout_ns":200_000_000_u64,
+            "original_deadline_ns":2_000_000_000_u64,
+            "verified_completion":result.is_ok(),
+            "qualification":"HOLD_NO_GO"
+        })
+    );
+    good_result.unwrap();
+    let report = result.unwrap();
+    assert!(first.is_some());
+    assert!(completion < Duration::from_secs(2));
+    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
+    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
+    assert_eq!(session.usage().connection_attempts, 2);
+    // An unfinished peer is simply closed after another supplier completes.
+    // A peer whose own request timer expired first is still recorded as refused.
+    assert!(session.usage().refused_connections <= 1);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(session.deadline(), client_limits.deadline);
+    destination.verify_complete(f.binding.manifest()).unwrap();
+}
+
+#[cfg(unix)]
+#[test]
+fn parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline() {
+    use std::io::Read;
+
+    let f = fixture(131_072, 65_536);
+    let reservation = limits();
+    let (good, good_worker) = start_seed(&f.cache, &f.binding, reservation);
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let stalled = listener.local_addr().unwrap();
+    let (stop, stopping) = mpsc::channel();
+    let started = Instant::now();
+    let stalled_worker = thread::spawn(move || -> std::io::Result<()> {
+        let mut stream = loop {
+            match listener.accept() {
+                Ok((stream, _)) => break stream,
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    if started.elapsed() >= Duration::from_secs(2) {
+                        return Err(std::io::Error::new(
+                            std::io::ErrorKind::TimedOut,
+                            "stalled setup accept deadline",
+                        ));
+                    }
+                    thread::sleep(Duration::from_millis(1));
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        stream.set_read_timeout(Some(Duration::from_secs(1)))?;
+        stream.read_exact(&mut [0; 68])?;
+        // No handshake response: progress from this peer cannot be required
+        // before an already usable supplier can finish the complete member.
+        let _ = stopping.recv_timeout(Duration::from_secs(2));
+        Ok(())
+    });
+    let destination =
+        CellStoreV1::open(&f.directory.path().join("setup-deadline.sqlite"), config()).unwrap();
+    let mut client_limits = reservation;
+    client_limits.deadline = started + Duration::from_millis(300);
+    client_limits.request_timeout = Duration::from_millis(300);
+    client_limits.max_connections = 2;
+    let mut session = CellBep52PeerSessionV1::new([182; 32], client_limits).unwrap();
+    let result = fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[good, stalled],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    );
+    let completion = started.elapsed();
+    stop.send(()).unwrap();
+    good_worker.join().unwrap().unwrap();
+    stalled_worker.join().unwrap().unwrap();
+    let report = result.expect("ready supplier must complete within the original setup deadline");
+    assert!(completion < Duration::from_millis(300));
+    assert_eq!(session.deadline(), client_limits.deadline);
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
+    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
+    destination.verify_complete(f.binding.manifest()).unwrap();
+}
+
+#[test]
 fn parallel_native_peers_both_observe_requests_before_either_can_reply() {
     let f = fixture(131_072, 65_536);
     let mut reservation = limits();

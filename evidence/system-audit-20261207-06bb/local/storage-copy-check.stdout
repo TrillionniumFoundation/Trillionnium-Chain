@@ -1,0 +1,27 @@
+{
+  "status": "PASS_RETAINED_EVIDENCE_REPLAY",
+  "files": 167,
+  "campaigns": [
+    {
+      "campaign": "first-v1",
+      "observations": 36,
+      "status": "PASS_LOCAL_EVIDENCE_CHECKS",
+      "source_manifest_checked": true
+    },
+    {
+      "campaign": "corrected-v1",
+      "observations": 36,
+      "status": "PASS_LOCAL_EVIDENCE_CHECKS",
+      "source_manifest_checked": true
+    },
+    {
+      "campaign": "hol-v2-attempt02",
+      "observations": 36,
+      "status": "PASS_LOCAL_EVIDENCE_CHECKS",
+      "source_manifest_checked": true
+    }
+  ],
+  "rejected_controls": 11,
+  "native_jobs_started": 0,
+  "qualification": "HOLD_NO_GO"
+}

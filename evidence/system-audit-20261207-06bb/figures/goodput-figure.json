@@ -1,0 +1,187 @@
+{
+  "schema": "trnm-audit-goodput-figure-v1",
+  "raw_sha256": "783d8ea8b915418949e99339f2bcda5e3a17d4ff834f48f9602efac2ea13f9d2",
+  "script_sha256": "47b003ba038ff2766e9732bf03d269fe161f087fe332de43b87f46c52d2e5306",
+  "matplotlib_version": "3.10.8",
+  "qualification_granted": false,
+  "summaries": [
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": false,
+      "mode": "window_w64",
+      "n": 3,
+      "median_mib_s": 23.259676412079546,
+      "min_mib_s": 23.003308640642537,
+      "max_mib_s": 24.169642856063856,
+      "all_points_mib_s": [
+        24.169642856063856,
+        23.003308640642537,
+        23.259676412079546
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": false,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "median_mib_s": 22.625943467903696,
+      "min_mib_s": 22.367899567862526,
+      "max_mib_s": 24.06235000038575,
+      "all_points_mib_s": [
+        22.625943467903696,
+        22.367899567862526,
+        24.06235000038575
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": false,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "median_mib_s": 34.92127271887972,
+      "min_mib_s": 34.53758361068704,
+      "max_mib_s": 35.06051479914848,
+      "all_points_mib_s": [
+        35.06051479914848,
+        34.92127271887972,
+        34.53758361068704
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": true,
+      "mode": "window_w64",
+      "n": 3,
+      "median_mib_s": 22.827253894425102,
+      "min_mib_s": 21.98781035921439,
+      "max_mib_s": 23.028313827108953,
+      "all_points_mib_s": [
+        22.827253894425102,
+        23.028313827108953,
+        21.98781035921439
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": true,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "median_mib_s": 23.261496858888133,
+      "min_mib_s": 22.92246080215507,
+      "max_mib_s": 23.80805026127014,
+      "all_points_mib_s": [
+        23.261496858888133,
+        22.92246080215507,
+        23.80805026127014
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "source_metering_on": true,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "median_mib_s": 33.560522408461495,
+      "min_mib_s": 32.851176479267224,
+      "max_mib_s": 34.73821552175117,
+      "all_points_mib_s": [
+        33.560522408461495,
+        34.73821552175117,
+        32.851176479267224
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": false,
+      "mode": "window_w64",
+      "n": 3,
+      "median_mib_s": 26.030411055917313,
+      "min_mib_s": 25.35988180532567,
+      "max_mib_s": 26.95054272973472,
+      "all_points_mib_s": [
+        26.030411055917313,
+        26.95054272973472,
+        25.35988180532567
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": false,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "median_mib_s": 25.1109606464093,
+      "min_mib_s": 25.075963812202705,
+      "max_mib_s": 25.368806053888203,
+      "all_points_mib_s": [
+        25.368806053888203,
+        25.1109606464093,
+        25.075963812202705
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": false,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "median_mib_s": 41.792085804501546,
+      "min_mib_s": 41.46805192231887,
+      "max_mib_s": 42.68800418018012,
+      "all_points_mib_s": [
+        41.792085804501546,
+        42.68800418018012,
+        41.46805192231887
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": true,
+      "mode": "window_w64",
+      "n": 3,
+      "median_mib_s": 25.688322247171275,
+      "min_mib_s": 25.656371090730417,
+      "max_mib_s": 25.714308453081333,
+      "all_points_mib_s": [
+        25.656371090730417,
+        25.688322247171275,
+        25.714308453081333
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": true,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "median_mib_s": 25.594173169110306,
+      "min_mib_s": 25.33117930388949,
+      "max_mib_s": 25.60838260698916,
+      "all_points_mib_s": [
+        25.33117930388949,
+        25.60838260698916,
+        25.594173169110306
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "source_metering_on": true,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "median_mib_s": 42.25433617794146,
+      "min_mib_s": 41.89212073290867,
+      "max_mib_s": 42.334657846307735,
+      "all_points_mib_s": [
+        42.334657846307735,
+        41.89212073290867,
+        42.25433617794146
+      ]
+    }
+  ],
+  "files": {
+    "verified-weight-goodput-v2.png": {
+      "bytes": 230563,
+      "sha256": "3b20a6a3567c365f594edf04534a79939ef6c6772bdc86ee5e2cf42e2dde3f37"
+    },
+    "verified-weight-goodput-v2.svg": {
+      "bytes": 144106,
+      "sha256": "28a3448f6c142ed1beb43ed7f8e2b471bb8a0d5746f80749e6ab2185477a44b5"
+    }
+  }
+}

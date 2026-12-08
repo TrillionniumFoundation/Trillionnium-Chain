@@ -1,0 +1,41 @@
+{
+  "baseline_commit": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+  "working_branch": "test/chain-hepta-audit-20261208-06bb",
+  "files": [
+    {
+      "path": "scripts/ci/chain_hepta_qualification.py",
+      "baseline_sha256": "c3deaf1ceb9aad96e8af9db8864baf31434dbf27bd7b954ad18c1ac199d01ff1",
+      "modified_sha256": "017fdab108d7fdf84e132223bd0bcf1163c47204e1432b722ca9913a16a4ddbb"
+    },
+    {
+      "path": "scripts/ci/test_chain_hepta_qualification.py",
+      "baseline_sha256": "83a2cf9dc7dc5bc1b1474be7fbe072f4a6d2d42dd2ece0eab2cb52e37517f302",
+      "modified_sha256": "9dd1447064fbf8c54857889a1dcc8c3f0ab0698b224c341ab3ed0ea14c1dbe5f"
+    }
+  ],
+  "red": {
+    "command": "python -B -m unittest test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle",
+    "cwd": "scripts/ci",
+    "production_file": "unchanged baseline",
+    "test_file": "new eight-subcase regression",
+    "exit_code": 1,
+    "methods_run": 1,
+    "failed_subcases": 8,
+    "log_sha256": "0ed2d9f31a1b34b8c1c7722b279fbf81667b6b82a2b78e2057c3e76e52d789ea"
+  },
+  "green": {
+    "command": "python -B -m unittest test_chain_hepta_qualification test_chain_hepta_command_binding test_capture_chain_hepta_identity",
+    "cwd": "scripts/ci",
+    "exit_code": 0,
+    "methods_run": 95,
+    "failed": 0,
+    "log_sha256": "12c8e3cd5307a1b3f60dc724dbf0fa60c342336b1767a754edf0829350d021ec"
+  },
+  "schema_changed": false,
+  "qualification": "HOLD_NO_GO",
+  "production_activation": false,
+  "commit_created": false,
+  "pushed": false,
+  "rust_files_changed": false,
+  "diff_sha256": "d6b5975952d022b2bc52741eeb69500f1ef84dc0123515f23f8bfd061360e7de"
+}

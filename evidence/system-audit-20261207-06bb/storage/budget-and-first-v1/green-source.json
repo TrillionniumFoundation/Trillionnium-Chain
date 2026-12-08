@@ -1,0 +1,38 @@
+{
+  "base": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "sha256": "caa70ea917dbbbce98c67f772ded47a3adc16f54791582590dcc691e548276bf"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+      "sha256": "608eb706cfab0202427a5e78f871dcbffc3103a581b06339dc22e2bb463c523f"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "sha256": "ca755336b7e5104dc9249f9ec1384a6f36abba35c53cfc0fbcb159534473a685"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "sha256": "0bb92aafee392c7ff9fa9847944a78c546d72ef7a839133f21c7f4102b26131c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+      "sha256": "d77f0d9a9854c8dec547c30fd0cf9ecc4e99b1f55eba197818cd294c93ca889e"
+    }
+  ],
+  "format_command": [
+    "/home/qian-qi/.cargo/bin/rustfmt",
+    "+1.95.0",
+    "--edition",
+    "2021",
+    "--config",
+    "skip_children=true",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "main/trillionnium/Cargo.lock": {
+    "source_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "bytes": 42127,
+    "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "package_count": 188,
+    "registry_count": 162,
+    "local_count": 26
+  },
+  "main/tests/fuzz/Cargo.lock": {
+    "source_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "bytes": 35547,
+    "sha256": "4d65ac684939fa9f5be14fbcedb019ea0a38498bd1662078fcb316be5f9e2867",
+    "package_count": 155,
+    "registry_count": 142,
+    "local_count": 13
+  },
+  "main/deny.toml": {
+    "source_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "bytes": 495,
+    "sha256": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954"
+  },
+  "main/scripts/ci/run_supply_chain.py": {
+    "source_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "bytes": 4476,
+    "sha256": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6"
+  },
+  "main/scripts/ci/tool-versions.env": {
+    "source_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "bytes": 185,
+    "sha256": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408"
+  },
+  "latest/trillionnium/Cargo.lock": {
+    "source_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "bytes": 42127,
+    "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+    "package_count": 188,
+    "registry_count": 162,
+    "local_count": 26
+  },
+  "latest/tests/fuzz/Cargo.lock": {
+    "source_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "bytes": 35547,
+    "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13",
+    "package_count": 155,
+    "registry_count": 142,
+    "local_count": 13
+  },
+  "latest/deny.toml": {
+    "source_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "bytes": 495,
+    "sha256": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954"
+  },
+  "latest/scripts/ci/run_supply_chain.py": {
+    "source_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "bytes": 4476,
+    "sha256": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6"
+  },
+  "latest/scripts/ci/tool-versions.env": {
+    "source_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "bytes": 185,
+    "sha256": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408"
+  }
+}

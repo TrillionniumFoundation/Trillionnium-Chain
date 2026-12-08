@@ -1,0 +1,61 @@
+{
+  "schema": "trnm-system-audit-cloud-receipts-20261207-v1",
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "original_script_sha256": "84ec304654f18038dad314258bd574bd58bcfba4c6eaf1563bd618aa70ce32b8",
+  "scope": "Two providers, same audit operator, scalar reference only. Not two independent consensus validators, native node, WAN, GPU benchmark, work-hardness or whole-chain PQ qualification.",
+  "redaction": "Selected operational fields retained. Account identities, private notebook references and runtime endpoints omitted; result.json files preserved byte-for-byte.",
+  "providers": [
+    {
+      "provider": "kaggle",
+      "request_id": "trnm-audit-06bb-w1-kaggle-v1",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "state": "COLLECTED",
+      "created_at": "2026-12-08T02:18:10.524801+00:00",
+      "updated_at": "2026-12-08T02:21:18.052588+00:00",
+      "compute_succeeded": true,
+      "provider_terminal_state": "COMPLETE",
+      "requested_accelerator": "cpu",
+      "source_sha256": "84ec304654f18038dad314258bd574bd58bcfba4c6eaf1563bd618aa70ce32b8",
+      "execution_source": {
+        "protocol": "kaggle-execution-manifest-v1",
+        "original_sha256": "84ec304654f18038dad314258bd574bd58bcfba4c6eaf1563bd618aa70ce32b8",
+        "sha256": "0618619801bd63ea5a745b0aa549d7cc5cd73eb05a427308f68b8fdd01ab78ec"
+      },
+      "actual_accelerator": null,
+      "artifact": {
+        "name": "kaggle-result.json",
+        "bytes": 19508,
+        "sha256": "e95c872de1314a962e159928b97b48831ad016566130c208b145e3e8dc0ee4e5"
+      },
+      "missing_expected_artifacts": [],
+      "identity_verified": true,
+      "owned_runtime_released": null
+    },
+    {
+      "provider": "colab",
+      "request_id": "trnm-audit-06bb-w1-colab-v1",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "state": "COLLECTED",
+      "created_at": "2026-12-08T02:19:36.510408+00:00",
+      "updated_at": "2026-12-08T02:22:33.032899+00:00",
+      "compute_succeeded": true,
+      "provider_terminal_state": "succeeded",
+      "requested_accelerator": "cpu",
+      "source_sha256": "84ec304654f18038dad314258bd574bd58bcfba4c6eaf1563bd618aa70ce32b8",
+      "execution_source": null,
+      "actual_accelerator": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "artifact": {
+        "name": "colab-result.json",
+        "bytes": 19502,
+        "sha256": "2af25b7970480ad92764457e172e4b8c0ce916416bee472a9e4a96fa70143e7c"
+      },
+      "missing_expected_artifacts": [],
+      "identity_verified": null,
+      "owned_runtime_released": true
+    }
+  ]
+}

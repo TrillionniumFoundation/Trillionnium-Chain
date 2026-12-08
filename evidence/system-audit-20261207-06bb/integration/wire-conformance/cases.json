@@ -1,0 +1,61 @@
+{
+  "scope": "Synthetic decoder fixtures only. No provider or Node claims.",
+  "node_v3_fields": 21,
+  "accepted_task_fields": 8,
+  "cases": [
+    {
+      "id": "valid_four_field_ack",
+      "origin": "synthetic schema-positive control; not a real provider completion",
+      "expected_schema_decode": true,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"provider_operation_id_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"status\":\"completed\"}"
+    },
+    {
+      "id": "node_v3_complete_accepted_task",
+      "origin": "synthetic source-derived Node v3 fields; not executed Node output",
+      "expected_schema_decode": false,
+      "wire": "{\"schema\":\"pon-native-exact-packet-observation-v3\",\"block\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"stored_exact\":true,\"block_height\":1,\"block_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_tip\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"active_tip_height\":2,\"active_tip_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002\",\"active_chain_member\":true,\"active_depth\":1,\"active_work_depth_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_membership_sql_lookups\":1,\"active_membership_sql_budget\":64,\"generation\":2,\"accepted_task\":{\"schema_version\":1,\"task_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"owner\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"provider\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"output_sha256\":\"4444444444444444444444444444444444444444444444444444444444444444\",\"accept_tx_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"accepted_in_exact_packet\":true,\"current_status\":\"settled\"},\"local_target_only\":true,\"global_absence_authority\":false,\"confirmation_authority\":false,\"finality_authority\":false,\"execution_authority\":false,\"production_activation\":false}"
+    },
+    {
+      "id": "node_v3_renamed_v4",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"schema\":\"pon-native-exact-packet-observation-v4\",\"block\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"stored_exact\":true,\"block_height\":1,\"block_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_tip\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"active_tip_height\":2,\"active_tip_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002\",\"active_chain_member\":true,\"active_depth\":1,\"active_work_depth_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_membership_sql_lookups\":1,\"active_membership_sql_budget\":64,\"generation\":2,\"accepted_task\":{\"schema_version\":1,\"task_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"owner\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"provider\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"output_sha256\":\"4444444444444444444444444444444444444444444444444444444444444444\",\"accept_tx_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"accepted_in_exact_packet\":true,\"current_status\":\"settled\"},\"local_target_only\":true,\"global_absence_authority\":false,\"confirmation_authority\":false,\"finality_authority\":false,\"execution_authority\":false,\"production_activation\":false}"
+    },
+    {
+      "id": "node_cli_wrapper",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"result\":{\"schema\":\"pon-native-exact-packet-observation-v3\",\"block\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"stored_exact\":true,\"block_height\":1,\"block_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_tip\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"active_tip_height\":2,\"active_tip_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002\",\"active_chain_member\":true,\"active_depth\":1,\"active_work_depth_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_membership_sql_lookups\":1,\"active_membership_sql_budget\":64,\"generation\":2,\"accepted_task\":{\"schema_version\":1,\"task_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"owner\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"provider\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"output_sha256\":\"4444444444444444444444444444444444444444444444444444444444444444\",\"accept_tx_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"accepted_in_exact_packet\":true,\"current_status\":\"settled\"},\"local_target_only\":true,\"global_absence_authority\":false,\"confirmation_authority\":false,\"finality_authority\":false,\"execution_authority\":false,\"production_activation\":false},\"clock_scope\":\"logical-test\",\"production_activation\":false}"
+    },
+    {
+      "id": "ack_with_accepted_task",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"provider_operation_id_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"status\":\"completed\",\"accepted_task\":{\"schema_version\":1,\"task_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"owner\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"provider\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"output_sha256\":\"4444444444444444444444444444444444444444444444444444444444444444\",\"accept_tx_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"accepted_in_exact_packet\":true,\"current_status\":\"settled\"}}"
+    },
+    {
+      "id": "ack_with_native_observation",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"provider_operation_id_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"status\":\"completed\",\"native_observation\":{\"schema\":\"pon-native-exact-packet-observation-v3\",\"block\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"stored_exact\":true,\"block_height\":1,\"block_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_tip\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"active_tip_height\":2,\"active_tip_chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002\",\"active_chain_member\":true,\"active_depth\":1,\"active_work_depth_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"active_membership_sql_lookups\":1,\"active_membership_sql_budget\":64,\"generation\":2,\"accepted_task\":{\"schema_version\":1,\"task_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"owner\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"provider\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"output_sha256\":\"4444444444444444444444444444444444444444444444444444444444444444\",\"accept_tx_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"accepted_in_exact_packet\":true,\"current_status\":\"settled\"},\"local_target_only\":true,\"global_absence_authority\":false,\"confirmation_authority\":false,\"finality_authority\":false,\"execution_authority\":false,\"production_activation\":false}}"
+    },
+    {
+      "id": "ack_with_execution_authority",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"provider_operation_id_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"status\":\"completed\",\"execution_authority\":true}"
+    },
+    {
+      "id": "ack_missing_operation_identity",
+      "origin": "synthetic structural negative",
+      "expected_schema_decode": false,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"status\":\"completed\"}"
+    },
+    {
+      "id": "ack_duplicate_status",
+      "origin": "synthetic duplicate-key negative",
+      "expected_schema_decode": false,
+      "wire": "{\"effect_key\":\"provider-effect:v1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"payload_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"provider_operation_id_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"status\":\"completed\",\"status\":\"rejected\"}"
+    }
+  ]
+}

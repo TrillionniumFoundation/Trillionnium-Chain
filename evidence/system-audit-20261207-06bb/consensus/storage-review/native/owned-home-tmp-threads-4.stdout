@@ -1,0 +1,9 @@
+
+running 4 tests
+test cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... ok
+test cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... ok
+test cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... ok
+test cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 971 filtered out; finished in 0.53s
+

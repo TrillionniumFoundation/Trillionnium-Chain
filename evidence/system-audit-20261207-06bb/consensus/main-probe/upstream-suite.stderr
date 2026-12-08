@@ -1,0 +1,44 @@
+test_a_mutated_report_boolean_cannot_create_current_use_authority (test_w1_upstream_security.UpstreamSecurityTests.test_a_mutated_report_boolean_cannot_create_current_use_authority) ... ok
+test_cli_diagnostic_zero_and_current_use_nonzero_are_distinct (test_w1_upstream_security.UpstreamSecurityTests.test_cli_diagnostic_zero_and_current_use_nonzero_are_distinct) ... ok
+test_future_prerelease_and_build_labels_cannot_claim_a_reviewed_patch (test_w1_upstream_security.UpstreamSecurityTests.test_future_prerelease_and_build_labels_cannot_claim_a_reviewed_patch) ... ok
+test_git_fork_with_patched_label_is_not_the_published_package (test_w1_upstream_security.UpstreamSecurityTests.test_git_fork_with_patched_label_is_not_the_published_package) ... ok
+test_manifest_label_cannot_replace_the_locked_sdk (test_w1_upstream_security.UpstreamSecurityTests.test_manifest_label_cannot_replace_the_locked_sdk) ... ok
+test_missing_or_duplicate_affected_package_is_refused (test_w1_upstream_security.UpstreamSecurityTests.test_missing_or_duplicate_affected_package_is_refused) ... ok
+test_omitted_advisory_and_relabelled_safe_range_are_refused (test_w1_upstream_security.UpstreamSecurityTests.test_omitted_advisory_and_relabelled_safe_range_are_refused) ... ok
+test_only_upgrading_sdk_leaves_old_circuits_explicitly_blocked (test_w1_upstream_security.UpstreamSecurityTests.test_only_upgrading_sdk_leaves_old_circuits_explicitly_blocked) ... ok
+test_patched_version_strings_do_not_approve_old_proof_identity (test_w1_upstream_security.UpstreamSecurityTests.test_patched_version_strings_do_not_approve_old_proof_identity) ... ok
+test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit (test_w1_upstream_security.UpstreamSecurityTests.test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit) ... ERROR
+test_register_duplicate_key_and_source_symlink_are_refused (test_w1_upstream_security.UpstreamSecurityTests.test_register_duplicate_key_and_source_symlink_are_refused) ... ok
+test_retained_receipt_tamper_is_not_accepted_as_historical_evidence (test_w1_upstream_security.UpstreamSecurityTests.test_retained_receipt_tamper_is_not_accepted_as_historical_evidence) ... ok
+test_source_bound_diagnostic_keeps_historical_replay_separate (test_w1_upstream_security.UpstreamSecurityTests.test_source_bound_diagnostic_keeps_historical_replay_separate) ... ok
+test_source_tamper_is_refused_even_with_the_original_version_label (test_w1_upstream_security.UpstreamSecurityTests.test_source_tamper_is_refused_even_with_the_original_version_label) ... ok
+
+======================================================================
+ERROR: test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit (test_w1_upstream_security.UpstreamSecurityTests.test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/ci/pq_source_reader.py", line 51, in read_regular
+    expected = os.stat(component, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'evidence'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/ci/test_w1_upstream_security.py", line 98, in test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit
+    result = security.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/ci/w1_upstream_security.py", line 208, in inspect
+    selected[row['path']] = pin(root, row, observations)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/ci/w1_upstream_security.py", line 103, in pin
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/succinct.bin
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.197s
+
+FAILED (errors=1)

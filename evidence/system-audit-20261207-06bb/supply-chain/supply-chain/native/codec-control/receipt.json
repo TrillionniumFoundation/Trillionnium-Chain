@@ -1,0 +1,89 @@
+{
+  "registration_sha256": "45bed455c8c00490a8357be57dbc00a74ec04bd44da4bc919c8e451f39e55c13",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scope": "Exact original AuthSession, AuthenticatedResponse, ResponseAuthority and Account definitions; codec-only synthetic field values. No Node execution, signature generation or verification.",
+  "runs": [
+    {
+      "name": "1.0.149-default",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/codec-control/1.0.149/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-supply-chain-06bb/codec-target/1.0.149-default",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "elapsed_s": 5.385875547770411,
+      "stdout_sha256": "eeab76f4a5779413b6c5d28324cd82915c0893b4a9f92c8e5d16643dd4db90ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_after_sha256": "a2ef9d6ab9bc3e4cafac3c31ddca715ff5e5721211e12a895551233739eb368e"
+    },
+    {
+      "name": "1.0.149-arbitrary_precision",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/codec-control/1.0.149/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-supply-chain-06bb/codec-target/1.0.149-arbitrary_precision",
+        "--quiet",
+        "--features",
+        "json-arbitrary"
+      ],
+      "returncode": 0,
+      "elapsed_s": 5.301862728781998,
+      "stdout_sha256": "5532baa238276a3734ada97fd32654700cf11a8c89848fb450c157313c874510",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_after_sha256": "a2ef9d6ab9bc3e4cafac3c31ddca715ff5e5721211e12a895551233739eb368e"
+    },
+    {
+      "name": "1.0.157-default",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/codec-control/1.0.157/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-supply-chain-06bb/codec-target/1.0.157-default",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "elapsed_s": 5.23109664209187,
+      "stdout_sha256": "eeab76f4a5779413b6c5d28324cd82915c0893b4a9f92c8e5d16643dd4db90ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_after_sha256": "21d7759c1506cd5b4059674ae60351f9d0c7e9ee381b149b564b56540e2deff6"
+    },
+    {
+      "name": "1.0.157-arbitrary_precision",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/codec-control/1.0.157/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-supply-chain-06bb/codec-target/1.0.157-arbitrary_precision",
+        "--quiet",
+        "--features",
+        "json-arbitrary"
+      ],
+      "returncode": 0,
+      "elapsed_s": 5.372037201188505,
+      "stdout_sha256": "4fa5caf8699cfbef40fcf2a1db7d3371194171e090bcbbea2c4d10330431c663",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_after_sha256": "21d7759c1506cd5b4059674ae60351f9d0c7e9ee381b149b564b56540e2deff6"
+    }
+  ],
+  "automatic_retries": 0
+}

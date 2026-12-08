@@ -1,6 +1,7 @@
 //! Explicit bounded parallel data phase for independently pinned BEP52 chunks.
-//! Peer connection/metadata admission remains serial and bounded. Data frames
-//! then use nonblocking cursors under the single caller-owned session.
+//! Unix connection/metadata admission and data frames are interleaved with
+//! nonblocking cursors under one caller-owned session. Other targets retain
+//! bounded serial setup; their setup latency has not gained the Unix guarantee.
 
 use std::collections::VecDeque;
 
@@ -9,6 +10,8 @@ use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 
 mod staging;
 use staging::ChunkStaging;
+#[cfg(unix)]
+mod setup;
 
 pub const MAX_CELL_BEP52_PARALLEL_PEERS_V1: usize = 8;
 
@@ -145,10 +148,22 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
     )?;
     let (mut missing, mut report) = prepare_fetch(store, binding, peers, session)?;
     let mut active = Vec::new();
+    #[cfg(unix)]
+    let mut pending = if missing.is_empty() {
+        Vec::new()
+    } else {
+        setup::admit(binding, peers, local_peer_id, session)?
+    };
+    #[cfg(not(unix))]
     if !missing.is_empty() {
         for peer in peers {
             if session.refused_peer(*peer) {
                 continue;
+            }
+            // An admitted supplier can finish without opening every candidate.
+            // Exhausted owners with no admitted peer still fail in connection().
+            if !active.is_empty() && !session.has_connection_allowance() {
+                break;
             }
             session.connection()?;
             let connection = (|| {
@@ -178,12 +193,23 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             session.check(session.deadline())?;
         }
     }
-    let peak_active_peers = active.len();
+    let mut peak_active_peers = active.len();
     let mut peak_staged_payload_bytes = 0;
     let mut assigned = BTreeSet::new();
-    while !missing.is_empty() && !active.is_empty() {
+    while !missing.is_empty() {
         session.check(session.deadline())?;
         let mut progress = false;
+        #[cfg(unix)]
+        let setup_pending = {
+            progress |= setup::advance(&mut pending, &mut active, binding, session)?;
+            !pending.is_empty()
+        };
+        #[cfg(not(unix))]
+        let setup_pending = false;
+        peak_active_peers = peak_active_peers.max(active.len());
+        if active.is_empty() && !setup_pending {
+            break;
+        }
         let mut position = 0;
         while position < active.len() {
             let already_staged: usize = active
@@ -249,7 +275,11 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                     missing.contains(&chunk.sha256) && !peer.state.known_absent(index)
                 })
         });
-        if assigned.is_empty() && !active.iter().any(|peer| peer.state.choked) && !any_eligible {
+        if !setup_pending
+            && assigned.is_empty()
+            && !active.iter().any(|peer| peer.state.choked)
+            && !any_eligible
+        {
             break;
         }
         if !progress {
@@ -258,6 +288,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             std::thread::sleep(Duration::from_millis(1));
         }
     }
+    // Closing an unneeded pending peer does not refund its attempted connection
+    // or bytes. No worker or detached socket can outlive this operation.
+    #[cfg(unix)]
+    drop(pending);
     for peer in active {
         let _ = peer.stream.shutdown(Shutdown::Write);
     }

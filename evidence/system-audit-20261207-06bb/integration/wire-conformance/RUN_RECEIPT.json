@@ -1,0 +1,68 @@
+{
+  "schema": "hepta-wire-schema-audit-receipt-v1",
+  "host_alias": "rog",
+  "idempotency_key": "chain-hepta-wire-conformance-06bb-02",
+  "job_id": "1a25381e8aa-e37d-1a09d",
+  "request_digest": "887a9e348313ad9d08cc27baabf14dc5fcff2b5ffb9e05d221663453ebc1686a",
+  "terminal_status": "succeeded",
+  "files": [
+    {
+      "name": "RESULT.json",
+      "sha256": "6cee03a49168214f5aac5fb2de7dc437e5236f4dd8926d07cb0527b4b7484562",
+      "bytes": 3191
+    },
+    {
+      "name": "Cargo.lock",
+      "sha256": "ac5fe88a6897be472b62294e6815ba8ef81587ae2c050d1b7f31d4f216871877",
+      "bytes": 2680
+    },
+    {
+      "name": "RESOLVED_PACKAGES.json",
+      "sha256": "7f7a6c1df0baf34b9deef58622cef41f6676335725761146ca6b065eb4d6dcd1",
+      "bytes": 2958
+    },
+    {
+      "name": "mutation-red.stdout",
+      "sha256": "052cf798a90fbeba8b4e0d42df71eca616196bee1d2c98b3a2511099f54dea5a",
+      "bytes": 2221
+    },
+    {
+      "name": "mutation-red.stderr",
+      "sha256": "8fa6a6647edb73d02d6d57cfc0667b7f9f9b835a252849c6e9374b48efeddd6d",
+      "bytes": 562
+    },
+    {
+      "name": "original-green.stdout",
+      "sha256": "01f1526209dfedafb41ce68ccf43c2b0510991fda5c70dcd7fb87c003f14067b",
+      "bytes": 2899
+    },
+    {
+      "name": "original-green.stderr",
+      "sha256": "a15ae53a4f9fa0ecc7079e438ad0f73a059dea68007acb4e30d839ecb01eea60",
+      "bytes": 234
+    },
+    {
+      "name": "pin-itoa.stderr",
+      "sha256": "712e17a4f8dc7be9b5c6ce741ed15debadc95ba7035b53e9e9e924e64082e9aa",
+      "bytes": 37
+    },
+    {
+      "name": "pin-syn.stderr",
+      "sha256": "e6ba5c54d9025d62be3784869b6ea6587b07cae6f16fa2765588208823066a17",
+      "bytes": 104
+    },
+    {
+      "name": "pin-unicode-ident.stderr",
+      "sha256": "ed67997bdb630e8d6cb2bfbde58159b2b2f426ade1e09357ed94e33c19cdafb6",
+      "bytes": 115
+    },
+    {
+      "name": "pin-zmij.stderr",
+      "sha256": "a426cdbf90b1317d704c14511441781a8cee375d48da64c4f5d082820c6987df",
+      "bytes": 106
+    }
+  ],
+  "production_activation": false,
+  "full_daemon_run": false,
+  "node_run": false
+}

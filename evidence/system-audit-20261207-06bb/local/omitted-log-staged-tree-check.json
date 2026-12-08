@@ -1,0 +1,12 @@
+{
+  "schema": "trnm-committed-evidence-link-repair-check-v1",
+  "base_commit": "7dce51eedf64f30f902109743c1a51c783aee9c2",
+  "staged_original_log_count": 57,
+  "staged_original_log_bytes": 393285,
+  "checked_tracked_markdown": 32,
+  "checked_local_links": 160,
+  "missing_staged_tree_targets": [],
+  "accepts_untracked_local_exists_as_evidence": false,
+  "all_source_config_lock_test_plan_paths_unchanged": true,
+  "expected_next_gate": "Original check_repository and full repository-truth lane on the next complete frozen checkout"
+}

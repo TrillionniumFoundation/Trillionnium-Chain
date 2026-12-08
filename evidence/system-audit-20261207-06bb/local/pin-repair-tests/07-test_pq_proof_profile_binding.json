@@ -1,0 +1,28 @@
+{
+  "suite": "scripts/ci/test_pq_proof_profile_binding.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_proof_profile_binding.py"
+  ],
+  "source_scope": "dirty reviewed follow-up candidate on 34890752; whole final committed gate remains separate",
+  "exit_code": 1,
+  "started_unix_ns": 1796705168937183783,
+  "finished_unix_ns": 1796705169142212849,
+  "suite_sha256": "352e3d1cd72a394e3a9caa4bc14101d503a4bb8bbd02a6fdbff8466656e785c2",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "57240b5cea495191cdc8a69b6a9bfd7a21797818c53fcbde277de0c52185f628",
+  "ran_counts": [
+    "39"
+  ],
+  "stderr_tail": [
+    "  File \"/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py\", line 108, in read_regular",
+    "    raise SourceReadError(reason + relative) from error",
+    "pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 39 tests in 0.113s",
+    "",
+    "FAILED (errors=38)"
+  ]
+}

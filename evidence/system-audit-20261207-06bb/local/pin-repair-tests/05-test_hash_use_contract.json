@@ -1,0 +1,23 @@
+{
+  "suite": "scripts/ci/test_hash_use_contract.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_hash_use_contract.py"
+  ],
+  "source_scope": "dirty reviewed metadata repair on 34890752; no final-commit qualification",
+  "exit_code": 0,
+  "started_unix_ns": 1796704517120739298,
+  "finished_unix_ns": 1796704517352625925,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "703037cb9b54b6e50ac65ebff25bb0779a187836b7da75e4c4a29f7a76457bf8",
+  "ran_counts": [
+    "33"
+  ],
+  "stderr_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 33 tests in 0.123s",
+    "",
+    "OK"
+  ]
+}

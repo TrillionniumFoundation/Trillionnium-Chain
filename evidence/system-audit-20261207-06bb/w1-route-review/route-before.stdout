@@ -1,0 +1,19 @@
+{
+  "error": "frozen source roster/pin changed; a new source map is required",
+  "qualification": {
+    "complete_noninteractive_security_bits": null,
+    "concrete_primitive_security_qualified": false,
+    "consensus_admission": false,
+    "fiat_shamir_knowledge_soundness_qualified": false,
+    "lifecycle_security_bits": null,
+    "lifetime_adversary_budget_established": false,
+    "production_qualified": false,
+    "quantum_extractor_qualified": false,
+    "quantum_security_bits": null,
+    "recursive_composition_qualified": false,
+    "status": "HOLD_NO_GO"
+  },
+  "schema": "TRNM-W1-STARK-ROUTE-AUDIT1",
+  "source_mapping_reproduced": false,
+  "status": "INPUT_REJECTED"
+}

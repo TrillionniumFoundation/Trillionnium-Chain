@@ -1,0 +1,25 @@
+{
+  "suite": "scripts/ci/test_w1_p3_sampling_audit.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_w1_p3_sampling_audit.py"
+  ],
+  "source_scope": "dirty reviewed follow-up candidate on 34890752; original missing sparse inputs restored at exact committed bytes; whole final gate remains separate",
+  "exit_code": 0,
+  "started_unix_ns": 1796705247026535956,
+  "finished_unix_ns": 1796705247459069427,
+  "suite_sha256": "99563d3f455693693020fd9a53865fb6556aa44916c08d7b99c21b8e12b3fa3e",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "0391bb5dfa3d4414d7054486a4342e771b2d164cd6e6d3889642de8d6b4c9388",
+  "ran_counts": [
+    "13"
+  ],
+  "stderr_tail": [
+    ".............",
+    "----------------------------------------------------------------------",
+    "Ran 13 tests in 0.369s",
+    "",
+    "OK"
+  ]
+}

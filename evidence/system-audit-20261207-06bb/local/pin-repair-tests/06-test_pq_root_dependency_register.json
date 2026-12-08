@@ -1,0 +1,30 @@
+{
+  "suite": "scripts/ci/test_pq_root_dependency_register.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_root_dependency_register.py"
+  ],
+  "source_scope": "dirty reviewed metadata repair on 34890752; no final-commit qualification",
+  "base_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "exit_code": 0,
+  "started_unix_ns": 1796704849878400901,
+  "finished_unix_ns": 1796704850294753021,
+  "source_sha256": {
+    "scripts/ci/test_pq_root_dependency_register.py": "8479f122f21cb49f85b90cd9303a478df712bc281d7cc9f92abaf9986ee390ba",
+    "scripts/ci/pq_root_dependency_register.py": "4b98735a37250728a2b72af620e2b3bc936b5da6be50eb168fa12ee37c0680b0",
+    "config/pon/pq-root-dependency-register-v3.json": "5aedc7c338b9ab647d870857cb6e6821c92f985c2af79a83e3366182f18f7571"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "f0ae5e2a77a0956470de684b8773219285d04f3a23884c9dcf6650ec1aef5c07",
+  "ran_counts": [
+    "52"
+  ],
+  "stderr_tail": [
+    "....................................................",
+    "----------------------------------------------------------------------",
+    "Ran 52 tests in 0.331s",
+    "",
+    "OK"
+  ]
+}

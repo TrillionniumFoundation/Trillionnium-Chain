@@ -1,0 +1,159 @@
+{
+  "tool_release": "https://github.com/rustsec/rustsec/releases/tag/cargo-audit/v0.23.0",
+  "tool_release_tag": "cargo-audit/v0.23.0",
+  "asset": "cargo-audit-x86_64-unknown-linux-musl-v0.23.0.tgz",
+  "asset_sha256": "4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811",
+  "binary_sha256": "ae133cc7bdfc6d61d1f9d000da3259423f1a232e6275e9ade45b4b4c67207b64",
+  "version": "cargo-audit 0.23.0",
+  "advisory_commit": "b5747e8b3a855e37e7667a550df07110e553de13",
+  "advisory_tree": "7ac5ac3d8535889fd9f67bb7b78016c7fb53585f",
+  "advisory_commit_time": "2026-12-07T23:07:28+01:00",
+  "inputs": {
+    "latest/tests/fuzz/Cargo.lock": {
+      "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13"
+    },
+    "latest/trillionnium/Cargo.lock": {
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+    },
+    "main/tests/fuzz/Cargo.lock": {
+      "sha256": "4d65ac684939fa9f5be14fbcedb019ea0a38498bd1662078fcb316be5f9e2867"
+    },
+    "main/trillionnium/Cargo.lock": {
+      "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    }
+  },
+  "observations": [
+    {
+      "label": "audit-version",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "099b5e31c557b0bcbf0fc8152869301670c0fac7bf23306539fb83030a46ec54",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-help",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b59d9787a90fecc0c1b349ba2d46bae8701158f6801c226eb77ddce2e6958684",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "db-init",
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "/home/qq/chain-supply-chain-06bb/advisory-db"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "21e3afa0735a7e3ac43c3d4da98dc560564f6e1d10adfdf12fa176d150896969",
+      "stderr_sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+    },
+    {
+      "label": "db-origin",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/RustSec/advisory-db"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "db-fetch",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "fetch",
+        "--depth",
+        "1",
+        "origin",
+        "b5747e8b3a855e37e7667a550df07110e553de13"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e67d5a1ad1d471674112e77041549f45ff39ae67d4ac10d3165a72d63e5d89df"
+    },
+    {
+      "label": "db-checkout",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f7c29359abef439c330cd17ec7f625def75d3564d3654f5ed507995a62380bf9"
+    },
+    {
+      "label": "db-commit",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ec6e9b6e97f537355c24c5745f4778e96ea02281f6d840517a4d7aa5805d6def",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "db-tree",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "57da1d31a6a14bcec4e690a9ca96633b0e0806314357cc57343c17467b9ebd2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "db-status",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "db-time",
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "show",
+        "-s",
+        "--format=%cI",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d09d7064952708f433aabbd3c6e9e1b93b1857e2e64df3c7cb3fec075f72bc07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Official scratch-only prebuilt tool; no global installation or source compilation; four immutable exact lock inputs"
+}

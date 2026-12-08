@@ -1,0 +1,41 @@
+serde_json v1.0.157 features=[default,std]
+├── serde_json feature "default"
+│   ├── trnm-crypto-primitives v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-crypto-primitives) features=[default,pq-native-openssl]
+│   │   ├── trnm-crypto-primitives feature "default" (command-line)
+│   │   │   ├── trnm-data-availability v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-data-availability) features=[default]
+│   │   │   │   └── trnm-data-availability feature "default" (command-line)
+│   │   │   │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3]
+│   │   │   │           ├── trnm-pon-node feature "default" (command-line)
+│   │   │   │           ├── trnm-pon-node feature "pq-native-openssl" (command-line)
+│   │   │   │           │   └── trnm-pon-node feature "pq-root-v3" (command-line)
+│   │   │   │           └── trnm-pon-node feature "pq-root-v3" (command-line)
+│   │   │   ├── trnm-mvcc-fee v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-mvcc-fee) features=[default,pq-native-openssl]
+│   │   │   │   ├── trnm-mvcc-fee feature "default" (command-line)
+│   │   │   │   │   └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   │   │   │   └── trnm-mvcc-fee feature "pq-native-openssl" (command-line)
+│   │   │   │       └── trnm-pon-node feature "pq-native-openssl" (command-line) (*)
+│   │   │   ├── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   │   │   ├── trnm-release-bundle v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-release-bundle) features=[default,pq-root-v3]
+│   │   │   │   ├── trnm-release-bundle feature "default" (command-line)
+│   │   │   │   │   └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   │   │   │   └── trnm-release-bundle feature "pq-root-v3" (command-line)
+│   │   │   │       └── trnm-pon-node feature "pq-root-v3" (command-line)
+│   │   │   └── trnm-research-protocol v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-research-protocol) features=[]
+│   │   │       └── trnm-research-protocol feature "default" (command-line)
+│   │   └── trnm-crypto-primitives feature "pq-native-openssl" (command-line)
+│   │       ├── trnm-mvcc-fee feature "pq-native-openssl" (command-line) (*)
+│   │       ├── trnm-pon-node feature "pq-native-openssl" (command-line) (*)
+│   │       └── trnm-release-bundle feature "pq-root-v3" (command-line) (*)
+│   ├── trnm-data-availability v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-data-availability) features=[default] (*)
+│   ├── trnm-mvcc-fee v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-mvcc-fee) features=[default,pq-native-openssl] (*)
+│   ├── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   ├── trnm-service-settlement v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-service-settlement) features=[default]
+│   │   └── trnm-service-settlement feature "default" (command-line)
+│   │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   ├── trnm-sqlite-io-boundary v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-sqlite-io-boundary) features=[]
+│   │   └── trnm-sqlite-io-boundary feature "default" (command-line)
+│   │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default,pq-native-openssl,pq-root-v3] (*)
+│   └── trnm-worker-agent v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-worker-agent) features=[]
+│       └── trnm-worker-agent feature "default" (command-line)
+└── serde_json feature "std"
+    └── serde_json feature "default" (*)

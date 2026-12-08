@@ -1,0 +1,73 @@
+{
+  "scope": "independent byte/archive metadata review only; original failed diagnostic not re-executed/promoted; final Git rename still requires explicit staging and freeze",
+  "rename_receipt_sha256": "75622d8055d25d24dd55754e2984f0cda140183fb3741662b6237dbdf51ef97a",
+  "originals": [
+    {
+      "commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "archive": {
+    "path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "original_live_path_absent": true,
+  "original_metadata": [
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/wrappers/metadata-diagnostic-v1.py",
+      "read_mode": "unchanged-HEAD-object-for-sparse-omission-not-live-file-inspection",
+      "recorded_original_git_blob": "b811058987377e97fce2259280bb2adc3b97e7ad",
+      "observed_git_blob": "b811058987377e97fce2259280bb2adc3b97e7ad",
+      "source_bytes_unchanged_from_3489": true,
+      "matches_recorded_identity": true
+    },
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic-receipt.json",
+      "read_mode": "unchanged-HEAD-object-for-sparse-omission-not-live-file-inspection",
+      "recorded_original_git_blob": "139c09f7770961904727e030f0f1d4cc83c8ef9c",
+      "observed_git_blob": "139c09f7770961904727e030f0f1d4cc83c8ef9c",
+      "source_bytes_unchanged_from_3489": true,
+      "matches_recorded_identity": true
+    },
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/raw-logs.json",
+      "read_mode": "unchanged-HEAD-object-for-sparse-omission-not-live-file-inspection",
+      "recorded_original_git_blob": "743d8d18ed6fb706bc862bb1b0a325437f184e24",
+      "observed_git_blob": "743d8d18ed6fb706bc862bb1b0a325437f184e24",
+      "source_bytes_unchanged_from_3489": true,
+      "matches_recorded_identity": true
+    },
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/README.md",
+      "read_mode": "unchanged-HEAD-object-for-sparse-omission-not-live-file-inspection",
+      "recorded_original_git_blob": "e6e8a6d8f7a43a35dd9d0c198d7b82cc2e667de9",
+      "observed_git_blob": "e6e8a6d8f7a43a35dd9d0c198d7b82cc2e667de9",
+      "source_bytes_unchanged_from_3489": true,
+      "matches_recorded_identity": true
+    }
+  ],
+  "old_index_entry": "",
+  "new_index_entry": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tevidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout\n",
+  "git_rename_frozen": false,
+  "qualification_granted": false,
+  "prior_capture_failure": {
+    "operation": "write independent JSON receipt",
+    "errno": 28,
+    "message": "No space left on device",
+    "preserved_partial": "empty-output-archive-independent-review.attempt01.partial",
+    "partial_bytes": 0,
+    "partial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recovery": "clean owned main reference worktree sparse-checkout dropped trillionnium working copies only; Git objects and all evidence retained"
+  },
+  "archive_and_metadata_bytes_passed": true
+}

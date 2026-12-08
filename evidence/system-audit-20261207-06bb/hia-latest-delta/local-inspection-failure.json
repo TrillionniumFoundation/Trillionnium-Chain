@@ -1,0 +1,11 @@
+{
+  "schema": "trnm-hia-local-inspection-failure-v1",
+  "scope": "Local auxiliary metadata inspection, not a native build or HIA test",
+  "command_session": 75764,
+  "exit_code": 1,
+  "observed_prefix": "Both immutable Cargo.lock reads succeeded and printed matching SHA-256 plus serde_json 1.0.149 before the later diagnostic failed.",
+  "error": "KeyError: 'filename'",
+  "cause": "The locally normalized compare manifest uses path; an optional display query attempted the original API field filename.",
+  "correction": "A separate corrected read-only query used path, verified zero changed trillionnium/ paths, saved both lock identity and the unchanged raw lock, and preserved this initial failure.",
+  "no_native_qualification_inferred": true
+}

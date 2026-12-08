@@ -476,6 +476,10 @@ fn checked_label_plan(
 
 /// Metadata-only validation before a panel commitment or target Intent.
 /// This constructs no prediction and performs no model calculation.
+#[allow(
+    dead_code,
+    reason = "Only the retained target calls this helper; the standalone grading and process examples share the module."
+)]
 pub(crate) fn validate_retained_labels(
     identity: &AdmittedPanelIdentity,
     plan_raw: &[u8],
@@ -501,6 +505,10 @@ pub struct RetainedGradeCounts {
     old_parent_successes_preserved: bool,
 }
 impl GradeObservation {
+    #[allow(
+        dead_code,
+        reason = "Only the retained target calls this helper; the standalone grading and process examples share the module."
+    )]
     pub(crate) fn retained_counts(self) -> RetainedGradeCounts {
         RetainedGradeCounts {
             future: self.future,

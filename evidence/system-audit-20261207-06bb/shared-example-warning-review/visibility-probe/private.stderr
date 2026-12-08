@@ -1,0 +1,17 @@
+error: function `only_owner` is never used
+ --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private.rs:1:28
+  |
+1 | mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }
+  |                            ^^^^^^^^^^
+  |
+  = note: `-D dead-code` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: struct `Count` is never constructed
+ --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private.rs:1:73
+  |
+1 | mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }
+  |                                                                         ^^^^^
+
+error: aborting due to 2 previous errors
+

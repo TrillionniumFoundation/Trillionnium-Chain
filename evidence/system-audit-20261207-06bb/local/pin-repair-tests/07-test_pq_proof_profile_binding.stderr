@@ -1,0 +1,707 @@
+E..EEEEEEEEE.EEE.E...EEEEE..EEE.EEEE.EEEEEEEEEEEE
+======================================================================
+ERROR: test_actual_selected_profile_is_bound_without_security_promotion (__main__.ProofProfileBindingTests.test_actual_selected_profile_is_bound_without_security_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 57, in test_actual_selected_profile_is_bound_without_security_promotion
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_boolean_is_not_an_input_byte_count (__main__.ProofProfileBindingTests.test_boolean_is_not_an_input_byte_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 393, in test_boolean_is_not_an_input_byte_count
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_candidate_can_require_one_exact_profile_descriptor (__main__.ProofProfileBindingTests.test_candidate_can_require_one_exact_profile_descriptor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 367, in test_candidate_can_require_one_exact_profile_descriptor
+    first = binding.inspect(ROOT)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_control_tree_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 181, in test_changed_declared_audit_helper_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_profile_source_map.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 181, in test_changed_declared_audit_helper_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_fri_transcript_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 181, in test_changed_declared_audit_helper_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_changed_guest_pin_is_refused (__main__.ProofProfileBindingTests.test_changed_guest_pin_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 289, in test_changed_guest_pin_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_cli_preserves_historical_diagnostic_but_refuses_current_use (__main__.ProofProfileBindingTests.test_cli_preserves_historical_diagnostic_but_refuses_current_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 135, in test_cli_preserves_historical_diagnostic_but_refuses_current_use
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_composed_current_mapping_has_one_fixed_identity_and_no_approval (__main__.ProofProfileBindingTests.test_composed_current_mapping_has_one_fixed_identity_and_no_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 92, in test_composed_current_mapping_has_one_fixed_identity_and_no_approval
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_declared_audit_helpers_are_observed_without_changing_profile_identity (__main__.ProofProfileBindingTests.test_declared_audit_helpers_are_observed_without_changing_profile_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 162, in test_declared_audit_helpers_are_observed_without_changing_profile_identity
+    result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_duplicate_selected_profile_key_is_refused (__main__.ProofProfileBindingTests.test_duplicate_selected_profile_key_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 401, in test_duplicate_selected_profile_key_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_excluded_profile_must_keep_its_actual_source_identifier (__main__.ProofProfileBindingTests.test_excluded_profile_must_keep_its_actual_source_identifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 338, in test_excluded_profile_must_keep_its_actual_source_identifier
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_expected_v1_guest_cannot_replace_v2_identity (__main__.ProofProfileBindingTests.test_expected_v1_guest_cannot_replace_v2_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 324, in test_expected_v1_guest_cannot_replace_v2_identity
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_grown_mapping_retains_the_exact_original_byte_bound (__main__.ProofProfileBindingTests.test_grown_mapping_retains_the_exact_original_byte_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 296, in test_grown_mapping_retains_the_exact_original_byte_bound
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_control_tree_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 173, in test_missing_declared_audit_helper_has_no_fallback
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_profile_source_map.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 173, in test_missing_declared_audit_helper_has_no_fallback
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_fri_transcript_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 173, in test_missing_declared_audit_helper_has_no_fallback
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_missing_saved_receipt_has_no_source_or_git_fallback (__main__.ProofProfileBindingTests.test_missing_saved_receipt_has_no_source_or_git_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 332, in test_missing_saved_receipt_has_no_source_or_git_fallback
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_missing_security_register_cannot_fall_back_to_historical_binding (__main__.ProofProfileBindingTests.test_missing_security_register_cannot_fall_back_to_historical_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 113, in test_missing_security_register_cannot_fall_back_to_historical_binding
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_native_system_experiment_is_reported_as_not_covering_risc0 (__main__.ProofProfileBindingTests.test_native_system_experiment_is_reported_as_not_covering_risc0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 151, in test_native_system_experiment_is_reported_as_not_covering_risc0
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_numeric_native_bounds_do_not_become_risc0_bounds (__main__.ProofProfileBindingTests.test_numeric_native_bounds_do_not_become_risc0_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 250, in test_numeric_native_bounds_do_not_become_risc0_bounds
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_omitting_succinct_from_upstream_withdrawal_is_refused (__main__.ProofProfileBindingTests.test_omitting_succinct_from_upstream_withdrawal_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 119, in test_omitting_succinct_from_upstream_withdrawal_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions (__main__.ProofProfileBindingTests.test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 199, in test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_paper_metadata_does_not_verify_revision_equivalence (__main__.ProofProfileBindingTests.test_paper_metadata_does_not_verify_revision_equivalence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 346, in test_paper_metadata_does_not_verify_revision_equivalence
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_reused_v1_library_does_not_replace_the_v2_entry_image (__main__.ProofProfileBindingTests.test_reused_v1_library_does_not_replace_the_v2_entry_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 212, in test_reused_v1_library_does_not_replace_the_v2_entry_image
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_same_length_mapping_substitution_is_refused (__main__.ProofProfileBindingTests.test_same_length_mapping_substitution_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 312, in test_same_length_mapping_substitution_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_self_approving_the_historical_profile_cannot_reinstate_it (__main__.ProofProfileBindingTests.test_self_approving_the_historical_profile_cannot_reinstate_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 127, in test_self_approving_the_historical_profile_cannot_reinstate_it
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_shrunken_mapping_is_refused_without_a_pin_refresh (__main__.ProofProfileBindingTests.test_shrunken_mapping_is_refused_without_a_pin_refresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 303, in test_shrunken_mapping_is_refused_without_a_pin_refresh
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_truncated_recorded_snapshot_has_a_structured_reader_error (__main__.ProofProfileBindingTests.test_truncated_recorded_snapshot_has_a_structured_reader_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 411, in test_truncated_recorded_snapshot_has_a_structured_reader_error
+    raw = (ROOT / self.mapping['upstream_snapshot']['path']).read_bytes()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz'
+
+======================================================================
+ERROR: test_unknown_activation_field_is_refused (__main__.ProofProfileBindingTests.test_unknown_activation_field_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 359, in test_unknown_activation_field_is_refused
+    root = self.checkout()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 49, in checkout
+    shutil.copyfile(ROOT / path, target)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-full-v2-20261105/proof-result.json'
+
+======================================================================
+ERROR: test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes (__main__.ProofProfileBindingTests.test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 97, in test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='0000000000000000000000000000000000000000000000000000000000000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='89e80683454b5b5e0152c0454602f0cf631e88ab1da62aaac18a350391fdaf69')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='fe1a4857ed68738cfa126fb7d63657f62fdf916fd5c424db5b16fe317db3a7c3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 64, in read_regular
+    expected = os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'proof-result.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_proof_profile_binding.py", line 386, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 254, in inspect
+    inputs[row['path']] = pinned(root, row, observations)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_proof_profile_binding.py", line 90, in pinned
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/proof-result.json
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.113s
+
+FAILED (errors=38)

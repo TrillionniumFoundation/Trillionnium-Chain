@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/ci/test_w1_upstream_security.py"
+  ],
+  "exit_code": 0,
+  "wall_ns": 292688092,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "1922fc05741523e7201757c6c8157ca823dc684a8da84fbf0b5dc11b2bd9f910"
+}

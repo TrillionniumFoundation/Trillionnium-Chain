@@ -1,0 +1,203 @@
+{
+  "claims": {
+    "all_forged_traces_rejected": true,
+    "native_node_executed": false,
+    "native_performance_qualified": false,
+    "post_quantum_qualified": false,
+    "production_qualified": false,
+    "same_task_unique_products": 1,
+    "wan_executed": false,
+    "work_hardness_qualified": false
+  },
+  "forged_trace_probe": [
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 151094,
+      "full_rejection_cpu_ns": 122080472,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 1,
+      "precheck_cpu_ns": 3698586,
+      "proof_sha256": "a270480ba32a1ce37a29e904c2547c3e36ab6c735bab7193d92e10cbccd7a98c",
+      "sample": 0,
+      "ticket": "14257762b84a011c07f2d05c3e401f4df499997720f0e1b3f5f16887a8d47c26",
+      "trace": "f8c2a128a2f7e974da2e8d50d6bce2d3e30c494762708b86bc39e0202b33c73f",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 18087,
+      "full_rejection_cpu_ns": 129418987,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 1,
+      "precheck_cpu_ns": 1044362,
+      "proof_sha256": "314ca6bbc49634371fc52539e5c7c4e381d40ce0c71c4e59506154dbe1536c38",
+      "sample": 1,
+      "ticket": "2942c63157c46d88733bccbb1dbe9d823f2ddbc251b1f534223d704205cc7338",
+      "trace": "091cb0648326fe73096c9a44708d58c0ac56d9f3d1e32c8fe0a83b38ab556ea3",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 18077,
+      "full_rejection_cpu_ns": 119419716,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 1,
+      "precheck_cpu_ns": 3034580,
+      "proof_sha256": "6de80362896b73718cb5fd107f1fc7981f473b7eb475b4c1d7a5bb10fa24fd2b",
+      "sample": 2,
+      "ticket": "7b7c98fcd184107ff743d4fdeea3dbb260592e740775dabf5042493f6e09ce6a",
+      "trace": "2e58e60e669daae391ef054e234ca7cffba2d39fb84dfa97c8c0eb70cde3243c",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 22574,
+      "full_rejection_cpu_ns": 132157612,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 2,
+      "precheck_cpu_ns": 1109589,
+      "proof_sha256": "e6daab6dc52e200c774b988d76f67cf853f8f6646d717f313d80030ee03867a9",
+      "sample": 3,
+      "ticket": "2f822f8b6e7bf8dcd24d2d6dbd86d878883926fd0705081473884b609ba9a331",
+      "trace": "49031b942e8c276e8f68a3c9003e0b4a82ec808d91ba38990d3bc1623ac44647",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 19479,
+      "full_rejection_cpu_ns": 104480424,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 1,
+      "precheck_cpu_ns": 1609642,
+      "proof_sha256": "55152b3e54c01ef963bed206ec88eb44b30f50f58f1aef32b515f01658beb0d8",
+      "sample": 4,
+      "ticket": "558190b607d09be7fe4a09751a3906d3bdfb1ca780a737778cdb23045a08e43e",
+      "trace": "d6d64fbdc2f373c6c127e35e32aee460611998a174ce4a408b0725aa339cf3a9",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 25248,
+      "full_rejection_cpu_ns": 118649321,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 4,
+      "precheck_cpu_ns": 2298516,
+      "proof_sha256": "8adb34e3ded15b0b36bb73ea096246f8355a95fcbc800e850adcd3a307ea7bd8",
+      "sample": 5,
+      "ticket": "060b96f69c041abf9204cba2e0177264d472fb92b7877e2204b2dd92dd768db8",
+      "trace": "ea55021d54bf469567843a1cd8d21835fae69f6e6692302fc56fbcbbde180be8",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 20580,
+      "full_rejection_cpu_ns": 98530492,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 2,
+      "precheck_cpu_ns": 1063330,
+      "proof_sha256": "5a4784c7bc674a93dde505ef181b0bf8fd87a4eed4b462a527a8230d7a3fb86e",
+      "sample": 6,
+      "ticket": "07536288e799633b31cf5aa71529e5711e80e7ded1f8dca7e34385562a7071c3",
+      "trace": "02b570a5f84ea72d429385eec8c6c2000186a1fe54a12ec2164a5aa9704d251a",
+      "trace_generation_used": false
+    },
+    {
+      "cheap_filter_passed": true,
+      "construction_cpu_ns": 18898,
+      "full_rejection_cpu_ns": 113963777,
+      "full_result": "TRANSCRIPT",
+      "hash_trials": 1,
+      "precheck_cpu_ns": 1038233,
+      "proof_sha256": "2b2e730dd39c228494fdc821ad0c79ace9f2bb79296a54fa2edde3a1f708d801",
+      "sample": 7,
+      "ticket": "736b4b8101619268b3186241b7fa1ec44ab7d628818caa00a4ebdcfd8c224092",
+      "trace": "b4e5fb62b830240a26ff1aba31c53af7ca5a4a3d78a2c56d489340b88ef29b2e",
+      "trace_generation_used": false
+    }
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "proof_bytes": 49188,
+  "python": "3.12.16",
+  "same_task_fresh_challenges": [
+    {
+      "challenge": "32ad74260b02238c43e532f54bd6791d8f96c1dd2f76fb9e6e24acd379d64165",
+      "product_sha256": "d8b5853e8f0e07d3399a9c8c5daa339713eae9b7b5e6a0f079ca18b871e0629b",
+      "trace": "6d7bc7af74ae99b14b92383f488eb3ae5458c763a66cbbc44ece8271bc920c2a"
+    },
+    {
+      "challenge": "578e167191a85a55717a7cda7b1a07885ce9c1f7e49352335e790941f4871b86",
+      "product_sha256": "d8b5853e8f0e07d3399a9c8c5daa339713eae9b7b5e6a0f079ca18b871e0629b",
+      "trace": "78c9776f917a738894d7de1753b1f1ec9556b8a6ddaec9c57d393af76c97313a"
+    },
+    {
+      "challenge": "6e075c978bdad816faa455029e4cb6ab93312c27ff321a2028005ec03e3d0159",
+      "product_sha256": "d8b5853e8f0e07d3399a9c8c5daa339713eae9b7b5e6a0f079ca18b871e0629b",
+      "trace": "3541aedadf494d777d05a4f2ead64757aecaec3b9a70b2aa30db4f7cb65232e9"
+    },
+    {
+      "challenge": "d4d3782cec01a1445f6b4ccd92f259046266cea549ee3c73fd43c7ad01fe77c3",
+      "product_sha256": "d8b5853e8f0e07d3399a9c8c5daa339713eae9b7b5e6a0f079ca18b871e0629b",
+      "trace": "e385f2ecaf7c7acad1154164af82b4807fcdebcae7e83216dc942e7396528b1c"
+    }
+  ],
+  "schema": "trnm-consensus-readonly-audit-20261207-v1",
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "source_sha256_after": {
+    "config/pon/pq128-lifetime-composition-current-v3.json": "f10a1e7d75c45c7e0ce7d989827c163c54b2e7951fd3e9e42e836978be37a970",
+    "config/pon/w1-qrom-implementation-current-v2.json": "b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1",
+    "config/pon/w1-upstream-security-v1.json": "7962bb5ef0966fb75357a4479b76cbf29b0a4a2da1cf90f5056bb92f2b8c680d",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/native_consensus_reference_v1.py": "eddea7293209cc018f10131b0ec1aa29cfbe2bc44a5cb0992a7a76ffcce0ebdb",
+    "formal/pon-nakamoto-v1/test_native_consensus_reference_v1.py": "434e283e7a5de6559ea7dcb65f6396308dd77670277d3b3646e00bac47c56a7e",
+    "formal/pon-nakamoto-v1/test_work_precheck.py": "6b27cc04c531fbbd40b8c8db1e92a68ab03855e8ac25a312a052543da8c041bf",
+    "formal/pon-nakamoto-v1/work_oracle.py": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+  },
+  "source_sha256_before": {
+    "config/pon/pq128-lifetime-composition-current-v3.json": "f10a1e7d75c45c7e0ce7d989827c163c54b2e7951fd3e9e42e836978be37a970",
+    "config/pon/w1-qrom-implementation-current-v2.json": "b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1",
+    "config/pon/w1-upstream-security-v1.json": "7962bb5ef0966fb75357a4479b76cbf29b0a4a2da1cf90f5056bb92f2b8c680d",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/native_consensus_reference_v1.py": "eddea7293209cc018f10131b0ec1aa29cfbe2bc44a5cb0992a7a76ffcce0ebdb",
+    "formal/pon-nakamoto-v1/test_native_consensus_reference_v1.py": "434e283e7a5de6559ea7dcb65f6396308dd77670277d3b3646e00bac47c56a7e",
+    "formal/pon-nakamoto-v1/test_work_precheck.py": "6b27cc04c531fbbd40b8c8db1e92a68ab03855e8ac25a312a052543da8c041bf",
+    "formal/pon-nakamoto-v1/work_oracle.py": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+  },
+  "target": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "task": "6a57fbb5fa9d4d7d24f3cd40b173a4cd024dbcd647ace6c007047d9ef716cb21",
+  "test_suites": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_work_precheck"
+      ],
+      "cwd": "formal/pon-nakamoto-v1",
+      "elapsed_ns": 1277694635,
+      "exit_code": 0,
+      "stderr_sha256": "65226e57d219039e95059488160b57f985a5f203b0aeaf8a25ed26f58ce17026",
+      "stdout_sha256": "f317b292b2b39d750b1bc890ef0f59139137d2de76b97e0d86e72c8ccbf9a07b"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_native_consensus_reference_v1"
+      ],
+      "cwd": "formal/pon-nakamoto-v1",
+      "elapsed_ns": 82582526,
+      "exit_code": 0,
+      "stderr_sha256": "578ee740eda3f1b9476b9ac597782891b219a8fbc4c98cef0c6eff43ff0abfc9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

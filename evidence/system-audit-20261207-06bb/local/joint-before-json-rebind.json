@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "--check"
+  ],
+  "exit_code": 2,
+  "elapsed_seconds": 0.0732905299992126,
+  "stdout_sha256": "4053ee710d64fb9e1217d6456d791104fef6827a292d35671136a72052b36f07",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Original current-source guards after reviewed serde_json lock change, before declared pin propagation; no flags or guards changed."
+}

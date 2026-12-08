@@ -1,0 +1,22 @@
+{
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "upstream_suite_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_w1_upstream_security.py",
+    "-v"
+  ],
+  "upstream_suite_exit": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "732464d89de5455512f396dc52f056080c870362833f032dd73139158ae6c5b0",
+  "w1_guard_actual_refusal_stage": "missing archived succinct.bin before upstream eligibility decision",
+  "exit_code_2_alone_does_not_prove_upstream_policy_executed": true,
+  "local_checkout_materialization_limitation": true,
+  "historical_proof_reverified": false
+}

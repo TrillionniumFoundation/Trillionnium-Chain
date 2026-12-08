@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_branch_time_daa_v1.TemporalRuleTests.test_monotone_compressed_schedule_remains_possible_not_security_proof",
+    "test_branch_time_daa_v1.PeriodicCompressionRegressionTests.test_strictly_increasing_legacy_branch_reaches_793_with_positive_spans",
+    "test_branch_time_daa_v1.PeriodicCompressionRegressionTests.test_compressed_legacy_replay_preserves_credit_and_current_clock_refusal",
+    "test_joint_consensus_boundaries.CostAndWeightCounterexamples.test_quantum_relative_credit_amplification_is_exact_but_conditional",
+    "test_joint_consensus_boundaries.CostAndWeightCounterexamples.test_sqrt_per_block_scoring_changes_classical_cost_order"
+  ],
+  "cwd": "/workspace/scratch/06bb2df7942e/chain-consensus/formal/pon-nakamoto-v1",
+  "elapsed_seconds": 0.2043603809997876,
+  "returncode": 0,
+  "stderr_sha256": "c73fc5d4b6d9f42309ab17bda5f889eed05b6c2e2d83f6aeb348647416b16698",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timeout_seconds": 30
+}

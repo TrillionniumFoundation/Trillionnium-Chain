@@ -1,0 +1,25 @@
+{
+  "suite": "scripts/ci/test_pq_chain_claim_guard.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_chain_claim_guard.py"
+  ],
+  "source_scope": "dirty reviewed follow-up candidate on 34890752; whole final committed gate remains separate",
+  "exit_code": 0,
+  "started_unix_ns": 1796705168937850684,
+  "finished_unix_ns": 1796705169461558556,
+  "suite_sha256": "d7d5b4a1982de7151384567e509f0a96ac20945592e6be9f45491e4a63ab42e9",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bac9095306c5094ddda0a0c1c003e25d4411b3419fa5094b650def03b3fba595",
+  "ran_counts": [
+    "57"
+  ],
+  "stderr_tail": [
+    ".........................................................",
+    "----------------------------------------------------------------------",
+    "Ran 57 tests in 0.385s",
+    "",
+    "OK"
+  ]
+}

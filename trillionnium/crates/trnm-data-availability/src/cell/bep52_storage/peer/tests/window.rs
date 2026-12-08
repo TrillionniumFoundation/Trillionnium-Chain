@@ -2,6 +2,8 @@
 use super::*;
 
 mod parallel_controls;
+#[cfg(unix)]
+mod parallel_setup_controls;
 
 fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {
     CellBep52StorageRequestWindowV1::new(maximum).unwrap()

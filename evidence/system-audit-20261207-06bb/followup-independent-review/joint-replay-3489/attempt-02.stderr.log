@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 22, in <module>
+    from fixed_probability_contract import ContractError, audit_contract
+  File "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/fixed_probability_contract.py", line 17, in <module>
+    import mandatory_units_relation as mu
+  File "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/mandatory_units_relation.py", line 17, in <module>
+    from contract_wire import H as w1_hash
+  File "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/contract_wire.py", line 18, in <module>
+    SCHEMA=read_config('config/pon/ledger-v1.json')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/contract_wire.py", line 17, in read_config
+    return json.loads((ROOT/path).read_text(),object_pairs_hook=unique)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/config/pon/ledger-v1.json'

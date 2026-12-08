@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/pq_root_dependency_register.py"
+  ],
+  "exit_code": 2,
+  "elapsed_seconds": 0.04551646100117068,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "692fda2c0a5be015eb8138fdec2c67fcab47265f3129f77b61966a239f012a99",
+  "scope": "Original current-source guards after reviewed serde_json lock change, before declared pin propagation; no flags or guards changed."
+}

@@ -1,0 +1,16 @@
+..........................F.........................
+======================================================================
+FAIL: test_all_declared_actual_bytes_match_without_security_or_commit_attestation (__main__.ReviewedSourceTests.test_all_declared_actual_bytes_match_without_security_or_commit_attestation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-audit/scripts/ci/test_pq_root_dependency_register.py", line 541, in test_all_declared_actual_bytes_match_without_security_or_commit_attestation
+    self.assertEqual(report["declared_source_snapshot_sha256"],
+AssertionError: '59c66e42d409ed49d4cab914835325354ab87ef669ce333ed5f0eb85e71278a2' != 'ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7'
+- 59c66e42d409ed49d4cab914835325354ab87ef669ce333ed5f0eb85e71278a2
++ ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7
+
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.431s
+
+FAILED (failures=1)

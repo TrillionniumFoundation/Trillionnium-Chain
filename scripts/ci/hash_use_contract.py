@@ -45,7 +45,7 @@ REVIEWED_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa6
 # This literal binds the same 31-path map; inspect never regenerates it.
 # New exported APIs remain outside these declared uses and do not acquire
 # whole-callgraph coverage. The selected upstream profile remains withdrawn.
-REVIEWED_SOURCE_MAP_SHA256 = "9bc3c36e87e10fccdea567f3cefdafb74c2f9cc827d49ff6aa798f2c2c3346e4"
+REVIEWED_SOURCE_MAP_SHA256 = "b65fc730f5a5a97302815a3939f015598ec5b5b269066f75874147167bea33bf"
 
 USES = {
     "model-legacy-root": "model",

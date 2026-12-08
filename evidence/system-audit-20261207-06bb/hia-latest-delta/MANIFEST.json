@@ -1,0 +1,93 @@
+{
+  "base": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+  "files": [
+    {
+      "bytes": 20315,
+      "path": "HIA_DELTA_REVIEW.zh-CN.md",
+      "sha256": "3a7905eb2c14d4833cef9f3b0db92dce7406138fa0949d8323e8482f0e5a6d4b"
+    },
+    {
+      "bytes": 2951,
+      "path": "README.md",
+      "sha256": "a192f6eec29b1edf691ae3d4b0bff77ed466f5809b4b55d33254d0b515065b10"
+    },
+    {
+      "bytes": 53717,
+      "path": "ci-observation.json",
+      "sha256": "e27ee5df5b13209e02ddb9fd985efc1d516bd2a8ddc0d20f9f10e8a9ff4fcc3c"
+    },
+    {
+      "bytes": 4619,
+      "path": "commits.tsv",
+      "sha256": "46a6e52260ae2550bfc4ce1a8fbaccda5562824b817e77facc8acb23e4a3ee82"
+    },
+    {
+      "bytes": 23995,
+      "path": "compare-summary.json",
+      "sha256": "4bbee1e09e6d2dba291c81d0c5376d73c1d751b55272c44029ce7ad233fc5bf5"
+    },
+    {
+      "bytes": 817815,
+      "path": "delta.patch",
+      "sha256": "6cf2ba447192daab8694e814aa0632ab82f19dd3ace5b71a0a0a4d4f8644ac76"
+    },
+    {
+      "bytes": 30554,
+      "path": "github-api-manifest.json",
+      "sha256": "7631a3dd09b53b9b412ef79b7744e7ed686c3db9579f0da6d9b9e54b0de897f4"
+    },
+    {
+      "bytes": 4281,
+      "path": "independent-result.json",
+      "sha256": "8f95dd09126ebf9cf96688efefe9f0d511871e9a563f71f39d145d7071a6b65d"
+    },
+    {
+      "bytes": 25605,
+      "path": "inventory-delta.json",
+      "sha256": "792cbf1a140d4eb0894d7ef26fa3104eb28d55763d596617e36b55c81618f340"
+    },
+    {
+      "bytes": 750,
+      "path": "local-inspection-failure.json",
+      "sha256": "41886137f8a6f6a3749fa16c3d2eb9355cdd0e50197bb7d1d6d782f69d517fe4"
+    },
+    {
+      "bytes": 42397,
+      "path": "retained-cargo-lock.toml",
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    {
+      "bytes": 464,
+      "path": "retained-lock.identity.json",
+      "sha256": "cc6e687c395843837a175dae555c3261b8460dcb5e7aed25bd96da0a4cbdf7de"
+    },
+    {
+      "bytes": 34741,
+      "path": "retrieved-files.json",
+      "sha256": "1cdc00c6ff497e6f0b59fb11e27866635e31cb83702115a07101f32c7eff29c7"
+    },
+    {
+      "bytes": 45397,
+      "path": "review-coverage.json",
+      "sha256": "b067a48f8f4e4bcc4d53cad232b44917cca7f421d0db1613abbde0bf8b8035ca"
+    },
+    {
+      "bytes": 598986,
+      "path": "source-snapshots.tar.gz",
+      "sha256": "637ea8d8ca0c4096691d0bf83b0a8dcdd969e7886e006883b318a063d52fd162"
+    },
+    {
+      "bytes": 10472,
+      "path": "verify_hia_delta.py",
+      "sha256": "1c58966e932bd2c662db837c8039e57f86ac1c01178d5c7a8dca651a74ea31c8"
+    },
+    {
+      "bytes": 459,
+      "path": "workflow-timeout.identity.json",
+      "sha256": "8171ef7ebacc91fd03e350eb40ee6a3dab3b4a559cdcda33261cc96fff183437"
+    }
+  ],
+  "head": "4540befa36f45428256c844a6a3b4ab110abaa53",
+  "schema": "trnm-hia-delta-delivery-v1",
+  "scope": "Read-only fixed-delta source review; no native HIA execution or qualification transfer"
+}

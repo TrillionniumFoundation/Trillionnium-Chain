@@ -539,7 +539,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7")
+                         "59c66e42d409ed49d4cab914835325354ab87ef669ce333ed5f0eb85e71278a2")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)

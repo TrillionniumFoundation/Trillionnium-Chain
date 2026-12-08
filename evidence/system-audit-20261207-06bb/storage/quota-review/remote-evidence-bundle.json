@@ -1,0 +1,479 @@
+{
+  "schema": "trnm-storage-quota-controls-v1",
+  "remote_host": "rog",
+  "source_base": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+  "original_build_source_manifest_sha256": "9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97",
+  "test_binary_sha256": "b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37",
+  "files": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/registration.json",
+      "sha256": "64f6617a5dc67fac8ad6a3a39fd213a0e5a470280fd14ffdb1c78efd70cd9508",
+      "size": 1762,
+      "text": "{\n  \"build_reused_not_rebuilt\": true,\n  \"cpu_affinity_count\": 32,\n  \"cpu_count\": 32,\n  \"environment\": {\n    \"RUST_TEST_THREADS\": null,\n    \"SQLITE_TMPDIR\": null,\n    \"TMPDIR\": null\n  },\n  \"limits\": {\n    \"RLIMIT_AS\": [\n      -1,\n      -1\n    ],\n    \"RLIMIT_FSIZE\": [\n      -1,\n      -1\n    ],\n    \"RLIMIT_NOFILE\": [\n      1024,\n      524288\n    ]\n  },\n  \"matrix\": [\n    {\n      \"threads\": 1,\n      \"tmpdir\": \"/tmp\"\n    },\n    {\n      \"threads\": 1,\n      \"tmpdir\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\"\n    },\n    {\n      \"threads\": 4,\n      \"tmpdir\": \"/tmp\"\n    },\n    {\n      \"threads\": 4,\n      \"tmpdir\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\"\n    }\n  ],\n  \"quota_cpu_percent\": 200,\n  \"quota_memory_bytes\": 8589934592,\n  \"scope\": \"Four-selector single-pass factor control, not a full-suite closure or WAN experiment\",\n  \"source_base\": \"dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236\",\n  \"source_binary\": \"/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b\",\n  \"source_binary_sha256\": \"b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37\",\n  \"source_manifest_sha256\": \"9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97\",\n  \"strace\": \"/usr/bin/strace\",\n  \"tests\": [\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ]\n}\n",
+      "version": "66306:35684621:1762:1796698478964772780:1796698478964772780"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/matrix.json",
+      "sha256": "c9ed90e37b1141438e35f1e276f6b49f2fb6f6bcdd1244c4d022ffe0140fbd69",
+      "size": 9126,
+      "text": "{\n  \"qualification\": \"NO_FULL_SUITE_CLOSURE; no result removed or retried\",\n  \"registration\": {\n    \"build_reused_not_rebuilt\": true,\n    \"cpu_affinity_count\": 32,\n    \"cpu_count\": 32,\n    \"environment\": {\n      \"RUST_TEST_THREADS\": null,\n      \"SQLITE_TMPDIR\": null,\n      \"TMPDIR\": null\n    },\n    \"limits\": {\n      \"RLIMIT_AS\": [\n        -1,\n        -1\n      ],\n      \"RLIMIT_FSIZE\": [\n        -1,\n        -1\n      ],\n      \"RLIMIT_NOFILE\": [\n        1024,\n        524288\n      ]\n    },\n    \"matrix\": [\n      {\n        \"threads\": 1,\n        \"tmpdir\": \"/tmp\"\n      },\n      {\n        \"threads\": 1,\n        \"tmpdir\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\"\n      },\n      {\n        \"threads\": 4,\n        \"tmpdir\": \"/tmp\"\n      },\n      {\n        \"threads\": 4,\n        \"tmpdir\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\"\n      }\n    ],\n    \"quota_cpu_percent\": 200,\n    \"quota_memory_bytes\": 8589934592,\n    \"scope\": \"Four-selector single-pass factor control, not a full-suite closure or WAN experiment\",\n    \"source_base\": \"dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236\",\n    \"source_binary\": \"/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b\",\n    \"source_binary_sha256\": \"b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37\",\n    \"source_manifest_sha256\": \"9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97\",\n    \"strace\": \"/usr/bin/strace\",\n    \"tests\": [\n      \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n      \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n      \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n      \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n    ]\n  },\n  \"results\": [\n    {\n      \"TMPDIR\": \"/tmp\",\n      \"argv\": [\n        \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n        \"--exact\",\n        \"--nocapture\",\n        \"--test-threads=1\",\n        \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n        \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n      ],\n      \"elapsed_ns\": 164112681,\n      \"exit_code\": 101,\n      \"filesystem_after\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968987648,\n          \"device\": 66306,\n          \"free_inodes\": 52429088,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"filesystem_before\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968999936,\n          \"device\": 66306,\n          \"free_inodes\": 52429090,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"name\": \"system-tmp-threads-1\",\n      \"stderr_sha256\": \"158720b7a9f65a4af2d6ebb76f4f972eac9a445ca3840f555c1cc8c857ba15ff\",\n      \"stdout_sha256\": \"9853f51d0a7e9521c10b5f9ad3a86a4df37bc7a1769bd5b4e5cbfb1cc23e060c\",\n      \"timed_out\": false\n    },\n    {\n      \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n      \"argv\": [\n        \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n        \"--exact\",\n        \"--nocapture\",\n        \"--test-threads=1\",\n        \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n        \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n      ],\n      \"elapsed_ns\": 968993084,\n      \"exit_code\": 0,\n      \"filesystem_after\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968979456,\n          \"device\": 66306,\n          \"free_inodes\": 52429085,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"filesystem_before\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968983552,\n          \"device\": 66306,\n          \"free_inodes\": 52429087,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"name\": \"owned-home-tmp-threads-1\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"6a41ac1ff87602684969bd4c76917e79e301fec012d0d885db71638cae807b77\",\n      \"timed_out\": false\n    },\n    {\n      \"TMPDIR\": \"/tmp\",\n      \"argv\": [\n        \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n        \"--exact\",\n        \"--nocapture\",\n        \"--test-threads=4\",\n        \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n        \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n      ],\n      \"elapsed_ns\": 69376650,\n      \"exit_code\": 101,\n      \"filesystem_after\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968958976,\n          \"device\": 66306,\n          \"free_inodes\": 52429082,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"filesystem_before\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968975360,\n          \"device\": 66306,\n          \"free_inodes\": 52429084,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"name\": \"system-tmp-threads-4\",\n      \"stderr_sha256\": \"2781eebb24567daf69d245313bd1631c10f4c93f54cbaeba5021c19997e4c4f9\",\n      \"stdout_sha256\": \"4c962f53787d4676934fb9a923a6b7662a073130ec965b7b2bcf1273a49a452f\",\n      \"timed_out\": false\n    },\n    {\n      \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n      \"argv\": [\n        \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n        \"--exact\",\n        \"--nocapture\",\n        \"--test-threads=4\",\n        \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n        \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n        \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n      ],\n      \"elapsed_ns\": 527845813,\n      \"exit_code\": 0,\n      \"filesystem_after\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968950784,\n          \"device\": 66306,\n          \"free_inodes\": 52429079,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"filesystem_before\": [\n        {\n          \"available_bytes\": 13174407168,\n          \"device\": 51,\n          \"free_inodes\": 649087,\n          \"path\": \"/tmp\"\n        },\n        {\n          \"available_bytes\": 198968954880,\n          \"device\": 66306,\n          \"free_inodes\": 52429081,\n          \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n        }\n      ],\n      \"name\": \"owned-home-tmp-threads-4\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stdout_sha256\": \"269c1e1358aabbc46112765d6d08258b1b1a073250ef1ae1b81f2acd8f4ecee0\",\n      \"timed_out\": false\n    }\n  ]\n}\n",
+      "version": "66306:35684638:9126:1796698480804992427:1796698480804992427"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-1.stdout",
+      "sha256": "9853f51d0a7e9521c10b5f9ad3a86a4df37bc7a1769bd5b4e5cbfb1cc23e060c",
+      "size": 1147,
+      "text": "\nrunning 4 tests\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... FAILED\ntest cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... FAILED\ntest cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... FAILED\ntest cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... FAILED\n\nfailures:\n\nfailures:\n    cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\n    cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\n    cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\n    cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\n\ntest result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 971 filtered out; finished in 0.16s\n\n",
+      "version": "66306:35684626:1147:1796698479237358766:1796698479237358766"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-1.stderr",
+      "sha256": "158720b7a9f65a4af2d6ebb76f4f972eac9a445ca3840f555c1cc8c857ba15ff",
+      "size": 1425,
+      "text": "\nthread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3953904) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification' (3953905) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n\nthread 'cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free' (3953906) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n\nthread 'cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback' (3953907) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n",
+      "version": "66306:35684627:1425:1796698479237398390:1796698479237398390"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-4.stdout",
+      "sha256": "4c962f53787d4676934fb9a923a6b7662a073130ec965b7b2bcf1273a49a452f",
+      "size": 1147,
+      "text": "\nrunning 4 tests\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... FAILED\ntest cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... FAILED\ntest cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... FAILED\ntest cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... FAILED\n\nfailures:\n\nfailures:\n    cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\n    cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\n    cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\n    cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\n\ntest result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 971 filtered out; finished in 0.07s\n\n",
+      "version": "66306:35684632:1147:1796698480276390249:1796698480276390249"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-4.stderr",
+      "sha256": "2781eebb24567daf69d245313bd1631c10f4c93f54cbaeba5021c19997e4c4f9",
+      "size": 1425,
+      "text": "\nthread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3953923) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback' (3953926) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n\nthread 'cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification' (3953924) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n\nthread 'cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free' (3953925) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\n",
+      "version": "66306:35684633:1425:1796698480276442858:1796698480276442858"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-1.stdout",
+      "sha256": "6a41ac1ff87602684969bd4c76917e79e301fec012d0d885db71638cae807b77",
+      "size": 626,
+      "text": "\nrunning 4 tests\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... ok\ntest cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 971 filtered out; finished in 0.97s\n\n",
+      "version": "66306:35684629:626:1796698480206655629:1796698480206655629"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-4.stdout",
+      "sha256": "269c1e1358aabbc46112765d6d08258b1b1a073250ef1ae1b81f2acd8f4ecee0",
+      "size": 626,
+      "text": "\nrunning 4 tests\ntest cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... ok\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... ok\ntest cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 971 filtered out; finished in 0.53s\n\n",
+      "version": "66306:35684635:626:1796698480804640739:1796698480804640739"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/list.json",
+      "sha256": "30516acb73347cdcfffaea09f64cdb4efbee2f53127bc330d509ecd60dea5844",
+      "size": 1522,
+      "text": "{\n  \"TMPDIR\": null,\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--list\",\n    \"--exact\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ],\n  \"elapsed_ns\": 2107794,\n  \"exit_code\": 0,\n  \"filesystem_after\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198969004032,\n      \"device\": 66306,\n      \"free_inodes\": 52429091,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"filesystem_before\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198969008128,\n      \"device\": 66306,\n      \"free_inodes\": 52429093,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"name\": \"list\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"0564c953d20e75f22cb06ca6d6bc5731b790f2d3ce0ea50497661b920f32a875\",\n  \"timed_out\": false\n}\n",
+      "version": "66306:35684625:1522:1796698479072996237:1796698479072996237"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/list.stdout",
+      "sha256": "0564c953d20e75f22cb06ca6d6bc5731b790f2d3ce0ea50497661b920f32a875",
+      "size": 510,
+      "text": "cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows: test\ncell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification: test\ncell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free: test\ncell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback: test\n\n4 tests, 0 benchmarks\n",
+      "version": "66306:35684623:510:1796698479072786795:1796698479072786795"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:35684624:0:1796698479072786795:1796698479072786795"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-1.json",
+      "sha256": "242255a3c72f133cfb560923130f7f14dee90c52192462d50e1a1df2d99aeeaa",
+      "size": 1573,
+      "text": "{\n  \"TMPDIR\": \"/tmp\",\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--exact\",\n    \"--nocapture\",\n    \"--test-threads=1\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ],\n  \"elapsed_ns\": 164112681,\n  \"exit_code\": 101,\n  \"filesystem_after\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968987648,\n      \"device\": 66306,\n      \"free_inodes\": 52429088,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"filesystem_before\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968999936,\n      \"device\": 66306,\n      \"free_inodes\": 52429090,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"name\": \"system-tmp-threads-1\",\n  \"stderr_sha256\": \"158720b7a9f65a4af2d6ebb76f4f972eac9a445ca3840f555c1cc8c857ba15ff\",\n  \"stdout_sha256\": \"9853f51d0a7e9521c10b5f9ad3a86a4df37bc7a1769bd5b4e5cbfb1cc23e060c\",\n  \"timed_out\": false\n}\n",
+      "version": "66306:35684628:1573:1796698479237526129:1796698479237526129"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/system-tmp-threads-4.json",
+      "sha256": "e128e8e727d8c46fa786b3c97c1a5963ce46981969bfec5167c83c689e594b93",
+      "size": 1572,
+      "text": "{\n  \"TMPDIR\": \"/tmp\",\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--exact\",\n    \"--nocapture\",\n    \"--test-threads=4\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ],\n  \"elapsed_ns\": 69376650,\n  \"exit_code\": 101,\n  \"filesystem_after\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968958976,\n      \"device\": 66306,\n      \"free_inodes\": 52429082,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"filesystem_before\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968975360,\n      \"device\": 66306,\n      \"free_inodes\": 52429084,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"name\": \"system-tmp-threads-4\",\n  \"stderr_sha256\": \"2781eebb24567daf69d245313bd1631c10f4c93f54cbaeba5021c19997e4c4f9\",\n  \"stdout_sha256\": \"4c962f53787d4676934fb9a923a6b7662a073130ec965b7b2bcf1273a49a452f\",\n  \"timed_out\": false\n}\n",
+      "version": "66306:35684634:1572:1796698480276592508:1796698480276592508"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-1.json",
+      "sha256": "93b2c8df3ba1c3dbb0c3cf84fe8e75a08517339d506e34c52a25c29534449658",
+      "size": 1619,
+      "text": "{\n  \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--exact\",\n    \"--nocapture\",\n    \"--test-threads=1\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ],\n  \"elapsed_ns\": 968993084,\n  \"exit_code\": 0,\n  \"filesystem_after\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968979456,\n      \"device\": 66306,\n      \"free_inodes\": 52429085,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"filesystem_before\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968983552,\n      \"device\": 66306,\n      \"free_inodes\": 52429087,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"name\": \"owned-home-tmp-threads-1\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"6a41ac1ff87602684969bd4c76917e79e301fec012d0d885db71638cae807b77\",\n  \"timed_out\": false\n}\n",
+      "version": "66306:35684631:1619:1796698480206786163:1796698480206786163"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-4.json",
+      "sha256": "37744c4a4247b7710a727ce157f0518dee87c8b49a95c035293b3988bb215a50",
+      "size": 1619,
+      "text": "{\n  \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--exact\",\n    \"--nocapture\",\n    \"--test-threads=4\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification\",\n    \"cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free\",\n    \"cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback\"\n  ],\n  \"elapsed_ns\": 527845813,\n  \"exit_code\": 0,\n  \"filesystem_after\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968950784,\n      \"device\": 66306,\n      \"free_inodes\": 52429079,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"filesystem_before\": [\n    {\n      \"available_bytes\": 13174407168,\n      \"device\": 51,\n      \"free_inodes\": 649087,\n      \"path\": \"/tmp\"\n    },\n    {\n      \"available_bytes\": 198968954880,\n      \"device\": 66306,\n      \"free_inodes\": 52429081,\n      \"path\": \"/home/qian-qi/chain-storage-concurrency-06bb\"\n    }\n  ],\n  \"name\": \"owned-home-tmp-threads-4\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"269c1e1358aabbc46112765d6d08258b1b1a073250ef1ae1b81f2acd8f4ecee0\",\n  \"timed_out\": false\n}\n",
+      "version": "66306:35684637:1619:1796698480804816619:1796698480804816619"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:35684630:0:1796698480206655629:1796698480206655629"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/owned-home-tmp-threads-4.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:35684636:0:1796698480804640739:1796698480804640739"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.json",
+      "sha256": "62052c1a04efb7d31c7b6d06d2dd5aa23479b386dc1f8acc0898544bb57e6321",
+      "size": 1292,
+      "text": "{\n  \"argv\": [\n    \"/usr/bin/strace\",\n    \"-f\",\n    \"-qq\",\n    \"-yy\",\n    \"-e\",\n    \"trace=pwrite64,write,writev,pwritev,pwritev2,ftruncate,fsync,fdatasync\",\n    \"-e\",\n    \"status=failed\",\n    \"-o\",\n    \"/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.trace\",\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"--exact\",\n    \"--nocapture\",\n    \"--test-threads=1\",\n    \"cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\"\n  ],\n  \"TMPDIR\": \"/tmp\",\n  \"elapsed_ns\": 41892205,\n  \"exit_code\": 101,\n  \"mount_ancestry\": [\n    \"33 2 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw\",\n    \"300 33 0:51 / /tmp rw,nosuid,nodev shared:264 - tmpfs tmpfs rw,nr_inodes=1048576,inode64,usrquota\"\n  ],\n  \"instrumentation\": \"strace logs failed writes/fsync/ftruncate only; timing perturbed\",\n  \"artifacts\": {\n    \"tmp-io.stdout\": {\n      \"bytes\": 382,\n      \"sha256\": \"16ef69fc52910b44957958a420c5b77f751c7e5d5ee819e340e55e9ef8fb82de\"\n    },\n    \"tmp-io.stderr\": {\n      \"bytes\": 410,\n      \"sha256\": \"e2d6558c2a9b62373601392a6cb8451cc0c288769b7dedd320bb75df98ecde5a\"\n    },\n    \"tmp-io.trace\": {\n      \"bytes\": 177,\n      \"sha256\": \"55384837cdf0d352a729edc7be5fd686163fddf6c4b6fb4ea5286779251437fb\"\n    }\n  }\n}\n",
+      "version": "66306:35684642:1292:1796698538858093887:1796698538858093887"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.trace",
+      "sha256": "55384837cdf0d352a729edc7be5fd686163fddf6c4b6fb4ea5286779251437fb",
+      "size": 177,
+      "text": "3955137 write(3</tmp/.tmp31goh4/source.bin>, \"->O`q\\202\\223\\244\\265\\306\\327\\350\\371\\17 1BSdu\\206\\227\\250\\271\\312\\333\\354\\2\\23$5F\"..., 2756859) = -1 EDQUOT (Disk quota exceeded)\n",
+      "version": "66306:35684639:177:1796698538856533687:1796698538856533687"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.stdout",
+      "sha256": "16ef69fc52910b44957958a420c5b77f751c7e5d5ee819e340e55e9ef8fb82de",
+      "size": 382,
+      "text": "\nrunning 1 test\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... FAILED\n\nfailures:\n\nfailures:\n    cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 974 filtered out; finished in 0.03s\n\n",
+      "version": "66306:35684640:382:1796698538857874115:1796698538857874115"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.stderr",
+      "sha256": "e2d6558c2a9b62373601392a6cb8451cc0c288769b7dedd320bb75df98ecde5a",
+      "size": 410,
+      "text": "\nthread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3955137) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:\ncalled `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "version": "66306:35684641:410:1796698538857923899:1796698538857923899"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/full-default-registration.json",
+      "sha256": "bbacf245bb6d7456dcd33712067be873a60d0a037ad2a5916cd3546af05a917f",
+      "size": 755,
+      "text": "{\n  \"binary_sha256\": \"b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37\",\n  \"source_manifest_sha256\": \"9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97\",\n  \"source_base\": \"dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236\",\n  \"argv\": [\n    \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n    \"bep52\",\n    \"--nocapture\"\n  ],\n  \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n  \"RUST_TEST_THREADS\": null,\n  \"SQLITE_TMPDIR\": null,\n  \"thread_count\": \"libtest default, no command-line override\",\n  \"cpu_quota_percent\": 200,\n  \"memory_max_bytes\": 8589934592,\n  \"build_reused_not_rebuilt\": true,\n  \"scope\": \"single full focused117 control with quota-independent temp directory; all failures retained\"\n}\n",
+      "version": "66306:35685648:755:1796698613004799675:1796698613004799675"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/full-default.json",
+      "sha256": "75ae04b0605b5bcc4af36fb78d4745f2e434bc6a80da4bf55ae8d6b8b4c976df",
+      "size": 1053,
+      "text": "{\n  \"registration\": {\n    \"binary_sha256\": \"b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37\",\n    \"source_manifest_sha256\": \"9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97\",\n    \"source_base\": \"dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236\",\n    \"argv\": [\n      \"/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability\",\n      \"bep52\",\n      \"--nocapture\"\n    ],\n    \"TMPDIR\": \"/home/qian-qi/chain-storage-concurrency-06bb/tmp\",\n    \"RUST_TEST_THREADS\": null,\n    \"SQLITE_TMPDIR\": null,\n    \"thread_count\": \"libtest default, no command-line override\",\n    \"cpu_quota_percent\": 200,\n    \"memory_max_bytes\": 8589934592,\n    \"build_reused_not_rebuilt\": true,\n    \"scope\": \"single full focused117 control with quota-independent temp directory; all failures retained\"\n  },\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"elapsed_ns\": 4581658826,\n  \"stdout_sha256\": \"d1b8e7d5627024f104d08f1090a0cd52f4c52e217d07cd8b8a2e7b8ee989f8e9\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n}\n",
+      "version": "66306:35686759:1053:1796698617586612149:1796698617586612149"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/full-default.stdout",
+      "sha256": "d1b8e7d5627024f104d08f1090a0cd52f4c52e217d07cd8b8a2e7b8ee989f8e9",
+      "size": 13699,
+      "text": "\nrunning 117 tests\ntest cell::bep52::tests::alternate_bencoding_path_names_codecs_and_overlarge_metadata_fail_closed ... ok\ntest cell::bep52::tests::a_valid_external_hash_never_replaces_the_internal_manifest_or_context_pin ... ok\ntest cell::bep52::tests::full_piece_layers_are_checked_even_when_infohash_is_unchanged ... ok\ntest cell::bep52::tests::larger_chunks_and_empty_cells_are_explicitly_outside_this_profile ... ok\ntest cell::bep52::tests::magnet_profile_rejects_ambiguous_topics_and_network_parameter_injection ... ok\ntest cell::bep52::tests::boundary_file_lengths_and_exact_last_piece_lengths_verify ... ok\ntest cell::bep52::tests::non_power_of_two_tree_uses_zero_digest_padding_and_omits_padding_in_piece_layer ... ok\ntest cell::bep52::tests::reordered_chunks_cross_index_replays_and_every_single_byte_proof_corruption_fail ... ok\ntest cell::bep52::tests::short_single_leaf_has_unpadded_sha256_root_and_exact_bencoding ... ok\ntest cell::bep52::tests::truncated_extra_and_hostile_proof_shapes_are_rejected_before_indexing ... ok\ntest cell::bep52::tests::wholly_padded_upper_subtrees_are_hashes_of_zero_children_not_zero ... ok\ntest cell::bep52::tests::maximum_declared_tree_has_bounded_metadata_and_fourteen_sibling_proof ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_continues_after_rejected_datagram_without_erasing_failure ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_deduplicates_cycles_and_advertised_node_aliases ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_follows_admitted_second_hop_without_dialling_tcp_or_unlisted_nodes ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_inherits_previous_query_and_all_original_session_budgets ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_ipv4_profile_cannot_smuggle_mapped_ipv6_compact_peers ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_cancellation_during_wait_latches_and_does_not_return_partial_success ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_limits_accumulated_peers_and_deduplicates_across_replies ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_public_policy_refuses_private_and_special_destinations_before_io ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_refuses_changed_advertised_node_id_and_keeps_wire_cost ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_refuses_transaction_reuse_and_invalid_input_before_io ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_uses_xor_distance_and_never_exceeds_query_ids ... ok\ntest cell::bep52_peer::dht::tests::udp_compact_candidate_caps_duplicate_shape_and_noncanonical_bytes_are_refused ... ok\ntest cell::bep52_peer::dht::tests::udp_node_candidates_are_bounded_and_never_followed ... ok\ntest cell::bep52_peer::dht::tests::udp_oversize_datagram_is_counted_completely_then_refused ... ok\ntest cell::bep52_peer::dht::tests::udp_readonly_get_peers_pins_query_source_transaction_and_returns_hints_only ... ok\ntest cell::bep52_peer::dht::tests::udp_retry_identity_budget_and_original_expiry_do_not_reset ... ok\ntest cell::bep52_peer::dht::tests::udp_source_mismatch_cannot_supply_a_matching_transaction ... ok\ntest cell::bep52_peer::dht::tests::udp_wrong_transaction_and_errors_are_refused_with_full_response_accounting ... ok\ntest cell::bep52_peer::release::tests::parallel::parallel_member_api_keeps_nine_member_plan_context_and_one_connection_reservation ... ok\ntest cell::bep52_peer::release::tests::release_accepted_connection_is_charged_when_source_preparation_fails ... ok\ntest cell::bep52_peer::dht::lookup::tests::lookup_late_second_hop_cannot_extend_original_deadline ... ok\ntest cell::bep52_peer::release::tests::release_failed_final_readbacks_keep_whole_charge_and_exhaust_retries ... ok\ntest cell::bep52_peer::release::tests::release_nine_real_tcp_members_share_one_reservation_and_refuse_tenth_connection ... ok\ntest cell::bep52_peer::release::tests::release_plan_rejects_missing_duplicate_and_foreign_members ... ok\ntest cell::bep52_peer::release::tests::release_cached_continuations_do_not_renew_the_original_deadline ... ok\ntest cell::bep52_peer::release::tests::release_v2_admission_leaves_v1_eight_connection_cap_unchanged ... ok\ntest cell::bep52_peer::release::tests::release_plan_version_pins_and_latched_cancellation_precede_io ... ok\ntest cell::bep52_peer::tests::bitfield_have_and_wire_shape_bounds ... ok\ntest cell::bep52_peer::tests::cancellation_latches_and_refuses_cache_writes_before_dial ... ok\ntest cell::bep52_peer::tests::full_payload_digest_remains_mandatory_even_for_all_valid_chunk_hashes ... ok\ntest cell::bep52_peer::tests::malformed_bencode_depth_duplicate_integer_and_size_controls ... ok\ntest cell::bep52_peer::release::tests::source::source_release_member_retry_cannot_reset_read_hash_cpu_or_transport_owners ... ok\ntest cell::bep52_peer::tests::strong_content_wrong_owner_pin_or_manifest_refuses_before_socket_and_cas ... ok\ntest cell::bep52_peer::tests::seed_hash_wire_covers_padding_proofs_and_rejects_wrong_roots ... ok\ntest cell::bep52_peer::tests::tcp_exact_byte_budget_and_failed_peer_quarantine_survive_continuation ... ok\ntest cell::bep52_peer::tests::tcp_bad_piece_then_next_peer_resumes_with_failure_bytes_in_same_reservation ... ok\ntest cell::bep52_peer::tests::tcp_keepalive_flood_spends_original_message_budget ... ok\ntest cell::bep52_peer::tests::tcp_metadata_payload_complete_cas_resume_and_same_byte_dedup ... ok\ntest cell::bep52_peer::tests::tcp_independent_wire_dynamic_metadata_id_and_short_final_piece ... ok\ntest cell::bep52_peer::tests::tcp_oversize_frame_rejects_after_four_byte_header_without_body_allocation ... ok\ntest cell::bep52_peer::tests::tcp_partial_header_failure_retains_actual_received_bytes ... ok\ntest cell::bep52_peer::tests::tcp_metadata_size_bomb_is_refused_before_a_metadata_request ... ok\ntest cell::bep52_peer::tests::tcp_peer_without_connection_has_bounded_cleanup ... ok\ntest cell::bep52_peer::tests::tcp_slow_fragmented_fetch_peer_preserves_original_deadline ... ok\ntest cell::bep52_peer::tests::tcp_strong_chunk_mismatch_refuses_publication_and_cache_hit_without_refunding ... ok\ntest cell::bep52_peer::tests::tcp_slow_fragmented_handshake_does_not_renew_original_deadline ... ok\ntest cell::bep52_peer::tests::tcp_strong_content_fetch_reads_actual_payload_and_cached_resume_under_same_session ... ok\ntest cell::bep52_peer::tests::tcp_strong_full_payload_mismatch_refuses_success_after_valid_chunk_publication ... ok\ntest cell::bep52_peer::tests::tcp_unsolicited_piece_never_enters_cache ... ok\ntest cell::bep52_peer::tests::tcp_wrong_full_metadata_with_matching_handshake_prefix_is_refused ... ok\ntest cell::bep52_peer::tests::zero_receive_reservation_refuses_before_dial_and_retains_no_failure_story ... ok\ntest cell::bep52_storage::peer::source::tests::source_cpu_active_scope_cannot_move_to_another_thread ... ok\ntest cell::bep52_storage::peer::source::tests::source_cpu_excludes_caller_work_between_scopes ... ok\ntest cell::bep52_storage::peer::source::tests::source_cpu_uses_actual_thread_work_retains_overshoot_and_refuses_reuse ... ok\ntest cell::bep52_storage::peer::source::tests::source_work_credit_admission_is_atomic_and_failure_latches ... ok\ntest cell::bep52_storage::peer::source::tests::source_work_policy_rejects_unbounded_values_and_zero_cpu ... ok\ntest cell::bep52_storage::peer::tests::cached_original_chunks_do_not_substitute_for_complete_payload_digest ... ok\ntest cell::bep52_storage::peer::tests::cancellation_refuses_before_cache_or_socket_and_cannot_be_unlatched ... ok\ntest cell::bep52_storage::peer::tests::exhausted_connection_reservation_does_not_reset_for_storage_profile ... ok\ntest cell::bep52_peer::tests::tcp_wrong_piece_index_begin_and_length_are_refused_and_recorded ... ok\ntest cell::bep52_storage::peer::tests::native_hash_messages_cover_leaf_piece_and_padding_layers_against_recursive_reference ... ok\ntest cell::bep52_storage::peer::tests::native_tcp_duplicate_chunk_references_download_once_and_verify_the_whole_ordered_payload ... ok\ntest cell::bep52_storage::peer::tests::partial_piece_failure_retains_wire_cost_and_resume_uses_same_session ... ok\ntest cell::bep52_storage::peer::tests::refusal_without_resolved_endpoint_is_still_charged ... ok\ntest cell::bep52_storage::peer::tests::seed_detects_changed_source_before_caching_a_served_piece ... ok\ntest cell::bep52_storage::peer::tests::source::metered_preparation_corrupt_maximum_blob_retains_repair_read_reservation ... ok\ntest cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... ok\ntest cell::bep52_storage::peer::tests::source::metered_preparation_missing_bytes_retain_full_cas_reservation ... ok\ntest cell::bep52_storage::peer::tests::source::metered_preparation_rejects_valid_chunks_with_wrong_complete_payload_digest ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_cross_piece_hash_requests_share_the_same_work_budget ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... ok\ntest cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... ok\ntest cell::bep52_storage::peer::tests::window::native_peer_requires_a_full_window_before_reversing_responses ... ok\ntest cell::bep52_storage::peer::tests::window::native_window_cached_chunks_cannot_replace_the_complete_payload_digest ... ok\ntest cell::bep52_storage::peer::tests::window::native_window_midflight_cancellation_is_latched_and_never_publishes ... ok\ntest cell::bep52_storage::peer::tests::window::native_window_partial_failure_reuses_original_session_and_verified_cache ... ok\ntest cell::bep52_storage::peer::tests::window::native_window_rejects_malformed_and_corrupt_responses_without_publishing ... ok\ntest cell::bep52_storage::peer::tests::window::native_window_keepalives_cannot_renew_the_oldest_request_deadline ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_cached_chunks_still_require_the_ordered_complete_payload_digest ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_data_phase_refuses_malformed_and_corrupt_replies_without_publication ... ok\ntest cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_peers_both_observe_requests_before_either_can_reply ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_window_accepts_reverse_replies_and_the_original_short_tail ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_keepalives_and_other_replies_cannot_renew_the_oldest_request ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_peers_share_the_actual_receive_allowance_and_refusals_on_retry ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_partial_body_peer_times_out_without_losing_other_verified_chunks ... ok\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains ... ok\ntest cell::bep52_storage::peer::tests::window::window_policy_accepts_only_one_through_sixty_four ... ok\ntest cell::bep52_storage::tests::absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height ... ok\ntest cell::bep52_storage::tests::actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete ... ok\ntest cell::bep52_storage::tests::complete_payload_digest_is_verified_beyond_individual_storage_chunk_digests ... ok\ntest cell::bep52_storage::tests::imported_mapping_does_not_substitute_for_a_complete_original_storage_chunk_check ... ok\ntest cell::bep52_storage::tests::incomplete_duplicate_and_wrong_chunk_sequences_leave_original_cache_row_absent ... ok\ntest cell::bep52_storage::tests::independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha ... ok\ntest cell::bep52_storage::tests::mapping_roundtrip_requires_original_manifest_context_and_independent_mapping_pin ... ok\ntest cell::bep52_storage::tests::maximum_existing_storage_shape_has_bounded_mapping_and_twenty_two_hash_proof ... ok\ntest cell::bep52_storage::tests::missing_storage_bytes_cannot_create_a_verified_mapping ... ok\ntest cell::bep52_storage::tests::new_mapping_and_leaf_profile_do_not_reinterpret_v1_16k_binding_or_proof ... ok\ntest cell::bep52_storage::tests::original_deadline_survives_leaf_assembly_and_cache_publication ... ok\ntest cell::bep52_storage::tests::proof_parsing_bounds_and_leaf_coordinates_are_checked_before_byte_release ... ok\ntest cell::bep52_storage::tests::same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries ... ok\ntest cell::bep52_storage::tests::source_stream_requires_exact_eof_and_original_reservation_before_reading ... ok\n{\"completion_ns\":223261406,\"first_good_request_ns\":209208221,\"original_deadline_ns\":2000000000,\"qualification\":\"HOLD_NO_GO\",\"request_timeout_ns\":200000000,\"schema\":\"trnm-bep52-serial-setup-observation-v1\",\"slow_handshake_received_ns\":8491749,\"verified_completion\":true}\ntest cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload ... ok\n\ntest result: ok. 117 passed; 0 failed; 0 ignored; 0 measured; 858 filtered out; finished in 4.58s\n\n",
+      "version": "66306:35686037:13699:1796698617586408838:1796698617586408838"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb/full-default.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:35686038:0:1796698617586408838:1796698617586408838"
+    }
+  ],
+  "environment_probe": {
+    "environment": {
+      "RUST_TEST_THREADS": null,
+      "SQLITE_TMPDIR": null,
+      "TMPDIR": null
+    },
+    "limits": {
+      "RLIMIT_AS": [
+        -1,
+        -1
+      ],
+      "RLIMIT_FSIZE": [
+        -1,
+        -1
+      ],
+      "RLIMIT_NOFILE": [
+        1024,
+        524288
+      ]
+    },
+    "paths": [
+      {
+        "available_bytes": 13174407168,
+        "device": 51,
+        "free_inodes": 649089,
+        "path": "/tmp",
+        "size": 42920
+      },
+      {
+        "available_bytes": 199699697664,
+        "device": 66306,
+        "free_inodes": 52429296,
+        "path": "/home/qian-qi/chain-storage-audit-06bb/tmp",
+        "size": 4096
+      },
+      {
+        "available_bytes": 199699697664,
+        "device": 66306,
+        "free_inodes": 52429296,
+        "path": "/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b",
+        "sha256": "b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37",
+        "size": 160412176
+      }
+    ],
+    "strace": "/usr/bin/strace"
+  },
+  "jobs": [
+    {
+      "kind": "matrix",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796698477193,
+          "cwd": "/home/qian-qi",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a253931289-e37d-1a185",
+          "idempotency_key": "chain-consensus-storage-four-selector-matrix-06bb-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a253931289-e37d-1a185",
+          "request_digest": "29c5622fe77f10d8a7bbde06e2222b5cf799ab0b697028f6373cbc5eed47336e",
+          "request_fingerprint": 3009919883853893600,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a253931289-e37d-1a185"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a253931289-e37d-1a185"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "terminal": {
+        "at_unix_ms": 1796698480822,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a253931289-e37d-1a185",
+        "launch_nonce": "89950e667ac71bd71e86cc9664a1442a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 6899,
+            "stored": 6899
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "strace",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796698526452,
+          "cwd": "/home/qian-qi/chain-storage-concurrency-06bb",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a25393d2f4-e37d-1a18c",
+          "idempotency_key": "chain-consensus-storage-tmp-io-06bb-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25393d2f4-e37d-1a18c",
+          "request_digest": "b3c124eb4a735a96dc27c7b268b3a5127e5c0c2b5790f472437863a4ca3d9309",
+          "request_fingerprint": 12952674596279245000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a25393d2f4-e37d-1a18c"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a25393d2f4-e37d-1a18c"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "terminal": {
+        "at_unix_ms": 1796698538892,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25393d2f4-e37d-1a18c",
+        "launch_nonce": "19cadb3ca0e2d2ffe4c9ba8bcf7be6e8",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1308,
+            "stored": 1308
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "default_117",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-"
+          ],
+          "created_unix_ms": 1796698609780,
+          "cwd": "/home/qian-qi/chain-storage-concurrency-06bb",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a253951874-e37d-1a19e",
+          "idempotency_key": "chain-consensus-storage-home-default-control-06bb-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a253951874-e37d-1a19e",
+          "request_digest": "6b655bc1695b9cc4dee7fb835dba7bf930dd0a4a4b3c65babce31fca2d55f669",
+          "request_fingerprint": 7738692420960493000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a253951874-e37d-1a19e"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a253951874-e37d-1a19e"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "terminal": {
+        "at_unix_ms": 1796698617597,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a253951874-e37d-1a19e",
+        "launch_nonce": "b46ceecb00e62d79507d9ab38137144f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 14664,
+            "stored": 14664
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "executed_scripts": {
+    "run_targeted_matrix.py": "#!/usr/bin/env python3\n\"\"\"Bounded, source-frozen reproduction of four observed native test failures.\n\nReuses a hash-pinned existing build; does not rebuild or edit the source tree.\nThe two axes explicitly separate TMPDIR from libtest concurrency. A passing\nsubset cannot close a failure caused by the other 113 tests or host conditions.\nAll raw outcomes, including failures/timeouts, are retained without retries.\n\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport shutil\nimport subprocess\nimport time\n\nROOT = Path('/home/qian-qi/chain-storage-concurrency-06bb')\nSOURCE_BINARY = Path('/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b')\nBINARY_SHA256 = 'b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37'\nSOURCE_MANIFEST_SHA256 = '9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97'\nTESTS = [\n 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows',\n 'cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification',\n 'cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free',\n 'cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback',\n]\n\ndef digest(path):\n h = hashlib.sha256()\n with open(path, 'rb') as f:\n  for b in iter(lambda: f.read(1024 * 1024), b''): h.update(b)\n return h.hexdigest()\n\ndef write_json(name, obj):\n path = ROOT / name\n path.write_text(json.dumps(obj, indent=2, sort_keys=True) + '\\n')\n\ndef fs_stat(path):\n s, v = os.stat(path), os.statvfs(path)\n return {'path': str(path), 'device': s.st_dev,\n  'available_bytes': v.f_bavail * v.f_frsize, 'free_inodes': v.f_favail}\n\ndef run(name, args, env, timeout):\n before = [fs_stat('/tmp'), fs_stat(ROOT)]\n t = time.monotonic_ns()\n timed_out = False\n try:\n  p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n   env=env, cwd=ROOT, timeout=timeout, check=False)\n  out, err, code = p.stdout, p.stderr, p.returncode\n except subprocess.TimeoutExpired as e:\n  timed_out = True\n  out, err, code = e.stdout or b'', e.stderr or b'', None\n elapsed = time.monotonic_ns() - t\n (ROOT / (name + '.stdout')).write_bytes(out)\n (ROOT / (name + '.stderr')).write_bytes(err)\n rec = {'name': name, 'argv': args, 'TMPDIR': env.get('TMPDIR'),\n  'exit_code': code, 'timed_out': timed_out, 'elapsed_ns': elapsed,\n  'stdout_sha256': hashlib.sha256(out).hexdigest(),\n  'stderr_sha256': hashlib.sha256(err).hexdigest(),\n  'filesystem_before': before,\n  'filesystem_after': [fs_stat('/tmp'), fs_stat(ROOT)]}\n write_json(name + '.json', rec)\n print(json.dumps(rec, sort_keys=True), flush=True)\n return rec, out, err\n\ndef main():\n ROOT.mkdir(exist_ok=False)\n tmp = ROOT / 'tmp'\n tmp.mkdir()\n metadata = {'source_binary': str(SOURCE_BINARY),\n  'source_binary_sha256': digest(SOURCE_BINARY),\n  'source_manifest_sha256': SOURCE_MANIFEST_SHA256,\n  'source_base': 'dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236',\n  'build_reused_not_rebuilt': True,\n  'quota_cpu_percent': 200, 'quota_memory_bytes': 8589934592,\n  'limits': {k: resource.getrlimit(getattr(resource, k))\n   for k in ['RLIMIT_NOFILE', 'RLIMIT_FSIZE', 'RLIMIT_AS']},\n  'environment': {k: os.environ.get(k)\n   for k in ['TMPDIR', 'SQLITE_TMPDIR', 'RUST_TEST_THREADS']},\n  'cpu_count': os.cpu_count(),\n  'cpu_affinity_count': len(os.sched_getaffinity(0)),\n  'strace': shutil.which('strace'),\n  'matrix': [{'tmpdir': p, 'threads': n} for n in (1, 4)\n   for p in ('/tmp', str(tmp))],\n  'tests': TESTS,\n  'scope': 'Four-selector single-pass factor control, not a full-suite closure or WAN experiment'}\n write_json('registration.json', metadata)\n assert metadata['source_binary_sha256'] == BINARY_SHA256\n binary = ROOT / 'trnm_data_availability'\n shutil.copyfile(SOURCE_BINARY, binary)\n binary.chmod(0o500)\n assert digest(binary) == BINARY_SHA256\n env = os.environ.copy()\n env.pop('RUST_TEST_THREADS', None)\n env.pop('SQLITE_TMPDIR', None)\n rec, out, err = run('list', [str(binary), '--list', '--exact'] + TESTS, env, 15)\n assert rec['exit_code'] == 0, 'preserved selector discovery failure'\n lines = [x.removesuffix(': test') for x in out.decode().splitlines()\n  if x.endswith(': test')]\n assert sorted(lines) == sorted(TESTS), 'expected exactly four selected tests'\n records = []\n for threads in (1, 4):\n  for label, path in [('system-tmp', Path('/tmp')), ('owned-home-tmp', tmp)]:\n   testenv = env.copy()\n   testenv['TMPDIR'] = str(path)\n   name = f'{label}-threads-{threads}'\n   rec, out, err = run(name, [str(binary), '--exact', '--nocapture',\n    f'--test-threads={threads}'] + TESTS, testenv, 45)\n   records.append(rec)\n write_json('matrix.json', {'registration': metadata, 'results': records,\n  'qualification': 'NO_FULL_SUITE_CLOSURE; no result removed or retried'})\n\nif __name__ == '__main__':\n main()\n",
+    "run_strace_control.py": "import os,subprocess,hashlib,json,time\nfrom pathlib import Path\nroot=Path('/home/qian-qi/chain-storage-concurrency-06bb')\nbinary=root/'trnm_data_availability'\nassert hashlib.sha256(binary.read_bytes()).hexdigest()=='b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37'\nsel='cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows'\npaths=['/tmp',str(root)]\nmounts=[]\nfor line in Path('/proc/self/mountinfo').read_text().splitlines():\n fields=line.split()\n mp=fields[4].replace('\\\\040',' ')\n if any(p==mp or p.startswith(mp.rstrip('/')+'/') for p in paths):\n  mounts.append(line)\nenv=os.environ.copy()\nenv['TMPDIR']='/tmp'\nenv.pop('RUST_TEST_THREADS',None)\nenv.pop('SQLITE_TMPDIR',None)\nargs=['/usr/bin/strace','-f','-qq','-yy','-e','trace=pwrite64,write,writev,pwritev,pwritev2,ftruncate,fsync,fdatasync','-e','status=failed','-o',str(root/'tmp-io.trace'),str(binary),'--exact','--nocapture','--test-threads=1',sel]\nt=time.monotonic_ns()\np=subprocess.run(args,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=45)\n(root/'tmp-io.stdout').write_bytes(p.stdout)\n(root/'tmp-io.stderr').write_bytes(p.stderr)\nrec={'argv':args,'TMPDIR':'/tmp','elapsed_ns':time.monotonic_ns()-t,'exit_code':p.returncode,'mount_ancestry':mounts,'instrumentation':'strace logs failed writes/fsync/ftruncate only; timing perturbed','artifacts':{}}\nfor name in ['tmp-io.stdout','tmp-io.stderr','tmp-io.trace']:\n b=(root/name).read_bytes();rec['artifacts'][name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\n(root/'tmp-io.json').write_text(json.dumps(rec,indent=2)+'\\n')\nprint(json.dumps(rec))\nprint((root/'tmp-io.trace').read_text())\n",
+    "run_default_control.py": "import os, subprocess, hashlib, json, time\nfrom pathlib import Path\nroot=Path('/home/qian-qi/chain-storage-concurrency-06bb')\nbinary=root/'trnm_data_availability'\nexpected='b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37'\nassert hashlib.sha256(binary.read_bytes()).hexdigest()==expected\nenv=os.environ.copy()\nenv['TMPDIR']=str(root/'tmp')\nenv.pop('RUST_TEST_THREADS',None)\nenv.pop('SQLITE_TMPDIR',None)\nargs=[str(binary),'bep52','--nocapture']\nregistration={'binary_sha256':expected,'source_manifest_sha256':'9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97','source_base':'dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236','argv':args,'TMPDIR':env['TMPDIR'],'RUST_TEST_THREADS':env.get('RUST_TEST_THREADS'),'SQLITE_TMPDIR':env.get('SQLITE_TMPDIR'),'thread_count':'libtest default, no command-line override','cpu_quota_percent':200,'memory_max_bytes':8589934592,'build_reused_not_rebuilt':True,'scope':'single full focused117 control with quota-independent temp directory; all failures retained'}\n(root/'full-default-registration.json').write_text(json.dumps(registration,indent=2)+'\\n')\nt=time.monotonic_ns()\ntry:\n p=subprocess.run(args,env=env,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,check=False)\n out,err,code,timedout=p.stdout,p.stderr,p.returncode,False\nexcept subprocess.TimeoutExpired as e:\n out,err,code,timedout=e.stdout or b'',e.stderr or b'',None,True\n(root/'full-default.stdout').write_bytes(out)\n(root/'full-default.stderr').write_bytes(err)\nreceipt={'registration':registration,'exit_code':code,'timed_out':timedout,'elapsed_ns':time.monotonic_ns()-t,'stdout_sha256':hashlib.sha256(out).hexdigest(),'stderr_sha256':hashlib.sha256(err).hexdigest()}\n(root/'full-default.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(json.dumps(receipt))\nprint(out.decode(errors='replace'))\nprint(err.decode(errors='replace'))\n"
+  },
+  "qualification": "Wrapper success means all outcomes recorded, not all test cells passed. System TMPDIR failed in both matrix cells."
+}

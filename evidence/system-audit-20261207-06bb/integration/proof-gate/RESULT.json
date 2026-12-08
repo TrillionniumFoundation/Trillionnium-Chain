@@ -1,0 +1,133 @@
+{
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "branch": "test/chain-proof-gate-20261207-06bb",
+  "status": "SPARSE_EVIDENCE_REPRODUCTION_BLOCKER_CLOSED_CURRENT_USE_CORRECTLY_REFUSED",
+  "original_test_methods": 14,
+  "initial_passed": 13,
+  "initial_errors": 1,
+  "completed_passed": 14,
+  "completed_errors": 0,
+  "mapping_pinned_files": 23,
+  "reader_observed_files": 25,
+  "newly_materialized_evidence_files": 7,
+  "newly_materialized_evidence_bytes": 950176,
+  "all_source_and_historical_bytes_unchanged": true,
+  "checker_and_control_sources": [
+    {
+      "path": "scripts/ci/w1_upstream_security.py",
+      "bytes": 16500,
+      "sha256": "7d270d96446eceb4b974f2e671e601b401d2a0f8f7249712b8511105257beb31",
+      "git_blob": "a28bc572dcf6af3d01af12b57f088784cd085509"
+    },
+    {
+      "path": "scripts/ci/test_w1_upstream_security.py",
+      "bytes": 13129,
+      "sha256": "fd7a988edb82c8c9df6d7c07843bef129c8d75936c193f9e07ded8c1c4d6c0ee",
+      "git_blob": "1f986e06950b2c501d0babd6ea4f4233ed549c4e"
+    },
+    {
+      "path": "scripts/ci/pq_lifetime_budget.py",
+      "bytes": 20543,
+      "sha256": "eba31bee86b025a55c45cf8a86ad95bb85db1221af9c1ccd38799666e512555e",
+      "git_blob": "1de78fbee6948d23b39df9628ead1e2a913a250e"
+    },
+    {
+      "path": "scripts/ci/pq_source_reader.py",
+      "bytes": 5569,
+      "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
+      "git_blob": "a35092e9d3d4457d8e9a9f30b73ca65a34359546"
+    },
+    {
+      "path": "config/pon/w1-upstream-security-v1.json",
+      "bytes": 1366,
+      "sha256": "7962bb5ef0966fb75357a4479b76cbf29b0a4a2da1cf90f5056bb92f2b8c680d",
+      "git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
+    },
+    {
+      "path": "config/pon/w1-qrom-implementation-current-v2.json",
+      "bytes": 50313,
+      "sha256": "b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1",
+      "git_blob": "bfbf323770e927a06f2bb9151a0c7cdebce8605a"
+    }
+  ],
+  "commands": {
+    "initial-tests": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/test_w1_upstream_security.py"
+      ],
+      "exit_code": 1,
+      "wall_ns": 233496986,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cc39c9dd1dc20e192465c63bf397efd331b9777f7c2e5af4573bdb94ab00bc90"
+    },
+    "initial-require-current": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/w1_upstream_security.py",
+        "--require-current"
+      ],
+      "exit_code": 2,
+      "wall_ns": 82728813,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8ef3fcf4bacc431e0ee2e7924b285b31b7fb5d8a814f7e3c3f6b6a39c77a0b38"
+    },
+    "complete-tests": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/test_w1_upstream_security.py"
+      ],
+      "exit_code": 0,
+      "wall_ns": 292688092,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1922fc05741523e7201757c6c8157ca823dc684a8da84fbf0b5dc11b2bd9f910"
+    },
+    "complete-diagnostic": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/w1_upstream_security.py"
+      ],
+      "exit_code": 0,
+      "wall_ns": 126636863,
+      "stdout_sha256": "ee34488048e35a2797411174cdfe4b74ec7ce8c2e09a7ea5e671cb2795f7ba29",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "complete-require-current": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/w1_upstream_security.py",
+        "--require-current"
+      ],
+      "exit_code": 2,
+      "wall_ns": 141493400,
+      "stdout_sha256": "ee34488048e35a2797411174cdfe4b74ec7ce8c2e09a7ea5e671cb2795f7ba29",
+      "stderr_sha256": "b808ecc9224ffcf5b160b4c50be63b8524c70c4e0f4609180ed6d7bf254d8ffa"
+    }
+  },
+  "diagnostic_and_current_stdout_identical": true,
+  "result_status": "KNOWN_AFFECTED_SELECTED_PROFILE",
+  "affected_locked_instances": 15,
+  "backend_sdk_requirements": {
+    "v2_verifier": "=3.0.6",
+    "hardened_verifier": "=3.0.6",
+    "guest_v2": "=3.0.3"
+  },
+  "blockers": [
+    "UPSTREAM_AFFECTED_LOCKED_PACKAGES",
+    "NO_REVIEWED_MIGRATED_PROFILE",
+    "REGENERATED_PROOF_AND_VERIFIER_BINDING_REQUIRED",
+    "HISTORICAL_IDENTITY_REQUIRES_MIGRATION_REVIEW"
+  ],
+  "current_proof_use_eligible": false,
+  "fresh_verification_performed": false,
+  "actual_w1_exploit_reproduced": false,
+  "whole_chain_pq_qualified": false,
+  "migration_approved": false,
+  "production_activation": false,
+  "git_worktree_clean": true
+}

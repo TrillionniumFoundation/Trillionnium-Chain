@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2024",
+        "-Dwarnings",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private.rs",
+        "-o",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private"
+      ],
+      "elapsed_ns": 104349678,
+      "exit_code": 1,
+      "name": "private",
+      "source_sha256": "1d95bddc9a9ccbbdb73b7b0fe1db9bdd3e63628d1c88f932c9490ff09564b198",
+      "stderr": "error: function `only_owner` is never used\n --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private.rs:1:28\n  |\n1 | mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }\n  |                            ^^^^^^^^^^\n  |\n  = note: `-D dead-code` implied by `-D warnings`\n  = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`\n\nerror: struct `Count` is never constructed\n --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/private.rs:1:73\n  |\n1 | mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }\n  |                                                                         ^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+      "stderr_sha256": "773ef3a81efc363194022fd1ea9a3e3bf62360900fff3fe1034e14ec576a691c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2024",
+        "-Dwarnings",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public.rs",
+        "-o",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public"
+      ],
+      "elapsed_ns": 16447171,
+      "exit_code": 1,
+      "name": "public",
+      "source_sha256": "f7030775d14ffc4c799008f2ae918c46cbd0e8c1498eb700e6dfc0bfb12f416c",
+      "stderr": "error: function `only_owner` is never used\n --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public.rs:1:32\n  |\n1 | pub mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }\n  |                                ^^^^^^^^^^\n  |\n  = note: `-D dead-code` implied by `-D warnings`\n  = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`\n\nerror: aborting due to 1 previous error\n\n",
+      "stderr_sha256": "f1bae20d43e5c3bbfec27c44d276729accdc5bbd7bea2bc39ab1c8848b48dd7a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2024",
+        "-Dwarnings",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public_function_scoped.rs",
+        "-o",
+        "/home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public_function_scoped"
+      ],
+      "elapsed_ns": 146388287,
+      "exit_code": 0,
+      "name": "public_function_scoped",
+      "source_sha256": "48a3caf16935120ad88bdaf7ae81cf4b3254c32adfe33b355b2f8352d3d380b8",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "scope": "Rust visibility/lint micro-probe only; not the repository build or Clippy gate"
+}

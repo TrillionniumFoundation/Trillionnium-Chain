@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "label": "pin-itoa",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "update",
+        "--offline",
+        "-p",
+        "itoa",
+        "--precise",
+        "1.0.17"
+      ],
+      "exit_code": 0,
+      "wall_ns": 32570022,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "712e17a4f8dc7be9b5c6ce741ed15debadc95ba7035b53e9e9e924e64082e9aa"
+    },
+    {
+      "label": "pin-syn",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "update",
+        "--offline",
+        "-p",
+        "syn",
+        "--precise",
+        "3.0.3"
+      ],
+      "exit_code": 0,
+      "wall_ns": 26888023,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e6ba5c54d9025d62be3784869b6ea6587b07cae6f16fa2765588208823066a17"
+    },
+    {
+      "label": "pin-unicode-ident",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "update",
+        "--offline",
+        "-p",
+        "unicode-ident",
+        "--precise",
+        "1.0.22"
+      ],
+      "exit_code": 0,
+      "wall_ns": 32782600,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ed67997bdb630e8d6cb2bfbde58159b2b2f426ade1e09357ed94e33c19cdafb6"
+    },
+    {
+      "label": "pin-zmij",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "update",
+        "--offline",
+        "-p",
+        "zmij",
+        "--precise",
+        "1.0.19"
+      ],
+      "exit_code": 0,
+      "wall_ns": 30215769,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a426cdbf90b1317d704c14511441781a8cee375d48da64c4f5d082820c6987df"
+    },
+    {
+      "label": "mutation-red",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "run",
+        "--offline",
+        "--locked",
+        "-j",
+        "2",
+        "--features",
+        "permissive-negative-control",
+        "--",
+        "cases.json"
+      ],
+      "exit_code": 1,
+      "wall_ns": 2805955032,
+      "stdout_sha256": "052cf798a90fbeba8b4e0d42df71eca616196bee1d2c98b3a2511099f54dea5a",
+      "stderr_sha256": "8fa6a6647edb73d02d6d57cfc0667b7f9f9b835a252849c6e9374b48efeddd6d"
+    },
+    {
+      "label": "original-green",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "run",
+        "--offline",
+        "--locked",
+        "-j",
+        "2",
+        "--",
+        "cases.json"
+      ],
+      "exit_code": 0,
+      "wall_ns": 142647298,
+      "stdout_sha256": "01f1526209dfedafb41ce68ccf43c2b0510991fda5c70dcd7fb87c003f14067b",
+      "stderr_sha256": "a15ae53a4f9fa0ecc7079e438ad0f73a059dea68007acb4e30d839ecb01eea60"
+    }
+  ],
+  "source_unchanged": true,
+  "original_lock_registry_identities_match": true,
+  "resolved_registry_packages": 11,
+  "lock_sha256": "ac5fe88a6897be472b62294e6815ba8ef81587ae2c050d1b7f31d4f216871877",
+  "executable_sha256": "6a96201dc3ef66a8c0c9fa923ff2a0081c004a81f564ec4a419956eef78c761b",
+  "production_activation": false,
+  "full_daemon_run": false,
+  "node_run": false,
+  "schema4_contract_closed": false
+}

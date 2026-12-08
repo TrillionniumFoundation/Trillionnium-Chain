@@ -1,0 +1,18 @@
+{
+  "schema": "trnm-audit-normal-inventory-refresh-v1",
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/refresh_distributed_source_inventory.py"
+  ],
+  "exit_code": 0,
+  "seconds": 0.0993506000004345,
+  "before_sha256": "8aa60b6d534ea075bf7a523e11ffe54827e03fa9dc3cb1566f1cca1596d9f642",
+  "after_sha256": "fe526eaf63e903b337fece7f392d8044eaaac579ba9334c2667e479610cf4ff3",
+  "added_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs"
+  ],
+  "removed_paths": [],
+  "new_roster_count": 1812
+}

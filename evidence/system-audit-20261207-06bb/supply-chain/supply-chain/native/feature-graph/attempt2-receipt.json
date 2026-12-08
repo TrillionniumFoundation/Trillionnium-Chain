@@ -1,0 +1,27 @@
+{
+  "prior_failure_preserved": "fuzz-with-dev.stderr",
+  "command": [
+    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "tree",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz/Cargo.toml",
+    "--workspace",
+    "--all-features",
+    "-e",
+    "normal,build,dev,features",
+    "-i",
+    "serde_json",
+    "--format",
+    "{p} features=[{f}]"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.11000239569693804,
+  "fetched": 3,
+  "stdout_sha256": "9527e3839d42467826f8a41363956ff83c1b7479537add5278c4205452275f9c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "first_line": [
+    "serde_json v1.0.157 features=[default,std]"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/usr/bin/strace",
+    "-f",
+    "-qq",
+    "-yy",
+    "-e",
+    "trace=pwrite64,write,writev,pwritev,pwritev2,ftruncate,fsync,fdatasync",
+    "-e",
+    "status=failed",
+    "-o",
+    "/home/qian-qi/chain-storage-concurrency-06bb/tmp-io.trace",
+    "/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1",
+    "cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows"
+  ],
+  "TMPDIR": "/tmp",
+  "elapsed_ns": 41892205,
+  "exit_code": 101,
+  "mount_ancestry": [
+    "33 2 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw",
+    "300 33 0:51 / /tmp rw,nosuid,nodev shared:264 - tmpfs tmpfs rw,nr_inodes=1048576,inode64,usrquota"
+  ],
+  "instrumentation": "strace logs failed writes/fsync/ftruncate only; timing perturbed",
+  "artifacts": {
+    "tmp-io.stdout": {
+      "bytes": 382,
+      "sha256": "16ef69fc52910b44957958a420c5b77f751c7e5d5ee819e340e55e9ef8fb82de"
+    },
+    "tmp-io.stderr": {
+      "bytes": 410,
+      "sha256": "e2d6558c2a9b62373601392a6cb8451cc0c288769b7dedd320bb75df98ecde5a"
+    },
+    "tmp-io.trace": {
+      "bytes": 177,
+      "sha256": "55384837cdf0d352a729edc7be5fd686163fddf6c4b6fb4ea5286779251437fb"
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "history": [
+    {
+      "sha": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "node_id": "C_kwDOTty1_doAKGZhYzMzM2YxYmE5YzBjMzc2YTA5ODdmNjViYjJhODE4MWE0MzcxMzA",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-30T03:20:05Z"
+        },
+        "committer": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-30T03:20:05Z"
+        },
+        "message": "fix(audit): continue proof-profile pins after current mapping update\n\nBind all current consumers to the exact retained mapping, preserve upstream revocation and independent descriptor controls, and record 81 original passing tests plus the reproduced before failure.",
+        "tree": {
+          "sha": "d52b633e616e02dd61d7ef61588fb47e6810ef32",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/d52b633e616e02dd61d7ef61588fb47e6810ef32"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/e0991042067e775e90ad9604a4bf1890b8cdc754",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/e0991042067e775e90ad9604a4bf1890b8cdc754"
+        }
+      ]
+    },
+    {
+      "sha": "109703e75f4496ecc6fd7a4c99e75616945d64d8",
+      "node_id": "C_kwDOTty1_doAKDEwOTcwM2U3NWY0NDk2ZWNjNmZkN2E0Yzk5ZTc1NjE2OTQ1ZDY0ZDg",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-26T04:45:52Z"
+        },
+        "committer": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-26T04:45:52Z"
+        },
+        "message": "Bind kernel CPU observation and exact current source closure",
+        "tree": {
+          "sha": "4869fac494b6571777944c3eee2c775c1f09e490",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/4869fac494b6571777944c3eee2c775c1f09e490"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/109703e75f4496ecc6fd7a4c99e75616945d64d8",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/109703e75f4496ecc6fd7a4c99e75616945d64d8",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/109703e75f4496ecc6fd7a4c99e75616945d64d8",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/109703e75f4496ecc6fd7a4c99e75616945d64d8/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6ea15818ef8f2e2769c3982f7202325e16410080",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/6ea15818ef8f2e2769c3982f7202325e16410080",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/6ea15818ef8f2e2769c3982f7202325e16410080"
+        }
+      ]
+    },
+    {
+      "sha": "92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7",
+      "node_id": "C_kwDOTty1_doAKDkyZWM5Yjk4M2RmZDdhOTE5NGMzYzFlMmRkNzUwNzZhMWUxYjRjZjc",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-25T15:20:49Z"
+        },
+        "committer": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-25T15:20:49Z"
+        },
+        "message": "fix: preserve witness completion and refresh current W1 bindings",
+        "tree": {
+          "sha": "7118a8748cfaa2a580e703afd6090eee559a9a58",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/7118a8748cfaa2a580e703afd6090eee559a9a58"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6b851bc64db9d87db1bae083654902846f14c275",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/6b851bc64db9d87db1bae083654902846f14c275",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/6b851bc64db9d87db1bae083654902846f14c275"
+        }
+      ]
+    },
+    {
+      "sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "node_id": "C_kwDOTty1_doAKDU5YmQ2YWU0MjIzY2FmZjY2OTVkYzljZjJlZTJjZGNkYzZkZjVlODg",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-11-15T15:24:27Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2026-11-15T15:24:27Z"
+        },
+        "message": "Consolidate audited branch history and current runtime (#847)\n\nConsolidate all audited branch families through the existing integration candidate. Complete branch history remains reachable through archive/all-branches-20261115-3ae705ab542b. Administrator squash merge explicitly authorized by the repository owner. Original failed CI and runtime acceptance observations remain failures; this merge does not certify deployment readiness.",
+        "tree": {
+          "sha": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/4c554367bbbff5a8a7183b30eb37a7e321a561cb"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq+c6rCRC1aQ7uu5UhlAAAPhMQACiX4kmh8Csm7NLytfb4UIHs\nnlENresPlXeUxdV/TsNOad2GOewCVQuZsBi06wHN4hN5zKsXeOic3zYwB2cpA0wU\nTMZpqGyonHNZqBp5eXr/X/m2iLHayMPobPPMwTUZ0mt8SQARMAgT+N/7fAtft0cI\np0QDSFlcvWLbKg9VSK0btSXikD61rRE/CeLU9Ie/o83glJYizfj19Ee+Gbti5Xks\nnElVcKmfflCMRximZDABunzUxKnQUmWZYkt60f/q6w0aPaw+cHmYwcRR+BVe5MIX\nDBuuJgRacMDPsauaeoY8YRB9lGxUvci40jf8uFKscQtS59axtxrwZe+09Oh1cscs\n6VWgVap1YtxX/I4lig0KfQk5Ecwj/DKsSdytojDiK4S+aZss1fGu0rXDT6DBVwHW\nG5OYJTJw429lkWgzfqrmijtnE09aGtQTKu3a7wD9vuQWUxyIUBDYLV647rJjSXc9\njgJIZN1Q9j2Vh8XlAnXjewVQ72mEU2Nc9KStuC8Wt3ACHBk1Sq68tJ+RDGv+iNa2\nJ5WLvwlSEOswqw+pUtKNZVyxZJ/NZ45mXCv+Htqd4aClqaRm8TiLpUjDcJVQcv7G\nhNlgwXE/YlRAju33XS20/X09dVYMDVUKug2xgNC+DzY281jI7kdoHHbcL2xKnkqy\nHHJy53nvaAe0AqchrCXq\n=wWJK\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 4c554367bbbff5a8a7183b30eb37a7e321a561cb\nparent dd6e1c3cbeacbdc532b0679297835b3a0aac78f0\nauthor Qian QI <102159240+ProfHepta@users.noreply.github.com> 1794756267 -0500\ncommitter GitHub <noreply@github.com> 1794756267 -0500\n\nConsolidate audited branch history and current runtime (#847)\n\nConsolidate all audited branch families through the existing integration candidate. Complete branch history remains reachable through archive/all-branches-20261115-3ae705ab542b. Administrator squash merge explicitly authorized by the repository owner. Original failed CI and runtime acceptance observations remain failures; this merge does not certify deployment readiness.",
+          "verified_at": "2026-11-15T15:24:28Z"
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "dd6e1c3cbeacbdc532b0679297835b3a0aac78f0",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/dd6e1c3cbeacbdc532b0679297835b3a0aac78f0",
+          "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/dd6e1c3cbeacbdc532b0679297835b3a0aac78f0"
+        }
+      ]
+    }
+  ],
+  "precedent": {
+    "sha": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+    "node_id": "C_kwDOTty1_doAKGZhYzMzM2YxYmE5YzBjMzc2YTA5ODdmNjViYjJhODE4MWE0MzcxMzA",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-11-30T03:20:05Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-11-30T03:20:05Z"
+      },
+      "message": "fix(audit): continue proof-profile pins after current mapping update\n\nBind all current consumers to the exact retained mapping, preserve upstream revocation and independent descriptor controls, and record 81 original passing tests plus the reproduced before failure.",
+      "tree": {
+        "sha": "d52b633e616e02dd61d7ef61588fb47e6810ef32",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/d52b633e616e02dd61d7ef61588fb47e6810ef32"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/fac333f1ba9c0c376a0987f65bb2a8181a437130",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/fac333f1ba9c0c376a0987f65bb2a8181a437130/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/e0991042067e775e90ad9604a4bf1890b8cdc754",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/e0991042067e775e90ad9604a4bf1890b8cdc754"
+      }
+    ],
+    "stats": {
+      "total": 811,
+      "additions": 781,
+      "deletions": 30
+    },
+    "files": [
+      {
+        "sha": "a50276c15d213219e1617fc2a78a0d2c4c7149d5",
+        "filename": ".github/workflows/chain-hepta-closure-candidate.yml",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/.github%2Fworkflows%2Fchain-hepta-closure-candidate.yml",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/.github%2Fworkflows%2Fchain-hepta-closure-candidate.yml",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/.github%2Fworkflows%2Fchain-hepta-closure-candidate.yml?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -74,7 +74,7 @@ jobs:\n             proof-profile)\n               python3 scripts/ci/test_pq_proof_profile_binding.py -v\n               python3 scripts/ci/pq_proof_profile_binding.py \\\n-                --expected-profile-descriptor-sha256 d2ad5721d68b59eda720e7cef7647d34eb25d6ec74cecb69f0314426bc8ed012\n+                --expected-profile-descriptor-sha256 ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1\n               ;;\n             campaign-reader)\n               python3 scripts/ci/test_audit_native_campaign_outcomes.py -v"
+      },
+      {
+        "sha": "6e53f11652fe96b82a64d4968fd99b081a2f8236",
+        "filename": "config/pon/pq-corpus-current-source-v2.json",
+        "status": "modified",
+        "additions": 13,
+        "deletions": 13,
+        "changes": 26,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fpq-corpus-current-source-v2.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fpq-corpus-current-source-v2.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/config%2Fpon%2Fpq-corpus-current-source-v2.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -137,7 +137,7 @@\n       \"current_sha256\": \"dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c\"\n     }\n   },\n-  \"current_git_blob_map_sha256\": \"4b9d8901f6d0da8560f7269fa48fd77cd445c0b5d345814abe5d82e71e20714c\",\n+  \"current_git_blob_map_sha256\": \"17e38411dcaa8c1760ae3f0739a0f90d76f41cc78b0b2857ce1f53465d27e176\",\n   \"frozen_inputs_sha256\": {\n     \"config/pon/pq-cross-branch-corpus-v1.json\": \"ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176\",\n     \"scripts/ci/check_pq_research_integration.py\": \"912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f\",\n@@ -156,8 +156,8 @@\n   },\n   \"replacements\": {\n     \".github/workflows/chain-hepta-closure-candidate.yml\": {\n-      \"current_git_blob\": \"d482f4d0087f02f33e733833d100da52c8624a84\",\n-      \"current_sha256\": \"a2fac8c327d2730e1db3f59834f65a66fd0ddacdd78da1e7bd8bf2aa7f9e2866\",\n+      \"current_git_blob\": \"a50276c15d213219e1617fc2a78a0d2c4c7149d5\",\n+      \"current_sha256\": \"60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354\",\n       \"frozen_git_blob\": \"6c4bf041a0aa20182caba8ce00490be4a845e3f3\"\n     },\n     \".github/workflows/cpq1-full-content.yml\": {\n@@ -191,8 +191,8 @@\n       \"frozen_git_blob\": \"d58899deac0685d9a7049bc6ba4cdfa274539ec9\"\n     },\n     \"config/pon/pq-proof-profile-binding-v1.json\": {\n-      \"current_git_blob\": \"37d3436a1bef051a88aadd913a903c4dc81ddc8a\",\n-      \"current_sha256\": \"08d2072f3c926499291297280a8baa2e7d2fb33af843201d83aa2c30a72a4d2c\",\n+      \"current_git_blob\": \"0743e06e16348fc1e8f4c086bb7738db88c53b38\",\n+      \"current_sha256\": \"adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546\",\n       \"frozen_git_blob\": \"73a8b3943bbe2a3a77e1a181bc2116ec85c0301e\"\n     },\n     \"config/pon/pq-root-dependency-register-v3.json\": {\n@@ -221,13 +221,13 @@\n       \"frozen_git_blob\": \"bfbf323770e927a06f2bb9151a0c7cdebce8605a\"\n     },\n     \"config/pon/w1-stark-route-registry-v1.json\": {\n-      \"current_git_blob\": \"f3f4d33942f97015bed2f582ee38dfd5b4a86025\",\n-      \"current_sha256\": \"296bbd3b504ec71bc25710cddf10a1cd556d4e94115c32de1c7f9ebf99dc5bfc\",\n+      \"current_git_blob\": \"7bc223ec60f2794d28dc2647d6187f51d795b6bc\",\n+      \"current_sha256\": \"78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e\",\n       \"frozen_git_blob\": \"1a4b7beb4afb1dd30b2aae5a0a36e12f02de0070\"\n     },\n     \"config/pon/w1-upstream-security-v1.json\": {\n-      \"current_git_blob\": \"6ea89141c7261ba501823bab9d0d7dd03ea29bbb\",\n-      \"current_sha256\": \"cc09be9e4f238a56b99016630944c132758588c52f1e1477a034bb00bc4ba7e4\",\n+      \"current_git_blob\": \"1b83320e90a0c88714a1e136be077f9a87ad7f0c\",\n+      \"current_sha256\": \"6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5\",\n       \"frozen_git_blob\": \"f326b9fe18a1b273c4de0e485d8363eab158b1ff\"\n     },\n     \"docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md\": {\n@@ -286,8 +286,8 @@\n       \"frozen_git_blob\": \"153472d17cfbf978a418771f0796778072606c8a\"\n     },\n     \"scripts/ci/test_pq_proof_profile_binding.py\": {\n-      \"current_git_blob\": \"a4be4ba2e6770ad19935fcec02c4ef8b85bddb34\",\n-      \"current_sha256\": \"5b511de0fb524ed0bbecbdb6d66cbfa55f6cfe90fea34cbef921a8c8df70955c\",\n+      \"current_git_blob\": \"913034a5468ce1933d9ebe6ec3afdc6007753222\",\n+      \"current_sha256\": \"6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64\",\n       \"frozen_git_blob\": \"b94e9f0427980d2e401a24f7fb9c6adb4c9f22d8\"\n     },\n     \"scripts/ci/test_pq_root_dependency_register.py\": {\n@@ -331,8 +331,8 @@\n       \"frozen_git_blob\": \"5a95bf69cb6d383d0418ec1096703607ea7984d7\"\n     },\n     \"scripts/w1_stark_route_audit.py\": {\n-      \"current_git_blob\": \"f38b8ec47d26a57416525c0ac9ea2657cb9a11cd\",\n-      \"current_sha256\": \"0f96bc7d9dc61d2592b9bbfe858f13de03225bed3f0103d19e5bf61f2bf762b1\",\n+      \"current_git_blob\": \"420be62f4bd9a767fa3fb2f3789c2b8dd3b333d3\",\n+      \"current_sha256\": \"4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34\",\n       \"frozen_git_blob\": \"c295217c30cae549a4658e092528115cac400400\"\n     },\n     \"tests/fuzz/Cargo.lock\": {"
+      },
+      {
+        "sha": "0743e06e16348fc1e8f4c086bb7738db88c53b38",
+        "filename": "config/pon/pq-proof-profile-binding-v1.json",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fpq-proof-profile-binding-v1.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fpq-proof-profile-binding-v1.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/config%2Fpon%2Fpq-proof-profile-binding-v1.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -4,8 +4,8 @@\n   \"selected_profile_id\": \"trnm-w1-risc0-3.0.6-poseidon2-join-v2\",\n   \"mapping_contract\": {\n     \"path\": \"config/pon/w1-qrom-implementation-current-v2.json\",\n-    \"bytes\": 51950,\n-    \"sha256\": \"cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939\"\n+    \"bytes\": 52806,\n+    \"sha256\": \"d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176\"\n   },\n   \"system_lifetime_register\": {\n     \"path\": \"config/pon/pq128-lifetime-budget-v1.json\","
+      },
+      {
+        "sha": "7bc223ec60f2794d28dc2647d6187f51d795b6bc",
+        "filename": "config/pon/w1-stark-route-registry-v1.json",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fw1-stark-route-registry-v1.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fw1-stark-route-registry-v1.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/config%2Fpon%2Fw1-stark-route-registry-v1.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -510,8 +510,8 @@\n   \"source_inputs\": [\n     {\n       \"path\": \"config/pon/w1-qrom-implementation-current-v2.json\",\n-      \"bytes\": 51950,\n-      \"sha256\": \"cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939\"\n+      \"bytes\": 52806,\n+      \"sha256\": \"d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176\"\n     },\n     {\n       \"bytes\": 9445,"
+      },
+      {
+        "sha": "1b83320e90a0c88714a1e136be077f9a87ad7f0c",
+        "filename": "config/pon/w1-upstream-security-v1.json",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fw1-upstream-security-v1.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/config%2Fpon%2Fw1-upstream-security-v1.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/config%2Fpon%2Fw1-upstream-security-v1.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -40,8 +40,8 @@\n   \"selected_profile_id\": \"trnm-w1-risc0-3.0.6-poseidon2-join-v2\",\n   \"mapping_contract\": {\n     \"path\": \"config/pon/w1-qrom-implementation-current-v2.json\",\n-    \"bytes\": 51950,\n-    \"sha256\": \"cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939\"\n+    \"bytes\": 52806,\n+    \"sha256\": \"d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176\"\n   },\n   \"approved_current_profile_ids\": []\n }"
+      },
+      {
+        "sha": "944db0c08d9683aaf5d0f74efdf01c71691b8ffc",
+        "filename": "evidence/profile-mapping-continuation-20261130/EVIDENCE.tar.xz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FEVIDENCE.tar.xz",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FEVIDENCE.tar.xz",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/evidence%2Fprofile-mapping-continuation-20261130%2FEVIDENCE.tar.xz?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130"
+      },
+      {
+        "sha": "5f35a7652cae46af2ec23a4d0a00a2c77b640514",
+        "filename": "evidence/profile-mapping-continuation-20261130/FILES.json",
+        "status": "added",
+        "additions": 229,
+        "deletions": 0,
+        "changes": 229,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FFILES.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FFILES.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/evidence%2Fprofile-mapping-continuation-20261130%2FFILES.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -0,0 +1,229 @@\n+{\n+  \"archive\": {\n+    \"path\": \"EVIDENCE.tar.xz\",\n+    \"bytes\": 45896,\n+    \"sha256\": \"c490e0f2acf75980de262279c2073915548c15bd4e485bcdae6b87af5183c02e\"\n+  },\n+  \"members\": [\n+    {\n+      \"path\": \"CANDIDATE_PATCH_SCOPED_v3.patch\",\n+      \"bytes\": 11309,\n+      \"sha256\": \"202cd9de9b45ff92517dbb290c8481f1bf23017c6c61e22c8ed3155e2ac280d9\"\n+    },\n+    {\n+      \"path\": \"CANDIDATE_SOURCE_IDENTITIES.json\",\n+      \"bytes\": 2985,\n+      \"sha256\": \"21155891700b7a471b90698cce018b8e33256a09ae8f81e6abe2a14c5d944349\"\n+    },\n+    {\n+      \"path\": \"CANDIDATE_SOURCE_v2.json\",\n+      \"bytes\": 2551,\n+      \"sha256\": \"0e23743015077387b078cc4fc2d8daddb9fc30c1f1edb8fa54c4a6ec6409bf1a\"\n+    },\n+    {\n+      \"path\": \"HOSTED_FAILURE_CONTEXT.json\",\n+      \"bytes\": 5053,\n+      \"sha256\": \"e0b6e1ed9020c2f34458fb3ff5b94e2c2df931c9e5d284c22ee0a7e390729c68\"\n+    },\n+    {\n+      \"path\": \"PARENT_FILE_MODES.json\",\n+      \"bytes\": 1369,\n+      \"sha256\": \"d0e05e88ac48f624590bb64d18b8bbe7719451d1c2cea0a6eaf0512a6d1560a5\"\n+    },\n+    {\n+      \"path\": \"candidate/.github/workflows/chain-hepta-closure-candidate.yml\",\n+      \"bytes\": 3953,\n+      \"sha256\": \"60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354\"\n+    },\n+    {\n+      \"path\": \"candidate/config/pon/pq-corpus-current-source-v2.json\",\n+      \"bytes\": 27353,\n+      \"sha256\": \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\"\n+    },\n+    {\n+      \"path\": \"candidate/config/pon/pq-proof-profile-binding-v1.json\",\n+      \"bytes\": 2378,\n+      \"sha256\": \"adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546\"\n+    },\n+    {\n+      \"path\": \"candidate/config/pon/w1-stark-route-registry-v1.json\",\n+      \"bytes\": 25703,\n+      \"sha256\": \"78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e\"\n+    },\n+    {\n+      \"path\": \"candidate/config/pon/w1-upstream-security-v1.json\",\n+      \"bytes\": 1366,\n+      \"sha256\": \"6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5\"\n+    },\n+    {\n+      \"path\": \"candidate/scripts/ci/pq_corpus_current_v2.py\",\n+      \"bytes\": 16960,\n+      \"sha256\": \"e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86\"\n+    },\n+    {\n+      \"path\": \"candidate/scripts/ci/test_pq_proof_profile_binding.py\",\n+      \"bytes\": 22431,\n+      \"sha256\": \"6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64\"\n+    },\n+    {\n+      \"path\": \"candidate/scripts/w1_stark_route_audit.py\",\n+      \"bytes\": 35123,\n+      \"sha256\": \"4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34\"\n+    },\n+    {\n+      \"path\": \"parent/.github/workflows/chain-hepta-closure-candidate.yml\",\n+      \"bytes\": 3953,\n+      \"sha256\": \"a2fac8c327d2730e1db3f59834f65a66fd0ddacdd78da1e7bd8bf2aa7f9e2866\"\n+    },\n+    {\n+      \"path\": \"parent/config/pon/pq-corpus-current-source-v2.json\",\n+      \"bytes\": 27353,\n+      \"sha256\": \"605ed130e9fa3d0367d3abe192e22f28940bca3185f335dbc6d784c3403ff258\"\n+    },\n+    {\n+      \"path\": \"parent/config/pon/pq-proof-profile-binding-v1.json\",\n+      \"bytes\": 2378,\n+      \"sha256\": \"08d2072f3c926499291297280a8baa2e7d2fb33af843201d83aa2c30a72a4d2c\"\n+    },\n+    {\n+      \"path\": \"parent/config/pon/w1-stark-route-registry-v1.json\",\n+      \"bytes\": 25703,\n+      \"sha256\": \"296bbd3b504ec71bc25710cddf10a1cd556d4e94115c32de1c7f9ebf99dc5bfc\"\n+    },\n+    {\n+      \"path\": \"parent/config/pon/w1-upstream-security-v1.json\",\n+      \"bytes\": 1366,\n+      \"sha256\": \"cc09be9e4f238a56b99016630944c132758588c52f1e1477a034bb00bc4ba7e4\"\n+    },\n+    {\n+      \"path\": \"parent/scripts/ci/pq_corpus_current_v2.py\",\n+      \"bytes\": 16960,\n+      \"sha256\": \"0b9143d2244d5daa5d878a4323a848308d8dbebaa45bcc36990b507ab573b949\"\n+    },\n+    {\n+      \"path\": \"parent/scripts/ci/test_pq_proof_profile_binding.py\",\n+      \"bytes\": 22450,\n+      \"sha256\": \"5b511de0fb524ed0bbecbdb6d66cbfa55f6cfe90fea34cbef921a8c8df70955c\"\n+    },\n+    {\n+      \"path\": \"parent/scripts/w1_stark_route_audit.py\",\n+      \"bytes\": 35128,\n+      \"sha256\": \"0f96bc7d9dc61d2592b9bbfe858f13de03225bed3f0103d19e5bf61f2bf762b1\"\n+    },\n+    {\n+      \"path\": \"patch-export-failure-v1.stderr\",\n+      \"bytes\": 152,\n+      \"sha256\": \"bbccc59e7957c23aa8655e35e82595b3ee963f208fd5ec0af474f70ee9619b35\"\n+    },\n+    {\n+      \"path\": \"patch-export-scoped-v3.stderr\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"preflight-gates-v3.stderr\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"preflight-gates-v3.stdout\",\n+      \"bytes\": 183,\n+      \"sha256\": \"61e2df5f0d62ecacd11a6b921c61427669321614a313a97d7abc6cd5a7982a45\"\n+    },\n+    {\n+      \"path\": \"profile-after-v3.stderr\",\n+      \"bytes\": 6132,\n+      \"sha256\": \"c4137eac5af04d82cc75c26e754960fea86708ce3b01840015531997e5c4ba02\"\n+    },\n+    {\n+      \"path\": \"profile-after-v3.stdout\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"profile-before-v1.stderr\",\n+      \"bytes\": 48424,\n+      \"sha256\": \"84651b531d44639572e367abc82d2b000356c05c48e101a0b1c2341e70b3f91b\"\n+    },\n+    {\n+      \"path\": \"profile-before-v1.stdout\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"profile-gates-v1-result.json\",\n+      \"bytes\": 2374,\n+      \"sha256\": \"6f88454bf73e8d1b52caae8b43c98edfb02c45cb359d514f843bbc5741fed025\"\n+    },\n+    {\n+      \"path\": \"profile-gates-v3-result.json\",\n+      \"bytes\": 11141,\n+      \"sha256\": \"192a3a277c9a5cb667b029575387e6af791c3fc3dde3cd10d9a3fb052bb94256\"\n+    },\n+    {\n+      \"path\": \"profile-reader-after-v3.stderr\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"profile-reader-after-v3.stdout\",\n+      \"bytes\": 24237,\n+      \"sha256\": \"02b22e4d168ca1b5d94b8bdb2b31c8e9298b52afdca3c032157b21809601ff04\"\n+    },\n+    {\n+      \"path\": \"publication-preflight.json\",\n+      \"bytes\": 257,\n+      \"sha256\": \"a6b040171d4f9e1b141720ae7ef7bf62148540566b4a1fc5e1cc1f2a85b58154\"\n+    },\n+    {\n+      \"path\": \"raw-diff-diagnostic-v1.txt\",\n+      \"bytes\": 160,\n+      \"sha256\": \"e3fbfb12ec74c59aec8bc82bc6663f5be95a8712a41959bafc09bc096fc23ff8\"\n+    },\n+    {\n+      \"path\": \"route-after-v3.stderr\",\n+      \"bytes\": 4039,\n+      \"sha256\": \"aba0a7cf5d8a20bce1f4d0669e6e52e00631023cd5a699ef3b2798d7def7926d\"\n+    },\n+    {\n+      \"path\": \"route-after-v3.stdout\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"scoped-diff-check-v3.stderr\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"scoped-diff-check-v3.stdout\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    },\n+    {\n+      \"path\": \"scoped-gates-runner.py\",\n+      \"bytes\": 4529,\n+      \"sha256\": \"2b85ee48d032fba21555d88f6e8c0fe39f6af2e9fb54773efb55f65a46106f53\"\n+    },\n+    {\n+      \"path\": \"selected-inputs-hydration-v1.json\",\n+      \"bytes\": 8564,\n+      \"sha256\": \"76cb27c78dc803f8885c2bb8e5a352a2899dcbf645bf6682da0e5154c2dca55e\"\n+    },\n+    {\n+      \"path\": \"setup-v1.json\",\n+      \"bytes\": 6003,\n+      \"sha256\": \"e1fcf863cb33670f185cceab273f0679721146cc3eec75e70459a4452f18ce57\"\n+    },\n+    {\n+      \"path\": \"upstream-after-v3.stderr\",\n+      \"bytes\": 2413,\n+      \"sha256\": \"d6f7f18ffcc26e87ae9068786b2a086f64e26191189e50d41e8b7a71bf97869b\"\n+    },\n+    {\n+      \"path\": \"upstream-after-v3.stdout\",\n+      \"bytes\": 0,\n+      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+    }\n+  ]\n+}"
+      },
+      {
+        "sha": "3916680d57779fe52ef6bec29a827f39df0bb01b",
+        "filename": "evidence/profile-mapping-continuation-20261130/REPORT.md",
+        "status": "added",
+        "additions": 51,
+        "deletions": 0,
+        "changes": 51,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FREPORT.md",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FREPORT.md",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/evidence%2Fprofile-mapping-continuation-20261130%2FREPORT.md?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -0,0 +1,51 @@\n+# Current proof-profile mapping continuation\n+\n+## Problem and source identity\n+\n+Parent: e0991042067e775e90ad9604a4bf1890b8cdc754, tree 0c46be992070170f9f40d12832287591eceeb163 (PR #1041).\n+The retained current QROM mapping is 52,806 bytes with SHA256 d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176. Three consumers still bound its former 51,950 bytes / cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939.\n+The strict bounded reader consequently refused the mapping before the other controls could run. The local original 39-test profile suite reproduced the hosted failure: six failures and 26 errors, exit 1. The full original local stderr is included, including negative-control mismatches masked by the stale byte cap.\n+\n+Hosted observations:\n+- [Proof-profile head job 141585853821](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46338978324/job/141585853821).\n+- [Repository-truth head job 141585853617](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46338978154/job/141585853617): upstream-security suite ran 14 tests, one error from the same stale mapping bound.\n+\n+## Change\n+\n+Eight existing paths change. The proof-profile contract, upstream-security register and route registry bind the actual current mapping. The independently pinned route source-set digest, profile descriptor in the workflow/test and the explicit six affected current-corpus rows are updated together. The current-corpus reader binds the resulting map and union.\n+\n+The mapping itself is unchanged by this continuation. Its reviewed parent change records the native Dalek lock continuation. The current source roster remains 146 selected local inputs; the profile descriptor still binds the same 16 project and six saved proof inputs. Their source identities remain subject to the existing readers.\n+\n+The original frozen corpus of 2,613 entries is unchanged. The current union still has 60 replacements, 34 additions and 2,647 entries.\n+New current-map SHA256: 3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f.\n+New union SHA256: 17e38411dcaa8c1760ae3f0739a0f90d76f41cc78b0b2857ce1f53465d27e176.\n+New selected profile descriptor: ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1.\n+New route source-set digest: a3c0e1d013e2b5675c9b0f8bad11512b90b43adc217540c6b345788608fbadba.\n+\n+No refusal branch, byte cap, proof parameter, historical proof fixture, legacy BASE, approved-profile list, pressure-test budget or production activation is changed. All eight paths retain their parent's 100644 mode.\n+\n+## Actual validation\n+\n+On an isolated exact-parent checkout on ROG, Python 3.14:\n+- project-preflight: exit 0, 26 packages.\n+- Before change: original proof-profile suite, 39 tests, failures=6/errors=26, exit 1.\n+- After change: original proof-profile suite 39/39, upstream-security 14/14, route audit 28/28. All 81 tests pass.\n+- Exact expected-descriptor reader: exit 0.\n+- Scoped diff check: exit 0.\n+- Eight candidate byte hashes are identical before and after the successful gates.\n+- Durable PTY dpty-1c94acc9b89ce9dd3e30947d99421496b0e13ac80815a34521320767094b9efa ended exit 0 with complete archived output.\n+- Gate receipt SHA256: 192a3a277c9a5cb667b029575387e6af791c3fc3dde3cd10d9a3fb052bb94256.\n+\n+The reader still returns PROFILE_BOUND_UPSTREAM_REVOKED_HOLD; current_proof_use_eligible, production_activation and whole_chain_pq_qualified are false. Successful source correspondence does not qualify the withdrawn upstream proof system.\n+\n+Two earlier full sparse-worktree patch-export attempts failed while reading an unrelated missing promisor blob. The first happened after the before suite and candidate write, the second before any after-suite execution. Those attempts are preserved. The successful run exports and checks exactly the eight changed paths with --no-renames and performs all three original suites against actual hydrated files. It does not interpret a patch-export failure as a test failure or claim that the sparse checkout verifies all repository bytes.\n+\n+The full 2,647-entry current corpus is validated here at the declared-map / union-identity level in the controller, not as an entire locally materialized source tree. The original hosted complete-source gates remain required on the published commit. No hosted result for a different commit is inherited.\n+\n+## Evidence and publication\n+\n+EVIDENCE.tar.xz contains the original before failure, successful raw stdout/stderr, exact-descriptor output, source manifests, selected-input hydration records, scoped patch, the runner and both parent/candidate bytes of the eight files. FILES.json binds every archive member.\n+The two hosted failures are represented by explicitly labelled excerpts plus original complete-log byte counts, hashes and source URLs. Those excerpts are not presented as the complete hosted logs.\n+The attached RESULTS.json and source manifest allow independent correspondence checks. Later hosted results must name their actual source commit.\n+\n+GitHub publication uses the session's authorized connector after the requested HeptaRuntime channel failed to return. No merge, protection change or deployment is performed."
+      },
+      {
+        "sha": "82797124922674cfe0dde7367cb81ded1c6c7434",
+        "filename": "evidence/profile-mapping-continuation-20261130/RESULTS.json",
+        "status": "added",
+        "additions": 471,
+        "deletions": 0,
+        "changes": 471,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FRESULTS.json",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/evidence%2Fprofile-mapping-continuation-20261130%2FRESULTS.json",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/evidence%2Fprofile-mapping-continuation-20261130%2FRESULTS.json?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -0,0 +1,471 @@\n+{\n+  \"schema\": \"trnm-profile-mapping-continuation-evidence-v1\",\n+  \"source\": {\n+    \"parent\": \"e0991042067e775e90ad9604a4bf1890b8cdc754\",\n+    \"map_sha256\": \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\",\n+    \"union_sha256\": \"17e38411dcaa8c1760ae3f0739a0f90d76f41cc78b0b2857ce1f53465d27e176\",\n+    \"descriptor_sha256\": \"ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1\",\n+    \"route_source_set_sha256\": \"a3c0e1d013e2b5675c9b0f8bad11512b90b43adc217540c6b345788608fbadba\",\n+    \"frozen\": 2613,\n+    \"replacements\": 60,\n+    \"additions\": 34,\n+    \"union\": 2647,\n+    \"files\": [\n+      {\n+        \"path\": \"config/pon/pq-proof-profile-binding-v1.json\",\n+        \"original_git_blob\": \"37d3436a1bef051a88aadd913a903c4dc81ddc8a\",\n+        \"git_blob\": \"0743e06e16348fc1e8f4c086bb7738db88c53b38\",\n+        \"sha256\": \"adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546\",\n+        \"bytes\": 2378\n+      },\n+      {\n+        \"path\": \"config/pon/w1-upstream-security-v1.json\",\n+        \"original_git_blob\": \"6ea89141c7261ba501823bab9d0d7dd03ea29bbb\",\n+        \"git_blob\": \"1b83320e90a0c88714a1e136be077f9a87ad7f0c\",\n+        \"sha256\": \"6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5\",\n+        \"bytes\": 1366\n+      },\n+      {\n+        \"path\": \"config/pon/w1-stark-route-registry-v1.json\",\n+        \"original_git_blob\": \"f3f4d33942f97015bed2f582ee38dfd5b4a86025\",\n+        \"git_blob\": \"7bc223ec60f2794d28dc2647d6187f51d795b6bc\",\n+        \"sha256\": \"78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e\",\n+        \"bytes\": 25703\n+      },\n+      {\n+        \"path\": \"scripts/ci/test_pq_proof_profile_binding.py\",\n+        \"original_git_blob\": \"a4be4ba2e6770ad19935fcec02c4ef8b85bddb34\",\n+        \"git_blob\": \"913034a5468ce1933d9ebe6ec3afdc6007753222\",\n+        \"sha256\": \"6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64\",\n+        \"bytes\": 22431\n+      },\n+      {\n+        \"path\": \".github/workflows/chain-hepta-closure-candidate.yml\",\n+        \"original_git_blob\": \"d482f4d0087f02f33e733833d100da52c8624a84\",\n+        \"git_blob\": \"a50276c15d213219e1617fc2a78a0d2c4c7149d5\",\n+        \"sha256\": \"60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354\",\n+        \"bytes\": 3953\n+      },\n+      {\n+        \"path\": \"scripts/w1_stark_route_audit.py\",\n+        \"original_git_blob\": \"f38b8ec47d26a57416525c0ac9ea2657cb9a11cd\",\n+        \"git_blob\": \"420be62f4bd9a767fa3fb2f3789c2b8dd3b333d3\",\n+        \"sha256\": \"4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34\",\n+        \"bytes\": 35123\n+      },\n+      {\n+        \"path\": \"config/pon/pq-corpus-current-source-v2.json\",\n+        \"git_blob\": \"6e53f11652fe96b82a64d4968fd99b081a2f8236\",\n+        \"sha256\": \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\",\n+        \"bytes\": 27353,\n+        \"original_git_blob\": \"71aa5a66b0158fb949c7ccd2dad35143af7d8acf\"\n+      },\n+      {\n+        \"path\": \"scripts/ci/pq_corpus_current_v2.py\",\n+        \"git_blob\": \"20397b88330a8df9c40cbdf84b60514c683b74a2\",\n+        \"sha256\": \"e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86\",\n+        \"bytes\": 16960,\n+        \"original_git_blob\": \"83ef67bb85ece964573e0bec86af0b29e1509275\"\n+      }\n+    ]\n+  },\n+  \"before\": {\n+    \"started_unix\": 1796006589.708036,\n+    \"parent\": \"e0991042067e775e90ad9604a4bf1890b8cdc754\",\n+    \"commands\": [\n+      {\n+        \"label\": \"profile-before-v1\",\n+        \"argv\": [\n+          \"/usr/bin/python3\",\n+          \"scripts/ci/test_pq_proof_profile_binding.py\",\n+          \"-v\"\n+        ],\n+        \"exit_code\": 1,\n+        \"expected_exit\": 1,\n+        \"stdout\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 48424,\n+          \"sha256\": \"84651b531d44639572e367abc82d2b000356c05c48e101a0b1c2341e70b3f91b\"\n+        },\n+        \"summary\": [\n+          \"    with self.assertRaisesRegex(binding.SourceReadError, 'missing source'):\",\n+          \"         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\",\n+          \"AssertionError: \\\"missing source\\\" does not match \\\"nonregular/oversize source: config/pon/w1-qrom-implementation-current-v2.json\\\"\",\n+          \"\",\n+          \"----------------------------------------------------------------------\",\n+          \"Ran 39 tests in 0.114s\",\n+          \"\",\n+          \"FAILED (failures=6, errors=26)\"\n+        ]\n+      }\n+    ],\n+    \"preflight\": {\n+      \"exit_code\": 0,\n+      \"stdout\": \"{\\\"result\\\": \\\"PASS\\\", \\\"mode\\\": \\\"--dev\\\", \\\"project\\\": \\\"trillionnium-chain\\\", \\\"packages\\\": 26, \\\"branch\\\": \\\"fix/chain-profile-mapping-continuation-20261129-3346\\\", \\\"remote_policy_mutated\\\": false}\\n\",\n+      \"stderr\": \"\"\n+    },\n+    \"route_hydration\": {\n+      \"paths\": [\n+        \"evidence/pon-w1-qrom-proof-chain-20261108/manuscript-pdf-manifest.json\",\n+        \"evidence/pon-w1-qrom-proof-chain-20261108/proof-chain-status.json\",\n+        \"formal/pon-nakamoto-v1/p3_shared_primitive_qualification/SECURITY_CONTRACT.md\",\n+        \"formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/BINDING_REDUCTION.md\",\n+        \"formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.lock\",\n+        \"formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml\",\n+        \"formal/pon-nakamoto-v1/w1_public_stark_research/examples/tagged_sha3_backend.rs\",\n+        \"formal/pon-nakamoto-v1/w1_public_stark_research/security_model_audit/vendor_primary/p3-goldilocks-0.8.0.crate\",\n+        \"formal/pon-nakamoto-v1/w1_public_stark_research/src/tagged_sha3_wire.rs\",\n+        \"scripts/ci/test_w1_stark_route_audit.py\",\n+        \"scripts/w1_stark_field_certificates.py\"\n+      ],\n+      \"exit_code\": 0,\n+      \"stdout\": \"\",\n+      \"stderr\": \"\"\n+    }\n+  },\n+  \"after\": {\n+    \"schema\": \"trnm-profile-continuation-actual-gates-v3\",\n+    \"parent\": \"e0991042067e775e90ad9604a4bf1890b8cdc754\",\n+    \"started_unix\": 1796008366.957545,\n+    \"source_before\": [\n+      {\n+        \"path\": \"config/pon/pq-proof-profile-binding-v1.json\",\n+        \"sha256\": \"adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546\",\n+        \"bytes\": 2378,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/w1-upstream-security-v1.json\",\n+        \"sha256\": \"6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5\",\n+        \"bytes\": 1366,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/w1-stark-route-registry-v1.json\",\n+        \"sha256\": \"78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e\",\n+        \"bytes\": 25703,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/ci/test_pq_proof_profile_binding.py\",\n+        \"sha256\": \"6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64\",\n+        \"bytes\": 22431,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \".github/workflows/chain-hepta-closure-candidate.yml\",\n+        \"sha256\": \"60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354\",\n+        \"bytes\": 3953,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/w1_stark_route_audit.py\",\n+        \"sha256\": \"4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34\",\n+        \"bytes\": 35123,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/pq-corpus-current-source-v2.json\",\n+        \"sha256\": \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\",\n+        \"bytes\": 27353,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/ci/pq_corpus_current_v2.py\",\n+        \"sha256\": \"e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86\",\n+        \"bytes\": 16960,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      }\n+    ],\n+    \"commands\": [\n+      {\n+        \"label\": \"preflight-gates-v3\",\n+        \"argv\": [\n+          \"bash\",\n+          \"scripts/project-preflight.sh\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.06393313407897949,\n+        \"stdout\": {\n+          \"bytes\": 183,\n+          \"sha256\": \"61e2df5f0d62ecacd11a6b921c61427669321614a313a97d7abc6cd5a7982a45\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"summary\": []\n+      },\n+      {\n+        \"label\": \"profile-after-v3\",\n+        \"argv\": [\n+          \"/usr/bin/python3\",\n+          \"scripts/ci/test_pq_proof_profile_binding.py\",\n+          \"-v\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.8153586387634277,\n+        \"stdout\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 6132,\n+          \"sha256\": \"c4137eac5af04d82cc75c26e754960fea86708ce3b01840015531997e5c4ba02\"\n+        },\n+        \"summary\": [\n+          \"test_unknown_activation_field_is_refused (__main__.ProofProfileBindingTests.test_unknown_activation_field_is_refused) ... ok\",\n+          \"test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes (__main__.ProofProfileBindingTests.test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes) ... ok\",\n+          \"test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) ... ok\",\n+          \"\",\n+          \"----------------------------------------------------------------------\",\n+          \"Ran 39 tests in 0.715s\",\n+          \"\",\n+          \"OK\"\n+        ]\n+      },\n+      {\n+        \"label\": \"upstream-after-v3\",\n+        \"argv\": [\n+          \"/usr/bin/python3\",\n+          \"scripts/ci/test_w1_upstream_security.py\",\n+          \"-v\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.21420526504516602,\n+        \"stdout\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 2413,\n+          \"sha256\": \"d6f7f18ffcc26e87ae9068786b2a086f64e26191189e50d41e8b7a71bf97869b\"\n+        },\n+        \"summary\": [\n+          \"test_retained_receipt_tamper_is_not_accepted_as_historical_evidence (__main__.UpstreamSecurityTests.test_retained_receipt_tamper_is_not_accepted_as_historical_evidence) ... ok\",\n+          \"test_source_bound_diagnostic_keeps_historical_replay_separate (__main__.UpstreamSecurityTests.test_source_bound_diagnostic_keeps_historical_replay_separate) ... ok\",\n+          \"test_source_tamper_is_refused_even_with_the_original_version_label (__main__.UpstreamSecurityTests.test_source_tamper_is_refused_even_with_the_original_version_label) ... ok\",\n+          \"\",\n+          \"----------------------------------------------------------------------\",\n+          \"Ran 14 tests in 0.121s\",\n+          \"\",\n+          \"OK\"\n+        ]\n+      },\n+      {\n+        \"label\": \"route-after-v3\",\n+        \"argv\": [\n+          \"/usr/bin/python3\",\n+          \"scripts/ci/test_w1_stark_route_audit.py\",\n+          \"-v\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.9158134460449219,\n+        \"stdout\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 4039,\n+          \"sha256\": \"aba0a7cf5d8a20bce1f4d0669e6e52e00631023cd5a699ef3b2798d7def7926d\"\n+        },\n+        \"summary\": [\n+          \"test_route_domain_certificates_keep_other_proximity_results_open (__main__.RouteAuditTests.test_route_domain_certificates_keep_other_proximity_results_open) ... ok\",\n+          \"test_strict_parser_rejects_duplicates_floats_and_nonfinite (__main__.RouteAuditTests.test_strict_parser_rejects_duplicates_floats_and_nonfinite) ... ok\",\n+          \"test_tagged_frames_do_not_promote_transcript_history (__main__.RouteAuditTests.test_tagged_frames_do_not_promote_transcript_history) ... ok\",\n+          \"\",\n+          \"----------------------------------------------------------------------\",\n+          \"Ran 28 tests in 0.814s\",\n+          \"\",\n+          \"OK\"\n+        ]\n+      },\n+      {\n+        \"label\": \"profile-reader-after-v3\",\n+        \"argv\": [\n+          \"/usr/bin/python3\",\n+          \"scripts/ci/pq_proof_profile_binding.py\",\n+          \"--root\",\n+          \"/home/qian-qi/work/chain-profile-binding-followup-3346/repo\",\n+          \"--expected-profile-descriptor-sha256\",\n+          \"ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.11432361602783203,\n+        \"stdout\": {\n+          \"bytes\": 24237,\n+          \"sha256\": \"02b22e4d168ca1b5d94b8bdb2b31c8e9298b52afdca3c032157b21809601ff04\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"summary\": []\n+      },\n+      {\n+        \"label\": \"scoped-diff-check-v3\",\n+        \"argv\": [\n+          \"git\",\n+          \"-c\",\n+          \"protocol.allow=never\",\n+          \"diff\",\n+          \"--no-renames\",\n+          \"--check\",\n+          \"--\",\n+          \"config/pon/pq-proof-profile-binding-v1.json\",\n+          \"config/pon/w1-upstream-security-v1.json\",\n+          \"config/pon/w1-stark-route-registry-v1.json\",\n+          \"scripts/ci/test_pq_proof_profile_binding.py\",\n+          \".github/workflows/chain-hepta-closure-candidate.yml\",\n+          \"scripts/w1_stark_route_audit.py\",\n+          \"config/pon/pq-corpus-current-source-v2.json\",\n+          \"scripts/ci/pq_corpus_current_v2.py\"\n+        ],\n+        \"exit_code\": 0,\n+        \"expected_exit\": 0,\n+        \"timed_out\": false,\n+        \"elapsed_seconds\": 0.015911102294921875,\n+        \"stdout\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"stderr\": {\n+          \"bytes\": 0,\n+          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n+        },\n+        \"summary\": []\n+      }\n+    ],\n+    \"full_worktree_verified\": false,\n+    \"whole_repository_build_or_behavior_verified\": false,\n+    \"production_activation\": false,\n+    \"actual_head\": \"e0991042067e775e90ad9604a4bf1890b8cdc754\",\n+    \"scoped_patch\": {\n+      \"exit_code\": 0,\n+      \"paths\": [\n+        \"config/pon/pq-proof-profile-binding-v1.json\",\n+        \"config/pon/w1-upstream-security-v1.json\",\n+        \"config/pon/w1-stark-route-registry-v1.json\",\n+        \"scripts/ci/test_pq_proof_profile_binding.py\",\n+        \".github/workflows/chain-hepta-closure-candidate.yml\",\n+        \"scripts/w1_stark_route_audit.py\",\n+        \"config/pon/pq-corpus-current-source-v2.json\",\n+        \"scripts/ci/pq_corpus_current_v2.py\"\n+      ],\n+      \"bytes\": 11309,\n+      \"sha256\": \"202cd9de9b45ff92517dbb290c8481f1bf23017c6c61e22c8ed3155e2ac280d9\",\n+      \"stderr\": \"\"\n+    },\n+    \"reader_flags\": {\n+      \"current_proof_use_eligible\": false,\n+      \"production_activation\": false,\n+      \"selected_profile_descriptor_sha256\": \"ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1\",\n+      \"status\": \"PROFILE_BOUND_UPSTREAM_REVOKED_HOLD\",\n+      \"whole_chain_pq_qualified\": false\n+    },\n+    \"source_after\": [\n+      {\n+        \"path\": \"config/pon/pq-proof-profile-binding-v1.json\",\n+        \"sha256\": \"adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546\",\n+        \"bytes\": 2378,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/w1-upstream-security-v1.json\",\n+        \"sha256\": \"6d29137af0943c61c343476f844d418eba2c81661398c8fdce93c6a17b7b14d5\",\n+        \"bytes\": 1366,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/w1-stark-route-registry-v1.json\",\n+        \"sha256\": \"78c849c94e84afe943841aafcd66ba612bd879f9cfe494997febce2a8ec04d5e\",\n+        \"bytes\": 25703,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/ci/test_pq_proof_profile_binding.py\",\n+        \"sha256\": \"6af70104ddfd10c4907efc9c4a3abaa250fb1d9e3022ca2cdebc3c61c1b72d64\",\n+        \"bytes\": 22431,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \".github/workflows/chain-hepta-closure-candidate.yml\",\n+        \"sha256\": \"60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354\",\n+        \"bytes\": 3953,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/w1_stark_route_audit.py\",\n+        \"sha256\": \"4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34\",\n+        \"bytes\": 35123,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"config/pon/pq-corpus-current-source-v2.json\",\n+        \"sha256\": \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\",\n+        \"bytes\": 27353,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      },\n+      {\n+        \"path\": \"scripts/ci/pq_corpus_current_v2.py\",\n+        \"sha256\": \"e32c17b0b54c01eabab8619f9e790bdd23ad02ca7929241a8fe1a4259e7b0c86\",\n+        \"bytes\": 16960,\n+        \"posix_mode\": 384,\n+        \"git_mode\": \"100644\"\n+      }\n+    ],\n+    \"source_unchanged\": true,\n+    \"ended_unix\": 1796008369.1341906,\n+    \"all_commands_expected\": true\n+  },\n+  \"counts\": {\n+    \"before_executed\": 39,\n+    \"before_failures\": 6,\n+    \"before_errors\": 26,\n+    \"after_profile_passed\": 39,\n+    \"after_upstream_passed\": 14,\n+    \"after_route_passed\": 28\n+  },\n+  \"source_unchanged\": true,\n+  \"full_local_corpus_materialized\": false,\n+  \"hosted_new_commit_gates\": \"PENDING\",\n+  \"production_activation\": false,\n+  \"publication_preflight\": {\n+    \"exit_code\": 0,\n+    \"stdout\": \"{\\\"result\\\": \\\"PASS\\\", \\\"mode\\\": \\\"--dev\\\", \\\"project\\\": \\\"trillionnium-chain\\\", \\\"packages\\\": 26, \\\"branch\\\": \\\"fix/chain-profile-mapping-continuation-20261129-3346\\\", \\\"remote_policy_mutated\\\": false}\\n\",\n+    \"stderr\": \"\"\n+  },\n+  \"archive\": {\n+    \"path\": \"EVIDENCE.tar.xz\",\n+    \"bytes\": 45896,\n+    \"sha256\": \"c490e0f2acf75980de262279c2073915548c15bd4e485bcdae6b87af5183c02e\"\n+  }\n+}"
+      },
+      {
+        "sha": "20397b88330a8df9c40cbdf84b60514c683b74a2",
+        "filename": "scripts/ci/pq_corpus_current_v2.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fci%2Fpq_corpus_current_v2.py",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fci%2Fpq_corpus_current_v2.py",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/scripts%2Fci%2Fpq_corpus_current_v2.py?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -26,8 +26,8 @@\n MAX_MAP_BYTES = 64 * 1024\n MAX_REPORT_BYTES = 64 * 1024\n EXPECTED_FROZEN_PIN_COUNT = 2613\n-EXPECTED_MAP_SHA256 = \"605ed130e9fa3d0367d3abe192e22f28940bca3185f335dbc6d784c3403ff258\"\n-EXPECTED_CURRENT_BLOBS_SHA256 = \"4b9d8901f6d0da8560f7269fa48fd77cd445c0b5d345814abe5d82e71e20714c\"\n+EXPECTED_MAP_SHA256 = \"3e825dcf7d38e3fec1e1688edda55fcd47d8141612c83d4823ad6b8c7f838f6f\"\n+EXPECTED_CURRENT_BLOBS_SHA256 = \"17e38411dcaa8c1760ae3f0739a0f90d76f41cc78b0b2857ce1f53465d27e176\"\n FROZEN_INPUTS_SHA256 = {\n     \"config/pon/pq-cross-branch-corpus-v1.json\": \"ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176\",\n     \"scripts/ci/check_pq_research_integration.py\": \"912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f\","
+      },
+      {
+        "sha": "913034a5468ce1933d9ebe6ec3afdc6007753222",
+        "filename": "scripts/ci/test_pq_proof_profile_binding.py",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 5,
+        "changes": 10,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fci%2Ftest_pq_proof_profile_binding.py",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fci%2Ftest_pq_proof_profile_binding.py",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/scripts%2Fci%2Ftest_pq_proof_profile_binding.py?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -78,12 +78,12 @@ def test_actual_selected_profile_is_bound_without_security_promotion(self):\n             self.assertIs(result[key], False)\n \n     def test_composed_current_mapping_has_one_fixed_identity_and_no_approval(self):\n-        # Fixed independently reviewed current mapping values, including the bounded\n-        # immutable noise-frame addition; not generated by the implementation under test.\n+        # Fixed current mapping identity, including the reviewed Dalek lock continuation.\n+        # This binding cannot approve the retained proof profile.\n         expected = {\n             'path': 'config/pon/w1-qrom-implementation-current-v2.json',\n-            'bytes': 51950,\n-            'sha256': 'cdeb71748f624e6270eb3dad4e1e2d61619ef6f9d6beaab3bf082c1c38fb5939',\n+            'bytes': 52806,\n+            'sha256': 'd05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176',\n         }\n         security = json.loads((ROOT / binding.upstream.DEFAULT_MANIFEST).read_bytes())\n         self.assertEqual(self.contract['mapping_contract'], expected)\n@@ -160,7 +160,7 @@ def test_native_system_experiment_is_reported_as_not_covering_risc0(self):\n \n     def test_declared_audit_helpers_are_observed_without_changing_profile_identity(self):\n         result = binding.inspect(ROOT, expected_profile_descriptor_sha256=\n-                                 'd2ad5721d68b59eda720e7cef7647d34eb25d6ec74cecb69f0314426bc8ed012')\n+                                 'ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1')\n         for row in self.mapping['audit_helpers']:\n             self.assertEqual(result['source_files_sha256'][row['path']], row['sha256'])\n         self.assertEqual(result['selected_input_observation_count'], len(self.paths))"
+      },
+      {
+        "sha": "420be62f4bd9a767fa3fb2f3789c2b8dd3b333d3",
+        "filename": "scripts/w1_stark_route_audit.py",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "changes": 6,
+        "blob_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fw1_stark_route_audit.py",
+        "raw_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/raw/fac333f1ba9c0c376a0987f65bb2a8181a437130/scripts%2Fw1_stark_route_audit.py",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/contents/scripts%2Fw1_stark_route_audit.py?ref=fac333f1ba9c0c376a0987f65bb2a8181a437130",
+        "patch": "@@ -38,11 +38,11 @@\n MAX_SOURCE_BYTES = 2 * 1024 * 1024\n # A source plus its JSON pin cannot be silently updated together. A different\n # source roster requires a separately reviewed mapping update in this reader.\n-# Current QROM mapping includes the separately reviewed immutable noise frame.\n-# Its 146 selected local inputs retain all prior roots, locks and literal includes.\n+# Current QROM mapping includes the reviewed native Dalek lock continuation.\n+# Its 146 selected local inputs retain their roster, roots and literal includes.\n # BASE_COMMIT remains the retained historical/literature baseline. Route\n # parameters, literature identities and security qualification are unchanged.\n-FROZEN_SOURCE_SET_SHA256 = \"f3bf25a50849c091bc80fba12600fefa2c3088d1fe0d31ef7e83cd170c673505\"\n+FROZEN_SOURCE_SET_SHA256 = \"a3c0e1d013e2b5675c9b0f8bad11512b90b43adc217540c6b345788608fbadba\"\n SOURCE_SCOPE = \"selected_route_inputs_not_full_repository_or_dependency_closure\"\n ROUTE_IDS = (\"risc0_poseidon2_fixed_v2\", \"plonky3_poseidon2_w1_r1\",\n              \"plonky3_tagged_sha3_512_w1_r1\")"
+      }
+    ]
+  }
+}

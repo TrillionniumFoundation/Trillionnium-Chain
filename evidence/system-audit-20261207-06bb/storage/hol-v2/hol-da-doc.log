@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+   Doc-tests trnm_data_availability
+
+running 17 tests
+test crates/trnm-data-availability/src/cell/content_v2/closure.rs - cell::content_v2::closure::CellContentClosureReadbackV2 (line 225) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/content_graph_v3.rs - cell::content_graph_v3::CellContentGraphReadbackV3 (line 387) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/discovery/pq/epoch.rs - cell::discovery::pq::epoch::CellDiscoveryTimeV3 (line 15) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/discovery/pq/epoch.rs - cell::discovery::pq::epoch::CellVerifiedProviderRecordV3 (line 131) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/residency/sealed_loader.rs - cell::residency::sealed_loader::CellSealedLoaderBundleV1 (line 65) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/pq.rs - cell::pq::VerifiedCellPqReleaseV2 (line 423) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/residency/tensor.rs - cell::residency::tensor::CellResidentTensorModelV1 (line 21) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/residency/version.rs - cell::residency::version::CellResidentVersionV1 (line 41) - compile fail ... ok
+test crates/trnm-data-availability/src/cell/residency/working_set.rs - cell::residency::working_set::CellResidentWorkingSetV1 (line 31) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 24) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 16) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 29) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 39) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 46) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 51) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 58) - compile fail ... ok
+test crates/trnm-data-availability/src/lib.rs - (line 9) - compile fail ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

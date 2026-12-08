@@ -1,0 +1,35 @@
+--- a/trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs
+@@ -3,7 +3,7 @@
+ #[path = "support/hepta_cell_head_v1.rs"]
+ mod hepta_cell_head_v1;
+ #[path = "support/hepta_head_grading.rs"]
+-mod hepta_head_grading;
++pub mod hepta_head_grading;
+ use hepta_head_grading::{evaluate_panel, grade_with_retained_labels};
+ 
+ fn read(path: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+--- a/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs
+@@ -476,6 +476,10 @@
+ 
+ /// Metadata-only validation before a panel commitment or target Intent.
+ /// This constructs no prediction and performs no model calculation.
++#[allow(
++    dead_code,
++    reason = "Only the retained target calls this helper; the standalone grading and process examples share the module."
++)]
+ pub(crate) fn validate_retained_labels(
+     identity: &AdmittedPanelIdentity,
+     plan_raw: &[u8],
+@@ -501,6 +505,10 @@
+     old_parent_successes_preserved: bool,
+ }
+ impl GradeObservation {
++    #[allow(
++        dead_code,
++        reason = "Only the retained target calls this helper; the standalone grading and process examples share the module."
++    )]
+     pub(crate) fn retained_counts(self) -> RetainedGradeCounts {
+         RetainedGradeCounts {
+             future: self.future,

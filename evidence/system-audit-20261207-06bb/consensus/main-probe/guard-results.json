@@ -1,0 +1,45 @@
+[
+  {
+    "name": "pq_claim_guard",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "scripts/ci/pq_chain_claim_guard.py"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "expected_behavior_observed": true,
+    "elapsed_ns": 101624316,
+    "stdout_sha256": "332c03911c8dedc1e3b115431bfc23254085a9af247c68e27435a283caa30b4b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "pq_lifetime_composition",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "scripts/ci/pq_lifetime_composition.py"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "expected_behavior_observed": true,
+    "elapsed_ns": 100420635,
+    "stdout_sha256": "2a40b7e41bfca397447058fcc8ed9cfbf2f2e82674c52a87fa2dc07a225ab91b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "w1_current_profile",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "scripts/ci/w1_upstream_security.py",
+      "--require-current"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "expected_behavior_observed": true,
+    "elapsed_ns": 77753442,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "8ef3fcf4bacc431e0ee2e7924b285b31b7fb5d8a814f7e3c3f6b6a39c77a0b38"
+  }
+]

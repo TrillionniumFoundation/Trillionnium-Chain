@@ -1,0 +1,50 @@
+{
+  "schema": "chain-hepta-current-wire-map-v1",
+  "chain_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "hepta_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "node_top_level_fields": [
+    "schema",
+    "block",
+    "stored_exact",
+    "block_height",
+    "block_chainwork_hex",
+    "active_tip",
+    "active_tip_height",
+    "active_tip_chainwork_hex",
+    "active_chain_member",
+    "active_depth",
+    "active_work_depth_hex",
+    "active_membership_sql_lookups",
+    "active_membership_sql_budget",
+    "generation",
+    "accepted_task",
+    "local_target_only",
+    "global_absence_authority",
+    "confirmation_authority",
+    "finality_authority",
+    "execution_authority",
+    "production_activation"
+  ],
+  "accepted_task_fields": [
+    "schema_version",
+    "task_id",
+    "owner",
+    "provider",
+    "output_sha256",
+    "accept_tx_id",
+    "accepted_in_exact_packet",
+    "current_status"
+  ],
+  "actual_http_wire_ack_fields": [
+    "effect_key",
+    "payload_sha256",
+    "provider_operation_id_sha256",
+    "status"
+  ],
+  "common_top_level_fields": [],
+  "http_deny_unknown_fields": true,
+  "schema4_wire_defined_by_this_audit": false,
+  "current_direct_wire_compatible": false,
+  "native_probe_scope": "Exact WireAck serde decoder, synthetic source-derived shapes, not Node or daemon execution.",
+  "production_activation": false
+}

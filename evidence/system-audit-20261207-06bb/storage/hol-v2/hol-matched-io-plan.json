@@ -1,0 +1,45 @@
+{
+  "schema": "trnm-bep52-matched-io-plan-v2",
+  "status": "PREREGISTERED_BEFORE_EXECUTION",
+  "payload_sizes_bytes": [
+    8388608,
+    33554432
+  ],
+  "modes": [
+    "window_w64",
+    "parallel_1_w64",
+    "parallel_2_w64"
+  ],
+  "source_work_arms": [
+    "off",
+    "on"
+  ],
+  "repetitions_per_arm_mode": 3,
+  "expected_observations": 36,
+  "expected_preregistrations": 2,
+  "expected_source_finals": 4,
+  "original_deadline_per_payload_seconds": 500,
+  "request_timeout_seconds": 5,
+  "max_source_thread_cpu_seconds_per_owner": 10,
+  "primary_connections_per_arm": 9,
+  "secondary_connections_per_arm": 3,
+  "proxy_segment_bytes": 16384,
+  "proxy_queue_segments": 64,
+  "proxy_one_way_delay_ms": 10,
+  "peer_topology": "same-host full replicas, not WAN or independent providers",
+  "comparison": "same frozen three-arm matrix after Unix setup/data interleaving; prior source and raw observations retained separately",
+  "qualification": "HOLD_NO_GO",
+  "retained_original_matrix": "48 rows at dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236 remain distinct",
+  "success_gate": [
+    "all frozen tuples present exactly once",
+    "each row native complete ordered payload verified",
+    "source/proxy/client wire counts identical",
+    "persistent owner identity and before-after counters continuous",
+    "original aggregate/per-owner caps preserved",
+    "native executable/source identities retained",
+    "actual terminal receipt required"
+  ],
+  "observer_schema": "trnm-bep52-matched-io-throughput-owned-v2",
+  "operation_id_base": 228,
+  "prior_observations_replaced": false
+}

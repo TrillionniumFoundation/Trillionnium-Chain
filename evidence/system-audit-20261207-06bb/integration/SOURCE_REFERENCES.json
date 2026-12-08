@@ -1,0 +1,694 @@
+[
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "docs/architecture/CURRENT_IMPLEMENTATION.md",
+    "sha256": "cb87a7cb6df2b35b292716811f096052145a1cefb952bd8d1df4544f463d508d",
+    "lines": 92,
+    "matches": [
+      {
+        "line": 20,
+        "text": "| M00 | pure-component: 2 | `trnm-protocol`, `trnm-types` | 0 | false | false |"
+      },
+      {
+        "line": 21,
+        "text": "| M01 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-crypto-primitives`, `trnm-governance-guard` | 0 | false | false |"
+      },
+      {
+        "line": 22,
+        "text": "| M02 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |"
+      },
+      {
+        "line": 23,
+        "text": "| M03 | native-development-owner: 1; reference-owner: 1 | `trnm-checkpoint-store`, `trnm-checkpoint-types` | 0 | false | false |"
+      },
+      {
+        "line": 24,
+        "text": "| M04 | native-development-owner: 3 | `trnm-peer-lease`, `trnm-transport` | 0 | false | false |"
+      },
+      {
+        "line": 25,
+        "text": "| M05 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-mempool` | 0 | false | false |"
+      },
+      {
+        "line": 26,
+        "text": "| M06 | native-development-owner: 2 | `trnm-executor`, `trnm-mvcc-fee` | 0 | false | false |"
+      },
+      {
+        "line": 27,
+        "text": "| M07 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |"
+      },
+      {
+        "line": 28,
+        "text": "| M08 | native-development-owner: 2 | responsibility owned by composition | 0 | false | false |"
+      },
+      {
+        "line": 29,
+        "text": "| M09 | native-development-owner: 2 | `trnm-data-availability` | 0 | false | false |"
+      },
+      {
+        "line": 30,
+        "text": "| M10 | native-component-with-reference-caller: 2; native-development-owner: 1 | `trnm-research-protocol`, `trnm-task-kernel`, `trnm-worker-agent` | 0 | false | false |"
+      },
+      {
+        "line": 31,
+        "text": "| M11 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-oracle`, `trnm-verification-profiles` | 0 | false | false |"
+      },
+      {
+        "line": 32,
+        "text": "| M12 | native-component-with-reference-caller: 2 | `trnm-escrow-vault`, `trnm-service-settlement` | 0 | false | false |"
+      },
+      {
+        "line": 33,
+        "text": "| M13 | native-development-owner: 2 | `trnm-state-import` | 0 | false | false |"
+      },
+      {
+        "line": 34,
+        "text": "| M14 | native-development-owner: 1; pure-component: 1 | responsibility owned by composition | 0 | false | false |"
+      },
+      {
+        "line": 35,
+        "text": "| M15 | controlled-experiment: 1; native-development-owner: 2 | `trnm-pon-node`, `trnm-release-bundle`, `trnm-sqlite-io-boundary` | 0 | false | false |"
+      },
+      {
+        "line": 36,
+        "text": "| M16 | controlled-experiment: 2 | `trnm-control-plane` | 0 | false | false |"
+      },
+      {
+        "line": 37,
+        "text": "| M17 | pure-component: 2 | `trnm-audit-events`, `trnm-bench` | 0 | false | false |"
+      },
+      {
+        "line": 75,
+        "text": "| `runtime_implemented` | false |"
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "docs/development/CURRENT_SNAPSHOT_V1.json",
+    "sha256": "a05f4ed9ab7c62155e3988f9688fe9f7113c7a9e5d3401d7af77ee37ae59df7e",
+    "lines": 12,
+    "matches": [
+      {
+        "line": 7,
+        "text": "  \"runtime_implemented\": false,"
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+    "lines": 9514,
+    "matches": [
+      {
+        "line": 7209,
+        "text": "            \"schema\":\"pon-native-exact-packet-observation-v3\","
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "docs/development/specs/pon/NEXT_HEPTA_OWNER_BINDINGS_V1.md",
+    "sha256": "e5dd59fe5ec776642245ea1caf0b183b6a7c0f844adbfa619345cfd37f03d901",
+    "lines": 163,
+    "matches": [
+      {
+        "line": 34,
+        "text": "| Local residency and runtime admission | [cell/residency.rs](../../../../trillionnium/crates/trnm-data-availability/src/cell/residency.rs): `CellResidencyV1::prefetch`, `prepare_cached`, `select_local`, `with_local`, `with_selected` | Existing artifact/selection/resource/FinalUse owners recheck current signed head, withdrawal, local generation, resources and tensor readback immediately before admission. They drain in-flight work, admit the new runtime generation and record the model/input/output actually used. `select_local` only updates a process-local byte-selection hint; callback execution and authority remain with its caller. |"
+      },
+      {
+        "line": 37,
+        "text": "found no production node caller of `SignedHeptaAdmissionV1` or"
+      },
+      {
+        "line": 51,
+        "text": "## Unfrozen observation-version contract"
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md",
+    "sha256": "ff526d77c7b6b506eabd9f1da0cd80e4d56e20d455606ffcd11d7a5140c88626",
+    "lines": 442,
+    "matches": [
+      {
+        "line": 204,
+        "text": "inspection.  Hepta PR1432 installs a concrete `trillionnium-pon-local-v1` adapter in the"
+      },
+      {
+        "line": 293,
+        "text": "| P0 / I08 | M14 with the compiled Hepta TaskFlow adapter/coordinator | Consume the same durable packet/effect identity and schema-4 exact task settlement; reconcile Unknown before further dispatch. Exercise wrong task/provider/output, stale view and reorg with zero unauthorized/repeated external effects. |"
+      },
+      {
+        "line": 297,
+        "text": "The current revision16 ILM3/ILF3 family is a bounded tabular neural graph. Its"
+      },
+      {
+        "line": 311,
+        "text": "semantics change, select a fresh M10/M11 context; the schema-4 task observation"
+      },
+      {
+        "line": 335,
+        "text": "| 5 / M14 observation consumer | Exact packet and current schema-4 observation -> checked active acceptance plus explicit confirmation policy | Match task id, owner, provider, output, accept transaction, exact-packet ancestry and observed generation/tip. Legacy schema 3 remains readable but cannot satisfy accepted-task binding. Not-found or reorg removes entitlement, never the local terminal fact. |"
+      },
+      {
+        "line": 345,
+        "text": "new fields already present in TCM1/TCR1 or schema-4 `packet-status`. Publish"
+      }
+    ]
+  },
+  {
+    "scope": "chain-integration-base",
+    "commit": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+    "path": "docs/development/CELL_LEARNING_BUSINESS_READBACK_V1.md",
+    "sha256": "05290e05769371f7aa1e782b9e033daf09a979488438ed48db318a9fd15df745",
+    "lines": 266,
+    "matches": [
+      {
+        "line": 166,
+        "text": "| `adopt-v1` | `edf03ecb8a814a0f5e86b1d6a752aeac80b1a978` | `9129e65b3255439593e44a0ba39578f220c27087` | Selection, seven receipts, acknowledged next task |"
+      },
+      {
+        "line": 172,
+        "text": "The selected candidate's next answer was wrong. This change reruns readers only."
+      },
+      {
+        "line": 196,
+        "text": "All source-execution, independence, physical-installation, complete-cost,"
+      },
+      {
+        "line": 197,
+        "text": "settlement, FinalUse and production qualification flags remain false."
+      },
+      {
+        "line": 218,
+        "text": "[Selection input](../../evidence/cell-learning-native-dev-payment-20261123/adopt-v1-input.json)."
+      },
+      {
+        "line": 241,
+        "text": "The [Selection observation](../../evidence/cell-learning-native-dev-payment-20261123/adopt-v1.json)"
+      }
+    ]
+  },
+  {
+    "scope": "chain-live-branch",
+    "commit": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+    "path": "docs/development/HEPTA_HEAD_LIVE_OWNED_TARGET_V1.md",
+    "sha256": "16e2c1afa4a45e31f5f8922820bb2b6359da3d3fbddd40b2c4690c7845409fbd",
+    "lines": 184,
+    "matches": [
+      {
+        "line": 4,
+        "text": "existing target-owned once fence, real Node reservation and original M12 begin."
+      },
+      {
+        "line": 14,
+        "text": "## Actual local approval and launch"
+      },
+      {
+        "line": 32,
+        "text": "same-UID administrator remain trusted. Bootstrap itself cannot establish that an"
+      },
+      {
+        "line": 44,
+        "text": "2. Reserve and begin through the actual Node/M12 owners; require a New begin and"
+      },
+      {
+        "line": 75,
+        "text": "## Linear live states and recovery"
+      },
+      {
+        "line": 101,
+        "text": "Restoring Node/M12 while independently retaining this target and process owner"
+      },
+      {
+        "line": 106,
+        "text": "## Observation and authorization remain separate"
+      },
+      {
+        "line": 111,
+        "text": "fields. It is not entered into the M12 cost, completion, delivery or payment"
+      },
+      {
+        "line": 142,
+        "text": "## Development qualification entry"
+      },
+      {
+        "line": 147,
+        "text": "It is not a public production service and accepts no arbitrary worker program."
+      },
+      {
+        "line": 152,
+        "text": "command exposes the original Node/M12 begin solely for the independently"
+      },
+      {
+        "line": 175,
+        "text": "## Primary operating-system references"
+      }
+    ]
+  },
+  {
+    "scope": "chain-live-branch",
+    "commit": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+    "path": "docs/development/HEPTA_DENSE_EVALUATION_BOUNDARY_V1.md",
+    "sha256": "82ad1ccdaf6343168939f8fe5310913fdff83b2e199cd8a443c9a970f0e0328c",
+    "lines": 190,
+    "matches": [
+      {
+        "line": 18,
+        "text": "| PublishedCellHeadArtifactV1::load_shadow | Reopens exact current registry/payload under original source checks | The loaded shadow remains DENY_ALL for adoption/FinalUse |"
+      },
+      {
+        "line": 28,
+        "text": "do not establish independent future demand. Its final ancestor withdrawal and"
+      },
+      {
+        "line": 45,
+        "text": "   Both panels must be nonempty and together contain at most 64 rows. The"
+      },
+      {
+        "line": 59,
+        "text": "separation; it is not evidence of an independently administered secret store"
+      },
+      {
+        "line": 94,
+        "text": "source/exposure owner must supply and stand behind that completeness boundary."
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+    "sha256": "f6b3d0e2349b8957f44d8fffc016849846e7210e211e75969ba527ce65d5f220",
+    "lines": 1368,
+    "matches": [
+      {
+        "line": 43,
+        "text": "use codex_model_provider::HttpProviderEffectAdapter;"
+      },
+      {
+        "line": 76,
+        "text": "    adapter: HttpProviderEffectAdapter,"
+      },
+      {
+        "line": 99,
+        "text": "    dispatch_url: String,"
+      },
+      {
+        "line": 100,
+        "text": "    lookup_url_template: String,"
+      },
+      {
+        "line": 170,
+        "text": "            dispatch_url: config.dispatch_url,"
+      },
+      {
+        "line": 171,
+        "text": "            lookup_url_template: config.lookup_url_template,"
+      },
+      {
+        "line": 178,
+        "text": "            HttpProviderEffectAdapter::new(provider_config).map_err(AgentdError::Invalid)?;"
+      },
+      {
+        "line": 482,
+        "text": "    adapter: HttpProviderEffectAdapter,"
+      },
+      {
+        "line": 1077,
+        "text": "            dispatch_url: format!(\"{}/dispatch\", server.uri()),"
+      },
+      {
+        "line": 1078,
+        "text": "            lookup_url_template: format!(\"{}/status/{{key}}\", server.uri()),"
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "docs/DEVELOPMENT.md",
+    "sha256": "3b137e599223536c5e3a3f51596711752e45d14460c6015a1866f8c7e5d40255",
+    "lines": 737,
+    "matches": [
+      {
+        "line": 30,
+        "text": "Completion requires one integrated source tree, current exact-candidate evidence for every applicable package, independent decisions in their designated lanes, and separate promotion/release. Normal merge commits preserve reviewed branch history; linear ancestry is not a capability requirement. Until the corresponding executable and empirical conditions hold, `all_gaps_closed=false`, `closedLoopLearning=false`, `longitudinalEfficacy=false`, `functionalBiomimicry=false`, and `selfIteration=false`."
+      },
+      {
+        "line": 112,
+        "text": "- Codex App Server remains the sole session, thread, turn, model-call and tool-execution spine."
+      },
+      {
+        "line": 119,
+        "text": "- Every irreversible boundary consumes a short-lived, final-payload-bound, operation-bound and revocation-bound `VerifiedUseToken<C>` immediately before adapter entry."
+      },
+      {
+        "line": 122,
+        "text": "- Current-run objectives and learning artifacts are immutable. Learning generates only next-snapshot candidates."
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "docs/readiness/LEARNING_EVALUATION_EXECUTION.md",
+    "sha256": "a247add88a44a999a8df23b0ed3a2f5e1bb6863c77959ee89f6dffe94d594567",
+    "lines": 117,
+    "matches": [
+      {
+        "line": 12,
+        "text": "For concrete `learning.eval` code, [`../../codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md`](../../codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md) is normative: default external qualification uses signed V2/V3 admission, direct evaluators are explicit trusted-only compatibility, and multi-writer final-holdout ownership requires linearizable CAS plus monotonic fencing. The local file journal is not a distributed lock."
+      },
+      {
+        "line": 16,
+        "text": "Before candidate outcomes are inspected, `EvaluationPlanV1` freezes objective class, candidate, baseline, estimators, clipping policy, future windows, retention slices, multiplicity correction, minimum samples and decision thresholds. Any semantic change creates a new plan and invalidates prior partial results."
+      },
+      {
+        "line": 32,
+        "text": "## 5. Estimation, confidence and multiplicity"
+      },
+      {
+        "line": 34,
+        "text": "The mandatory baseline evaluator computes IPS, SNIPS and cross-fitted doubly robust estimates in deterministic order. Outcome models use episode-, principal- and future-window separation. Confidence intervals cluster repeated decisions and use preregistered counter-based bootstrap or conservative exact intervals."
+      },
+      {
+        "line": 40,
+        "text": "Longitudinal evidence requires at least three independently identified snapshots across at least two future calendar windows. Training and validation never share an episode or principal lineage. Change points split windows rather than being averaged away."
+      },
+      {
+        "line": 54,
+        "text": "        -> evaluated -> independently_reviewed -> accepted_candidate"
+      },
+      {
+        "line": 58,
+        "text": "Hard failures include missing candidate set, zero propensity, support breach, unresolved correction, evaluator collision, future leakage, stale artifact, undeclared censoring, multiplicity drift, deletion resurrection and altered analysis plan. The fallback is `insufficient_evidence` or the deterministic baseline, never assumed safety."
+      },
+      {
+        "line": 72,
+        "text": "Implement append-only decision/outcome protocols, V2 plan/metric-role freezing, candidate/support validation, deterministic OPE, watermarks and corrections, immutable datasets, cross-fitting, confidence/multiplicity, signed independent V2/V3 admission, durable final-holdout consumption, future windows, retention slices, unlearning, artifact reload and independent decision adapters. Multi-writer holdout owners use the fenced CAS contract; single-host owners may use the local durable adapter. Learned outcome models are optional and follow the tabular/linear baseline."
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "docs/learning/SHARED_ENCODER_STEM_CELL_EXPERIMENT.md",
+    "sha256": "e3483c30b556172eab23d3062c456d3a0936f62f1cf9c7697148cde5e6094689",
+    "lines": 55,
+    "matches": [
+      {
+        "line": 8,
+        "text": "Compare one shared, frozen text Encoder and per-Cell trainable light gated heads against duplicated 421M-parameter model weights **and** against an already-shared 421M baseline. Neither independent duplicated weights nor 421M deployed topology may be assumed without runtime evidence. The winning Encoder is the one that yields the greatest **future-window incremental utility under constrained memory, compute, calibration and negative transfer**, not the highest embedding retrieval score."
+      },
+      {
+        "line": 17,
+        "text": "Published parameter counts, dimensions and model descriptions are *selection hypotheses*, not deployed resource receipts or proof of quality. Record exact revision and license before acquiring weights."
+      },
+      {
+        "line": 30,
+        "text": "- Run at least three fixed seeds. Report confidence intervals and paired utility deltas, calibration ECE, OOD false accepts, negative transfer on preexisting tasks and learning-curve area. An empty test set or missing baseline is a hard reject."
+      },
+      {
+        "line": 34,
+        "text": "Current contracts have `MAX_INPUT_FEATURES = 512` in `hepta-neuron/src/runtime_types.rs` and `MAX_FEATURES = 512` in `hepta-infer-core/src/neuron_feature.rs`; `NeuronFeatureRequestV1.feature_vector_q24: Vec<i64>`, with a clone in `hepta-neuron/src/inference_control.rs`. Therefore **no zero-copy execution claim** is valid yet."
+      },
+      {
+        "line": 40,
+        "text": "Measure 64, 256, 1024, 4096 Cells on **target hosts** with fixed real arrival rates, Top-K distribution and representative sequences, at cold and warm cache, including recovery, WAL and backpressure. Partition Encoder/Head/route CPU, GPU, RSS and latency. Never extrapolate a 4096-Cell production pass solely from theoretical weight storage."
+      },
+      {
+        "line": 48,
+        "text": "5. Keep existing 421M deployment as measured control/teacher/backstop until the replacement passes all gates."
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+    "sha256": "4383e743d94f6547756a6d898b4178262fe9d76e57eb81d43e6b02a3a942dd72",
+    "lines": 479,
+    "matches": [
+      {
+        "line": 45,
+        "text": "`existing_bound` is a source-location fact. The declared roots above are materialized in the bounded V8 source candidate and are covered by the dedicated closed-world inventory, focused tests, all-target compilation, strict lint and exact-head qualification. This status does not activate `neuron.runtime`, create a production caller, grant runtime or effect authority, issue independent acceptance, select or promote a candidate, or authorize release. Any later source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide in one candidate."
+      },
+      {
+        "line": 166,
+        "text": "The current owner source is `NeuronRuntime` in [codex-rs/hepta-neuron/src/runtime.rs](../../../codex-rs/hepta-neuron/src/runtime.rs). One tick verifies the canonical owner input, obtains an exact inference-control feature receipt through `InferenceControlModelPort`, computes the deterministic sparse successor, commits the journal before publication, evaluates calibrated/OOD/resource disposition, and advances an independently retained `AnchorWitnessStore`. Journal and witness uncertainty are fail-closed and poison the affected handle instead of fabricating acknowledgement. [codex-rs/hepta-agentd/src/neuron_runtime.rs](../../../codex-rs/hepta-agentd/src/neuron_runtime.rs) now provides the compiled Agentd-owned long-lived source boundary and [codex-rs/hepta-intelligence/src/neuron_runtime.rs](../../../codex-rs/hepta-intelligence/src/neuron_runtime.rs) remains a typed caller. The Agentd daemon startup/run-lifecycle owner is still composed on the separate `runtime.agentd` convergence line; source presence here is not daemon activation or product-execution evidence."
+      },
+      {
+        "line": 240,
+        "text": "Activation composes a named product caller through registered ports and verifies authority, configuration, resource and failure behavior. Shadow and qualification callers are not production callers. Source-complete modules remain inactive until activation predecessors and evidence gates pass."
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "trillionnium/crates/trnm-pon-node/src/store/task_observation.rs",
+    "sha256": "2182999c12807831eb1f89c777e330dd46edd6c5ddff11144b20aaf552662a33",
+    "lines": 538,
+    "matches": [
+      {
+        "line": 11,
+        "text": "pub(super) struct AcceptedTaskObservation {"
+      },
+      {
+        "line": 75,
+        "text": "fn unique_acceptance<'a>("
+      },
+      {
+        "line": 152,
+        "text": "    fn accepted_task_in_state("
+      },
+      {
+        "line": 179,
+        "text": "            schema_version: 1,"
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "codex-rs/model-provider/src/provider_effect.rs",
+    "sha256": "c2cbd1a5449c4983955db2aa9035643af1f103a73103aba244fd4c7758079a6d",
+    "lines": 1033,
+    "matches": [
+      {
+        "line": 180,
+        "text": "pub struct HttpProviderEffectContractAttestation {"
+      },
+      {
+        "line": 415,
+        "text": "            return ProviderEffectLookup::NotFound;"
+      },
+      {
+        "line": 497,
+        "text": "#[serde(deny_unknown_fields)]"
+      },
+      {
+        "line": 498,
+        "text": "struct WireAck {"
+      },
+      {
+        "line": 506,
+        "text": "#[serde(deny_unknown_fields)]"
+      },
+      {
+        "line": 511,
+        "text": "fn parse_wire_ack(body: &[u8]) -> Result<ProviderEffectAck, String> {"
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+    "sha256": "1d4327ecb0855a24402484160df4ad321d11732219546b962a4a297dc526e725",
+    "lines": 1635,
+    "matches": [
+      {
+        "line": 62,
+        "text": "pub struct AuthorizedEffectIntent {"
+      },
+      {
+        "line": 164,
+        "text": "    pub fn final_use_binding(&self) -> Result<FinalUseBinding, AuthorizedEffectError> {"
+      },
+      {
+        "line": 377,
+        "text": "    pub async fn lookup("
+      },
+      {
+        "line": 410,
+        "text": "            ProviderEffectLookup::NotFound => AuthorizedProviderEffectLookup::ProvenAbsent {"
+      },
+      {
+        "line": 665,
+        "text": "    pub async fn execute_authorized_taskflow_effect<D: AuthorizedEffectDriver>("
+      },
+      {
+        "line": 1459,
+        "text": "fn final_use_binding_digest("
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "codex-rs/hepta-contracts/src/final_use.rs",
+    "sha256": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa",
+    "lines": 1027,
+    "matches": [
+      {
+        "line": 18,
+        "text": "use ed25519_dalek::Signature;"
+      },
+      {
+        "line": 19,
+        "text": "use ed25519_dalek::VerifyingKey;"
+      },
+      {
+        "line": 46,
+        "text": "pub struct FinalUseBinding {"
+      },
+      {
+        "line": 57,
+        "text": "pub struct FinalUseGrant {"
+      },
+      {
+        "line": 577,
+        "text": "                && candidate.key.verify_strict(&input, &signature).is_ok()"
+      },
+      {
+        "line": 671,
+        "text": "    pub fn with_verified_use<T>("
+      },
+      {
+        "line": 688,
+        "text": "    pub fn with_verified_effect<T>("
+      }
+    ]
+  },
+  {
+    "scope": "hepta-main",
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+    "sha256": "c5b816f817bc20eef496ae43b0235865333975afaf2a86fb2d9ae5ad0325ffed",
+    "lines": 805,
+    "matches": [
+      {
+        "line": 18,
+        "text": "use ed25519_dalek::Signature;"
+      },
+      {
+        "line": 19,
+        "text": "use ed25519_dalek::VerifyingKey;"
+      },
+      {
+        "line": 60,
+        "text": "pub struct SignedArtifactSelectionV1 {"
+      },
+      {
+        "line": 125,
+        "text": "pub struct VerifiedArtifactSelectionV1 {"
+      },
+      {
+        "line": 260,
+        "text": "    pub fn verify("
+      },
+      {
+        "line": 325,
+        "text": "            .verify_strict("
+      },
+      {
+        "line": 475,
+        "text": "    use ed25519_dalek::Signer;"
+      },
+      {
+        "line": 476,
+        "text": "    use ed25519_dalek::SigningKey;"
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs",
+    "sha256": "921349f9d07f8c4a904ec7eb8bc9b091275a7c7d3da345d25e9e241e12155973",
+    "lines": 428,
+    "matches": [
+      {
+        "line": 40,
+        "text": "pub struct HeptaArtifactAdmissionV1 {"
+      },
+      {
+        "line": 210,
+        "text": "pub struct SignedHeptaAdmissionV1 {"
+      }
+    ]
+  },
+  {
+    "scope": "chain-main",
+    "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "path": "trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs",
+    "sha256": "68381031cf7b4bd11605648ea787223c155df44431045fd84f822abd37285fd0",
+    "lines": 405,
+    "matches": [
+      {
+        "line": 27,
+        "text": "pub struct PqHeptaAuthorityPinV2 {"
+      },
+      {
+        "line": 157,
+        "text": "    pub fn verify_for_context("
+      },
+      {
+        "line": 161,
+        "text": "        expected_admission: &HeptaArtifactAdmissionV1,"
+      },
+      {
+        "line": 165,
+        "text": "        expected_admission.validate_at(now_unix_s)?;"
+      },
+      {
+        "line": 169,
+        "text": "        if self.admission != *expected_admission {"
+      },
+      {
+        "line": 191,
+        "text": "    pub fn verify_for_context_with_fresh_time("
+      },
+      {
+        "line": 195,
+        "text": "        expected_admission: &HeptaArtifactAdmissionV1,"
+      },
+      {
+        "line": 199,
+        "text": "        self.verify_for_context(pins, expected_chain_id, expected_admission, now_unix_s)?;"
+      },
+      {
+        "line": 206,
+        "text": "        expected_admission.validate_at(current)?;"
+      },
+      {
+        "line": 218,
+        "text": "        expected_admission: &HeptaArtifactAdmissionV1,"
+      },
+      {
+        "line": 226,
+        "text": "            expected_admission,"
+      }
+    ]
+  }
+]

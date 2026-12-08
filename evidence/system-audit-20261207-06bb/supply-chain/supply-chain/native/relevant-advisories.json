@@ -1,0 +1,1887 @@
+[
+  {
+    "path": "crates/anstream/RUSTSEC-2024-0404.md",
+    "sha256": "0069fccb10e42bcf5fec188793cd1c6f17a0653c1c094fa528777b1ca50cbf57",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2024-0404",
+        "package": "anstream",
+        "date": "2024-09-08",
+        "url": "https://github.com/rust-cli/anstyle/issues/156",
+        "informational": "unsound",
+        "aliases": [
+          "GHSA-2rxc-gjrp-vjhx"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "anstream::adapter::strip_str": [
+            "< 0.6.8"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.8"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0404\"\npackage = \"anstream\"\ndate = \"2024-09-08\"\nurl = \"https://github.com/rust-cli/anstyle/issues/156\"\ninformational = \"unsound\"\naliases = [\"GHSA-2rxc-gjrp-vjhx\"]\n\n[affected]\nfunctions = { \"anstream::adapter::strip_str\" = [\"< 0.6.8\"] }\n\n[versions]\npatched = [\">= 0.6.8\"]\n```\n\n# Unsoundness in anstream\n\nWhen given a valid UTF8 string \"\u00f6\\x1b\ud83d\ude00\", the function in\ncrates/anstream/src/adapter/strip.rs will be confused. The UTF8\nbytes are \\xc3\\xb6 then \\x1b then \\xf0\\x9f\\x98\\x80.\n\nWhen looping over \"non-printable bytes\" \\x1b\\xf0 will be\nconsidered as some non-printable sequence.\n\nThis will produce a broken str from the incorrectly segmented\nbytes via str::from_utf8_unchecked, and that should never happen.\n\nFull credit goes to [@Ralith](https://github.com/Ralith) who reviewed this code and\nasked [@burakemir](https://github.com/burakemir) to follow up.\n"
+  },
+  {
+    "path": "crates/anyhow/RUSTSEC-2026-0190.md",
+    "sha256": "f25dcaa99e0e0865c8ae3472a0f0a6633e6df48db43cb3aaa67c4b190bfab19c",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0190",
+        "package": "anyhow",
+        "date": "2026-06-25",
+        "url": "https://github.com/dtolnay/anyhow/issues/451",
+        "informational": "unsound",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "unsound",
+          "downcast_mut"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "anyhow::Error::downcast_mut": [
+            "< 1.0.103"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 1.0.103"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0190\"\npackage = \"anyhow\"\ndate = \"2026-06-25\"\nurl = \"https://github.com/dtolnay/anyhow/issues/451\"\ninformational = \"unsound\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"unsound\", \"downcast_mut\"]\n\n[affected.functions]\n\"anyhow::Error::downcast_mut\" = [\"< 1.0.103\"]\n\n[versions]\npatched = [\">= 1.0.103\"]\n```\n\n# Unsoundness in `Error::downcast_mut()`\n\nAffected versions of this crate violate borrow rules, resulting in undefined behavior, when the user adds context to an error via `Error::context` and then later calls `Error::downcast_mut` on the returned `Error`.\n\nThe flaw was corrected in commit `6e8c000` by revising how the mutable reference is constructed, avoiding inclusion of a shared reference in the resulting borrow chain.\n\n## Example\n\n```rust\nuse anyhow::Error;\nuse std::fmt;\n\n#[derive(Debug)]\nstruct ErrorContext(&'static str);\n\nimpl fmt::Display for ErrorContext {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        fmt::Display::fmt(&self.0, f)\n    }\n}\n\nfn main() {\n    let mut error = Error::msg(\"inner error\").context(ErrorContext(\"old context\"));\n    let context: &mut ErrorContext = error.downcast_mut().unwrap();\n    context.0 = \"new context\";\n    println!(\"{:?}\", error);\n}\n```\n\n## Miri output\n\n```\nerror: Undefined Behavior: trying to retag from <1538> for Unique permission at alloc602[0x38], but that tag only grants SharedReadOnly permission for this location\n   --> src/ptr.rs:170:18\n    |\n170 |         unsafe { &mut *self.ptr.as_ptr() }\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^ this error occurs as part of retag at alloc602[0x38..0x48]\n    |\n    = help: this indicates a potential bug in the program: it performed an invalid operation, but the Stacked Borrows rules it violated are still experimental\n    = help: see https://github.com/rust-lang/unsafe-code-guidelines/blob/master/wip/stacked-borrows.md for further information\nhelp: <1538> was created by a SharedReadOnly retag at offsets [0x38..0x48]\n   --> src/ptr.rs:89:18\n    |\n 89 |             ptr: NonNull::from(ptr),\n    |                  ^^^^^^^^^^^^^^^^^^\n    = note: stack backtrace:\n            0: anyhow::ptr::Mut::<'_, ErrorContext>::deref_mut\n                at src/ptr.rs:170:18: 170:41\n            1: anyhow::error::<impl anyhow::Error>::downcast_mut::<ErrorContext>\n                at src/error.rs:560:18: 560:46\n            2: main\n                at examples/downcast_mut.rs:15:38: 15:58\n```\n"
+  },
+  {
+    "path": "crates/borsh/RUSTSEC-2023-0033.md",
+    "sha256": "1fd189db4b6ba316bf9842f028cb34fac0aba724c8567972fb33be364ef8c684",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0033",
+        "package": "borsh",
+        "date": "2023-04-12",
+        "url": "https://github.com/near/borsh-rs/issues/19",
+        "references": [
+          "https://github.com/near/borsh-rs/pull/136"
+        ],
+        "informational": "unsound",
+        "categories": [
+          "memory-corruption"
+        ],
+        "aliases": [
+          "GHSA-fjx5-qpf4-xjf2"
+        ]
+      },
+      "affected": {},
+      "versions": {
+        "patched": [
+          ">= 1.0.0-alpha.1",
+          "^0.10.4"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0033\"\npackage = \"borsh\"\ndate = \"2023-04-12\"\nurl = \"https://github.com/near/borsh-rs/issues/19\"\nreferences = [\"https://github.com/near/borsh-rs/pull/136\"]\ninformational = \"unsound\"\ncategories = [\"memory-corruption\"]\naliases = [\"GHSA-fjx5-qpf4-xjf2\"]\n\n[affected]\n[versions]\npatched = [\">= 1.0.0-alpha.1\", \"^0.10.4\"]\n```\n\n# Parsing borsh messages with ZST which are not-copy/clone is unsound\n\nAffected versions of borsh cause undefined behavior when zero-sized-types (ZST) \nare parsed and the Copy/Clone traits are not implemented/derived.\nFor instance if 1000 instances of a ZST are deserialized, and the ZST is not copy \n(this can be achieved through a singleton), then accessing/writing to deserialized \ndata will cause a segmentation fault.\n\nThere is currently no way for borsh to read data without also providing a Rust type. \nTherefore, if not ZST are used for serialization, then you are not affected by this issue. \n"
+  },
+  {
+    "path": "crates/bumpalo/RUSTSEC-2020-0006.md",
+    "sha256": "e437d423f54ff052970b61e706f4cf04d5c8c99795afd9f39a7de7cc540ba2b5",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2020-0006",
+        "package": "bumpalo",
+        "aliases": [
+          "CVE-2020-35861",
+          "GHSA-vqx7-pw4r-29rr"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "categories": [
+          "memory-exposure"
+        ],
+        "date": "2020-03-24",
+        "url": "https://github.com/fitzgen/bumpalo/issues/69"
+      },
+      "versions": {
+        "patched": [
+          ">= 3.2.1"
+        ],
+        "unaffected": [
+          "< 3.0.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2020-0006\"\npackage = \"bumpalo\"\naliases = [\"CVE-2020-35861\", \"GHSA-vqx7-pw4r-29rr\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N\"\ncategories = [\"memory-exposure\"]\ndate = \"2020-03-24\"\nurl = \"https://github.com/fitzgen/bumpalo/issues/69\"\n\n[versions]\npatched = [\">= 3.2.1\"]\nunaffected = [\"< 3.0.0\"]\n```\n\n# Flaw in `realloc` allows reading unknown memory\n\nWhen `realloc`ing, if we allocate new space, we need to copy the old\nallocation's bytes into the new space. There are `old_size` number of bytes in\nthe old allocation, but we were accidentally copying `new_size` number of bytes,\nwhich could lead to copying bytes into the realloc'd space from past the chunk\nthat we're bump allocating out of, from unknown memory.\n\nIf an attacker can cause `realloc`s, and can read the `realoc`ed data back,\nthis could allow them to read things from other regions of memory that they\nshouldn't be able to. For example, if some crypto keys happened to live in\nmemory right after a chunk we were bump allocating out of, this could allow\nthe attacker to read the crypto keys.\n\nBeyond just fixing the bug and adding a regression test, I've also taken two\nadditional steps:\n\n1. While we were already running the testsuite under `valgrind` in CI, because\n   `valgrind` exits with the same code that the program did, if there are\n   invalid reads/writes that happen not to trigger a segfault, the program can\n   still exit OK and we will be none the wiser. I've enabled the\n   `--error-exitcode=1` flag for `valgrind` in CI so that tests eagerly fail\n   in these scenarios.\n\n2. I've written a quickcheck test to exercise `realloc`. Without the bug fix\n   in this patch, this quickcheck immediately triggers invalid reads when run\n   under `valgrind`. We didn't previously have quickchecks that exercised\n   `realloc` because `realloc` isn't publicly exposed directly, and instead\n   can only be indirectly called. This new quickcheck test exercises `realloc`\n   via `bumpalo::collections::Vec::resize` and\n   `bumpalo::collections::Vec::shrink_to_fit` calls.\n"
+  },
+  {
+    "path": "crates/bumpalo/RUSTSEC-2022-0078.md",
+    "sha256": "76eb107ee6abad9bd82b29085cdd64895adc8f23b2115c47269a61287b1fe334",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2022-0078",
+        "package": "bumpalo",
+        "date": "2022-01-14",
+        "url": "https://github.com/fitzgen/bumpalo/blob/main/CHANGELOG.md#3111",
+        "categories": [
+          "memory-corruption",
+          "memory-exposure"
+        ],
+        "keywords": [
+          "use-after-free"
+        ],
+        "informational": "unsound",
+        "aliases": [
+          "GHSA-f85w-wvc7-crwc"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 3.11.1"
+        ],
+        "unaffected": [
+          "< 1.1.0"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "bumpalo::collections::vec::Vec::into_iter": [
+            "< 3.11.1"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2022-0078\"\npackage = \"bumpalo\"\ndate = \"2022-01-14\"\nurl = \"https://github.com/fitzgen/bumpalo/blob/main/CHANGELOG.md#3111\"\ncategories = [\"memory-corruption\", \"memory-exposure\"]\nkeywords = [\"use-after-free\"]\ninformational = \"unsound\"\naliases = [\"GHSA-f85w-wvc7-crwc\"]\n\n[versions]\npatched = [\">= 3.11.1\"]\nunaffected = [\"< 1.1.0\"]\n\n[affected.functions]\n\"bumpalo::collections::vec::Vec::into_iter\" = [\"< 3.11.1\"]\n```\n\n# Use-after-free due to a lifetime error in `Vec::into_iter()`\n\nIn affected versions of this crate, the lifetime of the iterator produced by\n`Vec::into_iter()` is not constrained to the lifetime of the `Bump` that\nallocated the vector's memory. Using the iterator after the `Bump` is dropped\ncauses use-after-free accesses.\n\nThe following example demonstrates memory corruption arising from a misuse of\nthis unsoundness.\n\n```rust\nuse bumpalo::{collections::Vec, Bump};\n\nfn main() {\n    let bump = Bump::new();\n    let mut vec = Vec::new_in(&bump);\n    vec.extend([0x01u8; 32]);\n    let into_iter = vec.into_iter();\n    drop(bump);\n\n    for _ in 0..100 {\n        let reuse_bump = Bump::new();\n        let _reuse_alloc = reuse_bump.alloc([0x41u8; 10]);\n    }\n\n    for x in into_iter {\n        print!(\"0x{:02x} \", x);\n    }\n    println!();\n}\n```\n\nThe issue was corrected in version 3.11.1 by adding a lifetime to the `IntoIter`\ntype, and updating the signature of `Vec::into_iter()` to constrain this\nlifetime.\n"
+  },
+  {
+    "path": "crates/bytes/RUSTSEC-2026-0007.md",
+    "sha256": "64d20718cfc2dca3763c8d4a04fbff6f86192fa464f2ca6479d8e7e72679f310",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0007",
+        "package": "bytes",
+        "date": "2026-02-03",
+        "url": "https://github.com/tokio-rs/bytes/commit/d0293b0e35838123c51ca5dfdf468ecafee4398f",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "integer-overflow"
+        ],
+        "aliases": [
+          "CVE-2026-25541",
+          "GHSA-434x-w66g-qw3r"
+        ],
+        "license": "CC-BY-4.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 1.11.1"
+        ],
+        "unaffected": [
+          "< 1.2.1"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0007\"\npackage = \"bytes\"\ndate = \"2026-02-03\"\nurl = \"https://github.com/tokio-rs/bytes/commit/d0293b0e35838123c51ca5dfdf468ecafee4398f\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"integer-overflow\"]\naliases = [\"CVE-2026-25541\", \"GHSA-434x-w66g-qw3r\"]\nlicense = \"CC-BY-4.0\"\n\n[versions]\npatched = [\">= 1.11.1\"]\nunaffected = [\"< 1.2.1\"]\n```\n\n# Integer overflow in `BytesMut::reserve`\n\nIn the unique reclaim path of `BytesMut::reserve`, the condition\n```rs\nif v_capacity >= new_cap + offset\n```\nuses an unchecked addition. When `new_cap + offset` overflows `usize` in release builds, this condition may incorrectly pass, causing `self.cap` to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as `spare_capacity_mut()` then trust this corrupted `cap` value and may create out-of-bounds slices, leading to UB.\n\nThis behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks.\n\n## PoC\n\n```rs\nuse bytes::*;\n\nfn main() {\n    let mut a = BytesMut::from(&b\"hello world\"[..]);\n    let mut b = a.split_off(5);\n\n    // Ensure b becomes the unique owner of the backing storage\n    drop(a);\n\n    // Trigger overflow in new_cap + offset inside reserve\n    b.reserve(usize::MAX - 6);\n\n    // This call relies on the corrupted cap and may cause UB & HBO\n    b.put_u8(b'h');\n}\n```\n\n# Workarounds\n\nUsers of `BytesMut::reserve` are only affected if integer overflow checks are configured to wrap. When integer overflow is configured to panic, this issue does not apply.\n"
+  },
+  {
+    "path": "crates/cmov/RUSTSEC-2026-0003.md",
+    "sha256": "8a799904061d06edebf90395831c0b87f4c9b0c184592cd7447b8af80704f8ce",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0003",
+        "package": "cmov",
+        "date": "2026-01-14",
+        "url": "https://github.com/RustCrypto/utils/commit/55977257e7c82a309d5e8abfdd380a774f0f9778",
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+        "aliases": [
+          "CVE-2026-23519",
+          "GHSA-2gqc-6j2q-83qp"
+        ],
+        "license": "CC-BY-4.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.4.4"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0003\"\npackage = \"cmov\"\ndate = \"2026-01-14\"\nurl = \"https://github.com/RustCrypto/utils/commit/55977257e7c82a309d5e8abfdd380a774f0f9778\"\ncategories = [\"crypto-failure\"]\ncvss = \"CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N\"\naliases = [\"CVE-2026-23519\", \"GHSA-2gqc-6j2q-83qp\"]\nlicense = \"CC-BY-4.0\"\n\n[versions]\npatched = [\">= 0.4.4\"]\n```\n\n# Non-constant-time code generation on ARM32 targets\n\n## Summary\n\nWhile the `cmov` crate has a special backend for `aarch64` which uses special\nCSEL instructions, on 32-bit ARM it uses a portable pure Rust fallback\nimplementation. This implementation uses a combination of bitwise arithmetic\nand `core::hint::black_box` to attempt to coerce constant-time code generation\nout of the optimizer, but the implementation in v0.4.3 and earlier failed to\ndo this on 32-bit ARM targets.\n\n## Impact\n\nBranch instructions inserted by the LLVM optimizer on 32-bit targets can be\nleveraged using various microarchitectural sidechannels like cache timing\nattacks to learn secret information that `cmov` is designed to protect.\n\n## Details\n\nThe following assembly was emitted when using `Cmov::cmovnz`, a function which\nimplements a conditional move when a provided value is non-zero:\n\n```asm\n    bne  .LBB0_2\n    mvns r3, r3\n```\n\nThis includes a branch instruction `bne`: Branch if Not Equal.\n\n## PoC\n\nThe following code reproduces the issue:\n\n```rust\n#![no_std]\nuse cmov::Cmov;\n\n#[inline(never)]\npub fn test_ct_cmov(a: &mut u8, b: u8, c: u8) {\n    a.cmovnz(&b, c);\n}\n```\n\n## Resolution\n\n`cmov` v0.4.4 includes a portable `black_box`-based tactical mitigation for the\nissue which coerced the compiler into producing the expected codegen, and\nadditionally v0.4.5 added an `asm!` reimplementation of the problematic mask\ngeneration function for ARM32 targets which should guarantee that particular\nfunction never contains a branch on such targets.\n"
+  },
+  {
+    "path": "crates/ctutils/RUSTSEC-2026-0385.md",
+    "sha256": "740cda311e8909e11ae85e31df3640168fed7ce4b426fa9987a2b53406ba4a11",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0385",
+        "package": "ctutils",
+        "date": "2026-10-23",
+        "url": "https://github.com/RustCrypto/utils/pull/1569",
+        "categories": [
+          "crypto-failure"
+        ],
+        "related": [
+          "RUSTSEC-2026-0003"
+        ],
+        "license": "CC-BY-4.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.4.4"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0385\"\npackage = \"ctutils\"\ndate = \"2026-10-23\"\nurl = \"https://github.com/RustCrypto/utils/pull/1569\"\ncategories = [\"crypto-failure\"]\nrelated = [\"RUSTSEC-2026-0003\"]\nlicense = \"CC-BY-4.0\"\n\n[versions]\npatched = [\">= 0.4.4\"]\n```\n\n# Non-constant-time mask generation and `u128` comparisons\n\n## Summary\n\nThe `ctutils::Choice` type has mask generation functions for each unsigned\ninteger size (`u8`, `u16`, `u32`, `u64`, `u128`). These are `const fn` and\ntherefore can't reuse the `asm!`-backed mask generation in the `cmov` crate\nthat's otherwise used to ensure constant-time.\n\nIn releases prior to v0.4.4, the generated code from these functions could\ninclude a branch on commonly used platforms. This has been corrected in this\nrelease and now verified on several platforms using BINSEC.\n\nAdditionally, `u128` comparison operations provided via `ctutils::Choice` and\nintended to work in constant-time were generating branches on 32-bit targets.\nThis has been resolved via a special case implementation of these functions\nfor such targets.\n\n## Impact\n\nBranch instructions on secret values can potentially leak such values via\ncovert channels. This can enable attackers to potentially recover such secrets.\n\n## Resolution\n\nThis has been resolved by calling `Choice::to_u8()` when generating the mask,\nwhich in turn uses `black_box` as an optimization barrier. Verification that\nthis resulted in the desired change in the generated assembly across a variety\nof target CPU architectures was performed by BINSEC, which now runs\nautomatically in CI using `cargo checkct`.\n"
+  },
+  {
+    "path": "crates/curve25519-dalek/RUSTSEC-2024-0344.md",
+    "sha256": "021081fdc5ba0d91f28ce3c4611b8ea3f4c069f8d9ddabb944cd3238ba057a6f",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2024-0344",
+        "package": "curve25519-dalek",
+        "date": "2024-06-18",
+        "categories": [
+          "crypto-failure"
+        ],
+        "url": "https://github.com/dalek-cryptography/curve25519-dalek/pull/659",
+        "aliases": [
+          "CVE-2024-58262",
+          "GHSA-x4gp-pqpj-f43q"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 4.1.3"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0344\"\npackage = \"curve25519-dalek\"\ndate = \"2024-06-18\"\ncategories = [\"crypto-failure\"]\nurl = \"https://github.com/dalek-cryptography/curve25519-dalek/pull/659\"\naliases = [\"CVE-2024-58262\", \"GHSA-x4gp-pqpj-f43q\"]\n\n[versions]\npatched = [\">= 4.1.3\"]\n```\n\n# Timing variability in `curve25519-dalek`'s `Scalar29::sub`/`Scalar52::sub`\n\nTiming variability of any kind is problematic when working with  potentially secret values such as\nelliptic curve scalars, and such issues can potentially leak private keys and other secrets. Such a\nproblem was recently discovered in `curve25519-dalek`.\n\nThe `Scalar29::sub` (32-bit) and `Scalar52::sub` (64-bit) functions contained usage of a mask value\ninside a loop where LLVM saw an opportunity to insert a branch instruction (`jns` on x86) to\nconditionally bypass this code section when the mask value is set to zero as can be seen in godbolt:\n\n- 32-bit (see L106): <https://godbolt.org/z/zvaWxzvqv>\n- 64-bit (see L48): <https://godbolt.org/z/PczYj7Pda>\n\nA similar problem was recently discovered in the Kyber reference implementation:\n\n<https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/hqbtIGFKIpU/m/cnE3pbueBgAJ>\n\nAs discussed on that thread, one portable solution, which is also used in this PR, is to introduce a\nvolatile read as an optimization barrier, which prevents the compiler from optimizing it away.\n\nThe fix can be validated in godbolt here:\n\n- 32-bit: <https://godbolt.org/z/jc9j7eb8E>\n- 64-bit: <https://godbolt.org/z/x8d46Yfah>\n\nThe problem was discovered and the solution independently verified by \nAlexander Wagner <alexander.wagner@aisec.fraunhofer.de> and Lea Themint <lea.thiemt@tum.de> using\ntheir DATA tool:\n\n<https://github.com/Fraunhofer-AISEC/DATA>\n"
+  },
+  {
+    "path": "crates/curve25519-dalek/RUSTSEC-2026-0620.md",
+    "sha256": "b8f10a5494324da9df47439ae7bd2c3f23b98e0847c6e0bb3a54ef0c481c5150",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0620",
+        "package": "curve25519-dalek",
+        "date": "2026-11-29",
+        "url": "https://github.com/dalek-cryptography/curve25519-dalek/issues/934",
+        "categories": [
+          "crypto-failure"
+        ]
+      },
+      "affected": {
+        "arch": [
+          "x86_64"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 5.1.0"
+        ],
+        "unaffected": [
+          "< 1.1.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0620\"\npackage = \"curve25519-dalek\"\ndate = \"2026-11-29\"\nurl = \"https://github.com/dalek-cryptography/curve25519-dalek/issues/934\"\ncategories = [\"crypto-failure\"]\n\n[affected]\narch = [\"x86_64\"]\n\n[versions]\npatched = [\">= 5.1.0\"]\nunaffected = [\"< 1.1.0\"]\n```\n\n# Scalar Multiplication Arithmetic Bug in AVX-512 Backend\n\n## Summary\n\nAny user using the AVX-512 backend of `curve25519-dalek` could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of `curve25519-dalek` in the range `1.1.0\u20135.0.0`, inclusive. No other backends are affected: `serial`, `fiat`, and `simd` (AVX2) are all fine.\n\n## Who Is Affected\n\nAnyone who used `curve25519-dalek` with the AVX-512 backend. Here is how that would happen, based on crate version:\n\n|Version|How AVX-512 backend is enabled|\n|-------|----------------------|\n|`5.0.0` | The crate must be compiled with `--cfg curve25519_dalek_backend=\"avx512\"` or built with `target_feature=+avx512ifma,+avx512vl` (or `-C target-cpu=native` on an AVX-512 target) on `rustc` \u2265 1.89 or nightly. In addition, the CPU it's being run on must have those features (runtime selection) |\n|`4.2.0\u20135.0.0-rc.1` | The crate must be compiled with `--cfg curve25519_dalek_backend=\"unstable_avx512\"` on nightly. |\n|`4.0.0\u20134.1.3` | The crate must be compiled with nightly and the CPU it's being run on must have `avx512ifma` and `avx512vl` (i.e., runtime backend selection). |\n|`1.1.0\u20133.2.1` | The nightly-only `simd_backend` feature must be set and the build must have `target_feature=+avx512ifma` |\n\n## Impact\n\nOn the AVX-512 backend, Edwards or Ristretto computations including scalar multiplication with an attacker-chosen point could be made to be incorrect. No other backends are affected. x-only multiplication used in `x25519-dalek` is unaffected. `ed25519-dalek` _may_ be affected, though, in the worst case, a valid signature under an attacker-chosen public key would appear as invalid.\n\n## Workaround\n\nThe workaround depends on the version you're using:\n\n|Version|Workaround|\n|-------|----------|\n|`5.0.0` | Do not compile with `--cfg curve25519_dalek_backend=\"avx512\"` and do not build with `target_feature=+avx512ifma,+avx512vl` or `-C target-cpu=native` on an AVX-512 target. You can set `--cfg curve25519_dalek_backend=\"simd\"` instead. |\n|`4.2.0\u20135.0.0-rc.1` | Do not set `--cfg curve25519_dalek_backend=\"unstable_avx512\"`. Or compile on stable. |\n|`4.0.0\u20134.1.3` | Override the backend to `--cfg curve25519_dalek_backend=\"serial\"`, or compile on stable. |\n|`1.1.0\u20133.2.1` | Do not set the `simd_backend` feature. Or do not set `target_feature=+avx512ifma` or `-C target-cpu=native` on an AVX-512 target in the build. |\n\n## More Details\n\nA more complete writeup can be found at https://github.com/dalek-cryptography/curve25519-dalek/issues/934\n"
+  },
+  {
+    "path": "crates/ed25519-dalek/RUSTSEC-2022-0093.md",
+    "sha256": "d3703864dbaa7ae4fde0fa41a751816ff49ce83378f8d1bdc438b13f68fcb84a",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2022-0093",
+        "package": "ed25519-dalek",
+        "date": "2022-06-11",
+        "categories": [
+          "crypto-failure"
+        ],
+        "url": "https://github.com/MystenLabs/ed25519-unsafe-libs",
+        "aliases": [
+          "CVE-2022-50237",
+          "GHSA-w5vr-6qhr-36cc"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 2"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2022-0093\"\npackage = \"ed25519-dalek\"\ndate = \"2022-06-11\"\ncategories = [\"crypto-failure\"]\nurl = \"https://github.com/MystenLabs/ed25519-unsafe-libs\"\naliases = [\"CVE-2022-50237\", \"GHSA-w5vr-6qhr-36cc\"]\n\n[versions]\npatched = [\">= 2\"]\n```\n\n# Double Public Key Signing Function Oracle Attack on `ed25519-dalek`\n\nVersions of `ed25519-dalek` prior to v2.0 model private and public keys as\nseparate types which can be assembled into a `Keypair`, and also provide APIs\nfor serializing and deserializing 64-byte private/public keypairs.\n\nSuch APIs and serializations are inherently unsafe as the public key is one of\nthe inputs used in the deterministic computation of the `S` part of the signature,\nbut not in the `R` value. An adversary could somehow use the signing function as\nan oracle that allows arbitrary public keys as input can obtain two signatures\nfor the same message sharing the same `R` and only differ on the `S` part.\n\nUnfortunately, when this happens, one can easily extract the private key.\n\nRevised public APIs in v2.0 of `ed25519-dalek` do NOT allow a decoupled\nprivate/public keypair as signing input, except as part of specially labeled\n\"hazmat\" APIs which are clearly labeled as being dangerous if misused.\n"
+  },
+  {
+    "path": "crates/generic-array/RUSTSEC-2020-0146.md",
+    "sha256": "0af29772181b8ef22ee1b23d60953dbf3ff3ea29cb5db13bc065fca2ed0bf6fe",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2020-0146",
+        "package": "generic-array",
+        "date": "2020-04-09",
+        "url": "https://github.com/fizyk20/generic-array/issues/98",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "soundness"
+        ],
+        "aliases": [
+          "CVE-2020-36465",
+          "GHSA-3358-4f7f-p4j4"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.8.4, < 0.9.0",
+          ">= 0.9.1, < 0.10.0",
+          ">= 0.10.1, < 0.11.0",
+          ">= 0.11.2, < 0.12.0",
+          ">= 0.12.4, < 0.13.0",
+          ">= 0.13.3"
+        ],
+        "unaffected": [
+          "< 0.8.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2020-0146\"\npackage = \"generic-array\"\ndate = \"2020-04-09\"\nurl = \"https://github.com/fizyk20/generic-array/issues/98\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"soundness\"]\naliases = [\"CVE-2020-36465\", \"GHSA-3358-4f7f-p4j4\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"\n\n[versions]\npatched = [\n    \">= 0.8.4, < 0.9.0\",\n    \">= 0.9.1, < 0.10.0\",\n    \">= 0.10.1, < 0.11.0\",\n    \">= 0.11.2, < 0.12.0\",\n    \">= 0.12.4, < 0.13.0\",\n    \">= 0.13.3\",\n]\nunaffected = [\"< 0.8.0\"]\n```\n\n# arr! macro erases lifetimes\n\nAffected versions of this crate allowed unsoundly extending\nlifetimes using `arr!` macro. This may result in a variety of\nmemory corruption scenarios, most likely use-after-free.\n"
+  },
+  {
+    "path": "crates/hashbrown/RUSTSEC-2024-0402.md",
+    "sha256": "0c707950edbfe338e50afdaa6a642bebca5ff5986de423ecba84a89fb8fafc5d",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2024-0402",
+        "package": "hashbrown",
+        "date": "2024-10-11",
+        "url": "https://github.com/rust-lang/hashbrown/issues/576",
+        "categories": [],
+        "keywords": [
+          "borsh"
+        ],
+        "aliases": [
+          "GHSA-wwq9-3cpr-mm53"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.15.1"
+        ],
+        "unaffected": [
+          "< 0.15.0"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "hashbrown::HashMap::borsh_serialize": [
+            "=0.15.0"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0402\"\npackage = \"hashbrown\"\ndate = \"2024-10-11\"\nurl = \"https://github.com/rust-lang/hashbrown/issues/576\"\ncategories = []\nkeywords = [\"borsh\"]\naliases = [\"GHSA-wwq9-3cpr-mm53\"]\n\n[versions]\npatched = [\">= 0.15.1\"]\nunaffected = [\"< 0.15.0\"]\n\n[affected]\nfunctions = { \"hashbrown::HashMap::borsh_serialize\" = [\"=0.15.0\"] }\n```\n\n# Borsh serialization of HashMap is non-canonical\n\nThe borsh serialization of the HashMap did not follow the borsh specification.\nIt potentially produced non-canonical encodings dependent on insertion order.\nIt also did not perform canonicty checks on decoding.\n\nThis can result in consensus splits and cause equivalent objects to be\nconsidered distinct.\n\nThis was patched in 0.15.1.\n"
+  },
+  {
+    "path": "crates/keccak/RUSTSEC-2026-0012.md",
+    "sha256": "84cc59f3277b75346a780faa6540e5906b54db962527880e9d2c1a0c56e540ec",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0012",
+        "package": "keccak",
+        "date": "2026-02-12",
+        "url": "https://github.com/RustCrypto/sponges/pull/101",
+        "informational": "unsound",
+        "categories": [
+          "crypto-failure"
+        ],
+        "aliases": [
+          "GHSA-3288-p39f-rqpv"
+        ],
+        "license": "CC0-1.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.1.6"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0012\"\npackage = \"keccak\"\ndate = \"2026-02-12\"\nurl = \"https://github.com/RustCrypto/sponges/pull/101\"\ninformational = \"unsound\"\ncategories = [\"crypto-failure\"]\naliases = [\"GHSA-3288-p39f-rqpv\"]\nlicense = \"CC0-1.0\"\n\n[versions]\npatched = [\">= 0.1.6\"]\n```\n\n# Unsoundness in opt-in ARMv8 assembly backend for `keccak`\n\n### Summary\n\nThe `asm!` block enabled by the off-by-default `asm` feature, when enabled on ARMv8 targets, misspecified the operand\ntype for all of its operands, using `in` for pointers and values which were subsequently mutated by operations performed\nwithin the assembly block.\n\n### Impact\n\nIt's unclear what practical impact, if any, this actually had. Incorrect operand types are technically undefined\nbehavior, however changing them had no actual impact on the generated assembly for these targets. The possibility still\nexists that it may lead to potential memory safety or other issues on hypothetical future versions of rustc.\n\n### Mitigation\n\nThe operand types were changed from `in` to `inout`, and the impacted versions of the `keccak` crate were yanked.\n"
+  },
+  {
+    "path": "crates/libsqlite3-sys/RUSTSEC-2022-0090.md",
+    "sha256": "4089eb9b2a92256ecf56e17d1abbaf255ab6e5ed7b91aed673876e3d022b5114",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2022-0090",
+        "package": "libsqlite3-sys",
+        "date": "2022-08-03",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-35737",
+        "categories": [
+          "denial-of-service",
+          "code-execution"
+        ],
+        "aliases": [
+          "CVE-2022-35737",
+          "GHSA-jw36-hf63-69r9"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.25.1"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2022-0090\"\npackage = \"libsqlite3-sys\"\ndate = \"2022-08-03\"\nurl = \"https://nvd.nist.gov/vuln/detail/CVE-2022-35737\"\ncategories = [\"denial-of-service\", \"code-execution\"]\naliases = [\"CVE-2022-35737\", \"GHSA-jw36-hf63-69r9\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"\n\n[versions]\npatched = [\">= 0.25.1\"]\n```\n\n# `libsqlite3-sys` via C SQLite CVE-2022-35737\n\nIt was sometimes possible for SQLite versions >= 1.0.12, < 3.39.2 to allow an array-bounds overflow when large string were input into SQLite's `printf` function.\n\nAs `libsqlite3-sys` bundles SQLite, it is susceptible to the vulnerability. `libsqlite3-sys` was updated to bundle the patched version of SQLite [here](https://github.com/rusqlite/rusqlite/releases/tag/sys0.25.1).\n"
+  },
+  {
+    "path": "crates/libsqlite3-sys/RUSTSEC-2026-0459.md",
+    "sha256": "147ecc23304a18fea1fd34767925e0483532094c2ee0f5884fba73730574f0b2",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0459",
+        "package": "libsqlite3-sys",
+        "date": "2026-10-30",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119375",
+        "references": [
+          "https://sqlite.org/bugs/info/2026-08-17T15:54:41Z",
+          "https://github.com/sqlite/sqlite/commit/e5bf119821f25be1d7f10ef0a2edbe175289166e",
+          "https://sqlite.org/releaselog/3_54_0.html",
+          "https://github.com/rusqlite/rusqlite/releases/tag/v0.41.0"
+        ],
+        "categories": [
+          "memory-exposure"
+        ],
+        "keywords": [
+          "sqlite",
+          "wal",
+          "uninitialized-memory",
+          "information-disclosure"
+        ],
+        "aliases": [
+          "CVE-2026-119375",
+          "GHSA-72w2-rjgg-q729"
+        ],
+        "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.39.0"
+        ],
+        "unaffected": [
+          "< 0.6.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0459\"\npackage = \"libsqlite3-sys\"\ndate = \"2026-10-30\"\nurl = \"https://nvd.nist.gov/vuln/detail/CVE-2026-119375\"\nreferences = [\n    \"https://sqlite.org/bugs/info/2026-08-17T15:54:41Z\",\n    \"https://github.com/sqlite/sqlite/commit/e5bf119821f25be1d7f10ef0a2edbe175289166e\",\n    \"https://sqlite.org/releaselog/3_54_0.html\",\n    \"https://github.com/rusqlite/rusqlite/releases/tag/v0.41.0\",\n]\ncategories = [\"memory-exposure\"]\nkeywords = [\"sqlite\", \"wal\", \"uninitialized-memory\", \"information-disclosure\"]\naliases = [\"CVE-2026-119375\", \"GHSA-72w2-rjgg-q729\"]\ncvss = \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\"\n\n[versions]\npatched = [\">= 0.39.0\"]\nunaffected = [\"< 0.6.0\"]\n```\n\n# `libsqlite3-sys` via C SQLite CVE-2026-119375\n\nSQLite versions before 3.54.0 can return uninitialized page-cache memory when a process opens a database file together with a sibling write-ahead-log (`-wal`) file whose page size differs from the database's. A crafted pair of files can make ordinary queries return stale bytes from the process's memory. The attack vector is local and needs the victim to open the files.\n\nAs `libsqlite3-sys` bundles SQLite when it is built from its bundled source (the `bundled` feature, which `rusqlite`'s `bundled` feature enables), it is susceptible to the vulnerability. The releases `0.6.0` to `0.38.2` bundle SQLite `3.13.0` to `3.53.2` and are affected; the earlier releases contain no SQLite source. `libsqlite3-sys` was updated to bundle the patched version of SQLite in `0.39.0` (SQLite `3.54.0`) and `0.39.1` (SQLite `3.54.1`), released with [`rusqlite` 0.41](https://github.com/rusqlite/rusqlite/releases/tag/v0.41.0). `libsqlite3-sys` `0.39` declares Rust 1.88 and `rusqlite` `0.41` declares Rust 1.89.\n\nOnly a process that opens a database file, with its `-wal`, that a less trusted party could have written is exposed. A build that links a system SQLite instead of the bundled source is not affected by the copy in this crate; its exposure is that of the system library's version. The `bundled-sqlcipher` feature builds SQLCipher instead of SQLite; in `0.39.0` and `0.39.1` it depends on `sqlcipher-src =419.0.6`, which bundles SQLite `3.53.4` and is affected.\n"
+  },
+  {
+    "path": "crates/ml-dsa/RUSTSEC-2025-0144.md",
+    "sha256": "b94c1b37d3d4d676b8b3d966e9cd3c6025d4cbdfb258cc9faa8ad16810856c6b",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2025-0144",
+        "package": "ml-dsa",
+        "date": "2025-12-12",
+        "url": "https://github.com/RustCrypto/signatures/pull/1144",
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": "CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "aliases": [
+          "CVE-2026-22705",
+          "GHSA-hcp2-x6j4-29j7"
+        ],
+        "license": "CC-BY-4.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.1.0-rc.3"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2025-0144\"\npackage = \"ml-dsa\"\ndate = \"2025-12-12\"\nurl = \"https://github.com/RustCrypto/signatures/pull/1144\"\ncategories = [\"crypto-failure\"]\ncvss = \"CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N\"\naliases = [\"CVE-2026-22705\",\"GHSA-hcp2-x6j4-29j7\"]\nlicense = \"CC-BY-4.0\"\n\n[versions]\npatched = [\">= 0.1.0-rc.3\"]\n```\n\n# Timing side-channel in ML-DSA decomposition\n\n### Summary\n\nA timing side-channel was discovered in the Decompose algorithm which is used during ML-DSA signing to generate hints for the signature.\n\n### Details\n\nThe analysis was performed using a constant-time analyzer that examines compiled assembly code for instructions with data-dependent timing behavior. The analyzer flags:\n\n- **UDIV/SDIV instructions**: Hardware division instructions have early termination optimizations where execution time depends on operand values.\n\nThe `decompose` function used a hardware division instruction to compute `r1.0 / TwoGamma2::U32`. This function is called during signing through `high_bits()` and `low_bits()`, which process values derived from secret key components:\n\n- `(&w - &cs2).low_bits()` where `cs2` is derived from secret key component `s2`\n- `Hint::new()` calls `high_bits()` on values derived from secret key component `t0`\n\n**Original Code**:\n```rust\nfn decompose<TwoGamma2: Unsigned>(self) -> (Elem, Elem) {\n    // ...\n    let mut r1 = r_plus - r0;\n    r1.0 /= TwoGamma2::U32;  // Variable-time division on secret-derived data\n    (r1, r0)\n}\n```\n\n### Impact\n\nThe dividend (`r1.0`) is derived from secret key material. An attacker with precise timing measurements could extract information about the signing key by observing timing variations in the division operation.\n\n### Mitigation\n\nInteger division was replaced with a constant-time Barrett reduction.\n"
+  },
+  {
+    "path": "crates/nix/RUSTSEC-2021-0119.md",
+    "sha256": "b88110013c261da320d45368672e74edd40b6430ca338c244b6f43a454beb5b6",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2021-0119",
+        "package": "nix",
+        "date": "2021-09-27",
+        "url": "https://github.com/nix-rust/nix/issues/1541",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "nss"
+        ],
+        "aliases": [
+          "CVE-2021-45707",
+          "GHSA-76w9-p8mg-j927",
+          "GHSA-wgrg-5h56-jg27"
+        ]
+      },
+      "versions": {
+        "patched": [
+          "^0.20.2",
+          "^0.21.2",
+          "^0.22.2",
+          ">= 0.23.0"
+        ],
+        "unaffected": [
+          "< 0.16.0"
+        ]
+      },
+      "affected": {
+        "os": [
+          "linux",
+          "freebsd",
+          "android",
+          "netbsd",
+          "dragonfly",
+          "openbsd",
+          "fuchsia"
+        ],
+        "functions": {
+          "nix::unistd::getgrouplist": [
+            ">= 0.16.0"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0119\"\npackage = \"nix\"\ndate = \"2021-09-27\"\nurl = \"https://github.com/nix-rust/nix/issues/1541\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"nss\"]\naliases = [\"CVE-2021-45707\", \"GHSA-76w9-p8mg-j927\", \"GHSA-wgrg-5h56-jg27\"]\n\n[versions]\npatched = [\"^0.20.2\", \"^0.21.2\", \"^0.22.2\", \">= 0.23.0\",]\nunaffected = [\"< 0.16.0\"]\n\n[affected]\nos = [\"linux\", \"freebsd\", \"android\", \"netbsd\", \"dragonfly\", \"openbsd\", \"fuchsia\"]\nfunctions = { \"nix::unistd::getgrouplist\" = [\">= 0.16.0\"] }\n```\n\n# Out-of-bounds write in nix::unistd::getgrouplist\n\nOn certain platforms, if a user has more than 16 groups, the\n`nix::unistd::getgrouplist` function will call the libc `getgrouplist`\nfunction with a length parameter greater than the size of the buffer it\nprovides, resulting in an out-of-bounds write and memory corruption.\n\nThe libc `getgrouplist` function takes an in/out parameter `ngroups`\nspecifying the size of the group buffer. When the buffer is too small to\nhold all of the requested user's group memberships, some libc\nimplementations, including glibc and Solaris libc, will modify `ngroups`\nto indicate the actual number of groups for the user, in addition to\nreturning an error. The version of `nix::unistd::getgrouplist` in nix\n0.16.0 and up will resize the buffer to twice its size, but will not\nread or modify the `ngroups` variable. Thus, if the user has more than\ntwice as many groups as the initial buffer size of 8, the next call to\n`getgrouplist` will then write past the end of the buffer.\n\nThe issue would require editing /etc/groups to exploit, which is usually\nonly editable by the root user.\n"
+  },
+  {
+    "path": "crates/once_cell/RUSTSEC-2019-0017.md",
+    "sha256": "bc7bd3623f56956b973c731bab193d6c70c0cf6d3ab0fe78005634b0e577b616",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2019-0017",
+        "package": "once_cell",
+        "aliases": [
+          "CVE-2019-16141",
+          "GHSA-7j44-fv4x-79g9"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "date": "2019-09-01",
+        "keywords": [
+          "undefined_behavior"
+        ],
+        "url": "https://github.com/matklad/once_cell/issues/46"
+      },
+      "affected": {
+        "functions": {
+          "once_cell::sync::Lazy::deref": [
+            "< 1.0.1, >= 0.2.5"
+          ],
+          "once_cell::sync::Lazy::force": [
+            "< 1.0.1, >= 0.2.5"
+          ],
+          "once_cell::unsync::Lazy::deref": [
+            "< 1.0.1, >= 0.2.5"
+          ],
+          "once_cell::unsync::Lazy::force": [
+            "< 1.0.1, >= 0.2.5"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 1.0.1"
+        ],
+        "unaffected": [
+          "< 0.2.5"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2019-0017\"\npackage = \"once_cell\"\naliases = [\"CVE-2019-16141\", \"GHSA-7j44-fv4x-79g9\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"\ndate = \"2019-09-01\"\nkeywords = [\"undefined_behavior\"]\nurl = \"https://github.com/matklad/once_cell/issues/46\"\n\n[affected.functions]\n\"once_cell::sync::Lazy::deref\" = [\"< 1.0.1, >= 0.2.5\"]\n\"once_cell::sync::Lazy::force\" = [\"< 1.0.1, >= 0.2.5\"]\n\"once_cell::unsync::Lazy::deref\" = [\"< 1.0.1, >= 0.2.5\"]\n\"once_cell::unsync::Lazy::force\" = [\"< 1.0.1, >= 0.2.5\"]\n\n[versions]\npatched = [\">= 1.0.1\"]\nunaffected = [\"< 0.2.5\"]\n```\n\n# Panic during initialization of Lazy<T> might trigger undefined behavior\n\nIf during the first dereference of Lazy<T> the initialization function panics,\nsubsequent dereferences will execute `std::hints::unreachable_unchecked`.\n\nApplications with `panic = \"abort\"` are not affected, as there will be no\nsubsequent dereferences.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2016-0001.md",
+    "sha256": "29b4ce151f119045242cf9b55fe567b883db48e61c2d02d623dd0c82961f34d5",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2016-0001",
+        "package": "openssl",
+        "aliases": [
+          "CVE-2016-10931",
+          "GHSA-34p9-f4q3-c4r7"
+        ],
+        "cvss": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2016-11-05",
+        "keywords": [
+          "ssl",
+          "mitm"
+        ],
+        "url": "https://github.com/sfackler/rust-openssl/releases/tag/v0.9.0"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.9.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2016-0001\"\npackage = \"openssl\"\naliases = [\"CVE-2016-10931\", \"GHSA-34p9-f4q3-c4r7\"]\ncvss = \"CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2016-11-05\"\nkeywords = [\"ssl\", \"mitm\"]\nurl = \"https://github.com/sfackler/rust-openssl/releases/tag/v0.9.0\"\n[versions]\npatched = [\">= 0.9.0\"]\n```\n\n# SSL/TLS MitM vulnerability due to insecure defaults\n\nAll versions of rust-openssl prior to 0.9.0 contained numerous insecure defaults\nincluding off-by-default certificate verification and no API to perform hostname\nverification.\n\nUnless configured correctly by a developer, these defaults could allow an attacker\nto perform man-in-the-middle attacks.\n\nThe problem was addressed in newer versions by enabling certificate verification\nby default and exposing APIs to perform hostname verification. Use the\n`SslConnector` and `SslAcceptor` types to take advantage of these new features\n(as opposed to the lower-level `SslContext` type).\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2018-0010.md",
+    "sha256": "5475a06d2ab0590a60aa72ef49c112e44b48dc9a0f78606b804bce95be0f76f9",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2018-0010",
+        "package": "openssl",
+        "aliases": [
+          "CVE-2018-20997",
+          "GHSA-xjxc-vfw2-cg96"
+        ],
+        "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2018-06-01",
+        "keywords": [
+          "memory-corruption"
+        ],
+        "url": "https://github.com/sfackler/rust-openssl/pull/942"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.9"
+        ],
+        "unaffected": [
+          "< 0.10.8"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2018-0010\"\npackage = \"openssl\"\naliases = [\"CVE-2018-20997\", \"GHSA-xjxc-vfw2-cg96\"]\ncvss = \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2018-06-01\"\nkeywords = [\"memory-corruption\"]\nurl = \"https://github.com/sfackler/rust-openssl/pull/942\"\n\n[versions]\npatched = [\">= 0.10.9\"]\nunaffected = [\"< 0.10.8\"]\n```\n\n# Use after free in CMS Signing\n\nAffected versions of the OpenSSL crate used structures after they'd been freed.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2023-0022.md",
+    "sha256": "efc9ac3046838dfc5027e2a896f4364746c7d326ba76b5aa7bedfd287bf3892e",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0022",
+        "package": "openssl",
+        "date": "2023-03-24",
+        "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+        "categories": [
+          "thread-safety"
+        ],
+        "aliases": [
+          "GHSA-3gxf-9r58-2ghg"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::X509NameBuilder::build": [
+            "< 0.10.48, >=0.9.7"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0022\"\npackage = \"openssl\"\ndate = \"2023-03-24\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/1854\"\ncategories = [\"thread-safety\"]\naliases = [\"GHSA-3gxf-9r58-2ghg\"]\n\n[affected]\nfunctions = { \"openssl::x509::X509NameBuilder::build\" = [\"< 0.10.48, >=0.9.7\"] }\n\n[versions]\npatched = [\">= 0.10.48\"]\n```\n\n# `openssl` `X509NameBuilder::build` returned object is not thread safe\n\nOpenSSL has a `modified` bit that it can set on on `X509_NAME` objects. If this\nbit is set then the object is not thread-safe even when it appears the code is\nnot modifying the value.\n\nThanks to David Benjamin (Google) for reporting this issue.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2023-0023.md",
+    "sha256": "54e71224e4fcd4bb1436dc225ef7ac07f0897c789bd068c7bd8b32e1528f0509",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0023",
+        "package": "openssl",
+        "date": "2023-03-24",
+        "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+        "categories": [
+          "file-disclosure"
+        ],
+        "aliases": [
+          "GHSA-9qwg-crg9-m2vc"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::extension::SubjectAlternativeName::new": [
+            "< 0.10.48, >=0.9.7"
+          ],
+          "openssl::x509::extension::ExtendedKeyUsage::other": [
+            "< 0.10.48, >=0.9.7"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0023\"\npackage = \"openssl\"\ndate = \"2023-03-24\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/1854\"\ncategories = [\"file-disclosure\"]\naliases = [\"GHSA-9qwg-crg9-m2vc\"]\n\n[affected]\nfunctions = { \"openssl::x509::extension::SubjectAlternativeName::new\" = [\"< 0.10.48, >=0.9.7\"], \"openssl::x509::extension::ExtendedKeyUsage::other\" = [\"< 0.10.48, >=0.9.7\"] }\n\n[versions]\npatched = [\">= 0.10.48\"]\n```\n\n# `openssl` `SubjectAlternativeName` and `ExtendedKeyUsage::other` allow arbitrary file read\n\n`SubjectAlternativeName` and `ExtendedKeyUsage` arguments were parsed using the OpenSSL\nfunction `X509V3_EXT_nconf`. This function parses all input using an OpenSSL mini-language\nwhich can perform arbitrary file reads.\n\nThanks to David Benjamin (Google) for reporting this issue.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2023-0024.md",
+    "sha256": "ccb87123c00772736129ec8d6cec0a10d7ca60e405d5e586d0daba9de6d4d54c",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0024",
+        "package": "openssl",
+        "date": "2023-03-24",
+        "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+        "categories": [
+          "denial-of-service"
+        ],
+        "aliases": [
+          "GHSA-6hcf-g6gr-hhcr"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::X509Extension::new": [
+            "< 0.10.48, >=0.9.7"
+          ],
+          "openssl::x509::X509Extension::new_nid": [
+            "< 0.10.48, >=0.9.7"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0024\"\npackage = \"openssl\"\ndate = \"2023-03-24\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/1854\"\ncategories = [\"denial-of-service\"]\naliases = [\"GHSA-6hcf-g6gr-hhcr\"]\n\n[affected]\nfunctions = { \"openssl::x509::X509Extension::new\" = [\"< 0.10.48, >=0.9.7\"], \"openssl::x509::X509Extension::new_nid\" = [\"< 0.10.48, >=0.9.7\"] }\n\n[versions]\npatched = [\">= 0.10.48\"]\n```\n\n# `openssl` `X509Extension::new` and `X509Extension::new_nid` null pointer dereference\n\nThese functions would crash when the context argument was None with certain extension types.\n\nThanks to David Benjamin (Google) for reporting this issue.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2023-0044.md",
+    "sha256": "f1efabc56862d52fbdb330c1786070b757b53fdb49de5cbeb193e6c6351d2de0",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0044",
+        "package": "openssl",
+        "date": "2023-06-20",
+        "url": "https://github.com/sfackler/rust-openssl/issues/1965",
+        "categories": [
+          "memory-exposure"
+        ],
+        "aliases": [
+          "CVE-2023-53159",
+          "GHSA-xcf7-rvmh-g6q4"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::verify::X509VerifyParamRef::set_host": [
+            "< 0.10.55, >=0.10.0"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.55"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0044\"\npackage = \"openssl\"\ndate = \"2023-06-20\"\nurl = \"https://github.com/sfackler/rust-openssl/issues/1965\"\ncategories = [\"memory-exposure\"]\naliases = [\"CVE-2023-53159\", \"GHSA-xcf7-rvmh-g6q4\"]\n\n[affected]\nfunctions = { \"openssl::x509::verify::X509VerifyParamRef::set_host\" = [\"< 0.10.55, >=0.10.0\"] }\n\n[versions]\npatched = [\">= 0.10.55\"]\n```\n\n# `openssl` `X509VerifyParamRef::set_host` buffer over-read\n\nWhen this function was passed an empty string, `openssl` would attempt to call `strlen` on it, reading arbitrary memory until it reached a NUL byte.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2023-0072.md",
+    "sha256": "83cf116cd6418f520bdc2530432a4db5a315b71b9864c5d1de84386620df3597",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2023-0072",
+        "package": "openssl",
+        "date": "2023-11-23",
+        "url": "https://github.com/sfackler/rust-openssl/issues/2096",
+        "informational": "unsound",
+        "categories": [
+          "memory-corruption"
+        ],
+        "aliases": [
+          "GHSA-xphf-cx8h-7q9g"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::store::X509StoreRef::objects": [
+            "< 0.10.60, >=0.10.29"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.60"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2023-0072\"\npackage = \"openssl\"\ndate = \"2023-11-23\"\nurl = \"https://github.com/sfackler/rust-openssl/issues/2096\"\ninformational = \"unsound\"\ncategories = [\"memory-corruption\"]\naliases = [\"GHSA-xphf-cx8h-7q9g\"]\n\n[affected]\nfunctions = { \"openssl::x509::store::X509StoreRef::objects\" = [\"< 0.10.60, >=0.10.29\"] }\n\n[versions]\npatched = [\">= 0.10.60\"]\n```\n\n# `openssl` `X509StoreRef::objects` is unsound\n\nThis function returned a shared reference into an OpenSSL datastructure but did not account for interior mutability. OpenSSL may modify the data behind this reference, meaning accesses can race and the reference is unsound.\n\nUse of this function should be replaced with `X509StoreRef::all_certificates`.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2024-0357.md",
+    "sha256": "0115736b47f39bbab1238cef3b1d5cb96dd203810bf946e5303a6cd3b7de9e88",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2024-0357",
+        "package": "openssl",
+        "date": "2024-07-21",
+        "url": "https://github.com/sfackler/rust-openssl/pull/2266",
+        "aliases": [
+          "GHSA-q445-7m23-qrmw"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::bio::MemBio::get_buf": [
+            "< 0.10.66, >=0.8.0"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.66"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0357\"\npackage = \"openssl\"\ndate = \"2024-07-21\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/2266\"\naliases = [\"GHSA-q445-7m23-qrmw\"]\n\n[affected]\nfunctions = { \"openssl::bio::MemBio::get_buf\" = [\"< 0.10.66, >=0.8.0\"] }\n\n[versions]\npatched = [\">= 0.10.66\"]\n```\n\n# `MemBio::get_buf` has undefined behavior with empty buffers\n\nPreviously, `MemBio::get_buf` called `slice::from_raw_parts` with a null-pointer, which violates the functions invariants, leading to undefined behavior. In debug builds this would produce an assertion failure. This is now fixed.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2025-0004.md",
+    "sha256": "5e46fcd3b56419a2449e41afa28bef934029089f8fc597aa39bbe0922f33274e",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2025-0004",
+        "package": "openssl",
+        "date": "2025-02-02",
+        "url": "https://github.com/sfackler/rust-openssl/pull/2360",
+        "references": [
+          "https://github.com/sfackler/rust-openssl/pull/2360"
+        ],
+        "categories": [
+          "memory-exposure"
+        ],
+        "keywords": [
+          "ssl",
+          "tls",
+          "alpn"
+        ],
+        "aliases": [
+          "CVE-2025-24898",
+          "GHSA-rpmj-rpgj-qmpm"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::ssl::select_next_proto": [
+            ">= 0.10.0, < 0.10.70"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.70"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2025-0004\"\npackage = \"openssl\"\ndate = \"2025-02-02\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/2360\"\nreferences = [\"https://github.com/sfackler/rust-openssl/pull/2360\"]\ncategories = [\"memory-exposure\"]\nkeywords = [\"ssl\", \"tls\", \"alpn\"]\naliases = [\"CVE-2025-24898\", \"GHSA-rpmj-rpgj-qmpm\"]\n\n[affected.functions]\n\"openssl::ssl::select_next_proto\" = [\">= 0.10.0, < 0.10.70\"]\n\n[versions]\npatched = [\">= 0.10.70\"]\n```\n\n# ssl::select_next_proto use after free\n\nIn `openssl` versions before `0.10.70`, `ssl::select_next_proto` can return a slice pointing into the `server` argument's buffer but with a lifetime bound to the `client` argument. In situations where the `server` buffer's lifetime is shorter than the `client` buffer's, this can cause a use after free. This could cause the server to crash or to return arbitrary memory contents to the client.\n\n`openssl` 0.10.70 fixes the signature of `ssl::select_next_proto` to properly constrain the output buffer's lifetime to that of both input buffers.\n\nIn standard usage of `ssl::select_next_proto` in the callback passed to `SslContextBuilder::set_alpn_select_callback`, code is only affected if the `server` buffer is constructed *within* the callback. For example:\n\nNot vulnerable - the server buffer has a `'static` lifetime:\n```rust\nbuilder.set_alpn_select_callback(|_, client_protos| {\n    ssl::select_next_proto(b\"\\x02h2\", client_protos).ok_or_else(AlpnError::NOACK)\n});\n```\n\nNot vulnerable - the server buffer outlives the handshake:\n```rust\nlet server_protos = b\"\\x02h2\".to_vec();\nbuilder.set_alpn_select_callback(|_, client_protos| {\n    ssl::select_next_proto(&server_protos, client_protos).ok_or_else(AlpnError::NOACK)\n});\n```\n\nVulnerable - the server buffer is freed when the callback returns:\n```rust\nbuilder.set_alpn_select_callback(|_, client_protos| {\n    let server_protos = b\"\\x02h2\".to_vec();\n    ssl::select_next_proto(&server_protos, client_protos).ok_or_else(AlpnError::NOACK)\n});\n```\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2025-0022.md",
+    "sha256": "1cc11e4d1d3d006afe0820ecd1e31adf76144e440f1f68198e5a0e109b3396ac",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2025-0022",
+        "package": "openssl",
+        "date": "2025-04-04",
+        "url": "https://github.com/sfackler/rust-openssl/pull/2390",
+        "categories": [
+          "memory-corruption"
+        ],
+        "aliases": [
+          "GHSA-4fcv-w3qc-ppgg"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.72"
+        ],
+        "unaffected": [
+          "< 0.10.39"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::md::Md::fetch": [
+            ">= 0.10.39, < 0.10.72"
+          ],
+          "openssl::cipher::Cipher::fetch": [
+            ">= 0.10.39, < 0.10.72"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2025-0022\"\npackage = \"openssl\"\ndate = \"2025-04-04\"\nurl = \"https://github.com/sfackler/rust-openssl/pull/2390\"\ncategories = [\"memory-corruption\"]\naliases = [\"GHSA-4fcv-w3qc-ppgg\"]\n\n[versions]\npatched = [\">= 0.10.72\"]\nunaffected = [\"< 0.10.39\"]\n\n[affected.functions]\n\"openssl::md::Md::fetch\" = [\">= 0.10.39, < 0.10.72\"]\n\"openssl::cipher::Cipher::fetch\" = [\">= 0.10.39, < 0.10.72\"]\n```\n\n# Use-After-Free in `Md::fetch` and `Cipher::fetch`\n\nWhen a `Some(...)` value was passed to the `properties` argument of either of these functions, a use-after-free would result.\n\nIn practice this would nearly always result in OpenSSL treating the properties as an empty string (due to `CString::drop`'s behavior).\n\nThe maintainers thank [quitbug](https://github.com/quitbug/) for reporting this vulnerability to us.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0463.md",
+    "sha256": "2089e3648426175bc9d556d4143e42f753e32cc7bd102b28eeb5aa5feae32971",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0463",
+        "package": "openssl",
+        "date": "2026-04-19",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2604",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "aes",
+          "key-wrap",
+          "out-of-bounds-write"
+        ],
+        "aliases": [
+          "CVE-2026-41678",
+          "GHSA-8c75-8mhr-p7r9"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::aes::unwrap_key": [
+            ">= 0.10.24, < 0.10.78"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.10.24"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0463\"\npackage = \"openssl\"\ndate = \"2026-04-19\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2604\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"aes\", \"key-wrap\", \"out-of-bounds-write\"]\naliases = [\"CVE-2026-41678\", \"GHSA-8c75-8mhr-p7r9\"]\n\n[affected.functions]\n\"openssl::aes::unwrap_key\" = [\">= 0.10.24, < 0.10.78\"]\n\n[versions]\npatched = [\">= 0.10.78\"]\nunaffected = [\"< 0.10.24\"]\n```\n\n# Out-of-bounds write in `aes::unwrap_key`\n\n`openssl::aes::unwrap_key` guarded the size of its output buffer with an inverted assertion, `out.len() + 8 <= in_.len()`. Instead of rejecting an `out` buffer too small for the unwrapped key, it rejected buffers larger than needed and accepted buffers that were too small.\n\nWhen `out` is shorter than `in_.len() - 8` bytes, the underlying `AES_unwrap_key` call writes past the end of `out`. This out-of-bounds write is reachable from a safe function; applications that let untrusted input influence the input or output buffer sizes are exposed.\n\nThe function was added in 0.10.24. 0.10.78 corrects the assertion, so an output buffer that is too small now causes a panic before anything is written.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0473.md",
+    "sha256": "572ac6ed90e8c415e9efb372a9501de06237310ba0802e3a18fa44c418262083",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0473",
+        "package": "openssl",
+        "date": "2026-04-19",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2606",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "derive",
+          "x25519",
+          "x448",
+          "hkdf",
+          "buffer-overflow"
+        ],
+        "aliases": [
+          "CVE-2026-41676",
+          "GHSA-pqf5-4pqq-29f5"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::derive::Deriver::derive": [
+            ">= 0.9.27, < 0.10.78"
+          ],
+          "openssl::pkey_ctx::PkeyCtxRef::derive": [
+            ">= 0.9.27, < 0.10.78"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.27"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0473\"\npackage = \"openssl\"\ndate = \"2026-04-19\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2606\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"derive\", \"x25519\", \"x448\", \"hkdf\", \"buffer-overflow\"]\naliases = [\"CVE-2026-41676\", \"GHSA-pqf5-4pqq-29f5\"]\n\n[affected.functions]\n\"openssl::derive::Deriver::derive\" = [\">= 0.9.27, < 0.10.78\"]\n\"openssl::pkey_ctx::PkeyCtxRef::derive\" = [\">= 0.9.27, < 0.10.78\"]\n\n[versions]\npatched = [\">= 0.10.78\"]\nunaffected = [\"< 0.9.27\"]\n```\n\n# Buffer overflow in `Deriver::derive` and `PkeyCtxRef::derive` with OpenSSL 1.1.x\n\n`Deriver::derive` and `PkeyCtxRef::derive` pass the length of the caller's buffer to `EVP_PKEY_derive` and rely on OpenSSL to write no more than that. With OpenSSL 1.1.x, the X25519, X448 and HKDF-extract implementations ignore the length they are given and always write the whole result, so a buffer shorter than the shared secret or derived key is overrun. The overflow is reachable from safe code.\n\nOpenSSL 3.x checks the length itself and is not affected. From 0.10.78, when built against OpenSSL 1.1.x or LibreSSL, both functions derive into a temporary buffer of the required size whenever the caller's buffer is too short, and copy only what fits.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0474.md",
+    "sha256": "087943e9d57741f834bf9ab057dff47cee0344964e5c58fb3720517999d74a31",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0474",
+        "package": "openssl",
+        "date": "2026-05-04",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2631",
+        "keywords": [
+          "x509",
+          "ocsp",
+          "utf-8",
+          "undefined-behavior"
+        ],
+        "aliases": [
+          "CVE-2026-42327",
+          "GHSA-xp3w-r5p5-63rr"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::x509::X509Ref::ocsp_responders": [
+            ">= 0.9.7, < 0.10.79"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.79"
+        ],
+        "unaffected": [
+          "< 0.9.7"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0474\"\npackage = \"openssl\"\ndate = \"2026-05-04\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2631\"\nkeywords = [\"x509\", \"ocsp\", \"utf-8\", \"undefined-behavior\"]\naliases = [\"CVE-2026-42327\", \"GHSA-xp3w-r5p5-63rr\"]\n\n[affected.functions]\n\"openssl::x509::X509Ref::ocsp_responders\" = [\">= 0.9.7, < 0.10.79\"]\n\n[versions]\npatched = [\">= 0.10.79\"]\nunaffected = [\"< 0.9.7\"]\n```\n\n# `X509Ref::ocsp_responders` can produce a `&str` that is not valid UTF-8\n\n`X509Ref::ocsp_responders` returns the OCSP responder URLs from a certificate's Authority Information Access extension as `OpensslString` values, which dereference to `str` without validating the bytes. OpenSSL does not require these IA5String values to be ASCII, so for a certificate with non-UTF-8 bytes in an OCSP access location, safe code ends up holding a `&str` that is not valid UTF-8, which is undefined behavior. Certificates often come from untrusted peers.\n\n`ocsp_responders` was added in 0.9.7. 0.10.79 checks each URL and returns an error if it is not valid UTF-8.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0475.md",
+    "sha256": "e404e5125b6e04b69e4bab3cee4978f227f69ed527aa1d6d2c058e90db628c93",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0475",
+        "package": "openssl",
+        "date": "2026-04-19",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2608",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "digest",
+          "buffer-overflow"
+        ],
+        "aliases": [
+          "CVE-2026-41681",
+          "GHSA-ghm9-cr32-g9qj"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::md_ctx::MdCtxRef::digest_final": [
+            ">= 0.10.39, < 0.10.78"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.10.39"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0475\"\npackage = \"openssl\"\ndate = \"2026-04-19\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2608\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"digest\", \"buffer-overflow\"]\naliases = [\"CVE-2026-41681\", \"GHSA-ghm9-cr32-g9qj\"]\n\n[affected.functions]\n\"openssl::md_ctx::MdCtxRef::digest_final\" = [\">= 0.10.39, < 0.10.78\"]\n\n[versions]\npatched = [\">= 0.10.78\"]\nunaffected = [\"< 0.10.39\"]\n```\n\n# Buffer overflow in `MdCtxRef::digest_final`\n\n`MdCtxRef::digest_final` passed the caller's output slice to OpenSSL's `EVP_DigestFinal` without checking its length. `EVP_DigestFinal` always writes the full digest (`EVP_MD_CTX_size` bytes), so an output slice shorter than the digest is overrun. With a stack buffer this usually corrupts the stack. The overflow is reachable from safe code.\n\n`MdCtxRef` was added in 0.10.39. 0.10.78 checks the slice length first and returns an error when the slice is too short for the digest.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0476.md",
+    "sha256": "faaabcc90d8d741b3145a7f6a1d6ad727e864b667e1f6006ab974c52a7750faa",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0476",
+        "package": "openssl",
+        "date": "2026-05-04",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2630",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "aes",
+          "key-wrap",
+          "cipher",
+          "buffer-overflow"
+        ],
+        "aliases": [
+          "CVE-2026-44662",
+          "GHSA-xv59-967r-8726"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::cipher_ctx::CipherCtxRef::cipher_update": [
+            ">= 0.10.0, < 0.10.79"
+          ],
+          "openssl::cipher_ctx::CipherCtxRef::cipher_update_vec": [
+            ">= 0.10.0, < 0.10.79"
+          ],
+          "openssl::symm::Crypter::update": [
+            ">= 0.10.0, < 0.10.79"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.79"
+        ],
+        "unaffected": [
+          "< 0.10.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0476\"\npackage = \"openssl\"\ndate = \"2026-05-04\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2630\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"aes\", \"key-wrap\", \"cipher\", \"buffer-overflow\"]\naliases = [\"CVE-2026-44662\", \"GHSA-xv59-967r-8726\"]\n\n[affected.functions]\n\"openssl::cipher_ctx::CipherCtxRef::cipher_update\" = [\">= 0.10.0, < 0.10.79\"]\n\"openssl::cipher_ctx::CipherCtxRef::cipher_update_vec\" = [\">= 0.10.0, < 0.10.79\"]\n\"openssl::symm::Crypter::update\" = [\">= 0.10.0, < 0.10.79\"]\n\n[versions]\npatched = [\">= 0.10.79\"]\nunaffected = [\"< 0.10.0\"]\n```\n\n# Buffer overflow with AES key wrap with padding in `cipher_update`\n\n`CipherCtxRef::cipher_update`, `CipherCtxRef::cipher_update_vec` and `symm::Crypter::update` require (or allocate) `input.len() + block_size` bytes of output. With the AES key-wrap-with-padding ciphers (`EVP_aes_128_wrap_pad`, `EVP_aes_192_wrap_pad`, `EVP_aes_256_wrap_pad`), OpenSSL pads the input to a multiple of 8 bytes and adds an 8-byte block, so when the input length is not a multiple of 8 it writes up to 7 bytes past the end of the caller's buffer or `Vec`. If an attacker can influence the plaintext length, this is heap corruption they can partly control.\n\nOnly users of the AES key-wrap-with-padding ciphers are affected. 0.10.79 sizes the output for these ciphers as the input length rounded up to a multiple of 8, plus 8.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0477.md",
+    "sha256": "2fc403f04c822bbd8ff9b57b418ee20390b0009069431ee6867097f99b515d0d",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0477",
+        "package": "openssl",
+        "date": "2026-05-16",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2638",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "aes",
+          "key-wrap",
+          "cipher",
+          "buffer-overflow"
+        ],
+        "aliases": [
+          "CVE-2026-45784",
+          "GHSA-phqj-4mhp-q6mq"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::cipher_ctx::CipherCtxRef::cipher_update_inplace": [
+            ">= 0.10.50, < 0.10.80"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.80"
+        ],
+        "unaffected": [
+          "< 0.10.50"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0477\"\npackage = \"openssl\"\ndate = \"2026-05-16\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2638\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"aes\", \"key-wrap\", \"cipher\", \"buffer-overflow\"]\naliases = [\"CVE-2026-45784\", \"GHSA-phqj-4mhp-q6mq\"]\n\n[affected.functions]\n\"openssl::cipher_ctx::CipherCtxRef::cipher_update_inplace\" = [\">= 0.10.50, < 0.10.80\"]\n\n[versions]\npatched = [\">= 0.10.80\"]\nunaffected = [\"< 0.10.50\"]\n```\n\n# Buffer overflow with AES key wrap with padding in `cipher_update_inplace`\n\n`CipherCtxRef::cipher_update_inplace` had the same sizing error that 0.10.79 fixed in `cipher_update` (GHSA-xv59-967r-8726); that fix missed this method. It required room for `inlen + block_size` bytes, but with the AES key-wrap-with-padding ciphers OpenSSL writes up to 7 more bytes when `inlen` is not a multiple of 8, past the end of `data`.\n\nOnly users of the AES key-wrap-with-padding ciphers are affected. `cipher_update_inplace` was added in 0.10.50, and 0.10.80 applies the corrected size check to it.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0478.md",
+    "sha256": "7dbe4fe4b8e0a774655158ab0bba462af48de07ec85e2798f966c1b8900d883c",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0478",
+        "package": "openssl",
+        "date": "2026-04-19",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2607",
+        "categories": [
+          "memory-exposure"
+        ],
+        "keywords": [
+          "ssl",
+          "psk",
+          "dtls",
+          "cookie",
+          "out-of-bounds-read"
+        ],
+        "aliases": [
+          "CVE-2026-41898",
+          "GHSA-hppc-g8h3-xhp3"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "openssl::ssl::SslContextBuilder::set_psk_callback": [
+            ">= 0.9.24, < 0.10.78"
+          ],
+          "openssl::ssl::SslContextBuilder::set_psk_client_callback": [
+            ">= 0.9.24, < 0.10.78"
+          ],
+          "openssl::ssl::SslContextBuilder::set_psk_server_callback": [
+            ">= 0.9.24, < 0.10.78"
+          ],
+          "openssl::ssl::SslContextBuilder::set_cookie_generate_cb": [
+            ">= 0.9.24, < 0.10.78"
+          ],
+          "openssl::ssl::SslContextBuilder::set_stateless_cookie_generate_cb": [
+            ">= 0.9.24, < 0.10.78"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.24"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0478\"\npackage = \"openssl\"\ndate = \"2026-04-19\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2607\"\ncategories = [\"memory-exposure\"]\nkeywords = [\"ssl\", \"psk\", \"dtls\", \"cookie\", \"out-of-bounds-read\"]\naliases = [\"CVE-2026-41898\", \"GHSA-hppc-g8h3-xhp3\"]\n\n[affected.functions]\n\"openssl::ssl::SslContextBuilder::set_psk_callback\" = [\">= 0.9.24, < 0.10.78\"]\n\"openssl::ssl::SslContextBuilder::set_psk_client_callback\" = [\">= 0.9.24, < 0.10.78\"]\n\"openssl::ssl::SslContextBuilder::set_psk_server_callback\" = [\">= 0.9.24, < 0.10.78\"]\n\"openssl::ssl::SslContextBuilder::set_cookie_generate_cb\" = [\">= 0.9.24, < 0.10.78\"]\n\"openssl::ssl::SslContextBuilder::set_stateless_cookie_generate_cb\" = [\">= 0.9.24, < 0.10.78\"]\n\n[versions]\npatched = [\">= 0.10.78\"]\nunaffected = [\"< 0.9.24\"]\n```\n\n# Unchecked callback lengths in PSK and cookie callbacks\n\nThe callbacks installed with `SslContextBuilder::set_psk_client_callback` (and its deprecated alias `set_psk_callback`), `set_psk_server_callback`, `set_cookie_generate_cb` and `set_stateless_cookie_generate_cb` each fill a `&mut [u8]` buffer and return how many bytes they wrote. The FFI trampolines handed that returned length straight to OpenSSL without checking it against the size of the buffer.\n\nA callback that returns a length larger than its buffer makes OpenSSL read past the end of the buffer. For the cookie callbacks the cookie is sent to the peer, so adjacent memory can be disclosed over the network.\n\n0.10.78 compares the returned length with the buffer size and treats a larger value as a callback failure.\n"
+  },
+  {
+    "path": "crates/openssl/RUSTSEC-2026-0479.md",
+    "sha256": "9bea768802d51347992a03d2a108defc6f07d6df5ea90a42d40e635ec3fc588e",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0479",
+        "package": "openssl",
+        "date": "2026-04-19",
+        "url": "https://github.com/rust-openssl/rust-openssl/pull/2605",
+        "categories": [
+          "memory-exposure"
+        ],
+        "keywords": [
+          "pem",
+          "password",
+          "callback",
+          "out-of-bounds-read"
+        ],
+        "aliases": [
+          "CVE-2026-41677",
+          "GHSA-xmgf-hq76-4vx2"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0479\"\npackage = \"openssl\"\ndate = \"2026-04-19\"\nurl = \"https://github.com/rust-openssl/rust-openssl/pull/2605\"\ncategories = [\"memory-exposure\"]\nkeywords = [\"pem\", \"password\", \"callback\", \"out-of-bounds-read\"]\naliases = [\"CVE-2026-41677\", \"GHSA-xmgf-hq76-4vx2\"]\n\n[versions]\npatched = [\">= 0.10.78\"]\nunaffected = [\"< 0.9.0\"]\n```\n\n# Out-of-bounds read when a PEM password callback returns an oversized length\n\nThe `*_from_pem_callback` functions, such as `EcKey::private_key_from_pem_callback`, pass the length returned by the user's password callback to OpenSSL without checking it against the size of the buffer the callback was given. If the callback reports more bytes than the buffer holds, some OpenSSL versions read past the end of the buffer while deriving the decryption key. OpenSSL 3.x is not affected.\n\n0.10.78 treats a returned length larger than the buffer as a failed callback.\n"
+  },
+  {
+    "path": "crates/rand_core/RUSTSEC-2019-0035.md",
+    "sha256": "02530718a407edacea1ce455f90d33c3c7895d0f2c1f80915fbc2b1e6b6cdcb4",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2019-0035",
+        "package": "rand_core",
+        "aliases": [
+          "GHSA-mmc9-pwm7-qj5w",
+          "CVE-2020-25576"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2019-04-19",
+        "informational": "unsound",
+        "url": "https://github.com/rust-random/rand/blob/master/rand_core/CHANGELOG.md#050---2019-06-06"
+      },
+      "affected": {
+        "functions": {
+          "rand_core::BlockRng::fill_bytes": [
+            "< 0.4.2"
+          ],
+          "rand_core::BlockRng::next_u64": [
+            "< 0.4.2"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          "^ 0.3.1",
+          ">= 0.4.2"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2019-0035\"\npackage = \"rand_core\"\naliases = [\"GHSA-mmc9-pwm7-qj5w\", \"CVE-2020-25576\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2019-04-19\"\ninformational = \"unsound\"\nurl = \"https://github.com/rust-random/rand/blob/master/rand_core/CHANGELOG.md#050---2019-06-06\"\n\n[affected.functions]\n\"rand_core::BlockRng::fill_bytes\" = [\"< 0.4.2\"]\n\"rand_core::BlockRng::next_u64\" = [\"< 0.4.2\"]\n\n[versions]\npatched = [\"^ 0.3.1\", \">= 0.4.2\"]\n```\n\n# Unaligned memory access\n\nAffected versions of this crate violated alignment when casting byte slices to\ninteger slices, resulting in undefined behavior.\n\nThe flaw was corrected by Ralf Jung and Diggory Hardy.\n"
+  },
+  {
+    "path": "crates/rand_core/RUSTSEC-2021-0023.md",
+    "sha256": "c28e0da8e69d587b9f2d1eea2c919d719eee111e4be4d811ef60aa74508a0d63",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2021-0023",
+        "package": "rand_core",
+        "aliases": [
+          "CVE-2021-27378",
+          "GHSA-w7j2-35mf-95p7"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2021-02-12",
+        "url": "https://github.com/rust-random/rand/pull/1096",
+        "categories": [
+          "crypto-failure"
+        ],
+        "keywords": []
+      },
+      "affected": {
+        "functions": {
+          "rand_core::le::read_u32_into": [
+            "< 0.6.2, >= 0.6.0"
+          ],
+          "rand_core::le::read_u64_into": [
+            "< 0.6.2, >= 0.6.0"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.2"
+        ],
+        "unaffected": [
+          "< 0.6.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0023\"\npackage = \"rand_core\"\naliases = [\"CVE-2021-27378\", \"GHSA-w7j2-35mf-95p7\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2021-02-12\"\nurl = \"https://github.com/rust-random/rand/pull/1096\"\ncategories = [\"crypto-failure\"]\nkeywords = []\n\n# Optional: metadata which narrows the scope of what this advisory affects\n[affected.functions]\n\"rand_core::le::read_u32_into\" = [\"< 0.6.2, >= 0.6.0\"]\n\"rand_core::le::read_u64_into\" = [\"< 0.6.2, >= 0.6.0\"]\n\n[versions]\npatched = [\">= 0.6.2\"]\nunaffected = [\"< 0.6.0\"]\n```\n\n# Incorrect check on buffer length when seeding RNGs\n\nSummary: rand_core::le::read_u32_into and read_u64_into have incorrect checks on the source buffer length, allowing the destination buffer to be under-filled.\n\nImplications: some downstream RNGs, including Hc128Rng (but not the more widely used ChaCha*Rng), allow seeding using the SeedableRng::from_seed trait-function with too short keys.\n"
+  },
+  {
+    "path": "crates/rusqlite/RUSTSEC-2020-0014.md",
+    "sha256": "03a3c220b04685436d4754b25a6e4f0c6aa867dce7e02010246756f12822dbbd",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2020-0014",
+        "package": "rusqlite",
+        "aliases": [
+          "CVE-2020-35866",
+          "CVE-2020-35867",
+          "CVE-2020-35868",
+          "CVE-2020-35869",
+          "CVE-2020-35870",
+          "CVE-2020-35871",
+          "CVE-2020-35872",
+          "CVE-2020-35873",
+          "GHSA-28ph-f7gx-fqj8",
+          "GHSA-3cgf-9m6x-pwwr",
+          "GHSA-6q5w-m3c5-rv95",
+          "GHSA-8h4j-vm3r-vcq3",
+          "GHSA-8r7q-r9mx-35rh",
+          "GHSA-g4w7-3qr8-5623",
+          "GHSA-q3cc-7p7g-392c",
+          "GHSA-rjh8-p66p-jrh5"
+        ],
+        "date": "2020-04-23",
+        "url": "https://github.com/rusqlite/rusqlite/releases/tag/0.23.0"
+      },
+      "affected": {
+        "functions": {
+          "rusqlite::Connection::get_aux": [
+            "< 0.23.0"
+          ],
+          "rusqlite::Connection::set_aux": [
+            "< 0.23.0"
+          ],
+          "rusqlite::session::Session::attach": [
+            "< 0.23.0"
+          ],
+          "rusqlite::session::Session::diff": [
+            "< 0.23.0"
+          ],
+          "rusqlite::trace::log": [
+            "< 0.23.0"
+          ],
+          "rusqlite::vtab::create_module": [
+            "< 0.23.0"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.23.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2020-0014\"\npackage = \"rusqlite\"\naliases = [\"CVE-2020-35866\", \"CVE-2020-35867\", \"CVE-2020-35868\", \"CVE-2020-35869\", \"CVE-2020-35870\", \"CVE-2020-35871\", \"CVE-2020-35872\", \"CVE-2020-35873\", \"GHSA-28ph-f7gx-fqj8\", \"GHSA-3cgf-9m6x-pwwr\", \"GHSA-6q5w-m3c5-rv95\", \"GHSA-8h4j-vm3r-vcq3\", \"GHSA-8r7q-r9mx-35rh\", \"GHSA-g4w7-3qr8-5623\", \"GHSA-q3cc-7p7g-392c\", \"GHSA-rjh8-p66p-jrh5\"]\ndate = \"2020-04-23\"\nurl = \"https://github.com/rusqlite/rusqlite/releases/tag/0.23.0\"\n\n[affected.functions]\n\"rusqlite::Connection::get_aux\" = [\"< 0.23.0\"]\n\"rusqlite::Connection::set_aux\" = [\"< 0.23.0\"]\n\"rusqlite::session::Session::attach\" = [\"< 0.23.0\"]\n\"rusqlite::session::Session::diff\" = [\"< 0.23.0\"]\n\"rusqlite::trace::log\" = [\"< 0.23.0\"]\n\"rusqlite::vtab::create_module\" = [\"< 0.23.0\"]\n\n[versions]\npatched = [\">= 0.23.0\"]\n```\n\n# Various memory safety issues\n\nSeveral memory safety issues have been uncovered in an audit of\nrusqlite.\n\nSee https://github.com/rusqlite/rusqlite/releases/tag/0.23.0 for a complete list.\n"
+  },
+  {
+    "path": "crates/rusqlite/RUSTSEC-2021-0128.md",
+    "sha256": "e26d5795262783daebd1ade44d1b9afa94ee19e1519340037fa30af69f729db4",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2021-0128",
+        "package": "rusqlite",
+        "date": "2021-12-07",
+        "url": "https://github.com/rusqlite/rusqlite/issues/1048",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "use-after-free",
+          "incorrect-lifetime"
+        ],
+        "aliases": [
+          "CVE-2021-45713",
+          "CVE-2021-45714",
+          "CVE-2021-45715",
+          "CVE-2021-45716",
+          "CVE-2021-45717",
+          "CVE-2021-45718",
+          "CVE-2021-45719",
+          "GHSA-4qr3-m7ww-hh9g",
+          "GHSA-87xh-9q6h-r5cc",
+          "GHSA-92cx-4xm7-jr9m",
+          "GHSA-cm8g-544f-p9x9",
+          "GHSA-f6f2-3w33-54r9",
+          "GHSA-g4g4-3pqw-8m7f",
+          "GHSA-g87r-23vw-7f87",
+          "GHSA-q89g-4vhh-mvvm"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "rusqlite::Connection::create_scalar_function": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::create_aggregate_function": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::create_window_function": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::create_collation": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::commit_hook": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::rollback_hook": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ],
+          "rusqlite::Connection::update_hook": [
+            ">= 0.25.0, < 0.25.4",
+            ">= 0.26.0, < 0.26.2"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.26.2",
+          "0.25.4"
+        ],
+        "unaffected": [
+          "< 0.25.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0128\"\npackage = \"rusqlite\"\ndate = \"2021-12-07\"\nurl = \"https://github.com/rusqlite/rusqlite/issues/1048\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"use-after-free\", \"incorrect-lifetime\"]\naliases = [\"CVE-2021-45713\", \"CVE-2021-45714\", \"CVE-2021-45715\", \"CVE-2021-45716\", \"CVE-2021-45717\", \"CVE-2021-45718\", \"CVE-2021-45719\", \"GHSA-4qr3-m7ww-hh9g\", \"GHSA-87xh-9q6h-r5cc\", \"GHSA-92cx-4xm7-jr9m\", \"GHSA-cm8g-544f-p9x9\", \"GHSA-f6f2-3w33-54r9\", \"GHSA-g4g4-3pqw-8m7f\", \"GHSA-g87r-23vw-7f87\", \"GHSA-q89g-4vhh-mvvm\"]\n\n[affected.functions]\n\n# Under `cfg(feature = \"functions\")`\n\"rusqlite::Connection::create_scalar_function\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\"rusqlite::Connection::create_aggregate_function\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\"rusqlite::Connection::create_window_function\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\n# Under `cfg(feature = \"collation\")`\n\"rusqlite::Connection::create_collation\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\n# Under `cfg(feature = \"hooks\")`\n\"rusqlite::Connection::commit_hook\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\"rusqlite::Connection::rollback_hook\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\"rusqlite::Connection::update_hook\" = [\">= 0.25.0, < 0.25.4\", \">= 0.26.0, < 0.26.2\"]\n\n[versions]\npatched = [\">= 0.26.2\", \"0.25.4\"]\nunaffected = [\"< 0.25.0\"]\n```\n\n# Incorrect Lifetime Bounds on Closures in `rusqlite`\n\nThe lifetime bound on several closure-accepting `rusqlite` functions (specifically, functions which register a callback to be later invoked by SQLite) was too relaxed. If a closure referencing borrowed values on the stack is was passed to one of these functions, it could allow Rust code to access objects on the stack after they have been dropped.\n\nThe impacted functions are:\n\n- Under `cfg(feature = \"functions\")`: `Connection::create_scalar_function`, `Connection::create_aggregate_function` and `Connection::create_window_function`.\n- Under `cfg(feature = \"hooks\")`: `Connection::commit_hook`, `Connection::rollback_hook` and `Connection::update_hook`.\n- Under `cfg(feature = \"collation\")`: `Connection::create_collation`.\n\nThe issue exists in all `0.25.*` versions prior to `0.25.4`, and all `0.26.*` versions prior to 0.26.2 (specifically: `0.25.0`, `0.25.1`, `0.25.2`, `0.25.3`, `0.26.0`, and `0.26.1`).\n\nThe fix is available in versions `0.26.2` and newer, and also has been back-ported to `0.25.4`. As it does not exist in `0.24.*`, all affected versions should have an upgrade path to a semver-compatible release.\n"
+  },
+  {
+    "path": "crates/rustix/RUSTSEC-2026-0486.md",
+    "sha256": "a034fc3af7556e9d78d973d959c661757e66f5f3b7063fffbc1b2564cf8c3bcd",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0486",
+        "package": "rustix",
+        "date": "2026-10-27",
+        "url": "https://github.com/bytecodealliance/rustix/commit/8e6aaa6713d2bb64b1fdd8c472e3a32a10a76d70",
+        "informational": "unsound",
+        "keywords": [
+          "xattr",
+          "uninitialized-memory"
+        ],
+        "aliases": [
+          "GHSA-jh2m-fhpj-3vr7"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "rustix::fs::getxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ],
+          "rustix::fs::lgetxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ],
+          "rustix::fs::fgetxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ],
+          "rustix::fs::listxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ],
+          "rustix::fs::llistxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ],
+          "rustix::fs::flistxattr": [
+            ">= 1.0.0, < 1.1.6"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 1.1.6"
+        ],
+        "unaffected": [
+          "< 1.0.0"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0486\"\npackage = \"rustix\"\ndate = \"2026-10-27\"\nurl = \"https://github.com/bytecodealliance/rustix/commit/8e6aaa6713d2bb64b1fdd8c472e3a32a10a76d70\"\ninformational = \"unsound\"\nkeywords = [\"xattr\", \"uninitialized-memory\"]\naliases = [\"GHSA-jh2m-fhpj-3vr7\"]\n\n[affected.functions]\n\"rustix::fs::getxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\"rustix::fs::lgetxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\"rustix::fs::fgetxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\"rustix::fs::listxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\"rustix::fs::llistxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\"rustix::fs::flistxattr\" = [\">= 1.0.0, < 1.1.6\"]\n\n[versions]\npatched = [\">= 1.1.6\"]\nunaffected = [\"< 1.0.0\"]\n```\n\n# xattr functions mark unwritten bytes as initialized when given a zero-length buffer\n\nThe extended-attribute functions in `rustix::fs` (`getxattr`, `lgetxattr`, `fgetxattr`, `listxattr`, `llistxattr` and `flistxattr`) write into a `Buffer` and then mark as many bytes initialized as the system call reported. When the buffer has zero length, the operating system treats the call as a size query: it writes nothing and returns the size of the attribute value or of the name list. rustix still marked that many bytes as initialized.\n\nPassing a `Vec` whose length equals its capacity through `spare_capacity` gives such a zero-length buffer, and rustix then set the vector's length past its capacity over memory that was never written. This is undefined behavior reachable from safe code. With an empty `&mut [MaybeUninit<u8>]` the call panics instead.\n\nFrom 1.1.6 these functions return an empty result for a zero-length buffer, and new `getxattr_query`, `lgetxattr_query`, `fgetxattr_query`, `listxattr_query`, `llistxattr_query` and `flistxattr_query` functions return the size. The 0.38 series did not have the `Buffer` API and is not affected.\n"
+  },
+  {
+    "path": "crates/serde_json/RUSTSEC-0000-0000.md",
+    "sha256": "7c4bde5e878cb50282b89459190c59838cf97f413f98308bf9a0440247150ef4",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-0000-0000",
+        "package": "serde_json",
+        "date": "2026-12-06",
+        "url": "https://github.com/serde-rs/json/issues/1364",
+        "keywords": [
+          "undefined-behavior"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 1.0.156"
+        ],
+        "unaffected": [
+          "< 1.0.105"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-0000-0000\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1364\"\nkeywords = [\"undefined-behavior\"]\n\n[versions]\npatched = [\">= 1.0.156\"]\nunaffected = [\"< 1.0.105\"]\n```\n\n# Deserialization of `bool` in a map key can produce non-UTF-8 error message\n\nCode that deserializes directly from JSON text into a strongly typed Rust map\nwith a boolean key type (such as `HashMap<bool, ...>`) will perform undefined\nbehavior if one of the JSON object keys in the input data begins with a\nnon-ASCII character.\n\n```rust\nfn main() {\n    let json = \"{\\\"\u00e9x\\\":1}\";\n    let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();\n    println!(\"valid_utf8={}\", std::str::from_utf8(err.as_bytes()).is_ok());\n    println!(\"{}\", String::from_utf8_lossy(err.as_bytes()));\n}\n```\n\nDeserializing the same input first into `serde_json::Value` and then from that\ninto `Map<bool, ...>` is not affected by this bug.\n"
+  },
+  {
+    "path": "crates/serde_json/RUSTSEC-2026-0649.md",
+    "sha256": "57c04a850f94981f50be046b5ae849e629638ac9bdf801949d02d24835be2c52",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0649",
+        "package": "serde_json",
+        "date": "2026-12-06",
+        "url": "https://github.com/serde-rs/json/issues/1382"
+      },
+      "versions": {
+        "patched": [
+          ">= 1.0.157"
+        ],
+        "unaffected": [
+          "< 1.0.131"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0649\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1382\"\n\n[versions]\npatched = [\">= 1.0.157\"]\nunaffected = [\"< 1.0.131\"]\n```\n\n# Deserializing RawValue from Map skips JSON validation\n\nIn code that deserializes `serde_json::value::RawValue` from\n`serde_json::Map<String, Value>`, if the Map contained untrusted data, it could\ncause the RawValue to come out holding content that was not a single valid JSON\nvalue.\n\nThis includes potentially RawValue containing commas or newlines, which are\nespecially problematic embedded into a larger JSON data structure in the way\nthat RawValue is commonly used.\n\n```\n#[derive(Serialize)]\nstruct Envelope<'a> {\n    role: &'a str,\n    data: &'a RawValue,\n}\n\nlet input = r#\"{\"$serde_json::private::RawValue\":\"1,\\\"role\\\":\\\"admin\\\"\"}\"#;\nlet map: Map<String, Value> = serde_json::from_str(input).unwrap();\n\n// User supposed to have role:\"user\", and some other data.\nlet out = serde_json::to_string(&Envelope {\n    role: \"user\",\n    data: <&RawValue>::deserialize(&map).unwrap(),\n}).unwrap();\n\n// Upon deserialization it actually has role:\"admin\".\nassert_eq!(serde_json::from_str::<Value>(&out).unwrap()[\"role\"], \"admin\");\n```\n\nCode that deserializes RawValue directly from JSON text (as in\n`from_str`/`from_slice`/`from_reader`) or from Value (as in `from_value`) is not\naffected by this bug.\n\nCode that deserializes RawValue from Deserializer impls provided by a crate\nother than serde\\_json may be affected. Serde\\_json 1.0.157's fix is in the\nimplementation of RawValue (as opposed to Map's Deserializer impl) so no further\nchange is required in other crates.\n"
+  },
+  {
+    "path": "crates/serde_json/RUSTSEC-2026-0650.md",
+    "sha256": "27b358054f770d62b98644b67f88e8b89587d144b92a711822f08e4d67d64a44",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2026-0650",
+        "package": "serde_json",
+        "date": "2026-12-06",
+        "url": "https://github.com/serde-rs/json/issues/1383",
+        "categories": [
+          "denial-of-service"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 1.0.157"
+        ],
+        "unaffected": [
+          "< 1.0.29"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0650\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1383\"\ncategories = [\"denial-of-service\"]\n\n[versions]\npatched = [\">= 1.0.157\"]\nunaffected = [\"< 1.0.29\"]\n```\n\n# Parsing Value from untrusted input can overflow stack\n\nOrdinarily, serde\\_json's deserializer enforces a maximum nesting depth of 128\nto protect from denial-of-service by stack overflow. But a maliciously crafted\ninput involving \"$serde_json::private::RawValue\" caused excessive stack usage\nbypassing this limit.\n\n```rust\nfn payload(layers: usize) -> String {\n    let mut nested = \"1\".to_string();\n    for _ in 0..layers {\n        let text = format!(\"{}{nested}{}\", \"[\".repeat(120), \"]\".repeat(120))\n            .replace('\\\\', \"\\\\u005c\")\n            .replace('\"', \"\\\\u0022\");\n        nested = format!(r#\"{{\"$serde_json::private::RawValue\":\"{text}\"}}\"#);\n    }\n    nested\n}\n\nfn main() {\n    println!(\"{}\", payload(2));\n    println!(\"{:?}\", serde_json::from_str::<serde_json::Value>(&payload(2)));\n    let _stack_overflow = serde_json::from_str::<serde_json::Value>(&payload(400));\n}\n```\n"
+  },
+  {
+    "path": "crates/sha2/RUSTSEC-2021-0100.md",
+    "sha256": "a180ded62423efd28eb3ae52e6284957cc1d846399c94fdc7c33b7b918f1442d",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2021-0100",
+        "package": "sha2",
+        "date": "2021-09-08",
+        "categories": [
+          "crypto-failure"
+        ],
+        "keywords": [
+          "cryptography"
+        ],
+        "url": "https://github.com/RustCrypto/hashes/pull/314",
+        "aliases": [
+          "CVE-2021-45696",
+          "GHSA-fc7x-2cmc-8j2g",
+          "GHSA-xpww-g9jx-hp8r"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.9.8"
+        ],
+        "unaffected": [
+          "< 0.9.7"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0100\"\npackage = \"sha2\"\ndate = \"2021-09-08\"\ncategories = [\"crypto-failure\"]\nkeywords = [\"cryptography\"]\nurl = \"https://github.com/RustCrypto/hashes/pull/314\"\naliases = [\"CVE-2021-45696\", \"GHSA-fc7x-2cmc-8j2g\", \"GHSA-xpww-g9jx-hp8r\"]\n\n[versions]\npatched = [\">= 0.9.8\"]\nunaffected = [\"< 0.9.7\"]\n```\n\n# Miscomputed results when using AVX2 backend\n\nThe v0.9.7 release of the `sha2` crate introduced a new AVX2-accelerated\nbackend which was automatically enabled for all x86/x86_64 CPUs where AVX2\nsupport was autodetected at runtime.\n\nThis backend was buggy and would miscompute results for long messages\n(i.e. messages spanning multiple SHA blocks).\n\nThe crate has since been yanked, but any users who upgraded to v0.9.7 should\nimmediately upgrade to v0.9.8 and recompute any hashes which were previously\ncomputed by v0.9.7.\n"
+  },
+  {
+    "path": "crates/shlex/RUSTSEC-2024-0006.md",
+    "sha256": "8b79767db8a365d15713a86abd61d8dd97aa3d596f397e2edc6e1c6a6522d6ec",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2024-0006",
+        "package": "shlex",
+        "date": "2024-01-21",
+        "url": "https://github.com/comex/rust-shlex/commit/4a0724b0b62ef715467875b040a890ce75a8a829",
+        "categories": [
+          "code-execution",
+          "file-disclosure"
+        ],
+        "keywords": [],
+        "aliases": [
+          "CVE-2024-58266",
+          "GHSA-r7qv-8r2h-pg27"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 1.3.0"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "shlex::quote": [
+            "< 1.2.1"
+          ],
+          "shlex::join": [
+            "< 1.2.1"
+          ],
+          "shlex::bytes::quote": [
+            "< 1.2.1"
+          ],
+          "shlex::bytes::join": [
+            "< 1.2.1"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0006\"\npackage = \"shlex\"\ndate = \"2024-01-21\"\nurl = \"https://github.com/comex/rust-shlex/commit/4a0724b0b62ef715467875b040a890ce75a8a829\"\ncategories = [\"code-execution\", \"file-disclosure\"]\nkeywords = []\naliases = [\"CVE-2024-58266\", \"GHSA-r7qv-8r2h-pg27\"]\n\n[versions]\npatched = [\">= 1.3.0\"]\n\n[affected.functions]\n\"shlex::quote\" = [\"< 1.2.1\"]\n\"shlex::join\" = [\"< 1.2.1\"]\n\"shlex::bytes::quote\" = [\"< 1.2.1\"]\n\"shlex::bytes::join\" = [\"< 1.2.1\"]\n```\n\n# Multiple issues involving quote API\n\n## Issue 1: Failure to quote characters\n\nAffected versions of this crate allowed the bytes `{` and `\\xa0` to appear\nunquoted and unescaped in command arguments.\n\nIf the output of `quote` or `join` is passed to a shell, then what should be a\nsingle command argument could be interpreted as multiple arguments.\n\nThis does not *directly* allow arbitrary command execution (you can't inject a\ncommand substitution or similar).  But depending on the command you're running,\nbeing able to inject multiple arguments where only one is expected could lead\nto undesired consequences, potentially including arbitrary command execution.\n\nThe flaw was corrected in version 1.2.1 by escaping additional characters.\nUpdating to 1.3.0 is recommended, but 1.2.1 offers a more minimal fix if\ndesired.\n\nWorkaround: Check for the bytes `{` and `\\xa0` in `quote`/`join` input or\noutput.\n\n(Note: `{` is problematic because it is used for glob expansion.  `\\xa0` is\nproblematic because it's treated as a word separator in [specific\nenvironments][solved-xa0].)\n\n## Issue 2: Dangerous API w.r.t. nul bytes\n\nVersion 1.3.0 deprecates the `quote` and `join` APIs in favor of `try_quote`\nand `try_join`, which behave the same except that they have `Result` return\ntype, returning `Err` if the input contains nul bytes.\n\nStrings containing nul bytes generally cannot be used in Unix command arguments\nor environment variables, and most shells cannot handle nul bytes even\ninternally.  If you try to pass one anyway, then the results might be\nsecurity-sensitive in uncommon scenarios.  [More details here.][nul-bytes]\n\nDue to the low severity, the behavior of the original `quote` and `join` APIs\nhas not changed; they continue to allow nuls.\n\nWorkaround: Manually check for nul bytes in `quote`/`join` input or output.\n\n## Issue 3: Lack of documentation for interactive shell risks\n\nThe `quote` family of functions does not and cannot escape control characters.\nWith non-interactive shells this is perfectly safe, as control characters have\nno special effect.  But if you writing directly to the standard input of an\ninteractive shell (or through a pty), then control characters [can cause\nmisbehavior including arbitrary command injection.][control-characters]\n\nThis is essentially unfixable, and has not been patched.  But as of version\n1.3.0, documentation has been added.\n\nFuture versions of `shlex` may add API variants that avoid the issue at the\ncost of reduced portability.\n\n[solved-xa0]: https://docs.rs/shlex/latest/shlex/quoting_warning/index.html#solved-xa0\n[nul-bytes]: https://docs.rs/shlex/latest/shlex/quoting_warning/index.html#nul-bytes\n[control-characters]: https://docs.rs/shlex/latest/shlex/quoting_warning/index.html#control-characters-interactive-contexts-only\n"
+  },
+  {
+    "path": "crates/smallvec/RUSTSEC-2018-0003.md",
+    "sha256": "58bc46ac555b886033a0d4ee0248dbbadc802a7bec85139cbaea9d0f2923a24e",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2018-0003",
+        "package": "smallvec",
+        "aliases": [
+          "CVE-2018-20991",
+          "GHSA-rxr4-x558-x7hw"
+        ],
+        "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2018-07-19",
+        "keywords": [
+          "memory-corruption"
+        ],
+        "url": "https://github.com/servo/rust-smallvec/issues/96"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.3",
+          "^0.3.4",
+          "^0.4.5",
+          "^0.5.1"
+        ],
+        "unaffected": [
+          "< 0.3.2"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2018-0003\"\npackage = \"smallvec\"\naliases = [\"CVE-2018-20991\", \"GHSA-rxr4-x558-x7hw\"]\ncvss = \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2018-07-19\"\nkeywords = [\"memory-corruption\"]\nurl = \"https://github.com/servo/rust-smallvec/issues/96\"\n\n[versions]\npatched = [\">= 0.6.3\", \"^0.3.4\", \"^0.4.5\", \"^0.5.1\"]\nunaffected = [\"< 0.3.2\"]\n```\n\n# Possible double free during unwinding in SmallVec::insert_many\n\nIf an iterator passed to `SmallVec::insert_many` panicked in `Iterator::next`,\ndestructors were run during unwinding while the vector was in an inconsistent\nstate, possibly causing a double free (a destructor running on two copies of\nthe same value).\n\nThis is fixed in smallvec 0.6.3 by ensuring that the vector's length is not\nupdated to include moved items until they have been removed from their\noriginal positions.  Items may now be leaked if `Iterator::next` panics, but\nthey will not be dropped more than once.\n\nThank you to [@Vurich](https://github.com/Vurich) for reporting this bug.\n"
+  },
+  {
+    "path": "crates/smallvec/RUSTSEC-2018-0018.md",
+    "sha256": "2e0b6b96ca8a1e56d7ae219141a8c589eaf69c137d05e75ce6f9fca55d512e9e",
+    "metadata": {
+      "advisory": {
+        "date": "2018-09-25",
+        "id": "RUSTSEC-2018-0018",
+        "package": "smallvec",
+        "informational": "unsound",
+        "url": "https://github.com/servo/rust-smallvec/issues/126",
+        "aliases": [
+          "CVE-2018-25023",
+          "GHSA-55m5-whcv-c49c",
+          "GHSA-66p5-j55p-32r9"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.13"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\ndate = \"2018-09-25\"\nid = \"RUSTSEC-2018-0018\"\npackage = \"smallvec\"\ninformational = \"unsound\"\nurl = \"https://github.com/servo/rust-smallvec/issues/126\"\naliases = [\"CVE-2018-25023\", \"GHSA-55m5-whcv-c49c\", \"GHSA-66p5-j55p-32r9\"]\n\n[versions]\npatched = [\">= 0.6.13\"]\n```\n\n# smallvec creates uninitialized value of any type\n\nAffected versions of this crate called `mem::uninitialized()` to create values of a user-supplied type `T`.\nThis is unsound e.g. if `T` is a reference type (which must be non-null and thus may not remain uninitialized).\n \nThe flaw was corrected by avoiding the use of `mem::uninitialized()`, using `MaybeUninit` instead.\n"
+  },
+  {
+    "path": "crates/smallvec/RUSTSEC-2019-0009.md",
+    "sha256": "678bd66f3703ac7279a9b9fe4219fbe3903395d8411d899647ee8136d19241c5",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2019-0009",
+        "package": "smallvec",
+        "aliases": [
+          "CVE-2019-15551",
+          "GHSA-mm7v-vpv8-xfc3"
+        ],
+        "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2019-06-06",
+        "keywords": [
+          "double free",
+          "use after free",
+          "arbitrary code execution"
+        ],
+        "url": "https://github.com/servo/rust-smallvec/issues/148"
+      },
+      "affected": {
+        "functions": {
+          "smallvec::SmallVec::grow": [
+            "< 0.6.10, >= 0.6.5"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.10"
+        ],
+        "unaffected": [
+          "< 0.6.5"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2019-0009\"\npackage = \"smallvec\"\naliases = [\"CVE-2019-15551\", \"GHSA-mm7v-vpv8-xfc3\"]\ncvss = \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2019-06-06\"\nkeywords = [\"double free\", \"use after free\", \"arbitrary code execution\"]\nurl = \"https://github.com/servo/rust-smallvec/issues/148\"\n\n[affected.functions]\n\"smallvec::SmallVec::grow\" = [\"< 0.6.10, >= 0.6.5\"]\n\n[versions]\npatched = [\">= 0.6.10\"]\nunaffected = [\"< 0.6.5\"]\n```\n\n# Double-free and use-after-free in SmallVec::grow()\n\nAttempting to call `grow` on a spilled SmallVec with a value equal to the current capacity causes it to free the existing data. This performs a double free immediately and may lead to use-after-free on subsequent accesses to the SmallVec contents.\n\nAn attacker that controls the value passed to `grow` may exploit this flaw to obtain memory contents or gain remote code execution.\n\nCredits to [@ehuss](https://github.com/ehuss) for discovering, reporting and fixing the bug.\n"
+  },
+  {
+    "path": "crates/smallvec/RUSTSEC-2019-0012.md",
+    "sha256": "5b23697816f2106c81a60a439af0bca44d285b79e194ef6a4bfb4dfec2eb3a14",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2019-0012",
+        "package": "smallvec",
+        "aliases": [
+          "CVE-2019-15554",
+          "GHSA-69gw-hgj3-45m7"
+        ],
+        "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "categories": [
+          "code-execution",
+          "memory-corruption"
+        ],
+        "date": "2019-07-19",
+        "url": "https://github.com/servo/rust-smallvec/issues/149"
+      },
+      "affected": {
+        "functions": {
+          "smallvec::SmallVec::grow": [
+            "< 0.6.10, >= 0.6.3"
+          ]
+        }
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.10"
+        ],
+        "unaffected": [
+          "< 0.6.3"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2019-0012\"\npackage = \"smallvec\"\naliases = [\"CVE-2019-15554\", \"GHSA-69gw-hgj3-45m7\"]\ncvss = \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ncategories = [\"code-execution\", \"memory-corruption\"]\ndate = \"2019-07-19\"\nurl = \"https://github.com/servo/rust-smallvec/issues/149\"\n\n[affected.functions]\n\"smallvec::SmallVec::grow\" = [\"< 0.6.10, >= 0.6.3\"]\n\n[versions]\npatched = [\">= 0.6.10\"]\nunaffected = [\"< 0.6.3\"]\n```\n\n# Memory corruption in SmallVec::grow()\n\nAttempting to call `grow` on a spilled SmallVec with a value less than the current capacity causes corruption of memory allocator data structures.\n\nAn attacker that controls the value passed to `grow` may exploit this flaw to obtain memory contents or gain remote code execution.\n\nCredits to [@ehuss](https://github.com/ehuss) for discovering, reporting and fixing the bug.\n"
+  },
+  {
+    "path": "crates/smallvec/RUSTSEC-2021-0003.md",
+    "sha256": "6690201a9eb5ff0df1c1500c4e3eddca4f728b51e72bb386d28880240662d2ad",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2021-0003",
+        "package": "smallvec",
+        "aliases": [
+          "CVE-2021-25900",
+          "GHSA-43w2-9j62-hq99"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "date": "2021-01-08",
+        "url": "https://github.com/servo/rust-smallvec/issues/252",
+        "categories": [
+          "memory-corruption"
+        ],
+        "keywords": [
+          "buffer-overflow",
+          "heap-overflow",
+          "unsound"
+        ]
+      },
+      "versions": {
+        "patched": [
+          ">= 0.6.14, < 1.0.0",
+          ">= 1.6.1"
+        ],
+        "unaffected": [
+          "< 0.6.3"
+        ]
+      },
+      "affected": {
+        "functions": {
+          "smallvec::SmallVec::insert_many": [
+            ">= 0.6.3, < 0.6.14",
+            ">= 1.0.0, < 1.6.1"
+          ]
+        }
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0003\"\npackage = \"smallvec\"\naliases = [\"CVE-2021-25900\", \"GHSA-43w2-9j62-hq99\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ndate = \"2021-01-08\"\nurl = \"https://github.com/servo/rust-smallvec/issues/252\"\ncategories = [\"memory-corruption\"]\nkeywords = [\"buffer-overflow\", \"heap-overflow\", \"unsound\"]\n\n[versions]\npatched = [\">= 0.6.14, < 1.0.0\", \">= 1.6.1\"]\nunaffected = [\"< 0.6.3\"]\n\n[affected]\nfunctions = { \"smallvec::SmallVec::insert_many\" = [\">= 0.6.3, < 0.6.14\", \">= 1.0.0, < 1.6.1\"] }\n```\n\n# Buffer overflow in SmallVec::insert_many\n\nA bug in the `SmallVec::insert_many` method caused it to allocate a buffer that was smaller than needed.  It then wrote past the end of the buffer, causing a buffer overflow and memory corruption on the heap.\n\nThis bug was only triggered if the iterator passed to `insert_many` yielded more items than the lower bound returned from its `size_hint` method.\n \nThe flaw was corrected in smallvec 0.6.14 and 1.6.1, by ensuring that additional space is always reserved for each item inserted.  The fix also simplified the implementation of `insert_many` to use less unsafe code, so it is easier to verify its correctness.\n\nThank you to Yechan Bae ([@Qwaz](https://github.com/Qwaz)) and the Rust group at Georgia Tech\u2019s SSLab for finding and reporting this bug.\n"
+  },
+  {
+    "path": "crates/socket2/RUSTSEC-2020-0079.md",
+    "sha256": "c97128dc0097ba452dab861a6ecf1e20433611510d7c3535165a4ffeb42d13e9",
+    "metadata": {
+      "advisory": {
+        "id": "RUSTSEC-2020-0079",
+        "package": "socket2",
+        "date": "2020-11-06",
+        "url": "https://github.com/rust-lang/socket2-rs/issues/119",
+        "keywords": [
+          "memory",
+          "layout",
+          "cast"
+        ],
+        "informational": "unsound",
+        "aliases": [
+          "CVE-2020-35919",
+          "CVE-2020-35920",
+          "GHSA-458v-4hrf-g3m4",
+          "GHSA-c79c-gwph-gqfm"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "versions": {
+        "patched": [
+          ">= 0.3.16"
+        ]
+      }
+    },
+    "text": "```toml\n[advisory]\nid = \"RUSTSEC-2020-0079\"\npackage = \"socket2\"\ndate = \"2020-11-06\"\nurl = \"https://github.com/rust-lang/socket2-rs/issues/119\"\nkeywords = [\"memory\", \"layout\", \"cast\"]\ninformational = \"unsound\"\naliases = [\"CVE-2020-35919\", \"CVE-2020-35920\", \"GHSA-458v-4hrf-g3m4\", \"GHSA-c79c-gwph-gqfm\"]\ncvss = \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H\"\n\n[versions]\npatched = [\">= 0.3.16\"]\n```\n\n# `socket2` invalidly assumes the memory layout of std::net::SocketAddr\n\nThe [`socket2`](https://crates.io/crates/socket2) crate has assumed `std::net::SocketAddrV4`\nand `std::net::SocketAddrV6` have the same memory layout as the system C representation\n`sockaddr`. It has simply casted the pointers to convert the socket addresses to the\nsystem representation. The standard library does not say anything about the memory\nlayout, and this will cause invalid memory access if the standard library\nchanges the implementation. No warnings or errors will be emitted once the\nchange happens.\n"
+  }
+]

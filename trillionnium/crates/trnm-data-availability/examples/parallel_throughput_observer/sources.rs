@@ -14,8 +14,8 @@ pub(super) struct Policy {
 }
 
 impl Policy {
-    pub(super) fn new(fixture: &Fixture, peer: usize) -> Self {
-        let connections = if peer == 0 { 12 } else { 3 };
+    pub(super) fn new(fixture: &Fixture, peer: usize, matrix: Matrix) -> Self {
+        let connections = matrix.source_connections(peer);
         let chunks = fixture.binding.manifest().chunks().len() as u64;
         let payload = fixture.binding.manifest().size();
         let blocks = payload.div_ceil(CELL_BEP52_LEAF_BYTES_V2 as u64);
@@ -147,6 +147,7 @@ pub(super) fn start(
     fixture: &Fixture,
     peer: usize,
     deadline: Instant,
+    matrix: Matrix,
 ) -> Result<SourcePeer, Box<dyn Error>> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     listener.set_nonblocking(true)?;
@@ -156,7 +157,7 @@ pub(super) fn start(
     let model = fixture.model.clone();
     let environment = fixture.environment.clone();
     let member = fixture.member_index;
-    let policy = Policy::new(fixture, peer);
+    let policy = Policy::new(fixture, peer, matrix);
     let (commands, receiver) = mpsc::sync_channel::<Command>(1);
     let (ready, admitted) = mpsc::sync_channel(1);
     let worker = thread::spawn(move || {
@@ -169,8 +170,8 @@ pub(super) fn start(
             };
             let pin = plan.commitment();
             let reservation = policy.network(&plan, deadline);
-            let off_operation = [220 + peer as u8; 32];
-            let on_operation = [222 + peer as u8; 32];
+            let off_operation = [matrix.operation_base() + peer as u8; 32];
+            let on_operation = [matrix.operation_base() + 2 + peer as u8; 32];
             let mut off =
                 CellBep52ReleaseSessionV2::new(off_operation, &plan, pin, &expected, reservation)?;
             let mut on = CellBep52ReleaseSourceSessionV1::new(

@@ -1,0 +1,44 @@
+[
+  {
+    "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "source_scope": "exact original 31 declared files + unmodified manifest and 3 original reader modules; not complete checkout/Git provenance qualification",
+    "command": [
+      "python3",
+      "scripts/ci/hash_use_contract.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/hash-use-replay-a1ec/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/hash-use-replay-a1ec/source",
+    "returncode": 2,
+    "elapsed_seconds": 0.04753797300145379,
+    "stdout_sha256": "9496fe00861c352cb6bdab573a67f96cf30ac140749ea9e5373c4f8726a37331",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "{\"actual_lifetime_failure_bound\": null, \"composition_coverage_proved\": false, \"error\": \"reviewed source bytes differ: trillionnium/crates/trnm-pon-node/src/lib.rs\", \"production_activation\": false, \"schema\": \"trnm-hash-use-contract-result-v1\", \"security_bits\": null, \"status\": \"REFUSE\", \"whole_chain_hash_query_scope_closed\": false, \"whole_chain_pq_qualified\": false}\n",
+    "stderr": "",
+    "declared_source_map_sha256": "9bc3c36e87e10fccdea567f3cefdafb74c2f9cc827d49ff6aa798f2c2c3346e4",
+    "declared_semantics_sha256": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+    "original_reader_expected_map_sha256": "9bc3c36e87e10fccdea567f3cefdafb74c2f9cc827d49ff6aa798f2c2c3346e4",
+    "receipt_sha256": "7f21dce18de1730fc2b8abb71d3fc70dba79e32dd8946e867ba4f3e1dd79280d"
+  },
+  {
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "source_scope": "exact original 31 declared files + unmodified manifest and 3 original reader modules; not complete checkout/Git provenance qualification",
+    "command": [
+      "python3",
+      "scripts/ci/hash_use_contract.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/hash-use-replay-3489/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/hash-use-replay-3489/source",
+    "returncode": 2,
+    "elapsed_seconds": 0.05360082700099156,
+    "stdout_sha256": "0729a19079a0c4048802ea14d69040d90b409e961d126d4c5843b40001ac8eea",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "{\"actual_lifetime_failure_bound\": null, \"composition_coverage_proved\": false, \"error\": \"source map differs from reviewed identity; automatic repinning refused\", \"production_activation\": false, \"schema\": \"trnm-hash-use-contract-result-v1\", \"security_bits\": null, \"status\": \"REFUSE\", \"whole_chain_hash_query_scope_closed\": false, \"whole_chain_pq_qualified\": false}\n",
+    "stderr": "",
+    "declared_source_map_sha256": "e8f283eeca16c8cdfe847a63ef0368a0db1d304b62eb2c50436b268944d08b33",
+    "declared_semantics_sha256": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+    "original_reader_expected_map_sha256": "9bc3c36e87e10fccdea567f3cefdafb74c2f9cc827d49ff6aa798f2c2c3346e4",
+    "receipt_sha256": "ce4f7c5d08c7df5f107e09c009ce8657030450184c72068c13fcc28cc856deda"
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "base": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "files": [
+    {
+      "new_sha256": "89942d2554afb9598003b6a15f85a4cb0223ba92baa32a1a0b52b3356f6fb72a",
+      "old_sha256": "b1abccf60e832e081a140a357cfb5358a89fbc9403b3b6607d366462216ef212",
+      "path": "config/pon/hash-use-contract-v1.json"
+    },
+    {
+      "new_sha256": "6f01afd9d65b8e8830de4d7b504dcfcbe2fdb5530e79eb45ec944bb8bdea0d57",
+      "old_sha256": "743eda5ef9c7acd3814746b0738623322e74380f00f73fcff5aa7fb430ea2459",
+      "path": "scripts/ci/hash_use_contract.py"
+    },
+    {
+      "new_sha256": "5aedc7c338b9ab647d870857cb6e6821c92f985c2af79a83e3366182f18f7571",
+      "old_sha256": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de",
+      "path": "config/pon/pq-root-dependency-register-v3.json"
+    },
+    {
+      "new_sha256": "4b98735a37250728a2b72af620e2b3bc936b5da6be50eb168fa12ee37c0680b0",
+      "old_sha256": "d9e201900494fa70bb9e0953a19510ba56289cc43cea87f32c771b2dd980bc25",
+      "path": "scripts/ci/pq_root_dependency_register.py"
+    },
+    {
+      "new_sha256": "6759f19217b21bb852c4f4ea7e030aefe02710f4e9e916b4d8f10a52ffce8593",
+      "old_sha256": "cced276b1ecee5b80d3abab72cb8bddc6b7a33a04b3b8139d3ee63202807608c",
+      "path": "config/pon/joint-consensus-qualification-v1.json"
+    },
+    {
+      "new_sha256": "6de3c63c73f48ef6781ccddb6754e08eb9627e1b449bb642bca8aba6087d1d86",
+      "old_sha256": "cec78a706de617915d19d0292afd64a39b556f1c757294a819220e1d6e246930",
+      "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py"
+    },
+    {
+      "new_sha256": "04a07349fcf6e202bcd7b8332cd41977b8559bf7e585d836847f37fb2ce9f4c2",
+      "old_sha256": "b80047334dcdc5f952ccfa32efb9789dba8c97d47f7e37bfb40f60c00d0315bb",
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json"
+    },
+    {
+      "new_sha256": "607a43d887f91acc5b877bd8265475d4434a78920114a09eabbde54bc61fb9ce",
+      "old_sha256": "c78c995285213285eeb27156d649651a8a54615a5f4f20f40013e439d1c020e6",
+      "path": "scripts/ci/pq_lifetime_composition.py"
+    },
+    {
+      "new_sha256": "de2008fb34277754decf33d483bc4913fa823ecb2fc765443386195599baf99b",
+      "old_sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34",
+      "path": "scripts/w1_stark_route_audit.py"
+    },
+    {
+      "new_sha256": "6957b4543dc8722bb61a73c337048f815fea585e03d0be0c919fa6062d406d32",
+      "old_sha256": "60eb5ade799e932b330194f505e83db304d151c9491c4d8284f5a1f8e762d354",
+      "path": ".github/workflows/chain-hepta-closure-candidate.yml"
+    },
+    {
+      "new_sha256": "352e3d1cd72a394e3a9caa4bc14101d503a4bb8bbd02a6fdbff8466656e785c2",
+      "old_sha256": "75bf93362ae76d716a52949185e0264d43797b5daf99bb45bbac8b990689ed43",
+      "path": "scripts/ci/test_pq_proof_profile_binding.py"
+    }
+  ],
+  "frozen_unchanged": true,
+  "new_aggregates": {
+    "config/pon/hash-use-contract-v1.json": "b65fc730f5a5a97302815a3939f015598ec5b5b269066f75874147167bea33bf",
+    "config/pon/joint-consensus-qualification-v1.json": "c1484cdd446f4823d749d76175d3915c313a601a591118811a5fd01da8c12516",
+    "config/pon/pq-root-dependency-register-v3.json": "59c66e42d409ed49d4cab914835325354ab87ef669ce333ed5f0eb85e71278a2"
+  },
+  "qualification_granted": false,
+  "schema": "trnm-audit-current-pin-closure-repair-v1",
+  "scope": "Explicit source/aggregate/descriptor pins and one additional old-descriptor refusal subcase. No runtime pin generation, guard weakening or qualification change."
+}

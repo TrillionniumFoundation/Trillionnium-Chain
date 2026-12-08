@@ -1,0 +1,31 @@
+{
+  "model": "six distinct RS(6,4) shard indices, one placement each, three domains; any two complete domains can fail",
+  "assignments_enumerated": 729,
+  "best_worst_surviving_distinct_indices": 2,
+  "reconstruct_threshold": 4,
+  "assignments_surviving_all_two_domain_losses": 0,
+  "balanced_assignment": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "balanced_one_domain_survivors": [
+    4,
+    4,
+    4
+  ],
+  "balanced_two_domain_survivors": [
+    2,
+    2,
+    2
+  ],
+  "scope": "finite conditional combinatorial check, not actual storage or independence evidence",
+  "window_rtt_upper_bounds_mib_s": {
+    "1": 0.78125,
+    "8": 6.25,
+    "64": 50.0
+  }
+}

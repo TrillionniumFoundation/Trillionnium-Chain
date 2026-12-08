@@ -1,0 +1,11 @@
+error: function `only_owner` is never used
+ --> /home/qian-qi/chain-storage-audit-06bb/warning-visibility-probe/public.rs:1:32
+  |
+1 | pub mod shared { pub(crate) fn only_owner() {} pub fn entry() {} pub struct Count; } fn main() { shared::entry(); }
+  |                                ^^^^^^^^^^
+  |
+  = note: `-D dead-code` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: aborting due to 1 previous error
+

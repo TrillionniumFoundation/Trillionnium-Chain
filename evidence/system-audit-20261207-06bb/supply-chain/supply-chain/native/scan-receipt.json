@@ -1,0 +1,99 @@
+{
+  "scope": "All four exact lockfiles, all target architectures/OS, all official RustSec advisories at fixed clean HEAD; no ignored IDs; yanked crates explicitly deferred to separate check",
+  "tool_version": "cargo-audit 0.23.0",
+  "tool_binary_sha256": "ae133cc7bdfc6d61d1f9d000da3259423f1a232e6275e9ade45b4b4c67207b64",
+  "advisory_commit": "b5747e8b3a855e37e7667a550df07110e553de13",
+  "advisory_tree": "7ac5ac3d8535889fd9f67bb7b78016c7fb53585f",
+  "checks": [
+    {
+      "label": "latest-tests-fuzz-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/latest/tests/fuzz/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 163344785,
+      "stdout_sha256": "9195910c89886a776ca239d47f30d21adcca788c940a68f827d2596d78514db5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_unchanged": true
+    },
+    {
+      "label": "latest-trillionnium-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/latest/trillionnium/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 33192306,
+      "stdout_sha256": "bfcaf125774988fe6998ddc9f45e5d0cb8262e29744267e042265c1ae4874712",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_unchanged": true
+    },
+    {
+      "label": "main-tests-fuzz-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/main/tests/fuzz/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 23898842,
+      "stdout_sha256": "12dd88fca8ef77d321e4fcade57289258bd732a83777d05dd337f13e73e5dd43",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_unchanged": true
+    },
+    {
+      "label": "main-trillionnium-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/main/trillionnium/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 79368067,
+      "stdout_sha256": "656c639d7455733c99ca0d05add1283281025ef2b24f382609cae676442bc051",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_unchanged": true
+    }
+  ],
+  "relevant_advisory_count": 53,
+  "relevant_advisories_sha256": "d410cbd89f724daa4449f0bdfe188ea5987d92e654028022673e10da78dd56fd"
+}

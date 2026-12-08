@@ -1,0 +1,69 @@
+FFFFFFFF
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=False, field='manifest_sha256', replacement=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=False, field='manifest_sha256', replacement='a53dc2e400e76311949877d950c03542696884cda30c9a04a3c76aa4adaea846')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=False, field='bundle_sha256', replacement=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=False, field='bundle_sha256', replacement='a53dc2e400e76311949877d950c03542696884cda30c9a04a3c76aa4adaea846')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=True, field='manifest_sha256', replacement=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=True, field='manifest_sha256', replacement='a53dc2e400e76311949877d950c03542696884cda30c9a04a3c76aa4adaea846')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=True, field='bundle_sha256', replacement=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+======================================================================
+FAIL: test_selection_record_must_bind_the_selected_manifest_and_bundle (test_chain_hepta_qualification.QualificationTests.test_selection_record_must_bind_the_selected_manifest_and_bundle) (no_update=True, field='bundle_sha256', replacement='a53dc2e400e76311949877d950c03542696884cda30c9a04a3c76aa4adaea846')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-integration/scripts/ci/test_chain_hepta_qualification.py", line 433, in test_selection_record_must_bind_the_selected_manifest_and_bundle
+    self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+AssertionError: 'STAGE_VERSION_MISMATCH:selection' not found in []
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+FAILED (failures=8)

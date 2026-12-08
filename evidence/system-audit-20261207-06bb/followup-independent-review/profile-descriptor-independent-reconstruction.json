@@ -1,0 +1,408 @@
+{
+  "scope": "independent descriptor reconstruction using actual selected source bytes and the exact expected_identity declared by original bindings; not a replacement for full upstream/source reader validation",
+  "source_reader_unchanged_between_versions": true,
+  "changed_descriptor_fields": [
+    "mapping_contract_sha256"
+  ],
+  "mapping_contract_sha256_is_only_changed_field": true,
+  "versions": [
+    {
+      "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+      "profile_descriptor_sha256": "ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1",
+      "descriptor": {
+        "profile_id": "trnm-w1-risc0-3.0.6-poseidon2-join-v2",
+        "mapping_contract_sha256": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176",
+        "identity": {
+          "sdk": "3.0.6",
+          "image_id": [
+            1958252411,
+            3287394615,
+            1805488136,
+            1516578702,
+            78549041,
+            790278610,
+            301018785,
+            4279049364
+          ],
+          "hash_suite": "poseidon2",
+          "final_control_id": "7a8f24092c34ed3eb81b3d0a0b796c588c615d3488ef9e61c21dbd1e4b83ea6e",
+          "verifier_parameters_digest": "ece5e9b8ae2cd6ea6b1827b464ff0348f9a7f4decd269c0087fdfd75098da013",
+          "field": {
+            "base_modulus": "2013265921",
+            "extension_degree": 4,
+            "extension_polynomial": "X^4 + 11"
+          },
+          "fri": {
+            "queries": 50,
+            "inverse_rate": 4,
+            "folding_factor": 16,
+            "final_min_degree": 256
+          }
+        },
+        "source_inputs": {
+          "evidence/pon-w1-full-v2-20261105/expected-artifacts.bin": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
+          "evidence/pon-w1-full-v2-20261105/guest.bin": "25718312ec3c6f5219d832e3516adfb5f82983156f669c5e7daa15bd22d1798f",
+          "evidence/pon-w1-full-v2-20261105/header.bin": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
+          "evidence/pon-w1-full-v2-20261105/input.bin": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
+          "evidence/pon-w1-full-v2-20261105/proof-result.json": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+          "evidence/pon-w1-full-v2-20261105/succinct.bin": "6c72828c9d05a62175e08fa3e7e1d0d5e85e785ad96b5beb5ec7a2e2490c26ee",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock": "3d6b7e7895169e638240a0ed835a5352d64a0ae44f4b56ba0a00acc2ec6b3865",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.toml": "9ed358e1e24b58505d5d37e0a88ef3538b2c6146c3303a87c33b19208d667d25",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/src/profile.rs": "b4f4f35fc69f8846e465928052d1ee006d262d05baedfbce00703ea8fa11a6a9",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/src/wire.rs": "fae4f60cca4bcd5aff132935307d3ea11de194765c6e3050adfaf7f346ef9cf3",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml": "65263e60248f29008ff098d5fcf1f573a19da5a40f87ecdaa6d3cd5063c104ba",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/src/image.rs": "c972778fe557d3e1a23470423c46c899ade1633ba76cac48268129b2af5d1ddb",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/src/main.rs": "5e102fcbe4881e3d163c7a8b65364304b14d080ae64f23b0d5032daa84208aa7",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock": "03a3b7f6cc81a6e1678f2fd23b2b448f8f90931c258f4e66a7bcdc422447d2bf",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.toml": "48f1c4580ff7de989bdcf1055d12ed5128b105994e653e6d11a593c029bd2037",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/src/main.rs": "c2db185d338be3ab7c6256239b750445e084547de742221517f9fc9f12711468",
+          "formal/pon-nakamoto-v1/w1_zkvm/relation/src/lib.rs": "aeee8bebc5b098744a34a568232fadb5a79963760d8e2e8b3fb6176683987322",
+          "formal/pon-nakamoto-v1/w1_zkvm/relation/src/v2.rs": "9f31aec3b6d7f376164b58f3ab2f89a191716a560235f73c692b390d1c9fa45b",
+          "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+          "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919",
+          "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+        },
+        "upstream_snapshot_sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253"
+      },
+      "selected_source_observations": [
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/src/profile.rs",
+          "bytes": 5246,
+          "sha256": "b4f4f35fc69f8846e465928052d1ee006d262d05baedfbce00703ea8fa11a6a9",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/src/wire.rs",
+          "bytes": 1282,
+          "sha256": "fae4f60cca4bcd5aff132935307d3ea11de194765c6e3050adfaf7f346ef9cf3",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.toml",
+          "bytes": 349,
+          "sha256": "9ed358e1e24b58505d5d37e0a88ef3538b2c6146c3303a87c33b19208d667d25",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+          "bytes": 38332,
+          "sha256": "3d6b7e7895169e638240a0ed835a5352d64a0ae44f4b56ba0a00acc2ec6b3865",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/src/main.rs",
+          "bytes": 11172,
+          "sha256": "5e102fcbe4881e3d163c7a8b65364304b14d080ae64f23b0d5032daa84208aa7",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/src/image.rs",
+          "bytes": 284,
+          "sha256": "c972778fe557d3e1a23470423c46c899ade1633ba76cac48268129b2af5d1ddb",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml",
+          "bytes": 498,
+          "sha256": "65263e60248f29008ff098d5fcf1f573a19da5a40f87ecdaa6d3cd5063c104ba",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+          "bytes": 46018,
+          "sha256": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/src/main.rs",
+          "bytes": 445,
+          "sha256": "c2db185d338be3ab7c6256239b750445e084547de742221517f9fc9f12711468",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.toml",
+          "bytes": 564,
+          "sha256": "48f1c4580ff7de989bdcf1055d12ed5128b105994e653e6d11a593c029bd2037",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+          "bytes": 46025,
+          "sha256": "03a3b7f6cc81a6e1678f2fd23b2b448f8f90931c258f4e66a7bcdc422447d2bf",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/relation/src/lib.rs",
+          "bytes": 14597,
+          "sha256": "aeee8bebc5b098744a34a568232fadb5a79963760d8e2e8b3fb6176683987322",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/relation/src/v2.rs",
+          "bytes": 11159,
+          "sha256": "9f31aec3b6d7f376164b58f3ab2f89a191716a560235f73c692b390d1c9fa45b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+          "bytes": 106379,
+          "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs",
+          "bytes": 3747,
+          "sha256": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+          "bytes": 32654,
+          "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/succinct.bin",
+          "bytes": 257014,
+          "sha256": "6c72828c9d05a62175e08fa3e7e1d0d5e85e785ad96b5beb5ec7a2e2490c26ee",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/header.bin",
+          "bytes": 318,
+          "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/expected-artifacts.bin",
+          "bytes": 64,
+          "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/input.bin",
+          "bytes": 49506,
+          "sha256": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/guest.bin",
+          "bytes": 375928,
+          "sha256": "25718312ec3c6f5219d832e3516adfb5f82983156f669c5e7daa15bd22d1798f",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/proof-result.json",
+          "bytes": 198014,
+          "sha256": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+          "matches_declared_pin": true
+        }
+      ],
+      "selected_source_count": 22,
+      "binding_sha256": "adeb948c6f38c38d9b6daeda18388415ee37bf961349d1a4e35782e5254ba546",
+      "mapping_sha256": "d05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176",
+      "upstream_raw_sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253",
+      "upstream_raw_bytes": 69332
+    },
+    {
+      "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+      "profile_descriptor_sha256": "c3074df02745de28e77204572bd853d20cfe154eddc12d395fcd577b0193699c",
+      "descriptor": {
+        "profile_id": "trnm-w1-risc0-3.0.6-poseidon2-join-v2",
+        "mapping_contract_sha256": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+        "identity": {
+          "sdk": "3.0.6",
+          "image_id": [
+            1958252411,
+            3287394615,
+            1805488136,
+            1516578702,
+            78549041,
+            790278610,
+            301018785,
+            4279049364
+          ],
+          "hash_suite": "poseidon2",
+          "final_control_id": "7a8f24092c34ed3eb81b3d0a0b796c588c615d3488ef9e61c21dbd1e4b83ea6e",
+          "verifier_parameters_digest": "ece5e9b8ae2cd6ea6b1827b464ff0348f9a7f4decd269c0087fdfd75098da013",
+          "field": {
+            "base_modulus": "2013265921",
+            "extension_degree": 4,
+            "extension_polynomial": "X^4 + 11"
+          },
+          "fri": {
+            "queries": 50,
+            "inverse_rate": 4,
+            "folding_factor": 16,
+            "final_min_degree": 256
+          }
+        },
+        "source_inputs": {
+          "evidence/pon-w1-full-v2-20261105/expected-artifacts.bin": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
+          "evidence/pon-w1-full-v2-20261105/guest.bin": "25718312ec3c6f5219d832e3516adfb5f82983156f669c5e7daa15bd22d1798f",
+          "evidence/pon-w1-full-v2-20261105/header.bin": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
+          "evidence/pon-w1-full-v2-20261105/input.bin": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
+          "evidence/pon-w1-full-v2-20261105/proof-result.json": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+          "evidence/pon-w1-full-v2-20261105/succinct.bin": "6c72828c9d05a62175e08fa3e7e1d0d5e85e785ad96b5beb5ec7a2e2490c26ee",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock": "3d6b7e7895169e638240a0ed835a5352d64a0ae44f4b56ba0a00acc2ec6b3865",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.toml": "9ed358e1e24b58505d5d37e0a88ef3538b2c6146c3303a87c33b19208d667d25",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/src/profile.rs": "b4f4f35fc69f8846e465928052d1ee006d262d05baedfbce00703ea8fa11a6a9",
+          "formal/pon-nakamoto-v1/w1_hardened_verifier/src/wire.rs": "fae4f60cca4bcd5aff132935307d3ea11de194765c6e3050adfaf7f346ef9cf3",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml": "65263e60248f29008ff098d5fcf1f573a19da5a40f87ecdaa6d3cd5063c104ba",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/src/image.rs": "c972778fe557d3e1a23470423c46c899ade1633ba76cac48268129b2af5d1ddb",
+          "formal/pon-nakamoto-v1/w1_v2_verifier/src/main.rs": "5e102fcbe4881e3d163c7a8b65364304b14d080ae64f23b0d5032daa84208aa7",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock": "03a3b7f6cc81a6e1678f2fd23b2b448f8f90931c258f4e66a7bcdc422447d2bf",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.toml": "48f1c4580ff7de989bdcf1055d12ed5128b105994e653e6d11a593c029bd2037",
+          "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/src/main.rs": "c2db185d338be3ab7c6256239b750445e084547de742221517f9fc9f12711468",
+          "formal/pon-nakamoto-v1/w1_zkvm/relation/src/lib.rs": "aeee8bebc5b098744a34a568232fadb5a79963760d8e2e8b3fb6176683987322",
+          "formal/pon-nakamoto-v1/w1_zkvm/relation/src/v2.rs": "9f31aec3b6d7f376164b58f3ab2f89a191716a560235f73c692b390d1c9fa45b",
+          "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+          "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919",
+          "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+        },
+        "upstream_snapshot_sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253"
+      },
+      "selected_source_observations": [
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/src/profile.rs",
+          "bytes": 5246,
+          "sha256": "b4f4f35fc69f8846e465928052d1ee006d262d05baedfbce00703ea8fa11a6a9",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/src/wire.rs",
+          "bytes": 1282,
+          "sha256": "fae4f60cca4bcd5aff132935307d3ea11de194765c6e3050adfaf7f346ef9cf3",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.toml",
+          "bytes": 349,
+          "sha256": "9ed358e1e24b58505d5d37e0a88ef3538b2c6146c3303a87c33b19208d667d25",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+          "bytes": 38332,
+          "sha256": "3d6b7e7895169e638240a0ed835a5352d64a0ae44f4b56ba0a00acc2ec6b3865",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/src/main.rs",
+          "bytes": 11172,
+          "sha256": "5e102fcbe4881e3d163c7a8b65364304b14d080ae64f23b0d5032daa84208aa7",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/src/image.rs",
+          "bytes": 284,
+          "sha256": "c972778fe557d3e1a23470423c46c899ade1633ba76cac48268129b2af5d1ddb",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml",
+          "bytes": 498,
+          "sha256": "65263e60248f29008ff098d5fcf1f573a19da5a40f87ecdaa6d3cd5063c104ba",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+          "bytes": 46018,
+          "sha256": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/src/main.rs",
+          "bytes": 445,
+          "sha256": "c2db185d338be3ab7c6256239b750445e084547de742221517f9fc9f12711468",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.toml",
+          "bytes": 564,
+          "sha256": "48f1c4580ff7de989bdcf1055d12ed5128b105994e653e6d11a593c029bd2037",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+          "bytes": 46025,
+          "sha256": "03a3b7f6cc81a6e1678f2fd23b2b448f8f90931c258f4e66a7bcdc422447d2bf",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/relation/src/lib.rs",
+          "bytes": 14597,
+          "sha256": "aeee8bebc5b098744a34a568232fadb5a79963760d8e2e8b3fb6176683987322",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "formal/pon-nakamoto-v1/w1_zkvm/relation/src/v2.rs",
+          "bytes": 11159,
+          "sha256": "9f31aec3b6d7f376164b58f3ab2f89a191716a560235f73c692b390d1c9fa45b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+          "bytes": 106379,
+          "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs",
+          "bytes": 3747,
+          "sha256": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+          "bytes": 32654,
+          "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/succinct.bin",
+          "bytes": 257014,
+          "sha256": "6c72828c9d05a62175e08fa3e7e1d0d5e85e785ad96b5beb5ec7a2e2490c26ee",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/header.bin",
+          "bytes": 318,
+          "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/expected-artifacts.bin",
+          "bytes": 64,
+          "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/input.bin",
+          "bytes": 49506,
+          "sha256": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/guest.bin",
+          "bytes": 375928,
+          "sha256": "25718312ec3c6f5219d832e3516adfb5f82983156f669c5e7daa15bd22d1798f",
+          "matches_declared_pin": true
+        },
+        {
+          "path": "evidence/pon-w1-full-v2-20261105/proof-result.json",
+          "bytes": 198014,
+          "sha256": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+          "matches_declared_pin": true
+        }
+      ],
+      "selected_source_count": 22,
+      "binding_sha256": "a8f7e27a868f812735c8f2d23ac84d0f70f37d290af56c104b96494c43fb056f",
+      "mapping_sha256": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156",
+      "upstream_raw_sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253",
+      "upstream_raw_bytes": 69332
+    }
+  ]
+}

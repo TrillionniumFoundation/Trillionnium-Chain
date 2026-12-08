@@ -1,0 +1,23 @@
+{
+  "suite": "scripts/ci/test_pq_lifetime_current_v2.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_lifetime_current_v2.py"
+  ],
+  "source_scope": "dirty reviewed metadata repair on 34890752; no final-commit qualification",
+  "exit_code": 0,
+  "started_unix_ns": 1796704517131009328,
+  "finished_unix_ns": 1796704517477515249,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "39af363a1095b8644417c53ef28d2fab50f3e4484c91ac554e0fb7c79a3f9e7f",
+  "ran_counts": [
+    "25"
+  ],
+  "stderr_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 25 tests in 0.165s",
+    "",
+    "OK"
+  ]
+}

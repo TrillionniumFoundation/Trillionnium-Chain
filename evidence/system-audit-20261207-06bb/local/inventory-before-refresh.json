@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/refresh_distributed_source_inventory.py",
+    "--check"
+  ],
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "seconds": 0.0754609959994923,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3060c11e06f46d1cbf92fbb40b0ecf6bfd5482816a73a13c7267e2efa34b28fb",
+  "purpose": "Confirm stale current-source/inventory correspondence refuses the newly reviewed implementation before regeneration; no qualification is granted."
+}

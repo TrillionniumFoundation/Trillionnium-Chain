@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-followup-delivery-copy-v1",
+  "packages": [
+    {
+      "path": "hia-latest-delta",
+      "manifest_sha256": "0296a2cd1ebc9a543ffc4399827cf2187988cd3f8d624344ce609bb49fcb0565",
+      "manifest_entries": 17,
+      "copied_files": 18,
+      "bytes": 1720448,
+      "all_bytes_verified": true
+    },
+    {
+      "path": "w1-route-review",
+      "manifest_sha256": "d41ad731bc79a87d1f68689ebd3c4a95364bedccff79d4be576383dd6a305207",
+      "manifest_entries": 32,
+      "copied_files": 33,
+      "bytes": 817964,
+      "all_bytes_verified": true
+    }
+  ]
+}

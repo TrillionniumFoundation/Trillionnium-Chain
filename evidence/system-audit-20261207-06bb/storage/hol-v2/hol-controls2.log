@@ -1,0 +1,35 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-storage-audit-06bb/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.78s
+     Running unittests src/lib.rs (/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 26 tests
+test cell::bep52_storage::peer::tests::window::native_window_cached_chunks_cannot_replace_the_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::window::native_peer_requires_a_full_window_before_reversing_responses ... ok
+test cell::bep52_storage::peer::tests::window::native_window_midflight_cancellation_is_latched_and_never_publishes ... ok
+test cell::bep52_storage::peer::tests::window::native_window_partial_failure_reuses_original_session_and_verified_cache ... ok
+test cell::bep52_storage::peer::tests::window::native_window_rejects_malformed_and_corrupt_responses_without_publishing ... ok
+test cell::bep52_storage::peer::tests::window::native_window_keepalives_cannot_renew_the_oldest_request_deadline ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_cached_chunks_still_require_the_ordered_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_data_phase_refuses_malformed_and_corrupt_replies_without_publication ... ok
+test cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_peers_both_observe_requests_before_either_can_reply ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_window_accepts_reverse_replies_and_the_original_short_tail ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_keepalives_and_other_replies_cannot_renew_the_oldest_request ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_peers_share_the_actual_receive_allowance_and_refusals_on_retry ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_partial_body_peer_times_out_without_losing_other_verified_chunks ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_connect_readiness_does_not_treat_refused_socket_as_authenticated_peer ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_handshake_write_retains_exact_original_send_allowance ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_metadata_and_keepalives_cannot_renew_the_metadata_request_timer ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_setup_cancellation_latches_before_peer_metadata_and_cannot_resume ... ok
+{"completion_ns":18875882,"first_good_request_ns":10745910,"original_deadline_ns":2000000000,"qualification":"HOLD_NO_GO","request_timeout_ns":200000000,"schema":"trnm-bep52-setup-observation-v2","setup_mode":"nonblocking_interleaved","slow_handshake_received_ns":8501125,"verified_completion":true}
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier ... ok
+test cell::bep52_storage::peer::tests::window::window_policy_accepts_only_one_through_sixty_four ... ok
+test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_setup_rejects_wrong_identity_metadata_and_correlation_before_any_chunk ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 956 filtered out; finished in 1.75s
+

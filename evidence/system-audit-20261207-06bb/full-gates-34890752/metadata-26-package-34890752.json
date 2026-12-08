@@ -1,0 +1,123 @@
+{
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--all-features",
+    "--format-version",
+    "1"
+  ],
+  "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "compiled_feature_claim": false,
+  "dependency_package_count_including_workspace": 188,
+  "full_dependency_metadata_sha256": "906aadea7c087b55fdf827780a95bf2f0cb03840647328fa5e5c91cf72ed2cd2",
+  "inventory_name_and_path_match": true,
+  "serde_json_packages": [
+    {
+      "id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157",
+      "name": "serde_json",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.157"
+    }
+  ],
+  "serde_json_resolve_nodes": [
+    {
+      "dependencies": [
+        "registry+https://github.com/rust-lang/crates.io-index#itoa@1.0.18",
+        "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0",
+        "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229",
+        "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229",
+        "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21"
+      ],
+      "deps": [
+        {
+          "dep_kinds": [
+            {
+              "kind": null,
+              "target": null
+            }
+          ],
+          "name": "itoa",
+          "pkg": "registry+https://github.com/rust-lang/crates.io-index#itoa@1.0.18"
+        },
+        {
+          "dep_kinds": [
+            {
+              "kind": null,
+              "target": null
+            }
+          ],
+          "name": "memchr",
+          "pkg": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0"
+        },
+        {
+          "dep_kinds": [
+            {
+              "kind": null,
+              "target": "cfg(any())"
+            }
+          ],
+          "name": "serde",
+          "pkg": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229"
+        },
+        {
+          "dep_kinds": [
+            {
+              "kind": null,
+              "target": null
+            }
+          ],
+          "name": "serde_core",
+          "pkg": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229"
+        },
+        {
+          "dep_kinds": [
+            {
+              "kind": null,
+              "target": null
+            }
+          ],
+          "name": "zmij",
+          "pkg": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21"
+        }
+      ],
+      "features": [
+        "arbitrary_precision",
+        "default",
+        "std"
+      ],
+      "id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157"
+    }
+  ],
+  "workspace_members": {
+    "trnm-audit-events": "trillionnium/crates/trnm-audit-events",
+    "trnm-bench": "trillionnium/crates/trnm-bench",
+    "trnm-checkpoint-store": "trillionnium/crates/trnm-checkpoint-store",
+    "trnm-checkpoint-types": "trillionnium/crates/trnm-checkpoint-types",
+    "trnm-control-plane": "trillionnium/crates/trnm-control-plane",
+    "trnm-crypto-primitives": "trillionnium/crates/trnm-crypto-primitives",
+    "trnm-data-availability": "trillionnium/crates/trnm-data-availability",
+    "trnm-escrow-vault": "trillionnium/crates/trnm-escrow-vault",
+    "trnm-executor": "trillionnium/crates/trnm-executor",
+    "trnm-governance-guard": "trillionnium/crates/trnm-governance-guard",
+    "trnm-mempool": "trillionnium/crates/trnm-mempool",
+    "trnm-mvcc-fee": "trillionnium/crates/trnm-mvcc-fee",
+    "trnm-oracle": "trillionnium/crates/trnm-oracle",
+    "trnm-peer-lease": "trillionnium/crates/trnm-peer-lease",
+    "trnm-pon-node": "trillionnium/crates/trnm-pon-node",
+    "trnm-protocol": "trillionnium/crates/trnm-protocol",
+    "trnm-release-bundle": "trillionnium/crates/trnm-release-bundle",
+    "trnm-research-protocol": "trillionnium/crates/trnm-research-protocol",
+    "trnm-service-settlement": "trillionnium/crates/trnm-service-settlement",
+    "trnm-sqlite-io-boundary": "trillionnium/crates/trnm-sqlite-io-boundary",
+    "trnm-state-import": "trillionnium/crates/trnm-state-import",
+    "trnm-task-kernel": "trillionnium/crates/trnm-task-kernel",
+    "trnm-transport": "trillionnium/crates/trnm-transport",
+    "trnm-types": "trillionnium/crates/trnm-types",
+    "trnm-verification-profiles": "trillionnium/crates/trnm-verification-profiles",
+    "trnm-worker-agent": "trillionnium/crates/trnm-worker-agent"
+  },
+  "workspace_package_count": 26
+}

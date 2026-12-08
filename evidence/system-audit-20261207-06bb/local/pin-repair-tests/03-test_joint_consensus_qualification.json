@@ -1,0 +1,23 @@
+{
+  "suite": "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py"
+  ],
+  "source_scope": "dirty reviewed metadata repair on 34890752; no final-commit qualification",
+  "exit_code": 0,
+  "started_unix_ns": 1796704517153558254,
+  "finished_unix_ns": 1796704517645124361,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "6389f8a160e74c54d832b47bad9be2fcd89dd93c257f58c2346922697a237df0",
+  "ran_counts": [
+    "35"
+  ],
+  "stderr_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 35 tests in 0.371s",
+    "",
+    "OK"
+  ]
+}

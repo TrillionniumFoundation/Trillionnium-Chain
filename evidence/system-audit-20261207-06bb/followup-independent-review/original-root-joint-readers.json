@@ -1,0 +1,78 @@
+[
+  {
+    "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "source_scope": "exact original declared-source reader and dependency snapshot only; not complete checkout/Git provenance qualification",
+    "name": "root-dependency",
+    "command": [
+      "python3",
+      "scripts/ci/pq_root_dependency_register.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/root-dependency-replay-a1ec/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/root-dependency-replay-a1ec/source",
+    "returncode": 2,
+    "elapsed_seconds": 0.07113334499990742,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "00321b1abc4aa1bc3d65dea1ae875047ec82f781b76e5db251be493c9aee8e93",
+    "stdout": "",
+    "stderr": "{\"reason\": \"source hash mismatch: trillionnium/crates/trnm-pon-node/src/lib.rs\", \"schema\": \"trnm-pq-root-dependency-register-result-v3\", \"status\": \"REFUSE\"}\n",
+    "receipt_sha256": "a26b1916c90df62d2f77469fc9a1738fb94ac9b676a8aed1bb5bcd0c66cdaa30"
+  },
+  {
+    "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "source_scope": "exact original declared-source reader and dependency snapshot only; not complete checkout/Git provenance qualification",
+    "name": "joint",
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source",
+    "returncode": 1,
+    "elapsed_seconds": 0.1186140730005718,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "c3e2cd3d9f4fd3233af57683516a71871d99a100f06d2ef91d76ac16cc35c78d",
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py\", line 22, in <module>\n    from fixed_probability_contract import ContractError, audit_contract\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/fixed_probability_contract.py\", line 17, in <module>\n    import mandatory_units_relation as mu\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/mandatory_units_relation.py\", line 16, in <module>\n    from bounded_process import run_bounded\nModuleNotFoundError: No module named 'bounded_process'\n",
+    "receipt_sha256": "7f3dbc0f15bd30eb08620902e7c638d996722801bc9382d9cd37eef9857a5407"
+  },
+  {
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "source_scope": "exact original declared-source reader and dependency snapshot only; not complete checkout/Git provenance qualification",
+    "name": "root-dependency",
+    "command": [
+      "python3",
+      "scripts/ci/pq_root_dependency_register.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/root-dependency-replay-3489/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/root-dependency-replay-3489/source",
+    "returncode": 2,
+    "elapsed_seconds": 0.06245503599893709,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "7583e4288d3e6aa623a5b8933c22e4d8935471a68a08efa345e2dd03af7b5337",
+    "stdout": "",
+    "stderr": "{\"reason\": \"source map differs from the frozen reviewed snapshot\", \"schema\": \"trnm-pq-root-dependency-register-result-v3\", \"status\": \"REFUSE\"}\n",
+    "receipt_sha256": "445423409e9eaefe2442c402fb023b93507a97be465dff7a668358de4bd6dfc1"
+  },
+  {
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "source_scope": "exact original declared-source reader and dependency snapshot only; not complete checkout/Git provenance qualification",
+    "name": "joint",
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source",
+    "returncode": 1,
+    "elapsed_seconds": 0.08113111100101378,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "7d1a2b62fb80c5e0698f588f0d76d3f4cbe0dffc77df934dd4d74569c2bf2f0e",
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py\", line 22, in <module>\n    from fixed_probability_contract import ContractError, audit_contract\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/fixed_probability_contract.py\", line 17, in <module>\n    import mandatory_units_relation as mu\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/mandatory_units_relation.py\", line 16, in <module>\n    from bounded_process import run_bounded\nModuleNotFoundError: No module named 'bounded_process'\n",
+    "receipt_sha256": "78cb53964b1ba9b5f156a7ba7f31cb015e2f189dc9247a63cec3c626e79d267b"
+  }
+]

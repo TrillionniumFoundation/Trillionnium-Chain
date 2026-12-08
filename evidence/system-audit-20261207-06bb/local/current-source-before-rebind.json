@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/pq_corpus_current_v2.py",
+    "--root",
+    "/workspace/scratch/06bb2df7942e/chain-audit"
+  ],
+  "exit_code": 2,
+  "expected_exit_code": 2,
+  "seconds": 0.8609329450000587,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "215346ff849ee4e796785252647c99f9540c6f1a79a68ad261fb5a0454869dcb",
+  "purpose": "Confirm stale current-source/inventory correspondence refuses the newly reviewed implementation before regeneration; no qualification is granted."
+}

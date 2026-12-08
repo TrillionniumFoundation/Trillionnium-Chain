@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "a14b0021480033bfe62430f982075633ad6f9d29aef4e465dd53e5f5cf8485e9",
+  "archive_bytes": 1984683,
+  "all_member_hashes_verified": 1880,
+  "extraction": "All non-advisory-db members extracted to native. Bundle v1 includes 1609 crate advisory markdown files; complete official DB git archive is being retained separately, and is not part of this minimal delivery.",
+  "files_extracted": 271,
+  "first_local_recovery_failure": "mkdir recovery-parts errno 28 ENOSPC before any first-chunk write; recovered after clean owned worktree sparse reduction; no failed experiment removed.",
+  "read_transport_observation": "First 8-way binary-read batch returned at least one non-JSON remote helper error; original full error text unavailable. Recovery resumed at fixed version with two independent reads at a time, every chunk and complete archive verified.",
+  "bundle_v1_scope_correction": "The original remote manifest says full pinned advisory markdown; this is too broad: crates/*.md was archived, rust/*.md was not. The original native audit ran against the complete pinned official checkout; no scan result changes."
+}

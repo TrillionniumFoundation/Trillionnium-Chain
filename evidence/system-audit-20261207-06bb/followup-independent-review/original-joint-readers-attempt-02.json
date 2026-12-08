@@ -1,0 +1,50 @@
+[
+  {
+    "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "scope": "unmodified original reader with completed original bounded_process import; first incomplete snapshot failure retained",
+    "attempt": 2,
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source",
+    "elapsed_seconds": 0.0791675229993416,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py\", line 22, in <module>\n    from fixed_probability_contract import ContractError, audit_contract\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/fixed_probability_contract.py\", line 17, in <module>\n    import mandatory_units_relation as mu\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/mandatory_units_relation.py\", line 17, in <module>\n    from contract_wire import H as w1_hash\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/contract_wire.py\", line 18, in <module>\n    SCHEMA=read_config('config/pon/ledger-v1.json')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/formal/pon-nakamoto-v1/contract_wire.py\", line 17, in read_config\n    return json.loads((ROOT/path).read_text(),object_pairs_hook=unique)\n                      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source/config/pon/ledger-v1.json'\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "a5083c1a8ad2d1c677e02857bb4c955b1d18127a4049f0c05d894994e632c780",
+    "added_original_import": {
+      "path": "formal/pon-nakamoto-v1/bounded_process.py",
+      "bytes": 9391,
+      "sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4"
+    },
+    "receipt_sha256": "c66a5776040267777378b116acd15daecb9a1554298f320a722f39fa69d17a41"
+  },
+  {
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "scope": "unmodified original reader with completed original bounded_process import; first incomplete snapshot failure retained",
+    "attempt": 2,
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source",
+    "elapsed_seconds": 0.06112549299905368,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py\", line 22, in <module>\n    from fixed_probability_contract import ContractError, audit_contract\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/fixed_probability_contract.py\", line 17, in <module>\n    import mandatory_units_relation as mu\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/mandatory_units_relation.py\", line 17, in <module>\n    from contract_wire import H as w1_hash\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/contract_wire.py\", line 18, in <module>\n    SCHEMA=read_config('config/pon/ledger-v1.json')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/formal/pon-nakamoto-v1/contract_wire.py\", line 17, in read_config\n    return json.loads((ROOT/path).read_text(),object_pairs_hook=unique)\n                      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source/config/pon/ledger-v1.json'\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "f580759922ea4128bc77b9f5d3ecf47e162ad71c43dc93124471a810b992bcb1",
+    "added_original_import": {
+      "path": "formal/pon-nakamoto-v1/bounded_process.py",
+      "bytes": 9391,
+      "sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4"
+    },
+    "receipt_sha256": "b08465335a558b566d9a14fbbe5481ce8ca1094c1f91e3e86e4dd0ba04228f1f"
+  }
+]

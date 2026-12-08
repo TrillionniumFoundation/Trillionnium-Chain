@@ -1,0 +1,48 @@
+{
+  "main_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "storage_commit": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52.rs",
+      "storage_sha256": "c33ff4435a2227d1de962b40d3e7bb5cb913b6a13c2a442aed1399fe36732447",
+      "main_git_blob": "c1a5569fca04316526132148c232005c175defd3",
+      "storage_git_blob": "c1a5569fca04316526132148c232005c175defd3"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+      "storage_sha256": "77946a4470b6da9d0b3b666142bb8ac25b89352237296841ea8b303fc95b6709",
+      "main_git_blob": "609d070e46963ffefa5ba6b651bc2291ac367597",
+      "storage_git_blob": "609d070e46963ffefa5ba6b651bc2291ac367597"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "storage_sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9",
+      "main_git_blob": null,
+      "storage_git_blob": "914b5592d8a814ef7a964bc66f35e4475360f849"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/release_snapshot.rs",
+      "storage_sha256": "8b8ec738cfdc47b62b1686b833f36dc94618a7bff246c592c2fb61fcc9947869",
+      "main_git_blob": "3fedcf5049516335be08145e9676551f8c5edf17",
+      "storage_git_blob": "3fedcf5049516335be08145e9676551f8c5edf17"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/retained.rs",
+      "storage_sha256": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+      "main_git_blob": "8bb6dcc43adfcd06794cce01d80fb676268bd1f6",
+      "storage_git_blob": "8bb6dcc43adfcd06794cce01d80fb676268bd1f6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/erasure.rs",
+      "storage_sha256": "0eada2da9d8147c1e7a69166b9de0efcb99650b2ffca81238ca5a8473715069a",
+      "main_git_blob": "2bf06e4de4de5941daed09ad3b19684d09f0f8c1",
+      "storage_git_blob": "2bf06e4de4de5941daed09ad3b19684d09f0f8c1"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "storage_sha256": "4b5b3d57767fcf9c0fd1e11929ecfe71e63b61847474792c140ad003ca944e01",
+      "main_git_blob": "755a932e31c51a4a4c0f52c465341ee88dccc7b8",
+      "storage_git_blob": "1ebdf58f9f25eb700c6ba4f4d6411a322ea6219b"
+    }
+  ]
+}

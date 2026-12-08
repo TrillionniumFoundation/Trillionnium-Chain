@@ -3,7 +3,7 @@ use std::{env, fs::File, io::Read};
 #[path = "support/hepta_cell_head_v1.rs"]
 mod hepta_cell_head_v1;
 #[path = "support/hepta_head_grading.rs"]
-mod hepta_head_grading;
+pub mod hepta_head_grading;
 use hepta_head_grading::{evaluate_panel, grade_with_retained_labels};
 
 fn read(path: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {

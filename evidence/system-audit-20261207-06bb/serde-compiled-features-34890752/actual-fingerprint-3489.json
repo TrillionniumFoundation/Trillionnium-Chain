@@ -1,0 +1,1443 @@
+{
+  "actual_build_command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--workspace",
+    "--all-targets",
+    "--all-features"
+  ],
+  "binary_example_fingerprints_with_serde_json_dep": [
+    {
+      "bytes": 1252,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-0a4a61fef82cf18c/dep-bin-trnm-cell-discovery"
+            }
+          }
+        ],
+        "path": 4313694489755280600,
+        "profile": 15657897354478470176,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 10136702520768152076
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-0a4a61fef82cf18c/bin-trnm-cell-discovery.json",
+      "sha256": "13b7b84ffcff2cd87fbf48ae6d4646079d0dad0939c07a33f750a82aaeb7f3dd"
+    },
+    {
+      "bytes": 1426,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15462746797190166755,
+            "ml_dsa",
+            false,
+            10950815466292697021
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-44e881e843f154a5/dep-test-bin-trnm-cell-adoption"
+            }
+          }
+        ],
+        "path": 2389765142872940592,
+        "profile": 6599234302872229273,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 13524676096530136239
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-44e881e843f154a5/test-bin-trnm-cell-adoption.json",
+      "sha256": "2fd87b912c0b90223b71fa2752bf38b2b791eb77ce27737e902d60e4700ed8ef"
+    },
+    {
+      "bytes": 1435,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15462746797190166755,
+            "ml_dsa",
+            false,
+            10950815466292697021
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-846d4830fc2bbcd7/dep-test-example-bep52_interop_observer"
+            }
+          }
+        ],
+        "path": 11274098660510423374,
+        "profile": 6599234302872229273,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 10829193827078364973
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-846d4830fc2bbcd7/test-example-bep52_interop_observer.json",
+      "sha256": "22f2e8d5ac1e6dafb8fe2a378ffa2b667f33e616d450eb5c1b4571f60547b74c"
+    },
+    {
+      "bytes": 1251,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-a7cd3296633c25c8/dep-bin-trnm-cell-adoption"
+            }
+          }
+        ],
+        "path": 2389765142872940592,
+        "profile": 15657897354478470176,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 13524676096530136239
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-a7cd3296633c25c8/bin-trnm-cell-adoption.json",
+      "sha256": "cb09710603feb01422f685b5897d988fd35c73de46fd821c3ffca2f5b326d2cd"
+    },
+    {
+      "bytes": 1427,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15462746797190166755,
+            "ml_dsa",
+            false,
+            10950815466292697021
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-cd72585a1d49e717/dep-test-bin-trnm-cell-discovery"
+            }
+          }
+        ],
+        "path": 4313694489755280600,
+        "profile": 6599234302872229273,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 10136702520768152076
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-cd72585a1d49e717/test-bin-trnm-cell-discovery.json",
+      "sha256": "962928a78e7a8c22fa24167a5e57e15ffdb9eb03c4d88fc8d2e9249ab5afd242"
+    },
+    {
+      "bytes": 1240,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-e533706de19482c6/dep-bin-trnm-cell"
+            }
+          }
+        ],
+        "path": 6507103310397732412,
+        "profile": 15657897354478470176,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 525209948534488057
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-e533706de19482c6/bin-trnm-cell.json",
+      "sha256": "9dd89eb49614f2cf8f0979b26266abafdfb26775afe280302ade85b8ae39e037"
+    },
+    {
+      "bytes": 1415,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15449949445677365015,
+            "borsh",
+            false,
+            1447243849363805129
+          ],
+          [
+            15462746797190166755,
+            "ml_dsa",
+            false,
+            10950815466292697021
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16355727447238799070,
+            "ed25519_dalek",
+            false,
+            4372885623576844141
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-data-availability-ebe658edf88cd9db/dep-test-bin-trnm-cell"
+            }
+          }
+        ],
+        "path": 6507103310397732412,
+        "profile": 6599234302872229273,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 525209948534488057
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-data-availability-ebe658edf88cd9db/test-bin-trnm-cell.json",
+      "sha256": "c79cecad33ddc0b8afbdc6f9afe5ecd95c80702af8f7d780b5842b1254a330ab"
+    },
+    {
+      "bytes": 1833,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\", \"pq-native-openssl\", \"pq-root-v3\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            674043286819242451,
+            "trnm_sqlite_io_boundary",
+            false,
+            10614365793538505707
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            1163237497407408760,
+            "trnm_mvcc_fee",
+            false,
+            8231936885480600553
+          ],
+          [
+            1999466414617303679,
+            "trnm_pon_node",
+            false,
+            9547178171975003118
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3014711210154236455,
+            "trnm_release_bundle",
+            false,
+            5329855559083468887
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            5150833351789356492,
+            "nix",
+            false,
+            16057511357001472696
+          ],
+          [
+            5241412215009476775,
+            "openssl",
+            false,
+            12795636711667522524
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            9992861885309591575,
+            "trnm_mempool",
+            false,
+            9192588419521263346
+          ],
+          [
+            11051976847875791162,
+            "trnm_transport",
+            false,
+            2413626042512352110
+          ],
+          [
+            11566889782542546063,
+            "trnm_service_settlement",
+            false,
+            10856706263477635532
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\", \"pq-native-openssl\", \"pq-root-v3\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-pon-node-2c4f8165b7641f1d/dep-bin-trnm-pon-node"
+            }
+          }
+        ],
+        "path": 3615725855056217858,
+        "profile": 16533699616974903702,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 2783159912272616210
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-pon-node-2c4f8165b7641f1d/bin-trnm-pon-node.json",
+      "sha256": "8228a8280468f7bd43bfaba75319ad02a16612ed9396df3f95c9ea59b3806f6e"
+    },
+    {
+      "bytes": 1898,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"default\", \"pq-native-openssl\", \"pq-root-v3\"]",
+        "deps": [
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            674043286819242451,
+            "trnm_sqlite_io_boundary",
+            false,
+            10614365793538505707
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            1163237497407408760,
+            "trnm_mvcc_fee",
+            false,
+            8231936885480600553
+          ],
+          [
+            1999466414617303679,
+            "trnm_pon_node",
+            false,
+            9547178171975003118
+          ],
+          [
+            2106623269724424667,
+            "trnm_data_availability",
+            false,
+            7330518177321297152
+          ],
+          [
+            3014711210154236455,
+            "trnm_release_bundle",
+            false,
+            5329855559083468887
+          ],
+          [
+            3019736278830744783,
+            "trnm_crypto_primitives",
+            false,
+            3725167015992231887
+          ],
+          [
+            5150833351789356492,
+            "nix",
+            false,
+            16057511357001472696
+          ],
+          [
+            5241412215009476775,
+            "openssl",
+            false,
+            12795636711667522524
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8128303468064674118,
+            "fs2",
+            false,
+            1124711642798708224
+          ],
+          [
+            9187326884009377539,
+            "zeroize",
+            false,
+            14643891024693496895
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            9992861885309591575,
+            "trnm_mempool",
+            false,
+            9192588419521263346
+          ],
+          [
+            11023519408959114924,
+            "getrandom",
+            false,
+            15395173049118008591
+          ],
+          [
+            11051976847875791162,
+            "trnm_transport",
+            false,
+            2413626042512352110
+          ],
+          [
+            11566889782542546063,
+            "trnm_service_settlement",
+            false,
+            10856706263477635532
+          ],
+          [
+            12111499963430175700,
+            "libc",
+            false,
+            13850474042982020377
+          ],
+          [
+            15772236533949860085,
+            "rusqlite",
+            false,
+            15803378196819569583
+          ],
+          [
+            16614153171080184261,
+            "trnm_protocol",
+            false,
+            14732779655754241549
+          ]
+        ],
+        "features": "[\"default\", \"pq-native-openssl\", \"pq-root-v3\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-pon-node-b58769ce2e4d3f58/dep-test-bin-trnm-pon-node"
+            }
+          }
+        ],
+        "path": 3615725855056217858,
+        "profile": 693414832322223188,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 2783159912272616210
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-pon-node-b58769ce2e4d3f58/test-bin-trnm-pon-node.json",
+      "sha256": "e686cbe3f7c5027b1af46adfba9942883fa6cf271d98448b408a76cc527c8690"
+    },
+    {
+      "bytes": 1063,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[]",
+        "deps": [
+          [
+            88473100861454881,
+            "trnm_types",
+            false,
+            5627194322803973456
+          ],
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            6509165896255665847,
+            "getrandom",
+            false,
+            9409239352969789150
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            6980268872914323399,
+            "shell_escape",
+            false,
+            14919773857726963378
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8410525223747752176,
+            "shlex",
+            false,
+            5200540430911498627
+          ],
+          [
+            8699875171042161596,
+            "clap",
+            false,
+            13179392679172850544
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            9904903520081483939,
+            "anyhow",
+            false,
+            10929887724528259020
+          ],
+          [
+            17492147245553934378,
+            "wait_timeout",
+            false,
+            3388461495176972293
+          ]
+        ],
+        "features": "[]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-worker-agent-3b6daa595526d952/dep-bin-trnm-worker-agent"
+            }
+          }
+        ],
+        "path": 706831346319282088,
+        "profile": 15657897354478470176,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 819148999749404577
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-worker-agent-3b6daa595526d952/bin-trnm-worker-agent.json",
+      "sha256": "2d8adb802d88f60d29e3879331edb0d049ed5ed214456953daa8a06864e5b664"
+    },
+    {
+      "bytes": 1126,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[]",
+        "deps": [
+          [
+            88473100861454881,
+            "trnm_types",
+            false,
+            5627194322803973456
+          ],
+          [
+            530211389790465181,
+            "hex",
+            false,
+            9739788092973455327
+          ],
+          [
+            900744159771146660,
+            "serde_json",
+            false,
+            9543054921857039918
+          ],
+          [
+            6509165896255665847,
+            "getrandom",
+            false,
+            9409239352969789150
+          ],
+          [
+            6557439603276904804,
+            "serde",
+            false,
+            2243371750244395686
+          ],
+          [
+            6980268872914323399,
+            "shell_escape",
+            false,
+            14919773857726963378
+          ],
+          [
+            7976401647395238737,
+            "rustix",
+            false,
+            4509526486295672745
+          ],
+          [
+            8410525223747752176,
+            "shlex",
+            false,
+            5200540430911498627
+          ],
+          [
+            8699875171042161596,
+            "clap",
+            false,
+            13179392679172850544
+          ],
+          [
+            9723370144619655183,
+            "tempfile",
+            false,
+            1000770226551723807
+          ],
+          [
+            9857275760291862238,
+            "sha2",
+            false,
+            15203624206263826465
+          ],
+          [
+            9904903520081483939,
+            "anyhow",
+            false,
+            10929887724528259020
+          ],
+          [
+            17492147245553934378,
+            "wait_timeout",
+            false,
+            3388461495176972293
+          ]
+        ],
+        "features": "[]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/trnm-worker-agent-3ba7273167459b86/dep-test-bin-trnm-worker-agent"
+            }
+          }
+        ],
+        "path": 706831346319282088,
+        "profile": 6599234302872229273,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 819148999749404577
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/trnm-worker-agent-3ba7273167459b86/test-bin-trnm-worker-agent.json",
+      "sha256": "f96ca7a28cabad0d7becde4c96cdd45ee924beab2032ad64956010e90000dc6b"
+    }
+  ],
+  "compiler_stage_complete": true,
+  "full_lane_pass": false,
+  "schema": "audit-actual-compiler-fingerprint-observation-v1",
+  "scope": "actual completed workspace compilation fingerprints; tests later failed on long TMPDIR socket paths",
+  "serde_json_fingerprints": [
+    {
+      "bytes": 845,
+      "fingerprint": {
+        "compile_kind": 0,
+        "config": 8247474407144887393,
+        "declared_features": "[\"alloc\", \"arbitrary_precision\", \"default\", \"float_roundtrip\", \"indexmap\", \"preserve_order\", \"raw_value\", \"std\", \"unbounded_depth\"]",
+        "deps": [
+          [
+            900744159771146660,
+            "build_script_build",
+            false,
+            10912122909785528990
+          ],
+          [
+            1363051979936526615,
+            "memchr",
+            false,
+            16954732871567730326
+          ],
+          [
+            5532778797167691009,
+            "itoa",
+            false,
+            7266306053987075413
+          ],
+          [
+            11029742160753049355,
+            "serde_core",
+            false,
+            8949284365592366170
+          ],
+          [
+            12347024475581975995,
+            "zmij",
+            false,
+            8296281818491567196
+          ]
+        ],
+        "features": "[\"arbitrary_precision\", \"default\", \"std\"]",
+        "local": [
+          {
+            "CheckDepInfo": {
+              "checksum": false,
+              "dep_info": "debug/.fingerprint/serde_json-664282f90db258cc/dep-lib-serde_json"
+            }
+          }
+        ],
+        "path": 17756751258069525971,
+        "profile": 15657897354478470176,
+        "rustc": 7458672600737419911,
+        "rustflags": [],
+        "target": 9592559880233824070
+      },
+      "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/rust-baseline-attempt-01/target/debug/.fingerprint/serde_json-664282f90db258cc/lib-serde_json.json",
+      "sha256": "deadc1d836d4565a41ac21d63a947f129c93c6b6fa24efb13073b2ec59a057ed"
+    }
+  ],
+  "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093"
+}

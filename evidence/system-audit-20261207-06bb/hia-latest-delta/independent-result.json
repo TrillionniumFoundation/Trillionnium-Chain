@@ -1,0 +1,123 @@
+{
+  "after": {
+    "candidate_labels": 1,
+    "components": 517,
+    "include_entries": 632,
+    "legacy_packages": 26,
+    "native_foundations": 146,
+    "native_kernel_labels": 516,
+    "node_integration_complete": 0,
+    "open_gates": [
+      "consensus-research",
+      "cross-target",
+      "cryptography",
+      "model-loop",
+      "node-integration",
+      "persistent-node",
+      "retirement",
+      "service-budget",
+      "system-io"
+    ],
+    "production_activation": false,
+    "retirement_accepted": 0,
+    "whole_chain_native": false
+  },
+  "base": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+  "before": {
+    "candidate_labels": 1,
+    "components": 504,
+    "include_entries": 625,
+    "legacy_packages": 26,
+    "native_foundations": 142,
+    "native_kernel_labels": 503,
+    "node_integration_complete": 0,
+    "open_gates": [
+      "consensus-research",
+      "cross-target",
+      "cryptography",
+      "model-loop",
+      "node-integration",
+      "persistent-node",
+      "retirement",
+      "service-budget",
+      "system-io"
+    ],
+    "production_activation": false,
+    "retirement_accepted": 0,
+    "whole_chain_native": false
+  },
+  "changed_files": 111,
+  "changed_production_rust_paths": [],
+  "ci_observed_at_utc": "2026-12-08 04:19:16 UTC",
+  "ci_selected_runs": [
+    {
+      "conclusion": null,
+      "event": "pull_request",
+      "head_sha": "4540befa36f45428256c844a6a3b4ab110abaa53",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47973455857",
+      "id": 47973455857,
+      "status": "pending"
+    },
+    {
+      "conclusion": null,
+      "event": "push",
+      "head_sha": "4540befa36f45428256c844a6a3b4ab110abaa53",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47973426922",
+      "id": 47973426922,
+      "status": "pending"
+    }
+  ],
+  "commits": 34,
+  "evalue_arithmetic_bound": {
+    "B_conservative_upper_bound": 17408000000032768,
+    "allowance_multiplier_upper_bound": 4198400000000000,
+    "alpha_component_max": 1000000000,
+    "attempt_sequence_max": 1024,
+    "denominator_factor_upper_bound": 278528000000524288,
+    "denominator_product_bit_length_upper_bound": 3761,
+    "digit_plus_carry_exclusive_upper_bound": 8912896000016777216,
+    "fixed_four_bucket_total_max": 4000000000000,
+    "limb_capacity_bits": 4096,
+    "n_max": 64,
+    "numerator_factor_upper_bound": 557056000001048576,
+    "numerator_product_bit_length_upper_bound": 3803,
+    "per_row_total_cap": 1000000000000,
+    "ratio_numerator_denominator_max": 16,
+    "result": "PASS_WITH_STATED_DOMAIN",
+    "scope": "Independent integer interval calculation for the manually reviewed accepted domain; no HIA native execution, general program proof, cost attestation, or e-process validity theorem.",
+    "source": "hia/src/model/held_upgrade_evalue_prerequisite.hepta",
+    "source_sha256": "df07c57a6642e1732c38f9b5631f18c101048aeb626fda312f7f571c7d28c731"
+  },
+  "head": "4540befa36f45428256c844a6a3b4ab110abaa53",
+  "new_component_ids": [
+    "consensus/release-finality-availability-first-vote",
+    "consensus/release-finality-availability-header-order",
+    "consensus/release-finality-availability-votes-order",
+    "consensus/release-finality-public-raw-order",
+    "model/cct-ordinary-input-reader",
+    "model/held-fixed-dataset-value",
+    "model/held-prediction-score-frame",
+    "model/held-upgrade-evalue-prerequisite",
+    "model/held-upgrade-net-prerequisite",
+    "transport/pq-outer-envelope",
+    "transport/pq-tpq1-header",
+    "worker-agent/pipe-collection-round",
+    "worker-agent/pipe-drain-quantum"
+  ],
+  "new_foundation_ids": [
+    "platform/service-budget-wait4",
+    "service-settlement/generation-sqlite-custody-v2",
+    "service-settlement/generation-sqlite-pair-owner-v2",
+    "service-settlement/generation-sqlite-pair-semantic-gate-v2"
+  ],
+  "result": "PASS",
+  "retained_serde_json": "1.0.149",
+  "schema": "trnm-hia-delta-independent-review-v1",
+  "scope": "Immutable source, inventory and interval-bound checks only; native HIA tests not executed by this auditor.",
+  "verified_snapshot_bytes": 4652381,
+  "verified_snapshot_files": 113,
+  "workflow_job_timeout_minutes": [
+    20
+  ],
+  "workflow_jobs_with_timeout": 89
+}
