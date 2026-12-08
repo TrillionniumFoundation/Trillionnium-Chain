@@ -61,3 +61,14 @@ event frames and final recovery checkpoint, which are compared to the
 native path after reopening; it does not write any native-path events.
 The fixture measures separate entries and handles, not a linked production
 or transaction-spanning owner.
+
+The [held business-refusal test](../../tests/test_settlement_generation_sqlite_init_business_refusal.py)
+takes the exact original typed BindJob event from those same-identity Rust
+histories and presents it out of order on both the new empty native path
+and that path after the valid Prepare. The original public Rust operation
+reports an unknown record and a missing Intent respectively; native v4
+returns its common replay refusal, not the detailed Rust error. A second
+SQLite connection observes the real write lock at the final held scan,
+while the untouched provider trace shows no append or COMMIT action.
+After the refusal the lock is available and the original Rust cold
+checkpoint is unchanged.
