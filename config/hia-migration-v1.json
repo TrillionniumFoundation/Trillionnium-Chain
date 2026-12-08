@@ -5752,6 +5752,17 @@
         "hia/tests/rust_release_finality_context_order_reference.rs",
         "hia/tests/test_release_finality_context_order.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-statement-order",
+      "node_integration_complete": false,
+      "scope": "Native ordered canonical loads, full committee and trusted context, exact embedded context equality and raw statement shape/value checks. Computes both original context and statement SHA-256 and publishes 408 checked bytes atomically. Both backends match unchanged Rust on the bounded corpus; no availability or commit signature phase or production qualification.",
+      "source": "hia/src/consensus/release_finality_statement_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_statement_order_reference.rs",
+        "hia/tests/test_release_finality_statement_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6338,7 +6349,8 @@
         "consensus/release-finality-committee-header-order",
         "consensus/release-finality-committee-roster-order",
         "node/reorg-publication-fence",
-        "consensus/release-finality-context-order"
+        "consensus/release-finality-context-order",
+        "consensus/release-finality-statement-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
