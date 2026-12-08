@@ -13,8 +13,12 @@ block values(v:readbuf,vo:mutbuf,vw:mutbuf,vs:bool)
   tag:u64 = call(v,zero) {"function":"cost_read64"}
   record_tag:u64 = const() {"value":3544423355619889237}
   signed_tag:u64 = const() {"value":3544423372866932821}
-  expected:u64 = select(vs,signed_tag,record_tag)
-  matched:bool = compare.eq(tag,expected)
+  receipt_tag:u64 = const() {"value":3544425610444165205}
+  whole:bool = compare.eq(tag,receipt_tag)
+  signature_packet:bool = compare.eq(tag,signed_tag)
+  long_frame:bool = bool.or(whole,signature_packet)
+  plain:bool = compare.eq(tag,record_tag)
+  matched:bool = select(vs,long_frame,plain)
   branch matched heights(v,vo,vw) malformed()
 block heights(h:readbuf,ho:mutbuf,hw:mutbuf)
   at_height:u64 = const() {"value":8}
@@ -54,20 +58,36 @@ block conditions(a:readbuf,ao:mutbuf,aw:mutbuf,ah:u64,ax:u64)
 block capacity(c:readbuf,co:mutbuf,cw_:mutbuf,ch:u64,cx:u64)
   olen:usize = buffer.len(co)
   wlen:usize = buffer.len(cw_)
-  clen:usize = buffer.len(c)
-  signed_input:usize = const() {"value":288}
-  signed_c:bool = compare.eq(clen,signed_input)
+  ctag_at:u64 = const() {"value":0}
+  ctag:u64 = call(c,ctag_at) {"function":"cost_read64"}
+  handoff_tag:u64 = const() {"value":3544423372866932821}
+  complete_tag:u64 = const() {"value":3544425610444165205}
+  handoff_c:bool = compare.eq(ctag,handoff_tag)
+  complete_c:bool = compare.eq(ctag,complete_tag)
   record_output:usize = const() {"value":747}
   signed_output:usize = const() {"value":128}
-  extent:usize = select(signed_c,signed_output,record_output)
+  complete_output:usize = const() {"value":901}
+  long_output:usize = select(complete_c,complete_output,record_output)
+  extent:usize = select(handoff_c,signed_output,long_output)
   arena:usize = const() {"value":132256}
   enough_o:bool = compare.le(extent,olen)
   enough_w:bool = compare.le(arena,wlen)
   room:bool = bool.and(enough_o,enough_w)
-  branch room build(c,co,cw_,ch,cx) short()
-block build(j:readbuf,jo:mutbuf,jw:mutbuf,jh:u64,jx:u64)
-  prefix:usize = const() {"value":0}
-  record_start:usize = call(jw,prefix) {"function":"record_header"}
+  branch room build_header(c,co,cw_,ch,cx,complete_c,handoff_c) short()
+block build_header(j_:readbuf,oj:mutbuf,wj:mutbuf,hj:u64,xj:u64,cj:bool,sj:bool)
+  branch cj receipt_prefix(j_,oj,wj,hj,xj) signing_prefix(j_,oj,wj,hj,xj,sj)
+block receipt_prefix(ri:readbuf,ro:mutbuf,rw:mutbuf,rh:u64,rx:u64)
+  rz:usize = const() {"value":0}
+  rec_at:usize = call(rw,rz) {"function":"complete_receipt_header"}
+  rt:bool = const() {"value":true}
+  rf:bool = const() {"value":false}
+  jump build(ri,ro,rw,rh,rx,rec_at,rt,rf)
+block signing_prefix(si:readbuf,so:mutbuf,sw:mutbuf,sh:u64,sx:u64,sg:bool)
+  sz:usize = const() {"value":0}
+  sign_at:usize = call(sw,sz) {"function":"record_header"}
+  sf:bool = const() {"value":false}
+  jump build(si,so,sw,sh,sx,sign_at,sf,sg)
+block build(j:readbuf,jo:mutbuf,jw:mutbuf,jh:u64,jx:u64,record_start:usize,jcomplete:bool,jhandoff:bool)
   attempt_at:usize = const() {"value":32}
   body_at:usize = const() {"value":64}
   context_at:usize = const() {"value":96}
@@ -103,20 +123,32 @@ block build(j:readbuf,jo:mutbuf,jw:mutbuf,jh:u64,jx:u64)
   p22:usize = call(jw,p21) {"function":"record_11"}
   p23:usize = call(j,jw,p22,signer_at) {"function":"hex_digest"}
   p24:usize = call(jw,p23) {"function":"record_12"}
-  json_size:usize = int.sub.checked(p24,record_start)
+  branch jcomplete complete_signature(j,jo,jw,p24) signing_suffix(j,jo,jw,p24,record_start,jhandoff)
+block complete_signature(full_i:readbuf,oc:mutbuf,wc:mutbuf,ce:usize)
+  sig_a:usize = const() {"value":224}
+  sig_b:usize = const() {"value":256}
+  receipt_at:usize = const() {"value":45}
+  len_c:usize = const() {"value":41}
+  fixed_c:bool = const() {"value":false}
+  t0:usize = call(wc,ce) {"function":"complete_receipt_mid"}
+  t1:usize = call(full_i,wc,t0,sig_a) {"function":"hex_digest"}
+  t2:usize = call(full_i,wc,t1,sig_b) {"function":"hex_digest"}
+  t3:usize = call(wc,t2) {"function":"complete_receipt_end"}
+  jump hash_frame(full_i,oc,wc,t3,receipt_at,len_c,fixed_c)
+block signing_suffix(i_s:readbuf,o_s:mutbuf,w_s:mutbuf,e_s:usize,r_s:usize,h_s:bool)
+  len_s:usize = const() {"value":44}
+  jump hash_frame(i_s,o_s,w_s,e_s,r_s,len_s,h_s)
+block hash_frame(i_f:readbuf,o_f:mutbuf,w_f:mutbuf,end_f:usize,start_f:usize,len_f:usize,h_f:bool)
+  json_size:usize = int.sub.checked(end_f,start_f)
   json_len:u64 = int.cast(json_size) {"mode":"wrap"}
-  len_at:usize = const() {"value":44}
   width:usize = const() {"value":4}
-  written:usize = call(jw,len_at,json_len,width) {"function":"emit_le"}
-  hash_code:u32 = call(jw,p24) {"function":"sha256_arena"}
+  written:usize = call(w_f,len_f,json_len,width) {"function":"emit_le"}
+  hash_code:u32 = call(w_f,end_f) {"function":"sha256_arena"}
   hash_ok:u32 = const() {"value":32}
   hashed:bool = compare.eq(hash_code,hash_ok)
-  branch hashed publish_mode(j,jo,jw,json_size,json_len) hash_bad()
-block publish_mode(pm:readbuf,po:mutbuf,pw:mutbuf,pn:usize,pl:u64)
-  plen:usize = buffer.len(pm)
-  signed_in:usize = const() {"value":288}
-  signed_m:bool = compare.eq(plen,signed_in)
-  branch signed_m handoff(pm,po,pw) publish(po,pw,pn,pl)
+  branch hashed publish_mode(i_f,o_f,w_f,json_size,json_len,start_f,h_f) hash_bad()
+block publish_mode(pm:readbuf,po:mutbuf,pw:mutbuf,pn:usize,pl:u64,pb:usize,ps:bool)
+  branch ps handoff(pm,po,pw) publish(po,pw,pn,pl,pb)
 block handoff(hi:readbuf,ho_:mutbuf,hw_:mutbuf)
   packet_data_at:usize = const() {"value":192}
   first:usize = const() {"value":0}
@@ -127,13 +159,12 @@ block handoff(hi:readbuf,ho_:mutbuf,hw_:mutbuf)
   _ = call(hw_,ho_,digest_at,keys_and_sig,digest_width) {"function":"loan_copy"}
   handoff_ok:u32 = const() {"value":0}
   ret(handoff_ok)
-block publish(out:mutbuf,work:mutbuf,size_p:usize,len_u:u64)
+block publish(out:mutbuf,work:mutbuf,size_p:usize,len_u:u64,body_offset:usize)
   start_p:usize = const() {"value":0}
   len_width:usize = const() {"value":8}
   digest_start:usize = const() {"value":131136}
   digest_size:usize = const() {"value":32}
   body_out:usize = const() {"value":40}
-  body_offset:usize = const() {"value":48}
   len_end:usize = call(out,start_p,len_u,len_width) {"function":"emit_le"}
   _ = call(work,out,digest_start,len_width,digest_size) {"function":"loan_copy"}
   _ = call(work,out,body_offset,body_out,size_p) {"function":"loan_copy"}
@@ -500,4 +531,49 @@ block step(ss:readbuf,ds:mutbuf,sos:usize,dos:usize,ls:usize,ks:usize)
   jump test(ss,ds,sos,dos,ls,advance)
 block finish()
   ret()
+end
+
+fn complete_receipt_header(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":5642817013619249748}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":8389765626832158769}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  word_16:u64 = const() {"value":8443531824607882857}
+  width_16:usize = const() {"value":8}
+  p_16:usize = call(w,p_8,word_16,width_16) {"function":"emit_le"}
+  word_24:u64 = const() {"value":8227343576081786736}
+  width_24:usize = const() {"value":8}
+  p_24:usize = call(w,p_16,word_24,width_24) {"function":"emit_le"}
+  word_32:u64 = const() {"value":8515590496580887397}
+  width_32:usize = const() {"value":8}
+  p_32:usize = call(w,p_24,word_32,width_32) {"function":"emit_le"}
+  word_40:u64 = const() {"value":8224271109462163505}
+  width_40:usize = const() {"value":8}
+  p_40:usize = call(w,p_32,word_40,width_40) {"function":"emit_le"}
+  word_48:u64 = const() {"value":16363363461194597}
+  width_48:usize = const() {"value":7}
+  p_48:usize = call(w,p_40,word_48,width_48) {"function":"emit_le"}
+  ret(p_48)
+end
+
+fn complete_receipt_mid(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8386105371570414124}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":37633080521333}
+  width_8:usize = const() {"value":6}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn complete_receipt_end(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":32034}
+  width_0:usize = const() {"value":2}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  ret(p_0)
 end

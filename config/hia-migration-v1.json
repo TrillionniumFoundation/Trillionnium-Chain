@@ -5988,6 +5988,16 @@
       "tests": [
         "hia/tests/test_upgrade_canary_receipt_binding.py"
       ]
+    },
+    {
+      "id": "model/upgrade-canary-event-value",
+      "node_integration_complete": false,
+      "scope": "Emit exact canonical canary event values from native body and complete receipt commitments plus observed and recorded heights, after the qualification chain validates real original signatures and receipt/disposition facts. No append, durable replay reservation, phase change or adoption.",
+      "source": "hia/src/model/upgrade_canary_event_value.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_event_value.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

@@ -33,6 +33,8 @@ requires only 128 bytes and contains the same signer encoded in the
 canonical record, the supplied signature, and the native-derived signing
 digest, in that order. The two magic/length combinations are not
 interchangeable. Extra output bytes remain unchanged in either mode.
+The `UPRCPT01` mode serializes and commits the entire receipt for
+[canary event values](UPGRADE_CANARY_EVENT_VALUE.md).
 
 The same exact native canary body commitment feeds the corresponding
 native record kernel in both standard backends. The actual formal owner
