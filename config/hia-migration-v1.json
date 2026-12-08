@@ -6075,6 +6075,16 @@
         "hia/tests/test_relay_auth_history.py",
         "hia/tests/rust_relay_auth_history_reference.rs"
       ]
+    },
+    {
+      "id": "model/upgrade-proposal-budget",
+      "node_integration_complete": false,
+      "scope": "Finite native proposal-bonus arithmetic compared with unchanged signed original proposals. No receipt, proposal, adoption, authority or ledger mutation.",
+      "source": "hia/src/model/upgrade_proposal_budget.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_proposal_budget.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

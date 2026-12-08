@@ -1,0 +1,64 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_upgrade_proposal_budget
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  actual:usize = buffer.len(i)
+  fixed:usize = const() {"value":32}
+  exact:bool = compare.eq(actual,fixed)
+  branch exact shape(i) malformed()
+block shape(h:readbuf)
+  at:u64 = const() {"value":0}
+  expected:u64 = const() {"value":3544411265554337877}
+  tag:u64 = call(h,at) {"function":"budget_read_le"}
+  tagged:bool = compare.eq(tag,expected)
+  branch tagged admit(h) malformed()
+block admit(a:readbuf)
+  prior_at:u64 = const() {"value":8}
+  bonus_at:u64 = const() {"value":16}
+  cap_at:u64 = const() {"value":24}
+  prior:u64 = call(a,prior_at) {"function":"budget_read_le"}
+  bonus:u64 = call(a,bonus_at) {"function":"budget_read_le"}
+  cap:u64 = call(a,cap_at) {"function":"budget_read_le"}
+  limit:u64 = const() {"value":9223372036854775807}
+  prior_ok:bool = compare.le(prior,cap)
+  cap_ok:bool = compare.le(cap,limit)
+  bonus_ok:bool = compare.le(bonus,limit)
+  pair_ok:bool = bool.and(prior_ok,cap_ok)
+  valid:bool = bool.and(pair_ok,bonus_ok)
+  branch valid sum(prior,bonus,cap) invalid()
+block sum(p:u64,b:u64,c:u64)
+  next:u64 = int.add.checked(p,b)
+  inside:bool = compare.le(next,c)
+  branch inside fit() exhausted()
+block fit()
+  fit_code:u32 = const() {"value":0}
+  ret(fit_code)
+block malformed()
+  malformed_code:u32 = const() {"value":100}
+  ret(malformed_code)
+block invalid()
+  invalid_code:u32 = const() {"value":106}
+  ret(invalid_code)
+block exhausted()
+  exhausted_code:u32 = const() {"value":109}
+  ret(exhausted_code)
+end
+fn budget_read_le(i:readbuf,s:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,s:u64)
+  zero:u64 = const() {"value":0}
+  jump next(i,s,zero,zero)
+block next(q:readbuf,p:u64,k:u64,v:u64)
+  eight:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  address:u64 = int.add.wrap(p,k)
+  index:usize = int.cast(address) {"mode":"wrap"}
+  raw:u8 = buffer.load(q,index)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  shift:u64 = int.mul.wrap(k,eight)
+  term:u64 = int.shl.checked(byte,shift)
+  result:u64 = bit.or(v,term)
+  moved:u64 = int.add.wrap(k,one)
+  done:bool = compare.eq(moved,eight)
+  branch done finish(result) next(q,p,moved,result)
+block finish(val:u64)
+  ret(val)
+end
