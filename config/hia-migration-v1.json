@@ -5828,6 +5828,17 @@
       "tests": [
         "hia/tests/test_pq_outer_envelope.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-public-raw-order",
+      "node_integration_complete": false,
+      "scope": "Native raw three-document verification preserves both original certificate phases, original failure order, and exact 402-byte public result. Does not own the trusted pin, service, or production call path.",
+      "source": "hia/src/consensus/release_finality_public_raw_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_public_raw_order_reference.rs",
+        "hia/tests/test_release_finality_public_raw_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6421,7 +6432,8 @@
         "consensus/release-finality-availability-header-order",
         "consensus/release-finality-availability-first-vote",
         "consensus/release-finality-availability-votes-order",
-        "transport/pq-outer-envelope"
+        "transport/pq-outer-envelope",
+        "consensus/release-finality-public-raw-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
