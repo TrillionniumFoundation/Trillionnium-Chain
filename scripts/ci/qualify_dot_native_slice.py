@@ -17,6 +17,7 @@ from verify_ci_source import verify
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {
     "finality": (
+        "test_release_finality_availability_votes_order.ReleaseFinalityAvailabilityVotesOrderTests.test_strict_full_availability_serial_order",
         "test_release_finality_linked_shadow.ReleaseFinalityLinkedShadowTests.test_linked_native_stages_match_locked_node",
         "test_release_finality_raw_capsule.ReleaseFinalityRawCapsuleTests.test_raw_native_capsule_feeds_public_result_without_host_projection",
         "test_release_finality_availability_first_vote.ReleaseFinalityAvailabilityFirstVoteTests.test_strict_first_signature_without_later_vote_semantics",

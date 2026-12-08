@@ -5807,6 +5807,17 @@
         "hia/tests/rust_release_finality_availability_first_vote_reference.rs",
         "hia/tests/test_release_finality_availability_first_vote.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-availability-votes-order",
+      "node_integration_complete": false,
+      "scope": "Native full availability certificate, verifying each exact raw signed body in original sequential order including all votes beyond quorum. Both original Rust differential emitters pass real 32 signatures, ordered errors and atomic stage facts with no relaxed limits. Commit phase and production integration remain separate.",
+      "source": "hia/src/consensus/release_finality_availability_votes_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_votes_order_reference.rs",
+        "hia/tests/test_release_finality_availability_votes_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6398,7 +6409,8 @@
         "consensus/release-finality-context-order",
         "consensus/release-finality-statement-order",
         "consensus/release-finality-availability-header-order",
-        "consensus/release-finality-availability-first-vote"
+        "consensus/release-finality-availability-first-vote",
+        "consensus/release-finality-availability-votes-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
