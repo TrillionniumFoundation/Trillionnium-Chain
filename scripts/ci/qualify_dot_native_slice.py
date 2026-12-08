@@ -17,6 +17,8 @@ from verify_ci_source import verify
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {
     "finality": (
+        "test_release_finality_availability_order.ReleaseFinalityAvailabilityOrderTests.test_linked_original_signature_precedes_semantically_malformed_commit",
+        "test_release_finality_semantic_refusal.ReleaseFinalitySemanticRefusalTests.test_original_classification_after_actual_raw_load_on_identical_frame",
         "test_release_finality_availability_header_order.ReleaseFinalityAvailabilityHeaderOrderTests.test_original_availability_header_short_circuit",
         "test_release_finality_statement_order.ReleaseFinalityStatementOrderTests.test_statement_differential_and_original_public_precedence",
         "test_release_finality_context_order.ReleaseFinalityContextOrderTests.test_context_differential_and_original_public_precedence",
