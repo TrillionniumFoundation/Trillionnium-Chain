@@ -198,6 +198,7 @@ def sources():
               ROOT / "hia/platform/generation_sqlite_owner_v4/carrier.c",
               ROOT / "hia/platform/generation_sqlite_owner_v4/exports.map"]
     paths += [ROOT / "hia/platform/generation_sqlite_pair_owner_v2/exports.map"]
+    paths += [ROOT / "hia/platform/generation_sqlite_custody_v2/RESTART_EPOCH_BOUNDARY.md"]
     paths += [ROOT / "hia/platform/generation_sqlite_owner_v3/carrier.c",
               ROOT / "hia/platform/generation_sqlite_owner_v3/observer.c",
               ROOT / "hia/platform/generation_sqlite_owner_v3/exports.map"]
