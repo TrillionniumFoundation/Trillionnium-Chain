@@ -139,6 +139,11 @@ def sources():
     paths += [ROOT / "hia/qualification/compiler-binding.json"]
     paths += [ROOT / "hia/src/crypto/ML_DSA.md",
               ROOT / "hia/tests/vectors/ml_dsa_acvp_975de31.json.xz"]
+    # Bind the mandatory CI reader, its retained real bytes and negative controls.
+    paths += [ROOT / "scripts/ci/fetch_original_rust_component_inputs.sh",
+              ROOT / "scripts/ci/test_hia_workflow_bootstrap.py",
+              ROOT / "scripts/ci/test_release_pq_hosted_evidence.py",
+              ROOT / "scripts/ci/fixtures/release-held-owner-readback-v1.json.xz"]
     # The real detached-checkout control executes the original boundary script.
     # Bind every manifest and policy file that its read-only preflight reads.
     from hia.tools.ml_dsa_original import boundary_inputs

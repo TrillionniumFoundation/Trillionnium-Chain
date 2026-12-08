@@ -206,7 +206,40 @@ fn issue(input: &[u8], file: &mut File, out: &mut impl Write) -> io::Result<()> 
         }
         out.write_all(&frame)?;
     }
+    // New private fixture namespace: public configuration from this exact
+    // original owner. No key seed, signature domain or production schema changes.
+    let config = public_root(&root);
+    out.write_all(b"RHCFR001")?;
+    out.write_all(&(config.len() as u64).to_le_bytes())?;
+    out.write_all(&pin)?;
+    out.write_all(&NOW.to_le_bytes())?;
+    out.write_all(&claim[..141])?;
+    out.write_all(&config)?;
     Ok(())
+}
+
+
+fn public_root(root: &PqReleaseRootV1) -> Vec<u8> {
+    fn group(out: &mut Vec<u8>, keys: &PqReleaseRoleKeysV1) {
+        out.extend(u64::from(keys.threshold).to_le_bytes());
+        out.extend((keys.keys.len() as u64).to_le_bytes());
+        for (id, public) in &keys.keys {
+            out.extend(id);
+            out.extend((public.len() as u64).to_le_bytes());
+            out.extend(public);
+        }
+    }
+    let mut out = root.network_id.to_vec();
+    out.extend(root.generation.to_le_bytes());
+    out.extend(root.expires_at.to_le_bytes());
+    out.extend(root.previous_root_digest);
+    out.extend((root.roles.len() as u64).to_le_bytes());
+    group(&mut out, &root.offline_root);
+    for (role, keys) in &root.roles {
+        out.extend((*role as u64).to_le_bytes());
+        group(&mut out, keys);
+    }
+    out
 }
 
 fn main() -> io::Result<()> {

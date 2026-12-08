@@ -187,6 +187,102 @@ class ReleasePqHostedEvidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             q.exact_json(b'{"status":"FAIL","status":"PASS"}')
 
+
+    def held_owner_fixture(self):
+        # Real retained process bytes; these controls are not a new native run.
+        import lzma
+        raw = lzma.decompress((q.ROOT / "scripts/ci/fixtures/release-held-owner-readback-v1.json.xz").read_bytes())
+        fixture = q.exact_json(raw)
+        self.assertEqual(fixture["schema"], "trnm.release-held-owner.reader-control.v1")
+        self.assertIs(fixture["new_native_execution_by_reader_tests"], False)
+        return fixture["consumption"], fixture["callback_report"]
+
+    def test_complete_real_owner_process_bytes_and_atomic_refusals(self):
+        from copy import deepcopy
+        value, report = self.held_owner_fixture()
+        artifact = value["native_artifact_sha256"]
+        q.held_owner_consumption(value, artifact, report)
+        controls = [
+            ("missing call", lambda v: v["rows"].pop()),
+            ("Boolean call count", lambda v: v.update(actual_calls=True)),
+            ("wrong image", lambda v: v.update(native_artifact_sha256="f" * 64)),
+            ("production authority", lambda v: v.update(production_authority=True)),
+            ("V0 claim scope", lambda v: v.update(v0_signatures_bind_cch1=True)),
+            ("refusal publication", lambda v: v["rows"][1].update(published=True)),
+            ("physical offset", lambda v: v["rows"][0].update(shared_fd_offset=0)),
+            ("Boolean read", lambda v: v["rows"][0].update(last_actual_request=True)),
+            ("wrong checkpoint", lambda v: v["rows"][0].update(current_checkpoint="f" * 64)),
+            ("wrong process", lambda v: v["rows"][0].update(process_exit=False)),
+        ]
+        for label, mutate in controls:
+            with self.subTest(label=label):
+                malformed = deepcopy(value)
+                mutate(malformed)
+                with self.assertRaises(ValueError):
+                    q.held_owner_consumption(malformed, artifact, report)
+        for row_index, offset in ((0, 24), (0, 488), (0, 453), (1, 240), (3, 456)):
+            with self.subTest(row=row_index, offset=offset):
+                malformed = deepcopy(value)
+                row = malformed["rows"][row_index]
+                raw = bytearray.fromhex(row["output_hex"])
+                raw[offset] ^= 1
+                row.update(output_hex=raw.hex(), result_sha256=q.sha(raw))
+                with self.assertRaises(ValueError):
+                    q.held_owner_consumption(malformed, artifact, report)
+
+    def test_rehashed_private_input_must_still_match_the_original_signed_fixture(self):
+        from copy import deepcopy
+        import struct
+        value, report = self.held_owner_fixture()
+        artifact = value["native_artifact_sha256"]
+        wire = bytes.fromhex(value["rows"][0]["input_hex"])
+        root_size, bundle_size = struct.unpack_from("<QQ", wire, 8)
+        for offset in (450 + root_size + 200, 450 + root_size + bundle_size + 155 + 2 + 34):
+            with self.subTest(offset=offset):
+                malformed = deepcopy(value)
+                row = malformed["rows"][0]
+                raw = bytearray.fromhex(row["input_hex"])
+                raw[offset] ^= 1
+                row.update(input_hex=raw.hex(), wire_sha256=q.sha(raw))
+                with self.assertRaisesRegex(ValueError, "genuine original signed fixture"):
+                    q.held_owner_consumption(malformed, artifact, report)
+        malformed = deepcopy(value)
+        row = malformed["rows"][2]
+        raw = bytearray.fromhex(row["input_hex"])
+        raw[449] ^= 1
+        row.update(input_hex=raw.hex(), wire_sha256=q.sha(raw))
+        with self.assertRaisesRegex(ValueError, "expected-claim refusal"):
+            q.held_owner_consumption(malformed, artifact, report)
+
+
+    def test_root_and_initial_checkpoint_remain_bound_after_all_receipt_hashes_change(self):
+        from copy import deepcopy
+        value, report = self.held_owner_fixture()
+        artifact = value["native_artifact_sha256"]
+        malformed = deepcopy(value)
+        root = bytearray.fromhex(malformed["initial_owner"]["root_hex"])
+        root[-1] ^= 1
+        malformed["initial_owner"]["root_hex"] = root.hex()
+        for row in malformed["rows"]:
+            wire = bytearray.fromhex(row["input_hex"])
+            wire[450:450 + len(root)] = root
+            row.update(input_hex=wire.hex(), wire_sha256=q.sha(wire))
+        with self.assertRaisesRegex(ValueError, "original initial-root fixture"):
+            q.held_owner_consumption(malformed, artifact, report)
+        malformed = deepcopy(value)
+        initial = bytes([0x7c]) * 32
+        malformed["initial_owner"]["initial_checkpoint"] = initial.hex()
+        for row in malformed["rows"]:
+            raw = bytearray.fromhex(row["output_hex"])
+            raw[96:128] = initial
+            row["initial_checkpoint"] = initial.hex()
+            if row["category"]:
+                raw[128:160] = initial
+                row["current_checkpoint"] = initial.hex()
+            row.update(output_hex=raw.hex(), result_sha256=q.sha(raw))
+        with self.assertRaisesRegex(ValueError, "initial checkpoint differs"):
+            q.held_owner_consumption(malformed, artifact, report)
+
     def test_workflow_has_a_separate_read_only_bounded_owner_and_real_commands(self):
         workflow = (q.ROOT / ".github/workflows/hia-native-migration.yml").read_text()
         job = workflow.split("\n  native-release-pq:\n", 1)[1].split("\n  native-components-readback:", 1)[0]
@@ -207,6 +303,29 @@ class ReleasePqHostedEvidence(unittest.TestCase):
         self.assertIn("test_release_pq_hosted_evidence.py", job)
         self.assertIn("if: always()", job)
         self.assertTrue(re.search(r"run_id.*run_attempt", job))
+
+        name = "      - name: Compare the complete initial-root and held-file owner with original Release authority\n"
+        self.assertEqual(job.count(name), 1)
+        begin = job.index(name)
+        end = job.index("      - name:", begin + len(name))
+        step = job[begin:end]
+        self.assertLess(job.index("qualify_release_pq_ci.py run"), begin)
+        self.assertLess(end, job.index("qualify_release_pq_ci.py verify"))
+        self.assertIn('          CARGO_BUILD_JOBS: "1"\n', step)
+        self.assertIn('          CARGO_INCREMENTAL: "0"\n', step)
+        self.assertIn('          TRNM_HIA_RELEASE_HELD_EVIDENCE: ${{ runner.temp }}/hia-release-held-owner\n', step)
+        self.assertIn('          export PATH="$HIA_RELEASE_RUST_BIN:/usr/bin:/bin"\n', step)
+        self.assertIn("python3 -B -m unittest -v hia.tests.test_release_held_owner", step)
+        for weakening in ("        if:", "continue-on-error:", "|| true", "CARGO_PROFILE_", "--skip"):
+            self.assertNotIn(weakening, step)
+        artifact = job[job.index("      - name: Retain complete held-file owner observations after success or failure\n"):]
+        self.assertIn("        if: always()\n", artifact)
+        self.assertIn("          if-no-files-found: error\n", artifact)
+        for path in ("hia-release-held-owner/", "hia-release-pq-artifact/source-before.json",
+                     "hia-release-pq-artifact/source-after.json", "hia-release-pq-bootstrap/bootstrap.json"):
+            self.assertIn("${{ runner.temp }}/" + path, artifact)
+        self.assertNotIn("!${{ runner.temp }}/hia-release-held-owner/", artifact)
+
 
 
 if __name__ == "__main__":

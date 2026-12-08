@@ -1,5 +1,42 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 rebuilt native Release and Model State owners
+
+[Exact artifacts and scope](qualification/native-owner-recovery-20261208/README.md)
+start from a7d586f and preserve original Rust subtree
+07aa0e024e9133f8ea152e0d868e5995ba3a8660. No package is retired.
+
+Release combines full initial-root admission, genuine held File ownership and the
+original V0 callback. The 1,028,846-byte static ELF has SHA-256
+d5ae5ce02f19bc28b7851245dad83fcfd7d0e6f2f463b11ec01e8f75e08f67f1.
+Rebuilding with the merged component manifest yields identical bytes. Six formal
+methods cover unused roles, compound ordering, independent claim context,
+genuine signatures, private state and actual descriptor behavior. Eight calls in
+the existing callback consume the sealed native owner. The separate reader binds
+exact source closures, embedded code/call targets and complete process bytes to
+genuine original signed fixtures. It is not an execution attestation.
+
+The continuous Model State owner executes original admission/store/load/binding
+routes across 28 histories. The unchanged complete M06 library plus two appended
+test observers, 21 producers (20 public admissions), 1,352 commands and 278 complete
+queries are retained. Formal 002 requires original opt1/debug2, assertions and
+overflow checks, with negative controls for manifests and actual Cargo events.
+
+The unchanged workspace passes 814 retained tests with 12 existing ignored tests,
+locked graph, fmt and strict workspace/all-target/all-feature Clippy. The first
+run's SQLite loader warning is retained; supplying the required standard Rust
+sysroot library path removes it in the second real run. No profile override was
+used. Fresh merged-checkout Model, Release six methods and full callback
+original/native reruns also pass under their original limits.
+
+Lost earlier unpublished code and local-only logs are not fabricated as retained
+evidence. Current source and failures are durable. The cleaned temporary Release
+build emitter .so has only its real receipt; it is not reported as an available
+file. Continuous release events, live provenance, installed configuration,
+persistent Node integration, service budgets, model product loop and retirement
+still require actual acceptance. Separate next candidates are not included as
+completed work in this batch.
+
 ## 2026-12-07 private content/history consumers and complete v2 derivation
 
 This batch extends concurrent integration

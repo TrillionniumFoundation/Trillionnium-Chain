@@ -1,5 +1,25 @@
 # HIA native implementation
 
+## Private initial-root/held-file and continuous Model State owners, 2026-12-08
+
+The [new qualification](qualification/native-owner-recovery-20261208/README.md)
+adds a native owner for the complete initial Release root and every role's keys,
+actual held-file duplication/read/EOF, full independent CCH1 claim and original
+V0 signature/checkpoint transition. The existing callback performs eight actual
+whole-owner calls. Each call provisions a fresh owner; V0 does not sign CCH1.
+
+The [Model State owner](platform/model_state_owner/README.md) privately performs
+admission, storage, loading and v3 binding across continuous histories. The complete
+original M06 supplies 21 producers, including 20 public admissions, for 28 histories,
+1,352 commands and 278 complete queries. Full 7,758-byte models, four hashes, roots
+and selectors are compared. View model queries and installed persistent Node
+configuration remain open.
+
+Formal raw streams, actual original binaries and native images are retained with
+member identities. Mandatory CI steps preserve existing 20-minute job limits.
+The lost unpublished fourth batch is not treated as recovered evidence.
+All 26 original packages and all nine whole-project gates remain.
+
 This is the in-progress native HIA replacement of Trillionnium-Chain.
 Run `python3 -B hia/tools/check_migration.py` from the repository root for the
 current kernel, foundation, source and original-package counts. Each component

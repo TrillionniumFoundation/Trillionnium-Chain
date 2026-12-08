@@ -2536,6 +2536,15 @@ jobs:
           set -euo pipefail
           export PATH="$HIA_RELEASE_RUST_BIN:/usr/bin:/bin"
           python3 -I -S -B hia/tools/qualify_release_pq_ci.py run --work "$RUNNER_TEMP/hia-release-pq-work" --output "$RUNNER_TEMP/hia-release-pq-artifact"
+      - name: Compare the complete initial-root and held-file owner with original Release authority
+        env:
+          CARGO_BUILD_JOBS: "1"
+          CARGO_INCREMENTAL: "0"
+          TRNM_HIA_RELEASE_HELD_EVIDENCE: ${{ runner.temp }}/hia-release-held-owner
+        run: |
+          set -euo pipefail
+          export PATH="$HIA_RELEASE_RUST_BIN:/usr/bin:/bin"
+          python3 -B -m unittest -v hia.tests.test_release_held_owner
       - name: Verify Release PQ candidate source remained unchanged
         if: always()
         run: python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-release-pq-artifact/source-after.json"
@@ -2550,6 +2559,19 @@ jobs:
           path: ${{ runner.temp }}/hia-release-pq-artifact/
           if-no-files-found: error
           retention-days: 30
+      - name: Retain complete held-file owner observations after success or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-release-held-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-release-held-owner/
+            ${{ runner.temp }}/hia-release-pq-artifact/source-before.json
+            ${{ runner.temp }}/hia-release-pq-artifact/source-after.json
+            ${{ runner.temp }}/hia-release-pq-bootstrap/bootstrap.json
+          if-no-files-found: error
+          retention-days: 30
+
 
   native-components-readback:
     needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-release-finality-values, native-components-general-release-finality-owners, native-components-general-release-finality-raw, native-components-general-sqlite-held-node, native-components-general-sqlite-cold-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
@@ -4763,6 +4785,16 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m hia.platform.execution_state.rust_oracle --repository "$PWD" --bundle "$RUNNER_TEMP/hia-execution-state-native/bundle" --output "$RUNNER_TEMP/hia-execution-state-original" --target-dir "$RUNNER_TEMP/hia-execution-state-cargo-target" 2>&1 | tee "$RUNNER_TEMP/hia-execution-state-observations/original.log"
+      - name: Compare private model loading and binding with the complete original State owner
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu
+          CARGO_BUILD_JOBS: "1"
+          CARGO_INCREMENTAL: "0"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hia-model-state-owner-observations"
+          python3 -B -m unittest hia.platform.model_state_owner.test_integrity -v 2>&1 | tee "$RUNNER_TEMP/hia-model-state-owner-observations/integrity.log"
+          python3 -B -m hia.platform.model_state_owner.qualify --output "$RUNNER_TEMP/hia-model-state-owner" --target-dir "$RUNNER_TEMP/hia-model-state-owner-cargo-target" 2>&1 | tee "$RUNNER_TEMP/hia-model-state-owner-observations/qualification.log"
       - name: Verify all committed source bytes again after success or failure
         if: always()
         run: |
@@ -4794,6 +4826,20 @@ jobs:
           path: ${{ runner.temp }}/hia-execution-state-artifact/
           if-no-files-found: error
           compression-level: 0
+          retention-days: 30
+
+      - name: Retain complete model State owner observations after success or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-model-state-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-model-state-owner/
+            ${{ runner.temp }}/hia-model-state-owner-observations/
+            ${{ runner.temp }}/hia-execution-state-observations/source-before.json
+            ${{ runner.temp }}/hia-execution-state-observations/source-after.json
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+          if-no-files-found: error
           retention-days: 30
 
   native-prepare-semantic:

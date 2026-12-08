@@ -9142,6 +9142,39 @@
         "hia/tests/test_relay_auth_history.py",
         "hia/tests/rust_relay_auth_history_reference.rs"
       ]
+    },
+    {
+      "id": "platform/release-held-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Static Linux x86-64 owner admits the complete original initial root including all unused roles, privately derives the original checkpoint and pinned role authority, duplicates and reads a genuine held file through EOF, verifies full independent CCH1 context/claim and all original V0 signatures, then updates private checkpoint state. Complete original Release library and actual original held-file API differential; no borrowed checked state or supplied pin roster. One fresh owner per call with explicit fixture startup and time; no live/persistent Node authority, V0 strong-claim signature binding or package retirement.",
+      "sources": [
+        "hia/platform/release_held_owner/controller.hepta",
+        "hia/platform/release_held_owner/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/release_held_owner/build.py",
+        "hia/tests/test_release_held_owner.py",
+        "hia/tests/release_held_owner_original.py",
+        "hia/tests/rust_release_held_owner_reference.rs",
+        "hia/tests/qualify_release_pq_callback.py"
+      ]
+    },
+    {
+      "id": "platform/model-state-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Continuous private native State owner executes the original integer-model admission, storage, loading and v3 binding routes inside its existing anonymous owned state. Full unchanged original M06 library with two append-only test observers checks 28 histories, complete 7758-byte models, four hashes, owner roots, selectors and 21 original producers including 20 actual public admissions; u64-max derivation remains a private original observer. No caller-supplied checked model, persistent Node installation, reward/adoption authority, full View model query or package retirement.",
+      "sources": [
+        "hia/platform/model_state_owner/controller.hepta",
+        "hia/platform/model_state_owner/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/model_state_owner/qualify.py",
+        "hia/platform/model_state_owner/test_integrity.py",
+        "hia/platform/model_state_owner/rust_reference.rs",
+        "hia/platform/model_state_owner/derive_observer.rs"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

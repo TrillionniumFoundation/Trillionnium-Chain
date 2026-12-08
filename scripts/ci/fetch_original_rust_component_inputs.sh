@@ -20,7 +20,10 @@ frozen_tree=563bb7e471b3db278d50feceb3cbac7de4ab281a
 test "$(git --no-replace-objects rev-parse "${frozen_revision}:trillionnium")" = "$frozen_tree"
 frozen_dir="$(mktemp -d "$RUNNER_TEMP/hia-component-v0.XXXXXXXX")"
 trap 'rm -rf -- "$frozen_dir"' EXIT
-git --no-replace-objects archive "$frozen_revision" trillionnium | tar -xf - -C "$frozen_dir"
+# Archive the already verified subtree. A root-tree archive can prefetch unrelated
+# historical blobs in a partial clone before applying its path selection.
+# Match the committed regular-file and executable modes exactly.
+git --no-replace-objects -c tar.umask=0022 archive --prefix=trillionnium/ "$frozen_tree" | tar -xf - -C "$frozen_dir"
 printf '%s  %s\n' 86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e \
   "$frozen_dir/trillionnium/Cargo.lock" | sha256sum --status --check
 (

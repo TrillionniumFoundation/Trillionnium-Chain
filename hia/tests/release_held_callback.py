@@ -43,7 +43,7 @@ def artifact_from_signed_bundle(bundle, original_claim):
                      1, 2, bool(executable))
 
 
-def run(modules, linked, fd, signed, original_claim, expected_claim):
+def _legacy_run(modules, linked, fd, signed, original_claim, expected_claim):
     """Never pass a claim/PASS into linked V0. The join owns both real observations."""
     bundle, borrowed_state, pins, signatures = signed
     artifact = artifact_from_signed_bundle(bundle, original_claim)
@@ -59,8 +59,19 @@ def run(modules, linked, fd, signed, original_claim, expected_claim):
     return "complete", 0, native, call, AcceptedShadow(native.claim, call[-1])
 
 
+def run(native_owner, fd, signed, owner_input, expected_claim, now):
+    """The actual joined result comes from the complete native private owner."""
+    result = native_owner.consume(fd, signed, owner_input, expected_claim, now)
+    stages = {0: "complete", 1: "root", 2: "artifact", 3: "claim", 4: "linked"}
+    if result.category not in stages:
+        raise ValueError("Unknown native owner semantic class")
+    accepted = (AcceptedShadow(result.claim, result.checkpoint + result.snapshot_identity)
+                if result.category == 0 else None)
+    return stages[result.category], result.detail, result, accepted
+
+
 def qualify(modules, linked, artifact_path, original_bytes, original_claim, original_budget,
-            valid, invalid, expected_checkpoint):
+            valid, invalid, expected_checkpoint, *, native_owner, owner_input, now):
     data_size = len(original_bytes)
     if not 0 < data_size <= 64 * 1024:
         raise ValueError("unexpected synthetic held raw extent")
@@ -81,9 +92,26 @@ def qualify(modules, linked, artifact_path, original_bytes, original_claim, orig
         for (label, expected_stage, expected_code), (path, signed, expected_claim) in zip(CASES, requests, strict=True):
             fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC)
             try:
-                phase, code, held, call, published = run(modules, linked, fd, signed, original_claim, expected_claim)
+                phase, code, owned, published = run(native_owner, fd, signed, owner_input, expected_claim, now)
             finally:
                 os.close(fd)
+            # Independent old staged shadow uses a separate open description.
+            # It provides historical phase diagnostics, never the joined result.
+            comparison_fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC)
+            try:
+                old_phase, old_code, held, call, old_published = _legacy_run(
+                    modules, linked, comparison_fd, signed, original_claim, expected_claim)
+            finally:
+                os.close(comparison_fd)
+            if (phase, code, published) != (old_phase, old_code, old_published):
+                raise ValueError("Native private owner differs from independent staged shadow")
+            if ((owned.word(40), owned.word(48)) != original_budget
+                    or owned.word(32) != data_size or owned.word(488) != 1
+                    or owned.word(24) != len(held.requested)
+                    or owned.word(72) != 1 or owned.word(80) != 1
+                    or owned.raw[160:192] != owner_input.expected_root):
+                raise ValueError("Native owner physical read, budget, retirement or root differs")
+            native_owner.observations[-1]["label"] = label
             if (phase, code) != (expected_stage, expected_code) or not held.requested \
                     or (held.reads_reserved, held.bytes_reserved) != original_budget \
                     or held.consumed != data_size or held.requested[-1] != 1:

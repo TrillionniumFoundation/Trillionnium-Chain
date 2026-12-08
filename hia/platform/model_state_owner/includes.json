@@ -1,0 +1,43 @@
+{
+  "includes": {
+    "platform/model_state_owner/controller.hepta": [
+      {
+        "functions": [
+          "eh_alloc",
+          "eh_free",
+          "eh_link",
+          "eh_unlink",
+          "em_byte",
+          "em_compare",
+          "em_find",
+          "em_first",
+          "em_lower",
+          "em_next",
+          "em_prefix"
+        ],
+        "source": "platform/execution_state/map.hepta"
+      },
+      {
+        "functions": [
+          "eo_find",
+          "eo_reply"
+        ],
+        "source": "platform/execution_state/owner.hepta"
+      },
+      {
+        "functions": [
+          "ev_g",
+          "ev_g32",
+          "ev_move",
+          "ev_p",
+          "ev_p32",
+          "ev_r",
+          "ev_take"
+        ],
+        "source": "platform/execution_state/value.hepta"
+      }
+    ],
+    "platform/model_state_owner/emitter.hepta": []
+  },
+  "schema": "trnm.hia.model-state-owner-includes.v1"
+}

@@ -1,3 +1,13 @@
+## 2026-12-08 — 完整初始 Release／持有文件 owner 与连续 Model State owner
+
+[源码及实际认证](../../hia/qualification/native-owner-recovery-20261208/README.md)从a7d586f继续。Release在私有内存准入完整初始根及所有角色，执行真实File duplicate/read/EOF、独立完整CCH1 claim、原V0全签名校验和private checkpoint更新；原callback实际调用8次。每次仍建立新owner，V0不签CCH1，fixture初始化与时间不产生生产authority。
+
+Model State在原State路由内连续执行admit/store/load和v3 binding；完整原M06加两处追加式test observer提供21个producer（20个实际public admit），28段历史／1352命令／278次完整查询，逐字节比较7758字节模型、4个hash、root、selector和对象。最终002门要求原opt1/debug2、assertions及overflow checks全部开启；View模型查询和installed Settings仍待完成。
+
+原Rust subtree不变，locked graph、fmt、814保留测试／12原忽略、全workspace/all-target/all-feature严格Clippy实际通过。首次SQLite loader警告保留，补齐原要求的sysroot目录后实测消除，无profile覆盖。合并树再次完成Model／Release6方法／完整callback真实对照。新增CI必跑门保留原20分钟及全部编译器／buffer／证据界限。旧丢失未发布第四批不冒充恢复。
+
+26原包、0退役、9整链门OPEN，whole-chain-native／old-stack-removal／production-activation仍false。连续Release事件、真实Node入口和安装配置到Prepare继续并行，未满足完整接受条件的候选不计本批完成。
+
 ## 2026-12-06 — BindingV2 正式 fresh-build 链接修复
 
 修复原始 Rust 对照 adapter 漏传 `debug/deps` 搜索路径的问题；现在从本次真实 Cargo artifact 的父目录去重取得完整依赖搜索路径。locked/offline、2 jobs、160 秒 Cargo 与60秒 adapter 限制、原有测试与断言全部保留。恢复后的全新 Cargo 构建和 Direct/Selfhost 正式3项测试在75.173秒通过，0失败/0错误/0跳过；真实编译输出、测试日志、6项输入前后身份和132份依赖逐hash读回见[本轮记录](../../hia/qualification/binding-v2-link-repair-20261206/README.md)。

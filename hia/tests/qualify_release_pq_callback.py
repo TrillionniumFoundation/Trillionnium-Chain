@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from hia.platform.pq_auth.qualification.contract import check_platform_environment
 from hia.platform.release_pq_shadow.build import LinkedShadow
+from hia.platform.release_held_owner.build import build as build_held_owner
+from hia.platform.release_held_owner.client import InitialOwnerInput, NativeHeldOwner
 from hia.tests.release_linked_shadow import observe, private_controls, request
 from hia.tests.release_held_callback import CONTENT_CLAIM_WIDTH, RUNTIME_ARTIFACTS, qualify as qualify_held
 from hia.tests.native_support import NativeModule
@@ -151,13 +153,23 @@ def check(out):
     pins_end = 80 + 2 * KEY_WIDTH
     head = pins_end + CONTENT_CLAIM_WIDTH + 16
     row_width = 33 + 155 + 2 * SIG_WIDTH + len(raw_template)
-    require(len(signed.stdout) == head + row_width * len(CASES) and not signed.stderr,
-            "unexpected original fixture stream")
-    raw = signed.stdout
+    legacy_end = head + row_width * len(CASES)
+    require(len(signed.stdout) >= legacy_end + 197 and not signed.stderr,
+            "unexpected original fixture stream or missing full owner configuration")
+    owner_footer = signed.stdout[legacy_end:]
+    (out / "initial-owner-fixture.raw").write_bytes(owner_footer)
+    owner_input = InitialOwnerInput.from_fixture_footer(owner_footer)
+    raw = signed.stdout[:legacy_end]
     network, tip, roster = raw[:32], raw[32:64], raw[80:pins_end]
     held_claim = raw[pins_end:pins_end + CONTENT_CLAIM_WIDTH]
     held_budget = struct.unpack_from("<QQ", raw, pins_end + CONTENT_CLAIM_WIDTH)
     expiry, now = struct.unpack_from("<QQ", raw, 64)
+    require(owner_input.context == held_claim[:141] and owner_input.initialized_at == now,
+            "original owner configuration differs from actual held fixture")
+    owner_binary, owner_build = build_held_owner(out / "native-held-owner-build")
+    (out / "release-held-owner.elf").write_bytes(owner_binary.read_bytes())
+    (out / "release-held-owner-build.json").write_text(json.dumps(owner_build, sort_keys=True, indent=2) + "\n")
+    owned_rows = []
     results = {}
     sources = {"unsigned": "unsigned_candidate", "identity": "pq_role_identity",
                "locator": "pq_signature_set", "message": "pq_signing_message",
@@ -165,6 +177,7 @@ def check(out):
                "state": "pq_bundle_checkpoint"}
     for backend in ("direct", "selfhost"):
         with ExitStack() as stack:
+            native_held = stack.enter_context(NativeHeldOwner(owner_binary, owner_build))
             modules = {name: stack.enter_context(NativeModule(DIR / (stem + ".hepta"),
                                       backend=backend, byte_exports=("f0",)))
                        for name, stem in sources.items()}
@@ -214,7 +227,12 @@ def check(out):
             held_modules = {source: stack.enter_context(NativeModule(source, backend=backend, byte_exports=("f0",)))
                             for source in RUNTIME_ARTIFACTS}
             joined = qualify_held(held_modules, linked, artifact_path, contents, held_claim, held_budget,
-                                 control[:4], wrong_quorum, control[-1])
+                                 control[:4], wrong_quorum, control[-1], native_owner=native_held,
+                                 owner_input=owner_input, now=now)
+            require(native_held.calls == 4, "complete native owner was not actually consumed")
+            for record in native_held.observations:
+                record["comparison_backend"] = backend
+            owned_rows.extend(native_held.observations)
             (out / f"{backend}-held-stream.json").write_text(json.dumps({
                 source.stem: module.receipt for source, module in held_modules.items()
             }, sort_keys=True, indent=2) + "\n")
@@ -243,12 +261,24 @@ def check(out):
             "local source changed")
     clean = not execute(["git", "status", "--porcelain"], cwd=ROOT).stdout
     h, t = source.decode().split()
+    require(len(owned_rows) == 8, "missing actual whole-owner consumption")
+    (out / "release-held-owner-consumption.json").write_text(json.dumps({
+        "schema": "trnm.release-held-owner.consumption.v1", "backend": "selfhost",
+        "native_artifact_sha256": owner_build["artifact_sha256"], "actual_calls": len(owned_rows),
+        "initial_owner": {"root_hex": owner_input.root.hex(), "expected_root": owner_input.expected_root.hex(),
+                          "initialized_at": owner_input.initialized_at, "context_hex": owner_input.context.hex(),
+                          "initial_checkpoint": tip.hex(), "owner_now": now,
+                          "source": "complete original PqReleaseAuthorityV1 fixture"},
+        "rows": owned_rows, "v0_signatures_bind_cch1": False,
+        "production_authority": False, "production_activation": False
+    }, sort_keys=True, indent=2) + "\n")
     return {"status": "PASS", "source_head": h, "source_tree": t, "source_state":
             "committed-clean" if initially_clean and clean else "dirty-candidate",
             "locked_original": provenance, "backends": results, "production_authority": False,
             "native_same_call_token": False, "native_shadow_checkpoint": True,
             "same_call_linked_shadow": True, "linked_bridge_language": "C",
             "test_only_composition": True, "v0_signs_strong_content_claim": False,
+            "initial_owner_fixture_footer_sha256": sha(owner_footer),
             "held_origin_claim_sha256": sha(held_claim), "held_raw_sha256": sha(contents),
             "held_raw_bytes": len(contents), "held_encoded_charge": held_budget[1]}
 

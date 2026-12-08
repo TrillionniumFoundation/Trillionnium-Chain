@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import struct
 import sys
 import tempfile
 
@@ -176,7 +177,9 @@ def stage_files(stage):
         return (*COMMON, *(f"{b}-{kind}-native-build.json" for b in BACKENDS
                            for kind in sorted(CALLBACK_PHASES)),
                 *(f"{b}-linked-shadow.json" for b in BACKENDS),
-                *(f"{b}-held-stream.json" for b in BACKENDS))
+                *(f"{b}-held-stream.json" for b in BACKENDS),
+                "release-held-owner.elf", "release-held-owner-build.json",
+                "release-held-owner-consumption.json", "initial-owner-fixture.raw")
     return (*COMMON, *(f"{b}-{kind}-native-build.json" for b in BACKENDS
                        for kind in ("quorum", "transcript")))
 
@@ -347,6 +350,251 @@ def held_build_receipt(value, backend, images):
                 "held native artifact source, emitter or evidence differs")
 
 
+# This reader is independent of the native owner builder. It checks the retained
+# executable, source closure and complete process bytes; it is not an execution
+# attestation and does not turn fixture provisioning into production authority.
+HELD_OWNER_UNITS = ("controller", "artifact", "descriptor", "unsigned", "identity",
+                    "locator", "message", "quorum", "state")
+HELD_OWNER_CALLS = {"controller": 392, "artifact": 622, "descriptor": 632,
+                    "unsigned": 642, "identity": 652, "locator": 662,
+                    "message": 672, "quorum": 682, "state": 612}
+HELD_OWNER_PREFIX = "cc0a05dbac3746f723b45c7d7ce61329aca0dc353eed8b63fa74112ef7da5b38"
+HELD_OWNER_SOURCES = {
+    "controller": "platform/release_held_owner/controller.hepta",
+    "artifact": "src/release_bundle/artifact_header.hepta",
+    "descriptor": "src/release_bundle/file_descriptor.hepta",
+    "unsigned": "src/release_bundle/unsigned_candidate.hepta",
+    "identity": "src/release_bundle/pq_role_identity.hepta",
+    "locator": "src/release_bundle/pq_signature_set.hepta",
+    "message": "src/release_bundle/pq_signing_message.hepta",
+    "quorum": "src/release_bundle/pq_bundle_callback_quorum.hepta",
+    "state": "src/release_bundle/pq_bundle_checkpoint.hepta",
+    "emitter": "platform/release_held_owner/emitter.hepta",
+}
+HELD_OWNER_DIRECT_INPUTS = (
+    "platform/release_held_owner/build.py", "platform/build.py", "tests/native_support.py",
+    "tools/toolchain.py", "toolchain.lock.json", "qualification/compiler-binding.json",
+    "platform/release_held_owner/client.py", "platform/release_held_owner/transport.py",
+    "tests/release_held_callback.py", "tests/rust_release_pq_callback_reference.rs",
+    "tests/qualify_release_pq_callback.py", "tests/test_release_pq_signing.py",
+)
+
+
+def held_owner_build_receipt(image, value):
+    require(type(value) is dict and value.get("schema") == "trnm.release-held-owner.native-build.v1"
+            and value.get("status") == "BUILT" and type(value.get("artifact_bytes")) is int
+            and 4096 < len(image) <= MAX_LEAF and value["artifact_bytes"] == len(image)
+            and value.get("artifact_sha256") == sha(image)
+            and value.get("private_mapping_bytes") == 2363392
+            and value.get("raw_input_maximum") == 1048576
+            and value.get("emitter_atomic_refusals") == 5
+            and value.get("scope") == "one fresh initial-root, actual held File, original V0 callback, private state update"
+            and all(value.get(k) is False for k in ("runtime_host_language", "caller_checked_result_accepted",
+                "v0_signatures_bind_cch1", "production_authority", "production_activation")),
+            "held owner native image or ownership scope differs")
+    require(value.get("elf") == {"format": "ELF64LE", "machine": "x86_64", "type": "ET_EXEC",
+                "entry": 4194480, "load_flags": "RX", "stack_flags": "RW", "interpreter": None,
+                "dynamic_linker": False, "instruction_semantics_verified_by_this_check": False}
+            and struct.unpack_from("<QQ", image, 96) == (len(image), len(image))
+            and value.get("call_targets") == HELD_OWNER_CALLS,
+            "held owner executable profile differs")
+    normalized = bytearray(image[:4096])
+    normalized[96:112] = bytes(16)
+    for offset in HELD_OWNER_CALLS.values():
+        require(image[offset] == 0xe8, "held owner direct call opcode differs")
+        normalized[offset + 1:offset + 5] = bytes(4)
+    require(sha(normalized) == value.get("normalized_adapter_sha256") == HELD_OWNER_PREFIX,
+            "held owner syscall carrier differs")
+    units, receipts = value.get("native_units"), value.get("receipts")
+    require(type(units) is dict and set(units) == set(HELD_OWNER_UNITS)
+            and type(receipts) is dict and set(receipts) == set(HELD_OWNER_SOURCES),
+            "held owner phase roster differs")
+    manifest = obj(ROOT / "hia/components.json")
+    require(manifest.get("schema") == "trnm.hia.component-includes.v1"
+            and type(manifest.get("includes")) is dict, "held owner component manifest differs")
+    inputs = {name: sha(read(ROOT / "hia" / name)) for name in HELD_OWNER_DIRECT_INPUTS}
+    cursor = 4096
+    for name, entry in HELD_OWNER_SOURCES.items():
+        closure = [entry, "components.json"]
+        seen = set(closure)
+
+        def visit(source_name, active=()):
+            require(source_name not in active, "held owner cyclic source closure")
+            rows = manifest["includes"].get(source_name, [])
+            require(type(rows) is list, "held owner malformed source closure")
+            for row in rows:
+                require(type(row) is dict and set(row) == {"source", "functions"}
+                        and type(row["functions"]) is list and row["functions"]
+                        and all(type(f) is str for f in row["functions"]),
+                        "held owner malformed source dependency")
+                dependency = row["source"]
+                require(type(dependency) is str and dependency.startswith(("src/", "platform/", "storage/"))
+                        and dependency.endswith(".hepta") and Path(dependency).as_posix() == dependency
+                        and ".." not in Path(dependency).parts and "\\" not in dependency,
+                        "held owner noncanonical source dependency")
+                require(dependency not in (*active, source_name), "held owner cyclic source closure")
+                if dependency not in seen:
+                    seen.add(dependency)
+                    closure.append(dependency)
+                    visit(dependency, (*active, source_name))
+
+        visit(entry)
+        expected_inputs = [{"path": path, "sha256": sha(read(ROOT / "hia" / path))}
+                           for path in closure]
+        inputs.update({row["path"]: row["sha256"] for row in expected_inputs})
+        receipt = receipts[name]
+        migration, claims = receipt.get("chain_migration", {}), receipt.get("claims", {})
+        require(receipt.get("ok") is True and receipt.get("compiler_sha256") == PIN
+                and receipt.get("kind") == ("shared" if name == "emitter" else "object")
+                and receipt.get("exports") == ["f0"]
+                and valid_hash(receipt.get("artifact_sha256")) and valid_hash(receipt.get("object_sha256"))
+                and valid_hash(receipt.get("compiler_wire_sha256"))
+                and all(claims.get(k) is True for k in ("direct_machine_code", "self_hosted"))
+                and all(claims.get(k) is False for k in ("fallback_used", "python_emitter_used",
+                                                        "whole_native_delivery_qualified"))
+                and claims.get("external_linker_used") is (name == "emitter")
+                and migration.get("toolchain_repository") == "TrillionniumFoundation/Hepta"
+                and migration.get("toolchain_revision") == "f33d8da316de8fdf27b504371f1a5310997ff548"
+                and migration.get("backend") == "selfhost" and migration.get("whole_chain_native") is False
+                and migration.get("hosted_build_driver") is True
+                and migration.get("source_sha256") == expected_inputs[0]["sha256"]
+                and migration.get("inputs") == expected_inputs,
+                "held owner compiler or exact source closure differs")
+        if name == "emitter":
+            continue
+        unit = units[name]
+        require(type(unit) is dict and set(unit) == {"offset", "bytes", "sha256", "object_sha256"}
+                and type(unit["offset"]) is int and unit["offset"] == cursor
+                and type(unit["bytes"]) is int and 0 < unit["bytes"] <= len(image) - cursor
+                and sha(image[cursor:cursor + unit["bytes"]]) == unit["sha256"]
+                and unit["object_sha256"] == receipt["artifact_sha256"] == receipt["object_sha256"]
+                and HELD_OWNER_CALLS[name] + 5 + struct.unpack_from("<i", image, HELD_OWNER_CALLS[name] + 1)[0] == cursor,
+                "held owner actual phase bytes or call target differ")
+        cursor += unit["bytes"]
+    require(cursor == len(image) and value.get("source_inputs") == inputs,
+            "held owner complete image/source extent differs")
+    require(type(value.get("build_tools_sha256")) is dict
+            and set(value["build_tools_sha256"]) == {"objcopy", "objdump", "readelf"}
+            and all(valid_hash(x) for x in value["build_tools_sha256"].values()),
+            "held owner build tool provenance differs")
+    return sha(image)
+
+
+def held_owner_consumption(value, artifact, report):
+    def hex_bytes(text, size=None, maximum=MAX_LEAF):
+        require(type(text) is str and len(text) % 2 == 0 and len(text) <= 2 * maximum
+                and re.fullmatch("[0-9a-f]*", text) is not None
+                and (size is None or len(text) == 2 * size), "held owner malformed raw bytes")
+        return bytes.fromhex(text)
+
+    require(type(value) is dict and value.get("schema") == "trnm.release-held-owner.consumption.v1"
+            and value.get("backend") == "selfhost" and valid_hash(artifact)
+            and value.get("native_artifact_sha256") == artifact
+            and type(value.get("actual_calls")) is int and value["actual_calls"] == 8
+            and all(value.get(k) is False for k in ("production_authority", "production_activation",
+                                                   "v0_signatures_bind_cch1")),
+            "held owner consumed image or scope differs")
+    owner, rows = value.get("initial_owner"), value.get("rows")
+    require(type(owner) is dict and owner.get("source") == "complete original PqReleaseAuthorityV1 fixture"
+            and type(owner.get("initialized_at")) is int and owner["initialized_at"] == 9
+            and type(owner.get("owner_now")) is int and owner["owner_now"] == 9
+            and type(rows) is list and len(rows) == 8, "held owner startup or call roster differs")
+    root = hex_bytes(owner.get("root_hex"), maximum=352000)
+    require(104 <= len(root) <= 352000, "held owner initial root extent differs")
+    root_digest = hex_bytes(owner.get("expected_root"), 32)
+    initial = hex_bytes(owner.get("initial_checkpoint"), 32)
+    context = hex_bytes(owner.get("context_hex"), 141)
+    require(context[:4] == b"CCH1", "held owner independent context differs")
+    footer = (b"RHCFR001" + struct.pack("<Q", len(root)) + root_digest
+              + struct.pack("<Q", owner["initialized_at"]) + context + root)
+    require(sha(footer) == report.get("initial_owner_fixture_footer_sha256"),
+            "held owner root is not the original initial-root fixture")
+    data, bound = report.get("held_raw_bytes"), report.get("held_encoded_charge")
+    require(type(data) is int and 8192 < data <= 65536
+            and type(bound) is int and data + 128 <= bound <= data + 894
+            and report.get("v0_signs_strong_content_claim") is False,
+            "held owner original content scope differs")
+    origin = None
+    for index, row in enumerate(rows):
+        backend, case = BACKENDS[index // 4], index % 4
+        label = HELD_JOIN[case][0]
+        category, detail = ((0, 0), (2, 6), (3, 112), (4, 2))[case]
+        require(type(row) is dict and row.get("label") == label
+                and row.get("comparison_backend") == backend and type(row.get("process_exit")) is int
+                and row["process_exit"] == 0 and row.get("stderr_hex") == "",
+                "held owner actual process or ordered call differs")
+        wire = hex_bytes(row.get("input_hex"))
+        raw = hex_bytes(row.get("output_hex"), 512)
+        require(len(wire) >= 450 + len(root) + 155 and wire[:8] == b"RHOFD001"
+                and raw[:8] == b"RHORES01"
+                and row.get("wire_sha256") == sha(wire) and row.get("result_sha256") == sha(raw),
+                "held owner complete raw process bytes differ")
+        root_size, bundle_size, count, initialized, now, reads, budget = struct.unpack_from("<7Q", wire, 8)
+        require((root_size, count, initialized, now, reads, budget) == (len(root), 2, 9, 9, 1, 1048576)
+                and 0 < bundle_size <= MAX_LEAF
+                and len(wire) == 450 + root_size + bundle_size + 155 + 2 + count * 4130
+                and wire[64:96] == root_digest and wire[96:237] == context
+                and wire[450:450 + root_size] == root, "held owner complete private input differs")
+        claim = wire[237:450]
+        if origin is None:
+            origin = claim
+            require(claim[:141] == context and sha(claim) == report.get("held_origin_claim_sha256"),
+                    "held owner original expected claim differs")
+        expected_claim = origin[:-1] + bytes([origin[-1] ^ 1]) if case == 2 else origin
+        require(claim == expected_claim, "held owner expected-claim refusal fixture differs")
+        start = 450 + root_size
+        bundle = wire[start:start + bundle_size]
+        metadata = wire[start + bundle_size:start + bundle_size + 155]
+        require(initial == metadata[57:89],
+                "held owner initial checkpoint differs from the original signed fixture")
+        packed = wire[start + bundle_size + 155:]
+        require(packed[:2] == b"\x02\x00", "held owner signature roster differs")
+        signatures = []
+        for slot_index in range(2):
+            slot = packed[2 + slot_index * 4130:2 + (slot_index + 1) * 4130]
+            width = struct.unpack_from("<H", slot, 32)[0]
+            require(width == 3309 and slot[34 + width:] == bytes(4096 - width),
+                    "held owner original signature bytes differ")
+            signatures.append(slot[:32] + slot[34:34 + width])
+        original = report["backends"][backend]["rows"][0 if case < 3 else 3]
+        success = report["backends"][backend]["rows"][0]["transition_checkpoint"]
+        checkpoint = hex_bytes(success["original"], 32)
+        fixture = (bytes([original["actual_original"]]) + (checkpoint if case < 3 else bytes(32))
+                   + metadata + b"".join(signatures) + bundle)
+        require(sha(fixture) == original["public_fixture_sha256"],
+                "held owner private input is not the genuine original signed fixture")
+        expected_words = {"category": (8, category), "detail": (16, detail),
+            "actual_read_calls": (24, (data + 8191) // 8192 + 1), "actual_read_bytes": (32, data),
+            "reads_reserved": (40, 1), "bytes_reserved": (48, bound), "budget_exhausted": (56, 0),
+            "duplicated": (72, 1), "duplicate_close_attempted": (80, 1), "initial_offset": (88, 0),
+            "current_version": (192, struct.unpack_from("<Q", metadata, 41)[0] if case == 0 else 0),
+            "current_present": (200, 1 if case == 0 else 0), "last_actual_request": (488, 1)}
+        for key, (offset, expected) in expected_words.items():
+            require(type(row.get(key)) is int and row[key] == expected
+                    and struct.unpack_from("<Q", raw, offset)[0] == expected,
+                    "held owner raw status, state or physical read accounting differs")
+        require(type(row.get("shared_fd_offset")) is int and row["shared_fd_offset"] == data
+                and row.get("published") is (case == 0)
+                and raw[64:72] == bytes(8) and raw[453:456] == bytes(3) and raw[496:] == bytes(16)
+                and raw[96:128] == initial and raw[160:192] == root_digest
+                and row.get("initial_checkpoint") == initial.hex()
+                and row.get("root_digest") == root_digest.hex(),
+                "held owner descriptor EOF, startup or reserved output differs")
+        current = checkpoint if case == 0 else initial
+        content = metadata[122:154] if case == 0 else bytes(32)
+        require(raw[128:160] == current and row.get("current_checkpoint") == current.hex()
+                and raw[208:240] == content and row.get("current_content") == content.hex()
+                and raw[240:453] == (origin if case == 0 else bytes(213))
+                and raw[456:488] == (hex_bytes(success["borrowed_snapshot_sha256"], 32) if case == 0 else bytes(32))
+                and row.get("claim_sha256") == (sha(origin) if case == 0 else None),
+                "held owner published content, checkpoint or refusal atomicity differs")
+        if index >= 4:
+            previous = rows[case]
+            require({k: v for k, v in row.items() if k != "comparison_backend"} ==
+                    {k: v for k, v in previous.items() if k != "comparison_backend"},
+                    "held owner comparison backends disagree on complete process bytes")
+
+
 def validate_stage(root, stage, line, tree, lock):
     process = obj(root / "process.json")
     require(process.get("stage") == stage and all(process.get(k) == v and type(process[k]) is type(v)
@@ -376,6 +624,12 @@ def validate_stage(root, stage, line, tree, lock):
             and commands[-1].get("success") is True and bool(read(root / "rust-build.stderr.raw")),
             "missing real Cargo compiler event roster")
     require(set(report.get("backends", {})) == set(BACKENDS), "both actual native emitters required")
+    if stage == "callback":
+        image = read(root / "release-held-owner.elf")
+        digest = held_owner_build_receipt(image, obj(root / "release-held-owner-build.json"))
+        require(sha(read(root / "initial-owner-fixture.raw")) == report.get("initial_owner_fixture_footer_sha256"),
+                "held owner original fixture footer artifact differs")
+        held_owner_consumption(obj(root / "release-held-owner-consumption.json"), digest, report)
     hashes = {}
     for backend in BACKENDS:
         current = report["backends"][backend]

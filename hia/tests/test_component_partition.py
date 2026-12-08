@@ -746,7 +746,16 @@ class ComponentPartitions(unittest.TestCase):
         release = [value for value in moved if value.split(".")[2].startswith("test_release_")]
         finality = [value for value in release
                     if value.split(".")[2].startswith("test_release_finality_")]
-        self.assertEqual(len(release) - len(finality), 31)
+        held_owner = [value for value in release if ".test_release_held_owner." in value]
+        self.assertEqual(len(release) - len(finality) - len(held_owner), 31)
+        self.assertEqual(held_owner, [
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_actual_signed_callback_order_and_all_supplied_signatures",
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_complete_root_including_every_unused_role_and_compound_order",
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_existing_callback_consumes_sealed_native_owner_without_offered_state_or_pins",
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_original_budget_and_full_independent_context_claim",
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_real_file_identity_content_and_shared_offset",
+            "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_transport_refusal_has_no_partial_output"
+])
         self.assertEqual(finality, sorted(value for value in ids
                          if value.split(".")[2].startswith("test_release_finality_")))
         sqlite = [value for value in moved if value.split(".")[2].startswith("test_sqlite_")]

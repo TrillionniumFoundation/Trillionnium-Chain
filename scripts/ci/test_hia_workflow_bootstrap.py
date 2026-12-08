@@ -257,6 +257,46 @@ class BootstrapGuards(unittest.TestCase):
             self.assertEqual(self.workflow_text.count(helper), len(expected))
             subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
 
+    def test_model_state_owner_is_mandatory_between_original_and_source_recheck(self):
+        headers = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
+        jobs = {
+            header.group("job"): self.workflow_text[header.end():
+                headers[index + 1].start() if index + 1 < len(headers) else len(self.workflow_text)]
+            for index, header in enumerate(headers)
+        }
+        body = jobs["native-execution-state"]
+        name = "      - name: Compare private model loading and binding with the complete original State owner\n"
+        self.assertEqual(body.count(name), 1)
+        begin = body.index(name)
+        end = body.index("      - name:", begin + len(name))
+        step = body[begin:end]
+        self.assertLess(body.index("-m hia.platform.execution_state.rust_oracle"), begin)
+        self.assertIn("Verify all committed source bytes again after success or failure", body[end:])
+        self.assertIn("        if: always()\n", body[end:body.index("      - name:", end + 1)])
+        self.assertIn('    timeout-minutes: 20\n', body)
+        self.assertIn('          set -euo pipefail\n', step)
+        self.assertIn('          CARGO_BUILD_JOBS: "1"\n', step)
+        self.assertIn('          CARGO_INCREMENTAL: "0"\n', step)
+        self.assertIn('          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu\n', step)
+        commands = (
+            "python3 -B -m unittest hia.platform.model_state_owner.test_integrity -v",
+            'python3 -B -m hia.platform.model_state_owner.qualify --output "$RUNNER_TEMP/hia-model-state-owner" '
+            '--target-dir "$RUNNER_TEMP/hia-model-state-owner-cargo-target"',
+        )
+        for command in commands:
+            self.assertEqual(step.count(command), 1)
+        self.assertLess(step.index(commands[0]), step.index(commands[1]))
+        for weakening in ("        if:", "continue-on-error:", "|| true", "CARGO_PROFILE_", "--skip", "--no-rust"):
+            self.assertNotIn(weakening, step)
+        artifact = body[body.index("      - name: Retain complete model State owner observations after success or failure\n"):]
+        self.assertIn("        if: always()\n", artifact)
+        self.assertIn("          if-no-files-found: error\n", artifact)
+        for path in ("hia-model-state-owner/", "hia-model-state-owner-observations/",
+                     "hia-execution-state-observations/source-before.json",
+                     "hia-execution-state-observations/source-after.json", "hia-bootstrap/bootstrap.json"):
+            self.assertIn("${{ runner.temp }}/" + path, artifact)
+        self.assertNotIn("!${{ runner.temp }}/hia-model-state-owner/", artifact)
+
     def test_shared_admission_and_oracle_helpers_preserve_failure_and_arguments(self):
         with tempfile.TemporaryDirectory(prefix="native inputs ") as tmp:
             root = Path(tmp)
@@ -540,6 +580,44 @@ class BootstrapGuards(unittest.TestCase):
                     self.assertIn("Expected regular direct handoff", result.stderr)
                     self.assertNotIn("report.json", provenance["files"])
                     self.assertFalse((output / "report.json").exists())
+
+
+    def test_frozen_fetch_archives_every_exact_original_subtree_blob(self):
+        import io
+        frozen_tree = "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+        helper = (ROOT / LOCKED_RUST_FETCH).read_text()
+        self.assertIn('git --no-replace-objects -c tar.umask=0022 archive --prefix=trillionnium/ "$frozen_tree"', helper)
+        self.assertNotIn('archive "$frozen_revision" trillionnium', helper)
+        env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
+        tree = subprocess.check_output(
+            ["git", "--no-replace-objects", "ls-tree", "-r", "-z", frozen_tree],
+            cwd=ROOT, env=env, timeout=15)
+        expected = {}
+        for record in tree.split(b"\0"):
+            if not record:
+                continue
+            header, path = record.split(b"\t", 1)
+            mode, kind, oid = header.split()
+            self.assertEqual(kind, b"blob")
+            self.assertIn(mode, (b"100644", b"100755"))
+            expected["trillionnium/" + path.decode()] = (oid.decode(), int(mode, 8) & 0o777)
+        raw = subprocess.check_output(
+            ["git", "--no-replace-objects", "-c", "tar.umask=0022",
+             "archive", "--prefix=trillionnium/", frozen_tree],
+            cwd=ROOT, env=env, timeout=30)
+        actual = {}
+        with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+            for member in archive:
+                if member.isdir():
+                    continue
+                self.assertTrue(member.isfile())
+                self.assertNotIn(member.name, actual)
+                data = archive.extractfile(member).read()
+                self.assertEqual(len(data), member.size)
+                identity = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                actual[member.name] = (identity, member.mode & 0o777)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual), 1700)
 
     def test_same_exact_locked_rust_fetch_after_reference_preparation(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
