@@ -5774,6 +5774,17 @@
         "hia/tests/rust_release_finality_availability_header_order_reference.rs",
         "hia/tests/test_release_finality_availability_header_order.py"
       ]
+    },
+    {
+      "id": "worker-agent/pipe-drain-quantum",
+      "node_integration_complete": false,
+      "scope": "Native bounded one-stream Worker drain policy (eight attempts and remaining output budget); both native emitters match original Rust on deterministic reads and actual isolated child stdout/stderr. No native pipe ownership, socket process authority, or production linkage.",
+      "source": "hia/src/worker_agent/pipe_drain_quantum.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_worker_pipe_drain_quantum.rs",
+        "hia/tests/test_worker_pipe_drain_quantum.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5869,7 +5880,8 @@
         "worker-agent/audit-display-labels",
         "worker-agent/audit-reputation-projection",
         "worker-agent/audit-select",
-        "worker-agent/audit-report"
+        "worker-agent/audit-report",
+        "worker-agent/pipe-drain-quantum"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",

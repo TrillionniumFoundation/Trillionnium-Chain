@@ -41,11 +41,14 @@ SUITES = {
         "test_state_import_sqlite_commit_ack.StateImportSqliteCommitAckTests.test_real_commit_can_outlive_shortened_ack",
         "test_state_import_sqlite_checked_write.StateImportSqliteCheckedWrite.test_original_all_write_modes_retain_checked_path_and_transaction_behavior",
     ),
+    "worker": (
+        "test_worker_pipe_drain_quantum.WorkerPipeDrainQuantumTests.test_matches_original_drain_on_real_pipes_and_bounded_read_outcomes",
+    ),
     "node": (
         "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
     ),
 }
-CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "node": 1200}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "node": 1200}
 CHILD = r"""
 import sys
 import unittest

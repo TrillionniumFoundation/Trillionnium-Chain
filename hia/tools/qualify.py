@@ -73,6 +73,7 @@ def sources():
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
+    paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_EXACT.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_ORDER.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_VALUE_EXACT.md"]

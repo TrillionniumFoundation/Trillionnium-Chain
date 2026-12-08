@@ -12,7 +12,7 @@ env -u GIT_PAGER python3 -B scripts/ci/qualify_dot_native_slice.py \
   --output /absolute/new/path
 ```
 
-Available suites are `finality`, `settlement`, `state-import`, `node`, and `all`. The runner
+Available suites are `finality`, `settlement`, `state-import`, `worker`, `node`, and `all`. The runner
 hashes every tracked file against the Git tree before and after. It requires
 each named test to run exactly once without skips or expected failures, and
 retains combined stdout/stderr with a digest and the exit/timeout outcome.
