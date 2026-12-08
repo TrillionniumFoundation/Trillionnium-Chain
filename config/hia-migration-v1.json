@@ -8988,6 +8988,18 @@
       "tests": [
         "hia/tests/test_service_budget_proc_stat.py"
       ]
+    },
+    {
+      "id": "platform/service-budget-exit-frontier",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private leader-only projected exit stat consistency across two actual held task-FD frontiers; preserves the original read-only exit value without granting ownership, wait4 or resource credit.",
+      "sources": [
+        "hia/platform/service_budget_exit_frontier/leader.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_service_budget_exit_frontier.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

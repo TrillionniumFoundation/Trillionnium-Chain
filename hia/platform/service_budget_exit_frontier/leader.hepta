@@ -1,0 +1,121 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_service_owned_exit_leader
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  frame:usize = const() {"value":136}
+  expected:bool = compare.eq(size,frame)
+  branch expected identity(i) malformed()
+block identity(x:readbuf)
+  pid_off:u64 = const() {"value":0}
+  pid:u64 = call(x,pid_off) {"function":"read_word"}
+  parent_off:u64 = const() {"value":8}
+  parent:u64 = call(x,parent_off) {"function":"read_word"}
+  old_start_off:u64 = const() {"value":16}
+  old_start:u64 = call(x,old_start_off) {"function":"read_word"}
+  before_pid_off:u64 = const() {"value":24}
+  before_pid:u64 = call(x,before_pid_off) {"function":"read_word"}
+  before_parent_off:u64 = const() {"value":32}
+  before_parent:u64 = call(x,before_parent_off) {"function":"read_word"}
+  before_start_off:u64 = const() {"value":56}
+  before_start:u64 = call(x,before_start_off) {"function":"read_word"}
+  after_pid_off:u64 = const() {"value":80}
+  after_pid:u64 = call(x,after_pid_off) {"function":"read_word"}
+  after_parent_off:u64 = const() {"value":88}
+  after_parent:u64 = call(x,after_parent_off) {"function":"read_word"}
+  after_start_off:u64 = const() {"value":112}
+  after_start:u64 = call(x,after_start_off) {"function":"read_word"}
+z:u64 = const() {"value":0}
+  pid_max:u64 = const() {"value":2147483647}
+  pid_positive:bool = compare.lt(z,pid)
+  pid_fit:bool = compare.le(pid,pid_max)
+  par_positive:bool = compare.lt(z,parent)
+  par_fit:bool = compare.le(parent,pid_max)
+  id1:bool = bool.and(pid_positive,pid_fit)
+  id2:bool = bool.and(par_positive,par_fit)
+  ids:bool = bool.and(id1,id2)
+  mono1:bool = compare.eq(before_pid,pid)
+  mono2:bool = compare.eq(after_pid,pid)
+  mono3:bool = compare.eq(before_parent,parent)
+  mono4:bool = compare.eq(after_parent,parent)
+  m1:bool = bool.and(mono1,mono2)
+  m2:bool = bool.and(mono3,mono4)
+  m3:bool = bool.and(m1,m2)
+  bound:bool = bool.and(ids,m3)
+  consistent:bool = compare.eq(before_start,after_start)
+  nonzero:bool = compare.lt(z,before_start)
+  pinned:bool = compare.eq(old_start,before_start)
+  fresh:bool = compare.eq(z,old_start)
+  history:bool = bool.or(pinned,fresh)
+  temporal:bool = bool.and(nonzero,consistent)
+  full:bool = bool.and(temporal,history)
+  ready:bool = bool.and(bound,full)
+  branch ready terminals(x) mismatch()
+block terminals(y:readbuf)
+  b:u64 = const() {"value":40}
+  q:u64 = const() {"value":96}
+  first:bool = call(y,b) {"function":"exit_word_set"}
+  second:bool = call(y,q) {"function":"exit_word_set"}
+  all_ok:bool = bool.and(first,second)
+  branch all_ok observe() nonterminal()
+block observe()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block mismatch()
+  invalid:u32 = const() {"value":105}
+  ret(invalid)
+block nonterminal()
+  early:u32 = const() {"value":104}
+  ret(early)
+end
+fn exit_word_set(i:readbuf,a:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:u64)
+  step:u64 = const() {"value":8}
+  vstep:u64 = const() {"value":24}
+  rstep:u64 = const() {"value":32}
+  f:u64 = int.add.wrap(a,step)
+  v:u64 = int.add.wrap(a,vstep)
+  r:u64 = int.add.wrap(a,rstep)
+  state:u64 = call(i,a) {"function":"read_word"}
+  flags:u64 = call(i,f) {"function":"read_word"}
+  vsize:u64 = call(i,v) {"function":"read_word"}
+  rss:u64 = call(i,r) {"function":"read_word"}
+  max:u64 = const() {"value":4294967295}
+  known:u64 = const() {"value":2097156}
+  exiting:u64 = const() {"value":4}
+  zombie:u64 = const() {"value":90}
+  zero:u64 = const() {"value":0}
+  selected:u64 = bit.and(flags,known)
+  correct:bool = compare.eq(selected,exiting)
+  valid:bool = compare.le(flags,max)
+  state_ok:bool = compare.eq(state,zombie)
+  empty_v:bool = compare.eq(vsize,zero)
+  empty_r:bool = compare.eq(rss,zero)
+  live_flags:bool = bool.and(correct,valid)
+  no_mm:bool = bool.and(empty_v,empty_r)
+  exit:bool = bool.and(live_flags,state_ok)
+  sure:bool = bool.and(exit,no_mm)
+  ret(sure)
+end
+fn read_word(i:readbuf,offset:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,offset:u64)
+  zero:u64 = const() {"value":0}
+  jump gather(i,offset,zero,zero)
+block gather(g:readbuf,base:u64,idx:u64,acc:u64)
+  off:u64 = int.add.wrap(base,idx)
+  at:usize = int.cast(off) {"mode":"wrap"}
+  val:u8 = buffer.load(g,at)
+  bits:u64 = int.cast(val) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(idx,eight)
+  part:u64 = int.shl.checked(bits,shift)
+  value:u64 = bit.or(acc,part)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(idx,one)
+  stop:bool = compare.eq(next,eight)
+  branch stop result(value) gather(g,base,next,value)
+block result(n:u64)
+  ret(n)
+end
