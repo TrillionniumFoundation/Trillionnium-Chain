@@ -61,3 +61,4 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 # Preserve the original process-output bytes for the native value ports.
 /hia/qualification/native-value-ports-20261207/*.log.txt -text -whitespace
 /hia/qualification/native-owner-bindings-20261207/*.log.txt -text -whitespace
+/hia/qualification/native-content-history-20261207/*.log.txt -text -whitespace

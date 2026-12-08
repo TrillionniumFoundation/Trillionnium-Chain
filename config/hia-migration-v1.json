@@ -6053,6 +6053,28 @@
         "hia/tests/test_relay_auth_preflight.py",
         "hia/tests/rust_relay_auth_preflight_reference.rs"
       ]
+    },
+    {
+      "id": "state/integer-factor-binding",
+      "node_integration_complete": false,
+      "scope": "Complete bounded original integer_factor_candidate_v2 derivation caller: construct canonical adapter bytes from actual ILF2 factors, run the unchanged complete native verifier into privately owned buffers, derive complete normal and ILM2 candidate bytes and all four original identities, then compare witness bindings before atomic publication. Full original public admit supplies every expected normal/model byte. Caller-pinned context is not a live State owner, authenticated configuration/sender, durable admission or adoption authority.",
+      "source": "hia/src/state/integer_factor_binding.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_integer_factor_binding.py",
+        "hia/tests/rust_integer_factor_binding_reference.rs"
+      ]
+    },
+    {
+      "id": "types/relay-auth-history",
+      "node_integration_complete": false,
+      "scope": "Finite native history consumer owns empty-initialized sequence/nonce maps privately within one invocation and executes original field, full u128 time, sequence, replay, capacity, actual payload SHA-256, real classical Ed25519 callback and post-signature time checks before mutation. Complete unchanged original RelayAuthVerifier comparison; explicit key/clock inputs and bounded history do not establish a trusted provider, PQ identity, persistent owner, ingress authority or Node integration.",
+      "source": "hia/src/types/relay_auth_history.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_relay_auth_history.py",
+        "hia/tests/rust_relay_auth_history_reference.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6066,7 +6088,8 @@
         "types/transfer",
         "types/transcript",
         "types/relay-auth-values",
-        "types/relay-auth-preflight"
+        "types/relay-auth-preflight",
+        "types/relay-auth-history"
       ],
       "legacy_path": "trillionnium/crates/trnm-types",
       "module": "M00",
@@ -6344,7 +6367,8 @@
         "state/integer-model-project",
         "state/integer-model-load",
         "state/integer-evolution-derive",
-        "state/integer-evolution-binding"
+        "state/integer-evolution-binding",
+        "state/integer-factor-binding"
       ],
       "legacy_path": "trillionnium/crates/trnm-mvcc-fee",
       "module": "M06",
@@ -9089,6 +9113,34 @@
         "hia/platform/integer_linear_checked/build.py",
         "hia/tests/test_integer_linear_checked.py",
         "hia/tests/rust_integer_linear_checked_reference.rs"
+      ]
+    },
+    {
+      "id": "platform/pq-content-checked",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite static Linux x86-64 consumer constructs the real native profile verifier and cumulative budgets privately, computes SHA-512 CCH1 observation from complete actual content, binds the full expected record/purpose/generation/profile, charges binding failures and runs actual ML-DSA-65/87 verification. Full unchanged original crypto/protocol public API differential; no runtime host language or caller-provided checked/observed state. No live pin-owner provenance, freshness, Node/persistence/effect authority or package retirement.",
+      "sources": [
+        "hia/platform/pq_content_checked/controller.hepta",
+        "hia/platform/pq_content_checked/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_content_checked/build.py",
+        "hia/tests/test_pq_content_checked.py",
+        "hia/tests/rust_pq_content_checked_reference.rs"
+      ]
+    },
+    {
+      "id": "platform/relay-auth-capacity",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Separate test-only native owned-memory construction of every complete key in actual 99999/100000-entry sequence or nonce maps, followed by the same original Relay history transition and real signature callback. No externally declared count substitutes for records; initializer is absent from the release history image and synthetic existing rows carry no signature provenance, restore, persistent or Node authority.",
+      "sources": [
+        "hia/platform/relay_auth_capacity/fixture.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_relay_auth_history.py",
+        "hia/tests/rust_relay_auth_history_reference.rs"
       ]
     }
   ],

@@ -11,6 +11,39 @@ sets the migration sequence. The [migration inventory](../config/hia-migration-v
 accounts for every original package and native source. The [audit](AUDIT.md)
 retains source-specific findings, failures and remaining obligations.
 
+## Private content verification, Relay history and v2 model binding, 2026-12-07
+
+The continuation of `647ddd3c51ae6ef13bfb0c0771a1faab6cc63922` adds complete
+native callers for three retained original operations:
+
+- The [v2 factor binding](src/state/INTEGER_FACTOR_BINDING.md) constructs the
+  original canonical adapter itself, runs the complete native verifier in
+  privately owned buffers, and derives all four identities, all 771 normalized
+  coordinates and the complete ILM2 model. The unchanged original public
+  builder and admission path supply the full independent result.
+- The [full-content/PQ consumer](platform/pq_content_checked/README.md) observes
+  actual content with native SHA-512 and joins the complete CCH1 claim to the
+  real ML-DSA profile verifier. Read and signature budgets belong to its private
+  process and retain the original cumulative failure behavior.
+- The [Relay history consumer](src/types/RELAY_AUTH_HISTORY.md) owns both replay
+  maps, hashes actual payloads, executes strict Ed25519 verification and commits
+  sequence and nonce changes only after the original ordered checks succeed.
+  A separate [capacity fixture](platform/relay_auth_capacity/README.md) builds
+  all 100,000 complete keys and exercises the same transition; it is absent
+  from the ordinary history image.
+
+The combined development run passes 32 native tests and 61 source-integrity and
+inventory tests. Full-capacity regressions inspect actual first, middle, last
+and absent keys, including Unicode and NUL bytes. The qualified snapshot has
+533 kernels, 151 foundations and 908 HIA sources. All 26 original packages
+remain and all nine whole-project gates remain OPEN. The
+[qualification record](qualification/native-content-history-20261207/report.json)
+binds observations to their exact sources and retains failed development runs.
+
+These are finite consumers with explicit configuration inputs. Trusted profile
+installation, authenticated parent selection, a trusted clock, persistent
+replay recovery and live Node integration still require their original owners.
+
 ## Private verification consumer and complete value bindings, 2026-12-07
 
 The continuation of `809f2e1cffd50941286b676e0ce055963821e07e` adds three

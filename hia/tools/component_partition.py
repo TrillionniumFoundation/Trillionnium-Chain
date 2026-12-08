@@ -12,6 +12,7 @@ RESEARCH_MODULE_PREFIX = "hia.tests.test_research_"
 ROOT_TEST_MODULE = "hia.tests.test_state_root_adversarial."
 ORACLE_MODULES = ("hia.tests.test_oracle.", "hia.tests.test_oracle_preflight.")
 ML_DSA_MODULES = ("hia.tests.test_ml_dsa.", "hia.tests.test_ml_dsa_qualification.",
+                  "hia.tests.test_pq_content_checked.",
                   "hia.tests.test_slh_dsa_sha2_256s.", "hia.tests.test_root_v3_owner.",
                   "hia.tests.test_root_v3_stream_readback.",
                   "hia.tests.test_root_v3_revoke.", "hia.tests.test_root_v3_policy.")
@@ -19,6 +20,7 @@ CRYPTO_TYPES_MODULES = tuple("hia.tests." + name + "." for name in (
     "test_crypto", "test_ed25519", "test_ed25519_adversarial",
     "test_sha512", "test_sha512_stream", "test_request_status",
     "test_transfer", "test_transcript", "test_relay_auth_values", "test_relay_auth_preflight",
+    "test_relay_auth_history",
     "test_keccak", "test_ml_dsa_poly",
 ))
 SCHEMA = "trnm.hia.component-test-partition.v5"

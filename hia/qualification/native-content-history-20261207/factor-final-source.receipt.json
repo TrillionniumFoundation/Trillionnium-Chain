@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 13.119363580000936,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_integer_factor_binding"
+  ],
+  "formatting_only": [
+    {
+      "path": "hia/src/state/integer_factor_binding.hepta",
+      "before_sha256": "83007572fd27211c05585a0bfd5611332e5aa50da29718c54fa8d56a87ed7ef9",
+      "after_sha256": "ab96a8964b154084eee0284f5c13840c35910a1d9ab0062f9759a64c72cb8f37",
+      "removed_bytes": 1
+    },
+    {
+      "path": "hia/tests/test_integer_factor_binding.py",
+      "before_sha256": "2a82b9dfb4842c789c127b0642c2fe62d9a515d2f5af5d111702fc25c4a8f7cd",
+      "after_sha256": "ccd4d09c55ef1e5e46d043e940a400c5b792482033a07323f5b80722b72d1353",
+      "removed_bytes": 1
+    }
+  ],
+  "composed_source_sha256_unchanged": "eaabcb13e1060abe03084d195761ccdc1f3e5784cee5859df6b3c5bde20a6234",
+  "reason": "staged whitespace check refused one extra blank EOF line in each new source"
+}

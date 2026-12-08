@@ -1,5 +1,66 @@
 # Current HIA rewrite audit
 
+## 2026-12-07 private content/history consumers and complete v2 derivation
+
+This batch extends concurrent integration
+`647ddd3c51ae6ef13bfb0c0771a1faab6cc63922`. The original Rust subtree remains
+`07aa0e024e9133f8ea152e0d868e5995ba3a8660`; no retained package is removed.
+
+The v2 factor caller privately constructs canonical JSON and invokes the same
+complete native verifier used by the raw integer-linear entry. It retains the
+actual checked output, normalizes all 771 coordinates, derives the complete
+candidate and recomputes the four original identities. The original full M06
+public `build_witness` and `admit` execute independently and expose the actual
+candidate chunks for a complete 9,426-byte comparison. Both native emitters
+pass 187 comparisons each; a separately authored corpus adds 538 native
+comparisons with zero mismatches. Explicit context is still caller supplied.
+
+The static full-content/PQ executable constructs the CCH1 observation from
+actual bytes and checks the complete profile/generation/purpose/payload join
+before successful publication. It privately constructs the original verifier
+and key set and owns cumulative read and signature budgets. Both ML-DSA-65 and
+ML-DSA-87 execute the actual native mathematics. The final corpus compares
+80 original batches and 816 attempts with 289 native processes. Independent
+review adds 69 batches and 479 attempts, including a complete 2 MiB transport,
+without a mismatch. This complete byte consumer does not yet own a generic
+file reader or authenticate the externally supplied profile and pins.
+
+The finite Relay history entry starts both private replay maps empty and
+executes the complete original method with an explicit strict classical
+signature callback. It retains full key bytes, full u128 clock samples, actual
+payload SHA-256 and actual Ed25519 verification. All state changes occur after
+the final freshness check. The final corpus runs 430 native calls and 295
+original requests. Its separate capacity fixture actually constructs 1,799,996
+native complete records across the tests, compared with 999,998 original map
+records. A permanent regression inspects first, middle, last and absent keys
+at full capacity, including Unicode and NUL bytes. Synthetic capacity setup is
+test-only and is absent from the release history image. The entry has neither
+durable recovery nor authority to choose a production clock or key.
+
+The combined final run passes 32 native methods in 113.793 seconds and 61
+source-integrity/partition/inventory methods in 62.208 seconds. The
+[development qualification](qualification/native-content-history-20261207/report.json)
+contains raw observations, original-build and native receipts, independent
+review scripts and source identities. It also retains the original fixture
+configuration refusal and the capacity test's corrected manual expectation:
+a rejected sequence 1 does not commit, so a following sequence 2 returns
+`SeqGap` before capacity. The native and original implementations agreed in
+that failed expectation test.
+
+All 759 retained tests in the five selected original libraries pass, with
+the same 12 existing ignored tests. Workspace formatting and strict Clippy
+across every target and feature pass. The initial parallel Clippy process was
+terminated by signal 9; its exact failure is retained. The same source and
+check scope pass with one Cargo build worker. The existing build-script warning
+still marks SQLite I/O unqualified because `RUSTC` is not absolute in this
+environment; a successful Clippy run does not qualify that boundary.
+
+The qualified snapshot contains 533 kernels, 151 foundations and 908 HIA
+sources. These are ownership counts, not completion percentages. All 26 original
+packages remain, zero retirements are accepted, and all nine whole-project
+gates remain OPEN. Prior integration CI is still pending/queued at the latest
+observation; no hosted success is inferred from local qualification.
+
 ## 2026-12-07 private comparison and original model/Relay bindings
 
 This increment is based on concurrent integration
