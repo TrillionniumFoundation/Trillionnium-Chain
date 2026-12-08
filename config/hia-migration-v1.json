@@ -8964,6 +8964,18 @@
         "hia/platform/service_budget_wait4/test_observe.py",
         "hia/tests/test_service_budget_wait4.py"
       ]
+    },
+    {
+      "id": "platform/service-budget-proc-stat",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite Linux owned-task diagnostic stat projection on actual held multithreaded child; compares original proc observer and pinned HIA without granting task identity, RSS credit, reaping, or original service budget acceptance.",
+      "sources": [
+        "hia/platform/service_budget_proc_stat/stat.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_service_budget_proc_stat.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
