@@ -5892,6 +5892,16 @@
       "tests": [
         "hia/tests/test_held_upgrade_net_prerequisite.py"
       ]
+    },
+    {
+      "id": "model/held-upgrade-evalue-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Exact bounded 4096-bit cumulative original e-value comparison for four control streams from held original-equivalent HIA inference and net margins, including genuine late allowance sequence, zero factors and inclusive threshold equality. No authority receipts, future witness, eligibility or adoption decision.",
+      "source": "hia/src/model/held_upgrade_evalue_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_upgrade_evalue_prerequisite.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6494,7 +6504,8 @@
         "model/held-prediction-score-frame",
         "model/cct-ordinary-input-reader",
         "model/held-fixed-dataset-value",
-        "model/held-upgrade-net-prerequisite"
+        "model/held-upgrade-net-prerequisite",
+        "model/held-upgrade-evalue-prerequisite"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

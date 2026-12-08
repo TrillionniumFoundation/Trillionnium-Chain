@@ -71,6 +71,8 @@ SUITES = {
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
     "model": (
+        "test_held_upgrade_evalue_prerequisite.HeldUpgradeEvaluePrerequisiteTests.test_genuine_margin_stream_and_all_four_exact_evidence_controls",
+        "test_held_upgrade_evalue_prerequisite.HeldUpgradeEvaluePrerequisiteTests.test_original_allowance_with_exact_equality_late_sequence_and_zero_factors",
         "test_held_upgrade_net_prerequisite.HeldUpgradeNetPrerequisiteTests.test_exact_margin_boundary_and_refuses_bad_samples_before_writing",
         "test_held_upgrade_net_prerequisite.HeldUpgradeNetPrerequisiteTests.test_two_stock_held_observations_against_full_original_pre_receipt_cut",
         "test_held_fixed_dataset_value.HeldFixedDatasetValueTests.test_exact_values_and_unchanged_loans_for_invalid_held_rows",
