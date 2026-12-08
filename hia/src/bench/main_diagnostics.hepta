@@ -163,7 +163,9 @@ block token_diagnostic_text(nt_i:readbuf,nt_o:mutbuf,nt_s:mutbuf,nt_code:u64,nt_
   branch nt_valid variant(nt_i,nt_o,nt_s,nt_code,nt_start,nt_after,nt_a,nt_b,nt_len,nt_total) refuse()
 block token_policy(tp_i:readbuf,tp_o:mutbuf,tp_s:mutbuf,tp_code:u64,tp_start:u64,tp_after:u64,tp_a:u64,tp_b:u64,tp_len:u64,tp_total:u64,tp_zero:u64)
   tp_positional:u64 = const() {"value":90}
-  tp_echo:bool = compare.eq(tp_code,tp_positional)
+  tp_is_positional:bool = compare.eq(tp_code,tp_positional)
+  tp_attached:bool = call(tp_code) {"function":"diag_attached_kind"}
+  tp_echo:bool = bool.or(tp_is_positional,tp_attached)
   branch tp_echo token_diagnostic_text(tp_i,tp_o,tp_s,tp_code,tp_start,tp_after,tp_a,tp_b,tp_len,tp_total) token_check(tp_i,tp_o,tp_s,tp_code,tp_start,tp_after,tp_a,tp_b,tp_len,tp_total,tp_zero)
 block token_check(t_i:readbuf,t_o:mutbuf,t_s:mutbuf,t_code:u64,t_start:u64,t_after:u64,t_a:u64,t_b:u64,t_vlen:u64,t_total:u64,t_j:u64)
   arrived:bool = compare.eq(t_j,t_vlen)

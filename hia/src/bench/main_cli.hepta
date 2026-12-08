@@ -189,12 +189,11 @@ block free_assignment(i_fx:readbuf,o_fx:mutbuf,p_fx:u64,name_fx:u64,e_fx:u64,eq_
   unknown_fx:bool = compare.eq(special_fx,zero_fx)
   tail_ascii:bool = call(i_fx,tail_fx,e_fx) {"function":"bc_ascii_assignment"}
   assignment_ok:bool = bool.and(unknown_fx,tail_ascii)
-  branch assignment_ok free_flag(i_fx,o_fx,name_fx,eq_fx) free_assignment_help(i_fx,o_fx,p_fx,e_fx,eq_fx,special_fx,tail_ascii)
-block free_assignment_help(bh_i:readbuf,bh_o:mutbuf,bh_p:u64,bh_e:u64,bh_eq:u64,bh_special:u64,bh_ascii:bool)
+  branch assignment_ok free_flag(i_fx,o_fx,name_fx,eq_fx) free_assignment_help(i_fx,o_fx,e_fx,eq_fx,special_fx)
+block free_assignment_help(bh_i:readbuf,bh_o:mutbuf,bh_e:u64,bh_eq:u64,bh_special:u64)
   bh_one:u64 = const() {"value":1}
   bh_help:bool = compare.eq(bh_special,bh_one)
-  bh_admit:bool = bool.and(bh_help,bh_ascii)
-  branch bh_admit attached_flag_save(bh_i,bh_o,bh_eq,bh_e,bh_one) fail()
+  branch bh_help attached_flag_save(bh_i,bh_o,bh_eq,bh_e,bh_one) fail()
 block free_flag(i_ff:readbuf,o_ff:mutbuf,p_ff:u64,e_ff:u64)
   kind_ff:u64 = const() {"value":91}
   jump free_echo(i_ff,o_ff,p_ff,e_ff,kind_ff)
@@ -421,11 +420,14 @@ block attached_flag(af_i:readbuf,af_o:mutbuf,af_n:u64,af_p:u64,af_e:u64,af_eq:u6
   branch af_valid attached_flag_save(af_i,af_o,af_eq,af_e,af_field) fail()
 block attached_flag_save(as_i:readbuf,as_o:mutbuf,as_eq:u64,as_e:u64,as_field:u64)
   as_one:u64 = const() {"value":1}
-  as_dest:u64 = const() {"value":96}
   as_start:u64 = int.add.wrap(as_eq,as_one)
-  as_ascii:bool = call(as_i,as_o,as_start,as_e,as_dest) {"function":"bc_numeric_echo"}
-  as_len:u64 = int.sub.wrap(as_e,as_start)
-  branch as_ascii attached_flag_code(as_o,as_len,as_field) fail()
+  as_text:bool = call(as_i,as_start,as_e) {"function":"bc_diagnostic_text"}
+  branch as_text attached_flag_copy(as_i,as_o,as_start,as_e,as_field) fail()
+block attached_flag_copy(fc_i:readbuf,fc_o:mutbuf,fc_start:u64,fc_e:u64,fc_field:u64)
+  fc_dest:u64 = const() {"value":96}
+  _fc:u64 = call(fc_i,fc_o,fc_start,fc_e,fc_dest) {"function":"bc_unicode_copy"}
+  fc_len:u64 = int.sub.wrap(fc_e,fc_start)
+  jump attached_flag_code(fc_o,fc_len,fc_field)
 block attached_flag_code(ac_o:mutbuf,ac_len:u64,ac_field:u64)
   ac_zero:u64 = const() {"value":0}
   ac_one:u64 = const() {"value":1}

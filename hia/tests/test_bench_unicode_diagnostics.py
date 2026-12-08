@@ -97,6 +97,12 @@ class BenchUnicodeDiagnostics(unittest.TestCase):
                      for i, value in enumerate(bad))
         self.check_cases(cases)
 
+    def test_attached_value_invalid_text_refuses_atomically(self):
+        bad = (b"safe\x1b", "é\u0080".encode(), b"ok\xf0\x9f\x99", b"ok\xff")
+        self.check_cases([(f"attached-{code}-{i}", self.framed(code, value), 2048, b"")
+                          for code in (86, 87, 88, 92, 93, 94)
+                          for i, value in enumerate(bad)])
+
     def test_unicode_numeric_policy_does_not_expand_enum_echo(self):
         values = [text.encode("utf-8") for text in ("é", "mixedé", "中文", "🙂", "\ufffd")]
         cases = []

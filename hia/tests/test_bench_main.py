@@ -709,7 +709,9 @@ class NativeBenchMain(unittest.TestCase):
                  (b"--txs=bad", b"--", b"opaque"), (b"\xff",))
         for fi, flag in enumerate(flags):
             values = (b"", b"false", b"=true", b" quote's \\ value --help ",
-                      b"V" * (127 - len(flag) - 1))
+                      b"V" * (127 - len(flag) - 1), "é".encode(),
+                      "🙂中文e\u0301=' words '".encode(),
+                      b"x" * (127 - len(flag) - 1 - 4) + "🙂".encode())
             for pi, prefix in enumerate(prefixes):
                 for vi, value in enumerate(values):
                     args = (*prefix, flag+b"="+value, *tails[(pi+vi) % len(tails)])
@@ -725,8 +727,11 @@ class NativeBenchMain(unittest.TestCase):
                     ((flag+b"="+b"V"*(128-len(flag)-1),), {}),
                     ((flag+b"=\xff",), {}),
                     ((flag+b"=\x1b",), {}),
-                    ((b"--reader-high-water-v1",flag+b"=true"), {}),
-                    ((flag+b"=false",), {b"LANG": b"C"}),
+                    ((flag+b"=prefix\xe2\x82",), {}),
+                    ((flag+"=🙂\u009f".encode(),), {}),
+                    ((flag+b"="+b"x"*(128-len(flag)-1-4)+"🙂".encode(),), {}),
+                    ((b"--reader-high-water-v1",flag+"=🙂".encode()), {}),
+                    ((flag+"=🙂".encode(),), {b"LANG": b"C"}),
                     ((b"--txs", flag+b"=false"), {b"HIA_BENCH_TEST_ONLY":b"opaque"}),
                     ((flag+b"=x",)+(b"ignored",)*17, {}))):
                 refused, _ = self.actual(f"attached-boolean-{fi}-refusal-{j}", self.native, args, env=env)

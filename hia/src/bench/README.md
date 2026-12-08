@@ -190,8 +190,8 @@ must be empty or printable ASCII. Only the name before the first `=` is
 scored and printed, as in the locked CLI. An attached value on an original
 no-value long flag (`--profile`, `--persist-profile` or `--help`) is not
 accepted: it reports Clap's exact unexpected-value message, with the selected
-printable ASCII value (including empty) and its original compact or grouped
-usage. The grouped usage tracks previously committed options. If a split
+valid UTF-8 value (including empty, excluding ASCII and C1 controls) and its
+original compact or grouped usage. The grouped usage tracks previously committed options. If a split
 value is still pending in the locked parser, the attached-value error wins
 before that split value is committed or validated, including malformed and
 duplicate split values. Earlier committed validation errors and bare help
