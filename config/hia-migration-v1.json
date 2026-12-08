@@ -8681,6 +8681,18 @@
         "hia/tests/test_settlement_generation_sqlite_initialization_handoff.py",
         "hia/tests/test_settlement_generation_sqlite_init_business_refusal.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-pair-semantic-gate-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native ordered semantic replay of two real proposed events against one evolving retained state, checked against pinned original Rust cold SQLite histories. This is a private pure gate: no SQLite writes, no acceptance ticket, no same-transaction semantic batch owner or production authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_pair_semantic_gate_v2/gate.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_pair_semantic_gate_v2.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
