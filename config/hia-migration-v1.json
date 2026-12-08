@@ -1120,6 +1120,17 @@
       ]
     },
     {
+      "id": "state_import/cutover_observation_join",
+      "node_integration_complete": false,
+      "scope": "M13 single immutable canonical attestation and caller-observation seam joining original shape, checked signer fold, threshold and commitment pins. Observations untrusted; no actual verifier, quorum authority, installation, or activation.",
+      "source": "hia/src/state_import/cutover_observation_join.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_observation_join.py",
+        "hia/tests/rust_state_import_cutover_observation_join_reference.rs"
+      ]
+    },
+    {
       "id": "state_import/cutover_signer_fold",
       "node_integration_complete": false,
       "scope": "M13 private original weighted ordered signer commitment on supplied values, nonzero and checked-weight constraints. No attestation verification, quorum decision, installation, or authority.",
@@ -6343,6 +6354,7 @@
         "state_import/cutover_agreement_digest",
         "state_import/cutover_agreement_pin",
         "state_import/cutover_attestation_shape",
+        "state_import/cutover_observation_join",
         "state_import/cutover_signer_fold"
       ],
       "legacy_path": "trillionnium/crates/trnm-state-import",

@@ -38,8 +38,24 @@ block capacity(cr:readbuf,cw:mutbuf)
   room:usize = buffer.len(cw)
   minimum:usize = const() {"value":1448}
   fits:bool = compare.ge(room,minimum)
-  branch fits hash(cr,cw) short()
-block hash(rr:readbuf,rw:mutbuf)
+  branch fits standalone_pin(cr,cw) short()
+block standalone_pin(pr:readbuf,pw:mutbuf)
+  start:u64 = const() {"value":8}
+  observed:u32 = call(pr,pw,start) {"function":"m13_agreement_pin_at"}
+  ret(observed)
+block invalid()
+  code_invalid:u32 = const() {"value":100}
+  ret(code_invalid)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block insufficient()
+  code_insufficient:u32 = const() {"value":106}
+  ret(code_insufficient)
+end
+
+fn m13_agreement_pin_at(rr:readbuf,rw:mutbuf,base:u64) -> (u32) effects(read,write,trap) entry(hash)
+block hash(rr:readbuf,rw:mutbuf,base:u64)
   started:u64 = call(rw) {"function":"tr_sha_init"}
   p_at0:u64 = const() {"value":1208}
   p_word0:u64 = const() {"value":2522015791327477760}
@@ -68,42 +84,48 @@ block hash(rr:readbuf,rw:mutbuf)
   len_at0:u64 = const() {"value":1251}
   len_value0:u64 = const() {"value":2305843009213693952}
   len_put0:u64 = call(rw,len_at0,len_value0) {"function":"tr_put"}
-  input_at0:u64 = const() {"value":8}
+  field_delta0:u64 = const() {"value":0}
+  input_at0:u64 = int.add.wrap(base,field_delta0)
   output_at0:u64 = const() {"value":1259}
   part_size0:u64 = const() {"value":32}
   part_put0:u64 = call(rr,input_at0,rw,output_at0,part_size0) {"function":"cp_copy"}
   len_at1:u64 = const() {"value":1291}
   len_value1:u64 = const() {"value":2305843009213693952}
   len_put1:u64 = call(rw,len_at1,len_value1) {"function":"tr_put"}
-  input_at1:u64 = const() {"value":40}
+  field_delta1:u64 = const() {"value":32}
+  input_at1:u64 = int.add.wrap(base,field_delta1)
   output_at1:u64 = const() {"value":1299}
   part_size1:u64 = const() {"value":32}
   part_put1:u64 = call(rr,input_at1,rw,output_at1,part_size1) {"function":"cp_copy"}
   len_at2:u64 = const() {"value":1331}
   len_value2:u64 = const() {"value":2305843009213693952}
   len_put2:u64 = call(rw,len_at2,len_value2) {"function":"tr_put"}
-  input_at2:u64 = const() {"value":72}
+  field_delta2:u64 = const() {"value":64}
+  input_at2:u64 = int.add.wrap(base,field_delta2)
   output_at2:u64 = const() {"value":1339}
   part_size2:u64 = const() {"value":32}
   part_put2:u64 = call(rr,input_at2,rw,output_at2,part_size2) {"function":"cp_copy"}
   len_at3:u64 = const() {"value":1371}
   len_value3:u64 = const() {"value":576460752303423488}
   len_put3:u64 = call(rw,len_at3,len_value3) {"function":"tr_put"}
-  input_at3:u64 = const() {"value":104}
+  field_delta3:u64 = const() {"value":96}
+  input_at3:u64 = int.add.wrap(base,field_delta3)
   output_at3:u64 = const() {"value":1379}
   part_size3:u64 = const() {"value":8}
   part_put3:u64 = call(rr,input_at3,rw,output_at3,part_size3) {"function":"cp_copy"}
   len_at4:u64 = const() {"value":1387}
   len_value4:u64 = const() {"value":576460752303423488}
   len_put4:u64 = call(rw,len_at4,len_value4) {"function":"tr_put"}
-  input_at4:u64 = const() {"value":112}
+  field_delta4:u64 = const() {"value":104}
+  input_at4:u64 = int.add.wrap(base,field_delta4)
   output_at4:u64 = const() {"value":1395}
   part_size4:u64 = const() {"value":8}
   part_put4:u64 = call(rr,input_at4,rw,output_at4,part_size4) {"function":"cp_copy"}
   len_at5:u64 = const() {"value":1403}
   len_value5:u64 = const() {"value":2305843009213693952}
   len_put5:u64 = call(rw,len_at5,len_value5) {"function":"tr_put"}
-  input_at5:u64 = const() {"value":120}
+  field_delta5:u64 = const() {"value":112}
+  input_at5:u64 = int.add.wrap(base,field_delta5)
   output_at5:u64 = const() {"value":1411}
   part_size5:u64 = const() {"value":32}
   part_put5:u64 = call(rr,input_at5,rw,output_at5,part_size5) {"function":"cp_copy"}
@@ -114,7 +136,8 @@ block hash(rr:readbuf,rw:mutbuf)
   stage:u64 = bit.or(started,fed)
   status:u64 = bit.or(stage,closed)
   okay:u64 = const() {"value":0}
-  expected_at:u64 = const() {"value":152}
+  pin_delta:u64 = const() {"value":144}
+  expected_at:u64 = int.add.wrap(base,pin_delta)
   actual_at:u64 = const() {"value":1168}
   words:u64 = const() {"value":4}
   hashed:bool = compare.eq(status,okay)
@@ -135,18 +158,9 @@ block next(nr:readbuf,nw:mutbuf,np:u64,nq:u64,nn:u64)
 block matched()
   code_matched:u32 = const() {"value":0}
   ret(code_matched)
-block invalid()
-  code_invalid:u32 = const() {"value":100}
-  ret(code_invalid)
-block short()
-  code_short:u32 = const() {"value":102}
-  ret(code_short)
 block internal()
   code_internal:u32 = const() {"value":103}
   ret(code_internal)
-block insufficient()
-  code_insufficient:u32 = const() {"value":106}
-  ret(code_insufficient)
 block mismatch()
   code_mismatch:u32 = const() {"value":107}
   ret(code_mismatch)

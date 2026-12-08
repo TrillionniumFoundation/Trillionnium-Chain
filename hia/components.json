@@ -26339,6 +26339,68 @@
         "source": "src/state_import/export_order_step.hepta"
       }
     ],
+    "src/state_import/cutover_observation_join.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "cp_copy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "cp_be64"
+        ],
+        "source": "src/checkpoint/value_v2.hepta"
+      },
+      {
+        "functions": [
+          "mp_nonzero"
+        ],
+        "source": "src/state_import/migration_plan.hepta"
+      },
+      {
+        "functions": [
+          "step_lex"
+        ],
+        "source": "src/state_import/export_order_step.hepta"
+      },
+      {
+        "functions": [
+          "m13_attestation_shape_at"
+        ],
+        "source": "src/state_import/cutover_attestation_shape.hepta"
+      },
+      {
+        "functions": [
+          "m13_signer_domain"
+        ],
+        "source": "src/state_import/cutover_signer_fold.hepta"
+      },
+      {
+        "functions": [
+          "m13_agreement_pin_at"
+        ],
+        "source": "src/state_import/cutover_agreement_pin.hepta"
+      }
+    ],
     "src/state_import/cutover_signer_fold.hepta": [
       {
         "functions": [

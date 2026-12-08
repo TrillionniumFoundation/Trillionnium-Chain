@@ -12,40 +12,48 @@ block marker(mr:readbuf)
   tagged:bool = compare.eq(actual,wanted)
   branch tagged projection(mr) refuse()
 block projection(pr:readbuf)
-  at_plan:u64 = const() {"value":8}
-  nz_plan:bool = call(pr,at_plan) {"function":"mp_nonzero"}
-  at_root:u64 = const() {"value":40}
-  nz_root:bool = call(pr,at_root) {"function":"mp_nonzero"}
-  at_genesis:u64 = const() {"value":72}
-  nz_genesis:bool = call(pr,at_genesis) {"function":"mp_nonzero"}
-  first:bool = bool.and(nz_plan,nz_root)
-  bound:bool = bool.and(first,nz_genesis)
-  branch bound row(pr,at_plan,at_root,at_genesis) refuse()
-block row(rr:readbuf,plan:u64,root:u64,genesis:u64)
-  thirty_two:u64 = const() {"value":32}
-  same:u32 = const() {"value":0}
-  at_signer:u64 = const() {"value":104}
-  nz_signer:bool = call(rr,at_signer) {"function":"mp_nonzero"}
-  at_attested_plan:u64 = const() {"value":136}
-  at_attested_root:u64 = const() {"value":168}
-  at_attested_genesis:u64 = const() {"value":200}
-  at_signature:u64 = const() {"value":232}
-  nz_signature:bool = call(rr,at_signature) {"function":"mp_nonzero"}
-  cmp_plan:u32 = call(rr,plan,thirty_two,at_attested_plan,thirty_two) {"function":"step_lex"}
-  eq_plan:bool = compare.eq(cmp_plan,same)
-  cmp_root:u32 = call(rr,root,thirty_two,at_attested_root,thirty_two) {"function":"step_lex"}
-  eq_root:bool = compare.eq(cmp_root,same)
-  cmp_genesis:u32 = call(rr,genesis,thirty_two,at_attested_genesis,thirty_two) {"function":"step_lex"}
-  eq_genesis:bool = compare.eq(cmp_genesis,same)
-  eq_pair:bool = bool.and(eq_plan,eq_root)
-  eq_all:bool = bool.and(eq_pair,eq_genesis)
-  nz_pair:bool = bool.and(nz_signer,nz_signature)
-  admitted:bool = bool.and(eq_all,nz_pair)
-  branch admitted eligible() refuse()
+  at_projection:u64 = const() {"value":8}
+  at_attestation:u64 = const() {"value":104}
+  shape:bool = call(pr,at_projection,at_attestation) {"function":"m13_attestation_shape_at"}
+  branch shape eligible() refuse()
 block eligible()
   admitted_status:u32 = const() {"value":0}
   ret(admitted_status)
 block refuse()
   refused_status:u32 = const() {"value":100}
   ret(refused_status)
+end
+
+fn m13_attestation_shape_at(raw:readbuf,projection:u64,attestation:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,projection:u64,attestation:u64)
+  width:u64 = const() {"value":32}
+  second:u64 = const() {"value":64}
+  third:u64 = const() {"value":96}
+  fourth:u64 = const() {"value":128}
+  root:u64 = int.add.wrap(projection,width)
+  genesis:u64 = int.add.wrap(projection,second)
+  attested_plan:u64 = int.add.wrap(attestation,width)
+  attested_root:u64 = int.add.wrap(attestation,second)
+  attested_genesis:u64 = int.add.wrap(attestation,third)
+  signature:u64 = int.add.wrap(attestation,fourth)
+  nz_plan:bool = call(raw,projection) {"function":"mp_nonzero"}
+  nz_root:bool = call(raw,root) {"function":"mp_nonzero"}
+  nz_genesis:bool = call(raw,genesis) {"function":"mp_nonzero"}
+  nz_signer:bool = call(raw,attestation) {"function":"mp_nonzero"}
+  nz_signature:bool = call(raw,signature) {"function":"mp_nonzero"}
+  z:u32 = const() {"value":0}
+  pc:u32 = call(raw,projection,width,attested_plan,width) {"function":"step_lex"}
+  rc:u32 = call(raw,root,width,attested_root,width) {"function":"step_lex"}
+  gc:u32 = call(raw,genesis,width,attested_genesis,width) {"function":"step_lex"}
+  p:bool = compare.eq(pc,z)
+  r:bool = compare.eq(rc,z)
+  g:bool = compare.eq(gc,z)
+  equal0:bool = bool.and(p,r)
+  equal1:bool = bool.and(equal0,g)
+  nz0:bool = bool.and(nz_plan,nz_root)
+  nz1:bool = bool.and(nz0,nz_genesis)
+  nz2:bool = bool.and(nz_signer,nz_signature)
+  nz_all:bool = bool.and(nz1,nz2)
+  result:bool = bool.and(equal1,nz_all)
+  ret(result)
 end
