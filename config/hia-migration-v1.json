@@ -5944,6 +5944,16 @@
       "tests": [
         "hia/tests/test_upgrade_canary_body.py"
       ]
+    },
+    {
+      "id": "model/upgrade-canary-signing-record",
+      "node_integration_complete": false,
+      "scope": "Emit canonical canary owner receipt record and exact original signing-domain SHA-256 from typed fields, testing native body composition and original strict signature refusal for changed fields. No native signature verification, signer or attempt pin, receipt freshness, or adoption authority.",
+      "source": "hia/src/model/upgrade_canary_signing_record.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_signing_record.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

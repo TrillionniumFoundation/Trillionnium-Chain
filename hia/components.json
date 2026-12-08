@@ -1,5 +1,34 @@
 {
   "includes": {
+    "src/model/upgrade_canary_signing_record.hepta": [
+      {
+        "source": "src/model/upgrade_canary_prerequisite.hepta",
+        "functions": [
+          "cost_read64",
+          "cost_read_le"
+        ]
+      },
+      {
+        "source": "src/model/upgrade_canary_body.hepta",
+        "functions": [
+          "emit_le",
+          "hex_digest",
+          "ascii_hex",
+          "decimal_unsigned",
+          "loan_copy"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_arena.hepta",
+        "functions": [
+          "sha256_arena",
+          "sha256_padding_byte",
+          "sha256_rotr32",
+          "sha256_work_load64",
+          "sha256_work_store64"
+        ]
+      }
+    ],
     "src/model/upgrade_canary_body.hepta": [
       {
         "source": "src/model/upgrade_canary_prerequisite.hepta",
