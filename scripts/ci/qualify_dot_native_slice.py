@@ -32,11 +32,15 @@ SUITES = {
         "test_settlement_generation_sqlite_batch_reopen_v2.GenerationSqliteBatchReopenTests.test_two_physical_appends_with_fresh_observer_before_result",
         "test_settlement_generation_sqlite_reconcile_append_v2.ReconcileGenerationAppendTests.test_physical_post_commit_ambiguity_absence_and_evolved_head",
     ),
+    "state-import": (
+        "test_state_import_sqlite_commit_ack.StateImportSqliteCommitAckTests.test_real_commit_can_outlive_shortened_ack",
+        "test_state_import_sqlite_checked_write.StateImportSqliteCheckedWrite.test_original_all_write_modes_retain_checked_path_and_transaction_behavior",
+    ),
     "node": (
         "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
     ),
 }
-CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "node": 1200}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "node": 1200}
 CHILD = r"""
 import sys
 import unittest

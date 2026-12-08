@@ -6558,14 +6558,15 @@
       "id": "state_import/sqlite-checked-write-staging",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "M13 native original existing-path observation before the actual empty/single/mixed/vector SQLite writer, one private retained proposal and path, unchanged transaction/digest/replay behavior; real original cold-read differential and process-loss controls; no descriptor-race custody, full-size snapshot or production authority",
+      "scope": "M13 native original existing-path observation before the actual empty/single/mixed/vector SQLite writer, one private retained proposal and path, unchanged transaction/digest/replay behavior; real original cold-read differential and process-loss controls; no descriptor-race custody, full-size snapshot or production authority. An issued SQLite COMMIT with missing step/finalize/close acknowledgement returns outcome unknown, publishes no success, and never implies retry; cold Rust confirms pre-COMMIT predecessor versus durable successor.",
       "sources": [
         "hia/platform/state_import_sqlite/checked_write.hepta"
       ],
       "tests": [
         "hia/platform/state_import_sqlite/qualification_host.py",
         "hia/tests/test_state_import_sqlite_checked_write.py",
-        "hia/tests/rust_state_import_snapshot_shadow_reference.rs"
+        "hia/tests/rust_state_import_snapshot_shadow_reference.rs",
+        "hia/tests/test_state_import_sqlite_commit_ack.py"
       ]
     },
     {

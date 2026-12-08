@@ -109,6 +109,14 @@ def run(message, reader, provider):
         raise MemoryError("Provider allocation failed")
     status, transcript, result, advanced = None, [], None, False
     row_changes_seen = 0
+    ack_fault = message.get("shorten_commit_ack_at")
+    ack_faults = {15: (5, 0), 16: (7, 101), 17: (9, 0), 18: (3, 0)}
+    if ack_fault is not None and (
+        not checked_write or type(ack_fault) is not int or ack_fault not in ack_faults
+    ):
+        free(owner)
+        raise ValueError("Expected one checked-write acknowledgement cut")
+    ack_fault_observed = None
     try:
         for _ in range(85000):
             argument = ctypes.create_string_buffer(raw)
@@ -119,7 +127,7 @@ def run(message, reader, provider):
                     result = ctypes.string_at(ctypes.addressof(state) + 4096, published).hex()
                 elif not handoff and status == 0 and phase == 18 and 489 <= published <= EXTENT - 4096:
                     result = ctypes.string_at(ctypes.addressof(state) + 4096, published).decode("ascii")
-                elif status != 100 or published:
+                elif status not in ((100, 106) if checked_write else (100,)) or published:
                     raise ValueError("Unexpected terminal status or private-output publication")
                 break
             if published or op not in ops or not 8 <= length <= 1544:
@@ -174,6 +182,14 @@ def run(message, reader, provider):
                 if amount != 24 or struct.unpack_from("<QQ", response) != (0, 1):
                     raise ValueError("Expected a real one-row uncommitted update before termination")
                 os.kill(os.getpid(), signal.SIGKILL)
+            if phase == ack_fault:
+                expected_op, expected_status = ack_faults[phase]
+                if (op != expected_op or amount != 24
+                        or struct.unpack_from("<Q", response)[0] != expected_status
+                        or ack_fault_observed is not None):
+                    raise ValueError("Expected one actual provider operation before dropped acknowledgement")
+                ack_fault_observed = [phase, op, amount, expected_status]
+                amount -= 1
             # Huge provider lengths and sentinel errors are not interpreted
             # and cannot cause access outside the mechanically owned response.
             if amount > EXTENT:
@@ -194,6 +210,10 @@ def run(message, reader, provider):
         resources = reset(owner)
         result_data = {"status": status, "result": result, "advanced": advanced,
                        "transcript": transcript, "released": resources}
+        if ack_fault is not None:
+            if ack_fault_observed is None:
+                raise ValueError("Requested qualification cut did not reach its provider operation")
+            result_data["shortened_ack"] = ack_fault_observed
         if checked_path:
             result_data["path_calls"] = path_calls
         if checked_write:

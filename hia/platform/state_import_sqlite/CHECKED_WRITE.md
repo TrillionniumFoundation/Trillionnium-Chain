@@ -36,9 +36,11 @@ writer's metadata and row scan use them. A private stage slot at byte 224 routes
 responses between the path check and the writer and latches terminal results.
 This slot is internal state; it is not a caller-supplied admission capability.
 
-Status 198 requests one actual mechanical operation, 100 refuses publication,
-and 0 publishes only the existing writer's result after COMMIT, finalization
-and connection close. The provider host checks request scope and transports
+Status 198 requests one actual mechanical operation; 100 refuses publication
+before the COMMIT step is requested (or on terminal reuse). Status 106 marks
+an unconfirmed outcome after issuance of the physical SQLite COMMIT step.
+Status 0 publishes only the existing result after acknowledged COMMIT,
+finalization and connection close. The provider host checks request scope and transports
 actual operation results. It does not decide path types or grant admission.
 
 ## Transaction behavior
@@ -63,6 +65,14 @@ directory boundary. It keeps the prior writer's bounded fixture sizes and
 authority-free proposal boundary; finality, application-root recomputation,
 full-size snapshot custody and production Node transaction integration remain
 separate requirements.
+
+The native wrapper latches dispatch when it emits the COMMIT STEP request
+(phase 16, provider operation 7), not when it prepares COMMIT. From that point
+a short, unsuccessful or absent continuation acknowledgement cannot safely
+classify a write as rolled back. The 106 result contains no publication and
+does not authorize retry. A caller that never receives a continuation result
+must likewise not assume rollback. The original path or transaction semantics
+and native write algorithm are not changed. No production caller is switched.
 
 ## Qualification
 
@@ -96,3 +106,12 @@ Set `HIA_CHECKED_WRITE_EVIDENCE` to a new absolute directory to retain original
 calls, complete native observations, artifact identities, provider provenance
 and the final count/elapsed report. A failed test never writes a PASS report.
 Retained development evidence does not substitute for the candidate's own CI.
+
+The original cold-observer test additionally runs
+`python3 -B -m unittest hia.tests.test_state_import_sqlite_commit_ack -v`.
+Both native backends apply a real three-row mixed delta on separate disposable
+journals. The host delivers a one-byte-short response after a real COMMIT
+prepare, step, finalization or CLOSE. Only the prepare cut leaves the original
+predecessor. The later cuts publish nothing while the independent original
+Rust cold reopen observes the same complete successor as an ordinary success.
+Each terminal continuation refuses reuse without publishing again.

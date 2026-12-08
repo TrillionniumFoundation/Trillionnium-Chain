@@ -93,13 +93,66 @@ block open_retained(cw_fs:mutbuf)
   ret(cw_issued)
 block allowed_write(cw_ar:readbuf,cw_as:mutbuf,cw_aw:mutbuf,cw_ag:u64)
   cw_allowed:u64 = const() {"value":2}
-  cw_can_write:bool = compare.eq(cw_ag,cw_allowed)
-  branch cw_can_write writer(cw_ar,cw_as,cw_aw) reject(cw_as)
-block writer(cw_wr:readbuf,cw_ws:mutbuf,cw_ww:mutbuf)
+  cw_at_commit:u64 = const() {"value":5}
+  cw_precommit:bool = compare.eq(cw_ag,cw_allowed)
+  cw_after_dispatch:bool = compare.eq(cw_ag,cw_at_commit)
+  branch cw_precommit writer(cw_ar,cw_as,cw_aw,cw_after_dispatch) resume_late(cw_ar,cw_as,cw_aw,cw_after_dispatch)
+block resume_late(cw_lr:readbuf,cw_ls:mutbuf,cw_lw:mutbuf,cw_latched:bool)
+  cw_lp_at:u64 = const() {"value":0}
+  cw_lo_at:u64 = const() {"value":8}
+  cw_lp:u64 = call(cw_ls,cw_lp_at) {"function":"cp_get"}
+  cw_lo:u64 = call(cw_ls,cw_lo_at) {"function":"cp_get"}
+  cw_p16:u64 = const() {"value":16}
+  cw_p17:u64 = const() {"value":17}
+  cw_p18:u64 = const() {"value":18}
+  cw_op7:u64 = const() {"value":7}
+  cw_op9:u64 = const() {"value":9}
+  cw_op3:u64 = const() {"value":3}
+  cw_step_phase:bool = compare.eq(cw_lp,cw_p16)
+  cw_step_operation:bool = compare.eq(cw_lo,cw_op7)
+  cw_step_expected:bool = bool.and(cw_step_phase,cw_step_operation)
+  cw_finalize_phase:bool = compare.eq(cw_lp,cw_p17)
+  cw_finalize_operation:bool = compare.eq(cw_lo,cw_op9)
+  cw_finalize_expected:bool = bool.and(cw_finalize_phase,cw_finalize_operation)
+  cw_close_phase:bool = compare.eq(cw_lp,cw_p18)
+  cw_close_operation:bool = compare.eq(cw_lo,cw_op3)
+  cw_close_expected:bool = bool.and(cw_close_phase,cw_close_operation)
+  cw_step_or_finalize:bool = bool.or(cw_step_expected,cw_finalize_expected)
+  cw_late_expected:bool = bool.or(cw_step_or_finalize,cw_close_expected)
+  cw_resume_expected:bool = bool.and(cw_latched,cw_late_expected)
+  branch cw_resume_expected writer(cw_lr,cw_ls,cw_lw,cw_latched) reject(cw_ls)
+block writer(cw_wr:readbuf,cw_ws:mutbuf,cw_ww:mutbuf,cw_uncertain:bool)
   cw_write_status:u32 = call(cw_wr,cw_ws,cw_ww) {"function":"ew_write"}
   cw_write_pending:u32 = const() {"value":198}
   cw_write_more:bool = compare.eq(cw_write_status,cw_write_pending)
-  branch cw_write_more return_code(cw_write_status) terminal(cw_ws,cw_write_status)
+  branch cw_write_more pending_writer(cw_ws,cw_write_status) writer_finished(cw_ws,cw_write_status,cw_uncertain)
+block pending_writer(cw_pws:mutbuf,cw_pcode:u32)
+  cw_phase_index:u64 = const() {"value":0}
+  cw_operation_index:u64 = const() {"value":8}
+  cw_next_phase:u64 = call(cw_pws,cw_phase_index) {"function":"cp_get"}
+  cw_next_operation:u64 = call(cw_pws,cw_operation_index) {"function":"cp_get"}
+  cw_commit_phase:u64 = const() {"value":16}
+  cw_step_op:u64 = const() {"value":7}
+  cw_at_phase:bool = compare.eq(cw_next_phase,cw_commit_phase)
+  cw_is_step:bool = compare.eq(cw_next_operation,cw_step_op)
+  cw_issues_commit:bool = bool.and(cw_at_phase,cw_is_step)
+  branch cw_issues_commit commit_dispatched(cw_pws,cw_pcode) return_code(cw_pcode)
+block commit_dispatched(cw_cds:mutbuf,cw_cdcode:u32)
+  cw_commit_latch_at:u64 = const() {"value":224}
+  cw_commit_latch:u64 = const() {"value":5}
+  cw_commit_latched:u64 = call(cw_cds,cw_commit_latch_at,cw_commit_latch) {"function":"cp_put"}
+  ret(cw_cdcode)
+block writer_finished(cw_wfs:mutbuf,cw_wfcode:u32,cw_wfunk:bool)
+  cw_success_code:u32 = const() {"value":0}
+  cw_failed:bool = compare.ne(cw_wfcode,cw_success_code)
+  cw_ambiguous:bool = bool.and(cw_failed,cw_wfunk)
+  branch cw_ambiguous ambiguous(cw_wfs) terminal(cw_wfs,cw_wfcode)
+block ambiguous(cw_abs:mutbuf)
+  cw_no_result_at:u64 = const() {"value":24}
+  cw_no_result:u64 = const() {"value":0}
+  cw_result_cleared:u64 = call(cw_abs,cw_no_result_at,cw_no_result) {"function":"cp_put"}
+  cw_uncertain_code:u32 = const() {"value":106}
+  jump terminal(cw_abs,cw_uncertain_code)
 block terminal(cw_ts:mutbuf,cw_tcode:u32)
   cw_terminal_at:u64 = const() {"value":224}
   cw_terminal:u64 = const() {"value":3}

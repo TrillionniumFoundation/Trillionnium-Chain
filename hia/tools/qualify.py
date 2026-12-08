@@ -241,6 +241,7 @@ def sources():
               ROOT / "hia/platform/release_finality_availability_shadow/exports.map"]
     paths += [ROOT / "hia/src/node/REORG_PUBLICATION_EVENTS.md"]
     paths += [ROOT / "hia/src/node/REORG_PUBLICATION_FENCE.md"]
+    paths += [ROOT / "hia/platform/state_import_sqlite/CHECKED_WRITE.md"]
     paths += [ROOT / "hia/tests/REORG_PUBLICATION_EVENTS_LIVE.md"]
     # Work profile docs are tied to the immutable original schedule and PoN hash inputs below.
     # The complete original M02 module is actually compiled by the independent
