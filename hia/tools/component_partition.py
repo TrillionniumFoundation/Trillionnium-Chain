@@ -37,10 +37,11 @@ LATE_SETTLEMENT_PLAN = "split-late-settlement-margin-v1"
 DA_CELL_CONTENT_PLAN = "split-da-cell-content-margin-v1"
 SQLITE_HELD_NODE_PLAN = "split-sqlite-held-node-margin-v1"
 RUNTIME_MARGIN_PLAN = "split-checkpoint-model-history-margin-v1"
+FINALITY_MARGIN_PLAN = "split-release-finality-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
          RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN,
-         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN)
+         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -98,6 +99,25 @@ RUNTIME_MARGIN_MOVES = (
 RUNTIME_MARGIN_SHARDS = (*SQLITE_HELD_NODE_SHARDS, *(new for new, _ in RUNTIME_MARGIN_MOVES))
 RUNTIME_MARGIN_GROUPS = (*RUNTIME_MARGIN_SHARDS, *SPLIT_GROUPS[1:])
 RUNTIME_MARGIN_SCHEMA = "trnm.hia.component-test-partition.v20"
+FINALITY_VALUE_SHARD = "general-release-finality-values"
+FINALITY_OWNER_SHARD = "general-release-finality-owners"
+FINALITY_RAW_SHARD = "general-release-finality-raw"
+FINALITY_RECEIVERS = (FINALITY_VALUE_SHARD, FINALITY_OWNER_SHARD, FINALITY_RAW_SHARD)
+FINALITY_MARGIN_SHARDS = (*RUNTIME_MARGIN_SHARDS, *FINALITY_RECEIVERS)
+FINALITY_MARGIN_GROUPS = (*FINALITY_MARGIN_SHARDS, *SPLIT_GROUPS[1:])
+FINALITY_MARGIN_SCHEMA = "trnm.hia.component-test-partition.v21"
+FINALITY_MODULE_PREFIX = "test_release_finality_"
+# The former B40 producer reached 1200s before completing finality. Keep
+# complete modules together and isolate the expensive B60 full raw test
+# with its raw family rather than adding it to either legacy finality lane.
+FINALITY_OWNER_MODULES = frozenset((
+    "availability_order", "files", "linked_shadow", "load_exact", "load_order",
+    "load_precedence", "native_orchestration", "node_public", "pair",
+    "phase_assemble", "public_result", "semantic_refusal",
+))
+FINALITY_RAW_MODULES = frozenset((
+    "public_raw_order", "raw_capacity", "raw_capsule", "raw_pipeline", "raw_prepare",
+))
 PLAN_TRACKED_PREFIX = "# HIA component coverage plan:"
 PLAN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SPLIT_PLAN}"
 GENERAL_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {GENERAL_PLAN}"
@@ -114,6 +134,7 @@ LATE_SETTLEMENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {LATE_SETTLEMENT_PLAN}"
 DA_CELL_CONTENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_CELL_CONTENT_PLAN}"
 SQLITE_HELD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_HELD_NODE_PLAN}"
 RUNTIME_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RUNTIME_MARGIN_PLAN}"
+FINALITY_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {FINALITY_MARGIN_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -257,7 +278,7 @@ def groups_for(plan):
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
             MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
             DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS,
-            RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS}[plan]
+            RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -271,7 +292,7 @@ def source_plan(root):
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
                    [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE],
-                   [RUNTIME_MARGIN_TRACKED_LINE]),
+                   [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -287,7 +308,8 @@ def source_plan(root):
             (LATE_SETTLEMENT_TRACKED_LINE,): LATE_SETTLEMENT_PLAN,
             (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN,
             (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN,
-            (RUNTIME_MARGIN_TRACKED_LINE,): RUNTIME_MARGIN_PLAN}[tuple(lines)]
+            (RUNTIME_MARGIN_TRACKED_LINE,): RUNTIME_MARGIN_PLAN,
+            (FINALITY_MARGIN_TRACKED_LINE,): FINALITY_MARGIN_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -331,6 +353,16 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == FINALITY_MARGIN_PLAN:
+        previous = group_for(identifier, RUNTIME_MARGIN_PLAN)
+        if previous != RELEASE_SQLITE_SHARD or not module.startswith(FINALITY_MODULE_PREFIX):
+            return previous
+        family = module.removeprefix(FINALITY_MODULE_PREFIX)
+        if family in FINALITY_RAW_MODULES:
+            return FINALITY_RAW_SHARD
+        if family in FINALITY_OWNER_MODULES:
+            return FINALITY_OWNER_SHARD
+        return FINALITY_VALUE_SHARD
     if plan == RUNTIME_MARGIN_PLAN:
         previous = group_for(identifier, SQLITE_HELD_NODE_PLAN)
         if previous == "general-state-import" and module == DERIVE_OWNER_MODULE:
@@ -442,7 +474,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        LATE_SETTLEMENT_PLAN: LATE_SETTLEMENT_SCHEMA,
                        DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA,
                        SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
-                       RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA}[plan],
+                       RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA,
+                       FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

@@ -91,6 +91,11 @@ RUNTIME_MARGIN_IDS = SQLITE_HELD_IDS + [
     "hia.tests.test_node_history_persistent_full_owner.Example.test_original",
     DERIVE_OWNER_ID,
 ]
+FINALITY_MARGIN_IDS = RUNTIME_MARGIN_IDS + [
+    "hia.tests.test_release_finality_certificate.Example.test_whole_original",
+    "hia.tests.test_release_finality_files.Example.test_whole_original",
+    "hia.tests.test_release_finality_public_raw_order.Example.test_whole_original",
+]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
                  part.STATE_IMPORT_PLAN: STATE_IMPORT_IDS, part.DA_PLAN: DA_IDS,
@@ -102,7 +107,8 @@ PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.LATE_SETTLEMENT_PLAN: MARGIN_IDS,
                  part.DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_IDS,
                  part.SQLITE_HELD_NODE_PLAN: SQLITE_HELD_IDS,
-                 part.RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_IDS}
+                 part.RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_IDS,
+                 part.FINALITY_MARGIN_PLAN: FINALITY_MARGIN_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -378,7 +384,7 @@ class ComponentPartitions(unittest.TestCase):
         jobs = {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
                 for index, match in enumerate(headers)}
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.RUNTIME_MARGIN_GROUPS}
+                    for group in part.FINALITY_MARGIN_GROUPS}
         for group, name in expected.items():
             job = jobs[name]
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
@@ -601,14 +607,22 @@ class ComponentPartitions(unittest.TestCase):
         reader = jobs["native-components-readback"]
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(len(needs), 28)
-        self.assertIn(" --partition-plan split-checkpoint-model-history-margin-v1 ", reader)
-        self.assertEqual(part.source_plan(root), part.RUNTIME_MARGIN_PLAN)
+        self.assertEqual(len(needs), 31)
+        self.assertIn(" --partition-plan " + part.FINALITY_MARGIN_PLAN + " ", reader)
+        self.assertEqual(part.source_plan(root), part.FINALITY_MARGIN_PLAN)
+        for receiver in part.FINALITY_RECEIVERS:
+            execute = "      - name: Execute every assigned native HIA and independent reference case\n"
+            cached = execute + (
+                "        env:\n"
+                "          TRNM_HIA_RELEASE_FINALITY_CARGO_TARGET: ${{ runner.temp }}/original-release-finality-target\n"
+            )
+            self.assertEqual(release_sqlite.replace(part.RELEASE_SQLITE_SHARD, receiver).replace(execute, cached),
+                             jobs[expected[receiver]])
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
                            part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
                            part.HEAVY_COMPONENT_PLAN, part.TENSOR_READBACK_PLAN, part.REPEAT_TIMEOUT_PLAN,
                            part.RELEASE_SQLITE_PLAN, part.MARGIN_PLAN, part.LATE_SETTLEMENT_PLAN,
-                           part.DA_CELL_CONTENT_PLAN, part.SQLITE_HELD_NODE_PLAN):
+                           part.DA_CELL_CONTENT_PLAN, part.SQLITE_HELD_NODE_PLAN, part.RUNTIME_MARGIN_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -828,11 +842,44 @@ class ComponentPartitions(unittest.TestCase):
         old[held] = [SQLITE_HELD_ID]
         self.assertEqual(new, old)
 
+    def test_live_finality_margin_moves_all_and_only_whole_finality_modules(self):
+        root = Path(__file__).resolve().parents[2]
+        ids = [case.id() for case in part.flatten(unittest.defaultTestLoader.discover(
+            str(root / "hia/tests"), pattern="test_*.py", top_level_dir=str(root)))]
+        prior, plan = part.RUNTIME_MARGIN_PLAN, part.source_bound_plan(root, part.FINALITY_MARGIN_PLAN)
+        before = {g: part.descriptor(ids, g, prior)["selected_tests"] for g in part.groups_for(prior)}
+        after = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.groups_for(plan)}
+        donor = part.RELEASE_SQLITE_SHARD
+        expected = {case for case in ids if case.split(".")[2].startswith(part.FINALITY_MODULE_PREFIX)}
+        self.assertGreaterEqual(len(expected), 40)
+        self.assertTrue(expected <= set(before[donor]))
+        moved = [case for receiver in part.FINALITY_RECEIVERS for case in after[receiver]]
+        self.assertEqual(set(moved), expected)
+        self.assertEqual(len(moved), len(expected))
+        before[donor] = sorted(set(before[donor]) - expected)
+        self.assertTrue(any(".test_sqlite_" in case for case in before[donor]))
+        self.assertTrue(any(".test_release_pq_" in case for case in before[donor]))
+        self.assertEqual({g: after[g] for g in before}, before)
+        self.assertEqual(sorted(case for cases in after.values() for case in cases), sorted(ids))
+        grouped = {}
+        for receiver in part.FINALITY_RECEIVERS:
+            self.assertTrue(after[receiver])
+            self.assertEqual(ci.qualify.rust_oracle_names(receiver), ci.qualify.RUST_ORACLES)
+            self.assertNotIn(receiver, part.SHA_WORD_GROUPS)
+            for case in after[receiver]:
+                module = case.split(".")[2].removeprefix(part.FINALITY_MODULE_PREFIX)
+                self.assertEqual(grouped.setdefault(module, receiver), receiver)
+        self.assertEqual({m for m, g in grouped.items() if g == part.FINALITY_OWNER_SHARD},
+                         part.FINALITY_OWNER_MODULES)
+        self.assertEqual({m for m, g in grouped.items() if g == part.FINALITY_RAW_SHARD},
+                         part.FINALITY_RAW_MODULES)
+        self.assertEqual(grouped["public_raw_order"], part.FINALITY_RAW_SHARD)
+
     def test_runtime_margin_moves_only_complete_measured_modules(self):
         root = Path(__file__).resolve().parents[2]
         ids = [case.id() for case in part.flatten(unittest.defaultTestLoader.discover(
             str(root / "hia/tests"), pattern="test_*.py", top_level_dir=str(root)))]
-        plan = part.source_bound_plan(root, part.RUNTIME_MARGIN_PLAN)
+        plan = part.RUNTIME_MARGIN_PLAN
         prior = part.SQLITE_HELD_NODE_PLAN
         before = {g: part.descriptor(ids, g, prior)["selected_tests"] for g in part.groups_for(prior)}
         after = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.groups_for(plan)}
@@ -1921,6 +1968,44 @@ class ComponentReadback(unittest.TestCase):
                 for status in ("cancelled", "failure", "skipped", ""):
                     with self.assertRaisesRegex(ValueError, "must succeed: " + group):
                         ci.validate_job_results({**statuses, key: status}, plan)
+
+    def test_finality_margin_requires_every_same_run_producer_and_current_plan(self):
+        plan, old = part.FINALITY_MARGIN_PLAN, part.RUNTIME_MARGIN_PLAN
+        groups = part.groups_for(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = {g: self.make_bundle(root / "current", g, plan) for g in groups}
+
+            def verify(bundles):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, FINALITY_MARGIN_IDS,
+                                     COMPILER, "f" * 40, plan)
+
+            self.assertEqual(verify(paths)["schema"], ci.FINALITY_MARGIN_SCHEMA)
+            donor = part.RELEASE_SQLITE_SHARD
+            historical = self.make_bundle(root / "prior", donor, old)
+            with self.assertRaises(ValueError):
+                verify({**paths, donor: historical})
+            statuses = {"TRNM_COMPONENT_" + g.upper().replace("-", "_") + "_RESULT": "success"
+                        for g in groups}
+            ci.validate_job_results(statuses, plan)
+            for group in (donor, *part.FINALITY_RECEIVERS):
+                with self.subTest(group=group):
+                    alternate = self.make_bundle(root / ("alternate-" + group), group, plan)
+                    report = alternate / "hia-observations/qualification.json"
+                    value = json.loads(report.read_text())
+                    value["lineage"]["attempt"] += 1
+                    report.write_text(json.dumps(value))
+                    other = part.FINALITY_RAW_SHARD if group == donor else donor
+                    for bad in ({g: p for g, p in paths.items() if g != group},
+                                {**paths, group: alternate}, {**paths, group: paths[other]}):
+                        with self.assertRaises(ValueError):
+                            verify(bad)
+                    key = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+                    for status in (None, "cancelled", "failure", "skipped"):
+                        modified = {**statuses, key: status} if status else {
+                            k: value for k, value in statuses.items() if k != key}
+                        with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                            ci.validate_job_results(modified, plan)
 
     def test_runtime_margin_requires_all_donors_receivers_and_exact_attempt(self):
         plan = part.RUNTIME_MARGIN_PLAN
