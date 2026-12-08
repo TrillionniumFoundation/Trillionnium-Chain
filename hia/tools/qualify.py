@@ -148,6 +148,8 @@ def sources():
         "hia/src/model/HELD_PREDICTION_SCORE_FRAME.md",
         "hia/src/model/CCT_ORDINARY_INPUT_READER.md",
         "hia/src/model/HELD_FIXED_DATASET_VALUE.md",
+        "hia/src/model/HELD_UPGRADE_NET_PREREQUISITE.md",
+        "formal/pon-nakamoto-v1/upgrade_policy.py",
         "formal/pon-nakamoto-v1/strict_signature.py",
         "formal/pon-nakamoto-v1/work_oracle.py",
         "formal/pon-nakamoto-v1/bounded_process.py",

@@ -5882,6 +5882,16 @@
       "tests": [
         "hia/tests/test_held_fixed_dataset_value.py"
       ]
+    },
+    {
+      "id": "model/held-upgrade-net-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Exactly compare pre-receipt net per-control sums and strict margins against original formal UpgradePolicy using actual held candidate and four control predictions compared with locked Rust and all-in test cost buckets. No live cost witness, e-value, authority receipt, Adopt/NoUpdate, or allowance award.",
+      "source": "hia/src/model/held_upgrade_net_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_upgrade_net_prerequisite.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6483,7 +6493,8 @@
         "transport/pq-tpq1-header",
         "model/held-prediction-score-frame",
         "model/cct-ordinary-input-reader",
-        "model/held-fixed-dataset-value"
+        "model/held-fixed-dataset-value",
+        "model/held-upgrade-net-prerequisite"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
