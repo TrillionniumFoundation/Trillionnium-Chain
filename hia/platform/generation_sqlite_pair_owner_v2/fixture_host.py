@@ -1,4 +1,5 @@
 """Invoke the one opaque native owner only on a disposable private fixture."""
+from contextlib import ExitStack
 import ctypes
 import json
 import os
@@ -39,7 +40,17 @@ def main():
     capacity = message.get("capacity", 64)
     if type(capacity) is not int or not 0 <= capacity <= 64:
         raise ValueError("Invalid private output capacity")
-    with sealed_library(*message["image"]) as image:
+    with ExitStack() as stack:
+        if message.get("observe_custody") is True:
+            if "TRNM_GHO_CUSTODY_TRACE_FD" not in os.environ:
+                raise ValueError("Private custody trace file is not wired")
+            anchor = os.open(database, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC)
+            stack.callback(os.close, anchor)
+            os.environ["TRNM_GHO_CUSTODY_ANCHOR"] = str(anchor)
+            os.environ["TRNM_GHO_CUSTODY_PATH"] = os.fsdecode(path)
+            for key in ("TRNM_GHO_CUSTODY_ANCHOR", "TRNM_GHO_CUSTODY_PATH"):
+                stack.callback(os.environ.pop, key, None)
+        image = stack.enter_context(sealed_library(*message["image"]))
         entry = bind(image, ENTRY, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_uint64,
                      ctypes.c_void_p, ctypes.c_uint64)
         status = entry(incoming, len(raw), outgoing, capacity)

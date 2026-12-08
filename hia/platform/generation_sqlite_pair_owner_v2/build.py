@@ -59,11 +59,13 @@ def pair_transport(raw):
 class LinkedOwner:
     """Test artifact only; opaque invocation has no externally writable state."""
 
-    def __init__(self, backend, provider, *, observed=False, output=None):
+    def __init__(self, backend, provider, *, observed=False, output=None, custody_fixture=False):
         pinned_toolchain()
         from hepta.object_symbols import inspect_object_symbols
 
         need(backend in ("direct", "selfhost") and type(observed) is bool, "Unknown native profile")
+        need(type(custody_fixture) is bool and (not custody_fixture or observed),
+             "Custody must be an explicitly observed private artifact")
         provider = Path(provider).absolute()
         provenance = Reader()
         check_provider(provenance.read, provider, ROOT)
@@ -72,6 +74,9 @@ class LinkedOwner:
             inputs[path] = path.read_bytes()
         if observed:
             inputs[OBSERVER] = (OBSERVER).read_bytes()
+        if custody_fixture:
+            for source in (HERE / "custody_observer.c", HERE / "custody_link.py"):
+                inputs[source] = source.read_bytes()
         self._temporary = (tempfile.TemporaryDirectory(prefix="m12-owner-link-")
                            if output is None else None)
         out = Path(self._temporary.name) if self._temporary else Path(output).absolute()
@@ -145,17 +150,54 @@ class LinkedOwner:
                  "Mechanical carrier imports/exports differ")
             objects.insert(0, carrier)
             if observed:
+                observer_source = OBSERVER
+                if custody_fixture:
+                    observer_source = out / "observer-instrumented.c"
+                    original = inputs[OBSERVER]
+                    at = b"    uint64_t code = 0;"
+                    need(original.count(at) == 1, "Original observer boundary changed")
+                    prefix = (b"#include <stdint.h>\n"
+                              b"extern void trnm_pair_custody_observe(uint64_t,uint64_t,uint64_t,"
+                              b"uint64_t,const unsigned char *);\n")
+                    need(original.count(b"#include <stdint.h>\n") == 1, "Original observer include changed")
+                    observer_source.write_bytes(original.replace(b"#include <stdint.h>\n", prefix).replace(
+                        at, b"    trnm_pair_custody_observe(action,phase,op,size,response);\n"+at))
                 observer = out / "observer.o"
-                command([*common, "-c", OBSERVER, "-o", observer])
+                command([*common, "-c", observer_source, "-o", observer])
                 symbols = inspect_object_symbols(observer.read_bytes(), "ELF64", 62)
                 need(symbols["defined"] == {"trnm_generation_owner_v3_observe"} and
                      symbols["undefined"] <= {"getenv", "strtoul", "kill", "getpid", "_exit",
-                                              "read", "write", "__errno_location"}, "Observer has foreign effects")
+                                              "read", "write", "__errno_location"} |
+                                           ({"trnm_pair_custody_observe"} if custody_fixture else set()),
+                     "Observer has foreign effects")
                 objects.append(observer)
             provider_objects = [provider / (name + ".o") for name in ("sqlite", "witness", "provider")]
             for path in provider_objects:
                 original = provenance.read(str(path))
                 inputs[path] = original
+            if custody_fixture:
+                from hia.platform.generation_sqlite_pair_owner_v2.custody_link import promote
+                from hia.platform.task_kernel.build_provider import HEADER
+
+                report = json.loads((provider / "build.json").read_text())
+                headers = [Path(path) for path, pin in report["source_before"].items()
+                           if Path(path).name == "sqlite3.h" and pin["sha256"] == HEADER]
+                need(len(headers) == 1, "Missing pinned private SQLite header")
+                header = headers[0]
+                value = provenance.read(str(header))
+                need(sha(value) == HEADER, "Private SQLite header changed")
+                inputs[header] = value
+                custody = out / "custody-observer.o"
+                command([*common, "-I", header.parent, "-c", HERE / "custody_observer.c", "-o", custody])
+                syms = inspect_object_symbols(custody.read_bytes(), "ELF64", 62)
+                need(syms["defined"] == {"trnm_pair_custody_observe"} and syms["undefined"] <= {
+                    "sqlite3_file_control", "sqlite3_vfs_find", "trnm_io_witness_layout", "posixIoMethods",
+                    "getenv", "fstat", "open", "close", "write", "_GLOBAL_OFFSET_TABLE_",
+                }, "Private custody observer has foreign effects")
+                promoted = out / "sqlite-custody.o"
+                promote(tools["objcopy"], command, provider_objects[0], promoted)
+                provider_objects[0] = promoted
+                objects.append(custody)
             command([tools["cc"], "-shared", "-Wl,-z,defs,-z,relro,-z,now,-z,noexecstack,--build-id=none,--gc-sections,--no-relax",
                      "-Wl,--version-script=" + str(HERE / "exports.map"), *objects,
                      *provider_objects, "-lm", "-ldl", "-lpthread", "-o", self.library])
@@ -171,6 +213,8 @@ class LinkedOwner:
                  "Platform build tool changed")
             bind_sources()
             self.artifact_sha256 = sha(image)
+            if custody_fixture:
+                self.receipt["observational_custody_fixture"] = True
             self.receipt.update(status="PASS", artifact_sha256=self.artifact_sha256, units=units,
                                 public_exports=[ENTRY], tools=tool_hashes,
                                 sources={str(path): sha(data) for path, data in inputs.items()},

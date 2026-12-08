@@ -45,3 +45,33 @@ v4 scan and v3 append leaf still run from their frozen sources. This artifact
 is a bounded test/qualification profile, not production integration, a new
 database initializer, or a replacement for arbitrary public make/replay
 closures. It does not imply Rust retirement or Node cutover readiness.
+
+## Observed transaction custody (disposable qualification only)
+
+An opt-in observed build samples B63 main-file identity on the actual
+write-capable pair-owner connection. The disposable host acquires an
+independent no-follow O_PATH anchor before the native invocation and retains
+it until return or process exit. The observer captures the actual SQLite
+handle returned by the existing provider OPEN. It samples after each INSERT
+prepare (before that INSERT executes), after the writer COMMIT prepare
+(before the COMMIT step), and after the actual COMMIT step. Each sample is
+the anchor, actual Unix descriptor, and fresh named entry device/inode
+pair. The existing HIA custody leaf judges the raw samples separately.
+
+The opt-in observer does not edit any provider request/reply or act on a
+sample. The stock linked provider and HIA owner remain unchanged. The
+qualification build makes SQLite's private Unix POSIX methods symbol
+link-visible only to this additional observer; it verifies all allocated
+section bytes and normalized relocations are unchanged and still verifies
+the exact linked provider/SQLite instruction routes. The methods symbol
+and VFS pointer must match before the stock pinned ABI witness offsets are
+used. No additional export is admitted.
+
+Cutting after the actual COMMIT **prepare**, after both INSERT/CAS operations,
+preserves the old journal on unchanged Rust cold reopen. Cutting after the
+actual COMMIT **step** preserves the complete pair. An uninterrupted run
+also must close and publish the exact Rust final head. The observations
+identify the sampled main file and are not atomic pathname fencing, not
+sidecar or mount custody, not an authorization gate or a claim about
+replacement during write or power loss. The observer and its environment
+inputs are absent from the non-observed artifact.
