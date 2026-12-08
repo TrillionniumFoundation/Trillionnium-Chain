@@ -144,6 +144,8 @@ def sources():
         "formal/pon-nakamoto-v1/contract_wire.py",
         "formal/pon-nakamoto-v1/evaluation.py",
         "hia/src/model/PAIRED_EVALUATION_SCORE.md",
+        "hia/src/model/HELD_PREDICTION_SCORE_FRAME.md",
+        "trillionnium/crates/trnm-crypto-primitives/src/pon_routed_int257_grouped.rs",
         "hia/src/model/HELD_CALIBRATION_SELECT.md",
         "hia/src/model/CALIBRATED_PAIRED_EVALUATION.md",
         "hia/src/state/CELL_SCALAR_PRODUCTS.md",

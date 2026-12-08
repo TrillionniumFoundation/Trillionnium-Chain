@@ -64,11 +64,15 @@ SUITES = {
         "test_pq_outer_envelope.PqOuterEnvelopeTests.test_original_decoder_and_native_output_contract",
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
+    "model": (
+        "test_cell_train_held_paired_score.CellTrainHeldPairedScore.test_handoff_refuses_wrong_prediction_or_shape_without_writing",
+        "test_cell_train_held_paired_score.CellTrainHeldPairedScore.test_independently_assessed_stock_predictions_from_genuine_trained_model",
+    ),
     "node": (
         "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
     ),
 }
-CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200, "pq-transport": 120}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200, "pq-transport": 120, "model": 600}
 CHILD = r"""
 import sys
 import unittest
