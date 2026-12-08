@@ -358,6 +358,10 @@ def sources():
         "hia/src/release_bundle/CONTENT_CLAIM_FRAME.md",
         "hia/src/release_bundle/RAW_ARTIFACT_SHA256.md",
         "hia/src/release_bundle/SHA512_TRANSCRIPT_BOOTSTRAP.md")]
+    paths += [ROOT / "hia/src/transport/PQ_OUTER_ENVELOPE.md",
+              ROOT / "trillionnium/crates/trnm-pon-node/src/ingress/pq_network.rs",
+              ROOT / "trillionnium/crates/trnm-protocol/src/pq_frame.rs",
+              ROOT / "trillionnium/crates/trnm-protocol/src/pq_legacy_profile.rs"]
     # The genuine original M12 Store uses frozen trust bytes from this corpus.
     # Its owning Rust crates are bound above and the adapter under hia/tests.
     paths.append(ROOT / "hia/platform/service_settlement/qualification/fixtures.json.xz")

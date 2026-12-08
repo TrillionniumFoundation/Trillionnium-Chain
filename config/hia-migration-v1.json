@@ -5818,6 +5818,16 @@
         "hia/tests/rust_release_finality_availability_votes_order_reference.rs",
         "hia/tests/test_release_finality_availability_votes_order.py"
       ]
+    },
+    {
+      "id": "transport/pq-outer-envelope",
+      "node_integration_complete": false,
+      "scope": "Native structural PNQ2/PNP2 PQ envelope parsing in original wire gate order with actual retained Rust comparison. Exposes borrowed extent only, without cryptography, trusted peer selection, TLS, network ownership or production authorization.",
+      "source": "hia/src/transport/pq_outer_envelope.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_pq_outer_envelope.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6410,7 +6420,8 @@
         "consensus/release-finality-statement-order",
         "consensus/release-finality-availability-header-order",
         "consensus/release-finality-availability-first-vote",
-        "consensus/release-finality-availability-votes-order"
+        "consensus/release-finality-availability-votes-order",
+        "transport/pq-outer-envelope"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
