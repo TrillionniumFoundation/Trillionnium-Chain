@@ -5741,6 +5741,17 @@
         "hia/tests/rust_reorg_publication_events_live.rs",
         "hia/tests/reorg_publication_events_worker.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-context-order",
+      "node_integration_complete": false,
+      "scope": "One HIA invocation keeps original canonical document, complete committee and trusted-context rejection order, computes the original domain hash from admitted bytes, binds profile/genesis/epoch/committee then parses height and parent values. Actual original Rust differential on both backends. No raw bundle statement, witness phases or production Node qualification.",
+      "source": "hia/src/consensus/release_finality_context_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_context_order_reference.rs",
+        "hia/tests/test_release_finality_context_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6326,7 +6337,8 @@
         "consensus/release-finality-value-exact",
         "consensus/release-finality-committee-header-order",
         "consensus/release-finality-committee-roster-order",
-        "node/reorg-publication-fence"
+        "node/reorg-publication-fence",
+        "consensus/release-finality-context-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
