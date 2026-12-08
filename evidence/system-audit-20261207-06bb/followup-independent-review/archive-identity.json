@@ -1,0 +1,12 @@
+{
+  "schema": "trnm-historical-review-packet-container-v1",
+  "archive": "original-review-packet.tar.gz",
+  "bytes": 1444247,
+  "sha256": "c165d96bf330ebfcdaf716b74fe6c3cf43ed31639a364a5f71e13dc5f319afe3",
+  "original_manifest": "review-manifest-v2.json",
+  "original_manifest_sha256": "02467252e8e16a6e69b041fbaf4f058e7c6cebc5c86ec615175961229cd6dc97",
+  "all_original_files_verified_in_archive": 291,
+  "archived_partial_projection_files": 242,
+  "reason": "Historical replay source projections are intentionally partial. Their verbatim Markdown relative links require the original checkout context. Keep all original bytes in the verified archive rather than presenting partial snapshots as live repository documentation.",
+  "original_review_files_or_findings_changed": false
+}

@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "sources": [
+        {
+          "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+          "bytes": 15173,
+          "sha256": "e017968bf65b9f47605b9235a17f56b61c3c5c7a7e6a888528b1e9aa58b89d3c"
+        },
+        {
+          "commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+          "bytes": 15730,
+          "sha256": "064110049d278b0aeded402590cdcd9e54b8ae0b400952caef939c033726328a"
+        },
+        {
+          "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+          "bytes": 15730,
+          "sha256": "064110049d278b0aeded402590cdcd9e54b8ae0b400952caef939c033726328a"
+        }
+      ],
+      "main_to_bt_diff": "diff --git a/trillionnium/crates/trnm-data-availability/src/cell.rs b/trillionnium/crates/trnm-data-availability/src/cell.rs\nindex 5dfe1c4f..7f951320 100644\n--- a/trillionnium/crates/trnm-data-availability/src/cell.rs\n+++ b/trillionnium/crates/trnm-data-availability/src/cell.rs\n@@ -76,15 +76,23 @@ pub use bep52_peer::{\n     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,\n     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,\n };\n+pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};\n+pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};\n pub use bep52_storage::{\n-    fetch_cell_bep52_storage_v2, CellBep52LeafLocationV2, CellBep52LeafProofV2,\n-    CellBep52StorageAssemblerV2, CellBep52StorageBindingV2, CellBep52StorageFetchReportV2,\n-    CellBep52StorageSeedV2, CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2,\n-    CELL_BEP52_STORAGE_PEER_PROFILE_V2, CELL_BEP52_STORAGE_PROFILE_V2,\n-    MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,\n+    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,\n+    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,\n+};\n+pub use bep52_storage::{\n+    fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,\n+    CellBep52LeafProofV2, CellBep52StorageAssemblerV2, CellBep52StorageBindingV2,\n+    CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,\n+    CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2, CELL_BEP52_STORAGE_PEER_PROFILE_V2,\n+    CELL_BEP52_STORAGE_PROFILE_V2, MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2,\n+    MAX_CELL_BEP52_REQUEST_WINDOW_V1, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,\n     MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2, MAX_CELL_BEP52_STORAGE_METAINFO_BYTES_V2,\n     MAX_CELL_BEP52_STORAGE_PIECES_V2,\n };\n+pub use bep52_storage::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};\n pub use cache_budget::{CellCacheConfigV4, CellCacheUsageV2};\n pub use closure::{\n     CellClosureFileV1, CellFileRoleV1, CellLoaderContextV1, CellReleaseClosureV1,\n",
+      "bt_to_candidate_diff": ""
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "sources": [
+        {
+          "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+          "bytes": 37947,
+          "sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+        },
+        {
+          "commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+          "bytes": 38498,
+          "sha256": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+        },
+        {
+          "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+          "bytes": 38498,
+          "sha256": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+        }
+      ],
+      "main_to_bt_diff": "diff --git a/trillionnium/crates/trnm-pon-node/src/lib.rs b/trillionnium/crates/trnm-pon-node/src/lib.rs\nindex 594d06db..113aa68a 100644\n--- a/trillionnium/crates/trnm-pon-node/src/lib.rs\n+++ b/trillionnium/crates/trnm-pon-node/src/lib.rs\n@@ -36,8 +36,19 @@ pub(crate) mod operator_pq_auth;\n pub mod operator_pq_startup;\n pub mod operator_task_policy;\n pub mod peer_polling;\n+/// Strict pinned JSON preparation only; never native adoption or payment.\n+pub mod pft_native_loader_v1;\n+/// Independent binary64 research preparation; no adoption or execution authority.\n+pub mod pft_readout_f64_v1;\n+/// Selected catalog metadata inspection only; no executable handle or authority.\n+pub mod pft_selected_inspection_v1;\n+\n+/// Pinned research prediction under the original SQLite selected-owner fence.\n+pub mod pft_selected_readout_v1;\n pub mod pq_application_v6;\n pub mod pq_rollback_witness;\n+/// Absolute kernel CPU ceiling for an explicitly disposable process only.\n+pub mod process_cpu_ceiling;\n pub mod public_submit;\n /// Isolated V2 certificate reader; never votes, installs models or activates consensus.\n pub mod release_finality;\n",
+      "bt_to_candidate_diff": ""
+    }
+  ],
+  "lib_exact_block_removal": {
+    "block_utf8": "/// Absolute kernel CPU ceiling for an explicitly disposable process only.\npub mod process_cpu_ceiling;\n",
+    "block_bytes": 104,
+    "occurrences": 1,
+    "stripped_bytes": 38394,
+    "stripped_sha256": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+    "old_pin_matches": true
+  }
+}

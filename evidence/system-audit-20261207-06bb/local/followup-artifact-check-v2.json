@@ -1,0 +1,12 @@
+{
+  "schema": "trnm-followup-changed-artifact-check-v1",
+  "base_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "scope": "Changed files only; link existence includes exact tracked paths omitted by sparse checkout. Historical partial source projections remain byte-exact in their verified archive. Full repository gate remains separate.",
+  "counts": {
+    "json": 92,
+    "toml": 1,
+    "markdown": 15,
+    "local_links": 695
+  },
+  "errors": []
+}

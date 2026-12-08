@@ -1,0 +1,16 @@
+--- a/scripts/w1_stark_route_audit.py
++++ b/scripts/w1_stark_route_audit.py
+@@ -38,11 +38,11 @@
+ MAX_SOURCE_BYTES = 2 * 1024 * 1024
+ # A source plus its JSON pin cannot be silently updated together. A different
+ # source roster requires a separately reviewed mapping update in this reader.
+-# Current QROM mapping includes the reviewed native Dalek lock continuation.
++# Current QROM mapping includes the reviewed native Dalek and serde_json lock continuations.
+ # Its 146 selected local inputs retain their roster, roots and literal includes.
+ # BASE_COMMIT remains the retained historical/literature baseline. Route
+ # parameters, literature identities and security qualification are unchanged.
+-FROZEN_SOURCE_SET_SHA256 = "a3c0e1d013e2b5675c9b0f8bad11512b90b43adc217540c6b345788608fbadba"
++FROZEN_SOURCE_SET_SHA256 = "90508b040b4c2d3650d657a9eb32a46556edb498b6d16c562f48720411a8cff0"
+ SOURCE_SCOPE = "selected_route_inputs_not_full_repository_or_dependency_closure"
+ ROUTE_IDS = ("risc0_poseidon2_fixed_v2", "plonky3_poseidon2_w1_r1",
+              "plonky3_tagged_sha3_512_w1_r1")

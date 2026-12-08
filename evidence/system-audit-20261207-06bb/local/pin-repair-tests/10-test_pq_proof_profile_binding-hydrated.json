@@ -1,0 +1,25 @@
+{
+  "suite": "scripts/ci/test_pq_proof_profile_binding.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_proof_profile_binding.py"
+  ],
+  "source_scope": "dirty reviewed follow-up candidate on 34890752; original missing sparse inputs restored at exact committed bytes; whole final gate remains separate",
+  "exit_code": 0,
+  "started_unix_ns": 1796705247026432197,
+  "finished_unix_ns": 1796705248292067043,
+  "suite_sha256": "352e3d1cd72a394e3a9caa4bc14101d503a4bb8bbd02a6fdbff8466656e785c2",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ff63c473176fdfb115e8cf3263a73e235afb081d2560396e4bdf7f8e26d43937",
+  "ran_counts": [
+    "39"
+  ],
+  "stderr_tail": [
+    ".......................................",
+    "----------------------------------------------------------------------",
+    "Ran 39 tests in 1.186s",
+    "",
+    "OK"
+  ]
+}

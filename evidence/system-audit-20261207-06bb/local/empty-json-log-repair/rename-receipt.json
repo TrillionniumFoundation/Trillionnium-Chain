@@ -1,0 +1,23 @@
+{
+  "schema": "trnm-historical-empty-output-archive-rename-v1",
+  "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "original_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "original_path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout.json",
+  "archive_path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "archive_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "reason": "The retained failed diagnostic emitted no stdout. The .json suffix mislabels empty raw output and makes the original repository JSON parser refuse. Only the archive filename changes.",
+  "original_diagnostic_exit_code": 1,
+  "original_output_bytes_changed": false,
+  "original_failure_changed": false,
+  "historical_collector_changed": false,
+  "original_metadata_git_blobs_unchanged": {
+    "wrappers/metadata-diagnostic-v1.py": "b811058987377e97fce2259280bb2adc3b97e7ad",
+    "attempt02-metadata-diagnostic-receipt.json": "139c09f7770961904727e030f0f1d4cc83c8ef9c",
+    "raw-logs.json": "743d8d18ed6fb706bc862bb1b0a325437f184e24",
+    "README.md": "e6e8a6d8f7a43a35dd9d0c198d7b82cc2e667de9"
+  },
+  "qualification_granted": false
+}

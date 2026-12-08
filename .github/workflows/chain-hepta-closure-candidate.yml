@@ -74,7 +74,7 @@ jobs:
             proof-profile)
               python3 scripts/ci/test_pq_proof_profile_binding.py -v
               python3 scripts/ci/pq_proof_profile_binding.py \
-                --expected-profile-descriptor-sha256 ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1
+                --expected-profile-descriptor-sha256 c3074df02745de28e77204572bd853d20cfe154eddc12d395fcd577b0193699c
               ;;
             campaign-reader)
               python3 scripts/ci/test_audit_native_campaign_outcomes.py -v

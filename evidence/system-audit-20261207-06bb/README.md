@@ -49,6 +49,19 @@ Counts overlap across focused, repeated and complete suites. Never sum them into
 - [Final remote snapshot observation, including separate HIA advancement](remote-head-refresh.json)
 - [Supply-chain advisory review, real resolver and before/after scans](supply-chain/SUPPLY_CHAIN_AUDIT.md)
 - [Actual JSON semantic differences and original protocol-path comparison](supply-chain/JSON_COMPATIBILITY.md)
+- [Latest fixed 34-commit HIA source review](hia-latest-delta/HIA_DELTA_REVIEW.zh-CN.md)
+- [First frozen implementation: complete checkout and original gate evidence](full-gates-34890752/MANIFEST.json)
+- [Inherited source-pin refusal reproduced on its original base](local/lifetime-correspondence-fix/baseline-refusal.json)
+- [Reviewed current-map and descriptor propagation repair](local/lifetime-correspondence-fix/remaining-repair.json)
+- [Retained root-register failure and later 52-test pass](local/pin-repair-tests/06-test_pq_root_dependency_register.json)
+- [STARK aggregate continuation, original refusal and bounded green controls](w1-route-review/REVIEW.zh-CN.md)
+- [Empty failed stdout: unchanged bytes and explicit archive rename](local/empty-json-log-repair/README.md)
+- [Shared example warnings and narrow source correction](shared-example-warning-review/REVIEW.zh-CN.md)
+- [Independent follow-up source review: 82 finite static assertions](followup-independent-review/CANDIDATE_REVIEW_RESULT.md)
+- [Separate original suite outcomes, retained failures and sparse-input recovery](local/pin-repair-tests/README.md)
+- [Complete official RustSec tree supplement](supply-chain-full-db-supplement/identity.json)
+- [Original complete native-lane failure and same-ELF 35-test environment control](native-gates-34890752/README.md)
+- [Actual all-targets serde_json feature unification and its limits](serde-compiled-features-34890752/ACTUAL_FEATURE_UNIFICATION.md)
 
 The frozen storage directory contains 167 manifest-listed files. The manifest
 SHA-256 is 34026c3f1ddd7ace99a2da525a5fff2870e1ad172f760b9d113b2cee9045aaa0.

@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/w1_stark_route_audit.py"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/w1-route-review/preceding-projection",
+    "elapsed_ns": 149887287,
+    "exit_code": 0,
+    "name": "route-preceding",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e34bcb91371c81ce79091c3892e87441e7f477c89dcb5dc1b8a3d9c6db9dc70c"
+  },
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/w1_p3_sampling_audit.py"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/w1-route-review/preceding-projection",
+    "elapsed_ns": 114954843,
+    "exit_code": 0,
+    "name": "sampling-preceding",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6cda95f369b9b7e966dfaacc334e3f466eec24a863147a6918c6f692cba1ea83"
+  }
+]

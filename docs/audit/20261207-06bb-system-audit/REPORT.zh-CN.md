@@ -57,6 +57,21 @@ a1ec973d 快照有 373 个 docs 条目，其中 349 个 Markdown；唯一开发�
 
 HIA 新计数来自[4540befa 的 migration registry](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4540befa36f45428256c844a6a3b4ab110abaa53/config/hia-migration-v1.json)：517 项中 516 标为 native-kernel-implemented、1 项等待资格。另一个 hia/components.json 有 632 项并含 partition 索引，不能把 632 当作完整产品功能数。旧栈可移除、whole-chain native 和 production activation 仍为 false。
 
+### 1.4 最新 HIA 增量的实质进展和边界
+
+对 `66b8702b` 到 `4540befa` 的 34 提交、111 个变更路径，另行保存了完整差分、113 个原始 Git blob 和独立清单／算术复核。111 个路径中没有生产 `trillionnium/` Rust 修改；新增 test-only adapter 链接真实 Node 库，不能据此认定普通 Node 已切换。下面的“已有测试实现”也不表示本轮执行了这些 native tests。该固定 HEAD 的迁移 workflow 在保存时仍 pending，原观察不会被后来结果回填。[独立增量报告与来源](../../../evidence/system-audit-20261207-06bb/hia-latest-delta/HIA_DELTA_REVIEW.zh-CN.md)。
+
+| 路径 | 已有实质实现 | 仍需补齐的系统性质 |
+| --- | --- | --- |
+| 训练到 held 推理／评分 | 真实 CCT 训练输出、3,084 个候选权重、771 个 router 值；直接 reader 和真实 ordinary 推理；固定数据上的净收益及 e-value 数值前置条件 | 独立未来数据、实际成本、不可重用评价 owner、真正 receipt／Adopt／NoUpdate／下一任务；原参考方法刻意停在 `_receipt` 之前 |
+| SQLite pair owner | 同一个 `BEGIN IMMEDIATE` writer 先验证两个事件，再两次 append、一次 COMMIT；测试实现包含真实 SIGKILL 和原 Rust cold read | 采样 dev/inode 不是原子 custody fence；同字节不同 inode 的冷替换仍保留逻辑 checkpoint，外部认证 admission epoch 尚未实现 |
+| Raw finality | 真实严格 Ed25519 签名和 quorum；test-only shadow 链接原 Node 库，独立 receiver pin 在 bundle 前读取 | 生产接线、持久 pin resolver 与完整网络资格；此路径仍使用经典签名 |
+| PQ outer | 结构和 preflight 之后调用真实 owned ML-DSA-65 `verify_frame`；原 Rust issuer 真签名，含错上下文／过期／坏签名控制 | 真实 TLS ingress、身份准入、replay／预算副作用和普通 Node dispatch |
+
+本轮对 e-value cross-product 的源码输入域独立重算：分子、分母分别至多 3,803／3,761 bits，低于各自 4,096-bit 容量；radix-16 一位乘积加 carry 严格小于 2⁶³。这支持已限定范围内的局部溢出论证，**不是**恶意自适应数据下的统计 e-process 安全证明。SQLite exact-copy 控制也没有启动 Node witness、证明副本持有私钥或形成完整双花，不能把清楚的身份边界夸大成已完成攻击。[原数据、guard 身份与独立重算](../../../evidence/system-audit-20261207-06bb/hia-latest-delta/independent-result.json)。
+
+这条 HIA 分支的原 Cargo.lock 仍锁定 serde_json 1.0.149；本轮 BT 整合线的 1.0.157 修复和执行证据不会自动覆盖它。9 个整体 gates 全 OPEN、26 个 Rust package 全部 partially-ported，仍是正确的完成度结论。[独立 lock 身份](../../../evidence/system-audit-20261207-06bb/hia-latest-delta/retained-lock.identity.json)。
+
 ## 2. 对抗模型与不能混淆的信任边界
 
 本轮重点考虑公开恶意 peer、伪造工作提交者、具有不同硬件和准备成本的矿工、串通训练／评价／付费账户、泄露评价集的操作者、返回错误或拒绝提供权重的供应者、网络分区与重组、进程崩溃与数据库恢复，以及具有量子算法能力的攻击者。
@@ -385,6 +400,28 @@ flowchart TD
 
 “全部闭合”必须意味着表中每项都有原条件下的可复核证据。持续推导与实验可以消除实现错误、收窄未知和否定错误方案；不能保证一个尚缺关键假设的研究协议一定存在预期证明。
 
+### 9.1 完整 checkout 暴露的失败、修复归责和重验范围
+
+第一版整合实现冻结为 `34890752f3a6ca87af7b3f571e6143dec72ff093`。专属完整 checkout 逐文件核对 45,817 个 tracked files、4,062,809,456 字节和 tree `d92dc96949a26191337f7ab58e2c05f6655afc8f`；因此下面的原 lane 结果不依赖本地稀疏工作树的缺文件推测。使用原 Rust 1.95、cargo-deny 0.20.2、OpenSSL 3.5.9 和所需私人 Python 环境，没有在普通运行主机伪造 `GITHUB_ACTIONS`。[固定源及原始完整门禁证据](../../../evidence/system-audit-20261207-06bb/full-gates-34890752/MANIFEST.json)。
+
+| 检查 | 第一版固定源码上的实际结果 | 解释 |
+| --- | --- | --- |
+| 原 repository-truth 整条 lane | FAIL；此前多组原 tests 已过，生命周期组 58 项中 1 ERROR；后续步骤未执行 | Cell export 当前 pin 已过期；不能把之前通过的组当整条 lane 通过 |
+| 原 Rust 整条 lane | 原 fmt 和两张 Cargo 图的 cargo-deny PASS；workspace 编译后 checkpoint-store 的 35 tests 中 8 FAIL | 我方 wrapper 的长 TMPDIR 导致 `path must be shorter than SUN_LEN` 及随后 socket 未出现；不是已证明的 8 个产品缺陷，后续原步骤尚未执行 |
+| 原 current／frozen corpus，独立运行 | 18／113 个具名控制分别全部 PASS；reader 正确输出 HOLD | 原元数据范围验证；不是 GitHub 540／600 秒 hosted wrapper 或系统 PQ 认证 |
+| source-integrity／provider-CI／from-zero-CI 控制，独立运行 | 分别 43／9／89 项 PASS | 检查边界和负控；不替代真实 hosted lease／业务执行 |
+| 原全库 JSON／TOML 扫描 | 16,331 JSON、123 TOML 中定位一个 0 字节 `.stdout.json` | 历史失败的空输出被误命名；必须保留失败字节，只修正归档扩展名 |
+
+**修复归责需要分开。** `a1ec973d` 原有的 Cell／Node-lib export 字节变化没有传播到部分 current map，本轮用旧源码与未修改的旧 reader 实际重放了原拒绝；这部分是继承的阻断。第一版审计提交更新 serde_json 相关叶子 pin 后，没有补齐 hash-use、root-dependency、joint-consensus、STARK 的 aggregate 常量以及 workflow proof descriptor，**这部分是本轮自己引入的传播遗漏**。两类原失败都保留，不能将后一类归咎于项目原作者。[旧基线拒绝与修复收据](../../../evidence/system-audit-20261207-06bb/local/lifetime-correspondence-fix/baseline-refusal.json)、[逐项传播记录](../../../evidence/system-audit-20261207-06bb/local/lifetime-correspondence-fix/remaining-repair.json)。
+
+修复只重绑已经审阅的 21／31／46／23 文件 current correspondence、派生快照常量和原正向断言；19 个 hash-use 的语义清单、各 route、原安全未知和资格字段不变。workflow 的 proof descriptor 从真实未变的 22 个 source inputs 和 upstream bytes 重建，唯一 descriptor 字段差异为 mapping-contract identity；原旧 descriptor 加入已有 wrong-candidate 负控。它仍报告 `PROFILE_BOUND_UPSTREAM_REVOKED_HOLD`，不恢复被撤销的上游证明资格。[两个完整 descriptor 对照](../../../evidence/system-audit-20261207-06bb/local/lifetime-correspondence-fix/descriptor-comparison.json)。
+
+修复后的原 lifetime-budget 58、lifetime-current 25、root-dependency 52、joint-consensus 35、lifetime-composition 60、hash-use 33 项在本地分别通过。root-dependency 首次重跑仍有一个过期正向 literal，失败记录保留，补齐后另存通过记录。STARK 独立投影审阅保留了原拒绝以及修正后 28 个 route／13 个 sampling 控制通过；这些结果仍需由下一冻结源码的原完整 lane 组合验证，不能相加成不重叠的独立测试总数。[原局部执行收据](../../../evidence/system-audit-20261207-06bb/local/pin-repair-tests/06-test_pq_root_dependency_register.json)、[STARK 的允许变更与原红绿](../../../evidence/system-audit-20261207-06bb/w1-route-review/REVIEW.zh-CN.md)。
+
+旧诊断的空输出保持同一个 Git blob，仅将 `.stdout.json` 归档为 `.stdout`，历史 collector、失败 receipt、stderr 和 metadata 不改。编译 warning 另以一个与其他入口一致的 public example module、两个具名 crate-private helper 的精确 `dead_code` 原因处理；没有移除测试、改变函数体、加全局 lint 豁免或扩大 helper 权限。原完整 Rust lane 尚未执行到 Clippy，因此该预审不冒充一次 terminal Clippy 红绿。[空日志映射](../../../evidence/system-audit-20261207-06bb/local/empty-json-log-repair/rename-receipt.json)、[共享示例审阅](../../../evidence/system-audit-20261207-06bb/shared-example-warning-review/REVIEW.zh-CN.md)。
+
+下一冻结提交必须在短私有 TMPDIR 下重跑原完整 Rust／repository-truth 门禁，并单独绑定最终 ELF 的第三方互操作。真实 GitHub runner 所需的原 lease／systemd 边界也必须在真实 runner 验证；普通 runtime 的组件 PASS 不授予该资格。上述要求不会通过延长原 operation deadline、减少 tests、刷新 owner 预算或改 HOLD 来满足。
+
 ## 10. 可复核材料
 
 - [本轮证据索引与范围](../../../evidence/system-audit-20261207-06bb/README.md)
@@ -396,5 +433,7 @@ flowchart TD
 - [主线真实 CI 观察](../../../evidence/system-audit-20261207-06bb/main-ci-observation.json)
 - [BT 修复、三次分开的性能活动及失败](../../../evidence/system-audit-20261207-06bb/storage/README.md)
 - [最终活动的完整性能图](../../../evidence/system-audit-20261207-06bb/figures/verified-weight-goodput-v2.svg)
+- [最新 HIA 固定增量独立审查](../../../evidence/system-audit-20261207-06bb/hia-latest-delta/HIA_DELTA_REVIEW.zh-CN.md)
+- [第一冻结提交的完整源码与门禁原件](../../../evidence/system-audit-20261207-06bb/full-gates-34890752/MANIFEST.json)
 
 报告中的实测值均有明确源码和作用范围；理论推导均列前提；架构建议均作为未来实现与验收要求。没有将文件存在、文档、测试数量、进程退出零或长时间占用计算资源等同于发布完成。

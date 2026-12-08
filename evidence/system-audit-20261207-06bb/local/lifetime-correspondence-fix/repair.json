@@ -1,0 +1,48 @@
+{
+  "base": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "files": [
+    {
+      "bytes": 3782,
+      "new_sha256": "28b01258d9034cee5a4c816a4a7b3699e2d8520c0c81afd5f1536bbcd24e67da",
+      "old_sha256": "92457691050b3bb5f041b0dc47fb2b1462d8ae4016e082ec0205679da63343ef",
+      "path": "config/pon/pq128-source-correspondence-current-v2.json"
+    },
+    {
+      "bytes": 13647,
+      "new_sha256": "b80047334dcdc5f952ccfa32efb9789dba8c97d47f7e37bfb40f60c00d0315bb",
+      "old_sha256": "39e0eaf102b9012d1945d7e2900efb0741f1a7b9a1913604f23a1adc7afa4385",
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json"
+    },
+    {
+      "bytes": 10522,
+      "new_sha256": "8d8577e1108594c53b6ff72ab94f300b6f8bf0983710b56036e2f3f17bd5a6e3",
+      "old_sha256": "142531a915343ed9a5db3a73d4925bb73ab4abac704af87f193291e5e39a731c",
+      "path": "scripts/ci/pq_lifetime_current_v2.py"
+    },
+    {
+      "bytes": 28724,
+      "new_sha256": "c78c995285213285eeb27156d649651a8a54615a5f4f20f40013e439d1c020e6",
+      "old_sha256": "d9aab190d20b29073f67ff8b41c84716d0d753eadd8bfc8834ca0452d44cb764",
+      "path": "scripts/ci/pq_lifetime_composition.py"
+    }
+  ],
+  "frozen_sha256": {
+    "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
+    "config/pon/pq128-lifetime-budget-v1.json": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd",
+    "config/pon/pq128-lifetime-composition-v2.json": "5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052",
+    "config/pon/pq128-source-lock-v1.json": "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2",
+    "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
+    "scripts/ci/test_pq_research_integration.py": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"
+  },
+  "frozen_unchanged": true,
+  "new_cell_sha256": "064110049d278b0aeded402590cdcd9e54b8ae0b400952caef939c033726328a",
+  "new_map_sha256": "28b01258d9034cee5a4c816a4a7b3699e2d8520c0c81afd5f1536bbcd24e67da",
+  "new_snapshot_sha256": "004837ae7717a6aeb452427aca75fd0b2de52aab4cb6e5cc53691f30db88fd09",
+  "old_cell_sha256": "e017968bf65b9f47605b9235a17f56b61c3c5c7a7e6a888528b1e9aa58b89d3c",
+  "old_map_sha256": "92457691050b3bb5f041b0dc47fb2b1462d8ae4016e082ec0205679da63343ef",
+  "old_snapshot_sha256": "773c7198798709fd70ac76310b4dbfbd4145e49f9d970f950d1436e1127326af",
+  "qualification_granted": false,
+  "schema": "trnm-audit-lifetime-current-pin-repair-v1",
+  "scope": "One reviewed stale public-export source pin and exact derived constants only; 21-path scope, reader logic, frozen bytes, qualifications, unknowns and budgets unchanged."
+}

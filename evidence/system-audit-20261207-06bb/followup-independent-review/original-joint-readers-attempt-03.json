@@ -1,0 +1,64 @@
+[
+  {
+    "source_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "scope": "unmodified original joint reader, declared sources, original imports/configs and obligation documents; earlier two incomplete extraction attempts retained; not full checkout or protocol execution",
+    "attempt": 3,
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-a1ec/source",
+    "elapsed_seconds": 0.09380354899985832,
+    "returncode": 2,
+    "stdout": "{\"contract_validation\": \"FAIL\", \"error\": \"SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs\", \"production_activation\": false, \"qualification\": \"HOLD_NO_GO\"}\n",
+    "stderr": "",
+    "stdout_sha256": "1feeea04b855e9e8f575d9a904d0971c83c7ee5239ab3eefca75357c63fcc8f2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "added_original_config_inputs": [
+      {
+        "path": "config/pon/ledger-v1.json",
+        "bytes": 7793,
+        "sha256": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+      },
+      {
+        "path": "config/pon/model-family-v1.json",
+        "bytes": 1383,
+        "sha256": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"
+      }
+    ],
+    "receipt_sha256": "f267013331b8a01a6fb8a86f37b18eade6924771176c32f8e14f354e8717be2b"
+  },
+  {
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "scope": "unmodified original joint reader, declared sources, original imports/configs and obligation documents; earlier two incomplete extraction attempts retained; not full checkout or protocol execution",
+    "attempt": 3,
+    "command": [
+      "python3",
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "--root",
+      "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/consensus-evidence/current-pin-review/joint-replay-3489/source",
+    "elapsed_seconds": 0.08154088199989928,
+    "returncode": 2,
+    "stdout": "{\"contract_validation\": \"FAIL\", \"error\": \"REVIEWED_SOURCE_MAP\", \"production_activation\": false, \"qualification\": \"HOLD_NO_GO\"}\n",
+    "stderr": "",
+    "stdout_sha256": "ab09ba618ce709259533353c221a803034ce69938ef442af579bbfc6d6dab2ea",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "added_original_config_inputs": [
+      {
+        "path": "config/pon/ledger-v1.json",
+        "bytes": 7793,
+        "sha256": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+      },
+      {
+        "path": "config/pon/model-family-v1.json",
+        "bytes": 1383,
+        "sha256": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"
+      }
+    ],
+    "receipt_sha256": "6ef17cb89227db5270589eeae7d729ae9270eb1ea9ba6d0de7b342f395c8f055"
+  }
+]

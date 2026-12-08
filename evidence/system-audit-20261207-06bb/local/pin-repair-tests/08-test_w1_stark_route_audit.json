@@ -1,0 +1,28 @@
+{
+  "suite": "scripts/ci/test_w1_stark_route_audit.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_w1_stark_route_audit.py"
+  ],
+  "source_scope": "dirty reviewed follow-up candidate on 34890752; whole final committed gate remains separate",
+  "exit_code": 1,
+  "started_unix_ns": 1796705168937393743,
+  "finished_unix_ns": 1796705169082710774,
+  "suite_sha256": "c56b04b8bc6afd00a76087abb97930ee183a2c78a755fb8cc4e2ba7d6dd8129a",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "280ea04af5a3480e1dfc57189c3faab0e52077436af536387f71d22fe89a7e2f",
+  "ran_counts": [
+    "28"
+  ],
+  "stderr_tail": [
+    "    with open(src, 'rb') as fsrc:",
+    "         ^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/06bb2df7942e/chain-audit/evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz'",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 28 tests in 0.013s",
+    "",
+    "FAILED (errors=28)"
+  ]
+}

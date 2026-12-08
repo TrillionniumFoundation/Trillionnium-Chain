@@ -1,0 +1,35 @@
+{
+  "schema": "trnm-test-source-hydration-v1",
+  "base_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "scope": "Restore four already committed, unchanged sparse-omitted inputs; no test or evidence bytes changed. Earlier local failures 07/08 remain.",
+  "files": [
+    {
+      "path": "evidence/pon-w1-full-v2-20261105/proof-result.json",
+      "bytes": 198014,
+      "sha256": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+      "git_blob": "882a48d27c8ad7848c7a9e7eb6b2efcc6459e76a",
+      "via": "task-owned earlier hydrated proof checkout"
+    },
+    {
+      "path": "evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz",
+      "bytes": 69332,
+      "sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253",
+      "git_blob": "bf398d326cce1069beaa1b053ca39ef3e157e386",
+      "via": "verified fixed route source archive"
+    },
+    {
+      "path": "evidence/pon-w1-qrom-proof-chain-20261108/manuscript-pdf-manifest.json",
+      "bytes": 803,
+      "sha256": "5317c0daf61f1106dacc737c6313da7cf2a96e6f8586c021f8ab351bdc6784fc",
+      "git_blob": "9e30f34492b53724d94a5dffde9d2dbd377c4313",
+      "via": "verified fixed route source archive"
+    },
+    {
+      "path": "evidence/pon-w1-qrom-proof-chain-20261108/proof-chain-status.json",
+      "bytes": 14122,
+      "sha256": "304b2c190ed582b1b72549c8143e92093b4a51748d8d5c7fe86efce8662a0e0d",
+      "git_blob": "70efcd9da8fff3619aa8a659943a197a3453a427",
+      "via": "verified fixed route source archive"
+    }
+  ]
+}

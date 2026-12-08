@@ -1,0 +1,127 @@
+{
+  "bytes": 12462,
+  "entries": 22,
+  "manifest": {
+    "archive_scope": "original failed full native lane; separately executed same-binary short-TMPDIR libtest replay; compiler fingerprints; no whole-lane pass or release observer claim",
+    "entries": [
+      {
+        "bytes": 5720,
+        "path": "checkpoint-short-tmp-attempt-01/report.json",
+        "sha256": "5904a307add75599ef9af1de54b6bc22695af2cf091a3e2a4ebfdfa4316bd324"
+      },
+      {
+        "bytes": 0,
+        "path": "checkpoint-short-tmp-attempt-01/same-native-checkpoint-lib-binary.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3025,
+        "path": "checkpoint-short-tmp-attempt-01/same-native-checkpoint-lib-binary.stdout",
+        "sha256": "2b231dd8e7e9de876a62b77550c12fa4974e0077b9365f64c9f8aa6e3741d649"
+      },
+      {
+        "bytes": 423,
+        "path": "checkpoint-short-tmp-attempt-01/source-after.json",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 0,
+        "path": "checkpoint-short-tmp-attempt-01/source-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 423,
+        "path": "checkpoint-short-tmp-attempt-01/source-after.stdout",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 423,
+        "path": "checkpoint-short-tmp-attempt-01/source-before.json",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 0,
+        "path": "checkpoint-short-tmp-attempt-01/source-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 423,
+        "path": "checkpoint-short-tmp-attempt-01/source-before.stdout",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 0,
+        "path": "rust-baseline-attempt-01/logs/original-lane.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 18263,
+        "path": "rust-baseline-attempt-01/logs/original-lane.stdout",
+        "sha256": "4e2a6be4377a133632025d7004cef63ac86cdf89ce16b6c67acb0c2a23950b5c"
+      },
+      {
+        "bytes": 0,
+        "path": "rust-baseline-attempt-01/logs/project-preflight.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 177,
+        "path": "rust-baseline-attempt-01/logs/project-preflight.stdout",
+        "sha256": "c725436e9381ef9b780ae78528022fca518935b93dcd22ee40e97f288e25e339"
+      },
+      {
+        "bytes": 0,
+        "path": "rust-baseline-attempt-01/logs/source-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 423,
+        "path": "rust-baseline-attempt-01/logs/source-after.stdout",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 0,
+        "path": "rust-baseline-attempt-01/logs/source-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 423,
+        "path": "rust-baseline-attempt-01/logs/source-before.stdout",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 17875,
+        "path": "rust-baseline-attempt-01/receipts/workspace-tests.log",
+        "sha256": "42eb4b9b36cea1822c64b9992abeddaa57296ebd6fedaf88e50ab832ccf4751b"
+      },
+      {
+        "bytes": 7195,
+        "path": "rust-baseline-attempt-01/report.json",
+        "sha256": "c285706e5f245ba3684d7d4e1764591b2c170cfc7bfea089f07a083c64f17881"
+      },
+      {
+        "bytes": 423,
+        "path": "rust-baseline-attempt-01/source-after.json",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 423,
+        "path": "rust-baseline-attempt-01/source-before.json",
+        "sha256": "34acc3628cf577a39625377425f2d6c28dc02e5ed77c28fbf59d7339b05fa15a"
+      },
+      {
+        "bytes": 37291,
+        "path": "serde-json-fingerprints-34890752.json",
+        "sha256": "ba3846588c1912d07fab00aceba61fc2b2d09553844cc1dd4f55e8e527eb2cad"
+      }
+    ],
+    "entry_payload_bytes_unchanged": true,
+    "metadata_normalization": "tar ownership and timestamps normalized; raw entry bytes unchanged",
+    "original_lane_exit_code": 101,
+    "original_lane_source_before_after_identical": true,
+    "schema": "audit-original-native-failure-and-same-binary-replay-v1",
+    "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093"
+  },
+  "path": "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/34890752-native-failure-short-tmp-evidence.tar.gz",
+  "sha256": "c24d6731155b33d50b640eb65b2440b38d24a051269ce7baf2a980c7ddfa493f"
+}

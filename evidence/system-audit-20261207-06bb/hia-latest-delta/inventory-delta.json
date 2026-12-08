@@ -1,0 +1,432 @@
+{
+  "revisions": [
+    {
+      "revision": "66b8702b",
+      "components": 504,
+      "component_states": {
+        "native-kernel-implemented": 503,
+        "native-candidate-awaiting-qualification": 1
+      },
+      "native_foundations": 142,
+      "include_entries": 625,
+      "gates": [
+        {
+          "id": "system-io",
+          "obligation": "HIA v8 general filesystem/network/process syscall and host capability boundary",
+          "state": "OPEN"
+        },
+        {
+          "id": "persistent-node",
+          "obligation": "single durable Node owner, SQLite semantics, crash cuts, rollback floor and reorg",
+          "state": "OPEN"
+        },
+        {
+          "id": "cryptography",
+          "obligation": "complete PQ signatures, authenticated TLS/identity and signature-domain parity",
+          "state": "OPEN"
+        },
+        {
+          "id": "node-integration",
+          "obligation": "full transaction/application flow, mempool, cancellation, private authority types and end-to-end use",
+          "state": "OPEN"
+        },
+        {
+          "id": "service-budget",
+          "obligation": "original 0.25 CPU / 2 GiB / zero-swap / 256 PID / 4-second / 16-request acceptance",
+          "state": "OPEN"
+        },
+        {
+          "id": "cross-target",
+          "obligation": "original architecture/OS support and exact artifact qualification",
+          "state": "OPEN"
+        },
+        {
+          "id": "model-loop",
+          "obligation": "actual train, independent evaluation, Adopt/NoUpdate, subsequent task and cold recovery",
+          "state": "OPEN"
+        },
+        {
+          "id": "consensus-research",
+          "obligation": "original work-cost, public consensus, STARK/QROM and economic qualification",
+          "state": "OPEN"
+        },
+        {
+          "id": "retirement",
+          "obligation": "equivalent complete replacement of all 26 retained Rust packages and their indispensable tools",
+          "state": "OPEN"
+        }
+      ],
+      "node_integration_complete": 0,
+      "legacy_packages": 26,
+      "retirement_accepted": 0,
+      "whole_chain_native": false,
+      "production_activation": false,
+      "old_stack_can_be_removed": false
+    },
+    {
+      "revision": "4540befa",
+      "components": 517,
+      "component_states": {
+        "native-kernel-implemented": 516,
+        "native-candidate-awaiting-qualification": 1
+      },
+      "native_foundations": 146,
+      "include_entries": 632,
+      "gates": [
+        {
+          "id": "system-io",
+          "obligation": "HIA v8 general filesystem/network/process syscall and host capability boundary",
+          "state": "OPEN"
+        },
+        {
+          "id": "persistent-node",
+          "obligation": "single durable Node owner, SQLite semantics, crash cuts, rollback floor and reorg",
+          "state": "OPEN"
+        },
+        {
+          "id": "cryptography",
+          "obligation": "complete PQ signatures, authenticated TLS/identity and signature-domain parity",
+          "state": "OPEN"
+        },
+        {
+          "id": "node-integration",
+          "obligation": "full transaction/application flow, mempool, cancellation, private authority types and end-to-end use",
+          "state": "OPEN"
+        },
+        {
+          "id": "service-budget",
+          "obligation": "original 0.25 CPU / 2 GiB / zero-swap / 256 PID / 4-second / 16-request acceptance",
+          "state": "OPEN"
+        },
+        {
+          "id": "cross-target",
+          "obligation": "original architecture/OS support and exact artifact qualification",
+          "state": "OPEN"
+        },
+        {
+          "id": "model-loop",
+          "obligation": "actual train, independent evaluation, Adopt/NoUpdate, subsequent task and cold recovery",
+          "state": "OPEN"
+        },
+        {
+          "id": "consensus-research",
+          "obligation": "original work-cost, public consensus, STARK/QROM and economic qualification",
+          "state": "OPEN"
+        },
+        {
+          "id": "retirement",
+          "obligation": "equivalent complete replacement of all 26 retained Rust packages and their indispensable tools",
+          "state": "OPEN"
+        }
+      ],
+      "node_integration_complete": 0,
+      "legacy_packages": 26,
+      "retirement_accepted": 0,
+      "whole_chain_native": false,
+      "production_activation": false,
+      "old_stack_can_be_removed": false
+    }
+  ],
+  "new_components": [
+    {
+      "id": "consensus/release-finality-availability-header-order",
+      "node_integration_complete": false,
+      "scope": "Ordered raw load through verified statement prefix and original availability certificate/body shape, view, phase, linked digests, availability view-zero and structural vote count. Both native backends match original Rust with exact private 424-byte success. No individual vote, signature, commit or production Node acceptance claimed.",
+      "source": "hia/src/consensus/release_finality_availability_header_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_header_order_reference.rs",
+        "hia/tests/test_release_finality_availability_header_order.py"
+      ]
+    },
+    {
+      "id": "worker-agent/pipe-drain-quantum",
+      "node_integration_complete": false,
+      "scope": "Native bounded one-stream Worker drain policy (eight attempts and remaining output budget); both native emitters match original Rust on deterministic reads and actual isolated child stdout/stderr. No native pipe ownership, socket process authority, or production linkage.",
+      "source": "hia/src/worker_agent/pipe_drain_quantum.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_worker_pipe_drain_quantum.rs",
+        "hia/tests/test_worker_pipe_drain_quantum.py"
+      ]
+    },
+    {
+      "id": "worker-agent/pipe-collection-round",
+      "node_integration_complete": false,
+      "scope": "Native two-stream ordered drain and terminal-decision policy under a shared output budget, compared to retained Rust on bounded fixture outcomes and actual isolated child stdout/stderr. Host still owns byte I/O, wait, deadlines, process identity and production authority.",
+      "source": "hia/src/worker_agent/pipe_collection_round.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_worker_pipe_collection_round.rs",
+        "hia/tests/test_worker_pipe_collection_round.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-availability-first-vote",
+      "node_integration_complete": false,
+      "scope": "Ordered native original availability through strict first-vote verification over exact canonical body bytes, checking original first failure before later vote semantics. Pinned Rust differential on both backends and no change to pinned compiler limits. No later vote, whole certificate, commit or production acceptance.",
+      "source": "hia/src/consensus/release_finality_availability_first_vote.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_first_vote_reference.rs",
+        "hia/tests/test_release_finality_availability_first_vote.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-availability-votes-order",
+      "node_integration_complete": false,
+      "scope": "Native full availability certificate, verifying each exact raw signed body in original sequential order including all votes beyond quorum. Both original Rust differential emitters pass real 32 signatures, ordered errors and atomic stage facts with no relaxed limits. Commit phase and production integration remain separate.",
+      "source": "hia/src/consensus/release_finality_availability_votes_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_votes_order_reference.rs",
+        "hia/tests/test_release_finality_availability_votes_order.py"
+      ]
+    },
+    {
+      "id": "transport/pq-outer-envelope",
+      "node_integration_complete": false,
+      "scope": "Native structural PNQ2/PNP2 PQ envelope parsing in original wire gate order with actual retained Rust comparison. Exposes borrowed extent only, without cryptography, trusted peer selection, TLS, network ownership or production authorization. Owner-selected loopback-TLS and pinned-endpoint envelopes now preserve exact request/response magic and cross-profile rejection; parsing establishes neither TLS negotiation nor authenticated identity. Separate qualification composes that raw envelope with the full unverified native TPQ1 preflight against the actual retained Rust preflight library, including independent pins, payload SHA-384 and byte-range equivalence. This does not grant any signature, replay or TLS verdict.",
+      "source": "hia/src/transport/pq_outer_envelope.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_pq_outer_envelope.py",
+        "hia/tests/rust_pq_outer_preflight_reference.rs",
+        "hia/tests/test_pq_outer_preflight.py"
+      ]
+    },
+    {
+      "id": "consensus/release-finality-public-raw-order",
+      "node_integration_complete": false,
+      "scope": "Native raw three-document verification preserves both original certificate phases, original failure order, and exact 402-byte public result. Does not own the trusted pin, service, or production call path. Separate qualification-only executable calls both locked Node and HIA on the same three raw files and compares an independent fixture next-committee pin only against the original result. No live authenticated pin owner.",
+      "source": "hia/src/consensus/release_finality_public_raw_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_public_raw_order_reference.rs",
+        "hia/tests/test_release_finality_public_raw_order.py",
+        "hia/tests/test_release_finality_raw_shadow.py"
+      ]
+    },
+    {
+      "id": "transport/pq-tpq1-header",
+      "node_integration_complete": false,
+      "scope": "After exact outer admission, qualify the unchanged TPQ1 length, magic/version/algorithm and independently expected purpose/reserved guards only. Payload hashing, signatures, live transport and authority are not established.",
+      "source": "hia/src/transport/pq_tpq1_header.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_pq_tpq1_header.py"
+      ]
+    },
+    {
+      "id": "model/held-prediction-score-frame",
+      "node_integration_complete": false,
+      "scope": "Use native held-out baseline and actual trained model prediction records, against independently assigned labels/groups and a locked original Rust plus formal-assessment comparator. Bridge validates the full predictions and feeds the native paired scorer without an externally supplied verdict; offline multi-call only, no live adoption, durable restart or authority.",
+      "source": "hia/src/model/held_prediction_score_frame.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cell_train_held_paired_score.py"
+      ]
+    },
+    {
+      "id": "model/cct-ordinary-input-reader",
+      "node_integration_complete": false,
+      "scope": "Native reader consumes complete actual CCT input/report with independently bounded held rows, validates framing and context ranges, and emits exact original Int257 ordinary packet without host coefficient extraction. Verified against locked original Rust CCT and ordinary for active, inactive tail and dry observations; multi-call offline, no adoption/recovery or authority.",
+      "source": "hia/src/model/cct_ordinary_input_reader.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cct_ordinary_input_reader.py"
+      ]
+    },
+    {
+      "id": "model/held-fixed-dataset-value",
+      "node_integration_complete": false,
+      "scope": "Native exact rational candidate/reference/marginal and empirical upper gap from genuinely trained held predictions and independently declared labels. Matches original pinned formal complete frozen bundle and locked Rust upstream; fixed-dataset outcome does not authorize adoption, reward, subsequent production task or cold recovery.",
+      "source": "hia/src/model/held_fixed_dataset_value.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_fixed_dataset_value.py"
+      ]
+    },
+    {
+      "id": "model/held-upgrade-net-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Exactly compare pre-receipt net per-control sums and strict margins against original formal UpgradePolicy using actual held candidate and four control predictions compared with locked Rust and all-in test cost buckets. No live cost witness, e-value, authority receipt, Adopt/NoUpdate, or allowance award.",
+      "source": "hia/src/model/held_upgrade_net_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_upgrade_net_prerequisite.py"
+      ]
+    },
+    {
+      "id": "model/held-upgrade-evalue-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Exact bounded 4096-bit cumulative original e-value comparison for four control streams from held original-equivalent HIA inference and net margins, including genuine late allowance sequence, zero factors and inclusive threshold equality. No authority receipts, future witness, eligibility or adoption decision.",
+      "source": "hia/src/model/held_upgrade_evalue_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_held_upgrade_evalue_prerequisite.py"
+      ]
+    }
+  ],
+  "changed_existing_components": [
+    {
+      "old": {
+        "id": "bench/no-profile-cli",
+        "node_integration_complete": false,
+        "scope": "Finite full-width unsigned parsing, terminal double-dash, workload selector/fanout/stride, bare profile/persist flags, bounded original strategy subset (including unmarked empty-env Classic AutoAdaptive and the original ten-field decision report, plus empty-env unmarked Classic AggressiveGreedy fast path, with ordinary unprofiled output or existing privately bound profile and replay) and inclusive 0\u20131000 replay admission. Unmarked Mixed/HotStreak preserve their proved compatibility fence; explicit reader-high-water-v1 admits only proved corrected defaults including Mixed FootprintDesc. Plain help and admitted missing/duplicate outcomes are wired to a separate native renderer. The opt-in pinned Linux named artifact reuses this entry and its private file guard without installation. Complete CLI, other strategies and general environment remain open.",
+        "source": "hia/src/bench/main_cli.hepta",
+        "state": "native-kernel-implemented",
+        "tests": [
+          "hia/tests/test_bench_main.py",
+          "hia/tests/qualify_bench_named_target.py"
+        ]
+      },
+      "new": {
+        "id": "bench/no-profile-cli",
+        "node_integration_complete": false,
+        "scope": "Finite full-width unsigned parsing, terminal double-dash, workload selector/fanout/stride, bare profile/persist flags, bounded original strategy subset (including unmarked empty-env Classic AutoAdaptive and the original ten-field decision report, plus empty-env unmarked Classic AggressiveGreedy fast path, with ordinary unprofiled output or existing privately bound profile and replay) and inclusive 0\u20131000 replay admission. Unmarked Mixed/HotStreak preserve their proved compatibility fence; explicit reader-high-water-v1 admits only proved corrected defaults including Mixed FootprintDesc. Plain help and admitted missing/duplicate outcomes are wired to a separate native renderer. The opt-in pinned Linux named artifact reuses this entry and its private file guard without installation. Complete CLI, other strategies and general environment remain open. Bounded printable positional tokens and split-lookahead diagnostics now match exact retained Rust stderr, exit status and no-output behavior. After a consumed split value, bounded following unknown-dash diagnostics retain exact original first-error and Usage order, including duplicate options. For a missing split value followed by a bounded valid unknown long option, the native diagnostic now matches the actual original Bench CLI without publishing a result or writing files.",
+        "source": "hia/src/bench/main_cli.hepta",
+        "state": "native-kernel-implemented",
+        "tests": [
+          "hia/tests/test_bench_main.py",
+          "hia/tests/qualify_bench_named_target.py"
+        ]
+      }
+    }
+  ],
+  "new_foundations": [
+    {
+      "id": "service-settlement/generation-sqlite-pair-semantic-gate-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native ordered semantic replay of two real proposed events against one evolving retained state, checked against pinned original Rust cold SQLite histories. This is a private pure gate: no SQLite writes, no acceptance ticket, no same-transaction semantic batch owner or production authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_pair_semantic_gate_v2/gate.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_settlement_generation_sqlite_pair_semantic_gate_v2.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-pair-owner-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Bounded native same-transaction semantic replay of two proposals, both checked before SQL append, two physical inserts and head CAS updates, one SQLite COMMIT and fresh full semantic close/readback. Both native backends match original Rust cold state, including an actual interrupted first insert with no partial durability. Second event capped at 14000 bytes; test-only linked carrier, no production authority. Physical interruption after second CAS before COMMIT preserved the old Rust-cold state; missing external response after real COMMIT or CLOSE left the entire pair and matched the read-only history verifier. An opt-in real writer observer samples the same actual held database handle and independent main-file dev/inode before both inserts and around real SQLite COMMIT. Exact original Rust cold state remains old before COMMIT or complete afterward; observation does not fence path or sidecars or grant authority.",
+      "sources": [
+        "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_pair_owner_v2/build.py",
+        "hia/platform/generation_sqlite_pair_owner_v2/fixture_host.py",
+        "hia/tests/test_settlement_generation_sqlite_pair_owner_v2.py",
+        "hia/tests/test_settlement_generation_sqlite_transaction_custody.py"
+      ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-custody-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native equality of independently observed dev/inode among actual held SQLite main descriptor, retained no-follow OS anchor and current path through real close/open. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
+      "sources": [
+        "hia/platform/generation_sqlite_custody_v2/custody.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_custody_v2/build.py",
+        "hia/tests/test_settlement_generation_sqlite_custody_v2.py",
+        "hia/tests/rust_generation_restart_epoch_reference.rs",
+        "hia/tests/test_settlement_generation_sqlite_restart_epoch.py"
+      ]
+    },
+    {
+      "id": "platform/service-budget-wait4",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite Linux x86-64 actual named-child wait4 observer pairs unchanged original controller with pinned native HIA on identical terminal status and checked microsecond rusage. No process ownership transfer, placement/cgroup/service deadline/pressure or paid meter verdict.",
+      "sources": [
+        "hia/platform/service_budget_wait4/wait4_measurement.hepta"
+      ],
+      "tests": [
+        "hia/platform/service_budget_wait4/qualify.py",
+        "hia/platform/service_budget_wait4/test_observe.py",
+        "hia/tests/test_service_budget_wait4.py"
+      ]
+    }
+  ],
+  "changed_existing_foundations": [
+    {
+      "old": {
+        "id": "state_import/sqlite-checked-digest-staging",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "M13 native original path check sequenced before held digest-only read-only SQLite OPEN, with one private immutable path source; no descriptor identity, race claim or production activation",
+        "sources": [
+          "hia/platform/state_import_sqlite/checked_digest_scan.hepta"
+        ],
+        "tests": [
+          "hia/platform/state_import_sqlite/qualification_host.py",
+          "hia/tests/test_state_import_sqlite_checked_digest.py"
+        ]
+      },
+      "new": {
+        "id": "state_import/sqlite-checked-digest-staging",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "M13 native original path check sequenced before held digest-only read-only SQLite OPEN, with one private immutable path source; no descriptor identity, race claim or production activation. Optional fresh physical read verifies the entire ordered row commitment and compares the exact current 489-byte receipt after close; mismatch never establishes rollback or retry permission.",
+        "sources": [
+          "hia/platform/state_import_sqlite/checked_digest_scan.hepta"
+        ],
+        "tests": [
+          "hia/platform/state_import_sqlite/qualification_host.py",
+          "hia/tests/test_state_import_sqlite_checked_digest.py",
+          "hia/tests/test_state_import_sqlite_commit_ack.py"
+        ]
+      }
+    },
+    {
+      "old": {
+        "id": "platform/pq-public-authentication",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Native HIA public owned-seed PQ signing, pinned-SPKI/raw verification, TPQ1 authentication, profile views and cumulative verification budgets with 55 exports, independent result lifetimes and actual allocation-failure controls. Six real native child families retain the 240-second execution limit and one 3-second cleanup limit; 49 independent reader controls reject incomplete evidence. Frozen development evidence is separate from the integrated current-source qualification. OpenSSL owned-key construction, TUF, constant-time qualification, live Node integration and whole-crypto retirement remain OPEN.",
+        "sources": [
+          "hia/platform/pq_auth/owned_emitter.hepta",
+          "hia/src/crypto/pq_auth_owner.hepta",
+          "hia/src/crypto/pq_auth_verify.hepta",
+          "hia/src/crypto/pq_frame.hepta",
+          "hia/src/crypto/pq_profile_auth.hepta"
+        ],
+        "tests": [
+          "hia/platform/pq_auth/qualify.py",
+          "hia/platform/pq_auth/readback.py",
+          "hia/platform/pq_auth/qualification/integrity.py",
+          "hia/tests/rust_pq_auth_reference.rs",
+          "hia/tests/rust_pq_profile_reference.rs",
+          "hia/platform/pq_auth/qualification/supervision_controls.py"
+        ]
+      },
+      "new": {
+        "id": "platform/pq-public-authentication",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Native HIA public owned-seed PQ signing, pinned-SPKI/raw verification, TPQ1 authentication, profile views and cumulative verification budgets with 55 exports, independent result lifetimes and actual allocation-failure controls. Six real native child families retain the 240-second execution limit and one 3-second cleanup limit; 49 independent reader controls reject incomplete evidence. Frozen development evidence is separate from the integrated current-source qualification. OpenSSL owned-key construction, TUF, constant-time qualification, live Node integration and whole-crypto retirement remain OPEN. A private differential connects both native raw envelope emitters to the genuine owned native ML-DSA-65 verifier and unchanged portable Rust, with independently provisioned fixture pins. No live transport, TLS, identity authority or replay state.",
+        "sources": [
+          "hia/platform/pq_auth/owned_emitter.hepta",
+          "hia/src/crypto/pq_auth_owner.hepta",
+          "hia/src/crypto/pq_auth_verify.hepta",
+          "hia/src/crypto/pq_frame.hepta",
+          "hia/src/crypto/pq_profile_auth.hepta"
+        ],
+        "tests": [
+          "hia/platform/pq_auth/qualify.py",
+          "hia/platform/pq_auth/readback.py",
+          "hia/platform/pq_auth/qualification/integrity.py",
+          "hia/tests/rust_pq_auth_reference.rs",
+          "hia/tests/rust_pq_profile_reference.rs",
+          "hia/platform/pq_auth/qualification/supervision_controls.py",
+          "hia/tests/rust_pq_outer_owned_reference.rs",
+          "hia/tests/test_pq_outer_owned.py"
+        ]
+      }
+    }
+  ]
+}

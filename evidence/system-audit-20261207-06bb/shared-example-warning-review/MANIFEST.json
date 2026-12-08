@@ -1,0 +1,88 @@
+{
+  "schema": "trnm-shared-example-warning-review-v1",
+  "base_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "scope": "Narrow source correction after actual workspace compiler warnings. The original full lane stopped earlier on task TMPDIR socket length; this is not a claim of a terminal Clippy failure or success.",
+  "patch_sha256": "35760e5fea917451ae84cc6362ef2fd41231bcd812d81429afeb170b0d46bf46",
+  "files": [
+    {
+      "path": "REVIEW.zh-CN.md",
+      "bytes": 6206,
+      "sha256": "41ddd66bf5da0ecd39f2a7c6dc2545efd89eb81b82545377494cb1cc8706165a"
+    },
+    {
+      "path": "before/trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "bytes": 1804,
+      "sha256": "48ac996a6028f7da65f15205aa49c9acb7278636429a21023b9afd190fa418cf"
+    },
+    {
+      "path": "before/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "bytes": 19854,
+      "sha256": "f8ae33b19bd48c0dea6e94a52693140ca80184c83266a7d333d1c37723fd0f73"
+    },
+    {
+      "path": "candidate/trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "bytes": 1808,
+      "sha256": "aed7d1dd9d4011353f8b9ecbfec4327bd6f1b4540ff4dd96e2a33e6c53134977"
+    },
+    {
+      "path": "candidate/trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "bytes": 20166,
+      "sha256": "0f21859c4631de20a9e14a528e031b8c23c7cd97322aaff076010f7d7b2817f7"
+    },
+    {
+      "path": "candidate-identities.json",
+      "bytes": 1168,
+      "sha256": "01007e8b4d33cb5a3d1f3e3711e297b732353539e7ec5032cecdd962cbb15802"
+    },
+    {
+      "path": "shared-example-warning-candidate.patch",
+      "bytes": 1432,
+      "sha256": "35760e5fea917451ae84cc6362ef2fd41231bcd812d81429afeb170b0d46bf46"
+    },
+    {
+      "path": "visibility-probe/private.rs",
+      "bytes": 112,
+      "sha256": "1d95bddc9a9ccbbdb73b7b0fe1db9bdd3e63628d1c88f932c9490ff09564b198"
+    },
+    {
+      "path": "visibility-probe/private.stderr",
+      "bytes": 806,
+      "sha256": "773ef3a81efc363194022fd1ea9a3e3bf62360900fff3fe1034e14ec576a691c"
+    },
+    {
+      "path": "visibility-probe/public.rs",
+      "bytes": 116,
+      "sha256": "f7030775d14ffc4c799008f2ae918c46cbd0e8c1498eb700e6dfc0bfb12f416c"
+    },
+    {
+      "path": "visibility-probe/public.stderr",
+      "bytes": 481,
+      "sha256": "f1bae20d43e5c3bbfec27c44d276729accdc5bbd7bea2bc39ab1c8848b48dd7a"
+    },
+    {
+      "path": "visibility-probe/public_function_scoped.rs",
+      "bytes": 194,
+      "sha256": "48a3caf16935120ad88bdaf7ae81cf4b3254c32adfe33b355b2f8352d3d380b8"
+    },
+    {
+      "path": "visibility-probe/public_function_scoped.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "visibility-probe/recovery.json",
+      "bytes": 1545,
+      "sha256": "26ff5b943be4208a86d0ec2eede11e50a5dc2fa8bcaad8ce62c68e02c6f1f62a"
+    },
+    {
+      "path": "visibility-probe/rustc-version.stdout",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "path": "visibility-probe-result.json",
+      "bytes": 3783,
+      "sha256": "5f658d73920fc13b31ca52a5fe823e968f54509dd75b6e332ae7078f8406ec4b"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "label": "a1ec",
+    "name": "root_dependency",
+    "manifest": "config/pon/pq-root-dependency-register-v3.json",
+    "manifest_sha256": "eaded3db988e2bd73d7025be56685f200a4eed90ce88b54bfd79aa415197188c",
+    "reader": "scripts/ci/pq_root_dependency_register.py",
+    "reader_sha256": "d9e201900494fa70bb9e0953a19510ba56289cc43cea87f32c771b2dd980bc25",
+    "source_map_field": "source_files_sha256",
+    "source_path_count": 46,
+    "constant_name": "REVIEWED_SOURCE_SNAPSHOT_SHA256",
+    "original_literal": "ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7",
+    "manifest_declared_map_digest": "ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7",
+    "declared_map_matches_literal": true,
+    "actual_source_map_digest": "e38bcd6ef73feee28f5f97364edfd8e6a6dc5cff23f6ea8670445cc1875fb3c8",
+    "source_mismatches": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "declared": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+        "observed": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+      }
+    ],
+    "non_map_semantics_sha256": "769f7a38e812cc177cff172c9a650247461002aa7dab4e6e5197f199b3151a69"
+  },
+  {
+    "commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "label": "a1ec",
+    "name": "joint",
+    "manifest": "config/pon/joint-consensus-qualification-v1.json",
+    "manifest_sha256": "fc54008059ea37e74bcaef9da314275c12ff82c8ebb8b23977e3c7a10165e355",
+    "reader": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "reader_sha256": "cec78a706de617915d19d0292afd64a39b556f1c757294a819220e1d6e246930",
+    "source_map_field": "source_sha256",
+    "source_path_count": 23,
+    "constant_name": "REVIEWED_SOURCE_MAP_SHA256",
+    "original_literal": "8959272f34dff04bf660ed3a47390a1e84f4fe7ca5359c052cd1f09f3c4b194f",
+    "manifest_declared_map_digest": "8959272f34dff04bf660ed3a47390a1e84f4fe7ca5359c052cd1f09f3c4b194f",
+    "declared_map_matches_literal": true,
+    "actual_source_map_digest": "89324c158621d9a62c77ce726511fa2ef3018fc92872c486b519f91159299437",
+    "source_mismatches": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "declared": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+        "observed": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+      }
+    ],
+    "non_map_semantics_sha256": "82e92a092128bc11314f436f981bda895207a0714bfa15c494f3017ecbedadcb"
+  },
+  {
+    "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "label": "3489",
+    "name": "root_dependency",
+    "manifest": "config/pon/pq-root-dependency-register-v3.json",
+    "manifest_sha256": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de",
+    "reader": "scripts/ci/pq_root_dependency_register.py",
+    "reader_sha256": "d9e201900494fa70bb9e0953a19510ba56289cc43cea87f32c771b2dd980bc25",
+    "source_map_field": "source_files_sha256",
+    "source_path_count": 46,
+    "constant_name": "REVIEWED_SOURCE_SNAPSHOT_SHA256",
+    "original_literal": "ec3e249662ee9ad8492b37e327f9d95c11cc2d798003847686a619f9b62ff8d7",
+    "manifest_declared_map_digest": "60086c67840f376d907295bef8124b009997a38273ef19c06e5fea4feb7526af",
+    "declared_map_matches_literal": false,
+    "actual_source_map_digest": "59c66e42d409ed49d4cab914835325354ab87ef669ce333ed5f0eb85e71278a2",
+    "source_mismatches": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "declared": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+        "observed": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+      }
+    ],
+    "non_map_semantics_sha256": "769f7a38e812cc177cff172c9a650247461002aa7dab4e6e5197f199b3151a69"
+  },
+  {
+    "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+    "label": "3489",
+    "name": "joint",
+    "manifest": "config/pon/joint-consensus-qualification-v1.json",
+    "manifest_sha256": "cced276b1ecee5b80d3abab72cb8bddc6b7a33a04b3b8139d3ee63202807608c",
+    "reader": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "reader_sha256": "cec78a706de617915d19d0292afd64a39b556f1c757294a819220e1d6e246930",
+    "source_map_field": "source_sha256",
+    "source_path_count": 23,
+    "constant_name": "REVIEWED_SOURCE_MAP_SHA256",
+    "original_literal": "8959272f34dff04bf660ed3a47390a1e84f4fe7ca5359c052cd1f09f3c4b194f",
+    "manifest_declared_map_digest": "457cde96a18bed1ebbdb90c700bd94784cd605322d55c798d7b92cced9f19681",
+    "declared_map_matches_literal": false,
+    "actual_source_map_digest": "c1484cdd446f4823d749d76175d3915c313a601a591118811a5fd01da8c12516",
+    "source_mismatches": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "declared": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb",
+        "observed": "1be3446c4bb9344a1628392ad1cf5244fd4c7525adddf6fa8a317e892ea80d17"
+      }
+    ],
+    "non_map_semantics_sha256": "82e92a092128bc11314f436f981bda895207a0714bfa15c494f3017ecbedadcb"
+  }
+]

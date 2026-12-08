@@ -1,0 +1,40 @@
+[
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/chain-audit",
+    "elapsed_ns": 156654746,
+    "exit_code": 0,
+    "name": "preflight",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "80668d425eb4812c10f1d6bb1683999f6d801fa720da615d9972d909d2b021c0"
+  },
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/w1_stark_route_audit.py"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/w1-route-review/projection",
+    "elapsed_ns": 76689968,
+    "exit_code": 2,
+    "name": "route-before",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "428317050fd4bcc40dbf83bb96cad339410012f915ea2a6ac8b8b7dab73a58a7"
+  },
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/ci/test_w1_stark_route_audit.py"
+    ],
+    "cwd": "/workspace/scratch/06bb2df7942e/w1-route-review/projection",
+    "elapsed_ns": 311498287,
+    "exit_code": 1,
+    "name": "route-tests-before",
+    "stderr_sha256": "2d48802f2ef8e190995f5ed3581e9f151c44fa0ef632405196e807248efec660",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

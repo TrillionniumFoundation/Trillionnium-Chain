@@ -17760,3 +17760,59 @@ not captured. Ordinary mainline Hepta integration, joint work/DAA security,
 independent future learning benefit, sustained paid availability, whole-chain PQ,
 the original from-zero business gates, and the existing PN5 independent-operator
 72-hour campaign remain governed by their original acceptance conditions.
+
+## 2026-12-07: repair correspondence failures found by the complete audit checkout
+
+Freeze the first audit implementation at
+34890752f3a6ca87af7b3f571e6143dec72ff093 and preserve its original failed full
+lanes. The task-owned complete checkout verifies all 45,817 tracked files,
+4,062,809,456 bytes and tree d92dc96949a26191337f7ab58e2c05f6655afc8f.
+Original current/frozen corpus checks pass their separate 18/113 named controls;
+source-integrity, provider-CI and from-zero-CI controls pass separately. These
+observations do not make either failed full lane green or satisfy the real
+GitHub-hosted from-zero lease and business contract.
+
+The original repository-truth lane finds an inherited stale Cell export pin.
+Replay the unmodified a1ec973d reader on its original selected bytes to retain
+that earlier refusal. Review the exact Cell and Node-lib export-only deltas,
+then update only the declared 21/31/46/23-file current correspondence and their
+derived hashes. Separately acknowledge the first audit commit's incomplete
+dependency-pin propagation: hash-use, root-dependency, joint-consensus and STARK
+aggregate constants, the workflow proof descriptor and one positive test pin
+also require explicit updates. Preserve their original failed observations;
+do not label those newly introduced omissions as inherited project defects.
+Reconstruct both complete proof descriptors from the unchanged actual 22 source
+inputs and upstream bytes, allow only the changed mapping-contract identity,
+and add the preceding descriptor to the original wrong-candidate negative
+control. Preserve all semantic uses, roots, routes, selected profile, unknowns,
+qualification flags, historical inputs and refusal logic. Rebind the existing
+current-corpus rows only after this exact change set and this plan entry are
+reviewed; do not extend its selected source roster.
+
+The whole-repository parser also finds one inherited zero-byte failed diagnostic
+stdout misnamed with a .json suffix. Archive the same empty Git blob as .stdout
+and retain an explicit old/new path mapping, original failed receipt, stderr,
+collector, and metadata bytes. Do not substitute an empty JSON object or discard
+the failed observation. The original collector retains its historical filename.
+
+The first full Rust lane passes its original formatting and native/fuzz
+cargo-deny policy, compiles the workspace, then stops in checkpoint-store tests
+because the task wrapper's long TMPDIR exceeds Unix socket SUN_LEN. Preserve
+that real environment failure and unexecuted later steps. Use a short private
+TMPDIR for the independent same-source control and the next original full lane;
+do not weaken socket tests, operation budgets, work limits or CI assertions.
+Compiler warnings also expose one private shared example entry and two helpers
+used only by retained targets. Match the other three example module declarations
+and allow dead_code only on those two named crate-private helpers, with explicit
+reasons. Keep their bodies, visibility, consumers, cfgs and all tests unchanged.
+This review is not a terminal Clippy result; exact final all-targets/all-features,
+doctests, strict Clippy, graph, source-integrity and Markdown gates remain required.
+
+Retain the separate 34-commit HIA review through 4540befa36f45428256c844a6a3b4ab110abaa53.
+Its 517 components and 146 foundations include real local implementations, while
+all nine system gates and Rust retirement acceptance remain open. Independent
+bounded-integer and source checks do not claim execution of its native suite.
+Original full-lane results, cloud component observations, final native ELF and
+independent-client interoperability must each retain their own source, lock,
+budget and execution identities. No system security or product qualification is
+granted by repairing correspondence or by a checker correctly returning HOLD.

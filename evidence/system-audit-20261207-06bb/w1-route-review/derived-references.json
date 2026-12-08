@@ -1,0 +1,88 @@
+{
+  "base": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "new_roster_hash": "90508b040b4c2d3650d657a9eb32a46556edb498b6d16c562f48720411a8cff0",
+  "preceding_reviewed_source": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "qrom_mapping_leaf_changes": [
+    "/local_path_closure/files/24/sha256",
+    "/reviewed_changes/serde_json_security_20261207"
+  ],
+  "qualified_as_security": false,
+  "reader_after_git_blob": "47654c7b7327383f6e7861b471f30c9afd1afc48",
+  "reader_after_sha256": "de2008fb34277754decf33d483bc4913fa823ecb2fc765443386195599baf99b",
+  "reader_before_sha256": "4515b248cc7d240a123ed453c1472d4d0302902bd96a0f0da6a8ff5ccab93f34",
+  "reference_edges": [
+    {
+      "from": "trillionnium/Cargo.lock",
+      "kind": "current selected local closure record; already updated in 34890752",
+      "to": "config/pon/w1-qrom-implementation-current-v2.json"
+    },
+    {
+      "from": "config/pon/w1-qrom-implementation-current-v2.json",
+      "kind": "exact raw size/SHA; already updated in 34890752",
+      "to": "config/pon/w1-stark-route-registry-v1.json:source_inputs[0]"
+    },
+    {
+      "from": "config/pon/w1-stark-route-registry-v1.json:source_inputs",
+      "kind": "canonical whole18-row hash; current omitted aggregate guard",
+      "to": "scripts/w1_stark_route_audit.py:FROZEN_SOURCE_SET_SHA256"
+    },
+    {
+      "from": "scripts/w1_stark_route_audit.py:audit",
+      "kind": "runtime call; fresh report records canonical registry hash; no hardcoded output pin",
+      "to": "scripts/w1_p3_sampling_audit.py:build_report"
+    },
+    {
+      "from": "scripts/w1_stark_route_audit.py",
+      "kind": "current_git_blob/current_sha256 leaf changes; frozen_git_blob unchanged",
+      "to": "config/pon/pq-corpus-current-source-v2.json:replacements"
+    },
+    {
+      "from": "config/pon/pq-corpus-current-source-v2.json:replacements",
+      "kind": "full current corpus blob map canonical digest",
+      "to": "config/pon/pq-corpus-current-source-v2.json:current_git_blob_map_sha256"
+    },
+    {
+      "from": "config/pon/pq-corpus-current-source-v2.json",
+      "kind": "reviewed exact map file SHA and full current blob-map digest; recompute after all approved final inputs",
+      "to": "scripts/ci/pq_corpus_current_v2.py:EXPECTED_MAP_SHA256 and EXPECTED_CURRENT_BLOBS_SHA256"
+    },
+    {
+      "from": "config/pon/w1-stark-route-registry-v1.json",
+      "kind": "include_bytes source inventory only; path unchanged; no added path is needed",
+      "to": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+    },
+    {
+      "from": "scripts/w1_stark_route_audit.py",
+      "kind": "required original command identities unchanged",
+      "to": "scripts/ci/ci_job.sh and check_ci_contract.py and test_ci_contract.py"
+    },
+    {
+      "from": "scripts/w1_stark_route_audit.py",
+      "kind": "historical corpus identity/source roster; keep these frozen bytes unchanged and use existing current overlay",
+      "to": "config/pon/pq-cross-branch-corpus-v1.json and scripts/ci/check_pq_research_integration.py"
+    }
+  ],
+  "registry_canonical_sha256": "316581693c9da44e82a09bf92fe544d5ca65d5c6b6b03142623717da37c0f86b",
+  "registry_raw_sha256": "7348e648ee173aa342c49ff0e9742f3c7bdce5dd373141237b05a73b73595058",
+  "report_schema_unchanged": true,
+  "root_not_modified_by_review": true,
+  "route_fingerprints": {
+    "plonky3_poseidon2_w1_r1": "1e950010f0055cbd1e9d3ca564df5d7064af5e44f1ae01784e4bec78945315e4",
+    "plonky3_tagged_sha3_512_w1_r1": "de2409a170c509d45557397318c424a4453665b5af1a5a7a80308da5ca1ec717",
+    "risc0_poseidon2_fixed_v2": "f4021ed1bee67fbeef4c6b50ccb16c4ce9e283e11ced0a3fa2d058fb6c1c42a3"
+  },
+  "route_report_changed_top_fields": [
+    "registry_sha256",
+    "source_set_sha256"
+  ],
+  "same_qualifications": true,
+  "schema": "trnm-route-guard-derived-reference-review-v1",
+  "source_inputs": 18,
+  "unchanged_namespace_fields": [
+    "SCHEMA=TRNM-W1-STARK-ROUTE-REGISTRY1",
+    "REPORT_SCHEMA=TRNM-W1-STARK-ROUTE-AUDIT1",
+    "BASE_COMMIT=e2a02f9271b49f146e70806c8a66e161b5973971",
+    "REGISTRY_PATH=config/pon/w1-stark-route-registry-v1.json",
+    "all3route_ids/profile_ids/wireformats/proof_parameters/route_fingerprints/qualification"
+  ]
+}

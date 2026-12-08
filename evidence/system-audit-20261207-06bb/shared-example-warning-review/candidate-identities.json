@@ -1,0 +1,24 @@
+{
+  "base": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "files": [
+    {
+      "after_git_blob": "fa51f9c2c844f737f50ccb038193f827a487bf61",
+      "after_sha256": "aed7d1dd9d4011353f8b9ecbfec4327bd6f1b4540ff4dd96e2a33e6c53134977",
+      "before_git_blob": "673aae4fb350272ed108dc6d17fd1179a0e26281",
+      "before_sha256": "48ac996a6028f7da65f15205aa49c9acb7278636429a21023b9afd190fa418cf",
+      "bytes": 1808,
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs"
+    },
+    {
+      "after_git_blob": "e5f08946d83874d174178c9244fde143cac6e714",
+      "after_sha256": "0f21859c4631de20a9e14a528e031b8c23c7cd97322aaff076010f7d7b2817f7",
+      "before_git_blob": "0c30712c8cbc862692c159cbc066a07f1919ec6f",
+      "before_sha256": "f8ae33b19bd48c0dea6e94a52693140ca80184c83266a7d333d1c37723fd0f73",
+      "bytes": 20166,
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs"
+    }
+  ],
+  "patch_bytes": 1432,
+  "patch_sha256": "35760e5fea917451ae84cc6362ef2fd41231bcd812d81429afeb170b0d46bf46",
+  "scope": "Static candidate; original all-targets Clippy result is pending and not replaced by a micro-probe"
+}

@@ -1,0 +1,584 @@
+{
+  "commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "groups": [
+    {
+      "name": "repository-truth-attempt-01",
+      "result": "FAIL",
+      "source_before_after_identical": true,
+      "steps": [
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/repository-truth-attempt-01/source-before.json"
+          ],
+          "exit_code": 0,
+          "name": "source-before",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/usr/bin/bash",
+            "scripts/project-preflight.sh",
+            "--audit"
+          ],
+          "exit_code": 0,
+          "name": "project-preflight",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/usr/bin/bash",
+            "scripts/ci/ci_job.sh",
+            "repository-truth"
+          ],
+          "exit_code": 1,
+          "name": "original-lane",
+          "unittest_ran_counts": [
+            40,
+            37,
+            16,
+            23,
+            10,
+            6,
+            25,
+            69,
+            31,
+            58
+          ],
+          "unittest_verdicts": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "FAILED (errors=1)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/repository-truth-attempt-01/source-after.json"
+          ],
+          "exit_code": 0,
+          "name": "source-after",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        }
+      ]
+    },
+    {
+      "name": "source-guards-independent-attempt-01",
+      "result": "FAIL",
+      "source_before_after_identical": true,
+      "steps": [
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/source-guards-independent-attempt-01/source-before.json"
+          ],
+          "exit_code": 0,
+          "name": "source-before",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "cargo",
+            "metadata",
+            "--locked",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "--all-features",
+            "--format-version",
+            "1"
+          ],
+          "exit_code": 0,
+          "name": "00-cargo-metadata",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_ci_source_integrity.py"
+          ],
+          "exit_code": 0,
+          "name": "01-test_ci_source_integrity",
+          "unittest_ran_counts": [
+            43
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_provider_ci.py"
+          ],
+          "exit_code": 0,
+          "name": "02-test_pq_provider_ci",
+          "unittest_ran_counts": [
+            9
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_from_zero_host_ci.py"
+          ],
+          "exit_code": 0,
+          "name": "03-test_from_zero_host_ci",
+          "unittest_ran_counts": [
+            89
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/check_repository.py"
+          ],
+          "exit_code": 2,
+          "name": "04-check_repository",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/refresh_distributed_source_inventory.py",
+            "--check"
+          ],
+          "exit_code": 0,
+          "name": "05-refresh_distributed_source_inventory",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/source-guards-independent-attempt-01/source-after.json"
+          ],
+          "exit_code": 0,
+          "name": "source-after",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        }
+      ]
+    },
+    {
+      "name": "current-references-independent-attempt-01",
+      "result": "FAIL",
+      "source_before_after_identical": true,
+      "steps": [
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/current-references-independent-attempt-01/source-before.json"
+          ],
+          "exit_code": 0,
+          "name": "source-before",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_lifetime_current_v2.py"
+          ],
+          "exit_code": 1,
+          "name": "00-test_pq_lifetime_current_v2",
+          "unittest_ran_counts": [
+            25
+          ],
+          "unittest_verdicts": [
+            "FAILED (errors=5)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_lifetime_current_v2.py"
+          ],
+          "exit_code": 2,
+          "name": "01-pq_lifetime_current_v2",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_root_dependency_register.py"
+          ],
+          "exit_code": 1,
+          "name": "02-test_pq_root_dependency_register",
+          "unittest_ran_counts": [
+            52
+          ],
+          "unittest_verdicts": [
+            "FAILED (failures=8, errors=3)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_root_dependency_register.py"
+          ],
+          "exit_code": 2,
+          "name": "03-pq_root_dependency_register",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py"
+          ],
+          "exit_code": 0,
+          "name": "04-test_joint_consensus_boundaries",
+          "unittest_ran_counts": [
+            12
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py"
+          ],
+          "exit_code": 1,
+          "name": "05-test_joint_consensus_qualification",
+          "unittest_ran_counts": [
+            35
+          ],
+          "unittest_verdicts": [
+            "FAILED (failures=59, errors=3)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+            "--check"
+          ],
+          "exit_code": 2,
+          "name": "06-joint_consensus_qualification",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_qrom_current_implementation_audit.py"
+          ],
+          "exit_code": 0,
+          "name": "07-test_w1_qrom_current_implementation_audit",
+          "unittest_ran_counts": [
+            16
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/w1_qrom_current_implementation_audit.py"
+          ],
+          "exit_code": 0,
+          "name": "08-w1_qrom_current_implementation_audit",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_upstream_security.py"
+          ],
+          "exit_code": 0,
+          "name": "09-test_w1_upstream_security",
+          "unittest_ran_counts": [
+            14
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/w1_upstream_security.py"
+          ],
+          "exit_code": 0,
+          "name": "10-w1_upstream_security",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_proof_profile_binding.py"
+          ],
+          "exit_code": 1,
+          "name": "11-test_pq_proof_profile_binding",
+          "unittest_ran_counts": [
+            39
+          ],
+          "unittest_verdicts": [
+            "FAILED (failures=1, errors=1)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_proof_profile_binding.py"
+          ],
+          "exit_code": 0,
+          "name": "12-pq_proof_profile_binding",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_qrom_current_ci.py"
+          ],
+          "exit_code": 0,
+          "name": "13-test_w1_qrom_current_ci",
+          "unittest_ran_counts": [
+            13
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_stark_field_certificates.py"
+          ],
+          "exit_code": 0,
+          "name": "14-test_w1_stark_field_certificates",
+          "unittest_ran_counts": [
+            16
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/w1_stark_field_certificates.py"
+          ],
+          "exit_code": 0,
+          "name": "15-w1_stark_field_certificates",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_stark_route_audit.py"
+          ],
+          "exit_code": 1,
+          "name": "16-test_w1_stark_route_audit",
+          "unittest_ran_counts": [
+            28
+          ],
+          "unittest_verdicts": [
+            "FAILED (errors=8)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/w1_stark_route_audit.py"
+          ],
+          "exit_code": 2,
+          "name": "17-w1_stark_route_audit",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_lifetime_current_observation.py"
+          ],
+          "exit_code": 0,
+          "name": "18-test_w1_lifetime_current_observation",
+          "unittest_ran_counts": [
+            14
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/w1_lifetime_current_observation.py"
+          ],
+          "exit_code": 0,
+          "name": "19-w1_lifetime_current_observation",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_w1_qrom_closure_current_controls.py"
+          ],
+          "exit_code": 0,
+          "name": "20-test_w1_qrom_closure_current_controls",
+          "unittest_ran_counts": [
+            31
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_lifetime_composition.py"
+          ],
+          "exit_code": 1,
+          "name": "21-test_pq_lifetime_composition",
+          "unittest_ran_counts": [
+            60
+          ],
+          "unittest_verdicts": [
+            "FAILED (failures=1, errors=2)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_lifetime_composition.py"
+          ],
+          "exit_code": 2,
+          "name": "22-pq_lifetime_composition",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_content_chain_review.py"
+          ],
+          "exit_code": 0,
+          "name": "23-test_pq_content_chain_review",
+          "unittest_ran_counts": [
+            20
+          ],
+          "unittest_verdicts": [
+            "OK"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_content_chain_review.py"
+          ],
+          "exit_code": 0,
+          "name": "24-pq_content_chain_review",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/test_pq_chain_claim_guard.py"
+          ],
+          "exit_code": 1,
+          "name": "25-test_pq_chain_claim_guard",
+          "unittest_ran_counts": [
+            57
+          ],
+          "unittest_verdicts": [
+            "FAILED (errors=10)"
+          ]
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "scripts/ci/pq_chain_claim_guard.py"
+          ],
+          "exit_code": 2,
+          "name": "26-pq_chain_claim_guard",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        },
+        {
+          "argv": [
+            "/home/qq/chain-system-gates-06bb-run/prerequisites-attempt-01/pon-state-env/bin/python",
+            "-B",
+            "scripts/ci/verify_ci_source.py",
+            "--kind",
+            "head",
+            "--expected-head",
+            "34890752f3a6ca87af7b3f571e6143dec72ff093",
+            "--output",
+            "/home/qq/chain-system-gates-06bb-run/34890752f3a6ca87af7b3f571e6143dec72ff093/current-references-independent-attempt-01/source-after.json"
+          ],
+          "exit_code": 0,
+          "name": "source-after",
+          "unittest_ran_counts": [],
+          "unittest_verdicts": []
+        }
+      ]
+    }
+  ],
+  "normalization_note": "This corrected overview parses the retained raw stderr directly. The archive original OVERVIEW had an overescaped regular expression; its empty count arrays were not test-count claims. Raw logs, command exits and source identities are unchanged.",
+  "scope": "completed original lane failure and independently completed original checks, not replacement qualification"
+}

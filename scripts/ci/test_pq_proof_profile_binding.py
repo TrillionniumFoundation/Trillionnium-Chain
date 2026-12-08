@@ -160,7 +160,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_declared_audit_helpers_are_observed_without_changing_profile_identity(self):
         result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
-                                 'ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1')
+                                 'c3074df02745de28e77204572bd853d20cfe154eddc12d395fcd577b0193699c')
         for row in self.mapping['audit_helpers']:
             self.assertEqual(result['source_files_sha256'][row['path']], row['sha256'])
         self.assertEqual(result['selected_input_observation_count'], len(self.paths))
@@ -375,6 +375,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_wrong_candidate_profile_descriptor_is_refused(self):
         for digest in ('0' * 64,
+                       'ec0905baff7184b9a4a5d2a2359e04af8ee8feaea28707988a7e89fcacadaff1',
                        '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4',
                        '9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad',
                        'da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c',

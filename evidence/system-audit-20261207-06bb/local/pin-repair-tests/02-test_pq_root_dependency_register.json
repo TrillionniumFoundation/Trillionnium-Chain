@@ -1,0 +1,23 @@
+{
+  "suite": "scripts/ci/test_pq_root_dependency_register.py",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_pq_root_dependency_register.py"
+  ],
+  "source_scope": "dirty reviewed metadata repair on 34890752; no final-commit qualification",
+  "exit_code": 1,
+  "started_unix_ns": 1796704517119274847,
+  "finished_unix_ns": 1796704517670176652,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "9c9d9b05a3a70ecddd7858e3dc4694bd03fe6b0aa6a50a4fca0e51c6def11c80",
+  "ran_counts": [
+    "52"
+  ],
+  "stderr_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 52 tests in 0.431s",
+    "",
+    "FAILED (failures=1)"
+  ]
+}

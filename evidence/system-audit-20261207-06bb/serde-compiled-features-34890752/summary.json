@@ -1,0 +1,93 @@
+{
+  "schema": "trnm-serde-feature-followup-v1",
+  "source_commit": "34890752f3a6ca87af7b3f571e6143dec72ff093",
+  "original_receipt_sha256": "ba3846588c1912d07fab00aceba61fc2b2d09553844cc1dd4f55e8e527eb2cad",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--workspace",
+    "--all-targets",
+    "--all-features"
+  ],
+  "compiler_stage_complete": true,
+  "full_lane_pass": false,
+  "actual_serde_features": [
+    "arbitrary_precision",
+    "default",
+    "std"
+  ],
+  "actual_serde_fingerprint_file_sha256": "deadc1d836d4565a41ac21d63a947f129c93c6b6fa24efb13073b2ec59a057ed",
+  "binary_and_test_metadata": [
+    {
+      "artifact_metadata": "bin-trnm-cell-discovery.json",
+      "profile": 15657897354478470176,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "13b7b84ffcff2cd87fbf48ae6d4646079d0dad0939c07a33f750a82aaeb7f3dd"
+    },
+    {
+      "artifact_metadata": "test-bin-trnm-cell-adoption.json",
+      "profile": 6599234302872229273,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "2fd87b912c0b90223b71fa2752bf38b2b791eb77ce27737e902d60e4700ed8ef"
+    },
+    {
+      "artifact_metadata": "test-example-bep52_interop_observer.json",
+      "profile": 6599234302872229273,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "22f2e8d5ac1e6dafb8fe2a378ffa2b667f33e616d450eb5c1b4571f60547b74c"
+    },
+    {
+      "artifact_metadata": "bin-trnm-cell-adoption.json",
+      "profile": 15657897354478470176,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "cb09710603feb01422f685b5897d988fd35c73de46fd821c3ffca2f5b326d2cd"
+    },
+    {
+      "artifact_metadata": "test-bin-trnm-cell-discovery.json",
+      "profile": 6599234302872229273,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "962928a78e7a8c22fa24167a5e57e15ffdb9eb03c4d88fc8d2e9249ab5afd242"
+    },
+    {
+      "artifact_metadata": "bin-trnm-cell.json",
+      "profile": 15657897354478470176,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "9dd89eb49614f2cf8f0979b26266abafdfb26775afe280302ade85b8ae39e037"
+    },
+    {
+      "artifact_metadata": "test-bin-trnm-cell.json",
+      "profile": 6599234302872229273,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "c79cecad33ddc0b8afbdc6f9afe5ecd95c80702af8f7d780b5842b1254a330ab"
+    },
+    {
+      "artifact_metadata": "bin-trnm-pon-node.json",
+      "profile": 16533699616974903702,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "8228a8280468f7bd43bfaba75319ad02a16612ed9396df3f95c9ea59b3806f6e"
+    },
+    {
+      "artifact_metadata": "test-bin-trnm-pon-node.json",
+      "profile": 693414832322223188,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "e686cbe3f7c5027b1af46adfba9942883fa6cf271d98448b408a76cc527c8690"
+    },
+    {
+      "artifact_metadata": "bin-trnm-worker-agent.json",
+      "profile": 15657897354478470176,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "2d8adb802d88f60d29e3879331edb0d049ed5ed214456953daa8a06864e5b664"
+    },
+    {
+      "artifact_metadata": "test-bin-trnm-worker-agent.json",
+      "profile": 6599234302872229273,
+      "serde_dependency_fingerprint": 9543054921857039918,
+      "metadata_sha256": "f96ca7a28cabad0d7becde4c96cdd45ee924beab2032ad64956010e90000dc6b"
+    }
+  ],
+  "native_binary_runtime_semantics_tested_by_this_receipt": false,
+  "different_final_candidate_requires_separate_fingerprint": true
+}

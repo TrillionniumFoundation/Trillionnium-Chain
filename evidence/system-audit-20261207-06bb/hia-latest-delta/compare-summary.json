@@ -1,0 +1,910 @@
+{
+  "repository_full_name": "TrillionniumFoundation/Trillionnium-Chain",
+  "base": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+  "head": "4540befa36f45428256c844a6a3b4ab110abaa53",
+  "status": "ahead",
+  "ahead_by": 34,
+  "behind_by": 0,
+  "total_commits": 34,
+  "too_large": null,
+  "base_commit": {
+    "sha": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/66b8702b492fcc531df32f48cb316931c4a4cdf9",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/66b8702b492fcc531df32f48cb316931c4a4cdf9"
+  },
+  "merge_base_commit": {
+    "sha": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits/66b8702b492fcc531df32f48cb316931c4a4cdf9",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/66b8702b492fcc531df32f48cb316931c4a4cdf9"
+  },
+  "files": [
+    {
+      "filename": ".github/workflows/hia-arm64-bench-fixed4.yml",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": ".github/workflows/hia-native-migration.yml",
+      "status": "modified",
+      "additions": 261,
+      "deletions": 3,
+      "changes": 264,
+      "previous_filename": null
+    },
+    {
+      "filename": "config/hia-migration-v1.json",
+      "status": "modified",
+      "additions": 223,
+      "deletions": 9,
+      "changes": 232,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/components.json",
+      "status": "modified",
+      "additions": 1118,
+      "deletions": 6,
+      "changes": 1124,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/README.md",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "changes": 48,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/RESTART_EPOCH_BOUNDARY.md",
+      "status": "added",
+      "additions": 81,
+      "deletions": 0,
+      "changes": 81,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/build.py",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/custody.hepta",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/exports.map",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_custody_v2/provider.c",
+      "status": "added",
+      "additions": 128,
+      "deletions": 0,
+      "changes": 128,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/README.md",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "changes": 77,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/build.py",
+      "status": "added",
+      "additions": 241,
+      "deletions": 0,
+      "changes": 241,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/custody_link.py",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/custody_observer.c",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/exports.map",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/fixture_host.py",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta",
+      "status": "added",
+      "additions": 349,
+      "deletions": 0,
+      "changes": 349,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_semantic_gate_v2/README.md",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0,
+      "changes": 33,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/generation_sqlite_pair_semantic_gate_v2/gate.hepta",
+      "status": "added",
+      "additions": 126,
+      "deletions": 0,
+      "changes": 126,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_finality_availability_shadow/build.py",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 2,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_finality_raw_shadow/README.md",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_finality_raw_shadow/adapter.rs",
+      "status": "added",
+      "additions": 141,
+      "deletions": 0,
+      "changes": 141,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_finality_raw_shadow/build.py",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_finality_shadow/build.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/release_pq_shadow/build.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/service_budget_wait4/README.md",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/service_budget_wait4/observe.c",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0,
+      "changes": 127,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/service_budget_wait4/qualify.py",
+      "status": "added",
+      "additions": 124,
+      "deletions": 0,
+      "changes": 124,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/service_budget_wait4/test_observe.py",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/service_budget_wait4/wait4_measurement.hepta",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/state_import_sqlite/CHECKED_WRITE.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/state_import_sqlite/checked_digest_scan.hepta",
+      "status": "modified",
+      "additions": 83,
+      "deletions": 3,
+      "changes": 86,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/platform/state_import_sqlite/qualification_host.py",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 6,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/bench/ARM64-FIXED4.md",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/bench/README.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 3,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/bench/main_cli.hepta",
+      "status": "modified",
+      "additions": 96,
+      "deletions": 16,
+      "changes": 112,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_FIRST_VOTE.md",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_HEADER_ORDER.md",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_VOTES_ORDER.md",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/RELEASE_FINALITY_PUBLIC_RAW_ORDER.md",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "changes": 48,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/release_finality_availability_first_vote.hepta",
+      "status": "added",
+      "additions": 416,
+      "deletions": 0,
+      "changes": 416,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/release_finality_availability_header_order.hepta",
+      "status": "added",
+      "additions": 304,
+      "deletions": 0,
+      "changes": 304,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/release_finality_availability_votes_order.hepta",
+      "status": "added",
+      "additions": 317,
+      "deletions": 0,
+      "changes": 317,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/consensus/release_finality_public_raw_order.hepta",
+      "status": "added",
+      "additions": 570,
+      "deletions": 0,
+      "changes": 570,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/CCT_ORDINARY_INPUT_READER.md",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/HELD_FIXED_DATASET_VALUE.md",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/HELD_PREDICTION_SCORE_FRAME.md",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/HELD_UPGRADE_EVALUE_PREREQUISITE.md",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "changes": 82,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/HELD_UPGRADE_NET_PREREQUISITE.md",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/cct_ordinary_input_reader.hepta",
+      "status": "added",
+      "additions": 359,
+      "deletions": 0,
+      "changes": 359,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/held_fixed_dataset_value.hepta",
+      "status": "added",
+      "additions": 505,
+      "deletions": 0,
+      "changes": 505,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/held_prediction_score_frame.hepta",
+      "status": "added",
+      "additions": 225,
+      "deletions": 0,
+      "changes": 225,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/held_upgrade_evalue_prerequisite.hepta",
+      "status": "added",
+      "additions": 625,
+      "deletions": 0,
+      "changes": 625,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/model/held_upgrade_net_prerequisite.hepta",
+      "status": "added",
+      "additions": 361,
+      "deletions": 0,
+      "changes": 361,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/PQ_OUTER_ENVELOPE.md",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/PQ_OUTER_OWNED.md",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/PQ_OUTER_PREFLIGHT.md",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/PQ_TPQ1_HEADER.md",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/pq_outer_envelope.hepta",
+      "status": "added",
+      "additions": 124,
+      "deletions": 0,
+      "changes": 124,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/transport/pq_tpq1_header.hepta",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0,
+      "changes": 69,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0,
+      "changes": 41,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/worker_agent/pipe_collection_round.hepta",
+      "status": "added",
+      "additions": 253,
+      "deletions": 0,
+      "changes": 253,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/src/worker_agent/pipe_drain_quantum.hepta",
+      "status": "added",
+      "additions": 163,
+      "deletions": 0,
+      "changes": 163,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_generation_restart_epoch_reference.rs",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_pq_outer_owned_reference.rs",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0,
+      "changes": 102,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_pq_outer_preflight_reference.rs",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_release_finality_availability_first_vote_reference.rs",
+      "status": "added",
+      "additions": 167,
+      "deletions": 0,
+      "changes": 167,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_release_finality_availability_header_order_reference.rs",
+      "status": "added",
+      "additions": 152,
+      "deletions": 0,
+      "changes": 152,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_release_finality_availability_votes_order_reference.rs",
+      "status": "added",
+      "additions": 175,
+      "deletions": 0,
+      "changes": 175,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_release_finality_public_raw_order_reference.rs",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0,
+      "changes": 99,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_state_import_snapshot_shadow_reference.rs",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 3,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_worker_pipe_collection_round.rs",
+      "status": "added",
+      "additions": 183,
+      "deletions": 0,
+      "changes": 183,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/rust_worker_pipe_drain_quantum.rs",
+      "status": "added",
+      "additions": 108,
+      "deletions": 0,
+      "changes": 108,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_bench_main.py",
+      "status": "modified",
+      "additions": 133,
+      "deletions": 7,
+      "changes": 140,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_cct_ordinary_input_reader.py",
+      "status": "added",
+      "additions": 143,
+      "deletions": 0,
+      "changes": 143,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_cell_train_held_paired_score.py",
+      "status": "added",
+      "additions": 221,
+      "deletions": 0,
+      "changes": 221,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_component_partition.py",
+      "status": "modified",
+      "additions": 164,
+      "deletions": 7,
+      "changes": 171,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_held_fixed_dataset_value.py",
+      "status": "added",
+      "additions": 231,
+      "deletions": 0,
+      "changes": 231,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_held_upgrade_evalue_prerequisite.py",
+      "status": "added",
+      "additions": 210,
+      "deletions": 0,
+      "changes": 210,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_held_upgrade_net_prerequisite.py",
+      "status": "added",
+      "additions": 270,
+      "deletions": 0,
+      "changes": 270,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_pq_outer_envelope.py",
+      "status": "added",
+      "additions": 157,
+      "deletions": 0,
+      "changes": 157,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_pq_outer_owned.py",
+      "status": "added",
+      "additions": 193,
+      "deletions": 0,
+      "changes": 193,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_pq_outer_preflight.py",
+      "status": "added",
+      "additions": 204,
+      "deletions": 0,
+      "changes": 204,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_pq_tpq1_header.py",
+      "status": "added",
+      "additions": 145,
+      "deletions": 0,
+      "changes": 145,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_availability_first_vote.py",
+      "status": "added",
+      "additions": 174,
+      "deletions": 0,
+      "changes": 174,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_availability_header_order.py",
+      "status": "added",
+      "additions": 157,
+      "deletions": 0,
+      "changes": 157,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_availability_votes_order.py",
+      "status": "added",
+      "additions": 148,
+      "deletions": 0,
+      "changes": 148,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_files.py",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_node_public.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_public_raw_order.py",
+      "status": "added",
+      "additions": 201,
+      "deletions": 0,
+      "changes": 201,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_release_finality_raw_shadow.py",
+      "status": "added",
+      "additions": 113,
+      "deletions": 0,
+      "changes": 113,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_service_budget_wait4.py",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_settlement_generation_sqlite_custody_v2.py",
+      "status": "added",
+      "additions": 124,
+      "deletions": 0,
+      "changes": 124,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_settlement_generation_sqlite_pair_owner_v2.py",
+      "status": "added",
+      "additions": 210,
+      "deletions": 0,
+      "changes": 210,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_settlement_generation_sqlite_pair_semantic_gate_v2.py",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0,
+      "changes": 84,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_settlement_generation_sqlite_restart_epoch.py",
+      "status": "added",
+      "additions": 144,
+      "deletions": 0,
+      "changes": 144,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_settlement_generation_sqlite_transaction_custody.py",
+      "status": "added",
+      "additions": 105,
+      "deletions": 0,
+      "changes": 105,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_state_import_sqlite_commit_ack.py",
+      "status": "modified",
+      "additions": 60,
+      "deletions": 3,
+      "changes": 63,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_worker_pipe_collection_round.py",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0,
+      "changes": 111,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tests/test_worker_pipe_drain_quantum.py",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0,
+      "changes": 100,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tools/component_partition.py",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 5,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tools/qualify.py",
+      "status": "modified",
+      "additions": 239,
+      "deletions": 6,
+      "changes": 245,
+      "previous_filename": null
+    },
+    {
+      "filename": "hia/tools/qualify_components_ci.py",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 4,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/DOT_NATIVE_SLICE.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/hia_arm64_bench_fixed4.py",
+      "status": "added",
+      "additions": 367,
+      "deletions": 0,
+      "changes": 367,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/hia_arm64_bench_fixed4_carrier.hepta",
+      "status": "added",
+      "additions": 139,
+      "deletions": 0,
+      "changes": 139,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/hia_arm64_bench_fixed4_driver.rs",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/qualify_dot_native_slice.py",
+      "status": "modified",
+      "additions": 48,
+      "deletions": 1,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/test_hia_arm64_bench_fixed4.py",
+      "status": "added",
+      "additions": 104,
+      "deletions": 0,
+      "changes": 104,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/ci/test_hia_workflow_bootstrap.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "previous_filename": null
+    }
+  ]
+}

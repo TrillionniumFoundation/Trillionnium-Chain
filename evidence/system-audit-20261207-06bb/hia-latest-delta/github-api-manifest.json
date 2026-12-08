@@ -1,0 +1,949 @@
+{
+  "compare_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/compare/66b8702b492fcc531df32f48cb316931c4a4cdf9...4540befa36f45428256c844a6a3b4ab110abaa53",
+  "api_base_sha": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+  "api_head_sha": "4540befa36f45428256c844a6a3b4ab110abaa53",
+  "config_blob": "bd4d03a53f0e2a96aacc2f033e205c51eaacd7e1",
+  "includes_blob": "f6027f7f583de18733d36ab0aba2227f8562e4bb",
+  "files": [
+    {
+      "path": ".github/workflows/hia-arm64-bench-fixed4.yml",
+      "git_blob": "a84c1a7115ca8451cd49cb6d297cc7d243b51582",
+      "changes": 85,
+      "status": "added"
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "git_blob": "b1f2c5f8cc3e213542e7bec835ce8e76856144a0",
+      "changes": 264,
+      "status": "modified"
+    },
+    {
+      "path": "config/hia-migration-v1.json",
+      "git_blob": "bd4d03a53f0e2a96aacc2f033e205c51eaacd7e1",
+      "changes": 232,
+      "status": "modified"
+    },
+    {
+      "path": "hia/components.json",
+      "git_blob": "f6027f7f583de18733d36ab0aba2227f8562e4bb",
+      "changes": 1124,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/README.md",
+      "git_blob": "7bda1629fd3646594bab05620cc1e5a2a238ec3e",
+      "changes": 48,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/RESTART_EPOCH_BOUNDARY.md",
+      "git_blob": "aa814e202a39dbef0585cdd4cc9e42b58e989b23",
+      "changes": 81,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/build.py",
+      "git_blob": "43b5d073f72484740172dd9b831602f34fe97b84",
+      "changes": 51,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/custody.hepta",
+      "git_blob": "251cd11b431fd2a79f36a24b051faea4a52310ec",
+      "changes": 38,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/exports.map",
+      "git_blob": "6088c9fb10e1633fd05787c906f926731afea847",
+      "changes": 6,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_custody_v2/provider.c",
+      "git_blob": "bf3e7af7e2db0055688e9f77de0067415edb2736",
+      "changes": 128,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/README.md",
+      "git_blob": "fa611f0db7c9f76a4e9bf1b03fe4417fb9b34a42",
+      "changes": 77,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/build.py",
+      "git_blob": "e6c2a398ee3455bea94d40aeb07c66f6d14b1abc",
+      "changes": 241,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/custody_link.py",
+      "git_blob": "148dd63e7b1dd0eb46cce102c140564c94afd084",
+      "changes": 54,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/custody_observer.c",
+      "git_blob": "37bb5a8d22a8669e08d0bd05fe73a84650c761d3",
+      "changes": 79,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/exports.map",
+      "git_blob": "f2a3bdf159a7f43266a5fe52069a1434449394b9",
+      "changes": 4,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/fixture_host.py",
+      "git_blob": "e23b9be9b69d2efc90dde14921316781625d162c",
+      "changes": 65,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta",
+      "git_blob": "d3d4531dab5fb674f04abe3549d7675987c9d215",
+      "changes": 349,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_semantic_gate_v2/README.md",
+      "git_blob": "a5f3e854054d1f90244e87903e85eb84fd0d78cf",
+      "changes": 33,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_pair_semantic_gate_v2/gate.hepta",
+      "git_blob": "46ab6018c692c08c29d87d2a1a431c04fbfaa3e6",
+      "changes": 126,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/release_finality_availability_shadow/build.py",
+      "git_blob": "ed436b9b0be6babc9a658e51efa4198b4c1f83ef",
+      "changes": 13,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/release_finality_raw_shadow/README.md",
+      "git_blob": "0219e243e4bddce3c7f846982983be19bd55e508",
+      "changes": 45,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/release_finality_raw_shadow/adapter.rs",
+      "git_blob": "f637b669aba518808abaed86de9d819d711b6d1d",
+      "changes": 141,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/release_finality_raw_shadow/build.py",
+      "git_blob": "86a1cd926c8adbe4937584dbfc098fc973e93df4",
+      "changes": 57,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/release_finality_shadow/build.py",
+      "git_blob": "bcd07a8d70faf6a9705b6733d379d51684c3517d",
+      "changes": 6,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/release_pq_shadow/build.py",
+      "git_blob": "cb5bd66314d7e787ff209af916fc9402b107737d",
+      "changes": 6,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/service_budget_wait4/README.md",
+      "git_blob": "0933bb842fce19bd3239e3c73d2a9685a6a0934d",
+      "changes": 45,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/service_budget_wait4/observe.c",
+      "git_blob": "651b7959d082e24ac959e274ab7ed40370c72705",
+      "changes": 127,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/service_budget_wait4/qualify.py",
+      "git_blob": "5b506c589619561c2693064eac4cd43f3eb18dd3",
+      "changes": 124,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/service_budget_wait4/test_observe.py",
+      "git_blob": "169dbc721e7fe10580cf4bcb13160208bdea783d",
+      "changes": 43,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/service_budget_wait4/wait4_measurement.hepta",
+      "git_blob": "94199a1cfb7d5af6498fbabce1cb519d38d48f1b",
+      "changes": 58,
+      "status": "added"
+    },
+    {
+      "path": "hia/platform/state_import_sqlite/CHECKED_WRITE.md",
+      "git_blob": "62f352dc17d8426c4360238baa664e4f2f6f4c19",
+      "changes": 17,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/state_import_sqlite/checked_digest_scan.hepta",
+      "git_blob": "ed93e93b63e90edb5f9a1257a4d0bce420719a74",
+      "changes": 86,
+      "status": "modified"
+    },
+    {
+      "path": "hia/platform/state_import_sqlite/qualification_host.py",
+      "git_blob": "4c1335bc643f48c56f3af03acddf2f570bc94cf6",
+      "changes": 21,
+      "status": "modified"
+    },
+    {
+      "path": "hia/src/bench/ARM64-FIXED4.md",
+      "git_blob": "20365d1a67196e5d8991a4b0ea856d47d9a82815",
+      "changes": 31,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/bench/README.md",
+      "git_blob": "0d9ad1519cfba4ad49ac59f90a664858e6981f26",
+      "changes": 18,
+      "status": "modified"
+    },
+    {
+      "path": "hia/src/bench/main_cli.hepta",
+      "git_blob": "2e018d2bf5951c050f9e418761d3b94a678a8378",
+      "changes": 112,
+      "status": "modified"
+    },
+    {
+      "path": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_FIRST_VOTE.md",
+      "git_blob": "bf1bfda9ae94dc2fa445fb05df2152b894ee579f",
+      "changes": 47,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_HEADER_ORDER.md",
+      "git_blob": "f6a80f633ff657a8b50b3fc78330a548e131796a",
+      "changes": 45,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_VOTES_ORDER.md",
+      "git_blob": "3c981dc94c273008b74f9d019e02b1edb824903c",
+      "changes": 44,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/RELEASE_FINALITY_PUBLIC_RAW_ORDER.md",
+      "git_blob": "0f5a4b931f276f2b13c8ea583dc764dbd46d15ad",
+      "changes": 48,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/release_finality_availability_first_vote.hepta",
+      "git_blob": "7e0367f93b0937934c3c5adf6db47ff823abce12",
+      "changes": 416,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/release_finality_availability_header_order.hepta",
+      "git_blob": "d28ed3d7a78ef6837c26fdb6697115b1deeb1033",
+      "changes": 304,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/release_finality_availability_votes_order.hepta",
+      "git_blob": "5fa236905b3676db25fa7a90395a0ae8ffd433c4",
+      "changes": 317,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/consensus/release_finality_public_raw_order.hepta",
+      "git_blob": "b2f88cadd8da10a10a027379af23d193bbfd573f",
+      "changes": 570,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/CCT_ORDINARY_INPUT_READER.md",
+      "git_blob": "a013f11458d1e549a6559b0ebcb0bcac2c7aa05d",
+      "changes": 61,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/HELD_FIXED_DATASET_VALUE.md",
+      "git_blob": "c77ba5788c3e8622e89cc77d1c4964854debc6f6",
+      "changes": 78,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/HELD_PREDICTION_SCORE_FRAME.md",
+      "git_blob": "6070601b4e1151e88564dce3fc8277b2ea3c7b29",
+      "changes": 62,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/HELD_UPGRADE_EVALUE_PREREQUISITE.md",
+      "git_blob": "c598ec673307f5417faea6e1d5a01b8cc6041401",
+      "changes": 82,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/HELD_UPGRADE_NET_PREREQUISITE.md",
+      "git_blob": "b7af9f735af0da8c6bcaec07b7c550cbb419ad76",
+      "changes": 79,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/cct_ordinary_input_reader.hepta",
+      "git_blob": "ef5d33656a091437d04db8f0963c491f66e1efeb",
+      "changes": 359,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/held_fixed_dataset_value.hepta",
+      "git_blob": "a2367f197f92539460cdc8f5f0c90bf28c53a53f",
+      "changes": 505,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/held_prediction_score_frame.hepta",
+      "git_blob": "1abf296167731e040e424ecbc408d6b3bf6c6fba",
+      "changes": 225,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/held_upgrade_evalue_prerequisite.hepta",
+      "git_blob": "5c4508b704d2102761a9ce6a132abec3046a9cd7",
+      "changes": 625,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/model/held_upgrade_net_prerequisite.hepta",
+      "git_blob": "31ea9f0157002e9a3c38845fbd650f8a1003c30a",
+      "changes": 361,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/PQ_OUTER_ENVELOPE.md",
+      "git_blob": "4fa55bc720d1b0ee3abcc8ddaa91e0c3190dadcd",
+      "changes": 60,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/PQ_OUTER_OWNED.md",
+      "git_blob": "6ebb9aff51ecd6e1a31a26301e87289414ceecc8",
+      "changes": 43,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/PQ_OUTER_PREFLIGHT.md",
+      "git_blob": "4e60d77807be9516d168eb23137980116eae2848",
+      "changes": 47,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/PQ_TPQ1_HEADER.md",
+      "git_blob": "51d2a0e5cd5dbecaa5cd1bf390a4616acf266354",
+      "changes": 43,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/pq_outer_envelope.hepta",
+      "git_blob": "f05514034bac07427c067a2a19a37b9f714d5631",
+      "changes": 124,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/transport/pq_tpq1_header.hepta",
+      "git_blob": "92f56c6d977189c1707ca854465cadc173f4a591",
+      "changes": 69,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md",
+      "git_blob": "b281ab8240c0c1f06960896a5da36064a70c3c2a",
+      "changes": 41,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md",
+      "git_blob": "1f62fcaac0eabb89f0ec2d3b29dab067de53e71b",
+      "changes": 29,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/worker_agent/pipe_collection_round.hepta",
+      "git_blob": "b88db12270db33420ac3a2219e68c35249b0d777",
+      "changes": 253,
+      "status": "added"
+    },
+    {
+      "path": "hia/src/worker_agent/pipe_drain_quantum.hepta",
+      "git_blob": "666b509a85bc6a357adba25a95a01c52e2328a32",
+      "changes": 163,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_generation_restart_epoch_reference.rs",
+      "git_blob": "d0536fe476c4028f741dd3ad682c9cf0c0948cb2",
+      "changes": 31,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_pq_outer_owned_reference.rs",
+      "git_blob": "08aa3e841cb9023cbb278c68d0a9328804f4eeac",
+      "changes": 102,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_pq_outer_preflight_reference.rs",
+      "git_blob": "a11432e62f7560aba138309981ea5fcdd94f7b74",
+      "changes": 61,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_release_finality_availability_first_vote_reference.rs",
+      "git_blob": "1146d03c2a04ef35ec25fa6e860e53a08f05a864",
+      "changes": 167,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_release_finality_availability_header_order_reference.rs",
+      "git_blob": "74e26639d99f3ba272214d7ed8b8b114e27bac76",
+      "changes": 152,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_release_finality_availability_votes_order_reference.rs",
+      "git_blob": "303927ceb59dff52badc2e14314453b8e2786ec0",
+      "changes": 175,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_release_finality_public_raw_order_reference.rs",
+      "git_blob": "8e0dd8eade4f0eac51f975151c3306394c508ea5",
+      "changes": 99,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_state_import_snapshot_shadow_reference.rs",
+      "git_blob": "fc2489091ba720bd0fc1ee9bf0d72c43d746a857",
+      "changes": 14,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/rust_worker_pipe_collection_round.rs",
+      "git_blob": "0eb50248572a269226cce00b39375b227c93d17f",
+      "changes": 183,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/rust_worker_pipe_drain_quantum.rs",
+      "git_blob": "38b45eb48754102c575305a203f97c6e7dad770c",
+      "changes": 108,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_bench_main.py",
+      "git_blob": "39c72ebd0cc6c59097efcc9f9107fcb7360f40d5",
+      "changes": 140,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/test_cct_ordinary_input_reader.py",
+      "git_blob": "b868a7518e07ad2647d614010f474b384f3634b6",
+      "changes": 143,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_cell_train_held_paired_score.py",
+      "git_blob": "45ed6638fabbbeb1ed27c9568554cfa28dc0b08f",
+      "changes": 221,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_component_partition.py",
+      "git_blob": "7c5f5ea7cc382a410fa01e72d9a32a514714a986",
+      "changes": 171,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/test_held_fixed_dataset_value.py",
+      "git_blob": "63b9f74a176b13735b5d9f408d39b775145d36c0",
+      "changes": 231,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_held_upgrade_evalue_prerequisite.py",
+      "git_blob": "0d2b2c032757dcacc5650afcecc7dcd17629f081",
+      "changes": 210,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_held_upgrade_net_prerequisite.py",
+      "git_blob": "07f20f7a6e06cc08eaccf12bea89f6c95a91c577",
+      "changes": 270,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_pq_outer_envelope.py",
+      "git_blob": "afdb04f70e035e146e89d6189493300332190559",
+      "changes": 157,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_pq_outer_owned.py",
+      "git_blob": "371212c0bddc8757a446f8d8995a36268b465f9d",
+      "changes": 193,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_pq_outer_preflight.py",
+      "git_blob": "abca40e6e491c6c9a3160878f925cc8604e485b5",
+      "changes": 204,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_pq_tpq1_header.py",
+      "git_blob": "763b384a8a3aab90ec6a5e203f23f8339c04615a",
+      "changes": 145,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_release_finality_availability_first_vote.py",
+      "git_blob": "7a5788470265deb401468731db4980047fef727b",
+      "changes": 174,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_release_finality_availability_header_order.py",
+      "git_blob": "ee5367ceed8e434dcdfa7f813a83bd231a684fed",
+      "changes": 157,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_release_finality_availability_votes_order.py",
+      "git_blob": "f83ea5a2eb66432e44fc8493c3a93a67a163ac94",
+      "changes": 148,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_release_finality_files.py",
+      "git_blob": "7e10bd4cbefb95cbd5b75223b124da4ff74ee74d",
+      "changes": 22,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/test_release_finality_node_public.py",
+      "git_blob": "d9adc86ddd666e5dfe8bd02ac96b704ce2258b76",
+      "changes": 7,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/test_release_finality_public_raw_order.py",
+      "git_blob": "e419226c2c3e3831f03f57e683d150ff1b60e28a",
+      "changes": 201,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_release_finality_raw_shadow.py",
+      "git_blob": "8fea7969f7c54c2d30f3fe6b72ec98e0eac97d0a",
+      "changes": 113,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_service_budget_wait4.py",
+      "git_blob": "9070b96a0278ef69278709dd065a4ca18c461843",
+      "changes": 20,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_settlement_generation_sqlite_custody_v2.py",
+      "git_blob": "3e92cda234adc8a4748ec5770570ecc564c5e1aa",
+      "changes": 124,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_settlement_generation_sqlite_pair_owner_v2.py",
+      "git_blob": "5279f7e42a1ef37d311db32d4a5198308c5a421d",
+      "changes": 210,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_settlement_generation_sqlite_pair_semantic_gate_v2.py",
+      "git_blob": "ad0ebff8641db0be120b1ffd906128628a7830ac",
+      "changes": 84,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_settlement_generation_sqlite_restart_epoch.py",
+      "git_blob": "41c27dc78ab1d04af6f0172a977f22489dce2490",
+      "changes": 144,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_settlement_generation_sqlite_transaction_custody.py",
+      "git_blob": "ea602dd511f85453e717abc1ddd8708092fb569a",
+      "changes": 105,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_state_import_sqlite_commit_ack.py",
+      "git_blob": "7ca5105e71201290c8dc11db24dcb40379e0449e",
+      "changes": 63,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tests/test_worker_pipe_collection_round.py",
+      "git_blob": "65c6ee14d7a5e07d960f7be06a77f2d09ac2ef1f",
+      "changes": 111,
+      "status": "added"
+    },
+    {
+      "path": "hia/tests/test_worker_pipe_drain_quantum.py",
+      "git_blob": "b2e73f7556e436ac096a7253b62eced9d9bad1f1",
+      "changes": 100,
+      "status": "added"
+    },
+    {
+      "path": "hia/tools/component_partition.py",
+      "git_blob": "f4e6e28c4c87c75461d905e8b0dca4b85c2d5d3b",
+      "changes": 62,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tools/qualify.py",
+      "git_blob": "3f312b62055938e755849b954a0c31c004f83642",
+      "changes": 245,
+      "status": "modified"
+    },
+    {
+      "path": "hia/tools/qualify_components_ci.py",
+      "git_blob": "db8c0b8f6b41310a5851217e76bbdb325f92be6b",
+      "changes": 31,
+      "status": "modified"
+    },
+    {
+      "path": "scripts/ci/DOT_NATIVE_SLICE.md",
+      "git_blob": "c45fc7fe542fd28697c4d7f1ab1ce6fecedc1ed2",
+      "changes": 3,
+      "status": "modified"
+    },
+    {
+      "path": "scripts/ci/hia_arm64_bench_fixed4.py",
+      "git_blob": "85967d9066b96800597aa89c4bf8e4b46962bb03",
+      "changes": 367,
+      "status": "added"
+    },
+    {
+      "path": "scripts/ci/hia_arm64_bench_fixed4_carrier.hepta",
+      "git_blob": "98e3e3ed88776fc0cb69318ada1337bc1e4f5f35",
+      "changes": 139,
+      "status": "added"
+    },
+    {
+      "path": "scripts/ci/hia_arm64_bench_fixed4_driver.rs",
+      "git_blob": "9f54b2de86b5ea47e923eb63760f052e619df05d",
+      "changes": 36,
+      "status": "added"
+    },
+    {
+      "path": "scripts/ci/qualify_dot_native_slice.py",
+      "git_blob": "bf8821874ebd683cf46b7901bc65ed6b35b1d2a3",
+      "changes": 49,
+      "status": "modified"
+    },
+    {
+      "path": "scripts/ci/test_hia_arm64_bench_fixed4.py",
+      "git_blob": "46a14563a762924cbfa0e9ca7d70b260f64ecd1d",
+      "changes": 104,
+      "status": "added"
+    },
+    {
+      "path": "scripts/ci/test_hia_workflow_bootstrap.py",
+      "git_blob": "60e777ae4285edf80f66ea501e10b45e1f69ca93",
+      "changes": 12,
+      "status": "modified"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "4a35a830704b9e58061e62dca605de07377984fe",
+      "parents": [
+        "66b8702b492fcc531df32f48cb316931c4a4cdf9"
+      ],
+      "date": "2026-12-08T01:50:31Z",
+      "subject": "Check raw availability header before individual finality votes"
+    },
+    {
+      "sha": "2ba6c7138f9e39018fc3131b005eacf3d79fec06",
+      "parents": [
+        "4a35a830704b9e58061e62dca605de07377984fe"
+      ],
+      "date": "2026-12-08T01:51:15Z",
+      "subject": "Replay two settlement proposals against one retained native state"
+    },
+    {
+      "sha": "4984ff93648dc3db52aaf89cd82a151a9ea36e6e",
+      "parents": [
+        "2ba6c7138f9e39018fc3131b005eacf3d79fec06"
+      ],
+      "date": "2026-12-08T01:52:00Z",
+      "subject": "Reconcile StateImport lost acknowledgements against verified cold rows"
+    },
+    {
+      "sha": "f16c8e5dfe434dd16b1e56e5a7d39e3cefe7d3f2",
+      "parents": [
+        "4984ff93648dc3db52aaf89cd82a151a9ea36e6e"
+      ],
+      "date": "2026-12-08T01:52:50Z",
+      "subject": "Port Worker pipe drain scheduling quantum to native HIA"
+    },
+    {
+      "sha": "cbe792c3eb7623e3da7be39e204f4298bc9f1643",
+      "parents": [
+        "f16c8e5dfe434dd16b1e56e5a7d39e3cefe7d3f2"
+      ],
+      "date": "2026-12-08T01:53:49Z",
+      "subject": "Port Worker ordered two-pipe collection policy to native HIA"
+    },
+    {
+      "sha": "9d6d4903ed550245bdf2699599de020f08680035",
+      "parents": [
+        "cbe792c3eb7623e3da7be39e204f4298bc9f1643"
+      ],
+      "date": "2026-12-08T01:56:21Z",
+      "subject": "Restore complete native dependency closure for linked finality"
+    },
+    {
+      "sha": "4aaf456990c6d1d3e64f306dc7209ce0e1a2623f",
+      "parents": [
+        "9d6d4903ed550245bdf2699599de020f08680035"
+      ],
+      "date": "2026-12-08T01:57:37Z",
+      "subject": "Bind native ordered pair replay to one physical SQLite commit"
+    },
+    {
+      "sha": "ff83a4f86222fbc4cb36391d32342a89aacb8013",
+      "parents": [
+        "4aaf456990c6d1d3e64f306dc7209ce0e1a2623f"
+      ],
+      "date": "2026-12-08T01:58:32Z",
+      "subject": "Verify the first raw availability vote strictly in HIA"
+    },
+    {
+      "sha": "fb1ad6c90ce089b64de7e13190cbb64b12de8182",
+      "parents": [
+        "ff83a4f86222fbc4cb36391d32342a89aacb8013"
+      ],
+      "date": "2026-12-08T01:59:29Z",
+      "subject": "Preserve original Bench diagnostics on bounded printable arguments"
+    },
+    {
+      "sha": "3f94bdc26bd1c65aed3dc224c91d4233d21f9a61",
+      "parents": [
+        "fb1ad6c90ce089b64de7e13190cbb64b12de8182"
+      ],
+      "date": "2026-12-08T02:00:32Z",
+      "subject": "Preserve original Bench precedence after consumed split values"
+    },
+    {
+      "sha": "5c79d9977c7a1672c145c2c98a902559d0d5dd28",
+      "parents": [
+        "3f94bdc26bd1c65aed3dc224c91d4233d21f9a61"
+      ],
+      "date": "2026-12-08T02:03:31Z",
+      "subject": "Restore retained raw-capsule composition for native finality"
+    },
+    {
+      "sha": "3fd32bbb56a67356cd79403dbc106e49a8763679",
+      "parents": [
+        "5c79d9977c7a1672c145c2c98a902559d0d5dd28"
+      ],
+      "date": "2026-12-08T02:04:12Z",
+      "subject": "Qualify settlement pair recovery at physical SQLite boundaries"
+    },
+    {
+      "sha": "0bf8fafa401ed67ed8bc421c45ee038308bfd47d",
+      "parents": [
+        "3fd32bbb56a67356cd79403dbc106e49a8763679"
+      ],
+      "date": "2026-12-08T02:05:17Z",
+      "subject": "Verify every native availability vote in original order"
+    },
+    {
+      "sha": "82427d9fea6518f5f127c40bdcf904c72f61b5b3",
+      "parents": [
+        "0bf8fafa401ed67ed8bc421c45ee038308bfd47d"
+      ],
+      "date": "2026-12-08T02:06:21Z",
+      "subject": "Port structural legacy PQ network envelope to HIA"
+    },
+    {
+      "sha": "86a768ec01a0dfa5cb38894f3b1a1df24572346b",
+      "parents": [
+        "82427d9fea6518f5f127c40bdcf904c72f61b5b3"
+      ],
+      "date": "2026-12-08T02:07:08Z",
+      "subject": "Preserve structural PQ magic across owner-selected wire profiles"
+    },
+    {
+      "sha": "734a49fa56d066d2f1400286b2985eea7722cddf",
+      "parents": [
+        "86a768ec01a0dfa5cb38894f3b1a1df24572346b"
+      ],
+      "date": "2026-12-08T02:08:38Z",
+      "subject": "Match original Bench refusal before consuming a split value"
+    },
+    {
+      "sha": "7c7f448c4e245241d64cc01bb62a3bfc33bd9620",
+      "parents": [
+        "734a49fa56d066d2f1400286b2985eea7722cddf"
+      ],
+      "date": "2026-12-08T02:09:14Z",
+      "subject": "Record actual object provenance for mixed linked native qualification"
+    },
+    {
+      "sha": "473707d442d6cfd07bd2ebd54d730894496c731d",
+      "parents": [
+        "7c7f448c4e245241d64cc01bb62a3bfc33bd9620"
+      ],
+      "date": "2026-12-08T02:14:07Z",
+      "subject": "Verify both original raw finality certificate phases natively"
+    },
+    {
+      "sha": "ab68497f4cb6a0da03a1b509ece091a51313c33d",
+      "parents": [
+        "473707d442d6cfd07bd2ebd54d730894496c731d"
+      ],
+      "date": "2026-12-08T02:17:44Z",
+      "subject": "Qualify original nested TPQ1 framing after native PQ envelope admission"
+    },
+    {
+      "sha": "c89cc98eb1b097ac72d3bad09e66d851a91bc7eb",
+      "parents": [
+        "ab68497f4cb6a0da03a1b509ece091a51313c33d"
+      ],
+      "date": "2026-12-08T02:19:59Z",
+      "subject": "Split overloaded release finality qualification under unchanged CI deadlines"
+    },
+    {
+      "sha": "8b2fd231b13e3b7396598e9d2b601e3f4a3aec05",
+      "parents": [
+        "c89cc98eb1b097ac72d3bad09e66d851a91bc7eb"
+      ],
+      "date": "2026-12-08T02:21:32Z",
+      "subject": "Qualify SQLite held descriptor custody against real file replacement"
+    },
+    {
+      "sha": "4184e2a2fafaa4542977a95328202f8c312fd603",
+      "parents": [
+        "8b2fd231b13e3b7396598e9d2b601e3f4a3aec05"
+      ],
+      "date": "2026-12-08T02:22:45Z",
+      "subject": "Compare raw native finality in the unchanged Node shadow probe"
+    },
+    {
+      "sha": "e8a41e14d68be7ba60c00ef25b68845db9a26cf0",
+      "parents": [
+        "4184e2a2fafaa4542977a95328202f8c312fd603"
+      ],
+      "date": "2026-12-08T02:23:38Z",
+      "subject": "Run the original Bench four-decimal unit in a pinned hosted ARM64 diagnostic"
+    },
+    {
+      "sha": "04b8dc4116dba74e93f9beb242b81e34a006d1ad",
+      "parents": [
+        "e8a41e14d68be7ba60c00ef25b68845db9a26cf0"
+      ],
+      "date": "2026-12-08T02:24:27Z",
+      "subject": "Connect actual native Cell training to independently computed held-out scoring"
+    },
+    {
+      "sha": "c4a54b27d86eff4b4e3425b3b8e6f29fa316d9ca",
+      "parents": [
+        "04b8dc4116dba74e93f9beb242b81e34a006d1ad"
+      ],
+      "date": "2026-12-08T02:25:32Z",
+      "subject": "Qualify full unverified TPQ1 preflight from the actual raw PQ envelope"
+    },
+    {
+      "sha": "dfdd14efb27416a5502c78336ce4bb179256eb00",
+      "parents": [
+        "c4a54b27d86eff4b4e3425b3b8e6f29fa316d9ca"
+      ],
+      "date": "2026-12-08T02:28:56Z",
+      "subject": "Read actual CCT report coefficients natively for held ordinary inference"
+    },
+    {
+      "sha": "5482859d75609121f5899d0a0e2013b9411e76d4",
+      "parents": [
+        "dfdd14efb27416a5502c78336ce4bb179256eb00"
+      ],
+      "date": "2026-12-08T02:29:37Z",
+      "subject": "Compare actual owned ML DSA verification behind both native PQ envelope emitters"
+    },
+    {
+      "sha": "d6bfce4608ebec195bf2f136815be44086024e63",
+      "parents": [
+        "5482859d75609121f5899d0a0e2013b9411e76d4"
+      ],
+      "date": "2026-12-08T02:31:58Z",
+      "subject": "Observe actual SQLite writer custody around commit without changing the default owner"
+    },
+    {
+      "sha": "b00c6b630f6fed7d7a501010e9bb393c4c7dbc85",
+      "parents": [
+        "d6bfce4608ebec195bf2f136815be44086024e63"
+      ],
+      "date": "2026-12-08T02:34:25Z",
+      "subject": "Compute exact original held fixed dataset value from actual native predictions"
+    },
+    {
+      "sha": "608fb4d27930fd61952f6455dda1830465d3e189",
+      "parents": [
+        "b00c6b630f6fed7d7a501010e9bb393c4c7dbc85"
+      ],
+      "date": "2026-12-08T02:35:22Z",
+      "subject": "Compare real exact child wait4 measurements against the unchanged original controller"
+    },
+    {
+      "sha": "892939c4607974e043b79401f77c4e05ea0d8470",
+      "parents": [
+        "608fb4d27930fd61952f6455dda1830465d3e189"
+      ],
+      "date": "2026-12-08T02:38:33Z",
+      "subject": "Prove the original SQLite recovery pins do not identify a physical copy across restart"
+    },
+    {
+      "sha": "081c584132b40e45fa78f4ffd02124f2825e1c21",
+      "parents": [
+        "892939c4607974e043b79401f77c4e05ea0d8470"
+      ],
+      "date": "2026-12-08T02:39:18Z",
+      "subject": "Port original model upgrade net arithmetic without granting decision authority"
+    },
+    {
+      "sha": "bdf96d871208e62e55f688ade96796f037c6bd24",
+      "parents": [
+        "081c584132b40e45fa78f4ffd02124f2825e1c21"
+      ],
+      "date": "2026-12-08T02:42:57Z",
+      "subject": "Compare exact original held e-value allowance without decision authority"
+    },
+    {
+      "sha": "4540befa36f45428256c844a6a3b4ab110abaa53",
+      "parents": [
+        "bdf96d871208e62e55f688ade96796f037c6bd24"
+      ],
+      "date": "2026-12-08T02:45:27Z",
+      "subject": "Separate both cold SQLite Node overlays into a required unchanged deadline"
+    }
+  ]
+}
