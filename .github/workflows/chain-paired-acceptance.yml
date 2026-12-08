@@ -15,6 +15,9 @@ on:
       - scripts/dev_loop_identity.py
       - scripts/dev_runtime_artifacts.py
       - scripts/test_dev_*.py
+      - scripts/dev_retained_panel_ledger.py
+      - scripts/ci/ci_observation.py
+      - formal/pon-nakamoto-v1/bounded_process.py
       - scripts/pft_candidate_readback.py
       - scripts/test_pft_candidate_readback.py
       - scripts/pft_normal_equation_readback.py
@@ -52,6 +55,7 @@ jobs:
             scripts
             config
             trillionnium
+            formal/pon-nakamoto-v1
             evidence/cell-circuit-funded-evaluation-20261123
             evidence/cell-released-pair-funded-evaluation-20261123
             evidence/cell-historical-funded-evaluation-20261123

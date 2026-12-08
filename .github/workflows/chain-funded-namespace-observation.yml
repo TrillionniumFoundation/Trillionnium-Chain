@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/chain-funded-namespace-observation.yml
       - scripts/dev_circuit_evaluation.py
+      - scripts/refresh_distributed_source_inventory.py
+      - trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
       - scripts/dev_funded_owned_evaluation.py
       - scripts/dev_owned_evaluation.py
       - scripts/dev_owned_wait4_timeval.py
@@ -16,6 +18,9 @@ on:
       - scripts/cell_learning_business_economics.py
       - scripts/cell_adoption_readback.py
       - scripts/test_dev_*.py
+      - scripts/dev_retained_panel_ledger.py
+      - scripts/ci/ci_observation.py
+      - formal/pon-nakamoto-v1/bounded_process.py
       - scripts/test_dev_funded_owned_evaluation.py
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs
       - trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs
@@ -94,6 +99,7 @@ jobs:
             scripts
             config
             trillionnium
+            formal/pon-nakamoto-v1
             evidence/funded-owned-evaluation-20261130-d965
             evidence/funded-owned-raw-timeval-20261201-d965
             evidence/cell-circuit-funded-evaluation-20261123
