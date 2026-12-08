@@ -1,0 +1,24 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-storage-audit-06bb/source/trillionnium/crates/trnm-data-availability)
+error: couldn't read `/home/qian-qi/chain-storage-audit-06bb/source/trillionnium/crates/trnm-data-availability/../../../evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json`: No such file or directory (os error 2)
+   --> crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs:473:62
+    |
+473 |       let mut source: serde_json::Value = serde_json::from_str(include_str!(concat!(
+    |  ______________________________________________________________^
+474 | |         env!("CARGO_MANIFEST_DIR"),
+475 | |         "/../../../evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json"
+476 | |     )))
+    | |______^
+
+error: couldn't read `/home/qian-qi/chain-storage-audit-06bb/source/trillionnium/crates/trnm-data-availability/../../../evidence/cell-capacity-release-dc0357-20261109/model/index.json`: No such file or directory (os error 2)
+   --> crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs:478:57
+    |
+478 |       let index: serde_json::Value = serde_json::from_str(include_str!(concat!(
+    |  _________________________________________________________^
+479 | |         env!("CARGO_MANIFEST_DIR"),
+480 | |         "/../../../evidence/cell-capacity-release-dc0357-20261109/model/index.json"
+481 | |     )))
+    | |______^
+
+error: could not compile `trnm-data-availability` (example "cell_sealed_research_next_use_v2" test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `trnm-data-availability` (example "cell_sealed_research_paged_next_use_v1" test) due to 2 previous errors

@@ -1,0 +1,19 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-storage-audit-06bb/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.96s
+     Running unittests src/lib.rs (/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 1 test
+
+thread 'cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains' (3885544) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs:44:25:
+an admitted complete supplier needs no second connection: Invalid("BEP52 connection budget")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains ... FAILED
+
+failures:
+
+failures:
+    cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 973 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`

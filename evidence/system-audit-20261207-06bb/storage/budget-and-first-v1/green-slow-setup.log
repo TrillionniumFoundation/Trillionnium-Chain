@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 1 test
+{"completion_ns":207986309,"first_good_request_ns":204589424,"original_deadline_ns":2000000000,"qualification":"HOLD_NO_GO","request_timeout_ns":200000000,"schema":"trnm-bep52-serial-setup-observation-v1","slow_handshake_received_ns":3377208,"verified_completion":true}
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 974 filtered out; finished in 0.61s
+

@@ -1,0 +1,147 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (/home/qian-qi/chain-storage-audit-06bb/target-native/debug/deps/trnm_data_availability-2d3378139b7f857b)
+
+running 117 tests
+test cell::bep52::tests::alternate_bencoding_path_names_codecs_and_overlarge_metadata_fail_closed ... ok
+test cell::bep52::tests::a_valid_external_hash_never_replaces_the_internal_manifest_or_context_pin ... ok
+test cell::bep52::tests::full_piece_layers_are_checked_even_when_infohash_is_unchanged ... ok
+test cell::bep52::tests::larger_chunks_and_empty_cells_are_explicitly_outside_this_profile ... ok
+test cell::bep52::tests::magnet_profile_rejects_ambiguous_topics_and_network_parameter_injection ... ok
+test cell::bep52::tests::boundary_file_lengths_and_exact_last_piece_lengths_verify ... ok
+test cell::bep52::tests::non_power_of_two_tree_uses_zero_digest_padding_and_omits_padding_in_piece_layer ... ok
+test cell::bep52::tests::reordered_chunks_cross_index_replays_and_every_single_byte_proof_corruption_fail ... ok
+test cell::bep52::tests::short_single_leaf_has_unpadded_sha256_root_and_exact_bencoding ... ok
+test cell::bep52::tests::truncated_extra_and_hostile_proof_shapes_are_rejected_before_indexing ... ok
+test cell::bep52::tests::wholly_padded_upper_subtrees_are_hashes_of_zero_children_not_zero ... ok
+test cell::bep52::tests::maximum_declared_tree_has_bounded_metadata_and_fourteen_sibling_proof ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_continues_after_rejected_datagram_without_erasing_failure ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_deduplicates_cycles_and_advertised_node_aliases ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_follows_admitted_second_hop_without_dialling_tcp_or_unlisted_nodes ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_inherits_previous_query_and_all_original_session_budgets ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_ipv4_profile_cannot_smuggle_mapped_ipv6_compact_peers ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_cancellation_during_wait_latches_and_does_not_return_partial_success ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_limits_accumulated_peers_and_deduplicates_across_replies ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_public_policy_refuses_private_and_special_destinations_before_io ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_refuses_changed_advertised_node_id_and_keeps_wire_cost ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_refuses_transaction_reuse_and_invalid_input_before_io ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_uses_xor_distance_and_never_exceeds_query_ids ... ok
+test cell::bep52_peer::dht::tests::udp_compact_candidate_caps_duplicate_shape_and_noncanonical_bytes_are_refused ... ok
+test cell::bep52_peer::dht::tests::udp_node_candidates_are_bounded_and_never_followed ... ok
+test cell::bep52_peer::dht::tests::udp_oversize_datagram_is_counted_completely_then_refused ... ok
+test cell::bep52_peer::dht::tests::udp_readonly_get_peers_pins_query_source_transaction_and_returns_hints_only ... ok
+test cell::bep52_peer::dht::tests::udp_retry_identity_budget_and_original_expiry_do_not_reset ... ok
+test cell::bep52_peer::dht::tests::udp_source_mismatch_cannot_supply_a_matching_transaction ... ok
+test cell::bep52_peer::dht::tests::udp_wrong_transaction_and_errors_are_refused_with_full_response_accounting ... ok
+test cell::bep52_peer::release::tests::parallel::parallel_member_api_keeps_nine_member_plan_context_and_one_connection_reservation ... ok
+test cell::bep52_peer::release::tests::release_accepted_connection_is_charged_when_source_preparation_fails ... ok
+test cell::bep52_peer::dht::lookup::tests::lookup_late_second_hop_cannot_extend_original_deadline ... ok
+test cell::bep52_peer::release::tests::release_failed_final_readbacks_keep_whole_charge_and_exhaust_retries ... ok
+test cell::bep52_peer::release::tests::release_nine_real_tcp_members_share_one_reservation_and_refuse_tenth_connection ... ok
+test cell::bep52_peer::release::tests::release_plan_rejects_missing_duplicate_and_foreign_members ... ok
+test cell::bep52_peer::release::tests::release_plan_version_pins_and_latched_cancellation_precede_io ... ok
+test cell::bep52_peer::release::tests::release_v2_admission_leaves_v1_eight_connection_cap_unchanged ... ok
+test cell::bep52_peer::release::tests::source::source_release_member_retry_cannot_reset_read_hash_cpu_or_transport_owners ... ok
+test cell::bep52_peer::tests::bitfield_have_and_wire_shape_bounds ... ok
+test cell::bep52_peer::tests::cancellation_latches_and_refuses_cache_writes_before_dial ... ok
+test cell::bep52_peer::tests::full_payload_digest_remains_mandatory_even_for_all_valid_chunk_hashes ... ok
+test cell::bep52_peer::tests::malformed_bencode_depth_duplicate_integer_and_size_controls ... ok
+test cell::bep52_peer::release::tests::release_cached_continuations_do_not_renew_the_original_deadline ... ok
+test cell::bep52_peer::tests::strong_content_wrong_owner_pin_or_manifest_refuses_before_socket_and_cas ... ok
+test cell::bep52_peer::tests::seed_hash_wire_covers_padding_proofs_and_rejects_wrong_roots ... ok
+test cell::bep52_peer::tests::tcp_exact_byte_budget_and_failed_peer_quarantine_survive_continuation ... ok
+test cell::bep52_peer::tests::tcp_bad_piece_then_next_peer_resumes_with_failure_bytes_in_same_reservation ... ok
+test cell::bep52_peer::tests::tcp_keepalive_flood_spends_original_message_budget ... ok
+test cell::bep52_peer::tests::tcp_metadata_payload_complete_cas_resume_and_same_byte_dedup ... ok
+test cell::bep52_peer::tests::tcp_metadata_size_bomb_is_refused_before_a_metadata_request ... ok
+test cell::bep52_peer::tests::tcp_oversize_frame_rejects_after_four_byte_header_without_body_allocation ... ok
+test cell::bep52_peer::tests::tcp_partial_header_failure_retains_actual_received_bytes ... ok
+test cell::bep52_peer::tests::tcp_independent_wire_dynamic_metadata_id_and_short_final_piece ... ok
+test cell::bep52_peer::tests::tcp_peer_without_connection_has_bounded_cleanup ... ok
+test cell::bep52_peer::tests::tcp_slow_fragmented_fetch_peer_preserves_original_deadline ... ok
+test cell::bep52_peer::tests::tcp_strong_chunk_mismatch_refuses_publication_and_cache_hit_without_refunding ... ok
+test cell::bep52_peer::tests::tcp_strong_content_fetch_reads_actual_payload_and_cached_resume_under_same_session ... ok
+test cell::bep52_peer::tests::tcp_slow_fragmented_handshake_does_not_renew_original_deadline ... ok
+test cell::bep52_peer::tests::tcp_strong_full_payload_mismatch_refuses_success_after_valid_chunk_publication ... ok
+test cell::bep52_peer::tests::tcp_wrong_full_metadata_with_matching_handshake_prefix_is_refused ... ok
+test cell::bep52_peer::tests::tcp_unsolicited_piece_never_enters_cache ... ok
+test cell::bep52_peer::tests::zero_receive_reservation_refuses_before_dial_and_retains_no_failure_story ... ok
+test cell::bep52_storage::peer::source::tests::source_cpu_active_scope_cannot_move_to_another_thread ... ok
+test cell::bep52_storage::peer::source::tests::source_cpu_excludes_caller_work_between_scopes ... ok
+test cell::bep52_storage::peer::source::tests::source_cpu_uses_actual_thread_work_retains_overshoot_and_refuses_reuse ... ok
+test cell::bep52_storage::peer::source::tests::source_work_credit_admission_is_atomic_and_failure_latches ... ok
+test cell::bep52_storage::peer::source::tests::source_work_policy_rejects_unbounded_values_and_zero_cpu ... ok
+test cell::bep52_storage::peer::tests::cached_original_chunks_do_not_substitute_for_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::cancellation_refuses_before_cache_or_socket_and_cannot_be_unlatched ... ok
+test cell::bep52_storage::peer::tests::exhausted_connection_reservation_does_not_reset_for_storage_profile ... ok
+test cell::bep52_peer::tests::tcp_wrong_piece_index_begin_and_length_are_refused_and_recorded ... ok
+test cell::bep52_storage::peer::tests::native_hash_messages_cover_leaf_piece_and_padding_layers_against_recursive_reference ... ok
+test cell::bep52_storage::peer::tests::native_tcp_duplicate_chunk_references_download_once_and_verify_the_whole_ordered_payload ... ok
+test cell::bep52_storage::peer::tests::partial_piece_failure_retains_wire_cost_and_resume_uses_same_session ... ok
+test cell::bep52_storage::peer::tests::refusal_without_resolved_endpoint_is_still_charged ... ok
+test cell::bep52_storage::peer::tests::seed_detects_changed_source_before_caching_a_served_piece ... ok
+
+thread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3889201) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:73:68:
+called `Result::unwrap()` on an `Err` value: Sql(SqliteFailure(Error { code: SystemIoFailure, extended_code: 778 }, Some("disk I/O error")))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows ... FAILED
+test cell::bep52_storage::peer::tests::source::metered_preparation_missing_bytes_retain_full_cas_reservation ... ok
+test cell::bep52_storage::peer::tests::source::metered_preparation_rejects_valid_chunks_with_wrong_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::source::metered_source_cross_piece_hash_requests_share_the_same_work_budget ... ok
+test cell::bep52_storage::peer::tests::source::metered_preparation_corrupt_maximum_blob_retains_repair_read_reservation ... ok
+
+thread 'cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification' (3889214) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs:126:25:
+called `Result::unwrap()` on an `Err` value: Invalid("BEP52 storage pinned chunks unavailable")
+test cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification ... FAILED
+
+thread 'cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free' (3889215) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:73:68:
+called `Result::unwrap()` on an `Err` value: Sql(SqliteFailure(Error { code: SystemIoFailure, extended_code: 778 }, Some("disk I/O error")))
+test cell::bep52_storage::peer::tests::window::native_peer_requires_a_full_window_before_reversing_responses ... ok
+test cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free ... FAILED
+test cell::bep52_storage::peer::tests::window::native_window_cached_chunks_cannot_replace_the_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::window::native_window_midflight_cancellation_is_latched_and_never_publishes ... ok
+test cell::bep52_storage::peer::tests::window::native_window_partial_failure_reuses_original_session_and_verified_cache ... ok
+test cell::bep52_storage::peer::tests::window::native_window_rejects_malformed_and_corrupt_responses_without_publishing ... ok
+
+thread 'cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback' (3889238) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs:161:29:
+called `Result::unwrap()` on an `Err` value: Invalid("BEP52 storage pinned chunks unavailable")
+test cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback ... FAILED
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_cached_chunks_still_require_the_ordered_complete_payload_digest ... ok
+test cell::bep52_storage::peer::tests::window::native_window_keepalives_cannot_renew_the_oldest_request_deadline ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_data_phase_refuses_malformed_and_corrupt_replies_without_publication ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_peers_both_observe_requests_before_either_can_reply ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_window_accepts_reverse_replies_and_the_original_short_tail ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_keepalives_and_other_replies_cannot_renew_the_oldest_request ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_peers_share_the_actual_receive_allowance_and_refusals_on_retry ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_partial_body_peer_times_out_without_losing_other_verified_chunks ... ok
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains ... ok
+test cell::bep52_storage::peer::tests::window::window_policy_accepts_only_one_through_sixty_four ... ok
+test cell::bep52_storage::tests::absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height ... ok
+test cell::bep52_storage::tests::actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete ... ok
+test cell::bep52_storage::tests::complete_payload_digest_is_verified_beyond_individual_storage_chunk_digests ... ok
+test cell::bep52_storage::tests::imported_mapping_does_not_substitute_for_a_complete_original_storage_chunk_check ... ok
+test cell::bep52_storage::tests::incomplete_duplicate_and_wrong_chunk_sequences_leave_original_cache_row_absent ... ok
+test cell::bep52_storage::tests::independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha ... ok
+test cell::bep52_storage::tests::mapping_roundtrip_requires_original_manifest_context_and_independent_mapping_pin ... ok
+test cell::bep52_storage::tests::maximum_existing_storage_shape_has_bounded_mapping_and_twenty_two_hash_proof ... ok
+test cell::bep52_storage::tests::missing_storage_bytes_cannot_create_a_verified_mapping ... ok
+test cell::bep52_storage::tests::new_mapping_and_leaf_profile_do_not_reinterpret_v1_16k_binding_or_proof ... ok
+test cell::bep52_storage::tests::original_deadline_survives_leaf_assembly_and_cache_publication ... ok
+test cell::bep52_storage::tests::proof_parsing_bounds_and_leaf_coordinates_are_checked_before_byte_release ... ok
+test cell::bep52_storage::tests::same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries ... ok
+test cell::bep52_storage::tests::source_stream_requires_exact_eof_and_original_reservation_before_reading ... ok
+{"completion_ns":206125758,"first_good_request_ns":202506437,"original_deadline_ns":2000000000,"qualification":"HOLD_NO_GO","request_timeout_ns":200000000,"schema":"trnm-bep52-serial-setup-observation-v1","slow_handshake_received_ns":2230262,"verified_completion":true}
+test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload ... ok
+
+failures:
+
+failures:
+    cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows
+    cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification
+    cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free
+    cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback
+
+test result: FAILED. 113 passed; 4 failed; 0 ignored; 0 measured; 858 filtered out; finished in 3.21s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`
