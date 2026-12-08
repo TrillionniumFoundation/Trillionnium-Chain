@@ -8845,6 +8845,20 @@
         "hia/platform/generation_sqlite_custody_v2/build.py",
         "hia/tests/test_settlement_generation_sqlite_custody_v2.py"
       ]
+    },
+    {
+      "id": "platform/service-budget-wait4",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Finite Linux x86-64 actual named-child wait4 observer pairs unchanged original controller with pinned native HIA on identical terminal status and checked microsecond rusage. No process ownership transfer, placement/cgroup/service deadline/pressure or paid meter verdict.",
+      "sources": [
+        "hia/platform/service_budget_wait4/wait4_measurement.hepta"
+      ],
+      "tests": [
+        "hia/platform/service_budget_wait4/qualify.py",
+        "hia/platform/service_budget_wait4/test_observe.py",
+        "hia/tests/test_service_budget_wait4.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

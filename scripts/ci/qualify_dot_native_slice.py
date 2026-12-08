@@ -77,11 +77,14 @@ SUITES = {
         "test_cell_train_held_paired_score.CellTrainHeldPairedScore.test_handoff_refuses_wrong_prediction_or_shape_without_writing",
         "test_cell_train_held_paired_score.CellTrainHeldPairedScore.test_independently_assessed_stock_predictions_from_genuine_trained_model",
     ),
+    "service-measurement": (
+        "test_service_budget_wait4.ServiceBudgetWait4Tests.test_genuine_kernel_wait4_preserves_original_child_measurement",
+    ),
     "node": (
         "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
     ),
 }
-CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200, "pq-transport": 120, "pq-owned": 600, "model": 600}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200, "pq-transport": 120, "pq-owned": 600, "model": 600, "service-measurement": 120}
 CHILD = r"""
 import sys
 import unittest
