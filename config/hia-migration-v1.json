@@ -5763,6 +5763,17 @@
         "hia/tests/rust_release_finality_statement_order_reference.rs",
         "hia/tests/test_release_finality_statement_order.py"
       ]
+    },
+    {
+      "id": "consensus/release-finality-availability-header-order",
+      "node_integration_complete": false,
+      "scope": "Ordered raw load through verified statement prefix and original availability certificate/body shape, view, phase, linked digests, availability view-zero and structural vote count. Both native backends match original Rust with exact private 424-byte success. No individual vote, signature, commit or production Node acceptance claimed.",
+      "source": "hia/src/consensus/release_finality_availability_header_order.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_release_finality_availability_header_order_reference.rs",
+        "hia/tests/test_release_finality_availability_header_order.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6350,7 +6361,8 @@
         "consensus/release-finality-committee-roster-order",
         "node/reorg-publication-fence",
         "consensus/release-finality-context-order",
-        "consensus/release-finality-statement-order"
+        "consensus/release-finality-statement-order",
+        "consensus/release-finality-availability-header-order"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",
