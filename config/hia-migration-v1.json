@@ -5902,6 +5902,16 @@
       "tests": [
         "hia/tests/test_held_upgrade_evalue_prerequisite.py"
       ]
+    },
+    {
+      "id": "model/upgrade-canary-prerequisite",
+      "node_integration_complete": false,
+      "scope": "Compare private canary timing, frozen identity, exact gain, declared use and safety, and supplied operation replay against the pinned original policy. Report independent parent, control and benefit facts without authenticating receipts or history or conferring eligibility, adoption or rewards.",
+      "source": "hia/src/model/upgrade_canary_prerequisite.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_prerequisite.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",

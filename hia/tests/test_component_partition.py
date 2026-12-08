@@ -426,11 +426,19 @@ class ComponentPartitions(unittest.TestCase):
         self.assertNotIn("prepare_original_m06_m09_components.sh", general_c)
         self.assertIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", general_c)
         self.assertIn("TRNM_HIA_TASK_METADATA_ARTIFACT_DIR", general_c)
+        self.assertIn("formal/pon-nakamoto-v1/requirements.txt", general_c)
+        self.assertIn("TRNM_HIA_FORMAL_RECEIPT_PYTHON: ${{ runner.temp }}/hia-canary-python/bin/python", general_c)
+        canary = ("hia.tests.test_upgrade_canary_prerequisite.UpgradeCanaryPrerequisiteTests."
+                  "test_signed_original_observation_prerequisites_and_atomic_refusal")
+        self.assertEqual(part.group_for(canary, part.SQLITE_COLD_NODE_PLAN), "general-c")
         self.assertNotIn("TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR", settlement)
         self.assertNotIn("TRNM_HIA_TASK_METADATA_ARTIFACT_DIR", settlement)
         self.assertNotIn("hia-task-metadata-boundaries", settlement)
         self.assertNotIn("prepare_original_m06_m09_components.sh", settlement)
-        c_base = general_c.split("      - name: Execute every assigned native HIA", 1)[0]
+        c_base, added = general_c.split("      - name: Prepare the pinned original signed canary comparator\n", 1)
+        canary_setup = added.split("      - name: Execute every assigned native HIA", 1)[0]
+        self.assertIn("python3 -m venv", canary_setup)
+        self.assertIn(' --only-binary=:all: "$pin"', canary_setup)
         settlement_base = settlement.split("      - name: Execute every assigned native HIA", 1)[0]
         self.assertEqual(c_base.replace("  native-components-general-c:",
                                         "  native-components-general-settlement:", 1), settlement_base)

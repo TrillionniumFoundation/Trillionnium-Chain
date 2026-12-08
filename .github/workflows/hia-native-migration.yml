@@ -1062,8 +1062,16 @@ jobs:
         run: source scripts/ci/build_original_rust_component_policies.sh
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
+      - name: Prepare the pinned original signed canary comparator
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/hia-canary-python"
+          pin="$(grep -Ex 'cryptography==[0-9]+\.[0-9]+\.[0-9]+' formal/pon-nakamoto-v1/requirements.txt)"
+          [[ "$pin" != *$'\n'* ]]
+          "$RUNNER_TEMP/hia-canary-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: "$pin"
       - name: Execute every assigned native HIA and independent reference case
         env:
+          TRNM_HIA_FORMAL_RECEIPT_PYTHON: ${{ runner.temp }}/hia-canary-python/bin/python
           TRNM_HIA_TASK_METADATA_ARTIFACT_DIR: ${{ runner.temp }}/hia-task-metadata-boundaries
           TRNM_HIA_SHA256_WORDS_ARTIFACT_DIR: ${{ runner.temp }}/hia-observations/sha256-word-boundaries
         run: |
