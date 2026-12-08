@@ -1,0 +1,30 @@
+.........E....
+======================================================================
+ERROR: test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit (__main__.UpstreamSecurityTests.test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-proof-gate/scripts/ci/pq_source_reader.py", line 51, in read_regular
+    expected = os.stat(component, dir_fd=parent_fd, follow_symlinks=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'evidence'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/06bb2df7942e/chain-proof-gate/scripts/ci/test_w1_upstream_security.py", line 98, in test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit
+    result = security.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-proof-gate/scripts/ci/w1_upstream_security.py", line 208, in inspect
+    selected[row['path']] = pin(root, row, observations)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-proof-gate/scripts/ci/w1_upstream_security.py", line 103, in pin
+    raw = read_regular(root, path, row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/06bb2df7942e/chain-proof-gate/scripts/ci/pq_source_reader.py", line 108, in read_regular
+    raise SourceReadError(reason + relative) from error
+pq_source_reader.SourceReadError: missing source: evidence/pon-w1-full-v2-20261105/succinct.bin
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.151s
+
+FAILED (errors=1)

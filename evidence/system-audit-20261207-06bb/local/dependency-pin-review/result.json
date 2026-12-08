@@ -1,0 +1,129 @@
+{
+  "baseline": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "code_literal_changes": 6,
+  "declared_features_changed": false,
+  "files": [
+    {
+      "changes": 1,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/hash-use-contract-v1.json",
+      "sha256": "b1abccf60e832e081a140a357cfb5358a89fbc9403b3b6607d366462216ef212"
+    },
+    {
+      "changes": 1,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/joint-consensus-qualification-v1.json",
+      "sha256": "cced276b1ecee5b80d3abab72cb8bddc6b7a33a04b3b8139d3ee63202807608c"
+    },
+    {
+      "changes": 2,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/pq-proof-profile-binding-v1.json",
+      "sha256": "a8f7e27a868f812735c8f2d23ac84d0f70f37d290af56c104b96494c43fb056f"
+    },
+    {
+      "changes": 1,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "sha256": "f1dbba3cf058dd211f830dea12fb5f552df8cc30e01e9cd1b29f6f84ba3512de"
+    },
+    {
+      "changes": 1,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "sha256": "39e0eaf102b9012d1945d7e2900efb0741f1a7b9a1913604f23a1adc7afa4385"
+    },
+    {
+      "changes": 1,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/w1-lifetime-current-source-v2.json",
+      "sha256": "80a50929f607292c5c5e75647435a8d2a2b3da6334744a20d01e3ca16785f26b"
+    },
+    {
+      "changes": 2,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/w1-qrom-implementation-current-v2.json",
+      "sha256": "219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156"
+    },
+    {
+      "changes": 2,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/w1-stark-route-registry-v1.json",
+      "sha256": "7348e648ee173aa342c49ff0e9742f3c7bdce5dd373141237b05a73b73595058"
+    },
+    {
+      "changes": 2,
+      "check": "exact allowed JSON leaves only; all other values including nulls unchanged",
+      "path": "config/pon/w1-upstream-security-v1.json",
+      "sha256": "b9014d73dc3c7659f736b5ce3e3af81b0aafddf7a90eb5bf7cc700ff5f1b1714"
+    },
+    {
+      "changes": 1,
+      "check": "only exact identity/size literals differ; restored text and AST equal baseline",
+      "path": "scripts/ci/pq_lifetime_composition.py",
+      "sha256": "d9aab190d20b29073f67ff8b41c84716d0d753eadd8bfc8834ca0452d44cb764"
+    },
+    {
+      "changes": 2,
+      "check": "only exact identity/size literals differ; restored text and AST equal baseline",
+      "path": "scripts/ci/test_pq_proof_profile_binding.py",
+      "sha256": "75bf93362ae76d716a52949185e0264d43797b5daf99bb45bbac8b990689ed43"
+    },
+    {
+      "changes": 1,
+      "check": "only exact identity/size literals differ; restored text and AST equal baseline",
+      "path": "scripts/ci/test_w1_lifetime_current_observation.py",
+      "sha256": "176bc807ffcaed5c53cededbf76b0ddf2a3a3888cfe7bc4d29401b61d35f483c"
+    },
+    {
+      "changes": 1,
+      "check": "only exact identity/size literals differ; restored text and AST equal baseline",
+      "path": "scripts/w1_lifetime_current_observation.py",
+      "sha256": "edd7ec0ed912606190c20753b6af0d4d1ddeeebc56f935e4e7aea9d10528e761"
+    },
+    {
+      "changes": 1,
+      "check": "only exact identity/size literals differ; restored text and AST equal baseline",
+      "path": "scripts/w1_qrom_current_implementation_audit.py",
+      "sha256": "3c8adfa5faf8328b5c6199cca61b5000299f08d5afd4269d663d2e0aa37696da"
+    }
+  ],
+  "frozen_inputs_verified": {
+    "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
+    "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
+    "scripts/ci/test_pq_research_integration.py": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"
+  },
+  "json_files": 9,
+  "json_leaf_changes": 13,
+  "limits": [
+    "four complete host guards still require their retained execution evidence",
+    "two old before guards refused the lock; two refused missing original fixtures first",
+    "corpus rebind whitelist is a separate pending review",
+    "upstream parser behavior, features and compiled dependency validation are separate gates"
+  ],
+  "locked_graphs": [
+    {
+      "dependency_edges_unchanged": true,
+      "only_changed_package": "serde_json",
+      "package_count": 188,
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da"
+    },
+    {
+      "dependency_edges_unchanged": true,
+      "only_changed_package": "serde_json",
+      "package_count": 155,
+      "path": "tests/fuzz/Cargo.lock",
+      "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+    }
+  ],
+  "propagation_receipt_sha256": "cf2c01d1c366458291d41b0d2523cf1bb8399f9621cdf9321a7299c4552ac736",
+  "propagation_script_sha256": "f35f63b4921ad4b889f3840163212881d3de64bfb0649dab71114b36f5acdeb3",
+  "python_files": 5,
+  "qualification_granted": false,
+  "reader_guard_logic_changed": false,
+  "reviewer": "weight_storage",
+  "schema": "trnm-independent-dependency-pin-propagation-review-v1",
+  "status": "PASS_BOUNDED_READ_ONLY_REVIEW"
+}

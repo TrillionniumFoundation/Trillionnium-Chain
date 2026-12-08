@@ -1,0 +1,80 @@
+{
+  "scope": "Exact fixed native/fuzz lock graphs, exact a1ec manifests and original target entrypoints; no project compile. cargo tree edge modes are recorded and do not replace actual all-targets artifact identity.",
+  "commands": [
+    {
+      "label": "native-with-dev",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/Cargo.toml",
+        "--workspace",
+        "--all-features",
+        "-e",
+        "normal,build,dev,features",
+        "-i",
+        "serde_json",
+        "--format",
+        "{p} features=[{f}]"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.24632104439660907,
+      "stdout_sha256": "b229ca7cd76c04badfdaad19e0d8a8addb629f8cde564fde57e1395ba2e2475a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8718,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "native-without-dev",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/Cargo.toml",
+        "--workspace",
+        "--all-features",
+        "-e",
+        "normal,build,features",
+        "-i",
+        "serde_json",
+        "--format",
+        "{p} features=[{f}]"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.05353030189871788,
+      "stdout_sha256": "0e7c3dd5228b8fa9e0a63f0c20907b249d01abf362ed23892bc3d7047c6a30f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4835,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "fuzz-with-dev",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz/Cargo.toml",
+        "--workspace",
+        "--all-features",
+        "-e",
+        "normal,build,dev,features",
+        "-i",
+        "serde_json",
+        "--format",
+        "{p} features=[{f}]"
+      ],
+      "returncode": 101,
+      "elapsed_s": 0.03629534877836704,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "baa3c55567065972a1a8f16170fa624284db271102e398006edceb3f3cbfb6fb",
+      "stdout_bytes": 0,
+      "stderr_bytes": 123
+    }
+  ]
+}

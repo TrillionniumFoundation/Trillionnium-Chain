@@ -1,0 +1,140 @@
+{
+  "scope": "proof-gate audit evidence only; original source and historical artifact identities are separately pinned",
+  "files": [
+    {
+      "path": "HYDRATION_VERIFICATION.json",
+      "bytes": 6439,
+      "sha256": "556ac3ab29accb2de4e37cbfa5190cff406ac0fbaf08cb6f865a2acd2db15e2c"
+    },
+    {
+      "path": "INITIAL_SPARSE_PATHS.json",
+      "bytes": 2898,
+      "sha256": "39356300ec78845beb397fc030c4ce71b56c5462849143a9947357163073a83a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7506,
+      "sha256": "af4c01fe011b60133355cf9a6949af8fea2e14a898bc1dfd2ac245e0e4ed64fc"
+    },
+    {
+      "path": "REQUIRED_GIT_BLOBS.json",
+      "bytes": 8209,
+      "sha256": "379087ffff5525ffcef48208dd66c40a86f96bcc5de43f5cf7becc9a64801651"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 4655,
+      "sha256": "388c382f3c3f100373e7fde96b037207cf989148ddfe772c12ced733d8000a8b"
+    },
+    {
+      "path": "complete-diagnostic.receipt.json",
+      "bytes": 304,
+      "sha256": "702fc9bb938234e779d8bfdfaf272ea079f41584d36bb733296ae972f54bb88f"
+    },
+    {
+      "path": "complete-diagnostic.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "complete-diagnostic.stdout",
+      "bytes": 15323,
+      "sha256": "ee34488048e35a2797411174cdfe4b74ec7ce8c2e09a7ea5e671cb2795f7ba29"
+    },
+    {
+      "path": "complete-require-current.receipt.json",
+      "bytes": 329,
+      "sha256": "30ff5b83c0bdc7520bfaa2d73f77bb152be958cf8fd6aea4ca1340bb11327db5"
+    },
+    {
+      "path": "complete-require-current.stderr",
+      "bytes": 210,
+      "sha256": "b808ecc9224ffcf5b160b4c50be63b8524c70c4e0f4609180ed6d7bf254d8ffa"
+    },
+    {
+      "path": "complete-require-current.stdout",
+      "bytes": 15323,
+      "sha256": "ee34488048e35a2797411174cdfe4b74ec7ce8c2e09a7ea5e671cb2795f7ba29"
+    },
+    {
+      "path": "complete-tests.receipt.json",
+      "bytes": 309,
+      "sha256": "5c26bc9a78bd04bf34632f0ff2b0b95af8474845f213895bc22827d339e9c962"
+    },
+    {
+      "path": "complete-tests.stderr",
+      "bytes": 113,
+      "sha256": "1922fc05741523e7201757c6c8157ca823dc684a8da84fbf0b5dc11b2bd9f910"
+    },
+    {
+      "path": "complete-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hydrate-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hydrate-02.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hydrate.stderr",
+      "bytes": 262,
+      "sha256": "6de54081625877381a4ad620b8b9c4c86fcef671020244354ab4dfbd6d32711a"
+    },
+    {
+      "path": "hydrate.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "initial-require-current.receipt.json",
+      "bytes": 328,
+      "sha256": "276a2fb71d2bc8abfbb3599af7aaac7e2cbdb8e9503ea97dc8ffdd2ce2feffb2"
+    },
+    {
+      "path": "initial-require-current.stderr",
+      "bytes": 217,
+      "sha256": "8ef3fcf4bacc431e0ee2e7924b285b31b7fb5d8a814f7e3c3f6b6a39c77a0b38"
+    },
+    {
+      "path": "initial-require-current.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "initial-tests.receipt.json",
+      "bytes": 309,
+      "sha256": "1a9ca47d663390b53700dd32e504268496512536f1f7810a42fd6708ed60f4d5"
+    },
+    {
+      "path": "initial-tests.stderr",
+      "bytes": 1886,
+      "sha256": "cc39c9dd1dc20e192465c63bf397efd331b9777f7c2e5af4573bdb94ab00bc90"
+    },
+    {
+      "path": "initial-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preflight-initial.log",
+      "bytes": 166,
+      "sha256": "cec632ecf2e6f0982a089b1497fd388153bcfc89daafe1c6a368049188d426de"
+    },
+    {
+      "path": "setup-isolated-checkout.log",
+      "bytes": 63,
+      "sha256": "c75c3359150a9a8a1233abab31139e39f6948dad8c7b5197d9c6bba5d063967c"
+    },
+    {
+      "path": "setup-shared-clone-failure.log",
+      "bytes": 660,
+      "sha256": "be01dd1d7b157f8e6f6bb59525d481baaa63e449303d41c18b91b8dc56815626"
+    }
+  ]
+}

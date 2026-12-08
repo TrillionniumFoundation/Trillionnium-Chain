@@ -1,0 +1,252 @@
+{
+  "source": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "manifests": [
+    {
+      "path": "tests/fuzz/Cargo.toml",
+      "bytes": 1122,
+      "sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321",
+      "hits": [
+        {
+          "line": 23,
+          "text": "serde_json = \"=1.0.149\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/Cargo.toml",
+      "bytes": 2845,
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "bytes": 273,
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-bench/Cargo.toml",
+      "bytes": 341,
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "bytes": 1076,
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "bytes": 331,
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "bytes": 333,
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "bytes": 1016,
+      "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de",
+      "hits": [
+        {
+          "line": 31,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9",
+      "hits": [
+        {
+          "line": 27,
+          "text": "serde_json = \"1\""
+        },
+        {
+          "line": 37,
+          "text": "serde_json = { version = \"1\", features = [\"arbitrary_precision\"] }"
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "bytes": 347,
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-executor/Cargo.toml",
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "bytes": 351,
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+      "bytes": 157,
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b",
+      "hits": [
+        {
+          "line": 25,
+          "text": "serde_json = \"1\""
+        },
+        {
+          "line": 34,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-oracle/Cargo.toml",
+      "bytes": 251,
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004",
+      "hits": [
+        {
+          "line": 15,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "bytes": 2011,
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "bytes": 2357,
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "hits": [
+        {
+          "line": 32,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+      "hits": [
+        {
+          "line": 16,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "bytes": 673,
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "bytes": 442,
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b",
+      "hits": [
+        {
+          "line": 18,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "bytes": 630,
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e",
+      "hits": [
+        {
+          "line": 24,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "bytes": 594,
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986",
+      "hits": [
+        {
+          "line": 20,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-state-import/Cargo.toml",
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "bytes": 563,
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738",
+      "hits": [
+        {
+          "line": 27,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-transport/Cargo.toml",
+      "bytes": 395,
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-types/Cargo.toml",
+      "bytes": 254,
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538",
+      "hits": [
+        {
+          "line": 15,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "bytes": 336,
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155",
+      "hits": []
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "bytes": 577,
+      "sha256": "e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f",
+      "hits": [
+        {
+          "line": 13,
+          "text": "serde_json = \"1\""
+        }
+      ]
+    }
+  ],
+  "source_search": {
+    "exit_code": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "all tracked trillionnium and tests/fuzz source at exact SHA; empty exit1 is no matches"
+  }
+}

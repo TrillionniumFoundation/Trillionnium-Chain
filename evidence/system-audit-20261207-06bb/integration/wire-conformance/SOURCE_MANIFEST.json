@@ -1,0 +1,36 @@
+{
+  "scope": "Exact production WireAck serde decoding boundary only. Not full parse_wire_ack semantic validation, HTTP transport, daemon, Node execution or product integration. Synthetic input fixtures are explicitly labelled.",
+  "hepta_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "source_path": "codex-rs/model-provider/src/provider_effect.rs",
+  "source_sha256": "c2cbd1a5449c4983955db2aa9035643af1f103a73103aba244fd4c7758079a6d",
+  "excerpt_start_line": 496,
+  "excerpt_end_line": 503,
+  "excerpt_sha256": "3925907dca4b59d2deb60b4864f6c6420635a27837e8dc2769a5debda820350e",
+  "original_parse_line": 512,
+  "original_lock_path": "codex-rs/Cargo.lock",
+  "original_lock_sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+  "exact_direct_versions": {
+    "serde": "1.0.229",
+    "serde_derive": "1.0.229",
+    "serde_json": "1.0.154"
+  },
+  "harness_features": {
+    "serde": [
+      "derive",
+      "rc"
+    ],
+    "serde_json": [
+      "default"
+    ]
+  },
+  "feature_scope": "model-provider manifest uses workspace serde rc and plain serde_json; isolated harness does not claim whole-workspace feature-graph equivalence.",
+  "chain_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "chain_source_path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+  "chain_source_sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+  "chain_fixture_origin": "Synthetic source-derived v3 field schema; not a native execution receipt.",
+  "production_activation": false,
+  "fixture_case_count": 9,
+  "fixture_sha256": "380bf621d3caa2fa15454245ddcf2b8f1dd44ffe684e064c935db2f3946beb97",
+  "mutant_sha256": "4d7648e4db72ea3743061e08a32fc05ba6c63aad74a413613dde6b16a0379774",
+  "mutation_scope": "Remove only #[serde(deny_unknown_fields)] in separate copied type. This is an injected detector-sensitivity control, not a defect in original source."
+}

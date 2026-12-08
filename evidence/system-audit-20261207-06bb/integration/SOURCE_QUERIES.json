@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "Trillionnium-Chain",
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "SignedHeptaAdmissionV[12]|LearningArtifactOwnerService|EvaluationOwner|VerifiedArtifactSelectionV1|FinalUseAuthority",
+      "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "--",
+      "trillionnium/crates/trnm-pon-node/src",
+      "trillionnium/crates/trnm-worker-agent/src",
+      "trillionnium/crates/trnm-research-protocol/src"
+    ],
+    "exit_code": 0,
+    "stdout": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs:13:    PqHeptaAuthorityPinV2, PqHeptaAuthoritySetV2, PqHeptaHandoffError, SignedHeptaAdmissionV2,\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs:210:pub struct SignedHeptaAdmissionV1 {\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs:218:impl SignedHeptaAdmissionV1 {\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs:382:impl CanonicalCbor for SignedHeptaAdmissionV1 {\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs:103:        signed: &SignedHeptaAdmissionV2,\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs:122:pub struct SignedHeptaAdmissionV2 {\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs:131:impl SignedHeptaAdmissionV2 {\n59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-research-protocol/src/lib.rs:20:    PqHeptaHandoffError, SignedHeptaAdmissionV1, SignedHeptaAdmissionV2, HEPTA_HANDOFF_VERSION,\n",
+    "stderr": "",
+    "scope_caveat": "Exact pattern and path search only; exit 1 is no matching line, not proof of whole-repository absence."
+  },
+  {
+    "repo": "hepta-private-ci",
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-i",
+      "-E",
+      "trillionnium|proof.of.neuron|pon-local|PonProvider",
+      "494689d10dde0883f9140b9ed6c42f1c97833fac",
+      "--",
+      "codex-rs/hepta-agentd",
+      "codex-rs/hepta-learning-artifacts",
+      "codex-rs/hepta-taskflow",
+      "codex-rs/hepta-automation",
+      "codex-rs/hepta-neuron",
+      "codex-rs/hepta-infer-worker-host"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "scope_caveat": "Exact pattern and path search only; exit 1 is no matching line, not proof of whole-repository absence."
+  }
+]

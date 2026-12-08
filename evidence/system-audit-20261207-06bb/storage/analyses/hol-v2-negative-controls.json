@@ -1,0 +1,65 @@
+{
+  "analyzer_sha256": "73a6e2bfda460717eea18cab9842890f4bf961de7e6c9a5cce5ea08b20fddeba",
+  "controls": [
+    {
+      "control": "missing_tuple",
+      "reason": "network counter history discontinuity",
+      "rejected": true
+    },
+    {
+      "control": "increased_original_cap",
+      "reason": "frozen source cap changed",
+      "rejected": true
+    },
+    {
+      "control": "network_counter_refund",
+      "reason": "network owner refunded",
+      "rejected": true
+    },
+    {
+      "control": "incorrect_goodput",
+      "reason": "incorrect goodput arithmetic",
+      "rejected": true
+    },
+    {
+      "control": "changed_payload_identity",
+      "reason": "payload identity changed",
+      "rejected": true
+    },
+    {
+      "control": "wrong_operation_owner",
+      "reason": "owner id drift",
+      "rejected": true
+    },
+    {
+      "control": "source_cpu_refund",
+      "reason": "work allowance exceeded, refunded, or delta inconsistent",
+      "rejected": true
+    },
+    {
+      "control": "extended_original_deadline",
+      "reason": "deadline changed or time order invalid",
+      "rejected": true
+    },
+    {
+      "control": "missing_complete_readback",
+      "reason": "incomplete native transfer",
+      "rejected": true
+    },
+    {
+      "control": "failed_native_receipt",
+      "reason": "native process did not complete successfully",
+      "rejected": true
+    },
+    {
+      "control": "raw_hash_mismatch",
+      "reason": "raw native log hash mismatch",
+      "rejected": true
+    }
+  ],
+  "input_raw_sha256": "783d8ea8b915418949e99339f2bcda5e3a17d4ff834f48f9602efac2ea13f9d2",
+  "positive_input_passed": true,
+  "schema": "trnm-matched-io-independent-negative-controls-v1",
+  "scope": "offline evidence consistency; no claim of native protocol coverage",
+  "status": "PASS_ALL_FALSIFIED_EVIDENCE_REJECTED"
+}

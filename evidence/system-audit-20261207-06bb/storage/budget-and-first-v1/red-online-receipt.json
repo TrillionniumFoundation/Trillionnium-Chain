@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "--all-features",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_uses_admitted_peer_when_no_connection_allowance_remains",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "expected_regression_failure": false,
+  "elapsed_ns": 36775118272,
+  "raw_log_sha256": "561b1b8c07350d9be69614759a07e71ab751afb568252723e45915ad1d0dac37",
+  "source_manifest_sha256": "ca477689131ab55408a64d85a90485df11217c7cf7fa6e730ca632aa55a1e95f",
+  "setup_note": "offline cache miss preserved separately; locked online download allowed; no source or lockfile edits"
+}

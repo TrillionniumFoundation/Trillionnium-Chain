@@ -1,0 +1,1173 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs
+index 05e345d..237451e 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs
+@@ -32,6 +32,8 @@ pub use dht::{
+     CellBep52DhtHintsV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+     CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+ };
++#[cfg(unix)]
++pub(super) use nonblocking::read_available;
+ pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
+ pub use release::{
+     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
+@@ -200,6 +202,10 @@ impl CellBep52PeerSessionV1 {
+         Ok((Instant::now() + self.limits.request_timeout).min(self.limits.deadline))
+     }
+ 
++    pub(super) fn has_connection_allowance(&self) -> bool {
++        self.usage.connection_attempts + self.usage.dht_query_attempts < self.limits.max_connections
++    }
++
+     pub(super) fn connection(&mut self) -> CellResultV1<()> {
+         self.check(self.limits.deadline)?;
+         require(
+@@ -207,11 +213,7 @@ impl CellBep52PeerSessionV1 {
+                 && self.usage.sent_bytes < self.limits.max_sent_bytes,
+             "BEP52 connection byte reservation",
+         )?;
+-        require(
+-            self.usage.connection_attempts + self.usage.dht_query_attempts
+-                < self.limits.max_connections,
+-            "BEP52 connection budget",
+-        )?;
++        require(self.has_connection_allowance(), "BEP52 connection budget")?;
+         self.usage.connection_attempts += 1;
+         Ok(())
+     }
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs
+index b553b9a..b12b484 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs
+@@ -75,6 +75,15 @@ pub(in crate::cell) struct OutgoingFrame {
+ }
+ 
+ impl OutgoingFrame {
++    /// The fixed protocol handshake is not a length-prefixed peer message.
++    #[cfg(unix)]
++    pub(in crate::cell) fn handshake(bytes: [u8; 68]) -> Self {
++        Self {
++            bytes: bytes.to_vec(),
++            written: 0,
++        }
++    }
++
+     pub(in crate::cell) fn new(
+         body: &[u8],
+         session: &mut CellBep52PeerSessionV1,
+@@ -115,7 +124,7 @@ impl OutgoingFrame {
+     }
+ }
+ 
+-fn read_available(
++pub(in crate::cell) fn read_available(
+     stream: &mut TcpStream,
+     bytes: &mut [u8],
+     session: &mut CellBep52PeerSessionV1,
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
+index 04ac159..c7443f5 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
+@@ -311,14 +311,7 @@ fn connect_peer(
+     let metadata_id = loop {
+         let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
+         if body.starts_with(&[20, 0]) {
+-            let (id, size) = parse_extension_handshake(&body[2..])?;
+-            require(
+-                size == Some(binding.info_bytes().len() as u64),
+-                "BEP52 storage metadata size pin",
+-            )?;
+-            break id.ok_or(CellErrorV1::Invalid(
+-                "BEP52 storage metadata extension absent",
+-            ))?;
++            break storage_metadata_extension(binding, &body[2..])?;
+         }
+         state.control(&body)?;
+     };
+@@ -331,25 +324,10 @@ fn connect_peer(
+     loop {
+         let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
+         if body.starts_with(&[20, OUR_METADATA_ID]) {
+-            let (kind, piece, size, metadata) = parse_metadata_body(&body[2..])?;
+-            if kind > 2 {
+-                continue;
++            if verify_storage_metadata(binding, &body[2..])? {
++                break;
+             }
+-            require(
+-                piece == 0 && kind == 1,
+-                "BEP52 storage metadata correlation/refusal",
+-            )?;
+-            require(
+-                size == Some(binding.info_bytes().len() as u64)
+-                    && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+-                "BEP52 storage metadata total size",
+-            )?;
+-            require(
+-                <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
+-                "BEP52 storage full metadata infohash",
+-            )?;
+-            binding.verify_info_bytes(metadata)?;
+-            break;
++            continue;
+         }
+         state.control(&body)?;
+     }
+@@ -358,6 +336,42 @@ fn connect_peer(
+     Ok((stream, state))
+ }
+ 
++fn storage_metadata_extension(
++    binding: &CellBep52StorageBindingV2,
++    body: &[u8],
++) -> CellResultV1<u8> {
++    let (id, size) = parse_extension_handshake(body)?;
++    require(
++        size == Some(binding.info_bytes().len() as u64),
++        "BEP52 storage metadata size pin",
++    )?;
++    id.ok_or(CellErrorV1::Invalid(
++        "BEP52 storage metadata extension absent",
++    ))
++}
++
++fn verify_storage_metadata(binding: &CellBep52StorageBindingV2, body: &[u8]) -> CellResultV1<bool> {
++    let (kind, piece, size, metadata) = parse_metadata_body(body)?;
++    if kind > 2 {
++        return Ok(false);
++    }
++    require(
++        piece == 0 && kind == 1,
++        "BEP52 storage metadata correlation/refusal",
++    )?;
++    require(
++        size == Some(binding.info_bytes().len() as u64)
++            && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
++        "BEP52 storage metadata total size",
++    )?;
++    require(
++        <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
++        "BEP52 storage full metadata infohash",
++    )?;
++    binding.verify_info_bytes(metadata)?;
++    Ok(true)
++}
++
+ /// Actual complete source readback, followed by bounded one-chunk serving.
+ /// Preparation does not bind a listener or advertise. Each newly served source
+ /// chunk is re-read and validated; its immutable bytes are retained only while
+@@ -698,6 +712,13 @@ fn receive_handshake(
+ ) -> CellResultV1<()> {
+     let mut bytes = [0; 68];
+     session.read_exact(stream, &mut bytes, deadline, false)?;
++    verify_storage_handshake(binding, &bytes)
++}
++
++fn verify_storage_handshake(
++    binding: &CellBep52StorageBindingV2,
++    bytes: &[u8; 68],
++) -> CellResultV1<()> {
+     require(
+         bytes[0] == 19 && &bytes[1..20] == b"BitTorrent protocol",
+         "BEP52 storage protocol handshake",
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
+index 914b559..bbda010 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
+@@ -1,6 +1,7 @@
+ //! Explicit bounded parallel data phase for independently pinned BEP52 chunks.
+-//! Peer connection/metadata admission remains serial and bounded. Data frames
+-//! then use nonblocking cursors under the single caller-owned session.
++//! Unix connection/metadata admission and data frames are interleaved with
++//! nonblocking cursors under one caller-owned session. Other targets retain
++//! bounded serial setup; their setup latency has not gained the Unix guarantee.
+ 
+ use std::collections::VecDeque;
+ 
+@@ -9,6 +10,8 @@ use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
+ 
+ mod staging;
+ use staging::ChunkStaging;
++#[cfg(unix)]
++mod setup;
+ 
+ pub const MAX_CELL_BEP52_PARALLEL_PEERS_V1: usize = 8;
+ 
+@@ -145,11 +148,23 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
+     )?;
+     let (mut missing, mut report) = prepare_fetch(store, binding, peers, session)?;
+     let mut active = Vec::new();
++    #[cfg(unix)]
++    let mut pending = if missing.is_empty() {
++        Vec::new()
++    } else {
++        setup::admit(binding, peers, local_peer_id, session)?
++    };
++    #[cfg(not(unix))]
+     if !missing.is_empty() {
+         for peer in peers {
+             if session.refused_peer(*peer) {
+                 continue;
+             }
++            // An admitted supplier can finish without opening every candidate.
++            // Exhausted owners with no admitted peer still fail in connection().
++            if !active.is_empty() && !session.has_connection_allowance() {
++                break;
++            }
+             session.connection()?;
+             let connection = (|| {
+                 let (mut stream, mut state) = connect_peer(binding, *peer, local_peer_id, session)?;
+@@ -178,12 +193,23 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
+             session.check(session.deadline())?;
+         }
+     }
+-    let peak_active_peers = active.len();
++    let mut peak_active_peers = active.len();
+     let mut peak_staged_payload_bytes = 0;
+     let mut assigned = BTreeSet::new();
+-    while !missing.is_empty() && !active.is_empty() {
++    while !missing.is_empty() {
+         session.check(session.deadline())?;
+         let mut progress = false;
++        #[cfg(unix)]
++        let setup_pending = {
++            progress |= setup::advance(&mut pending, &mut active, binding, session)?;
++            !pending.is_empty()
++        };
++        #[cfg(not(unix))]
++        let setup_pending = false;
++        peak_active_peers = peak_active_peers.max(active.len());
++        if active.is_empty() && !setup_pending {
++            break;
++        }
+         let mut position = 0;
+         while position < active.len() {
+             let already_staged: usize = active
+@@ -249,7 +275,11 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
+                     missing.contains(&chunk.sha256) && !peer.state.known_absent(index)
+                 })
+         });
+-        if assigned.is_empty() && !active.iter().any(|peer| peer.state.choked) && !any_eligible {
++        if !setup_pending
++            && assigned.is_empty()
++            && !active.iter().any(|peer| peer.state.choked)
++            && !any_eligible
++        {
+             break;
+         }
+         if !progress {
+@@ -258,6 +288,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
+             std::thread::sleep(Duration::from_millis(1));
+         }
+     }
++    // Closing an unneeded pending peer does not refund its attempted connection
++    // or bytes. No worker or detached socket can outlive this operation.
++    #[cfg(unix)]
++    drop(pending);
+     for peer in active {
+         let _ = peer.stream.shutdown(Shutdown::Write);
+     }
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs
+index 56c4eb2..f06c7fa 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs
+@@ -2,6 +2,8 @@
+ use super::*;
+ 
+ mod parallel_controls;
++#[cfg(unix)]
++mod parallel_setup_controls;
+ 
+ fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {
+     CellBep52StorageRequestWindowV1::new(maximum).unwrap()
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+index 0563a39..3e82c26 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+@@ -16,6 +16,233 @@ fn parallel_policy_has_a_fixed_peer_and_original_payload_staging_cap() {
+     );
+ }
+ 
++#[test]
++fn parallel_uses_admitted_peer_when_no_connection_allowance_remains() {
++    let f = fixture(131_072, 65_536);
++    let reservation = limits();
++    let (good, worker) = start_seed(&f.cache, &f.binding, reservation);
++    let unused = TcpListener::bind("127.0.0.1:0").unwrap();
++    unused.set_nonblocking(true).unwrap();
++    let unused_address = unused.local_addr().unwrap();
++    let destination = CellStoreV1::open(
++        &f.directory.path().join("connection-budget.sqlite"),
++        config(),
++    )
++    .unwrap();
++    let mut client_limits = reservation;
++    client_limits.max_connections = 1;
++    let mut session = CellBep52PeerSessionV1::new([180; 32], client_limits).unwrap();
++    let result = fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[good, unused_address],
++        *b"-CV2001-read-peer001",
++        policy(2, 8),
++        &mut session,
++    );
++    worker.join().unwrap().unwrap();
++    let report = result.expect("an admitted complete supplier needs no second connection");
++    assert_eq!(report.peak_active_peers, 1);
++    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
++    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
++    assert_eq!(session.usage().connection_attempts, 1);
++    assert_eq!(session.usage().completed_fetches, 1);
++    assert_eq!(session.usage().refused_connections, 0);
++    assert_eq!(
++        unused.accept().unwrap_err().kind(),
++        std::io::ErrorKind::WouldBlock
++    );
++    destination.verify_complete(f.binding.manifest()).unwrap();
++
++    // A cold destination cannot turn the same exhausted owner into a fresh
++    // reservation. No additional TCP connection or socket byte is consumed.
++    let cold = CellStoreV1::open(
++        &f.directory.path().join("connection-budget-cold.sqlite"),
++        config(),
++    )
++    .unwrap();
++    let before = session.usage().clone();
++    assert!(fetch_cell_bep52_storage_parallel_v1(
++        &cold,
++        &f.binding,
++        &[unused_address],
++        *b"-CV2001-read-peer001",
++        policy(2, 8),
++        &mut session,
++    )
++    .is_err());
++    assert_eq!(*session.usage(), before);
++    assert_eq!(cold.cache_usage().unwrap().chunk_rows, 0);
++    assert_eq!(
++        unused.accept().unwrap_err().kind(),
++        std::io::ErrorKind::WouldBlock
++    );
++}
++
++#[test]
++fn parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload() {
++    use std::io::Read;
++    use std::sync::Mutex;
++
++    let f = fixture(131_072, 65_536);
++    let reservation = limits();
++    let started = Instant::now();
++    let first_request = Arc::new(Mutex::new(None));
++    let observed = Arc::clone(&first_request);
++    let (good, good_worker) =
++        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
++            loop {
++                let deadline = session.deadline();
++                let Some(body) = session.read_frame(stream, deadline, true)? else {
++                    break;
++                };
++                require(body.first() == Some(&6), "setup observer request")?;
++                observed.lock().unwrap().get_or_insert(started.elapsed());
++                send(stream, session, &piece(&body, binding, payload))?;
++            }
++            Ok(())
++        });
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    listener.set_nonblocking(true).unwrap();
++    let slow = listener.local_addr().unwrap();
++    let slow_worker = thread::spawn(move || -> std::io::Result<Duration> {
++        let mut stream = loop {
++            match listener.accept() {
++                Ok((stream, _)) => break stream,
++                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                    if started.elapsed() > Duration::from_secs(2) {
++                        return Err(std::io::Error::new(
++                            std::io::ErrorKind::TimedOut,
++                            "setup observer accept deadline",
++                        ));
++                    }
++                    thread::sleep(Duration::from_millis(1));
++                }
++                Err(error) => return Err(error),
++            }
++        };
++        stream.set_read_timeout(Some(Duration::from_secs(1)))?;
++        stream.read_exact(&mut [0; 68])?;
++        let handshake_received = started.elapsed();
++        // Withhold the handshake beyond the original 200 ms per-request
++        // timeout. This records setup latency; it does not require future
++        // implementations to preserve the current head-of-line delay.
++        thread::sleep(Duration::from_millis(600));
++        Ok(handshake_received)
++    });
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("slow-setup.sqlite"), config()).unwrap();
++    let mut client_limits = reservation;
++    client_limits.deadline = started + Duration::from_secs(2);
++    client_limits.request_timeout = Duration::from_millis(200);
++    client_limits.max_connections = 2;
++    let mut session = CellBep52PeerSessionV1::new([181; 32], client_limits).unwrap();
++    let result = fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[good, slow],
++        *b"-CV2001-read-peer001",
++        policy(2, 8),
++        &mut session,
++    );
++    let completion = started.elapsed();
++    let good_result = good_worker.join().unwrap();
++    let handshake_received = slow_worker.join().unwrap().unwrap();
++    let first = *first_request.lock().unwrap();
++    println!(
++        "{}",
++        serde_json::json!({
++            "schema":"trnm-bep52-setup-observation-v2",
++            "setup_mode":if cfg!(unix) { "nonblocking_interleaved" } else { "serial" },
++            "first_good_request_ns":first.map(|at| at.as_nanos()),
++            "slow_handshake_received_ns":handshake_received.as_nanos(),
++            "completion_ns":completion.as_nanos(),
++            "request_timeout_ns":200_000_000_u64,
++            "original_deadline_ns":2_000_000_000_u64,
++            "verified_completion":result.is_ok(),
++            "qualification":"HOLD_NO_GO"
++        })
++    );
++    good_result.unwrap();
++    let report = result.unwrap();
++    assert!(first.is_some());
++    assert!(completion < Duration::from_secs(2));
++    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
++    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
++    assert_eq!(session.usage().connection_attempts, 2);
++    // An unfinished peer is simply closed after another supplier completes.
++    // A peer whose own request timer expired first is still recorded as refused.
++    assert!(session.usage().refused_connections <= 1);
++    assert_eq!(session.usage().completed_fetches, 1);
++    assert_eq!(session.deadline(), client_limits.deadline);
++    destination.verify_complete(f.binding.manifest()).unwrap();
++}
++
++#[cfg(unix)]
++#[test]
++fn parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline() {
++    use std::io::Read;
++
++    let f = fixture(131_072, 65_536);
++    let reservation = limits();
++    let (good, good_worker) = start_seed(&f.cache, &f.binding, reservation);
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    listener.set_nonblocking(true).unwrap();
++    let stalled = listener.local_addr().unwrap();
++    let (stop, stopping) = mpsc::channel();
++    let started = Instant::now();
++    let stalled_worker = thread::spawn(move || -> std::io::Result<()> {
++        let mut stream = loop {
++            match listener.accept() {
++                Ok((stream, _)) => break stream,
++                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                    if started.elapsed() >= Duration::from_secs(2) {
++                        return Err(std::io::Error::new(
++                            std::io::ErrorKind::TimedOut,
++                            "stalled setup accept deadline",
++                        ));
++                    }
++                    thread::sleep(Duration::from_millis(1));
++                }
++                Err(error) => return Err(error),
++            }
++        };
++        stream.set_read_timeout(Some(Duration::from_secs(1)))?;
++        stream.read_exact(&mut [0; 68])?;
++        // No handshake response: progress from this peer cannot be required
++        // before an already usable supplier can finish the complete member.
++        let _ = stopping.recv_timeout(Duration::from_secs(2));
++        Ok(())
++    });
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("setup-deadline.sqlite"), config()).unwrap();
++    let mut client_limits = reservation;
++    client_limits.deadline = started + Duration::from_millis(300);
++    client_limits.request_timeout = Duration::from_millis(300);
++    client_limits.max_connections = 2;
++    let mut session = CellBep52PeerSessionV1::new([182; 32], client_limits).unwrap();
++    let result = fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[good, stalled],
++        *b"-CV2001-read-peer001",
++        policy(2, 8),
++        &mut session,
++    );
++    let completion = started.elapsed();
++    stop.send(()).unwrap();
++    good_worker.join().unwrap().unwrap();
++    stalled_worker.join().unwrap().unwrap();
++    let report = result.expect("ready supplier must complete within the original setup deadline");
++    assert!(completion < Duration::from_millis(300));
++    assert_eq!(session.deadline(), client_limits.deadline);
++    assert_eq!(session.usage().connection_attempts, 2);
++    assert_eq!(session.usage().completed_fetches, 1);
++    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
++    assert_eq!(report.fetch.downloaded_bytes, f.bytes.len() as u64);
++    destination.verify_complete(f.binding.manifest()).unwrap();
++}
++
+ #[test]
+ fn parallel_native_peers_both_observe_requests_before_either_can_reply() {
+     let f = fixture(131_072, 65_536);
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs
+new file mode 100644
+index 0000000..85857de
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs
+@@ -0,0 +1,261 @@
++//! Unix setup cursors. A slow connect, handshake or metadata reply cannot block
++//! already authenticated suppliers. Every socket step uses the original owner.
++
++use super::*;
++use crate::cell::bep52_peer::read_available;
++use rustix::{
++    event::{poll, PollFd, PollFlags, Timespec},
++    io::Errno,
++    net::{connect, socket_with, AddressFamily, SocketFlags, SocketType},
++};
++use std::io;
++
++#[derive(Clone, Copy)]
++enum Phase {
++    Connecting,
++    SendHandshake,
++    ReceiveHandshake,
++    SendExtension,
++    ReceiveExtension,
++    SendMetadata,
++    ReceiveMetadata,
++    SendInterested,
++    Ready,
++}
++
++pub(super) struct PendingPeer {
++    address: SocketAddr,
++    stream: TcpStream,
++    state: PeerState,
++    incoming: IncomingFrame,
++    outgoing: Option<OutgoingFrame>,
++    phase: Phase,
++    deadline: Instant,
++    handshake: [u8; 68],
++    handshake_received: [u8; 68],
++    handshake_bytes: usize,
++}
++
++impl PendingPeer {
++    fn start(
++        binding: &CellBep52StorageBindingV2,
++        address: SocketAddr,
++        local_peer_id: [u8; 20],
++        session: &mut CellBep52PeerSessionV1,
++    ) -> CellResultV1<Self> {
++        let deadline = session.request_deadline()?;
++        let family = if address.is_ipv4() {
++            AddressFamily::INET
++        } else {
++            AddressFamily::INET6
++        };
++        let socket = socket_with(
++            family,
++            SocketType::STREAM,
++            SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
++            None,
++        )
++        .map_err(io::Error::from)?;
++        match connect(&socket, &address) {
++            Ok(()) | Err(Errno::INPROGRESS) => {}
++            Err(error) => return Err(io::Error::from(error).into()),
++        }
++        // Safe ownership conversion: no raw descriptor reconstruction, clone,
++        // background worker or second owner of this socket is introduced.
++        let stream = TcpStream::from(socket);
++        stream.set_nodelay(true)?;
++        session.check(deadline)?;
++        Ok(Self {
++            address,
++            stream,
++            state: PeerState::new(binding.manifest().chunks().len()),
++            incoming: IncomingFrame::default(),
++            outgoing: None,
++            phase: Phase::Connecting,
++            deadline,
++            handshake: handshake(binding, local_peer_id),
++            handshake_received: [0; 68],
++            handshake_bytes: 0,
++        })
++    }
++
++    fn step(
++        &mut self,
++        binding: &CellBep52StorageBindingV2,
++        session: &mut CellBep52PeerSessionV1,
++    ) -> CellResultV1<bool> {
++        session.check(self.deadline)?;
++        match self.phase {
++            Phase::Connecting => {
++                let mut descriptors = [PollFd::new(&self.stream, PollFlags::OUT)];
++                let timeout = Timespec {
++                    tv_sec: 0,
++                    tv_nsec: 0,
++                };
++                match poll(&mut descriptors, Some(&timeout)) {
++                    Ok(_) => {}
++                    Err(Errno::INTR) => return Ok(false),
++                    Err(error) => return Err(io::Error::from(error).into()),
++                }
++                session.check(self.deadline)?;
++                let events = descriptors[0].revents();
++                if events.is_empty() {
++                    return Ok(false);
++                }
++                // Writability alone is not successful connection admission.
++                // take_error reads SO_ERROR; peer_addr confirms a live endpoint.
++                if let Some(error) = self.stream.take_error()? {
++                    return Err(error.into());
++                }
++                require(
++                    events.contains(PollFlags::OUT)
++                        && !events.intersects(PollFlags::ERR | PollFlags::HUP | PollFlags::NVAL),
++                    "BEP52 connect readiness failure",
++                )?;
++                require(
++                    self.stream.peer_addr()? == self.address,
++                    "BEP52 connected endpoint",
++                )?;
++                self.outgoing = Some(OutgoingFrame::handshake(self.handshake));
++                self.phase = Phase::SendHandshake;
++                Ok(true)
++            }
++            Phase::SendHandshake
++            | Phase::SendExtension
++            | Phase::SendMetadata
++            | Phase::SendInterested => {
++                let (complete, progress) = self.outgoing.as_mut().unwrap().step(
++                    &mut self.stream,
++                    session,
++                    self.deadline,
++                )?;
++                if complete {
++                    self.outgoing = None;
++                    self.phase = match self.phase {
++                        Phase::SendHandshake => Phase::ReceiveHandshake,
++                        Phase::SendExtension => Phase::ReceiveExtension,
++                        Phase::SendMetadata => Phase::ReceiveMetadata,
++                        Phase::SendInterested => {
++                            // Preserve the old boundary: the initial-unchoke
++                            // request starts after the interested frame is sent.
++                            self.deadline = session.request_deadline()?;
++                            Phase::Ready
++                        }
++                        _ => unreachable!(),
++                    };
++                }
++                Ok(progress)
++            }
++            Phase::ReceiveHandshake => {
++                let count = read_available(
++                    &mut self.stream,
++                    &mut self.handshake_received[self.handshake_bytes..],
++                    session,
++                    self.deadline,
++                )?;
++                self.handshake_bytes += count;
++                if self.handshake_bytes == self.handshake_received.len() {
++                    verify_storage_handshake(binding, &self.handshake_received)?;
++                    self.outgoing = Some(OutgoingFrame::new(&extension_handshake(None), session)?);
++                    self.phase = Phase::SendExtension;
++                }
++                Ok(count > 0)
++            }
++            Phase::ReceiveExtension | Phase::ReceiveMetadata => {
++                let (body, progress) =
++                    self.incoming
++                        .step(&mut self.stream, session, self.deadline)?;
++                if let Some(body) = body {
++                    if matches!(self.phase, Phase::ReceiveExtension) && body.starts_with(&[20, 0]) {
++                        let id = storage_metadata_extension(binding, &body[2..])?;
++                        // This is the original metadata phase boundary. Partial
++                        // frames and unrelated controls never renew the timer.
++                        self.deadline = session.request_deadline()?;
++                        self.outgoing = Some(OutgoingFrame::new(
++                            &metadata_message(id, 0, 0, None, &[]),
++                            session,
++                        )?);
++                        self.phase = Phase::SendMetadata;
++                    } else if matches!(self.phase, Phase::ReceiveMetadata)
++                        && body.starts_with(&[20, OUR_METADATA_ID])
++                    {
++                        if verify_storage_metadata(binding, &body[2..])? {
++                            self.deadline = session.request_deadline()?;
++                            self.outgoing = Some(OutgoingFrame::new(&[2], session)?);
++                            self.phase = Phase::SendInterested;
++                        }
++                    } else {
++                        self.state.control(&body)?;
++                    }
++                }
++                Ok(progress)
++            }
++            Phase::Ready => Ok(false),
++        }
++    }
++
++    fn into_active(self) -> ActivePeer {
++        ActivePeer {
++            address: self.address,
++            stream: self.stream,
++            state: self.state,
++            incoming: self.incoming,
++            outgoing: VecDeque::new(),
++            chunk: None,
++            initial_unchoke_deadline: self.deadline,
++        }
++    }
++}
++
++pub(super) fn admit(
++    binding: &CellBep52StorageBindingV2,
++    peers: &[SocketAddr],
++    local_peer_id: [u8; 20],
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<Vec<PendingPeer>> {
++    let mut pending = Vec::new();
++    for address in peers {
++        if session.refused_peer(*address) {
++            continue;
++        }
++        if !pending.is_empty() && !session.has_connection_allowance() {
++            break;
++        }
++        session.connection()?;
++        match PendingPeer::start(binding, *address, local_peer_id, session) {
++            Ok(peer) => pending.push(peer),
++            Err(error) => session.record_peer_refusal(*address, &error),
++        }
++        session.check(session.deadline())?;
++    }
++    Ok(pending)
++}
++
++pub(super) fn advance(
++    pending: &mut Vec<PendingPeer>,
++    active: &mut Vec<ActivePeer>,
++    binding: &CellBep52StorageBindingV2,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<bool> {
++    let mut progress = false;
++    let mut position = 0;
++    while position < pending.len() {
++        let peer = &mut pending[position];
++        match peer.step(binding, session) {
++            Ok(made_progress) => {
++                progress |= made_progress;
++                if matches!(peer.phase, Phase::Ready) {
++                    active.push(pending.remove(position).into_active());
++                } else {
++                    position += 1;
++                }
++            }
++            Err(error) => {
++                session.record_peer_refusal(peer.address, &error);
++                pending.remove(position);
++            }
++        }
++        session.check(session.deadline())?;
++    }
++    Ok(progress)
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs
+new file mode 100644
+index 0000000..96786b0
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs
+@@ -0,0 +1,380 @@
++//! Actual TCP controls for Unix setup/data interleaving under one owner.
++use super::*;
++use std::io::{Read, Write};
++
++fn parallelism() -> CellBep52StorageParallelismV1 {
++    CellBep52StorageParallelismV1::new(2, window(8)).unwrap()
++}
++
++fn raw_peer<F>(f: &Fixture, script: F) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>)
++where
++    F: FnOnce(
++            &mut TcpStream,
++            &mut CellBep52PeerSessionV1,
++            &CellBep52StorageBindingV2,
++        ) -> CellResultV1<()>
++        + Send
++        + 'static,
++{
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    listener.set_nonblocking(true).unwrap();
++    let address = listener.local_addr().unwrap();
++    let binding = f.binding.clone();
++    let mut reservation = limits();
++    reservation.deadline = Instant::now() + Duration::from_secs(2);
++    let worker = thread::spawn(move || {
++        let mut stream = loop {
++            match listener.accept() {
++                Ok((stream, _)) => break stream,
++                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                    check_deadline(reservation.deadline)?;
++                    thread::sleep(Duration::from_millis(1));
++                }
++                Err(error) => return Err(error.into()),
++            }
++        };
++        stream.set_nodelay(true)?;
++        stream.set_read_timeout(Some(Duration::from_secs(1)))?;
++        stream.set_write_timeout(Some(Duration::from_secs(1)))?;
++        let mut session = CellBep52PeerSessionV1::new([183; 32], reservation)?;
++        script(&mut stream, &mut session, &binding)
++    });
++    (address, worker)
++}
++
++fn send_handshake(
++    stream: &mut TcpStream,
++    session: &mut CellBep52PeerSessionV1,
++    binding: &CellBep52StorageBindingV2,
++) -> CellResultV1<()> {
++    let deadline = session.deadline();
++    receive_handshake(stream, binding, session, deadline)?;
++    session.write_all(
++        stream,
++        &handshake(binding, *b"-CV2001-seed-peer001"),
++        deadline,
++    )
++}
++
++fn receive_metadata_request(
++    stream: &mut TcpStream,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<()> {
++    let deadline = session.deadline();
++    let extension = session.read_frame(stream, deadline, false)?.unwrap();
++    require(extension.starts_with(&[20, 0]), "setup control extension")?;
++    let request = session.read_frame(stream, deadline, false)?.unwrap();
++    require(
++        request.starts_with(&[20, OUR_METADATA_ID]),
++        "setup control metadata request",
++    )?;
++    let (kind, piece, size, bytes) = parse_metadata_body(&request[2..])?;
++    require(
++        kind == 0 && piece == 0 && size.is_none() && bytes.is_empty(),
++        "setup control request",
++    )
++}
++
++#[test]
++fn parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier() {
++    let f = fixture(131_072, 65_536);
++    let (stop, stopping) = mpsc::channel();
++    let (slow, slow_worker) = raw_peer(&f, move |stream, _, _| {
++        stream.read_exact(&mut [0; 68])?;
++        let _ = stopping.recv_timeout(Duration::from_secs(1));
++        Ok(())
++    });
++    let (good, good_worker) = start_seed(&f.cache, &f.binding, limits());
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("first-stalled.sqlite"), config()).unwrap();
++    let mut reservation = limits();
++    let started = Instant::now();
++    reservation.deadline = started + Duration::from_millis(300);
++    reservation.request_timeout = Duration::from_millis(300);
++    reservation.max_connections = 2;
++    let mut session = CellBep52PeerSessionV1::new([184; 32], reservation).unwrap();
++    let result = fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[slow, good],
++        *b"-CV2001-read-peer001",
++        parallelism(),
++        &mut session,
++    );
++    let elapsed = started.elapsed();
++    stop.send(()).unwrap();
++    slow_worker.join().unwrap().unwrap();
++    good_worker.join().unwrap().unwrap();
++    let report = result.unwrap();
++    assert!(elapsed < Duration::from_millis(300));
++    assert_eq!(session.deadline(), reservation.deadline);
++    assert_eq!(session.usage().connection_attempts, 2);
++    assert_eq!(session.usage().completed_fetches, 1);
++    assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
++    destination.verify_complete(f.binding.manifest()).unwrap();
++}
++
++#[test]
++fn parallel_setup_rejects_wrong_identity_metadata_and_correlation_before_any_chunk() {
++    for bad in 0..8 {
++        let f = fixture(65_536, 65_536);
++        let (address, worker) = raw_peer(&f, move |stream, server, binding| {
++            let deadline = server.deadline();
++            receive_handshake(stream, binding, server, deadline)?;
++            let mut greeting = handshake(binding, *b"-CV2001-seed-peer001");
++            if bad == 0 {
++                greeting[28] ^= 1;
++            }
++            if bad == 1 {
++                greeting[25] = 0;
++            }
++            server.write_all(stream, &greeting, deadline)?;
++            if bad < 2 {
++                drain_closed(stream, server);
++                return Ok(());
++            }
++            let extension = if bad == 3 {
++                [vec![20, 0], b"d1:md11:ut_metadatai1e1:xi1eee".to_vec()].concat()
++            } else {
++                extension_handshake(Some(binding.info_bytes().len() + usize::from(bad == 2)))
++            };
++            server.send_frame(stream, &extension, deadline)?;
++            if bad < 4 {
++                drain_closed(stream, server);
++                return Ok(());
++            }
++            receive_metadata_request(stream, server)?;
++            let mut metadata = binding.info_bytes();
++            if bad == 4 {
++                metadata[0] ^= 1;
++            }
++            let body = metadata_message(
++                OUR_METADATA_ID,
++                if bad == 5 { 2 } else { 1 },
++                u64::from(bad == 6),
++                Some(metadata.len() + usize::from(bad == 7)),
++                &metadata,
++            );
++            server.send_frame(stream, &body, deadline)?;
++            drain_closed(stream, server);
++            Ok(())
++        });
++        let destination =
++            CellStoreV1::open(&f.directory.path().join("setup-invalid.sqlite"), config()).unwrap();
++        let mut session = CellBep52PeerSessionV1::new([185; 32], limits()).unwrap();
++        assert!(
++            fetch_cell_bep52_storage_parallel_v1(
++                &destination,
++                &f.binding,
++                &[address],
++                *b"-CV2001-read-peer001",
++                parallelism(),
++                &mut session
++            )
++            .is_err(),
++            "case {bad}"
++        );
++        worker.join().unwrap().unwrap();
++        assert_eq!(
++            destination.cache_usage().unwrap().chunk_rows,
++            0,
++            "case {bad}"
++        );
++        assert_eq!(session.usage().completed_fetches, 0);
++        assert_eq!(session.usage().connection_attempts, 1);
++        assert_eq!(session.usage().refused_connections, 1);
++        let expected = [
++            "handshake infohash prefix",
++            "extension required",
++            "metadata size pin",
++            "extension ID collision",
++            "full metadata infohash",
++            "metadata correlation/refusal",
++            "metadata correlation/refusal",
++            "metadata total size",
++        ][bad];
++        assert!(
++            session.refusals()[0].1.contains(expected),
++            "case {bad}: {:?}",
++            session.refusals()
++        );
++        let before = session.usage().clone();
++        assert!(fetch_cell_bep52_storage_parallel_v1(
++            &destination,
++            &f.binding,
++            &[address],
++            *b"-CV2001-read-peer001",
++            parallelism(),
++            &mut session
++        )
++        .is_err());
++        assert_eq!(*session.usage(), before);
++    }
++}
++
++#[test]
++fn parallel_partial_metadata_and_keepalives_cannot_renew_the_metadata_request_timer() {
++    for partial in [false, true] {
++        let f = fixture(65_536, 65_536);
++        let (address, worker) = raw_peer(&f, move |stream, server, binding| {
++            send_handshake(stream, server, binding)?;
++            let deadline = server.deadline();
++            server.send_frame(
++                stream,
++                &extension_handshake(Some(binding.info_bytes().len())),
++                deadline,
++            )?;
++            receive_metadata_request(stream, server)?;
++            if partial {
++                let body = metadata_message(
++                    OUR_METADATA_ID,
++                    1,
++                    0,
++                    Some(binding.info_bytes().len()),
++                    &binding.info_bytes(),
++                );
++                stream.write_all(&(body.len() as u32).to_be_bytes())?;
++                for byte in body.iter().take(20) {
++                    if stream.write_all(&[*byte]).is_err() {
++                        break;
++                    }
++                    thread::sleep(Duration::from_millis(15));
++                }
++            } else {
++                for _ in 0..20 {
++                    if server.send_frame(stream, &[], deadline).is_err() {
++                        break;
++                    }
++                    thread::sleep(Duration::from_millis(15));
++                }
++            }
++            Ok(())
++        });
++        let destination =
++            CellStoreV1::open(&f.directory.path().join("setup-partial.sqlite"), config()).unwrap();
++        let mut reservation = limits();
++        reservation.deadline = Instant::now() + Duration::from_secs(1);
++        reservation.request_timeout = Duration::from_millis(80);
++        let mut session = CellBep52PeerSessionV1::new([186; 32], reservation).unwrap();
++        let started = Instant::now();
++        assert!(fetch_cell_bep52_storage_parallel_v1(
++            &destination,
++            &f.binding,
++            &[address],
++            *b"-CV2001-read-peer001",
++            parallelism(),
++            &mut session
++        )
++        .is_err());
++        let elapsed = started.elapsed();
++        worker.join().unwrap().unwrap();
++        assert!(elapsed < Duration::from_millis(500));
++        assert_eq!(session.deadline(), reservation.deadline);
++        assert_eq!(session.usage().refused_connections, 1);
++        assert!(session.refusals()[0].1.contains("original deadline"));
++        assert!(session.usage().received_bytes > 68);
++        assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
++    }
++}
++
++#[test]
++fn parallel_partial_handshake_write_retains_exact_original_send_allowance() {
++    let f = fixture(65_536, 65_536);
++    let (address, worker) = raw_peer(&f, |stream, _, _| {
++        let mut bytes = Vec::new();
++        stream.read_to_end(&mut bytes)?;
++        require(bytes.len() == 17, "partial handshake actual byte count")
++    });
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("setup-write-cap.sqlite"), config()).unwrap();
++    let mut reservation = limits();
++    reservation.max_sent_bytes = 17;
++    let mut session = CellBep52PeerSessionV1::new([187; 32], reservation).unwrap();
++    assert!(fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[address],
++        *b"-CV2001-read-peer001",
++        parallelism(),
++        &mut session
++    )
++    .is_err());
++    worker.join().unwrap().unwrap();
++    assert_eq!(session.usage().sent_bytes, 17);
++    assert_eq!(session.usage().received_bytes, 0);
++    assert_eq!(session.usage().sent_messages, 0);
++    assert_eq!(session.usage().connection_attempts, 1);
++    assert_eq!(session.usage().refused_connections, 1);
++    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
++}
++
++#[test]
++fn parallel_setup_cancellation_latches_before_peer_metadata_and_cannot_resume() {
++    let f = fixture(65_536, 65_536);
++    let mut session = CellBep52PeerSessionV1::new([188; 32], limits()).unwrap();
++    let cancel = session.cancellation_handle();
++    let trigger = cancel.clone();
++    let (address, worker) = raw_peer(&f, move |stream, _, _| {
++        stream.read_exact(&mut [0; 68])?;
++        trigger.store(true, Ordering::Release);
++        let mut trailing = Vec::new();
++        stream.read_to_end(&mut trailing)?;
++        require(
++            trailing.is_empty(),
++            "cancelled setup must not send metadata requests",
++        )
++    });
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("setup-cancel.sqlite"), config()).unwrap();
++    assert!(fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[address],
++        *b"-CV2001-read-peer001",
++        parallelism(),
++        &mut session
++    )
++    .is_err());
++    worker.join().unwrap().unwrap();
++    assert_eq!(session.usage().connection_attempts, 1);
++    assert_eq!(session.usage().sent_bytes, 68);
++    assert_eq!(session.usage().received_bytes, 0);
++    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
++    let before = session.usage().clone();
++    cancel.store(false, Ordering::Release);
++    assert!(fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[address],
++        *b"-CV2001-read-peer001",
++        parallelism(),
++        &mut session
++    )
++    .is_err());
++    assert_eq!(*session.usage(), before);
++}
++
++#[test]
++fn parallel_connect_readiness_does_not_treat_refused_socket_as_authenticated_peer() {
++    let f = fixture(65_536, 65_536);
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    let address = listener.local_addr().unwrap();
++    drop(listener);
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("connect-error.sqlite"), config()).unwrap();
++    let mut session = CellBep52PeerSessionV1::new([189; 32], limits()).unwrap();
++    assert!(fetch_cell_bep52_storage_parallel_v1(
++        &destination,
++        &f.binding,
++        &[address],
++        *b"-CV2001-read-peer001",
++        parallelism(),
++        &mut session
++    )
++    .is_err());
++    assert_eq!(session.usage().connection_attempts, 1);
++    assert_eq!(session.usage().refused_connections, 1);
++    assert_eq!(session.usage().sent_bytes, 0);
++    assert_eq!(session.usage().received_bytes, 0);
++    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
++}

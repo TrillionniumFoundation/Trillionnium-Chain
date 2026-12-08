@@ -1,0 +1,915 @@
+--- serde_json-1.0.149/Cargo.toml
++++ serde_json-1.0.157/Cargo.toml
+@@ -11,13 +11,9 @@
+ 
+ [package]
+ edition = "2021"
+-rust-version = "1.68"
++rust-version = "1.71"
+ name = "serde_json"
+-version = "1.0.149"
+-authors = [
+-    "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+-    "David Tolnay <dtolnay@gmail.com>",
+-]
++version = "1.0.157"
+ build = "build.rs"
+ autolib = false
+ autobins = false
+@@ -69,7 +65,8 @@
+ float_roundtrip = []
+ preserve_order = [
+     "indexmap",
+-    "std",
++    "alloc",
++    "dep:foldhash",
+ ]
+ raw_value = []
+ std = [
+@@ -110,9 +107,15 @@
+ name = "test"
+ path = "tests/test.rs"
+ 
++[dependencies.foldhash]
++version = "0.2"
++optional = true
++default-features = false
++
+ [dependencies.indexmap]
+ version = "2.2.3"
+ optional = true
++default-features = false
+ 
+ [dependencies.itoa]
+ version = "1.0"
+@@ -154,7 +157,7 @@
+ version = "0.1.8"
+ 
+ [dev-dependencies.trybuild]
+-version = "1.0.108"
++version = "1.0.125"
+ features = ["diff"]
+ 
+ [target."cfg(any())".dependencies.serde]
+--- serde_json-1.0.149/Cargo.toml.orig
++++ serde_json-1.0.157/Cargo.toml.orig
+@@ -1,7 +1,6 @@
+ [package]
+ name = "serde_json"
+-version = "1.0.149"
+-authors = ["Erick Tryzelaar <erick.tryzelaar@gmail.com>", "David Tolnay <dtolnay@gmail.com>"]
++version = "1.0.157"
+ categories = ["encoding", "parser-implementations", "no-std"]
+ description = "A JSON serialization file format"
+ documentation = "https://docs.rs/serde_json"
+@@ -9,10 +8,11 @@
+ keywords = ["json", "serde", "serialization"]
+ license = "MIT OR Apache-2.0"
+ repository = "https://github.com/serde-rs/json"
+-rust-version = "1.68"
++rust-version = "1.71"
+ 
+ [dependencies]
+-indexmap = { version = "2.2.3", optional = true }
++foldhash = { version = "0.2", optional = true, default-features = false }
++indexmap = { version = "2.2.3", optional = true, default-features = false }
+ itoa = "1.0"
+ memchr = { version = "2", default-features = false }
+ serde_core = { version = "1.0.220", default-features = false }
+@@ -30,7 +30,7 @@
+ serde_bytes = "0.11.10"
+ serde_derive = "1.0.166"
+ serde_stacker = "0.1.8"
+-trybuild = { version = "1.0.108", features = ["diff"] }
++trybuild = { version = "1.0.125", features = ["diff"] }
+ 
+ [package.metadata.docs.rs]
+ features = ["preserve_order", "raw_value", "unbounded_depth"]
+@@ -62,7 +62,7 @@
+ # Make serde_json::Map use a representation which maintains insertion order.
+ # This allows data to be read into a Value and written back to a JSON string
+ # while preserving the order of map keys in the input.
+-preserve_order = ["indexmap", "std"]
++preserve_order = ["indexmap", "alloc", "dep:foldhash"]
+ 
+ # Use sufficient precision when parsing fixed precision floats from JSON to
+ # ensure that they maintain accuracy when round-tripped through JSON. This comes
+--- serde_json-1.0.149/src/de.rs
++++ serde_json-1.0.157/src/de.rs
+@@ -252,7 +252,7 @@
+ 
+     /// Returns the first non-whitespace byte without consuming it, or `None` if
+     /// EOF is encountered.
+-    fn parse_whitespace(&mut self) -> Result<Option<u8>> {
++    pub(crate) fn parse_whitespace(&mut self) -> Result<Option<u8>> {
+         loop {
+             match tri!(self.peek()) {
+                 Some(b' ' | b'\n' | b'\t' | b'\r') => {
+@@ -945,7 +945,7 @@
+             if let Ok(unsigned) = buf.parse() {
+                 return Ok(ParserNumber::U64(unsigned));
+             }
+-        } else {
++        } else if buf != "-0" {
+             if let Ok(signed) = buf.parse() {
+                 return Ok(ParserNumber::I64(signed));
+             }
+@@ -1153,10 +1153,7 @@
+                 Some(frame) => (false, frame),
+                 None => match enclosing.take() {
+                     Some(frame) => (true, frame),
+-                    None => match self.scratch.pop() {
+-                        Some(frame) => (true, frame),
+-                        None => return Ok(()),
+-                    },
++                    None => return Ok(()),
+                 },
+             };
+ 
+@@ -1290,6 +1287,127 @@
+         self.read.begin_raw_buffering();
+         tri!(self.ignore_value());
+         self.read.end_raw_buffering(visitor)
++    }
++}
++
++#[cfg(feature = "raw_value")]
++impl<'de> Deserializer<StrRead<'de>> {
++    pub(crate) fn ignore_raw_value(&mut self) -> Result<()> {
++        self.scratch.clear();
++        let mut enclosing = None;
++
++        loop {
++            let peek = match tri!(self.parse_whitespace()) {
++                Some(b) => b,
++                None => {
++                    return Err(self.peek_error(ErrorCode::EofWhileParsingValue));
++                }
++            };
++
++            let frame = match peek {
++                b'n' => {
++                    self.eat_char();
++                    tri!(self.parse_ident(b"ull"));
++                    None
++                }
++                b't' => {
++                    self.eat_char();
++                    tri!(self.parse_ident(b"rue"));
++                    None
++                }
++                b'f' => {
++                    self.eat_char();
++                    tri!(self.parse_ident(b"alse"));
++                    None
++                }
++                b'-' => {
++                    self.eat_char();
++                    tri!(self.ignore_integer());
++                    None
++                }
++                b'0'..=b'9' => {
++                    tri!(self.ignore_integer());
++                    None
++                }
++                b'"' => {
++                    self.eat_char();
++                    tri!(self.read.ignore_str());
++                    None
++                }
++                frame @ (b'[' | b'{') => {
++                    self.scratch.extend(enclosing.take());
++                    self.eat_char();
++                    Some(frame)
++                }
++                _ => return Err(self.peek_error(ErrorCode::ExpectedSomeValue)),
++            };
++
++            let (mut accept_comma, mut frame) = match frame {
++                Some(frame) => (false, frame),
++                None => match enclosing.take() {
++                    Some(frame) => (true, frame),
++                    None => return Ok(()),
++                },
++            };
++
++            loop {
++                match tri!(self.parse_whitespace()) {
++                    Some(b',') if accept_comma => {
++                        self.eat_char();
++                        break;
++                    }
++                    Some(b']') if frame == b'[' => {}
++                    Some(b'}') if frame == b'{' || frame == b':' => {}
++                    Some(_) => {
++                        if accept_comma {
++                            return Err(self.peek_error(match frame {
++                                b'[' => ErrorCode::ExpectedListCommaOrEnd,
++                                b'{' | b':' => ErrorCode::ExpectedObjectCommaOrEnd,
++                                _ => unreachable!(),
++                            }));
++                        } else {
++                            break;
++                        }
++                    }
++                    None => {
++                        return Err(self.peek_error(match frame {
++                            b'[' => ErrorCode::EofWhileParsingList,
++                            b'{' | b':' => ErrorCode::EofWhileParsingObject,
++                            _ => unreachable!(),
++                        }));
++                    }
++                }
++
++                self.eat_char();
++                frame = match self.scratch.pop() {
++                    Some(frame) => frame,
++                    None => return Ok(()),
++                };
++                accept_comma = true;
++            }
++
++            if frame == b'{' || frame == b':' {
++                match tri!(self.parse_whitespace()) {
++                    Some(b'"') => self.eat_char(),
++                    Some(_) => return Err(self.peek_error(ErrorCode::KeyMustBeAString)),
++                    None => return Err(self.peek_error(ErrorCode::EofWhileParsingObject)),
++                }
++                if frame == b'{' {
++                    if self.read.starts_with_ascii_token(crate::raw::TOKEN) {
++                        return Err(self.error(ErrorCode::NestedRawValue));
++                    }
++                    frame = b':';
++                }
++                tri!(self.read.ignore_str());
++                match tri!(self.parse_whitespace()) {
++                    Some(b':') => self.eat_char(),
++                    Some(_) => return Err(self.peek_error(ErrorCode::ExpectedColon)),
++                    None => return Err(self.peek_error(ErrorCode::EofWhileParsingObject)),
++                }
++            }
++
++            enclosing = Some(frame);
++        }
+     }
+ }
+ 
+@@ -2052,7 +2170,17 @@
+     where
+         V: de::DeserializeSeed<'de>,
+     {
+-        let val = tri!(seed.deserialize(&mut *self.de));
++        match tri!(self.de.parse_whitespace()) {
++            Some(b'"') => {}
++            Some(b'}') => return Err(self.de.peek_error(ErrorCode::ExpectedSomeValue)),
++            Some(_) => return Err(self.de.peek_error(ErrorCode::KeyMustBeAString)),
++            None => return Err(self.de.peek_error(ErrorCode::EofWhileParsingObject)),
++        }
++
++        let val = match seed.deserialize(MapKey { de: &mut *self.de }) {
++            Ok(value) => value,
++            Err(err) => return Err(self.de.fix_position(err)),
++        };
+         tri!(self.de.parse_object_colon());
+         Ok((val, self))
+     }
+@@ -2236,7 +2364,7 @@
+     {
+         self.de.eat_char();
+ 
+-        let peek = match tri!(self.de.next_char()) {
++        let peek = match tri!(self.de.peek()) {
+             Some(b) => b,
+             None => {
+                 return Err(self.de.peek_error(ErrorCode::EofWhileParsingValue));
+@@ -2245,10 +2373,12 @@
+ 
+         let value = match peek {
+             b't' => {
++                self.de.eat_char();
+                 tri!(self.de.parse_ident(b"rue\""));
+                 visitor.visit_bool(true)
+             }
+             b'f' => {
++                self.de.eat_char();
+                 tri!(self.de.parse_ident(b"alse\""));
+                 visitor.visit_bool(false)
+             }
+--- serde_json-1.0.149/src/error.rs
++++ serde_json-1.0.157/src/error.rs
+@@ -54,6 +54,8 @@
+     pub fn classify(&self) -> Category {
+         match self.err.code {
+             ErrorCode::Message(_) => Category::Data,
++            #[cfg(feature = "raw_value")]
++            ErrorCode::NestedRawValue | ErrorCode::RawValueWhitespace => Category::Data,
+             ErrorCode::Io(_) => Category::Io,
+             ErrorCode::EofWhileParsingList
+             | ErrorCode::EofWhileParsingObject
+@@ -308,6 +310,14 @@
+ 
+     /// Encountered nesting of JSON maps and arrays more than 128 layers deep.
+     RecursionLimitExceeded,
++
++    /// Unsupported nesting of RawValue.
++    #[cfg(feature = "raw_value")]
++    NestedRawValue,
++
++    /// RawValue has leading or trailing whitespace.
++    #[cfg(feature = "raw_value")]
++    RawValueWhitespace,
+ }
+ 
+ impl Error {
+@@ -382,6 +392,12 @@
+             ErrorCode::TrailingCharacters => f.write_str("trailing characters"),
+             ErrorCode::UnexpectedEndOfHexEscape => f.write_str("unexpected end of hex escape"),
+             ErrorCode::RecursionLimitExceeded => f.write_str("recursion limit exceeded"),
++            #[cfg(feature = "raw_value")]
++            ErrorCode::NestedRawValue => f.write_str("unsupported nesting of RawValue"),
++            #[cfg(feature = "raw_value")]
++            ErrorCode::RawValueWhitespace => {
++                f.write_str("RawValue has leading or trailing whitespace")
++            }
+         }
+     }
+ }
+--- serde_json-1.0.149/src/lexical/math.rs
++++ serde_json-1.0.157/src/lexical/math.rs
+@@ -152,14 +152,14 @@
+ impl Hi64<u32> for [u32] {
+     #[inline]
+     fn hi64_1(&self) -> (u64, bool) {
+-        debug_assert!(self.len() == 1);
++        debug_assert_eq!(self.len(), 1);
+         let r0 = self[0] as u64;
+         u64_to_hi64_1(r0)
+     }
+ 
+     #[inline]
+     fn hi64_2(&self) -> (u64, bool) {
+-        debug_assert!(self.len() == 2);
++        debug_assert_eq!(self.len(), 2);
+         let r0 = (self[1] as u64) << 32;
+         let r1 = self[0] as u64;
+         u64_to_hi64_1(r0 | r1)
+@@ -179,7 +179,7 @@
+ impl Hi64<u64> for [u64] {
+     #[inline]
+     fn hi64_1(&self) -> (u64, bool) {
+-        debug_assert!(self.len() == 1);
++        debug_assert_eq!(self.len(), 1);
+         let r0 = self[0];
+         u64_to_hi64_1(r0)
+     }
+@@ -249,7 +249,7 @@
+     pub fn mul(x: Limb, y: Limb, carry: Limb) -> (Limb, Limb) {
+         // Cannot overflow, as long as wide is 2x as wide. This is because
+         // the following is always true:
+-        // `Wide::max_value() - (Narrow::max_value() * Narrow::max_value()) >= Narrow::max_value()`
++        // `Wide::MAX - (Narrow::MAX * Narrow::MAX) >= Narrow::MAX`
+         let z: Wide = as_wide(x) * as_wide(y) + as_wide(carry);
+         let bits = mem::size_of::<Limb>() * 8;
+         (as_limb(z), as_limb(z >> bits))
+@@ -454,8 +454,7 @@
+         // Avoid overflowing, calculate via total number of bits
+         // minus leading zero bits.
+         let nlz = leading_zeros(x);
+-        bits.checked_mul(x.len())
+-            .map_or_else(usize::max_value, |v| v - nlz)
++        bits.checked_mul(x.len()).map_or(usize::MAX, |v| v - nlz)
+     }
+ 
+     // SHL
+@@ -594,8 +593,8 @@
+         let mut carry = false;
+         for (xi, yi) in x[xstart..].iter_mut().zip(y.iter()) {
+             // Only one op of the two can overflow, since we added at max
+-            // Limb::max_value() + Limb::max_value(). Add the previous carry,
+-            // and store the current carry for the next.
++            // Limb::MAX + Limb::MAX. Add the previous carry, and store the
++            // current carry for the next.
+             let mut tmp = scalar::iadd(xi, *yi);
+             if carry {
+                 tmp |= scalar::iadd(xi, 1);
+@@ -635,8 +634,8 @@
+         let mut carry = false;
+         for (xi, yi) in x.iter_mut().zip(y.iter()) {
+             // Only one op of the two can overflow, since we added at max
+-            // Limb::max_value() + Limb::max_value(). Add the previous carry,
+-            // and store the current carry for the next.
++            // Limb::MAX + Limb::MAX. Add the previous carry, and store the
++            // current carry for the next.
+             let mut tmp = scalar::isub(xi, *yi);
+             if carry {
+                 tmp |= scalar::isub(xi, 1);
+@@ -812,8 +811,8 @@
+     }
+ 
+     /// Calculate the bit-length of the big-integer.
+-    /// Returns usize::max_value() if the value overflows,
+-    /// IE, if `self.data().len() > usize::max_value() / 8`.
++    /// Returns usize::MAX if the value overflows,
++    /// IE, if `self.data().len() > usize::MAX / 8`.
+     #[inline]
+     fn bit_length(&self) -> usize {
+         small::bit_length(self.data())
+--- serde_json-1.0.149/src/lib.rs
++++ serde_json-1.0.157/src/lib.rs
+@@ -299,7 +299,7 @@
+ //! [macro]: crate::json
+ //! [`serde-json-core`]: https://github.com/rust-embedded-community/serde-json-core
+ 
+-#![doc(html_root_url = "https://docs.rs/serde_json/1.0.149")]
++#![doc(html_root_url = "https://docs.rs/serde_json/1.0.157")]
+ // Ignored clippy lints
+ #![allow(
+     clippy::collapsible_else_if,
+@@ -388,6 +388,13 @@
+     pub use alloc::vec;
+ }
+ 
++mod private {
++    #[cfg(feature = "arbitrary_precision")]
++    pub use crate::number::NumberTestingExt;
++}
++
++include!(concat!(env!("OUT_DIR"), "/private.rs"));
++
+ #[cfg(feature = "std")]
+ #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
+ #[doc(inline)]
+--- serde_json-1.0.149/src/map.rs
++++ serde_json-1.0.157/src/map.rs
+@@ -3,6 +3,11 @@
+ //! By default the map is backed by a [`BTreeMap`]. Enable the `preserve_order`
+ //! feature of serde_json to use [`IndexMap`] instead.
+ //!
++//! In builds without the `std` feature, `preserve_order` hashes keys with
++//! [`foldhash::fast::RandomState`]. Foldhash provides minimal HashDoS
++//! resistance, but does not protect against interactive attackers. Builds with
++//! `std` use the standard library's [`std::hash::RandomState`].
++//!
+ //! [`BTreeMap`]: std::collections::BTreeMap
+ //! [`IndexMap`]: indexmap::IndexMap
+ 
+@@ -33,14 +38,19 @@
+ #[cfg(not(feature = "preserve_order"))]
+ type MapImpl<K, V> = BTreeMap<K, V>;
+ #[cfg(feature = "preserve_order")]
+-type MapImpl<K, V> = IndexMap<K, V>;
++type MapImpl<K, V> = IndexMap<K, V, BuildHasherImpl>;
++
++#[cfg(all(feature = "preserve_order", feature = "std"))]
++type BuildHasherImpl = std::collections::hash_map::RandomState;
++#[cfg(all(feature = "preserve_order", not(feature = "std")))]
++type BuildHasherImpl = foldhash::fast::RandomState;
+ 
+ impl Map<String, Value> {
+     /// Makes a new empty Map.
+     #[inline]
+     pub fn new() -> Self {
+         Map {
+-            map: MapImpl::new(),
++            map: MapImpl::default(),
+         }
+     }
+ 
+@@ -55,7 +65,7 @@
+                 BTreeMap::new()
+             },
+             #[cfg(feature = "preserve_order")]
+-            map: IndexMap::with_capacity(capacity),
++            map: IndexMap::with_capacity_and_hasher(capacity, BuildHasherImpl::default()),
+         }
+     }
+ 
+@@ -386,9 +396,7 @@
+ impl Default for Map<String, Value> {
+     #[inline]
+     fn default() -> Self {
+-        Map {
+-            map: MapImpl::new(),
+-        }
++        Map::new()
+     }
+ }
+ 
+--- serde_json-1.0.149/src/number.rs
++++ serde_json-1.0.157/src/number.rs
+@@ -120,7 +120,7 @@
+         {
+             for c in self.n.chars() {
+                 if c == '.' || c == 'e' || c == 'E' {
+-                    return self.n.parse::<f64>().ok().map_or(false, f64::is_finite);
++                    return self.n.parse::<f64>().is_ok_and(f64::is_finite);
+                 }
+             }
+             false
+@@ -314,7 +314,7 @@
+         match self.n {
+             N::PosInt(n) => Some(n as f32),
+             N::NegInt(n) => Some(n as f32),
+-            N::Float(n) => Some(n as f32),
++            N::Float(n) => Some(n as f32).filter(|float| float.is_finite()),
+         }
+         #[cfg(feature = "arbitrary_precision")]
+         self.n.parse::<f32>().ok().filter(|float| float.is_finite())
+@@ -337,12 +337,18 @@
+             None
+         }
+     }
+-
+-    #[cfg(feature = "arbitrary_precision")]
+-    /// Not public API. Only tests use this.
+-    #[doc(hidden)]
+-    #[inline]
+-    pub fn from_string_unchecked(n: String) -> Self {
++}
++
++/// Not public API. Only tests use this.
++#[cfg(feature = "arbitrary_precision")]
++#[doc(hidden)]
++pub trait NumberTestingExt {
++    fn from_string_unchecked(n: String) -> Self;
++}
++
++#[cfg(feature = "arbitrary_precision")]
++impl NumberTestingExt for Number {
++    fn from_string_unchecked(n: String) -> Self {
+         Number { n }
+     }
+ }
+@@ -559,7 +565,7 @@
+             } else if let Some(i) = self.as_i128() {
+                 return visitor.visit_i128(i);
+             } else if let Some(f) = self.as_f64() {
+-                if zmij::Buffer::new().format_finite(f) == self.n || f.to_string() == self.n {
++                if zmij::Buffer::new().format_finite(f) == self.n {
+                     return visitor.visit_f64(f);
+                 }
+             }
+--- serde_json-1.0.149/src/raw.rs
++++ serde_json-1.0.157/src/raw.rs
+@@ -1,4 +1,4 @@
+-use crate::error::Error;
++use crate::error::{Error, ErrorCode};
+ use alloc::borrow::ToOwned;
+ use alloc::boxed::Box;
+ use alloc::string::String;
+@@ -119,11 +119,27 @@
+ }
+ 
+ impl RawValue {
+-    const fn from_borrowed(json: &str) -> &Self {
++    fn from_borrowed(json: &str) -> Result<&Self, Error> {
++        const WHITESPACE: [char; 4] = [' ', '\n', '\t', '\r'];
++        if json.starts_with(WHITESPACE) || json.ends_with(WHITESPACE) {
++            return Err(Error::syntax(ErrorCode::RawValueWhitespace, 0, 0));
++        }
++        let mut de = crate::Deserializer::from_str(json);
++        tri!(de.ignore_raw_value());
++        tri!(de.end());
++        Ok(Self::from_already_validated_borrowed(json))
++    }
++
++    const fn from_already_validated_borrowed(json: &str) -> &Self {
+         unsafe { mem::transmute::<&str, &RawValue>(json) }
+     }
+ 
+-    fn from_owned(json: Box<str>) -> Box<Self> {
++    fn from_owned(json: Box<str>) -> Result<Box<Self>, Error> {
++        let _ = tri!(Self::from_borrowed(&json));
++        Ok(Self::from_already_validated_owned(json))
++    }
++
++    fn from_already_validated_owned(json: Box<str>) -> Box<Self> {
+         unsafe { mem::transmute::<Box<str>, Box<RawValue>>(json) }
+     }
+ 
+@@ -142,7 +158,7 @@
+     type Owned = Box<RawValue>;
+ 
+     fn to_owned(&self) -> Self::Owned {
+-        RawValue::from_owned(self.json.to_owned().into_boxed_str())
++        RawValue::from_already_validated_owned(self.json.to_owned().into_boxed_str())
+     }
+ }
+ 
+@@ -169,11 +185,11 @@
+ 
+ impl RawValue {
+     /// A constant RawValue with the JSON value `null`.
+-    pub const NULL: &'static RawValue = RawValue::from_borrowed("null");
++    pub const NULL: &'static RawValue = RawValue::from_already_validated_borrowed("null");
+     /// A constant RawValue with the JSON value `true`.
+-    pub const TRUE: &'static RawValue = RawValue::from_borrowed("true");
++    pub const TRUE: &'static RawValue = RawValue::from_already_validated_borrowed("true");
+     /// A constant RawValue with the JSON value `false`.
+-    pub const FALSE: &'static RawValue = RawValue::from_borrowed("false");
++    pub const FALSE: &'static RawValue = RawValue::from_already_validated_borrowed("false");
+ 
+     /// Convert an owned `String` of JSON data to an owned `RawValue`.
+     ///
+@@ -188,7 +204,50 @@
+         if borrowed.json.len() < json.len() {
+             return Ok(borrowed.to_owned());
+         }
+-        Ok(Self::from_owned(json.into_boxed_str()))
++        Ok(Self::from_already_validated_owned(json.into_boxed_str()))
++    }
++
++    /// Convert an owned `String` of JSON data to an owned `RawValue` without
++    /// checking that it contains valid JSON.
++    ///
++    /// This is the unchecked counterpart of [`RawValue::from_string`], for
++    /// strings that are already known to be valid JSON, such as the output of
++    /// another JSON serializer. Unlike `from_string`, it does not re-parse the
++    /// string; the only cost is `String::into_boxed_str`.
++    ///
++    /// # Safety
++    ///
++    /// The string passed in must contain a single well-formed JSON value with
++    /// no leading or trailing whitespace. `RawValue` is written verbatim into
++    /// JSON output wherever it is embedded, and other code (including unsafe
++    /// code) is allowed to rely on `RawValue` upholding this invariant, in the
++    /// same way that unsafe code may rely on `str` containing valid UTF-8.
++    ///
++    /// In debug builds this contract is checked with a `debug_assert!` that
++    /// re-parses the input; the check is compiled out in release builds, so
++    /// only release performance matches the "no re-parse" guarantee above.
++    ///
++    /// # Example
++    ///
++    /// ```
++    /// use serde_json::value::RawValue;
++    ///
++    /// let json = serde_json::to_string(&[1, 2, 3])?;
++    ///
++    /// // SAFETY: `json` was produced by serde_json's own serializer, so it is
++    /// // a single well-formed JSON value without surrounding whitespace.
++    /// let raw = unsafe { RawValue::from_string_unchecked(json) };
++    ///
++    /// assert_eq!(raw.get(), "[1,2,3]");
++    /// # Ok::<(), serde_json::Error>(())
++    /// ```
++    pub unsafe fn from_string_unchecked(json: String) -> Box<Self> {
++        debug_assert!(
++            crate::from_str::<&Self>(&json).is_ok_and(|v| v.json.len() == json.len()),
++            "from_string_unchecked: input is not a single well-formed JSON value \
++             with no leading or trailing whitespace",
++        );
++        Self::from_already_validated_owned(json.into_boxed_str())
+     }
+ 
+     /// Access the JSON text underlying a raw value.
+@@ -293,7 +352,7 @@
+     T: ?Sized + Serialize,
+ {
+     let json_string = tri!(crate::to_string(value));
+-    Ok(RawValue::from_owned(json_string.into_boxed_str()))
++    RawValue::from_owned(json_string.into_boxed_str())
+ }
+ 
+ pub const TOKEN: &str = "$serde_json::private::RawValue";
+@@ -426,7 +485,7 @@
+     where
+         E: de::Error,
+     {
+-        Ok(RawValue::from_borrowed(s))
++        RawValue::from_borrowed(s).map_err(de::Error::custom)
+     }
+ }
+ 
+@@ -454,7 +513,7 @@
+     where
+         E: de::Error,
+     {
+-        Ok(RawValue::from_owned(s.to_owned().into_boxed_str()))
++        RawValue::from_owned(s.to_owned().into_boxed_str()).map_err(de::Error::custom)
+     }
+ 
+     #[cfg(any(feature = "std", feature = "alloc"))]
+@@ -462,7 +521,7 @@
+     where
+         E: de::Error,
+     {
+-        Ok(RawValue::from_owned(s.into_boxed_str()))
++        RawValue::from_owned(s.into_boxed_str()).map_err(de::Error::custom)
+     }
+ }
+ 
+--- serde_json-1.0.149/src/read.rs
++++ serde_json-1.0.157/src/read.rs
+@@ -155,6 +155,8 @@
+     ch: Option<u8>,
+     #[cfg(feature = "raw_value")]
+     raw_buffer: Option<Vec<u8>>,
++    #[cfg(feature = "raw_value")]
++    raw_buffering_start_position: Position,
+ }
+ 
+ /// JSON input source that reads from a slice of bytes.
+@@ -203,6 +205,8 @@
+             ch: None,
+             #[cfg(feature = "raw_value")]
+             raw_buffer: None,
++            #[cfg(feature = "raw_value")]
++            raw_buffering_start_position: Position { line: 1, column: 0 },
+         }
+     }
+ }
+@@ -378,6 +382,11 @@
+ 
+     #[cfg(feature = "raw_value")]
+     fn begin_raw_buffering(&mut self) {
++        let position = self.position();
++        self.raw_buffering_start_position = Position {
++            line: position.line,
++            column: position.column - usize::from(self.ch.is_some()),
++        };
+         self.raw_buffer = Some(Vec::new());
+     }
+ 
+@@ -389,7 +398,25 @@
+         let raw = self.raw_buffer.take().unwrap();
+         let raw = match String::from_utf8(raw) {
+             Ok(raw) => raw,
+-            Err(_) => return error(self, ErrorCode::InvalidUnicodeCodePoint),
++            Err(err) => {
++                let prefix = &err.as_bytes()[..=err.utf8_error().valid_up_to()];
++                let line;
++                let column;
++                if let Some(last_newline) = memchr::memrchr(b'\n', prefix) {
++                    line = self.raw_buffering_start_position.line
++                        + memchr::memchr_iter(b'\n', &prefix[..last_newline]).count()
++                        + 1;
++                    column = prefix.len() - last_newline - 1;
++                } else {
++                    line = self.raw_buffering_start_position.line;
++                    column = self.raw_buffering_start_position.column + prefix.len();
++                }
++                return Err(Error::syntax(
++                    ErrorCode::InvalidUnicodeCodePoint,
++                    line,
++                    column,
++                ));
++            }
+         };
+         visitor.visit_map(OwnedRawDeserializer {
+             raw_value: Some(raw),
+@@ -647,7 +674,15 @@
+         let raw = &self.slice[self.raw_buffering_start_index..self.index];
+         let raw = match str::from_utf8(raw) {
+             Ok(raw) => raw,
+-            Err(_) => return error(self, ErrorCode::InvalidUnicodeCodePoint),
++            Err(err) => {
++                let at = self.raw_buffering_start_index + err.valid_up_to() + 1;
++                let position = self.position_of_index(at);
++                return Err(Error::syntax(
++                    ErrorCode::InvalidUnicodeCodePoint,
++                    position.line,
++                    position.column,
++                ));
++            }
+         };
+         visitor.visit_map(BorrowedRawDeserializer {
+             raw_value: Some(raw),
+@@ -673,6 +708,36 @@
+             #[cfg(feature = "raw_value")]
+             data: s,
+         }
++    }
++
++    #[cfg(feature = "raw_value")]
++    pub(crate) fn starts_with_ascii_token(&mut self, token: &str) -> bool {
++        let original_index = self.delegate.index;
++        let mut i = original_index;
++
++        for token_byte in token.bytes() {
++            let Some(&read_byte) = self.delegate.slice.get(i) else {
++                return false;
++            };
++            if read_byte == b'\\' {
++                if self.delegate.slice.get(i + 1) != Some(&b'u') {
++                    return false;
++                }
++                self.delegate.index = i + 2;
++                let escaped = self.decode_hex_escape();
++                self.delegate.index = original_index;
++                if escaped.ok() != Some(token_byte as u16) {
++                    return false;
++                }
++                i += 6;
++            } else if read_byte != token_byte {
++                return false;
++            } else {
++                i += 1;
++            }
++        }
++
++        self.delegate.slice.get(i) == Some(&b'"')
+     }
+ }
+ 
+@@ -866,7 +931,23 @@
+ }
+ 
+ fn as_str<'de, 's, R: Read<'de>>(read: &R, slice: &'s [u8]) -> Result<&'s str> {
+-    str::from_utf8(slice).or_else(|_| error(read, ErrorCode::InvalidUnicodeCodePoint))
++    match str::from_utf8(slice) {
++        Ok(s) => Ok(s),
++        Err(err) => {
++            // Point at the first invalid UTF-8 byte. `read` is positioned at
++            // the closing quote of the string whose content is `slice`. If the
++            // JSON string contained escape sequences, the column position is
++            // approximate.
++            let position = read.position();
++            Err(Error::syntax(
++                ErrorCode::InvalidUnicodeCodePoint,
++                position.line,
++                position
++                    .column
++                    .saturating_sub(slice.len() - err.valid_up_to()),
++            ))
++        }
++    }
+ }
+ 
+ /// Parses a JSON escape sequence and appends it into the scratch space. Assumes
+--- serde_json-1.0.149/src/value/mod.rs
++++ serde_json-1.0.157/src/value/mod.rs
+@@ -220,22 +220,44 @@
+     ///     "{\n  \"city\": \"London\",\n  \"street\": \"10 Downing Street\"\n}");
+     /// ```
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
++        // The serializer makes many small writes, and every one of them going
++        // through the Formatter on its own is slow, so collect them first.
+         struct WriterFormatter<'a, 'b: 'a> {
+             inner: &'a mut fmt::Formatter<'b>,
++            buf: [u8; 128],
++            len: usize,
+         }
+ 
+         impl<'a, 'b> io::Write for WriterFormatter<'a, 'b> {
+             fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+-                // Safety: the serializer below only emits valid utf8 when using
+-                // the default formatter.
+-                let s = unsafe { str::from_utf8_unchecked(buf) };
+-                tri!(self.inner.write_str(s).map_err(io_error));
++                tri!(self.write_all(buf));
+                 Ok(buf.len())
+             }
+ 
+-            fn flush(&mut self) -> io::Result<()> {
++            #[inline]
++            fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
++                if buf.len() > self.buf.len() - self.len {
++                    tri!(self.flush());
++                    if buf.len() > self.buf.len() {
++                        return write_str(self.inner, buf);
++                    }
++                }
++                self.buf[self.len..self.len + buf.len()].copy_from_slice(buf);
++                self.len += buf.len();
+                 Ok(())
+             }
++
++            fn flush(&mut self) -> io::Result<()> {
++                let len = mem::replace(&mut self.len, 0);
++                write_str(self.inner, &self.buf[..len])
++            }
++        }
++
++        fn write_str(f: &mut fmt::Formatter, buf: &[u8]) -> io::Result<()> {
++            // Safety: the serializer below only emits valid utf8 when using
++            // the default formatter, and only whole writes are buffered.
++            let s = unsafe { str::from_utf8_unchecked(buf) };
++            f.write_str(s).map_err(io_error)
+         }
+ 
+         fn io_error(_: fmt::Error) -> io::Error {
+@@ -245,14 +267,19 @@
+         }
+ 
+         let alternate = f.alternate();
+-        let mut wr = WriterFormatter { inner: f };
++        let mut wr = WriterFormatter {
++            inner: f,
++            buf: [0; 128],
++            len: 0,
++        };
+         if alternate {
+             // {:#}
+-            super::ser::to_writer_pretty(&mut wr, self).map_err(|_| fmt::Error)
++            tri!(super::ser::to_writer_pretty(&mut wr, self).map_err(|_| fmt::Error));
+         } else {
+             // {}
+-            super::ser::to_writer(&mut wr, self).map_err(|_| fmt::Error)
+-        }
++            tri!(super::ser::to_writer(&mut wr, self).map_err(|_| fmt::Error));
++        }
++        io::Write::flush(&mut wr).map_err(|_| fmt::Error)
+     }
+ }
+ 

@@ -1,0 +1,77 @@
+{
+  "advisory_head": "b5747e8b3a855e37e7667a550df07110e553de13",
+  "tool_binary_sha256": "ae133cc7bdfc6d61d1f9d000da3259423f1a232e6275e9ade45b4b4c67207b64",
+  "scope": "Advisory-only supplement; does not substitute original cargo-deny full-feature frozen licenses/bans/sources/yanked gate",
+  "records": [
+    {
+      "label": "native",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 327171544,
+      "stdout_sha256": "a822c08658d27c3ad691cc0a9f0c2ca937bf87a2b1a6c64f6e86b32d37129e72",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+      "input_unchanged": true,
+      "advisories": 0,
+      "warnings": {},
+      "settings": {
+        "target_arch": [],
+        "target_os": [],
+        "severity": null,
+        "ignore": [],
+        "informational_warnings": [
+          "unmaintained",
+          "unsound",
+          "notice"
+        ]
+      }
+    },
+    {
+      "label": "fuzz",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--no-yanked",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 27361863,
+      "stdout_sha256": "e811128aa00d5d3cbe58e08fc10ce9dd29b0e0e764afea3e9d38d68b4984a363",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694",
+      "input_unchanged": true,
+      "advisories": 0,
+      "warnings": {},
+      "settings": {
+        "target_arch": [],
+        "target_os": [],
+        "severity": null,
+        "ignore": [],
+        "informational_warnings": [
+          "unmaintained",
+          "unsound",
+          "notice"
+        ]
+      }
+    }
+  ]
+}

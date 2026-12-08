@@ -1,0 +1,186 @@
+{
+  "source_commit": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+  "records": [
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/native-attempt-03/native-tests.log",
+      "sha256": "64f2e66887e52f4dccb31916892b313b84dca0845635ac63af9b3125dcd280fd",
+      "bytes": 13959,
+      "test_results": [
+        "test result: ok. 40 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.36s",
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "test result: ok. 40 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.35s"
+      ]
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/native-attempt-03/strict-clippy.log",
+      "sha256": "5b314164c34a2496c60a53c96998a9b44145c8e3ae2e8fac5c4325cae67e0690",
+      "bytes": 181,
+      "tail": [
+        "    Checking trnm-pon-node v0.1.0 (/home/qq/hepta-chain-join-5ff3/Trillionnium-Chain/trillionnium/crates/trnm-pon-node)",
+        "    Finished `test` profile [unoptimized] target(s) in 1.56s"
+      ]
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/02-normal-fresh.stdout",
+      "sha256": "59c4d8ce6983a9a62988032b840b5640303d6a58cc0214b29e5537a323180fa8",
+      "bytes": 5718,
+      "readback": {
+        "m12_unsettled": true,
+        "status": "FRESH_UNQUALIFIED_COMPUTATION",
+        "grade": {
+          "future_success_count_delta": 1,
+          "old_parent_successes_preserved": true,
+          "future": {
+            "both": 0,
+            "candidate_only": 1,
+            "neither": 0,
+            "parent_only": 0
+          },
+          "retention": {
+            "both": 1,
+            "candidate_only": 0,
+            "neither": 0,
+            "parent_only": 0
+          }
+        },
+        "process_cost": {
+          "cpu_ns": 85840000,
+          "wall_ns": 134659677
+        }
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/07-crash-running-cold.stdout",
+      "sha256": "27da5500f796ce7dfa5ab5e332a0fa17f9f5442dd37527a3c92720c4881fe830",
+      "bytes": 782,
+      "readback": {
+        "status": "HISTORICAL_ONLY",
+        "history_scalars": {
+          "phase": "running_unresolved",
+          "prediction_bytes": null,
+          "prediction_sha256": null,
+          "refusal_sha256": null
+        }
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/10-crash-computed-cold.stdout",
+      "sha256": "bc277a22a4eb64fadd22c77b651a26ebcf19224e489b0b4fc869936914c8eeac",
+      "bytes": 814,
+      "readback": {
+        "status": "HISTORICAL_ONLY",
+        "history_scalars": {
+          "phase": "running_unresolved",
+          "prediction_bytes": null,
+          "prediction_sha256": null,
+          "refusal_sha256": null
+        }
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/13-crash-complete-cold.stdout",
+      "sha256": "1288d216a426fe4860ec5a697e3f4a670babbbe7b412fc12f8c83d7f6f3dfeff",
+      "bytes": 6346,
+      "readback": {
+        "status": "HISTORICAL_ONLY",
+        "history_scalars": {
+          "phase": "complete",
+          "refusal_sha256": null
+        }
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/16-rollback-owned-reentry.stdout",
+      "sha256": "c68808808e55875994f875756a51f94d565dc817f025b84caae9f407ae632894",
+      "bytes": 6338,
+      "readback": {
+        "status": "HISTORICAL_ONLY",
+        "history_scalars": {
+          "phase": "complete",
+          "refusal_sha256": null
+        }
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/17-rollback-original-owner-control.stdout",
+      "sha256": "c80772bf9aaa26cffa61b02f3dae765e40bdae6d35d1ac585a12b8b00aed0bae",
+      "bytes": 62,
+      "readback": {
+        "actual_original_node_begin": "New",
+        "fresh_prediction": false
+      }
+    },
+    {
+      "path": "evidence/native-hepta-live-owned-target-20261207-5ff3/owned-attempt-02/SUMMARY.json",
+      "sha256": "16317039b26d330582dcfdc6934ce7c3c3704c8f4d169c2e2a0f087daa37f449",
+      "bytes": 2871,
+      "readback": {
+        "actual_owned_native_invocations": 5,
+        "all_expected_outcomes_observed": true,
+        "commands": 24,
+        "harness_failure_preserved": "whole target directory snapshot preceded a read-only WAL-mode SQLite open; separate read control reproduced sidecars without changing database bytes; continuation used actual original fresh checkpoint and owner file hashes",
+        "normal_live_prediction": true,
+        "normal_raw_wait4_cpu_ns": 85840000,
+        "normal_raw_wall_ns": 134659677,
+        "normal_synthetic_declared_grade_delta": 1,
+        "restored_node_m12_original_begin": "New",
+        "retained_target_refused_redispatch_after_node_m12_restore": true,
+        "same_uid_owner_configuration_rehashed_different_executable_refused": true,
+        "schema": "trnm-hepta-head-live-owned-experiment-v1",
+        "scope": "Actual fixed native execution joined to local target once fence and real Node/M12 begin. Historical native artifacts/synthetic declared labels. No current Evaluation owner, independent usefulness, full cost, adoption or settlement.",
+        "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+        "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca",
+        "source_unchanged": true,
+        "synthetic_valid_metadata_actual_numerical_refusal_once": true,
+        "elf": {
+          "bytes": 13038592,
+          "deployed_nlink": 1,
+          "no_source_or_gate_change": true,
+          "path": "/home/qq/hepta-chain-join-5ff3/stage6/live/deployment-attempt-01/hepta-head-owned-target",
+          "profile": "test; debug0; incremental0; jobs2",
+          "same_exact_elf_bytes": true,
+          "sha256": "5c72647b6d9f69a84d6c867ca06faa98be552021bcb575cc8693467cde66f916",
+          "source_build_artifact": "/home/qq/hepta-chain-join-5ff3/target/debug/examples/hepta_head_owned_target",
+          "source_build_nlink": 2,
+          "source_head": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+          "source_tree": "85d7c36eb21a69b5a88733b89eaccdd346336eca"
+        },
+        "three_fresh_process_crash_controls": [
+          {
+            "actual_exit": 77,
+            "actual_owned_attempts": 0,
+            "checkpoint": {
+              "root": "0501a9f8e1e50eca5ada34ee9b2794b86949c7c4818676ae7a772117a2ebd2c8",
+              "sequence": 2
+            },
+            "no_new_attempt_or_owner_file": true,
+            "phase": "running",
+            "recovery_phase": "running_unresolved"
+          },
+          {
+            "actual_exit": 77,
+            "actual_owned_attempts": 1,
+            "checkpoint": {
+              "root": "dcb39361cfeaf7ce9cff7d738b3bf90c1c4274d643e9b9300bce31f3b3668bbf",
+              "sequence": 2
+            },
+            "no_new_attempt_or_owner_file": true,
+            "phase": "computed",
+            "recovery_phase": "running_unresolved"
+          },
+          {
+            "actual_exit": 77,
+            "actual_owned_attempts": 1,
+            "checkpoint": {
+              "root": "6c62f8574b114205c812ee4ca581f15ce5fd1ff4e9c5eca065939660e0d18127",
+              "sequence": 3
+            },
+            "no_new_attempt_or_owner_file": true,
+            "phase": "complete",
+            "recovery_phase": "complete"
+          }
+        ]
+      }
+    }
+  ]
+}

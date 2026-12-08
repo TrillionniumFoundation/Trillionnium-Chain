@@ -1,0 +1,18 @@
+test_both_checked_time_products_refuse_overflow (test_native_consensus_reference_v1.NativeDomainTests.test_both_checked_time_products_refuse_overflow) ... ok
+test_current_retained_readers_reject_native_invalid_domain (test_native_consensus_reference_v1.NativeDomainTests.test_current_retained_readers_reject_native_invalid_domain) ... ok
+test_current_vectors_preserve_all_historical_results_and_add_negative_domain (test_native_consensus_reference_v1.NativeDomainTests.test_current_vectors_preserve_all_historical_results_and_add_negative_domain) ... ok
+test_future_bound_uses_native_wide_addition (test_native_consensus_reference_v1.NativeDomainTests.test_future_bound_uses_native_wide_addition) ... ok
+test_largest_valid_timespan_and_saturating_subtraction (test_native_consensus_reference_v1.NativeDomainTests.test_largest_valid_timespan_and_saturating_subtraction) ... ok
+test_last_eleven_chronological_ancestors (test_native_consensus_reference_v1.NativeDomainTests.test_last_eleven_chronological_ancestors) ... ok
+test_nonzero_u256_work_domain_and_exact_endpoints (test_native_consensus_reference_v1.NativeDomainTests.test_nonzero_u256_work_domain_and_exact_endpoints) ... ok
+test_original_three_inputs_keep_immutable_work_cost_contract_bytes (test_native_consensus_reference_v1.NativeDomainTests.test_original_three_inputs_keep_immutable_work_cost_contract_bytes) ... ok
+test_retarget_rejects_each_non_u64_input (test_native_consensus_reference_v1.NativeDomainTests.test_retarget_rejects_each_non_u64_input) ... ok
+test_retarget_rejects_invalid_target_domain (test_native_consensus_reference_v1.NativeDomainTests.test_retarget_rejects_invalid_target_domain) ... ok
+test_short_even_window_uses_upper_median_before_future_refusal (test_native_consensus_reference_v1.NativeDomainTests.test_short_even_window_uses_upper_median_before_future_refusal) ... ok
+test_timestamp_rejects_non_u64_candidate_clock_skew_and_ancestry (test_native_consensus_reference_v1.NativeDomainTests.test_timestamp_rejects_non_u64_candidate_clock_skew_and_ancestry) ... ok
+test_timestamp_requires_known_parent (test_native_consensus_reference_v1.NativeDomainTests.test_timestamp_requires_known_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.019s
+
+OK

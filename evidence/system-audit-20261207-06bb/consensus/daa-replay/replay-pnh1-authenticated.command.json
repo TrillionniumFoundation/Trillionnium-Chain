@@ -1,0 +1,17 @@
+{
+  "args": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/pon_monotone_daa_reader.py",
+    "--raw-dir",
+    "/workspace/scratch/06bb2df7942e/consensus-evidence/daa-replay/retained-native/native-run-d23488c5-v1/monotone-daa/pnh1-authenticated",
+    "--expected-report-sha256",
+    "714d98b9635b1b1bf86526ce910576cc6e7df9a68d2a6f682b962ffe7120754a"
+  ],
+  "cwd": "/workspace/scratch/06bb2df7942e/chain-consensus",
+  "elapsed_seconds": 12.086431978000292,
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "31f3fe344618b7bb5924c88bba2192df07f48374b4b5b5815dd5cd71bd7cc25a",
+  "timeout_seconds": 180
+}

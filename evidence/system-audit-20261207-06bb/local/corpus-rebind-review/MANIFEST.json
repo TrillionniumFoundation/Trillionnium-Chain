@@ -1,0 +1,25 @@
+{
+  "schema": "trnm-corpus-independent-review-evidence-v1",
+  "files": [
+    {
+      "path": "CORPUS_REVIEW.zh-CN.md",
+      "bytes": 3423,
+      "sha256": "cd63271a44d3745b0058f8bd61554bf380473bc87fc9f9dc4cf4f34a536e3195"
+    },
+    {
+      "path": "corpus-result.json",
+      "bytes": 13711,
+      "sha256": "86ee9252386706205562b68b0f47a2d234ea8cc23f9cc5d458dbb370cbe6a4e0"
+    },
+    {
+      "path": "review_corpus_rebind.py",
+      "bytes": 10054,
+      "sha256": "28becc1dfe7f752fec7cbf3baa9329b471c87022d54a7995fa1a2438c09ff6c8"
+    },
+    {
+      "path": "reviewed-corpus-map-reader.diff",
+      "bytes": 21711,
+      "sha256": "83579f30bc285a7e392d7547d3f4fa98427e9a45effca980bd3a2b5deb6564b8"
+    }
+  ]
+}

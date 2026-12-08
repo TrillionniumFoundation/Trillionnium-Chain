@@ -1,0 +1,127 @@
+[
+  {
+    "lock": "latest/trillionnium/Cargo.lock",
+    "parents": [
+      {
+        "name": "trnm-crypto-primitives",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-data-availability",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-mvcc-fee",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-oracle",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-pon-node",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-protocol",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-research-protocol",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-service-settlement",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-sqlite-io-boundary",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-task-kernel",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-types",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-worker-agent",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "wit-component",
+        "version": "0.244.0",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      {
+        "name": "wit-parser",
+        "version": "0.244.0",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index"
+      }
+    ]
+  },
+  {
+    "lock": "latest/tests/fuzz/Cargo.lock",
+    "parents": [
+      {
+        "name": "trnm-crypto-primitives",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-data-availability",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-development-fuzz",
+        "version": "0.0.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-mvcc-fee",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-pon-node",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-service-settlement",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "trnm-sqlite-io-boundary",
+        "version": "0.1.0",
+        "registry": null
+      },
+      {
+        "name": "wit-component",
+        "version": "0.244.0",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      {
+        "name": "wit-parser",
+        "version": "0.244.0",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index"
+      }
+    ]
+  }
+]

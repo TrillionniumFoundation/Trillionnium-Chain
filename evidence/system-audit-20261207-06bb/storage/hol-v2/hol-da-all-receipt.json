@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--all-targets",
+    "--all-features"
+  ],
+  "exit_code": 101,
+  "elapsed_ns": 11124016029,
+  "raw_log_sha256": "91fa1a6db75b9adc07a1c13aea5fc60225b24672618a11fde9b8e5fe42cb0f6b",
+  "source_manifest_sha256": "0894148590f401dc33401003396b9e0a1672fe0ae2604a02e3dd891c3c996eca",
+  "TMPDIR": "/home/qian-qi/chain-storage-audit-06bb/tmp"
+}

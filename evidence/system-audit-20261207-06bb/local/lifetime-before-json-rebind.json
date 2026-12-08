@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/w1_lifetime_current_observation.py"
+  ],
+  "exit_code": 2,
+  "elapsed_seconds": 0.032240938000541064,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "68b864de5edd82ef3e4681bd2a77c5af4bccd525f60c37be598caec2150a2283",
+  "scope": "Original current-source guards after reviewed serde_json lock change, before declared pin propagation; no flags or guards changed."
+}

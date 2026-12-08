@@ -1,0 +1,25 @@
+{
+  "source_commit": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+  "source_path": "config/hia-migration-v1.json",
+  "sha256": "a5c4252d6815656b2d732d83575368c11e762e4dc271334903e9f1d2877b90ca",
+  "components": 504,
+  "components_integrated": 0,
+  "native_foundations": 142,
+  "native_foundations_integrated": 0,
+  "legacy_packages": 26,
+  "retirements_accepted": 0,
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false,
+  "gates": {
+    "system-io": "OPEN",
+    "persistent-node": "OPEN",
+    "cryptography": "OPEN",
+    "node-integration": "OPEN",
+    "service-budget": "OPEN",
+    "cross-target": "OPEN",
+    "model-loop": "OPEN",
+    "consensus-research": "OPEN",
+    "retirement": "OPEN"
+  }
+}

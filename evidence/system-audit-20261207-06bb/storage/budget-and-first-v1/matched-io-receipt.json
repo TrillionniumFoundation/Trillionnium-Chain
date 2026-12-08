@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/qian-qi/chain-storage-audit-06bb/target-native/release/examples/parallel_throughput_observer",
+    "--matched-io-v1"
+  ],
+  "exit_code": 0,
+  "elapsed_ns": 35560796629,
+  "raw_log_sha256": "747ed34fab643d47c9a693c44e4a94643c66f250848f6b275fa279a7768d1cde",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "identity_sha256": "334b5c5a706717fed7c53dca1695abb18361db3fb776d328fa08d9e206020ef2",
+  "rows": 42,
+  "classification": "local observations only; successful process is not WAN or production qualification"
+}

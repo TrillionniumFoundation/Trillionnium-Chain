@@ -1,0 +1,31 @@
+serde_json v1.0.157 features=[default,std]
+├── serde_json feature "default"
+│   ├── trnm-crypto-primitives v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-crypto-primitives) features=[default]
+│   │   └── trnm-crypto-primitives feature "default"
+│   │       ├── trnm-data-availability v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-data-availability) features=[default]
+│   │       │   └── trnm-data-availability feature "default"
+│   │       │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default]
+│   │       │           └── trnm-pon-node feature "default"
+│   │       │               └── trnm-development-fuzz v0.0.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz) features=[]
+│   │       │                   └── trnm-development-fuzz feature "default" (command-line)
+│   │       ├── trnm-development-fuzz v0.0.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz) features=[] (*)
+│   │       ├── trnm-mvcc-fee v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-mvcc-fee) features=[default]
+│   │       │   └── trnm-mvcc-fee feature "default"
+│   │       │       ├── trnm-development-fuzz v0.0.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz) features=[] (*)
+│   │       │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+│   │       ├── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+│   │       └── trnm-release-bundle v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-release-bundle) features=[default]
+│   │           └── trnm-release-bundle feature "default"
+│   │               └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+│   ├── trnm-data-availability v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-data-availability) features=[default] (*)
+│   ├── trnm-development-fuzz v0.0.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/tests/fuzz) features=[] (*)
+│   ├── trnm-mvcc-fee v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-mvcc-fee) features=[default] (*)
+│   ├── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+│   ├── trnm-service-settlement v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-service-settlement) features=[default]
+│   │   └── trnm-service-settlement feature "default"
+│   │       └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+│   └── trnm-sqlite-io-boundary v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-sqlite-io-boundary) features=[]
+│       └── trnm-sqlite-io-boundary feature "default"
+│           └── trnm-pon-node v0.1.0 (/home/qq/chain-supply-chain-06bb/resolver-a1ec/trillionnium/crates/trnm-pon-node) features=[default] (*)
+└── serde_json feature "std"
+    └── serde_json feature "default" (*)

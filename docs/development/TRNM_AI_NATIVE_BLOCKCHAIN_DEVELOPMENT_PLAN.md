@@ -17702,3 +17702,61 @@ Retain three distinct observations. The first 2.0.12 attempt stops before transf
 Record actual downloaded chunks/bytes, zero-cache entry, complete payload verification and source CPU/read/hash charges. The successful source uses 6 chunk loads, 48 MiB logical read credits and 0.852 seconds scoped thread CPU under the original fixed budget, without replenishment. Preserve available libtorrent debug events and their alerts_dropped notifications; selected request events are not a complete wire capture. Both processes share one physical host and administrator, and no throughput or independent-failure-domain claim follows.
 
 The exact unchanged candidate passes 1,042 DA all-target/all-feature tests (973 library plus 69 other), 17 separate doctests, strict Clippy, formatting and the locked 26-package graph. The new example compiles but contributes zero Rust tests; three external cases are not added to the unit-test denominator. Refresh the normal one-file Rust inventory addition and current source correspondence for the example, Python runner and updated plan/inventory; preserve frozen PQ V1 inputs and HOLD. Complete real-model member/Cell recovery, partial-source availability, independent-node failure behavior, default product integration and global durable admission remain separate gates.
+
+## 2026-12-07: adversarial system audit and bounded integration repairs
+
+Continue the actual remote BT candidate a1ec973d8be0927f2ad3ee877074f67cc8e27770,
+keeping Chain main, the separate HIA candidate, and Hepta main identities distinct.
+The [system audit](../audit/20261207-06bb-system-audit/REPORT.zh-CN.md) and
+[retained evidence](../../evidence/system-audit-20261207-06bb/README.md) cover
+the 18-module/26-package architecture, PoN relation and joint security obligations,
+ordinary Hepta owner integration, throughput, versioned P2P weights, and actual
+cryptographic use. They are inputs to this existing plan, not a second plan or
+an activation decision. Preserve all original qualification, HOLD and unknowns.
+
+Bind selection evidence to the same model identity as candidate/evaluation/use;
+retain eight original failing negative subcases and the related 95-test pass.
+For parallel BEP52 fetching, permit an already admitted supplier to finish when
+the original connection allowance is exhausted; never dial another supplier or
+refund failures. Interleave bounded Unix nonblocking connect, handshake, metadata
+and data phases under the same original owner, absolute deadlines, latched cancel,
+wire/frame/byte caps, full metadata hash and content/context pins. Retain the
+300 ms slow-setup red/green, bounded partial frames and all original negative
+controls. Non-Unix retains serial setup; this does not establish global honest
+progress against arbitrary peer consumption of shared total budgets.
+
+The repaired storage source with the original lock passes 1,051 DA all-target/
+all-feature tests (982 library plus 69 other), 17 separate doctests, strict
+Clippy, formatting and the 26-package graph. Focused tests are subsets.
+The opt-in matched-I/O observer adds a one-peer nonblocking control without
+altering the old no-argument observer schema. Keep the initial, metadata-corrected
+and HOL-v2 36-row activities separate, including wrapper failures and original
+resource owners. HOL-v2 verifies complete synthetic 8/32 MiB transfers with
+co-located full replicas and a configured 20 ms RTT; it establishes neither WAN,
+partial Cell custody, real-model loading, chain TPS nor independent operators.
+Final integrated source/lock gates and third-party interoperability are recorded
+separately; the old-lock component receipts do not qualify a later build.
+
+Update only serde_json from 1.0.149 to 1.0.157 in the native/fuzz locks and fuzz
+exact pin for RUSTSEC-2026-0649/0650. Preserve the other 188/155-package graph
+records and edges. Neither graph enables raw_value, so an advisory version hit
+is not a demonstrated reachable exploit. Preserve the actual arbitrary_precision
+negative-zero and Value conversion differences, ordinary-feature comparison,
+old canonical-output readback and original signature-preimage observations;
+do not claim universal JSON equivalence. Keep the original cargo-deny policy,
+complete native lane and final resolved-feature checks as independent gates.
+Rebind only the explicit current dependency-reference graph and current corpus
+correspondence; preserve frozen V1 inputs, historical evidence and reader logic.
+Refresh the two normal generated Rust inventory additions.
+
+The audit also executes the same fixed W1 boundary controls on task-owned
+Kaggle and Colab, restores and reruns the historical upstream-proof gate,
+tests the actual Hepta wire decoder and an injected unknown-field mutant,
+and replays retained monotone-DAA proof bytes. These are separate finite
+observations, not new native consensus qualification or learned-value evidence.
+The current temporary-directory failure is diagnosed with EDQUOT syscalls and
+path/thread controls; retain the original historical failures whose errno was
+not captured. Ordinary mainline Hepta integration, joint work/DAA security,
+independent future learning benefit, sustained paid availability, whole-chain PQ,
+the original from-zero business gates, and the existing PN5 independent-operator
+72-hour campaign remain governed by their original acceptance conditions.

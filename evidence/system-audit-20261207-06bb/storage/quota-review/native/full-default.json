@@ -1,0 +1,25 @@
+{
+  "registration": {
+    "binary_sha256": "b3581526437c543ec29dcc9ca7f2dc909f14fa6aa849f674b7f0905bc8907a37",
+    "source_manifest_sha256": "9a50a82de330d97dc5c9859313bbdd60358ce7b78f3b89a522c081cd48c5cb97",
+    "source_base": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+    "argv": [
+      "/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability",
+      "bep52",
+      "--nocapture"
+    ],
+    "TMPDIR": "/home/qian-qi/chain-storage-concurrency-06bb/tmp",
+    "RUST_TEST_THREADS": null,
+    "SQLITE_TMPDIR": null,
+    "thread_count": "libtest default, no command-line override",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 8589934592,
+    "build_reused_not_rebuilt": true,
+    "scope": "single full focused117 control with quota-independent temp directory; all failures retained"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_ns": 4581658826,
+  "stdout_sha256": "d1b8e7d5627024f104d08f1090a0cd52f4c52e217d07cd8b8a2e7b8ee989f8e9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

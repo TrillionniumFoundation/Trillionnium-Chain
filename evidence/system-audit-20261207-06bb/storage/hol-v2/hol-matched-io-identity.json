@@ -1,0 +1,15 @@
+{
+  "base": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+  "source_manifest_sha256": "0894148590f401dc33401003396b9e0a1672fe0ae2604a02e3dd891c3c996eca",
+  "executable_sha256": "8b8980c83bef1e1c40e529360105a0cd4c8b88724098d055b40738b060967b86",
+  "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "plan_sha256": "1b691c1c79a4b2bca9f2a26d6a8c9afd6b0d47d11f6e87b312aebfe7f9f8d92f",
+  "host": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu_quota_percent": 200,
+  "memory_max_bytes": 8589934592,
+  "TMPDIR": "/home/qian-qi/chain-storage-audit-06bb/tmp",
+  "qualification": "HOLD_NO_GO",
+  "replaces_no_prior_observations": true,
+  "change": "Unix nonblocking setup/data interleaving; new observation schema and operation IDs; all original quotas retained"
+}

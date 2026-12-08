@@ -1,0 +1,10 @@
+test_four_ticket_hits_replay_and_reject (test_work_precheck.FourFromZeroTicketRegression.test_four_ticket_hits_replay_and_reject) ... ok
+test_bad_field_and_task_reject_before_state_replay_or_full_verification (test_work_precheck.WorkPrecheckTests.test_bad_field_and_task_reject_before_state_replay_or_full_verification) ... ok
+test_bad_ticket_rejects_before_state_replay (test_work_precheck.WorkPrecheckTests.test_bad_ticket_rejects_before_state_replay) ... ok
+test_forged_passing_ticket_does_not_become_verified_work (test_work_precheck.WorkPrecheckTests.test_forged_passing_ticket_does_not_become_verified_work) ... ok
+test_valid_certificate_still_executes_actual_full_verifier (test_work_precheck.WorkPrecheckTests.test_valid_certificate_still_executes_actual_full_verifier) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.044s
+
+OK

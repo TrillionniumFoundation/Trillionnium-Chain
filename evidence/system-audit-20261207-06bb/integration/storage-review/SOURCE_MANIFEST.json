@@ -1,0 +1,66 @@
+{
+  "scope": "independent static review, no source edits or native test execution",
+  "baseline_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "patch_path": "storage-evidence/budget-and-hol-reviewed-candidate.patch",
+  "patch_bytes": 47207,
+  "patch_sha256": "c349e35f80dca2f30079b5970654b4821140d8c7f5f1cedbba2f20b70d30b50e",
+  "source_rows": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "original_blob": "05e345d937acfb9312f7b039bd236bfa06e8b5fd",
+      "original_bytes": 39810,
+      "original_sha256": "323be2a2862d4cc516219ebc1888fa2821d755a83084994adebf54c233cac5da",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+      "original_blob": "b553b9af8dcc25c022d19c5fd3b7c83d4c11d5af",
+      "original_bytes": 4976,
+      "original_sha256": "726e4ebc1d1533bd0311784a7fd5043d42e87d83f74b5da1bbb215cb075b09d9",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "original_blob": "04ac159223e40705804f254bbb3059b7ee2c0352",
+      "original_bytes": 27561,
+      "original_sha256": "20ef097201cba9ebaf138493d3a2327e7a00db935792fc16ae391b1290de14e6",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "original_blob": "914b5592d8a814ef7a964bc66f35e4475360f849",
+      "original_bytes": 10054,
+      "original_sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "original_blob": "56c4eb2b08791693fe733debbb7d17f4f37d4670",
+      "original_bytes": 18826,
+      "original_sha256": "325261a2c2991f3f4381d2749f36df77b0bd8153b56c9466177f65cd0f92b7bf",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+      "original_blob": "0563a398719c250b8ab05e31b06611ba821a56d2",
+      "original_bytes": 17018,
+      "original_sha256": "f3f8c37ccd03980fe7fc103027a5de92d7f8eb0ded173ddfcdcbb9c8081f4e49",
+      "patch_original_prefix_matches": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+      "new_file": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
+      "new_file": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
+      "unchanged_dependency": true,
+      "blob": "803edee64ffa1aa05942c1f214c285ed947432d0",
+      "bytes": 5233,
+      "sha256": "15a0c52cab4dbae3316c8e7ede9f22e201f8351a26339b14d156f4cb2da71952"
+    }
+  ]
+}

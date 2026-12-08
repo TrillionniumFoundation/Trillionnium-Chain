@@ -1,0 +1,295 @@
+{
+  "consensus_mainline": {
+    "active_consensus_implementation": null,
+    "development_target": "pon-nakamoto-v1",
+    "experimental_contracts": "config/pon/module-contracts-v1.json",
+    "historical_consensus_sources_present": false,
+    "invariant_contract": "config/pon/invariants-v2.json",
+    "module_maturity": "config/pon/module-maturity-v1.json",
+    "native_application_scope": "profile-gated-native-ledger-model-evidence-and-recovery-not-publicly-qualified",
+    "production_candidate": false,
+    "production_consensus_activation": false,
+    "public_testnet_ready": false,
+    "release_ready": false,
+    "runtime_implemented": false,
+    "schema": "trnm-consensus-mainline-truth-v2",
+    "source_inventory": "config/portability-inventory-v1.json",
+    "stage": "invariant-driven-native-application-candidate",
+    "work_profile_qualified": false
+  },
+  "development_plan": {
+    "bytes": 1308697,
+    "headings": 417,
+    "lines": 17704
+  },
+  "docs_entries": 373,
+  "docs_markdown_entries": 349,
+  "maturity_counts": {
+    "documented": 18,
+    "has_executable_contract": 18,
+    "has_native_component": 18,
+    "independent_accepted": 0,
+    "native_product_integrated": 0
+  },
+  "maturity_modules": 18,
+  "packages": [
+    {
+      "module": "M00",
+      "name": "trnm-types",
+      "role": "Shared task/identity/transcript/transaction data; delete consumption-consensus governance controls."
+    },
+    {
+      "module": "M06",
+      "name": "trnm-executor",
+      "role": "Deterministic conflict scheduling independent of consensus."
+    },
+    {
+      "module": "M17",
+      "name": "trnm-bench",
+      "role": "Retained executor microbenchmark; not ledger throughput."
+    },
+    {
+      "module": "M05",
+      "name": "trnm-mempool",
+      "role": "Bounded admission, nonce reservations and durable handoff independent of BFT."
+    },
+    {
+      "module": "M10",
+      "name": "trnm-worker-agent",
+      "role": "Bounded real child process, task workflow and evidence adapters; not a miner."
+    },
+    {
+      "module": "M11",
+      "name": "trnm-oracle",
+      "role": "Application evidence aggregation, not ledger quorum or voting."
+    },
+    {
+      "module": "M10",
+      "name": "trnm-research-protocol",
+      "role": "Contribution/evaluation/lineage contracts independent of ledger consensus."
+    },
+    {
+      "module": "M00",
+      "name": "trnm-protocol",
+      "role": "Canonical transaction/fee contracts and explicitly selected bounded ILF2/tag23 and ILF3/tag24 witness codecs; complete ILM2/ILM3 decoding and actual parent loading belong to M06; no admission authority."
+    },
+    {
+      "module": "M04",
+      "name": "trnm-peer-lease",
+      "role": "Cross-process scope/generation fencing, append-only replay and bounded Unix transport."
+    },
+    {
+      "module": "M09",
+      "name": "trnm-data-availability",
+      "role": "Signed storage responsibility and retention plus a separate TCM1/TCQ1/TCS1 configured-peer cell byte cache with pinned identity, bounded TCP repair and complete no-replace materialization; no block consensus or model-use authority."
+    },
+    {
+      "module": "M10",
+      "name": "trnm-task-kernel",
+      "role": "Task/lease/capability/escrow local kernel; monotonic local sequence is not chain finality."
+    },
+    {
+      "module": "M06",
+      "name": "trnm-mvcc-fee",
+      "role": "Deterministic ordered execution, fee deltas, checked derived commitments, explicit revision12 mandatory-capacity continuity, revision13 native model evidence, revision14 composition and revision16 bounded base/router/expert/mask updates with optional owner-pinned pre-genesis task windows; State publication remains with the Node owner."
+    },
+    {
+      "module": "M12",
+      "name": "trnm-service-settlement",
+      "role": "Bilateral usage/escrow conservation; no consumption-derived voting power."
+    },
+    {
+      "module": "M16",
+      "name": "trnm-control-plane",
+      "role": "Observer/planner/guard only; does not grant consensus authority."
+    },
+    {
+      "module": "M13",
+      "name": "trnm-state-import",
+      "role": "Bounded independently admitted export/import and root checks; no old proof decoder."
+    },
+    {
+      "module": "M15",
+      "name": "trnm-release-bundle",
+      "role": "Build/SBOM/provenance contracts independent of consensus."
+    },
+    {
+      "module": "M03",
+      "name": "trnm-checkpoint-store",
+      "role": "Independent exact CAS and durable Unix service; generalized owner frontier only."
+    },
+    {
+      "module": "M03",
+      "name": "trnm-checkpoint-types",
+      "role": "Extract canonical checkpoint/CAS record; remove safety-vote and validator types."
+    },
+    {
+      "module": "M01",
+      "name": "trnm-crypto-primitives",
+      "role": "Strict identity and exact experimental W1 verification, optimized production kernel plus scalar reference and structural producer comparisons; no work-hardness qualification."
+    },
+    {
+      "module": "M11",
+      "name": "trnm-verification-profiles",
+      "role": "Reusable evaluation/profile contracts and exact bounded integer BA normal form; no stake-quorum backend, model-parent authentication or general functional-equivalence authority."
+    },
+    {
+      "module": "M04",
+      "name": "trnm-transport",
+      "role": "Extract generation-bound authenticated frame admission; delete pacemaker and node scaffold."
+    },
+    {
+      "module": "M17",
+      "name": "trnm-audit-events",
+      "role": "Normalized local audit event data; no consensus or durable owner."
+    },
+    {
+      "module": "M01",
+      "name": "trnm-governance-guard",
+      "role": "Local proposal/timelock, role separation and optimistic version checks; no network governance authority."
+    },
+    {
+      "module": "M12",
+      "name": "trnm-escrow-vault",
+      "role": "Pure in-memory escrow conservation reference; no second production ledger or durability claim."
+    },
+    {
+      "module": "M15",
+      "name": "trnm-pon-node",
+      "role": "Native development composition with a single branch/replay/outbox SQLite owner, explicit maintenance choice, bounded public entrypoints, typed local error identity, checked history projections, explicit revision16 model/task-window CLI context binding, and optional fresh PQ transport-only ownership; account/task/install authorization is not PQ-migrated and no publicly qualified deployment is claimed."
+    },
+    {
+      "module": "M15",
+      "name": "trnm-sqlite-io-boundary",
+      "role": "Reused process-owned native SQLite boundary and executed-mutation transaction observer from c165; bounds History graph readback reuse to the same immediate transaction and fixed SQLite build. It adds no consensus or deployment authority."
+    }
+  ],
+  "review_base_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "review_base_tree": "bdcdb813a32c88bee737de3c233d5158fd4a3746",
+  "schema": "trnm-system-audit-selected-source-snapshot-20261207-v1",
+  "scope": "Tracked paths and selected immutable blobs, not exhaustive line-by-line review, test execution, release acceptance or current deployment discovery.",
+  "selected_files": [
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "README.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1416,
+      "git_blob": "daadb4de994624fd8ee740547a81c07034698955",
+      "path": "AGENTS.md",
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    {
+      "bytes": 2845,
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    {
+      "bytes": 42127,
+      "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+    },
+    {
+      "bytes": 806,
+      "git_blob": "b193c404177350c5e1443104f02bb0ac114f6aeb",
+      "path": "config/consensus-mainline.json",
+      "sha256": "a3a703bd9fc1244f0c0190fee52b9cfae68c2a2c0008bbdf704bf0c0b03416f3"
+    },
+    {
+      "bytes": 30218,
+      "git_blob": "94b92f2a4877036ea3929a83f90ba3bbe8ca2ae3",
+      "path": "config/portability-inventory-v1.json",
+      "sha256": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390"
+    },
+    {
+      "bytes": 215980,
+      "git_blob": "06cc64fc6a3f7041d779e09fa73f5ef597ff528a",
+      "path": "config/pon/module-maturity-v1.json",
+      "sha256": "86da7e012c3b25e6753b2a87104ab193bd4d915eb81a1e691824c5a7cb3e104f"
+    },
+    {
+      "bytes": 2981,
+      "git_blob": "a4a75e7a0dd5350522ce825a49643dad7f57aac7",
+      "path": "config/pon/performance-six-axis-v1.json",
+      "sha256": "6cdbf90a756b3898650cb018627aa0078d040ce71d689f6f38346edb64be4be3"
+    },
+    {
+      "bytes": 11035,
+      "git_blob": "841b086448f20a7f06457b9d9c311597b22534c5",
+      "path": "config/pon-nakamoto-v1.json",
+      "sha256": "906a85681c7da5108bdbd7f8187c53aa4ab797ac3a72bfb154d46c91e621b085"
+    },
+    {
+      "bytes": 1239,
+      "git_blob": "1538e070c6091904f18f7c15a184799251ee1b7c",
+      "path": "docs/README.md",
+      "sha256": "577661a24ac4deefb93818b9597fda01ada58fe0c9580613712b5ff773c9d4d9"
+    },
+    {
+      "bytes": 1308697,
+      "git_blob": "aa1dc53f61d6e85d131663a77dcb5513c5c31d4e",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "6d6f8fe075e7e5fdbaa1b77cf3db00f18e424e32127c1d5aea0951e67dd1aabd"
+    },
+    {
+      "bytes": 9271,
+      "git_blob": "d70be364beee9f4727499ff92ab0c76396bad9d6",
+      "path": "docs/architecture/CURRENT_IMPLEMENTATION.md",
+      "sha256": "cb87a7cb6df2b35b292716811f096052145a1cefb952bd8d1df4544f463d508d"
+    },
+    {
+      "bytes": 9306,
+      "git_blob": "f67905813b819ba19a97dcacb357aac97b8c9318",
+      "path": "docs/protocol/pon-nakamoto-v1/CONSENSUS.md",
+      "sha256": "44b2c5c395d6c73803bc59931d1e8d69a211138424dd5bb578b6cac007dc03f2"
+    },
+    {
+      "bytes": 22065,
+      "git_blob": "288e7ef3fe2ac8edc0280703c76660b16ce3ad48",
+      "path": "docs/protocol/pon-nakamoto-v1/details/WORK_PROFILE.md",
+      "sha256": "15807ea892ba388799d5a9b8c2eccea97e9390e4ca67af74e6c470073d57abba"
+    },
+    {
+      "bytes": 67447,
+      "git_blob": "ff612694c3d975b64a31b54c3f9b1d6860c23d5f",
+      "path": "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md",
+      "sha256": "2f90bc3c85ee44744aa280deffe5e490017d5c7dfaad8a8ed51f970baced29d9"
+    },
+    {
+      "bytes": 20510,
+      "git_blob": "2213a39b14c03d9476c35b80a30fcb8414d459f0",
+      "path": "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+      "sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+    },
+    {
+      "bytes": 106379,
+      "git_blob": "c8a18f75782430f72a4f9f06d42524a124faabec",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4"
+    },
+    {
+      "bytes": 10054,
+      "git_blob": "914b5592d8a814ef7a964bc66f35e4475360f849",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "sha256": "776eee3d5f62f6d251ef48cd06058d75f6bae81afc05e4cce63da0667acb2be9"
+    },
+    {
+      "bytes": 46184,
+      "git_blob": "8e79c681ada6ef2c8a40b7679c07e0be32729f02",
+      "path": "scripts/ci/chain_hepta_qualification.py",
+      "sha256": "c3deaf1ceb9aad96e8af9db8864baf31434dbf27bd7b954ad18c1ac199d01ff1"
+    }
+  ],
+  "source_refs": {
+    "chain_bt_candidate": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+    "chain_hia_candidate": "66b8702b492fcc531df32f48cb316931c4a4cdf9",
+    "chain_main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "hepta_live_owned_target_candidate": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+    "hepta_main": "494689d10dde0883f9140b9ed6c42f1c97833fac"
+  },
+  "tracked_entries": 45142
+}

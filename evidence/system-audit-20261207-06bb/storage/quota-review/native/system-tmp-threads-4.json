@@ -1,0 +1,47 @@
+{
+  "TMPDIR": "/tmp",
+  "argv": [
+    "/home/qian-qi/chain-storage-concurrency-06bb/trnm_data_availability",
+    "--exact",
+    "--nocapture",
+    "--test-threads=4",
+    "cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows",
+    "cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification",
+    "cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free",
+    "cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback"
+  ],
+  "elapsed_ns": 69376650,
+  "exit_code": 101,
+  "filesystem_after": [
+    {
+      "available_bytes": 13174407168,
+      "device": 51,
+      "free_inodes": 649087,
+      "path": "/tmp"
+    },
+    {
+      "available_bytes": 198968958976,
+      "device": 66306,
+      "free_inodes": 52429082,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb"
+    }
+  ],
+  "filesystem_before": [
+    {
+      "available_bytes": 13174407168,
+      "device": 51,
+      "free_inodes": 649087,
+      "path": "/tmp"
+    },
+    {
+      "available_bytes": 198968975360,
+      "device": 66306,
+      "free_inodes": 52429084,
+      "path": "/home/qian-qi/chain-storage-concurrency-06bb"
+    }
+  ],
+  "name": "system-tmp-threads-4",
+  "stderr_sha256": "2781eebb24567daf69d245313bd1631c10f4c93f54cbaeba5021c19997e4c4f9",
+  "stdout_sha256": "4c962f53787d4676934fb9a923a6b7662a073130ec965b7b2bcf1273a49a452f",
+  "timed_out": false
+}

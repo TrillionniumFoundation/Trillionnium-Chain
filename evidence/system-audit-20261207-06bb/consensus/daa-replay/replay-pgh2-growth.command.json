@@ -1,0 +1,17 @@
+{
+  "args": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/06bb2df7942e/chain-consensus/scripts/pon_monotone_daa_reader.py",
+    "--raw-dir",
+    "/workspace/scratch/06bb2df7942e/consensus-evidence/daa-replay/retained-native/native-run-d23488c5-v1/monotone-daa/pgh2-growth",
+    "--expected-report-sha256",
+    "9ab95847387344f5158c9f1545dfd6bd9ab74ab07b37f50b4ae418df53bb2497"
+  ],
+  "cwd": "/workspace/scratch/06bb2df7942e/chain-consensus",
+  "elapsed_seconds": 11.184901094999987,
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0b6e5823fef62672cb1368b05e82aa6b8120940f1145e005c1d08a50f2edf9c3",
+  "timeout_seconds": 180
+}

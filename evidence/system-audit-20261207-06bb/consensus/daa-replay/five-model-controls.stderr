@@ -1,0 +1,10 @@
+test_monotone_compressed_schedule_remains_possible_not_security_proof (test_branch_time_daa_v1.TemporalRuleTests.test_monotone_compressed_schedule_remains_possible_not_security_proof) ... ok
+test_strictly_increasing_legacy_branch_reaches_793_with_positive_spans (test_branch_time_daa_v1.PeriodicCompressionRegressionTests.test_strictly_increasing_legacy_branch_reaches_793_with_positive_spans) ... ok
+test_compressed_legacy_replay_preserves_credit_and_current_clock_refusal (test_branch_time_daa_v1.PeriodicCompressionRegressionTests.test_compressed_legacy_replay_preserves_credit_and_current_clock_refusal) ... ok
+test_quantum_relative_credit_amplification_is_exact_but_conditional (test_joint_consensus_boundaries.CostAndWeightCounterexamples.test_quantum_relative_credit_amplification_is_exact_but_conditional) ... ok
+test_sqrt_per_block_scoring_changes_classical_cost_order (test_joint_consensus_boundaries.CostAndWeightCounterexamples.test_sqrt_per_block_scoring_changes_classical_cost_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.047s
+
+OK

@@ -1,0 +1,170 @@
+{
+  "schema": "trnm-system-audit-crypto-candidate-comparison-20261207-v1",
+  "main_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "candidate_commit": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "scope": "Only listed cryptographic source files, not complete branch equivalence or acceptance; excludes new audit working-tree changes.",
+  "files": [
+    {
+      "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "main_git_blob": "9a82a3cb4538a8c3c28b356faf0b51356237491a",
+      "candidate_git_blob": "250a1bda374f30d361190118780a01b3112fd2a4",
+      "identical": false
+    },
+    {
+      "path": "config/pon/w1-qrom-implementation-current-v2.json",
+      "main_git_blob": "bfbf323770e927a06f2bb9151a0c7cdebce8605a",
+      "candidate_git_blob": "26102ea2b7f0490c3ed713f83b1f51cf7baa8f69",
+      "identical": false
+    },
+    {
+      "path": "config/pon/w1-upstream-security-v1.json",
+      "main_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff",
+      "candidate_git_blob": "1b83320e90a0c88714a1e136be077f9a87ad7f0c",
+      "identical": false
+    },
+    {
+      "path": "docs/security/ACCOUNT_AUTHORIZATION_DEVELOPMENT_BOUNDARY_20261110.md",
+      "main_git_blob": "d3b448e6b46bd85078207dc59254a85032fb6283",
+      "candidate_git_blob": "d3b448e6b46bd85078207dc59254a85032fb6283",
+      "identical": true
+    },
+    {
+      "path": "scripts/ci/w1_upstream_security.py",
+      "main_git_blob": "a28bc572dcf6af3d01af12b57f088784cd085509",
+      "candidate_git_blob": "a28bc572dcf6af3d01af12b57f088784cd085509",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+      "main_git_blob": "dcfe1aa548438a836743bc60b4375a922a87ff33",
+      "candidate_git_blob": "dcfe1aa548438a836743bc60b4375a922a87ff33",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "main_git_blob": "b89112abb32b692c83cf94a3e85fce58c5798628",
+      "candidate_git_blob": "c8a18f75782430f72a4f9f06d42524a124faabec",
+      "identical": false
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+      "main_git_blob": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+      "candidate_git_blob": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs",
+      "main_git_blob": "a5c8c6ba0ecedee4922137ebaa106ddf91fe4c75",
+      "candidate_git_blob": "a5c8c6ba0ecedee4922137ebaa106ddf91fe4c75",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs",
+      "main_git_blob": "9ab0df1e3c69b38e290cc5f2113983f56ec23862",
+      "candidate_git_blob": "9ab0df1e3c69b38e290cc5f2113983f56ec23862",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52.rs",
+      "main_git_blob": "c1a5569fca04316526132148c232005c175defd3",
+      "candidate_git_blob": "c1a5569fca04316526132148c232005c175defd3",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "main_git_blob": "5895ac1f316b267913386240384e22104e427471",
+      "candidate_git_blob": "05e345d937acfb9312f7b039bd236bfa06e8b5fd",
+      "identical": false
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+      "main_git_blob": "6b926441d02710db4fdebf50798e0ad4e3eb4e33",
+      "candidate_git_blob": "6b926441d02710db4fdebf50798e0ad4e3eb4e33",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/discovery.rs",
+      "main_git_blob": "3193e8841d2aa201f88a2fdbaa8821b6fbf0c202",
+      "candidate_git_blob": "3193e8841d2aa201f88a2fdbaa8821b6fbf0c202",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs",
+      "main_git_blob": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+      "candidate_git_blob": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "main_git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "candidate_git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
+      "main_git_blob": "880cae5f3ee7c9bcc1e8444d4193cd884acddf93",
+      "candidate_git_blob": "880cae5f3ee7c9bcc1e8444d4193cd884acddf93",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs",
+      "main_git_blob": "47f024a03405ae471b74522c98ee37488fb00e84",
+      "candidate_git_blob": "47f024a03405ae471b74522c98ee37488fb00e84",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+      "main_git_blob": "612e56d7412c82c8d2538d7da31effef7740def0",
+      "candidate_git_blob": "612e56d7412c82c8d2538d7da31effef7740def0",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls/context.rs",
+      "main_git_blob": "fa8a5e8153f2e135a992150de172a7aa470b98c1",
+      "candidate_git_blob": "fa8a5e8153f2e135a992150de172a7aa470b98c1",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "main_git_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
+      "candidate_git_blob": "113aa68ae44322733f67f22e09cb57461e4314eb",
+      "identical": false
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/release_finality.rs",
+      "main_git_blob": "e6069f94def210175b8434d7f6b825dbf0bfa6a1",
+      "candidate_git_blob": "e6069f94def210175b8434d7f6b825dbf0bfa6a1",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/src/crypto_profile.rs",
+      "main_git_blob": "7531b167fb21a3497c24e7b555d92203b84a2e1f",
+      "candidate_git_blob": "7531b167fb21a3497c24e7b555d92203b84a2e1f",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/src/lib.rs",
+      "main_git_blob": "1485a8b672009e69c57c0bf9963cf6ed8e9ad896",
+      "candidate_git_blob": "1485a8b672009e69c57c0bf9963cf6ed8e9ad896",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/src/pq_frame.rs",
+      "main_git_blob": "07537462b6a2a57f8b29b2bb59c16862b770aa91",
+      "candidate_git_blob": "07537462b6a2a57f8b29b2bb59c16862b770aa91",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2.rs",
+      "main_git_blob": "0b9109e5b1028dbcba96b44bd61b4f711a940542",
+      "candidate_git_blob": "0b9109e5b1028dbcba96b44bd61b4f711a940542",
+      "identical": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/src/pq_transaction.rs",
+      "main_git_blob": "019cfc40eb58839fd5184e0731d58dd628d47259",
+      "candidate_git_blob": "019cfc40eb58839fd5184e0731d58dd628d47259",
+      "identical": true
+    }
+  ]
+}

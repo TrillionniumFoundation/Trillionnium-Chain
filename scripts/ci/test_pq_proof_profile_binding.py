@@ -82,8 +82,8 @@ class ProofProfileBindingTests(unittest.TestCase):
         # This binding cannot approve the retained proof profile.
         expected = {
             'path': 'config/pon/w1-qrom-implementation-current-v2.json',
-            'bytes': 52806,
-            'sha256': 'd05a61be2ba0335b53c66327007fae470cf2eb9731c1ce14b2a06d3b2f100176',
+            'bytes': 53633,
+            'sha256': '219d52d478b0a545ea69f43ef6dd3afcf3cc5b9a280041db2e480a237a6fa156',
         }
         security = json.loads((ROOT / binding.upstream.DEFAULT_MANIFEST).read_bytes())
         self.assertEqual(self.contract['mapping_contract'], expected)

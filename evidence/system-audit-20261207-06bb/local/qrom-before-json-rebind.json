@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/w1_qrom_current_implementation_audit.py"
+  ],
+  "exit_code": 2,
+  "elapsed_seconds": 0.05730942700029118,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "218b74ce651e78271974a743e0f61e0488819d190661a84f62658352a5742ed8",
+  "scope": "Original current-source guards after reviewed serde_json lock change, before declared pin propagation; no flags or guards changed."
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "+1.95.0",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "--all-features",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "elapsed_ns": 7165690447,
+  "raw_log_sha256": "b167b6912defcca3085994632a61adbe949ef5bcb0a98abab32a8f3e7c3a67fc",
+  "source_manifest_sha256": "c67f7febb6807fb47a34242d3129acabdb235cd08e9a297db020b606dcbb65c8",
+  "expected_regression_failure": true,
+  "TMPDIR": "/home/qian-qi/chain-storage-audit-06bb/tmp"
+}

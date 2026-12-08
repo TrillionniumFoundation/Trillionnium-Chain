@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "mutation": "missing_observation",
+      "rejected": true,
+      "reason": "network counter history discontinuity"
+    },
+    {
+      "mutation": "changed_source_cap",
+      "rejected": true,
+      "reason": "frozen source cap changed"
+    },
+    {
+      "mutation": "owner_counter_reset",
+      "rejected": true,
+      "reason": "network counter history discontinuity"
+    },
+    {
+      "mutation": "wrong_goodput",
+      "rejected": true,
+      "reason": "incorrect goodput arithmetic"
+    },
+    {
+      "mutation": "wrong_payload_identity",
+      "rejected": true,
+      "reason": "payload identity changed"
+    },
+    {
+      "mutation": "failed_native_receipt",
+      "rejected": true,
+      "reason": "native process did not complete successfully"
+    },
+    {
+      "mutation": "raw_hash_mismatch",
+      "rejected": true,
+      "reason": "raw native log hash mismatch"
+    }
+  ]
+}

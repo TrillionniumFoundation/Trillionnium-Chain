@@ -1,0 +1,79 @@
+{
+  "changed_inputs": [
+    "tests/fuzz/Cargo.lock",
+    "tests/fuzz/Cargo.toml",
+    "trillionnium/Cargo.lock"
+  ],
+  "comparisons": [
+    {
+      "lock": "trillionnium/Cargo.lock",
+      "before_packages": 188,
+      "after_packages": 188,
+      "all_other_package_records_identical": true,
+      "serde_json_before": {
+        "name": "serde_json",
+        "version": "1.0.149",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "serde_json_after": {
+        "name": "serde_json",
+        "version": "1.0.157",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "dependency_edges_identical": true,
+      "before_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+      "after_sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da"
+    },
+    {
+      "lock": "tests/fuzz/Cargo.lock",
+      "before_packages": 155,
+      "after_packages": 155,
+      "all_other_package_records_identical": true,
+      "serde_json_before": {
+        "name": "serde_json",
+        "version": "1.0.149",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "serde_json_after": {
+        "name": "serde_json",
+        "version": "1.0.157",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "dependency_edges_identical": true,
+      "before_sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13",
+      "after_sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+    }
+  ]
+}

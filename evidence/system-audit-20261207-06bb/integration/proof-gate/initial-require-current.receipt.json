@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/ci/w1_upstream_security.py",
+    "--require-current"
+  ],
+  "exit_code": 2,
+  "wall_ns": 82728813,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "8ef3fcf4bacc431e0ee2e7924b285b31b7fb5d8a814f7e3c3f6b6a39c77a0b38"
+}

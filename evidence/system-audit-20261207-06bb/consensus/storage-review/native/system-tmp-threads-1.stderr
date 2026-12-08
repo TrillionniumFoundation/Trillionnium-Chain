@@ -1,0 +1,13 @@
+
+thread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3953904) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:
+called `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: "Disk quota exceeded" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'cell::bep52_storage::peer::tests::source::metered_source_normal_windowed_transfer_preserves_full_original_verification' (3953905) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:
+called `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: "Disk quota exceeded" }
+
+thread 'cell::bep52_storage::peer::tests::source::metered_source_one_byte_piece_thrashing_exhausts_work_while_cache_hits_are_free' (3953906) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:
+called `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: "Disk quota exceeded" }
+
+thread 'cell::bep52_storage::peer::tests::window::native_windows_preserve_original_four_mib_rows_and_complete_readback' (3953907) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:
+called `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: "Disk quota exceeded" }

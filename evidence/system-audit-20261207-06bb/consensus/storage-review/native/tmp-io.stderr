@@ -1,0 +1,4 @@
+
+thread 'cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows' (3955137) panicked at crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs:71:31:
+called `Result::unwrap()` on an `Err` value: Os { code: 122, kind: QuotaExceeded, message: "Disk quota exceeded" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

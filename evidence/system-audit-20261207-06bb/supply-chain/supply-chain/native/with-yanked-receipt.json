@@ -1,0 +1,89 @@
+{
+  "scope": "Same four unchanged locks plus default crates.io yanked checks; no severity/target filters or ignored IDs",
+  "records": [
+    {
+      "label": "with-yanked-latest-tests-fuzz-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/latest/tests/fuzz/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 121373247,
+      "stdout_sha256": "9195910c89886a776ca239d47f30d21adcca788c940a68f827d2596d78514db5",
+      "stderr_sha256": "3f3aa6cf3e32a10187deb5ae884da7c0367ae4361321ea0ebade8f44d3767b90",
+      "input_unchanged": true
+    },
+    {
+      "label": "with-yanked-latest-trillionnium-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/latest/trillionnium/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 58434120,
+      "stdout_sha256": "bfcaf125774988fe6998ddc9f45e5d0cb8262e29744267e042265c1ae4874712",
+      "stderr_sha256": "21ac49a3f6503c05ca0e032828537153e9d842e8c8950a81990ede8ce6b33f0a",
+      "input_unchanged": true
+    },
+    {
+      "label": "with-yanked-main-tests-fuzz-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/main/tests/fuzz/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 34072985,
+      "stdout_sha256": "12dd88fca8ef77d321e4fcade57289258bd732a83777d05dd337f13e73e5dd43",
+      "stderr_sha256": "3f3aa6cf3e32a10187deb5ae884da7c0367ae4361321ea0ebade8f44d3767b90",
+      "input_unchanged": true
+    },
+    {
+      "label": "with-yanked-main-trillionnium-Cargo-lock",
+      "argv": [
+        "/home/qq/chain-supply-chain-06bb/cargo-audit",
+        "audit",
+        "--file",
+        "/home/qq/chain-supply-chain-06bb/inputs/main/trillionnium/Cargo.lock",
+        "--db",
+        "/home/qq/chain-supply-chain-06bb/advisory-db",
+        "--no-fetch",
+        "--deny",
+        "warnings",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_ns": 87041565,
+      "stdout_sha256": "656c639d7455733c99ca0d05add1283281025ef2b24f382609cae676442bc051",
+      "stderr_sha256": "21ac49a3f6503c05ca0e032828537153e9d842e8c8950a81990ede8ce6b33f0a",
+      "input_unchanged": true
+    }
+  ]
+}

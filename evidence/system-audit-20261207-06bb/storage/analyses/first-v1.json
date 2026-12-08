@@ -1,0 +1,162 @@
+{
+  "limits": [
+    "three repetitions are descriptive, not significance or tail bounds",
+    "process CPU includes co-located client, proxies and sources",
+    "self-recorded counters, not independent OS or remote attestation",
+    "no WAN loss/bandwidth, independent custody, physical I/O or peak RSS measurement"
+  ],
+  "observations": 36,
+  "qualification": "HOLD_NO_GO",
+  "raw_log_sha256": "747ed34fab643d47c9a693c44e4a94643c66f250848f6b275fa279a7768d1cde",
+  "registrations": 2,
+  "schema": "trnm-bep52-matched-io-analysis-v1",
+  "scope": "same-host full replicas; synthetic 8/32 MiB member; 20 ms configured RTT",
+  "source_finals": 4,
+  "status": "PASS_LOCAL_EVIDENCE_CHECKS",
+  "summary": [
+    {
+      "client_thread_cpu_ms_median": 46.569823,
+      "goodput_mib_s_max": 24.064890399404625,
+      "goodput_mib_s_median": 21.655388810866327,
+      "goodput_mib_s_min": 20.471641229082948,
+      "mode": "window_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 96.477074,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 35.407088
+    },
+    {
+      "client_thread_cpu_ms_median": 40.519282,
+      "goodput_mib_s_max": 20.848662855631865,
+      "goodput_mib_s_median": 20.64400730363302,
+      "goodput_mib_s_min": 20.274188377038424,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 82.009371,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 33.047927
+    },
+    {
+      "client_thread_cpu_ms_median": 43.781045,
+      "goodput_mib_s_max": 23.73346694800556,
+      "goodput_mib_s_median": 23.27150720261002,
+      "goodput_mib_s_min": 22.926383548641592,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 105.071822,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 50.083613
+    },
+    {
+      "client_thread_cpu_ms_median": 44.512689,
+      "goodput_mib_s_max": 21.267274739345424,
+      "goodput_mib_s_median": 20.161345349639653,
+      "goodput_mib_s_min": 16.78829890653759,
+      "mode": "window_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 92.830253,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 35.532541
+    },
+    {
+      "client_thread_cpu_ms_median": 40.271693,
+      "goodput_mib_s_max": 22.589637276104718,
+      "goodput_mib_s_median": 20.72693716098649,
+      "goodput_mib_s_min": 20.671129616951387,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 82.874399,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 33.616734
+    },
+    {
+      "client_thread_cpu_ms_median": 42.189114,
+      "goodput_mib_s_max": 23.339188659259506,
+      "goodput_mib_s_median": 23.225665689094527,
+      "goodput_mib_s_min": 21.723479848175902,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_bytes": 8388608,
+      "process_cpu_ms_median": 106.895046,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 52.578764
+    },
+    {
+      "client_thread_cpu_ms_median": 193.853872,
+      "goodput_mib_s_max": 22.835644630973224,
+      "goodput_mib_s_median": 22.833227546633342,
+      "goodput_mib_s_min": 22.477135541268723,
+      "mode": "window_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 388.570691,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 141.171567
+    },
+    {
+      "client_thread_cpu_ms_median": 190.402579,
+      "goodput_mib_s_max": 23.155620961501413,
+      "goodput_mib_s_median": 22.833591345066484,
+      "goodput_mib_s_min": 13.398456407884673,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 369.864086,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 139.915734
+    },
+    {
+      "client_thread_cpu_ms_median": 182.619661,
+      "goodput_mib_s_max": 34.276344589848065,
+      "goodput_mib_s_median": 30.163481952984675,
+      "goodput_mib_s_min": 30.142587049533063,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 435.132383,
+      "source_budget_on": false,
+      "source_thread_cpu_ms_median": 205.521448
+    },
+    {
+      "client_thread_cpu_ms_median": 187.042984,
+      "goodput_mib_s_max": 22.912904569119366,
+      "goodput_mib_s_median": 22.857713728543228,
+      "goodput_mib_s_min": 22.409065399171084,
+      "mode": "window_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 379.001693,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 135.84071
+    },
+    {
+      "client_thread_cpu_ms_median": 178.780321,
+      "goodput_mib_s_max": 23.682831480491966,
+      "goodput_mib_s_median": 21.429777303187382,
+      "goodput_mib_s_min": 9.085256922864914,
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 363.795477,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 140.156234
+    },
+    {
+      "client_thread_cpu_ms_median": 183.522233,
+      "goodput_mib_s_max": 32.39240935633608,
+      "goodput_mib_s_median": 30.904233386954918,
+      "goodput_mib_s_min": 27.037583056645776,
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "payload_bytes": 33554432,
+      "process_cpu_ms_median": 429.837544,
+      "source_budget_on": true,
+      "source_thread_cpu_ms_median": 200.494935
+    }
+  ]
+}

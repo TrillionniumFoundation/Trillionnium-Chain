@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "+1.95.0",
+    "build",
+    "--locked",
+    "--release",
+    "-p",
+    "trnm-data-availability",
+    "--example",
+    "parallel_throughput_observer"
+  ],
+  "exit_code": 0,
+  "elapsed_ns": 2192756125,
+  "raw_log_sha256": "d58b5139a679287a13181fe7d95fd74711c4a865683475d5b8dce1272e536fa5",
+  "source_manifest_sha256": "0dcdfaaead79484b53789eeca2afc0f9e22010d6171daa31e7924f0c419a180c"
+}

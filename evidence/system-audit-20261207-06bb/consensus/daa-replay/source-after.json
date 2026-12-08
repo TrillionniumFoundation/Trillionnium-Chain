@@ -1,0 +1,53 @@
+{
+  "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "files": {
+    "formal/pon-nakamoto-v1/branch_time_daa_v1.py": {
+      "bytes": 23794,
+      "sha256": "ec4810d8350fb131d0a000971354ee006a957094afa90b81137d0cba5c1be276"
+    },
+    "formal/pon-nakamoto-v1/contract_wire.py": {
+      "bytes": 8924,
+      "sha256": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6"
+    },
+    "formal/pon-nakamoto-v1/joint_consensus_boundaries.py": {
+      "bytes": 12788,
+      "sha256": "6c8a10110e9aed4880424d5828ff0945518a3b9949b8924d7258142b85773db9"
+    },
+    "formal/pon-nakamoto-v1/native_consensus_reference_v1.py": {
+      "bytes": 2637,
+      "sha256": "eddea7293209cc018f10131b0ec1aa29cfbe2bc44a5cb0992a7a76ffcce0ebdb"
+    },
+    "formal/pon-nakamoto-v1/quantum_daa_model.py": {
+      "bytes": 16888,
+      "sha256": "4dd08a40f9719b6a8e310c65b63fc3af44b6d4fb6a6db83af296600334da747b"
+    },
+    "formal/pon-nakamoto-v1/test_branch_time_daa_v1.py": {
+      "bytes": 32489,
+      "sha256": "f2f1d387eb5000f86b96a1b7b103538a0b3c88248cdcd31bc420385bb4cb77b1"
+    },
+    "formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py": {
+      "bytes": 10101,
+      "sha256": "d80ea3c5aa40fd7f6df8ba48ee04677c036d094cac8c36eeffebdff731ad6916"
+    },
+    "formal/pon-nakamoto-v1/test_quantum_daa_model.py": {
+      "bytes": 19502,
+      "sha256": "edd4befe99f8df133dff7f983d2d5a459e7a15248a41c29e40a75bb2bee58125"
+    },
+    "formal/pon-nakamoto-v1/work_oracle.py": {
+      "bytes": 2944,
+      "sha256": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18"
+    },
+    "scripts/pon_joint_daa_reader.py": {
+      "bytes": 28434,
+      "sha256": "65fea6db4fa4fdde31bb557c04996de48ea68f416f99ab7ae9dfec22eff8cb35"
+    },
+    "scripts/pon_monotone_daa_reader.py": {
+      "bytes": 18395,
+      "sha256": "ab097f24464eb439686f1c18c156ecfdb7b576044bdf28a863379577161d3a25"
+    },
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": {
+      "bytes": 20510,
+      "sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+    }
+  }
+}
