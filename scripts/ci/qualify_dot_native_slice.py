@@ -37,6 +37,7 @@ SUITES = {
         "test_settlement_generation_sqlite_reconcile_append_v2.ReconcileGenerationAppendTests.test_physical_post_commit_ambiguity_absence_and_evolved_head",
     ),
     "state-import": (
+        "test_state_import_sqlite_checked_digest.StateImportSqliteCheckedDigest.test_original_path_refusals_precede_open_and_same_path_reads_held",
         "test_state_import_sqlite_commit_ack.StateImportSqliteCommitAckTests.test_real_commit_can_outlive_shortened_ack",
         "test_state_import_sqlite_checked_write.StateImportSqliteCheckedWrite.test_original_all_write_modes_retain_checked_path_and_transaction_behavior",
     ),

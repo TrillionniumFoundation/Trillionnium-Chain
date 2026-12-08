@@ -115,3 +115,20 @@ prepare, step, finalization or CLOSE. Only the prepare cut leaves the original
 predecessor. The later cuts publish nothing while the independent original
 Rust cold reopen observes the same complete successor as an ordinary success.
 Each terminal continuation refuses reuse without publishing again.
+
+### Independent current-point readback
+
+A new invocation of the read-only checked digest image accepts
+`expected_plan_schema[128] || "M13RCN01" || proposed_receipt[489] || absolute_path`.
+The receipt is the exact uppercase canonical header line already expected from
+the private write, with all six 32-byte claims, row count, generation, and last
+delta digest. The image retains the proposed line before path callbacks, reads
+the actual header and the entire typed ordered rowset on one SQLite snapshot,
+and checks the row commitment. Only after acknowledged read COMMIT and CLOSE
+does HIA compare all 489 bytes and publish a verified exact current match (0).
+A verified but unequal current point is 105 with no result. An invalid journal,
+path, provider response, or incomplete close is 100 with no result. Neither
+refusal means an earlier commit rolled back; no result authorizes retry. In
+particular, after a later update the current rowset cannot establish historical
+inclusion. Application-root authentication and production integration remain
+out of scope. The pre-existing digest-scan request profile remains unchanged.

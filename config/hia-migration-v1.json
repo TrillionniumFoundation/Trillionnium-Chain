@@ -6764,13 +6764,14 @@
       "id": "state_import/sqlite-checked-digest-staging",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "M13 native original path check sequenced before held digest-only read-only SQLite OPEN, with one private immutable path source; no descriptor identity, race claim or production activation",
+      "scope": "M13 native original path check sequenced before held digest-only read-only SQLite OPEN, with one private immutable path source; no descriptor identity, race claim or production activation. Optional fresh physical read verifies the entire ordered row commitment and compares the exact current 489-byte receipt after close; mismatch never establishes rollback or retry permission.",
       "sources": [
         "hia/platform/state_import_sqlite/checked_digest_scan.hepta"
       ],
       "tests": [
         "hia/platform/state_import_sqlite/qualification_host.py",
-        "hia/tests/test_state_import_sqlite_checked_digest.py"
+        "hia/tests/test_state_import_sqlite_checked_digest.py",
+        "hia/tests/test_state_import_sqlite_commit_ack.py"
       ]
     },
     {

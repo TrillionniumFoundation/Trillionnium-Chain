@@ -139,14 +139,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 path, d(10), d(11), context(&rows, 5), &rows, &FixtureRoot,
             )?;
         }
-        ("advance", 3) => {
+        ("advance" | "reconcile-advance", 3) => {
             let store = SqliteIncrementalStateStoreV0::open_existing(path, d(10), d(11))?;
+            let height = if args[1] == "reconcile-advance" {
+                if store.readback_v0()?.generation != 1 {
+                    return Err("reconciliation advance needs the existing generation-one fixture".into());
+                }
+                6
+            } else {
+                5
+            };
             let before = store.read_rows_v0()?;
             let mut after = before.clone();
             after[0].value = b"committed successor row".to_vec();
             after.pop().expect("nonempty local fixture");
             let delta = derive_incremental_delta_v0(
-                d(10), d(11), context(&before, 5), context(&after, 6),
+                d(10), d(11), context(&before, height), context(&after, height + 1),
                 &before, &after, &FixtureRoot,
             )?;
             store.apply_delta_v0(&delta, &FixtureRoot)?;
@@ -332,7 +340,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let snapshot = store.export_snapshot_v0(&FixtureRoot)?;
             io::stdout().write_all(&private_frame(snapshot))?;
         }
-        _ => return Err("scope is seed/seed-rich/seed-stream/read-digest/advance/vector-advance/mixed-advance/update-advance/insert-advance/delete-advance/empty-advance/empty-receipt/export on disposable staging only".into()),
+        _ => return Err("scope is seed/seed-rich/seed-stream/read-digest/advance/reconcile-advance/vector-advance/mixed-advance/update-advance/insert-advance/delete-advance/empty-advance/empty-receipt/export on disposable staging only".into()),
     }
     Ok(())
 }

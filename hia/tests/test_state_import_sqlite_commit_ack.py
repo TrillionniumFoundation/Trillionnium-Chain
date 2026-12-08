@@ -1,6 +1,8 @@
 """Classify an unconfirmed SQLite COMMIT with a genuine original cold reader."""
 import hashlib
 import json
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 import struct
 import subprocess
@@ -19,7 +21,8 @@ from hia.tests.test_state_import_sqlite_cold_read import EXPECTED, OWNER, ROOT, 
 class StateImportSqliteCommitAckTests(unittest.TestCase):
     def test_real_commit_can_outlive_shortened_ack(self):
         paths = (MANIFEST, LOCK, ADAPTER, CRATE / "Cargo.toml", CRATE / "src/lib.rs",
-                 OWNER / "checked_write.hepta", OWNER / "qualification_host.py")
+                 OWNER / "checked_write.hepta", OWNER / "checked_digest_scan.hepta",
+                 OWNER / "qualification_host.py")
         before_hashes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
         with tempfile.TemporaryDirectory(prefix="m13-sqlite-checked-write-") as folder:
             directory = Path(folder).resolve()
@@ -47,8 +50,36 @@ class StateImportSqliteCommitAckTests(unittest.TestCase):
             self.assertEqual(len(writes), 3)
 
             for backend in ("direct", "selfhost"):
-                with NativeModule(OWNER / "checked_write.hepta", byte_exports=("f0",),
-                                  backend=backend) as image:
+                with (NativeModule(OWNER / "checked_write.hepta", byte_exports=("f0",),
+                                   backend=backend) as image,
+                      NativeModule(OWNER / "checked_digest_scan.hepta", byte_exports=("f0",),
+                                   backend=backend) as reconcile):
+
+                    def reconcile_call(db, receipt, *, advance=False, fails_integrity=False):
+                        evidence = {"directory": str(owned), "database": str(db),
+                                    "reader": [str(reconcile.library), reconcile.artifact_sha256],
+                                    "provider": [str(provider), provider_digest],
+                                    "expected": EXPECTED, "checked_digest": True,
+                                    "advance": str(executable) if advance else None,
+                                    "replay_terminal": True,
+                                    "reconcile_receipt": receipt.encode().hex()}
+                        seen = subprocess.run(
+                            [sys.executable, "-I", "-S", "-B", str(OWNER / "qualification_host.py")],
+                            input=json.dumps(evidence), capture_output=True, text=True, timeout=60)
+                        self.assertEqual((seen.returncode, seen.stderr), (0, ""), seen.stderr + seen.stdout)
+                        answer = json.loads(seen.stdout)
+                        self.assertEqual(answer["remaining"], 0)
+                        self.assertEqual(answer["terminal_replay"],
+                                         {"status": 100, "published": 0, "gate": 3})
+                        self.assertEqual(answer["advanced"], advance)
+                        if not fails_integrity:
+                            self.assertEqual(answer["released"], 0)
+                            self.assertEqual(answer["transcript"][-1], [18, 3, 24])
+                        self.assertTrue(all(row[1] in (2, 3, 5, 7, 8, 9, 15)
+                                            for row in answer["transcript"]))
+                        return answer["status"], answer["result"]
+
+                    successor_receipt = projection(successor)[:489]
                     for phase, operation, code, result, expected in (
                         (15, 5, 0, 100, predecessor),
                         (16, 7, 101, 106, successor),
@@ -83,6 +114,32 @@ class StateImportSqliteCommitAckTests(unittest.TestCase):
                                 self.assertEqual(report["released"], 0)
                                 self.assertEqual(report["result"], projection(successor))
                             self.assertEqual(original("export", db), expected)
+                            if expected == predecessor:
+                                self.assertEqual(reconcile_call(db, successor_receipt), (105, None))
+                            else:
+                                self.assertEqual(reconcile_call(db, successor_receipt),
+                                                 (0, successor_receipt))
+                            if phase is None:
+                                # Equal row count is insufficient when even one other
+                                # receipt field changes. This includes the delta digest.
+                                delta_digit = "0" if successor_receipt[-2] != "0" else "1"
+                                wrong = successor_receipt[:-2] + delta_digit + "\n"
+                                self.assertEqual(reconcile_call(db, wrong), (105, None))
+                                self.assertEqual(reconcile_call(db, successor_receipt, advance=True),
+                                                 (0, successor_receipt))
+                                self.assertNotEqual(original("export", db), successor)
+                                self.assertEqual(reconcile_call(db, successor_receipt), (105, None))
+                    corrupt = owned / f"{backend}-corrupt.sqlite"
+                    self.assertEqual(original("seed", corrupt, "3"), b"")
+                    self.assertEqual(original("mixed-advance", corrupt), b"")
+                    with closing(sqlite3.connect(corrupt)) as connection, connection:
+                        connection.execute("UPDATE migration_delta_rows_v0 SET value=X'AA'")
+                    refusal = subprocess.run([executable, "export", corrupt],
+                                             capture_output=True, timeout=30)
+                    self.assertNotEqual(refusal.returncode, 0)
+                    self.assertEqual(refusal.stdout, b"")
+                    self.assertEqual(reconcile_call(corrupt, successor_receipt, fails_integrity=True),
+                                     (100, None))
                     # The old unknown gate and corrupted new gate combinations
                     # cannot restart a private writer or schedule any provider call.
                     for gate, phase, operation in ((4, 0, 0), (5, 0, 0),

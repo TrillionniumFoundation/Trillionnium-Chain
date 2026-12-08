@@ -53,11 +53,16 @@ def run(message, reader, provider):
     directory, db = Path(message["directory"]), Path(message["database"])
     checked_digest = message.get("checked_digest") is True
     checked_path = checked_digest or checked_write
+    receipt_raw = message.get("reconcile_receipt")
+    receipt = bytes.fromhex(receipt_raw) if receipt_raw is not None else None
+    if receipt is not None and (not checked_digest or checked_write or len(receipt) != 489):
+        raise ValueError("Reconciliation needs one checked digest scan and one exact receipt")
     if directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077:
         raise ValueError("Owned canonical disposable test directory required")
     if checked_path:
         prefix = "m13-sqlite-checked-write-" if checked_write else "m13-sqlite-checked-digest-"
-        if (not directory.parent.name.startswith(prefix) or directory.name != "owned"
+        allowed_prefixes = (prefix, "m13-sqlite-checked-write-") if receipt is not None else (prefix,)
+        if (not directory.parent.name.startswith(allowed_prefixes) or directory.name != "owned"
                 or not db.is_absolute() or not db.is_relative_to(directory) or db == directory
                 or ".." in db.parts):
             raise ValueError("Owned checked-path fixture required")
@@ -72,6 +77,9 @@ def run(message, reader, provider):
     if handoff and (not directory.parent.name.startswith("m13-sqlite-handoff-") or directory.name != "owned"):
         raise ValueError("Handoff qualification only uses its own named disposable directory")
     raw = os.fsencode(db) if handoff else bytes.fromhex(message["expected"]).hex().upper().encode() + os.fsencode(db)
+    if receipt is not None:
+        wire_path = os.fsencode(db)
+        raw = raw[:128] + b"M13RCN01" + receipt + wire_path
     proposal_hex = message.get("empty_delta")
     writes = proposal_hex is not None
     if (handoff or checked_digest) and writes:
@@ -127,12 +135,13 @@ def run(message, reader, provider):
                     result = ctypes.string_at(ctypes.addressof(state) + 4096, published).hex()
                 elif not handoff and status == 0 and phase == 18 and 489 <= published <= EXTENT - 4096:
                     result = ctypes.string_at(ctypes.addressof(state) + 4096, published).decode("ascii")
-                elif status not in ((100, 106) if checked_write else (100,)) or published:
+                elif status not in ((100, 106) if checked_write else
+                                    (100, 105) if receipt is not None else (100,)) or published:
                     raise ValueError("Unexpected terminal status or private-output publication")
                 break
             if published or op not in ops or not 8 <= length <= 1544:
                 raise ValueError("Native request escaped the private mechanical ABI")
-            advance_mode = "advance"
+            advance_mode = "reconcile-advance" if receipt is not None else "advance"
             if handoff:
                 advance_mode = message.get("handoff_advance", "project")
                 if advance_mode not in ("project", "install-installed", "cas-installed", "cutover-installed", "ready-installed", "fence"):
@@ -199,13 +208,13 @@ def run(message, reader, provider):
         else:
             raise ValueError("Bounded qualification loop did not terminate")
         terminal_replay = None
-        if checked_write and message.get("replay_terminal") is True:
+        if (checked_write or receipt is not None) and message.get("replay_terminal") is True:
             repeated = ctypes.create_string_buffer(b"ignored-after-terminal")
             repeated_status = step(repeated, len(repeated) - 1, state, EXTENT, hash_work, EXTENT)
             terminal_replay = {
                 "status": repeated_status,
                 "published": struct.unpack_from("<Q", state, 24)[0],
-                "gate": struct.unpack_from("<Q", state, 224)[0],
+                "gate": struct.unpack_from("<Q", state, 224 if checked_write else 88)[0],
             }
         resources = reset(owner)
         result_data = {"status": status, "result": result, "advanced": advanced,
@@ -216,7 +225,7 @@ def run(message, reader, provider):
             result_data["shortened_ack"] = ack_fault_observed
         if checked_path:
             result_data["path_calls"] = path_calls
-        if checked_write:
+        if checked_write or receipt is not None:
             result_data["remaining"] = reset(owner)
             result_data["terminal_replay"] = terminal_replay
         return result_data
