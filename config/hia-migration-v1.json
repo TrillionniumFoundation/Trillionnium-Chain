@@ -8646,13 +8646,14 @@
       "id": "service-settlement/generation-sqlite-initialize-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native M12 empty bootstrap for missing or existing empty SQLite below an existing parent. Exact schema, configuration, identity and zero head verified against cold original Rust, with bounded actual commit/close acknowledgement classification. No populated initialization, directory durability, general live owner, or retirement.",
+      "scope": "Native M12 empty bootstrap for missing or existing empty SQLite below an existing parent. Exact schema, configuration, identity and zero head verified against cold original Rust, with bounded actual commit/close acknowledgement classification. No populated initialization, directory durability, general live owner, or retirement. Same newly created native journal proceeds through original-equivalent first event and atomic two-event append, verified with same-ID independent Rust cold facts.",
       "sources": [
         "hia/platform/generation_sqlite_initialize_v2/initialize.hepta"
       ],
       "tests": [
         "hia/platform/generation_sqlite_initialize_v2/fixture_host.py",
-        "hia/tests/test_settlement_generation_sqlite_initialize_v2.py"
+        "hia/tests/test_settlement_generation_sqlite_initialize_v2.py",
+        "hia/tests/test_settlement_generation_sqlite_initialization_handoff.py"
       ]
     }
   ],

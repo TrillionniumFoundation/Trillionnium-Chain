@@ -14,7 +14,8 @@ CAP = 8192
 def run(request, module, provider):
     directory, db = Path(request["directory"]), Path(request["database"])
     if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
-            or not directory.name.startswith("m12-sqlite-initialize-")
+            or not directory.name.startswith(("m12-sqlite-initialize-",
+                                              "m12-sqlite-owner-batch-handoff-init-"))
             or db.parent != directory or db.is_symlink()):
         raise ValueError("Expected a disposable existing parent, not a live journal")
     config = bytes.fromhex(request["config"])

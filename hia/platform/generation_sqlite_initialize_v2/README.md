@@ -51,3 +51,13 @@ activation.
 ```sh
 python3 -B -m unittest hia.tests.test_settlement_generation_sqlite_initialize_v2 -v
 ```
+
+The [same-path handoff test](../../tests/test_settlement_generation_sqlite_initialization_handoff.py)
+keeps that newly initialized path for the existing-journal v4 first writer
+and the atomic two-event native append. Only the empty database is copied
+to a private original Rust control, so it preserves the fresh random
+identity in both independent histories. That control produces the original
+event frames and final recovery checkpoint, which are compared to the
+native path after reopening; it does not write any native-path events.
+The fixture measures separate entries and handles, not a linked production
+or transaction-spanning owner.
