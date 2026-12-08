@@ -1098,6 +1098,17 @@
       ]
     },
     {
+      "id": "state_import/cutover_signer_fold",
+      "node_integration_complete": false,
+      "scope": "M13 private original weighted ordered signer commitment on supplied values, nonzero and checked-weight constraints. No attestation verification, quorum decision, installation, or authority.",
+      "source": "hia/src/state_import/cutover_signer_fold.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_signer_fold.py",
+        "hia/tests/rust_state_import_cutover_signer_fold_reference.rs"
+      ]
+    },
+    {
       "id": "state_import/handoff_commitments",
       "node_integration_complete": false,
       "scope": "M13 exact original finalized-source binding and projection digest framing, with a read-only comparison to an already verified export projection. No real authorization, finality or genesis installation.",
@@ -6276,7 +6287,8 @@
         "state_import/migration_plan",
         "state_import/checkpoint_context",
         "state_import/handoff_commitments",
-        "state_import/cutover_agreement_digest"
+        "state_import/cutover_agreement_digest",
+        "state_import/cutover_signer_fold"
       ],
       "legacy_path": "trillionnium/crates/trnm-state-import",
       "module": "M13",
