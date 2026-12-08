@@ -3,12 +3,17 @@ fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry
 block entry(i:readbuf,o:mutbuf,w:mutbuf)
   size:usize = buffer.len(i)
   exact:usize = const() {"value":224}
-  shape:bool = compare.eq(size,exact)
-  branch shape values(i,o,w) malformed()
-block values(v:readbuf,vo:mutbuf,vw:mutbuf)
+  signed_extent:usize = const() {"value":288}
+  record_shape:bool = compare.eq(size,exact)
+  signed_shape:bool = compare.eq(size,signed_extent)
+  shape:bool = bool.or(record_shape,signed_shape)
+  branch shape values(i,o,w,signed_shape) malformed()
+block values(v:readbuf,vo:mutbuf,vw:mutbuf,vs:bool)
   zero:u64 = const() {"value":0}
   tag:u64 = call(v,zero) {"function":"cost_read64"}
-  expected:u64 = const() {"value":3544423355619889237}
+  record_tag:u64 = const() {"value":3544423355619889237}
+  signed_tag:u64 = const() {"value":3544423372866932821}
+  expected:u64 = select(vs,signed_tag,record_tag)
   matched:bool = compare.eq(tag,expected)
   branch matched heights(v,vo,vw) malformed()
 block heights(h:readbuf,ho:mutbuf,hw:mutbuf)
@@ -49,7 +54,12 @@ block conditions(a:readbuf,ao:mutbuf,aw:mutbuf,ah:u64,ax:u64)
 block capacity(c:readbuf,co:mutbuf,cw_:mutbuf,ch:u64,cx:u64)
   olen:usize = buffer.len(co)
   wlen:usize = buffer.len(cw_)
-  extent:usize = const() {"value":747}
+  clen:usize = buffer.len(c)
+  signed_input:usize = const() {"value":288}
+  signed_c:bool = compare.eq(clen,signed_input)
+  record_output:usize = const() {"value":747}
+  signed_output:usize = const() {"value":128}
+  extent:usize = select(signed_c,signed_output,record_output)
   arena:usize = const() {"value":132256}
   enough_o:bool = compare.le(extent,olen)
   enough_w:bool = compare.le(arena,wlen)
@@ -101,7 +111,22 @@ block build(j:readbuf,jo:mutbuf,jw:mutbuf,jh:u64,jx:u64)
   hash_code:u32 = call(jw,p24) {"function":"sha256_arena"}
   hash_ok:u32 = const() {"value":32}
   hashed:bool = compare.eq(hash_code,hash_ok)
-  branch hashed publish(jo,jw,json_size,json_len) hash_bad()
+  branch hashed publish_mode(j,jo,jw,json_size,json_len) hash_bad()
+block publish_mode(pm:readbuf,po:mutbuf,pw:mutbuf,pn:usize,pl:u64)
+  plen:usize = buffer.len(pm)
+  signed_in:usize = const() {"value":288}
+  signed_m:bool = compare.eq(plen,signed_in)
+  branch signed_m handoff(pm,po,pw) publish(po,pw,pn,pl)
+block handoff(hi:readbuf,ho_:mutbuf,hw_:mutbuf)
+  packet_data_at:usize = const() {"value":192}
+  first:usize = const() {"value":0}
+  digest_at:usize = const() {"value":131136}
+  keys_and_sig:usize = const() {"value":96}
+  digest_width:usize = const() {"value":32}
+  _ = call(hi,ho_,packet_data_at,first,keys_and_sig) {"function":"read_loan_copy"}
+  _ = call(hw_,ho_,digest_at,keys_and_sig,digest_width) {"function":"loan_copy"}
+  handoff_ok:u32 = const() {"value":0}
+  ret(handoff_ok)
 block publish(out:mutbuf,work:mutbuf,size_p:usize,len_u:u64)
   start_p:usize = const() {"value":0}
   len_width:usize = const() {"value":8}
@@ -456,4 +481,23 @@ block entry(w:mutbuf,p:usize)
   width_0:usize = const() {"value":8}
   p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
   ret(p_0)
+end
+
+fn read_loan_copy(src:readbuf,dst:mutbuf,off:usize,out:usize,n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,off:usize,out:usize,n:usize)
+  zero:usize = const() {"value":0}
+  jump test(src,dst,off,out,n,zero)
+block test(s:readbuf,d:mutbuf,so:usize,do_:usize,ln:usize,k:usize)
+  more:bool = compare.lt(k,ln)
+  branch more step(s,d,so,do_,ln,k) finish()
+block step(ss:readbuf,ds:mutbuf,sos:usize,dos:usize,ls:usize,ks:usize)
+  from_at:usize = int.add.wrap(sos,ks)
+  dest_at:usize = int.add.wrap(dos,ks)
+  byt:u8 = buffer.load(ss,from_at)
+  _ = buffer.store(ds,dest_at,byt)
+  one_c:usize = const() {"value":1}
+  advance:usize = int.add.wrap(ks,one_c)
+  jump test(ss,ds,sos,dos,ls,advance)
+block finish()
+  ret()
 end

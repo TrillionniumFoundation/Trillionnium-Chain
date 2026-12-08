@@ -27,13 +27,28 @@ and capacity failures (102), malformed frame (100), and invalid domain
 (106) leave both mutable loans unchanged. An unexpected SHA failure (109)
 publishes no output. The input always remains unchanged.
 
+For the strict verifier handoff, change the magic to `UPSIGR01` and append
+the original raw 64-byte signature (exact extent 288). Output then
+requires only 128 bytes and contains the same signer encoded in the
+canonical record, the supplied signature, and the native-derived signing
+digest, in that order. The two magic/length combinations are not
+interchangeable. Extra output bytes remain unchanged in either mode.
+
 The same exact native canary body commitment feeds the corresponding
 native record kernel in both standard backends. The actual formal owner
 fixture signs and verifies all eight records. The tests change each
 typed record field individually (including a newly computed native body
 digest); both native signing transcripts match the corresponding original
 bytes, and the unchanged original signature refuses each altered
-transcript. No native signature verification, external signer/attempt
-pin, phase transition, durable authority or adoption is inferred.
+transcript. The strict Ed25519 qualification forwards the actual native
+handoff unchanged to the original native verifier, with no host digest
+or host verdict. It compares acceptance against the formal strict
+verifier, including valid signatures with unknown conditions or
+unpinned signing keys, a changed canary body, wrong attempt/key,
+altered signature, out-of-range scalar, and weak/noncanonical points.
+The original policy rejects an unpinned signer or unknown condition
+even when strict verification succeeds. This is a private value
+qualification, not an external signer/attempt pin, phase transition,
+durable authority, or adoption decision.
 
-    python3 -B -m unittest -v hia.tests.test_upgrade_canary_signing_record
+    python3 -B -m unittest -v hia.tests.test_upgrade_canary_signing_record hia.tests.test_upgrade_canary_signature_value

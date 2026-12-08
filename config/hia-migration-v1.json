@@ -5948,11 +5948,12 @@
     {
       "id": "model/upgrade-canary-signing-record",
       "node_integration_complete": false,
-      "scope": "Emit canonical canary owner receipt record and exact original signing-domain SHA-256 from typed fields, testing native body composition and original strict signature refusal for changed fields. No native signature verification, signer or attempt pin, receipt freshness, or adoption authority.",
+      "scope": "Emit canonical canary owner receipt record and exact original signing-domain SHA-256 from typed fields. Native signed handoff feeds unchanged signer, signature and native digest to the actual strict Ed25519 backend in qualification. Verify agreement with the original strict verifier including value changes, weak points and a valid unpinned signer. No signer or attempt pin, receipt freshness, or adoption authority.",
       "source": "hia/src/model/upgrade_canary_signing_record.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_upgrade_canary_signing_record.py"
+        "hia/tests/test_upgrade_canary_signing_record.py",
+        "hia/tests/test_upgrade_canary_signature_value.py"
       ]
     }
   ],
