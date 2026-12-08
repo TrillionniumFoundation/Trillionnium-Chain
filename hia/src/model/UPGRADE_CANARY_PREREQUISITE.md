@@ -41,3 +41,33 @@ receipt validation, real-use attestation, durable replay reservation,
 proposal, adoption, reward, or production authority at this boundary.
 
     python3 -B -m unittest -v hia.tests.test_upgrade_canary_prerequisite
+
+## Private disposition comparison
+
+The separate `UPCDSP01` mode retains all observation and prior-operation
+fields and appends the untouched 288-byte `UPSIGR01` signed receipt after the
+declared operation list. It reruns the canary observation time, frozen
+identity, rational-domain and supplied replay checks before computing a
+disposition. The signed frame is structurally tagged and its four condition
+codes and reserved bytes are validated. It does not accept a caller boolean
+claiming that the receipt is qualified. With structurally valid inputs the
+one-byte result is, in the original priority order:
+
+1. Stale parent.
+2. Unqualified owner conditions or producer and consumer share control.
+3. No measured benefit or a safety failure.
+4. Conditional canary observation.
+
+Malformed signed condition bytes return 112 and leave both loans unchanged.
+The original `UPCAN001` prerequisite format and its three bits are unchanged.
+
+The fixture consumes a disposition only after the actual native body and
+signing bytes, strict Ed25519, and receipt-binding check agree for the same
+signed frame. An invalid signature never becomes a successful disposition,
+even on a stale parent. Prior-operation replay and malformed observation
+identity/time retain their original ordering before a signature error. The
+classifier alone does not authenticate the receipt or its relation to the
+observation. Neither path admits an owner receipt, consumes a replay token,
+writes an event, changes status, or approves adoption or rewards.
+
+    python3 -B -m unittest -v hia.tests.test_upgrade_canary_disposition

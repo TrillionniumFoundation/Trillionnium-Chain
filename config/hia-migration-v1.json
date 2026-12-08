@@ -5950,11 +5950,12 @@
     {
       "id": "model/upgrade-canary-prerequisite",
       "node_integration_complete": false,
-      "scope": "Compare private canary timing, frozen identity, exact gain, declared use and safety, and supplied operation replay against the pinned original policy. Report independent parent, control and benefit facts without authenticating receipts or history or conferring eligibility, adoption or rewards.",
+      "scope": "Compare private canary timing, frozen identity, exact gain, declared use and safety, and supplied operation replay against the pinned original policy. A separate fixture disposition frame consumes the actual signed condition bytes and implements stale parent, owner/control, benefit/safety, then conditional observation ordering after the verified-value pipeline. No history ownership, phase change, adoption, or rewards.",
       "source": "hia/src/model/upgrade_canary_prerequisite.hepta",
       "state": "native-kernel-implemented",
       "tests": [
-        "hia/tests/test_upgrade_canary_prerequisite.py"
+        "hia/tests/test_upgrade_canary_prerequisite.py",
+        "hia/tests/test_upgrade_canary_disposition.py"
       ]
     },
     {

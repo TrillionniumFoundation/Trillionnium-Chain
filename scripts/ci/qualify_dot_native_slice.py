@@ -71,6 +71,7 @@ SUITES = {
         "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
     ),
     "model": (
+        "test_upgrade_canary_disposition.UpgradeCanaryDispositionTests.test_signed_original_canary_decision_order_without_state_authority",
         "test_upgrade_canary_receipt_binding.UpgradeCanaryReceiptBindingTests.test_original_private_receipt_alignment_after_native_strict_ed25519",
         "test_upgrade_canary_signature_value.UpgradeCanarySignatureValueTests.test_native_signer_signature_digest_handoff_to_strict_verifier",
         "test_upgrade_canary_signing_record.UpgradeCanarySigningRecordTests.test_original_signing_record_and_digest_from_native_canary_body",
