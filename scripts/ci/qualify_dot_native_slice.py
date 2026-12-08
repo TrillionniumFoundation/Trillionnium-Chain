@@ -42,6 +42,7 @@ SUITES = {
         "test_state_import_sqlite_checked_write.StateImportSqliteCheckedWrite.test_original_all_write_modes_retain_checked_path_and_transaction_behavior",
     ),
     "worker": (
+        "test_worker_pipe_collection_round.WorkerPipeCollectionRoundTests.test_native_order_shared_accounting_and_wait_followup",
         "test_worker_pipe_drain_quantum.WorkerPipeDrainQuantumTests.test_matches_original_drain_on_real_pipes_and_bounded_read_outcomes",
     ),
     "node": (

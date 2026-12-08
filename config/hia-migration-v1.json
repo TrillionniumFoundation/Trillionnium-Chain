@@ -5785,6 +5785,17 @@
         "hia/tests/rust_worker_pipe_drain_quantum.rs",
         "hia/tests/test_worker_pipe_drain_quantum.py"
       ]
+    },
+    {
+      "id": "worker-agent/pipe-collection-round",
+      "node_integration_complete": false,
+      "scope": "Native two-stream ordered drain and terminal-decision policy under a shared output budget, compared to retained Rust on bounded fixture outcomes and actual isolated child stdout/stderr. Host still owns byte I/O, wait, deadlines, process identity and production authority.",
+      "source": "hia/src/worker_agent/pipe_collection_round.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/rust_worker_pipe_collection_round.rs",
+        "hia/tests/test_worker_pipe_collection_round.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5881,7 +5892,8 @@
         "worker-agent/audit-reputation-projection",
         "worker-agent/audit-select",
         "worker-agent/audit-report",
-        "worker-agent/pipe-drain-quantum"
+        "worker-agent/pipe-drain-quantum",
+        "worker-agent/pipe-collection-round"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",
