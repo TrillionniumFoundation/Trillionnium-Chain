@@ -40959,6 +40959,29 @@
           "load32"
         ]
       }
+    ],
+    "platform/generation_sqlite_custody_v2/wal_restart.hepta": [
+      {
+        "source": "platform/generation_sqlite_custody_v2/sidecars.hepta",
+        "functions": [
+          "triad",
+          "different"
+        ]
+      },
+      {
+        "source": "platform/generation_sqlite_custody_v2/handoff.hepta",
+        "functions": [
+          "equal_words",
+          "read_be64"
+        ]
+      },
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "load64",
+          "load32"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

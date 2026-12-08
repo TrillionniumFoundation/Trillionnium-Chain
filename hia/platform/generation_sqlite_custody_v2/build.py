@@ -45,7 +45,7 @@ def build(dependency, output):
     observed = {line.split()[-1] for line in run([tools[1], "-D", "--defined-only", output]).decode().splitlines()}
     need(observed == {"trnm_custody_" + name for name in (
         "sourceid", "compileoption", "new", "db_open", "db_close", "sample", "free",
-        "hold_sidecars", "sample_sidecars", "read_head", "end_read", "read_wal_mark")},
+        "hold_sidecars", "sample_sidecars", "read_head", "end_read", "read_wal_mark", "read_wal_header")},
         "Unexpected observer artifact export")
     environment_fence(os.environ)
     need(before == {p: identity(p) for p in inputs}, "Custody artifact input changed")

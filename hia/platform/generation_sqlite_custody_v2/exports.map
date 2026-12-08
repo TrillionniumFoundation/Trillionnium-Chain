@@ -4,5 +4,6 @@
             trnm_custody_sample; trnm_custody_free;
             trnm_custody_hold_sidecars; trnm_custody_sample_sidecars;
             trnm_custody_read_head; trnm_custody_end_read; trnm_custody_read_wal_mark;
+            trnm_custody_read_wal_header;
     local: *;
 };

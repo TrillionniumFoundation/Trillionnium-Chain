@@ -8959,12 +8959,13 @@
       "id": "service-settlement/generation-sqlite-custody-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native equality of independently observed dev/inode among actual held SQLite main, WAL, and SHM descriptors, retained no-follow OS anchors and current names. Main observation spans real close/open; sidecars are sampled only during a live read transaction. Observes actual snapshot stability across one unchanged Rust append and exact head advancement after an actual read COMMIT, close and reopen; also contrasts actual bundled SQLite partial versus complete passive checkpoint while a historical read mark is physically held and after its release. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
+      "scope": "Native equality of independently observed dev/inode among actual held SQLite main, WAL, and SHM descriptors, retained no-follow OS anchors and current names. Main observation spans real close/open; sidecars are sampled only during a live read transaction. Observes actual snapshot stability across one unchanged Rust append and exact head advancement after an actual read COMMIT, close and reopen; also contrasts actual bundled SQLite partial versus complete passive checkpoint while a historical read mark is physically held and after its release. Distinguishes actual RESTART return from the later original write that changes the same physical WAL header generation. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
       "sources": [
         "hia/platform/generation_sqlite_custody_v2/custody.hepta",
         "hia/platform/generation_sqlite_custody_v2/sidecars.hepta",
         "hia/platform/generation_sqlite_custody_v2/handoff.hepta",
-        "hia/platform/generation_sqlite_custody_v2/wal_checkpoint.hepta"
+        "hia/platform/generation_sqlite_custody_v2/wal_checkpoint.hepta",
+        "hia/platform/generation_sqlite_custody_v2/wal_restart.hepta"
       ],
       "tests": [
         "hia/platform/generation_sqlite_custody_v2/build.py",
@@ -8972,6 +8973,7 @@
         "hia/tests/test_settlement_generation_sqlite_sidecar_custody.py",
         "hia/tests/test_settlement_generation_sqlite_read_handoff.py",
         "hia/tests/test_settlement_generation_sqlite_wal_checkpoint.py",
+        "hia/tests/test_settlement_generation_sqlite_wal_restart.py",
         "hia/tests/rust_generation_restart_epoch_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_restart_epoch.py"
       ]
