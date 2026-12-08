@@ -1,0 +1,145 @@
+{
+  "profile": "signed-dual-research-source-byte-manifest-v1",
+  "base_commit": "68b9154d8453d595886419862410b368f656ec36",
+  "source_scope": "changed/new source, fixtures, formal note and existing correspondence; not full dependency closure",
+  "files": [
+    {
+      "path": "config/pon/pq-corpus-current-source-v2.json",
+      "bytes": 37015,
+      "sha256": "6f502344d59df0b73acdadad2f72e0e040ae55029b4da6436664ae7a61b7aaca",
+      "git_blob": "230f93f0811d7e379baa447cf7795d36db01b89b"
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1312608,
+      "sha256": "30bdcbacd0d72d66d60dea56a6460fa0023da4b33795d684d9894f9f47fe21d9",
+      "git_blob": "22efc3993af17558a20e77abcf5f6d3b8164575c"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/SIGNED_DUAL_KNOWN_DOMAIN_V1.md",
+      "bytes": 11252,
+      "sha256": "a31a6dc55793ad552ae675271841ce3d5bb504fea0cd1a3a44e963afb7162ce5",
+      "git_blob": "ad40938f39a2d76b7e8c9ff0fe2b0c3920fbc7b6"
+    },
+    {
+      "path": "scripts/ci/pq_corpus_current_v2.py",
+      "bytes": 19706,
+      "sha256": "1533b2e2a4f6454bd5c4b0f4110a0715e03b1bdada0c5812022f0116200dfb7c",
+      "git_blob": "3808b0028e0bee9258d9e491f6f61d8036276d7f"
+    },
+    {
+      "path": "scripts/dev_hepta_head_owned.py",
+      "bytes": 27763,
+      "sha256": "f4121b806972c0a1666d49d93840f276e3126dd66caf21c6bf7b5bee1df7c5da",
+      "git_blob": "eead38328293c3a3e755c2e578bd7c8f55488c6d"
+    },
+    {
+      "path": "scripts/test_dev_hepta_head_owned.py",
+      "bytes": 9330,
+      "sha256": "9c35c6a9e8b9960e2a16db058e235947b219be056633f18d39c74395e9aae177",
+      "git_blob": "2b34e97fc644b14facd2931ab7d67ea2eb0e4b7b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_cell_head_replay.rs",
+      "bytes": 1269,
+      "sha256": "8bd653048110550072c41ac304fcdcdf13d54ebdb208fd3a3879557ce380cc5c",
+      "git_blob": "ead21c430edb9f259825c34ba8b0afc4b66bc423"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+      "bytes": 2180,
+      "sha256": "0b9eb32710e555ee30d586032ced824e610471aaab6c7f24f233b5f0bfe35563",
+      "git_blob": "7bc2f1db568bc64543456f7f0d166ff61a9188c6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+      "bytes": 729,
+      "sha256": "8e14e48864cee22d3ddd8bffd16b95bfce97cdd66082ba01625acd9c5f7a390f",
+      "git_blob": "cef1780bef7bd85b4aac8a233d43c9071cd6a70d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs",
+      "bytes": 1493,
+      "sha256": "14c2a0d1cb4516fbdc366acc50a3dcc0d1384f3c93cbf025779c97bf1eb74baa",
+      "git_blob": "803631864d4ccdc9c4b298a3083e8e3ed311a8e2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual_tests.rs",
+      "bytes": 6972,
+      "sha256": "d76d516f178551ffcc30fbe219846efd131470d21d2d117506caf87a6bb4d526",
+      "git_blob": "0b2d4f6e51b1cf282198dff78c905b20db2ff0c0"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "bytes": 16754,
+      "sha256": "c382ffd0a352c5bdd2c9db6acbf9fb44c772efef93f0da1716124de357d130b4",
+      "git_blob": "45226fb34f9bd924bd5c33c8cd839ed6b35661cb"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "bytes": 19890,
+      "sha256": "a1a9f18c3c81cdc53c39aa44c655b0f02bc49052a7d270d17d0552dc860b8d00",
+      "git_blob": "c97bbe9116345115cf6231d5660b76981793e14f"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/EXACT_SIGNED_IDENTITY_ABI.json",
+      "bytes": 1157,
+      "sha256": "a42cdd4da5c234b02ca64b8501222492b7eedcc76bc9f266e3d1597858e3db56",
+      "git_blob": "357c346877cae28baca33786136d67e6fa15d8a3"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/PROVENANCE.json",
+      "bytes": 2220,
+      "sha256": "d01ca1eba7c48cfc2b939027123edd29407c24481db9f0b3d46633bdf3620d44",
+      "git_blob": "15b682ad3a44d91baa8093fd1b6d2dc645558e8c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/RUNTIME_SOURCE_IDENTITY.json",
+      "bytes": 776,
+      "sha256": "55b4ef3c6bc50788d399d0bad0f3d227a0d540020a628f8468b94cbff1ecb895",
+      "git_blob": "f6b5c5f9a3712a5c5383f6067a2574070a9290c4"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/TESTED_SOURCE_01_MANIFEST.json",
+      "bytes": 6556,
+      "sha256": "621bd7be0fd49f35a40a90ece6e6351cac1c5213abb4a5af1f40bf0278cfc05d",
+      "git_blob": "c7caca4ad15c0c7bf9eac937ce033eb73eaeb628"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/all-exposed-domain.json",
+      "bytes": 23318,
+      "sha256": "aa34e66422f222c6372311e83fd37e18a6f309ac7f2221fce9c10754e76274ae",
+      "git_blob": "9afa6405994c52a59027bf041b618866d047f34a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/candidate-artifact.json",
+      "bytes": 1046,
+      "sha256": "df4073304bc15d456997e6305aa9eb300cc5a9ab4dee357259323b04a70d4765",
+      "git_blob": "87ef693ecd86c6738ed59551db8df9cdec404696"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/parent-artifact.json",
+      "bytes": 1046,
+      "sha256": "2f9994d995a81079a885af40dc1e315b50b62d537ea0e5c0be1c5ee9254c8742",
+      "git_blob": "9fa134ba380c6e808af31767fcc019c352a7d0d8"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/replay-contract.json",
+      "bytes": 2080,
+      "sha256": "8f01d3298f6908d4a77076c97c92e1315934d2414ac64b231ceb1802ef257bd1",
+      "git_blob": "0266a1983b0f7e5a67dc33f16460b8a14832a932"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/upstream_source/cell_head_dual_identity.rs.txt",
+      "bytes": 5562,
+      "sha256": "4769f9e4f7ae50d874ec81619205c3f8c40bc290936b91837d40686e62b089f4",
+      "git_blob": "7f9e95da095a4999b820485291258716e3fb4d59"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/upstream_source/cell_head_dual_update_binding.rs.txt",
+      "bytes": 3701,
+      "sha256": "9dd9eae48630045adca693f323dc50e6f996cfe9c7fd8d6072e75a22bd0aa3b3",
+      "git_blob": "c8820491c6b7d49bee858b146e6a5f7af3d89831"
+    }
+  ]
+}

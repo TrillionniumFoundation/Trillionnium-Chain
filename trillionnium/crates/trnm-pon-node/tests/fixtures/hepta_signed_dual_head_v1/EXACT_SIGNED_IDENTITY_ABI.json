@@ -1,0 +1,23 @@
+{
+  "profile": "cell-head-dual-signed-identity-q24-v1",
+  "recipe": "owner-supplied-signed-q24-identity-features-v1",
+  "encoder_digest": "0b83009175f959aea768ed9debe2246a6d6b644275b745ec6889d39e02ce40fb",
+  "source_profile_digest": "0b1c64099def8fa686fdfd502f407026b3b6d5aa327ae14fd71a51bff2d3f7d1",
+  "input_width": 10,
+  "candidate_ids": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "abi_hex": "68657074612e63656c6c2d686561642d6475616c2d6964656e746974792e666561747572652d73706163652e76310063656c6c2d686561642d6475616c2d7369676e65642d6964656e746974792d7132342d7631006f776e65722d737570706c6965642d7369676e65642d7132342d6964656e746974792d66656174757265732d7631000b1c64099def8fa686fdfd502f407026b3b6d5aa327ae14fd71a51bff2d3f7d10a00000000000000",
+  "generation_bound_recipes": {
+    "1": "f2c0ee5b5dbbdff42e093450b5674f6f4eb4b84a7a6d388527be6030defa5381",
+    "2": "50166e980f6535addd4f22d9617ac9bb7b142ac5be24ae1bb692b35a1dd92f7a"
+  },
+  "frozen_dual_action_source": "identity_source/cell_head_dual_identity.rs",
+  "binding_source": "identity_source/cell_head_dual_update_binding.rs",
+  "old_unsigned_activation_profile_compatible": false
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/bin/git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/home/qq/work/chain-owner-paired-7846-20261208/source",
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_ns": 106979925,
+  "log": "whitespace.log",
+  "executed": true,
+  "process_exit_code": 0
+}

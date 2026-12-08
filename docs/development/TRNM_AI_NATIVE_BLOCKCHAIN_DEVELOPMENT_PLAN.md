@@ -17710,3 +17710,37 @@ Continue #1082 at a1ec973d8be0927f2ad3ee877074f67cc8e27770. Move initial unchoke
 The [native choke evidence](../../evidence/bep52-choke-progress-20261208-7846/README.md) retains the identical final 19-test comparison: 17 pass / 2 fail on original production bytes, 19 pass on final bytes. The first limited passing candidate's later metadata-timer failure is retained. Seven window tests overlap that group by one; strict package all-targets Clippy, workspace formatting and locked/offline 26-package metadata pass. Initial sparse-input compile/format failures remain visible. This round does not claim the full 977-library-test suite.
 
 The [local service proof](../../formal/pon-nakamoto-v1/BEP52_CHOKE_SERVICE_SUBOBLIGATION_V1.md) closes the specific post-metadata choke scheduling and episode-deadline conditions. Serial admission, synchronous storage/hash work, source availability, WAN delivery and complete consensus readiness remain separate premises. Refresh only current-source correspondence for changed files, and preserve frozen PQ V1 inputs and all 13 joint-consensus OPEN/HOLD obligations.
+
+## 2026-12-08: replay the actual signed-dual owner successor without future-use claims
+
+Continue the choke-service candidate at 68b9154d8453d595886419862410b368f656ec36.
+Add an explicitly named signed-dual pair profile for the producer's separate
+signed Q24 identity ABI and exact eleven-field binding tuple. Keep the older
+unsigned profile, canonical bytes, consecutive generation, frozen auxiliary
+rows, bounded integer arithmetic and process/retained-panel owners unchanged.
+The Python process adapter admits only the two explicit pair namespaces; it
+continues rejecting labels, authority fields and unknown profiles.
+
+The [actual fixed-owner evidence](../../evidence/signed-dual-owner-pair-20261208-7846/README.md)
+retains the original parent and child bytes, all fifteen exposed input states,
+native logits and real guarded process output: 10/15 to 15/15, with five action
+gains, ten NoGain and zero negative rows. A real retained-panel attempt refuses
+known future overlap without creating a panel; repeated effective input refuses
+despite a distinct request ID; cold success and failed Running histories cannot
+relaunch a computation. The adapter test is retained as eight pass / one error
+before the fix and nine pass after it; 45 native tests pass with one child-only
+entry invoked by its parent process-exit test. Strict all-target Clippy,
+workspace formatting and the unchanged locked 26-package graph pass.
+
+The [finite-domain proof](../../formal/pon-nakamoto-v1/SIGNED_DUAL_KNOWN_DOMAIN_V1.md)
+establishes conditional pointwise nonregression only on this fully exposed
+abstraction. State classification is not complete episode utility. Original
+training/teacher cost and a retired-unobserved launch cost remain missing.
+The final owned child costs 0.419580 CPU seconds and 0.644470194 wall seconds;
+the six outer CLI commands total 33.593210 child CPU seconds and 34.667687869
+wall seconds and are not replaced by that nested child scope. Preserve old
+ABI, hardlink and adapter failures, raw observations, unknown status and every
+cost. M12 remains unsettled, Evaluation permission is false, and no independent
+future holdout or useful-work authorization is invented. The new example
+family has its own source-byte manifest; rebind only the existing declared
+plan correspondence, preserve frozen PQ inputs and all thirteen consensus HOLDs.

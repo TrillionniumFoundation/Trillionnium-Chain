@@ -132,6 +132,57 @@ class Admission(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "DIGEST_ARRAY"):
             head.digest_array(value, self.owned)
 
+    def signed_dual_inputs(self):
+        fixture = FIXTURE.with_name("hepta_signed_dual_head_v1")
+        inputs = {
+            "pair": (fixture / "replay-contract.json").read_bytes(),
+            "parent": (fixture / "parent-artifact.json").read_bytes(),
+            "candidate": (fixture / "candidate-artifact.json").read_bytes(),
+        }
+        pair = json.loads(inputs["pair"])
+        ids = [row["request_id"] for row in pair["rows"]]
+        # A wire partition is not a claim of unexposed future inputs.
+        worker = {"profile": "trnm-hepta-head-panel-input-v1",
+                  "pair_contract_sha256": list(hashlib.sha256(inputs["pair"]).digest()),
+                  "panels": [{"panel": "future", "request_ids": ids[:1]},
+                             {"panel": "retention", "request_ids": ids[1:]}]}
+        inputs["worker"] = self.owned.canonical(worker)
+        return inputs
+
+    def test_explicit_signed_dual_wire_preserves_actual_artifacts_and_schedule(self):
+        inputs = self.signed_dual_inputs()
+        original = dict(inputs)
+        worker, pair, parent, candidate, schedule = head.no_label_shapes(inputs, self.owned)
+        self.assertEqual(pair["profile"], "trnm-hepta-cell-head-signed-dual-pair-replay-v1")
+        self.assertEqual((parent["generation"], candidate["generation"]), (1, 2))
+        self.assertEqual(len(schedule), 15)
+        self.assertEqual(inputs, original)
+        self.assertEqual(worker["pair_contract_sha256"],
+                         list(hashlib.sha256(inputs["pair"]).digest()))
+        # Shape admission grants no ownership, Evaluation, or useful-work authority.
+        self.assertFalse(any(head.NO_AUTHORITY.values()))
+
+    def test_signed_dual_unknown_profile_and_label_authority_fields_stay_refused(self):
+        original = self.signed_dual_inputs()
+        for profile in ("trnm-hepta-cell-head-signed-dual-pair-replay-v2", {}, True):
+            altered = dict(original)
+            pair = json.loads(altered["pair"])
+            pair["profile"] = profile
+            altered["pair"] = self.owned.canonical(pair)
+            worker = json.loads(altered["worker"])
+            worker["pair_contract_sha256"] = list(hashlib.sha256(altered["pair"]).digest())
+            altered["worker"] = self.owned.canonical(worker)
+            with self.subTest(profile=profile), self.assertRaisesRegex(ValueError, "PAIR_FIELDS"):
+                head.no_label_shapes(altered, self.owned)
+        for role in ("worker", "pair", "parent", "candidate"):
+            for key, value in (("labels", ["D"]), ("evaluation_purpose_authorized", True)):
+                altered = dict(original)
+                data = json.loads(altered[role])
+                data[key] = value
+                altered[role] = self.owned.canonical(data)
+                with self.subTest(role=role, key=key), self.assertRaises(ValueError):
+                    head.no_label_shapes(altered, self.owned)
+
 
 if __name__ == "__main__":
     unittest.main()

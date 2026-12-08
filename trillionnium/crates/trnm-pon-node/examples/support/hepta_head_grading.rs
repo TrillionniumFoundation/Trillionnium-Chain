@@ -366,12 +366,13 @@ pub fn evaluate_panel(
         parent_raw,
         candidate_raw,
     )?;
+    let expected_report_profile = pair.result_profile();
     let identity = panel_identity(admitted, retained_request_sha256, pair.metadata())?;
     // Only serialization of the opaque, freshly computed core result enters
     // this projection. No externally supplied prediction JSON is accepted.
     let report: NativeReport = serde_json::from_value(serde_json::to_value(pair.evaluate()?)?)?;
     ensure(
-        report.profile == "trnm-hepta-cell-head-pair-replay-v1/result"
+        report.profile == expected_report_profile
             && report.contract_sha256 == identity.pair.pair_contract_sha256
             && report.parent_sha256 == identity.pair.parent_sha256
             && report.candidate_sha256 == identity.pair.candidate_sha256

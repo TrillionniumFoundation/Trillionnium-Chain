@@ -1,0 +1,33 @@
+{
+  "profile": "actual-native-signed-dual-build-v1",
+  "base_commit": "68b9154d8453d595886419862410b368f656ec36",
+  "binary_path": "/home/qq/work/chain-owner-paired-7846-20261208/target/debug/examples/hepta_head_owned_target",
+  "sha256": "1f065a3ef7d385ac872755c36d75d2a2e7ba0a1c31d5ddb39619ff93cf5d2a38",
+  "bytes": 219643832,
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+      "sha256": "c382ffd0a352c5bdd2c9db6acbf9fb44c772efef93f0da1716124de357d130b4"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+      "sha256": "a1a9f18c3c81cdc53c39aa44c655b0f02bc49052a7d270d17d0552dc860b8d00"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs",
+      "sha256": "14c2a0d1cb4516fbdc366acc50a3dcc0d1384f3c93cbf025779c97bf1eb74baa"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual_tests.rs",
+      "sha256": "d76d516f178551ffcc30fbe219846efd131470d21d2d117506caf87a6bb4d526"
+    },
+    {
+      "path": "scripts/dev_hepta_head_owned.py",
+      "sha256": "f4121b806972c0a1666d49d93840f276e3126dd66caf21c6bf7b5bee1df7c5da"
+    },
+    {
+      "path": "scripts/test_dev_hepta_head_owned.py",
+      "sha256": "9c35c6a9e8b9960e2a16db058e235947b219be056633f18d39c74395e9aae177"
+    }
+  ]
+}

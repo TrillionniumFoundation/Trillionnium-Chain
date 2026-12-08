@@ -1,0 +1,35 @@
+{
+  "profile": "signed-dual-known-domain-finite-recount-v1",
+  "declared_abstract_domain_size": 15,
+  "exact_original_logit_rows": 15,
+  "parent_correct": 10,
+  "candidate_correct": 15,
+  "gain_request_ids": [
+    "typed-next:3",
+    "typed-next:5",
+    "typed-next:11",
+    "typed-next:12",
+    "typed-next:14"
+  ],
+  "NoGain_request_ids": [
+    "typed-next:0",
+    "typed-next:1",
+    "typed-next:2",
+    "typed-next:4",
+    "typed-next:6",
+    "typed-next:7",
+    "typed-next:8",
+    "typed-next:9",
+    "typed-next:10",
+    "typed-next:13"
+  ],
+  "negative_request_ids": [],
+  "accuracy_gain_for_any_distribution_supported_here": "sum(pi(x) for x in gain states)",
+  "observed_owned_child_cpu_ns": 419580000,
+  "observed_owned_child_wall_ns": 644470194,
+  "observed_outer_command_wall_ns_sum": 34667687869,
+  "observed_outer_children_cpu_seconds_sum": 33.593210000000006,
+  "full_task_cost_complete": false,
+  "future_generalization_proved": false,
+  "useful_work_reward_authorized": false
+}
