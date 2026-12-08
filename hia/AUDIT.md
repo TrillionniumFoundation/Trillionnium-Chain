@@ -1,5 +1,37 @@
 # Current HIA rewrite audit
 
+## 2026-12-07 complete original value-method continuation
+
+The continuation from `4540befa36f45428256c844a6a3b4ab110abaa53`
+adds complete raw-adapter integer-linear verification, ordered ILM3 candidate
+reconstruction, and the original Relay signing-message/hash/type value methods.
+The three module guides specify their exact inputs, outputs, original rejection
+order and caller-trust limits. No original Rust runtime source is replaced or
+removed by this increment.
+
+Development qualification uses the pinned Hepta `f33d8da316de8fdf27b504371f1a5310997ff548`
+and the reproduced native compiler SHA-256
+`87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54`.
+Both native backends compare with actual unchanged original Cargo libraries.
+The integer verifier checks all 771 output coordinates and the complete report;
+the model path compares the native candidate with the original public builder's
+content identity; Relay tests invoke the actual original public methods.
+Independent review additionally compared 361 corrupted/truncated verifier inputs
+through both native backends with the actual original verifier without mismatch.
+
+The complete source collector now includes the entire original verification
+crate and all three new ABI guides. Relay methods belong to the existing
+crypto-types CI partition, whose original library build is mandatory. Inventory
+counts are 520 kernels, 146 foundations and 884 HIA sources, with zero accepted
+package retirements. The original nine system-level gates remain OPEN.
+
+Initial local setup attempts failed because sparse checkout omitted retained
+compiler/fixture inputs and the initial interrupted archive fetch exhausted the
+workspace disk. The exact missing tracked inputs were fetched and only this
+session's cancelled clone/temporary pack was removed. Those setup refusals are
+not native passes. Earlier failures and all original budgets remain unchanged.
+
+
 ## Decision and scope
 
 The complete HIA-native replacement is **IN PROGRESS**. Run

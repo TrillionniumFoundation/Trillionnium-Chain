@@ -239,6 +239,13 @@ class ComponentPartitions(unittest.TestCase):
             "trillionnium/crates/trnm-data-availability/src/cell.rs",
             "trillionnium/crates/trnm-executor/src/env_config.rs",
             "trillionnium/crates/trnm-executor/src/lib.rs",
+            "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+            "trillionnium/crates/trnm-verification-profiles/src/exact_integer_linear_v1.rs",
+            "trillionnium/crates/trnm-mvcc-fee/src/model_evolution_v5.rs",
+            "trillionnium/crates/trnm-types/src/relay.rs",
+            "hia/src/verification/INTEGER_LINEAR_VERIFY.md",
+            "hia/src/state/INTEGER_EVOLUTION_DERIVE.md",
+            "hia/src/types/RELAY_AUTH_VALUES.md",
         ):
             with self.subTest(name=name):
                 expected = hashlib.sha256((ci.qualify.ROOT / name).read_bytes()).hexdigest()

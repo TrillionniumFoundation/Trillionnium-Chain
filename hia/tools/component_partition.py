@@ -18,7 +18,7 @@ ML_DSA_MODULES = ("hia.tests.test_ml_dsa.", "hia.tests.test_ml_dsa_qualification
 CRYPTO_TYPES_MODULES = tuple("hia.tests." + name + "." for name in (
     "test_crypto", "test_ed25519", "test_ed25519_adversarial",
     "test_sha512", "test_sha512_stream", "test_request_status",
-    "test_transfer", "test_transcript", "test_keccak", "test_ml_dsa_poly",
+    "test_transfer", "test_transcript", "test_relay_auth_values", "test_keccak", "test_ml_dsa_poly",
 ))
 SCHEMA = "trnm.hia.component-test-partition.v5"
 LEGACY_PLAN = "legacy-six-v1"

@@ -57,3 +57,6 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 /evidence/pon-problem-one-20261108/metering/fixed_packet_identity_probe.py -text -whitespace
 /evidence/pon-problem-one-20261108/metering/metering-final.diff -text -whitespace
 /evidence/pon-problem-one-20261108/validation/native/pon-work-retained.stdout -text -whitespace
+
+# Preserve the original process-output bytes for the native value ports.
+/hia/qualification/native-value-ports-20261207/*.log.txt -text -whitespace

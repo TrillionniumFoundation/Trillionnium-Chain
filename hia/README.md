@@ -11,6 +11,28 @@ sets the migration sequence. The [migration inventory](../config/hia-migration-v
 accounts for every original package and native source. The [audit](AUDIT.md)
 retains source-specific findings, failures and remaining obligations.
 
+## Complete verification and model value methods, 2026-12-07
+
+Three additional native components now execute actual original operations:
+
+- The [integer-linear verifier](src/verification/INTEGER_LINEAR_VERIFY.md)
+  parses the complete canonical adapter, computes every `3 × 257` BA coordinate
+  for ranks 1–8, and derives the original artifact and function fingerprints.
+- The [integer model derivation](src/state/INTEGER_EVOLUTION_DERIVE.md)
+  validates the original ILF3 and ILM3 bytes, checks every low-rank operation,
+  and publishes the complete 7,758-byte model only after all checks succeed.
+  The original public `build_witness` supplies the independent comparison.
+- The [Relay value methods](src/types/RELAY_AUTH_VALUES.md) preserve both
+  original signing-message grammars, full unsigned integer widths, SHA-256
+  payload hashes and the exact original message-kind predicates.
+
+Each component executes through the pinned self-hosted compiler and the direct
+machine emitter, with the actual unchanged locked Rust libraries as oracles.
+The migration inventory now accounts for 520 kernels, 146 foundations and 884
+HIA sources. These value computations do not confer private Node authority,
+authenticated parent custody, signature verification or production activation.
+All 26 original packages remain and all nine whole-project gates remain open.
+
 ## Current continuation
 
 This continuation extends published `76381079bfc121a3a178dab8dab71e5290289169`.

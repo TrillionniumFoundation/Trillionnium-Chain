@@ -40681,6 +40681,116 @@
           "load64"
         ]
       }
+    ],
+    "src/verification/integer_linear_verify.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/release_bundle/artifact_header.hepta",
+        "functions": [
+          "rac_copy",
+          "rac_read_le",
+          "rac_write_be"
+        ]
+      },
+      {
+        "source": "src/verification/integer_linear_context.hepta",
+        "functions": [
+          "il_template",
+          "il_family",
+          "il_fill",
+          "il_hex",
+          "il_pair",
+          "il_unhex",
+          "il_compare_template"
+        ]
+      },
+      {
+        "source": "src/verification/integer_linear_normal.hepta",
+        "functions": [
+          "iln_divisor"
+        ]
+      }
+    ],
+    "src/state/integer_evolution_derive.hepta": [
+      {
+        "source": "src/protocol/ilf3.hepta",
+        "functions": [
+          "validate_ilf3",
+          "ilf3_coefficients"
+        ]
+      },
+      {
+        "source": "src/state/integer_model_codec.hepta",
+        "functions": [
+          "im_decode_at",
+          "im_graph",
+          "im_same_digest",
+          "im_coeffs"
+        ]
+      },
+      {
+        "source": "src/release_bundle/artifact_header.hepta",
+        "functions": [
+          "rac_read_le",
+          "rac_copy"
+        ]
+      }
+    ],
+    "src/types/relay_auth_values.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_read",
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/bench/text.hepta",
+        "functions": [
+          "bt_u64",
+          "bt_u128"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_init",
+          "tr_sha_update_full",
+          "tr_sha_update_limit",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_compress",
+          "tr_sha_rotr"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

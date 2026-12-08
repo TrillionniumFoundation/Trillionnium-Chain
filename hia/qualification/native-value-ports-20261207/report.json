@@ -1,0 +1,107 @@
+{
+  "schema": "trnm.hia.native-value-ports-development.v1",
+  "observed_at_utc": "2026-12-08T04:33:06.303824+00:00",
+  "baseline_commit": "4540befa36f45428256c844a6a3b4ab110abaa53",
+  "original_rust_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "native_tests": {
+    "passed": 19,
+    "failed": 0,
+    "seconds": 34.294,
+    "backends": [
+      "direct",
+      "selfhost"
+    ],
+    "original_libraries_unchanged": true,
+    "model_original_cases": 194
+  },
+  "source_integrity_tests": {
+    "passed": 57,
+    "failed": 0
+  },
+  "original_tests_before_batch": {
+    "trnm-types": 214,
+    "trnm-verification-profiles": 5
+  },
+  "independent_integer_verifier_review": {
+    "inputs": 361,
+    "native_calls": 722,
+    "mismatches": 0,
+    "kind": "separate_development_observation"
+  },
+  "workspace_clippy": {
+    "exit_code": 0,
+    "all_targets": true,
+    "all_features": true,
+    "deny_warnings": true,
+    "build_script_warning": "SQLite boundary remains UNQUALIFIED because Cargo supplied nonabsolute RUSTC; Clippy success does not qualify that boundary"
+  },
+  "workspace_format": {
+    "exit_code": 0
+  },
+  "candidate_sources": {
+    "config/hia-migration-v1.json": "40a82aa2ae67568cb68ebf74f70b01f59dfacd6a2f3b1793935f0ffccbb61be1",
+    "hia/AUDIT.md": "0f15a846b2ef49cce445e14af584704680356b94af6897e6b4b1df6f2c7ced21",
+    "hia/README.md": "cc59f77e7a03620d0b9391f9eda77856eabe3106c411271d557b27f5e07ca375",
+    "hia/components.json": "b30fdcbdd12a3e026ace276138394557155040a0761414b3184cf3492e0eafa1",
+    "hia/src/state/INTEGER_EVOLUTION_DERIVE.md": "43af6118028eafbd9c1a0b1b138179c761eeb40445417b8a78ca116e2a09835f",
+    "hia/src/state/integer_evolution_derive.hepta": "3e562205109ffa6676e00b02d348268249fb13029d3732aff976db09a038c696",
+    "hia/src/types/RELAY_AUTH_VALUES.md": "b70bf76349b479c923d084bd7b2471f5115729f7b4f6355f025a3d385aa8587b",
+    "hia/src/types/relay_auth_values.hepta": "4b959fc5e3617e22ed7d36dd43e354658b0a42789a3c1c7360d03e23242da926",
+    "hia/src/verification/INTEGER_LINEAR_VERIFY.md": "6d4e7d7af889b7d9ffd69616718f797088bce18a1e1255bf0a5613becb79a0e4",
+    "hia/src/verification/integer_linear_verify.hepta": "8028837407549b493bad0a5fb66e94c1f662c12feb1264c7b763f1ca91e93745",
+    "hia/tests/rust_integer_evolution_derive_reference.rs": "823f26b5195dc66632a77baf7f4801cc55aa7d2d40423a5a2ab4e75ea1b19aa8",
+    "hia/tests/rust_integer_linear_verify_reference.rs": "8c014edb37cf9e19e0dc09b4673c28f594f633ae8f13a76fa2ac1f3b159c4363",
+    "hia/tests/rust_relay_auth_values_reference.rs": "9595fb151a02ebd644952e2d086e5e21a33f217fbc9d6d0f50fbf65e11a9bc20",
+    "hia/tests/test_component_partition.py": "96a4d44a415ff17a70b674178a14310b3a45d5c55209a3f1f8059e981acd0188",
+    "hia/tests/test_integer_evolution_derive.py": "761b6f8757bfb9aa3595cd1012cb16d40d5be64c61f8a411839b31e538694a08",
+    "hia/tests/test_integer_linear_verify.py": "aa29e40f04ed6a978c4fc4ac1011f840e5ecbf4b647705e1651e722763271ffb",
+    "hia/tests/test_relay_auth_values.py": "e32f738ffe3842393993564ab76156a958a6794c64545f4aa045405528993ace",
+    "hia/tools/component_partition.py": "263579f40ae5b11bb0f8e5cd39cb160b852cbee4aa141c151742167953687f59",
+    "hia/tools/qualify.py": "f4c514c2f51b6218cab8eba0387716e19883f6eb728568a9285c179f281f5115"
+  },
+  "failed_setup_observations": [
+    "initial interrupted archive fetch exhausted workspace disk",
+    "sparse upstream compiler checkout initially omitted ABI inputs",
+    "sparse chain checkout initially omitted original retained test fixtures",
+    "first source-integrity run: 46 passes and 2 missing-source errors; unchanged full suite later passed after fetching exact inputs"
+  ],
+  "scope": {
+    "native_kernels": 520,
+    "native_foundations": 146,
+    "hia_sources": 884,
+    "retired_packages": 0,
+    "whole_chain_native": false,
+    "production_activation": false,
+    "all_nine_system_gates_remain_open": true,
+    "committed_source_ci": "not_yet_observed"
+  },
+  "logs": {
+    "native-tests.log.txt": {
+      "bytes": 4536,
+      "sha256": "bc853a2bc246c9d447edb29448dcf29546bf39562b0dd3be09e93e6b1424e081"
+    },
+    "original-tests.log.txt": {
+      "bytes": 46922,
+      "sha256": "57ade35de01da979122cb81ab7660bbb0dbdd21ca54755cf73fb22e0e12057e6"
+    },
+    "source-integrity-tests.log.txt": {
+      "bytes": 99,
+      "sha256": "2875bb8947c752aa8c15b396caa21632dbd9025cd6f2547b7a335373898d5b9a"
+    },
+    "workspace-clippy.log.txt": {
+      "bytes": 274,
+      "sha256": "52281094b23ddcfa015fd682646e892821dbd0a33ca744bf85d923d9d5dc2c19"
+    }
+  },
+  "original_retained_library_tests": {
+    "result": "PASS",
+    "commands": "cargo test --locked -p trnm-types -p trnm-verification-profiles -p trnm-mvcc-fee --lib",
+    "results": [
+      "test result: ok. 195 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 15.78s",
+      "test result: ok. 214 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.74s",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  }
+}

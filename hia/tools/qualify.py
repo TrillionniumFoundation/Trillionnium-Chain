@@ -75,6 +75,9 @@ def sources():
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
+    paths += [ROOT / "hia/src/verification/INTEGER_LINEAR_VERIFY.md",
+              ROOT / "hia/src/state/INTEGER_EVOLUTION_DERIVE.md",
+              ROOT / "hia/src/types/RELAY_AUTH_VALUES.md"]
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
@@ -110,7 +113,7 @@ def sources():
               ROOT / "scripts/ci/archive_typed_store_observations.sh",
               ROOT / "trillionnium/Cargo.toml", ROOT / "trillionnium/Cargo.lock"]
     for name in ("trnm-protocol", "trnm-checkpoint-types", "trnm-checkpoint-store",
-                 "trnm-crypto-primitives",
+                 "trnm-crypto-primitives", "trnm-verification-profiles",
                  "trnm-mvcc-fee", "trnm-executor", "trnm-types", "trnm-data-availability",
                  "trnm-worker-agent", "trnm-control-plane", "trnm-escrow-vault",
                  "trnm-governance-guard",
