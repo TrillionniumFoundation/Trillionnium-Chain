@@ -89,6 +89,7 @@ def sources():
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_FIRST_VOTE.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_AVAILABILITY_VOTES_ORDER.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_PUBLIC_RAW_ORDER.md"]
+    paths += [ROOT / "hia/src/transport/PQ_TPQ1_HEADER.md"]
     paths += [ROOT / "hia/src/bench/main_diagnostics.json"]
     paths += [ROOT / "hia/src/verification/Q24_RIDGE_RESIDUAL.md",
               ROOT / "hia/qualification/q24_residual_48de/RUST_ORACLE_SOURCE.json",

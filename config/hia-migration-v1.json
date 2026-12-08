@@ -5839,6 +5839,16 @@
         "hia/tests/rust_release_finality_public_raw_order_reference.rs",
         "hia/tests/test_release_finality_public_raw_order.py"
       ]
+    },
+    {
+      "id": "transport/pq-tpq1-header",
+      "node_integration_complete": false,
+      "scope": "After exact outer admission, qualify the unchanged TPQ1 length, magic/version/algorithm and independently expected purpose/reserved guards only. Payload hashing, signatures, live transport and authority are not established.",
+      "source": "hia/src/transport/pq_tpq1_header.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_pq_tpq1_header.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -5987,7 +5997,8 @@
         "crypto/pon_hash",
         "protocol/pnx1",
         "protocol/state-root",
-        "protocol/state-root-compact"
+        "protocol/state-root-compact",
+        "transport/pq-tpq1-header"
       ],
       "legacy_path": "trillionnium/crates/trnm-protocol",
       "module": "M00",
@@ -6433,7 +6444,8 @@
         "consensus/release-finality-availability-first-vote",
         "consensus/release-finality-availability-votes-order",
         "transport/pq-outer-envelope",
-        "consensus/release-finality-public-raw-order"
+        "consensus/release-finality-public-raw-order",
+        "transport/pq-tpq1-header"
       ],
       "legacy_path": "trillionnium/crates/trnm-pon-node",
       "module": "M15",

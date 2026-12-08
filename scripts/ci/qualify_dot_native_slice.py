@@ -58,11 +58,15 @@ SUITES = {
         "test_worker_pipe_collection_round.WorkerPipeCollectionRoundTests.test_native_order_shared_accounting_and_wait_followup",
         "test_worker_pipe_drain_quantum.WorkerPipeDrainQuantumTests.test_matches_original_drain_on_real_pipes_and_bounded_read_outcomes",
     ),
+    "pq-transport": (
+        "test_pq_outer_envelope.PqOuterEnvelopeTests.test_original_decoder_and_native_output_contract",
+        "test_pq_tpq1_header.PqTpq1HeaderTests.test_original_nested_structure_not_authority",
+    ),
     "node": (
         "test_node_history_reorg_publication_events_live.NodeHistoryReorgPublicationEventsLive.test_native_precommit_accept_and_refuse",
     ),
 }
-CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200}
+CASE_LIMIT_SECONDS = {"finality": 600, "settlement": 600, "state-import": 600, "worker": 600, "bench": 900, "node": 1200, "pq-transport": 120}
 CHILD = r"""
 import sys
 import unittest
