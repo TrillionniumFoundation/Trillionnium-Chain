@@ -16,9 +16,17 @@ reuses the frozen v3/v4 fresh read transaction, exact prefix comparison,
 complete semantic replay (including any permissible suffix), and physical
 close before output. Precommit failure closes the owner without publication;
 the inherited post-COMMIT uncertainty status is 106. No retry is authorized.
-The disposable qualification kills the process after the first physical
-INSERT/CAS and complete first readback; unchanged Rust cold reopen still
-observes the old head, not a partial pair.
+The disposable qualification kills the process after the first and second
+physical INSERT/CAS and held readback, before COMMIT; unchanged Rust cold
+reopen observes the old head, not a partial pair. Independent readers see the
+old head at both held readback barriers and a competing writer is still
+`SQLITE_BUSY`. Separate runs lose their reply immediately after the actual
+COMMIT step and after actual postcommit CLOSE. In both cases unchanged Rust
+cold reopen observes the exact full pair. The native read-only historical
+reconciler sees only the original current root before COMMIT, and classifies
+both prior exact roots as historical and the final root as current after it.
+This tests process interruption and lost replies, not raw power loss, and
+does not authorize retry.
 
 The only external symbol is `trnm_generation_sqlite_pair_owner_v2`, with
 the immutable four-argument v4 ABI shape. The frame is two little-endian u32

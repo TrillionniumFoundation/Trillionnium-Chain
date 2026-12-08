@@ -8735,7 +8735,7 @@
       "id": "service-settlement/generation-sqlite-pair-owner-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Bounded native same-transaction semantic replay of two proposals, both checked before SQL append, two physical inserts and head CAS updates, one SQLite COMMIT and fresh full semantic close/readback. Both native backends match original Rust cold state, including an actual interrupted first insert with no partial durability. Second event capped at 14000 bytes; test-only linked carrier, no production authority.",
+      "scope": "Bounded native same-transaction semantic replay of two proposals, both checked before SQL append, two physical inserts and head CAS updates, one SQLite COMMIT and fresh full semantic close/readback. Both native backends match original Rust cold state, including an actual interrupted first insert with no partial durability. Second event capped at 14000 bytes; test-only linked carrier, no production authority. Physical interruption after second CAS before COMMIT preserved the old Rust-cold state; missing external response after real COMMIT or CLOSE left the entire pair and matched the read-only history verifier.",
       "sources": [
         "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta"
       ],

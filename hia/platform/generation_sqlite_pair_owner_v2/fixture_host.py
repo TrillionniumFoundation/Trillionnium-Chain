@@ -20,7 +20,7 @@ def main():
     message = json.load(sys.stdin)
     directory, database = Path(message["directory"]), Path(message["database"])
     if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
-            or not directory.name.startswith("m12-sqlite-owner-") or database.parent != directory
+            or not directory.name.startswith(("m12-sqlite-owner-", "m12-sqlite-batch-reopen-history-pair-")) or database.parent != directory
             or not database.is_absolute() or ".." in database.parts):
         raise ValueError("Expected a canonical private disposable owner fixture")
     raw = bytes.fromhex(message["input"])
