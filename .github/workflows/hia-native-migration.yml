@@ -3205,7 +3205,6 @@ jobs:
       TRNM_NODE_AUTH_STAGE: original
       CARGO_BUILD_JOBS: "1"
       CARGO_INCREMENTAL: "0"
-      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
     defaults:
       run:
         shell: bash
@@ -3284,7 +3283,6 @@ jobs:
       TRNM_NODE_AUTH_STAGE: default
       CARGO_BUILD_JOBS: "1"
       CARGO_INCREMENTAL: "0"
-      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
     defaults:
       run:
         shell: bash
@@ -3363,7 +3361,6 @@ jobs:
       TRNM_NODE_AUTH_STAGE: native
       CARGO_BUILD_JOBS: "1"
       CARGO_INCREMENTAL: "0"
-      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
     defaults:
       run:
         shell: bash
@@ -3446,7 +3443,6 @@ jobs:
       TRNM_NODE_AUTH_STAGE: compare
       CARGO_BUILD_JOBS: "1"
       CARGO_INCREMENTAL: "0"
-      TRNM_CI_RECEIPT_DIR: ${{ runner.temp }}/hia-node-ingress-observations
     defaults:
       run:
         shell: bash

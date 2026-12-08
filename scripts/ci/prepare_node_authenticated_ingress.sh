@@ -18,6 +18,7 @@ python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECT
 git switch -c "feature/chain-hia-node-auth-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${TRNM_NODE_AUTH_STAGE}"
 bash scripts/project-preflight.sh
 mkdir "$RUNNER_TEMP/hia-node-ingress-observations"
+printf 'TRNM_CI_RECEIPT_DIR=%s/hia-node-ingress-observations\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
 python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-node-ingress-observations/source-before.json"
 rustup toolchain install 1.95.0 --profile minimal
 node_rustc="$(rustup which --toolchain 1.95.0-x86_64-unknown-linux-gnu rustc)"

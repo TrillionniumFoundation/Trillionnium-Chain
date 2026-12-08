@@ -62,6 +62,16 @@ def validate_workflow(text):
     require(roster["source-and-archive"].count(SOURCE_TEST) == 1, "mandatory Node source and receipt controls")
     for stage in STAGES:
         body = roster[PREFIX + stage]
+        # GitHub evaluates job env before it assigns a runner. Only the
+        # documented job-env contexts can appear here; runner/steps/job/env
+        # are available at different scopes and reject the whole workflow.
+        header = body.split("    steps:\n", 1)[0]
+        env_match = re.search(r"(?m)^    env:\n((?:      [^\n]*\n)+)", header)
+        require(env_match is not None, "mandatory Node job environment")
+        allowed = {"github", "needs", "strategy", "matrix", "vars", "secrets", "inputs"}
+        for value in re.findall(r"\$\{\{(.*?)\}\}", env_match[1]):
+            contexts = set(re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*(?:\.|\[)", value))
+            require(contexts <= allowed, "unavailable job-level environment context")
         require(body.count("    timeout-minutes: 20\n") == 1, "unchanged twenty-minute stage")
         require(body.count("if:") == (3 if stage == "compare" else 2), "no optional qualification steps")
         require(body.count("    runs-on: ubuntu-24.04\n") == 1, "same hosted platform")
@@ -146,6 +156,16 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
         self.assertEqual(set(validate_workflow(self.text)) & {PREFIX + s for s in STAGES},
                          {PREFIX + s for s in STAGES})
 
+    def test_runner_and_step_contexts_are_refused_before_job_start(self):
+        for stage in STAGES:
+            body = jobs(self.text)[PREFIX + stage]
+            for context in ("runner.temp", "steps.setup.outputs.path", "job.status", "env.PATH"):
+                changed = body.replace("    env:\n",
+                    "    env:\n      TRNM_CI_RECEIPT_DIR: " + expression(context) + "\n", 1)
+                with self.subTest(stage=stage, context=context), self.assertRaisesRegex(
+                        ValueError, "job-level environment context"):
+                    validate_workflow(self.text.replace(body, changed, 1))
+
     def test_missing_default_producer_is_refused(self):
         body = jobs(self.text)[PREFIX + "default"]
         with self.assertRaisesRegex(ValueError, "stage roster"):
@@ -179,6 +199,11 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
                    "rustup toolchain install 1.95.0 --profile minimal",
                    "rustup which --toolchain 1.95.0-x86_64-unknown-linux-gnu rustc")
         self.assertEqual(sorted(text.index(item) for item in ordered), [text.index(item) for item in ordered])
+        runner_export = "printf 'TRNM_CI_RECEIPT_DIR=%s/hia-node-ingress-observations\\n' "
+        self.assertEqual(text.count(runner_export), 1)
+        self.assertIn(runner_export + '"$RUNNER_TEMP" >> "$GITHUB_ENV"', text)
+        self.assertLess(text.index('mkdir "$RUNNER_TEMP/hia-node-ingress-observations"'),
+                        text.index(runner_export))
         for forbidden in ("CARGO_PROFILE_", "RUSTFLAGS", "RUSTC_WRAPPER", "git reset", "--audit", "|| true"):
             self.assertNotIn(forbidden, text)
 
