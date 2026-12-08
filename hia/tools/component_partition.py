@@ -38,10 +38,11 @@ DA_CELL_CONTENT_PLAN = "split-da-cell-content-margin-v1"
 SQLITE_HELD_NODE_PLAN = "split-sqlite-held-node-margin-v1"
 RUNTIME_MARGIN_PLAN = "split-checkpoint-model-history-margin-v1"
 FINALITY_MARGIN_PLAN = "split-release-finality-margin-v1"
+SQLITE_COLD_NODE_PLAN = "split-sqlite-node-cold-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
          RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN,
-         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN)
+         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -106,6 +107,15 @@ FINALITY_RECEIVERS = (FINALITY_VALUE_SHARD, FINALITY_OWNER_SHARD, FINALITY_RAW_S
 FINALITY_MARGIN_SHARDS = (*RUNTIME_MARGIN_SHARDS, *FINALITY_RECEIVERS)
 FINALITY_MARGIN_GROUPS = (*FINALITY_MARGIN_SHARDS, *SPLIT_GROUPS[1:])
 FINALITY_MARGIN_SCHEMA = "trnm.hia.component-test-partition.v21"
+SQLITE_COLD_NODE_SHARD = "general-sqlite-cold-node"
+SQLITE_COLD_NODE_SHARDS = (*FINALITY_MARGIN_SHARDS, SQLITE_COLD_NODE_SHARD)
+SQLITE_COLD_NODE_GROUPS = (*SQLITE_COLD_NODE_SHARDS, *SPLIT_GROUPS[1:])
+SQLITE_COLD_NODE_SCHEMA = "trnm.hia.component-test-partition.v22"
+# These independent physical Node proofs both compile a distinct pinned,
+# cold test-only overlay. The already dedicated held-lock proof stays put.
+SQLITE_COLD_NODE_MODULES = frozenset((
+    "test_sqlite_node_lock_acquire", "test_sqlite_node_metadata",
+))
 FINALITY_MODULE_PREFIX = "test_release_finality_"
 # The former B40 producer reached 1200s before completing finality. Keep
 # complete modules together and isolate the expensive B60 full raw test
@@ -135,6 +145,7 @@ DA_CELL_CONTENT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {DA_CELL_CONTENT_PLAN}"
 SQLITE_HELD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_HELD_NODE_PLAN}"
 RUNTIME_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RUNTIME_MARGIN_PLAN}"
 FINALITY_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {FINALITY_MARGIN_PLAN}"
+SQLITE_COLD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_COLD_NODE_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -278,7 +289,8 @@ def groups_for(plan):
             REPEAT_TIMEOUT_PLAN: REPEAT_TIMEOUT_GROUPS, RELEASE_SQLITE_PLAN: RELEASE_SQLITE_GROUPS,
             MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
             DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS,
-            RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_GROUPS}[plan]
+            RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_GROUPS,
+            SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -292,7 +304,7 @@ def source_plan(root):
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
                    [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE],
-                   [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE]),
+                   [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE], [SQLITE_COLD_NODE_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -309,7 +321,8 @@ def source_plan(root):
             (DA_CELL_CONTENT_TRACKED_LINE,): DA_CELL_CONTENT_PLAN,
             (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN,
             (RUNTIME_MARGIN_TRACKED_LINE,): RUNTIME_MARGIN_PLAN,
-            (FINALITY_MARGIN_TRACKED_LINE,): FINALITY_MARGIN_PLAN}[tuple(lines)]
+            (FINALITY_MARGIN_TRACKED_LINE,): FINALITY_MARGIN_PLAN,
+            (SQLITE_COLD_NODE_TRACKED_LINE,): SQLITE_COLD_NODE_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -353,6 +366,11 @@ def group_for(identifier, plan=LEGACY_PLAN):
     if identifier.startswith(RESEARCH_MODULE_PREFIX):
         return "research"
     module = identifier.split(".")[2]
+    if plan == SQLITE_COLD_NODE_PLAN:
+        previous = group_for(identifier, FINALITY_MARGIN_PLAN)
+        if previous == RELEASE_SQLITE_SHARD and module in SQLITE_COLD_NODE_MODULES:
+            return SQLITE_COLD_NODE_SHARD
+        return previous
     if plan == FINALITY_MARGIN_PLAN:
         previous = group_for(identifier, RUNTIME_MARGIN_PLAN)
         if previous != RELEASE_SQLITE_SHARD or not module.startswith(FINALITY_MODULE_PREFIX):
@@ -475,7 +493,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA,
                        SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
                        RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA,
-                       FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA}[plan],
+                       FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA,
+                       SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}
