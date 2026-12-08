@@ -46,3 +46,39 @@ ABA or after-sample replacement is not excluded. It does not bind sidecars,
 ancestors, foreign VFS, mount changes, process restart, system power loss,
 durable journal epochs or later writes. It neither replaces the existing
 provider ABI nor authorizes recovery/retry or production activation.
+
+## Live WAL and SHM custody (additional, separate ABI)
+
+On an existing disposable WAL journal, the same fixed observer can retain
+independent `O_PATH | O_NOFOLLOW | O_CLOEXEC` anchors to both **already-existing**
+sidecars. It starts one read-only SQLite transaction and returns the exact
+stored event-head sequence (big-endian u64) and 32-byte root, keeping the
+transaction open. This reads the raw V2 metadata, not the original derived
+V3 recovery checkpoint. In the lock-pinned amalgamation, the active Pager's WAL
+must own the actual main descriptor, and the WAL's live descriptor must be the
+fixed Unix no-lock descriptor. The configured POSIX main file's associated
+shared-memory node provides the actual SHM descriptor, with a checked owning
+inode object. Rollback journal and in-memory SHM are not substitutes.
+
+`sidecars.hepta` consumes exactly 144 little-endian bytes: main, WAL, then
+SHM, with each occupying 48 bytes in retained/actual/current dev/inode order.
+It accepts only three matching triads with nonzero inodes and three distinct
+identities. The output and scratch are untouched. A missing sidecar, no active
+read transaction, or an unexpected SQLite/VFS object returns no C observation.
+The adapter releases both O_PATH sidecar anchors at successful SQLite close.
+
+The live counterpart is the unchanged original Rust Settlement store holding
+a real connection on each of two nonempty journals. It supplies its actual
+V3 recovery checkpoint over a bounded pipe. Independently observed V2 event
+rows match the C observer's stored head; independently sampled names match
+both backends' qualification against the live descriptor observations. The Rust
+holder rechecks the same checkpoint immediately before exit. Subsequent
+cold reopen finds exactly the same checkpoint and unchanged main bytes.
+Closing the native connection refuses further samples; closing the final Rust
+holder removes both transient sidecars. Fault controls on the private HIA ABI
+cover all fields, cross-role aliasing, zero inodes, and extent.
+
+This is a momentary observation, not atomic namespace fencing, a WAL lock
+attestation, durable restart custody, a new owner or a write/activation
+decision. Read transactions can participate in ordinary SQLite SHM locking.
+No persistence or production owner was changed.

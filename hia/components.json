@@ -40788,6 +40788,14 @@
           "load64"
         ]
       }
+    ],
+    "platform/generation_sqlite_custody_v2/sidecars.hepta": [
+      {
+        "source": "src/verification/closed_round.hepta",
+        "functions": [
+          "load64"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
