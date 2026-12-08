@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -134,7 +135,9 @@ def fixture_case(identifier):
 def complete_report(group, plan=part.LEGACY_PLAN):
     selection = part.descriptor(PLAN_FIXTURES[plan], group, plan)
     selected = selection["selected_tests"]
-    return {"schema": "trnm.hia.native-qualification.v1", "status": "PASS",
+    oracle_records = {key: {"executable_sha256": "e" * 64}
+                      for key in ci.qualify.rust_oracle_names(group)}
+    return {"schema": ci.qualify.ORACLE_FENCE_SCHEMA, "status": "PASS",
             "lineage": copy.deepcopy(LINEAGE), "source_commit_observed": LINEAGE["git_head"],
             "working_tree_dirty": False, "source_unchanged_during_tests": True,
             "independent_rust_oracles_required": True,
@@ -150,8 +153,8 @@ def complete_report(group, plan=part.LEGACY_PLAN):
                                                        {"path": "components.json", "sha256": "f" * 64}]},
                         "compiler_sha256": COMPILER["compiler_sha256"]}]
                        + (word_fixture.fixture()[1]["builds"] if group in part.SHA_WORD_GROUPS else []),
-            "rust_oracles": {key: {"executable_sha256": "e" * 64}
-                             for key in ci.qualify.rust_oracle_names(group)},
+            "rust_oracles": oracle_records, "rust_oracles_before": copy.deepcopy(oracle_records),
+            "rust_oracles_unchanged": True, "rust_oracle_measurement_failure": None,
             "pinned_rust_oracles": {ci.qualify.ML_DSA_ORACLE: "e" * 64} if group == "ml-dsa" else {},
             "pinned_rust_oracles_unchanged": True,
             "whole_chain_native": False, "old_stack_can_be_removed": False,
@@ -1210,6 +1213,45 @@ class ComponentReadback(unittest.TestCase):
         for wrong in variants:
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 self.validate(wrong)
+
+    def test_live_reader_rejects_missing_or_changed_oracle_executable_fences(self):
+        good = complete_report("general")
+        def check(report):
+            return ci.validate_report(report, "general", LINEAGE, SOURCES, IDS, COMPILER,
+                                      require_oracle_fence=True)
+        self.assertEqual(check(good), IDS[:2])
+        for key, value in (
+            ("schema", "trnm.hia.native-qualification.v1"), ("rust_oracles_before", {}),
+            ("rust_oracles_unchanged", 1), ("rust_oracle_measurement_failure", "missing file"),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check({**good, key: value})
+        wrong = copy.deepcopy(good)
+        wrong["rust_oracles_before"][ci.qualify.RUST_ORACLES[0]]["executable_sha256"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "oracle executable fence"):
+            check(wrong)
+
+    def test_actual_oracle_snapshot_records_executed_file_and_atomic_same_byte_replacement(self):
+        key = ci.qualify.RUST_ORACLES[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "oracle"
+            script = b"#!/bin/sh\nprintf 'original'"
+            path.write_bytes(script)
+            path.chmod(0o700)
+            env = {key: str(path)}
+            before = ci.qualify.oracle_snapshot("general", env)
+            self.assertEqual(subprocess.check_output([str(path)]), b"original")
+            self.assertEqual(ci.qualify.oracle_snapshot("general", env), before)
+            replacement = Path(tmp) / "replacement"
+            replacement.write_bytes(script)
+            replacement.chmod(0o700)
+            replacement.replace(path)
+            after = ci.qualify.oracle_snapshot("general", env)
+            self.assertEqual(ci.qualify.oracle_records(before), ci.qualify.oracle_records(after))
+            self.assertNotEqual(before, after)
+            path.chmod(0o600)
+            with self.assertRaises(ValueError):
+                ci.qualify.oracle_snapshot("general", env)
 
     def test_every_actual_job_must_succeed_including_the_new_partition(self):
         environ = {"TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT": "success"

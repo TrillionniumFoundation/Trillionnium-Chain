@@ -272,6 +272,33 @@ int trnm_custody_read_wal_mark(Custody *c, uint64_t out[2]) {
     return 1;
 }
 
+/* The ordinary held reader must actually reference the live WAL
+ * generation. Read its descriptor via the pinned real VFS, verify the
+ * original header checksum and cached salts, and publish only raw bytes. */
+int trnm_custody_read_wal_header(Custody *c, uint8_t out[WAL_HDRSIZE]) {
+    ReadWal state;
+    if (!out || !active_wal(c, &state) || state.wal->readLock < 1
+        || !state.wal->hdr.mxFrame
+        || !(state.main_file->pShm->sharedMask & (1u << WAL_READ_LOCK(state.wal->readLock))))
+        return 0;
+    _Alignas(4) uint8_t raw[WAL_HDRSIZE];
+    if (sqlite3OsRead((sqlite3_file *)state.wal_file, raw, sizeof(raw), 0) != SQLITE_OK)
+        return 0;
+    uint32_t magic = sqlite3Get4byte(raw);
+    uint32_t pages = sqlite3Get4byte(raw+8);
+    if ((magic & 0xfffffffeu) != WAL_MAGIC || sqlite3Get4byte(raw+4) != WAL_MAX_VERSION
+        || pages < 512 || pages > SQLITE_MAX_PAGE_SIZE || (pages & (pages-1))
+        || (magic & 1u) != state.wal->hdr.bigEndCksum
+        || memcmp(raw+16, state.wal->hdr.aSalt, 8))
+        return 0;
+    uint32_t sums[2];
+    walChecksumBytes((magic & 1u) == SQLITE_BIGENDIAN, raw, WAL_HDRSIZE-8, 0, sums);
+    if (sums[0] != sqlite3Get4byte(raw+24) || sums[1] != sqlite3Get4byte(raw+28))
+        return 0;
+    memcpy(out, raw, sizeof(raw));
+    return 1;
+}
+
 /* Observe main, WAL and shared memory from actual live SQLite objects,
  * not from a pathname stat or the pager's rollback journal fallback.
  * Single-threaded, fixed-TU use only; no pointers or fds are exposed. */

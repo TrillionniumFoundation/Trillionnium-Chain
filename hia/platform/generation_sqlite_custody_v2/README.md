@@ -150,3 +150,35 @@ No database write or checkpoint is exposed by the HIA observer; all write
 activity is confined to the test fixtures. This does not represent a force
 checkpoint, WAL/SHM replacement, durability guarantee, ownership transfer
 or production recovery rule.
+
+## WAL RESTART return versus the next original write
+
+An ordinary read that actually holds a WAL-backed reader slot (not just
+the main-file-only slot) can read the raw 32-byte header from its own live
+SQLite WAL descriptor via the pinned Unix VFS. The sampler verifies the
+stored SQLite header checksum, supported header/version/page size and
+matching cached read salts. It refuses a non-WAL-backed or closed reader
+and does not alter the WAL.
+
+`wal_restart.hepta` consumes 408 bytes: the 144-byte physical triads plus
+32-byte old header, the corresponding new sample, the raw on-disk
+32-byte header after successful RESTART but before the next write, and
+the two little-endian signed i32 checkpoint triples. It requires the
+busy/incomplete attempt then a successful complete one on the same log
+extent, identical physical file identities, an unchanged old header at the
+intermediate point, and the original SQLite checkpoint sequence and first
+salt each incremented modulo u32 by the next write. The random second salt
+is not used as an identity or assumed unique. The two mutable buffers
+remain unchanged. This verifies one finite comparison shape, not the
+authenticity of observations presented by a caller.
+
+The isolated fixture uses the unchanged Rust store to commit Cancel and
+then Failure, holding the same WAL and SHM files. A second Rust fixture
+connection uses the original lock-pinned bundled SQLite to request actual
+`RESTART` with no wait. While the old reader holds backfill, it returns
+busy; after an actual read COMMIT/CLOSE it completes, but the physical WAL
+header is still the old one. Only the later Failure write rewrites the
+header; an actual native read verifies that new generation on the same
+three physical inodes, and original cold Rust reproduces its V3
+checkpoint. Neither safe retries of business operations nor persistent
+physical identity across restart follows from these observations.

@@ -6014,12 +6014,22 @@
     {
       "id": "state_import/cutover_observation_join",
       "node_integration_complete": false,
-      "scope": "M13 single immutable canonical attestation and caller-observation seam joining original shape, checked signer fold, threshold and commitment pins. Observations untrusted; no actual verifier, quorum authority, installation, or activation.",
+      "scope": "M13 immutable attestation and caller-observation seam with original bounded stable roster sorting, shape, checked signer fold, threshold and commitment pins. Observations untrusted; no actual verifier, quorum authority, installation, or activation.",
       "source": "hia/src/state_import/cutover_observation_join.hepta",
       "state": "native-kernel-implemented",
       "tests": [
         "hia/tests/test_state_import_cutover_observation_join.py",
         "hia/tests/rust_state_import_cutover_observation_join_reference.rs"
+      ]
+    },
+    {
+      "id": "model/upgrade-canary-event-value",
+      "node_integration_complete": false,
+      "scope": "Emit exact canonical canary event values from native body and complete receipt commitments plus observed and recorded heights, after the qualification chain validates real original signatures and receipt/disposition facts. No append, durable replay reservation, phase change or adoption.",
+      "source": "hia/src/model/upgrade_canary_event_value.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_upgrade_canary_event_value.py"
       ]
     }
   ],
@@ -8985,12 +8995,13 @@
       "id": "service-settlement/generation-sqlite-custody-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Native equality of independently observed dev/inode among actual held SQLite main, WAL, and SHM descriptors, retained no-follow OS anchors and current names. Main observation spans real close/open; sidecars are sampled only during a live read transaction. Observes actual snapshot stability across one unchanged Rust append and exact head advancement after an actual read COMMIT, close and reopen; also contrasts actual bundled SQLite partial versus complete passive checkpoint while a historical read mark is physically held and after its release. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
+      "scope": "Native equality of independently observed dev/inode among actual held SQLite main, WAL, and SHM descriptors, retained no-follow OS anchors and current names. Main observation spans real close/open; sidecars are sampled only during a live read transaction. Observes actual snapshot stability across one unchanged Rust append and exact head advancement after an actual read COMMIT, close and reopen; also contrasts actual bundled SQLite partial versus complete passive checkpoint while a historical read mark is physically held and after its release. Distinguishes actual RESTART return from the later original write that changes the same physical WAL header generation. Sampled qualification only; no process restart, durable epoch, sidecar fencing, retry or production authority. Independent actual Rust reopen processes and both native read-only reconcilers confirm that a same-path exact-byte replacement has the same logical journal/context/checkpoint despite a different live inode. The legacy format does not establish durable physical identity.",
       "sources": [
         "hia/platform/generation_sqlite_custody_v2/custody.hepta",
         "hia/platform/generation_sqlite_custody_v2/sidecars.hepta",
         "hia/platform/generation_sqlite_custody_v2/handoff.hepta",
-        "hia/platform/generation_sqlite_custody_v2/wal_checkpoint.hepta"
+        "hia/platform/generation_sqlite_custody_v2/wal_checkpoint.hepta",
+        "hia/platform/generation_sqlite_custody_v2/wal_restart.hepta"
       ],
       "tests": [
         "hia/platform/generation_sqlite_custody_v2/build.py",
@@ -8998,6 +9009,7 @@
         "hia/tests/test_settlement_generation_sqlite_sidecar_custody.py",
         "hia/tests/test_settlement_generation_sqlite_read_handoff.py",
         "hia/tests/test_settlement_generation_sqlite_wal_checkpoint.py",
+        "hia/tests/test_settlement_generation_sqlite_wal_restart.py",
         "hia/tests/rust_generation_restart_epoch_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_restart_epoch.py"
       ]

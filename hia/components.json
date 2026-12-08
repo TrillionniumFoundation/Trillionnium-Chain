@@ -2122,6 +2122,29 @@
         "source": "src/verification/closed_round.hepta"
       }
     ],
+    "platform/generation_sqlite_custody_v2/wal_restart.hepta": [
+      {
+        "functions": [
+          "triad",
+          "different"
+        ],
+        "source": "platform/generation_sqlite_custody_v2/sidecars.hepta"
+      },
+      {
+        "functions": [
+          "equal_words",
+          "read_be64"
+        ],
+        "source": "platform/generation_sqlite_custody_v2/handoff.hepta"
+      },
+      {
+        "functions": [
+          "load64",
+          "load32"
+        ],
+        "source": "src/verification/closed_round.hepta"
+      }
+    ],
     "platform/generation_sqlite_fenced_append_v2/append.hepta": [
       {
         "functions": [
@@ -29110,6 +29133,24 @@
           "sha256_work_store64"
         ],
         "source": "src/crypto/sha256_arena.hepta"
+      }
+    ],
+    "src/model/upgrade_canary_event_value.hepta": [
+      {
+        "functions": [
+          "cost_read64",
+          "cost_read_le"
+        ],
+        "source": "src/model/upgrade_canary_prerequisite.hepta"
+      },
+      {
+        "functions": [
+          "emit_le",
+          "hex_digest",
+          "ascii_hex",
+          "decimal_unsigned"
+        ],
+        "source": "src/model/upgrade_canary_body.hepta"
       }
     ],
     "src/model/upgrade_canary_receipt_binding.hepta": [
