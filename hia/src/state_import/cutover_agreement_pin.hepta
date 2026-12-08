@@ -1,0 +1,153 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_state_import_cutover_agreement_pin
+fn f0(raw:readbuf,unused:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,unused:mutbuf,work:mutbuf)
+  n:usize = buffer.len(raw)
+  exact:usize = const() {"value":184}
+  framed:bool = compare.eq(n,exact)
+  branch framed header(raw,work) invalid()
+block header(hr:readbuf,hw:mutbuf)
+  marker:u64 = const() {"value":0}
+  tag:u64 = call(hr,marker) {"function":"tr_read"}
+  tag_want:u64 = const() {"value":3544385890803598158}
+  tagged:bool = compare.eq(tag,tag_want)
+  branch tagged identities(hr,hw) invalid()
+block identities(ir:readbuf,iw:mutbuf)
+  at_plan:u64 = const() {"value":8}
+  nz_plan:bool = call(ir,at_plan) {"function":"mp_nonzero"}
+  at_root:u64 = const() {"value":40}
+  nz_root:bool = call(ir,at_root) {"function":"mp_nonzero"}
+  at_genesis:u64 = const() {"value":72}
+  nz_genesis:bool = call(ir,at_genesis) {"function":"mp_nonzero"}
+  pair:bool = bool.and(nz_plan,nz_root)
+  nonzero:bool = bool.and(pair,nz_genesis)
+  branch nonzero gate(ir,iw) invalid()
+block gate(gr:readbuf,gw:mutbuf)
+  sum_at:usize = const() {"value":104}
+  need_at:usize = const() {"value":112}
+  z:u64 = const() {"value":0}
+  signed:u64 = call(gr,sum_at) {"function":"cp_be64"}
+  required:u64 = call(gr,need_at) {"function":"cp_be64"}
+  has_signed:bool = compare.ne(signed,z)
+  has_required:bool = compare.ne(required,z)
+  has_weights:bool = bool.and(has_signed,has_required)
+  branch has_weights threshold(gr,gw,signed,required) invalid()
+block threshold(tr:readbuf,tw:mutbuf,vs:u64,vr:u64)
+  enough:bool = compare.ge(vs,vr)
+  branch enough capacity(tr,tw) insufficient()
+block capacity(cr:readbuf,cw:mutbuf)
+  room:usize = buffer.len(cw)
+  minimum:usize = const() {"value":1448}
+  fits:bool = compare.ge(room,minimum)
+  branch fits hash(cr,cw) short()
+block hash(rr:readbuf,rw:mutbuf)
+  started:u64 = call(rw) {"function":"tr_sha_init"}
+  p_at0:u64 = const() {"value":1208}
+  p_word0:u64 = const() {"value":2522015791327477760}
+  p_put0:u64 = call(rw,p_at0,p_word0) {"function":"tr_put"}
+  p_at8:u64 = const() {"value":1216}
+  p_word8:u64 = const() {"value":7451607104633074292}
+  p_put8:u64 = call(rw,p_at8,p_word8) {"function":"tr_put"}
+  p_at16:u64 = const() {"value":1224}
+  p_word16:u64 = const() {"value":7146771083473215858}
+  p_put16:u64 = call(rw,p_at16,p_word16) {"function":"tr_put"}
+  p_at24:u64 = const() {"value":1232}
+  p_word24:u64 = const() {"value":7002378775735268469}
+  p_put24:u64 = call(rw,p_at24,p_word24) {"function":"tr_put"}
+  p_at32:u64 = const() {"value":1240}
+  p_word32:u64 = const() {"value":8389754676364800615}
+  p_put32:u64 = call(rw,p_at32,p_word32) {"function":"tr_put"}
+  p_byte_at0:usize = const() {"value":1248}
+  p_byte0:u8 = const() {"value":46}
+  _ = buffer.store(rw,p_byte_at0,p_byte0)
+  p_byte_at1:usize = const() {"value":1249}
+  p_byte1:u8 = const() {"value":118}
+  _ = buffer.store(rw,p_byte_at1,p_byte1)
+  p_byte_at2:usize = const() {"value":1250}
+  p_byte2:u8 = const() {"value":48}
+  _ = buffer.store(rw,p_byte_at2,p_byte2)
+  len_at0:u64 = const() {"value":1251}
+  len_value0:u64 = const() {"value":2305843009213693952}
+  len_put0:u64 = call(rw,len_at0,len_value0) {"function":"tr_put"}
+  input_at0:u64 = const() {"value":8}
+  output_at0:u64 = const() {"value":1259}
+  part_size0:u64 = const() {"value":32}
+  part_put0:u64 = call(rr,input_at0,rw,output_at0,part_size0) {"function":"cp_copy"}
+  len_at1:u64 = const() {"value":1291}
+  len_value1:u64 = const() {"value":2305843009213693952}
+  len_put1:u64 = call(rw,len_at1,len_value1) {"function":"tr_put"}
+  input_at1:u64 = const() {"value":40}
+  output_at1:u64 = const() {"value":1299}
+  part_size1:u64 = const() {"value":32}
+  part_put1:u64 = call(rr,input_at1,rw,output_at1,part_size1) {"function":"cp_copy"}
+  len_at2:u64 = const() {"value":1331}
+  len_value2:u64 = const() {"value":2305843009213693952}
+  len_put2:u64 = call(rw,len_at2,len_value2) {"function":"tr_put"}
+  input_at2:u64 = const() {"value":72}
+  output_at2:u64 = const() {"value":1339}
+  part_size2:u64 = const() {"value":32}
+  part_put2:u64 = call(rr,input_at2,rw,output_at2,part_size2) {"function":"cp_copy"}
+  len_at3:u64 = const() {"value":1371}
+  len_value3:u64 = const() {"value":576460752303423488}
+  len_put3:u64 = call(rw,len_at3,len_value3) {"function":"tr_put"}
+  input_at3:u64 = const() {"value":104}
+  output_at3:u64 = const() {"value":1379}
+  part_size3:u64 = const() {"value":8}
+  part_put3:u64 = call(rr,input_at3,rw,output_at3,part_size3) {"function":"cp_copy"}
+  len_at4:u64 = const() {"value":1387}
+  len_value4:u64 = const() {"value":576460752303423488}
+  len_put4:u64 = call(rw,len_at4,len_value4) {"function":"tr_put"}
+  input_at4:u64 = const() {"value":112}
+  output_at4:u64 = const() {"value":1395}
+  part_size4:u64 = const() {"value":8}
+  part_put4:u64 = call(rr,input_at4,rw,output_at4,part_size4) {"function":"cp_copy"}
+  len_at5:u64 = const() {"value":1403}
+  len_value5:u64 = const() {"value":2305843009213693952}
+  len_put5:u64 = call(rw,len_at5,len_value5) {"function":"tr_put"}
+  input_at5:u64 = const() {"value":120}
+  output_at5:u64 = const() {"value":1411}
+  part_size5:u64 = const() {"value":32}
+  part_put5:u64 = call(rr,input_at5,rw,output_at5,part_size5) {"function":"cp_copy"}
+  transcript:u64 = const() {"value":1208}
+  transcript_len:u64 = const() {"value":235}
+  fed:u64 = call(rw,transcript,transcript_len) {"function":"tr_sha_update_work"}
+  closed:u64 = call(rw) {"function":"tr_sha_final"}
+  stage:u64 = bit.or(started,fed)
+  status:u64 = bit.or(stage,closed)
+  okay:u64 = const() {"value":0}
+  expected_at:u64 = const() {"value":152}
+  actual_at:u64 = const() {"value":1168}
+  words:u64 = const() {"value":4}
+  hashed:bool = compare.eq(status,okay)
+  branch hashed compare_pin(rr,rw,expected_at,actual_at,words) internal()
+block compare_pin(xr:readbuf,xw:mutbuf,xp:u64,xq:u64,xn:u64)
+  expected:u64 = call(xr,xp) {"function":"tr_read"}
+  measured:u64 = call(xw,xq) {"function":"tr_get"}
+  same:bool = compare.eq(expected,measured)
+  branch same next(xr,xw,xp,xq,xn) mismatch()
+block next(nr:readbuf,nw:mutbuf,np:u64,nq:u64,nn:u64)
+  one:u64 = const() {"value":1}
+  word:u64 = const() {"value":8}
+  remaining:u64 = int.sub.wrap(nn,one)
+  after_p:u64 = int.add.wrap(np,word)
+  after_q:u64 = int.add.wrap(nq,word)
+  last:bool = compare.eq(nn,one)
+  branch last matched() compare_pin(nr,nw,after_p,after_q,remaining)
+block matched()
+  code_matched:u32 = const() {"value":0}
+  ret(code_matched)
+block invalid()
+  code_invalid:u32 = const() {"value":100}
+  ret(code_invalid)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block internal()
+  code_internal:u32 = const() {"value":103}
+  ret(code_internal)
+block insufficient()
+  code_insufficient:u32 = const() {"value":106}
+  ret(code_insufficient)
+block mismatch()
+  code_mismatch:u32 = const() {"value":107}
+  ret(code_mismatch)
+end

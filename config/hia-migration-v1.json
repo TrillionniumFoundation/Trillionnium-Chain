@@ -1098,6 +1098,17 @@
       ]
     },
     {
+      "id": "state_import/cutover_agreement_pin",
+      "node_integration_complete": false,
+      "scope": "M13 private dry comparison of the original unsigned threshold and derived agreement-domain commitment over supplied untrusted values. No signature, quorum authority, installation, or activation.",
+      "source": "hia/src/state_import/cutover_agreement_pin.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_state_import_cutover_agreement_pin.py",
+        "hia/tests/rust_state_import_cutover_agreement_pin_reference.rs"
+      ]
+    },
+    {
       "id": "state_import/cutover_attestation_shape",
       "node_integration_complete": false,
       "scope": "M13 private exact original single cutover attestation structural and projection binding guard before external verification. No callback, signatures, weights, quorum, installation, or authority.",
@@ -6320,6 +6331,7 @@
         "state_import/checkpoint_context",
         "state_import/handoff_commitments",
         "state_import/cutover_agreement_digest",
+        "state_import/cutover_agreement_pin",
         "state_import/cutover_attestation_shape",
         "state_import/cutover_signer_fold"
       ],
