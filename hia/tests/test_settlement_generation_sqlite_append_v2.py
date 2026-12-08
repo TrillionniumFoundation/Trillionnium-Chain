@@ -38,6 +38,12 @@ def cold_probe(directory):
         and e["target"]["name"] == "trnm_service_settlement" and not e["profile"]["test"]
     ]
     [lib] = [Path(p) for p in crate["filenames"] if p.endswith(".rlib")]
+    [client] = [e for e in rows if e["reason"] == "compiler-artifact"
+                and e["target"]["name"] == "rusqlite" and not e["profile"]["test"]
+                and e["package_id"].endswith("rusqlite@0.41.1")]
+    if "bundled" not in client["features"]:
+        raise ValueError("Expected the same original bundled SQLite Rust client")
+    [client_lib] = [Path(p) for p in client["filenames"] if p.endswith(".rlib")]
     [sql] = [e for e in rows if e["reason"] == "build-script-executed"
              and e["package_id"].endswith("libsqlite3-sys@0.39.1")]
     [native] = sql["linked_paths"]
@@ -45,7 +51,8 @@ def cold_probe(directory):
         raise ValueError("Wrong original SQLite")
     target = directory / "cold-probe"
     execute([rustc, "--edition=2024", "-Dwarnings", "--extern",
-             f"trnm_service_settlement={lib}", "-L", f"dependency={lib.parent / 'deps'}",
+             f"trnm_service_settlement={lib}", "--extern", f"rusqlite={client_lib}",
+             "-L", f"dependency={lib.parent / 'deps'}",
              "-L", native, REFERENCE, "-o", target])
     return target
 

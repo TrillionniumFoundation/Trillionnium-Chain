@@ -235,7 +235,7 @@ class NativeBenchMain(unittest.TestCase):
                 self.assertFalse(self.run_path.exists())
         base = (*mode, b"--txs=32", b"--keys=5")
         for i, (args, env) in enumerate((
-                ((*base, b"--profile"), {}), ((*base, b"--persist-profile"), {}),
+                ((*base, b"--persist-profile"), {}),
                 ((b"--strategy=footprint-desc", b"--txs=65", b"--keys=5"), {}),
                 ((b"--strategy=footprint-desc", b"--txs=32", b"--keys=65"), {}),
                 ((b"--workload=mixed", *base[1:]), {}),
@@ -475,7 +475,6 @@ class NativeBenchMain(unittest.TestCase):
             ((*strategy, b"--workload=mixed"), {}),
             ((*strategy, b"--workload=hot-streak"), {}),
             ((*strategy, b"--reader-high-water-v1"), {}),
-            ((*strategy, b"--profile"), {}),
             ((*strategy, b"--persist-profile"), {}),
             (strategy, {b"LANG": b"C"}),
         )
@@ -487,6 +486,49 @@ class NativeBenchMain(unittest.TestCase):
             denied, _ = self.actual(f"classic-footprint-default-over-{owner}", image,
                                     (*explicit, b"--determinism-repeats=1001"))
             self.assertEqual((denied.returncode, denied.stdout, denied.stderr), (2, b"", REPEAT))
+            self.assertFalse(self.run_path.exists())
+
+    def test_ordinary_classic_footprint_real_isolated_profile(self):
+        mode = (b"--strategy=footprint-desc", b"--profile")
+        cases = (
+            ((b"--txs=0", b"--keys=0", b"--determinism-repeats=1000"), 1, 1, 1000),
+            ((b"--txs=32", b"--keys=5"), 32, 5, 0),
+            ((b"--txs=64", b"--keys=64", b"--persist-profile"), 64, 64, 0),
+            ((), 20_000, 2_000, 0),
+            ((b"--workload=classic", b"--txs=20000", b"--keys=2000",
+              b"--determinism-repeats=1", b"--persist-profile"), 20_000, 2_000, 1),
+        )
+        for i, (tail, n, keys, repeats) in enumerate(cases):
+            args = (*mode, *tail)
+            expected_groups = group_digest([range(j, min(j + keys, n)) for j in range(0, n, keys)])
+            pair = []
+            for owner, image in (("rust", self.original), ("hia", self.native)):
+                self.reset_profile_path()
+                observed = self.actual(f"classic-footprint-profile-{i}-{owner}", image, args)
+                report, _, file_bytes = self.profile_comparable(*observed, "file")
+                fields = dict(line.split(b"=", 1) for line in report.splitlines() if b"=" in line)
+                self.assertEqual((fields[b"workload"], fields[b"strategy"]), (b"Classic", b"FootprintDesc"))
+                self.assertEqual(fields[b"determinism.groups_sha256"], expected_groups.hex().encode())
+                self.assertEqual(fields[b"determinism.replay_match"], b"true" if repeats else b"not-requested")
+                self.assertEqual(fields[b"estimated_conflict_rate"], f"{1.0 - min(keys / n, 1.0):.4f}".encode())
+                self.assertNotIn(b"schedule_semantics", file_bytes)
+                if n == 20_000:
+                    self.assertIn(b"profile.report.strategy=FootprintDesc\n", file_bytes)
+                pair.append(report)
+            self.assertEqual(pair[0], pair[1], args)
+        self.reset_profile_path()
+        refused = (
+            ((*mode, b"--txs=65", b"--keys=64"), {}),
+            ((*mode, b"--txs=64", b"--keys=65"), {}),
+            ((*mode, b"--txs=20000", b"--keys=1999"), {}),
+            ((*mode, b"--txs=19999", b"--keys=2000"), {}),
+            ((*mode, b"--determinism-repeats=2"), {}),
+            ((*mode, b"--reader-high-water-v1"), {}),
+            (mode, {b"LANG": b"C"}),
+        )
+        for i, (args, env) in enumerate(refused):
+            result, _ = self.actual(f"classic-footprint-profile-refused-{i}", self.native, args, env=env)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
             self.assertFalse(self.run_path.exists())
 
     def test_actual_exact_repeat_error_and_invalid_exit(self):
@@ -1627,6 +1669,9 @@ class NativeBenchMain(unittest.TestCase):
         footprint = (b"--workload=mixed", b"--strategy=footprint-desc",
                      b"--txs=32", b"--keys=2", b"--write-every=32", b"--profile")
         result, _ = self.actual("profile-native-unbound-footprint", unbound, footprint)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
+        classic = (b"--strategy=footprint-desc", b"--txs=64", b"--keys=64", b"--profile")
+        result, _ = self.actual("profile-native-unbound-classic-footprint", unbound, classic)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", OUTSIDE))
         self.assertFalse(self.run_path.exists())
 
