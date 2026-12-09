@@ -625,10 +625,35 @@ class ComponentPartitions(unittest.TestCase):
             self.assertEqual(specialized, jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
-                         "TRNM_HIA_GOVERNANCE_OUTPUT", "HIA_PEER_LEASE_OUTPUT"):
+                         "TRNM_HIA_GOVERNANCE_OUTPUT", "HIA_PEER_LEASE_OUTPUT",
+                         "HIA_MODEL_EVALUATION_FREEZE_EVIDENCE"):
             self.assertIn(variable, general_b)
             self.assertNotIn(variable, general)
             self.assertNotIn(variable, general_c)
+        freeze_id = ("hia.tests.test_model_evaluation_freeze.ModelEvaluationFreeze."
+                     "test_complete_original_public_freeze_and_both_native_emitters")
+        self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(freeze_id)],
+                         [freeze_id])
+        self.assertEqual(part.group_for(freeze_id, part.source_plan(root)), "general-b")
+        freeze_environment = ("HIA_MODEL_EVALUATION_FREEZE_EVIDENCE: "
+                              "${{ runner.temp }}/hia-model-evaluation-freeze")
+        self.assertEqual(text.count(freeze_environment), 1)
+        self.assertIn(freeze_environment, general_b)
+        freeze_upload = re.search(
+            r"(?ms)^      - name: Retain complete original and native evaluation freeze observations\n"
+            r"(.*?)(?=^      - name:|\Z)", general_b)[1]
+        self.assertIn("if: always()", freeze_upload)
+        self.assertIn("name: hia-model-evaluation-freeze-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-"
+                      "${{ github.run_id }}-${{ github.run_attempt }}", freeze_upload)
+        freeze_paths = freeze_upload.split("          path: |\n", 1)[1].split(
+            "          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in freeze_paths.splitlines()], [
+            "${{ runner.temp }}/hia-model-evaluation-freeze/",
+            "!${{ runner.temp }}/hia-model-evaluation-freeze/original/cargo-target/**",
+            "!${{ runner.temp }}/hia-model-evaluation-freeze/original/original-src/**",
+        ])
+        self.assertIn("if-no-files-found: error", freeze_upload)
+        self.assertIn("retention-days: 30", freeze_upload)
         self.assertIn("HIA_BENCH_PROFILE_OBSERVATIONS: ${{ runner.temp }}/hia-bench-observations/profile", bench)
         self.assertIn('hia-bench-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}', bench)
         self.assertIn("archive_ci_evidence.py", bench)

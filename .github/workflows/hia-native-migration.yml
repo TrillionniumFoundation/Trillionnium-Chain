@@ -206,6 +206,7 @@ jobs:
           TRNM_HIA_GOVERNANCE_OUTPUT: ${{ runner.temp }}/hia-governance-original
           HIA_PEER_LEASE_OUTPUT: ${{ runner.temp }}/hia-peer-lease-original
           HIA_RECOVERY_ACK_OUTPUT: ${{ runner.temp }}/hia-recovery-ack-observations
+          HIA_MODEL_EVALUATION_FREEZE_EVIDENCE: ${{ runner.temp }}/hia-model-evaluation-freeze
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-b --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
@@ -261,6 +262,17 @@ jobs:
         with:
           name: hia-peer-lease-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-peer-lease-original/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete original and native evaluation freeze observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-model-evaluation-freeze-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-model-evaluation-freeze/
+            !${{ runner.temp }}/hia-model-evaluation-freeze/original/cargo-target/**
+            !${{ runner.temp }}/hia-model-evaluation-freeze/original/original-src/**
           if-no-files-found: error
           retention-days: 30
   native-components-general-da:
