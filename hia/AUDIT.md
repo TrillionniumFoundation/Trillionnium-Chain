@@ -1,5 +1,47 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 original release root and initial authority ownership
+
+The [initial release owner](platform/pq_release_owner/README.md) ports the original
+root message/digest, pinned initial material preparation/matching and two public
+bootstrap operations. The ordinary C ABI preserves complete original root/key
+validation and error precedence. Actual native PQ key preparation is mandatory.
+Matching material shares immutable prepared keys; each authority clones its root,
+revalidates initialization time and pin, and computes a fresh checkpoint.
+
+The frozen source completed all four methods in 114.676 seconds. The integrated
+tree must execute that complete gate again and bind every actual source input.
+It compares 143 cases and six public observation fields, including complete roots
+with 80 real keys and nine independent original error-order controls. Fourteen
+normal groups include 107 short extents, 45 other transport refusals, ordinary
+C11/C++ consumers, eight threads/32 fresh authorities and 32 independent owners
+after input release. Ten actual native-emitter and 21 source/evidence refusal
+controls remain mandatory; no runtime fault injection is used.
+
+The original release gate builds all targets/features, executes all 67 tests and
+zero doctests, checks formatting and runs strict crate and public-caller Clippy.
+It retains actual successful Cargo output and selected library bytes. The normal
+release library uses the original test profile, sharing the existing 480-second
+budget with test no-run compilation. Release opt-level 0 and crypto/protocol
+opt-level 3, assertions, overflow checks, features and Cargo.lock are unchanged.
+The source-bound original crypto prerequisite still requires 343 tests and two
+doctests with complete raw stages; reuse never claims another execution.
+
+The fixed shared image is 1,079,968 bytes, SHA-256
+d918d0183c09be539211bb65571111cc015a27579653d4c7c8e226c182225a13,
+with exactly 75 exports. The HIA-emitted owner object is 13,808 bytes and equals
+the independent assembly reference. The unchanged native PQ and SHA bodies are
+dependencies; only the new emitter is newly owned. Libc allocation/copy/free and
+the ordinary loader remain explicit dependencies. There is no runtime host
+business proxy, OpenSSL verification call or caller-supplied trust result.
+
+Registration is 537 kernels, 164 foundations and 940 HIA files. The existing
+ML-DSA job retains all four methods and all success/failure evidence under the
+unchanged 32-group, 20-minute CI design. Acceptance/rotation/recovery, eventful
+current authority, durable state, allocation-failure equivalence, constant-time,
+Node installation and activation remain open. All nine project gates remain open;
+26 original packages are retained and none is retired.
+
 ## 2026-12-09 same-process TUF signatures and verified Value ownership
 
 The [public TUF owner](platform/pq_tuf_owner/README.md) adds sixteen C interfaces

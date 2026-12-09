@@ -494,6 +494,47 @@ class ComponentPartitions(unittest.TestCase):
         ])
         self.assertNotIn("continue-on-error:", job)
 
+    def test_release_initial_owner_keeps_complete_originals_and_full_artifacts(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_release_owner")
+        actual = []
+        def collect(value):
+            for item in value:
+                if isinstance(item, unittest.TestSuite):
+                    collect(item)
+                else:
+                    actual.append(item.id())
+        collect(suite)
+        self.assertEqual(len(actual), 4)
+        for identifier in actual:
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "ml-dsa")
+        for variable, value in (
+            ("HIA_PQ_RELEASE_OWNER_EVIDENCE", "${{ runner.temp }}/hia-pq-release-owner"),
+            ("HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY", "${{ github.workspace }}/chain"),
+            ("HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET", "${{ runner.temp }}/hia-ml-dsa/qualification/original/target"),
+            ("HIA_PQ_RELEASE_PROVIDER_ENV", "${{ runner.temp }}/hia-ml-dsa/provider.env"),
+        ):
+            self.assertEqual(text.count(variable + ": " + value), 1)
+            self.assertIn(variable + ": " + value, job)
+        self.assertIn('export HIA_PQ_RELEASE_RUST_BIN="$HIA_PQ_TUF_RUST_BIN"', job)
+        upload = re.search(
+            r"(?ms)^      - name: Retain complete native release initial owner observations\n(.*?)(?=^      - name:|\Z)",
+            job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("name: hia-pq-release-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", upload)
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-pq-release-owner/",
+            "!${{ runner.temp }}/hia-pq-release-owner/full-original/target/**",
+        ])
+        self.assertNotIn("continue-on-error:", job)
+
     def test_tuf_public_owner_keeps_complete_originals_and_full_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()

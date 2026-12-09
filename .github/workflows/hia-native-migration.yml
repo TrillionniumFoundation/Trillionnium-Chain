@@ -2287,10 +2287,16 @@ jobs:
           HIA_PQ_TUF_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf-owner
           HIA_PQ_TUF_OWNER_ORIGINAL_BASE: ${{ runner.temp }}/hia-pq-tuf/original-tuf
           HIA_PQ_TUF_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
+          HIA_PQ_RELEASE_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner
+          HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
+          HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
+          HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET: ${{ runner.temp }}/hia-ml-dsa/qualification/original/target
+          HIA_PQ_RELEASE_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
         run: |
           set -euo pipefail
           for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
           export HIA_PQ_TUF_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          export HIA_PQ_RELEASE_RUST_BIN="$HIA_PQ_TUF_RUST_BIN"
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard ml-dsa --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
       - name: Verify candidate sources remained unchanged
         if: always()
@@ -2392,6 +2398,17 @@ jobs:
             ${{ runner.temp }}/hia-pq-tuf-owner/
             !${{ runner.temp }}/hia-pq-tuf-owner/full-original/target/**
             !${{ runner.temp }}/hia-pq-tuf-owner/original-tuf/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete native release initial owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-release-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-release-owner/
+            !${{ runner.temp }}/hia-pq-release-owner/full-original/target/**
           if-no-files-found: error
           retention-days: 30
 

@@ -1,0 +1,62 @@
+{
+  "schema": "trnm.pq-release-initial-owner-abi.v1",
+  "target": "linux-x86_64-sysv",
+  "business_host_proxy": false,
+  "transport": {
+    "name": "RLR1",
+    "tag": "RLPROOT1",
+    "header": [
+      [
+        "tag",
+        8
+      ],
+      [
+        "network_id",
+        32
+      ],
+      [
+        "generation_u64_le",
+        8
+      ],
+      [
+        "expires_at_u64_le",
+        8
+      ],
+      [
+        "previous_root_digest",
+        32
+      ]
+    ],
+    "offline_role": "u16le threshold, u64le key count, then key rows",
+    "key_row": "32-byte key ID, u64le SPKI length, exactly that many SPKI bytes",
+    "roles": "u64le online-role count in 0..4, then strictly increasing role u8 in 1..4 followed by role encoding",
+    "maps": "Key IDs are strictly increasing unsigned lexicographic bytes; this expresses the original typed BTreeMaps. Duplicate map entries are private transport refusal, not original business errors.",
+    "bounds": "No smaller content limit is introduced. Structural extents must fit the live allocation and isize. Business validation applies <=16 keys per each of five roles and exact strict SPKI."
+  },
+  "result": {
+    "status0": "Owned result or original business ERROR object",
+    "103": "Allocation refusal",
+    "104": "Invalid C argument or typed transport",
+    "105": "Internal native refusal"
+  },
+  "business_errors": {
+    "1": "InvalidThreshold",
+    "2": "InvalidKey",
+    "3": "InvalidRoot",
+    "4": "MissingRole",
+    "5": "CrossRoleKey",
+    "6": "RootPin"
+  },
+  "lifetime": {
+    "root": "Owns canonical typed root bytes",
+    "material": "Owns complete private root clone and refcounted actual PQ verifier map; no preparation timestamp or auth result is retained",
+    "initial_authority": "Owns its root clone, independently computed checkpoint/time, empty versions/current/history/retired/event state; shares only immutable public-key preparation",
+    "views": "Borrowed only until the originating owner is dropped; exclusive drop"
+  },
+  "open_scope": [
+    "accept/rotate_root/recover_pinned/check_current",
+    "V0 bundle callback and durable state",
+    "TUF JSON client and application activation",
+    "allocation failure parity and complete erasure/constant-time qualification"
+  ]
+}

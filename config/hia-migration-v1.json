@@ -9408,6 +9408,25 @@
         "hia/tools/qualify_ml_dsa.py",
         "hia/tests/test_ml_dsa_qualification.py"
       ]
+    },
+    {
+      "id": "platform/pq-release-initial-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary Linux x86-64 SysV owner implements the complete original PqReleaseRootV1 signing_message/digest, PqInitialRootKeyMaterialV1 prepare_pinned/matches_root and fresh PqReleaseAuthorityV1 bootstrap_pinned/bootstrap_pinned_with_material with initial read-only queries. Original header, role, key, pin, generation, expiry and cross-role error order is retained; actual native PQ verifiers prepare every key. Each authority owns its root and fresh initialization checkpoint/time, sharing only immutable key material. The fixed 1079968-byte shared image exposes 75 interfaces including 55 unchanged PQ interfaces and uses libc allocation/copy/free and the system loader. Four complete qualification methods compare 143 original/native cases and six public observation fields, nine independent error-order controls and 80 actual public keys; 14 normal C/C++/concurrency/lifetime groups, ten native emitter controls and 21 source/evidence refusals are required. Original crypto 343/two-doctest prerequisite and complete fresh release 67/zero-doctest tests, actual locked Cargo graph, unchanged crate-specific profiles, source fences, crate and observer strict Clippy and formatting remain mandatory. Exact-source crypto prerequisite reuse is recorded separately from fresh release build/test and observer execution. This owns one new HIA emitter source; existing PQ and hash bodies remain dependencies. Release acceptance, root rotation, recovery, current authorization after events, durable authority, allocation-failure equivalence, constant-time, Node integration, activation and retirement remain incomplete.",
+      "sources": [
+        "hia/platform/pq_release_owner/owned_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_release_owner/build.py",
+        "hia/platform/pq_release_owner/contract.py",
+        "hia/platform/pq_release_owner/qualify.py",
+        "hia/platform/pq_release_owner/qualification/original.py",
+        "hia/platform/pq_release_owner/qualification/controls.py",
+        "hia/platform/pq_release_owner/qualification/emitter_controls.py",
+        "hia/platform/pq_release_owner/rust_reference.rs",
+        "hia/tests/test_pq_release_owner.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

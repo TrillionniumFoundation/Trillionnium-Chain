@@ -1,5 +1,34 @@
 # HIA native implementation
 
+## Native release initial authority owners, 2026-12-09
+
+The [release initial owner](platform/pq_release_owner/README.md) implements root
+messages and digests, independently pinned public-key preparation and fresh
+initial authorities through ordinary C interfaces. It prepares every key with
+the actual native PQ verifier and preserves original validation/error order.
+Matching immutable material never replaces a fresh time, expiry, pin or root
+check. Each authority owns its root and initialization checkpoint; shared key
+preparation remains immutable and survives the original input owners.
+
+The complete four-method gate requires 143 original/native cases, six public
+observation fields per case, nine independently specified error-order controls
+and 80 real public keys. Fourteen ordinary C/C++/concurrency/lifetime groups,
+ten actual emitter controls and 21 source/evidence controls remain mandatory.
+All 67 original release tests and zero doctests, strict crate and public-caller
+Clippy, formatting and the actual locked graph execute on the integrated source.
+The original crypto prerequisite retains all 343 tests and two doctests; verified
+source-bound reuse is explicitly separate from fresh release execution.
+
+The fixed 1,079,968-byte shared image has 75 exports, including 55 unchanged PQ
+interfaces. Its HIA-emitted object must equal the independently assembled object.
+It uses the system loader and libc allocation/copy/free. This adds one HIA source:
+**537 kernels, 164 foundations and 940 HIA files**. Existing CI retains all 32
+groups and 20-minute job limits with complete success/failure evidence.
+
+Acceptance, rotation, recovery, current authorization after events, durable state,
+allocation-failure equivalence, constant-time, Node integration and all nine
+whole-project gates remain open. All 26 original packages remain retained.
+
 ## Native TUF signing and verified Value owners, 2026-12-09
 
 The [TUF public owner](platform/pq_tuf_owner/README.md) extends the existing

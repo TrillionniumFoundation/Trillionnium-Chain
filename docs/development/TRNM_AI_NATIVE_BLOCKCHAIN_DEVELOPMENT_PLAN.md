@@ -1,3 +1,31 @@
+## 2026-12-09 — 原生 release 初始根、共享材料和初始授权
+
+[Release 初始 owner](../../hia/platform/pq_release_owner/README.md) 实现原始根消息／摘要、
+独立 pin 的初始密钥材料准备及匹配、两种 fresh bootstrap 和初始状态只读查询。
+每个 key 均由真实原生 PQ verifier 准备；错误顺序保留 header、offline role、完整 online role、
+跨角色 key、pin、generation 与 expiry 的原始约束。共享材料只保存不可变 key 准备结果，
+每次 bootstrap 重新验证完整 root、pin 和当前初始化时间并产生独立 checkpoint。
+输入 root、material 和 pin 存储释放后，独立 authority 仍持有其结果。
+
+独立源的完整四项资格测试已实际通过，包含 143 个原／原生用例、每例 6 个公共观察字段、
+80 个实际公钥、9 个独立错误顺序控制、14 组普通 ABI／并发／生命周期控制、10 项实际 emitter
+拒绝和 21 项源码／证据拒绝。原 release 全部 67 测试、0 doctests、crate 与观察器严格 Clippy、
+格式和真实锁定图均通过；原 crypto 343 测试／2 doctests 的完整源绑定前提另行核验。
+集成树必须再次执行全部四项并绑定实际输入；前提复用不冒充重新执行。
+
+原 release test profile 保持 opt-level 0，crypto／protocol 保持原 opt-level 3；
+debug assertions、overflow checks、锁文件和 feature 图均保持原样。库单独以原 test profile 构建，
+与 no-run 原测试构建共享原 480 秒预算，公共 caller 仅调用原始 API。
+固定 DSO 为 1079968 字节、75 exports（含未修改的 55 个 PQ 接口），由固定 native compiler
+实际执行 HIA emitter，生成对象与独立 assembly 对象逐字一致；系统 loader 与 libc
+分配／复制／释放依赖明确保留，没有运行期 Python／Rust 业务代理。
+
+此批新增 1 个 HIA 源与 1 个 foundation，登记为 537 kernels、164 foundations、940 HIA 文件。
+完整四项进入既有 ML-DSA 分区，32 个 CI 组与 20 分钟 job 上限不变；成功和失败均上传完整证据。
+Release accept／rotate／recover、事件后的 current authority、持久化 authority、分配失败等价、
+constant-time、Node 安装和激活仍未闭合。26 原包继续保留、0 退役，九项全项目门仍 OPEN。
+本文件仍是唯一开发计划。
+
 ## 2026-12-09 — 同进程原生 TUF 签名与已验证 Value 所有权
 
 [TUF 公共 owner](../../hia/platform/pq_tuf_owner/README.md)接续已有 55 个 PQ 接口，
