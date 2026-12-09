@@ -34,6 +34,8 @@ fn model_config(context: &[u8]) -> Config {
     cfg.parameters = model_hash(&context[32..64]);
     cfg.family = model_hash(&context[64..96]);
     cfg.params["factor_genesis_artifact"] = json!(hex::encode(&context[128..160]));
+    assert_eq!(cfg.params["candidate_round_blocks"].as_u64(), Some(128),
+        "native admission preserves the original installed round configuration");
     cfg
 }
 fn model_error(error: &'static str) -> u64 {
@@ -59,8 +61,20 @@ fn model_error(error: &'static str) -> u64 {
         "EVOLUTION_FAMILY" => 1040,
         "EVOLUTION_PARENT" => 1041,
         "EVOLUTION_COMPUTED_HASH" => 1042,
+        "EVOLUTION_UPDATE_COLLISION" => 1043,
+        "SUBMISSION_ROUND" => 1044,
+        "DUPLICATE_FUNCTION_UPDATE" => 1045,
         other => panic!("unmapped actual original model error: {other}"),
     }
+}
+
+fn model_admit(s: &mut impl FactorState, data: &[u8], height: u64)
+    -> std::result::Result<Vec<u8>, (u64, &'static str)> {
+    let witness = EvolutionWitnessV3::decode(&data[160..]).map_err(model_wire_error)?;
+    let cfg = model_config(&data[..160]);
+    let result = evolution::admit(s, &cfg, model_hash(&data[96..128]), height, &witness)
+        .map_err(|error| (model_error(error), error))?;
+    Ok(encode_value(&result))
 }
 fn model_wire_error(error: WireError) -> (u64, &'static str) {
     match error {
@@ -148,8 +162,11 @@ fn model_view_query(view: &mut View<'_>, op: u64, data: &[u8]) -> std::result::R
 impl Registry {
     fn model_step(&mut self, step: &Value, sequence: u64) -> Value {
         let name = step["op"].as_str().unwrap();
-        if name != "model.load" && name != "model.verify" { return self.step(step, sequence); }
-        let op = if name == "model.load" { 28_u64 } else { 29_u64 };
+        if name != "model.load" && name != "model.verify" && name != "model.admit" {
+            return self.step(step, sequence);
+        }
+        let op = match name { "model.load" => 28_u64, "model.verify" => 29, _ => 30 };
+        let height = step.get("arg").and_then(Value::as_u64).unwrap_or(0);
         let a = self.label(step, "a");
         let data = hex::decode(step["data_hex"].as_str().unwrap()).unwrap();
         let mut output = Vec::new();
@@ -165,6 +182,35 @@ impl Registry {
         } else if !matches!(self.objects[&a], Item::State(_) | Item::View(_)) {
             status = 68;
             error = Some("LOCAL_HANDLE_KIND");
+        } else if op == 30 && matches!(self.objects[&a], Item::State(_))
+            && self.objects.values().any(|item| matches!(item, Item::View(view) if view._base_id == a)) {
+            status = 66;
+            error = Some("LOCAL_BORROWED_STATE");
+        } else if op == 30 {
+            self.called("model_evolution_v5::admit(actual owner)");
+            if matches!(self.objects[&a], Item::View(_)) {
+                let view = self.view(a);
+                let before_base = view.base.clone();
+                let before_writes = view.writes.clone();
+                match model_admit(view, &data, height) {
+                    Ok(bytes) => output = bytes,
+                    Err((code, original)) => {
+                        status = code; error = Some(original);
+                        assert_eq!(view.writes, before_writes, "refused admission changed View writes");
+                    }
+                }
+                assert_eq!(*view.base, before_base, "admission changed immutable View base");
+            } else {
+                let state = self.state_mut(a);
+                let before = state.clone();
+                match model_admit(&mut ModelState(&mut *state), &data, height) {
+                    Ok(bytes) => output = bytes,
+                    Err((code, original)) => {
+                        status = code; error = Some(original);
+                        assert_eq!(*state, before, "refused admission changed State");
+                    }
+                }
+            }
         } else if matches!(self.objects[&a], Item::View(_)) {
             self.called("FactorState::parent(actual View)");
             let view = self.view(a);
@@ -248,11 +294,15 @@ fn model_produce() {
         let verify = model_query(&state, 29, &request_bytes).unwrap();
         assert_eq!(&verify[128..], candidate);
         let round_blocks = cfg.params["candidate_round_blocks"].as_u64().unwrap();
+        let mut admitted_state = None;
+        let mut admission_result = None;
         let actual_admit = if let Some(height) = built.round.checked_mul(round_blocks) {
             let mut admitted = state.clone();
-            evolution::admit(&mut ModelState(&mut admitted), &cfg, sender, height, &built).unwrap();
+            let result = evolution::admit(&mut ModelState(&mut admitted), &cfg, sender, height, &built).unwrap();
             let stored = factor::load_model(&mut ModelState(&mut admitted), built.candidate_artifact, cfg.family).unwrap();
             assert_eq!(stored.encode(), candidate);
+            admitted_state = Some(admitted);
+            admission_result = Some(hex::encode(encode_value(&result)));
             true
         } else { false };
         println!("MSP_PRODUCED:{}", serde_json::to_string(&json!({
@@ -260,6 +310,7 @@ fn model_produce() {
             "parent_hex":hex::encode(parent_raw), "witness_hex":hex::encode(canonical),
             "load_hex":hex::encode(load), "verify_hex":hex::encode(verify),
             "actual_admit":actual_admit, "original_round_blocks":round_blocks,
+            "admitted_state":admitted_state, "admission_result_hex":admission_result,
         })).unwrap());
         std::io::stdout().flush().unwrap();
         count += 1;

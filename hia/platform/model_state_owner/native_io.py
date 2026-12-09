@@ -15,15 +15,15 @@ def execute(session:Session,steps:list[dict])->list[dict]:
     for step in steps:
         name=step['op'];a=handles.get(step.get('a'),0);b=handles.get(step.get('b'),0)
         data=bytes.fromhex(step.get('data_hex',''))
-        if name in ('model.load','model.verify'):
-            op=28 if name=='model.load' else 29
+        if name in ('model.load','model.verify','model.admit'):
+            op={'model.load':28,'model.verify':29,'model.admit':30}[name]
             previous=session.commands[-1]['actual'] if session.commands else None
-            result=session.request_raw(model_command(op,a,data))
+            result=session.request_raw(model_command(op,a,data,arg=step.get('arg',0)))
             if result['op']!=op:raise ValueError('Model operation echo differs')
             if previous is not None:
                 if result['live_objects']!=previous['live_objects']:raise ValueError('Model query retained an object')
                 view_query=kinds.get(a)=='view'
-                if not view_query or step.get('query_allocations')=='unchanged':
+                if (op!=30 and not view_query) or step.get('query_allocations')=='unchanged':
                     if result['live_blocks']!=previous['live_blocks']:raise ValueError('Model query retained an unowned allocation')
                 elif result['live_blocks']<previous['live_blocks']:
                     raise ValueError('View query discarded an owned observation')

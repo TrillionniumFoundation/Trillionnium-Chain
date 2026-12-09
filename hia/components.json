@@ -41723,12 +41723,15 @@
       },
       {
         "functions": [
+          "ev_equal",
           "ev_g",
           "ev_g32",
           "ev_move",
+          "ev_node_equal",
           "ev_p",
           "ev_p32",
           "ev_r",
+          "ev_same",
           "ev_take"
         ],
         "source": "platform/execution_state/value.hepta"

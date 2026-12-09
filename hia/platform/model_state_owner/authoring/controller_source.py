@@ -19,6 +19,8 @@ def f0(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
         return ms_after_load(wire, out, heap)
     if phase == 3:
         return ms_after_binding(wire, out, heap)
+    if phase == 4:
+        return ma_after_candidate_load(wire, out, heap)
     if phase != 0:
         return 6
     if ms_frame(wire) != 1:
@@ -29,6 +31,13 @@ def f0(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
     if ev_g(heap, obj + 8) != 1:
         if ev_g(heap, obj + 8) != 2:
             return eo_reply(wire, out, heap, 68, 0, 0)
+    if ev_r(wire, 8, 8) == 30:
+        if ev_g(heap, obj + 8) == 1:
+            if ev_g(heap, obj + 32) != 0:
+                return eo_reply(wire, out, heap, 66, 0, 0)
+        status = ma_preflight(wire)
+        if status != 0:
+            return eo_reply(wire, out, heap, status, 0, 0)
     if length(out) < 7950:
         ev_p(heap, 88, 7950)
         return 3
@@ -43,10 +52,10 @@ def f0(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
         return 2
     blocks = ev_g(heap, 32)
     objects = ev_g(heap, 104)
-    stage = eh_alloc(heap, 45056)
+    stage = eh_alloc(heap, 65536)
     if stage == 0:
         return 6
-    fill(heap, stage, 45056, 0)
+    fill(heap, stage, 65536, 0)
     ev_p(heap, 152, stage)
     ev_p(heap, 272, blocks)
     ev_p(heap, 280, objects)
@@ -71,11 +80,13 @@ def ms_frame(wire: readbuf) -> u64:
     op = ev_r(wire, 8, 8)
     if op != 28:
         if op != 29:
-            return 0
+            if op != 30:
+                return 0
     if ev_r(wire, 24, 8) != 0:
         return 0
-    if ev_r(wire, 32, 8) != 0:
-        return 0
+    if op != 30:
+        if ev_r(wire, 32, 8) != 0:
+            return 0
     if ev_r(wire, 40, 8) != 0:
         return 0
     if ev_r(wire, 56, 8) != 0:
@@ -108,21 +119,23 @@ def ms_finish(wire: readbuf, out: mutbuf, heap: mutbuf, status: u64, size: u64) 
         return 6
     if ev_g(heap, 104) != objects:
         return 6
+    if ev_g(heap, 72) != 0:
+        return 6
     return eo_reply(wire, out, heap, status, 0, size)
 
 
 def ms_budget(heap: mutbuf, obj: u64) -> u64:
     if ev_g(heap, obj + 8) == 1:
-        return 45104
+        return 196608
     base = ev_g(heap, obj + 32)
     base_bytes = ms_map_budget(heap, base + 64)
     write_bytes = ms_map_budget(heap, obj + 64)
-    if base_bytes > 4611686018427375615:
+    if base_bytes > 2305843009213669375:
         return 18446744073709551615
-    needed = 49152 + base_bytes * 4
-    if write_bytes > (18446744073709551615 - needed) // 2:
+    needed = 196608 + base_bytes * 8
+    if write_bytes > (18446744073709551615 - needed) // 4:
         return 18446744073709551615
-    return needed + write_bytes * 2
+    return needed + write_bytes * 4
 
 
 def ms_map_budget(heap: mutbuf, mapping: u64) -> u64:
@@ -171,6 +184,8 @@ def ms_after_binding(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
         if status == 18446744073709551615:
             return 6
         return ms_finish(wire, out, heap, 1000 + status, 0)
+    if ev_r(wire, 8, 8) == 30:
+        return ma_admit_bound(wire, out, heap)
     ms_copy_out(out, heap, 64, ev_g(heap, 152) + 36176, 7886)
     return ms_finish(wire, out, heap, 0, 7886)
 
@@ -455,6 +470,10 @@ def ms_material(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
     status = ms_parent(wire, heap, obj, stage)
     if status != 0:
         return status
+    return ms_load_artifact(wire, heap, obj, stage)
+
+
+def ms_load_artifact(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
     key = stage + 44064
     artifact = stage + 44448
     ms_prefix(heap, key, artifact, 2)
@@ -586,3 +605,212 @@ def ms_literal_field(heap: mutbuf, target: u64, kind: u64) -> u64:
         ms_putn(heap, target, 107122480669555, 6)
         return 0
     return 73
+
+
+def ma_preflight(wire: readbuf) -> u64:
+    status = ma_decode(wire)
+    if status != 0:
+        return status
+    if ev_r(wire, 458, 8) != ev_r(wire, 32, 8) // 128:
+        return 1044
+    i = 0
+    while i < 32:
+        if byte(wire, 234 + i) != byte(wire, 128 + i):
+            return 1040
+        i = i + 1
+    return 0
+
+
+def ma_decode(wire: readbuf) -> u64:
+    # Preserve decode's two passes: all extents precede encode's canonical checks.
+    if ev_r(wire, 224, 4) != 860245065:
+        return 1012
+    if ev_r(wire, 228, 2) != 3:
+        return 1012
+    if ev_r(wire, 232, 2) != 1024:
+        return 1012
+    count = byte(wire, 231)
+    mask = byte(wire, 230)
+    if count > 3:
+        return 1014
+    if mask == 0:
+        return 1014
+    if mask > 7:
+        return 1014
+    cursor = 466
+    i = 0
+    while i < count:
+        if length(wire) - cursor < 2:
+            return 1011
+        target = byte(wire, cursor)
+        rank = byte(wire, cursor + 1)
+        if target >= 5:
+            return 1014
+        if rank == 0:
+            return 1014
+        if rank > 2:
+            return 1014
+        cursor = cursor + 2
+        size = rank * 520
+        if length(wire) - cursor < size:
+            return 1011
+        cursor = cursor + size
+        i = i + 1
+    if cursor != length(wire):
+        return 1011
+    cursor = 466
+    previous = 0
+    total = 0
+    i = 0
+    while i < count:
+        target = byte(wire, cursor)
+        rank = byte(wire, cursor + 1)
+        if i != 0:
+            if previous >= target:
+                return 1013
+        previous = target
+        cursor = cursor + 2
+        stop = cursor + rank * 520
+        while cursor < stop:
+            if ev_r(wire, cursor, 2) == 32768:
+                return 1013
+            cursor = cursor + 2
+        total = total + rank
+        i = i + 1
+    if total > 3:
+        return 1014
+    return 0
+
+
+def ma_admit_bound(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
+    stage = ev_g(heap, 152)
+    obj = eo_find(heap, ev_r(wire, 16, 8))
+    key = stage + 44064
+    ma_literal_update(heap, key)
+    ms_hex_write(heap, stage + 36240, key + 17)
+    previous = ms_get(wire, heap, obj, key, 81)
+    ev_p(heap, stage + 44904, 0)
+    if previous != 0:
+        ma_update_value(wire, heap, stage + 45056)
+        if ev_equal(heap, previous - 36, stage + 45056) != 1:
+            return ms_finish(wire, out, heap, 1043, 0)
+        ev_p(heap, stage + 44904, 1)
+    em_drop_values(heap, stage + 44800)
+    em_drop_values(heap, stage + 44848)
+    ev_move(heap, stage + 44448, stage + 36208, 32)
+    if previous == 0:
+        ms_prefix(heap, key, stage + 44448, 3)
+        mapping = ms_scan(wire, heap, obj, key, 81, stage + 44848)
+        if mapping == 0:
+            return ms_finish(wire, out, heap, 73, 0)
+        if ms_prefix_count(wire, heap, mapping, key, 81) == 0:
+            ma_store_model(wire, heap, obj, stage)
+            return ma_finish_admit(wire, out, heap, obj, stage)
+    em_drop_values(heap, stage + 44800)
+    em_drop_values(heap, stage + 44848)
+    status = ms_load_artifact(wire, heap, obj, stage)
+    if status != 0:
+        return ms_finish(wire, out, heap, status, 0)
+    ev_p(heap, 112, 4)
+    ev_p(heap, 120, stage)
+    ev_p(heap, 128, 18648)
+    ev_p(heap, 136, 18446744073709551615)
+    ev_p(heap, 144, 9014)
+    ev_p(heap, 256, stage + 18648)
+    ev_p(heap, 264, 7790)
+    return 5
+
+
+def ma_after_candidate_load(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
+    stage = ev_g(heap, 152)
+    status = ev_g(heap, 136)
+    if status != 0:
+        if status <= 10:
+            return ms_finish(wire, out, heap, status + 203, 0)
+        return ms_finish(wire, out, heap, 73, 0)
+    collision = 204
+    if ev_g(heap, stage + 44904) == 1:
+        collision = 1043
+    if ev_g(heap, 160) != 3:
+        return ms_finish(wire, out, heap, collision, 0)
+    if ev_same(heap, stage + 18680, stage + 36304, 7758) != 1:
+        return ms_finish(wire, out, heap, collision, 0)
+    if ev_g(heap, stage + 44904) == 1:
+        return ms_finish(wire, out, heap, 1045, 0)
+    obj = eo_find(heap, ev_r(wire, 16, 8))
+    return ma_finish_admit(wire, out, heap, obj, stage)
+
+
+def ma_put(wire: readbuf, heap: mutbuf, obj: u64, key: u64, size: u64, staged: u64) -> u64:
+    if ev_g(heap, obj + 8) == 2:
+        ms_get(wire, heap, obj, key, size)
+    size_value = ev_g(heap, staged + 24) + ev_g(heap, staged + 16) * 40
+    value = eh_alloc(heap, size_value)
+    if value == 0:
+        ev_p(heap, 72, 73)
+        return 73
+    ev_move(heap, value, staged, size_value)
+    expected = ev_g(heap, 272) + 1
+    if em_find(wire, heap, obj + 64, 1, key, size) == 0:
+        expected = expected + 1
+    old = em_insert(wire, heap, obj + 64, 1, key, size, value)
+    if old != 0:
+        if ev_g(heap, old) == 1:
+            expected = expected - 1
+        er_drop(heap, old)
+    ev_p(heap, 272, expected)
+    return 0
+
+
+def ma_store_model(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
+    key = stage + 44064
+    ms_prefix(heap, key, stage + 36208, 3)
+    ms_literal_meta(heap, key + 81)
+    ma_model_value(wire, heap, stage + 45056)
+    ma_put(wire, heap, obj, key, 85, stage + 45056)
+    i = 0
+    while i < 8:
+        store_byte(heap, key + 81, 48)
+        store_byte(heap, key + 82, 48 + i)
+        size = 1024
+        if i == 7:
+            size = 590
+        ma_chunk_value(heap, stage + 45056, stage + 36304 + i * 1024, size)
+        ma_put(wire, heap, obj, key, 83, stage + 45056)
+        i = i + 1
+    return 0
+
+
+def ma_finish_admit(wire: readbuf, out: mutbuf, heap: mutbuf, obj: u64, stage: u64) -> u32:
+    key = stage + 44064
+    ma_literal_update(heap, key)
+    ms_hex_write(heap, stage + 36240, key + 17)
+    ma_update_value(wire, heap, stage + 45056)
+    ma_put(wire, heap, obj, key, 81, stage + 45056)
+    ma_receipt_value(wire, heap, stage + 45056)
+    size = ev_g(heap, stage + 45064)
+    ms_copy_out(out, heap, 64, stage + 45088, size)
+    return ms_finish(wire, out, heap, 0, size)
+
+
+def ma_chunk_value(heap: mutbuf, target: u64, source: u64, size: u64) -> u64:
+    length_value = 9 + size * 2
+    table = (32 + length_value + 7) & 18446744073709551608
+    fill(heap, target, table + 40, 0)
+    ev_p(heap, target, 1)
+    ev_p(heap, target + 8, length_value)
+    ev_p(heap, target + 16, 1)
+    ev_p(heap, target + 24, table)
+    ev_p32(heap, target + 32, 827610698)
+    store_byte(heap, target + 36, 6)
+    ev_p32(heap, target + 37, size * 2)
+    ev_p(heap, target + table, 4)
+    i = 0
+    while i < size:
+        value = byte(heap, source + i)
+        high = value >> 4
+        low = value & 15
+        store_byte(heap, target + 41 + i * 2, high + 48 if high < 10 else high + 87)
+        store_byte(heap, target + 42 + i * 2, low + 48 if low < 10 else low + 87)
+        i = i + 1
+    return 0

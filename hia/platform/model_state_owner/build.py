@@ -8,8 +8,8 @@ from hia.platform.execution_state.rust_oracle import original_manifest
 
 REPOSITORY=Path(__file__).resolve().parents[3]
 OWNED='hia/platform/model_state_owner/'
-REQUIRED=frozenset({'README.md','includes.json','controller.hepta','emitter.hepta','build.py','native_io.py','cases.py','rust_reference.rs','derive_observer.rs','rust_oracle.py','qualify.py','test_integrity.py',
- 'authoring/structured_ssa.py','authoring/controller_source.py','authoring/generate_controller.py','authoring/generate_emitter.py','authoring/read_adapter.py'})
+REQUIRED=frozenset({'README.md','includes.json','controller.hepta','emitter.hepta','build.py','native_io.py','cases.py','admission_cases.py','rust_reference.rs','derive_observer.rs','rust_oracle.py','qualify.py','test_integrity.py',
+ 'authoring/structured_ssa.py','authoring/controller_source.py','authoring/admission_templates.py','authoring/generate_controller.py','authoring/generate_emitter.py','authoring/read_adapter.py'})
 SCHEMA='trnm.model-state-owner-build.v1'
 IMAGE_ORDER=('owner','root','controller','loader','binding')
 

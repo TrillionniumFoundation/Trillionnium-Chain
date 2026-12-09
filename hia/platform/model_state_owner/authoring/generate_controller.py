@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from structured_ssa import compile_source, signatures
+from admission_templates import source as admission_templates
 
 SOURCE_DIR = Path(__file__).resolve().parent
 WORK = Path(sys.argv[2]).resolve()
@@ -20,7 +21,7 @@ old_functions = declarations(old['owner'])
 api = signatures(old['owner'].decode())
 api.pop('f0')
 
-source = (SOURCE_DIR / 'controller_source.py').read_text()
+source = (SOURCE_DIR / 'controller_source.py').read_text() + '\n' + admission_templates()
 own = compile_source(source, api).encode()
 own_names = set(declarations(own))
 selected = set()
