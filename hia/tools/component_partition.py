@@ -280,6 +280,11 @@ RUNTIME_MARGIN_MODULES = {
 # there without adding it to the already crowded state-import job.
 DERIVE_OWNER_MODULE = "test_state_import_derive_owner"
 DERIVE_OWNER_SHARD = "general-checkpoint-values"
+# The new complete evidence fixture took 504 seconds in development. Keep
+# it with the measured 339-second model/value receiver, preserving every
+# existing module and the original 32 groups and 20-minute job budgets.
+MODEL_EVIDENCE_ADMISSION_MODULE = "test_model_evidence_admission_owner"
+MODEL_EVIDENCE_ADMISSION_SHARD = "general-model-node-values"
 SHA_WORD_GROUPS = frozenset(("general", "general-c"))
 
 
@@ -371,6 +376,8 @@ def group_for(identifier, plan=LEGACY_PLAN):
         return "research"
     module = identifier.split(".")[2]
     if plan == SQLITE_COLD_NODE_PLAN:
+        if module == MODEL_EVIDENCE_ADMISSION_MODULE:
+            return MODEL_EVIDENCE_ADMISSION_SHARD
         previous = group_for(identifier, FINALITY_MARGIN_PLAN)
         if previous == RELEASE_SQLITE_SHARD and module in SQLITE_COLD_NODE_MODULES:
             return SQLITE_COLD_NODE_SHARD

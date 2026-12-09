@@ -1,3 +1,26 @@
+## 2026-12-09 — 同一 State/View 内真实模型证据准入
+
+[证据准入 owner](../../hia/platform/model_evidence_admission_owner/README.md)沿原 tag24
+连续代码接续实际 model_evidence_v3::admit，止于 evaluation_exclusions 前。原生重新读取
+candidate／parent／四个 control model，执行完整整数推理、source 配额检查、完整记录
+构造及配额／evidence 写入；失败保留原先 model/update 写入和 View 完整读观察。
+
+完整原 Rust 开发差分通过 396 历史、22316 命令、327 查询、171 模型准入、382 候选
+阶段、238 证据阶段与 26 个新鲜证据 producer，其中 5 个实际正增益更新覆盖同 source
+双 author 和原 4 次 intake 配额。冻结后 5 项完整性、7 项 projection 结构与 18 次实际
+原生控制通过，5 个完整 checked-in HIA 输入逐字再生成并重编译为相同图像；实际集成树
+继续运行完整 wrapper，禁止用先前图像结果代替新的 source fence。
+
+ELF 为 1046186 字节，原 1 MiB／128-function／compiler op 限制不变。928 次真实 SHA
+调用保留各后端完整内存、trap 和 alias 行为；每后端 232 个私有 kernel case、8 个真实
+emitter 拒绝及 22 个整图像绑定拒绝保持必需。错误负例及取消的阻塞 source-fence 运行
+保留为失败／未完成。CI 在已有 model/value 组执行整个新 fixture，32 组及每 job 20 分钟
+不变，成功失败均上传完整原生／原始观察；未宣称整个 hosted CI 已通过。
+
+本增量登记 537 kernels、161 foundations、933 HIA 源文件。最终 contribution 插入、
+public freeze／enabled PQ pinning、外层事务／安装配置授权和持久 Node 继续闭合；
+26 原包、0 退役、9 全项目门仍 OPEN。本文件仍为唯一开发计划。
+
 ## 2026-12-09 — 原生 TUF 预签名消息与真实进程工作区所有权
 
 [原生 TUF 消息 owner](../../hia/platform/pq_tuf/README.md)已实际执行完整原

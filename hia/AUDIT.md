@@ -1,5 +1,42 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 original evidence admission in the continuous native owner
+
+The [same-State evidence owner](platform/model_evidence_admission_owner/README.md)
+extends the exact contiguous original tag24 body through
+model_evidence_v3::admit, immediately before evaluation_exclusions. It executes
+actual model/control reloads, source-quota reads, integer model inference,
+complete record construction and quota/evidence writes. Original late-refusal
+partial writes and complete View read/prefix observations remain visible.
+
+The complete development differential passed 396 histories, 22,316 commands,
+327 queries, 171 model admissions, 382 candidate stages and 238 evidence stages.
+Twenty-six fresh original evidence producers include five real positive-gain
+updates sharing one source under two authors and the original four-intake quota.
+After source freezing, five integrity tests, seven projection structural controls
+and eighteen actual native projection observations passed, and all five
+recompiled products matched the earlier complete gate. Integration executes the
+full wrapper again on its actual source tree.
+Its first integrated invocation failed at parser import in a clean environment.
+The control now loads the verified pinned toolchain before importing its parser
+and binds the structural-test child's import path explicitly; that failed
+invocation remains retained and changes no native business or compiler limit.
+
+The final ELF is 1,046,186 bytes, SHA-256
+cfdabe3fc6a039d67f126206d65ebd6ef32680daa017a9f8b3f828cd3e888bf9.
+The 1 MiB artifact, 128-function and original compiler limits remain unchanged.
+The 928 actual SHA calls preserve complete memory and each backend's original
+trap/alias contract; private evidence controls execute 232 cases per backend.
+Eight real emitter refusals and 22 complete-image binding refusals remain
+mandatory. The malformed negative fixture and cancelled source-fence run
+remain failed/incomplete observations and are not converted into passes.
+
+This adds five HIA sources and one foundation: 537 kernels, 161 foundations,
+933 HIA files. Success returns an intermediate evidence-bearing Value; final
+contribution insertion, evaluation freeze, enabled PQ evaluator pinning, outer
+transaction atomicity, installed authority, Node integration and all nine
+whole-project gates remain open. No original package is retired.
+
 ## 2026-12-09 native TUF message construction and real process ownership
 
 The [native TUF message boundary](platform/pq_tuf/README.md) now runs the

@@ -1,5 +1,28 @@
 # HIA native implementation
 
+## Actual model evidence admission in the same State, 2026-12-09
+
+The [evidence admission owner](platform/model_evidence_admission_owner/README.md)
+extends the continuous tag24 prefix through actual model evidence admission.
+It reloads the models, runs complete integer inference, applies the source
+quota, and writes the original evidence record in the same private State/View.
+Late refusals preserve the original prior mutations and read observations.
+
+Complete original/native development comparisons cover **396 histories,
+22,316 commands, 238 evidence stages and 26 fresh evidence producers**, including
+five actual positive-gain updates. Five complete checked-in HIA programs
+regenerate exactly. The 1,046,186-byte executable retains the original 1 MiB
+and 128-function bounds; source, projection, SHA and private-kernel controls
+retain backend-specific trap and alias behavior.
+
+This increment registers **537 kernels, 161 foundations and 933 HIA files**.
+Its complete fixture runs in the existing model/value CI group with unchanged
+32-group coverage and 20-minute job budgets. All raw original and native
+observations are retained on success and failure. Final contribution insertion,
+evaluation freeze/pinning composition, installed configuration authority and
+outer transaction atomicity remain open. All 26 original packages are retained;
+all nine whole-project gates remain open.
+
 ## Actual native TUF presigning messages, 2026-12-09
 
 The [TUF message owner](platform/pq_tuf/README.md) reconstructs the original

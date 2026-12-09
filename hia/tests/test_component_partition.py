@@ -405,6 +405,45 @@ class ComponentPartitions(unittest.TestCase):
         ):
             self.assertIn("hia.tests." + identity, general)
 
+
+    def test_model_evidence_owner_keeps_complete_gate_and_failure_artifacts(self):
+        root = Path(__file__).resolve().parents[2]
+        plan = part.source_plan(root)
+        suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_model_evidence_admission_owner")
+        identifiers = [case.id() for case in part.flatten(suite)]
+        self.assertEqual(identifiers, [
+            "hia.tests.test_model_evidence_admission_owner.ModelEvidenceAdmissionOwnerTests."
+            "test_complete_original_state_view_and_two_native_backends"
+        ])
+        self.assertEqual(len(part.groups_for(plan)), 32)
+        for identifier in identifiers:
+            self.assertEqual(part.group_for(identifier, plan), part.MODEL_EVIDENCE_ADMISSION_SHARD)
+            self.assertEqual(part.group_for(identifier, part.FINALITY_MARGIN_PLAN), "general-b")
+        self.assertEqual(part.group_for(
+            "hia.tests.test_model_evidence_admission_owner.Future.test_whole_fixture", plan),
+            part.MODEL_EVIDENCE_ADMISSION_SHARD)
+        self.assertEqual(part.group_for(
+            "hia.tests.test_model_evidence_admission_owner_future.Example.test_unassigned", plan),
+            "general-b")
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-model-node-values:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        variable = "TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-evidence-admission/qualification"
+        self.assertEqual(text.count(variable), 1)
+        self.assertIn(variable, job)
+        upload = re.search(
+            r"(?ms)^      - name: Retain complete original and native model evidence admission observations\n(.*?)(?=^      - name:|\Z)",
+            job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("name: hia-model-evidence-admission-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", upload)
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-model-evidence-admission/",
+            "!${{ runner.temp }}/hia-model-evidence-admission/qualification-cargo-target/**",
+        ])
+        self.assertNotIn("continue-on-error:", job)
+
     def test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
@@ -706,6 +745,24 @@ class ComponentPartitions(unittest.TestCase):
         )
         self.assertEqual(text.count(derive_environment), 1)
         self.assertEqual(text.count(derive_upload), 1)
+        evidence_environment = (
+            "        env:\n"
+            "          TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-evidence-admission/qualification\n"
+        )
+        evidence_upload = (
+            "      - name: Retain complete original and native model evidence admission observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-model-evidence-admission-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: |\n"
+            "            ${{ runner.temp }}/hia-model-evidence-admission/\n"
+            "            !${{ runner.temp }}/hia-model-evidence-admission/qualification-cargo-target/**\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n\n"
+        )
+        self.assertEqual(text.count(evidence_environment), 1)
+        self.assertEqual(text.count(evidence_upload), 1)
         for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD,
                       part.DA_BEP52_SHARD,
                       *(new for new, _ in part.REPEAT_TIMEOUT_MOVES),
@@ -722,6 +779,9 @@ class ComponentPartitions(unittest.TestCase):
                     "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard " + group,
                     1,
                 ) + derive_upload
+            if group == part.MODEL_EVIDENCE_ADMISSION_SHARD:
+                execute = "      - name: Execute every assigned native HIA and independent reference case\n"
+                specialized = specialized.replace(execute, execute + evidence_environment, 1).rstrip() + "\n" + evidence_upload
             self.assertEqual(specialized, jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
@@ -1066,6 +1126,13 @@ class ComponentPartitions(unittest.TestCase):
         self.assertNotIn(cold, part.SHA_WORD_GROUPS)
         old[donor] = sorted(set(old[donor]) - set(moved))
         old[cold] = sorted(moved)
+        # The current plan also assigns the newly added complete evidence owner.
+        evidence = [case for case in ids if case.split(".")[2] == part.MODEL_EVIDENCE_ADMISSION_MODULE]
+        self.assertEqual(len(evidence), 1)
+        self.assertTrue(set(evidence) <= set(old["general-b"]))
+        old["general-b"] = sorted(set(old["general-b"]) - set(evidence))
+        receiver = part.MODEL_EVIDENCE_ADMISSION_SHARD
+        old[receiver] = sorted(old[receiver] + evidence)
         self.assertEqual(current, old)
         self.assertEqual(sorted(case for cases in current.values() for case in cases), sorted(ids))
         self.assertEqual(part.group_for(
