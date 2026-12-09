@@ -1,3 +1,23 @@
+## 2026-12-08 — 真实 task 目录／children 文件与动态跨文件快照
+
+[原生快照 owner](../../hia/platform/worker_child_snapshot/README.md)执行完整原
+`child_ids`：真实目录 open/fstat/getdents、原生 task 名校验、真实持有 FD 读完整
+children 文件、原 children 内核和动态跨文件有序去重。正常持久 ELF 只接收绝对
+截止时间，保留原迭代／deadline 次序、task 消失重扫信号及 File/目录析构错误和 fatal
+优先级；未使用外部 PID、路径、FD、task 清单或 proc 字节替代真实系统操作。
+
+冻结源码对照完整未改原函数的 4 项测试在 6.776 秒通过：37 组观察、16 项正常协议
+控制。正常 ELF 独立执行；同图唯一 scan 的私有资格入口在与原 Rust 相同进程内比对
+4 tasks／6 children、19 次真实观察、2 次实际 task 消失窗口，未改寄存器／内存／系统
+调用返回。两个独立结果映射由原生真实 munmap 释放，maps 和 mincore 交叉验证；
+6 段 fatal 历史与原退出一致，其中 2 段保留之前 4 条完整记录。实际 127,896 字节
+映像、调用地址和完整源码闭包固定，CI 保留成败完整原始证据。
+
+本增量登记 537 kernels／159 foundations／926 HIA sources，26 原包、0 退役、9 门 OPEN。
+快照 PID 不构成 adopted／leader／pidfd 权限；接续实现真实后代身份双读、pidfd 等待
+与关闭、完整重扫／deadline／reap，再进入命令监督。未声明 live 畸形 dirent、分配失败、
+并发 borrowed 调用或百万字节真实 children 家族已资格通过。本文件仍是唯一开发计划。
+
 ## 2026-12-08 — 真实同堆 State/View 候选前置检查与模型接纳
 
 [candidate owner](../../hia/platform/model_candidate_owner/README.md)在同一原生进程、

@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_task_name_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(input)
+  count:u64 = int.cast(length) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  valid:u64 = call(input,zero,count) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  utf8:bool = compare.eq(valid,one)
+  branch utf8 number(input,length) invalid_utf8()
+block invalid_utf8()
+  utf8_error:u32 = const() {"value":1}
+  ret(utf8_error)
+block number(raw:readbuf,number_length:usize)
+  begin:usize = const() {"value":0}
+  maximum:u64 = const() {"value":4294967295}
+  code:u32,value:u64 = call(raw,begin,number_length,maximum) {"function":"wpi_unsigned"}
+  success:u32 = const() {"value":0}
+  shape_error:u32 = const() {"value":2}
+  number_valid:bool = compare.eq(code,success)
+  result:u32 = select(number_valid,success,shape_error)
+  ret(result)
+end

@@ -1,0 +1,124 @@
+{
+  "schema": "trnm.worker-child-snapshot-abi.v1",
+  "platform": "Linux x86-64, little endian, System V",
+  "normal_process": {
+    "argv_count": 1,
+    "entry_address": 4194480,
+    "packet_bytes": 9,
+    "packet": [
+      {"offset": 0, "bytes": 1, "name": "command", "accepted_value": 1},
+      {"offset": 1, "bytes": 8, "name": "absolute_CLOCK_MONOTONIC_deadline_ns", "type": "u64le"}
+    ],
+    "eof_between_packets": "exit 0",
+    "other_command_or_arguments_or_partial_packet": "exit 64",
+    "base_mapping_bytes": 3215360,
+    "mapping_lifetime": "one persistent private mapping and dynamically grown private union buffers, until process exit",
+    "accepts_pid_path_fd_or_caller_supplied_proc_bytes": false,
+    "accepts_qualification_control_commands": false
+  },
+  "record": {
+    "magic": "WCHD0001",
+    "header_bytes": 112,
+    "fields": [
+      {"offset": 8, "type": "u32le", "name": "command", "value": 1},
+      {"offset": 12, "type": "u32le", "name": "outcome"},
+      {"offset": 16, "type": "u32le", "name": "stage"},
+      {"offset": 20, "type": "u32le", "name": "detail"},
+      {"offset": 24, "type": "u32le", "name": "changed_tasks", "values": [0, 1]},
+      {"offset": 28, "type": "u32le", "name": "reserved", "value": 0},
+      {"offset": 32, "type": "u64le", "name": "child_count"},
+      {"offset": 40, "type": "u64le", "name": "request_ordinal", "first": 1},
+      {"offset": 48, "type": "u64le", "name": "unchanged_requested_deadline_ns"},
+      {"offset": 56, "type": "u64le", "name": "last_actual_monotonic_clock_ns", "not_called": 0},
+      {"offset": 64, "type": "u64le", "name": "yielded_task_count"},
+      {"offset": 72, "type": "u64le", "name": "actual_missing_children_file_count"},
+      {"offset": 80, "type": "u64le", "name": "total_positive_children_read_bytes"},
+      {"offset": 88, "type": "u64le", "name": "getdents64_call_count"},
+      {"offset": 96, "type": "i64le", "name": "directory_close_return", "not_called": -4096},
+      {"offset": 104, "type": "u64le", "name": "successfully_opened_children_files"}
+    ],
+    "tail": "child_count strictly increasing u32le values",
+    "failed_snapshot": "child_count and changed_tasks are zero; no partial child set is published",
+    "publication": "one complete header followed by its complete tail; reject a partial transport frame",
+    "fatal_call": "no record for that call; prior complete records remain published",
+    "namespace_replaces_retained_network_or_storage_schema": false
+  },
+  "outcomes": {
+    "0": "complete original child_ids success; detail 0",
+    "1": "IO error; detail is the actual positive errno",
+    "2": "original cleanup deadline reached; detail 0",
+    "3": "original task-name UTF-8 context; detail 1",
+    "4": "original task-name u32 shape error; detail 2",
+    "5": "children-file UTF-8 error; detail 1",
+    "6": "original unsigned integer Empty error; detail 4",
+    "7": "original unsigned integer InvalidDigit error; detail 5",
+    "8": "original unsigned integer PosOverflow error; detail 6",
+    "9": "original 1048576-byte proc file bound exceeded; detail 100"
+  },
+  "stages": {
+    "0": "success",
+    "1": "directory open or construction",
+    "2": "directory iteration",
+    "3": "absolute deadline",
+    "4": "actual task name",
+    "6": "children-file open",
+    "7": "children-file read",
+    "8": "children-file size bound",
+    "9": "children-file parse"
+  },
+  "exit_status": {
+    "0": "clean EOF; individual records may contain semantic errors",
+    "64": "invalid normal protocol",
+    "71": "setup, internal ABI, allocation or delivery failure",
+    "101": "successful directory-stream construction followed by non-EINTR close failure",
+    "SIGABRT": "actual File F_GETFD returned EBADF",
+    "134": "fatal fallback if actual self SIGABRT delivery is denied"
+  },
+  "native_layout": {
+    "reviewed_image_bytes": 127896,
+    "reviewed_image_sha256": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52",
+    "adapter_image_offset": 176,
+    "single_shared_scan_offset": 351,
+    "single_shared_result_builder_offset": 2188,
+    "task_name_kernel_offset": 8192,
+    "children_kernel_offset": 73728,
+    "ordinary_and_borrowed_image_difference_bytes": 0,
+    "unresolved_adapter_relocations": 0,
+    "dynamic_runtime_imports": false
+  },
+  "borrowed_qualification_only": {
+    "entry_offset": 2491,
+    "release_offset": 2572,
+    "scan_input": "rdi = u64 absolute CLOCK_MONOTONIC deadline; no other arguments",
+    "scan_output": "rax = newly owned private state handle, including a completed record",
+    "release_input": "rdi = this exact live returned handle, once; caller must not use it afterward",
+    "release_output": "rax = 0 only after actual munmap of base, union and merge mappings",
+    "callee_saved_registers": ["rbx", "rbp", "r12", "r13", "r14", "r15"],
+    "public_arbitrary_pointer_or_double_release_contract": false,
+    "normal_stdin_accessible": false,
+    "result_access": {
+      "record_offset": 256,
+      "sorted_set_pointer_offset": 120,
+      "sorted_set_capacity_offset": 128,
+      "merge_pointer_offset": 144,
+      "merge_capacity_offset": 152,
+      "state_cookie_offset": 200,
+      "state_cookie": "WSNP0001"
+    },
+    "host": "qualification-only Rust caller; creates real owned children and tasks, calls complete unchanged original child_ids and the actual same native scan in one process",
+    "host_passes_task_or_child_lists_or_proc_bytes_to_native": false,
+    "host_performs_native_directory_reads_or_native_state_release": false,
+    "original_deadline_conversion": "public Instant construction with recorded conservative clock-sampling window; expired or ample-margin comparisons only"
+  },
+  "qualification": {
+    "response_wall_limit_seconds": 5,
+    "wall_limit_restarts_between_header_and_tail": false,
+    "original_per_file_limit_bytes": 1048576,
+    "maximum_observed_file_bytes": 1048577,
+    "changed_tasks": "only actual children-file open/read ENOENT; directory EOF is not this signal",
+    "real_thread_race": "observe actual getdents64 completion, retire only an owned task via its control pipe, then resume without modifying tracee registers, memory or syscall results",
+    "requires_visible_proc_children_and_owned_process_ptrace": true
+  },
+  "full_descendant_owner_complete": false,
+  "production_activation": false
+}

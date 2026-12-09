@@ -1,5 +1,35 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 actual task-directory and child-file snapshot owner
+
+The [native snapshot](platform/worker_child_snapshot/README.md) executes the
+complete original `child_ids` operation over actual procfs resources. It opens
+and checks the directory, consumes real `getdents64` entries, reads each held
+children descriptor, and runs the exact native name/child-list kernels before
+merging into a dynamically grown sorted set. Original deadline checks, missing
+task signals, error priority and fatal destructor behavior are preserved.
+
+The frozen source passes four tests in 6.776 seconds, covering **37 observation
+groups and 16 normal-protocol controls**. The normal ELF is exercised directly.
+A second qualification caller invokes the same image and unique scan body in
+the same actual process as complete original Rust, comparing six children
+across four tasks and 19 observations. Two real task-disappearance windows use
+actual kernel results without changing registers, memory or syscall results.
+Two simultaneously held result mappings are released through actual native
+`munmap`, with independent maps and `mincore` observations.
+
+Six fatal histories preserve original exit or signal; two preserve four prior
+complete frames and publish no failed-call frame. Nine emitter refusals,
+image/address/source negative controls and final source fences also pass. The
+reviewed image is 127,896 bytes. Full live malformed-dirent, allocator failure,
+concurrent borrowed-call and million-byte live-family qualification is not
+claimed. Per-file full-bound parsing retains its separate original evidence.
+CI preserves complete raw observations. This checkpoint records 537 kernels,
+159 foundations and 926 HIA sources, with zero original packages retired.
+Adopted ownership, leader/pidfd binding, actual descendant reaping, complete
+cleanup retry, Worker/Node integration and all nine whole-project gates remain
+open. Snapshot output does not authorize any signal or reap operation.
+
 ## 2026-12-08 native candidate prefix and model admission in one owner
 
 The [candidate owner](platform/model_candidate_owner/README.md) extends the

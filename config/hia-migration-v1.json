@@ -9300,6 +9300,24 @@
         "hia/platform/model_candidate_owner/kernel_controls.py",
         "hia/tests/test_model_candidate_owner.py"
       ]
+    },
+    {
+      "id": "worker-agent/child-snapshot",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Persistent static Linux x86-64 owner executes the complete retained child_ids boundary: actual task directory open/fstat/getdents, native UTF-8 and unsigned task-name checks, actual held children-file reads through the original 1 MiB + 1 extent, native exact per-file parsing and dynamic cross-file sorted union. It preserves original iterator/deadline/error order, changed_tasks rescan signal, descriptor destruction errno and fatal precedence. Normal ELF execution and the identical scan body through a private same-process qualification entry compare 37 observation groups and 16 protocol controls, including six real children across four tasks, 19 same-process observations, two actual task-disappearance windows and independently owned/released result mappings. No caller-supplied PID, path, descriptor, task roster or proc bytes enters the ordinary runtime. The 127896-byte reviewed image and full source/call closure are fixed; borrowed qualification inputs carry only an absolute deadline. Returned IDs do not establish adoption, leader identity, pidfd authority, signal/reap permission, full cleanup retries, Worker CLI or Node integration, production activation or retirement.",
+      "sources": [
+        "hia/platform/worker_child_snapshot/emitter.hepta",
+        "hia/platform/worker_child_snapshot/task_name.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_child_snapshot/build.py",
+        "hia/platform/worker_child_snapshot/contract.py",
+        "hia/platform/worker_child_snapshot/original.py",
+        "hia/platform/worker_child_snapshot/qualify.py",
+        "hia/platform/worker_child_snapshot/rust_reference.rs",
+        "hia/tests/test_worker_child_snapshot.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

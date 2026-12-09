@@ -1,5 +1,27 @@
 # HIA native implementation
 
+## Actual Worker task and child snapshots, 2026-12-08
+
+The [native child snapshot](platform/worker_child_snapshot/README.md) now owns
+the real task-directory scan, per-task held file reads and dynamic sorted union.
+The ordinary persistent executable accepts only an absolute deadline. It
+preserves iterator/deadline ordering, the original missing-task rescan signal,
+full per-file bounds, and real descriptor destruction and fatal behavior.
+
+All **37 observation groups and 16 normal-protocol controls** pass in a fresh
+6.776-second run of four tests against the complete unchanged original
+`child_ids`. Normal ELF behavior is tested separately from same-process child
+set equality through the identical image's private scan entry. That comparison
+covers six actual children across four tasks, 19 observations, two real task
+disappearance windows and independently held/released native result mappings.
+The 127,896-byte image and full input closure are pinned. CI retains complete
+original and native evidence on success and failure.
+
+This checkpoint records 537 kernels, 159 foundations and 926 HIA files. A
+returned PID set carries no adoption, leader, pidfd, signal or reap authority.
+The continuous descendant cleanup owner, Worker command integration and all
+nine whole-project gates remain open; all 26 original packages remain retained.
+
 ## Candidate checks in the actual model owner, 2026-12-08
 
 The [candidate-stage owner](platform/model_candidate_owner/README.md) now

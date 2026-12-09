@@ -566,6 +566,7 @@ class ComponentPartitions(unittest.TestCase):
             "        env:\n"
             "          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n"
             "          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n"
+            "          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot\n"
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"
@@ -596,7 +597,17 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
-        self.assertEqual(worker_expected + worker_children_upload, worker)
+        worker_snapshot_upload = (
+            "      - name: Retain complete original and native child snapshot observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-worker-child-snapshot-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-worker-child-snapshot/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
+        self.assertEqual(worker_expected + worker_children_upload + worker_snapshot_upload, worker)
         install_id = ("hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests."
                       "test_actual_persistent_original_install_and_late_fatal_prefixes")
         self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(install_id)],
@@ -610,6 +621,12 @@ class ComponentPartitions(unittest.TestCase):
                          [children_id])
         self.assertEqual(part.group_for(children_id, part.source_plan(root)), "general-worker")
         self.assertEqual(text.count(worker_children_upload), 1)
+        snapshot_id = ("hia.tests.test_worker_child_snapshot.WorkerChildSnapshotTests."
+                       "test_complete_original_normal_entry_error_precedence_and_fatal_prefixes")
+        self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(snapshot_id)],
+                         [snapshot_id])
+        self.assertEqual(part.group_for(snapshot_id, part.source_plan(root)), "general-worker")
+        self.assertEqual(text.count(worker_snapshot_upload), 1)
         worker_script = (root / "scripts/ci/qualify_original_worker_display_cli.sh").read_text()
         self.assertIn('mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"', worker_script)
         self.assertIn('evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"', worker_script)

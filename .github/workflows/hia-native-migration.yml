@@ -1732,6 +1732,7 @@ jobs:
         env:
           HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install
           HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children
+          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
@@ -1775,6 +1776,14 @@ jobs:
         with:
           name: hia-worker-proc-children-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-worker-proc-children/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete original and native child snapshot observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-worker-child-snapshot-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-worker-child-snapshot/
           if-no-files-found: error
           retention-days: 30
   native-components-oracle:
