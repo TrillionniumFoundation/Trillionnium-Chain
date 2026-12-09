@@ -238,7 +238,17 @@ impl DevelopmentIdentity {
 #[derive(Clone)]
 pub struct AuthenticatedServer {
     identity: DevelopmentIdentity,
+    #[cfg(any(
+        test,
+        not(feature = "hia-classical-auth-native"),
+        all(target_os = "linux", target_arch = "x86_64")
+    ))]
     peers: BTreeSet<String>,
+    #[cfg(any(
+        test,
+        not(feature = "hia-classical-auth-native"),
+        all(target_os = "linux", target_arch = "x86_64")
+    ))]
     generation: u64,
 }
 impl AuthenticatedServer {
@@ -247,6 +257,8 @@ impl AuthenticatedServer {
         peers: impl IntoIterator<Item = String>,
         generation: u64,
     ) -> Result<Self> {
+        #[cfg(feature = "hia-classical-auth-native")]
+        require_native_classical_auth_target()?;
         ensure(
             (1..=i64::MAX as u64).contains(&generation),
             "AUTH_GENERATION",
@@ -263,7 +275,17 @@ impl AuthenticatedServer {
         }
         Ok(Self {
             identity,
+            #[cfg(any(
+                test,
+                not(feature = "hia-classical-auth-native"),
+                all(target_os = "linux", target_arch = "x86_64")
+            ))]
             peers,
+            #[cfg(any(
+                test,
+                not(feature = "hia-classical-auth-native"),
+                all(target_os = "linux", target_arch = "x86_64")
+            ))]
             generation,
         })
     }
@@ -509,8 +531,39 @@ pub fn authenticated_request_bytes(
 }
 
 #[cfg(feature = "hia-classical-auth-native")]
+fn require_native_classical_auth_target() -> Result<()> {
+    ensure(
+        cfg!(all(target_os = "linux", target_arch = "x86_64")),
+        "AUTH_NATIVE_UNSUPPORTED_TARGET",
+    )
+}
+
+#[cfg(all(
+    feature = "hia-classical-auth-native",
+    target_os = "linux",
+    target_arch = "x86_64"
+))]
 #[path = "ingress/hia_classical_auth.rs"]
 mod hia_classical_auth;
+
+#[cfg(feature = "hia-classical-auth-native")]
+fn authenticate_request_native(
+    bytes: &[u8],
+    settings: &Settings,
+    server: &AuthenticatedServer,
+    progress: &mut impl FnMut(u64) -> Result<()>,
+) -> Result<VerifiedAuthenticatedRequest> {
+    require_native_classical_auth_target()?;
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    {
+        hia_classical_auth::authenticate(bytes, settings, server, progress)
+    }
+    #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+    {
+        let _ = (bytes, settings, server, progress);
+        Err("AUTH_NATIVE_UNSUPPORTED_TARGET".into())
+    }
+}
 
 #[cfg(all(test, feature = "hia-classical-auth-native"))]
 fn authenticate_request(
@@ -518,7 +571,7 @@ fn authenticate_request(
     settings: &Settings,
     server: &AuthenticatedServer,
 ) -> Result<VerifiedAuthenticatedRequest> {
-    hia_classical_auth::authenticate(bytes, settings, server, &mut |_| Ok(()))
+    authenticate_request_native(bytes, settings, server, &mut |_| Ok(()))
 }
 
 #[cfg(not(feature = "hia-classical-auth-native"))]
@@ -1743,6 +1796,10 @@ fn serve_inner(
     authentication: Option<Arc<AuthenticatedServer>>,
     admission: Option<AdmissionPolicy>,
 ) -> Result<Metrics> {
+    #[cfg(feature = "hia-classical-auth-native")]
+    if authentication.is_some() {
+        require_native_classical_auth_target()?;
+    }
     node.require_classical_network_profile()?;
     let listener_address = listener.local_addr()?;
     if authentication.is_none() {
@@ -1942,7 +1999,7 @@ fn serve_inner(
                         #[cfg(not(feature = "hia-classical-auth-native"))]
                         let authenticated = authenticate_request(&bytes, &settings, authentication);
                         #[cfg(feature = "hia-classical-auth-native")]
-                        let authenticated = hia_classical_auth::authenticate(
+                        let authenticated = authenticate_request_native(
                             &bytes,
                             &settings,
                             authentication,
@@ -5078,6 +5135,100 @@ mod tests {
             &[&[label]],
         )))
         .unwrap()
+    }
+
+    #[cfg(all(
+        feature = "hia-classical-auth-native",
+        not(all(target_os = "linux", target_arch = "x86_64"))
+    ))]
+    mod unsupported_native_target {
+        use super::*;
+
+        fn configured_owners() -> (Settings, AuthenticatedServer, AuthenticatedClient) {
+            let settings = Settings::development(Some(1)).unwrap();
+            let server_identity = test_identity(71);
+            let peer_identity = test_identity(72);
+            // The production constructor refuses this target. Construct the private
+            // value here only to prove the later serving and verifier boundaries.
+            let server = AuthenticatedServer {
+                identity: server_identity.clone(),
+                peers: BTreeSet::from([peer_identity.public_key().to_owned()]),
+                generation: 7,
+            };
+            let client =
+                AuthenticatedClient::new(peer_identity, server_identity.public_key().into(), 7)
+                    .unwrap();
+            (settings, server, client)
+        }
+
+        #[test]
+        fn constructor_refuses_before_configuring_an_authenticated_listener() {
+            let identity = test_identity(71);
+            let peer = test_identity(72);
+            let mut peer_iterations = 0;
+            let peers = std::iter::once(peer.public_key().to_owned()).inspect(|_| {
+                peer_iterations += 1;
+            });
+            let error = AuthenticatedServer::new(identity, peers, 7).err().unwrap();
+            assert_eq!(error.to_string(), "AUTH_NATIVE_UNSUPPORTED_TARGET");
+            assert_eq!(peer_iterations, 0);
+        }
+
+        #[test]
+        fn genuine_signed_request_cannot_obtain_a_verified_capability() {
+            let (settings, server, client) = configured_owners();
+            let wire = authenticated_request_bytes(&settings, &client, 1, Request::Head).unwrap();
+            let envelope: AuthenticatedRequest = serde_json::from_slice(&wire).unwrap();
+            assert!(server.peers.contains(&envelope.session.peer));
+            assert_eq!(envelope.session.generation, server.generation);
+            verify_hex_strict(
+                &envelope.session.peer,
+                &request_authority_digest(&envelope.session, 1, &envelope.request).unwrap(),
+                &envelope.signature,
+            )
+            .unwrap();
+            let mut progress_calls = 0;
+            let error = authenticate_request_native(&wire, &settings, &server, &mut |_| {
+                progress_calls += 1;
+                Ok(())
+            })
+            .unwrap_err();
+            assert_eq!(error.to_string(), "AUTH_NATIVE_UNSUPPORTED_TARGET");
+            assert_eq!(progress_calls, 0);
+            assert_eq!(
+                authenticate_request(&wire, &settings, &server)
+                    .unwrap_err()
+                    .to_string(),
+                "AUTH_NATIVE_UNSUPPORTED_TARGET"
+            );
+        }
+
+        #[test]
+        fn both_authenticated_serve_entries_refuse_before_accepting_requests() {
+            for protected in [false, true] {
+                let (settings, server, _) = configured_owners();
+                let directory = tempfile::tempdir().unwrap();
+                let node = Node::open(directory.path(), settings, 1).unwrap();
+                let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+                let stop = Arc::new(AtomicBool::new(true));
+                let result = if protected {
+                    serve_authenticated_protected(
+                        listener,
+                        node,
+                        Duration::from_secs(1),
+                        stop,
+                        server,
+                        AdmissionPolicy::development(),
+                    )
+                } else {
+                    serve_authenticated(listener, node, Duration::from_secs(1), stop, server)
+                };
+                assert_eq!(
+                    result.err().unwrap().to_string(),
+                    "AUTH_NATIVE_UNSUPPORTED_TARGET"
+                );
+            }
+        }
     }
 
     fn authentication_fixture(settings: &Settings) -> (AuthenticatedServer, AuthenticatedClient) {

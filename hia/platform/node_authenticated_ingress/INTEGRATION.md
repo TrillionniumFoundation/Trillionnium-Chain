@@ -28,6 +28,27 @@ The original source reference is the exact Git revision
 Cargo feature, the real authentication hook, and its adapter/tests. Claims that
 the entire original Rust tree remains unchanged do not apply to this slice.
 
+
+## Target availability
+
+The qualified native verifier remains Linux x86-64 only. Enabling
+`hia-classical-auth-native` on another target permits unrelated Node code, such
+as authenticated-state migration history, to compile; it does not make native
+network authentication available. `AuthenticatedServer::new` refuses with
+`AUTH_NATIVE_UNSUPPORTED_TARGET`. The existing CLI calls this constructor
+before binding its listener. Both authenticated serving entries and the actual
+verification dispatcher independently enforce the same refusal.
+
+A valid signed request on an unsupported target cannot construct
+`VerifiedAuthenticatedRequest`, call a Rust verification fallback, or execute
+the qualified ELF. The Linux x86-64 adapter retains its own compile-time target
+guard and its fixed image. Feature defaults, CLI selection, wire schemas,
+signature domains and the feature-disabled Rust verifier remain unchanged.
+Target-specific negative tests exercise the constructor, a genuine valid
+signed request, and both real serving entries. These tests do not qualify
+native authentication on the unsupported platform or replace the Linux
+x86-64 original/default/native comparison gate.
+
 ## Mandatory four-stage CI
 
 All four jobs use the exact candidate SHA, the pinned Hepta compiler source,
@@ -103,3 +124,19 @@ registration, source inventories, the unchanged full workspace quality gates,
 and hosted execution of the four jobs are separate integration gates. They
 must not be inferred from an authoring PASS or from a producer's build-only
 receipt. The full blockchain rewrite and full native Node remain broader work.
+
+### Existing authenticated test scope
+
+Every existing authenticated ingress test remains in the source and target roster.
+Success-path tests apply to the feature-off original verifier or the qualified
+Linux x86-64 native verifier. With the native feature enabled on an unsupported
+target, constructing an authenticated server is an explicit error; those existing
+success-path tests must not be reported as passing on that target. The three
+unsupported-target tests exercise the refusal paths using real inputs.
+
+The private peer table and generation fields are compiled when tests need them,
+when the original verifier is selected, or when the real native verifier is
+available. Unsupported production builds do not retain unread verifier state.
+This is a target boundary, not a lint allowance, a replacement verifier, or a
+change to the protocol or stored schema. All existing tests remain compiled
+under their original conditions.

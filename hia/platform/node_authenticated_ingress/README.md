@@ -13,6 +13,18 @@ owned by the retained Rust Node. This component closes their authentication
 call boundary. It does not claim an independently native Node daemon, native
 SQLite replay owner, PQ authentication, deployment or production activation.
 
+## Target boundary
+
+The fixed verifier is qualified for Linux x86-64. With the feature enabled on
+other targets, Node's unrelated storage/history code remains compilable, while
+constructing an authenticated server, entering an authenticated listener, or
+requesting authentication returns `AUTH_NATIVE_UNSUPPORTED_TARGET`. The existing
+CLI reaches this refusal before listener binding. No unsupported path returns
+a verified request or selects the Rust verifier. The native adapter's own
+compile-time guard and embedded ELF remain unchanged. See the explicit
+[target contract](INTEGRATION.md#target-availability) and retained four-stage
+qualification requirements.
+
 ## Actual call path
 
 The retained
