@@ -1,0 +1,97 @@
+{
+  "schema": "trnm.pq-tuf-sameprocess-owner-abi.v1",
+  "platform": "Linux x86-64 System V",
+  "delivery": "shared library",
+  "runtime_business": "native HIA",
+  "platform_dependencies": [
+    "dynamic loader",
+    "libc malloc",
+    "libc memcpy",
+    "libc free"
+  ],
+  "result": {
+    "registers": [
+      "rax: status",
+      "rdx: owned handle"
+    ],
+    "nonzero_status_has_handle": false
+  },
+  "view": {
+    "registers": [
+      "rax: const bytes",
+      "rdx: byte count"
+    ],
+    "lifetime": "borrowed from its named owner"
+  },
+  "abi_status": {
+    "success": 0,
+    "allocation": 103,
+    "argument_or_transport": 104,
+    "internal": 105
+  },
+  "kinds": {
+    "value": 1,
+    "signature": 2,
+    "borrowed_observation": 3,
+    "owned_observation": 4,
+    "error_text": 5,
+    "error": 255
+  },
+  "business_errors": {
+    "scheme": 1,
+    "metadata_object": 2,
+    "integer": 3,
+    "limit": 4,
+    "crypto": 5
+  },
+  "crypto": {
+    "scheme": "ml-dsa-65/1",
+    "canonical_hash": "SHA-512",
+    "prefix_hex": "74756601",
+    "message_bytes": 68,
+    "algorithm": "pure ML-DSA-65",
+    "context_hex": "",
+    "signature_bytes": 3309,
+    "sign_self_verify": true
+  },
+  "limits": {
+    "canonical_bytes": 1048576,
+    "values": 65536,
+    "depth": 64,
+    "pq_exact_message_bytes": 65536,
+    "public_native_family_seconds": 240
+  },
+  "source": {
+    "presign_sha256": "4fb6e99a6abb95c4cbc150960446a6ea63b7f1d76b30826431f6622bd844d5e1",
+    "normalized_value_sha256": "93a692a8cfcabdfa6e1525a1b911158284e24824483b9e932e971df99878263e",
+    "native_emitter_sha256": "053ed2ed65c547698ef9188a0f0c77c230274eb70f0ae0a37db641b003e676d8",
+    "unchanged_pq_objects": [
+      "auth-private.o",
+      "verify-private.o",
+      "profile-private.o",
+      "owned.o"
+    ]
+  },
+  "ownership": {
+    "caller_pq_owner": "borrowed immutable",
+    "constructor_input": "copied and normalized",
+    "borrowed_observation": "same live immutable Value",
+    "owned_observation": "independent verified Value clone",
+    "views": "never separately dropped",
+    "drop": "exclusive; null accepted",
+    "arbitrary_foreign_pointer_validation": false
+  },
+  "claims": {
+    "caller_digest_accepted": false,
+    "caller_signer_assertion_accepted": false,
+    "public_observation_constructor": false,
+    "host_business_proxy": false,
+    "whole_chain_native": false,
+    "node_integration_complete": false,
+    "openssl_owned_provider_ported": false,
+    "constant_time_qualified": false,
+    "allocation_failure_equivalence_qualified": false,
+    "tuf_client_implemented": false,
+    "production_activation": false
+  }
+}

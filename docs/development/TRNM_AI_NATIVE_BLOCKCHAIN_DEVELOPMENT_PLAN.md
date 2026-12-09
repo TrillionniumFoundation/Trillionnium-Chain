@@ -1,3 +1,36 @@
+## 2026-12-09 — 同进程原生 TUF 签名与已验证 Value 所有权
+
+[TUF 公共 owner](../../hia/platform/pq_tuf_owner/README.md)接续已有 55 个 PQ 接口，
+增加 16 个普通 C 接口。真实 HIA 执行 Value 规范化、OLPC／SHA-512、ML-DSA 签名及
+自校验、验签和结果分配。borrowed 观察引用原不可变 Value；独立 owned 扩展先复制
+Value 再执行真实验签，输入 Value／signature／key／verifier 全部释放后结果仍有效。
+原 Rust 公共 verifier 同时在独立 clone 上对照，不声称原 API 原有 owned 观察接口。
+
+此前冻结版本的完整 wrapper 4 项在 228.423 秒通过：206 个原始公共结果、139 个逐字
+相同真实签名、各 294 个 borrowed／owned 验签变体、31 组正常控制、10 项实际 emitter
+拒绝及 16 项源码／证据替换拒绝。8 线程共 32 调用、8 个独立结果的输入后生命周期、
+C 调用者和 C++ 头文件均保留真实记录。集成树再次运行完整门禁并绑定实际源码，
+原 crypto 343 测试／2 doctests／严格 Clippy／格式／真实锁定图和原 TUF 完整库／
+8 集成测试保持必需；可核验的前提复用不记为重新执行，公共观察器始终新编译执行。
+
+固定 DSO 为 1269792 字节、71 exports，使用系统动态加载器及 libc 分配／复制／释放；
+不能套用单独静态 TUF message ELF 的无 libc 声明。初稿 branch 参数超限和错误 PQ
+stage-count 检查的失败均保留，compiler guard 和完整 8 stages／13 invocations 未降低。
+登记 537 kernels、163 foundations、939 HIA 源文件；现有 32 CI 组及各 job 20 分钟不变，
+成功失败均保留完整证据，不声称 hosted CI 已全部通过。
+
+新工具版本已实际重跑原 crypto 343 测试／2 doctests／严格 Clippy，以及原 TUF 全部
+235 库测试、8 集成测试、206 原观察。公开观察器逐项绑定 5 个实际 rlib 的 Cargo 成功
+输出、metadata、Cargo.lock、package、target、features、原 profile 及完整文件身份。
+crypto 严格 Clippy 直接执行固定 cargo-clippy，匹配 CARGO 和 clippy-driver 并做工具
+前后 fence；公开观察器的 rustc -D warnings 单独记录，不冒称另一次 Clippy。
+最初缺少 #[path] 外部格式输入的失败保留，只补精确 HEAD 文件。最终集成仍重跑完整
+四项 native wrapper；复用前提逐字核验相关源码和产物，不刷新历史报告冒称重新执行。
+
+provider-owned key 构造、TUF client／角色阈值／root rotation／freshness、分配失败等价、
+constant-time／全进程擦除和 Node 安装仍待闭合。26 原包、0 退役、9 全项目门仍 OPEN；
+本文件仍为唯一开发计划。
+
 ## 2026-12-09 — 同一原生 View 内完整开发配置 contribution 写入
 
 [contribution owner](../../hia/platform/model_contribution_owner/README.md)沿原 tag24

@@ -32,13 +32,19 @@ def original_fixture(source, output):
     target = execution / "target"
     environment = {"CARGO_INCREMENTAL": "0", "CARGO_BUILD_JOBS": "8", "CARGO_NET_OFFLINE": "true",
                    "CARGO_HOME": "/fixture/cargo", "CARGO_TARGET_DIR": str(target),
-                   "RUSTC": str(rust / "rustc"), "RUSTDOC": str(rust / "rustdoc"),
+                   "CARGO": str(rust / "cargo"), "RUSTC": str(rust / "rustc"), "RUSTDOC": str(rust / "rustdoc"),
                    "OPENSSL_DIR": "/fixture/provider", "OPENSSL_STATIC": "1", "OPENSSL_CONF": "/dev/null",
                    "OPENSSL_MODULES": "/fixture/provider/lib/ossl-modules", "TRNM_PQ_OPENSSL_VERSION": "3.5.9",
                    "TRNM_PQ_OPENSSL": "/fixture/provider/bin/openssl", "TRNM_PQ_OPENSSL_SHA256": "1" * 64}
     report = {"status": "PASS", "head": "a" * 40, "tree": "b" * 40, "passed": 343, "doc_passed": 2,
               "environment": environment, "environment_guard": deepcopy(q.ml_dsa_original.ENVIRONMENT_GUARD),
               "stages": [], "tests": [], "source": [], "adapter_graph": []}
+    # Synthetic tool identities exercise only the record parser; no tool is executed.
+    report["actual_rust_tools"] = {
+        name: {"path": str(rust / name), "bytes": len(("synthetic tool: " + name).encode()),
+               "sha256": q.sha(("synthetic tool: " + name).encode())}
+        for name in ("rustc", "cargo", "rustdoc", "rustfmt", "cargo-clippy", "clippy-driver")}
+    report["actual_rust_tools_after"] = deepcopy(report["actual_rust_tools"])
     source_inputs = {}
     names = ["trillionnium/crates/trnm-crypto-primitives/src/lib.rs", "trillionnium/crates/trnm-protocol/src/lib.rs",
              "trillionnium/Cargo.toml", "trillionnium/Cargo.lock", "rust-toolchain.toml", "AGENTS.md",
@@ -118,7 +124,7 @@ def original_fixture(source, output):
         stage(f"test-{index:02d}", [test["path"], "--test-threads=1"], limit=360, stdout=raw)
     stage("cargo-doctests", [rust / "cargo", "test", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--doc"],
           stdout=b"test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;\n")
-    stage("cargo-clippy", [rust / "cargo", "clippy", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--all-targets", "--", "-D", "warnings"], limit=360)
+    stage("cargo-clippy", [rust / "cargo-clippy", "clippy", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--all-targets", "--", "-D", "warnings"], limit=360)
     adapter = repository / "hia/tests/rust_ml_dsa_reference.rs"
     stage("adapter-format", [rust / "rustfmt", "--edition", "2021", "--check", adapter])
     arguments = [rust / "rustc", "--edition=2021", "-D", "warnings", adapter, "-L", "dependency=" + str(target / "debug/deps"),
@@ -285,10 +291,35 @@ class MlDsaQualificationIntegrity(unittest.TestCase):
                 self.receipt("cargo-no-run")
 
     def test_clippy_warning_gate_is_mandatory(self):
+        before = deepcopy(self.stage("cargo-clippy"))
         self.stage("cargo-clippy")["argv"] = self.stage("cargo-clippy")["argv"][:-2]
         self.receipt("cargo-clippy")
         with self.assertRaisesRegex(ValueError, "original stage"):
             self.validate()
+        self.stage("cargo-clippy").update(deepcopy(before))
+        self.stage("cargo-clippy")["argv"][0] = self.report["environment"]["CARGO"]
+        self.receipt("cargo-clippy")
+        with self.assertRaisesRegex(ValueError, "original stage"):
+            self.validate()
+        self.stage("cargo-clippy").update(deepcopy(before))
+        self.receipt("cargo-clippy")
+        cargo = self.report["environment"]["CARGO"]
+        self.report["environment"]["CARGO"] = "/system/cargo"
+        with self.assertRaisesRegex(ValueError, "compiler family"):
+            self.validate()
+        self.report["environment"]["CARGO"] = cargo
+        after = deepcopy(self.report["actual_rust_tools_after"])
+        self.report["actual_rust_tools_after"]["clippy-driver"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "tool identity fence"):
+            self.validate()
+        self.report["actual_rust_tools_after"] = deepcopy(after)
+        for collection in ("actual_rust_tools", "actual_rust_tools_after"):
+            self.report[collection]["cargo-clippy"]["path"] = "/system/cargo-clippy"
+        with self.assertRaisesRegex(ValueError, "tool identity binding"):
+            self.validate()
+        self.report["actual_rust_tools"] = deepcopy(after)
+        self.report["actual_rust_tools_after"] = deepcopy(after)
+        self.validate()
 
     def test_wrong_rust_host_is_rejected_after_self_consistent_raw_update(self):
         self.replace_stream("rustc-version", "stdout", b"release: 1.95.0\nhost: aarch64-unknown-linux-gnu\n")

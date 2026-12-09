@@ -1,5 +1,55 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 same-process TUF signatures and verified Value ownership
+
+The [public TUF owner](platform/pq_tuf_owner/README.md) adds sixteen C interfaces
+to the unchanged 55-interface native PQ owner. The HIA-generated ownership code
+performs real signing/self-verification and verification over normalized Values.
+Borrowed observations preserve input identity. The explicit independently owned
+extension verifies a clone and keeps it alive after all original inputs are
+released; the original Rust public verifier is separately invoked on a clone.
+No public constructor can mint an authenticated observation from caller claims.
+
+An earlier frozen source passed the complete four-test gate in 228.423 seconds.
+The updated integrated source must execute that complete gate again.
+It compares 206 original public results, including 139 exact real signatures and
+294 variants in each borrowed/owned mode. Thirty-one normal groups cover C/C++
+consumers, 32 concurrent calls across eight threads and eight independent owners
+surviving input release. Ten actual native-emitter and sixteen source/evidence
+refusals pass. The original crypto prerequisite still requires 343 tests, two
+doctests, strict Clippy, formatting and the actual locked graph; original TUF
+library and eight integration tests remain required. Verified dependency reuse
+is recorded separately from fresh public-caller compilation and execution.
+
+The combined image is 1,269,792 bytes, SHA-256
+228bb8a3c9db4b2108d1c41d94158d492ad8e23bc9e1a84dd49be34b00d0cf64,
+with exactly 71 exports. Its native business code uses libc allocation/copy/free
+and the ordinary dynamic loader. It does not inherit the separate TUF message
+executable's static/no-loader claim. Failed oversized-argument compilation and
+the incorrect inherited-stage-count check remain failed development records;
+neither compiler limits nor the complete eight-stage/thirteen-invocation PQ
+receipt requirement were weakened.
+
+This registers two HIA sources and one foundation: 537 kernels, 163 foundations,
+939 HIA files. Integration requalifies the actual source and retains complete
+raw evidence in the existing ML-DSA job with unchanged deadlines. Provider-owned
+key construction, TUF client/threshold/rotation/freshness, allocation-failure
+equivalence, constant-time and whole-process erasure, Node installation and all
+nine whole-project gates remain open. No original package is retired.
+
+The updated original tooling was exercised on fresh locked builds: all 343
+crypto tests and two doctests, strict original Clippy, all 235 TUF library
+tests, eight integration tests and 206 original observations. The public
+observer is separately compiled with denied Rust warnings, not described as a
+separate Clippy run. Its five rlibs must match successful Cargo build output,
+metadata, lock, package, target, features and the original per-crate profiles.
+A similarly named library is insufficient. The original crypto gate invokes
+the actual pinned cargo-clippy with matching CARGO and clippy-driver, recording
+the actual Rust tools before and after execution. The initial missing external
+Rust format-input failure is preserved; only its exact HEAD file was
+materialized. Reuse checks every relevant source and artifact on the final
+integrated tree and never changes a prior report to claim fresh execution.
+
 ## 2026-12-09 complete development contribution on one native View
 
 The [contribution owner](platform/model_contribution_owner/README.md) executes

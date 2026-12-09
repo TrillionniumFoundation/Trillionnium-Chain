@@ -166,7 +166,17 @@ def validate_original(value, root, source_inputs):
          and env.get("OPENSSL_CONF") == "/dev/null" and env.get("TRNM_PQ_OPENSSL_VERSION") == "3.5.9",
          "Changed original compilation environment")
     rust = Path(env["RUSTC"]).parent
-    need(env["RUSTDOC"] == str(rust / "rustdoc"), "Different original Rust compiler family")
+    need(env["RUSTDOC"] == str(rust / "rustdoc") and env.get("CARGO") == str(rust / "cargo"),
+         "Different original Rust compiler family")
+    tools = value.get("actual_rust_tools")
+    tool_names = {"rustc", "cargo", "rustdoc", "rustfmt", "cargo-clippy", "clippy-driver"}
+    need(type(tools) is dict and set(tools) == tool_names
+         and same(tools, value.get("actual_rust_tools_after")), "Original Rust tool identity fence differs")
+    for name, item in tools.items():
+        need(type(item) is dict and set(item) == {"path", "bytes", "sha256"}
+             and item["path"] == str(rust / name) and type(item["bytes"]) is int and item["bytes"] > 0
+             and type(item["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) is not None,
+             "Original Rust tool identity binding differs")
     reference = value["reference"]
     executed_out = Path(reference["path"]).parent
     need(env["CARGO_TARGET_DIR"] == str(executed_out / "target") and reference["retained"] == "original-reference",
@@ -202,7 +212,7 @@ def validate_original(value, root, source_inputs):
     arguments += ["-o", executed_out / "original-reference"]
     expected += [
         ("cargo-doctests", [rust / "cargo", "test", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--doc"], crate, 180),
-        ("cargo-clippy", [rust / "cargo", "clippy", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--all-targets", "--", "-D", "warnings"], crate, 360),
+        ("cargo-clippy", [rust / "cargo-clippy", "clippy", "--locked", "--offline", "-p", "trnm-crypto-primitives", "--all-features", "--all-targets", "--", "-D", "warnings"], crate, 360),
         ("adapter-format", [rust / "rustfmt", "--edition", "2021", "--check", adapter], crate, 180),
         ("adapter-build", arguments, crate, 180),
     ]

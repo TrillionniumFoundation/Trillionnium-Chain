@@ -75,7 +75,7 @@ def run(repository, output, rust_bin, provider_environment_path):
     env = dict(os.environ)
     env.update(PATH=str(RUST) + ':' + env['PATH'], CARGO_HOME=os.environ.get('CARGO_HOME', str(Path.home() / '.cargo')),
                CARGO_TARGET_DIR=str(TARGET), CARGO_INCREMENTAL='0', CARGO_BUILD_JOBS='8',
-               RUSTC=str(RUST / 'rustc'), RUSTDOC=str(RUST / 'rustdoc'))
+               CARGO=str(RUST / 'cargo'), RUSTC=str(RUST / 'rustc'), RUSTDOC=str(RUST / 'rustdoc'))
     provider_environment = Path(provider_environment_path).read_text()
     for line in provider_environment.splitlines():
         key, value = line.split('=', 1)
@@ -87,7 +87,7 @@ def run(repository, output, rust_bin, provider_environment_path):
     assert hashlib.sha256(Path(env['TRNM_PQ_OPENSSL']).read_bytes()).hexdigest() == env['TRNM_PQ_OPENSSL_SHA256']
     report = {'status': 'FAIL', 'stages': [], 'tests': [], 'source': [], 'environment_guard': guard,
               'environment': {key: env[key] for key in ('CARGO_HOME', 'CARGO_TARGET_DIR',
-                  'CARGO_INCREMENTAL', 'CARGO_BUILD_JOBS', 'RUSTC', 'RUSTDOC',
+                  'CARGO_INCREMENTAL', 'CARGO_BUILD_JOBS', 'CARGO', 'RUSTC', 'RUSTDOC',
                   'OPENSSL_DIR', 'OPENSSL_STATIC', 'TRNM_PQ_OPENSSL',
                   'TRNM_PQ_OPENSSL_SHA256', 'TRNM_PQ_OPENSSL_VERSION',
                   'OPENSSL_CONF', 'OPENSSL_MODULES')}}
@@ -95,6 +95,16 @@ def run(repository, output, rust_bin, provider_environment_path):
 
     def sha(raw):
         return hashlib.sha256(raw).hexdigest()
+
+
+    def tool_inputs():
+        values = {}
+        for name in ('rustc', 'cargo', 'rustdoc', 'rustfmt', 'cargo-clippy', 'clippy-driver'):
+            path = RUST / name
+            assert path.is_file() and not any(item.is_symlink() for item in (path, *path.parents))
+            raw = path.read_bytes()
+            values[name] = {'path': str(path), 'bytes': len(raw), 'sha256': sha(raw)}
+        return values
 
 
     def save():
@@ -155,6 +165,7 @@ def run(repository, output, rust_bin, provider_environment_path):
 
     started = time.monotonic()
     try:
+        report['actual_rust_tools'] = tool_inputs()
         head = run('git-head', ['git', 'rev-parse', 'HEAD', 'HEAD^{tree}'], cwd=REPO).decode().splitlines()
         assert len(head) == 2 and all(re.fullmatch(r'[0-9a-f]{40}', item) for item in head)
         report.update(head=head[0], tree=head[1], source=source_map())
@@ -214,7 +225,7 @@ def run(repository, output, rust_bin, provider_environment_path):
         found = re.findall(rb'test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out;', doc)
         assert len(found) == 1 and tuple(map(int, found[0][1:])) == (0, 0, 0, 0), found
         report['doc_passed'] = int(found[0][0])
-        run('cargo-clippy', [RUST / 'cargo', 'clippy', '--locked', '--offline', '-p',
+        run('cargo-clippy', [RUST / 'cargo-clippy', 'clippy', '--locked', '--offline', '-p',
                   'trnm-crypto-primitives', '--all-features', '--all-targets', '--', '-D', 'warnings'], limit=360)
         assert source_map() == report['source'], 'unchanged original source changed during gates'
         report['passed'] = sum(row['passed'] for row in report['tests'])
@@ -241,6 +252,8 @@ def run(repository, output, rust_bin, provider_environment_path):
         report['reference'] = {'path': str(reference), 'retained': reference.name,
                                'bytes': reference.stat().st_size, 'sha256': sha(reference.read_bytes()),
                                'source': adapter.relative_to(REPO).as_posix(), 'source_sha256': sha(adapter_source)}
+        report['actual_rust_tools_after'] = tool_inputs()
+        assert report['actual_rust_tools_after'] == report['actual_rust_tools'], 'original Rust tools changed'
         report['status'] = 'PASS'
     except BaseException as error:
         report.update(error=repr(error), traceback=traceback.format_exc())

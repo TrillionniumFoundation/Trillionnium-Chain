@@ -1,5 +1,37 @@
 # HIA native implementation
 
+## Native TUF signing and verified Value owners, 2026-12-09
+
+The [TUF public owner](platform/pq_tuf_owner/README.md) extends the existing
+native PQ library with sixteen normal C interfaces. Actual HIA code performs
+Value normalization, canonicalization, SHA-512, signing with self-verification,
+and verification. A borrowed result refers to the original immutable Value;
+an independently owned result retains its clone after all input owners are
+released. Successful verification is required before either result exists.
+
+The complete integrated gate requires all four tests:
+206 complete-original comparisons, 139 byte-identical real signatures,
+294 borrowed and 294 owned verification variants, 31 ordinary control groups,
+ten native-emitter controls and sixteen source/evidence substitution controls.
+The integrated source repeats the complete gate and binds its actual inputs.
+The original 343-test/two-doctest prerequisite remains mandatory; dependency
+reuse checks retained bytes and never claims another execution. Original TUF
+retains all 235 library tests and eight integration tests. The public reference
+binds five actual rlibs to successful Cargo output, metadata, lock, package,
+target, features and the original profiles. Crypto strict Clippy directly
+invokes the selected cargo-clippy with its matching Cargo and driver, all
+fenced before and after execution. The public caller's denied rustc warnings
+are recorded separately from that Clippy run.
+
+The fixed 1,269,792-byte shared library has 71 exports, including the existing
+55 PQ interfaces. It uses the system loader and libc allocation/copy/release.
+No host implementation supplies the TUF business result. This increment records
+**537 kernels, 163 foundations and 939 HIA files**. Existing CI keeps its 32
+groups and 20-minute job limits, retaining complete success and failure evidence.
+Provider-owned key construction, TUF client policy, role thresholds, rotation,
+freshness, Node integration and all nine whole-project gates remain open.
+All 26 original packages remain retained.
+
 ## Complete development contribution body on a private View, 2026-12-09
 
 The [contribution owner](platform/model_contribution_owner/README.md) extends

@@ -2284,6 +2284,9 @@ jobs:
           HIA_PQ_TUF_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf
           HIA_PQ_TUF_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
           HIA_PQ_TUF_ORIGINAL_PREPARED: ${{ runner.temp }}/hia-ml-dsa/qualification/original
+          HIA_PQ_TUF_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf-owner
+          HIA_PQ_TUF_OWNER_ORIGINAL_BASE: ${{ runner.temp }}/hia-pq-tuf/original-tuf
+          HIA_PQ_TUF_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
         run: |
           set -euo pipefail
           for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
@@ -2377,6 +2380,18 @@ jobs:
             ${{ runner.temp }}/hia-pq-tuf/
             !${{ runner.temp }}/hia-pq-tuf/full-original/target/**
             !${{ runner.temp }}/hia-pq-tuf/original-tuf/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete native TUF public owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-tuf-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-tuf-owner/
+            !${{ runner.temp }}/hia-pq-tuf-owner/full-original/target/**
+            !${{ runner.temp }}/hia-pq-tuf-owner/original-tuf/target/**
           if-no-files-found: error
           retention-days: 30
 
