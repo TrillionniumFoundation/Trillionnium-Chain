@@ -9239,6 +9239,21 @@
         "hia/platform/worker_proc_identity/rust_reference.rs",
         "hia/tests/test_worker_proc_identity_owner.py"
       ]
+    },
+    {
+      "id": "platform/model-evaluation-freeze",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Pure native public_evaluation::freeze value operation for original linear-model-evolution-dev-v5 with native-public-evaluation-quorum-dev-v2, original 128-block rounds and no task-window owner. It normalizes the explicit evaluator/exclusion rosters, removes the author, preserves original candidate-period/roster/record error order, computes original generation and round commitments and emits the complete frozen Value. The bounded typed domain preserves original author/parent Value distinctions; it is not a generic replacement for other profiles or arbitrary JSON input domains. Independent full unchanged M06 crate comparisons exercise 210 cases on Direct and Selfhost, plus 21 local controls per backend. Caller-supplied configuration/roster fields have no installed authority; no State/View sharing, contribution insertion, complete tag24 handler, Node integration or retirement is claimed.",
+      "sources": [
+        "hia/platform/model_evaluation_freeze/freeze.hepta"
+      ],
+      "tests": [
+        "hia/platform/model_evaluation_freeze/qualify.py",
+        "hia/platform/model_evaluation_freeze/test_integrity.py",
+        "hia/platform/model_evaluation_freeze/rust_reference.rs",
+        "hia/tests/test_model_evaluation_freeze.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
