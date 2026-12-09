@@ -12,6 +12,10 @@ on:
       - scripts/dev_loop_identity.py
       - scripts/dev_intake_evaluation.py
       - scripts/dev_runtime_artifacts.py
+      - scripts/dev_retained_panel_ledger.py
+      - scripts/dev_clustered_usefulness.py
+      - scripts/ci/ci_observation.py
+      - formal/pon-nakamoto-v1/bounded_process.py
       - scripts/dev_evaluation_payment.py
       - scripts/cell_learning_business_economics.py
       - scripts/cell_adoption_readback.py
@@ -92,6 +96,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
+            formal/pon-nakamoto-v1
             config
             trillionnium
             evidence/funded-owned-evaluation-20261130-d965

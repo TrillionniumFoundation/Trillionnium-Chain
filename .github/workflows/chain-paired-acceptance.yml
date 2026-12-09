@@ -14,6 +14,10 @@ on:
       - scripts/dev_intake_evaluation.py
       - scripts/dev_loop_identity.py
       - scripts/dev_runtime_artifacts.py
+      - scripts/dev_retained_panel_ledger.py
+      - scripts/dev_clustered_usefulness.py
+      - scripts/ci/ci_observation.py
+      - formal/pon-nakamoto-v1/bounded_process.py
       - scripts/test_dev_*.py
       - scripts/pft_candidate_readback.py
       - scripts/test_pft_candidate_readback.py
@@ -50,6 +54,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
+            formal/pon-nakamoto-v1
             config
             trillionnium
             evidence/cell-circuit-funded-evaluation-20261123
