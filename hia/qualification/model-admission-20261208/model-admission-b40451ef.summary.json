@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "bytes": 16922096,
+    "path": "/home/qian-qi/trnm-b2c7075d37bf/model-admission-b40451ef.tar.xz",
+    "sha256": "a5850cb23dc9b0e815f297436e54fa6820e2eccdb5f1965fe3b5d67afd27685d"
+  },
+  "claims": {
+    "actual_rust_original_and_native_differential": true,
+    "actual_state_and_view_admission": true,
+    "full_workspace_ci_pass": false,
+    "installed_config_authority": false,
+    "node_tag24_admission": false,
+    "whole_chain_hia_rewrite_complete": false
+  },
+  "every_member_readback": {
+    "count": 666,
+    "manifest": "/home/qian-qi/trnm-b2c7075d37bf/model-admission-b40451ef.members.json",
+    "manifest_bytes": 132530,
+    "manifest_sha256": "5743683fde1961ecd45cdee82f04db2160af36680aa810731e94ebb362924aa4",
+    "status": "PASS",
+    "total_uncompressed_bytes": 210406130
+  },
+  "exclusions": {
+    "cargo_target": "external build cache, all actual tested binaries separately retained",
+    "original/original-src": "exact commit plus retained append-only test overlays; full expected source manifests retained"
+  },
+  "qualification": {
+    "commands": 3979,
+    "histories": 91,
+    "model_admissions": 171,
+    "model_queries": 327,
+    "producer_actual_admit_cases": 20,
+    "producer_cases": 21,
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "schema": "trnm-model-admission-archive-summary-v1",
+  "source_commit": "b40451ef55b12a2f82a66433c9718bfac667c320",
+  "status": "PASS"
+}
