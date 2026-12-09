@@ -1,0 +1,54 @@
+{
+  "schema": "chain-native-panel-mixture-root-independent-source-review-v1",
+  "reviewed_source": {
+    "scripts/dev_retained_panel_ledger.py": {
+      "bytes": 30373,
+      "sha256": "f54f343d5b1606b7137e6f54662fa5aaaa1f9139dfb936b510b20c5edfe2e946"
+    },
+    "scripts/qualify_retained_panel_ledger.py": {
+      "bytes": 17236,
+      "sha256": "f9cc0faaddaf3a1022c3171ea451beb871db219cf828f3f5bb591fa853fb2137"
+    },
+    "scripts/test_dev_retained_panel_mixture.py": {
+      "bytes": 6903,
+      "sha256": "bdfca032ee04b6a5b19bea691d85c425b62c6a8241a3b56b5563591dadce494e"
+    },
+    "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V2.md": {
+      "bytes": 8740,
+      "sha256": "e60b87aecf83c521eea4d9c709cdbe1c1821a2c365f9e2b70bef46dfb3edf5d8"
+    }
+  },
+  "base_commit": "9d2a030509ec243c296b3ce9154a008961eecf4a",
+  "full_changed_blocks_read": true,
+  "unchanged_native_owner_asts_independently_confirmed": {
+    "command": true,
+    "describe": true,
+    "commitment_id": true,
+    "counts_loss": true,
+    "measurement": true,
+    "observed_cpu_lower": true,
+    "read": true,
+    "file_digest": true,
+    "run_lock": true
+  },
+  "root_actual_tests": {
+    "namespace_and_FIFO": 14,
+    "ledger": 27,
+    "all_passed": true,
+    "logs": [
+      {
+        "path": "chain_audit/native_panel_v2/ROOT_test_dev_clustered_usefulnessall.py.log",
+        "sha256": "fadf72b9dfc12a333da205c059c6f3daad88f13f7b6a06226028e0e3b44bbf50"
+      },
+      {
+        "path": "chain_audit/native_panel_v2/ROOT_test_dev_retained_panelall.py.log",
+        "sha256": "3b3b207cfcf3e1dd95325435c67a2176cfe2fc82bb7ae7ffb3158cd70c6a9a8c"
+      }
+    ]
+  },
+  "native_campaign_executed_by_review": false,
+  "scope": "local native panel to conditional mixture ledger only",
+  "global_owner_authentication_closed": false,
+  "settlement_authorized": false,
+  "decision": "source review passed; prepare one 14-case V2 native qualification after ELF/source custody and bounded command binding"
+}

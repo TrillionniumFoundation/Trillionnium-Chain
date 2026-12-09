@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qq/hepta-chain-native-panel-v2-0910-20261209-v1/source/scripts/qualify_retained_panel_ledger.py",
+    "--repo",
+    "/home/qq/hepta-chain-native-panel-v2-0910-20261209-v1/source",
+    "--binary",
+    "/home/qq/hepta-chain-native-panel-v2-0910-20261209-v1/qualified/hepta_head_owned_target",
+    "--output",
+    "/home/qq/hepta-chain-native-panel-v2-0910-20261209-v1/qualification_v2_once_001",
+    "--workers",
+    "2",
+    "--profile",
+    "v2",
+    "--cases",
+    "positive",
+    "mixed",
+    "retention",
+    "missing-cost",
+    "cost-upper",
+    "process-refusal",
+    "concurrent",
+    "cross-trial-reuse",
+    "crash-after-enrollment",
+    "crash-after-attempt-intent",
+    "crash-after-execute",
+    "crash-before-ledger",
+    "crash-after-ledger",
+    "changed-enrolled-source"
+  ],
+  "binary_sha256": "4f5c2ea8eb136a02f684aea575f54aa4945e708c7ee515ad93474bb6ac4f2cc0",
+  "build_result_sha256": "dedd9e4ba8ed29dfb97274aa36e2cfd41c394a73456976fe0ac458f20175917f",
+  "campaign_report": {
+    "bytes": 5244,
+    "cases": 14,
+    "path": "/home/qq/hepta-chain-native-panel-v2-0910-20261209-v1/qualification_v2_once_001/RESULTS.json",
+    "sha256": "47563df4a7146f1632fc7079f2abbf8cd2443521b0b802b2fe818739e743463b"
+  },
+  "complete": true,
+  "complete_cost_authenticity_verified": false,
+  "elapsed_seconds": 325.16727296309546,
+  "evaluation_permission_issued": false,
+  "failure": null,
+  "fresh_independent_sampling": false,
+  "global_risk_owner_verified": false,
+  "head": "9d2a030509ec243c296b3ce9154a008961eecf4a",
+  "model_calls": 0,
+  "native_tree": "cecb6f8d49bc0cb9b96678624826deea35ce6f29",
+  "resource_limits": {
+    "ancestors": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "6442450944",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25aef3776-e37d-2311f.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice"
+      },
+      {
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "effective_cpu_cores": "2",
+    "effective_memory_bytes": 6442450944
+  },
+  "schema": "chain-current-native-panel-v2-once-intent-v1",
+  "settlement_authorized": false,
+  "source_and_binary_after_guard_complete": true,
+  "source_manifest_sha256": "eacc7a7271d34c6819b05fc1d88a770d80c51b1149a2120d270671fa110cc500",
+  "synthetic_labels": true,
+  "wrapper_sha256": "793bb7cf0aeb830534c99bc918ecd9a97c4a4e626744d37e693adaf586e68c22"
+}
