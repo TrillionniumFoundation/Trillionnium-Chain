@@ -9198,7 +9198,7 @@
       "id": "platform/model-state-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Continuous private native State and View owner executes the original integer-model admission, storage, loading and v3 binding routes inside anonymous owned state. View reads retain the original first base observation and complete prefix snapshots, overlay current writes, preserve read observations on failure and produce exact original Patch bytes. The complete unchanged original M06 with append-only test observers supplies 21 model producers including 20 actual public admissions; the fixed differential corpus covers 41 histories, 2069 commands, 327 complete queries and 33 repeated-query allocation checks. Full 7758-byte models, four hashes, roots, selectors and conflict outcomes are compared. No caller-supplied checked model, installed configuration authority, persistent Node installation, tag24 admission/reward authority or package retirement.",
+      "scope": "Continuous private native State and View owner executes the original integer-model load, verify and complete model_evolution_v5::admit operation, including exact metadata collision and duplicate-candidate precedence, original candidate model/chunk and update writes, and the complete submitted Value. View operations retain first base point observations and complete prefix snapshots, overlay writes, preserve refusal observations and produce exact original Patch bytes. The complete unchanged original M06 with append-only test observers supplies 21 producers including 20 actual public admissions; the fresh original/native differential passes 91 histories, 3979 commands, 327 queries, 171 admission attempts and 133 allocation-stability controls. Admission uses the unchanged original development candidate_round_blocks=128. Full 7758-byte models, four hashes, roots, selectors, writes and conflict outcomes are compared. No caller-supplied checked model, installed configuration authority, persistent Node installation, complete tag24 handler/reward authority or package retirement.",
       "sources": [
         "hia/platform/model_state_owner/controller.hepta",
         "hia/platform/model_state_owner/emitter.hepta"
@@ -9223,6 +9223,21 @@
         "hia/platform/node_authenticated_ingress/build.py",
         "hia/platform/node_authenticated_ingress/qualify.py",
         "hia/platform/node_authenticated_ingress/rust_reference.rs"
+      ]
+    },
+    {
+      "id": "worker-agent/proc-identity-reader",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Static Selfhost Linux x86-64 PID-only reader privately opens /proc/<u32>/stat, bounds actual held-descriptor bytes at the original 1 MiB + 1, closes once before publication, and executes the exact HIA identity parser. Independent original real-I/O comparisons cover live child, zombie, absence, operating-system errors and bounds. The separate qualification-only fd0 entry differs only in ELF e_entry and is not a normal runtime option. No pidfd ownership binding, descendant adoption, signaling, command deadlines, Node integration or package retirement.",
+      "sources": [
+        "hia/platform/worker_proc_identity/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_proc_identity/build.py",
+        "hia/platform/worker_proc_identity/qualify.py",
+        "hia/platform/worker_proc_identity/rust_reference.rs",
+        "hia/tests/test_worker_proc_identity_owner.py"
       ]
     }
   ],

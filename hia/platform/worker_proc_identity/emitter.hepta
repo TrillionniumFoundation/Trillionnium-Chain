@@ -1,0 +1,444 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_proc_identity_emitter_v1
+
+fn f0(compiled:readbuf,image:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(compiled:readbuf,image:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(compiled)
+  count:u64 = int.cast(n) {"mode":"wrap"}
+  header:u64 = const() {"value":16}
+  valid:bool = compare.ge(count,header)
+  branch valid envelope(compiled,image,count) refuse()
+block envelope(envelope_compiled:readbuf,envelope_image:mutbuf,envelope_count:u64)
+  envelope_zero:u64 = const() {"value":0}
+  envelope_eight:u64 = const() {"value":8}
+  envelope_mode:u64 = call(envelope_compiled,envelope_zero) {"function":"wpio_read64"}
+  envelope_size:u64 = call(envelope_compiled,envelope_eight) {"function":"wpio_read64"}
+  envelope_one:u64 = const() {"value":1}
+  envelope_maximum:u64 = const() {"value":524288}
+  envelope_mode_ok:bool = compare.le(envelope_mode,envelope_one)
+  envelope_nonempty:bool = compare.gt(envelope_size,envelope_zero)
+  envelope_bounded:bool = compare.le(envelope_size,envelope_maximum)
+  envelope_sizes:bool = bool.and(envelope_nonempty,envelope_bounded)
+  envelope_valid:bool = bool.and(envelope_mode_ok,envelope_sizes)
+  branch envelope_valid extent(envelope_compiled,envelope_image,envelope_count,envelope_mode,envelope_size) refuse()
+block extent(extent_compiled:readbuf,extent_image:mutbuf,extent_count:u64,extent_mode:u64,extent_size:u64)
+  extent_header:u64 = const() {"value":16}
+  extent_expected:u64 = int.add.wrap(extent_size,extent_header)
+  extent_equal:bool = compare.eq(extent_expected,extent_count)
+  branch extent_equal capacity(extent_compiled,extent_image,extent_mode,extent_size) refuse()
+block capacity(capacity_compiled:readbuf,capacity_image:mutbuf,capacity_mode:u64,capacity_size:u64)
+  capacity_prefix:u64 = const() {"value":4096}
+  capacity_total:u64 = int.add.wrap(capacity_prefix,capacity_size)
+  capacity_n:usize = buffer.len(capacity_image)
+  capacity_cap:u64 = int.cast(capacity_n) {"mode":"wrap"}
+  capacity_valid:bool = compare.ge(capacity_cap,capacity_total)
+  branch capacity_valid construct(capacity_compiled,capacity_image,capacity_mode,capacity_size,capacity_total) refuse()
+block construct(construct_compiled:readbuf,construct_image:mutbuf,construct_mode:u64,construct_size:u64,construct_total:u64)
+  construct_ignored:u64 = call(construct_image) {"function":"wpio_prefix"}
+  construct_load_size:u64 = const() {"value":96}
+  construct_memory_size:u64 = const() {"value":104}
+  construct_first:u64 = call(construct_image,construct_load_size,construct_total) {"function":"wpio_put64"}
+  construct_second:u64 = call(construct_image,construct_memory_size,construct_total) {"function":"wpio_put64"}
+  construct_four:u64 = const() {"value":4}
+  construct_displacement:u64 = int.mul.wrap(construct_mode,construct_four)
+  construct_ordinary:u64 = const() {"value":4194480}
+  construct_target:u64 = int.add.wrap(construct_ordinary,construct_displacement)
+  construct_entry_at:u64 = const() {"value":24}
+  construct_third:u64 = call(construct_image,construct_entry_at,construct_target) {"function":"wpio_put64"}
+  construct_start:u64 = const() {"value":0}
+  jump copy(construct_compiled,construct_image,construct_size,construct_total,construct_start)
+block copy(copy_compiled:readbuf,copy_image:mutbuf,copy_size:u64,copy_total:u64,copy_i:u64)
+  copy_complete:bool = compare.eq(copy_i,copy_size)
+  branch copy_complete done(copy_total) copy_byte(copy_compiled,copy_image,copy_size,copy_total,copy_i)
+block copy_byte(copy_byte_compiled:readbuf,copy_byte_image:mutbuf,copy_byte_size:u64,copy_byte_total:u64,copy_byte_i:u64)
+  copy_byte_header:u64 = const() {"value":16}
+  copy_byte_prefix:u64 = const() {"value":4096}
+  copy_byte_source:u64 = int.add.wrap(copy_byte_header,copy_byte_i)
+  copy_byte_target:u64 = int.add.wrap(copy_byte_prefix,copy_byte_i)
+  copy_byte_source_at:usize = int.cast(copy_byte_source) {"mode":"wrap"}
+  copy_byte_target_at:usize = int.cast(copy_byte_target) {"mode":"wrap"}
+  copy_byte_value:u8 = buffer.load(copy_byte_compiled,copy_byte_source_at)
+  _ = buffer.store(copy_byte_image,copy_byte_target_at,copy_byte_value)
+  copy_byte_one:u64 = const() {"value":1}
+  copy_byte_next:u64 = int.add.wrap(copy_byte_i,copy_byte_one)
+  jump copy(copy_byte_compiled,copy_byte_image,copy_byte_size,copy_byte_total,copy_byte_next)
+block done(done_total:u64)
+  done_value:u32 = int.cast(done_total) {"mode":"wrap"}
+  ret(done_value)
+block refuse()
+  refuse_code:u32 = const() {"value":4294967294}
+  ret(refuse_code)
+end
+
+fn wpio_read64(raw:readbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(raw:readbuf,at:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(raw,at,zero,zero)
+block loop(loop_raw:readbuf,loop_at:u64,loop_i:u64,loop_value:u64)
+  loop_eight:u64 = const() {"value":8}
+  loop_complete:bool = compare.eq(loop_i,loop_eight)
+  branch loop_complete done(loop_value) read(loop_raw,loop_at,loop_i,loop_value)
+block read(read_raw:readbuf,read_at:u64,read_i:u64,read_value:u64)
+  read_offset:u64 = int.add.wrap(read_at,read_i)
+  read_index:usize = int.cast(read_offset) {"mode":"wrap"}
+  read_byte:u8 = buffer.load(read_raw,read_index)
+  read_wide:u64 = int.cast(read_byte) {"mode":"wrap"}
+  read_eight:u64 = const() {"value":8}
+  read_shift:u64 = int.mul.wrap(read_i,read_eight)
+  read_part:u64 = int.shl.checked(read_wide,read_shift)
+  read_joined:u64 = bit.or(read_value,read_part)
+  read_one:u64 = const() {"value":1}
+  read_next:u64 = int.add.wrap(read_i,read_one)
+  jump loop(read_raw,read_at,read_next,read_joined)
+block done(done_value:u64)
+  ret(done_value)
+end
+
+fn wpio_put64(out:mutbuf,at:u64,value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,at:u64,value:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(out,at,value,zero)
+block loop(loop_out:mutbuf,loop_at:u64,loop_value:u64,loop_i:u64)
+  loop_eight:u64 = const() {"value":8}
+  loop_complete:bool = compare.eq(loop_i,loop_eight)
+  branch loop_complete done() write(loop_out,loop_at,loop_value,loop_i)
+block write(write_out:mutbuf,write_at:u64,write_value:u64,write_i:u64)
+  write_eight:u64 = const() {"value":8}
+  write_shift:u64 = int.mul.wrap(write_i,write_eight)
+  write_shifted:u64 = int.shr.checked(write_value,write_shift)
+  write_byte:u8 = int.cast(write_shifted) {"mode":"wrap"}
+  write_offset:u64 = int.add.wrap(write_at,write_i)
+  write_index:usize = int.cast(write_offset) {"mode":"wrap"}
+  _ = buffer.store(write_out,write_index,write_byte)
+  write_one:u64 = const() {"value":1}
+  write_next:u64 = int.add.wrap(write_i,write_one)
+  jump loop(write_out,write_at,write_value,write_next)
+block done()
+  done_zero:u64 = const() {"value":0}
+  ret(done_zero)
+end
+
+fn wpio_prefix(out:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf)
+  zero:u64 = const() {"value":0}
+  jump zero_loop(out,zero)
+block zero_loop(zero_loop_out:mutbuf,zero_loop_i:u64)
+  zero_loop_size:u64 = const() {"value":4096}
+  zero_loop_complete:bool = compare.eq(zero_loop_i,zero_loop_size)
+  branch zero_loop_complete constants(zero_loop_out) zero_byte(zero_loop_out,zero_loop_i)
+block zero_byte(zero_byte_out:mutbuf,zero_byte_i:u64)
+  zero_byte_index:usize = int.cast(zero_byte_i) {"mode":"wrap"}
+  zero_byte_zero:u8 = const() {"value":0}
+  _ = buffer.store(zero_byte_out,zero_byte_index,zero_byte_zero)
+  zero_byte_one:u64 = const() {"value":1}
+  zero_byte_next:u64 = int.add.wrap(zero_byte_i,zero_byte_one)
+  jump zero_loop(zero_byte_out,zero_byte_next)
+block constants(constants_out:mutbuf)
+  constants_at_0:u64 = const() {"value":0}
+  constants_value_0:u64 = const() {"value":282584257676671}
+  constants_ignored_0:u64 = call(constants_out,constants_at_0,constants_value_0) {"function":"wpio_put64"}
+  constants_at_16:u64 = const() {"value":16}
+  constants_value_16:u64 = const() {"value":4299030530}
+  constants_ignored_16:u64 = call(constants_out,constants_at_16,constants_value_16) {"function":"wpio_put64"}
+  constants_at_24:u64 = const() {"value":24}
+  constants_value_24:u64 = const() {"value":4194480}
+  constants_ignored_24:u64 = call(constants_out,constants_at_24,constants_value_24) {"function":"wpio_put64"}
+  constants_at_32:u64 = const() {"value":32}
+  constants_value_32:u64 = const() {"value":64}
+  constants_ignored_32:u64 = call(constants_out,constants_at_32,constants_value_32) {"function":"wpio_put64"}
+  constants_at_48:u64 = const() {"value":48}
+  constants_value_48:u64 = const() {"value":15762873573703680}
+  constants_ignored_48:u64 = call(constants_out,constants_at_48,constants_value_48) {"function":"wpio_put64"}
+  constants_at_56:u64 = const() {"value":56}
+  constants_value_56:u64 = const() {"value":2}
+  constants_ignored_56:u64 = call(constants_out,constants_at_56,constants_value_56) {"function":"wpio_put64"}
+  constants_at_64:u64 = const() {"value":64}
+  constants_value_64:u64 = const() {"value":21474836481}
+  constants_ignored_64:u64 = call(constants_out,constants_at_64,constants_value_64) {"function":"wpio_put64"}
+  constants_at_80:u64 = const() {"value":80}
+  constants_value_80:u64 = const() {"value":4194304}
+  constants_ignored_80:u64 = call(constants_out,constants_at_80,constants_value_80) {"function":"wpio_put64"}
+  constants_at_88:u64 = const() {"value":88}
+  constants_value_88:u64 = const() {"value":4194304}
+  constants_ignored_88:u64 = call(constants_out,constants_at_88,constants_value_88) {"function":"wpio_put64"}
+  constants_at_112:u64 = const() {"value":112}
+  constants_value_112:u64 = const() {"value":4096}
+  constants_ignored_112:u64 = call(constants_out,constants_at_112,constants_value_112) {"function":"wpio_put64"}
+  constants_at_120:u64 = const() {"value":120}
+  constants_value_120:u64 = const() {"value":27455186257}
+  constants_ignored_120:u64 = call(constants_out,constants_at_120,constants_value_120) {"function":"wpio_put64"}
+  constants_at_168:u64 = const() {"value":168}
+  constants_value_168:u64 = const() {"value":16}
+  constants_ignored_168:u64 = call(constants_out,constants_at_168,constants_value_168) {"function":"wpio_put64"}
+  constants_at_176:u64 = const() {"value":176}
+  constants_value_176:u64 = const() {"value":1911359794481}
+  constants_ignored_176:u64 = call(constants_out,constants_at_176,constants_value_176) {"function":"wpio_put64"}
+  constants_at_184:u64 = const() {"value":184}
+  constants_value_184:u64 = const() {"value":9587883386840762368}
+  constants_ignored_184:u64 = call(constants_out,constants_at_184,constants_value_184) {"function":"wpio_put64"}
+  constants_at_192:u64 = const() {"value":192}
+  constants_value_192:u64 = const() {"value":53760831493505702}
+  constants_ignored_192:u64 = call(constants_out,constants_at_192,constants_value_192) {"function":"wpio_put64"}
+  constants_at_200:u64 = const() {"value":200}
+  constants_value_200:u64 = const() {"value":16005468416}
+  constants_ignored_200:u64 = call(constants_out,constants_at_200,constants_value_200) {"function":"wpio_put64"}
+  constants_at_208:u64 = const() {"value":208}
+  constants_value_208:u64 = const() {"value":14360008886849813057}
+  constants_ignored_208:u64 = call(constants_out,constants_at_208,constants_value_208) {"function":"wpio_put64"}
+  constants_at_216:u64 = const() {"value":216}
+  constants_value_216:u64 = const() {"value":14497445641296281536}
+  constants_ignored_216:u64 = call(constants_out,constants_at_216,constants_value_216) {"function":"wpio_put64"}
+  constants_at_224:u64 = const() {"value":224}
+  constants_value_224:u64 = const() {"value":5189570638288783800}
+  constants_ignored_224:u64 = call(constants_out,constants_at_224,constants_value_224) {"function":"wpio_put64"}
+  constants_at_232:u64 = const() {"value":232}
+  constants_value_232:u64 = const() {"value":9116147662913012029}
+  constants_ignored_232:u64 = call(constants_out,constants_at_232,constants_value_232) {"function":"wpio_put64"}
+  constants_at_240:u64 = const() {"value":240}
+  constants_value_240:u64 = const() {"value":13279079595216207874}
+  constants_ignored_240:u64 = call(constants_out,constants_at_240,constants_value_240) {"function":"wpio_put64"}
+  constants_at_248:u64 = const() {"value":248}
+  constants_value_248:u64 = const() {"value":3544385890787348567}
+  constants_ignored_248:u64 = call(constants_out,constants_at_248,constants_value_248) {"function":"wpio_put64"}
+  constants_at_256:u64 = const() {"value":256}
+  constants_value_256:u64 = const() {"value":1100124293449}
+  constants_ignored_256:u64 = call(constants_out,constants_at_256,constants_value_256) {"function":"wpio_put64"}
+  constants_at_264:u64 = const() {"value":264}
+  constants_value_264:u64 = const() {"value":1340642477897}
+  constants_ignored_264:u64 = call(constants_out,constants_at_264,constants_value_264) {"function":"wpio_put64"}
+  constants_at_272:u64 = const() {"value":272}
+  constants_value_272:u64 = const() {"value":9588143291476471808}
+  constants_ignored_272:u64 = call(constants_out,constants_at_272,constants_value_272) {"function":"wpio_put64"}
+  constants_at_280:u64 = const() {"value":280}
+  constants_value_280:u64 = const() {"value":3600119124551794899}
+  constants_ignored_280:u64 = call(constants_out,constants_at_280,constants_value_280) {"function":"wpio_put64"}
+  constants_at_288:u64 = const() {"value":288}
+  constants_value_288:u64 = const() {"value":1330633289583615}
+  constants_ignored_288:u64 = call(constants_out,constants_at_288,constants_value_288) {"function":"wpio_put64"}
+  constants_at_296:u64 = const() {"value":296}
+  constants_value_296:u64 = const() {"value":1134962022242058240}
+  constants_ignored_296:u64 = call(constants_out,constants_at_296,constants_value_296) {"function":"wpio_put64"}
+  constants_at_304:u64 = const() {"value":304}
+  constants_value_304:u64 = const() {"value":5253577595177617413}
+  constants_ignored_304:u64 = call(constants_out,constants_at_304,constants_value_304) {"function":"wpio_put64"}
+  constants_at_312:u64 = const() {"value":312}
+  constants_value_312:u64 = const() {"value":2411759386757}
+  constants_ignored_312:u64 = call(constants_out,constants_at_312,constants_value_312) {"function":"wpio_put64"}
+  constants_at_320:u64 = const() {"value":320}
+  constants_value_320:u64 = const() {"value":92605267373753359}
+  constants_ignored_320:u64 = call(constants_out,constants_at_320,constants_value_320) {"function":"wpio_put64"}
+  constants_at_328:u64 = const() {"value":328}
+  constants_value_328:u64 = const() {"value":1139536071500188102}
+  constants_ignored_328:u64 = call(constants_out,constants_at_328,constants_value_328) {"function":"wpio_put64"}
+  constants_at_336:u64 = const() {"value":336}
+  constants_value_336:u64 = const() {"value":5332034359899856007}
+  constants_ignored_336:u64 = call(constants_out,constants_at_336,constants_value_336) {"function":"wpio_put64"}
+  constants_at_344:u64 = const() {"value":344}
+  constants_value_344:u64 = const() {"value":1898445042829}
+  constants_ignored_344:u64 = call(constants_out,constants_at_344,constants_value_344) {"function":"wpio_put64"}
+  constants_at_352:u64 = const() {"value":352}
+  constants_value_352:u64 = const() {"value":17907235729931514112}
+  constants_ignored_352:u64 = call(constants_out,constants_at_352,constants_value_352) {"function":"wpio_put64"}
+  constants_at_360:u64 = const() {"value":360}
+  constants_value_360:u64 = const() {"value":9804266592495367420}
+  constants_ignored_360:u64 = call(constants_out,constants_at_360,constants_value_360) {"function":"wpio_put64"}
+  constants_at_368:u64 = const() {"value":368}
+  constants_value_368:u64 = const() {"value":139757887919489533}
+  constants_ignored_368:u64 = call(constants_out,constants_at_368,constants_value_368) {"function":"wpio_put64"}
+  constants_at_376:u64 = const() {"value":376}
+  constants_value_376:u64 = const() {"value":9890225858617081856}
+  constants_ignored_376:u64 = call(constants_out,constants_at_376,constants_value_376) {"function":"wpio_put64"}
+  constants_at_384:u64 = const() {"value":384}
+  constants_value_384:u64 = const() {"value":10180668432665552004}
+  constants_ignored_384:u64 = call(constants_out,constants_at_384,constants_value_384) {"function":"wpio_put64"}
+  constants_at_392:u64 = const() {"value":392}
+  constants_value_392:u64 = const() {"value":9459811050686260348}
+  constants_ignored_392:u64 = call(constants_out,constants_at_392,constants_value_392) {"function":"wpio_put64"}
+  constants_at_400:u64 = const() {"value":400}
+  constants_value_400:u64 = const() {"value":7022364364808586735}
+  constants_ignored_400:u64 = call(constants_out,constants_at_400,constants_value_400) {"function":"wpio_put64"}
+  constants_at_408:u64 = const() {"value":408}
+  constants_value_408:u64 = const() {"value":11791631665094}
+  constants_ignored_408:u64 = call(constants_out,constants_at_408,constants_value_408) {"function":"wpio_put64"}
+  constants_at_416:u64 = const() {"value":416}
+  constants_value_416:u64 = const() {"value":3513512436035629312}
+  constants_ignored_416:u64 = call(constants_out,constants_at_416,constants_value_416) {"function":"wpio_put64"}
+  constants_at_424:u64 = const() {"value":424}
+  constants_value_424:u64 = const() {"value":8484928034092089160}
+  constants_ignored_424:u64 = call(constants_out,constants_at_424,constants_value_424) {"function":"wpio_put64"}
+  constants_at_432:u64 = const() {"value":432}
+  constants_value_432:u64 = const() {"value":3388896077221677296}
+  constants_ignored_432:u64 = call(constants_out,constants_at_432,constants_value_432) {"function":"wpio_put64"}
+  constants_at_440:u64 = const() {"value":440}
+  constants_value_440:u64 = const() {"value":7134906631404352112}
+  constants_ignored_440:u64 = call(constants_out,constants_at_440,constants_value_440) {"function":"wpio_put64"}
+  constants_at_448:u64 = const() {"value":448}
+  constants_value_448:u64 = const() {"value":18446634947172714799}
+  constants_ignored_448:u64 = call(constants_out,constants_at_448,constants_value_448) {"function":"wpio_put64"}
+  constants_at_456:u64 = const() {"value":456}
+  constants_value_456:u64 = const() {"value":576461555437751551}
+  constants_ignored_456:u64 = call(constants_out,constants_at_456,constants_value_456) {"function":"wpio_put64"}
+  constants_at_464:u64 = const() {"value":464}
+  constants_value_464:u64 = const() {"value":283368288765184}
+  constants_ignored_464:u64 = call(constants_out,constants_at_464,constants_value_464) {"function":"wpio_put64"}
+  constants_at_472:u64 = const() {"value":472}
+  constants_value_472:u64 = const() {"value":8429885845263421184}
+  constants_ignored_472:u64 = call(constants_out,constants_at_472,constants_value_472) {"function":"wpio_put64"}
+  constants_at_480:u64 = const() {"value":480}
+  constants_value_480:u64 = const() {"value":60666721228638435}
+  constants_ignored_480:u64 = call(constants_out,constants_at_480,constants_value_480) {"function":"wpio_put64"}
+  constants_at_488:u64 = const() {"value":488}
+  constants_value_488:u64 = const() {"value":4973077647191506944}
+  constants_ignored_488:u64 = call(constants_out,constants_at_488,constants_value_488) {"function":"wpio_put64"}
+  constants_at_496:u64 = const() {"value":496}
+  constants_value_496:u64 = const() {"value":17260402871053446449}
+  constants_ignored_496:u64 = call(constants_out,constants_at_496,constants_value_496) {"function":"wpio_put64"}
+  constants_at_504:u64 = const() {"value":504}
+  constants_value_504:u64 = const() {"value":17593070292299}
+  constants_ignored_504:u64 = call(constants_out,constants_at_504,constants_value_504) {"function":"wpio_put64"}
+  constants_at_512:u64 = const() {"value":512}
+  constants_value_512:u64 = const() {"value":17449561794375844282}
+  constants_ignored_512:u64 = call(constants_out,constants_at_512,constants_value_512) {"function":"wpio_put64"}
+  constants_at_520:u64 = const() {"value":520}
+  constants_value_520:u64 = const() {"value":18228463837127884849}
+  constants_ignored_520:u64 = call(constants_out,constants_at_520,constants_value_520) {"function":"wpio_put64"}
+  constants_at_528:u64 = const() {"value":528}
+  constants_value_528:u64 = const() {"value":13945413565697024884}
+  constants_ignored_528:u64 = call(constants_out,constants_at_528,constants_value_528) {"function":"wpio_put64"}
+  constants_at_536:u64 = const() {"value":536}
+  constants_value_536:u64 = const() {"value":14267765635659333632}
+  constants_ignored_536:u64 = call(constants_out,constants_at_536,constants_value_536) {"function":"wpio_put64"}
+  constants_at_544:u64 = const() {"value":544}
+  constants_value_544:u64 = const() {"value":8214583312543285577}
+  constants_ignored_544:u64 = call(constants_out,constants_at_544,constants_value_544) {"function":"wpio_put64"}
+  constants_at_552:u64 = const() {"value":552}
+  constants_value_552:u64 = const() {"value":16717361822210396108}
+  constants_ignored_552:u64 = call(constants_out,constants_at_552,constants_value_552) {"function":"wpio_put64"}
+  constants_at_560:u64 = const() {"value":560}
+  constants_value_560:u64 = const() {"value":2631447164278014243}
+  constants_ignored_560:u64 = call(constants_out,constants_at_560,constants_value_560) {"function":"wpio_put64"}
+  constants_at_568:u64 = const() {"value":568}
+  constants_value_568:u64 = const() {"value":17179869448}
+  constants_ignored_568:u64 = call(constants_out,constants_at_568,constants_value_568) {"function":"wpio_put64"}
+  constants_at_576:u64 = const() {"value":576}
+  constants_value_576:u64 = const() {"value":1151663916865}
+  constants_ignored_576:u64 = call(constants_out,constants_at_576,constants_value_576) {"function":"wpio_put64"}
+  constants_at_584:u64 = const() {"value":584}
+  constants_value_584:u64 = const() {"value":2631447164278014052}
+  constants_ignored_584:u64 = call(constants_out,constants_at_584,constants_value_584) {"function":"wpio_put64"}
+  constants_at_592:u64 = const() {"value":592}
+  constants_value_592:u64 = const() {"value":17179869460}
+  constants_ignored_592:u64 = call(constants_out,constants_at_592,constants_value_592) {"function":"wpio_put64"}
+  constants_at_600:u64 = const() {"value":600}
+  constants_value_600:u64 = const() {"value":69216455991802345}
+  constants_ignored_600:u64 = call(constants_out,constants_at_600,constants_value_600) {"function":"wpio_put64"}
+  constants_at_608:u64 = const() {"value":608}
+  constants_value_608:u64 = const() {"value":1152961896849670144}
+  constants_ignored_608:u64 = call(constants_out,constants_at_608,constants_value_608) {"function":"wpio_put64"}
+  constants_at_616:u64 = const() {"value":616}
+  constants_value_616:u64 = const() {"value":10704293212543778816}
+  constants_ignored_616:u64 = call(constants_out,constants_at_616,constants_value_616) {"function":"wpio_put64"}
+  constants_at_624:u64 = const() {"value":624}
+  constants_value_624:u64 = const() {"value":5832909185425444}
+  constants_ignored_624:u64 = call(constants_out,constants_at_624,constants_value_624) {"function":"wpio_put64"}
+  constants_at_632:u64 = const() {"value":632}
+  constants_value_632:u64 = const() {"value":14497445367244980224}
+  constants_ignored_632:u64 = call(constants_out,constants_at_632,constants_value_632) {"function":"wpio_put64"}
+  constants_at_640:u64 = const() {"value":640}
+  constants_value_640:u64 = const() {"value":14017814480005463016}
+  constants_ignored_640:u64 = call(constants_out,constants_at_640,constants_value_640) {"function":"wpio_put64"}
+  constants_at_648:u64 = const() {"value":648}
+  constants_value_648:u64 = const() {"value":62915219829735752}
+  constants_ignored_648:u64 = call(constants_out,constants_at_648,constants_value_648) {"function":"wpio_put64"}
+  constants_at_656:u64 = const() {"value":656}
+  constants_value_656:u64 = const() {"value":15458340772881039360}
+  constants_ignored_656:u64 = call(constants_out,constants_at_656,constants_value_656) {"function":"wpio_put64"}
+  constants_at_664:u64 = const() {"value":664}
+  constants_value_664:u64 = const() {"value":874969952652623872}
+  constants_ignored_664:u64 = call(constants_out,constants_at_664,constants_value_664) {"function":"wpio_put64"}
+  constants_at_672:u64 = const() {"value":672}
+  constants_value_672:u64 = const() {"value":1451430971244019713}
+  constants_ignored_672:u64 = call(constants_out,constants_at_672,constants_value_672) {"function":"wpio_put64"}
+  constants_at_680:u64 = const() {"value":680}
+  constants_value_680:u64 = const() {"value":9583660007094747137}
+  constants_ignored_680:u64 = call(constants_out,constants_at_680,constants_value_680) {"function":"wpio_put64"}
+  constants_at_688:u64 = const() {"value":688}
+  constants_value_688:u64 = const() {"value":586739842795402432}
+  constants_ignored_688:u64 = call(constants_out,constants_at_688,constants_value_688) {"function":"wpio_put64"}
+  constants_at_696:u64 = const() {"value":696}
+  constants_value_696:u64 = const() {"value":16933534598963396609}
+  constants_ignored_696:u64 = call(constants_out,constants_at_696,constants_value_696) {"function":"wpio_put64"}
+  constants_at_704:u64 = const() {"value":704}
+  constants_value_704:u64 = const() {"value":874969952666842965}
+  constants_ignored_704:u64 = call(constants_out,constants_at_704,constants_value_704) {"function":"wpio_put64"}
+  constants_at_712:u64 = const() {"value":712}
+  constants_value_712:u64 = const() {"value":1451430971244019713}
+  constants_ignored_712:u64 = call(constants_out,constants_at_712,constants_value_712) {"function":"wpio_put64"}
+  constants_at_720:u64 = const() {"value":720}
+  constants_value_720:u64 = const() {"value":4971973988633804801}
+  constants_ignored_720:u64 = call(constants_out,constants_at_720,constants_value_720) {"function":"wpio_put64"}
+  constants_at_728:u64 = const() {"value":728}
+  constants_value_728:u64 = const() {"value":9890424812653508145}
+  constants_ignored_728:u64 = call(constants_out,constants_at_728,constants_value_728) {"function":"wpio_put64"}
+  constants_at_736:u64 = const() {"value":736}
+  constants_value_736:u64 = const() {"value":14357757087051424900}
+  constants_ignored_736:u64 = call(constants_out,constants_at_736,constants_value_736) {"function":"wpio_put64"}
+  constants_at_744:u64 = const() {"value":744}
+  constants_value_744:u64 = const() {"value":562949971518596}
+  constants_ignored_744:u64 = call(constants_out,constants_at_744,constants_value_744) {"function":"wpio_put64"}
+  constants_at_752:u64 = const() {"value":752}
+  constants_value_752:u64 = const() {"value":4683743614091132928}
+  constants_ignored_752:u64 = call(constants_out,constants_at_752,constants_value_752) {"function":"wpio_put64"}
+  constants_at_760:u64 = const() {"value":760}
+  constants_value_760:u64 = const() {"value":13402712495553283211}
+  constants_ignored_760:u64 = call(constants_out,constants_at_760,constants_value_760) {"function":"wpio_put64"}
+  constants_at_768:u64 = const() {"value":768}
+  constants_value_768:u64 = const() {"value":8431574693915394050}
+  constants_ignored_768:u64 = call(constants_out,constants_at_768,constants_value_768) {"function":"wpio_put64"}
+  constants_at_776:u64 = const() {"value":776}
+  constants_value_776:u64 = const() {"value":9890186256682433029}
+  constants_ignored_776:u64 = call(constants_out,constants_at_776,constants_value_776) {"function":"wpio_put64"}
+  constants_at_784:u64 = const() {"value":784}
+  constants_value_784:u64 = const() {"value":9893563956420158612}
+  constants_ignored_784:u64 = call(constants_out,constants_at_784,constants_value_784) {"function":"wpio_put64"}
+  constants_at_792:u64 = const() {"value":792}
+  constants_value_792:u64 = const() {"value":3550243881269863604}
+  constants_ignored_792:u64 = call(constants_out,constants_at_792,constants_value_792) {"function":"wpio_put64"}
+  constants_at_800:u64 = const() {"value":800}
+  constants_value_800:u64 = const() {"value":10181231382601252854}
+  constants_ignored_800:u64 = call(constants_out,constants_at_800,constants_value_800) {"function":"wpio_put64"}
+  constants_at_808:u64 = const() {"value":808}
+  constants_value_808:u64 = const() {"value":4664040364112360628}
+  constants_ignored_808:u64 = call(constants_out,constants_at_808,constants_value_808) {"function":"wpio_put64"}
+  constants_at_816:u64 = const() {"value":816}
+  constants_value_816:u64 = const() {"value":124115248935337984}
+  constants_ignored_816:u64 = call(constants_out,constants_at_816,constants_value_816) {"function":"wpio_put64"}
+  constants_at_824:u64 = const() {"value":824}
+  constants_value_824:u64 = const() {"value":17907235729918918656}
+  constants_ignored_824:u64 = call(constants_out,constants_at_824,constants_value_824) {"function":"wpio_put64"}
+  constants_at_832:u64 = const() {"value":832}
+  constants_value_832:u64 = const() {"value":2990038881306309884}
+  constants_ignored_832:u64 = call(constants_out,constants_at_832,constants_value_832) {"function":"wpio_put64"}
+  constants_at_840:u64 = const() {"value":840}
+  constants_value_840:u64 = const() {"value":8232859958665150793}
+  constants_ignored_840:u64 = call(constants_out,constants_at_840,constants_value_840) {"function":"wpio_put64"}
+  constants_at_848:u64 = const() {"value":848}
+  constants_value_848:u64 = const() {"value":4908901600130398160}
+  constants_ignored_848:u64 = call(constants_out,constants_at_848,constants_value_848) {"function":"wpio_put64"}
+  constants_at_856:u64 = const() {"value":856}
+  constants_value_856:u64 = const() {"value":1080863910631370633}
+  constants_ignored_856:u64 = call(constants_out,constants_at_856,constants_value_856) {"function":"wpio_put64"}
+  constants_at_864:u64 = const() {"value":864}
+  constants_value_864:u64 = const() {"value":343204470278405}
+  constants_ignored_864:u64 = call(constants_out,constants_at_864,constants_value_864) {"function":"wpio_put64"}
+  constants_at_872:u64 = const() {"value":872}
+  constants_value_872:u64 = const() {"value":16933534599999374080}
+  constants_ignored_872:u64 = call(constants_out,constants_at_872,constants_value_872) {"function":"wpio_put64"}
+  constants_at_880:u64 = const() {"value":880}
+  constants_value_880:u64 = const() {"value":4375247037995138821}
+  constants_ignored_880:u64 = call(constants_out,constants_at_880,constants_value_880) {"function":"wpio_put64"}
+  constants_at_888:u64 = const() {"value":888}
+  constants_value_888:u64 = const() {"value":3112739144728576}
+  constants_ignored_888:u64 = call(constants_out,constants_at_888,constants_value_888) {"function":"wpio_put64"}
+  constants_zero:u64 = const() {"value":0}
+  ret(constants_zero)
+end
