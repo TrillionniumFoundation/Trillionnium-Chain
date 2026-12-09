@@ -1,3 +1,23 @@
+## 2026-12-08 — 真实同堆 State/View 候选前置检查与模型接纳
+
+[candidate owner](../../hia/platform/model_candidate_owner/README.md)在同一原生进程、
+同一私有 State/View 堆内接入 tag24 连续前缀：完整 witness decode、真实 current-model
+点读、完整 contribution 前缀扫描、history／active／duplicate 原次序，以及实际模型
+admit 和 model/update 写入。失败前产生的 View 点读／首个前缀快照继续保留；成功返回
+明确的中间 candidate.stage Value，尚未运行经验评估、冻结、pinning 和最终 contribution
+插入，不冒充完整 tag24 接受或外层事务原子性，诊断配置参数不赋予安装授权。
+
+完整原 crate 新对照通过 280 段历史、10,530 命令、327 查询、171 接纳、382 候选阶段和
+21 个原始 producer。正式 wrapper 加 7 项完整性测试在原 1,200 秒监督限内用时
+589.639 秒通过，最终源码／二进制检查全 PASS，另有 5 项真实 emitter 拒绝与每后端
+12 项 kernel 控制。18 个逐字相同 helper 仅输出一次，4 个图仍共享同一 owner heap，
+实际 ELF 1,048,335 字节，原 1 MiB 和 128-function 限制未提高；153-function 初稿拒绝
+及历次超 cap 观察继续保留。正式 CI 绑定并保存完整原始执行证据。
+
+本增量登记 537 kernels／158 foundations／924 HIA sources，26 原包、0 退役、9 门 OPEN。
+接续沿同一 owner 接入真实 empirical evidence／public freeze／pinning／最终插入，
+并保持原资源预算、Node 集成、model-loop 和退休验收条件。本文件仍是唯一开发计划。
+
 ## 2026-12-08 — 原 children 文件完整值解析与有界内存排序
 
 [children 内核](../../hia/src/worker_agent/PROC_CHILDREN.md)实现原 `child_ids` 中逐文件

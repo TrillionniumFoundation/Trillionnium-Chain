@@ -670,7 +670,7 @@ class ComponentPartitions(unittest.TestCase):
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
                          "TRNM_HIA_GOVERNANCE_OUTPUT", "HIA_PEER_LEASE_OUTPUT",
-                         "HIA_MODEL_EVALUATION_FREEZE_EVIDENCE"):
+                         "HIA_MODEL_EVALUATION_FREEZE_EVIDENCE", "HIA_MODEL_CANDIDATE_OWNER_EVIDENCE"):
             self.assertIn(variable, general_b)
             self.assertNotIn(variable, general)
             self.assertNotIn(variable, general_c)
@@ -698,6 +698,30 @@ class ComponentPartitions(unittest.TestCase):
         ])
         self.assertIn("if-no-files-found: error", freeze_upload)
         self.assertIn("retention-days: 30", freeze_upload)
+        candidate_id = ("hia.tests.test_model_candidate_owner.ModelCandidateOwner."
+                        "test_complete_original_and_same_private_owner")
+        self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(candidate_id)],
+                         [candidate_id])
+        self.assertEqual(part.group_for(candidate_id, part.source_plan(root)), "general-b")
+        candidate_environment = ("HIA_MODEL_CANDIDATE_OWNER_EVIDENCE: "
+                                 "${{ runner.temp }}/hia-model-candidate-owner")
+        self.assertEqual(text.count(candidate_environment), 1)
+        self.assertIn(candidate_environment, general_b)
+        candidate_upload = re.search(
+            r"(?ms)^      - name: Retain complete original and native candidate owner observations\n"
+            r"(.*?)(?=^      - name:|\Z)", general_b)[1]
+        self.assertIn("if: always()", candidate_upload)
+        self.assertIn("name: hia-model-candidate-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-"
+                      "${{ github.run_id }}-${{ github.run_attempt }}", candidate_upload)
+        candidate_paths = candidate_upload.split("          path: |\n", 1)[1].split(
+            "          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in candidate_paths.splitlines()], [
+            "${{ runner.temp }}/hia-model-candidate-owner/",
+            "!${{ runner.temp }}/hia-model-candidate-owner/original/cargo-target/**",
+            "!${{ runner.temp }}/hia-model-candidate-owner/original/original-src/**",
+        ])
+        self.assertIn("if-no-files-found: error", candidate_upload)
+        self.assertIn("retention-days: 30", candidate_upload)
         self.assertIn("HIA_BENCH_PROFILE_OBSERVATIONS: ${{ runner.temp }}/hia-bench-observations/profile", bench)
         self.assertIn('hia-bench-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}', bench)
         self.assertIn("archive_ci_evidence.py", bench)

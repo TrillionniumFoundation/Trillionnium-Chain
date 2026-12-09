@@ -1,5 +1,25 @@
 # HIA native implementation
 
+## Candidate checks in the actual model owner, 2026-12-08
+
+The [candidate-stage owner](platform/model_candidate_owner/README.md) now
+executes the original tag24 prefix through complete model admission within the
+same private State/View heap. It performs the actual current-model lookup,
+complete contribution-prefix scan, original history/active/duplicate checks,
+and model/update mutations. View read and prefix observations survive refusals.
+Its success is explicitly an intermediate candidate stage; the final
+contribution has not been inserted.
+
+The complete original Rust crate matches **280 histories, 10,530 commands,
+327 queries, 171 admissions and 382 candidate stages**. The fresh full wrapper
+and seven source-integrity tests pass in 589.639 seconds. Eighteen byte-identical
+loader/binding helpers are emitted once, yielding a 1,048,335-byte executable
+under the unchanged 1 MiB cap. Five actual emitter refusals and twelve private
+kernel controls per backend also pass. Source inventory is 537 kernels, 158
+foundations and 924 HIA files. Installed configuration, empirical evidence,
+evaluation freeze composition, evaluator pinning, final insertion and outer
+transaction atomicity remain open, along with all whole-project gates.
+
 ## Original Worker child-list values, 2026-12-08
 
 The [child-list kernel](src/worker_agent/PROC_CHILDREN.md) now executes the exact

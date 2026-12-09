@@ -1,5 +1,33 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 native candidate prefix and model admission in one owner
+
+The [candidate owner](platform/model_candidate_owner/README.md) extends the
+actual State/View execution path from complete witness decoding through the
+original tag24 current-model lookup, complete contribution-prefix scan,
+history/active validation, duplicate check and model admission. The same heap
+holds all reads, first prefix snapshots, existing View writes and successful
+model/update mutations. Success returns the original intermediate contribution
+Value; empirical evidence, evaluation freeze, pinning and final insertion have
+not yet run. Caller configuration remains ordinary diagnostic input.
+
+The fresh complete original crate gate passes **280 histories, 10,530 commands,
+327 queries, 171 admissions, 382 candidate stages and 21 original producers**.
+The full wrapper plus seven integrity tests take 589.639 seconds, within the
+original 1,200-second supervision budget. Full State/Patch/results match and
+all final source and binary fences pass. Five emitter structure/cap controls
+and twelve actual kernel controls per backend pass separately.
+
+The executable is 1,048,335 bytes, leaving 241 bytes under the unchanged cap.
+Four images share one owner heap. Exactly eighteen byte-identical loader/binding
+helpers are emitted once; there is no machine-code relocation or raised
+compiler limit. The rejected 153-function monolith and superseded over-cap
+builds remain failed development observations. CI keeps complete raw original
+and native results with source/run binding. This checkpoint records 537
+kernels, 158 foundations and 924 HIA sources. The complete outer tag24 route,
+installed authority, transactional completion, Node integration and all nine
+whole-project gates remain open; all original packages remain retained.
+
 ## 2026-12-08 complete original single-file child-list values
 
 The [native child-list decoder](src/worker_agent/PROC_CHILDREN.md) executes the

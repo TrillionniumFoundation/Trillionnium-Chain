@@ -9282,6 +9282,24 @@
         "hia/platform/worker_subreaper_install/rust_reference.rs",
         "hia/tests/test_worker_subreaper_install.py"
       ]
+    },
+    {
+      "id": "platform/model-candidate-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Continuous private native State and View owner executes the exact original tag24 candidate prefix through model_evolution_v5::admit. It preserves complete witness decoding, current-model lookup, full contribution prefix scan, history/active/duplicate error order, original typed active-candidate rules, model admission and actual model/update mutations. View point reads and first complete prefix snapshots survive refusals; successful candidate.stage returns the intermediate original Value while leaving the final contribution absent. Four fixed native images share one owner heap, with eighteen byte-identical loader/binding helpers emitted once and exact private output-span dispatch. The unchanged 128-function compiler and 1048576-byte complete ELF caps remain enforced. The complete unchanged original crate with an exact contiguous handler test observer supplies fresh producers and compares 280 histories, 10530 commands, 327 queries, 171 model admissions and 382 candidate stages; separate native direct/selfhost kernel controls reject unknown spans. Original development round length 128 and default diagnostic bounds 16/16/64 are explicit, and caller input configuration has no installed authority. This candidate stage does not execute empirical evidence admission, public evaluation freeze, evaluator pinning, final contribution insertion, outer transaction atomicity, Node installation or retirement.",
+      "sources": [
+        "hia/platform/model_candidate_owner/controller.hepta",
+        "hia/platform/model_candidate_owner/kernel.hepta",
+        "hia/platform/model_candidate_owner/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/model_candidate_owner/qualify.py",
+        "hia/platform/model_candidate_owner/test_integrity.py",
+        "hia/platform/model_candidate_owner/rust_reference.rs",
+        "hia/platform/model_candidate_owner/kernel_controls.py",
+        "hia/tests/test_model_candidate_owner.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
