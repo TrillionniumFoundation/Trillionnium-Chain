@@ -13,6 +13,7 @@ ROOT_TEST_MODULE = "hia.tests.test_state_root_adversarial."
 ORACLE_MODULES = ("hia.tests.test_oracle.", "hia.tests.test_oracle_preflight.")
 ML_DSA_MODULES = ("hia.tests.test_ml_dsa.", "hia.tests.test_ml_dsa_qualification.",
                   "hia.tests.test_pq_content_checked.",
+                  "hia.tests.test_pq_tuf.",
                   "hia.tests.test_slh_dsa_sha2_256s.", "hia.tests.test_root_v3_owner.",
                   "hia.tests.test_root_v3_stream_readback.",
                   "hia.tests.test_root_v3_revoke.", "hia.tests.test_root_v3_policy.")

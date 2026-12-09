@@ -2251,9 +2251,13 @@ jobs:
           TRNM_HIA_ROOT_V3_NORMAL_OUTPUT: ${{ runner.temp }}/hia-root-v3-normal
           TRNM_HIA_ROOT_V3_REVOKE_OUTPUT: ${{ runner.temp }}/hia-root-v3-revoke
           TRNM_HIA_ROOT_V3_POLICY_OUTPUT: ${{ runner.temp }}/hia-root-v3-policy
+          HIA_PQ_TUF_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf
+          HIA_PQ_TUF_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
+          HIA_PQ_TUF_ORIGINAL_PREPARED: ${{ runner.temp }}/hia-ml-dsa/qualification/original
         run: |
           set -euo pipefail
           for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
+          export HIA_PQ_TUF_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard ml-dsa --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
       - name: Verify candidate sources remained unchanged
         if: always()
@@ -2331,6 +2335,18 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-root-v3-policy/
             !${{ runner.temp }}/hia-root-v3-policy/qualification/original-build/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete original and native TUF message observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-tuf/
+            !${{ runner.temp }}/hia-pq-tuf/full-original/target/**
+            !${{ runner.temp }}/hia-pq-tuf/original-tuf/target/**
           if-no-files-found: error
           retention-days: 30
 

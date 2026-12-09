@@ -1,5 +1,28 @@
 # HIA native implementation
 
+## Actual native TUF presigning messages, 2026-12-09
+
+The [TUF message owner](platform/pq_tuf/README.md) reconstructs the original
+canonical metadata and 68-byte signing message in native HIA. Its ordinary
+static process owns and releases request/work mappings before publishing each
+response. It preserves the original scheme, object, integer and resource error
+order; no supplied digest or extra one-mebibyte frame limit is introduced.
+
+Development execution matches **206 complete-original cases**, including the
+exact nested Value-count boundary. The unchanged 187,998-byte image also passes
+nine actual HIA emitter refusals, 32 ordinary protocol/OS controls and eight
+same-process allocation-lifetime observations. The formal gate freshly builds
+the original TUF observer and retains all eight original TUF integration tests.
+An existing complete 343-test/two-doctest crypto prerequisite can be reused only
+after the unchanged independent reader checks every original command, raw
+stream, retained executable and current source identity; this is recorded as
+reuse, never as a new execution.
+
+The registry now contains **537 kernels, 160 foundations and 928 HIA files**.
+TUF signing/verification and VerifiedTufMetadata ownership are the next boundary.
+All 26 original packages remain retained and all nine whole-project gates stay
+open.
+
 ## Actual Worker task and child snapshots, 2026-12-08
 
 The [native child snapshot](platform/worker_child_snapshot/README.md) now owns

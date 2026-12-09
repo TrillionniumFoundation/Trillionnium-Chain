@@ -9318,6 +9318,25 @@
         "hia/platform/worker_child_snapshot/rust_reference.rs",
         "hia/tests/test_worker_child_snapshot.py"
       ]
+    },
+    {
+      "id": "crypto/tuf-presigning-message-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary static Linux x86-64 HIA owner reconstructs the complete retained TUF presigning_message from a typed parsed Value and trusted scheme. It preserves exact scheme/object/integer/resource error order, sorted object keys, quote/backslash-only OLPC escaping, original SHA-512 and the 68-byte tuf-v1 message. Input and work mappings are allocated from actual frame extents and released before each response; no caller digest, hosted business implementation, dynamic loader or extra one-mebibyte frame cap is used. The fixed 187998-byte ordinary ELF matches 206 complete-original cases, including exact nested value-count boundaries. Nine actual emitter refusals, 32 ordinary protocol/OS controls and eight same-process mapping/descriptor observations are retained. Qualification independently verifies the complete 343-test/two-doctest original prerequisite and freshly builds the complete original TUF observer plus all eight retained TUF integration tests. Prepared prerequisite reuse is explicit and binds all 79 raw stages and 34 executables to current original sources. This message boundary does not sign, verify, mint VerifiedTufMetadata, assign TUF roles, establish freshness, rotate roots, activate releases, install a Node or retire any package.",
+      "sources": [
+        "hia/platform/pq_tuf/presign.hepta",
+        "hia/platform/pq_tuf/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_tuf/build.py",
+        "hia/platform/pq_tuf/contract.py",
+        "hia/platform/pq_tuf/original.py",
+        "hia/platform/pq_tuf/controls.py",
+        "hia/platform/pq_tuf/qualify.py",
+        "hia/platform/pq_tuf/rust_reference.rs",
+        "hia/tests/test_pq_tuf.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

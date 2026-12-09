@@ -405,6 +405,45 @@ class ComponentPartitions(unittest.TestCase):
         ):
             self.assertIn("hia.tests." + identity, general)
 
+    def test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_tuf")
+        actual = []
+        def collect(value):
+            for item in value:
+                if isinstance(item, unittest.TestSuite):
+                    collect(item)
+                else:
+                    actual.append(item.id())
+        collect(suite)
+        self.assertEqual(len(actual), 5)
+        for identifier in actual:
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "ml-dsa")
+        for variable, value in (
+            ("HIA_PQ_TUF_EVIDENCE", "${{ runner.temp }}/hia-pq-tuf"),
+            ("HIA_PQ_TUF_PROVIDER_ENV", "${{ runner.temp }}/hia-ml-dsa/provider.env"),
+            ("HIA_PQ_TUF_ORIGINAL_PREPARED", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+        ):
+            self.assertEqual(text.count(variable + ": " + value), 1)
+            self.assertIn(variable + ": " + value, job)
+        self.assertIn('export HIA_PQ_TUF_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"', job)
+        upload = re.search(
+            r"(?ms)^      - name: Retain complete original and native TUF message observations\n(.*?)(?=^      - name:|\Z)",
+            job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("name: hia-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", upload)
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-pq-tuf/",
+            "!${{ runner.temp }}/hia-pq-tuf/full-original/target/**",
+            "!${{ runner.temp }}/hia-pq-tuf/original-tuf/target/**",
+        ])
+        self.assertNotIn("continue-on-error:", job)
+
     def test_workflow_wires_every_exact_job_with_unchanged_deadlines(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text().split("jobs:\n", 1)[1]

@@ -1,5 +1,33 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 native TUF message construction and real process ownership
+
+The [native TUF message boundary](platform/pq_tuf/README.md) now runs the
+complete retained presigning semantics in an ordinary static ELF. Nine new
+Core functions use 29 byte-identical Value/UTF-8/SHA-512 helpers. The exact
+compiled image is 187,998 bytes, with SHA-256
+ea4b0d53b273a6e0c3a6173a6f53b25a2c582afb777236e90f1e1aba18ee8d0c.
+
+Actual development runs compare 206 complete-original observations, including
+the original one-mebibyte canonical bound, depth 64 and 65,536-Value boundaries
+and error priority. An earlier 205-case corpus named two nested count cases
+incorrectly; its observations are retained and the corrected corpus adds the
+actual over-limit case. No production function or limit changed.
+
+The same native image passes nine emitter refusal controls, 32 ordinary
+protocol/OS controls and eight live process observations of actual mapping
+release and descriptor ownership. EINTR fault-injection coverage is not claimed.
+The formal qualification preserves original crypto's complete 343 tests and
+two doctests through execution or strict independent exact-source readback.
+It freshly compiles the full original TUF observer and executes its complete
+library roster plus all eight TUF integration tests. Prepared reuse never
+claims those prerequisite tests were executed again.
+
+This increment adds one foundation and two HIA sources: 537 kernels,
+160 foundations, 928 HIA files. TUF signature dispatch, authenticated Value
+ownership, complete Worker cleanup, persistent Node integration and all nine
+whole-project gates remain open. No original package is retired.
+
 ## 2026-12-08 actual task-directory and child-file snapshot owner
 
 The [native snapshot](platform/worker_child_snapshot/README.md) executes the
