@@ -562,10 +562,37 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
+        worker_install_environment = (
+            "        env:\n"
+            "          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n"
+        )
+        worker_install_upload = (
+            "      - name: Retain complete original and native subreaper install observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-worker-subreaper-install-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: |\n"
+            "            ${{ runner.temp }}/hia-worker-subreaper-install/\n"
+            "            !${{ runner.temp }}/hia-worker-subreaper-install/qualification/dependency-target/**\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
         worker_expected = settlement.replace("general-settlement", "general-worker").replace(
+            "      - name: Execute every assigned native HIA and independent reference case\n",
+            "      - name: Execute every assigned native HIA and independent reference case\n" + worker_install_environment,
+            1,
+        ).replace(
             "      - name: Verify candidate sources remained unchanged\n",
-            worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1) + worker_cli_upload
+            worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1) + worker_cli_upload + worker_install_upload
         self.assertEqual(worker_expected, worker)
+        install_id = ("hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests."
+                      "test_actual_persistent_original_install_and_late_fatal_prefixes")
+        self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(install_id)],
+                         [install_id])
+        self.assertEqual(part.group_for(install_id, part.source_plan(root)), "general-worker")
+        self.assertEqual(text.count(worker_install_environment), 1)
+        self.assertEqual(text.count(worker_install_upload), 1)
         worker_script = (root / "scripts/ci/qualify_original_worker_display_cli.sh").read_text()
         self.assertIn('mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"', worker_script)
         self.assertIn('evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"', worker_script)

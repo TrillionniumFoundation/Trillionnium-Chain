@@ -1,5 +1,33 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 persistent native Worker installation
+
+The [subreaper installation owner](platform/worker_subreaper_install/README.md)
+executes the complete original install boundary in a continuous private process.
+Its initial result cache survives repeated calls and actual property recovery.
+Every successful call performs actual self identity, task-directory and self
+pidfd availability checks. The normal 29,038-byte image accepts no caller PID,
+path, FD or claimed identity. Fixed qualification operations use another entry;
+the normal and qualification images differ only at ELF byte 24.
+
+The complete retained original declarations, exact locked dependencies and
+pinned Rust compiler match **44 histories and 232 returned records**; **15
+normal-entry protocol controls** pass. Nine histories terminate fatally with
+the original exit or signal, including three with four preserved successful
+prefix records. Actual failures exposed and corrected three differences:
+directory close failure must terminate, failed directory construction observes
+the cleanup errno, and File/pidfd F_GETFD EBADF must abort before a response.
+All three earlier failing observations remain distinct from the passing run.
+
+The standalone proc reader stays frozen. The new derived image declares and
+checks both its three-byte publication-to-return bridge and five-byte checked
+close bridge; it does not claim that its entire embedded reader is unchanged.
+The general Worker CI path retains complete binaries, raw streams, source
+receipts and failure observations. Source inventory is 536 kernels, 157
+foundations and 920 HIA files. Directory snapshots, multi-task child ownership,
+descendant reaping, complete command supervision and Worker/Node integration
+remain open. No original package is retired and no whole-project gate is closed.
+
 ## 2026-12-08 complete development evaluation freeze value
 
 The [evaluation freeze component](platform/model_evaluation_freeze/README.md)

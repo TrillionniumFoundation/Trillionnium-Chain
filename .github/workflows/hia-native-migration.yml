@@ -1717,6 +1717,8 @@ jobs:
       - name: Fetch the unchanged locked dependencies for every offline general reference
         run: bash scripts/ci/fetch_original_rust_component_inputs.sh
       - name: Execute every assigned native HIA and independent reference case
+        env:
+          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
@@ -1742,6 +1744,16 @@ jobs:
         with:
           name: hia-worker-cli-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hia-worker-cli-observations/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete original and native subreaper install observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-worker-subreaper-install-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-worker-subreaper-install/
+            !${{ runner.temp }}/hia-worker-subreaper-install/qualification/dependency-target/**
           if-no-files-found: error
           retention-days: 30
   native-components-oracle:

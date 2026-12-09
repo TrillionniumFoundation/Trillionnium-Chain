@@ -1,3 +1,20 @@
+## 2026-12-08 — Worker 持续 subreaper 安装与真实析构失败语义
+
+[原生安装 owner](../../hia/platform/worker_subreaper_install/README.md)在同一私有进程内
+保留初次 SET 成败缓存，每次真实复查 subreaper 属性、自身 proc 身份、task 目录和自身
+pidfd/waitid 能力；正常入口只接受 install 命令，不接受外部 PID、FD、路径或身份声明。
+完整未改原函数、锁定 anyhow/rustix 依赖与 Rust 1.95 对照通过 44 段历史、232 条记录及
+15 项协议控制。9 段真实 fatal 历史与原退出码／信号一致，其中 3 段保留之前 4 条完整记录，
+失败调用不发布 stdout。目录析构失败、构造失败后的清理 errno 覆盖、File/pidfd 的
+F_GETFD EBADF 中止这三处初稿差异已实际修复，原失败观察继续保留。
+
+29,038 字节静态 ELF 的普通／资格入口仅差入口字节；内部复用读取图明确绑定两处桥接，
+不再宣称派生图与原 reader 完全相同。原 reader 文件及独立制品不改。正式 general-worker
+CI 保存完整成功／失败输入输出、二进制与源凭据；不会在 unittest 清理阶段删除证据。
+本增量登记 536 kernels／157 foundations／920 HIA sources，26 原包、0 退役、9 门 OPEN。
+接续实现真实 task 目录快照、多任务 children 聚合、后代回收和完整命令监督；原 service
+预算、跨平台、Node 集成和整链验收条件均不变。本文件仍是唯一开发计划。
+
 ## 2026-12-08 — 原 public evaluation 冻结 Value 与正式 CI 入口
 
 [评估冻结部件](../../hia/platform/model_evaluation_freeze/README.md)实现原 v5/quorum-v2

@@ -9254,6 +9254,22 @@
         "hia/platform/model_evaluation_freeze/rust_reference.rs",
         "hia/tests/test_model_evaluation_freeze.py"
       ]
+    },
+    {
+      "id": "worker-agent/subreaper-install",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Persistent static Linux x86-64 owner executes the retained install boundary in one process: actual once-only subreaper SET with cached failure, repeated actual property/self identity/task-directory checks, real self pidfd and waitid capability probe. Complete unchanged original declarations and exact locked anyhow/rustix libraries compare 44 histories, 232 returned records and 15 protocol controls, including real directory destruction errno/fatal precedence and File/pidfd EBADF IO-safety abort with preserved successful prefixes. The normal entry accepts only install commands; fixed qualification controls use a distinct entry. Task snapshots, cross-file child ownership, descendant reaping, command deadlines, Worker CLI integration, Node integration and retirement remain open.",
+      "sources": [
+        "hia/platform/worker_subreaper_install/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_subreaper_install/build.py",
+        "hia/platform/worker_subreaper_install/original.py",
+        "hia/platform/worker_subreaper_install/qualify.py",
+        "hia/platform/worker_subreaper_install/rust_reference.rs",
+        "hia/tests/test_worker_subreaper_install.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

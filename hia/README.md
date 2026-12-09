@@ -1,5 +1,24 @@
 # HIA native implementation
 
+## Persistent Worker installation, 2026-12-08
+
+The [native subreaper owner](platform/worker_subreaper_install/README.md) now
+executes the original installation boundary repeatedly within one process. It
+keeps the first SET result, rechecks the actual kernel property, reads its own
+identity, opens the real task directory and probes a real self pidfd. **44
+histories, 232 original matching records and 15 protocol controls** pass,
+including nine fatal histories and three histories with preserved successful
+prefixes. Actual directory-close and File/pidfd safety failures retain the
+original termination and error precedence.
+
+Its 29,038-byte static runtime accepts only install commands at the normal
+entry. It uses a separately bound derived reader with two explicit byte patches;
+the earlier standalone reader remains unchanged. CI retains complete original
+and native raw observations on success and failure. The checkpoint now records
+536 kernels, 157 foundations and 920 HIA sources. Actual task snapshots,
+descendant reaping and command supervision remain in progress; all 26 original
+packages and all nine whole-project gates remain open.
+
 ## Development evaluation freeze, 2026-12-08
 
 The [native evaluation freeze](platform/model_evaluation_freeze/README.md)
