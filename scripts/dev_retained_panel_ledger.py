@@ -94,8 +94,14 @@ def file_digest(path):
         require(stream.read(4) == b"\x7fELF", "JOIN_NATIVE_ELF_REQUIRED")
         stream.seek(0)
         h = hashlib.sha256()
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
+        # The admission stat fixes the entire hashing budget. A concurrent
+        # append must not let this loop chase a growing file indefinitely.
+        remaining = before.st_size
+        while remaining:
+            block = stream.read(min(1024 * 1024, remaining))
+            require(block, "JOIN_BINARY_CHANGED")
             h.update(block)
+            remaining -= len(block)
         require(stamp(os.fstat(stream.fileno())) == stamp(before), "JOIN_BINARY_CHANGED")
         return h.hexdigest()
 

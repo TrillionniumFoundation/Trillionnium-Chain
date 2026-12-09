@@ -1,0 +1,19 @@
+{
+  "schema": "chain-audit-test-run-v1",
+  "source_head": "894037b88c5a9c92913ee6519ba540f837264961",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dev_retained_panel_growth"
+  ],
+  "cwd_suffix": "scripts",
+  "exit_code": 1,
+  "wall_ns": 221933031,
+  "source_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "f54f343d5b1606b7137e6f54662fa5aaaa1f9139dfb936b510b20c5edfe2e946",
+    "scripts/test_dev_retained_panel_growth.py": "ac01e5a820d81df9e53fd78278e96bb0dd7712415645881c3def9d3671bc8134"
+  },
+  "scope": "actual regular-file growth, no model calls or native binary execution"
+}

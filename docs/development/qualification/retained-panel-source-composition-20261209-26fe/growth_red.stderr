@@ -1,0 +1,15 @@
+test_growth_does_not_extend_the_original_hash_budget (test_dev_retained_panel_growth.RetainedPanelGrowingInputTests.test_growth_does_not_extend_the_original_hash_budget) ... FAIL
+test_initially_empty_or_truncated_image_refuses (test_dev_retained_panel_growth.RetainedPanelGrowingInputTests.test_initially_empty_or_truncated_image_refuses) ... ok
+
+======================================================================
+FAIL: test_growth_does_not_extend_the_original_hash_budget (test_dev_retained_panel_growth.RetainedPanelGrowingInputTests.test_growth_does_not_extend_the_original_hash_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/hepta-decentralized-26fe/chain-audit/scripts/test_dev_retained_panel_growth.py", line 39, in test_growth_does_not_extend_the_original_hash_budget
+    self.assertLessEqual(sum(hashed_bytes), len(original),
+AssertionError: 8388815 not less than or equal to 207 : hashing chased bytes appended after the admitted size
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.045s
+
+FAILED (failures=1)

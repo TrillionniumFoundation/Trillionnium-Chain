@@ -1,0 +1,23 @@
+{
+  "schema": "chain-audit-test-run-v1",
+  "base_head": "894037b88c5a9c92913ee6519ba540f837264961",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dev_retained_panel_growth",
+    "test_dev_retained_panel_mixture",
+    "test_dev_retained_panel_inputs",
+    "test_dev_clustered_usefulness",
+    "test_dev_clustered_usefulness_v2"
+  ],
+  "exit_code": 1,
+  "wall_ns": 10531041331,
+  "source_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "806f7a3997b87493db975aecd86449ab0be793b4c6a13a4208e6346c0f80c949",
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c",
+    "scripts/test_dev_retained_panel_growth.py": "ac01e5a820d81df9e53fd78278e96bb0dd7712415645881c3def9d3671bc8134"
+  },
+  "scope": "Python V1/V2 ledger, namespace, bounded-file and fault controls; no model training or native execution"
+}

@@ -1,0 +1,56 @@
+test_growth_does_not_extend_the_original_hash_budget (test_dev_retained_panel_growth.RetainedPanelGrowingInputTests.test_growth_does_not_extend_the_original_hash_budget) ... ok
+test_initially_empty_or_truncated_image_refuses (test_dev_retained_panel_growth.RetainedPanelGrowingInputTests.test_initially_empty_or_truncated_image_refuses) ... ok
+test_copied_namespace_cannot_claim_original_path (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_copied_namespace_cannot_claim_original_path) ... ok
+test_existing_namespace_cannot_create_or_refund (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_existing_namespace_cannot_create_or_refund) ... ok
+test_explicit_namespace_reopens_same_retained_budget (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_explicit_namespace_reopens_same_retained_budget) ... ok
+test_foreign_ledger_path_is_rejected (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_foreign_ledger_path_is_rejected) ... ok
+test_interrupted_creation_is_consumed_and_never_repaired (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_interrupted_creation_is_consumed_and_never_repaired) ... ok
+test_modified_total_alpha_is_rejected (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_modified_total_alpha_is_rejected) ... ok
+test_same_path_changed_allocation_cannot_match_enrolled_manifest (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_same_path_changed_allocation_cannot_match_enrolled_manifest) ... ok
+test_unallocated_or_excessive_alpha_cannot_create_namespace (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_unallocated_or_excessive_alpha_cannot_create_namespace) ... ok
+test_v1_ledger_is_not_migrated_or_opened_as_v2 (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_v1_ledger_is_not_migrated_or_opened_as_v2) ... ok
+test_v1_route_rejects_v2_namespace_and_v2_database (test_dev_retained_panel_mixture.MixtureNamespaceTests.test_v1_route_rejects_v2_namespace_and_v2_database) ... ok
+test_dev_retained_panel_inputs (unittest.loader._FailedTest.test_dev_retained_panel_inputs) ... ERROR
+test_arithmetic_and_type_domain (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_arithmetic_and_type_domain) ... ok
+test_conservative_complete_cost_interval_prevents_false_net_gain (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_conservative_complete_cost_interval_prevents_false_net_gain) ... ok
+test_correlated_members_count_as_one_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_correlated_members_count_as_one_cluster) ... ok
+test_exact_boundary_and_terminal_no_more_sampling (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_exact_boundary_and_terminal_no_more_sampling) ... ok
+test_exposed_member_cannot_be_reused_by_another_candidate (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_exposed_member_cannot_be_reused_by_another_candidate) ... ok
+test_independent_sqlite_connection_cannot_double_spend_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_independent_sqlite_connection_cannot_double_spend_cluster) ... ok
+test_interval_direction_and_equal_cluster_weight (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_interval_direction_and_equal_cluster_weight) ... ok
+test_maximum_cluster_exhaustion_is_not_no_gain_proof_or_refund (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_maximum_cluster_exhaustion_is_not_no_gain_proof_or_refund) ... ok
+test_member_relabel_does_not_reset_risk_allocation (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_member_relabel_does_not_reset_risk_allocation) ... ok
+test_missing_unfavorable_member_cannot_close_cluster (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_missing_unfavorable_member_cannot_close_cluster) ... ok
+test_pending_commit_and_budget_survive_real_process_exit (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_pending_commit_and_budget_survive_real_process_exit) ... ok
+test_replay_after_reopen_is_idempotent_but_changed_result_refuses (test_dev_clustered_usefulness.ClusteredUsefulnessTests.test_replay_after_reopen_is_idempotent_but_changed_result_refuses) ... ok
+test_aggregation_is_average_not_selected_maximum (test_dev_clustered_usefulness_v2.MixtureKernelTests.test_aggregation_is_average_not_selected_maximum) ... ok
+test_bets_use_prior_history_and_quantization_converges (test_dev_clustered_usefulness_v2.MixtureKernelTests.test_bets_use_prior_history_and_quantization_converges) ... ok
+test_complete_path_enumeration_has_exact_null_crossing_bound (test_dev_clustered_usefulness_v2.MixtureKernelTests.test_complete_path_enumeration_has_exact_null_crossing_bound) ... ok
+test_conditional_one_step_validity_for_arbitrary_past_capitals (test_dev_clustered_usefulness_v2.MixtureKernelTests.test_conditional_one_step_validity_for_arbitrary_past_capitals) ... ok
+test_positive_small_gain_path_crosses_without_restart (test_dev_clustered_usefulness_v2.MixtureKernelTests.test_positive_small_gain_path_crosses_without_restart) ... ok
+test_actual_exit_mid_completion_leaves_all_capital_unadvanced (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_actual_exit_mid_completion_leaves_all_capital_unadvanced) ... ok
+test_actual_process_exit_after_intent_then_cold_completion (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_actual_process_exit_after_intent_then_cold_completion) ... ok
+test_candidate_risk_is_consumed_without_refund (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_candidate_risk_is_consumed_without_refund) ... ok
+test_cold_reopen_preserves_capitals_and_exact_replay (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_cold_reopen_preserves_capitals_and_exact_replay) ... ok
+test_concurrent_wal_completion_has_one_consistent_read_snapshot (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_concurrent_wal_completion_has_one_consistent_read_snapshot) ... ok
+test_failure_after_capital_write_rolls_back_the_entire_completion (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_failure_after_capital_write_rolls_back_the_entire_completion) ... ok
+test_fresh_namespace_and_bidirectional_v1_file_refusal (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_fresh_namespace_and_bidirectional_v1_file_refusal) ... ok
+test_incomplete_or_reused_members_never_advance_capital (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_incomplete_or_reused_members_never_advance_capital) ... ok
+test_original_authority_flags_remain_false (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_original_authority_flags_remain_false) ... ok
+test_separately_preallocated_version_shares_bound_total_risk (test_dev_clustered_usefulness_v2.MixtureLedgerTests.test_separately_preallocated_version_shares_bound_total_risk) ... ok
+
+======================================================================
+ERROR: test_dev_retained_panel_inputs (unittest.loader._FailedTest.test_dev_retained_panel_inputs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dev_retained_panel_inputs
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'test_dev_retained_panel_inputs'
+
+
+----------------------------------------------------------------------
+Ran 40 tests in 10.403s
+
+FAILED (errors=1)
