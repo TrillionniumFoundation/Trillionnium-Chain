@@ -1,5 +1,31 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 complete original single-file child-list values
+
+The [native child-list decoder](src/worker_agent/PROC_CHILDREN.md) executes the
+unchanged original `child_ids` token operation over the full bounded file.
+The complete original UTF-8 conversion precedes every numeric conversion;
+Rust whitespace, full `u32` values, plus/leading-zero acceptance, first numeric
+error and ascending set deduplication are preserved. Both native backends
+compare **187 original results**, including actual live, unreaped and reaped
+child-list bytes, for **374 matches** and **21 atomicity controls** in 67.693
+seconds. All final source and artifact checks pass.
+
+The first local complete run correctly failed because the container exposes no
+task `children` file. A separate developmental allocator also rejected Python's
+unrelated 4,300-digit conversion limit on a valid million-byte zero token; the
+allocator now removes accepted leading zeros after original success. Both
+failures remain preserved. The actual native parser and Rust semantics were
+not weakened. A real Linux host then executes the full unchanged gate.
+
+The algorithm supports the original full read extent within each unchanged
+1 MiB mutable span. A 10,000-bit set holds small IDs, and a bounded large-token
+array uses heapsort before deduplication. No aggregate task or process limit
+is added. This checkpoint has 537 kernels, 157 foundations and 921 HIA sources.
+The new value decoder does not own directory acquisition, task disappearance,
+cross-file sets, deadlines or descendant cleanup. All original packages and
+all whole-project gates remain open.
+
 ## 2026-12-08 persistent native Worker installation
 
 The [subreaper installation owner](platform/worker_subreaper_install/README.md)

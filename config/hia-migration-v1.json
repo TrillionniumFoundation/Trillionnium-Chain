@@ -6107,6 +6107,17 @@
         "hia/tests/test_worker_proc_identity.py",
         "hia/tests/rust_worker_proc_identity.rs"
       ]
+    },
+    {
+      "id": "worker-agent/proc-children",
+      "node_integration_complete": false,
+      "scope": "Native exact single-file child_ids token loop: entire-input UTF-8 validation, original Unicode whitespace and u32 conversion order, ascending deduplicated BTreeSet values. A small-ID bitset and large-ID heapsort cover every original 1 MiB input within the unchanged 1 MiB mutable spans, including maximal duplicate and distinct lists. Both stock emitters match 187 actual original results, including physical live/unreaped/reaped child-list bytes; 21 private controls preserve refusal atomicity. No directory acquisition, cross-file set owner, deadline, changed-task handling, descendant reaping or Node authority is claimed.",
+      "source": "hia/src/worker_agent/proc_children.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_proc_children.py",
+        "hia/tests/rust_worker_proc_children.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6208,7 +6219,8 @@
         "worker-agent/audit-report",
         "worker-agent/pipe-drain-quantum",
         "worker-agent/pipe-collection-round",
-        "worker-agent/proc-identity"
+        "worker-agent/proc-identity",
+        "worker-agent/proc-children"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",

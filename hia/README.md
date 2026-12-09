@@ -1,5 +1,23 @@
 # HIA native implementation
 
+## Original Worker child-list values, 2026-12-08
+
+The [child-list kernel](src/worker_agent/PROC_CHILDREN.md) now executes the exact
+original per-file UTF-8, whitespace, unsigned parsing and ordered unique-set
+operation. Both actual native backends match **187 original cases**, including
+three physical procfs child-list observations, for **374 comparisons**, plus
+21 private atomicity controls. The complete source-bound run takes 67.693
+seconds on a Linux host exposing the original children files. The initial
+container's missing children-file failure remains recorded.
+
+The full original 1 MiB input is supported without increasing either native
+mutable-span limit: a small-ID bitset and in-place heapsort handle both 524,288
+duplicate small IDs and 165,669 distinct IDs. Original errors precede private
+capacity failures and no partial set is published. The checkpoint records 537
+kernels, 157 foundations and 921 HIA sources. Actual directory iteration,
+cross-file ownership, deadlines and descendant cleanup continue separately;
+all original packages and all nine whole-project gates remain open.
+
 ## Persistent Worker installation, 2026-12-08
 
 The [native subreaper owner](platform/worker_subreaper_install/README.md) now

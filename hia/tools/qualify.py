@@ -120,6 +120,9 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_IDENTITY.md"]
+    paths += [ROOT / "hia/src/worker_agent/PROC_CHILDREN.md",
+              ROOT / "hia/src/worker_agent/authoring/proc_children.py",
+              ROOT / "hia/src/worker_agent/authoring/generate_proc_children.py"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_EXACT.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_LOAD_ORDER.md"]
     paths += [ROOT / "hia/src/consensus/RELEASE_FINALITY_VALUE_EXACT.md"]

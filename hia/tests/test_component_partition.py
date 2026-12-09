@@ -562,9 +562,10 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n"
         )
-        worker_install_environment = (
+        worker_environment = (
             "        env:\n"
             "          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n"
+            "          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n"
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"
@@ -580,19 +581,35 @@ class ComponentPartitions(unittest.TestCase):
         )
         worker_expected = settlement.replace("general-settlement", "general-worker").replace(
             "      - name: Execute every assigned native HIA and independent reference case\n",
-            "      - name: Execute every assigned native HIA and independent reference case\n" + worker_install_environment,
+            "      - name: Execute every assigned native HIA and independent reference case\n" + worker_environment,
             1,
         ).replace(
             "      - name: Verify candidate sources remained unchanged\n",
             worker_cli + "      - name: Verify candidate sources remained unchanged\n", 1) + worker_cli_upload + worker_install_upload
-        self.assertEqual(worker_expected, worker)
+        worker_children_upload = (
+            "      - name: Retain complete original and native child-list observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-worker-proc-children-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: ${{ runner.temp }}/hia-worker-proc-children/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+        )
+        self.assertEqual(worker_expected + worker_children_upload, worker)
         install_id = ("hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests."
                       "test_actual_persistent_original_install_and_late_fatal_prefixes")
         self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(install_id)],
                          [install_id])
         self.assertEqual(part.group_for(install_id, part.source_plan(root)), "general-worker")
-        self.assertEqual(text.count(worker_install_environment), 1)
+        self.assertEqual(text.count(worker_environment), 1)
         self.assertEqual(text.count(worker_install_upload), 1)
+        children_id = ("hia.tests.test_worker_proc_children.WorkerProcChildrenTests."
+                       "test_actual_original_loop_both_emitters_and_complete_extents")
+        self.assertEqual([case.id() for case in unittest.defaultTestLoader.loadTestsFromName(children_id)],
+                         [children_id])
+        self.assertEqual(part.group_for(children_id, part.source_plan(root)), "general-worker")
+        self.assertEqual(text.count(worker_children_upload), 1)
         worker_script = (root / "scripts/ci/qualify_original_worker_display_cli.sh").read_text()
         self.assertIn('mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"', worker_script)
         self.assertIn('evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"', worker_script)

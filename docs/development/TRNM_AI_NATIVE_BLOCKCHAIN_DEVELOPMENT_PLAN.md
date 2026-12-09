@@ -1,3 +1,19 @@
+## 2026-12-08 — 原 children 文件完整值解析与有界内存排序
+
+[children 内核](../../hia/src/worker_agent/PROC_CHILDREN.md)实现原 `child_ids` 中逐文件
+完整 UTF-8／Unicode 空白／u32 数值循环及 BTreeSet 排序去重，保留原错误优先级。
+真实 Linux 主机执行完整原循环与双原生后端：187 个原始输入、374 次完整结果对照及
+21 项私有原子性控制通过，用时 67.693 秒，包含子进程存活、未回收和已回收的真实
+procfs children 行。最初容器缺失 children 文件的失败、开发测试分配器遇到 Python
+数字串限制的失败均保留；未跳过真实输入采集，也未改变原 Rust 或 HIA 数值语义。
+
+小 PID 位集与大 PID 原地 heapsort 支持原始完整 1 MiB 文件，包括 524,288 个重复
+小 ID、165,669 个唯一 ID 正反序及百万字节 leading-zero token；两条 mutable span
+仍各不超过既有 1 MiB 上限。所有原语义错误先于容量检查，失败不发布部分集合。
+本增量登记 537 kernels／157 foundations／921 HIA sources，26 原包、0 退役、9 门 OPEN。
+下一步为实际 getdents/task 文件所有权、真实消失重扫标志及动态跨文件集合，随后接入
+原始后代回收／命令监督；值内核不冒充完整 owner。本文件仍是唯一开发计划。
+
 ## 2026-12-08 — Worker 持续 subreaper 安装与真实析构失败语义
 
 [原生安装 owner](../../hia/platform/worker_subreaper_install/README.md)在同一私有进程内
