@@ -406,6 +406,56 @@ class ComponentPartitions(unittest.TestCase):
             self.assertIn("hia.tests." + identity, general)
 
 
+    def test_contribution_owner_keeps_all_four_fixtures_and_complete_artifacts(self):
+        root = Path(__file__).resolve().parents[2]
+        plan = part.source_plan(root)
+        expected = [
+            "hia.tests.test_model_contribution_owner.ModelContributionOwnerTests.test_complete_original_view_and_two_native_backends",
+            "hia.tests.test_model_contribution_sha.ModelContributionSha.test_complete_native_sha_observations",
+            "hia.tests.test_model_contribution_values.ModelContributionValues.test_complete_native_value_observations",
+            "hia.tests.test_model_contribution_literals.ModelContributionLiterals.test_complete_native_literal_observations"
+        ]
+        actual = []
+        for module in sorted(part.MODEL_CONTRIBUTION_MODULES):
+            suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests." + module)
+            actual.extend(case.id() for case in part.flatten(suite))
+        self.assertEqual(sorted(actual), sorted(expected))
+        self.assertEqual(len(part.groups_for(plan)), 32)
+        for identifier in actual:
+            self.assertEqual(part.group_for(identifier, plan), part.MODEL_EVIDENCE_ADMISSION_SHARD)
+            self.assertEqual(part.group_for(identifier, part.FINALITY_MARGIN_PLAN), "general-b")
+        self.assertEqual(part.group_for(
+            "hia.tests.test_model_contribution_owner.Future.test_complete_fixture", plan),
+            part.MODEL_EVIDENCE_ADMISSION_SHARD)
+        self.assertEqual(part.group_for(
+            "hia.tests.test_model_contribution_owner_future.Future.test_unassigned", plan),
+            "general-b")
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-model-node-values:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        variables = {
+            "TRNM_HIA_MODEL_CONTRIBUTION_ARTIFACT_DIR": "${{ runner.temp }}/hia-model-contribution",
+            "TRNM_HIA_MODEL_CONTRIBUTION_SHA_ARTIFACTS": "${{ runner.temp }}/hia-model-contribution-sha",
+            "TRNM_HIA_MODEL_CONTRIBUTION_VALUES_ARTIFACTS": "${{ runner.temp }}/hia-model-contribution-values",
+            "TRNM_HIA_MODEL_CONTRIBUTION_LITERALS_ARTIFACTS": "${{ runner.temp }}/hia-model-contribution-literals"
+        }
+        for variable, value in variables.items():
+            self.assertEqual(text.count(variable + ": " + value), 1)
+            self.assertIn(variable + ": " + value, job)
+        upload = re.search(
+            r"(?ms)^      - name: Retain complete original and native contribution observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("name: hia-model-contribution-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", upload)
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-model-contribution/",
+            "${{ runner.temp }}/hia-model-contribution-sha/",
+            "${{ runner.temp }}/hia-model-contribution-values/",
+            "${{ runner.temp }}/hia-model-contribution-literals/",
+        ])
+        self.assertNotIn("continue-on-error:", job)
+
     def test_model_evidence_owner_keeps_complete_gate_and_failure_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         plan = part.source_plan(root)
@@ -748,6 +798,10 @@ class ComponentPartitions(unittest.TestCase):
         evidence_environment = (
             "        env:\n"
             "          TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-evidence-admission/qualification\n"
+            "          TRNM_HIA_MODEL_CONTRIBUTION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-contribution\n"
+            "          TRNM_HIA_MODEL_CONTRIBUTION_SHA_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-sha\n"
+            "          TRNM_HIA_MODEL_CONTRIBUTION_VALUES_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-values\n"
+            "          TRNM_HIA_MODEL_CONTRIBUTION_LITERALS_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-literals\n"
         )
         evidence_upload = (
             "      - name: Retain complete original and native model evidence admission observations\n"
@@ -761,8 +815,24 @@ class ComponentPartitions(unittest.TestCase):
             "          if-no-files-found: error\n"
             "          retention-days: 30\n\n"
         )
+        contribution_upload = (
+            "      - name: Retain complete original and native contribution observations\n"
+            "        if: always()\n"
+            "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n"
+            "        with:\n"
+            "          name: hia-model-contribution-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+            "          path: |\n"
+            "            ${{ runner.temp }}/hia-model-contribution/\n"
+            "            ${{ runner.temp }}/hia-model-contribution-sha/\n"
+            "            ${{ runner.temp }}/hia-model-contribution-values/\n"
+            "            ${{ runner.temp }}/hia-model-contribution-literals/\n"
+            "          if-no-files-found: error\n"
+            "          retention-days: 30\n"
+            "\n"
+        )
         self.assertEqual(text.count(evidence_environment), 1)
         self.assertEqual(text.count(evidence_upload), 1)
+        self.assertEqual(text.count(contribution_upload), 1)
         for group in ("general-cell-model", "general-da-cell", "general-da-tensor", part.TENSOR_READBACK_SHARD,
                       part.DA_BEP52_SHARD,
                       *(new for new, _ in part.REPEAT_TIMEOUT_MOVES),
@@ -781,7 +851,7 @@ class ComponentPartitions(unittest.TestCase):
                 ) + derive_upload
             if group == part.MODEL_EVIDENCE_ADMISSION_SHARD:
                 execute = "      - name: Execute every assigned native HIA and independent reference case\n"
-                specialized = specialized.replace(execute, execute + evidence_environment, 1).rstrip() + "\n" + evidence_upload
+                specialized = specialized.replace(execute, execute + evidence_environment, 1).rstrip() + "\n" + evidence_upload + contribution_upload
             self.assertEqual(specialized, jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
@@ -1129,10 +1199,17 @@ class ComponentPartitions(unittest.TestCase):
         # The current plan also assigns the newly added complete evidence owner.
         evidence = [case for case in ids if case.split(".")[2] == part.MODEL_EVIDENCE_ADMISSION_MODULE]
         self.assertEqual(len(evidence), 1)
-        self.assertTrue(set(evidence) <= set(old["general-b"]))
-        old["general-b"] = sorted(set(old["general-b"]) - set(evidence))
+        contribution = [case for case in ids if case.split(".")[2] in part.MODEL_CONTRIBUTION_MODULES]
+        self.assertEqual(sorted(contribution), sorted([
+            "hia.tests.test_model_contribution_owner.ModelContributionOwnerTests.test_complete_original_view_and_two_native_backends",
+            "hia.tests.test_model_contribution_sha.ModelContributionSha.test_complete_native_sha_observations",
+            "hia.tests.test_model_contribution_values.ModelContributionValues.test_complete_native_value_observations",
+            "hia.tests.test_model_contribution_literals.ModelContributionLiterals.test_complete_native_literal_observations",
+        ]))
+        self.assertTrue(set(evidence + contribution) <= set(old["general-b"]))
+        old["general-b"] = sorted(set(old["general-b"]) - set(evidence + contribution))
         receiver = part.MODEL_EVIDENCE_ADMISSION_SHARD
-        old[receiver] = sorted(old[receiver] + evidence)
+        old[receiver] = sorted(old[receiver] + evidence + contribution)
         self.assertEqual(current, old)
         self.assertEqual(sorted(case for cases in current.values() for case in cases), sorted(ids))
         self.assertEqual(part.group_for(

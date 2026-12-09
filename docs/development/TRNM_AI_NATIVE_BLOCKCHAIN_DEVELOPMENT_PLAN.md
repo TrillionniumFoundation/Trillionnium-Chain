@@ -1,3 +1,36 @@
+## 2026-12-09 — 同一原生 View 内完整开发配置 contribution 写入
+
+[contribution owner](../../hia/platform/model_contribution_owner/README.md)沿原 tag24
+完整连续代码接续模型及证据准入，实际读取 exclusion 前缀，执行 public evaluation freeze、
+所选开发配置的原 pin_evaluators 分支及最终 contribution 插入。State／View／读观察、
+model/update、配额／evidence、冻结 Value 与最终写入均在同一私有堆；较晚拒绝保留原
+body 已发生的写入与前缀观察，不将其冒称为外层事务原子性。
+
+完整新鲜原 Rust 门禁要求 528 历史，其中 132 条新增历史覆盖 4 author 的全部排除
+mask、period/u64 边界、任意前缀键值、overlay／prefix conflict、错误顺序、最终 Value
+及真实 4 次 intake 后第 5 次拒绝。228 次完整 contribution 操作、92 个新鲜原私有
+freeze probe、每原生后端 337 个 compute case，以及前驱全部 396 历史仍为必需。
+独立 SHA／Value／literal wrapper 比较完整 backing、alias 与部分 trap 写入；5 个完整性、
+10 个实际 emitter 拒绝及 26 个整图像绑定拒绝保持完整，严格 Clippy 调用实际固定的
+Rust 1.95 工具。集成结论以完整执行和当前源码／Git 对象绑定为准。
+
+4 个 checked-in HIA 输入逐字再生成。完整 ELF 为 1047744 字节，原 1 MiB 上限内
+余 832 字节；128-function／8192-op 限制未提高。首次空堆调用拒绝及下次恢复固定
+template 的真实完整历史保留；早期超 cap 输出仍为失败记录。4 个独立 fixture 明确
+登记 CI，原 32 组和每 job 20 分钟保持不变，成败均保存完整输出；整组 hosted runtime
+margin 需独立实测，不能由单一部件或 native smoke 计时推导闭合。
+
+首次完整集成门在大状态 export 后的 state.root 暴露真实 native 退出：复用扩大后的
+output allocation 与私有合并 root dispatcher 的精确 32 字节结果域不匹配。新 adapter
+先检查真实容量至少 32，再只收窄该私有调用的输出域；原独立 root 与三业务图不改。
+原 225.708 秒失败及全部输出保留，新门额外要求 129 例、258 次实际 adapter／原 root
+调用，覆盖 96 短 span、21 足量／扩大 span、12 workspace 边界，逐字核对完整 backing、
+输入／owner heap 与输出尾部；必须重新完成新鲜原 Rust 差分后才接受。
+
+本增量登记 537 kernels、162 foundations、937 HIA 源文件。开发配置禁用 native PQ，原 pinning 函数实际走提前返回；enabled PQ authorization/pinning、安装配置授权、
+外层费用／nonce／原子性、持久 Node 及 9 全项目门仍 OPEN。26 原包、0 退役，
+无生产启用；本文件仍为唯一开发计划。
+
 ## 2026-12-09 — 同一 State/View 内真实模型证据准入
 
 [证据准入 owner](../../hia/platform/model_evidence_admission_owner/README.md)沿原 tag24

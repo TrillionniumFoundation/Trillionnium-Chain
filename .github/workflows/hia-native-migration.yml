@@ -805,6 +805,10 @@ jobs:
       - name: Execute every assigned native HIA and independent reference case
         env:
           TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-evidence-admission/qualification
+          TRNM_HIA_MODEL_CONTRIBUTION_ARTIFACT_DIR: ${{ runner.temp }}/hia-model-contribution
+          TRNM_HIA_MODEL_CONTRIBUTION_SHA_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-sha
+          TRNM_HIA_MODEL_CONTRIBUTION_VALUES_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-values
+          TRNM_HIA_MODEL_CONTRIBUTION_LITERALS_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-literals
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-model-node-values --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
@@ -830,6 +834,19 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-model-evidence-admission/
             !${{ runner.temp }}/hia-model-evidence-admission/qualification-cargo-target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete original and native contribution observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-model-contribution-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-model-contribution/
+            ${{ runner.temp }}/hia-model-contribution-sha/
+            ${{ runner.temp }}/hia-model-contribution-values/
+            ${{ runner.temp }}/hia-model-contribution-literals/
           if-no-files-found: error
           retention-days: 30
 

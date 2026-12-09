@@ -1,5 +1,52 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 complete development contribution on one native View
+
+The [contribution owner](platform/model_contribution_owner/README.md) executes
+the complete source-defined development tag24 body on a private View, including
+model and evidence admission, exact exclusion-prefix observation, public
+evaluation freezing, the original disabled-PQ pinning branch and the final
+contribution insertion. The original complete branch is copied contiguously
+into a test-only observer without rewriting its production statements.
+
+Qualification requires 528 complete native/original histories, 228 contribution
+operations, 92 fresh original freeze probes, and 337 compute cases per native
+backend. It retains all 396 predecessor histories, 327 queries, 171 admissions,
+382 candidate stages, 238 evidence stages, 26 fresh evidence producers and five
+positive-gain producers. The new histories exercise all four authors and all
+exclusion masks, period/u64 boundaries, opaque prefix values and suffixes, View
+overlays, prefix conflicts, refusal ordering, partial writes, final Values and
+the actual four-intake quota before the fifth refusal.
+
+Independent complete SHA, Value and literal wrappers check full backing bytes,
+aliases, source read order and partial traps. Five integrity tests, exact
+regeneration of four HIA sources, ten actual emitter refusals and 26 complete
+image-binding refusals remain mandatory. Strict original Clippy executes the
+bound cargo-clippy/driver family; original profile and tests remain unchanged.
+The 1,047,744-byte complete image contains three code graphs and three immutable
+tables. All bytes count toward the original 1 MiB cap; the first-call empty-heap
+refusal and subsequent table restoration have an explicit complete history.
+Earlier over-capacity development output remains a failed observation.
+
+The first integrated full gate failed after a large state export: the original
+adapter passed its enlarged reusable output span to a merged root dispatcher
+that requires an exact 32-byte result span. The repaired adapter first verifies
+adequate capacity, then narrows only this private call's span. The standalone
+root kernel and all three business graphs remain unchanged. The mandatory gate
+adds 258 actual adapter/reference invocations over 129 cases: 96 short spans,
+21 adequate or enlarged output spans and 12 workspace boundaries. Complete
+backing bytes, input/owner heaps and output tails are compared. This repair
+requires a fresh complete original comparison; the earlier 225.708-second
+failed run and all raw failure evidence remain preserved.
+
+This adds four HIA sources and one foundation: 537 kernels, 162 foundations,
+937 HIA files. All four fixture modules are assigned explicitly within the
+existing 32 CI groups and retain complete success/failure outputs. A component
+PASS does not certify hosted whole-job runtime margin. Enabled PQ pinning,
+outer authenticated transaction processing, installed policy authority,
+persistent Node installation and all nine project gates remain open. No
+original package is retired and no production activation is claimed.
+
 ## 2026-12-09 original evidence admission in the continuous native owner
 
 The [same-State evidence owner](platform/model_evidence_admission_owner/README.md)

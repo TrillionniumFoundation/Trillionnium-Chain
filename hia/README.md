@@ -1,5 +1,38 @@
 # HIA native implementation
 
+## Complete development contribution body on a private View, 2026-12-09
+
+The [contribution owner](platform/model_contribution_owner/README.md) extends
+the actual native model and evidence path through the contiguous original tag24
+body. A real private View supplies complete exclusion scans and point reads,
+public evaluation freezing, the selected development evaluator-pinning branch,
+and the final contribution write. Earlier writes and read observations remain
+visible on later refusal, matching the original body.
+
+The mandatory complete gate uses fresh original Rust producers and compares
+528 histories, including 132 new contribution histories and 228 complete
+contribution operations. It requires 92 fresh original private probes and 337
+compute cases per native backend. Separate SHA, Value and literal wrappers
+retain complete backing-memory, alias and partial-trap observations. All four
+complete modules have explicit CI ownership and complete failure artifacts;
+the existing 32 groups and 20-minute job limits remain unchanged. Hosted
+whole-job timing is a separate acceptance condition.
+
+The complete gate also requires 258 actual root-adapter/reference calls. The
+adapter checks that the reusable allocation has at least 32 bytes before giving
+the private root dispatcher its exact result span. Short allocations refuse
+without writes; larger output tails and all backing-memory guards stay intact.
+The initial export-then-root process failure remains a failed observation.
+
+Four checked-in HIA programs regenerate exactly. The complete image is
+1,047,744 bytes, leaving 832 bytes under the unchanged 1 MiB cap, with the
+original 128-function and 8192-operation limits. This registers **537 kernels,
+162 foundations and 937 HIA files**. The selected configuration disables native
+PQ, so the original pinning function's early return is exercised; enabled PQ
+authorization, installed configuration, outer fees/nonce/atomicity, persistent
+Node integration and all nine whole-project gates remain open. All 26 original
+packages remain retained.
+
 ## Actual model evidence admission in the same State, 2026-12-09
 
 The [evidence admission owner](platform/model_evidence_admission_owner/README.md)
