@@ -1,5 +1,54 @@
 # HIA native implementation
 
+## Development evaluation freeze, 2026-12-08
+
+The [native evaluation freeze](platform/model_evaluation_freeze/README.md)
+constructs the complete original v5/quorum-v2 evaluation plan, generation hash
+and round hash. Both native backends match all 210 results produced by the
+complete unchanged Rust crate, giving **420 original comparisons**, and each
+executes 21 local framing/capacity controls. The final committed-source general
+wrapper and two source-integrity tests pass in 48.943 seconds with every final
+source check passing. The wrapper is included in normal component discovery.
+
+This is an explicitly bounded pure value operation. Configuration, roster and
+exclusions remain ordinary caller values. It does not claim installed authority,
+the model owner's heap, contribution insertion or a complete tag24 handler.
+The exact source inventory now records 536 kernels, 156 foundations and 919 HIA
+sources; all 26 original packages and all nine whole-project gates remain open.
+
+## Model admission and native procfs acquisition, 2026-12-08
+
+The [private model owner](platform/model_state_owner/README.md) now executes
+complete original admission on its actual State and View, including candidate
+storage, update metadata, exact submitted Values and ordinary Patch conflict
+observations. The [fresh complete-original qualification](qualification/model-admission-20261208/README.md)
+passes **91 histories, 3,979 commands, 327 model queries and 171 admission
+attempts** in 220.970 seconds. The static native ELF is 1,041,908 bytes and stays
+under the unchanged 1 MiB cap. Installed configuration, fees, the complete
+outer tag24 handler and persistent Node integration remain open.
+
+The [native Worker proc reader](platform/worker_proc_identity/README.md) accepts
+only a PID at its normal entry and privately opens, bounds, closes and parses
+the actual procfs descriptor. Its 24,942-byte runtime uses only native code and
+Linux syscalls. **36 actual observations and 28 original I/O comparisons** pass,
+including real child lifetimes, original 1 MiB bounds, kernel errors and a
+descriptor-closure observation before publication. The separate inherited-fd
+fixture is never a normal runtime option. This closes procfs acquisition for
+the identity operation; complete descendant and command supervision remain open.
+
+## Exact Worker process identity, 2026-12-08
+
+The [Worker identity kernel](src/worker_agent/PROC_IDENTITY.md) executes the
+complete original Linux stat-row parser with exact Unicode whitespace, full
+unsigned widths, original error precedence and atomic output. Its
+[source-bound qualification](qualification/worker-proc-identity-20261208/README.md)
+retains both native machine images and the actual Rust original executable and
+streams: 366 comparisons per backend, three real child procfs rows and 15
+atomic/extent controls pass. All 60 inventory/partition controls pass after
+hydrating the unchanged original inputs; the earlier missing-input failures
+remain recorded. Procfs acquisition and complete process supervision remain
+separate owner operations, and this result does not retire the original Worker.
+
 ## Model View queries and current-release checks, 2026-12-08
 
 The [Model State owner](platform/model_state_owner/README.md) now loads and

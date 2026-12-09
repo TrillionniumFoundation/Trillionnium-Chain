@@ -1,5 +1,80 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 complete development evaluation freeze value
+
+The [evaluation freeze component](platform/model_evaluation_freeze/README.md)
+executes the actual v5/quorum-v2 public freeze operation over its explicitly
+bounded typed caller values. It preserves candidate-period precedence, roster
+sorting/deduplication, author removal, exclusions and quorum, and constructs the
+complete original frozen Value and both commitments. It has no State/View
+handle and grants no installed configuration or evaluator authority.
+
+Final source `99c21b9708728475e67e30ae911974fad1f57991` passes the actual general
+CI unittest wrapper and two integrity controls in **48.943 seconds**. The
+complete unchanged original crate produces all **210** reference cases; each
+native backend matches every status and full Value byte, for **420 original
+comparisons**, plus **21 local controls per backend**. All 4,378 original source
+files were checked against that exact Git commit, and the final source fences
+pass. The first preparation failure omitted two real include data files; it is
+retained separately from the corrected and final executions.
+
+The source tree at this checkpoint has 536 kernels, 156 foundations and 919 HIA
+sources. The existing 1 MiB model-owner image remains unchanged. This pure
+freeze function still requires actual same-owner composition with installed
+configuration, exclusion reads, contribution insertion and the complete tag24
+route. All nine whole-project gates and all original packages remain retained.
+
+## 2026-12-08 actual model admission and native procfs acquisition
+
+The [model owner](platform/model_state_owner/README.md) now executes complete
+`model_evolution_v5::admit` against its actual private State or View. The fresh
+[qualification](qualification/model-admission-20261208/README.md) binds source
+`b40451ef55b12a2f82a66433c9718bfac667c320`: **91 histories, 3,979 commands,
+327 model queries and 171 admission attempts** match the complete unchanged
+original M06 library. All 21 original producers and 20 public admissions run;
+the final source and binary fences pass. The 1,041,908-byte static native image
+remains below the unchanged 1 MiB cap by 6,668 bytes. Original metadata collision,
+duplicate-candidate loading, namespace ordering, submitted Value and View Patch
+observations are retained. The original development round length remains 128.
+
+The [native Worker reader](platform/worker_proc_identity/README.md) closes the
+separate ordinary PID-to-procfs-read operation: its static HIA-produced ELF opens
+the path privately, bounds actual descriptor bytes, closes once and parses the
+bytes it actually read. **36 real observations and 28 actual original I/O
+comparisons** pass, including live/zombie/absent identities, actual file bounds,
+kernel-enforced errors and descriptor inspection while publication is blocked.
+The 24,942-byte runtime uses no Python, Rust, C or dynamic loader. Its separate
+inherited-descriptor qualification image differs only at the ELF entry byte;
+that entry is not a normal runtime option. The denied ptrace probe and the lack
+of an observed single-EINTR retry remain explicit limits.
+
+This reader increment accounts for 536 kernels, 155 foundations and 918 HIA
+sources. Installed configuration, the outer tag24 handler, Worker adoption,
+pidfd ownership and complete command supervision remain open. Neither component
+closes a whole-project gate or retires an original package.
+
+## 2026-12-08 exact Worker process identity parsing
+
+The [Worker identity kernel](src/worker_agent/PROC_IDENTITY.md) ports the complete
+retained `descendant_owner::parse_identity` operation, including whole-input
+UTF-8 validation, Rust Unicode whitespace, original separator/error precedence,
+complete unsigned widths and atomic output publication. It does not narrow the
+original accepted grammar to an invented procfs grammar.
+
+The [exact-source qualification](qualification/worker-proc-identity-20261208/README.md)
+binds commit `0d089ed255d5881794044603634062ee7994cafd` to **366 actual original
+comparisons per native backend**, three real child-process rows and 15
+atomic/extent controls. Both parser methods pass, as do all 60 source inventory
+and partition controls after hydrating the original inputs missing from the
+isolated sparse checkout. Both earlier source-binding failures are retained.
+The archive contains the actual original executable and streams, both native
+images, observations and source copies; every member was read back and hashed.
+
+This checkpoint accounts for 536 kernels, 154 foundations and 917 HIA sources.
+All 26 original packages remain, zero are retired and all nine whole-project
+gates remain open. Native procfs acquisition and complete process supervision
+are separate owner operations; this parser record does not certify either.
+
 ## 2026-12-08 actual Model View observations and current-release predicate
 
 The continuous native model owner now accepts real View handles, preserves
@@ -812,7 +887,7 @@ The exact component-to-source mapping is machine checked in the migration invent
 | [trnm-executor](../trillionnium/crates/trnm-executor) | M06 | Partial: `executor/schedule`, `math/binary64` | Deterministic conflict scheduling independent of consensus. |
 | [trnm-bench](../trillionnium/crates/trnm-bench) | M17 | Partial: `bench/workload`, `bench/digests`, `bench/repeat`, `bench/decimal`, `bench/environment`, `bench/format-fixed`, `bench/logarithm`, `bench/profile`, `bench/format-value` | Native workload, scheduling, configuration and exact text/numeric primitives; complete CLI/clock/report/persistence remains open. |
 | [trnm-mempool](../trillionnium/crates/trnm-mempool) | M05 | Partial: `mempool/lane_quota`, `mempool/lane_owner` | Typed signed admission, nonce reservations and durable local-pool/Node handoff independent of BFT. |
-| [trnm-worker-agent](../trillionnium/crates/trnm-worker-agent) | M10 | Not ported: — | Bounded real child process, task workflow and evidence adapters; not a miner. |
+| [trnm-worker-agent](../trillionnium/crates/trnm-worker-agent) | M10 | Partial: native audit/report and adapter value methods, bounded pipe collection and [original process identity](src/worker_agent/PROC_IDENTITY.md) | Complete child-process and descendant ownership, task workflow, durable adapter integration and package retirement remain open. |
 | [trnm-oracle](../trillionnium/crates/trnm-oracle) | M11 | Partial: `oracle/values`, `oracle/serde-json` | Application evidence aggregation, not ledger quorum or voting. |
 | [trnm-research-protocol](../trillionnium/crates/trnm-research-protocol) | M10 | Partial: `research-protocol/canonical`, `research-protocol/hash`, `research-protocol/external-key`, `research-protocol/payload`, `research-protocol/command`, `research-protocol/authority` | Contribution/evaluation/lineage contracts independent of ledger consensus. |
 | [trnm-protocol](../trillionnium/crates/trnm-protocol) | M00 | Partial: `protocol/id`, `protocol/hash`, `protocol/pnh1` (grammar), `protocol/pnh1-encode` (non-live fixed wire encoder), `protocol/pgh2`, `protocol/ilf2`, `protocol/ilf3`, `crypto/pon_hash`, `protocol/pnx1`, `protocol/state-root`, `protocol/state-root-compact` | Canonical transaction/fee contracts and explicitly selected bounded ILF2/tag23 and ILF3/tag24 witness codecs; complete ILM2/ILM3 decoding and actual parent loading belong to M06; no admission authority. |
@@ -822,18 +897,18 @@ The exact component-to-source mapping is machine checked in the migration invent
 | [trnm-mvcc-fee](../trillionnium/crates/trnm-mvcc-fee) | M06 | Partial: `state/json_string`, `state/json_value`, `codec/json_primitives`, `codec/json-number`, `codec/json-value-wire`, `codec/json-value-encode`, [ILM2/ILM3 value codec](src/state/INTEGER_MODEL_CODEC.md), [model materialization and bounded one-call snapshot load](src/state/INTEGER_MODEL_MATERIAL.md) | Deterministic ordered execution, fee deltas, checked derived commitments, explicit revision12 mandatory-capacity continuity, revision13 native model evidence, revision14 composition and revision16 bounded base/router/expert/mask updates with optional owner-pinned pre-genesis task windows; State publication remains with the Node owner. |
 | [trnm-service-settlement](../trillionnium/crates/trnm-service-settlement) | M12 | Partial: `platform/service-settlement-engine` | Bilateral usage/escrow conservation; no consumption-derived voting power. |
 | [trnm-control-plane](../trillionnium/crates/trnm-control-plane) | M16 | Partial: `control-plane/core`, `control-plane/registry`, `control-plane/local-guard` | Observer/planner/guard only; does not grant consensus authority. |
-| [trnm-state-import](../trillionnium/crates/trnm-state-import) | M13 | Not ported: — | Bounded independently admitted export/import and root checks; no old proof decoder. |
+| [trnm-state-import](../trillionnium/crates/trnm-state-import) | M13 | Partial: export/delta commitments and validation, private row-stream and SQLite snapshot owners, checked write and handoff transitions | Full public API, durable Node handoff, original fault/transaction acceptance and package retirement remain open. |
 | [trnm-release-bundle](../trillionnium/crates/trnm-release-bundle) | M15 | Partial: RAC1/CCH1 framing, raw-artifact SHA-256, SHA-512 transcript bootstrap, [held-descriptor check-only policy](src/release_bundle/FILE_DESCRIPTOR.md), [ExactSourceV0](src/release_bundle/EXACT_SOURCE.md), [pure release bundle binding](src/release_bundle/BUNDLE_BINDING.md), [bounded V0 SBOM validation, required-key coverage and digest](src/release_bundle/SBOM_ADMISSION.md), [bounded V0 artifact set](src/release_bundle/ARTIFACT_SET_DIGEST.md), [bounded V0 builder provenance](src/release_bundle/BUILDER_PROVENANCE.md), [one native bounded unsigned V0 candidate](src/release_bundle/UNSIGNED_CANDIDATE.md), [V1 signing bytes, stable role identity, V0 bridge locator and individual public signature observations](src/release_bundle/PQ_SIGNING.md), [bounded real V1 shadow quorum](src/release_bundle/PQ_QUORUM.md), [pure post-callback state and frontier checks](src/release_bundle/PQ_BUNDLE_STATE.md), [bounded shadow checkpoint proposal](src/release_bundle/PQ_BUNDLE_CHECKPOINT.md), and [native callback-phase quorum and staged bundle differential](src/release_bundle/PQ_BUNDLE_CALLBACK.md) | Production source observation, authoritative required-roster derivation, large-roster handling, actual builder and artifact attestation, custody, signed bundle and release authority remain with the original owner. |
 | [trnm-checkpoint-store](../trillionnium/crates/trnm-checkpoint-store) | M03 | Partial: native `platform/checkpoint-store` authority, CLI, Unix client/daemon and separate ledger | Full original methods and finite recovery qualified; Node.db integration, cross-target acceptance and dependency retirement remain open. |
 | [trnm-checkpoint-types](../trillionnium/crates/trnm-checkpoint-types) | M03 | Partial: `checkpoint/value_v2` | Extract canonical checkpoint/CAS record; remove safety-vote and validator types. |
 | [trnm-crypto-primitives](../trillionnium/crates/trnm-crypto-primitives) | M01 | Partial: `work/encoding`, `work/field`, `work/matrix`, `work/verify`, `crypto/sha256`, `crypto/sha256_arena`, `crypto/sha512_arena`, `crypto/ed25519_group`, `crypto/ed25519_verify`, `crypto/sha256_stream`, `crypto/ed25519-sign`, `crypto/sha512-stream`, `crypto/keccak-stream`, `crypto/ml-dsa-poly` | Strict identity and exact experimental W1 verification, optimized production kernel plus scalar reference and structural producer comparisons; no work-hardness qualification. |
-| [trnm-verification-profiles](../trillionnium/crates/trnm-verification-profiles) | M11 | Partial: `verification/closed_round`, [closed profile registry and exact lookup](src/verification/PROFILE_REGISTRY.md), [statement/evidence preflight and private decision observation codec](src/verification/STATEMENT_PREFLIGHT.md), [pure per-record challenge lifecycle](src/verification/CHALLENGE_RECORD.md), [bounded immutable challenge book and member transitions](src/verification/CHALLENGE_BOOK.md), [integer-linear canonical context](src/verification/INTEGER_LINEAR_CONTEXT.md), [integer-linear normal report](src/verification/INTEGER_LINEAR_NORMAL.md) | Integer-linear context syntax, identity and standalone normal-report presentation only. Full integer BA verification, the internal fingerprint path and native integration remain original Rust; no stake-quorum backend, model-parent authentication or general functional-equivalence authority. |
+| [trnm-verification-profiles](../trillionnium/crates/trnm-verification-profiles) | M11 | Partial: `verification/closed_round`, [profile registry](src/verification/PROFILE_REGISTRY.md), [statement preflight](src/verification/STATEMENT_PREFLIGHT.md), [challenge record](src/verification/CHALLENGE_RECORD.md), [challenge book](src/verification/CHALLENGE_BOOK.md), [integer-linear context](src/verification/INTEGER_LINEAR_CONTEXT.md), [normal report](src/verification/INTEGER_LINEAR_NORMAL.md), [complete integer BA and fingerprint verification](src/verification/INTEGER_LINEAR_VERIFY.md), and the private native checked comparator | Complete authoritative caller integration and package retirement remain open. Finite native verification does not establish model-parent authority or general functional equivalence. |
 | [trnm-transport](../trillionnium/crates/trnm-transport) | M04 | Partial: `transport/replay` | Extract generation-bound authenticated frame admission; delete pacemaker and node scaffold. |
 | [trnm-audit-events](../trillionnium/crates/trnm-audit-events) | M17 | Partial: `audit/event` | Consumer integration and dependency retirement remain open; the value has no consensus or durable authority. |
 | [trnm-governance-guard](../trillionnium/crates/trnm-governance-guard) | M01 | Partial: `governance/guard` | Local proposal/timelock, role separation and optimistic version checks; no network governance authority. |
 | [trnm-escrow-vault](../trillionnium/crates/trnm-escrow-vault) | M12 | Partial: `escrow/vault` | Pure in-memory escrow conservation reference; no second production ledger or durability claim. |
 | [trnm-pon-node](../trillionnium/crates/trnm-pon-node) | M15 | Partial: `transport/authenticated_request`, `codec/json-number`, `codec/json-value-wire`, `codec/json-value-encode`, `transport/authenticated-response`, `transport/signed-response`, `node/settings-development`, `consensus/work`, `mempool/raw-bindings-owner` | Native development composition with a single branch/replay/outbox SQLite owner, explicit maintenance choice, bounded public entrypoints, typed local error identity, checked history projections, explicit revision16 model/task-window CLI context binding, and optional fresh PQ transport-only ownership; account/task/install authorization is not PQ-migrated and no publicly qualified deployment is claimed. |
-| [trnm-sqlite-io-boundary](../trillionnium/crates/trnm-sqlite-io-boundary) | M15 | Not ported: — | Reused process-owned native SQLite boundary and executed-mutation transaction observer from c165; bounds History graph readback reuse to the same immediate transaction and fixed SQLite build. It adds no consensus or deployment authority. |
+| [trnm-sqlite-io-boundary](../trillionnium/crates/trnm-sqlite-io-boundary) | M15 | Partial: lifecycle/replay and typed evidence kernels, real VFS receipt folding, physical WAL observations, owned last-close and stat-bound replay | Complete SQLite/VFS owner integration and package retirement remain open. These bounded observations add no consensus or deployment authority. |
 
 ## Whole-project acceptance gates
 

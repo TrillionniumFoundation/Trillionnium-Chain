@@ -1,3 +1,57 @@
+## 2026-12-08 — 原 public evaluation 冻结 Value 与正式 CI 入口
+
+[评估冻结部件](../../hia/platform/model_evaluation_freeze/README.md)实现原 v5/quorum-v2
+有界 typed Value 操作，完整保留候选期、roster 排序去重、author 剔除、排除交集、quorum、
+generation commitment、round commitment 和完整冻结 JSON，不赋予调用参数安装授权。
+最终提交 `99c21b9708728475e67e30ae911974fad1f57991` 的 4,378 个原始文件已逐 Git blob
+核验。正式 general unittest wrapper 加两项完整性控制在 48.943 秒内通过：完整未改原 crate
+产生 210 个参考结果，两后端共 420 次完整值比较，另有每后端 21 项本地控制，最终源码检查
+全部通过。首次独占副本漏取两份真实 include 数据的准备失败保留，不当成原函数执行。
+
+该提交登记 536 kernels／156 foundations／919 HIA sources，26 原包、0 退役、9 门 OPEN。
+同进程 private State/View 接线、真实配置与排除读取、contribution 插入及完整 tag24 仍待
+原样实现；既有 model owner 的 1 MiB 上限未变。Worker 持续 subreaper 安装／pidfd 能力
+检查与原 workspace 验收继续并行。本文件仍是唯一开发计划。
+
+## 2026-12-08 — 真实 Model State/View 接纳与 Worker 原生 procfs 读取
+
+模型提交 `b40451ef55b12a2f82a66433c9718bfac667c320` 已实际通过完整原始 M06 对照并推送。
+[全新认证](../../hia/qualification/model-admission-20261208/README.md)覆盖 91 段历史、
+3,979 条命令、327 次模型查询、171 次接纳尝试及 21 个原始 producer；完整源码和二进制
+最终检查通过，实际耗时 220.970 秒。原生同一私有 State/View 内执行完整 `admit`、真实
+metadata/chunk 写入、碰撞与重复次序、提交 Value 和 Patch 观察。ELF 为 1,041,908 字节，
+原 1 MiB 上限不变，剩余 6,668 字节；原开发配置 round 长度仍为 128。外层 tag24、
+安装配置、收费与持久 Node 仍不计完成。
+
+[Worker 原生读取](../../hia/platform/worker_proc_identity/README.md)在正常 PID-only
+入口私有构造路径、真实 open/read/close 后调用原生解析器；最大实际读取为原 1 MiB+1。
+36 项真实观察、28 项原 Rust I/O 对照通过，覆盖存活／僵尸／消失、实际文件界限、内核
+错误注入与输出阻塞时检查 fd 已关闭。独立 fd0 资格入口只改变 ELF 入口字节，不是正常
+运行参数。ptrace 被拒绝及未观察一次 EINTR 后恢复均保留，不虚报 syscall trace。
+
+本读取增量登记 536 kernels／155 foundations／918 HIA sources，26 原包、0 退役、9 门 OPEN。
+完整原 workspace 的既有测试／quality 验收单独执行，不借用前驱结果；评估冻结与同进程
+subreaper／pidfd 能力安装继续并行实现。本文件仍是唯一开发计划。
+
+## 2026-12-08 — Worker 原始进程身份解析与精确来源认证
+
+已将完整原始 `descendant_owner::parse_identity` 迁移为
+[HIA 原生内核](../../hia/src/worker_agent/PROC_IDENTITY.md)，保留完整 UTF-8／Unicode
+空白、原分隔符与错误优先级、u32／u64 边界和失败时输出不变性。
+独立代码提交 `0d089ed255d5881794044603634062ee7994cafd` 已通过 ProfHepta 的
+HeptaRuntime 本地 GitHub 通道普通快进推送到既有 `feature/chain-hia-native`，并独立读回。
+
+[精确提交证据](../../hia/qualification/worker-proc-identity-20261208/README.md)保留真实
+原 Rust 1.95.0 可执行文件、全部原始输入输出、Direct／Selfhost 两条机器码后端及源码。
+两项实际测试在每个后端逐一比较 366 个原始结果，包含真实存活、僵尸与非法 UTF-8
+procfs 行，另有 15 项原子性和边界控制。完整 60 项分区／来源控制通过；稀疏检出最初
+漏取原始 formal 与 q24 来源清单而产生的两轮拒绝均保留，补取原文件后未改任何验收条件。
+
+该提交登记 536 kernels／154 foundations／917 HIA sources，26 原包、0 退役、9 门 OPEN。
+后续原生 procfs 打开／限量读取／关闭、真实模型接纳和 tag24 外层评估冻结正在并行实现；
+解析值操作不冒充进程 owner，模型内层接纳不冒充安装配置或完整 Node handler。
+不把本地有限 PASS 或排队 CI 记为整链完成。本文件仍是唯一计划。
+
 ## 2026-12-08 — 真实 Model View 查询与 Release 当前使用检查
 
 既有 [Model State owner](../../hia/platform/model_state_owner/README.md) 现支持真实 View 的
