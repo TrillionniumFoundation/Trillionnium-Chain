@@ -1,5 +1,42 @@
 # Current HIA rewrite audit
 
+## 2026-12-08 actual Model View observations and current-release predicate
+
+The continuous native model owner now accepts real View handles, preserves
+the first original point reads and complete prefix snapshots, and layers current
+View writes over those snapshots. Refused queries retain the observations made
+before refusal. Exact original Patch bytes and subsequent conflict checks are
+part of the differential, including changes after a failed model query.
+
+The complete unchanged M06 library and append-only test observers supply 21
+fresh producers, including 20 public admissions. Qualification passes 41
+histories, 2,069 commands and 327 queries in 83.935170586 seconds. The 13 View
+histories include 33 allocation-stability controls, a complete 106-row refused
+prefix, a 4,178-byte key, write overlays, stale handles and independent drop.
+All source and binary fences pass; no cleanup or primary error remains.
+The 897,311-byte native ELF has SHA-256
+`1fddb81fae92b0f4b84c15d80a34f08a0b8db1234eb40285ed582eea443ee187`.
+The authoring controller, selected helper roster and emitter independently
+regenerate to the exact tested bytes. Eight source-integrity controls pass.
+
+The separate PQ current-use predicate ports the complete original
+`PqReleaseAuthorityV1::check_current` method. Four test methods execute both
+native emitters against the hash-bound unchanged method and original typed
+records. This first predicate differential is not a complete-crate, signature
+or accepted-state-history qualification. The full input and both mutable
+buffers remain unchanged on every ordinary outcome.
+
+The initial combined 64-test run passed the native and inventory controls but
+failed the historical Release partition total: 35 methods versus 31. The fix
+preserves all 31 original methods and separately requires the exact four new
+methods; the failed observation is retained, and the exact failing check now
+passes. No runtime, source refusal or CI budget was relaxed.
+
+There are 535 kernels, 154 foundations and 916 HIA sources. These counts describe
+ownership, not completion. Native model admission and storage of its derived
+candidate, installed configuration, durable Node use, service acceptance and
+all nine whole-project gates remain open. No original package is retired.
+
 ## 2026-12-08 rebuilt native Release and Model State owners
 
 [Exact artifacts and scope](qualification/native-owner-recovery-20261208/README.md)

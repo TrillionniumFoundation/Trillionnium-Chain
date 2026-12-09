@@ -50,8 +50,10 @@ def qualify(output:Path,target_dir:Path|None=None)->dict:
             rows.append(row);base.write_json(output/('comparison-%03d.json'%index),row)
             base.need(row['status']=='PASS','Actual native owner history failed: '+case['name'])
             if (index+1)%5==0:print(json.dumps({'actual_histories_completed':index+1}),flush=True)
-        base.need(len(cases)==28 and sum(len(case['commands']) for case in cases)==1352,'Bound history inventory differs')
-        base.need(sum(step['op'].startswith('model.') for case in cases for step in case['commands'])==278,'Bound model query inventory differs')
+        base.need(len(cases)==41 and sum(len(case['commands']) for case in cases)==2069,'Bound history inventory differs')
+        base.need(sum(step['op'].startswith('model.') for case in cases for step in case['commands'])==327,'Bound model query inventory differs')
+        base.need(sum(case['name'].startswith('view-model-') for case in cases)==13,'Complete View history inventory differs')
+        base.need(sum(step.get('query_allocations')=='unchanged' for case in cases for step in case['commands'])==33,'Repeated-query allocation controls differ')
     except BaseException as failure:primary={'error':repr(failure),'traceback':traceback.format_exc()}
     finally:
         if original is not None:
@@ -62,7 +64,7 @@ def qualify(output:Path,target_dir:Path|None=None)->dict:
                 try:check()
                 except BaseException as failure:source_errors.append({'stage':label,'error':repr(failure)})
         source_after={'status':'PASS' if builder is not None and not source_errors else 'FAIL','errors':source_errors}
-        status='PASS' if primary is None and not cleanup_errors and source_after['status']=='PASS' and len(rows)==28 and all(row['status']=='PASS' for row in rows) else 'FAIL'
+        status='PASS' if primary is None and not cleanup_errors and source_after['status']=='PASS' and len(rows)==41 and all(row['status']=='PASS' for row in rows) else 'FAIL'
         if build is None and builder is not None:build=builder.report
         report={'schema':'trnm.model-state-owner-qualification.v1','status':status,'native_build':build,'original_build':original_build,'original_execution':original_execution,
             'source_after':source_after,'primary_error':primary,'cleanup_errors':cleanup_errors,'elapsed_ns':time.monotonic_ns()-started,
@@ -73,7 +75,8 @@ def qualify(output:Path,target_dir:Path|None=None)->dict:
             'corpus':None if corpus is None else identity(corpus),
             'controls':[{'name':row['name'],'status':row['status'],'failure':row['failure'],'commands':len(row['native'] or [])} for row in rows],
             'scope':{'actual_same_process_state_value_owner':True,'actual_parent_metadata_chunks_load':True,'actual_complete_model_and_four_hashes':True,
-                'test_only_original_private_derive_observer':True,'ordinary_caller_context':True,'view_model_query':False,
+                'test_only_original_private_derive_observer':True,'ordinary_caller_context':True,'view_model_query':True,
+                'actual_view_point_reads_and_complete_prefix_snapshots':True,'view_observations_retained_on_refusal':True,
                 'installed_config_authority':False,'node_tag24_admission':False,'runtime_host_proxy':False,'state_mutation_by_model_query':False}}
         base.write_json(output/'report.json',report)
         print(json.dumps({key:report[key] for key in ('status','histories','commands','model_queries','producer_cases','model_statuses','source_after','primary_error')},sort_keys=True),flush=True)

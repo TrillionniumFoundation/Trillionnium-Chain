@@ -1,3 +1,22 @@
+## 2026-12-08 — 真实 Model View 查询与 Release 当前使用检查
+
+既有 [Model State owner](../../hia/platform/model_state_owner/README.md) 现支持真实 View 的
+完整模型加载和 v3 binding。首次点读保留 base 的原始 Option，首次前缀扫描保留完整快照，
+随后叠加当前 View writes；失败前发生的观察仍进入实际 Patch 和冲突检查。
+完整原始 M06 与 append-only test observers 的全新差分通过 **41 histories／2,069 commands／
+327 queries**，包括 21 个原始 producer、20 次真实原始 public admission、13 段专门的 View 历史
+及 33 项重复查询分配稳定控制。实际耗时 83.935 秒，最终 source/binary fence 全部通过。
+这完成该 owner 的 View 查询，完整原生 admit/store、Settings 安装、收费和持久 Node 仍待接线。
+
+[PQ current-release predicate](../../hia/src/release_bundle/PQ_CURRENT_RELEASE.md) 实现原始
+`check_current` 全四角色只读检查及 CellActivation 对当前 CellManifest 的依赖。
+四项测试在 Direct／Selfhost 两个机器码后端对照完整原方法，覆盖错误次序、全摘要位、
+无符号边界和输入／输出不变性；当前是明确的不可变投影 predicate，不把投影当可信 owner。
+初次组件清单检查真实拒绝新增四项测试；现在保留原 31 项并精确登记新增四项，原限额不变。
+
+当前登记 **535 kernels／154 foundations／916 HIA sources**，26 原包、0 退役、9 项整链门仍 OPEN。
+源实现和局部实际运行不授予未执行的托管 CI、生产激活或全量替代资格。
+
 ## Node 实际认证入口：v6 合入与完整三配置再认证
 
 本批基于已发布的 `f0fbe485d8fcb8385d419605f4cd77efcf1bdfb9`，

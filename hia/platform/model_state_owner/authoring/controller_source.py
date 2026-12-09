@@ -27,17 +27,19 @@ def f0(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
     if obj == 0:
         return eo_reply(wire, out, heap, 65, 0, 0)
     if ev_g(heap, obj + 8) != 1:
-        return eo_reply(wire, out, heap, 68, 0, 0)
+        if ev_g(heap, obj + 8) != 2:
+            return eo_reply(wire, out, heap, 68, 0, 0)
     if length(out) < 7950:
         ev_p(heap, 88, 7950)
         return 3
     top = ev_g(heap, 8)
     if top > length(heap):
         return 6
-    if length(heap) - top < 45104:
-        if top > 18446744073709506511:
-            return eo_reply(wire, out, heap, 72, 0, 0)
-        ev_p(heap, 80, top + 45104)
+    budget = ms_budget(heap, obj)
+    if budget > 18446744073709551615 - top:
+        return eo_reply(wire, out, heap, 72, 0, 0)
+    if length(heap) - top < budget:
+        ev_p(heap, 80, top + budget)
         return 2
     blocks = ev_g(heap, 32)
     objects = ev_g(heap, 104)
@@ -97,6 +99,8 @@ def ms_finish(wire: readbuf, out: mutbuf, heap: mutbuf, status: u64, size: u64) 
     objects = ev_g(heap, 280)
     if stage == 0:
         return 6
+    em_drop_values(heap, stage + 44800)
+    em_drop_values(heap, stage + 44848)
     eh_free(heap, stage)
     fill(heap, 112, 56, 0)
     fill(heap, 256, 32, 0)
@@ -105,6 +109,28 @@ def ms_finish(wire: readbuf, out: mutbuf, heap: mutbuf, status: u64, size: u64) 
     if ev_g(heap, 104) != objects:
         return 6
     return eo_reply(wire, out, heap, status, 0, size)
+
+
+def ms_budget(heap: mutbuf, obj: u64) -> u64:
+    if ev_g(heap, obj + 8) == 1:
+        return 45104
+    base = ev_g(heap, obj + 32)
+    base_bytes = ms_map_budget(heap, base + 64)
+    write_bytes = ms_map_budget(heap, obj + 64)
+    if base_bytes > 4611686018427375615:
+        return 18446744073709551615
+    needed = 49152 + base_bytes * 4
+    if write_bytes > (18446744073709551615 - needed) // 2:
+        return 18446744073709551615
+    return needed + write_bytes * 2
+
+
+def ms_map_budget(heap: mutbuf, mapping: u64) -> u64:
+    count = ev_g(heap, mapping + 8)
+    keys = ev_g(heap, mapping + 16)
+    if count > (18446744073709551615 - keys) // 112:
+        return 18446744073709551615
+    return count * 112 + keys
 
 
 def ms_after_load(wire: readbuf, out: mutbuf, heap: mutbuf) -> u32:
@@ -182,6 +208,46 @@ def ms_lookup(wire: readbuf, heap: mutbuf, mapping: u64, key: u64, size: u64) ->
     if value == 0:
         return 0
     return value + 36
+
+
+def ms_get(wire: readbuf, heap: mutbuf, obj: u64, key: u64, size: u64) -> u64:
+    if ev_g(heap, obj + 8) == 1:
+        return ms_lookup(wire, heap, obj + 64, key, size)
+    base = ev_g(heap, obj + 32)
+    if em_find(wire, heap, obj + 112, 1, key, size) == 0:
+        node = em_find(wire, heap, base + 64, 1, key, size)
+        value = 0
+        if node != 0:
+            value = ev_g(heap, node + 32)
+        er_hold(heap, value)
+        em_insert(wire, heap, obj + 112, 1, key, size, value)
+        ev_p(heap, 272, ev_g(heap, 272) + 1)
+    node = em_find(wire, heap, obj + 64, 1, key, size)
+    if node != 0:
+        return ev_g(heap, node + 32) + 36
+    return ms_lookup(wire, heap, base + 64, key, size)
+
+
+def ms_scan(wire: readbuf, heap: mutbuf, obj: u64, key: u64, size: u64, target: u64) -> u64:
+    if ev_g(heap, obj + 8) == 1:
+        return obj + 64
+    base = ev_g(heap, obj + 32)
+    node = em_find(wire, heap, obj + 160, 1, key, size)
+    snapshot = 0
+    if node == 0:
+        snapshot = eh_alloc(heap, 48)
+        if snapshot == 0:
+            return 0
+        em_init(heap, snapshot, 1)
+        em_copy_prefix(wire, heap, snapshot, base + 64, 1, key, size)
+        em_insert(wire, heap, obj + 160, 1, key, size, snapshot)
+        ev_p(heap, 272, ev_g(heap, 272) + 2 + ev_g(heap, snapshot + 8))
+    else:
+        snapshot = ev_g(heap, node + 32)
+    em_init(heap, target, 1)
+    em_copy(wire, heap, target, snapshot)
+    em_copy_prefix(wire, heap, target, obj + 64, 1, key, size)
+    return target
 
 
 def ms_prefix_count(wire: readbuf, heap: mutbuf, mapping: u64, key: u64, size: u64) -> u64:
@@ -357,9 +423,8 @@ def ms_parent(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
     key = stage + 44064
     reference = stage + 44416
     artifact = stage + 44448
-    mapping = obj + 64
     ms_literal_current(heap, key)
-    current = ms_lookup(wire, heap, mapping, key, 13)
+    current = ms_get(wire, heap, obj, key, 13)
     if current == 0:
         return 200
     if byte(heap, current) != 6:
@@ -371,7 +436,7 @@ def ms_parent(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
     else:
         ms_literal_release(heap, key)
         ev_move(heap, key + 8, current + 5, 64)
-        release = ms_lookup(wire, heap, mapping, key, 72)
+        release = ms_get(wire, heap, obj, key, 72)
         if release == 0:
             return 202
         if ms_hex_input(wire, heap, ms_field(heap, release, 2), 128) != 1:
@@ -392,19 +457,27 @@ def ms_material(wire: readbuf, heap: mutbuf, obj: u64, stage: u64) -> u64:
         return status
     key = stage + 44064
     artifact = stage + 44448
-    mapping = obj + 64
     ms_prefix(heap, key, artifact, 2)
-    old = ms_prefix_count(wire, heap, mapping, key, 81)
+    old_map = ms_scan(wire, heap, obj, key, 81, stage + 44800)
+    if old_map == 0:
+        return 73
+    old = ms_prefix_count(wire, heap, old_map, key, 81)
     ms_prefix(heap, key, artifact, 3)
-    new = ms_prefix_count(wire, heap, mapping, key, 81)
+    new_map = ms_scan(wire, heap, obj, key, 81, stage + 44848)
+    if new_map == 0:
+        return 73
+    new = ms_prefix_count(wire, heap, new_map, key, 81)
     if old != 0:
         if new != 0:
             return 204
     version = 2
     count = old
+    mapping = old_map
     if new != 0:
         version = 3
         count = new
+        mapping = new_map
+    ev_p(heap, stage + 44896, mapping)
     ev_p(heap, 160, version)
     ms_prefix(heap, key, artifact, version)
     ms_literal_meta(heap, key + 81)
@@ -440,7 +513,7 @@ def ms_metadata(wire: readbuf, heap: mutbuf, meta: u64, version: u64) -> u64:
 
 def ms_project(wire: readbuf, heap: mutbuf, obj: u64, stage: u64, meta: u64, version: u64) -> u64:
     key = stage + 44064
-    mapping = obj + 64
+    mapping = ev_g(heap, stage + 44896)
     tail = 588
     if version == 3:
         tail = 590

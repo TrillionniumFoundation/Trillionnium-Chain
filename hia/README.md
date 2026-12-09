@@ -1,5 +1,36 @@
 # HIA native implementation
 
+## Model View queries and current-release checks, 2026-12-08
+
+The [Model State owner](platform/model_state_owner/README.md) now loads and
+verifies complete models through a real native View. Point reads retain the
+original base observation; prefix reads retain the complete original snapshot
+and overlay current View writes. Both successful and refused queries preserve
+the observations required by the resulting Patch and its conflict checks.
+
+Fresh complete-original/native qualification passes **41 histories, 2,069
+commands and 327 model queries** in 83.935 seconds. Twenty-one original producers
+include 20 actual original admissions. Thirteen View histories check complete
+Patch bytes, failure observations, overlay changes, independent lifetimes and
+33 repeated-query allocation controls. The native ELF is 897,311 bytes; all
+source and original-binary checks pass after execution. This closes View model
+queries in this owner. Installed configuration, the complete native admission
+operation, fees, persistent Node integration and activation remain open.
+
+The [PQ current-release predicate](src/release_bundle/PQ_CURRENT_RELEASE.md)
+implements the original `check_current` operation for all four release roles,
+including CellActivation's dependency on the current CellManifest. Four test
+methods compare both native emitters with the unchanged original method and
+check full digest bits, unsigned boundaries, error precedence and read-only
+buffers. This predicate consumes explicit immutable projections; it does not
+establish their owner provenance or install an artifact.
+
+The inventory accounts for **535 kernels, 154 foundations and 916 HIA sources**.
+All 26 original packages and all nine whole-project gates remain. The initial
+component-partition check refused the four newly discovered Release methods;
+their exact roster is now required alongside the original 31 Release methods.
+No test, job deadline or original service acceptance condition was removed.
+
 ## Private initial-root/held-file and continuous Model State owners, 2026-12-08
 
 The [new qualification](qualification/native-owner-recovery-20261208/README.md)
@@ -9,11 +40,11 @@ V0 signature/checkpoint transition. The existing callback performs eight actual
 whole-owner calls. Each call provisions a fresh owner; V0 does not sign CCH1.
 
 The [Model State owner](platform/model_state_owner/README.md) privately performs
-admission, storage, loading and v3 binding across continuous histories. The complete
+loading and v3 binding against its actual State across continuous histories. The complete
 original M06 supplies 21 producers, including 20 public admissions, for 28 histories,
 1,352 commands and 278 complete queries. Full 7,758-byte models, four hashes, roots
-and selectors are compared. View model queries and installed persistent Node
-configuration remain open.
+and selectors are compared. This earlier State-only qualification is extended by
+the View qualification above. Installed persistent Node configuration remains open.
 
 Formal raw streams, actual original binaries and native images are retained with
 member identities. Mandatory CI steps preserve existing 20-minute job limits.

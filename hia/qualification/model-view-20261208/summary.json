@@ -1,0 +1,96 @@
+{
+  "archive": {
+    "bytes": 16390052,
+    "concatenation_order": "parts listed in order; no bytes inserted",
+    "parts": [
+      {
+        "bytes": 8388608,
+        "path": "model-view-evidence.tar.xz.part01",
+        "sha256": "b9eb5105f9d6408ebcfb51c722917f0121926d8bc0ab48076074cdf6c05f2a41"
+      },
+      {
+        "bytes": 8001444,
+        "path": "model-view-evidence.tar.xz.part02",
+        "sha256": "204bbb1ea187a4da3f6e5663e5ee1f2e78dd355cb56bbfae25635905a8eb566f"
+      }
+    ],
+    "sha256": "65e224be204709c1e32ae77cb35f3412325ce516ebbb4cf633fd6c3b92e17b77"
+  },
+  "cleanup_errors": [],
+  "commands": 2069,
+  "elapsed_ns": 83935170586,
+  "files": {
+    "archive-readback.json": {
+      "bytes": 614,
+      "sha256": "f85d4ecfb6df3436b2701808d4bd558dab10be32c2ba834215f034cffe622a9f"
+    },
+    "bootstrap-ci-initial.log.txt": {
+      "bytes": 4884,
+      "sha256": "6d61806dbdff490f2472cb0e19cf82e63f485dd1ed31f9318d3b545fe5858473"
+    },
+    "bootstrap-frozen-retry.log.txt": {
+      "bytes": 283,
+      "sha256": "c38fe914f7291c9fd4d236e514e42636b4dc767e6d7df71b95c4fedfe018cb82"
+    },
+    "model-view-evidence.tar.xz.part01": {
+      "bytes": 8388608,
+      "sha256": "b9eb5105f9d6408ebcfb51c722917f0121926d8bc0ab48076074cdf6c05f2a41"
+    },
+    "model-view-evidence.tar.xz.part02": {
+      "bytes": 8001444,
+      "sha256": "204bbb1ea187a4da3f6e5663e5ee1f2e78dd355cb56bbfae25635905a8eb566f"
+    },
+    "original-source-overrides.json.xz": {
+      "bytes": 88100,
+      "sha256": "68f93fada7744b8e9debf23019d0c3b15f17bf8aad6ccea41d4ca09b4758b564"
+    },
+    "release-inventory-initial.log.txt": {
+      "bytes": 13059,
+      "sha256": "eb007a3f0885d9de060df5831a1dee452114578382bbdaaadc4153e8fb3033ff"
+    },
+    "release-partition-recheck.log.txt": {
+      "bytes": 295,
+      "sha256": "9afae4c408ce6572a2f17837cef3b55c3c9e76574737f92b48653a7e726cfb98"
+    },
+    "workspace-clippy.stderr.txt": {
+      "bytes": 6314,
+      "sha256": "71ea9c5140ff67ab4a17395c29b69d32293b94b23d511cc92f16d118ed427c5e"
+    },
+    "workspace-validation.json": {
+      "bytes": 1234,
+      "sha256": "d1eb06d1fd58c733d2adb29fd4dc02e318c16e2e92f35a6368d46349c533f664"
+    }
+  },
+  "histories": 41,
+  "model_queries": 327,
+  "native_executable": {
+    "bytes": 897311,
+    "sha256": "1fddb81fae92b0f4b84c15d80a34f08a0b8db1234eb40285ed582eea443ee187"
+  },
+  "primary_error": null,
+  "producer_actual_admit_cases": 20,
+  "producer_cases": 21,
+  "qualification_source": "Exact source byte identities are inside the retained report; this local development result is not a hosted CI pass.",
+  "schema": "trnm.model-state-owner-qualification.v1",
+  "scope": {
+    "actual_complete_model_and_four_hashes": true,
+    "actual_parent_metadata_chunks_load": true,
+    "actual_same_process_state_value_owner": true,
+    "actual_view_point_reads_and_complete_prefix_snapshots": true,
+    "installed_config_authority": false,
+    "node_tag24_admission": false,
+    "ordinary_caller_context": true,
+    "runtime_host_proxy": false,
+    "state_mutation_by_model_query": false,
+    "test_only_original_private_derive_observer": true,
+    "view_model_query": true,
+    "view_observations_retained_on_refusal": true
+  },
+  "source_after": {
+    "errors": [],
+    "status": "PASS"
+  },
+  "source_baseline": "7f164fa54e46e382f321f8dacced8857af1bbbbe",
+  "source_override_scope": "The sole changed original input is the documentation pin corpus; these exact earlier bytes reconstruct the executed source without rewriting its report.",
+  "status": "PASS"
+}

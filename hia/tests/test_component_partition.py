@@ -747,7 +747,14 @@ class ComponentPartitions(unittest.TestCase):
         finality = [value for value in release
                     if value.split(".")[2].startswith("test_release_finality_")]
         held_owner = [value for value in release if ".test_release_held_owner." in value]
-        self.assertEqual(len(release) - len(finality) - len(held_owner), 31)
+        current_use = [value for value in release if ".test_release_pq_current." in value]
+        self.assertEqual(len(release) - len(finality) - len(held_owner) - len(current_use), 31)
+        self.assertEqual(current_use, [
+            "hia.tests.test_release_pq_current.ReleasePqCurrentTests.test_complete_original_policy_and_compound_error_order",
+            "hia.tests.test_release_pq_current.ReleasePqCurrentTests.test_every_digest_bit_and_random_original_snapshots",
+            "hia.tests.test_release_pq_current.ReleasePqCurrentTests.test_typed_frame_refusals_preserve_all_borrowed_bytes",
+            "hia.tests.test_release_pq_current.ReleasePqCurrentTests.test_unsigned_edges_and_exact_original_projection_semantics",
+        ])
         self.assertEqual(held_owner, [
             "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_actual_signed_callback_order_and_all_supplied_signatures",
             "hia.tests.test_release_held_owner.ReleaseHeldOwner.test_complete_root_including_every_unused_role_and_compound_order",

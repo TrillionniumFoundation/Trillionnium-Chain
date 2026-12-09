@@ -419,6 +419,8 @@ def sources():
     paths += [ROOT / name for name in (
         "trillionnium/crates/trnm-release-bundle/src/lib.rs",
         "trillionnium/crates/trnm-release-bundle/src/content_v1.rs",
+        "trillionnium/crates/trnm-release-bundle/src/pq_release.rs",
+        "hia/src/release_bundle/PQ_CURRENT_RELEASE.md",
         "trillionnium/crates/trnm-pon-node/src/release_owner/trust_client.rs",
         "trillionnium/crates/trnm-pon-node/src/release_owner/trust_wire.rs",
         "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/pq/tuf_tap21_mldsa65_v1.json",

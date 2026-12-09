@@ -6,7 +6,7 @@ complete original Rust producer. Mutations are inputs, never an execution proxy.
 """
 from __future__ import annotations
 import json, struct
-from hia.platform.execution_state.cases import History
+from hia.platform.execution_state.cases import ABSENT, History, patch_bytes
 
 
 def canonical_bytes(rows)->bytes:
@@ -68,10 +68,11 @@ def histories(produced:list[dict])->list[dict]:
     by_name={row['name']:row for row in produced};result=[]
     def start(name,row):
         h=History(name);h.state('s',row['state']);return h
-    def query(h,row,op='model.load',*,state='s',status=0,data=None,expected=None):
+    def query(h,row,op='model.load',*,state='s',status=0,data=None,expected=None,stable=False):
         payload=bytes.fromhex(row['context_hex'])+(bytes.fromhex(row['witness_hex']) if op=='model.verify' else b'') if data is None else data
         if expected is None:expected='' if status else row['load_hex' if op=='model.load' else 'verify_hex']
         h.step(op,a=state,data=payload,expect={'status':status,'data_hex':expected})
+        if stable:h.steps[-1]['query_allocations']='unchanged'
     def finish(h):
         row=h.finish();row['schema']='trnm.model-state-history.v1';result.append(row)
     for row in produced:
@@ -133,9 +134,10 @@ def histories(produced:list[dict])->list[dict]:
     changed=bytearray(original);changed[48:50]=b'\0\x80';h.put('s',key,changed.hex());query(h,row,status=212)
     h.put('s',key,row['state'][key]);query(h,row,'model.verify');finish(h)
     h=start('view-patch-changes-actual-state-parent',row)
-    h.step('view.new',a='s',label='view');query(h,row,state='view',status=68)
+    h.step('view.new',a='s',label='view');query(h,row,state='view')
     h.step('view.get',a='view',key=meta,label='oldmeta');h.step('view.scan',a='view',key=prefix,label='scan')
     invalid=h.value(None);h.step('view.put',a='view',b=invalid,key=meta)
+    query(h,row,state='view',status=206,stable=True)
     h.step('patch.take',a='view',label='patch');h.step('patch.current',a='patch',b='s',expect={'result':1})
     h.step('patch.apply',a='patch',b='s');query(h,row,status=206);query(h,row,'model.verify',status=206)
     h.step('value.clone',a='oldmeta',label='restored');h.step('state.put',a='s',b='restored',key=meta)
@@ -164,4 +166,110 @@ def histories(produced:list[dict])->list[dict]:
     w=bytearray.fromhex(row['witness_hex']);w[242]=0
     query(h,row,'model.verify',status=1032,data=bytes.fromhex(row['context_hex'])+w)
     query(h,row,'model.verify');finish(h)
+    # Each expected Patch below contains the exact original-produced Values.
+    # Encoding these observations is not a model computation or View emulator.
+    def observations(row):
+        rows=row['state'];current=rows['model:current'];release='release:'+current
+        reads={'model:current':current}
+        if release in rows:reads[release]=rows[release]
+        prefix=next(k for k in rows if k.endswith(':meta'))[:-4]
+        scans={prefix.replace('v3:','v2:'):{},prefix:{k:v for k,v in rows.items() if k.startswith(prefix)}}
+        return reads,scans,prefix
+    for name in ('zero-base','release-mixed','rank-two-cancellation','actual-genesis'):
+        row=by_name[name];reads,scans,prefix=observations(row)
+        h=start('view-model-complete-readset-'+name,row)
+        h.step('state.clone',a='s',label='current');h.step('view.new',a='s',label='view')
+        query(h,row,state='view');query(h,row,'model.verify',state='view',stable=True)
+        query(h,row,state='view',stable=True);query(h,row,'model.verify',state='view',stable=True)
+        h.step('patch.take',a='view',label='patch',arg=17,data=b'view\0model')
+        query(h,row,state='view',status=65,stable=True)
+        if name=='zero-base':query(h,row,state='patch',status=68,stable=True)
+        h.step('patch.export',a='patch',expect={'data_hex':patch_bytes({},reads,scans,17,b'view\0model').hex()})
+        h.step('patch.current',a='patch',b='s',expect={'result':1})
+        h.step('patch.current',a='patch',b='current',expect={'result':1})
+        h.put('current',prefix+'later',{'nested':[None,'\0λ']})
+        h.step('patch.current',a='patch',b='current',expect={'result':0})
+        h.step('state.remove',a='current',key=prefix+'later')
+        h.step('patch.current',a='patch',b='current',expect={'result':1})
+        h.put('current',prefix.replace('v3:','v2:')+'later',None)
+        h.step('patch.current',a='patch',b='current',expect={'result':0})
+        h.step('patch.clone',a='patch',label='copy');h.step('patch.drop',a='patch')
+        h.step('patch.current',a='copy',b='s',expect={'result':1})
+        finish(h)
+    row=by_name['zero-base'];reads,scans,prefix=observations(row)
+    current=row['state']['model:current'];release='release:'+current
+    failure_cases=[
+        ('missing-current',{'model:current':ABSENT},200,{'model:current':ABSENT}),
+        ('null-current',{'model:current':None},200,{'model:current':None}),
+        ('noncanonical-current',{'model:current':'A'*64},201,{'model:current':'A'*64}),
+        ('missing-release',{release:ABSENT},202,{'model:current':current,release:ABSENT}),
+        ('wrong-release-family',{release:{'family':'0'*64}},203,{'model:current':current,release:{'family':'0'*64}}),
+    ]
+    for name,changes,status,expected_reads in failure_cases:
+        initial=dict(row['state'])
+        for key,value in changes.items():
+            if value is ABSENT:initial.pop(key)
+            else:initial[key]=value
+        h=History('view-model-failed-readset-'+name);h.state('s',initial)
+        h.step('state.clone',a='s',label='current');h.step('view.new',a='s',label='view')
+        query(h,row,state='view',status=status);query(h,row,'model.verify',state='view',status=status,stable=True)
+        h.step('patch.take',a='view',label='patch')
+        h.step('patch.export',a='patch',expect={'data_hex':patch_bytes({},expected_reads,{},0,b'').hex()})
+        h.step('patch.current',a='patch',b='current',expect={'result':1})
+        repaired=next(iter(changes));h.put('current',repaired,row['state'][repaired])
+        h.step('patch.current',a='patch',b='current',expect={'result':0})
+        finish(h)
+    h=start('view-model-overlay-switch-and-restore',row);other=by_name['release-mixed']
+    h.step('view.new',a='s',label='view');query(h,row,state='view')
+    writes={}
+    for key,value in other['state'].items():
+        handle=h.value(value);h.step('view.put',a='view',b=handle,key=key);writes[key]=value
+    query(h,other,state='view');query(h,other,'model.verify',state='view',stable=True)
+    handle=h.value(current);h.step('view.put',a='view',b=handle,key='model:current');writes['model:current']=current
+    query(h,row,'model.verify',state='view',stable=True)
+    expected_reads=dict(reads)
+    for key in writes:expected_reads.setdefault(key,row['state'].get(key,ABSENT))
+    _,other_scans,_=observations(other)
+    expected_scans=dict(scans)
+    for scan_prefix in other_scans:expected_scans[scan_prefix]={k:v for k,v in row['state'].items() if k.startswith(scan_prefix)}
+    h.step('patch.take',a='view',label='patch')
+    h.step('patch.export',a='patch',expect={'data_hex':patch_bytes(writes,expected_reads,expected_scans,0,b'').hex()})
+    h.step('patch.current',a='patch',b='s',expect={'result':1});h.export('s',row['state']);finish(h)
+    initial=dict(row['state'])
+    for i in range(96):initial[prefix+'extra-'+str(i).zfill(3)+'\0λ']={'index':i,'value':[None,False,float(i)]}
+    final_key=prefix+'z'*4097;initial[final_key]='long key snapshot'
+    h=History('view-model-complete-refused-prefix-snapshot');h.state('s',initial)
+    h.step('state.clone',a='s',label='current');h.step('view.new',a='s',label='view')
+    query(h,row,state='view',status=206);query(h,row,'model.verify',state='view',status=206,stable=True)
+    query(h,row,state='view',status=206,stable=True)
+    h.step('patch.take',a='view',label='patch')
+    complete_scans={key:{k:v for k,v in initial.items() if k.startswith(key)} for key in scans}
+    h.step('patch.export',a='patch',expect={'data_hex':patch_bytes({},reads,complete_scans,0,b'').hex()})
+    h.step('patch.current',a='patch',b='current',expect={'result':1})
+    h.put('current',final_key,'changed final row');h.step('patch.current',a='patch',b='current',expect={'result':0})
+    h.put('current',final_key,initial[final_key]);h.step('patch.current',a='patch',b='current',expect={'result':1})
+    finish(h)
+    h=start('view-model-independent-borrowed-histories',row)
+    h.step('view.new',a='s',label='first');h.step('view.new',a='s',label='second')
+    query(h,row,state='first');query(h,row,'model.verify',state='second')
+    query(h,row,'model.verify',state='first',stable=True);query(h,row,state='second',stable=True)
+    for view in ('first','second'):
+        h.step('patch.take',a=view,label=view+'-patch')
+        h.step('patch.export',a=view+'-patch',expect={'data_hex':patch_bytes({},reads,scans,0,b'').hex()})
+    h.step('patch.drop',a='first-patch');h.step('patch.current',a='second-patch',b='s',expect={'result':1})
+    h.step('patch.apply',a='second-patch',b='s');h.export('s',row['state'])
+    h.step('view.new',a='s',label='disposable');query(h,row,'model.verify',state='disposable')
+    h.step('view.drop',a='disposable');query(h,row,stable=True);finish(h)
+    h=start('view-model-late-refusal-retains-original-observations',row)
+    h.step('view.new',a='s',label='view');bad=bytearray.fromhex(row['witness_hex']);bad[0]=0
+    invalid=bytes.fromhex(row['context_hex'])+bad
+    query(h,row,'model.verify',state='view',status=1012,data=invalid)
+    query(h,row,'model.verify',state='view',status=1012,data=invalid,stable=True)
+    meta=prefix+'meta';handle=h.value(None);h.step('view.put',a='view',b=handle,key=meta)
+    query(h,row,'model.verify',state='view',status=206,stable=True)
+    handle=h.value(row['state'][meta]);h.step('view.put',a='view',b=handle,key=meta)
+    query(h,row,'model.verify',state='view',stable=True)
+    h.step('patch.take',a='view',label='patch')
+    h.step('patch.export',a='patch',expect={'data_hex':patch_bytes({meta:row['state'][meta]},dict(reads,**{meta:row['state'][meta]}),scans,0,b'').hex()})
+    h.step('patch.current',a='patch',b='s',expect={'result':1});finish(h)
     return result

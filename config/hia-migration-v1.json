@@ -6085,6 +6085,17 @@
       "tests": [
         "hia/tests/test_upgrade_proposal_budget.py"
       ]
+    },
+    {
+      "id": "release-bundle/pq-current-release",
+      "node_integration_complete": false,
+      "scope": "Complete native read-only PqReleaseAuthorityV1::check_current predicate over immutable typed projections: exact checkpoint, time floor, root expiry, selected current content/generation/expiry and CellActivation-to-CellManifest dependency in original error order. Both direct and selfhost compare the hash-bound unchanged original method and typed records across all roles, full digest bits and unsigned boundaries. Supplied projections are not accepted owner provenance; live current-state custody, fresh checkpoint and clock, artifact installation, production authority and package retirement remain open.",
+      "source": "hia/src/release_bundle/pq_current_release.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_release_pq_current.py",
+        "hia/tests/rust_release_pq_current_reference.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6490,7 +6501,8 @@
         "release-bundle/sha512-transcript-bootstrap",
         "release-bundle/unsigned-candidate",
         "release-bundle/unsigned-prefix",
-        "release-bundle/root-state-codec-v3"
+        "release-bundle/root-state-codec-v3",
+        "release-bundle/pq-current-release"
       ],
       "legacy_path": "trillionnium/crates/trnm-release-bundle",
       "module": "M15",
@@ -9174,7 +9186,7 @@
       "id": "platform/model-state-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Continuous private native State owner executes the original integer-model admission, storage, loading and v3 binding routes inside its existing anonymous owned state. Full unchanged original M06 library with two append-only test observers checks 28 histories, complete 7758-byte models, four hashes, owner roots, selectors and 21 original producers including 20 actual public admissions; u64-max derivation remains a private original observer. No caller-supplied checked model, persistent Node installation, reward/adoption authority, full View model query or package retirement.",
+      "scope": "Continuous private native State and View owner executes the original integer-model admission, storage, loading and v3 binding routes inside anonymous owned state. View reads retain the original first base observation and complete prefix snapshots, overlay current writes, preserve read observations on failure and produce exact original Patch bytes. The complete unchanged original M06 with append-only test observers supplies 21 model producers including 20 actual public admissions; the fixed differential corpus covers 41 histories, 2069 commands, 327 complete queries and 33 repeated-query allocation checks. Full 7758-byte models, four hashes, roots, selectors and conflict outcomes are compared. No caller-supplied checked model, installed configuration authority, persistent Node installation, tag24 admission/reward authority or package retirement.",
       "sources": [
         "hia/platform/model_state_owner/controller.hepta",
         "hia/platform/model_state_owner/emitter.hepta"

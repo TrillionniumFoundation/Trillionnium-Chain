@@ -11,7 +11,7 @@ def model_command(op:int,a:int,data:bytes,*,b:int=0,arg:int=0,key:bytes=b'',rese
 
 
 def execute(session:Session,steps:list[dict])->list[dict]:
-    handles={};observations=[]
+    handles={};kinds={};observations=[]
     for step in steps:
         name=step['op'];a=handles.get(step.get('a'),0);b=handles.get(step.get('b'),0)
         data=bytes.fromhex(step.get('data_hex',''))
@@ -21,10 +21,22 @@ def execute(session:Session,steps:list[dict])->list[dict]:
             result=session.request_raw(model_command(op,a,data))
             if result['op']!=op:raise ValueError('Model operation echo differs')
             if previous is not None:
-                if result['live_objects']!=previous['live_objects'] or result['live_blocks']!=previous['live_blocks']:raise ValueError('Model query retained an object or allocation')
+                if result['live_objects']!=previous['live_objects']:raise ValueError('Model query retained an object')
+                view_query=kinds.get(a)=='view'
+                if not view_query or step.get('query_allocations')=='unchanged':
+                    if result['live_blocks']!=previous['live_blocks']:raise ValueError('Model query retained an unowned allocation')
+                elif result['live_blocks']<previous['live_blocks']:
+                    raise ValueError('View query discarded an owned observation')
             if result['status'] and result['data_hex']:raise ValueError('Refusal published model bytes')
         else:
             result=session.request(OPCODES[name],a,b,step.get('arg',0),bytes.fromhex(step.get('key_hex','')),data)
+            if result['status']==0:
+                if name in ('state.new','state.clone','state.prefix','view.scan'):kinds[result['result']]='state'
+                elif name=='view.new':kinds[result['result']]='view'
+                elif name in ('patch.take','patch.clone'):kinds[result['result']]='patch'
+                elif name in ('value.new','value.clone','state.get','state.put','state.remove','view.get'):
+                    if result['result']:kinds[result['result']]='value'
+                if name in ('state.drop','view.drop','patch.take','patch.apply','patch.drop','value.drop'):kinds.pop(a,None)
         if 'as' in step:handles[step['as']]=result['result']
         observation={key:result[key] for key in FIELDS}
         for key,value in step.get('expect',{'status':0}).items():

@@ -1,0 +1,39 @@
+test_accept_exact_compiler_result_in_optimized_mode (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_accept_exact_compiler_result_in_optimized_mode) ... ok
+test_frozen_fetch_archives_every_exact_original_subtree_blob (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_frozen_fetch_archives_every_exact_original_subtree_blob) ... fatal: not a tree object
+ERROR
+test_inventory_refuses_removed_or_reattributed_bench_guard (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_inventory_refuses_removed_or_reattributed_bench_guard) ... ok
+test_m05_downloads_exact_role_set_before_unchanged_unpack (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_m05_downloads_exact_role_set_before_unchanged_unpack) ... ok
+test_m05_pack_keeps_exact_downloads_and_unpacked_evidence (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_m05_pack_keeps_exact_downloads_and_unpacked_evidence) ... ok
+test_m05_streamed_pack_binds_exact_tar_bytes (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_m05_streamed_pack_binds_exact_tar_bytes) ... ok
+test_m05_success_only_uses_fast_xz_with_strict_readback (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_m05_success_only_uses_fast_xz_with_strict_readback) ... ok
+test_model_state_owner_is_mandatory_between_original_and_source_recheck (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_model_state_owner_is_mandatory_between_original_and_source_recheck) ... ok
+test_reject_failed_bootstrap_even_with_optimized_python (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_reject_failed_bootstrap_even_with_optimized_python) ... ok
+test_reject_missing_compiler_path (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_reject_missing_compiler_path) ... ok
+test_reject_wrong_compiler_identity_even_with_optimized_python (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_reject_wrong_compiler_identity_even_with_optimized_python) ... ok
+test_same_exact_locked_rust_fetch_after_reference_preparation (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_same_exact_locked_rust_fetch_after_reference_preparation) ... ok
+test_shared_admission_and_oracle_helpers_preserve_failure_and_arguments (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_shared_admission_and_oracle_helpers_preserve_failure_and_arguments) ... ok
+test_shared_shell_preserves_compiler_environment_and_failure (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_shared_shell_preserves_compiler_environment_and_failure) ... ok
+test_shared_source_and_m06_m09_steps_keep_exact_jobs_and_order (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_shared_source_and_m06_m09_steps_keep_exact_jobs_and_order) ... ok
+test_synthetic_typed_store_lineage_and_exact_stage_handoffs (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_synthetic_typed_store_lineage_and_exact_stage_handoffs) ... ok
+test_typed_store_archive_keeps_failed_regular_observations_and_rejects_nonregular_handoffs (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_typed_store_archive_keeps_failed_regular_observations_and_rejects_nonregular_handoffs) ... ok
+test_typed_store_helpers_keep_exact_jobs_order_and_handoffs (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_typed_store_helpers_keep_exact_jobs_order_and_handoffs) ... ok
+test_workflow_fits_hosted_admission_and_uses_exact_shared_prep_jobs (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_workflow_fits_hosted_admission_and_uses_exact_shared_prep_jobs) ... ok
+
+======================================================================
+ERROR: test_frozen_fetch_archives_every_exact_original_subtree_blob (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_frozen_fetch_archives_every_exact_original_subtree_blob)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/231cf62c87de/Trillionnium-Chain/scripts/ci/test_hia_workflow_bootstrap.py", line 600, in test_frozen_fetch_archives_every_exact_original_subtree_blob
+    tree = subprocess.check_output(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '--no-replace-objects', 'ls-tree', '-r', '-z', '563bb7e471b3db278d50feceb3cbac7de4ab281a']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 19 tests in 35.235s
+
+FAILED (errors=1)

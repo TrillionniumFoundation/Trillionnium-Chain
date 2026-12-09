@@ -13,22 +13,45 @@ unpublished source and qualification results are not evidence for these bytes.
 
 ## Scope and authority
 
-The local frame accepts only a real State handle, kind 1. Existing View and Patch
-operations remain available and are exercised as mutation paths into that State.
-A View handle passed to a model query is refused; this component does not yet
-resolve model reads through a live View or produce a tag24 admission Patch.
+The local frame accepts a real State handle, kind 1, or a live View handle, kind 2.
+A View query resolves the actual immutable base plus its current writes. Its
+first point read retains the original base `Option<Value>`; its first scan of
+each model namespace retains the complete original base prefix snapshot. The
+result then includes current View writes over that snapshot. Those observations
+remain in the actual View and become the ordinary Patch read set and scans when
+the existing `patch.take` operation consumes it. A Value, Patch or stale handle
+cannot be used as a State or View.
+
+An ordinary refusal retains exactly the point reads and scans reached before
+that refusal. For example, a missing current reference records that absent point
+without a model scan; invalid metadata retains both complete namespace scans.
+The complete snapshot is retained even when its size already makes the model
+invalid. Repeated queries reuse those original observations while seeing the
+latest View writes. No query writes a model or produces a tag24 admission Patch.
 
 Network, parameters, family, sender and genesis fields are ordinary explicit
 caller values. Matching these values to the supplied witness demonstrates value
 consistency. It does not authenticate installed settings, grant release authority,
 prove a signed transaction, freeze model evidence, charge a fee or admit a Node
-transaction. Installing the configuration and connecting the real admission
-View/read-set/Patch caller remain separate work.
+transaction. Installing the configuration and connecting this View/read-set/Patch
+path to the complete tag24 admission caller remain separate work.
 
-Queries never mutate the State. Every query allocates its own private staging
-block, reads the current rows again, invokes the actual native kernels, and frees
-that block on success or ordinary refusal. The number of live objects and heap
-blocks must return to its pre-query value. There is no persistent parent cache.
+Queries never mutate the State or the View's writes. Every query allocates its
+own private staging block, reads the current rows again, invokes the actual native
+kernels, and frees that block and its temporary scan result maps on success or
+ordinary refusal. Live object count never changes. State queries restore the
+exact allocation count; View queries retain only newly owned point-read nodes
+and complete scan snapshots. The controller separately accounts for those exact
+retained allocations and rejects any unexplained residue. Thirty-three corpus
+controls additionally require an unchanged allocation count on repeated or
+non-owning queries. There is no persistent parent-model cache.
+
+Before the first observation changes, the native controller reserves space for
+the stage, two point reads and both complete snapshots/results. The conservative
+reservation uses the live base/write map counts and key bytes with checked u64
+arithmetic, following the existing owner's allocation policy. Model metadata
+and chunk limits do not truncate a View's observed prefix. Actual allocation
+failure remains a resource failure rather than a successful partial scan.
 
 ## Local request and response
 
@@ -106,19 +129,31 @@ and returns its original model encoder's bytes. No production function body or
 arithmetic loop is copied, edited or replaced.
 
 The actual original producer calls `store_model`, `build_witness` and that
-observer. Twenty fixtures additionally call original `admit` and load the stored
+observer. A separate tiny generic observer exposes the result fields of the
+unchanged original `derive` over a real `FactorState`; the View reference passes
+its actual original `View` to `factor::parent` and that observer. It does not
+construct a substitute merged State for View queries. Twenty fixtures additionally
+call original `admit` and load the stored
 candidate back. The u64 maximum round fixture still calls the complete original
 builder/derive but cannot supply a representable `height = round * 128`; it does
 not alter the original round configuration to manufacture an admission.
 
-The fixed corpus contains 21 actual original-produced fixtures, 28 continuous
-histories, 1,352 commands and 278 model queries. It compares complete result
+The fixed corpus contains 21 actual original-produced fixtures, 41 continuous
+histories, 2,069 commands and 327 model queries. It compares complete result
 bytes, status, sequence, handles and object counts. It covers changed current and
 release rows, dual namespace collisions, every missing/invalid chunk, typed
 metadata, model decoding and hash refusals, numeric refusals, witness bindings,
 heap growth, repeated query cleanup, clone/drop lifetime, and real View/scan/Patch
-changes followed by restoration. The reference observes actual Rust methods;
+changes followed by restoration. Thirteen dedicated View histories compare exact
+Patch bytes, point-read absence versus null, early and late refusal observations,
+write-overlay parent switches, concurrent Views, complete invalid-prefix snapshots
+with 106 rows and a 4,178-byte key, both-namespace insertion conflicts, restoration,
+and stale/wrong-kind handles. The reference observes actual Rust methods;
 it does not claim native allocator layout parity with Rust's allocator.
+
+The previous 28-history/278-query qualification remains historical evidence for
+the State-only source. The View continuation requires its own source-bound native
+and complete-original qualification; the expanded corpus alone is not a pass.
 
 ## Commands
 

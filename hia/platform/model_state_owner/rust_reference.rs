@@ -110,6 +110,41 @@ fn model_query(state: &State, op: u64, data: &[u8]) -> std::result::Result<Vec<u
     output.extend_from_slice(&candidate);
     Ok(output)
 }
+
+fn model_view_query(view: &mut View<'_>, op: u64, data: &[u8]) -> std::result::Result<Vec<u8>, (u64, &'static str)> {
+    // Real original View methods retain point reads and complete prefix scans,
+    // including the observations made before an ordinary model refusal.
+    let cfg = model_config(&data[..160]);
+    evolution::check_context(&cfg).map_err(|e| (model_error(e), e))?;
+    let (reference, parent) = factor::parent(view, &cfg).map_err(|e| (model_error(e), e))?;
+    if op == 28 {
+        let mut output = reference.to_vec();
+        output.extend_from_slice(&parent.id());
+        output.extend_from_slice(&parent.encode());
+        return Ok(output);
+    }
+    let witness = EvolutionWitnessV3::decode(&data[160..]).map_err(model_wire_error)?;
+    if witness.family != cfg.family { return Err((1040, "EVOLUTION_FAMILY")); }
+    if witness.parent_ref != reference || witness.parent_artifact != parent.id() {
+        return Err((1041, "EVOLUTION_PARENT"));
+    }
+    let (candidate, update) = evolution::hia_model_derive_observer::from_factor_state(view, &cfg, &witness)
+        .map_err(|e| (model_error(e), e))?;
+    let decoded = IntegerModelV2::decode_evolution(&candidate, cfg.family).unwrap();
+    let artifact = decoded.id();
+    let contribution = evolution::contribution_id(&cfg, model_hash(&data[96..128]), &witness);
+    if witness.candidate_artifact != artifact || witness.update_id != update
+        || witness.contribution_id != contribution {
+        return Err((1042, "EVOLUTION_COMPUTED_HASH"));
+    }
+    let mut output = parent.id().to_vec();
+    output.extend_from_slice(&artifact);
+    output.extend_from_slice(&update);
+    output.extend_from_slice(&contribution);
+    output.extend_from_slice(&candidate);
+    Ok(output)
+}
+
 impl Registry {
     fn model_step(&mut self, step: &Value, sequence: u64) -> Value {
         let name = step["op"].as_str().unwrap();
@@ -127,9 +162,20 @@ impl Registry {
         } else if !self.objects.contains_key(&a) {
             status = 65;
             error = Some("LOCAL_STALE_HANDLE");
-        } else if !matches!(self.objects[&a], Item::State(_)) {
+        } else if !matches!(self.objects[&a], Item::State(_) | Item::View(_)) {
             status = 68;
             error = Some("LOCAL_HANDLE_KIND");
+        } else if matches!(self.objects[&a], Item::View(_)) {
+            self.called("FactorState::parent(actual View)");
+            let view = self.view(a);
+            let before_base = view.base.clone();
+            let before_writes = view.writes.clone();
+            match model_view_query(view, op, &data) {
+                Ok(bytes) => output = bytes,
+                Err((code, original)) => { status = code; error = Some(original); }
+            }
+            assert_eq!(*view.base, before_base, "model query changed View base");
+            assert_eq!(view.writes, before_writes, "model query changed View writes");
         } else {
             self.called("model_evolution_v5::current_model");
             let state = self.state(a);
