@@ -6096,6 +6096,17 @@
         "hia/tests/test_release_pq_current.py",
         "hia/tests/rust_release_pq_current_reference.rs"
       ]
+    },
+    {
+      "id": "worker-agent/proc-identity",
+      "node_integration_complete": false,
+      "scope": "Native complete Linux proc stat identity parser from the retained Worker descendant owner, preserving PID, PPID, process group, full u64 starttime, UTF-8 and Unicode whitespace, final parenthesis selection and original unsigned numeric parsing. Both emitters compare the exact original function and live process observations. Parsing immutable bytes alone does not confer process ownership, signal authority, lifecycle supervision or Node integration.",
+      "source": "hia/src/worker_agent/proc_identity.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_proc_identity.py",
+        "hia/tests/rust_worker_proc_identity.rs"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6196,7 +6207,8 @@
         "worker-agent/audit-select",
         "worker-agent/audit-report",
         "worker-agent/pipe-drain-quantum",
-        "worker-agent/pipe-collection-round"
+        "worker-agent/pipe-collection-round",
+        "worker-agent/proc-identity"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",

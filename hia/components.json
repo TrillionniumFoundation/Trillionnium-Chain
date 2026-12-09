@@ -41736,7 +41736,21 @@
     ],
     "platform/model_state_owner/emitter.hepta": [],
     "platform/node_authenticated_ingress/fault_hang.hepta": [],
-    "platform/node_authenticated_ingress/fault_io_emitter.hepta": []
+    "platform/node_authenticated_ingress/fault_io_emitter.hepta": [],
+    "src/worker_agent/proc_identity.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_metadata_normalize.hepta",
+        "functions": [
+          "am_space"
+        ]
+      }
+    ]
   },
   "schema": "trnm.hia.component-includes.v1"
 }
