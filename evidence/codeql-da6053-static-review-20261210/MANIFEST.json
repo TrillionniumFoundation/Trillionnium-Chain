@@ -1,0 +1,250 @@
+{
+  "api_response": {
+    "fetch_time_available": false,
+    "fetched_at": null,
+    "note": "Original complete GitHub plugin response retained earlier in this audit; no missing fetch timestamp invented. Other source kinds remain raw provenance only; selected artifact IDs alone define this head review.",
+    "path": "original-codeql-artifact-api-response.json"
+  },
+  "event_commit": "1ec954b2a9dc763ff9884db6ab11cac75cdf866b",
+  "expected_counts": {
+    "additional_results_at_duplicate_primary_locations": 17,
+    "by_category": {
+      "OPEN_ARCHIVED_REGEX_BOUNDARY": 2,
+      "OPEN_ARCHIVED_REPORT_DATA_SCOPE": 1,
+      "OPEN_ARCHIVE_RESEARCH": 13,
+      "OPEN_EXAMPLE_CONTEXT": 4,
+      "OPEN_RESEARCH_REPORT_PRIVACY_SCOPE": 2,
+      "OPEN_RESEARCH_TEST_CONTEXT": 1,
+      "PRODUCTION_JSON_BOUNDARY_REVIEWED": 14,
+      "STATIC_FALSE_POSITIVE_INITIALIZER": 3,
+      "TEST_SCOPE_CONFIRMED": 1014
+    },
+    "by_language": {
+      "python": 6,
+      "rust": 1048
+    },
+    "by_rule": {
+      "py/clear-text-logging-sensitive-data": 3,
+      "py/clear-text-storage-sensitive-data": 1,
+      "py/redos": 2,
+      "rust/cleartext-logging": 6,
+      "rust/hard-coded-cryptographic-value": 993,
+      "rust/unsafe-deserialization": 49
+    },
+    "duplicate_primary_location_groups": 17,
+    "github_alerts_dismissed": 0,
+    "target_code_experiments": 0,
+    "total_results": 1054,
+    "unique_primary_source_paths": 126,
+    "unreadable_primary_sources": 0
+  },
+  "inputs": {
+    "python": {
+      "artifact_id": 16394074108,
+      "artifact_name": "codeql-sarif-python-head-1ec954b2a9dc763ff9884db6ab11cac75cdf866b",
+      "bytes": 127924,
+      "members": [
+        {
+          "bytes": 1307583,
+          "path": "codeql-results/python/head/python.sarif",
+          "sha256": "53a7c5f58dbc8a5fddaefea6ca0bca898a9d0b75ddac000e59431a4ffd89cde1"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/python/head/source-after.log",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/python/head/source-after.json",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/python/head/source-before.json",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/python/head/source-before.log",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/source-comparison.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 472,
+          "path": "codeql-identity/python/head/step-outcomes.json",
+          "sha256": "139ed5b06d4610b90864359609d8487df409b3860cb3b24b9b148f727f18272f"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/tracked-index-after.patch",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/tracked-worktree-after.patch",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/worktree-diff-names.z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/worktree-diff-stat.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/worktree-status-after.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/python/head/worktree-status.z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "path": "codeql_python_head_da6053.zip",
+      "sarif_path": "codeql-results/python/head/python.sarif",
+      "sha256": "e158b7616023868c17541094cec91f3c204c6dc7e924326541cef071c04598c9",
+      "workflow_run_id": 48513754553
+    },
+    "rust": {
+      "artifact_id": 16396439693,
+      "artifact_name": "codeql-sarif-rust-head-1ec954b2a9dc763ff9884db6ab11cac75cdf866b",
+      "bytes": 255140,
+      "members": [
+        {
+          "bytes": 9654446,
+          "path": "codeql-results/rust/head/rust.sarif",
+          "sha256": "c3fd7a34f53f06ae0c061d97af3067812613ed7a29de10fcc0e4c47a0cbc1b79"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/rust/head/source-after.json",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/rust/head/source-after.log",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/rust/head/source-before.json",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 423,
+          "path": "codeql-identity/rust/head/source-before.log",
+          "sha256": "7d37404c61abe793c6ba6d40bf29494f57b15524a982880f5dc55dab74c18ee7"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/source-comparison.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 470,
+          "path": "codeql-identity/rust/head/step-outcomes.json",
+          "sha256": "ed0d8ab5598280c184986a0d5e29b1045ed5d93b3b8839600c86a73d896292a6"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/tracked-index-after.patch",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/tracked-worktree-after.patch",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/worktree-diff-names.z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/worktree-diff-stat.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/worktree-status-after.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "codeql-identity/rust/head/worktree-status.z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "path": "codeql_rust_head_da6053.zip",
+      "sarif_path": "codeql-results/rust/head/rust.sarif",
+      "sha256": "7ca6c9a69f2302b5be83a1d529ba8293d0867f96466d753b1c27d57b82fb2c0f",
+      "workflow_run_id": 48513754553
+    }
+  },
+  "original_review_support": {
+    "expected_members": [
+      "ARTIFACT.json",
+      "FILES.json",
+      "README.md",
+      "VALIDATION.json",
+      "build_sarif_triage.py",
+      "sarif_triage_static.py",
+      "verify_static_review.py"
+    ],
+    "path": "original-review-support.zip"
+  },
+  "payload_files": [
+    {
+      "bytes": 550709,
+      "path": "TRIAGE.json.gz",
+      "sha256": "5c0ec9cf11e7c3acf3cdeb4093f538464304c4584c877f0ad01a7958b68cc327"
+    },
+    {
+      "bytes": 127924,
+      "path": "codeql_python_head_da6053.zip",
+      "sha256": "e158b7616023868c17541094cec91f3c204c6dc7e924326541cef071c04598c9"
+    },
+    {
+      "bytes": 255140,
+      "path": "codeql_rust_head_da6053.zip",
+      "sha256": "7ca6c9a69f2302b5be83a1d529ba8293d0867f96466d753b1c27d57b82fb2c0f"
+    },
+    {
+      "bytes": 6020,
+      "path": "original-codeql-artifact-api-response.json",
+      "sha256": "b218506aa8aff83f40d7489926323aad98c69c46c6f5a83e337569fe3c8eb810"
+    },
+    {
+      "bytes": 26327,
+      "path": "original-review-support.zip",
+      "sha256": "d2bd8bc0b3fd946f4f12c0ee0d6643cc3953e6dd4703dd29749b587d51015d32"
+    }
+  ],
+  "schema": "trnm-codeql-static-review-portable-package-v1",
+  "scope": {
+    "automatic_archive_dismissal": false,
+    "github_alert_state_changed": false,
+    "production_qualification": false,
+    "queries_changed": false,
+    "target_code_execution": false
+  },
+  "source_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "source_object_access": "Read fixed commit with git cat-file only. Worktree HEAD and original absolute host paths are not source authority.",
+  "source_tree": "5553b8d4917c587bb56f66e5d5cb96c27bdab2f7",
+  "triage": {
+    "path": "TRIAGE.json.gz",
+    "uncompressed_bytes": 6878489,
+    "uncompressed_sha256": "3ea28c4fa4a6a8784bc80081c0fb4b51517cf8e9b4d829817fcbe6bb1b99058e"
+  }
+}
