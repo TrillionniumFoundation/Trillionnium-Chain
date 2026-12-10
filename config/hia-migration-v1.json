@@ -9427,6 +9427,23 @@
         "hia/platform/pq_release_owner/rust_reference.rs",
         "hia/tests/test_pq_release_owner.py"
       ]
+    },
+    {
+      "id": "platform/worker-descendant-reap",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary static Linux x86-64 native owner executes the complete retained retry_malformed_proc_numbers, reap and reap_one_complete_scan. Actual owner/leader procfs identity, unreaped WNOWAIT leader pin, unchanged native child snapshot, owned-child classification, real pidfd acquisition, second identity checks, waitid and descriptor destruction retain original order, typed errors, retry and absolute deadline. Ordinary input carries only a positive leader PID and deadline; no caller proc bytes, child list, descriptor or successful syscall assertion is accepted. Four complete tests compare 24 unchanged-original/native process scenarios and nine ordinary protocol controls, actual adopted-child reaping with leader/foreign-child preservation, live-child timeouts, FD counts, mapping release and source/image/call-contract substitutions. The fixed 193432-byte HIA-emitted image equals independent assembly and requires no runtime host business implementation, libc or dynamic loader. Earlier successful reaps remain actual effects after a later refusal. This finite cleanup operation does not establish full spawning, signal/pipe collection, Worker CLI or Node integration, portable targets, production activation or retirement.",
+      "sources": [
+        "hia/platform/worker_descendant_reap/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_descendant_reap/build.py",
+        "hia/platform/worker_descendant_reap/contract.py",
+        "hia/platform/worker_descendant_reap/original.py",
+        "hia/platform/worker_descendant_reap/qualify.py",
+        "hia/platform/worker_descendant_reap/rust_reference.rs",
+        "hia/tests/test_worker_descendant_reap.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

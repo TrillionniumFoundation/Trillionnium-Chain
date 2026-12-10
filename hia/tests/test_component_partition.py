@@ -776,6 +776,7 @@ class ComponentPartitions(unittest.TestCase):
             "          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n"
             "          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n"
             "          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot\n"
+            "          HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap\n"
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"

@@ -1,0 +1,70 @@
+{
+  "schema": "trnm.worker-descendant-reap-private-abi.v1",
+  "target": "x86_64-linux-gnu",
+  "elf_entry": 4194480,
+  "input": {
+    "bytes": 13,
+    "command_u8": 1,
+    "group_u32_le_offset": 1,
+    "absolute_monotonic_ns_u64_le_offset": 5,
+    "group_minimum": 1,
+    "group_maximum": 2147483647,
+    "caller_supplies_proc_bytes_or_child_ids": false
+  },
+  "result": {
+    "bytes": 128,
+    "magic_ascii": "WDRP0001",
+    "u32_fields": {
+      "category": 8,
+      "detail": 12,
+      "stage": 16,
+      "group": 20,
+      "actual_owner_pid": 24,
+      "reserved_zero": 28
+    },
+    "u64_fields": {
+      "input_absolute_deadline_ns": 32,
+      "last_actual_monotonic_ns": 40,
+      "complete_operation_attempts": 48,
+      "malformed_proc_retries": 56,
+      "actual_identity_reads": 64,
+      "successful_pidfd_opens": 72,
+      "actually_reaped_children": 80,
+      "actual_waitid_calls": 88
+    },
+    "held_initial_leader_identity_offset": 96,
+    "held_initial_leader_identity_bytes": 20,
+    "reserved_zero_tail_offset": 116
+  },
+  "private_callable": {
+    "entry_image_offset": 8368,
+    "release_image_offset": 8624,
+    "signature": "opaque_owned_state *reap(u32 group, u64 absolute_monotonic_ns)",
+    "release_signature": "u64 release(opaque_owned_state *exact_live_state)",
+    "result_offset_in_state": 768,
+    "state_mapping_bytes": 1114112,
+    "caller_must_release_once": true,
+    "arbitrary_or_stale_handles_are_not_admitted": true
+  },
+  "outcomes": {
+    "0": "original success",
+    "1": "std::io error; detail is positive actual errno",
+    "2": "rustix wait/pidfd error; detail is positive actual errno",
+    "3": "ParseIntError; detail 4 empty, 5 invalid digit, 6 positive overflow",
+    "4": "UTF-8 error; detail 1",
+    "5": "original context; detail 2 shape, 3 pid, 7 fields, 16 leader missing, 17 leader ownership, 18 leader pin missing, 19 leader changed, 20 adopted child changed, 21 child pid",
+    "6": "original proc byte limit; detail 100",
+    "7": "original descendant cleanup deadline; detail 0",
+    "8": "original task name UTF-8 context; detail 1",
+    "9": "original task name numeric shape; detail 2",
+    "10": "child u32 to signed pid conversion error; detail 0"
+  },
+  "runtime_host_language": false,
+  "reaps_leader": false,
+  "waits_for_unclassified_process": false,
+  "signals_descendants": false,
+  "installs_subreaper": false,
+  "extends_original_deadline": false,
+  "whole_worker_native": false,
+  "production_activation": false
+}

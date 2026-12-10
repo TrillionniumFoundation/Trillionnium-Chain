@@ -1,5 +1,40 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 complete native Worker descendant reaping
+
+The [descendant owner](platform/worker_descendant_reap/README.md) implements the
+complete unchanged original `retry_malformed_proc_numbers`, `reap` and
+`reap_one_complete_scan`. Actual getpid/procfs identity checks, WNOWAIT leader
+pinning, the unchanged native child-snapshot image, classified pidfd acquisition,
+second identity checks and actual waitid execute in the native process. No
+caller-supplied task roster, process identity or successful syscall observation
+can authorize a reap. Proc parse/std::io ESRCH retries remain distinct from
+typed rustix pidfd/wait errors and never extend the original absolute deadline.
+
+The final four-test gate passed on ai395 in 3.598 seconds. Its fresh unchanged
+original observer extracts ten complete declarations and compares 24 real
+process scenarios with the freshly emitted native owner. Nine ordinary protocol
+controls, complete source/image/entry substitution refusals, actual descriptor
+counts and munmap/mincore observations pass. Real adopted children are consumed;
+the leader and an unrelated child remain waitable. The earlier cloud-host failure
+from absent procfs task children files is preserved; an empty fabricated snapshot
+does not satisfy the host gate. Successful earlier reaps are real effects even
+when a later operation returns an error.
+
+The fixed image is 193,432 bytes, SHA-256
+504dc756947c2d8f282864dd4bd9213dba6aa5fdb7d94f2a1d05462582d57045.
+The pinned native compiler executes the HIA emitter and the complete image must
+equal its independently assembled construction. The original proc reader has
+only two explicit checked-byte bridges; the complete child snapshot is unchanged.
+There is no runtime Rust/Python policy proxy, libc or dynamic loader.
+
+Registration is 537 kernels, 165 foundations and 941 HIA files. Existing Worker
+CI captures the complete reaper directory inside its always-retained observation
+artifact; no job limit, group or source guard is relaxed. This is finite cleanup
+operation parity, not full Worker command lifecycle, signals, installation,
+portable-target or Node acceptance. All nine whole-project gates remain open;
+26 original packages are retained and none is retired.
+
 ## 2026-12-09 original release root and initial authority ownership
 
 The [initial release owner](platform/pq_release_owner/README.md) ports the original

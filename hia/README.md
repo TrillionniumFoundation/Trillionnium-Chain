@@ -1,5 +1,30 @@
 # HIA native implementation
 
+## Native Worker descendant cleanup owner, 2026-12-09
+
+The [descendant reaper](platform/worker_descendant_reap/README.md) executes the
+complete original cleanup retry and scan operation. It reads actual procfs,
+retains the unreaped leader's identity, classifies adopted children, holds real
+pidfds and reaps only those children. Original deadline, rescan, errno typing,
+descriptor destruction and error precedence are retained. Its ordinary static
+ELF accepts only a leader PID and absolute deadline; it accepts no claimed proc
+data, child list or process-control capability.
+
+The complete four-method gate passed on Linux in 3.598 seconds: 24 freshly
+compiled original/native process scenarios, nine normal protocol controls and
+source/image/call-contract substitutions. Tests observe actual adopted-child
+reaping, a still-waitable leader and unrelated child, live-child timeouts,
+original proc-versus-pidfd error handling, descriptor closure and mapping release.
+The HIA-emitted 193,432-byte image equals the independent assembly construction
+and needs no runtime host business implementation, libc or dynamic loader.
+
+This registers one foundation and one HIA source: **537 kernels, 165 foundations
+and 941 HIA files**. The existing general-worker job retains all four methods
+and complete success/failure evidence under its unchanged 20-minute limit.
+Spawning, signal/pipe collection, complete Worker/Node integration and portable
+targets remain separate work. All nine project gates remain open and all 26
+original packages remain retained.
+
 ## Native release initial authority owners, 2026-12-09
 
 The [release initial owner](platform/pq_release_owner/README.md) implements root

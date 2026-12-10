@@ -1,3 +1,24 @@
+## 2026-12-09 — 完整原生 Worker 后代进程回收
+
+[原生 descendant reaper](../../hia/platform/worker_descendant_reap/README.md)
+接续完整 child snapshot，执行原始 retry／reap／完整扫描：真实 procfs 身份读取、
+保留 leader 的 WNOWAIT pin、收养子进程分类、实际 pidfd、二次身份检查及 waitid 回收。
+只接受 group PID 与原绝对 deadline，原始 proc 数字／std::io ESRCH 重试与 rustix
+pidfd／wait 错误保持区分，不接受调用者自报的 PID 列表、proc 内容或成功结果。
+
+最终冻结源码在真实 Linux 的完整四项测试 3.598 秒通过，包含 24 组新编译原实现／
+原生进程对照、9 项普通 ELF 协议控制及源码／机器码／入口替换拒绝。真实后代被回收，
+leader 和无关子进程仍可 wait；活进程 timeout、FD 关闭和结果 munmap 均有实测。
+云端缺失 task children 接口的先前失败保留，不以空 snapshot 代替成功。固定 ELF
+193432 字节，由固定 native HIA compiler 实际执行 emitter 生成，逐字等于独立 assembly；
+运行期无 Rust／Python 策略代理、libc 或动态加载器。
+
+新增 1 foundation／1 HIA 源，登记 537 kernels、165 foundations、941 HIA 文件。
+既有 general-worker 分区自动收录全部四项，完整成功／失败记录进入原 always 上传目录；
+32 CI 组、20 分钟 job 上限与原始测试约束保持不变。完整 spawn／signal／pipe 收集、
+Worker／Node 接入和跨平台仍待完成；26 原包保留、0 退役、9 全项目门继续 OPEN。
+本文件仍是唯一开发计划。
+
 ## 2026-12-09 — 原全工作区 feature 证据校验同步原生 ingress
 
 历史 CPU run 48056821167 的 x86-64 原始 Cargo build 实际成功，耗时 22 分 54 秒；
