@@ -1,0 +1,34 @@
+{
+  "archive": {
+    "bytes": 42740909,
+    "path": "/home/qq/trnm-hia-continuation-81b89/journal-publish-v5.tar.gz",
+    "sha256": "a9da5cd25f814692edd61391332cb785f11452b8e312a562a6404a4f046e3986"
+  },
+  "archive_members_independently_hashed": true,
+  "internal_hardlinks": 31011,
+  "logical_payload_bytes": 2721584386,
+  "manifest": {
+    "bytes": 7306989,
+    "path": "/home/qq/trnm-hia-continuation-81b89/journal-publish-v5.manifest.json",
+    "sha256": "eeaf72fc89b3e76fe1e2133ac7a8f34eccff2f4649e74c46eb322fd7f6903c17"
+  },
+  "members": 32559,
+  "old_full_payload_archives_included": false,
+  "regular_members": 1548,
+  "schema": "trnm.worker-journal-file-publish-receipt.v5",
+  "scope": {
+    "production_activation": false,
+    "runtime_host_business_proxy": false,
+    "runtime_host_language": false,
+    "rust_retired": false,
+    "whole_journal_native": false,
+    "whole_worker_native": false
+  },
+  "status": "PASS",
+  "summary": {
+    "bytes": 14602,
+    "path": "/home/qq/trnm-hia-continuation-81b89/journal-evidence-summary-v5.json",
+    "sha256": "d0deaa6dd1ce3cf4bac89f36f41b808e226684fd8b378ee860eae0691686794b"
+  },
+  "unique_payload_bytes": 136055929
+}

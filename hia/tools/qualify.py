@@ -113,6 +113,7 @@ def sources():
         "owned.map", "owned_exports.json", "rotation_linux_x64.inc",
         "source-pins.json", "pq_release_rotation.h")]
     paths += [ROOT / "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h"]
+    paths += [ROOT / "hia/platform/worker_journal_file/worker_journal_file.h"]
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]

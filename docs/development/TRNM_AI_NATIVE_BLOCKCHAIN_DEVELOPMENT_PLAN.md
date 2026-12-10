@@ -1,3 +1,28 @@
+## 2026-12-10 — Worker journal 完整文件与锁 owner
+
+[完整原始证据与失败记录](../../hia/qualification/worker-journal-file-20261210/README.md)
+实现原 `open_regular`、`try_lock`、`lock_for_io`、`check_named_file` 四个完整函数的
+Linux x86-64 HIA 原生 owner。真实文件描述符、复制的原始字节路径、statx 缓存及回退、
+所有权／链接检查、命名对象替换顺序、真实 flock 竞争与原 500 ms 单调时钟期限全部保留。
+固定 12288 字节 ELF 分离 8192 RX 与 4096 RW；真实固定 HIA 编译器生成并执行产物，
+运行时没有 Rust／Python journal 委托或成功占位实现。
+
+完整四方法实际通过：63 组原实现／原生调用场景、35 组普通进程控制、C11／C++17 调用方、
+8 项 emitter 控制与 23 项证据篡改拒绝，69 项来源前后逐字相同。普通入口匹配 Rust 标准 FD
+初始化、SIGPIPE、8192 字节输入缓冲、首次与后续 EINTR、EBADF、容量错误优先级及输出
+LineWriter 分段。关闭 stdout 后 journal 取得 FD 1 并被响应数据破坏的真实缺陷已修复；
+内核通知只用于真实错误／暂停，伪造成功响应会被拒绝。早期失败与旧 Python cache 拒绝记录
+按实际保留情况收录，未重新命名成通过。
+
+唯一完整证据归档 42740909 字节，32559 成员已独立逐一重算；不重复纳入两份旧完整归档。
+已有 general-worker 强制运行四方法并通过原 always-upload 路径保留完整证据；全局来源清单
+明确绑定公共 C header，原 20 分钟期限、工作流大小上限及必需分组不变。库存增加为
+537 kernels／170 native foundations／946 HIA 文件。
+
+本批覆盖上述四个 helper。完整 read／append／atomic replacement、持久化、Worker／Node
+接线、分配失败与 unwind、跨目标、hosted、激活与退役继续分别闭合。九项全项目门保持 OPEN，
+26 原包保留、0 退役；不据局部 owner 删除原整套。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Relay offline metadata 的完整原锁前置恢复
 
 [原85包失败、修复执行与最终验证](../../hia/qualification/relay-locked-fetch-20261210/README.md)

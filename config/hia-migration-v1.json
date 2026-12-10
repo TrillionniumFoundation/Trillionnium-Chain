@@ -9548,6 +9548,26 @@
         "hia/platform/worker_subreaper_shared/verification.py",
         "hia/tests/test_worker_subreaper_shared.py"
       ]
+    },
+    {
+      "id": "platform/worker-journal-file",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 callable HIA-emitted native file owner executes the complete original open_regular, try_lock, lock_for_io and check_named_file helper contracts, with real owned descriptors and copied paths, statx availability cache and fallback, regular-file/ownership/link checks, non-UTF8 paths, exact named-file error ordering, actual flock contention, the original500ms monotonic lock deadline and EINTR behavior. The fixed12288-byte static ELF separates8192RX and4096RW bytes and has no dynamic loader or runtime host business proxy. Qualification executes63 complete original/native scenarios,35 ordinary executable controls,C11/C++17 callers,eight native emitter calls and23 retained-evidence mutation refusals; all69 original/native source inputs are frozen and actual compiler,linker,Cargo,raw invocation and lifetime evidence is retained. Source provenance requires the exact repository preflight roster and linker arguments; correlated compiler-wire/object resealing refuses. Ordinary invalid boolean framing exits64. Normal process startup ignores SIGPIPE like the original Rust runtime, so a readerless stdout pipe returns transport exit71; callable signal policy is unchanged. Normal startup also preserves Rust standard-descriptor sanitization,8192-byte stdin buffering,first-read versus subsequent EINTR behavior,stdin EBADF EOF,capacity refusal priority and LineWriter prefix/suffix handling. Closed stdout cannot be reused to corrupt a writable journal; fabricated successful notification responses are rejected. Read_raw/read_locked,append/atomic replacement,durability,full journal/Worker/Node integration,allocation-failure/unwind equivalence,cross-target parity,activation and retirement remain incomplete.",
+      "sources": [
+        "hia/platform/worker_journal_file/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_file/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_file/build.py",
+        "hia/platform/worker_journal_file/contract.py",
+        "hia/platform/worker_journal_file/original.py",
+        "hia/platform/worker_journal_file/observe.py",
+        "hia/platform/worker_journal_file/qualify.py",
+        "hia/platform/worker_journal_file/verification.py",
+        "hia/platform/worker_journal_file/rust_reference.rs",
+        "hia/tests/test_worker_journal_file.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

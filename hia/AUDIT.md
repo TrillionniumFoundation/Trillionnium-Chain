@@ -1,5 +1,33 @@
 # Current HIA rewrite audit
 
+## 2026-12-10 complete Worker journal file and lock owner
+
+[The full retained evidence](qualification/worker-journal-file-20261210/README.md)
+qualifies the complete original open_regular, try_lock, lock_for_io and
+check_named_file contracts through real HIA compilation and actual filesystem
+operations. The four-method gate passes 63 paired callable scenarios, 35 ordinary
+process controls, C11/C++17 consumers, eight emitter controls and 23 evidence
+mutation refusals. All 69 captured source inputs remain unchanged. The 12,288-byte
+static ELF separates RX and RW pages and has no runtime host journal delegate.
+
+Ordinary startup now preserves Rust standard-descriptor reservation and SIGPIPE
+handling. Additional controls cover first/subsequent EINTR, stdin and stdout
+EBADF, directory stdin, oversized capacities and LineWriter prefix/suffix output.
+The actual closed-stdout regression previously let the journal reuse descriptor
+1 and overwrite itself with the protocol response. Its failed observations and
+the verified repair are retained, alongside earlier framing and evidence-reader
+failures. Source proofs require the complete preflight input roster and linker
+arguments; fabricated successful kernel-notification responses refuse.
+
+One 42,740,909-byte archive retains all final raw evidence and compact earlier
+failures. Independent readback hashes every regular member and internal hard-link
+target. The existing general-worker job retains these outputs without increasing
+its 20-minute deadline. Public-header source capture and workflow assignment are
+mandatory. Registered inventory is now 537 kernels, 170 foundations and 946 HIA
+files. Full journal read/write/durability, Worker/Node composition, allocation and
+unwind equivalence, cross-target and hosted acceptance remain open. All nine
+whole-project gates remain open; all 26 original packages remain retained.
+
 ## 2026-12-09 exact CI body extraction and repaired source closure
 
 [The extraction evidence](qualification/ci-helper-extraction-20261209/README.md)

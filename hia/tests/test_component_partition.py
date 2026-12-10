@@ -597,6 +597,27 @@ class ComponentPartitions(unittest.TestCase):
         self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-subreaper-shared", upload)
         self.assertNotIn("continue-on-error:", job)
 
+    def test_worker_journal_file_keeps_all_methods_and_complete_nested_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-worker:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        actual = [case.id() for case in part.flatten(unittest.defaultTestLoader.loadTestsFromName(
+            "hia.tests.test_worker_journal_file"))]
+        self.assertEqual(len(actual), 4)
+        for identifier in actual:
+            for plan in (part.source_plan(root), part.PQ_ROOT_PLAN, part.RUNTIME_MARGIN_PLAN):
+                self.assertEqual(part.group_for(identifier, plan), "general-worker")
+        binding = "HIA_WORKER_JOURNAL_FILE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-file"
+        self.assertEqual(text.count(binding), 1)
+        self.assertIn(binding, job)
+        upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("            ${{ runner.temp }}/hia-observations/\n", upload)
+        self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-journal-file", upload)
+        self.assertNotIn("continue-on-error:", job)
+
     def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
@@ -868,6 +889,7 @@ class ComponentPartitions(unittest.TestCase):
             "          HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap\n"
             "          HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain\n"
             "          HIA_WORKER_SUBREAPER_SHARED_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-subreaper-shared\n"
+            "          HIA_WORKER_JOURNAL_FILE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-file\n"
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"
@@ -2931,10 +2953,11 @@ class ComponentReadback(unittest.TestCase):
     def test_new_owner_source_and_test_bytes_are_mandatory(self):
         repository = Path(__file__).resolve().parents[2]
         paths = [path.relative_to(repository).as_posix()
-                 for owner in ("pq_release_rotation", "worker_subreaper_shared")
+                 for owner in ("pq_release_rotation", "worker_subreaper_shared", "worker_journal_file")
                  for path in (repository / "hia/platform" / owner).rglob("*")
                  if path.is_file() and "__pycache__" not in path.parts]
-        paths += ["hia/tests/test_pq_release_rotation.py", "hia/tests/test_worker_subreaper_shared.py"]
+        paths += ["hia/tests/test_pq_release_rotation.py", "hia/tests/test_worker_subreaper_shared.py",
+                  "hia/tests/test_worker_journal_file.py"]
         live = ci.qualify.sources()
         bindings = {name: hashlib.sha256((repository / name).read_bytes()).hexdigest() for name in paths}
         self.assertTrue(bindings)
