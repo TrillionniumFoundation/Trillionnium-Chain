@@ -1,0 +1,120 @@
+{
+  "schema": "trnm-default-alert-scope-review-v1",
+  "observed_at_utc": "2026-12-10T16:06:50.788575+00:00",
+  "platform_count": 48,
+  "unique_advisories": 38,
+  "unique_manifest_paths": 9,
+  "source_main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "source_candidate": "fc98aad550b2d562f5472cbbfe798156a8fabbe4",
+  "source_requirements": {
+    "main_git_blob": "6796d0737af36e1521d89f6937df288fe67167a1",
+    "candidate_git_blob": "b7022e8fc30bfff4cbd10edcefc460010c198a1b",
+    "main": {
+      "filelock": "4.2.4",
+      "transformers": "4.57.3"
+    },
+    "candidate_default": {
+      "filelock": "4.4.2",
+      "transformers": "4.57.3"
+    },
+    "separate_runtime527_profile_version": "pending_exact_metadata_read"
+  },
+  "packages": [
+    {
+      "package_key": "pip/filelock",
+      "alerts": 30,
+      "advisories": [
+        "GHSA-5qxg-3g64-7g62",
+        "GHSA-j77v-qg7h-37qr",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-fmp2-7mgr-gp5h",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-8gxc-gmm5-cjc4",
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-qhq2-c99f-cqjv",
+        "GHSA-c7vg-7rqj-fjhq",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-386w-3w6q-9c53",
+        "GHSA-69rv-9gxw-r2jh",
+        "GHSA-gvhc-qmqx-22pq",
+        "GHSA-jcf5-mpj4-xfg8"
+      ],
+      "manifests": [
+        "scripts/ci/model-runtime-cpu-requirements.txt"
+      ]
+    },
+    {
+      "package_key": "rust/rsa",
+      "alerts": 3,
+      "advisories": [
+        "GHSA-c38w-74pg-36hr"
+      ],
+      "manifests": [
+        "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_batch/Cargo.lock",
+        "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock"
+      ]
+    },
+    {
+      "package_key": "pip/transformers",
+      "alerts": 5,
+      "advisories": [
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w",
+        "GHSA-fgcw-684q-jj6r",
+        "GHSA-29pf-2h5f-8g72",
+        "GHSA-69w3-r845-3855"
+      ],
+      "manifests": [
+        "scripts/ci/model-runtime-cpu-requirements.txt"
+      ]
+    },
+    {
+      "package_key": "rust/ruint",
+      "alerts": 2,
+      "advisories": [
+        "GHSA-9fjq-45qv-pcm7"
+      ],
+      "manifests": [
+        "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock"
+      ]
+    },
+    {
+      "package_key": "rust/tracing-subscriber",
+      "alerts": 8,
+      "advisories": [
+        "GHSA-xwfj-jgwm-7wp5"
+      ],
+      "manifests": [
+        "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_batch/methods/guest/Cargo.lock",
+        "formal/pon-nakamoto-v1/w1_batch/Cargo.lock",
+        "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock"
+      ]
+    }
+  ],
+  "current_exploitability_proved": false,
+  "alerts_dismissed": 0,
+  "qualification_changed": false
+}

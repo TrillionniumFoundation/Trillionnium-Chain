@@ -1,4 +1,4 @@
-# 条件性 PoN credit 期望与尾界审阅
+# 条件性 PoN credit 期望、上尾与下尾审阅
 
 日期：2026-12-10，America/New_York。研究推导，不是执行验收；13项联合门、生产资格及量子工作资格均不变。
 
@@ -32,3 +32,17 @@ Pr[ΣY_i ≥ (1 + ε)n] ≤ exp[−ε²n / (2b(1 + ε/3))]。
 这个推进明确了比 Markov 更强的可用条件，但仍没有证明物理预算如何限制机会数、实际 hash 的条件均匀性、量子策略下的同类游戏、诚实网络交付以及真实接受的 credit。它不关闭 13 项联合门，也没有直接推出 common prefix。有限样本模拟不能替代这些前提。
 
 来源：Tropp, *Freedman's Inequality for Matrix Martingales* (2011)，其中 Theorem 1.1 回述标量 Freedman 界：[论文](https://arxiv.org/abs/1101.3039)、[期刊原文第 2 页](https://projecteuclid.org/journals/electronic-communications-in-probability/volume-16/issue-none/Freedmans-inequality-for-matrix-martingales/10.1214/ECP.v16-1624.pdf#page=2)。本轮 conditional_credit_tail_arithmetic.json（SHA-256 0a249d2ea08da58f39474b8911a1334ecc5f1b5344807a8cf11365b47b5dbb77）保存派生算术，明确不是共识实验或无条件安全证明。
+
+### 8.7 诚实生成信用的条件下尾与网络进度的区别
+
+同一条件模型还可给出另一侧的界。令 S_n=ΣY_i，N_n=Σ(μ_i−Y_i)=−M_n。由于 Y_i≥0 且 μ_i≤1，N 的单次正增量不超过 1；它的可预测二次变差仍为 V_n。对事先固定的 x>0、v≥0：
+
+Pr(存在 k：Σ_(i≤k)μ_i−S_k≥x 且 V_k≤v) ≤ exp[−x²/(2(v+x/3))]。
+
+这里正增量界可取 1，不必沿用上尾的 b。如果另有确定的 μ_i≥a，并取固定 n、0<ε<a，由 V_n≤nb 得：
+
+Pr[S_n≤(a−ε)n] ≤ exp[−ε²n/(2(b+ε/3))]。
+
+一般可用 a=1/2；如果还证明每次 p_i≤p_max，可用 a=max(1/2,1−p_max)。这些界讨论按模型生成的 credit。它们没有证明诚实节点在物理时间内拥有足够机会，也没有证明该 credit 能在截止前被传播、完整验证、接受并计入诚实分支。后一部分需要独立的网络调度、服务能力、过期规则和 native refinement 合同；缺失时不能把此式写成链增长或 common prefix 的证明。
+
+这是同一 Freedman 定理的下尾应用，原定理来源同上一节。本轮没有为增加“通过数”另造有限玩具实验；本节是有明确假设的代数推导，诚实进展与其余联合安全门仍 OPEN。
