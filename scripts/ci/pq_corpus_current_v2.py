@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "da7da058456282c2007114e12354341a700a145720557fc8398404c2076724b7"
-EXPECTED_CURRENT_BLOBS_SHA256 = "1cab61b24e6878be2ec536f8cae8a9bc419d7cb085722b47ab9c28c225d806e2"
+EXPECTED_MAP_SHA256 = "61280960973b99d8d12a7132797c03b0279c907e45098315713bddd2cc22d50d"
+EXPECTED_CURRENT_BLOBS_SHA256 = "7cd7812b824c44baac967d2feb8b719d5cef88c6e2cc98c6a0a43d56aeffcc0e"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -65,6 +65,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/ci/test_ci_contract.py",
     "scripts/ci/test_legacy_activation_tail_diagnostic.py",
     "scripts/ci/test_pq_authority_effect_register.py",
+    "scripts/ci/test_pq_chain_claim_guard.py",
+    "scripts/ci/test_pq_lifetime_current_v2.py",
     "scripts/ci/test_pq_proof_profile_binding.py",
     "scripts/ci/test_pq_root_dependency_register.py",
     "scripts/ci/test_run_from_zero_native.py",
@@ -83,6 +85,8 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
     "trillionnium/crates/trnm-data-availability/src/cell.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
@@ -136,18 +140,21 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
     "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",

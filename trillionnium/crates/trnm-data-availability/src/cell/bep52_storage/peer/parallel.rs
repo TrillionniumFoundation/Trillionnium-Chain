@@ -1,12 +1,14 @@
 //! Explicit bounded parallel data phase for independently pinned BEP52 chunks.
-//! Peer connection/metadata admission remains serial and bounded. Data frames
-//! then use nonblocking cursors under the single caller-owned session.
+//! Unix connect/handshake/metadata and data cursors share the original owner.
+//! Other platforms retain bounded serial setup and nonblocking data cursors.
 
 use std::collections::VecDeque;
 
 use super::*;
 use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 
+#[cfg(unix)]
+mod setup;
 mod staging;
 use staging::ChunkStaging;
 
@@ -101,8 +103,8 @@ impl ActivePeer {
             match self.initial_unchoke_deadline {
                 Some(deadline) => deadline,
                 None => {
-                    // Metadata admission for other peers is still serial.
-                    // Start this phase once it can actually be serviced,
+                    // The serial setup fallback must not start this phase
+                    // before it can actually be serviced,
                     // always within the unchanged owner deadline.
                     let deadline = session.request_deadline()?;
                     self.initial_unchoke_deadline = Some(deadline);
@@ -158,10 +160,20 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
     )?;
     let (mut missing, mut report) = prepare_fetch(store, binding, peers, session)?;
     let mut active = Vec::new();
+    #[cfg(unix)]
+    let mut pending = if missing.is_empty() {
+        Vec::new()
+    } else {
+        setup::admit(binding, peers, local_peer_id, session)?
+    };
+    #[cfg(not(unix))]
     if !missing.is_empty() {
         for peer in peers {
             if session.refused_peer(*peer) {
                 continue;
+            }
+            if !active.is_empty() && !session.has_connection_allowance() {
+                break;
             }
             session.connection()?;
             let connection = (|| {
@@ -187,12 +199,23 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             session.check(session.deadline())?;
         }
     }
-    let peak_active_peers = active.len();
+    let mut peak_active_peers = active.len();
     let mut peak_staged_payload_bytes = 0;
     let mut assigned = BTreeSet::new();
-    while !missing.is_empty() && !active.is_empty() {
+    while !missing.is_empty() {
         session.check(session.deadline())?;
         let mut progress = false;
+        #[cfg(unix)]
+        let setup_pending = {
+            progress |= setup::advance(&mut pending, &mut active, binding, session)?;
+            !pending.is_empty()
+        };
+        #[cfg(not(unix))]
+        let setup_pending = false;
+        peak_active_peers = peak_active_peers.max(active.len());
+        if active.is_empty() && !setup_pending {
+            break;
+        }
         let mut position = 0;
         while position < active.len() {
             let already_staged: usize = active
@@ -258,7 +281,11 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                     missing.contains(&chunk.sha256) && !peer.state.known_absent(index)
                 })
         });
-        if assigned.is_empty() && !active.iter().any(|peer| peer.state.choked) && !any_eligible {
+        if !setup_pending
+            && assigned.is_empty()
+            && !active.iter().any(|peer| peer.state.choked)
+            && !any_eligible
+        {
             break;
         }
         if !progress {
@@ -267,6 +294,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             std::thread::sleep(Duration::from_millis(1));
         }
     }
+    // Unneeded setup sockets are dropped with their already-spent costs.
+    // No worker or detached socket outlives the caller-owned operation.
+    #[cfg(unix)]
+    drop(pending);
     for peer in active {
         let _ = peer.stream.shutdown(Shutdown::Write);
     }

@@ -17780,3 +17780,42 @@ boundary is in `formal/pon-nakamoto-v1/UNIQUE_MAXIMUM_ACTION_CONTRACT_V1.md`.
 These are protocol controls, not semantic training, independent Evaluation
 or episode utility. All thirteen joint consensus obligations stay OPEN /
 HOLD_NO_GO.
+
+## 2026-12-09: restore current-source checks and compose bounded storage repairs
+
+Continue the retained-mixture candidate at `97fac0fd3fc37bc971be6341bfebd8cd4b070847`.
+The current lifetime map still named an older Cell export file, and the root,
+hash-use and joint-consensus maps still named the Node library before its
+104-byte `process_cpu_ceiling` export. Review those exact deltas before updating
+the current correspondences. Establish a successful unchanged baseline in both
+current lifetime and chain-claim test fixtures before exercising refusals, so a
+pre-existing source mismatch cannot make unrelated negative controls pass.
+Preserve every frozen V1 input, qualification flag and uninstantiated bound.
+The aggregate corpus also retains the existing signed-head inventory additions;
+its earlier inventory pin had not followed their inclusion in this candidate.
+
+Add explicit storage-V2 DHT query and iterative-lookup entrypoints over the
+same private pinned-binding implementation as V1. Full 32-byte swarm pins,
+endpoint admission, bounded transaction identities and the original mutable
+session remain intact across UDP discovery and subsequent TCP acquisition.
+Discovery returns hints; it grants neither peer identity nor content authority.
+Seven new controls include a two-hop lookup followed by a real cold acquisition
+of original 64 KiB chunks, wrong-swarm refusal, shared replay/accounting and
+nonrefundable connection/cancellation boundaries. The original V1 APIs remain.
+
+Compose the Unix nonblocking setup cursors retained in
+`1461a5cb87070e791ec1ea979a3cafa946a56c14` with this candidate's later choke fixes.
+Connection readiness, handshake and metadata stages are polled with already
+admitted suppliers under one owner. Keep the delayed initial-unchoke start and
+the separate choke episode while the last piece is pending. Non-Unix retains
+the original bounded serial setup. Both sets of original controls remain;
+metadata delay no longer blocks a ready Unix supplier before its request limit.
+Synchronous hash/SQLite work and complete service-wide fairness remain outside
+this local scheduling result.
+
+The [audit and native verification record](../../evidence/system-audit-20261209-a04f/README.md)
+separates original-source failures, repaired-source tests, fixture-materialization
+errors and historical evidence reanalysis. No test count or source fingerprint
+qualifies permissionless utility, global data availability, default Hepta use,
+whole-chain post-quantum security, or a production release. All thirteen joint
+consensus obligations stay OPEN / HOLD_NO_GO; no activation or settlement changes.

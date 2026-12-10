@@ -311,14 +311,7 @@ fn connect_peer(
     let metadata_id = loop {
         let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
         if body.starts_with(&[20, 0]) {
-            let (id, size) = parse_extension_handshake(&body[2..])?;
-            require(
-                size == Some(binding.info_bytes().len() as u64),
-                "BEP52 storage metadata size pin",
-            )?;
-            break id.ok_or(CellErrorV1::Invalid(
-                "BEP52 storage metadata extension absent",
-            ))?;
+            break storage_metadata_extension(binding, &body[2..])?;
         }
         state.control(&body)?;
     };
@@ -331,31 +324,52 @@ fn connect_peer(
     loop {
         let body = session.read_frame(&mut stream, deadline, false)?.unwrap();
         if body.starts_with(&[20, OUR_METADATA_ID]) {
-            let (kind, piece, size, metadata) = parse_metadata_body(&body[2..])?;
-            if kind > 2 {
-                continue;
+            if verify_storage_metadata(binding, &body[2..])? {
+                break;
             }
-            require(
-                piece == 0 && kind == 1,
-                "BEP52 storage metadata correlation/refusal",
-            )?;
-            require(
-                size == Some(binding.info_bytes().len() as u64)
-                    && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
-                "BEP52 storage metadata total size",
-            )?;
-            require(
-                <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
-                "BEP52 storage full metadata infohash",
-            )?;
-            binding.verify_info_bytes(metadata)?;
-            break;
+            continue;
         }
         state.control(&body)?;
     }
     let deadline = session.request_deadline()?;
     session.send_frame(&mut stream, &[2], deadline)?;
     Ok((stream, state))
+}
+
+fn storage_metadata_extension(
+    binding: &CellBep52StorageBindingV2,
+    body: &[u8],
+) -> CellResultV1<u8> {
+    let (id, size) = parse_extension_handshake(body)?;
+    require(
+        size == Some(binding.info_bytes().len() as u64),
+        "BEP52 storage metadata size pin",
+    )?;
+    id.ok_or(CellErrorV1::Invalid(
+        "BEP52 storage metadata extension absent",
+    ))
+}
+
+fn verify_storage_metadata(binding: &CellBep52StorageBindingV2, body: &[u8]) -> CellResultV1<bool> {
+    let (kind, piece, size, metadata) = parse_metadata_body(body)?;
+    if kind > 2 {
+        return Ok(false);
+    }
+    require(
+        piece == 0 && kind == 1,
+        "BEP52 storage metadata correlation/refusal",
+    )?;
+    require(
+        size == Some(binding.info_bytes().len() as u64)
+            && metadata.len() <= MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+        "BEP52 storage metadata total size",
+    )?;
+    require(
+        <CellDigestV1>::from(Sha256::digest(metadata)) == binding.info_hash(),
+        "BEP52 storage full metadata infohash",
+    )?;
+    binding.verify_info_bytes(metadata)?;
+    Ok(true)
 }
 
 /// Actual complete source readback, followed by bounded one-chunk serving.
@@ -698,6 +712,13 @@ fn receive_handshake(
 ) -> CellResultV1<()> {
     let mut bytes = [0; 68];
     session.read_exact(stream, &mut bytes, deadline, false)?;
+    verify_storage_handshake(binding, &bytes)
+}
+
+fn verify_storage_handshake(
+    binding: &CellBep52StorageBindingV2,
+    bytes: &[u8; 68],
+) -> CellResultV1<()> {
     require(
         bytes[0] == 19 && &bytes[1..20] == b"BitTorrent protocol",
         "BEP52 storage protocol handshake",
