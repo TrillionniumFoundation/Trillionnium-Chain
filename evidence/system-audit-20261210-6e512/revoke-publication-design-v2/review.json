@@ -1,0 +1,26 @@
+{
+  "schema": "trnm-revoke-publication-design-review-v2",
+  "base_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "document": "evidence/system-audit-20261209-a04f/phase7/hepta-source-native/REVOKE_CURRENT_OWNER_MAP_ZH.md",
+  "before_sha256": "5de86e5d96e42f2b133163786adb6c44f1c8df83876c363c473a885b0c55370e",
+  "after_sha256": "60b3eb0e8ad9d9786cf0b80cf54c54613d2d48c7f27d6575cde87dd41f89c13a",
+  "new_bytes": 21967,
+  "implementation_count": 0,
+  "native_protocol_acceptance_count": 0,
+  "acceptance_contracts_defined": 24,
+  "recovery_boundaries_defined": 12,
+  "qualification_changed": false,
+  "production_activation": false,
+  "old_unpublished_patch_recovered": false,
+  "superseded_design_order": "head-visible-before-independent-floor",
+  "new_design_dependency": "authenticated independent reservation and atomic committed-anchor/floor/frontier/operation-history owner",
+  "reviewed_at_utc": "2026-12-10T15:12:01.538449+00:00",
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  }
+}

@@ -1,6 +1,11 @@
 # Revoke → CURRENT：真实 owner、格式与数据关系的最小变更设计
 
 状态：**静态源码映射与下一实现合同；尚未实现、尚未通过原生撤回发布验收。**
+
+2026-12-10 续审：从已发布 948770dc 的原文重新制作协议修订，原文 SHA-256
+5de86e5d96e42f2b133163786adb6c44f1c8df83876c363c473a885b0c55370e。
+本修订加入独立预留与 anchor/floor/history 原子提交前提，替代旧的 head 先可见顺序；
+它不是执行环境重置前未提交补丁的字节恢复，也不声称新协议已经实现。
 本设计不写 Hepta 源码、不修改默认产品配置，不产生 FinalUse、激活、释放或抗量子资格。
 固定参考 Hepta `7b19b2269f57776d464d0f5364dd601a2765ba2b`；下文行号均指该 commit。
 源码链接见末节。
@@ -46,72 +51,160 @@
 | `selection.rs:280–329,395–409`；`pinned.rs:274–294` | 实际选择/加载读 current eligibility | 继续接受现有 verified registry view；实际相关 artifact Revoke 后重新读取必须拒绝，不能凭旧 token 回退 |
 | 上游 host / 真正 effect owner | 源 notice 认证、独立持久 floor、FinalUse recipient fence | 这是外部真实 owner 依赖，不能用组件内 bool、caller digest 或同目录备份文件代替 |
 
-## 最小协议类型，不改旧 schema
+## 新事务身份：消除循环摘要，保留旧 schema
 
-第一阶段可以限定为 `ArtifactRevocationPublicationV2`，接受经过 host 认证且指向精确 artifact
-身份的撤回事实。它只证明这些显式目标的撤回发布，不声称 dataset 全覆盖。新 cause 是枚举，区分
-显式 artifact notice 与完整 dataset withdrawal；二者的权限和证据不能共用模糊布尔值。
+状态仍为设计，新增协议实现/原生验收数为 **0**。本节替代初稿中
+“先使 head 成为 CURRENT、再单独推进 floor”的顺序；这种两阶段独立写入
+不能作为完整抗回滚发布的论证。以下依赖真实独立持久 authority，不由组件内布尔值代替。
 
-新 intent 应绑定：固定 namespace/version、operation ID、registry ID、withdrawal scope、
-storage binding、原 CURRENT head、原 withdrawal head、原持久 floor、源 notice digest、
-认证规则/trust digest、独立 evaluator、确切目标 ID/manifest digest/generation 集合、
-完整 successor head 与 signed head/witness 身份、原 writer lease digest。StableId、目标数、
-proof/notice 大小、编码长度和扫描量都需固定界限及 checked arithmetic。
+第一阶段仅允许经过认证的显式 artifact 撤回，使用独立
+`ArtifactRevocationPublicationV2` namespace。dataset 全闭包另立 profile；
+权限、来源和覆盖条件不可合并为一个未验证的 bool。V1 Register 的签名域、字节、
+phase 数值和 PFT 合同不变。新 profile 的 Register 与 Revoke 必须共享同一新提交顺序；
+不能让旧 Register 旁路新的 authority。
 
-数据来源权限需要一个实在的 verifier/已认证 host 输入。现有 withdrawal notice 的
-credential/key **digest 字段本身不是认证**，现有 producer writer lease 也不能自动赋予
-撤回任意其他 producer 工件的权限。新的可信输入须由真实 host 安装、可审计、与请求字段分离。
-仍保留 evaluator 与目标 producer 的独立性检查。当前 Ed25519 链路仍是经典密码学。
+承诺按下面的有向顺序构造，禁止相互包含自身的 digest：
 
-新 checkpoint 使用独立魔数，建议 `HEPTA-ARTIFACT-REVOCATION-CHECKPOINT-V2`。统一内部 decoder
-可返回 `RegisterV1` 或 `RevokeV2` 两种枚举；未知魔数、未知 phase、缺项和多义编码拒绝。
-不能把 `DatasetRevocationSummary` 填入旧 `ArtifactPublicationReceiptV1` 的 admission 字段。
-不同类型的 intent/state digest 必须用新域分离。
+1. canonical RequestCore 绑定 namespace/version、operation ID、registry/scope/storage、
+   exact expected committed anchor、原 floor/withdrawal 前沿、认证后的 notice 内容与签发者、
+   trust-rule identity、独立 evaluator、原 lease 和有界排序目标集合。
+   目标包含 artifact ID、manifest digest、generation；dataset profile 另绑定覆盖索引 root。
+2. request_digest = H(new request domain || RequestCore)。目标事件 ID 从新 event domain、
+   request_digest、目标序号及目标身份派生；事件不包含 successor digest。
+3. 用这些事件追加不可变原历史前缀，生成 canonical successor snapshot；计算完整 snapshot 摘要。
+4. witness 绑定 request_digest、原 anchor、snapshot 摘要、scope、epoch、generation、
+   来源/规则与授权 signer；再生成 signed head。head 与 witness 的格式不得互相引用对方的最终签名。
+   如果既有 head 格式有不同依赖顺序，必须先给出无环编码合同再实现。
+5. CommitIntent 绑定 request_digest、reservation token、snapshot、witness、head 的最终身份、
+   新 floor 和 operation terminal digest。它不进入上述已固定事件或 snapshot。
+   receipt 再绑定 authority 提交结果；receipt 的自身 digest 不能成为它自己的输入。
 
-事务 ID 的冲突策略也需统一。可保持 owner 内 raw operation ID 唯一，Register/Revoke 不得复用
-一个 ID；存储路径再使用类型 namespace 防止编码碰撞。相同 ID 与全部绑定相同只返回原 terminal
-receipt；相同 ID 但 notice、目标、前驱、签名/规则身份变化必须冲突，不新开另一事务。
+operation ID 在实际 owner 内跨 Register/Revoke 唯一。相同 ID/相同 RequestCore 只调和原事务；
+相同 ID/不同输入明确冲突。不能通过改 request type 或换 lease 把旧未完成操作重开成新操作。
+所有编码、目标数、图节点/边、notice/proof 字节及恢复扫描均需有界与 checked arithmetic。
 
-## 正常状态机与物理发布顺序
+## 独立 authority、预留与唯一提交点
 
-1. 在实际 writer fence 下重读 CURRENT 与独立 floor，认证源 notice、权限、scope、时间和
-   当前 lease，校验 exact expected head。纯 preview 先生成完整 Revoke-only successor，
-   逐项检验目标与每个新事件，拒绝夹带 Register、改变历史前缀或缺失闭包。无效请求不留下 Prepared。
-2. 创建新类型 Prepared checkpoint，绑定全部输入。源 notice 和目标证明要有真实 durable
-   receipt；dataset 类型同时持久保存并重读对应 withdrawal snapshot。原始操作身份持久保留。
-3. 写新的 immutable registry snapshot，完整读回验证字节、长度、file digest、records、
-   before/after head 和 binding，再持久保存 RegistryDurable checkpoint。
-4. 校验新 signed witness 的 registry/scope/binding、前驱、代数、epoch、signer、时间；
-   写 witness 并 sync，写 immutable signed head 并 sync。重新调用实际共享 reader，得到该精确
-   successor registry，且目标 `is_eligible` 为 false。这是真正 CURRENT 可见性边界；ACK 更晚。
-5. 在真实外部独立 rollback domain 中前进 floor，并取得其持久 receipt；这里不能用同 root 内
-   一个可随备份一起回滚的新 JSON 文件宣称独立持久性。完成新的 Witness/FloorDurable checkpoint
-   与最终 ACK 后，服务内存 registry/frontier 才对应这个已完成结果。
+定义 authority 的已提交状态 C 为
+(registry binding, generation, committed head, monotonic floor, withdrawal frontier,
+operation-history revision, capability profile)。它处于独立回退域，提供真实认证读、
+exact-previous CAS 和持久事务；这里没有假设它已由当前源码实现。
 
-如果新数据集 notice 只命中已撤回项，不能创建 `head == predecessor_head` 的假后继；当前 head
-链遍历依赖严格前进，这会破坏语义。应返回明确的已生效证据/原 receipt，保持 CURRENT 不变，
-并给这一无新增事件分支独立的 operation 终态和 source coverage 合同。
+authority 至少有两类持久记录：
 
-步骤 4 的 head 一旦成为可见事实，就不可因步骤 5 失败撤销或恢复旧 head。故 prepared、
-snapshot、witness、head、floor、ACK 每一个持久边界都需要 exact-byte 恢复与 uncertain 状态；
-新请求应被 pending fence 拒绝，直到原操作恢复完成。这里需要对真实文件系统的
-create-only、file sync 和 directory sync 做工程验证；SQLite 模型或连接 reopen 不能替代它。
+- Reservation：以 exact C、request_digest、operation ID、原 writer fence 和唯一 token
+  预留后继位置；同一 registry 同时最多一个有效未完成事务。
+- Commit：在一次原子持久事务中更新 committed anchor、floor、withdrawal frontier
+  与 operation terminal history，并消费 reservation。相同 token/相同内容的重试返回同一结果。
 
-## 版本兼容和恢复，不能只改发布侧
+**只有 Commit 的线性化点改变 V2 CURRENT。** 目录中新 snapshot/witness/head 的出现、
+checkpoint 的 Prepared、notice 已验证、或者 writer 返回成功，都不能单独产生 CURRENT 权威。
+V2 reader 先获得认证的 committed anchor，再核对其指定的不可变链、snapshot 和证明材料；
+它不能扫描“最大的可见 head”并自行提升权限。
 
-原 V1 reader 只接受一种 13 行 checkpoint（`owner_host.rs:1146–1170`）。因此新 `.checkpoint`
-魔数会使旧二进制明确拒绝，这是可以设计的安全迁移边界；不能为兼容而令旧 writer 静默忽略新的
-pending Revoke。先部署同时认识两种 codec 的 reader/host/service，再在显式新 profile 中允许
-Revoke。旧 Register 的字节、签名域、模式 marker 和恢复行为全部保持不变。
+如果外部 floor owner 只能单独写整数、不能把 anchor 与 operation history 原子绑定，本设计的
+前提没有满足。不得用同目录 JSON、普通备份文件、或假定所有机器时钟相同来替代该能力。
+独立 owner 的服务可用性与安全性也必须进入系统总假设和生命周期预算。
 
-如选择不同文件扩展名或目录，旧 V1 扫描会跳过新记录，必须另有旧二进制也会拒绝的持久能力边界；
-否则“新撤回已 Prepared，但旧 writer 未发现”这个兼容问题依旧存在。不能用新目录来绕开恢复扫描。
-默认产品不应因为库中新增 API 就自动采用新 profile。
+## 发布顺序与条件性不变量
 
-恢复扫描要合并所有类型并验证 phase 连续、原 intent/lease 不变，禁止凭新 lease 覆写原 Prepared。
-HEAD 可见、floor 未完成时只能精确完成原操作；terminal replay 是读 receipt，不能再次写 Revoke。
-所有匹配当前 head 的 checkpoint 必须一致，不能选择“第一个看起来能用”的 receipt。
-既有历史 ACK 可以在时间过期后作为历史证据返回，但永不重新成为当前使用许可。
+在实际单 writer fence 下：
+
+1. 重读 C 和当前 lease，认证源 notice 与撤回权限，校验 scope、时间、evaluator 独立性和 exact
+   predecessor；纯 preview 完整校验有界目标/事件闭包。无效请求不获得 reservation。
+2. authority CAS 创建 reservation，取得持久 receipt；本地记录新 namespace 的 Prepared。
+   如响应不确定，按同一 operation ID/request_digest 查询原 reservation，禁止盲目重发或换 key。
+3. 将已认证 notice、目标证明、必要 withdrawal snapshot 及新 registry snapshot 写入不可变对象，
+   完成文件和目录同步，并完整读回字节、长度、摘要、绑定及事件前缀；记录 RegistryDurable。
+4. 写 witness 和 signed head，同步并用共享解码/验证逻辑重读；这些对象此时只是 prepared objects。
+   可以验证目标在 proposed registry 中失去资格，不能把 proposed view 当作已授权 CURRENT。
+5. 向独立 authority 提交精确 CommitIntent。authority 校验 reservation 与原 C、原 lease/fence 的
+   适用语义、所有必需证明身份和单调约束，原子提交 anchor/floor/frontier/history。
+   若证明对象位于另一存储域，必须声明其持久可用性假设；CAS 成功不自动证明远端字节永远可取。
+6. reader 从 authority 读回确切新 C，沿原路径验证 committed snapshot，服务更新内存状态，
+   持久保存提交 receipt 后才返回成功 ACK。ACK 丢失只影响请求者知识，不回退已提交 C。
+
+条件性证明只在上述 authority、不可变字节验证、唯一 writer 及 reader 假设下成立：
+未 Commit 的对象不能被 V2 reader 采用；每次 Commit 的 exact-predecessor CAS 产生唯一后继；
+head/floor/history 同一事务前进；历史 operation 不能被重组或重复消息重新执行。
+这是状态机不变量的推导，尚未证明实际文件系统、服务和独立 authority 满足这些前提。
+
+预留后无新增 Revoke 事件的幂等分支也必须有独立终态。不得伪造
+head == predecessor_head 的新链节点。authority 可在同一 committed anchor 上记录
+“已生效”的幂等 operation terminal，但新 notice 的认证与覆盖证据仍需记录。
+这类终态是否使 frontier 前进，必须由对应 profile 明确定义，不能悄悄复用旧成功 receipt。
+
+## 恢复边界与旧版本迁移
+
+| 中断边界 | 必须保留 / 恢复的事实 |
+|---|---|
+| 1. 纯验证之前或期间 | 没有 authority reservation；无 CURRENT/效果变化 |
+| 2. reservation 请求发出、响应未知 | 查询原 operation/token；Unknown 不能当作失败后重新执行 |
+| 3. reservation 成功、本地 Prepared 未落盘 | authority 仍能找回原事务；旧 writer 被能力边界挡住 |
+| 4. Prepared 完成、notice/withdrawal 记录未完成 | 重读同一来源身份；不能换 notice 或扩大目标 |
+| 5. snapshot 创建中 | 不完整文件没有 authority；create-only 与同步语义需真实验证 |
+| 6. snapshot 完成、RegistryDurable 不确定 | 完整字节读回后调和同一 phase，禁止凭路径存在判定成功 |
+| 7. witness 创建中 | 原签名、scope、epoch 与 request 必须一致 |
+| 8. signed head 已写、尚未 Commit | 仍是非权威对象；不得被新 reader 扫描成 CURRENT |
+| 9. Commit 请求发出、响应未知 | 查询 authority 同 token 的确定提交状态；不回退、不新开事务 |
+| 10. authority Commit 成功、本地 checkpoint 未完成 | 从 committed C 恢复原 terminal；旧本地快照不能降级 floor |
+| 11. receipt 已持久、ACK 未送达 | 返回同一 receipt；不再次追加 Revoke 或再次产生外部效果 |
+| 12. ACK 后重启、旧备份恢复或后续 Register | 认证新 C、保持单调历史；当前许可须重新检查 |
+
+abort 也必须由同一 authority 裁决且保留不可变操作历史。已经 Commit 的事务永不可 abort；
+未知状态不能猜成未提交。未 Commit 的孤立对象可按保管规则回收，但不能借 GC 改写历史证据。
+安全可停止不意味着能够自动解除所有永久 pending，恢复服务的活性是另一个待验收合同。
+
+旧 V1 reader 只认识旧 checkpoint，旧 writer 也可能跳过新目录。因此迁移应有实际 host 强制的、
+不可被旧程序忽略的 capability/profile 边界：先安装认识新 reader/decoder/recovery 的 host，
+确认所有写入口受同一 authority 管束，再显式启用新 profile。无法保证这一点时停止迁移。
+把新记录放另一个扩展名让旧扫描看不到，不是兼容方案。
+
+恢复扫描必须覆盖新旧两类记录，核对每个匹配 head 的 receipt 一致性、原 intent/lease、
+phase 连续和 pending fence。历史成功 receipt 只能说明当时结果，不能自动成为新的当前使用许可。
+
+## 最终使用仍是独立事务边界
+
+FinalUse 必须由真正的效果接收者落实。它至少绑定 exact committed anchor/withdrawal revision、
+artifact root、scope、目标执行者、资源预算、operation ID、有效期与不可伪造的当前授权。
+在效果开始的线性化点，它与撤回共享权威顺序；旧 token 的本地二次检查不足以建立这种顺序。
+
+协议必须分别定义“撤回提交前已开始的效果”“尚未获准开始的效果”与“已开始但完成未知”。
+dispatch ACK 不能冒充效果完成；完成未知时按原身份调和，不能再执行一次。
+允许已经开始的长任务继续、合作取消或必须停止，是上层合同选择，必须在授权前明确，
+不能在错误后由不同节点各自猜测。链重组不得回退真实效果历史。
+
+## 24 项实施验收合同（本轮尚未执行）
+
+以下是有限设计验收，不是已经通过的测试列表：
+
+| ID | 验收要求 |
+|---|---|
+| R01 | 新 namespace、canonical codec、版本和长度界限明确；旧 V1 字节保持 |
+| R02 | request→event→snapshot→witness/head→intent→receipt 的摘要依赖无环 |
+| R03 | 权限来自真实 host verifier，不接受 caller 自报 credential digest 作为认证 |
+| R04 | exact artifact ID/manifest/generation 与 evaluator/producer 独立性 |
+| R05 | 实际 authority 的 exact-previous CAS，不能靠只读后普通覆盖模拟 |
+| R06 | Register/Revoke 共用 reservation 和 operation 冲突域 |
+| R07 | 同请求重放返回原事务；不同输入同 ID 不改变原历史 |
+| R08 | notice 和 withdrawal 输入持久化与读回身份一致 |
+| R09 | snapshot 原历史前缀、全目标事件和有限闭包完整 |
+| R10 | witness/head 的 scope、epoch、前驱、签名和来源绑定完整 |
+| R11 | 磁盘 prepared head 不改变 V2 CURRENT |
+| R12 | anchor/floor/frontier/history 的真实原子持久 Commit |
+| R13 | Commit 响应未知时查询原 token，不重新申请或重执行 |
+| R14 | 提交成功后本地缺 checkpoint 仍能恢复同一 terminal |
+| R15 | 旧本地备份不能降级真实 authority 或恢复已撤回使用权 |
+| R16 | 多个匹配 receipt 一致性检查，不能选第一个可解析结果 |
+| R17 | 无新增事件幂等分支不创建自前驱链节点 |
+| R18 | 真实正常关闭/重开覆盖上述全部持久边界 |
+| R19 | 目标文件系统 file/directory sync 与进程中断另立证据；不冒充断电证明 |
+| R20 | 旧 writer/reader 的能力边界由实际 host 实施 |
+| R21 | V2 canonical provenance 和多父图与 CURRENT 同版本持久绑定 |
+| R22 | 旧数据覆盖迁移明确 missing，不能把查不到当作无依赖 |
+| R23 | 真实效果接收者执行共享顺序下的 FinalUse，并保留 once-only 历史 |
+| R24 | dispatch、effect complete、unknown 分别记录；源、资源和外部 owner 失败保留 |
+
 
 ## Dataset 闭包的后续必要增量
 
