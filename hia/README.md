@@ -1,5 +1,40 @@
 # HIA native implementation
 
+## Native release acceptance and current authorization, 2026-12-09
+
+The [release transition owner](platform/pq_release_transition/README.md) now
+executes complete original public acceptance and current-authorization checks
+from an independently pinned root. It owns the current checkpoint, role versions,
+publication metadata, content history, event count and time floor. Complete
+signer preflight precedes actual native PQ verification, and every supplied
+signature must verify. Returned refusals preserve the entire authority state;
+successful verified results retain independent storage after inputs are released.
+
+The final four-method gate passed in **492.968 seconds**. It compares **8,309**
+fresh original/native observations, including 8,205 real accepted transitions,
+82 refusals and 18 current checks. Actual signed transitions naturally reach
+4,096 distinct history entries and 8,192 accepted events. All 67 original release
+tests pass; the separately source-bound original crypto prerequisite retains its
+343 tests and two doctests. Eleven ordinary C/C++/lifetime/concurrency groups,
+ten emitter controls and 24 actual evidence-omission/mutation controls pass.
+
+The reader independently reconstructs the original compilation/test/library
+records and all three native build layers, eight units, 27 compiler invocations
+and 29 stages. An earlier successful execution had incomplete proof-reader
+checks; that evidence remains separate and was followed by the complete fresh
+qualification. Publication verification then found three empty transport locks
+in that snapshot; the unchanged full gate was repeated on clean source, binding
+all 270 publishable inputs. The [review evidence](qualification/pq-release-transition-20261209/README.md)
+keeps these observations distinct. The fixed 1,089,976-byte shared image has 94 exports and explicitly
+uses the system loader and libc allocation/copy/free.
+
+Registration is **537 kernels, 166 foundations and 942 HIA sources**. The existing
+ML-DSA job includes every method and retains the whole transition directory in
+its existing release-owner artifact. Root rotation, recovery, bundle callback
+composition, durable publication, allocation-failure equivalence, constant-time
+qualification and Node installation remain open. All nine project gates remain
+open; 26 original packages remain retained and none is retired.
+
 ## Native Worker descendant cleanup owner, 2026-12-09
 
 The [descendant reaper](platform/worker_descendant_reap/README.md) executes the

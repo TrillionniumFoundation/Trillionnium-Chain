@@ -1,3 +1,38 @@
+## 2026-12-09 — 原生 release 接受、完整历史与 current 授权
+
+[原生发布状态 owner](../../hia/platform/pq_release_transition/README.md)从真实独立
+pin 的 root 启动，完整执行原公开 accept 与 check_current：实际 signer preflight、
+全部签名的原生 PQ 验证、原错误优先级、checkpoint／版本／当前内容／完整历史／
+time floor 的连续状态转移。任何返回拒绝保持整个 authority 分配区不变，成功结果
+独立拥有 storage，输入或 authority 释放后仍可观察。
+
+最终 v3 完整四项测试 492.968 秒通过；8,309 条原始公开实现／原生对照包括 8,205
+次真实接受、82 次拒绝及 18 次 current 检查。真实签名自然累积 4,096 个不同历史对，
+拒绝下一项新内容，再真实续期 4,096 次达到原 8,192 次事件上限，未注入私有状态。
+原 release 全部 67 测试 54.504 秒通过，fresh public observer 6.925 秒执行全部对照。
+既有原 crypto 343 测试／2 doctests 仅在严格核验当前相关源码、完整执行记录和产物后
+复用，不记为又一次执行。11 组普通 ABI／C／C++／生命周期／并发／loader 控制、
+10 项真实 emitter 控制及 24 项实际证据删改拒绝全部通过。
+
+v1 的实际执行虽通过，独立审查发现 reader 可被遗漏的原始或 native 构建记录绕过。
+v1 保持原样；现 reader 独立重建原 13 阶段、67 测试 roster、实际选中库与完整 crypto
+前提，以及 native 3 层／8 units／27 compiler invocations／29 stages、原始 symbols 和
+loader 依赖。删除 observer／库／compiler stream、空 stage、重复 invocation、换绑
+image 等 24 个真实 mutation 全拒绝；修复后全流程重新执行为 v2，未重绑旧报告。
+
+提交前独立核对发现 v2 的源码快照还含三个 0 字节传输锁文件。保留 v2 原始证据，
+确认锁无活动持有者并单独保存后，仅移除这三个自有过程文件；未修改源码或 reader。
+干净源码上的完整 v3 再次通过，270 个实际输入逐字对应本次提交。
+[原始报告与复核子集](../../hia/qualification/pq-release-transition-20261209/README.md)
+明确保留前两轮观察及当前原始日志的范围。
+
+固定 DSO 1089976 字节、94 exports，HIA 实际生成的 12672 字节 owner object 与独立
+assembly 对象逐字相同；系统 loader 与 libc 分配／复制／释放依赖明确保留。
+登记 537 kernels、166 foundations、942 HIA 文件；四项全部进入既有 ML-DSA 分区，
+完整证据放入原 always 上传目录，32 组与各 20 分钟 job 限制不变，hosted 全 job 仍待
+实际完成。Rotation／recovery／bundle callback／持久化／分配失败等价／constant-time／
+Node 接入仍待完成，26 原包保留、0 退役、九项全项目门仍 OPEN。本文件仍是唯一计划。
+
 ## 2026-12-09 — 完整原生 Worker 后代进程回收
 
 [原生 descendant reaper](../../hia/platform/worker_descendant_reap/README.md)

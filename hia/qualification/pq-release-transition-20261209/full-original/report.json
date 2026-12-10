@@ -1,0 +1,4572 @@
+{
+  "actual_rust_tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustdoc": {
+      "bytes": 13303096,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "sha256": "e5144902aed6cf94280eae3ad7708da5bdd3819b5281728af432d0e70231439c"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    }
+  },
+  "actual_rust_tools_after": {
+    "cargo": {
+      "bytes": 42185192,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustdoc": {
+      "bytes": 13303096,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "sha256": "e5144902aed6cf94280eae3ad7708da5bdd3819b5281728af432d0e70231439c"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    }
+  },
+  "adapter_graph": [
+    {
+      "bytes": 531422,
+      "features": [
+        "alloc",
+        "default"
+      ],
+      "name": "zeroize",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1",
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libzeroize-9917054cf4892abb.rlib",
+      "retained": "dependencies/libzeroize-9917054cf4892abb.rlib",
+      "sha256": "09ee33d38d291a57a84cb600befd58dc25247f9887a4e4be137e58f745d59cd1"
+    },
+    {
+      "bytes": 397050,
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "name": "hex",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3",
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rlib",
+      "retained": "dependencies/libhex-1558f6adc06e3fa8.rlib",
+      "sha256": "fd8b804b48898145d96da117ba68872d08ecc0afad2822c9ba95d9a6fd45ea5b"
+    },
+    {
+      "bytes": 4453508,
+      "features": [
+        "default",
+        "std"
+      ],
+      "name": "serde_json",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rlib",
+      "retained": "dependencies/libserde_json-a91b3599af627e6f.rlib",
+      "sha256": "9326bc8cd0ea53c20d4923831fb860817dc1a019eceafb30d1c7520d8647b71e"
+    },
+    {
+      "bytes": 1166212,
+      "features": [
+        "alloc",
+        "zeroize"
+      ],
+      "name": "ml_dsa",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.1",
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libml_dsa-bb1d22e7c191d930.rlib",
+      "retained": "dependencies/libml_dsa-bb1d22e7c191d930.rlib",
+      "sha256": "a28d19ff2a5e2db55c0942de12d20733fe26f435406d2d9148004816d1366de9"
+    },
+    {
+      "bytes": 28090774,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "trnm_crypto_primitives",
+      "package_id": "path+file:///home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives#0.1.0",
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libtrnm_crypto_primitives-a4b1cacd56dd888e.rlib",
+      "retained": "dependencies/libtrnm_crypto_primitives-a4b1cacd56dd888e.rlib",
+      "sha256": "606c546667656dd47875aaf1f894940ae17a8312d58d1ea2a47dd978242a8246"
+    }
+  ],
+  "doc_passed": 2,
+  "environment": {
+    "CARGO": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "CARGO_BUILD_JOBS": "8",
+    "CARGO_HOME": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target",
+    "OPENSSL_CONF": "/dev/null",
+    "OPENSSL_DIR": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install",
+    "OPENSSL_MODULES": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/lib/ossl-modules",
+    "OPENSSL_STATIC": "1",
+    "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TRNM_PQ_OPENSSL": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/bin/openssl",
+    "TRNM_PQ_OPENSSL_SHA256": "60c5783fb876f193defb6a69cb2234d003a03d1bf5d9424c6978660053afdea5",
+    "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
+  },
+  "environment_guard": {
+    "cargo_configuration": [],
+    "overrides": [],
+    "policy": "reject-unbound-rust-cargo-loader-v1"
+  },
+  "head": "1083e91402f7fe2b4741f4790e56a51dcc522c65",
+  "passed": 343,
+  "reference": {
+    "bytes": 29293256,
+    "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/original-reference",
+    "retained": "original-reference",
+    "sha256": "0e223ec0cf74915b76eda7613ad32ec9ed5f3002d15ce870afa97a6613f21b64",
+    "source": "hia/tests/rust_ml_dsa_reference.rs",
+    "source_sha256": "2d57ad244560c0c5a298315b252068149b66bb6bedd8f6dbe6eba468462578e9"
+  },
+  "seconds": 72.48531157989055,
+  "source": [
+    {
+      "bytes": 1416,
+      "git_blob": "daadb4de994624fd8ee740547a81c07034698955",
+      "path": "AGENTS.md",
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    {
+      "bytes": 2002,
+      "git_blob": "bc783d4a37cfce22527c6e4f6c6ac9e3df461235",
+      "path": "PROJECT_BOUNDARY.json",
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    {
+      "bytes": 19,
+      "git_blob": "ab1dfb68b8bd3859f43feb9a1899c23e8d7985f4",
+      "path": "PROJECT_ID",
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    {
+      "bytes": 1596,
+      "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+      "path": "config/pon/work-profile-v1.json",
+      "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+    },
+    {
+      "bytes": 30987,
+      "git_blob": "6de1c4198f74640abbaca8e070167ecddec5b2ea",
+      "path": "config/portability-inventory-v1.json",
+      "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+    },
+    {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    {
+      "bytes": 8110,
+      "git_blob": "0ce5ac9563282db998a66402a74bdafa2cf7a051",
+      "path": "scripts/ci/prepare_pq_provider.sh",
+      "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
+    },
+    {
+      "bytes": 12796,
+      "git_blob": "a513d3812fb149dcc6835d65eda228402893917e",
+      "path": "scripts/ci/project_boundary.py",
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    {
+      "bytes": 242,
+      "git_blob": "cfd4f58405ca7620ad267f6aa42b240be038797c",
+      "path": "scripts/project-preflight.sh",
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    {
+      "bytes": 5079,
+      "git_blob": "b0efdbebad32de3b5081096a2b624a11605ff557",
+      "path": "tests/fixtures/cpq1-content-v1/vectors.json",
+      "sha256": "b295ac507b880840176e5dc836dbb1773c13f16f4c4a60c0c89a0c57905dda5e"
+    },
+    {
+      "bytes": 42397,
+      "git_blob": "349d058fdff780c83c90bf4c2f1fda38cf4dc13c",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    {
+      "bytes": 2280,
+      "git_blob": "c03ed8f83e83d7247c7bacca9b6e6353ca8aea3b",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    {
+      "bytes": 273,
+      "git_blob": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "path": "trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    {
+      "bytes": 341,
+      "git_blob": "70d56f08c4892ec14c7e16b10e534b53224689fd",
+      "path": "trillionnium/crates/trnm-bench/Cargo.toml",
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    {
+      "bytes": 1076,
+      "git_blob": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    {
+      "bytes": 331,
+      "git_blob": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "path": "trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    {
+      "bytes": 333,
+      "git_blob": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "path": "trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    {
+      "bytes": 1164,
+      "git_blob": "11414504f89edfe84eb0aab6a363bad9593cf5fe",
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7"
+    },
+    {
+      "bytes": 1384,
+      "git_blob": "29c4225db7485bfbfb208eea32d35fc97402b275",
+      "path": "trillionnium/crates/trnm-crypto-primitives/README.md",
+      "sha256": "3cdc046026f6cb54a4f01d2e94b60b277f14337de86a81f8ee380cae8794d822"
+    },
+    {
+      "bytes": 3488,
+      "git_blob": "7e991da932b2f1ff72e4cca70756e41bcbeeb676",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_adversarial_cost.rs",
+      "sha256": "0d091365566386c60d90cd69ef040aff0500bd396a7f94e70410b4aed72e9fd9"
+    },
+    {
+      "bytes": 1722,
+      "git_blob": "dc4303d6eb0f6049d56078da311788f412dc4cf8",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_cost.rs",
+      "sha256": "a6a7d58f5d3bbfabb63f4c0a9e9a14cc183f02d820b55999f376624180460cae"
+    },
+    {
+      "bytes": 15343,
+      "git_blob": "14ed245d051be88cf6109d31492240f6d9565529",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_from_zero_filter_cost_v1.rs",
+      "sha256": "78665546a09da49bc100da9357743781eae282379a6eae40f0e286d7cbbc8cde"
+    },
+    {
+      "bytes": 28108,
+      "git_blob": "1de4fc3b3d204a74f6da9ea169d08f95e0b11fd8",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_maintenance_cost.rs",
+      "sha256": "3310556fde267fdecbad1b2e8d0ff716a1ce536dbf755dee60a2124490bbf0c7"
+    },
+    {
+      "bytes": 5963,
+      "git_blob": "8135694d8daf004c5f7c0502682d8bce88d759f1",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_io.rs",
+      "sha256": "1efb46c8d663829688a60084031186795ceaf4837e2167f417a27f159afc611d"
+    },
+    {
+      "bytes": 27944,
+      "git_blob": "b0ddb186722456500222c6de040b50f166e98eb3",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_locality_cost.rs",
+      "sha256": "e697d084bd7ee9f3e847649044b311220756c26e63bdaae05686cb5f23336617"
+    },
+    {
+      "bytes": 2806,
+      "git_blob": "f6a4376243c6245becac91fe3c349f3c0350a263",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_paired_io.rs",
+      "sha256": "aed36ea1d2dc71b8b1f5c70af4781a937c00998dabb6d9848c049761411faaa4"
+    },
+    {
+      "bytes": 3905,
+      "git_blob": "606bc4bbcacc43dd7ea182b53d59d44c818e4ba9",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_prepared_cost.rs",
+      "sha256": "9ac01ea460ec3e8c2280500c390faf918a93a73debc0a66ad55e0cd53c3519ab"
+    },
+    {
+      "bytes": 17263,
+      "git_blob": "9030ed1dd3423735bb35011ce633d218c981a7e2",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_producer_comparison.rs",
+      "sha256": "c82c7a6c91cac154b4f229c8b318ca1778fd5d04eebc9de6dca23893cff49493"
+    },
+    {
+      "bytes": 26180,
+      "git_blob": "fce5834c1d9780f058f8aaff4041771c8c173c14",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_rejection_cost.rs",
+      "sha256": "68582c646c39079cd0b85ed8317feb82ee5a9639775b8359b5c9410577ee6ec0"
+    },
+    {
+      "bytes": 26739,
+      "git_blob": "4ffd434b460c58e8727c7849767c7d1553d0111b",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_reused_cost.rs",
+      "sha256": "9c361257f43d4a2dd1c37b5a5178b3dcdd28b0da41879410b282f14701e24aed"
+    },
+    {
+      "bytes": 41232,
+      "git_blob": "d21c83aba77364073bae627bce58a4a5fb648755",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_routed_int257_grouped.rs",
+      "sha256": "1c29a290fffc5481b1980e19c13ef381e5caf9540af3787f227f2a145083d128"
+    },
+    {
+      "bytes": 50152,
+      "git_blob": "9df0e4a48cfc62d6cca4aea9b26a98eca107b361",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_shared_material_v1.rs",
+      "sha256": "313f7b83dfb36d3eb0b0061bc87001057d9cb05ce4dfea24b9e95b9350d3106c"
+    },
+    {
+      "bytes": 1527,
+      "git_blob": "efee5ad5d6f263c128ee74a2ec39473471c18e9d",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_tiled_io.rs",
+      "sha256": "657ba21f36ca6b2efd229b1c0a019bbc59236a5c96e0b293d3d1a3d5fea5d1bb"
+    },
+    {
+      "bytes": 10535,
+      "git_blob": "e963320dd69a555c8d3cb7e9b51f8882692488f9",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_native_winner_v2.rs",
+      "sha256": "ee1a573012568b1f104d66f37ff08a083719d8745031c6904929899217e9d7d1"
+    },
+    {
+      "bytes": 40837,
+      "git_blob": "12a050f1c1b6253699d80a0ce668e53f556ee635",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_rank_batch_v5.rs",
+      "sha256": "b4906b6782e7bbe28e80f0837bf638bd9ddbeed66926dcc15478ec529eaa2b03"
+    },
+    {
+      "bytes": 18694,
+      "git_blob": "3d4783fdadfb7b169100a10e18919029791c8958",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_zero_paired_lazy_v1.rs",
+      "sha256": "758f2954bc572a45900c3e653438f6d763643e5c4acb1f0f0fbf84489ae8855e"
+    },
+    {
+      "bytes": 2953,
+      "git_blob": "27f7af353d61ec4cd6273a10c0034988eb3824a2",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_work.rs",
+      "sha256": "af443df76b65018d287874d22866ce873e283a3ca3526d5be6f9508da5af517a"
+    },
+    {
+      "bytes": 40448,
+      "git_blob": "c258df9b422991ed29b56d03d7f43c7b6d125a9d",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_v1.rs",
+      "sha256": "86cce1ac568a4542f37922ac88887f1e9a0c8071d233cd4be1fc0da19cf4364e"
+    },
+    {
+      "bytes": 17650,
+      "git_blob": "97cd83b6df80e51cc652cd841860d01b0e0d36f4",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_verifier_v1.rs",
+      "sha256": "e27598a342e73e100d9f801b9e040db45c46dd4f92bd900f73245ef270f076b8"
+    },
+    {
+      "bytes": 1495,
+      "git_blob": "99db2bb54d10f7fc36a4b3529211fba8ffa74cf1",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_io.rs",
+      "sha256": "2377bbb748a67fb238c2d113799adce472e905465b5ac46372597ff7ab4dd0b3"
+    },
+    {
+      "bytes": 5395,
+      "git_blob": "ed5c6814db9fa15dad986d09b2dfb462c4f9f000",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_io.rs",
+      "sha256": "344f09d0a7112ac4c507d262b9b11391b892df74c24c06b67253b3272fa185cf"
+    },
+    {
+      "bytes": 26758,
+      "git_blob": "786640bd8d4da6658a2c193229ef5a109eced54b",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_locality_cost.rs",
+      "sha256": "d3f620c89c05b20a845d0df0207af349efbb637d7e3fc40d3f0a0a69718017ae"
+    },
+    {
+      "bytes": 3938,
+      "git_blob": "a8a6f872fd354fccdd1f1f28609f487719c4fdaf",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pq_message_oracle.rs",
+      "sha256": "da7ff070555cb88c7ee88cc3b764611097c79db26a0c00960d9d8e7779b78227"
+    },
+    {
+      "bytes": 18697,
+      "git_blob": "3d3c56ce1b8db9122b51ffba4cadd36028dc5b2c",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pq_parameter_bench.rs",
+      "sha256": "8567e6a09d03fb7b63d73dedc1b0ae8bd77f25790af19a6c9d670974494336fb"
+    },
+    {
+      "bytes": 29053,
+      "git_blob": "ba7f2d4f4dafe64bef5b7cf1d2ffd59a363d36f1",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pq_profile_bench.rs",
+      "sha256": "a4741b0179e52388dd4daeee30eaf82a1ef18b41a330b4806ab66102932a6a5a"
+    },
+    {
+      "bytes": 21222,
+      "git_blob": "486619758f82d6560fe871cec8d88386c6fe9ec3",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/pq_root_v3_cost_observation.rs",
+      "sha256": "2af82ca049a155882b8577c32f45d7867ad24adf04dd0d42b8d960d58ecbb1fb"
+    },
+    {
+      "bytes": 7114,
+      "git_blob": "83ab348459f3e5cae409d4dcffba359ef90aaf64",
+      "path": "trillionnium/crates/trnm-crypto-primitives/examples/support/w1_material.rs",
+      "sha256": "ca6196f9067ea3ac86a2d743c13de9c9cac0715e4ae652654cdd6592a6d0cf9a"
+    },
+    {
+      "bytes": 12112,
+      "git_blob": "dcfe1aa548438a836743bc60b4375a922a87ff33",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+      "sha256": "83fe52804bfbc593e2768c3a88764b532539deb8c9e866ee7305286491e16115"
+    },
+    {
+      "bytes": 2171,
+      "git_blob": "d8276ef060cc609e86ed768ed07fb360af140cf3",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/owned_ed25519.rs",
+      "sha256": "cb2b365c7f9428cc0adca1deb38e3e627859fab3a8b45816d77370546fb2645d"
+    },
+    {
+      "bytes": 17866,
+      "git_blob": "7c85bd0dac4b807615ccd042085f4fc8d1557ffd",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_grouped_fresh_seal_v0.rs",
+      "sha256": "7763bd52066366b0f30c9b4bc314ae713fbcf9063abd651c48c5c495cdfcad29"
+    },
+    {
+      "bytes": 48908,
+      "git_blob": "26c8e14c9c36886bf53a7748893128207f083e1a",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_routed_int257_grouped.rs",
+      "sha256": "e9416457ee3df24cf5446ebffde6d7748a8eeff8f0f46e77b6ad9555e0ef6b0a"
+    },
+    {
+      "bytes": 109952,
+      "git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d"
+    },
+    {
+      "bytes": 13186,
+      "git_blob": "430e040256cfe5386011bcfa5ca46f7d23760625",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts.rs",
+      "sha256": "b6f453410f588391b8a05427299f7e7c3b10d1972d2057620146cde5ca28fbb9"
+    },
+    {
+      "bytes": 5124,
+      "git_blob": "effe3147d6b1c65e23ec5617b0fe1b814c02b7f8",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/churn_controls.rs",
+      "sha256": "d8e2d55c858925a749c97ea39d1c8935ef7767ae01436189d0e2fb587076e8c5"
+    },
+    {
+      "bytes": 23186,
+      "git_blob": "b6167eaa94886e25310e614a61639c244ae897e1",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/controls.rs",
+      "sha256": "1e53a6aa598d0fcb23866253f5c89add025cdd0654d6e82570a761a2d253f7a5"
+    },
+    {
+      "bytes": 9812,
+      "git_blob": "6866e991170daf5c618177411a319a5bf38dade3",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/full_limb_controls.rs",
+      "sha256": "b418bcbac9261335b0296f46fed8644f2cdc11d3df368bee9b39f7909a357905"
+    },
+    {
+      "bytes": 4167,
+      "git_blob": "81c1c73fe5b0e113ff8e2e7010527ead723ae5fb",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/tests.rs",
+      "sha256": "f93b72aa1b5dec2b991de6586214f274a7797f8a347d0444125101f0e52cee2f"
+    },
+    {
+      "bytes": 3747,
+      "git_blob": "a01331d9403552e6e96dfd0d5bdbf34dae8c7083",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs",
+      "sha256": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919"
+    },
+    {
+      "bytes": 16879,
+      "git_blob": "d95d20caba662c884241a51cb045cfa17fa03983",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_one_zero.rs",
+      "sha256": "214552a72056e7b0a87e90f0e094cb2668a54de18bcf82e3eddc1896ab0b0031"
+    },
+    {
+      "bytes": 10436,
+      "git_blob": "0ae9356516dd4201b086fc4323296db57fbea219",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero.rs",
+      "sha256": "be1b375808d0923e3f938f1c4d23475a16bfe43bf665cb464d79d1dc9ef85f8f"
+    },
+    {
+      "bytes": 34628,
+      "git_blob": "11dd4cdfe1abb8f9bfb0565e08de4277a2d56a4c",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero_paired.rs",
+      "sha256": "cb3d908e1a88e599d6f17b7678271cf9e93fe8b8dc973be30ff031abcc140b96"
+    },
+    {
+      "bytes": 8795,
+      "git_blob": "31dd5adf013f2d3f88698e2b91e592ef14fb94f4",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts.rs",
+      "sha256": "d3e10fd0b3f2ab50fbf95778bd38353a1c9da38f44cf6f558d309661f47606a2"
+    },
+    {
+      "bytes": 21981,
+      "git_blob": "9438387c4c1f46807e6212b1c797343ee1969bc5",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts/tests.rs",
+      "sha256": "010410761dc0a71e03f32f43e82b09f808ee69cab860f5a708081ae661f6396e"
+    },
+    {
+      "bytes": 5033,
+      "git_blob": "ed132de30fb271c0cb56662cf2cbef053abfb69f",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/integer_paired.rs",
+      "sha256": "fae34d70af6ac6fc61fb0e2e6f022df1548a333aaacd91eb83597e0174f41101"
+    },
+    {
+      "bytes": 40347,
+      "git_blob": "28fcb2723f377c910557924c6f15638c6cb63ab0",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt.rs",
+      "sha256": "bc4c29d40d5d80ea13167e8d1c8294a110875742e419ce040bfd3e9dc553de71"
+    },
+    {
+      "bytes": 13599,
+      "git_blob": "c50b2d32099f9ddb1d193199c19555a05a09f504",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt/low_rank.rs",
+      "sha256": "b167b51b07a6fbf186a1485c1f742de3df1007cb9794c364c7421d77e0afacb4"
+    },
+    {
+      "bytes": 13950,
+      "git_blob": "c359642f95dc5f2fa6981fd52c775785d223effa",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/low_rank_prefix.rs",
+      "sha256": "83007c8d1395ba38328f4546cb88da89786c7aa5e1048f76a7568787d28732c5"
+    },
+    {
+      "bytes": 20390,
+      "git_blob": "bbdcbe216eea36f0aa79d1bd7320ede197c66130",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_limb.rs",
+      "sha256": "4dcb3b9280005cd022cb99c30752525406463d963419608b1532a7092198891d"
+    },
+    {
+      "bytes": 12611,
+      "git_blob": "e33309316b5eed3fc8e9ceb3b816f81cb7485d95",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_periodic.rs",
+      "sha256": "5fd27cac9ddad5c87a4623f25d2a97f488d16d8542d9402f59f621db33dfb9ac"
+    },
+    {
+      "bytes": 26429,
+      "git_blob": "69f2ffbc96d5fce17c262d0f1165812448cf18e4",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_prefix.rs",
+      "sha256": "a88ab5bccbc7085fd0c4823e574a6dfe48b18c9d5d70493b817b97cf0a106899"
+    },
+    {
+      "bytes": 15194,
+      "git_blob": "0b03945c58b0d90ad1b073487374351e3a9020e7",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/paired_product.rs",
+      "sha256": "3facd5578e8f57b88722e2c3c9c7a19b3d6c3427f9dad22648a13254656a9bab"
+    },
+    {
+      "bytes": 30988,
+      "git_blob": "28c8365cf04d36289e09c3a4d64c9483fc483cfd",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache.rs",
+      "sha256": "2fecf9fc65b9d3557f1cd92e7da3132ddd66e1d014c6d6b6497f35bfc1e06022"
+    },
+    {
+      "bytes": 20358,
+      "git_blob": "29bb0e83808c323348e8570298181a7c76a6ead6",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache_tests.rs",
+      "sha256": "368a78996346f5e5005ba64da42cd85a4f906c25e2ae1bdc45f5e79d2b111a2e"
+    },
+    {
+      "bytes": 5504,
+      "git_blob": "afbbfda1cc2b58df4ff3f382af73141a74684f57",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/statement_boundaries.rs",
+      "sha256": "4e03678b595de74ec6556c6b1db8c1ea2230dd0660d7c7a97a910c142bd1a496"
+    },
+    {
+      "bytes": 22800,
+      "git_blob": "1358d5f5a2df7f593ecfde0382357961631b6a8f",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/structured.rs",
+      "sha256": "a0535365dc141d15d6e22242352f554d5ada6d31a02cd627f2eb92135704556c"
+    },
+    {
+      "bytes": 9625,
+      "git_blob": "1f9b65dc67775243c5a9122ee411718079b38323",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts.rs",
+      "sha256": "3c5dd05a1f7fd2cd90f92f310b7e708963895dd0965946e0006fa2dd2d5d3870"
+    },
+    {
+      "bytes": 15147,
+      "git_blob": "8d9bcc405eeae63d20b3f668c09d3a5f0439781e",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts/tests.rs",
+      "sha256": "69a7a12a240f4a71983a815b00c34058dca938f4392ff918a8b84d638c61b97f"
+    },
+    {
+      "bytes": 12902,
+      "git_blob": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    {
+      "bytes": 8563,
+      "git_blob": "d4593600a406f752c6c986369311cf47bf08a1f6",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tests.rs",
+      "sha256": "3b28edf202a2b7c7b42b12f2e07884d5e25593036fc74d2372900e294b73ee4c"
+    },
+    {
+      "bytes": 7158,
+      "git_blob": "3bb34ab8ff2b44eadc86a40829fb1e84543c941c",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tuf.rs",
+      "sha256": "f94910f4eefc7be98c0741a48140d59d3a638f4613fdc1e7d0f6f5137c3fca73"
+    },
+    {
+      "bytes": 19075,
+      "git_blob": "a5c8c6ba0ecedee4922137ebaa106ddf91fe4c75",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs",
+      "sha256": "2f775934937dc0997579ca43132c3a2aee262103ec66ca4a4be08d3b8f4f93f4"
+    },
+    {
+      "bytes": 3525,
+      "git_blob": "a20a9d26a02027055f59c861a6bc3beb70876f70",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth.rs",
+      "sha256": "5d7cb197c4296777ac00708b6b260cf2ee27aac17b778b43bbd71b9009b708d9"
+    },
+    {
+      "bytes": 5018,
+      "git_blob": "5016c2c34c719a7129d734afe90896ac1cad841a",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/profile_boundary_tests.rs",
+      "sha256": "0a5a6950d30d998ea3f89e8698d3aae64dd1c0126fc5435a57c9ee57942f5dd5"
+    },
+    {
+      "bytes": 4729,
+      "git_blob": "313bf78f22ecc76f45cb7f95e033c387958f4915",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/tests.rs",
+      "sha256": "b96ec0d04833d8c69faeb958a6ddb4c0b7881bfae92035d3ba739f095d8b7ac7"
+    },
+    {
+      "bytes": 11609,
+      "git_blob": "9ab0df1e3c69b38e290cc5f2113983f56ec23862",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs",
+      "sha256": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37"
+    },
+    {
+      "bytes": 23689,
+      "git_blob": "37cb5a05cac1e080d69fc8af8b18389e010d0546",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs",
+      "sha256": "59fd7fb334161fd869237cfe35765747a6b9f675f070e3e617a24d11de2fe2c7"
+    },
+    {
+      "bytes": 17768,
+      "git_blob": "820cf193cf83ed097cbcd5a5c17443484d0bc563",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3/tests.rs",
+      "sha256": "ddc79df2879c9ab011cbec1e6d3ad3945e5236dda69bee4f8b41a5343abb87f9"
+    },
+    {
+      "bytes": 8198,
+      "git_blob": "f93c80070b75ca1219b174c66db50dbda3003da9",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task.rs",
+      "sha256": "d2e08fc8bbd5527a67467ef39bdb7fc80dc17443242e240f3704d1d2f12b4c86"
+    },
+    {
+      "bytes": 4044,
+      "git_blob": "28fae942a6791dc42fbd5f758f5d96b5fc6b8d1f",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/lifecycle_v2.rs",
+      "sha256": "00e0c3ec2a9e51add5393a9b4ce6e6eb58de9d709fb63cd61d2a6b1681ef0a3e"
+    },
+    {
+      "bytes": 6831,
+      "git_blob": "d02452015c6842281a413da8eb85849f682585ef",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v4.rs",
+      "sha256": "e4162c548d62787437564e19a9dbfbf1df8af310b40464db52942742cdfec2a0"
+    },
+    {
+      "bytes": 8938,
+      "git_blob": "bb283ee560f5714bfa0dc41b0d0b16118be2b610",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v5.rs",
+      "sha256": "9a78f1a2e4c3343e2c4885a95d9ab99eb1c25394f56fc9589cddf0fd9ebc936f"
+    },
+    {
+      "bytes": 1764,
+      "git_blob": "eac60d75e72af744c481a68cb184b5b0ba140c70",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/ed25519_rfc8032.rs",
+      "sha256": "f59f0291ebce4672f85b8cb3219f77e61aa0186be29038c51dd621bb0165ac94"
+    },
+    {
+      "bytes": 18941,
+      "git_blob": "bcdfe71cacef62d81644027a21e9db56ffc1409e",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/pq/tuf_tap21_mldsa65_v1.json",
+      "sha256": "d56d1c460e0372e262fe4d0cfc4b255b9dc325eda93e512638bedbd3e18deef2"
+    },
+    {
+      "bytes": 11357,
+      "git_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "bytes": 930,
+      "git_blob": "13a8053b0800ef03904f8f0ff3e90ab304720b66",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/PROVENANCE.md",
+      "sha256": "08a767d23d13b73702d1df8dbc4692f2b35864de3f0cf31cd031d2e9595d87ad"
+    },
+    {
+      "bytes": 1664284,
+      "git_blob": "fa871a3c8c76b0cf871879243ad34fa2cbd79000",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/mldsa_65_verify_test.json",
+      "sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034"
+    },
+    {
+      "bytes": 8483,
+      "git_blob": "839d88878f4e1f2d6f74167b2d763515cbcf6827",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/differential.py",
+      "sha256": "c291315fca62f5149b99eec2dda8580d07bc2b3d9b9c65eab4bd890f11eb229e"
+    },
+    {
+      "bytes": 13166,
+      "git_blob": "3139f70e31719cecfb601dd18e9fe417de1245df",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/mldsa_native_differential.py",
+      "sha256": "222395c704bc8b63ef47e196c1fc9e99b8735b51532307504777a92fb3217218"
+    },
+    {
+      "bytes": 3330,
+      "git_blob": "22e7464e2cd7cd254f704056e05df760c3dcce12",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/mldsa_native_oracle.c",
+      "sha256": "2c8639b02cebb49e9eea8a079080b33913b808c10176784d07fbc75afb7233a6"
+    },
+    {
+      "bytes": 7074,
+      "git_blob": "e3b9315f18339dcb84b2fb16834cdb3c882724c5",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/test_mldsa_native_source.py",
+      "sha256": "e68630ca453cb4edf96f7116904dad963efa3172c6a839fa7aafdb0811910813"
+    },
+    {
+      "bytes": 2807,
+      "git_blob": "41197a6708924fc698bcb2116e25435acfa7292f",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/test_tuf_sdk_source.py",
+      "sha256": "fb4c5138114e735a98c09db2f7c62595b30c6d72c01f9203250cbafc4f0a17d4"
+    },
+    {
+      "bytes": 14735,
+      "git_blob": "a60707d620330d123007f799d2ce57554860e1a0",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/tuf_sdk_differential.py",
+      "sha256": "6d721cacaabe5fbbdc4608293247c6660fbcc573b1d307ffb77636b3c3cbf0ba"
+    },
+    {
+      "bytes": 7088,
+      "git_blob": "b25837b85608c6ef452139c1fe918a0f0553d091",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs",
+      "sha256": "ec5635368af81c3982298d45071efbf57e74963ff3fc66a09a55c9c84d4492c3"
+    },
+    {
+      "bytes": 15400,
+      "git_blob": "fc95ecac6e9827746b5cf0bebeb25327218fc43a",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs",
+      "sha256": "3826964229379674be933f963b0860332ee19fc545143cdc40c4e92393b1fac7"
+    },
+    {
+      "bytes": 7624,
+      "git_blob": "5d53dd28c8a08c4ac5c938c702b2f691588626e5",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/qualified_task_lifecycle_v2.rs",
+      "sha256": "da2d906d90f5f1a7ed80eff3368305a7275c52bcd80a6a9a4cbfd507901a2a2f"
+    },
+    {
+      "bytes": 9762,
+      "git_blob": "437090f75c7fbeea6c240682469e8f18de4cf343",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/qualified_work_task.rs",
+      "sha256": "8ad9579c1b96f319c46bd63acc4d1838e5b39609474bb8e1ecdc14192efc74bd"
+    },
+    {
+      "bytes": 6132,
+      "git_blob": "4b1757d2b7cc55124694882ee07e49bbfa461661",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs",
+      "sha256": "ca4fcb7198dfcadf5ed0fa609594f7cb1e6104aeafe428fee57bfba169857052"
+    },
+    {
+      "bytes": 5185,
+      "git_blob": "cfe8f08c1bca7c6e692e9fca3b15694ecf97c7b9",
+      "path": "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21_fixture.py",
+      "sha256": "613dd8caf07fce84c6cda3ab05d39336e78281bf415b49bc1d061f777e57a9e7"
+    },
+    {
+      "bytes": 1261,
+      "git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    {
+      "bytes": 347,
+      "git_blob": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "path": "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    {
+      "bytes": 184,
+      "git_blob": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "path": "trillionnium/crates/trnm-executor/Cargo.toml",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    {
+      "bytes": 351,
+      "git_blob": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "path": "trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "eabcba52f3bb0f8ea8797ca096ba4dc419f175e8",
+      "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    {
+      "bytes": 998,
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    {
+      "bytes": 251,
+      "git_blob": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "path": "trillionnium/crates/trnm-oracle/Cargo.toml",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    {
+      "bytes": 2011,
+      "git_blob": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "path": "trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    {
+      "bytes": 2458,
+      "git_blob": "927395914b35717156bd80e9dd4a134ad89e7a06",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+    },
+    {
+      "bytes": 1035,
+      "git_blob": "940753e4962536de928ce855d67ff2a2d7a84148",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/w1_from_zero.rs",
+      "sha256": "65a20cbd8ffdf5e4873b5c97768988dacc01369a0b584abd416c368709246b6a"
+    },
+    {
+      "bytes": 684,
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    {
+      "bytes": 915,
+      "git_blob": "26cc88f256eb3608ce3d5cf54a5cb67072833009",
+      "path": "trillionnium/crates/trnm-protocol/README.md",
+      "sha256": "743dd4c144287cd74dc91df613c829df11854cda988fd37642f27f43db45829d"
+    },
+    {
+      "bytes": 1279,
+      "git_blob": "227d3296e7271fc8e8108244caadbc6eab9dbf73",
+      "path": "trillionnium/crates/trnm-protocol/examples/pon_wire.rs",
+      "sha256": "2452de24afff42aaa72ac9a148d39bb0fe16e70f0547f33a3fae2ab8274260ad"
+    },
+    {
+      "bytes": 9650,
+      "git_blob": "e3ff2fa1f3ef4600e5198a69821e1bc3614e5650",
+      "path": "trillionnium/crates/trnm-protocol/src/content_commitment.rs",
+      "sha256": "1e85bb848addea4287ae4f8d5f26dcc1aece9919106dfd73c531ba0b96eeb5e1"
+    },
+    {
+      "bytes": 8022,
+      "git_blob": "ec07de2f461c84fa41408e1460df94e6a4c39883",
+      "path": "trillionnium/crates/trnm-protocol/src/content_commitment/tests.rs",
+      "sha256": "8ed765a896ea89891c921b216f4a5dd7c3ee89b8f4eb1a5b6b9e1d7e5eec5fe6"
+    },
+    {
+      "bytes": 41595,
+      "git_blob": "7531b167fb21a3497c24e7b555d92203b84a2e1f",
+      "path": "trillionnium/crates/trnm-protocol/src/crypto_profile.rs",
+      "sha256": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a"
+    },
+    {
+      "bytes": 59988,
+      "git_blob": "50c33ad2c1a2bd2e1fc6ca3fb803a8d07d760707",
+      "path": "trillionnium/crates/trnm-protocol/src/crypto_profile/tests.rs",
+      "sha256": "600bb311882e1094c55826040b7d215f2f7b680bfcedab10678cdcb409a2ba27"
+    },
+    {
+      "bytes": 14038,
+      "git_blob": "fcb274af627df537f7debe5cf922e6fed766bd7c",
+      "path": "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs",
+      "sha256": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1"
+    },
+    {
+      "bytes": 5249,
+      "git_blob": "106de4bc5d466b9ec2d12a22b69747dd5c8ae5a4",
+      "path": "trillionnium/crates/trnm-protocol/src/integer_evolution_v3.rs",
+      "sha256": "b16311bcbff7af586641931e1980e6886df6543fc6700251c3b44ec8a9adc305"
+    },
+    {
+      "bytes": 3284,
+      "git_blob": "dc8c9ad84519c789c550f6afa90236a6e86702f8",
+      "path": "trillionnium/crates/trnm-protocol/src/integer_factor_v2.rs",
+      "sha256": "2300d2683378211e4e6d9e1720a6869eb2f1d30d35666f810cb6876613dccc38"
+    },
+    {
+      "bytes": 17379,
+      "git_blob": "1485a8b672009e69c57c0bf9963cf6ed8e9ad896",
+      "path": "trillionnium/crates/trnm-protocol/src/lib.rs",
+      "sha256": "0ed69ce0a7e4868186038042708eb134633f7707c08e939e9eb6ff5b5c7ca844"
+    },
+    {
+      "bytes": 3760,
+      "git_blob": "6b556163921abcea93513759125022c28e3689fc",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_growth.rs",
+      "sha256": "37b8c818e6dd7341b25cd3c1e66a8b5fe0aecca2c60201272a9a2551db147d5f"
+    },
+    {
+      "bytes": 19189,
+      "git_blob": "f75e258f55cb1cfe042b6fbe9dc10014c842017d",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_state.rs",
+      "sha256": "96af0abf3ced5c462c16c1daceb657cc86eb8bf9e4e48b6af4cd666926dfa9bb"
+    },
+    {
+      "bytes": 12129,
+      "git_blob": "3d5338b5597f294f9d36bbb98c28a9e025cb184f",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_state_bulk_tests.rs",
+      "sha256": "c3e16e156883125f5b7e6f601a5bd8abff7ba7139457220d1cde5299ce800f89"
+    },
+    {
+      "bytes": 32654,
+      "git_blob": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+      "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    },
+    {
+      "bytes": 21244,
+      "git_blob": "14b5cbf88ad07fcc76a15c109c6f58bf46b84465",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs",
+      "sha256": "8b18f12347a32c4ad55dae7c8fd7400144e0505fdd26ee7407362beafee7f0bb"
+    },
+    {
+      "bytes": 30536,
+      "git_blob": "321027f2a9677b9c20c09319e9a4c3b778718e79",
+      "path": "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic/tests.rs",
+      "sha256": "04d70da9048f5e85a6b580ccfdcf9bcd26576af802084af53bc37f70de71c647"
+    },
+    {
+      "bytes": 13891,
+      "git_blob": "07537462b6a2a57f8b29b2bb59c16862b770aa91",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_frame.rs",
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    },
+    {
+      "bytes": 1856,
+      "git_blob": "fd42e648e19fe792e6f392f411181c1c49f37a59",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_legacy_profile.rs",
+      "sha256": "5ba12e5b3bedcfcb2e495ef255ac4c4d457d27cbd9e6f90f8f839dda445fea75"
+    },
+    {
+      "bytes": 26325,
+      "git_blob": "0b9109e5b1028dbcba96b44bd61b4f711a940542",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2.rs",
+      "sha256": "025f9a45830d97583a454241b61a73ca6fee41fdadeafc771ca60a0169a0530f"
+    },
+    {
+      "bytes": 9944,
+      "git_blob": "48b97d23fcbe32c5c73de5b959f1a430fe3c53e3",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2/tests.rs",
+      "sha256": "29c450985b2151b22a67e4863ea042cfdccc87bc4aba7646e43d1a5bb19aefdb"
+    },
+    {
+      "bytes": 6151,
+      "git_blob": "019cfc40eb58839fd5184e0731d58dd628d47259",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_transaction.rs",
+      "sha256": "1e5bb25a4d538374bd68b7409c32b7d6aa8e675e3ea172f9a708f36bd6e1c3e3"
+    },
+    {
+      "bytes": 11950,
+      "git_blob": "178bd386421ec8245ce0031f625769b0fdad3063",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task.rs",
+      "sha256": "429d696b9d8438efc8e17733555a4f4913e6d19a96c86b2af411a85ab863ffc5"
+    },
+    {
+      "bytes": 10733,
+      "git_blob": "5f835457eef4bcd560cdcc6973a0a57922309f6a",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v2.rs",
+      "sha256": "a1ea641665dc38f8e4dc88d4d2c86358f0b8daa64ee56984e8ba36cd93cf5bd8"
+    },
+    {
+      "bytes": 1792,
+      "git_blob": "9e52815b3783f1017b606ed7280c728605fcbb2f",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v3.rs",
+      "sha256": "312a344ce187b3e942b29e0675915600c85c4f8db72b25ae04e8dc5ae1188069"
+    },
+    {
+      "bytes": 459,
+      "git_blob": "e7ca624311723723e48b507ba2fdf420cd75f480",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v4.rs",
+      "sha256": "e84890971bb6416e56913fdac1c735a8437e0e67770e1076530cdf5e7f2b41b8"
+    },
+    {
+      "bytes": 12866,
+      "git_blob": "8d27dc28a1fc72750d12427d619e03028db304a4",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v4.rs",
+      "sha256": "aeb3429701913abe20cdead6a33b022548214a1796a48f40fdb85a953a903719"
+    },
+    {
+      "bytes": 13706,
+      "git_blob": "e9bc1c18e2c56b917a1ceaeaf09d16b564552dd8",
+      "path": "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v5.rs",
+      "sha256": "002de1ce7bcfafa1c6d3dc540666311e8c8a2a973374f5c0f6a096c34ae643b4"
+    },
+    {
+      "bytes": 2844,
+      "git_blob": "61f22aeb0a93ae5c2fe69869592efd67891bab71",
+      "path": "trillionnium/crates/trnm-protocol/src/sha2_backend_tests.rs",
+      "sha256": "b55c61c1be3be33e1ffa8d865416a0ac61e2270a41e953fbc51d48390d485379"
+    },
+    {
+      "bytes": 1974,
+      "git_blob": "b1e4beedb3e6f92178fb4adc955304a1008f9421",
+      "path": "trillionnium/crates/trnm-protocol/tests/fixtures/pq_transfer/public.der",
+      "sha256": "0fb9557e08a03348d149977dcd9182af2981168a122107ea6a7e136c75774d61"
+    },
+    {
+      "bytes": 3615,
+      "git_blob": "26a2f77bc786f8ee46c8a9c4f34d032b57121a1e",
+      "path": "trillionnium/crates/trnm-protocol/tests/integer_evolution_v3.rs",
+      "sha256": "4056f533271873d6b8a4d1ea5aefa99f10ea4a8bf2d7fd8df2aff2410878aecd"
+    },
+    {
+      "bytes": 7353,
+      "git_blob": "6342c52b92c9528e5f561a53eda5ff92dfcc592c",
+      "path": "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v2.rs",
+      "sha256": "c02f0dc67d6ae82e823729c224d945dbf228cd8eaeca877d7821520efb763873"
+    },
+    {
+      "bytes": 5051,
+      "git_blob": "d7aea6c6eafcc76cbef36466a41e8e91ee3d8878",
+      "path": "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v3.rs",
+      "sha256": "d1d0d0e3909768035d4f9770ab94407ad871931cdd44dcd10e16118cac579eb6"
+    },
+    {
+      "bytes": 4606,
+      "git_blob": "e69500824b86adb4722fb555429c441b0c2f1406",
+      "path": "trillionnium/crates/trnm-protocol/tests/qualified_work_task.rs",
+      "sha256": "e6a79653acace6efc30ba289c0624fb3581f90d1267c4e8a427a44e2b41ea9f8"
+    },
+    {
+      "bytes": 2236,
+      "git_blob": "8e8120696d2e8aacbcd646cf9c38d246af21dea8",
+      "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_accounts_fixture.rs",
+      "sha256": "d460750af7794feb69d5563859938e79e9f4a2bb9991877ad560c280e351bee1"
+    },
+    {
+      "bytes": 2531,
+      "git_blob": "033621e5f4bf4fd635b8efd4a045db8e975672c6",
+      "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_fixture.rs",
+      "sha256": "ec4b8732e4fa8dc151cad9679845213e3d47d7099d3feb4db885de1e5f55706d"
+    },
+    {
+      "bytes": 2496,
+      "git_blob": "21e511a9a11c69a6cbf78d345a4a9e6d67188516",
+      "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_quota_fixture.rs",
+      "sha256": "660d3efc76338a602240ed2e1062e5a9c91d370ecbc4a3a9039c076ed7f48b0f"
+    },
+    {
+      "bytes": 6531,
+      "git_blob": "1e3ac31a1b0155f6a184cb618b06fb95e89c1534",
+      "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture.rs",
+      "sha256": "f094d64efd1f64d01fc7362c54332f2cf14a284077513a779ac76c6b1739bcfa"
+    },
+    {
+      "bytes": 7659,
+      "git_blob": "200fadf15de140743414dd40d9dee0e5df5cf596",
+      "path": "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture_v5.rs",
+      "sha256": "082efa18a67350bc7c5851a19f5c5ab1749ac35f94e8eb1f2254153add9dc707"
+    },
+    {
+      "bytes": 673,
+      "git_blob": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "path": "trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    {
+      "bytes": 442,
+      "git_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    {
+      "bytes": 630,
+      "git_blob": "3f86a1e1217381b6fd849c422c078eb5fe36476d",
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+    },
+    {
+      "bytes": 594,
+      "git_blob": "8f61cb972d60e67d8b83db6e9111998f372b5c95",
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    {
+      "bytes": 408,
+      "git_blob": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "path": "trillionnium/crates/trnm-state-import/Cargo.toml",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    {
+      "bytes": 563,
+      "git_blob": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "path": "trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    {
+      "bytes": 395,
+      "git_blob": "d87b9de3738ddfce79506a82fc0bba42e960be8c",
+      "path": "trillionnium/crates/trnm-transport/Cargo.toml",
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    {
+      "bytes": 254,
+      "git_blob": "8372bda8d58e768b97503047a6412bc989872784",
+      "path": "trillionnium/crates/trnm-types/Cargo.toml",
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    {
+      "bytes": 336,
+      "git_blob": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "path": "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    {
+      "bytes": 298,
+      "git_blob": "f21ee07d02dc123c95570e3785deff2318f0164e",
+      "path": "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    {
+      "bytes": 778,
+      "git_blob": "be93cb513a224f27c581548849589d5e6ca8e689",
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "sha256": "05b11635ff95a711eb9280e25cb84dacd089be5eaa010ad1c1ab69098945c33e"
+    },
+    {
+      "bytes": 208,
+      "git_blob": "8e84c28cbd55b4eb33cc4eefa5fb19f1a7f173fd",
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+      "sha256": "a95f3667a9d0db43221c535cd990ef2d237802c037e7b27154a2dfdc3f68cd32"
+    }
+  ],
+  "stages": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "label": "git-head",
+      "seconds": 0.0025380197912454605,
+      "stderr": {
+        "bytes": 0,
+        "path": "git-head.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "git-head.stdout.raw",
+        "sha256": "8281de4c8ef21a9fc83c673d7524c98bfbcdc96991ecdbf7ab75578578313e9f"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "label": "preflight",
+      "seconds": 0.029160646721720695,
+      "stderr": {
+        "bytes": 0,
+        "path": "preflight.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 170,
+        "path": "preflight.stdout.raw",
+        "sha256": "3b021d87668b0ab97313e5d8b0cd3ba0d8824927ba90e6079d4c49fd2392efd6"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "rustc-version",
+      "seconds": 0.007231779862195253,
+      "stderr": {
+        "bytes": 0,
+        "path": "rustc-version.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "path": "rustc-version.stdout.raw",
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-fetch",
+      "seconds": 0.34949465934187174,
+      "stderr": {
+        "bytes": 0,
+        "path": "cargo-fetch.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "cargo-fetch.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--format-version=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-metadata",
+      "seconds": 0.3775544879026711,
+      "stderr": {
+        "bytes": 0,
+        "path": "cargo-metadata.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 917049,
+        "path": "cargo-metadata.stdout.raw",
+        "sha256": "7fe0b956185a726d1c41fc5ea9913548af05f9dfe07150eb1a39e9e3a304a4d5"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-format",
+      "seconds": 7.318173849955201,
+      "stderr": {
+        "bytes": 0,
+        "path": "cargo-format.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "cargo-format.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-crypto-primitives",
+        "--all-features",
+        "--all-targets",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-no-run",
+      "seconds": 44.45774759724736,
+      "stderr": {
+        "bytes": 2425,
+        "path": "cargo-no-run.stderr.raw",
+        "sha256": "0359cf6689eb69d7ca74c604c14eb9afafec6420a1a3ca06542f8f2c43eeaa07"
+      },
+      "stdout": {
+        "bytes": 123821,
+        "path": "cargo-no-run.stdout.raw",
+        "sha256": "e3f3d5c06f3fd9b9f138b64e6699f518e9fe9f6c816497ddbd25eed19e7b781c"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 480
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work-7cec1a1c928097f0",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-00",
+      "seconds": 0.0017493017949163914,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-00.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work-7cec1a1c928097f0",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-00",
+      "seconds": 0.000778804998844862,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-00.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_io-6b7dfbc6c63fb156",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-01",
+      "seconds": 0.0005690767429769039,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-01.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_io-6b7dfbc6c63fb156",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-01",
+      "seconds": 0.0008358098566532135,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-01.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_adversarial_cost-456daad7714d0654",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-02",
+      "seconds": 0.0005126609466969967,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-02.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_adversarial_cost-456daad7714d0654",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-02",
+      "seconds": 0.000774855725467205,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-02.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_paired_io-86f5824d09c926f8",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-03",
+      "seconds": 0.0007640779949724674,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-03.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_paired_io-86f5824d09c926f8",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-03",
+      "seconds": 0.0006010090000927448,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-03.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_cost-f80b746920e653ba",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-04",
+      "seconds": 0.0006625526584684849,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-04.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_cost-f80b746920e653ba",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-04",
+      "seconds": 0.0006194650195538998,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-04.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_profile_bench-9f4e81f4bc2560c8",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-05",
+      "seconds": 0.0006208536215126514,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-05.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_profile_bench-9f4e81f4bc2560c8",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-05",
+      "seconds": 0.0006613940931856632,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-05.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_zero_paired_lazy_v1-1d0dc8d0d4d93ba1",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-06",
+      "seconds": 0.0005349558778107166,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-06.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-06.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_zero_paired_lazy_v1-1d0dc8d0d4d93ba1",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-06",
+      "seconds": 0.00047500012442469597,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-06.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-06.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_root_v3_cost_observation-823804d745ed5264",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-07",
+      "seconds": 0.00042830174788832664,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-07.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-07.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_root_v3_cost_observation-823804d745ed5264",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-07",
+      "seconds": 0.0005927006714046001,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-07.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-07.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_prepared_cost-c8f121c61ffa1fd6",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-08",
+      "seconds": 0.0005302568897604942,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-08.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-08.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_prepared_cost-c8f121c61ffa1fd6",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-08",
+      "seconds": 0.0005023241974413395,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-08.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-08.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_io-5781bd457d804a4f",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-09",
+      "seconds": 0.0009441426955163479,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-09.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "path": "list-09.stdout.raw",
+        "sha256": "99ec8270127dba02446f35bfb682c94662920c5a4f2ce85b0339fba931581753"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_io-5781bd457d804a4f",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-09",
+      "seconds": 0.0039031212218105793,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-09.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 286,
+        "path": "test-09.stdout.raw",
+        "sha256": "3e08371bff6c092221c9c33b1c0f5327e39731c201ae049c33fb9609e09d8a50"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_from_zero_filter_cost_v1-17a5623e92247261",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-10",
+      "seconds": 0.0009283777326345444,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-10.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 185,
+        "path": "list-10.stdout.raw",
+        "sha256": "baa56dd0446b879cfbfa447eaf93d4f1ce6d7bfe26b8270e178e08bb0ccdfbf6"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_from_zero_filter_cost_v1-17a5623e92247261",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-10",
+      "seconds": 0.0032572331838309765,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-10.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 310,
+        "path": "test-10.stdout.raw",
+        "sha256": "a3ec67da5a85eae2232faa53670d3de8eb6ab75b4029a93fa8c80d01c88abe21"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_tiled_io-17e9671bea965f52",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-11",
+      "seconds": 0.0009610592387616634,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-11.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-11.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_tiled_io-17e9671bea965f52",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-11",
+      "seconds": 0.0007740058936178684,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-11.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-11.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_root_v3_native-a772410b89c61410",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-12",
+      "seconds": 0.0009739762172102928,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-12.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 658,
+        "path": "list-12.stdout.raw",
+        "sha256": "73a85b76f6cf3249cf3ae9b8ea31faef18cbb4c87d4adf54a28c6273550e32ca"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_root_v3_native-a772410b89c61410",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-12",
+      "seconds": 9.553385552950203,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-12.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 825,
+        "path": "test-12.stdout.raw",
+        "sha256": "b3abd11c3159ca42799fe3576ee87b26336755c09aeb3835e32e6b97ab7fa97b"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_maintenance_cost-62e0f32d54f9d31f",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-13",
+      "seconds": 0.0014888090081512928,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-13.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 329,
+        "path": "list-13.stdout.raw",
+        "sha256": "33a308d34bd1cad629df1beb2e7152c9c3f36a6cbd10b0db75fc450f1b9b9e9d"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_maintenance_cost-62e0f32d54f9d31f",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-13",
+      "seconds": 0.07054475322365761,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-13.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 466,
+        "path": "test-13.stdout.raw",
+        "sha256": "a2de2784523872d0f35097487931c83a7f3ac17fb59aaae29a4b4a8593b9484b"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_producer_comparison-fda51da06b0d9211",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-14",
+      "seconds": 0.001025934237986803,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-14.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 159,
+        "path": "list-14.stdout.raw",
+        "sha256": "9faf198872df93c2d622259a02de3bcd11ad6d6c3875273d613b5090c48e6ebf"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_producer_comparison-fda51da06b0d9211",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-14",
+      "seconds": 0.0037934137508273125,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-14.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 284,
+        "path": "test-14.stdout.raw",
+        "sha256": "f3ce53cd613cc63f8a2994dae13e004fab29ec87f23fe789b2a00dbde03faa98"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_verifier_v1-62e82c9c3fcb7394",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-15",
+      "seconds": 0.0011514127254486084,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-15.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-15.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_verifier_v1-62e82c9c3fcb7394",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-15",
+      "seconds": 0.0006425990723073483,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-15.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-15.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/ed25519_rfc8032-90d02517a5d69c52",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-16",
+      "seconds": 0.0008346419781446457,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-16.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 91,
+        "path": "list-16.stdout.raw",
+        "sha256": "f5a225fdf9169b3cb637f6d1c5cbeabe76530991d874f61e0b4897127d2efd3f"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/ed25519_rfc8032-90d02517a5d69c52",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-16",
+      "seconds": 0.002448549959808588,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-16.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 216,
+        "path": "test-16.stdout.raw",
+        "sha256": "938de18729a0fa9cc20985199f48972bdbe28c4098df67f11634732a3b567758"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_task_lifecycle_v2-cb90cc19f67fb5d9",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-17",
+      "seconds": 0.001510303933173418,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-17.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 291,
+        "path": "list-17.stdout.raw",
+        "sha256": "4d20d0e9b4ecfae14e503657313e1ca64caebb8d967017199956e25169f5a1a1"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_task_lifecycle_v2-cb90cc19f67fb5d9",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-17",
+      "seconds": 0.0031182831153273582,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-17.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 428,
+        "path": "test-17.stdout.raw",
+        "sha256": "afa09982bf9c5d6686a1d800634818b21f1eb7fe6802a1c38ac2f19b25cfa86e"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/tuf_tap21-b74f85b4a156ea1c",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-18",
+      "seconds": 0.001536757219582796,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-18.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 541,
+        "path": "list-18.stdout.raw",
+        "sha256": "edbaa7adad625e5341a3c54587df6f4ead0ece418c86895de45e467af75b683a"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/tuf_tap21-b74f85b4a156ea1c",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-18",
+      "seconds": 0.1416677301749587,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-18.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 702,
+        "path": "test-18.stdout.raw",
+        "sha256": "75537ec1a918145345d1014603e0e2f325175d734879c79ca72db384ce6bd12d"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_work_task-2dd59f49a7fe3e72",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-19",
+      "seconds": 0.0012826710008084774,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-19.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 420,
+        "path": "list-19.stdout.raw",
+        "sha256": "f6d9ef65ebef4646af03c02a94fb9737fd81d4102a463a27694eb7ad5ab2d30a"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_work_task-2dd59f49a7fe3e72",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-19",
+      "seconds": 0.004358713049441576,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-19.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 563,
+        "path": "test-19.stdout.raw",
+        "sha256": "b996e6946c0554f32bb1e18fb401f7afcb07dc782f0f82a0e40cb9217e939811"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_io-750f06c68f1ed12d",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-20",
+      "seconds": 0.0005920329131186008,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-20.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 257,
+        "path": "list-20.stdout.raw",
+        "sha256": "f998a3c22946fa1cf11c0fd0a2886723e74f5c032a22b4f25a282efd3f45f999"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_io-750f06c68f1ed12d",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-20",
+      "seconds": 0.0067673432640731335,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-20.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 388,
+        "path": "test-20.stdout.raw",
+        "sha256": "33ea995203ca58f41710167707703a87160f62ef40a49f249300e1d85dfb9705"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_locality_cost-05ea26e2c1d7f93b",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-21",
+      "seconds": 0.0013079941272735596,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-21.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 465,
+        "path": "list-21.stdout.raw",
+        "sha256": "d3f371169bb177a40b14dcf3fcbb1667605370c2539bc87072b2daa5cf61d9ba"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_locality_cost-05ea26e2c1d7f93b",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-21",
+      "seconds": 0.04584461124613881,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-21.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 614,
+        "path": "test-21.stdout.raw",
+        "sha256": "82c8eac229f7c346597ccfb0d75dc3269aa83932889ba1b170c36e1106c364ba"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_parameter_bench-991eb7bc000ad192",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-22",
+      "seconds": 0.0010658251121640205,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-22.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-22.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_parameter_bench-991eb7bc000ad192",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-22",
+      "seconds": 0.0007423949427902699,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-22.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-22.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_rank_batch_v5-2c70deb8667a30b1",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-23",
+      "seconds": 0.0011080042459070683,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-23.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 766,
+        "path": "list-23.stdout.raw",
+        "sha256": "ba99997ca0ba981eaf93e95a2938bec01be354dc78e1dbab017bedc5b8ab4ac9"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_rank_batch_v5-2c70deb8667a30b1",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-23",
+      "seconds": 0.034709966741502285,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-23.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 933,
+        "path": "test-23.stdout.raw",
+        "sha256": "b10e337134db4b11c2f39e3fd02645fe577dba9a4eaeb9e6c3f8bd92957d19f1"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_native_winner_v2-4ba4445e81349d72",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-24",
+      "seconds": 0.0009203599765896797,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-24.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 147,
+        "path": "list-24.stdout.raw",
+        "sha256": "c1c41b1f0e2e17def569e946295485a1c7a68018d6c66860353868687fb412e5"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_native_winner_v2-4ba4445e81349d72",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-24",
+      "seconds": 0.0009686178527772427,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-24.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 272,
+        "path": "test-24.stdout.raw",
+        "sha256": "964930078bffe087d40324f9c903742d19348202592fc007ed101afbf1f222e8"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_message_oracle-bb67c18a3fb502d1",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-25",
+      "seconds": 0.0005177408456802368,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-25.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "list-25.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_message_oracle-bb67c18a3fb502d1",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-25",
+      "seconds": 0.0005913623608648777,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-25.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "test-25.stdout.raw",
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_openssl_native-81f056960b682cb2",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-26",
+      "seconds": 0.0008639353327453136,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-26.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 325,
+        "path": "list-26.stdout.raw",
+        "sha256": "7a877721e523a253b0798691686300bea5f0a73a62cd0fbd26afae52385464bd"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_openssl_native-81f056960b682cb2",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-26",
+      "seconds": 0.11236487608402967,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-26.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 468,
+        "path": "test-26.stdout.raw",
+        "sha256": "85b20454f5a5cb7558089cf7de7d9835cae1e35aebd80ebbdb8ad4a7f444100b"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_locality_cost-b8ba0cf87bd7b039",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-27",
+      "seconds": 0.001071882899850607,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-27.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 406,
+        "path": "list-27.stdout.raw",
+        "sha256": "1420f9e7e578d6f42f50264bc67a855d31b1d535ba2e8d9432587db9c50e6cc0"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_locality_cost-b8ba0cf87bd7b039",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-27",
+      "seconds": 0.05151926167309284,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-27.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 549,
+        "path": "test-27.stdout.raw",
+        "sha256": "960ff6f69e9f1170fcd8a7421269177a0d5a94000530c7a5dedd2659063f23f7"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_rejection_cost-768bd0747d535c5c",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-28",
+      "seconds": 0.0015516332350671291,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-28.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 240,
+        "path": "list-28.stdout.raw",
+        "sha256": "5cffd3d437fe46a957498e399444c9967311604d4c5aef6a120105d9632f2724"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_rejection_cost-768bd0747d535c5c",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-28",
+      "seconds": 0.01499014487490058,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-28.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 371,
+        "path": "test-28.stdout.raw",
+        "sha256": "c0bb27b7b402a117b9ce8d649623195c01db29174b54d5e09199214509fbb708"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_v1-ef04df39c6184c81",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-29",
+      "seconds": 0.0015679588541388512,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-29.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 759,
+        "path": "list-29.stdout.raw",
+        "sha256": "37197264b974b16d3eb53d4adbcf0b40f63748ee8b51b9ff7017a0b7c7cb1253"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_v1-ef04df39c6184c81",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-29",
+      "seconds": 0.038974928203970194,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-29.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 934,
+        "path": "test-29.stdout.raw",
+        "sha256": "f0bfcf525510e6bcdcdead64584bc3fba62cd9eb1da347a02a756ddbd90c00bb"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_reused_cost-746ffec4af4e0faf",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-30",
+      "seconds": 0.0015874840319156647,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-30.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 549,
+        "path": "list-30.stdout.raw",
+        "sha256": "6d3791e6a9c109e5dd190cf0f0a227967d734679ef32691c82ede183a44b69bf"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_reused_cost-746ffec4af4e0faf",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-30",
+      "seconds": 0.05122644500806928,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-30.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 704,
+        "path": "test-30.stdout.raw",
+        "sha256": "8e1ce13cd930cbb0625aa0e63318807fe871d84cf61db8d36ec37e42de396448"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_shared_material_v1-ac2069c977fc93ce",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-31",
+      "seconds": 0.0013840249739587307,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-31.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 674,
+        "path": "list-31.stdout.raw",
+        "sha256": "a138d0b532c4ac4087b3c5fee98ae01adbb58a0b97d73ff2af588686f72811f6"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_shared_material_v1-ac2069c977fc93ce",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-31",
+      "seconds": 0.03447545971721411,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-31.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 841,
+        "path": "test-31.stdout.raw",
+        "sha256": "1c97f8163428dd0226c1f29ed910d1d2cfa54d4c8cb491173e0c0169f43d94c7"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_routed_int257_grouped-edea8dd3f2541db1",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-32",
+      "seconds": 0.0010778610594570637,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-32.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 853,
+        "path": "list-32.stdout.raw",
+        "sha256": "917418616fbb4f287a4b2bcb9ea9861b0965bcf09d91ead6d1424cdcca2e1ddf"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_routed_int257_grouped-edea8dd3f2541db1",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-32",
+      "seconds": 0.016177949029952288,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-32.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1040,
+        "path": "test-32.stdout.raw",
+        "sha256": "9ddb0e5eb626d9036879a156ac88d6e46034bda85a097afe43e7527decc5c7c1"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/trnm_crypto_primitives-52ef5e9aa34ec0a8",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "list-33",
+      "seconds": 0.002066525164991617,
+      "stderr": {
+        "bytes": 0,
+        "path": "list-33.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 23715,
+        "path": "list-33.stdout.raw",
+        "sha256": "d1ac9d1e66f4d23878c86a5d273ae211db4d9aebbeada47cf0baa4b9afdc1608"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/trnm_crypto_primitives-52ef5e9aa34ec0a8",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "test-33",
+      "seconds": 2.9566831700503826,
+      "stderr": {
+        "bytes": 0,
+        "path": "test-33.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 25236,
+        "path": "test-33.stdout.raw",
+        "sha256": "eec9a4561d5a88638b99e1d8785549e0a660ed65f08894815c869f28cb79d134"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-crypto-primitives",
+        "--all-features",
+        "--doc"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-doctests",
+      "seconds": 0.16675494192168117,
+      "stderr": {
+        "bytes": 109,
+        "path": "cargo-doctests.stderr.raw",
+        "sha256": "7deca73920072150388cdfc31147aec41ad6dcae9d5a2793c3a35d08e768b803"
+      },
+      "stdout": {
+        "bytes": 349,
+        "path": "cargo-doctests.stdout.raw",
+        "sha256": "92dd8a7af27f33761fbb48e0f97864e60db513a12a2044822e0177da5398f5ab"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-crypto-primitives",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "cargo-clippy",
+      "seconds": 3.77318395068869,
+      "stderr": {
+        "bytes": 1858,
+        "path": "cargo-clippy.stderr.raw",
+        "sha256": "4c67f706c1ad654371ed7dd8ccea7dc6df7a7f36ad7779c5412dc2663f55df49"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "cargo-clippy.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/rust_ml_dsa_reference.rs"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "adapter-format",
+      "seconds": 0.014579829759895802,
+      "stderr": {
+        "bytes": 0,
+        "path": "adapter-format.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "adapter-format.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-D",
+        "warnings",
+        "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/rust_ml_dsa_reference.rs",
+        "-L",
+        "dependency=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps",
+        "-L",
+        "native=/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/lib",
+        "--extern",
+        "ml_dsa=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libml_dsa-bb1d22e7c191d930.rlib",
+        "--extern",
+        "hex=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rlib",
+        "--extern",
+        "serde_json=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rlib",
+        "--extern",
+        "zeroize=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libzeroize-9917054cf4892abb.rlib",
+        "--extern",
+        "trnm_crypto_primitives=/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/libtrnm_crypto_primitives-a4b1cacd56dd888e.rlib",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/original-reference"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium",
+      "exit_code": 0,
+      "label": "adapter-build",
+      "seconds": 0.7354383463971317,
+      "stderr": {
+        "bytes": 0,
+        "path": "adapter-build.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "adapter-build.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_limit_seconds": 180
+    }
+  ],
+  "status": "PASS",
+  "tests": [
+    {
+      "bytes": 6880008,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_work",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work-7cec1a1c928097f0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/00-pon_work",
+      "roster": [],
+      "sha256": "39340389937cdea0be4cedbde09a4e1742018a8d115aabca6f773e52134114d1",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_work",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_work.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880032,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_work_io",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_io-6b7dfbc6c63fb156",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/01-pon_work_io",
+      "roster": [],
+      "sha256": "300990ebfcea5efc4a7095f6ad17eba920360f17bdd903e45fda8b40ef40f704",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_work_io",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_work_io.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880096,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_adversarial_cost",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_adversarial_cost-456daad7714d0654",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/02-pon_adversarial_cost",
+      "roster": [],
+      "sha256": "ba87624d2be6591528a10220a62a767f2cd6e8a0aac0ef11c8d1d3d5ad8070b5",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_adversarial_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_adversarial_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880056,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_paired_io",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_paired_io-86f5824d09c926f8",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/03-pon_paired_io",
+      "roster": [],
+      "sha256": "2bd38287f1d67b8158aa33de1c6110918eeb9e79548fff5c702bd42275ad6168",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_paired_io",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_paired_io.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880008,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_cost",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_cost-f80b746920e653ba",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/04-pon_cost",
+      "roster": [],
+      "sha256": "636cbdcb009a85d52209a420963654d49e40ad1ee14e1040cd7ddf9712242943",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880072,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_profile_bench",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_profile_bench-9f4e81f4bc2560c8",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/05-pq_profile_bench",
+      "roster": [],
+      "sha256": "3783dbc015004ba00701d7c47bea0d4fd981fd8b4ead6a57b6d7dbcb9bbf40eb",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pq_profile_bench",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pq_profile_bench.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880144,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_w1_zero_paired_lazy_v1",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_zero_paired_lazy_v1-1d0dc8d0d4d93ba1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/06-pon_w1_zero_paired_lazy_v1",
+      "roster": [],
+      "sha256": "f96a9d5aa4fee8325d582bcb1b52ec3b805ec21d2dffe54a18f8bae4ef6b401b",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_w1_zero_paired_lazy_v1",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_zero_paired_lazy_v1.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880144,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_root_v3_cost_observation",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_root_v3_cost_observation-823804d745ed5264",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/07-pq_root_v3_cost_observation",
+      "roster": [],
+      "sha256": "5941fb5caa30ca8de3a2b52bc878444457f7f337e3b2ade34d0801188b8c6a1c",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pq_root_v3_cost_observation",
+        "required-features": [
+          "pq-native-openssl"
+        ],
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pq_root_v3_cost_observation.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880080,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_prepared_cost",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_prepared_cost-c8f121c61ffa1fd6",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/08-pon_prepared_cost",
+      "roster": [],
+      "sha256": "8e97ff5ebad05d7400181b32d80a11e920506a02e7ce3085b5c3cc898accd49b",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_prepared_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_prepared_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 30330832,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_zero_io",
+      "passed": 2,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_io-5781bd457d804a4f",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/09-pon_zero_io",
+      "roster": [
+        "tests::all_five_zero_operations_return_the_same_complete_certificate",
+        "tests::exact_input_extent_canonical_values_and_explicit_unsupported_are_checked"
+      ],
+      "sha256": "5ee9af94fcf11c8e3c9a96062deced12ebb02015508f2fc0ca3821825a36cf43",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_zero_io",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_io.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 30748360,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_from_zero_filter_cost_v1",
+      "passed": 2,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_from_zero_filter_cost_v1-17a5623e92247261",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/10-pon_from_zero_filter_cost_v1",
+      "roster": [
+        "w1_material::tests::default_materials_include_exact_continuity_fixture_and_reported_ranks",
+        "w1_material::tests::material_bytes_require_exact_length_and_canonical_field_values"
+      ],
+      "sha256": "db14480d597ef6575dbfaf392e7df91ca592ada0daa05049777199134b7e9800",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_from_zero_filter_cost_v1",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_from_zero_filter_cost_v1.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880040,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_tiled_io",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_tiled_io-17e9671bea965f52",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/11-pon_tiled_io",
+      "roster": [],
+      "sha256": "eaa498b117e63f3647df57a879ffd58bed2d077187b927725ca5607e875189aa",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_tiled_io",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_tiled_io.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 38687040,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_root_v3_native",
+      "passed": 9,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_root_v3_native-a772410b89c61410",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/12-pq_root_v3_native",
+      "roster": [
+        "all_nine_quorum_pairs_verify_one_operation_identity",
+        "complete_intent_and_domain_mutations_invalidate_real_current_signatures",
+        "complete_maximum_statement_and_all_six_successor_possessions_verify",
+        "each_family_corruption_and_one_family_only_fail_without_or_fallback",
+        "every_successor_proof_is_mandatory_and_cannot_move_between_roles_or_intents",
+        "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+        "genuine_shake_key_is_rejected_despite_identical_key_and_signature_sizes",
+        "malformed_and_cancelled_attempts_use_the_original_budget_before_crypto",
+        "warm_roster_preserves_full_quorum_and_budget_accounting"
+      ],
+      "sha256": "e9aef57425650fe1abb57f1ee4e2119e7a1a48193b33e5471b7ba5ccf7f04aea",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "pq_root_v3_native",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 31162296,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_maintenance_cost",
+      "passed": 4,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_maintenance_cost-62e0f32d54f9d31f",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/13-pon_maintenance_cost",
+      "roster": [
+        "tests::actual_cold_and_reused_setup_counts_and_complete_search_outcomes_agree",
+        "tests::exact_maintenance_material_and_observed_ranks_are_bound_to_the_fixed_task",
+        "tests::exhausted_searches_keep_all_attempts_costs_and_full_proof_streams",
+        "tests::options_and_material_rejection_are_explicit_without_substitutions"
+      ],
+      "sha256": "8d09b4a3a5168a4fd858df7c41c05311a81d29c69f9e73972612d35fc6ada6d2",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_maintenance_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_maintenance_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 30818936,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_producer_comparison",
+      "passed": 2,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_producer_comparison-fda51da06b0d9211",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/14-pon_producer_comparison",
+      "roster": [
+        "tests::exhausted_search_retains_attempts_and_the_same_ticket_stream",
+        "tests::generated_dense_case_is_full_rank_and_periodic_case_is_labelled_exactly"
+      ],
+      "sha256": "81a5fae197fa75e2a253ae2efe1b77bc24d119dab9ada9ce53eef9b2cd71eea8",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_producer_comparison",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_producer_comparison.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880168,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_work_expensive_verifier_v1",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_verifier_v1-62e82c9c3fcb7394",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/15-pon_work_expensive_verifier_v1",
+      "roster": [],
+      "sha256": "db170459b4fbe4d74348ca9484b3f4c0a5fc603d0d3657c3ad76e41ac1814101",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_work_expensive_verifier_v1",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_verifier_v1.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 30360848,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "ed25519_rfc8032",
+      "passed": 2,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/ed25519_rfc8032-90d02517a5d69c52",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/16-ed25519_rfc8032",
+      "roster": [
+        "rfc8032_empty_message_exact_signature",
+        "rfc8032_one_byte_message_exact_signature"
+      ],
+      "sha256": "597a99d1026674e5879159178ac22b18592e91e3ac3e7f353d34957a675c579c",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "ed25519_rfc8032",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/ed25519_rfc8032.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 30754056,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "qualified_task_lifecycle_v2",
+      "passed": 4,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_task_lifecycle_v2-cb90cc19f67fb5d9",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/17-qualified_task_lifecycle_v2",
+      "roster": [
+        "actual_signed_material_and_renewal_revision_are_bound",
+        "cheap_legal_matrices_remain_experimental_without_accepted_cost_claim",
+        "genuine_signature_on_false_material_claim_does_not_verify_availability",
+        "v1_signatures_unsigned_payloads_and_lease_context_tampering_do_not_admit"
+      ],
+      "sha256": "e01cd1fad5204245243ae3c772dd3576ab0b86ed3e8c632eb35ff189a4dad41d",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "qualified_task_lifecycle_v2",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/qualified_task_lifecycle_v2.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 39519224,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "tuf_tap21",
+      "passed": 8,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/tuf_tap21-b74f85b4a156ea1c",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/18-tuf_tap21",
+      "roster": [
+        "altered_role_or_content_cannot_reuse_a_signature",
+        "canonical_integer_domain_and_resource_budgets_are_checked_before_crypto",
+        "context_raw_metadata_digest_and_other_version_have_no_fallback",
+        "independent_sdk_canonicalization_and_openssl_signature_are_accepted",
+        "malformed_signature_and_untrusted_key_pin_are_rejected",
+        "reordered_object_fields_and_integer_extremes_have_unique_canonical_meaning",
+        "rust_signing_uses_exact_independent_presigning_bytes",
+        "trusted_scheme_is_exact_and_never_inferred_from_signature"
+      ],
+      "sha256": "5d323eb92405b19d07307b5a84faeaba7ff4ade51bc2ff0cd8fb4c3bb79154d2",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "tuf_tap21",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 30808840,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "qualified_work_task",
+      "passed": 5,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/qualified_work_task-2dd59f49a7fe3e72",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/19-qualified_work_task",
+      "roster": [
+        "real_signed_material_admission_and_recipe_derivation_match_every_field",
+        "rehashed_matrix_claim_cannot_substitute_a_different_contraction_or_noncanonical_field",
+        "repeated_challenges_bind_one_product_meter_and_maintenance_produces_no_learning_credit",
+        "source_demand_scope_withdrawal_and_availability_pinnings_cannot_be_substituted",
+        "unsigned_true_zero_signature_tampering_and_weak_source_never_admit"
+      ],
+      "sha256": "a998669da50cca5cfd0e0b1c481ef707549e93a04e978ad662bb8cd97cd52ef9",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "qualified_work_task",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/qualified_work_task.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 30352176,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_one_zero_io",
+      "passed": 3,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_io-750f06c68f1ed12d",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/20-pon_one_zero_io",
+      "roster": [
+        "tests::all_three_operations_return_identical_complete_proofs_for_both_directions",
+        "tests::exact_extent_and_canonical_bytes_are_required_before_support_decisions",
+        "tests::unsupported_inputs_return_no_proof_and_never_substitute_a_generic_kernel"
+      ],
+      "sha256": "5f2123a1841517e870dc3a0b2b1e66bee8b8ef2ac84e2bcd87a966f0ff6b3fb9",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_one_zero_io",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_io.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 31110144,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_zero_locality_cost",
+      "passed": 6,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_zero_locality_cost-05ea26e2c1d7f93b",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/21-pon_zero_locality_cost",
+      "roster": [
+        "tests::actual_constructors_and_exact_winners_match_across_all_ten_paths",
+        "tests::adjacent_sample_pairs_balance_all_ten_actual_invocation_positions",
+        "tests::constructors_and_search_reject_malformed_inputs_without_fallback",
+        "tests::exhausted_searches_retain_all_attempt_bytes_and_null_verifier_fields",
+        "tests::new_challenge_and_stream_domains_are_exact_and_separate",
+        "tests::options_are_bounded_unambiguous_and_do_not_accept_other_materials"
+      ],
+      "sha256": "4a8a30933d1017a34b8950ca082c78e932c613cf02ee83e0138286f77d04452d",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_zero_locality_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_locality_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880088,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_parameter_bench",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_parameter_bench-991eb7bc000ad192",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/22-pq_parameter_bench",
+      "roster": [],
+      "sha256": "a17d1b863391ededb637b48539956a64211078ab8acce6d72e558e86b197526c",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pq_parameter_bench",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pq_parameter_bench.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 34251304,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_w1_rank_batch_v5",
+      "passed": 9,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_rank_batch_v5-2c70deb8667a30b1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/23-pon_w1_rank_batch_v5",
+      "roster": [
+        "tests::all_existing_producers_keep_the_same_complete_legal_proof_and_prefix",
+        "tests::batch_retains_every_post_winner_attempt_and_every_materialized_buffer",
+        "tests::changed_task_and_challenge_are_not_a_cross_challenge_trace_cache",
+        "tests::declaration_is_fixed_and_rejects_resource_or_domain_overrides",
+        "tests::parallel_workers_really_overlap_and_keep_declared_order_after_error_or_panic",
+        "tests::partial_last_batch_obeys_total_attempt_limit_and_never_skips_complete_misses",
+        "tests::rank_materials_have_exact_field_ranks_and_preserve_full_rank_partners",
+        "w1_material::tests::default_materials_include_exact_continuity_fixture_and_reported_ranks",
+        "w1_material::tests::material_bytes_require_exact_length_and_canonical_field_values"
+      ],
+      "sha256": "ca8fdd8d43edf9f5baeed5fa343de4b249acabeb074e7dc6791786c8b8643645",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_w1_rank_batch_v5",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_rank_batch_v5.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 31564736,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_w1_native_winner_v2",
+      "passed": 2,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_w1_native_winner_v2-4ba4445e81349d72",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/24-pon_w1_native_winner_v2",
+      "roster": [
+        "tests::full_material_rejects_noncanonical_and_incomplete_inputs",
+        "tests::original_deadline_cannot_move_to_another_boot_or_gain_more_time"
+      ],
+      "sha256": "575b65482fb35aa06960d3c7f1e7df179d68d458875d4ee81e0727d56971932d",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_w1_native_winner_v2",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_native_winner_v2.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 6880080,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_message_oracle",
+      "passed": 0,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pq_message_oracle-bb67c18a3fb502d1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/25-pq_message_oracle",
+      "roster": [],
+      "sha256": "479af13eccca1f6b0b8a8e506d2ff25c1af5690ce6a77fd4354a94a373b3799d",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pq_message_oracle",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pq_message_oracle.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 38184528,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pq_openssl_native",
+      "passed": 5,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/pq_openssl_native-81f056960b682cb2",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/26-pq_openssl_native",
+      "roster": [
+        "adapter_and_direct_evp_interoperate_on_the_same_native_frame",
+        "all_signed_bytes_context_payload_lifetime_and_pin_fail_closed",
+        "all_six_purposes_use_actual_native_sign_and_verify",
+        "canonical_spki_and_classical_downgrade_refuse_without_fallback",
+        "syntactically_valid_fake_signature_never_becomes_verified"
+      ],
+      "sha256": "fea8db17c0aebb059d3a652ef9b8ce9bd93930566519b3170e5cec4b3ccf55aa",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "pq_openssl_native",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs",
+        "test": true
+      }
+    },
+    {
+      "bytes": 31149056,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_one_zero_locality_cost",
+      "passed": 5,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_one_zero_locality_cost-b8ba0cf87bd7b039",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/27-pon_one_zero_locality_cost",
+      "roster": [
+        "tests::actual_constructors_and_exact_winners_match_across_both_directions_and_all_six_paths",
+        "tests::constructors_and_search_reject_malformed_inputs_without_fallback",
+        "tests::exhausted_searches_retain_all_attempt_bytes_and_null_verifier_fields",
+        "tests::new_challenge_and_stream_domains_are_exact_and_separate",
+        "tests::options_are_bounded_unambiguous_and_do_not_accept_other_materials"
+      ],
+      "sha256": "dd0963b2fbef9940aa11dec5bb2bc33817130e8f02cf2aa83ae8e32d935a427a",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_one_zero_locality_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_locality_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 31967904,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_rejection_cost",
+      "passed": 3,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_rejection_cost-768bd0747d535c5c",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/28-pon_rejection_cost",
+      "roster": [
+        "tests::actual_late_rejection_stage_matches_scalar_and_keeps_cancellation_distinct",
+        "tests::bounded_search_and_fake_ticket_exhaustion_keep_every_attempt",
+        "tests::product_last_cell_mutation_is_canonical_even_at_modulus_boundary"
+      ],
+      "sha256": "e7c435264b2e40c56b1fa72db948f2d0ac51d2369b5f17bb2e079d82336bfe0f",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_rejection_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_rejection_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 34778600,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_work_expensive_v1",
+      "passed": 10,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_work_expensive_v1-ef04df39c6184c81",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/29-pon_work_expensive_v1",
+      "roster": [
+        "material::tests::default_materials_include_exact_continuity_fixture_and_reported_ranks",
+        "material::tests::material_bytes_require_exact_length_and_canonical_field_values",
+        "tests::external_material_refuses_length_and_noncanonical_words",
+        "tests::fixed_attempt_census_keeps_misses_and_actual_cache_recreation",
+        "tests::one_zero_optimized_and_full_limb_keep_identical_complete_streams",
+        "tests::options_reject_ambiguous_unbounded_or_noncanonical_counts",
+        "tests::sparse_dispatch_matches_dense_and_independent_complete_proofs",
+        "tests::sparse_v2_cell_retains_every_hit_miss_and_closed_epoch",
+        "tests::unsupported_optimization_is_not_silently_counted_as_an_executed_cell",
+        "tests::work_identity_binds_only_the_versioned_statement"
+      ],
+      "sha256": "b781aab6062520105f53a3add08bcbe1b973fe291ad699848af54fb1fc1495fe",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_work_expensive_v1",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_v1.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 31704976,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_reused_cost",
+      "passed": 7,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_reused_cost-746ffec4af4e0faf",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/30-pon_reused_cost",
+      "roster": [
+        "tests::actual_constructor_calls_and_all_winners_match_in_both_modes",
+        "tests::constructors_and_search_reject_invalid_material_or_proof_lengths",
+        "tests::exhaustion_retains_every_attempt_and_complete_proof_stream",
+        "tests::options_enforce_bounds_pairing_and_unambiguous_flags",
+        "tests::unsupported_structured_retains_real_setup_count_and_outcomes",
+        "w1_material::tests::default_materials_include_exact_continuity_fixture_and_reported_ranks",
+        "w1_material::tests::material_bytes_require_exact_length_and_canonical_field_values"
+      ],
+      "sha256": "b72707b1285f876590298f01cdce7bac27298835993f74fec31760d5929183a5",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_reused_cost",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_reused_cost.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 35799200,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_shared_material_v1",
+      "passed": 9,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_shared_material_v1-ac2069c977fc93ce",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/31-pon_shared_material_v1",
+      "roster": [
+        "tests::explicit_canonical_controls_are_bounded",
+        "tests::explicit_preparation_or_verifier_count_selects_v2_without_changing_defaults",
+        "tests::forged_same_material_keeps_cold_warm_churn_and_owner_loss_distinct",
+        "tests::malformed_material_has_failed_summary_and_no_winner",
+        "tests::matched_challenges_bind_task_target_seed_cycle_nonce_but_not_arm_or_reuse",
+        "tests::native_and_reference_handoff_reuses_one_setup_and_keeps_all_attempts",
+        "tests::raw_material_is_exact_and_is_never_reduced",
+        "tests::sparse_and_dense_v2_keep_identical_work_and_charge_each_real_full_verifier_once",
+        "tests::v2_invalid_material_retains_failure_without_any_handoff"
+      ],
+      "sha256": "47dba1ba20b4cc38e93fb2d06f2988cd27894946ad24a27b9e3f250ab85062f3",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_shared_material_v1",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_shared_material_v1.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 35034984,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "pon_routed_int257_grouped",
+      "passed": 12,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/examples/pon_routed_int257_grouped-edea8dd3f2541db1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/32-pon_routed_int257_grouped",
+      "roster": [
+        "tests::batch_reuse_and_request_identity_rebinding_refuse_without_another_product",
+        "tests::completion_clock_refuses_boundary_and_overflow",
+        "tests::factored_session_refuses_rebound_request_scope_and_expired_work",
+        "tests::factored_session_refuses_wrong_factors_replays_and_old_transport_schema",
+        "tests::factored_session_reuses_one_admission_without_dense_or_credit_substitution",
+        "tests::frame_bound_holds_with_small_reader_chunks",
+        "tests::missing_init_and_unbounded_arrays_refuse",
+        "tests::persistent_replay_keeps_one_model_and_zero_business_credit",
+        "tests::selected_complete_relation_and_three_arm_measurement_are_disclosed",
+        "tests::session_and_benchmark_bounds_fail_closed",
+        "tests::transport_rejects_duplicate_keys_noncanonical_and_truncation",
+        "tests::typed_fields_refuse_bool_overflow_extra_and_bad_hash"
+      ],
+      "sha256": "cc90b0372eb53112a339256ef3664b4a556a98dad511d72941b111fc1d5f86da",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "example"
+        ],
+        "name": "pon_routed_int257_grouped",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/examples/pon_routed_int257_grouped.rs",
+        "test": false
+      }
+    },
+    {
+      "bytes": 78293208,
+      "features": [
+        "default",
+        "pq-native-openssl",
+        "w1-selfhost-transcript"
+      ],
+      "name": "trnm_crypto_primitives",
+      "passed": 234,
+      "path": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target/debug/deps/trnm_crypto_primitives-52ef5e9aa34ec0a8",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/33-trnm_crypto_primitives",
+      "roster": [
+        "owned_ed25519::tests::public_and_signature_only_match_existing_strict_verifier",
+        "pon_grouped_fresh_seal_v0::tests::cached_cell_statement_still_requires_a_new_complete_chain",
+        "pon_grouped_fresh_seal_v0::tests::cancellation_never_yields_a_partial_verified_receipt",
+        "pon_grouped_fresh_seal_v0::tests::every_fixed_field_and_extra_byte_are_rejected",
+        "pon_grouped_fresh_seal_v0::tests::fabricated_low_endpoint_passes_filter_but_fails_full_replay",
+        "pon_grouped_fresh_seal_v0::tests::fixed_work_and_canonical_witness_replay",
+        "pon_grouped_fresh_seal_v0::tests::observer_cancellation_includes_the_just_evaluated_query",
+        "pon_grouped_fresh_seal_v0::tests::observer_captures_actual_framed_seed_and_step_inputs",
+        "pon_grouped_fresh_seal_v0::tests::observer_distinguishes_precheck_rejection_from_false_endpoint_replay",
+        "pon_routed_int257_grouped::tests::all_batch_sizes_match_independent_original_coefficient_reference",
+        "pon_routed_int257_grouped::tests::both_producers_have_identical_statements_for_every_batch_size",
+        "pon_routed_int257_grouped::tests::bound_and_bias_violations_refuse_before_execution",
+        "pon_routed_int257_grouped::tests::canonical_binary_domains_have_fixed_cross_language_vectors",
+        "pon_routed_int257_grouped::tests::duplicate_request_identity_and_expired_or_future_requests_refuse",
+        "pon_routed_int257_grouped::tests::every_external_context_and_request_field_binds_verification",
+        "pon_routed_int257_grouped::tests::extreme_signed_values_and_merged_bounds_are_exact",
+        "pon_routed_int257_grouped::tests::factored_admission_checks_every_unobserved_model_coordinate",
+        "pon_routed_int257_grouped::tests::factored_large_cancelling_intermediates_are_exact_i64",
+        "pon_routed_int257_grouped::tests::factored_model_version_and_original_coefficients_cannot_be_substituted",
+        "pon_routed_int257_grouped::tests::factored_preparation_owns_immutable_factors_and_reports_only_selected_costs",
+        "pon_routed_int257_grouped::tests::factored_preparation_rejects_invalid_rank_shape_and_coefficients",
+        "pon_routed_int257_grouped::tests::factored_reuse_still_requires_fresh_context_scope_and_deadline_binding",
+        "pon_routed_int257_grouped::tests::factored_sampled_ranks_and_all_batch_sizes_preserve_statement_and_verifier",
+        "pon_routed_int257_grouped::tests::false_statement_or_input_commitments_cannot_yield_typed_product",
+        "pon_routed_int257_grouped::tests::model_version_original_matrices_and_prepared_owner_are_bound",
+        "pon_routed_int257_grouped::tests::mutated_router_group_output_and_accounting_are_rejected_even_if_rehashed",
+        "pon_routed_int257_grouped::tests::ties_use_lowest_index_and_empty_groups_do_no_work",
+        "pon_work::arithmetic_facts::churn_controls::sixty_five_rotating_challenges_over_sixty_four_slots_keep_zero_hits_and_bounded_storage",
+        "pon_work::arithmetic_facts::churn_controls::three_rotating_challenges_over_two_slots_repeat_every_actual_transcript",
+        "pon_work::arithmetic_facts::controls::a_late_trace_publication_cannot_downgrade_a_concurrently_completed_product",
+        "pon_work::arithmetic_facts::controls::cancellation_at_each_cold_boundary_publishes_no_new_fact_and_replays_on_retry",
+        "pon_work::arithmetic_facts::controls::capacity_eviction_reopen_and_caller_owned_product_keep_exact_verification",
+        "pon_work::arithmetic_facts::controls::cold_progress_is_original_and_warm_success_still_obeys_each_authorizing_boundary",
+        "pon_work::arithmetic_facts::controls::dense_zero_one_zero_identity_and_rank_one_claims_match_the_raw_oracle",
+        "pon_work::arithmetic_facts::controls::every_warm_call_keeps_current_cheap_checks_and_the_original_error_order",
+        "pon_work::arithmetic_facts::controls::exact_challenge_and_all_current_matrix_bytes_are_required_for_a_hit",
+        "pon_work::arithmetic_facts::controls::holding_the_cache_lock_never_waits_or_reports_reuse_instead_of_real_arithmetic",
+        "pon_work::arithmetic_facts::controls::no_callback_holds_the_cache_lock_and_reentrant_replacement_cannot_change_the_result",
+        "pon_work::arithmetic_facts::controls::poisoned_cache_is_unavailable_but_cannot_override_earlier_current_grammar_errors",
+        "pon_work::arithmetic_facts::controls::task_discriminator_alias_keeps_full_inputs_at_lookup_and_publication",
+        "pon_work::arithmetic_facts::controls::trace_only_fact_must_recompute_product_before_accepting_a_new_matching_trace",
+        "pon_work::arithmetic_facts::controls::warm_product_does_not_override_the_current_bad_trace_or_current_product",
+        "pon_work::arithmetic_facts::full_limb_controls::cancelling_trace_upgrade_keeps_only_the_preexisting_completed_trace",
+        "pon_work::arithmetic_facts::full_limb_controls::full_field_cold_claims_match_transposed_results_and_all_progress_boundaries",
+        "pon_work::arithmetic_facts::full_limb_controls::full_field_trace_upgrade_and_product_reuse_preserve_current_claim_checks",
+        "pon_work::arithmetic_facts::full_limb_controls::legal_arithmetic_reuse_decodes_only_when_full_replay_is_needed",
+        "pon_work::arithmetic_facts::tests::completed_product_arithmetic_survives_bad_current_claim_then_accepts_exact_valid_claim",
+        "pon_work::arithmetic_facts::tests::completed_trace_arithmetic_is_reused_without_caching_a_rejection",
+        "pon_work::artifacts::tests::exact_original_domains_raw_bytes_and_matrix_boundaries",
+        "pon_work::artifacts::tests::shape_rejection_and_raw_noncanonical_bytes_preserve_parent_semantics",
+        "pon_work::blocked_one_zero::tests::complete_certificates_match_original_independent_python_scalar_vectors",
+        "pon_work::blocked_one_zero::tests::complete_proofs_and_tickets_match_scalar_generic_and_product_only_producers",
+        "pon_work::blocked_one_zero::tests::delayed_pivots_extreme_values_and_caller_mutation_preserve_exact_task_binding",
+        "pon_work::blocked_one_zero::tests::only_exactly_one_zero_and_a_complete_nonzero_rank_one_material_are_supported",
+        "pon_work::blocked_one_zero::tests::reassociated_trace_matches_every_scalar_prefix_under_extreme_noise_values",
+        "pon_work::blocked_zero::tests::all_prefix_cells_match_scalar_trace_with_extreme_noise_operands",
+        "pon_work::blocked_zero::tests::complete_proofs_match_old_zero_scalar_and_generic_across_challenges_and_reuse",
+        "pon_work::blocked_zero::tests::complete_zero_certificates_match_independent_python_oracle_vectors",
+        "pon_work::blocked_zero::tests::exact_task_detection_rejects_invalid_and_nonzero_material_without_fallback",
+        "pon_work::blocked_zero_paired::tests::actual_checkpoint_order_cancels_without_retaining_challenge_state",
+        "pon_work::blocked_zero_paired::tests::complete_canonical_zero_detection_never_substitutes_another_material",
+        "pon_work::blocked_zero_paired::tests::every_extreme_prefix_word_matches_the_original_scalar_relation",
+        "pon_work::blocked_zero_paired::tests::full_proof_and_ticket_match_scalar_generic_zero_and_paired_across_reuse",
+        "pon_work::blocked_zero_paired::tests::target_aware_attempts_match_reference_bytes_at_exact_hit_and_miss_boundaries",
+        "pon_work::blocked_zero_paired::tests::target_aware_checkpoints_keep_every_original_replay_and_cancel_before_effect",
+        "pon_work::blocked_zero_paired::tests::target_aware_zero_target_refuses_before_replay_or_materialization",
+        "pon_work::facts::tests::cancelled_leader_wakes_waiter_for_its_own_complete_verification",
+        "pon_work::facts::tests::capacity_eviction_and_new_owner_are_explicit",
+        "pon_work::facts::tests::concurrent_identical_statements_have_one_leader",
+        "pon_work::facts::tests::differential_dense_zero_identity_rank_one_and_mutations",
+        "pon_work::facts::tests::invalid_first_never_poisoned_the_later_valid_statement",
+        "pon_work::facts::tests::legal_fact_reuse_and_cancellation_do_not_decode_input_matrices",
+        "pon_work::facts::tests::no_negative_cache_and_no_cross_challenge_reuse",
+        "pon_work::facts::tests::one_success_avoids_three_full_product_replays",
+        "pon_work::facts::tests::poisoned_local_slot_is_unavailable_not_invalid_work_or_fallback",
+        "pon_work::facts::tests::returned_product_does_not_mutate_retained_fact",
+        "pon_work::facts::tests::unrelated_slot_collision_finishes_before_held_leader_without_publication",
+        "pon_work::facts::tests::unrelated_slot_replay_preserves_native_refusal_and_cancellation_checkpoints",
+        "pon_work::facts::tests::unwind_does_not_leave_a_computing_slot",
+        "pon_work::facts::tests::waiter_cancels_without_cancelling_the_leader",
+        "pon_work::facts::tests::warm_fact_rechecks_current_target_task_and_canonical_fields",
+        "pon_work::facts::tests::warm_final_cancel_does_not_return_authority_or_destroy_math",
+        "pon_work::integer_paired::tests::unreduced_integer_pairs_cover_extremes_and_nonnegative_subtraction",
+        "pon_work::legal_attempt::low_rank::tests::both_inputs_are_fully_validated_before_zero_or_high_rank_shortcuts",
+        "pon_work::legal_attempt::low_rank::tests::bounded_factorization_reconstructs_exact_full_field_rank_and_pivot_orders",
+        "pon_work::legal_attempt::low_rank::tests::exact_rank_limit_chooses_left_then_right_and_explicit_paid_dense_fallback",
+        "pon_work::legal_attempt::low_rank::tests::low_rank_complete_proofs_equal_both_original_kernels_and_verifiers",
+        "pon_work::legal_attempt::low_rank::tests::misses_still_replay_all_tiles_and_cancelled_retries_preserve_the_same_task",
+        "pon_work::legal_attempt::tests::boundary_target_is_inclusive_and_zero_target_refuses_before_work",
+        "pon_work::legal_attempt::tests::changed_challenge_and_task_never_gain_acceptance_from_cached_product",
+        "pon_work::legal_attempt::tests::checked_rank_one_and_bounded_rank_preparation_share_bytes_but_keep_distinct_domains",
+        "pon_work::legal_attempt::tests::checked_rank_one_preparation_matches_dense_sparse_and_independent_replay",
+        "pon_work::legal_attempt::tests::checked_rank_one_preparation_preserves_complete_misses_and_cancellation",
+        "pon_work::legal_attempt::tests::checked_rank_one_preparation_refuses_other_ranks_and_hidden_malformed_words",
+        "pon_work::legal_attempt::tests::checked_rank_one_reuse_rejects_changed_challenge_transcript_and_product",
+        "pon_work::legal_attempt::tests::every_stage_cancellation_returns_no_attempt_and_does_not_poison_retry",
+        "pon_work::legal_attempt::tests::factorial_kernels_match_independent_reference_for_full_and_structured_fields",
+        "pon_work::legal_attempt::tests::losing_attempt_still_replays_every_transcript_tile_without_lazy_serialization",
+        "pon_work::legal_attempt::tests::preparation_never_reduces_noncanonical_fields_or_wrong_shapes",
+        "pon_work::legal_attempt::tests::sparse_preparation_matches_dense_and_independent_full_field_proofs",
+        "pon_work::legal_attempt::tests::sparse_preparation_rejects_hidden_noncanonical_words_and_wrong_lengths",
+        "pon_work::legal_attempt::tests::sparse_setup_keeps_complete_misses_callbacks_and_cancelled_retry",
+        "pon_work::low_rank_prefix::tests::every_low_rank_prefix_matches_full_upstream_transcript",
+        "pon_work::low_rank_prefix::tests::folded_reduction_matches_remainder_at_carries_and_full_private_bound",
+        "pon_work::low_rank_prefix::tests::paired_product_handles_odd_even_zero_and_high_words",
+        "pon_work::low_rank_prefix::tests::unsupported_or_noncanonical_material_never_silently_falls_back",
+        "pon_work::maintenance_limb::tests::bounded_limb_all_lengths_extremes_and_carries_match_independent_remainder",
+        "pon_work::maintenance_limb::tests::every_prefix_word_matches_independent_scalar_at_maximum_and_mixed_fields",
+        "pon_work::maintenance_limb::tests::exact_material_full_proofs_tickets_and_ordered_rejections_remain_equal",
+        "pon_work::maintenance_limb::tests::original_observation_order_and_cancelled_call_isolation_are_preserved",
+        "pon_work::maintenance_limb::tests::split_limb_extremes_and_field_carries_match_independent_remainder",
+        "pon_work::maintenance_periodic::tests::exact_maintenance_constructor_rejects_other_material_without_fallback",
+        "pon_work::maintenance_periodic::tests::maintenance_setup_preserves_full_proofs_tickets_and_reject_paths",
+        "pon_work::maintenance_periodic::tests::periodic_integer_product_and_all_wrap_prefixes_match_direct_sums",
+        "pon_work::maintenance_periodic::tests::shared_prepared_cancellation_stops_before_proof_and_cache_reuse_is_exact",
+        "pon_work::maintenance_prefix::tests::both_maintenance_prefix_constructors_reject_unsupported_and_malformed_inputs",
+        "pon_work::maintenance_prefix::tests::both_prefix_generators_cancel_at_real_boundaries_and_reuse_no_challenge_state",
+        "pon_work::maintenance_prefix::tests::periodic_and_integer_paired_complete_proofs_match_scalar_and_verifier_errors",
+        "pon_work::maintenance_prefix::tests::periodic_challenge_prefix_bounds_cover_all_intercepts_and_lengths",
+        "pon_work::maintenance_prefix::tests::periodic_factorization_matches_every_prefix_word_with_extreme_noise",
+        "pon_work::paired_product::tests::paired_cancellation_discards_complete_or_partial_work_and_reuse_stays_exact",
+        "pon_work::paired_product::tests::paired_complete_proofs_match_scalar_on_maintenance_and_extreme_materials",
+        "pon_work::paired_product::tests::paired_constructors_validate_complete_material_without_substitution",
+        "pon_work::paired_product::tests::paired_field_identity_covers_canonical_extremes_and_prefixes",
+        "pon_work::rejection_cache::observation_tests::associative_publication_still_refuses_all_nonmathematical_errors",
+        "pon_work::rejection_cache::observation_tests::cheap_statement_refusal_records_native_outcome_without_cache_work",
+        "pon_work::rejection_cache::observation_tests::complete_key_expiry_collision_and_restart_keep_current_native_verification",
+        "pon_work::rejection_cache::observation_tests::completed_republication_reuses_exact_key_before_an_empty_slot_or_eviction",
+        "pon_work::rejection_cache::observation_tests::every_original_capacity_has_disjoint_bounded_sets_and_the_same_storage_bound",
+        "pon_work::rejection_cache::observation_tests::expired_entries_miss_hits_do_not_extend_expiry_and_equal_deadlines_evict_first",
+        "pon_work::rejection_cache::observation_tests::full_set_evicts_earliest_expiry_without_aliasing_keys_or_other_sets",
+        "pon_work::rejection_cache::observation_tests::observation_distinguishes_replayed_refusal_hit_cancellation_and_valid_work",
+        "pon_work::rejection_cache::observation_tests::real_colliding_proofs_replay_once_each_then_retain_exact_cancelable_refusals",
+        "pon_work::rejection_cache::observation_tests::retained_owner_bounds_count_allocated_slot_capacity",
+        "pon_work::rejection_cache::tests::cheap_structural_refusals_never_hash_the_whole_proof_for_optional_reuse",
+        "pon_work::rejection_cache::tests::cheap_task_and_ticket_refusals_never_hash_for_optional_reuse",
+        "pon_work::rejection_cache::tests::contended_cache_retains_caller_cancellation_and_cheap_errors",
+        "pon_work::rejection_cache::tests::contended_lookup_and_publication_keep_complete_native_replay",
+        "pon_work::rejection_cache::tests::false_transcript_replay_is_skipped_but_real_proof_still_passes",
+        "pon_work::rejection_cache::tests::four_distinct_from_zero_false_traces_each_owe_first_full_replay",
+        "pon_work::rejection_cache::tests::local_cancellation_cannot_use_a_cached_fact_as_a_verdict",
+        "pon_work::rejection_cache::tests::malformed_width_has_no_cache_key_and_retains_native_length_precedence",
+        "pon_work::rejection_cache::tests::poisoned_cache_keeps_native_math_and_caller_cancellation",
+        "pon_work::statement_boundaries::correct_product_false_trace_requires_full_replay_for_each_new_challenge",
+        "pon_work::statement_boundaries::original_scalar_error_order_precedes_all_arithmetic_cache_access",
+        "pon_work::statement_boundaries::sixty_fifth_exact_challenge_does_not_turn_eviction_into_a_rejection_fact",
+        "pon_work::structured::tests::invalid_or_nearly_structured_material_cannot_create_a_shortcut",
+        "pon_work::structured::tests::strassen_tiles_equal_exact_integer_products_with_signed_extremes",
+        "pon_work::structured::tests::structure_specific_products_and_transcripts_match_both_verifiers",
+        "pon_work::structured::tests::tiled_complete_proofs_match_scalar_and_independent_python_extreme_vectors",
+        "pon_work::structured::tests::tiled_task_validation_and_reuse_never_depend_on_a_previous_challenge",
+        "pon_work::structured::tests::zero_reassociation_matches_the_retained_python_oracle_bytes",
+        "pon_work::task_product_facts::tests::bounded_storage_includes_keys_products_tags_capacity_and_owner_metadata",
+        "pon_work::task_product_facts::tests::cancellation_never_publishes_a_new_fact_and_keeps_existing_positive_fact",
+        "pon_work::task_product_facts::tests::contention_runs_complete_raw_math_without_waiting_or_publishing",
+        "pon_work::task_product_facts::tests::equal_products_do_not_alias_different_exact_inputs_or_evicted_tasks",
+        "pon_work::task_product_facts::tests::every_current_claim_is_checked_on_both_cold_and_warm_paths",
+        "pon_work::task_product_facts::tests::fresh_challenges_match_independent_scalar_and_raw_for_structured_and_dense_material",
+        "pon_work::task_product_facts::tests::poison_is_unavailability_and_does_not_change_raw_verification",
+        "pon_work::task_product_facts::tests::simultaneous_new_challenges_never_reuse_trace_or_publish_partial_arithmetic",
+        "pon_work::task_product_facts::tests::strict_ticket_target_is_fresh_even_with_an_exact_product_fact",
+        "pon_work::tests::bad_proof_never_gains_a_verified_type",
+        "pon_work::tests::borrowed_product_bytes_keep_rejection_before_cancellation_and_retry",
+        "pon_work::tests::borrowed_product_bytes_reject_first_middle_last_and_noncanonical_cells",
+        "pon_work::tests::cancellation_on_last_transcript_tile_never_starts_product_reconstruction",
+        "pon_work::tests::canonical_task_byte_reuse_preserves_asymmetric_inputs_and_field_precedence",
+        "pon_work::tests::cheap_rejection_precedes_progress_and_noise_cancellation_is_local",
+        "pon_work::tests::column_limb_each_prefix_matches_independent_scalar_with_strided_extremes",
+        "pon_work::tests::column_limb_full_proofs_keep_exact_statement_and_challenge_binding",
+        "pon_work::tests::controlled_verification_preserves_full_success_and_late_relation_errors",
+        "pon_work::tests::decoded_output_is_the_real_matrix_product",
+        "pon_work::tests::exact_length_and_field_are_required",
+        "pon_work::tests::expansion_cannot_exceed_fixed_hash_budget",
+        "pon_work::tests::fast_and_scalar_verifiers_match_extreme_products_and_error_precedence",
+        "pon_work::tests::fast_and_scalar_verifiers_preserve_observation_order_and_cancelled_results",
+        "pon_work::tests::final_output_only_shortcut_is_not_a_transcript_proof",
+        "pon_work::tests::fixed_task_preparation_is_byte_identical_across_challenges_and_shapes",
+        "pon_work::tests::full_limb_matrix_products_match_reference_for_all_w1_shapes",
+        "pon_work::tests::full_limb_preserves_every_cancellation_boundary_and_retry_isolation",
+        "pon_work::tests::in_place_correction_cancellation_stops_before_each_row_and_retry_is_fresh",
+        "pon_work::tests::in_place_corrections_match_independent_scalar_for_full_w1_shape",
+        "pon_work::tests::optimized_producer_matches_full_verifier_for_structures_and_extreme_fields",
+        "pon_work::tests::owned_square_transpose_preserves_allocation_and_exact_permutation",
+        "pon_work::tests::producer_reduction_matches_remainder_at_boundaries_and_deterministic_samples",
+        "pon_work::tests::product_row_and_final_cancellation_never_yield_verified_work",
+        "pon_work::tests::proof_encoding_precheck_enforces_exact_wire_and_all_matrix_boundaries",
+        "pon_work::tests::proof_encoding_precheck_never_substitutes_for_full_work_or_cancellation",
+        "pon_work::tests::proof_encoding_precheck_preserves_full_verifier_zero_target_precedence",
+        "pon_work::tests::proof_statement_precheck_never_promotes_a_passing_forgery",
+        "pon_work::tests::proof_statement_precheck_rejects_task_and_ticket_without_replay",
+        "pon_work::tests::transcript_mismatch_skips_corrections_but_matching_digest_requires_product",
+        "pon_work::tests::untrusted_trace_ticket_search_needs_no_producer_and_never_gains_verified_work",
+        "pon_work::tests::verifier_error_precedence_is_preserved_before_deferred_product",
+        "pon_work::tests::work_binds_challenge_and_inputs",
+        "pq_auth::tests::canonical_key_algorithm_parameters_lengths_and_independent_pin_are_required",
+        "pq_auth::tests::contexts_and_internal_prehash_are_not_interchangeable_with_application_messages",
+        "pq_auth::tests::default_backend_authenticates_all_six_purposes_and_every_bound_field",
+        "pq_auth::tests::exact_message_limit_is_enforced_on_both_sides",
+        "pq_auth::tests::message_domain_wrong_key_and_signature_malleation_never_fall_back",
+        "pq_auth::tests::pinned_independent_wycheproof_corpus_and_application_context_policy",
+        "pq_candidate::tests::cross_suite_keys_and_signatures_cannot_select_another_algorithm",
+        "pq_candidate::tests::deterministic_candidate_seeds_have_no_implicit_key_or_nonce_source",
+        "pq_candidate::tests::exact_key_and_signature_lengths_reject_truncation_and_trailing_bytes",
+        "pq_candidate::tests::fips_lengths_categories_and_bounded_messages_match_both_candidates",
+        "pq_candidate::tests::mldsa65_rejects_context_prehash_and_raw_internal_modes",
+        "pq_candidate::tests::mldsa87_rejects_context_prehash_and_raw_internal_modes",
+        "pq_candidate::tests::oversized_messages_are_rejected_by_signer_and_verifier",
+        "pq_candidate::tests::wrong_message_wrong_key_and_late_invalid_signatures_fail",
+        "pq_content_auth::profile_boundary_tests::decoded_legacy_or_unregistered_contexts_never_override_the_pinned_candidate_profile",
+        "pq_content_auth::profile_boundary_tests::genuine_foreign_candidate_profile_cannot_cross_the_content_join_even_with_the_same_key",
+        "pq_content_auth::tests::actual_mldsa_signatures_bind_complete_content_and_refuse_downgrade",
+        "pq_profile_auth::tests::key_parameters_duplicates_foreign_network_and_old_wire_are_refused",
+        "pq_profile_auth::tests::real_complete_multisignatures_verify_in_both_candidates_but_cannot_activate",
+        "pq_root_v3::tests::canonical_codec_roundtrips_and_rejects_all_truncations_and_trailing_bytes",
+        "pq_root_v3::tests::complete_statement_is_framed_and_maximum_payload_is_supported",
+        "pq_root_v3::tests::decoder_refuses_noncanonical_order_or_altered_policy_or_lengths",
+        "pq_root_v3::tests::entire_roster_is_exact_distinct_and_immutable_including_unused_keys",
+        "pq_root_v3::tests::exact_spki_lengths_and_suite_identity_are_bound",
+        "pq_root_v3::tests::failed_reservations_remain_charged_and_never_wrap_or_reset",
+        "pq_root_v3::tests::native_cache_v3_lazy_shared_and_identity_neutral",
+        "pq_root_v3::tests::native_cache_v3_rechecks_exact_message_and_signature",
+        "pq_root_v3::tests::native_cache_v3_waits_for_shape_and_original_budget",
+        "pq_root_v3::tests::operation_identity_contains_intent_but_no_selected_quorum_or_signature_bytes",
+        "pq_root_v3::tests::same_length_shake_oid_and_weaker_mldsa_cannot_be_mislabeled",
+        "pq_root_v3::tests::shared_budget_has_one_absolute_deadline_and_irreversible_cancellation",
+        "pq_root_v3::tests::successor_possession_binds_full_roster_role_and_full_intent",
+        "tests::domain_hash_is_framed_and_domain_separated",
+        "tests::ed25519_roundtrip_rejects_tamper",
+        "tests::fixed_hash_text_preserves_all_ascii_substitutions_and_error_precedence",
+        "tests::fixed_hash_text_reproduces_every_byte_value_without_normalization",
+        "tests::fixed_signature_text_preserves_ascii_and_error_precedence",
+        "tests::oversized_fixed_hex_preserves_rejection_precedence",
+        "tests::strict_signatures_reject_small_order_and_noncanonical_points",
+        "tests::verifying_key_errors_preserve_typed_weakness_and_canonical_order"
+      ],
+      "sha256": "8ad81db262b6016070111351a0ec8a33547e38096bab1aa15595683ed2d34e7c",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_crypto_primitives",
+        "src_path": "/home/qq/trnm-hia-continuation-386149/source-thin/trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+        "test": true
+      }
+    }
+  ],
+  "tree": "521238f4d9fc25f1ea100098f1cf3841c80d16fa"
+}

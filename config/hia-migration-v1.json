@@ -9444,6 +9444,28 @@
         "hia/platform/worker_descendant_reap/rust_reference.rs",
         "hia/tests/test_worker_descendant_reap.py"
       ]
+    },
+    {
+      "id": "platform/pq-release-transition-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary Linux x86-64 C ABI owns a continuous release authority from actual independently pinned root bootstrap through the complete original public accept and check_current paths. Actual native PQ verification, complete signer preflight, every supplied signature equation, exact rollback/manifest/time/version/checkpoint order, current publication, 4096-entry history and 8192-event limits are retained. Returned refusals leave the full authority allocation unchanged and successful result owners survive release of all input owners. The unchanged original release public methods must compare 8309 naturally constructed observations including 8205 accepted and 82 refused transitions,18 current checks,4096 unique history entries and4096 further renewals. All67 original release tests,343 crypto tests,two crypto doctests,unchanged profiles/locked graph,source-bound dependency provenance,ordinary C/C++/concurrency/lifetime controls,actual native emitter controls and independent mandatory retained-evidence refusal checks remain required. The fixed1089976-byte shared image has94 exports and uses the system loader/libc allocation-copy-free; existing native PQ and initial root objects remain unchanged. Root rotation,recovery,accept_bundle callback composition,durable publication,allocation-failure equivalence,constant-time,Node integration,activation and retirement remain incomplete.",
+      "sources": [
+        "hia/platform/pq_release_transition/owned_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_release_transition/build.py",
+        "hia/platform/pq_release_transition/contract.py",
+        "hia/platform/pq_release_transition/qualify.py",
+        "hia/platform/pq_release_transition/qualification/original.py",
+        "hia/platform/pq_release_transition/qualification/controls.py",
+        "hia/platform/pq_release_transition/qualification/emitter_controls.py",
+        "hia/platform/pq_release_transition/qualification/readback.py",
+        "hia/platform/pq_release_transition/qualification/readback_controls.py",
+        "hia/platform/pq_release_transition/rust_reference.rs",
+        "hia/tests/test_pq_release_transition.py",
+        "hia/platform/pq_release_transition/qualification/native_readback.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

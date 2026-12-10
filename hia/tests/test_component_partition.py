@@ -535,6 +535,33 @@ class ComponentPartitions(unittest.TestCase):
         ])
         self.assertNotIn("continue-on-error:", job)
 
+    def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_release_transition")
+        actual = [case.id() for case in part.flatten(suite)]
+        self.assertEqual(len(actual), 4)
+        for identifier in actual:
+            for plan in (part.source_plan(root), part.RUNTIME_MARGIN_PLAN):
+                self.assertEqual(part.group_for(identifier, plan), "ml-dsa")
+        for variable, value in (
+            ("HIA_PQ_RELEASE_TRANSITION_EVIDENCE", "${{ runner.temp }}/hia-pq-release-owner/transition"),
+            ("HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_RELEASE_TRANSITION_ORIGINAL_REPOSITORY", "${{ github.workspace }}/chain"),
+            ("HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET", "${{ runner.temp }}/hia-ml-dsa/qualification/original/target"),
+        ):
+            self.assertEqual(text.count(variable + ": " + value), 1)
+            self.assertIn(variable + ": " + value, job)
+        upload = re.search(
+            r"(?ms)^      - name: Retain complete native release initial owner observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("            ${{ runner.temp }}/hia-pq-release-owner/\n", upload)
+        self.assertNotIn("!${{ runner.temp }}/hia-pq-release-owner/transition", upload)
+        self.assertNotIn("continue-on-error:", job)
+
     def test_tuf_public_owner_keeps_complete_originals_and_full_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()

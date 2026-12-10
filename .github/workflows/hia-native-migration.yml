@@ -2292,6 +2292,10 @@ jobs:
           HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
           HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
           HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET: ${{ runner.temp }}/hia-ml-dsa/qualification/original/target
+          HIA_PQ_RELEASE_TRANSITION_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner/transition
+          HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
+          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
+          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET: ${{ runner.temp }}/hia-ml-dsa/qualification/original/target
           HIA_PQ_RELEASE_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
         run: |
           set -euo pipefail

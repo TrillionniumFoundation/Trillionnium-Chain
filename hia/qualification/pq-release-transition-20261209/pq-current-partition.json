@@ -1,0 +1,44 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_component_partition",
+    "hia.tests.test_migration_inventory"
+  ],
+  "host": "cloud-linux-x86_64",
+  "original_rust_reexecuted": false,
+  "schema": "trnm.focused-test-observation.v1",
+  "seconds": 72.985,
+  "source_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489444,
+      "sha256": "0ebf21084ba421853f42fca66fa80d82c73dad54f4eb2ff944f9fb3b69fb1961"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 544224,
+      "sha256": "f22d5a695990c932b7ec1e54eae79b6635dde744ed01591f95e8d6c548c96baa"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 174736,
+      "sha256": "7832f899adde689bdb2e02f2c6e5570a62b209e51eefb91ecc2e6f2cd66172db"
+    },
+    "hia/tests/test_migration_inventory.py": {
+      "bytes": 5249,
+      "sha256": "d50b1d095cd1b270a9dff770ddb6caabbf9b4ed5d976a2d60d7f20a1fd2790b1"
+    },
+    "hia/tools/check_migration.py": {
+      "bytes": 8827,
+      "sha256": "d641689e73466fd25352aa2f9037bf43ce886fd559eb134bfec42b3ba6a4a824"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 32356,
+      "sha256": "34c0881b422ee866d4b665a9d5ce321e01a356e5a821c98141a2bfdbd6b57b3a"
+    }
+  },
+  "status": "PASS",
+  "stderr_file": "pq-current-partition.stderr.raw",
+  "stdout_file": "pq-current-partition.stdout.raw",
+  "tests": 66
+}

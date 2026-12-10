@@ -1,5 +1,62 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 native release acceptance, history and current authorization
+
+The [new release authority](platform/pq_release_transition/README.md) owns the
+complete original public `accept` and `check_current` paths. Initial root
+ownership and actual prepared PQ verifiers remain unchanged dependencies.
+Original event/time/expiry/network/generation/checkpoint/content/version/history
+ordering is retained. All signers are checked before the first cryptographic
+equation, and signatures beyond the quorum threshold are still verified.
+Publication follows successful checkpoint and verified-result allocation;
+every returned refusal leaves the complete authority allocation unchanged.
+
+Final qualification v3 passed all four methods in 492.968 seconds. The full
+8,309-row comparison includes 8,205 actual accepted transitions, 82 refusals and
+18 current checks. Twenty real public keys and 8,229 genuine signatures include
+a complete 16-signer acceptance. The history fixture takes actual signed actions
+to create 4,096 distinct role/content pairs, refuses the next new pair, renews
+another 4,096 times to reach the unchanged 8,192-event limit, and checks the
+original event-limit priority. No private state injection creates these bounds.
+
+All 67 original release tests passed in 54.504 seconds. A fresh original public
+observer executes every row in 6.925 seconds against the unchanged actual crate.
+The earlier independently executed 343-test/two-doctest crypto prerequisite is
+reused only after strict current-source and retained-artifact validation; reuse
+is not another execution. Native replay and all eleven normal ownership/C/C++/
+concurrency/loader groups pass, as do ten actual HIA emitter controls.
+
+Independent review of v1 found that aggregate success could hide missing
+original or native build evidence. V1 remains untouched. The corrected reader
+requires the original thirteen stages, actual 67-test roster and selected library
+inputs, complete crypto prerequisite, exact native three-layer/eight-unit/
+27-invocation/29-stage construction, raw symbols and loader dependencies.
+Twenty-four real deletion or resealed-evidence mutations are refused, including
+missing observers, libraries and compiler streams, empty stage lists, duplicated
+invocations and wrongly bound images. The entire execution was repeated in v2
+after these proof-reader fixes; native business assembly did not change.
+
+Pre-publication comparison found three zero-byte transport locks in the v2
+source snapshot. Their bytes and inactive-lock checks were retained separately;
+only those owned process artifacts were removed. No source guard or code changed.
+The complete clean-source v3 repeated every method and bound exactly 270
+publishable inputs. The [review subset](qualification/pq-release-transition-20261209/README.md)
+retains the complete report and prior observations with their distinct identities.
+
+The HIA-emitted owner object is 12,672 bytes and equals independent assembly.
+The fixed shared image is 1,089,976 bytes, SHA-256
+9a71ab9052492df11fa2d6b8355a6c2e7def1a8e43f8e57a85752900fb0d2e3c,
+with exactly 94 exports. System loader/libc allocation-copy-free remain explicit;
+there is no runtime host-language policy proxy or OpenSSL verification callback.
+
+Registration is 537 kernels, 166 foundations and 942 HIA files. Existing ML-DSA
+partition ownership and always-retained release artifact include all four methods
+and their complete evidence. The 32-group design and 20-minute job limits remain
+unchanged; this finite local qualification is not complete hosted-job acceptance.
+Rotation, recovery, bundle callback composition, durable publication, full
+allocation-failure equivalence, constant-time and Node installation remain open.
+All nine whole-project gates remain open, with all 26 original packages retained.
+
 ## 2026-12-09 complete native Worker descendant reaping
 
 The [descendant owner](platform/worker_descendant_reap/README.md) implements the

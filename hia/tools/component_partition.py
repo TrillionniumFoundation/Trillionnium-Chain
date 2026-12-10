@@ -16,6 +16,7 @@ ML_DSA_MODULES = ("hia.tests.test_ml_dsa.", "hia.tests.test_ml_dsa_qualification
                   "hia.tests.test_pq_tuf.",
                   "hia.tests.test_pq_tuf_owner.",
                   "hia.tests.test_pq_release_owner.",
+                  "hia.tests.test_pq_release_transition.",
                   "hia.tests.test_slh_dsa_sha2_256s.", "hia.tests.test_root_v3_owner.",
                   "hia.tests.test_root_v3_stream_readback.",
                   "hia.tests.test_root_v3_revoke.", "hia.tests.test_root_v3_policy.")
