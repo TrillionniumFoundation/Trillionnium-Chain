@@ -116,57 +116,78 @@ retained before and after the build.
 ## Qualification scope
 
 [qualify.py](qualify.py) builds the actual locked original Rust reference and
-production provider, captures the native source graph, and requires three actual
-controls: the public custody corpus through the four opaque entries, the
-held-WAL interleave on those same freshly built production objects, and the
-unchanged complete streamed-row qualification. Its v3 report returns
-`SCOPED_CONTROLS_PASS` only when all three controls and the final source fence
-pass. A failed or unavailable later control makes the scoped result FAIL even
-after earlier controls succeed. Separate nested reports retain each control's
-actual observations.
+production provider, captures the native source graph, and requires five actual
+controls: public custody through the opaque entries, held-WAL interleave on the
+same fresh production objects, unchanged complete streamed-row qualification,
+Snapshot's own arena relocation, and its own heap/output/result allocation
+refusal. The v4 report returns SCOPED_CONTROLS_PASS only when all five controls
+and their final source and artifact fences pass. Failure of a later control
+cannot be replaced by an earlier success.
 
 The qualification-only [WAL observer](qualification/README.md) links the three
-captured production objects with a transparent provider observer. The observer
-pauses the real reader after metadata is pinned and allows the actual original
-Rust writer to commit. It does not replace provider results or choose business
-continuations. The original production library retains its exact four public
-exports. The isolated worker must exit successfully with no live owned process
-group; its source, object and provider identities remain bound to this run.
+captured production objects with a transparent provider observer. It pauses the
+real reader after metadata is pinned and allows the actual original Rust writer
+to commit. No provider result or business continuation is replaced. The original
+production library retains exactly four public exports.
 
 The unchanged [streamed-row qualifier](../state_import_row_stream/qualify.py)
-executes all ten controls, including the real kernel mapping growth and
-allocation-refusal cases. Its complete semantic and physical execution must
-pass, retain all 22 original oracle cases and three SQLite cases, and use the
-same captured row source bytes and production provider as the snapshot build.
-The final fence rechecks the stream inputs and native image bytes. These are
-controls of the existing streamed-row owner; the snapshot's own carrier,
-allocation and late-failure obligations remain separately required.
+still executes all ten of its own controls, including its kernel mapping and
+allocation refusal cases, all 22 original oracle cases, and all three SQLite
+cases. It uses the same row source bytes and the same production provider.
+Its physical qualification remains attached to its own distinct images.
 
-[strict_qualification.json](strict_qualification.json) lists all eight required
-controls for the full snapshot gate. Actual public custody, held-WAL and full
-stream-gate evidence can mark only those three controls PASS. The remaining
-five controls are explicitly `NOT_EXECUTED`: native arena relocation, native
-allocation failure, late SQLite failure, guarded carrier lifetimes, and
-negative source integrity. The strict result remains FAIL, with explicit false values
-for full snapshot qualification, physical qualification, production-node
-qualification and Rust retirement. Missing evidence never defaults to PASS.
+The separate [Snapshot arena and allocation qualifier](qualification/arena/README.md)
+links the exact Snapshot coordinator, rows and carrier objects. It observes real
+mremap address changes and verifies every retained owner field, the complete
+old mapping prefix, the held SQL state/work, and the immediately repeated
+captured row command. Actual kernel traces confirm both heap and output moves.
+No consumed SQL or provider operation may run again during the retry.
 
-The required semantic corpus compares real original Rust snapshot exports with
+The original arena obligation requires retention of pending offsets at reachable
+growth boundaries. Its wording does not require manufacturing a nonzero pending
+transfer during relocation. The captured implementation reserves complete
+transfer capacity before publishing its pending fields. The qualified corpus
+records real nonzero pending transfers on ordinary calls and zero pending fields
+at growth; it verifies those actual fields are unchanged by every relocation.
+The [source-bound invariant](qualification/arena/abi.json) binds the complete
+coordinator/row function rosters, their source files, the include graphs and
+the unchanged mechanical carrier. It explains the reachable paths without
+mutating production state or claiming a theorem-prover certificate.
+
+Three independent allocation workers constrain only their own address space
+around the actual private heap mremap, output mremap or publication malloc.
+Real kernel ENOMEM and actual libc return/errno are retained; the worker's limit
+is restored before diagnostic allocation. Every case requires carrier103 with
+no result, actual permanent invalidation, erasure of all five private regions,
+two further carrier104 refusals without new native business calls, actual
+provider-reset results, and kernel-confirmed destruction of both private maps.
+The result case records its isolated libc allocation policy explicitly.
+
+[strict_qualification.json](strict_qualification.json) retains all eight original
+requirements. These five actual controls can become PASS. Three independent
+controls remain NOT_EXECUTED: late SQLite failure, guarded carrier lifetimes,
+and negative source integrity. The strict result remains FAIL, and full Snapshot,
+full physical, production-node and Rust-retirement flags remain false.
+SCOPED_SNAPSHOT_ARENA_AND_ALLOCATION_PASS names only the two executed physical
+controls; it never means complete physical qualification.
+
+The semantic corpus still compares real original Rust snapshot exports with
 metadata and every complete native row, including empty tables and values of
-0,1,65,535,65,536,65,537 and16,777,216 bytes. It must cover repeated reads, retained
-results across destruction, missing rows, invalid public frames, immutable
-metadata, independent owners, path refusals, corrupt persisted metadata/rows,
-and real cleanup after refusal. A held-WAL interleave must establish that an
-original committed successor cannot mix with the predecessor snapshot's rows.
+0,1,65,535,65,536,65,537 and16,777,216 bytes. It retains repeated reads, results
+across destruction, missing rows, invalid public frames, immutable metadata,
+independent owners, path refusals, corrupt persisted metadata/rows, and actual
+cleanup. Held-WAL still requires a real original committed successor and
+complete predecessor/successor observations.
 
-The physical qualification remains distinct: actual mapping relocation/failure,
-unpublished failure during late SQLite cleanup and carrier lifecycle controls
-cannot be replaced by a source assertion or a supplied success flag. A local
-scope that excludes those controls must say `NOT_EXECUTED_BY_AUTHORIZED_SCOPE`
-and cannot claim full qualification. The full100M count bound is retained; a
-count admission check does not demonstrate100M-row capacity.
+Actual late FINALIZE/COMMIT/CLOSE failure and complete guarded/interrupted
+carrier lifetimes remain separate obligations. An allocation refusal after
+successful SQL completion does not qualify a failing SQLite close. The current
+source binding and explicit denied-control tests also do not by themselves
+close the entire negative source-integrity matrix. Missing evidence never
+defaults to PASS. The full100M count bound remains; it is not a100M-row capacity
+measurement.
 
-This component does not recompute persisted application `state_root`, verify
+This component does not recompute persisted application state_root, verify
 source finality, implement the original adapter's entire Clone/write API, or
 close the full persistent-node production gate. Original path predicates are
 preserved without a descriptor-race guarantee.

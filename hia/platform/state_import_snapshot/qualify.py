@@ -1,4 +1,4 @@
-"""Fresh custody, held-WAL and complete existing row-stream qualification.
+"""Fresh custody, held-WAL, stream, native arena and allocation qualification.
 
 This entry never substitutes for the existing complete streamed-row physical
 gate. Every remaining strict snapshot resource control is reported explicitly.
@@ -36,7 +36,7 @@ def qualify(output, *, provider_directory=None):
     need(output.resolve()==output and not output.exists() and ROOT not in output.parents,
          'Fresh external canonical qualification directory required')
     output.mkdir(mode=0o700)
-    builder=None;semantic=None;held_wal=None;stream=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
+    builder=None;semantic=None;held_wal=None;stream=None;arena=None;resources=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
     control_status={name:'NOT_EXECUTED' for name in STRICT_CONTROLS}
     reference_before={name:identity(ROOT/name) for name in REFERENCE_SOURCES}
     owned_before=sorted(p for p in HERE.rglob('*') if p.is_file())
@@ -143,6 +143,62 @@ def qualify(output, *, provider_directory=None):
         need(all(case['provider_artifact']==builder.report['artifacts']['provider.so']['sha256']
              for case in stream['sqlite_cases']),'Existing full gate used a different production provider')
         control_status['existing-stream-full-gate']='PASS'
+        control_status['native-arena-relocation']='FAIL'
+        from .qualification.arena_qualification import qualify as arena_corpus
+        arena=arena_corpus(builder.output,output/'native-arena',original,output/'original-reference.json')
+        observed=arena['worker'];process=arena['worker_process']
+        need(arena['status']=='ARENA_RELOCATION_PASS' and arena['strict_control_admitted'] is True
+             and arena['failure'] is None and arena['source_error'] is None
+             and process['failure'] is None and not process['timed_out']
+             and process['leader_exit_code']==0 and process['owned_group_absent'] and process['stderr']['bytes']==0
+             and observed['status']=='ARENA_RELOCATION_PASS' and observed['failure'] is None
+             and observed['source_equal'] and not observed['observer_errors']
+             and observed['complete_original_rows']==6 and observed['maximum_original_value_bytes']==16777216
+             and observed['native_public_calls']==11 and len(observed['original_calls'])==3
+             and observed['pending_owner_observations']>0 and observed['nonzero_pending_owner_observations_at_growth']==0
+             and len(observed['relocations'])==len(arena['kernel_confirmed_relocations'])==5
+             and {row['region'] for row in observed['relocations']}=={'heap','output'}
+             and all(row['moved'] and row['retry_verified']
+                 and row['mapping_before']==row['mapping_after_prefix']
+                 and row['sql_before']==row['sql_after']
+                 and row['owner_offsets_before']==row['owner_offsets_after']
+                 for row in observed['relocations'])
+             and observed['production_library']==builder.report['artifacts']['state-import-snapshot.so']
+             and observed['exact_production_objects']=={name:builder.report['artifacts'][name]
+                 for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
+             'Incomplete actual Snapshot arena relocation and retained-offset corpus')
+        control_status['native-arena-relocation']='PASS'
+        control_status['native-allocation-failure']='FAIL'
+        from .qualification.resource_qualification import qualify as resource_corpus
+        resources=resource_corpus(builder.output,output/'native-allocation',original,output/'original-reference.json')
+        need(resources['status']=='RESOURCE_FAILURE_PASS' and resources['failure'] is None
+             and resources['source_error'] is None and resources['syscall_return_injection'] is False
+             and resources['required_boundaries']==['heap','output','result']
+             and set(resources['workers'])==set(resources['worker_processes'])==set(resources['kernel_confirmations'])=={'heap','output','result'},
+             'Incomplete actual private allocation boundaries')
+        for mode,worker in resources['workers'].items():
+            process=resources['worker_processes'][mode];fault=worker['actual_fault'];calls=worker['public_calls']
+            need(worker['status']=='RESOURCE_FAILURE_PASS' and worker['failure'] is None and worker['source_equal']
+                 and not worker['observer_errors'] and worker['destructor_executed']
+                 and process['failure'] is None and not process['timed_out'] and process['leader_exit_code']==0
+                 and process['owned_group_absent'] and process['stderr']['bytes']==0
+                 and fault['completed'] and fault['actual_errno']==12 and fault['return_or_errno_replaced'] is False
+                 and fault['actual_return']==(0 if mode=='result' else 18446744073709551615)
+                 and fault['limit_before']==fault['limit_restored'] and fault['only_own_process_modified']
+                 and [row['driver'] for row in calls]==([103,104,104] if mode=='heap' else [0,103,104,104])
+                 and all(row['result_bytes']==0 for row in calls if row['driver'])
+                 and worker['poison']['dead']==1 and worker['poison']['captured_input_pointers_and_lengths_zero']
+                 and set(worker['poison']['regions'])=={'sql-state','sql-work','provider-response','heap','output'}
+                 and all(row['all_zero'] for row in worker['poison']['regions'].values())
+                 and worker['post_refusal']['actual_native_call_counts_before']==worker['post_refusal']['actual_native_call_counts_after']
+                 and worker['post_refusal']['no_result_published'] and worker['post_refusal']['driver_codes']==[104,104]
+                 and len(worker['actual_provider_resets'])==1
+                 and worker['actual_provider_resets'][0]['actual_released_resources']==(2 if mode=='heap' else 0)
+                 and worker['production_library']==builder.report['artifacts']['state-import-snapshot.so']
+                 and worker['exact_production_objects']=={name:builder.report['artifacts'][name]
+                     for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
+                 'Incomplete actual '+mode+' allocation refusal, permanent invalidation or cleanup')
+        control_status['native-allocation-failure']='PASS'
     except BaseException as error:
         failure=repr(error);(output/'failure.txt').write_text(traceback.format_exc())
     finally:
@@ -181,21 +237,40 @@ def qualify(output, *, provider_directory=None):
                 except BaseException as error:stream_artifacts_after[name]={'read_failure':repr(error)}
                 if stream_artifacts_after[name]!=expected:stream_errors.append('Stream image changed: '+name)
             source_errors.extend(stream_errors)
+        physical_source_before={};physical_source_after={}
+        physical_workers=[]
+        if arena is not None and isinstance(arena.get('worker'),dict):physical_workers.append(arena['worker'])
+        if resources is not None and isinstance(resources.get('workers'),dict):
+            physical_workers.extend(worker for worker in resources['workers'].values() if isinstance(worker,dict))
+        for worker in physical_workers:
+            for path,expected in worker['source_before'].items():
+                if path in physical_source_before and physical_source_before[path]!=expected:
+                    source_errors.append('Conflicting physical source/artifact identity: '+path)
+                physical_source_before[path]=expected
+        for path,expected in physical_source_before.items():
+            try:physical_source_after[path]=identity(path)
+            except BaseException as error:physical_source_after[path]={'read_failure':repr(error)}
+            if physical_source_after[path]!=expected:source_errors.append('Physical source/artifact changed: '+path)
         if source_errors:
             control_status={name:'FAIL' if status=='PASS' else status for name,status in control_status.items()}
         passed=failure is None and not source_errors and all(control_status[name]=='PASS'
-            for name in ('public-custody','held-wal-interleave','existing-stream-full-gate'))
+            for name in ('public-custody','held-wal-interleave','existing-stream-full-gate',
+                         'native-arena-relocation','native-allocation-failure'))
         controls=[{**row,'status':control_status[row['id']]} for row in strict['required_controls']]
         strict_pass=all(row['status']=='PASS' for row in controls)
-        report={'schema':'trnm.snapshot-private-custody-qualification.v3',
+        report={'schema':'trnm.snapshot-private-custody-qualification.v4',
             'status':'SCOPED_CONTROLS_PASS' if passed else 'FAIL',
             'semantic_status':control_status['public-custody'],
             'held_wal_status':control_status['held-wal-interleave'],
             'existing_stream_status':control_status['existing-stream-full-gate'],
-            'scope':'Actual snapshot custody, held-WAL interleave and unchanged full streamed-row gate',
+            'native_arena_status':control_status['native-arena-relocation'],
+            'native_allocation_status':control_status['native-allocation-failure'],
+            'scope':'Actual snapshot custody, held-WAL, full stream gate, own arena relocation and private allocation refusal',
             'source_location':'canonical' if HERE==ROOT/'hia/platform/state_import_snapshot' else 'staging',
             'native_build':None if builder is None else builder.report,
             'public_custody':semantic,'held_wal':held_wal,'existing_stream_full_gate':stream,
+            'native_arena':arena,'native_allocation':resources,
+            'physical_source_before':physical_source_before,'physical_source_after':physical_source_after,
             'stream_source_after':stream_source_after,'stream_artifacts_after':stream_artifacts_after,
             'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},
             'original_source_before':reference_before,'original_source_after':after,
@@ -203,7 +278,9 @@ def qualify(output, *, provider_directory=None):
             'strict_qualification':{'status':'PASS' if strict_pass else 'FAIL','controls':controls,
                 'contract':helpers_before[str(HERE/'strict_qualification.json')],
                 'missing_required_controls':[r['id'] for r in controls if r['status']!='PASS']},
-            'physical_status':'SNAPSHOT_RESOURCE_CONTROLS_NOT_EXECUTED',
+            'physical_status':('SCOPED_SNAPSHOT_ARENA_AND_ALLOCATION_PASS'
+                if not source_errors and control_status['native-arena-relocation']==control_status['native-allocation-failure']=='PASS'
+                else 'SNAPSHOT_PHYSICAL_CONTROLS_INCOMPLETE'),
             'full_snapshot_qualification':False,'full_qualification_passed':False,
             'physical_qualified':False,'production_node_qualified':False,'rust_retirement_authorized':False,
             'original_stream_full_gate_replaced':False,'source_finality_verified':False,

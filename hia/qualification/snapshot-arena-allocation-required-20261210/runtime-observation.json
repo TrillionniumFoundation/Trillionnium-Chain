@@ -1,0 +1,7 @@
+{
+  "gnu_libc_observed_at_sealing": "glibc 2.43",
+  "libc_binary_integrity_fence": false,
+  "operator_host": "ai395",
+  "resource_workers_observe_libc_before_and_after": true,
+  "scope": "The actual original/native comparisons ran together in the local userland. Worker version strings and this sealing observation are not a libc binary integrity fence and do not certify Ubuntu hosted execution."
+}

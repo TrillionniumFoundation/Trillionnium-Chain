@@ -1,3 +1,34 @@
+## 2026-12-10 — Snapshot 自身 arena 搬迁与真实分配失败强制门禁
+
+[原始内核观察、失败传播与未闭合边界](../../hia/qualification/snapshot-arena-allocation-required-20261210/README.md)
+在现有 public-custody、held-WAL、完整 RowStream 三项控制之后，强制执行 Snapshot
+自身的 arena 搬迁及分配失败控制。资格观察器链接既有三个生产对象，保持真实六个参数、
+返回值和 errno；不改生产 driver、HIA、SQLite provider 或原 Rust。全部观察器输入已进入
+生产 workflow 的源捕获，最终来源围栏同时包含实际加载对象、原 oracle 与内核 tracer。
+
+实际 Snapshot 用六条完整原始行，观察 heap 的三次及 output 的两次真实 mremap 搬迁，
+逐字保留旧映射、pending owner 记录和 SQL continuation，并证实下一次调用只增长
+buffer 后重试同一 row 命令，其间没有消费 SQL。严格控制原文要求保留 reachable pending
+offsets，并未要求非零 pending 搬迁；实际 267 次非零 pending 观察均不在增长时。
+完整 18 个 native 源／include／carrier、81 个 coordinator 和68个row函数绑定的可达路径
+审阅解释该不变量，未修改私有状态来制造非零搬迁，也不把该审阅称为形式定理证明。
+
+三个独立真实 worker 只对自己的 RLIMIT_AS 设置并恢复资源上限，分别观测 heap growth、
+output growth 与结果发布 malloc 的真实 ENOMEM。内核原始 trace 确认限制及失败；
+真实 driver 返回103、后续调用104，实际 SQL reset、五处私有区清零、两个 row 映射释放
+均按各自阶段核对。结果发布时的 allocator fixture 仅作用于该资格 worker，不改变生产
+分配策略；资格观察器没有伪造 NULL、errno、SQL 结果或成功控制。
+
+完整生产三模块首次十项执行已实际通过，9次构建由生产证据读取器验证，4462项源保持
+不变；最终精确计划 pin 后的重跑及所有原始失败由链接证据逐项记录。四个明确拒绝回归
+先真实执行前置控制，再拒绝后续入口，整体必须 FAIL，先前成功不会掩盖后续失败。
+
+本增量仅令上述五项 scoped control 通过。strict Snapshot 仍为 FAIL，余下
+late-sqlite-failure、guarded-carrier-lifetimes、negative-source-integrity 三项分别开放；
+既有 RowStream 的物理资格未转借给 Snapshot。Node、hosted全37组、激活与退役仍须
+独立完成。原20分钟作业上限、37组集合、537／170／946库存、26原包保留、0退役及
+九门OPEN保持不变；本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot 强制完整既有 RowStream 门禁
 
 [完整执行、原始物理观察与失败传播](../../hia/qualification/snapshot-stream-required-20261210/README.md)

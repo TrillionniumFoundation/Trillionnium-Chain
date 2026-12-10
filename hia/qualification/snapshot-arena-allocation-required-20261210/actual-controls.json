@@ -1,0 +1,1098 @@
+{
+  "all_full_scope_flags_false": true,
+  "allocation": {
+    "kernel_confirmations": {
+      "heap": {
+        "actual_kernel_failure": [
+          "mremap(0x7ffa61575000, 262144, 33554432, MREMAP_MAYMOVE) = -1 ENOMEM (Cannot allocate memory)"
+        ],
+        "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=95232*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_mapping_release": [
+          {
+            "actual_lines": [
+              "munmap(0x7ffa61575000, 262144)          = 0"
+            ],
+            "address": 140713351663616,
+            "bytes": 262144,
+            "region": "heap"
+          },
+          {
+            "actual_lines": [
+              "munmap(0x7ffa63418000, 4096)            = 0"
+            ],
+            "address": 140713383788544,
+            "bytes": 4096,
+            "region": "output"
+          }
+        ],
+        "syscall_return_injection": false,
+        "trace": {
+          "bytes": 55358,
+          "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-arena-v9-final-cli/hia-state-import-snapshot/native-allocation/heap/syscalls.3583936",
+          "sha256": "448cadc7329256e7e200aeeaf0382cd11444f9d692b83f25d64975d926f28c94"
+        }
+      },
+      "output": {
+        "actual_kernel_failure": [
+          "mremap(0x70165ba82000, 4096, 33554432, MREMAP_MAYMOVE) = -1 ENOMEM (Cannot allocate memory)"
+        ],
+        "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=128796*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_mapping_release": [
+          {
+            "actual_lines": [
+              "munmap(0x701657a00000, 33554432)        = 0"
+            ],
+            "address": 123241261694976,
+            "bytes": 33554432,
+            "region": "heap"
+          },
+          {
+            "actual_lines": [
+              "munmap(0x70165ba82000, 4096)            = 0"
+            ],
+            "address": 123241329336320,
+            "bytes": 4096,
+            "region": "output"
+          }
+        ],
+        "syscall_return_injection": false,
+        "trace": {
+          "bytes": 56529,
+          "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-arena-v9-final-cli/hia-state-import-snapshot/native-allocation/output/syscalls.3584544",
+          "sha256": "99ace8c42090eef725119226600b0cdd1e31e57b3ae879f1ef28c0a92af7462e"
+        }
+      },
+      "result": {
+        "actual_kernel_failure": [
+          "mmap(NULL, 16781312, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = -1 ENOMEM (Cannot allocate memory)",
+          "mmap(NULL, 16912384, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = -1 ENOMEM (Cannot allocate memory)"
+        ],
+        "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=145048*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+        "actual_mapping_release": [
+          {
+            "actual_lines": [
+              "munmap(0x7abc9f800000, 33554432)        = 0"
+            ],
+            "address": 134950548406272,
+            "bytes": 33554432,
+            "region": "heap"
+          },
+          {
+            "actual_lines": [
+              "munmap(0x7abc9d800000, 33554432)        = 0"
+            ],
+            "address": 134950514851840,
+            "bytes": 33554432,
+            "region": "output"
+          }
+        ],
+        "syscall_return_injection": false,
+        "trace": {
+          "bytes": 57157,
+          "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-arena-v9-final-cli/hia-state-import-snapshot/native-allocation/result/syscalls.3585580",
+          "sha256": "a3150695a7e97f29a626551ee6ee1ef1f7f72849f24f73650576f148a70d3835"
+        }
+      }
+    },
+    "status": "RESOURCE_FAILURE_PASS",
+    "workers": {
+      "heap": {
+        "actual_fault": {
+          "actual_errno": 12,
+          "actual_return": 18446744073709551615,
+          "arguments": [
+            140713351663616,
+            262144,
+            33554432,
+            1,
+            11671496,
+            2
+          ],
+          "captured_command": {
+            "bytes": 106,
+            "sha256": "9e9a245cc3b4630817300ddae6bb5ec1796eb4a3d4c36e208b78cae2fb52f92a"
+          },
+          "completed": true,
+          "event": 4,
+          "headroom_bytes": 65536,
+          "limit_before": [
+            -1,
+            -1
+          ],
+          "limit_during": [
+            97517568,
+            -1
+          ],
+          "limit_restored": [
+            -1,
+            -1
+          ],
+          "limit_restored_ns": 3933737956979783,
+          "limit_started_ns": 3933737956898216,
+          "name": "mremap",
+          "native_row_dispatch": 2,
+          "new_bytes": 33554432,
+          "no_retry_requested_after_failure": true,
+          "old_address": 140713351663616,
+          "old_bytes": 262144,
+          "only_own_process_modified": true,
+          "region": "heap",
+          "retained_old_mapping": {
+            "bytes": 262144,
+            "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+          },
+          "return_or_errno_replaced": false,
+          "virtual_bytes_before": 97452032
+        },
+        "actual_provider_resets": [
+          {
+            "actual_released_resources": 2,
+            "completed_ns": 3933737961090126,
+            "provider": 933923520
+          }
+        ],
+        "destructor_executed": true,
+        "native_public_calls": 3,
+        "poison": {
+          "captured_input_pointers_and_lengths_zero": true,
+          "context": {
+            "bytes": 128,
+            "sha256": "179099df767aeee422a1b019d04c9bc71645b4020f19fcc05ff586b4b9a417d2"
+          },
+          "dead": 1,
+          "owner": 932606352,
+          "regions": {
+            "heap": {
+              "address": 140713351663616,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 262144,
+                "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+              },
+              "bytes": 262144
+            },
+            "output": {
+              "address": 140713383788544,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 4096,
+                "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+              },
+              "bytes": 4096
+            },
+            "provider-response": {
+              "address": 940175568,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-state": {
+              "address": 938078384,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-work": {
+              "address": 939126976,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            }
+          },
+          "void_destructor_is_not_a_close_certificate": true
+        },
+        "post_refusal": {
+          "actual_native_call_counts_after": {
+            "coordinator": 63,
+            "malloc": 18,
+            "mremap": 3,
+            "provider": 46,
+            "provider_reset": 1,
+            "rows": 19
+          },
+          "actual_native_call_counts_before": {
+            "coordinator": 63,
+            "malloc": 18,
+            "mremap": 3,
+            "provider": 46,
+            "provider_reset": 1,
+            "rows": 19
+          },
+          "driver_codes": [
+            104,
+            104
+          ],
+          "no_result_published": true,
+          "two_actual_public_refusals": true
+        },
+        "source_equal": true,
+        "status": "RESOURCE_FAILURE_PASS"
+      },
+      "output": {
+        "actual_fault": {
+          "actual_errno": 12,
+          "actual_return": 18446744073709551615,
+          "arguments": [
+            123241329336320,
+            4096,
+            33554432,
+            1,
+            11671496,
+            2
+          ],
+          "captured_command": {
+            "bytes": 64,
+            "sha256": "28f1391d8902486692d92a5321b71c105750a9fdec3b86a840c4f81215a4aad0"
+          },
+          "completed": true,
+          "event": 4,
+          "headroom_bytes": 65536,
+          "limit_before": [
+            -1,
+            -1
+          ],
+          "limit_during": [
+            131887104,
+            -1
+          ],
+          "limit_restored": [
+            -1,
+            -1
+          ],
+          "limit_restored_ns": 3933753863286785,
+          "limit_started_ns": 3933753863198917,
+          "name": "mremap",
+          "native_row_dispatch": 3,
+          "new_bytes": 33554432,
+          "no_retry_requested_after_failure": true,
+          "old_address": 123241329336320,
+          "old_bytes": 4096,
+          "only_own_process_modified": true,
+          "region": "output",
+          "retained_old_mapping": {
+            "bytes": 4096,
+            "sha256": "a41ecf698b3145fcbd9b82397848c7280559c92a7765d31400018ffb5f74d9a7"
+          },
+          "return_or_errno_replaced": false,
+          "virtual_bytes_before": 131821568
+        },
+        "actual_provider_resets": [
+          {
+            "actual_released_resources": 0,
+            "completed_ns": 3933753864515194,
+            "provider": 241238480
+          }
+        ],
+        "destructor_executed": true,
+        "native_public_calls": 4,
+        "poison": {
+          "captured_input_pointers_and_lengths_zero": true,
+          "context": {
+            "bytes": 128,
+            "sha256": "3c0b2b5a62fa44be65520857e682751f644984db18afbbb04e1f0add7ddc4b91"
+          },
+          "dead": 1,
+          "owner": 243091296,
+          "regions": {
+            "heap": {
+              "address": 123241261694976,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 33554432,
+                "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+              },
+              "bytes": 33554432
+            },
+            "output": {
+              "address": 123241329336320,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 4096,
+                "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+              },
+              "bytes": 4096
+            },
+            "provider-response": {
+              "address": 246911376,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-state": {
+              "address": 244814192,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-work": {
+              "address": 245862784,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            }
+          },
+          "void_destructor_is_not_a_close_certificate": true
+        },
+        "post_refusal": {
+          "actual_native_call_counts_after": {
+            "coordinator": 842,
+            "malloc": 280,
+            "mremap": 4,
+            "provider": 564,
+            "provider_reset": 1,
+            "rows": 280
+          },
+          "actual_native_call_counts_before": {
+            "coordinator": 842,
+            "malloc": 280,
+            "mremap": 4,
+            "provider": 564,
+            "provider_reset": 1,
+            "rows": 280
+          },
+          "driver_codes": [
+            104,
+            104
+          ],
+          "no_result_published": true,
+          "two_actual_public_refusals": true
+        },
+        "source_equal": true,
+        "status": "RESOURCE_FAILURE_PASS"
+      },
+      "result": {
+        "actual_fault": {
+          "actual_errno": 12,
+          "actual_return": 0,
+          "arguments": [
+            16777362,
+            140731864122320,
+            16777354,
+            33554432,
+            11671496,
+            2
+          ],
+          "completed": true,
+          "event": 5,
+          "headroom_bytes": 65536,
+          "limit_before": [
+            -1,
+            -1
+          ],
+          "limit_during": [
+            148529152,
+            -1
+          ],
+          "limit_restored": [
+            -1,
+            -1
+          ],
+          "limit_restored_ns": 3933769706488439,
+          "limit_started_ns": 3933769706374373,
+          "name": "malloc",
+          "native_publish_length": 16777354,
+          "native_publish_offset": 0,
+          "native_publish_source": 1,
+          "only_own_process_modified": true,
+          "requested_bytes": 16777362,
+          "return_or_errno_replaced": false,
+          "virtual_bytes_before": 148463616
+        },
+        "actual_provider_resets": [
+          {
+            "actual_released_resources": 0,
+            "completed_ns": 3933769706544707,
+            "provider": 207638992
+          }
+        ],
+        "destructor_executed": true,
+        "native_public_calls": 4,
+        "poison": {
+          "captured_input_pointers_and_lengths_zero": true,
+          "context": {
+            "bytes": 128,
+            "sha256": "48ede26dbdb19b3ed3ccf48f86324e4486d77f950cce5e2f3dd94f9c201da592"
+          },
+          "dead": 1,
+          "owner": 209491808,
+          "regions": {
+            "heap": {
+              "address": 134950548406272,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 33554432,
+                "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+              },
+              "bytes": 33554432
+            },
+            "output": {
+              "address": 134950514851840,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 33554432,
+                "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+              },
+              "bytes": 33554432
+            },
+            "provider-response": {
+              "address": 213311888,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-state": {
+              "address": 211214704,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            },
+            "sql-work": {
+              "address": 212263296,
+              "all_zero": true,
+              "artifact": {
+                "bytes": 1048576,
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              "bytes": 1048576
+            }
+          },
+          "void_destructor_is_not_a_close_certificate": true
+        },
+        "post_refusal": {
+          "actual_native_call_counts_after": {
+            "coordinator": 843,
+            "malloc": 281,
+            "mremap": 4,
+            "provider": 564,
+            "provider_reset": 1,
+            "rows": 281
+          },
+          "actual_native_call_counts_before": {
+            "coordinator": 843,
+            "malloc": 281,
+            "mremap": 4,
+            "provider": 564,
+            "provider_reset": 1,
+            "rows": 281
+          },
+          "driver_codes": [
+            104,
+            104
+          ],
+          "no_result_published": true,
+          "two_actual_public_refusals": true
+        },
+        "source_equal": true,
+        "status": "RESOURCE_FAILURE_PASS"
+      }
+    }
+  },
+  "arena": {
+    "exact_production_objects": {
+      "coordinator-named.o": {
+        "bytes": 290896,
+        "sha256": "52642c858780d26abdd54a0a4c57f594f5cb38a97c163f6ea88420276ec7a6d2"
+      },
+      "rows-named.o": {
+        "bytes": 331360,
+        "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+      },
+      "snapshot-driver-public.o": {
+        "bytes": 5496,
+        "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+      }
+    },
+    "kernel_confirmed": [
+      {
+        "kernel_line": "mremap(0x7a8cabc41000, 65536, 131072, MREMAP_MAYMOVE) = 0x7a8caad55000",
+        "relocation": 0
+      },
+      {
+        "kernel_line": "mremap(0x7a8caad55000, 131072, 262144, MREMAP_MAYMOVE) = 0x7a8caad15000",
+        "relocation": 1
+      },
+      {
+        "kernel_line": "mremap(0x7a8caad15000, 262144, 33554432, MREMAP_MAYMOVE) = 0x7a8ca8c00000",
+        "relocation": 2
+      },
+      {
+        "kernel_line": "mremap(0x7a8cacbc0000, 4096, 131072, MREMAP_MAYMOVE) = 0x7a8cabc31000",
+        "relocation": 3
+      },
+      {
+        "kernel_line": "mremap(0x7a8cabc31000, 131072, 33554432, MREMAP_MAYMOVE) = 0x7a8ca6c00000",
+        "relocation": 4
+      }
+    ],
+    "pending_owner_observations": 267,
+    "pending_owners_at_growth": 0,
+    "relocations": [
+      {
+        "actual_errno": 2,
+        "captured_command": {
+          "bytes": 106,
+          "sha256": "8abdd9b85b8f83ce587366bed23d85885ca3f16336fae14979dccce3904e1e4f"
+        },
+        "captured_command_file": "growth-000.captured-row.raw",
+        "coordinator_calls": 38,
+        "flags": 1,
+        "guard": {
+          "actual_return": 18446744073709551615,
+          "address": 134744595828736,
+          "bytes": 4096,
+          "created": false,
+          "errno": 17,
+          "existing_mapping_never_replaced": true,
+          "flags": 1048610
+        },
+        "index": 0,
+        "mapping_after_prefix": {
+          "bytes": 65536,
+          "sha256": "b79dd769f71578e49c9869bc5e92a2f522ddf94c82e7f76d59f698bfeef5436c"
+        },
+        "mapping_after_prefix_file": "growth-000.mapping-after-prefix.raw",
+        "mapping_before": {
+          "bytes": 65536,
+          "sha256": "b79dd769f71578e49c9869bc5e92a2f522ddf94c82e7f76d59f698bfeef5436c"
+        },
+        "mapping_before_file": "growth-000.mapping-before.raw",
+        "moved": true,
+        "new_address": 134744580116480,
+        "new_bytes": 131072,
+        "old_address": 134744595763200,
+        "old_bytes": 65536,
+        "owner_offsets_after": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "owner_offsets_before": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "provider_calls": 31,
+        "region": "heap",
+        "retry_ns": 3933714189719860,
+        "retry_row_call": 8,
+        "retry_verified": true,
+        "row_arguments": [
+          479251888,
+          106,
+          134744612012032,
+          4096,
+          134744595763200,
+          65536
+        ],
+        "row_calls": 7,
+        "row_dispatch": 2,
+        "sql_after": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "a84ec1b9a9befda8e062b63c8867722b3d840db749cdcc8ba0d2e7ea3930fe56"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "0d62cd2c26317acf0dc37a0c06facf37ef6d6b778f495ecc5f7ba2bc0c1fffe0"
+          }
+        },
+        "sql_before": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "a84ec1b9a9befda8e062b63c8867722b3d840db749cdcc8ba0d2e7ea3930fe56"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "0d62cd2c26317acf0dc37a0c06facf37ef6d6b778f495ecc5f7ba2bc0c1fffe0"
+          }
+        },
+        "syscall_after_ns": 3933714187595571,
+        "syscall_before_ns": 3933714187405678
+      },
+      {
+        "actual_errno": 2,
+        "captured_command": {
+          "bytes": 106,
+          "sha256": "9c2920324cf491f9d617ee170be368228e9d204df542cd0df0b0620cc461f8d6"
+        },
+        "captured_command_file": "growth-001.captured-row.raw",
+        "coordinator_calls": 45,
+        "flags": 1,
+        "guard": {
+          "actual_return": 18446744073709551615,
+          "address": 134744580247552,
+          "bytes": 4096,
+          "created": false,
+          "errno": 17,
+          "existing_mapping_never_replaced": true,
+          "flags": 1048610
+        },
+        "index": 1,
+        "mapping_after_prefix": {
+          "bytes": 131072,
+          "sha256": "6aa5df010b2cf5d3d158e13c1d41b8858b7991671775480d31ddbdf4f0325d52"
+        },
+        "mapping_after_prefix_file": "growth-001.mapping-after-prefix.raw",
+        "mapping_before": {
+          "bytes": 131072,
+          "sha256": "6aa5df010b2cf5d3d158e13c1d41b8858b7991671775480d31ddbdf4f0325d52"
+        },
+        "mapping_before_file": "growth-001.mapping-before.raw",
+        "moved": true,
+        "new_address": 134744579854336,
+        "new_bytes": 262144,
+        "old_address": 134744580116480,
+        "old_bytes": 131072,
+        "owner_offsets_after": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "owner_offsets_before": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "provider_calls": 35,
+        "region": "heap",
+        "retry_ns": 3933714213156790,
+        "retry_row_call": 12,
+        "retry_verified": true,
+        "row_arguments": [
+          479251888,
+          106,
+          134744612012032,
+          4096,
+          134744580116480,
+          131072
+        ],
+        "row_calls": 11,
+        "row_dispatch": 2,
+        "sql_after": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "69239afb0c84999091fa2c4ea917656c6daf33b075d292702f928bebe0bfcbd8"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "7c9e8c3be061006e2e2749daf3f8b866e17454013c98d2a284c468a6c7d3147e"
+          }
+        },
+        "sql_before": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "69239afb0c84999091fa2c4ea917656c6daf33b075d292702f928bebe0bfcbd8"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "7c9e8c3be061006e2e2749daf3f8b866e17454013c98d2a284c468a6c7d3147e"
+          }
+        },
+        "syscall_after_ns": 3933714209888269,
+        "syscall_before_ns": 3933714209752443
+      },
+      {
+        "actual_errno": 2,
+        "captured_command": {
+          "bytes": 106,
+          "sha256": "9e9a245cc3b4630817300ddae6bb5ec1796eb4a3d4c36e208b78cae2fb52f92a"
+        },
+        "captured_command_file": "growth-002.captured-row.raw",
+        "coordinator_calls": 62,
+        "flags": 1,
+        "guard": {
+          "actual_return": 134744580116480,
+          "address": 134744580116480,
+          "bytes": 4096,
+          "created": true,
+          "errno": 0,
+          "existing_mapping_never_replaced": true,
+          "flags": 1048610,
+          "release_code": 0
+        },
+        "index": 2,
+        "mapping_after_prefix": {
+          "bytes": 262144,
+          "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+        },
+        "mapping_after_prefix_file": "growth-002.mapping-after-prefix.raw",
+        "mapping_before": {
+          "bytes": 262144,
+          "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+        },
+        "mapping_before_file": "growth-002.mapping-before.raw",
+        "moved": true,
+        "new_address": 134744545165312,
+        "new_bytes": 33554432,
+        "old_address": 134744579854336,
+        "old_bytes": 262144,
+        "owner_offsets_after": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "owner_offsets_before": [
+          {
+            "data_offset": 4128,
+            "id": 1,
+            "kind": 2,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "provider_calls": 45,
+        "region": "heap",
+        "retry_ns": 3933720988720325,
+        "retry_row_call": 20,
+        "retry_verified": true,
+        "row_arguments": [
+          479251888,
+          106,
+          134744612012032,
+          4096,
+          134744579854336,
+          262144
+        ],
+        "row_calls": 19,
+        "row_dispatch": 2,
+        "sql_after": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "cbf12e6ad8ca2e5a034e35931524b4b6a4dc3482e5e39baa39e7f131a0fddc8e"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8e46380ccf6d43446d4b5aabf8e40ad369ff156c12926830bf0b1265fdf48cc5"
+          }
+        },
+        "sql_before": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "cbf12e6ad8ca2e5a034e35931524b4b6a4dc3482e5e39baa39e7f131a0fddc8e"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8e46380ccf6d43446d4b5aabf8e40ad369ff156c12926830bf0b1265fdf48cc5"
+          }
+        },
+        "syscall_after_ns": 3933720986502859,
+        "syscall_before_ns": 3933720986329445
+      },
+      {
+        "actual_errno": 0,
+        "captured_command": {
+          "bytes": 64,
+          "sha256": "5c7179bbbe33bed23e88de815fe52c40cb5176b03ba79ece758c1e2da2dd7377"
+        },
+        "captured_command_file": "growth-003.captured-row.raw",
+        "coordinator_calls": 845,
+        "flags": 1,
+        "guard": {
+          "actual_return": 18446744073709551615,
+          "address": 134744612016128,
+          "bytes": 4096,
+          "created": false,
+          "errno": 17,
+          "existing_mapping_never_replaced": true,
+          "flags": 1048610
+        },
+        "index": 3,
+        "mapping_after_prefix": {
+          "bytes": 4096,
+          "sha256": "05fdaa650cae1b56b7681f79840a048fb2bc1248d3ac4e56f7906e87c669275d"
+        },
+        "mapping_after_prefix_file": "growth-003.mapping-after-prefix.raw",
+        "mapping_before": {
+          "bytes": 4096,
+          "sha256": "05fdaa650cae1b56b7681f79840a048fb2bc1248d3ac4e56f7906e87c669275d"
+        },
+        "mapping_before_file": "growth-003.mapping-before.raw",
+        "moved": true,
+        "new_address": 134744595697664,
+        "new_bytes": 131072,
+        "old_address": 134744612012032,
+        "old_bytes": 4096,
+        "owner_offsets_after": [
+          {
+            "data_offset": 4128,
+            "id": 8,
+            "kind": 4,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "owner_offsets_before": [
+          {
+            "data_offset": 4128,
+            "id": 8,
+            "kind": 4,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "provider_calls": 563,
+        "region": "output",
+        "retry_ns": 3933725304018908,
+        "retry_row_call": 283,
+        "retry_verified": true,
+        "row_arguments": [
+          477960448,
+          64,
+          134744612012032,
+          4096,
+          134744545165312,
+          33554432
+        ],
+        "row_calls": 282,
+        "row_dispatch": 3,
+        "sql_after": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "36cd7bc558a2c03fabdebce9085fc6bdf1513ff44fcad6bf85366606f1a1a36e"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+          }
+        },
+        "sql_before": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "36cd7bc558a2c03fabdebce9085fc6bdf1513ff44fcad6bf85366606f1a1a36e"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+          }
+        },
+        "syscall_after_ns": 3933725302042844,
+        "syscall_before_ns": 3933725301925648
+      },
+      {
+        "actual_errno": 0,
+        "captured_command": {
+          "bytes": 64,
+          "sha256": "28f1391d8902486692d92a5321b71c105750a9fdec3b86a840c4f81215a4aad0"
+        },
+        "captured_command_file": "growth-004.captured-row.raw",
+        "coordinator_calls": 851,
+        "flags": 1,
+        "guard": {
+          "actual_return": 18446744073709551615,
+          "address": 134744595828736,
+          "bytes": 4096,
+          "created": false,
+          "errno": 17,
+          "existing_mapping_never_replaced": true,
+          "flags": 1048610
+        },
+        "index": 4,
+        "mapping_after_prefix": {
+          "bytes": 131072,
+          "sha256": "90a3234ac3635c0d3ea1ca5829b355c8ee0ec3c487934c2e1f53dd2990f0e4ef"
+        },
+        "mapping_after_prefix_file": "growth-004.mapping-after-prefix.raw",
+        "mapping_before": {
+          "bytes": 131072,
+          "sha256": "90a3234ac3635c0d3ea1ca5829b355c8ee0ec3c487934c2e1f53dd2990f0e4ef"
+        },
+        "mapping_before_file": "growth-004.mapping-before.raw",
+        "moved": true,
+        "new_address": 134744511610880,
+        "new_bytes": 33554432,
+        "old_address": 134744595697664,
+        "old_bytes": 131072,
+        "owner_offsets_after": [
+          {
+            "data_offset": 4128,
+            "id": 8,
+            "kind": 4,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "owner_offsets_before": [
+          {
+            "data_offset": 4128,
+            "id": 8,
+            "kind": 4,
+            "owner_offset": 8256,
+            "pending_context_offset": 0,
+            "pending_row_offset": 0,
+            "received_bytes": 0
+          }
+        ],
+        "provider_calls": 563,
+        "region": "output",
+        "retry_ns": 3933725320302195,
+        "retry_row_call": 287,
+        "retry_verified": true,
+        "row_arguments": [
+          477960448,
+          64,
+          134744595697664,
+          131072,
+          134744545165312,
+          33554432
+        ],
+        "row_calls": 286,
+        "row_dispatch": 3,
+        "sql_after": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "dc29c6265c9b414def5d7c0592e3177c41189ac9daa5ad62b1371a4f04246a8b"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+          }
+        },
+        "sql_before": {
+          "state": {
+            "bytes": 1048576,
+            "sha256": "dc29c6265c9b414def5d7c0592e3177c41189ac9daa5ad62b1371a4f04246a8b"
+          },
+          "work": {
+            "bytes": 1048576,
+            "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+          }
+        },
+        "syscall_after_ns": 3933725318225035,
+        "syscall_before_ns": 3933725318096479
+      }
+    ],
+    "status": "ARENA_RELOCATION_PASS"
+  },
+  "hosted_all_37": "NOT_EXECUTED",
+  "negatives": {
+    "allocation": {
+      "elapsed_ns": 82715600801,
+      "existing_stream_status": "PASS",
+      "failure": "RuntimeError('Snapshot allocation execution explicitly denied by negative gate test')",
+      "held_wal_status": "PASS",
+      "native_allocation_status": "FAIL",
+      "native_arena_status": "PASS",
+      "semantic_status": "PASS",
+      "status": "FAIL"
+    },
+    "arena": {
+      "elapsed_ns": 67166560585,
+      "existing_stream_status": "PASS",
+      "failure": "RuntimeError('Snapshot arena execution explicitly denied by negative gate test')",
+      "held_wal_status": "PASS",
+      "native_allocation_status": "NOT_EXECUTED",
+      "native_arena_status": "FAIL",
+      "semantic_status": "PASS",
+      "status": "FAIL"
+    },
+    "held-wal": {
+      "elapsed_ns": 25394233609,
+      "existing_stream_status": "NOT_EXECUTED",
+      "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+      "held_wal_status": "FAIL",
+      "native_allocation_status": "NOT_EXECUTED",
+      "native_arena_status": "NOT_EXECUTED",
+      "semantic_status": "PASS",
+      "status": "FAIL"
+    },
+    "stream-gate": {
+      "elapsed_ns": 41682428721,
+      "existing_stream_status": "FAIL",
+      "failure": "RuntimeError('full streamed-row execution explicitly denied by negative gate test')",
+      "held_wal_status": "PASS",
+      "native_allocation_status": "NOT_EXECUTED",
+      "native_arena_status": "NOT_EXECUTED",
+      "semantic_status": "PASS",
+      "status": "FAIL"
+    }
+  },
+  "original_job_minutes": 20,
+  "physical_final_inputs": 247,
+  "positive": {
+    "elapsed_ns": 127786063480,
+    "existing_stream_status": "PASS",
+    "failure": null,
+    "held_wal_status": "PASS",
+    "native_allocation_status": "PASS",
+    "native_arena_status": "PASS",
+    "physical_status": "SCOPED_SNAPSHOT_ARENA_AND_ALLOCATION_PASS",
+    "schema": "trnm.snapshot-private-custody-qualification.v4",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "SCOPED_CONTROLS_PASS"
+  },
+  "status": "FIVE_ACTUAL_CONTROLS_PASS_FOUR_DENIED_CONTROLS_REFUSED",
+  "strict_missing": [
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity"
+  ]
+}
