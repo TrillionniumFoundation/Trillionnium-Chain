@@ -1,5 +1,29 @@
 # HIA native implementation
 
+## Native Worker pipe capture, 2026-12-09
+
+The [native pipe owner](platform/worker_pipe_drain/README.md) implements the
+complete original nonblocking and drain helpers with actual owned kernel pipes.
+It preserves eight 8,192-byte attempts per stream, EINTR attempt accounting,
+EAGAIN progress, stdout-before-stderr error order and the shared 8 MiB limit.
+EOF closes the real descriptor; an over-limit read is consumed without appending
+or debiting it, and previously captured bytes remain owned and observable.
+
+The final four-test gate passed in **10.912 seconds**, including 26 original/native
+pipe scenarios, the entire 8 MiB output, five callable groups, ten ordinary
+protocol groups and C11/C++17 callers. A real high-bit descriptor alias defect
+was reproduced and corrected: unrepresentable descriptor integers now refuse
+before any syscall. Twenty-one source-owned evidence mutations and all sixteen
+independent replayed proof defects are refused. All 29 captured inputs match the
+published source; the [review record](qualification/worker-pipe-drain-20261209/README.md)
+preserves the earlier defects and failed qualification attempt separately.
+
+The fixed 8,192-byte static HIA image uses direct syscalls without a runtime host
+business implementation. Registration is **537 kernels, 167 foundations and
+943 HIA sources**. Complete command spawning, deadline collection, signaling,
+leader wait and Worker/Node integration remain the next runtime work. All nine
+whole-project gates remain open and all 26 original packages remain retained.
+
 ## Native release acceptance and current authorization, 2026-12-09
 
 The [release transition owner](platform/pq_release_transition/README.md) now

@@ -535,6 +535,27 @@ class ComponentPartitions(unittest.TestCase):
         ])
         self.assertNotIn("continue-on-error:", job)
 
+    def test_worker_pipe_owner_keeps_all_methods_and_nested_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-worker:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_worker_pipe_drain")
+        actual = [case.id() for case in part.flatten(suite)]
+        self.assertEqual(len(actual), 4)
+        for identifier in actual:
+            for plan in (part.source_plan(root), part.RUNTIME_MARGIN_PLAN):
+                self.assertEqual(part.group_for(identifier, plan), "general-worker")
+        binding = "HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain"
+        self.assertEqual(text.count(binding), 1)
+        self.assertIn(binding, job)
+        upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("            ${{ runner.temp }}/hia-observations/\n", upload)
+        self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-pipe-drain", upload)
+        self.assertNotIn("continue-on-error:", job)
+
     def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
@@ -804,6 +825,7 @@ class ComponentPartitions(unittest.TestCase):
             "          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n"
             "          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot\n"
             "          HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap\n"
+            "          HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain\n"
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"

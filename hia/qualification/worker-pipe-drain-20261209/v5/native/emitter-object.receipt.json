@@ -1,0 +1,45 @@
+{
+  "artifact_bytes": 30016,
+  "artifact_sha256": "558df24c53ba80e38948ba4cfdb6f3feaa0d6bcc33f14afe1647964e86fef987",
+  "borrowed_entry_profile": "legacy-f0-private-buffers",
+  "chain_migration": {
+    "backend": "selfhost",
+    "composed_source_sha256": "f7490272f5f95e360cc55756bcd16d92cb5215d9f0700e7e25de4ab641b61e85",
+    "core_sha256": "c8d6fbb02891b72f3dc0d90b9dd82953346a76a5f8a529718ff7e9ef2ed8e4dc",
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "path": "platform/worker_pipe_drain/emitter.hepta",
+        "sha256": "f7490272f5f95e360cc55756bcd16d92cb5215d9f0700e7e25de4ab641b61e85"
+      },
+      {
+        "path": "components.json",
+        "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+      }
+    ],
+    "source_sha256": "f7490272f5f95e360cc55756bcd16d92cb5215d9f0700e7e25de4ab641b61e85",
+    "toolchain_repository": "TrillionniumFoundation/Hepta",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "whole_chain_native": false
+  },
+  "claims": {
+    "direct_machine_code": true,
+    "external_linker_used": false,
+    "fallback_used": false,
+    "python_emitter_used": false,
+    "self_hosted": true,
+    "whole_native_delivery_qualified": false
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_wire_sha256": "5d596d7fe25a48693a881321c88f64d6462684bf49d5113ec9990d45cea87d85",
+  "exports": [
+    "f0"
+  ],
+  "kind": "object",
+  "object_sha256": "558df24c53ba80e38948ba4cfdb6f3feaa0d6bcc33f14afe1647964e86fef987",
+  "ok": true,
+  "output": "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/emitter.o",
+  "output_profile_selection": "selfhost_elf",
+  "schema": "trnm.hia.selfhost-build.v1",
+  "status": "native_emitted_not_executed"
+}

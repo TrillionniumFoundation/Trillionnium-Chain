@@ -1,3 +1,24 @@
+## 2026-12-09 — 原生 Worker 管道收集与描述符边界修复
+
+[原生管道 owner](../../hia/platform/worker_pipe_drain/README.md)完成原始 nonblocking 与
+完整 drain 两个 helper：实际 GETFL/SETFL、每流八次 8192 字节尝试、EINTR 计次、
+EAGAIN 保留进度、stdout 优先及共享 8 MiB 限额。超额读取已消耗内核字节但不追加／
+扣账；EOF 关闭实际描述符，晚期失败仍保留先前输出。运行时无宿主业务代理。
+
+独立审查实际复现高位 fd 截断会修改低 32 位 live fd 的问题；现入口在 syscall 前拒绝
+负值及大于 INT32_MAX 的整数，四种非法值及实际 alias 的 flags 不变均完成验证。
+最终 v5 四项完整测试 10.912 秒通过，覆盖 26 组真实原始／原生管道、整个 8 MiB、
+八读公平性、五组 callable、十组普通协议及 C11/C++17 caller。21 项源码内负面控制
+及独立重放的全部 16 项证据删改均拒绝，29 个输入逐字对应提交源码。
+[复核证据](../../hia/qualification/worker-pipe-drain-20261209/README.md)保留原 alias、
+原 reader 缺口和测试开始前失败的 v4 producer 记录；新 v5 为完整重新执行。
+
+固定 8192 字节静态 HIA image 与独立 assembly 逐字相同。登记 537 kernels、
+167 foundations、943 HIA 文件；四项进入原 Worker 分区，完整 proof 和 mutation 树
+进入现有 always 上传目录，20 分钟限制不变。下一步继续进程共享 callable subreaper、
+spawn、信号、收集／截止时间／leader wait 的完整组合。Node／Worker 接入与跨目标等
+九项全项目门仍 OPEN，26 原包保留、0 退役；本文件仍是唯一计划。
+
 ## 2026-12-09 — 原生 release 接受、完整历史与 current 授权
 
 [原生发布状态 owner](../../hia/platform/pq_release_transition/README.md)从真实独立

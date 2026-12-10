@@ -9466,6 +9466,25 @@
         "hia/tests/test_pq_release_transition.py",
         "hia/platform/pq_release_transition/qualification/native_readback.py"
       ]
+    },
+    {
+      "id": "platform/worker-pipe-drain",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original Linux nonblocking and drain helper contracts execute in a fixed8192-byte HIA-emitted static native owner. Actual owned pipes preserve GETFL/SETFL flags, eight8192-byte attempts per stream including EINTR attempts, EAGAIN progress, stdout-before-stderr error priority, one shared8388608-byte limit, consumed over-limit reads, EOF closure and owned captured bytes. Borrowed descriptors outside0..INT32_MAX refuse before syscalls so high-bit aliases cannot mutate a live descriptor. Four full tests compare26 actual original/native pipe scenarios, five callable controls, ten ordinary protocol cases, C11/C++17 callers, actual emitter refusals and21 retained-evidence mutations; independent review additionally replays16 formerly accepted proof defects. All29 source inputs are frozen and full original compiler/Cargo/native compiler/command/raw-byte provenance is retained. No runtime host business proxy, libc or dynamic loader is used. Full spawn/command/deadline/leader cleanup composition, Worker CLI and Node integration, allocation-failure equivalence, cross-target parity, activation and retirement remain open.",
+      "sources": [
+        "hia/platform/worker_pipe_drain/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_pipe_drain/build.py",
+        "hia/platform/worker_pipe_drain/contract.py",
+        "hia/platform/worker_pipe_drain/original.py",
+        "hia/platform/worker_pipe_drain/controls.py",
+        "hia/platform/worker_pipe_drain/qualify.py",
+        "hia/platform/worker_pipe_drain/verification.py",
+        "hia/platform/worker_pipe_drain/rust_reference.rs",
+        "hia/tests/test_worker_pipe_drain.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

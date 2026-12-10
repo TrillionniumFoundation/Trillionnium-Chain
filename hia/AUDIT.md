@@ -1,5 +1,48 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 complete native Worker pipe collection helpers
+
+The [pipe owner](platform/worker_pipe_drain/README.md) owns the complete unchanged
+original nonblocking and drain helper behavior on real Linux pipes. Each stream
+gets eight attempts of at most 8,192 bytes; EINTR counts as an attempt, EAGAIN
+returns earlier progress, and stdout failure prevents any stderr read. Both
+streams share the original 8 MiB budget. A read exceeding the remaining budget
+is consumed but neither appended nor charged. EOF closes the owned descriptor,
+and earlier bytes remain observable after later refusal.
+
+Independent review reproduced an integer-truncation defect in the borrowed
+nonblocking entry: adding 2^32 to a live descriptor still changed its low-word
+alias's flags. The entry now rejects negative or above-INT32_MAX descriptor
+integers before the first syscall. The final gate exercises four such refusals
+and confirms the live alias's flags remain unchanged. Valid-descriptor behavior
+and the complete original helper bodies remain unchanged.
+
+Final v5 passed all four methods in 10.912 seconds: 26 paired real-pipe cases,
+full stdout and split-stream 8 MiB cases, actual eight-read fairness, five
+callable controls, ten ordinary protocol controls, C11/C++17 callers and seven
+emitter refusal cases. The fixed static image is 8,192 bytes, SHA-256
+7de9e319232bee5e08fff2c22f5c394dc2c3886fdf73165b1b73e8ca0f70fc53.
+It uses actual syscalls with no libc, dynamic loader or runtime host policy proxy.
+
+The evidence reader now binds exact original compiler/Cargo/library provenance,
+all native construction sources, actual sealed compiler invocations, commands,
+complete raw streams and each mandatory callable/protocol/C control. All 21
+source-owned evidence mutations refuse. Independent replay rejects all sixteen
+previously accepted omission/forgery variants while the untouched baseline and
+its full retained inventory still pass. The 29 captured source inputs match
+exactly. The [review subset](qualification/worker-pipe-drain-20261209/README.md)
+retains full reports, prior alias/readback defects and the failed v4 producer
+attempt. V4 failed on a local-variable error before test execution; v5 reran
+fresh after correction and never relabelled that failure.
+
+All four methods stay in the existing Worker partition, with both positive
+proof and mutation trees inside its existing always-retained observations path.
+The original 20-minute limit remains. Registration is 537 kernels, 167 foundations
+and 943 HIA files. Full run/spawn, process-wide callable installation, process
+signaling and wait/deadline composition, allocation-failure parity, cross-target
+support, Worker/Node integration and retirement remain open; all 26 original
+packages and all nine whole-project gates remain retained/open.
+
 ## 2026-12-09 native release acceptance, history and current authorization
 
 The [new release authority](platform/pq_release_transition/README.md) owns the

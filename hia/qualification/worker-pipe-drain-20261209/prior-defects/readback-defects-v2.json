@@ -1,0 +1,83 @@
+{
+  "accepted_mutants": 6,
+  "baseline": "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v2/qualification",
+  "baseline_sha256": "c8fe142982751df45d36cdbc209fa354974295354de5016edfb28dca4423d8a7",
+  "baseline_unchanged": true,
+  "baseline_valid": true,
+  "reader_path": "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v2/qualification/source/hia/platform/worker_pipe_drain/qualify.py",
+  "reader_sha256": "b2843b1ada723837877f282d2b19c8eaf2bed4197e8b12b90a398fe5491e1193",
+  "rows": [
+    {
+      "accepted": true,
+      "name": "missing-native-emitter-provenance"
+    },
+    {
+      "accepted": true,
+      "name": "empty-native-source-closure"
+    },
+    {
+      "accepted": true,
+      "name": "arbitrary-emitter-refusal-roster"
+    },
+    {
+      "accepted": true,
+      "name": "missing-protocol-raw-evidence",
+      "removed_files": [
+        "absent.stderr.raw",
+        "absent.stdin.raw",
+        "absent.stdout.raw",
+        "actual-pipes.stderr.raw",
+        "actual-pipes.stdin.raw",
+        "actual-pipes.stdout.raw",
+        "arguments.stderr.raw",
+        "arguments.stdin.raw",
+        "arguments.stdout.raw",
+        "duplicate-fd.stderr.raw",
+        "duplicate-fd.stdin.raw",
+        "duplicate-fd.stdout.raw",
+        "eof.stderr.raw",
+        "eof.stdin.raw",
+        "eof.stdout.raw",
+        "invalid-fd.stderr.raw",
+        "invalid-fd.stdin.raw",
+        "invalid-fd.stdout.raw",
+        "partial.stderr.raw",
+        "partial.stdin.raw",
+        "partial.stdout.raw",
+        "prefix-preserved.stderr.raw",
+        "prefix-preserved.stdin.raw",
+        "prefix-preserved.stdout.raw",
+        "repeated.stderr.raw",
+        "repeated.stdin.raw",
+        "repeated.stdout.raw",
+        "unknown.stderr.raw",
+        "unknown.stdin.raw",
+        "unknown.stdout.raw"
+      ]
+    },
+    {
+      "accepted": true,
+      "name": "missing-c-caller-binaries-and-logs",
+      "removed_files": [
+        "c11",
+        "c11.build.stderr.raw",
+        "c11.build.stdout.raw",
+        "c11.stderr.raw",
+        "c11.stdout.raw",
+        "caller.c",
+        "cpp17",
+        "cpp17.build.stderr.raw",
+        "cpp17.build.stdout.raw",
+        "cpp17.stderr.raw",
+        "cpp17.stdout.raw"
+      ]
+    },
+    {
+      "accepted": true,
+      "name": "false-protocol-observations"
+    }
+  ],
+  "schema": "trnm.worker-pipe-independent-readback-audit.v1",
+  "seconds": 1.2957627209834754,
+  "status": "COMPLETE"
+}
