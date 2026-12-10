@@ -1,0 +1,14 @@
+test_new_policy_helpers_preserve_the_exact_original_inline_bytes (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_new_policy_helpers_preserve_the_exact_original_inline_bytes) ... FAIL
+
+======================================================================
+FAIL: test_new_policy_helpers_preserve_the_exact_original_inline_bytes (scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_new_policy_helpers_preserve_the_exact_original_inline_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38614996936d/chain-work/scripts/ci/test_hia_workflow_bootstrap.py", line 307, in test_new_policy_helpers_preserve_the_exact_original_inline_bytes
+    self.assertEqual(source_inputs.get(helper), digest,
+AssertionError: None != '5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb' : Extracted helper must remain in the actual qualification source closure
+
+----------------------------------------------------------------------
+Ran 1 test in 0.870s
+
+FAILED (failures=1)

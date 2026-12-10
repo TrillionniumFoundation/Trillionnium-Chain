@@ -165,6 +165,8 @@ def sources():
     paths += [ROOT / "scripts/project-preflight.sh"]
     paths += [ROOT / name for name in boundary_inputs(ROOT)]
     paths += [ROOT / ".github/workflows/hia-native-migration.yml",
+              ROOT / "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+              ROOT / "scripts/ci/install_original_linux_rust_1_95.sh",
               ROOT / "scripts/ci/bind_native_component_source.sh",
               ROOT / "scripts/ci/build_original_rust_core_policies.sh",
               ROOT / "scripts/ci/build_original_rust_state_policies.sh",

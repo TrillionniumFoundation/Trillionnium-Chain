@@ -1,5 +1,22 @@
 # HIA native implementation
 
+## CI capacity with exact source provenance, 2026-12-09
+
+[Eleven exact inline-body extractions](qualification/ci-helper-extraction-20261209/README.md)
+reduce the mandatory workflow to 480,444 bytes, saving 8,931 bytes. Seven
+Node/Pool compiler bootstrap steps and four original Rust installer steps retain
+their complete original bytes. Expanding the helper calls reconstructs the
+previous workflow exactly; all 84 compiler admissions, 36 groups, deadlines,
+dependencies and retained artifacts remain unchanged.
+
+Independent review found that the initial extraction omitted both new helpers
+from the actual qualification source map. The extended existing source guard
+reproduced that omission before repair. Both explicit paths are now bound, and
+the complete final 23-method gate passes in 73.726 seconds with 456 watched
+source inputs unchanged. Earlier passing controls and the real omission remain
+separate evidence. Native owner and original Rust bytes are unchanged; this
+step prepares room for the next owner group without a hosted CI completion claim.
+
 ## Native root rotation, pinned recovery and repaired PQ qualification, 2026-12-09
 
 The [rotation owner](platform/pq_release_rotation/README.md) completes the original

@@ -89,12 +89,20 @@ M06_M09_JOBS = ORIGINAL_RUST_PREP_JOBS - {
 }
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
+POOL_BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_pool_compiler.sh"
+ORIGINAL_RUST_INSTALL_HELPER = "scripts/ci/install_original_linux_rust_1_95.sh"
+ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node'}
 BOOTSTRAP = re.compile(
     r"(?ms)^ {10}python3(?: -B)? - \"\$RUNNER_TEMP/hia-bootstrap/bootstrap\.json\" \"\$GITHUB_ENV\" <<'PY'\n(?P<body>.*?)^ {10}PY$"
 )
 SOURCE_BOOTSTRAP = re.compile(
     r"(?m)^      - name: Bootstrap and self-reproduce the native HIA compiler\n"
     rf"        run: source {re.escape(BOOTSTRAP_HELPER)}$"
+)
+
+SOURCE_POOL_BOOTSTRAP = re.compile(
+    r"(?m)^      - name: Bootstrap and self-reproduce the native HIA compiler\n"
+    rf"        run: source {re.escape(POOL_BOOTSTRAP_HELPER)}$"
 )
 
 
@@ -190,6 +198,10 @@ EXPECTED_BOOTSTRAP_JOBS = (
 EXPECTED_BOOTSTRAP_COUNTS = Counter(EXPECTED_BOOTSTRAP_JOBS)
 INLINE_BOOTSTRAP_COUNTS = Counter((
     "native-work-owner",
+    "native-checkpoint-store",
+    "native-additional-owners",
+))
+POOL_BOOTSTRAP_COUNTS = Counter((
     "native-node-pool-smoke",
     "native-node-pool-boundaries",
     "native-node-pool-capacity",
@@ -197,10 +209,8 @@ INLINE_BOOTSTRAP_COUNTS = Counter((
     "native-node-pool-cross",
     "native-node-commitment",
     "native-peer-lease-store",
-    "native-checkpoint-store",
-    "native-additional-owners",
 ))
-SOURCE_BOOTSTRAP_COUNTS = EXPECTED_BOOTSTRAP_COUNTS - INLINE_BOOTSTRAP_COUNTS
+SOURCE_BOOTSTRAP_COUNTS = EXPECTED_BOOTSTRAP_COUNTS - INLINE_BOOTSTRAP_COUNTS - POOL_BOOTSTRAP_COUNTS
 
 
 def bootstrap_bodies(text):
@@ -212,9 +222,14 @@ def bootstrap_bodies(text):
     if len(admissions) != 1:
         raise AssertionError("expected exactly one compiler admission in the common helper")
     shared = textwrap.dedent(admissions[0].group("body"))
+    pool_script = (ROOT / POOL_BOOTSTRAP_HELPER).read_text(encoding="utf-8")
+    pool_admissions = list(BOOTSTRAP.finditer(textwrap.indent(pool_script, " " * 10)))
+    if len(pool_admissions) != 1:
+        raise AssertionError("expected exactly one compiler admission in the pool helper")
+    pool_shared = textwrap.dedent(pool_admissions[0].group("body"))
     headers = list(JOB_HEADER.finditer(jobs))
     bodies = []
-    inline_counts, source_counts = Counter(), Counter()
+    inline_counts, source_counts, pool_counts = Counter(), Counter(), Counter()
     for i, header in enumerate(headers):
         end = headers[i + 1].start() if i + 1 < len(headers) else len(jobs)
         job = header.group("job")
@@ -224,6 +239,9 @@ def bootstrap_bodies(text):
         for _ in SOURCE_BOOTSTRAP.finditer(jobs, header.end(), end):
             source_counts[job] += 1
             bodies.append((job, shared))
+        for _ in SOURCE_POOL_BOOTSTRAP.finditer(jobs, header.end(), end):
+            pool_counts[job] += 1
+            bodies.append((job, pool_shared))
     actual = Counter(job for job, _ in bodies)
     if actual != EXPECTED_BOOTSTRAP_COUNTS:
         raise AssertionError(
@@ -234,8 +252,10 @@ def bootstrap_bodies(text):
     # Do not silently drop a recognizable block outside the job scopes.
     if (inline_counts != INLINE_BOOTSTRAP_COUNTS
             or source_counts != SOURCE_BOOTSTRAP_COUNTS
+            or pool_counts != POOL_BOOTSTRAP_COUNTS
             or sum(inline_counts.values()) != len(list(BOOTSTRAP.finditer(text)))
-            or sum(source_counts.values()) != text.count(BOOTSTRAP_HELPER)):
+            or sum(source_counts.values()) != text.count(BOOTSTRAP_HELPER)
+            or sum(pool_counts.values()) != text.count(POOL_BOOTSTRAP_HELPER)):
         raise AssertionError("native bootstrap admission block outside the job inventory")
     return bodies
 
@@ -262,14 +282,30 @@ class BootstrapGuards(unittest.TestCase):
             self.assertEqual(self.workflow_text.count(helper), len(jobs))
             subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
 
+        install_step = ("      - name: Install the explicitly selected original Rust compiler\n"
+                        f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
+        installed = Counter()
+        for i, header in enumerate(headers):
+            end = headers[i + 1].start() if i + 1 < len(headers) else len(self.workflow_text)
+            installed[header.group("job")] += self.workflow_text[header.end():end].count(install_step)
+        self.assertEqual(+installed, Counter(ORIGINAL_RUST_INSTALL_JOBS))
+        self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_INSTALL_HELPER), len(ORIGINAL_RUST_INSTALL_JOBS))
+        subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_INSTALL_HELPER)], check=True, timeout=8)
+
     def test_new_policy_helpers_preserve_the_exact_original_inline_bytes(self):
+        from hia.tools import qualify
+        source_inputs = qualify.sources()
         for helper, length, digest in (
             (CORE_RUST_PREP, 4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
             (STATE_RUST_PREP, 3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+            (POOL_BOOTSTRAP_HELPER, 749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
+            (ORIGINAL_RUST_INSTALL_HELPER, 636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
         ):
             raw = (ROOT / helper).read_bytes()
             self.assertEqual(len(raw), length)
             self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+            self.assertEqual(source_inputs.get(helper), digest,
+                             "Extracted helper must remain in the actual qualification source closure")
             self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
             self.assertNotIn(b"trnm-research-protocol", raw)
         self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
@@ -1088,18 +1124,22 @@ class BootstrapGuards(unittest.TestCase):
 
     def test_inventory_refuses_removed_or_reattributed_bench_guard(self):
         jobs = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
-        index = next(i for i, header in enumerate(jobs) if header.group("job") == "native-components-bench")
-        header, following = jobs[index:index + 2]
-        match = SOURCE_BOOTSTRAP.search(self.workflow_text, header.end(), following.start())
-        self.assertIsNotNone(match)
-        for kind, changed in (
-            ("removed", self.workflow_text[:match.start()] + self.workflow_text[match.end():]),
-            ("reattributed", self.workflow_text[:header.start("job")] + "native-unexpected-bench"
-             + self.workflow_text[header.end("job"):]),
-        ):
-            with self.subTest(change=kind):
-                with self.assertRaisesRegex(AssertionError, "missing=.*native-components-bench"):
-                    bootstrap_bodies(changed)
+        for job_name, pattern in (("native-components-bench", SOURCE_BOOTSTRAP),
+                                  ("native-node-pool-smoke", SOURCE_POOL_BOOTSTRAP)):
+            index = next(i for i, header in enumerate(jobs) if header.group("job") == job_name)
+            header, following = jobs[index:index + 2]
+            match = pattern.search(self.workflow_text, header.end(), following.start())
+            self.assertIsNotNone(match)
+            for kind, changed in (
+                ("removed", self.workflow_text[:match.start()] + self.workflow_text[match.end():]),
+                ("reattributed", self.workflow_text[:header.start("job")] + "native-unexpected-admission"
+                 + self.workflow_text[header.end("job"):]),
+                ("duplicate", self.workflow_text[:match.end()] + "\n" + match.group(0)
+                 + self.workflow_text[match.end():]),
+            ):
+                with self.subTest(job=job_name, change=kind):
+                    with self.assertRaisesRegex(AssertionError, "native bootstrap admission"):
+                        bootstrap_bodies(changed)
 
     def test_shared_shell_preserves_compiler_environment_and_failure(self):
         # Tiny test double for the earlier cold emitter, not evidence of any
@@ -1113,35 +1153,36 @@ class BootstrapGuards(unittest.TestCase):
         )
         valid = {"status": "PASS", "compiler": "/test/actual-compiler",
                  "compiler_sha256": COMPILER_SHA256}
-        for receipt, status, accepted in (
-            (json.dumps(valid), 0, True),
-            (json.dumps({**valid, "status": "FAIL"}), 0, False),
-            (json.dumps({**valid, "compiler_sha256": "0" * 64}), 0, False),
-            (json.dumps({**valid, "compiler": ""}), 0, False),
-            ("malformed JSON", 0, False),
-            (json.dumps(valid), 6, False),
-        ):
-            with self.subTest(receipt=receipt, status=status), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                witness = root / "hia/tools/bootstrap.py"
-                witness.parent.mkdir(parents=True)
-                witness.write_text(runner, encoding="utf-8")
-                output = root / "github.env"
-                output.write_bytes(b"PRIOR=test\n")
-                child = subprocess.run(
-                    ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail",
-                     "-c", 'source "$1"', "test-helper", str(ROOT / BOOTSTRAP_HELPER)],
-                    cwd=root, env={**os.environ, "PYTHONOPTIMIZE": "2",
-                                   "RUNNER_TEMP": str(root), "GITHUB_ENV": str(output),
-                                   "FIXTURE_RECEIPT": receipt, "FIXTURE_EXIT": str(status)},
-                    capture_output=True, check=False, timeout=8,
-                )
-                self.assertEqual(child.returncode == 0, accepted, child.stderr)
-                expected = b"PRIOR=test\n"
-                if accepted:
-                    expected += ("HIA_NATIVE_COMPILER=/test/actual-compiler\n"
-                                 + f"HIA_NATIVE_COMPILER_SHA256={COMPILER_SHA256}\n").encode()
-                self.assertEqual(output.read_bytes(), expected)
+        for helper in (BOOTSTRAP_HELPER, POOL_BOOTSTRAP_HELPER):
+            for receipt, status, accepted in (
+                (json.dumps(valid), 0, True),
+                (json.dumps({**valid, "status": "FAIL"}), 0, False),
+                (json.dumps({**valid, "compiler_sha256": "0" * 64}), 0, False),
+                (json.dumps({**valid, "compiler": ""}), 0, False),
+                ("malformed JSON", 0, False),
+                (json.dumps(valid), 6, False),
+            ):
+                with self.subTest(helper=helper, receipt=receipt, status=status), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    witness = root / "hia/tools/bootstrap.py"
+                    witness.parent.mkdir(parents=True)
+                    witness.write_text(runner, encoding="utf-8")
+                    output = root / "github.env"
+                    output.write_bytes(b"PRIOR=test\n")
+                    child = subprocess.run(
+                        ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail",
+                         "-c", 'source "$1"', "test-helper", str(ROOT / helper)],
+                        cwd=root, env={**os.environ, "PYTHONOPTIMIZE": "2",
+                                       "RUNNER_TEMP": str(root), "GITHUB_ENV": str(output),
+                                       "FIXTURE_RECEIPT": receipt, "FIXTURE_EXIT": str(status)},
+                        capture_output=True, check=False, timeout=8,
+                    )
+                    self.assertEqual(child.returncode == 0, accepted, child.stderr)
+                    expected = b"PRIOR=test\n"
+                    if accepted:
+                        expected += ("HIA_NATIVE_COMPILER=/test/actual-compiler\n"
+                                     + f"HIA_NATIVE_COMPILER_SHA256={COMPILER_SHA256}\n").encode()
+                    self.assertEqual(output.read_bytes(), expected)
 
     def check_case(self, body, payload, *, python_args, succeed):
         with tempfile.TemporaryDirectory() as tmp:

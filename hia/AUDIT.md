@@ -1,5 +1,32 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 exact CI body extraction and repaired source closure
+
+[The extraction evidence](qualification/ci-helper-extraction-20261209/README.md)
+binds seven identical pool bootstrap bodies and four identical original Rust
+installer bodies to two helpers. All eleven previous `run` values equal the
+respective helper bytes. Expanding those calls makes the complete parsed YAML
+equal to `8ae74a6b`, preserving every job, step, runner, permission, dependency,
+deadline and artifact. All 84 compiler admissions and 36 required groups remain.
+Workflow size decreases from 489,375 to 480,444 bytes, with the original
+490,000-byte maximum unchanged.
+
+The first applied 23-method control run passed but did not check that the new
+helpers entered the actual qualification source map. Independent execution of
+that map found both absent. The existing byte-identity test was extended to
+require exact map membership and reproduced a real failure before the repair.
+Both explicit source paths are now captured. The final complete 23-method gate
+passes in 73.726 seconds, with all 456 watched files unchanged; independent
+review separately confirms the five final changed inputs and complete YAML
+equivalence. Earlier passes, the actual omitted-source refusal and the reviewer's
+corrected runner-name assumption are all preserved.
+
+No native runtime behavior or original Rust source changes in this step. Previous
+owner qualifications remain bound to their recorded source snapshots; the new
+orchestration result does not relabel those proofs or establish hosted execution.
+The 537-kernel, 169-foundation, 945-HIA inventory, nine open project gates and
+26 retained original packages remain unchanged.
+
 ## 2026-12-09 complete root rotation/recovery and three-owner harness requalification
 
 The [native rotation owner](platform/pq_release_rotation/README.md) implements

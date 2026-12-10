@@ -1,3 +1,26 @@
+## 2026-12-09 — CI 原脚本逐字抽取与实际 source closure 修复
+
+[十一处原脚本抽取证据](../../hia/qualification/ci-helper-extraction-20261209/README.md)
+将七处 Node／Pool compiler bootstrap 和四处原始 Rust installer 的相同完整字节
+分别放入 749／636 字节 helper。逐处展开后，整个 YAML 与 `8ae74a6b` 完全相同；
+84 个 compiler admissions、36 个强制分组、原 step 顺序、runner、依赖、permissions、
+deadlines 和完整证据上传全部保留。workflow 从 489375 降到 480444 字节，释放
+8931 字节，原 490000 上限不变，为接下来的完整 bundle owner 分组腾出实际空间。
+
+首次应用后的 23 方法虽通过，独立调用实际 `qualify.sources()` 发现两个新 helper
+都未进入 source map；此前内联字节由 workflow 身份覆盖，抽出后需要各自绑定。
+扩展既有 helper identity guard 后，在未修改的旧清单上真实失败；随后仅补两个明确
+路径并重跑全部 23 方法，73.726 秒通过，456 项 watched sources 前后不变。
+独立复核五个最终输入、两个实际 map hash、所有十一处原字节和 admission 计数均
+通过。早先 PASS、实际遗漏失败和 reviewer 对 runner 名称的初始假设错误分别保留，
+没有重新标记旧证据。
+
+该增量不改 native owner、原 Rust、Cargo graph／profile／tests，也不代替 hosted
+全 workflow 或整链运行资格。既有 runtime proof 继续绑定各自记录的源码快照。
+登记保持 537 kernels／169 foundations／945 HIA；九项全项目门 OPEN，26 原包保留。
+完整 bundle callback／容量／reader、Worker spawn 与 SIGCHLD timeout 原语继续并行
+实现并做实际原始／原生对照。本文件仍为唯一开发计划。
+
 ## 2026-12-09 — 原生根轮换／恢复闭合与三个既有 PQ owner 完整复跑
 
 [原生 rotation owner](../../hia/platform/pq_release_rotation/README.md)完成原公开
