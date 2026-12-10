@@ -1,3 +1,21 @@
+## 2026-12-10 — Snapshot checked-scan 完整委托恢复
+
+[原始失败与完整执行证据](../../hia/qualification/snapshot-checked-delegate-20261210/README.md)
+修复仍指向 3758 字节旧入口的私有 Snapshot 委托。正式 checked digest scan 已加入
+receipt reconciliation；现同步其完整 7506 字节源中的函数，只将声明名 f0 改为
+sp_checked_scan，精确文件 pin 与逐字函数比较继续强制执行，未放宽任何原检查。
+新增 receipt 区 8192..8681、mode 区 8960..8968 均位于原两块各 1 MiB scratch 内，
+和 900000 起的 Snapshot coordinator 状态不重叠；依赖 graph 仍与正式入口一致。
+
+完整五项测试 67.131 秒通过，6620 项已物化源码前后逐字一致。原 Rust／native
+Snapshot custody 实际执行 12 控制、132 native public 调用及 21 原实现调用；另外
+覆盖 checked-digest 路径、真实 commit/ACK cut 与 reconciliation，及旧 pin／源码／
+委托正文篡改拒绝。当前源的修复前失败与旧 hosted 失败定位均保留。
+
+该结果仍为 scoped SEMANTIC_PASS；原 strict qualification 的七个未执行控制保持
+未通过，全量物理 Snapshot／Node 接线／hosted 与九项全项目门未获替代资格。
+原 Rust tree、Cargo.lock、26 原包保留与 0 退役状态不变。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — 原始 SQLite 锁图恢复与全部 History 调用方验证
 
 [完整失败与通过证据](../../hia/qualification/history-original-lock-20261210/README.md)
