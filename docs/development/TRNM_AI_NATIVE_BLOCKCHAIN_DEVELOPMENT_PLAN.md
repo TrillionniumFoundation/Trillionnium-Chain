@@ -13799,13 +13799,18 @@ manufacture, the directory's committed cross-operation high water.
 
 The [five-part acceptance register](specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md)
 keeps existing complete-target TCX1 delta, TCV1 closure, complete-replica
-intersection, protected shared-object GC and bounded RAM working sets. It
-records the missing persistent complete-version retained-set owner, shard
-lifecycle, independently administered placement, executed prepaid renewal/repair
+intersection, protected shared-object GC and bounded RAM working sets. At that
+checkpoint it recorded the missing persistent complete-version retained-set
+owner, shard lifecycle, independently administered placement, executed prepaid renewal/repair
 and ordinary restricted-loader/device/Hepta CURRENT/resource/FinalUse/next-task
 trace. A discovery location lease is not a funded storage lease. Exact-byte
 deduplication must be measured on the actual encoding and updates. Permanent
-historical retention needs an explicit funded capacity horizon.
+historical retention needs an explicit funded capacity horizon. The later
+[four-gate continuation](specs/pon/CELL_STORAGE_FOUR_GATE_CONTINUATION_V1.md#3-repair-admission-and-finite-retention)
+records implemented TCA3 complete-version duties, finite CPS1 schedules and
+physical CSP1 shard owners. The acceptance register now distinguishes those
+components from independent-provider migration, paid renewal and sustained
+remote custody, which remain unqualified.
 
 The existing PN5 independent 72-hour WAN gate, original four-second service
 contract and separate thirty-second pressure campaign remain unchanged.
