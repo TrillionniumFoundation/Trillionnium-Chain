@@ -1,0 +1,50 @@
+{
+  "schema": "trnm-source-and-conditional-proof-review-v1",
+  "base": "1beba446daa7b7f6ed4d9d1a1eb33869258620e7",
+  "source_files": {
+    "evidence/system-audit-20261209-a04f/phase7/hepta-source-native/HEPTA_MAIN_ADF2_SOURCE_DELTA_ZH.md": {
+      "bytes": 11175,
+      "sha256": "35668fe9fa5c05114a927594e7b8c19e45fc217a096a1467953459c03479f657"
+    },
+    "evidence/system-audit-20261210-6e512/source-and-conditional-proof-review-v1/hepta-adf2-source-manifest.json": {
+      "bytes": 13436,
+      "sha256": "662fb9955166a3e680a09eb33cab475ef7f89e77aa660d40d1e217885fd7f6fe"
+    },
+    "evidence/system-audit-20261210-6e512/conditional-credit-tail-v1/REVIEW_ZH.md": {
+      "bytes": 4131,
+      "sha256": "d98e73908ac6e0e57cd4aea9ff42a4152a5399494c57acd35607e93f1a5a5593"
+    },
+    "evidence/system-audit-20261210-6e512/conditional-credit-tail-v1/arithmetic.json": {
+      "bytes": 1193,
+      "sha256": "0a249d2ea08da58f39474b8911a1334ecc5f1b5344807a8cf11365b47b5dbb77"
+    },
+    "evidence/system-audit-20261210-6e512/source-and-conditional-proof-review-v1/historical-w1-v2-performance-readback.json": {
+      "bytes": 1682,
+      "sha256": "fba6701c5d82ca560dc85974e0b3621d3f3605cb30b5b029edd65fcc9c5126d2"
+    },
+    "evidence/system-audit-20261210-6e512/source-and-conditional-proof-review-v1/historical-w1-stage-and-ratio-derived35.json": {
+      "bytes": 2458,
+      "sha256": "714d970b57fdd246da6c4f04aa52737d591eda335f4a87089b929720e0828dfd"
+    }
+  },
+  "static_review_only": true,
+  "new_native_execution": false,
+  "historical_w1_rerun": false,
+  "consensus_obligations_closed": 0,
+  "production_qualification": false,
+  "reviewed_at_utc": "2026-12-10T15:38:40.106341+00:00",
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  },
+  "staging_format_correction": {
+    "original_job": "1a2609b4adf-10ced-4a44",
+    "original_exit_code": 1,
+    "reason": "git diff --check rejected a new blank line at EOF",
+    "change": "normalize final newline only"
+  }
+}
