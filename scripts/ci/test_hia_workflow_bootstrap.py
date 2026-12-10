@@ -292,6 +292,48 @@ class BootstrapGuards(unittest.TestCase):
         self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_INSTALL_HELPER), len(ORIGINAL_RUST_INSTALL_JOBS))
         subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_INSTALL_HELPER)], check=True, timeout=8)
 
+
+    def _assert_relay_locked_fetch(self, text):
+        body = self._workflow_jobs(text)["native-components-crypto-types"]
+        fetch = "      - name: Fetch the exact locked graph for offline Relay metadata\n        run: |\n          set -euo pipefail\n          mkdir \"$RUNNER_TEMP/hia-relay-dependencies\"\n          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \\\n            >\"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stdout.raw\" \\\n            2>\"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stderr.raw\"\n"
+        retain = "      - name: Retain Relay locked dependency fetch observations\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: hia-relay-dependencies-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/hia-relay-dependencies/\n          if-no-files-found: error\n          retention-days: 30\n"
+        self.assertEqual(body.count(fetch), 1)
+        self.assertEqual(body.count(retain), 1)
+        self.assertLess(body.index("run: source " + CORE_RUST_PREP), body.index(fetch))
+        self.assertLess(body.index(fetch), body.index("      - name: Execute every assigned cryptographic and types method"))
+        self.assertLess(body.index("qualify.py --require-rust-oracle --shard crypto-types"), body.index(retain))
+        self.assertEqual(body.count("    timeout-minutes: 20\n"), 1)
+        upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", body)[1]
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-observations/", "${{ runner.temp }}/hia-bootstrap/bootstrap.json",
+            "${{ runner.temp }}/original-rust-build.jsonl"])
+        return fetch, retain
+
+    def test_relay_offline_metadata_has_exact_fetch_and_separate_retained_streams(self):
+        from hia.tools import qualify
+        self._assert_relay_locked_fetch(self.workflow_text)
+        self.assertEqual(qualify.sources()[".github/workflows/hia-native-migration.yml"],
+                         hashlib.sha256(WORKFLOW.read_bytes()).hexdigest())
+
+    def test_missing_unlocked_late_optional_or_unretained_relay_fetch_is_refused(self):
+        fetch, retain = self._assert_relay_locked_fetch(self.workflow_text)
+        without = self.workflow_text.replace(fetch, "", 1)
+        marker = "      - name: Verify candidate sources remained unchanged\n"
+        body = self._workflow_jobs(without)["native-components-crypto-types"]
+        late = without.replace(body, body.replace(marker, fetch + marker, 1), 1)
+        variants = (
+            without,
+            self.workflow_text.replace(fetch, fetch.replace("fetch --locked", "fetch"), 1),
+            late,
+            self.workflow_text.replace(fetch, fetch.replace("        run:", "        if: false\n        run:"), 1),
+            self.workflow_text.replace(retain, retain.replace("if: always()", "if: success()"), 1),
+            self.workflow_text.replace(retain, "", 1),
+        )
+        for changed in variants:
+            with self.subTest(change_sha256=hashlib.sha256(changed.encode()).hexdigest()), self.assertRaises(AssertionError):
+                self._assert_relay_locked_fetch(changed)
+
     def test_new_policy_helpers_preserve_the_exact_original_inline_bytes(self):
         from hia.tools import qualify
         source_inputs = qualify.sources()

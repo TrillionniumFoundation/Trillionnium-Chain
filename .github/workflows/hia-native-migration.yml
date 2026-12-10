@@ -2010,6 +2010,13 @@ jobs:
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
         run: source scripts/ci/build_original_rust_core_policies.sh
+      - name: Fetch the exact locked graph for offline Relay metadata
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-relay-dependencies"
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stderr.raw"
       - name: Execute every assigned cryptographic and types method
         env:
           TRNM_HIA_TRANSFER_REPORT_DIR: ${{ runner.temp }}/hia-transfer-original
@@ -2059,6 +2066,15 @@ jobs:
             ${{ runner.temp }}/hia-mldsa-poly-native/
           if-no-files-found: error
           retention-days: 30
+      - name: Retain Relay locked dependency fetch observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-relay-dependencies-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-relay-dependencies/
+          if-no-files-found: error
+          retention-days: 30
+
   native-components-ml-dsa:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

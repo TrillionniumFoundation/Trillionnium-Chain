@@ -1,3 +1,23 @@
+## 2026-12-10 — Relay offline metadata 的完整原锁前置恢复
+
+[原85包失败、修复执行与最终验证](../../hia/qualification/relay-locked-fetch-20261210/README.md)
+保留旧 crypto-types hosted 日志：原 core 编译下载的85个包没有 anstream 1.0.0，
+两个 Relay oracle 随后的完整工作区 locked/offline metadata 因缺包退出101。
+以这些精确归档构造独立 cache 实际重现后，在 crypto-types 加入明确的
+cargo fetch --locked 前置；同一 metadata 随即成功，原 Cargo.lock 逐字不变。
+core helper 的4121字节、原oracle命令、全部测试和20分钟作业上限均保留。
+
+fetch原始 stdout/stderr 放入独立 always-retained artifact，不扩充组件reader固定
+六文件包。新布局控制拒绝缺失、unlocked、延后、optional fetch及失败日志漏存；
+workflow与控制脚本继续进入既有完整source capture。初版bootstrap的24 PASS／1 ERROR
+是稀疏Git库缺真实历史tree；从已有只读checkout按对象ID补齐1995个真实对象、全部
+1700 blobs 后，在68584154父级完整重跑45项：25 CI源码／前置控制与20真实
+原Rust/native Relay测试全部PASS，68.805秒、6638源前后逐字一致。
+
+原cache失败、首次bootstrap失败与完整最终日志均保留，不通过跳测或扩大测试限时
+闭合。该修复不豁免原锁的供应链门禁；hosted整体、Node接线及九项全项目门仍待
+独立资格，26原包保留、0退役。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot checked-scan 完整委托恢复
 
 [原始失败与完整执行证据](../../hia/qualification/snapshot-checked-delegate-20261210/README.md)
