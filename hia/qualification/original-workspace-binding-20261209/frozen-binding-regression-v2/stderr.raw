@@ -1,0 +1,10 @@
+test_current_exact_tree_prepares_all_five_original_fixture_families (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_current_exact_tree_prepares_all_five_original_fixture_families) ... ok
+test_different_clean_committed_workspace_is_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_different_clean_committed_workspace_is_refused) ... ok
+test_old_pin_reproduces_the_refusal_before_fixture_output (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_old_pin_reproduces_the_refusal_before_fixture_output) ... ok
+test_original_m15_bodies_and_model_manifest_remain_independently_pinned (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_original_m15_bodies_and_model_manifest_remain_independently_pinned) ... ok
+test_unstaged_and_staged_original_source_changes_are_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_unstaged_and_staged_original_source_changes_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.257s
+
+OK

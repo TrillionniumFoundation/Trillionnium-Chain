@@ -18,7 +18,8 @@ RECEIPT = SOURCE.with_name("cell_adoption_receipt.hepta")
 REPLAY = SOURCE.with_name("cell_adoption_replay_evidence.hepta")
 RECEIPT_WORK = 132128
 PROBE = Path(__file__).with_name("rust_da_cell_adoption_transition_probe.rs")
-RUST_TREE = "07aa0e024e9133f8ea152e0d868e5995ba3a8660"
+# Reviewed ingress-only integration; the original DA owners and lock are unchanged.
+RUST_TREE = "738781c06b435f19267409b39bbda6eefcc90ca3"
 OWNER = Path("trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs")
 ORIGINAL = "dcd93774d9ec68b730fb1cd120d5cc39a0a5a39006e73eae9e844f779a79e39c"
 LOCK = Path("trillionnium/Cargo.lock")

@@ -1,3 +1,25 @@
+## 2026-12-09 — 原生对照测试重新绑定已审查的原始源码树
+
+七个存量 HIA 对照模块仍绑定 ingress 接入前的 Rust tree，导致原测试在构建之前拒绝。
+逐项比较旧树 07aa0e024e9133f8ea152e0d868e5995ba3a8660 与当前
+738781c06b435f19267409b39bbda6eefcc90ca3：8 个变化路径全部属于 Node ingress
+接入及其 inventory，原 Cargo.lock、workspace manifest 和其他 crate 均不变。
+只更新这七处 live tree pin 和 Node Cargo.toml 的一个 SHA256；默认 feature 仍为空，
+原模型对照仍使用 no-default-features，原始 owners、断言、时限和 feature 选择不变。
+
+[源码审查与执行记录](../../hia/qualification/original-workspace-binding-20261209/review.json)
+保留旧 pin 的启动前失败、完整 Git blob 差异及真实重新执行结果。七个修改模块的完整
+原实现／原生对照、三个传递 Cell fixture 模块与 CHB1 本地静态链接模式全部通过；
+未声称执行 hosted CHB1 receiver。新增五项源码边界回归覆盖当前树准备、旧 pin、
+未提交／已暂存篡改、不同已提交树及独立逐文件 guard。
+
+初版新回归的 shared clone 在远端 partial checkout 请求缺失历史 blob，三项报错；
+失败报告保留。改为以已有只读 Git objects 建立独立真实 commit，保持完整当前 Rust
+子树并实际检验 dirty／staged／committed 差异，不请求网络和历史归档；新版五项在
+本机及远端均通过，远端 unittest 为 2.257 秒，外层执行为 2.368 秒。所有修改源码
+前后 hash 一致；历史通过记录和原 guard 未重写或降低。全项目九门及 26 原包退役
+状态均不变。本文件仍是唯一开发计划。
+
 ## 2026-12-09 — CodeQL 导出任务收紧独立缓存权限
 
 当前 `1083e91402f7fe2b4741f4790e56a51dcc522c65` 的 CodeQL 聚合检查

@@ -15,10 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/model/cell_model_artifact.hepta"
 REFERENCE = Path(__file__).with_name("rust_cell_model_artifact_reference.rs")
 RUST_ROOT = ROOT / "trillionnium"
-ORIGINAL = "07aa0e024e9133f8ea152e0d868e5995ba3a8660"
+# The new ingress feature is opt-in; this oracle still uses no default features.
+ORIGINAL = "738781c06b435f19267409b39bbda6eefcc90ca3"
 PINS = {
     "Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
-    "crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+    "crates/trnm-pon-node/Cargo.toml": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be",
     "crates/trnm-pon-node/src/lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     "crates/trnm-pon-node/src/cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
     "crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",

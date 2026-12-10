@@ -16,7 +16,8 @@ BASE = ROOT / "trillionnium"
 SRC = BASE / "crates/trnm-pon-node/src/release_owner"
 SOURCE = ROOT / "hia/src/release_bundle/m15_protected_owner_binding.hepta"
 DRIVER = Path(__file__).with_name("rust_m15_protected_owner_binding.rs")
-RUST_TREE = "07aa0e024e9133f8ea152e0d868e5995ba3a8660"
+# Reviewed ingress-only integration; all four binding bodies and lock stay pinned.
+RUST_TREE = "738781c06b435f19267409b39bbda6eefcc90ca3"
 DOMAIN = b"TRNM/M15/ProtectedOwner/Binding/v1\x00"
 PINS = {
     "trust_client.rs": "fb968a956eb183515381265e791be54561f240d6d837fc571c8fd566559a0a2a",
