@@ -48,11 +48,12 @@ FINALITY_MARGIN_PLAN = "split-release-finality-margin-v1"
 SQLITE_COLD_NODE_PLAN = "split-sqlite-node-cold-margin-v1"
 PQ_ROOT_PLAN = "split-pq-root-margin-v1"
 PQ_ROTATION_PLAN = "split-pq-release-rotation-margin-v1"
+SNAPSHOT_PLAN = "split-state-import-snapshot-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
          RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN,
          SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN,
-         PQ_ROOT_PLAN, PQ_ROTATION_PLAN)
+         PQ_ROOT_PLAN, PQ_ROTATION_PLAN, SNAPSHOT_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -140,6 +141,16 @@ PQ_ROTATION_GROUPS = (*PQ_ROOT_GROUPS, PQ_ROTATION_SHARD)
 PQ_ROTATION_RECEIVERS = (*PQ_ROOT_RECEIVERS, PQ_ROTATION_SHARD)
 PQ_ROTATION_SCHEMA = "trnm.hia.component-test-partition.v24"
 PQ_ROTATION_MODULE = "test_pq_release_rotation"
+# Hosted state-import used 1128 of 1200 seconds before snapshot semantics ran.
+# Keep complete snapshot and checked-scan dependency regressions together.
+# Their real NativeModule builds also bind the current checked entry to the
+# shared collector; the snapshot private owner build uses a different recorder.
+SNAPSHOT_SHARD = "general-state-import-snapshot"
+SNAPSHOT_MODULES = ("test_state_import_snapshot_owner",
+                    "test_state_import_sqlite_checked_digest",
+                    "test_state_import_sqlite_commit_ack")
+SNAPSHOT_GROUPS = (*PQ_ROTATION_GROUPS, SNAPSHOT_SHARD)
+SNAPSHOT_SCHEMA = "trnm.hia.component-test-partition.v25"
 # These independent physical Node proofs both compile a distinct pinned,
 # cold test-only overlay. The already dedicated held-lock proof stays put.
 SQLITE_COLD_NODE_MODULES = frozenset((
@@ -177,6 +188,7 @@ FINALITY_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {FINALITY_MARGIN_PLAN}"
 SQLITE_COLD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_COLD_NODE_PLAN}"
 PQ_ROOT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {PQ_ROOT_PLAN}"
 PQ_ROTATION_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {PQ_ROTATION_PLAN}"
+SNAPSHOT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SNAPSHOT_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -332,7 +344,8 @@ def groups_for(plan):
             DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS,
             RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_GROUPS,
             SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_GROUPS,
-            PQ_ROOT_PLAN: PQ_ROOT_GROUPS, PQ_ROTATION_PLAN: PQ_ROTATION_GROUPS}[plan]
+            PQ_ROOT_PLAN: PQ_ROOT_GROUPS, PQ_ROTATION_PLAN: PQ_ROTATION_GROUPS,
+            SNAPSHOT_PLAN: SNAPSHOT_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -347,7 +360,7 @@ def source_plan(root):
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
                    [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE],
                    [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE], [SQLITE_COLD_NODE_TRACKED_LINE],
-                   [PQ_ROOT_TRACKED_LINE], [PQ_ROTATION_TRACKED_LINE]),
+                   [PQ_ROOT_TRACKED_LINE], [PQ_ROTATION_TRACKED_LINE], [SNAPSHOT_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -367,7 +380,8 @@ def source_plan(root):
             (FINALITY_MARGIN_TRACKED_LINE,): FINALITY_MARGIN_PLAN,
             (SQLITE_COLD_NODE_TRACKED_LINE,): SQLITE_COLD_NODE_PLAN,
             (PQ_ROOT_TRACKED_LINE,): PQ_ROOT_PLAN,
-            (PQ_ROTATION_TRACKED_LINE,): PQ_ROTATION_PLAN}[tuple(lines)]
+            (PQ_ROTATION_TRACKED_LINE,): PQ_ROTATION_PLAN,
+            (SNAPSHOT_TRACKED_LINE,): SNAPSHOT_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -398,6 +412,10 @@ def group_for(identifier, plan=LEGACY_PLAN):
     need(type(identifier) is str and identifier.startswith("hia.tests.")
          and all(part.isidentifier() for part in identifier.split(".")),
          "Noncanonical component test identity")
+    if plan == SNAPSHOT_PLAN:
+        if identifier.split(".")[2] in SNAPSHOT_MODULES:
+            return SNAPSHOT_SHARD
+        return group_for(identifier, PQ_ROTATION_PLAN)
     if plan == PQ_ROTATION_PLAN:
         if identifier.split(".")[2] == PQ_ROTATION_MODULE:
             return PQ_ROTATION_SHARD
@@ -552,7 +570,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA,
                        FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA,
                        SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA,
-                       PQ_ROOT_PLAN: PQ_ROOT_SCHEMA, PQ_ROTATION_PLAN: PQ_ROTATION_SCHEMA}[plan],
+                       PQ_ROOT_PLAN: PQ_ROOT_SCHEMA, PQ_ROTATION_PLAN: PQ_ROTATION_SCHEMA,
+                       SNAPSHOT_PLAN: SNAPSHOT_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}

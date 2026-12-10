@@ -1,3 +1,28 @@
+## 2026-12-10 — Snapshot 完整依赖闭包独立强制分片
+
+[真实分片执行、历史余量与全部拒绝证据](../../hia/qualification/snapshot-ci-shard-20261210/README.md)
+原 hosted state-import 作业已耗时 1128/1200 秒，63 项测试用时 965.353 秒，
+其中 Snapshot 在 checked-entry 旧绑定失败后未执行后续语义。现将完整 Snapshot、
+checked-digest 与 commit-ack 三个相互依赖的原生／原实现回归模块移入独立强制分片；
+当前 donor 从 65 项减至 60 项，全仓当前 1828 项测试的分组并集完全相同、无遗漏无重复。
+两伴随模块实际覆盖 Snapshot 精确改名委托的同一 checked-scan 入口及 receipt 分支。
+
+37 组全部成为 collector 必需项；旧 36 组、缺失／失败／取消／跳过、错 head／run／attempt、
+部分执行、伪造重封装与缺实际 native build 均被拒绝。原 20 分钟作业上限、490000 字节
+workflow 上限、原 Rust oracle／locked fetch、自举编译器和所有其余作业字节均保持；
+Worker 文件层、Relay fetch 及各自原始证据上传路径不受改变。
+
+最终 97 项分区／bootstrap 控制在 95.565 秒通过；实际 workflow 中新分片命令的 5 项
+完整原实现／native 测试在 75.798 秒通过，4455 个来源各自前后逐字相同。真实通用记录
+包含 2 direct 与 4 selfhost 构建、8 次共享调用及 5 个原 Rust oracle fence，
+生产 reader 的 build provenance 和原始日志校验通过。初次缺失稀疏冷启动输入的失败、
+以及单 Snapshot 模块通过却没有通用构建记录的不可接纳结果均保留。
+
+这些是实际本地生产命令与明确 reader fixture 控制；本批不声称当前 hosted 全 37 组已通过，
+也不以跨主机速度推算 hosted 余量。Snapshot 仍仅 scoped SEMANTIC_PASS、strict FAIL：
+held-WAL 等七项严格义务留待后续实际资格。库存维持 537 kernels／170 foundations／946 HIA；
+26 原包保留、0 退役，九项全项目门保持 OPEN。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Worker journal 完整文件与锁 owner
 
 [完整原始证据与失败记录](../../hia/qualification/worker-journal-file-20261210/README.md)

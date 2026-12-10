@@ -56,6 +56,7 @@ ORIGINAL_RUST_PREP_JOBS = {
     "native-components-general-settlement",
     "native-components-general-settlement-held-replay",
     "native-components-general-state-import",
+    "native-components-general-state-import-snapshot",
     "native-components-general-worker",
     "native-components-bench",
 }
@@ -85,6 +86,7 @@ M06_M09_JOBS = ORIGINAL_RUST_PREP_JOBS - {
     "native-components-general-sqlite-cold-node",
     "native-components-general-sqlite-held-node", "native-components-general-settlement",
     "native-components-general-settlement-held-replay", "native-components-general-state-import",
+    "native-components-general-state-import-snapshot",
     "native-components-general-worker", "native-components-bench",
 }
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
@@ -135,6 +137,7 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-components-general-settlement",
     "native-components-general-settlement-held-replay",
     "native-components-general-state-import",
+    "native-components-general-state-import-snapshot",
     "native-components-general-worker",
     "native-components-oracle",
     "native-components-bench",
@@ -401,7 +404,7 @@ class BootstrapGuards(unittest.TestCase):
         from hia.tools import component_partition as part
         jobs = self._workflow_jobs(text)
         markers = [line for line in text.splitlines() if line.startswith(part.PLAN_TRACKED_PREFIX)]
-        self.assertEqual(markers, [part.PQ_ROTATION_TRACKED_LINE])
+        self.assertEqual(markers, [part.SNAPSHOT_TRACKED_LINE])
         common = ["Checkout exact chain candidate and archive history",
                   "Checkout the pinned HIA compiler source", "Bind exact source and finite migration scope",
                   "Bootstrap and self-reproduce the native HIA compiler", "Compile the original Rust reference policies",
@@ -486,11 +489,11 @@ class BootstrapGuards(unittest.TestCase):
         reader = jobs["native-components-readback"]
         self.assertIn("    if: ${{ always() }}\n", reader)
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.PQ_ROTATION_GROUPS}
+                    for group in part.SNAPSHOT_GROUPS}
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
-        self.assertEqual(len(needs), 36)
+        self.assertEqual(len(needs), 37)
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(reader.count("--partition-plan " + part.PQ_ROTATION_PLAN + " "), 1)
+        self.assertEqual(reader.count("--partition-plan " + part.SNAPSHOT_PLAN + " "), 1)
         for group, name in expected.items():
             variable = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
             self.assertEqual(reader.count(variable + ": ${{ needs." + name + ".result }}"), 1)
@@ -498,6 +501,85 @@ class BootstrapGuards(unittest.TestCase):
             artifact = "name: hia-components-" + group + "-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}"
             self.assertEqual(reader.count(artifact), 1)
             self.assertEqual(jobs[name].count(artifact), 1)
+
+
+    def _assert_snapshot_receiver_workflow(self, text):
+        from hia.tools import component_partition as part
+        jobs = self._workflow_jobs(text)
+        name = "native-components-" + part.SNAPSHOT_SHARD
+        self.assertIn(name, jobs)
+        self._assert_pq_receiver_workflow(text)
+        body, donor = jobs[name], jobs["native-components-general-state-import"]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", body), ["20"])
+        self.assertNotRegex(body, r"(?m)^    (?:if|strategy|env):")
+        self.assertNotIn("continue-on-error:", body)
+        self.assertNotIn("TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT:", donor)
+        self.assertNotIn("Retain complete single-process snapshot observations", donor)
+        headers = list(re.finditer(r"(?m)^      - name: (.+)\n", body))
+        steps = {header[1]: body[header.start():headers[index + 1].start()
+                if index + 1 < len(headers) else len(body)] for index, header in enumerate(headers)}
+        expected = ["Checkout exact chain candidate and archive history",
+            "Checkout the pinned HIA compiler source", "Bind exact source and finite migration scope",
+            "Bootstrap and self-reproduce the native HIA compiler", "Compile the original Rust reference policies",
+            "Fetch the unchanged locked dependencies for every offline general reference",
+            "Execute every assigned native HIA and independent reference case",
+            "Verify candidate sources remained unchanged", "Retain success and failure observations",
+            "Retain complete single-process snapshot observations"]
+        self.assertEqual(list(steps), expected)
+        for step in expected[:7]:
+            self.assertNotRegex(steps[step], r"(?m)^        (?:if|timeout-minutes):")
+        self.assertIn("run: source " + ORIGINAL_RUST_PREP + "\n", steps[expected[4]])
+        self.assertIn("run: bash " + LOCKED_RUST_FETCH + "\n", steps[expected[5]])
+        execute = steps[expected[6]]
+        self.assertEqual(dict(re.findall(r"(?m)^          ([A-Z_]+): (.+)$", execute)),
+            {"TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT": "${{ runner.temp }}/hia-state-import-snapshot"})
+        self.assertIn("qualify.py --require-rust-oracle --shard " + part.SNAPSHOT_SHARD + " --output", execute)
+        self.assertIn('for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done', execute)
+        for step in expected[7:]:
+            self.assertIn("        if: always()\n", steps[step])
+        upload = steps[expected[-1]]
+        paths = upload.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+        self.assertEqual([line.strip() for line in paths.splitlines()], [
+            "${{ runner.temp }}/hia-state-import-snapshot/",
+            "!${{ runner.temp }}/hia-state-import-snapshot/original/target/**",
+            "!${{ runner.temp }}/hia-state-import-snapshot/**/original/target/**"])
+        self.assertIn("          if-no-files-found: error\n", upload)
+        self.assertIn("          retention-days: 30\n", upload)
+
+    def test_snapshot_job_keeps_complete_gate_and_all_37_required_partitions(self):
+        self._assert_snapshot_receiver_workflow(self.workflow_text)
+
+    def test_snapshot_workflow_omissions_and_optional_gates_refuse(self):
+        baseline = self.workflow_text
+        self._assert_snapshot_receiver_workflow(baseline)
+        jobs = self._workflow_jobs(baseline)
+        key = "native-components-general-state-import-snapshot"
+        body, reader = jobs[key], jobs["native-components-readback"]
+        mutants = [("missing-job", baseline.replace(body, "", 1))]
+        for label, old, new in (
+            ("optional-job", "    runs-on: ubuntu-24.04\n", "    if: false\n    runs-on: ubuntu-24.04\n"),
+            ("longer-budget", "    timeout-minutes: 20\n", "    timeout-minutes: 21\n"),
+            ("optional-fetch", "      - name: Fetch the unchanged locked dependencies for every offline general reference\n",
+                "      - name: Fetch the unchanged locked dependencies for every offline general reference\n        if: false\n"),
+            ("wrong-selection", "--shard general-state-import-snapshot --output", "--shard general-state-import --output"),
+            ("lost-native-evidence", "!${{ runner.temp }}/hia-state-import-snapshot/**/original/target/**",
+                "!${{ runner.temp }}/hia-state-import-snapshot/native/**"),
+            ("success-only-artifact", "      - name: Retain complete single-process snapshot observations\n        if: always()",
+                "      - name: Retain complete single-process snapshot observations\n        if: success()"),
+        ):
+            self.assertIn(old, body)
+            mutants.append((label, baseline.replace(body, body.replace(old, new, 1), 1)))
+        for label, old in (
+            ("missing-need", key + ", "),
+            ("missing-result", "      TRNM_COMPONENT_GENERAL_STATE_IMPORT_SNAPSHOT_RESULT: ${{ needs." + key + ".result }}\n"),
+            ("missing-artifact-argument", '--general-state-import-snapshot "$RUNNER_TEMP/component-general-state-import-snapshot-download"'),
+        ):
+            self.assertIn(old, reader)
+            mutants.append((label, baseline.replace(reader, reader.replace(old, "", 1), 1)))
+        for name, changed in mutants:
+            self.assertNotEqual(changed, baseline)
+            with self.subTest(mutant=name), self.assertRaises(AssertionError):
+                self._assert_snapshot_receiver_workflow(changed)
 
     def test_pq_workflow_requires_complete_originals_and_same_run_receivers(self):
         self._assert_pq_receiver_workflow(self.workflow_text)
@@ -548,7 +630,7 @@ class BootstrapGuards(unittest.TestCase):
         ):
             self.assertIn(old, rotation)
             mutants.append((label, baseline.replace(rotation, rotation.replace(old, new, 1), 1)))
-        mutants.append(("historical-source-plan", baseline.replace("# HIA component coverage plan: split-pq-release-rotation-margin-v1",
+        mutants.append(("historical-source-plan", baseline.replace("# HIA component coverage plan: split-state-import-snapshot-margin-v1",
                                                                    "# HIA component coverage plan: split-pq-root-margin-v1", 1)))
         mutants.append(("changed-private-ml-gate", baseline.replace("qualify_ml_dsa.py run", "qualify_ml_dsa.py readback", 1)))
         for name, changed in mutants:

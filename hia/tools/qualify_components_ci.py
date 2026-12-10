@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from hia.tools import qualify, sha256_word_evidence
 from hia.tools.component_partition import (
     DA_CELL_CONTENT_PLAN, DA_PLAN, FINALITY_MARGIN_PLAN, GENERAL_PLAN, HEAVY_COMPONENT_PLAN, LATE_SETTLEMENT_PLAN, LEGACY_PLAN,
-    MARGIN_PLAN, PLANS, PQ_ROOT_PLAN, PQ_ROTATION_PLAN, RELEASE_SQLITE_PLAN, REPEAT_TIMEOUT_PLAN, RUNTIME_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN, SQLITE_HELD_NODE_PLAN,
+    MARGIN_PLAN, PLANS, PQ_ROOT_PLAN, PQ_ROTATION_PLAN, SNAPSHOT_PLAN, RELEASE_SQLITE_PLAN, REPEAT_TIMEOUT_PLAN, RUNTIME_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN, SQLITE_HELD_NODE_PLAN,
     SETTLEMENT_PLAN, SHA_WORD_GROUPS, SPLIT_PLAN,
     STATE_IMPORT_PLAN, TENSOR_READBACK_PLAN, WORKER_PLAN, canonical, descriptor,
     flatten, groups_for, lineage, need, object_hash, same, source_bound_plan,
@@ -46,6 +46,7 @@ FINALITY_MARGIN_SCHEMA = "trnm.hia.component-ci-readback.v22"
 SQLITE_COLD_NODE_SCHEMA = "trnm.hia.component-ci-readback.v23"
 PQ_ROOT_SCHEMA = "trnm.hia.component-ci-readback.v24"
 PQ_ROTATION_SCHEMA = "trnm.hia.component-ci-readback.v25"
+SNAPSHOT_SCHEMA = "trnm.hia.component-ci-readback.v26"
 READBACK_SCHEMAS = {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                     GENERAL_PLAN: GENERAL_SCHEMA, SETTLEMENT_PLAN: SETTLEMENT_SCHEMA,
                     STATE_IMPORT_PLAN: STATE_IMPORT_SCHEMA, DA_PLAN: DA_SCHEMA,
@@ -56,7 +57,8 @@ READBACK_SCHEMAS = {LEGACY_PLAN: SCHEMA, SPLIT_PLAN: SPLIT_SCHEMA,
                     DA_CELL_CONTENT_PLAN: DA_CELL_CONTENT_SCHEMA, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
                     RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA,
                     SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA,
-                    PQ_ROOT_PLAN: PQ_ROOT_SCHEMA, PQ_ROTATION_PLAN: PQ_ROTATION_SCHEMA}
+                    PQ_ROOT_PLAN: PQ_ROOT_SCHEMA, PQ_ROTATION_PLAN: PQ_ROTATION_SCHEMA,
+                    SNAPSHOT_PLAN: SNAPSHOT_SCHEMA}
 SOURCE_FIELDS = {"schema", "kind", "tested_commit", "tested_tree", "candidate", "base",
                  "prospective_merge", "tracked_worktree_verified", "tracked_entries",
                  "tracked_bytes", "tests_executed_by_identity_check"}
