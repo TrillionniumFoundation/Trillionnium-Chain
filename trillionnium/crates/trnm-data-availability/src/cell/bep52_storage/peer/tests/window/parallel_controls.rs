@@ -687,6 +687,8 @@ fn initial_choke_does_not_block(good_first: bool) {
     reservation.request_timeout = Duration::from_secs(5);
     let requested = Arc::new(AtomicUsize::new(0));
     let good_requested = requested.clone();
+    let choked_ready = Arc::new(AtomicUsize::new(0));
+    let good_choked_ready = choked_ready.clone();
     let (good, good_worker) =
         scripted_peer(&f, reservation, move |stream, session, binding, payload| {
             loop {
@@ -695,17 +697,30 @@ fn initial_choke_does_not_block(good_first: bool) {
                     break;
                 };
                 require(body.first() == Some(&6), "choke fairness expected request")?;
+                // The assertion below is about two admitted peers. Do not let
+                // a fast supplier finish before the choked peer has completed
+                // metadata/interest and sent a real keepalive. Keep this wait
+                // inside the existing request/owner deadline.
+                let ready_deadline = session.request_deadline()?;
+                while good_choked_ready.load(Ordering::SeqCst) == 0 {
+                    check_deadline(ready_deadline)?;
+                    thread::sleep(Duration::from_millis(1));
+                }
                 good_requested.fetch_add(1, Ordering::SeqCst);
                 send(stream, session, &piece(&body, binding, payload))?;
             }
             Ok(())
         });
     let bad_requested = requested.clone();
+    let bad_choked_ready = choked_ready.clone();
     let (choked, choked_worker) = scripted_peer_with_admission(
         &f,
         reservation,
         Admission::Choked,
         move |stream, session, _, _| {
+            let ready_deadline = session.request_deadline()?;
+            session.send_frame(stream, &[], ready_deadline)?;
+            bad_choked_ready.store(1, Ordering::SeqCst);
             // Metadata has completed, but this peer never unchokes. Actual
             // keepalives demonstrate that traffic is not data availability.
             while bad_requested.load(Ordering::SeqCst) == 0 {

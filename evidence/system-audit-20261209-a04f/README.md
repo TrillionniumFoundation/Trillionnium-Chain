@@ -82,3 +82,57 @@ durable global source admission, independent failure domains, hostile WAN servic
 model efficacy, permissionless work hardness and end-to-end post-quantum authority
 remain separate obligations. Source fingerprints do not establish those claims.
 All production flags stay false and the joint consensus result stays HOLD_NO_GO.
+
+## Phase 3: strong content on actual parallel member bytes
+
+The explicit new API `fetch_cell_bep52_storage_parallel_with_content_v2`
+checks the full pinned TCV2 manifest before cache/socket effects, validates
+actual chunk bytes against the existing SHA-256/BEP52 binding and the separate
+SHA-512 commitment before CAS, then scans the actual ordered complete payload
+against both digests before marking the fetch complete. This is one member,
+not a complete-release, default-loader, current-authority or whole-chain PQ gate.
+Existing budgets and cooperative cancellation remain; native hash/SQLite work
+is not claimed to become hard-real-time preemptible.
+
+The [complete native record](phase3-native-results.tar.gz) has SHA-256
+`1677ed6d303d99ed2ed82e91074975ce4110b69b331508fe03dd324ab8cbd0fd`.
+The [exact changed-source manifest](phase3-native-source-manifest.json) and
+[authoritative supervisor receipts](phase3-native-terminal-receipts.json) bind
+this continuation. The native manifest includes the original formatted seven
+files and the final retained test-fixture repair; Cargo.lock is unchanged.
+
+| Actual check on the final native source | Result |
+|---|---|
+| Exact new strong-content module | 12 passed |
+| Retained initial-choke regression | 1 passed |
+| DA default-feature all-targets | 1,074 passed: 1,005 library and 69 other cases |
+| DA default-feature doctests | 17 passed |
+| DA default-feature all-target Clippy, warnings denied | passed |
+| Workspace format check | passed |
+| Locked/offline complete Cargo metadata | 26 workspace members, 183 dependency nodes |
+| Current PQ/source controls | 303 passed |
+| Joint source/qualification controls | 35 passed, thirteen obligations remain open |
+
+The exact new module and the retained regression are subsets of the full DA
+count. They must not be added to 1,074. Native source and lock bytes are unchanged
+across the final pipeline. The generated source inventory and current-only
+correspondences are separately checked on the committed candidate; they do not
+transfer native component acceptance into whole-repository qualification.
+
+Retained failures are part of this record. The first broad `strong_content`
+selector ran 16 passing tests, including four existing tests; the wrapper's
+expected-12 count gate failed. A precise module selector then ran 12 passing
+cases. The additional all-features full-library attempt subsequently reported
+1,004 pass / 1 fail: the retained initial-choke test could let its only good peer
+finish while another peer was still in setup, then its helper send saw
+BrokenPipe. This was not silently rerun to obtain green. The fixture now waits,
+under its original request deadline, for real Interested/keepalive progress
+before releasing the good response. Every original assertion and error remains;
+production behavior was not relaxed. The final default-feature pipeline above
+uses that distinct, recorded source.
+
+The reviewed current corpus now has 2,672 declared paths (the original 2,613
+plus 59 additions) and 78 reviewed replacements. The four frozen V1 inputs,
+all false/null qualification fields, original API behavior and all thirteen
+OPEN/HOLD consensus obligations remain unchanged. Exact reader outputs and
+negative controls are in [phase3-source-checks](phase3-source-checks/).

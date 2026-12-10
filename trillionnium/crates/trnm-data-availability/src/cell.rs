@@ -80,8 +80,9 @@ pub use bep52_peer::{
 pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 pub use bep52_storage::{
-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+    fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
 pub use bep52_storage::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,

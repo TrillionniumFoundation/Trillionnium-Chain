@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "61280960973b99d8d12a7132797c03b0279c907e45098315713bddd2cc22d50d"
-EXPECTED_CURRENT_BLOBS_SHA256 = "7cd7812b824c44baac967d2feb8b719d5cef88c6e2cc98c6a0a43d56aeffcc0e"
+EXPECTED_MAP_SHA256 = "16ce08133eaa66af5699c1f66c06e3969f3f39d8317385ba1a57ec544f0d2e82"
+EXPECTED_CURRENT_BLOBS_SHA256 = "7c2ed12a901f1b65d9876c6852cf030a893cd3fc83e333700b0849a573b9cffe"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -152,6 +152,7 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",

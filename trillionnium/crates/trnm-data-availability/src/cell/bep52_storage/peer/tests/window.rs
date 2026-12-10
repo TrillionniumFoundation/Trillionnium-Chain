@@ -9,7 +9,7 @@ fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {
     CellBep52StorageRequestWindowV1::new(maximum).unwrap()
 }
 
-fn scripted_peer<F>(
+pub(super) fn scripted_peer<F>(
     f: &Fixture,
     reservation: CellBep52PeerLimitsV1,
     script: F,
@@ -122,7 +122,10 @@ where
     (address, worker)
 }
 
-fn request(stream: &mut TcpStream, session: &mut CellBep52PeerSessionV1) -> CellResultV1<Vec<u8>> {
+pub(super) fn request(
+    stream: &mut TcpStream,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<Vec<u8>> {
     let deadline = session.request_deadline()?;
     let body = session.read_frame(stream, deadline, false)?.unwrap();
     require(body.first() == Some(&6), "window fixture expected request")?;
@@ -130,7 +133,11 @@ fn request(stream: &mut TcpStream, session: &mut CellBep52PeerSessionV1) -> Cell
     Ok(body)
 }
 
-fn piece(request: &[u8], binding: &CellBep52StorageBindingV2, payload: &[u8]) -> Vec<u8> {
+pub(super) fn piece(
+    request: &[u8],
+    binding: &CellBep52StorageBindingV2,
+    payload: &[u8],
+) -> Vec<u8> {
     let (index, begin, length) = parse_block_request(request).unwrap();
     let start = index as usize * binding.manifest().chunk_bytes() as usize + begin as usize;
     let mut body = vec![7];
@@ -140,7 +147,7 @@ fn piece(request: &[u8], binding: &CellBep52StorageBindingV2, payload: &[u8]) ->
     body
 }
 
-fn send(
+pub(super) fn send(
     stream: &mut TcpStream,
     session: &mut CellBep52PeerSessionV1,
     body: &[u8],
@@ -157,7 +164,7 @@ fn finish(stream: &mut TcpStream, session: &mut CellBep52PeerSessionV1) -> CellR
     )
 }
 
-fn drain_closed(stream: &mut TcpStream, session: &mut CellBep52PeerSessionV1) {
+pub(super) fn drain_closed(stream: &mut TcpStream, session: &mut CellBep52PeerSessionV1) {
     let deadline = session.deadline();
     while let Ok(Some(_)) = session.read_frame(stream, deadline, true) {}
 }

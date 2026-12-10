@@ -9,7 +9,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use sha2::{Digest, Sha256};
+use sha2::{Digest, Sha256, Sha512};
 
 use super::{
     check_deadline, subtree_width, zero_subtree, CellBep52StorageBindingV2,
@@ -21,7 +21,7 @@ use crate::cell::{
         parse_extension_handshake, parse_metadata_body, read_u32, PeerState,
     },
     require, CellBep52PeerSessionV1, CellDigestV1, CellErrorV1, CellReleaseLimitsV1, CellResultV1,
-    CellStoreV1,
+    CellStoreV1, PinnedCellVersionContentV2,
 };
 
 /// Native BitTorrent handshake/extension wire, distinct from the historical
@@ -32,8 +32,9 @@ const OUR_METADATA_ID: u8 = 1;
 
 mod parallel;
 pub use parallel::{
-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+    fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
 
 mod window;
@@ -141,6 +142,16 @@ fn prepare_fetch(
     peers: &[SocketAddr],
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<(BTreeSet<CellDigestV1>, CellBep52StorageFetchReportV2)> {
+    prepare_fetch_pinned(store, binding, None, peers, session)
+}
+
+fn prepare_fetch_pinned(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    content: Option<&PinnedCellVersionContentV2<'_>>,
+    peers: &[SocketAddr],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<(BTreeSet<CellDigestV1>, CellBep52StorageFetchReportV2)> {
     require(
         peers.len() <= 8 && peers.iter().collect::<BTreeSet<_>>().len() == peers.len(),
         "BEP52 storage endpoint count/duplicates",
@@ -153,6 +164,12 @@ fn prepare_fetch(
     )?;
     session.check(session.deadline())?;
     let manifest = binding.manifest();
+    if let Some(content) = content {
+        // Check full original metadata before either cache or socket activity.
+        // A provider-selected SHA-256 locator is never a strong content pin.
+        content.verify_manifest(manifest)?;
+        session.check(session.deadline())?;
+    }
     let mut missing = BTreeSet::new();
     let mut report = CellBep52StorageFetchReportV2 {
         manifest_id: binding.manifest_id(),
@@ -168,7 +185,7 @@ fn prepare_fetch(
     for (index, chunk) in manifest.chunks().iter().enumerate() {
         session.check(session.deadline())?;
         if let Some(bytes) = store.chunk_with_deadline(chunk.sha256, Some(session.deadline()))? {
-            binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))?;
+            verify_pinned_storage_chunk(binding, content, index, &bytes, session.deadline())?;
             session.check(session.deadline())?;
             report.cached_chunks += 1;
         } else {
@@ -188,15 +205,47 @@ fn verify_complete(
     binding: &CellBep52StorageBindingV2,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<()> {
+    verify_complete_pinned(store, binding, None, session)
+}
+
+fn verify_pinned_storage_chunk(
+    binding: &CellBep52StorageBindingV2,
+    content: Option<&PinnedCellVersionContentV2<'_>>,
+    index: usize,
+    bytes: &[u8],
+    deadline: Instant,
+) -> CellResultV1<()> {
+    binding.verify_storage_chunk_until(index as u32, bytes, Some(deadline))?;
+    if let Some(content) = content {
+        content.verify_chunk(binding.manifest_id(), index, bytes)?;
+    }
+    check_deadline(deadline)
+}
+
+fn verify_complete_pinned(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    content: Option<&PinnedCellVersionContentV2<'_>>,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<()> {
     let mut full = Sha256::new();
+    let mut strong = content.map(|_| {
+        let mut hash = Sha512::new();
+        hash.update(b"TRNM/Cell/PayloadContent/v2\0");
+        hash.update(binding.manifest().size().to_be_bytes());
+        hash
+    });
     let mut length = 0_u64;
     for (index, chunk) in binding.manifest().chunks().iter().enumerate() {
         session.check(session.deadline())?;
         let bytes = store
             .chunk_with_deadline(chunk.sha256, Some(session.deadline()))?
             .ok_or(CellErrorV1::Unavailable)?;
-        binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))?;
+        verify_pinned_storage_chunk(binding, content, index, &bytes, session.deadline())?;
         full.update(&bytes);
+        if let Some(strong) = strong.as_mut() {
+            strong.update(&bytes);
+        }
         length += bytes.len() as u64;
     }
     require(
@@ -204,6 +253,12 @@ fn verify_complete(
             && <CellDigestV1>::from(full.finalize()) == binding.manifest().payload_sha256(),
         "BEP52 storage complete payload digest",
     )?;
+    if let (Some(strong), Some(content)) = (strong, content) {
+        require(
+            <[u8; 64]>::from(strong.finalize()) == content.payload_sha512(binding.manifest_id())?,
+            "BEP52 storage complete strong payload digest",
+        )?;
+    }
     session.check(session.deadline())
 }
 

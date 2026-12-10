@@ -17819,3 +17819,39 @@ errors and historical evidence reanalysis. No test count or source fingerprint
 qualifies permissionless utility, global data availability, default Hepta use,
 whole-chain post-quantum security, or a production release. All thirteen joint
 consensus obligations stay OPEN / HOLD_NO_GO; no activation or settlement changes.
+
+## 2026-12-09: bind actual strong content to bounded parallel member acquisition
+
+Add the explicit single-member
+`fetch_cell_bep52_storage_parallel_with_content_v2` entry over the existing
+storage-V2 mapping and nonblocking owner. Match the complete content manifest
+before any cache read or socket effect. Recheck original SHA-256/BEP52 bytes and
+the independently supplied SHA-512 chunk commitments on both cached and received
+chunks before accepting them into CAS. Scan the actual complete ordered payload
+against both full-content commitments before incrementing completed fetches.
+The old entry and its declared contract remain available without a silent
+promotion. A plan hash over old digests is not a replacement for these byte checks.
+
+Retain the existing 4 MiB staging limit, connection/window policy, absolute owner
+deadline, cumulative wire charges and irreversible cancellation. Twelve new
+controls cover real two-peer and cache acquisitions, wrong/foreign manifests,
+strong chunk and payload mismatches, duplicate old locators, charged retries,
+original deadlines and a cancellation causally after the first actual 16 KiB
+response. Supplier-count assertions use a bounded rendezvous on actual requests;
+they no longer depend on host scheduling luck.
+
+The complete regression exposed the same missing premise in the retained
+initial-choke test: a fast peer could finish the sole chunk while the other peer
+was still in setup, then a helper's required send failed with BrokenPipe. Keep
+the failed observation. Establish the test's two-admitted-peer premise using its
+existing request deadline and the choked peer's real Interested/keepalive
+progress before releasing the good response. Preserve all error propagation,
+supplier, request-count, peak and budget assertions; production code is unchanged.
+
+The [continued audit record](../../evidence/system-audit-20261209-a04f/README.md)
+retains exact formatted source manifests, the broad-selector count mismatch,
+the initial full-regression failure and the subsequent precise commands.
+This does not upgrade a complete release, the default product loader, current
+authorization, service-wide admission, hard-real-time cancellation, persistent
+data availability or whole-chain PQ qualification. All original false/null
+qualification fields and all thirteen OPEN consensus obligations remain.
