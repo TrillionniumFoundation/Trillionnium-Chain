@@ -1364,13 +1364,28 @@ class NativeBenchMain(unittest.TestCase):
                                     (b"--keys=" + value,))
             self.assertEqual((denied.returncode, denied.stdout, denied.stderr),
                              (2, b"", OUTSIDE))
+        # No-value flags have their own admitted UTF-8 unexpected-value
+        # diagnostic. Keep --help=é covered here without classifying it as an
+        # enum refusal; the complete attached-flag matrix is tested above.
+        value = "é".encode("utf-8")
+        for index, flag in enumerate((b"--profile", b"--persist-profile", b"--help")):
+            args = (flag + b"=" + value,)
+            old, _ = self.actual(f"unicode-uint-flag-{index}-rust", self.original, args)
+            new, _ = self.actual(f"unicode-uint-flag-{index}-hia", self.native, args)
+            self.assertEqual((old.returncode, old.stdout), (2, b""), args)
+            self.assertTrue(old.stderr.startswith(
+                b"error: unexpected value '" + value + b"' for '" + flag
+                + b"' found; no more were expected\n"), args)
+            self.assertEqual((new.returncode, new.stdout, new.stderr),
+                             (old.returncode, old.stdout, old.stderr), args)
         for index, (args, env) in enumerate((
             ((b"--reader-high-water-v1", "--keys=é".encode()), {}),
             (("--keys=é".encode(),), {b"LANG": b"C"}),
             (("--keys=é".encode(),) + (b"opaque",) * 17, {}),
             (("--workload=é".encode(),), {}),
             (("--strategy=é".encode(),), {}),
-            (("--help=é".encode(),), {}),
+            ((b"--workload", value), {}),
+            ((b"--strategy", value), {}),
         )):
             denied, _ = self.actual(f"unicode-uint-scope-{index}", self.native, args, env=env)
             self.assertEqual((denied.returncode, denied.stdout, denied.stderr),

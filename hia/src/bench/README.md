@@ -155,9 +155,9 @@ follows it. Only the consumed value is reflected. A malformed UTF-8 value on one
 these five numeric options instead uses the original fixed UTF-8 stderr,
 without transporting the invalid value to the renderer. Duplicate and
 deferred split-value precedence are unchanged; the bounded frame and
-destination-stream gates still apply. Non-ASCII or malformed values for enums,
-boolean flags, unknown names or positional
-tokens do not gain an echo path. Invalid printable ASCII workload and
+destination-stream gates still apply. Non-ASCII or malformed enum values
+remain outside this diagnostic scope. Flag, unknown-name and positional
+diagnostics keep their separate rules below. Invalid printable ASCII workload and
 strategy values also match the locked Clap error, including the ordered
 possible-value list and optional suggestion. The HIA scorer uses the
 `strsim` 0.11.1 greedy Jaro match window and transpositions, with integer

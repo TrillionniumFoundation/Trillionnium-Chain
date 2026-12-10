@@ -1,3 +1,30 @@
+## 2026-12-10 — Bench Unicode 无值开关诊断范围对齐
+
+[原始失败、完整主进程门与逐成员读回](../../hia/qualification/bench-unicode-scope-20261210/README.md)
+保留 hosted 99 项执行中的原失败：原生 `--help=é` 已按现有无值开关合同输出与
+原 Rust 一致的 Clap unexpected-value 错误，另一测试却要求 OUTSIDE。现仅修正
+该测试期望与较早文档的范围描述，不改原生解析器、诊断器、原 Rust 或已承诺范围。
+
+`--profile=é`、`--persist-profile=é`、`--help=é` 均明确与完整原 Rust 对照 exit、
+stdout 与 stderr 字节；保留 `--workload=é`、`--strategy=é` 的范围拒绝，并补充
+两者分离参数形式。原 50 个主进程方法、完整 attached-flag 矩阵、Unicode 数值、
+错误优先级、字节容量、终端与环境边界全部保留，未以删测、缩域或延长预算消除失败。
+
+冻结父 180da966 上的未改测试实际复现 1 项失败，随后完整 50 项在 121.686 秒通过，
+记录 11517 次普通进程运行，4455 项来源前后相同。九个 HIA 编译部件逐字不变；
+私有 profile 路径不同使两次整 ELF 不同，未声称整镜像相同。继承 Snapshot V9 的
+最终集成版本仍须完整重跑此主进程模块；精确来源、原始日志、28 项项目边界、
+Markdown 与发布预检结果以链接证据为准，不把前次通过冒充后继提交的执行。
+
+原 git archive 30 秒预算保持不变。准备阶段用独立 Git metadata 与标准 alternates
+读取相同 commit/tree，准确核验归档 1715 个成员的 mode 与 blob；不更改共用 Git
+配置，也不把已备齐的原 oracle 子树扩大声称为全仓历史对象完整。原 hosted 日志、
+稀疏对象准备失败、未改前失败和最终执行记录全部保留。
+
+该修复只闭合本次普通 Bench 主进程诊断期望矛盾；未执行的其他 Bench 模块、hosted
+全分片、完整 Bench owner 与激活仍需各自资格。537／170／946 库存、26 原包保留、
+0 退役及九项全项目门 OPEN 不变。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot 自身 arena 搬迁与真实分配失败强制门禁
 
 [原始内核观察、失败传播与未闭合边界](../../hia/qualification/snapshot-arena-allocation-required-20261210/README.md)
