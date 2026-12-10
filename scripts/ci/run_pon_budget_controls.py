@@ -678,12 +678,32 @@ def run(args: argparse.Namespace) -> dict:
             require(report['source_before']['subject']['tested_tree'] == BEFORE_SOURCES[args.mode][1],
                     'EXACT_GROUP_BEFORE_TREE_REQUIRED')
         inputs = {}
-        for group, relatives in same_input_groups(args.mode).items():
-            inputs[group] = {}
-            for relative in relatives:
-                actual, current = file_record(source / relative), file_record(ROOT / relative)
-                require(actual['sha256'] == current['sha256'], 'IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED')
-                inputs[group][relative] = {'subject': actual, 'driver': current}
+        # Keep the original equality gate, but retain every available comparison
+        # before refusing a changed historical build. A generic failure alone
+        # cannot distinguish fixture drift from a changed lockfile or profile.
+        comparison = {'schema': 'pon-original-budget-input-comparison-v1',
+                      'mode': args.mode, 'expected_driver': args.driver_sha,
+                      'expected_source': args.source_sha, 'groups': inputs,
+                      'mismatches': [], 'complete': False, 'all_identical': False}
+        try:
+            for group, relatives in same_input_groups(args.mode).items():
+                inputs[group] = {}
+                for relative in relatives:
+                    actual, current = file_record(source / relative), file_record(ROOT / relative)
+                    inputs[group][relative] = {'subject': actual, 'driver': current}
+                    if actual['sha256'] != current['sha256']:
+                        comparison['mismatches'].append({'group': group, 'path': relative})
+            comparison['complete'] = True
+            comparison['all_identical'] = not comparison['mismatches']
+        except BaseException as error:
+            # Preserve the primary read failure even if sidecar publication also
+            # fails. The outer report still records the terminal exception.
+            comparison['input_error'] = type(error).__name__ + ': ' + str(error)
+            report['errors'].append('input-comparison-read: ' + comparison['input_error'])
+            raise
+        finally:
+            write(out / 'input-comparison.json', comparison)
+        require(comparison['all_identical'], 'IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED')
         report['identical_group_inputs'] = inputs
         if args.mode == 'fixed':
             report['fixed_only_inputs'] = {relative: file_record(source / relative)
