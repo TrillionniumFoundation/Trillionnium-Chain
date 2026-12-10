@@ -47,7 +47,7 @@ database formats and arithmetic are unchanged, so no stored-schema migration
 or new signature domain is introduced. Historical manifests still require
 their exact original controller bytes through the existing source pins.
 
-## Executed checks
+## Initial executed checks
 
 [VALIDATION.json](VALIDATION.json) records exact commands, return codes, elapsed
 times and source/log hashes. Its adjacent stdout/stderr files are the originals.
@@ -69,6 +69,23 @@ run separately; they are not counted twice. The hashing fixture has an ELF
 header but no executable bit and is never executed. There is no new Rust build,
 model training, independent usefulness experiment, or consensus qualification
 in these checks. No Rust source or Cargo manifest/lockfile was changed.
+
+## Follow-up: admit the complete specification before source reads
+
+Independent review identified a related structural case: a later member with
+valid cost fields but no `root` could reach a `KeyError` after an earlier native
+metadata command. The follow-up adds `checked_spec` at the first enrollment
+boundary. It requires exact top-level and member field sets, absolute string
+paths without NUL bytes, complete numeric term domains, exact cluster-count
+integer types and all cost envelopes before opening a risk namespace, hashing
+the ELF, creating a run, or dispatching a command. File existence, custody and
+native freshness still undergo their original later checks.
+
+Two additional test methods cover malformed objects/rows/paths and numeric
+domains before any source or namespace read. [FOLLOWUP_VALIDATION.json](FOLLOWUP_VALIDATION.json)
+retains 24 panel, 27 ledger and 43 source-integrity tests: 94 distinct methods,
+all passed. The initial 92-test evidence above remains unchanged. These checks
+still perform no native model execution or Rust build.
 
 ## Chain audit findings relevant to decentralized learning
 

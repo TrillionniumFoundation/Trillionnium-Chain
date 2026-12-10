@@ -15,6 +15,14 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+def external_spec():
+    return dict(cost_cap=pair(1), cost_weight=pair(1), net_margin=pair(0),
+        minimum_clusters=1, maximum_clusters=20,
+        sampling_rule_sha256=digest("synthetic sampling rule"),
+        complete_cost_rule_sha256=digest("synthetic cost rule"),
+        members=[dict(root="/unused-native-panel", external_complete_cost_bounds=None)])
+
+
 class RetainedPanelRationalTests(unittest.TestCase):
     def test_canonical_exact_boundary_and_negative_numerator(self):
         bound = 10**12
@@ -114,6 +122,47 @@ class RetainedPanelRationalTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "JOIN_RISK_ALPHA"):
                         join.create_mixture_namespace(root, dict(base, alpha=value))
                     self.assertFalse(root.exists())
+
+    def assert_spec_rejected_before_io(self, value):
+        with patch.object(join, "file_digest") as binary, \
+             patch.object(join, "mixture_namespace") as namespace, \
+             patch.object(join, "command") as command:
+            with self.assertRaises(ValueError):
+                join.enroll(Path("/unused-ledger"), Path("/unused-run"),
+                            Path("/unused-binary"), digest("unused binary"), value,
+                            mixture_root=Path("/unused-namespace"))
+        binary.assert_not_called()
+        namespace.assert_not_called()
+        command.assert_not_called()
+
+    def test_malformed_spec_and_member_fields_refuse_before_io(self):
+        self.assertEqual(join.checked_spec(external_spec()), (Fraction(1), Fraction(1), Fraction(0)))
+        invalid = [None, True, [], dict(external_spec(), ignored=True)]
+        missing = external_spec()
+        del missing["cost_cap"]
+        invalid.append(missing)
+        for member in (None, "not-an-object", {"external_complete_cost_bounds": None},
+                       {"root": "/unused"},
+                       {"root": "/unused", "external_complete_cost_bounds": None, "ignored": True}):
+            value = external_spec()
+            value["members"].append(member)
+            invalid.append(value)
+        for root in (None, True, 7, "relative", "", "/nul\0path"):
+            value = external_spec()
+            value["members"].append(dict(root=root, external_complete_cost_bounds=None))
+            invalid.append(value)
+        for index, value in enumerate(invalid):
+            with self.subTest(case=index):
+                self.assert_spec_rejected_before_io(value)
+
+    def test_invalid_numeric_terms_refuse_before_io(self):
+        for field, value in (("cost_cap", pair(0)), ("cost_weight", pair(-1)),
+                             ("net_margin", pair(-1)), ("net_margin", pair(2)),
+                             ("minimum_clusters", True), ("maximum_clusters", True),
+                             ("minimum_clusters", 0), ("maximum_clusters", 0),
+                             ("maximum_clusters", join.MAX_CLUSTERS + 1)):
+            with self.subTest(field=field, value=value):
+                self.assert_spec_rejected_before_io(dict(external_spec(), **{field: value}))
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ import sys
 import time
 
 from dev_clustered_usefulness import (
-    Interval, LocalEvidenceLedger, Measurement, MixtureEvidenceLedger, MixtureTerms,
+    MAX_CLUSTERS, Interval, LocalEvidenceLedger, Measurement, MixtureEvidenceLedger, MixtureTerms,
     Terms, canonical, pair, pin, require, unpair,
 )
 
@@ -344,8 +344,42 @@ def crash(requested, at):
         os._exit(77)
 
 
+def checked_spec(spec):
+    """Reject malformed external specifications before reads or dispatch."""
+    require(type(spec) is dict and set(spec) == {
+        "cost_cap", "cost_weight", "net_margin", "minimum_clusters", "maximum_clusters",
+        "sampling_rule_sha256", "complete_cost_rule_sha256", "members"
+    }, "JOIN_SPEC_FIELDS")
+    cap = external_fraction(spec["cost_cap"])
+    cost_weight = external_fraction(spec["cost_weight"])
+    net_margin = external_fraction(spec["net_margin"])
+    require(cap > 0 and cost_weight >= 0 and 0 <= net_margin < 1 + cost_weight * cap,
+            "CLUSTER_TERMS_DOMAIN")
+    minimum, maximum = spec["minimum_clusters"], spec["maximum_clusters"]
+    require(type(minimum) is int and type(maximum) is int
+            and 1 <= minimum <= maximum <= MAX_CLUSTERS, "CLUSTER_COUNT_DOMAIN")
+    pin(spec["sampling_rule_sha256"])
+    pin(spec["complete_cost_rule_sha256"])
+    require(type(spec["members"]) is list and 1 <= len(spec["members"]) <= 64,
+            "JOIN_MEMBERS_OR_CAP")
+    for row in spec["members"]:
+        require(type(row) is dict and set(row) == {"root", "external_complete_cost_bounds"},
+                "JOIN_MEMBER_FIELDS")
+        require(type(row["root"]) is str and "\0" not in row["root"]
+                and Path(row["root"]).is_absolute(), "JOIN_MEMBER_ROOT")
+        costs = row["external_complete_cost_bounds"]
+        if costs is not None:
+            require(type(costs) is dict and set(costs) == {"parent", "candidate", "declared_source_sha256"},
+                    "JOIN_COST_FIELDS")
+            pin(costs["declared_source_sha256"])
+            for arm in ("parent", "candidate"):
+                interval(costs[arm], cap)
+    return cap, cost_weight, net_margin
+
+
 def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mixture_root=None):
     require(sys.platform == "linux", "JOIN_LINUX_NATIVE_REQUIRED")
+    cap, cost_weight, net_margin = checked_spec(spec)
     risk = mixture_namespace(mixture_root) if mixture_root is not None else None
     profile = MIXTURE_PROFILE if risk is not None else PROFILE
     require(risk is None or str(ledger_path) == risk["ledger"], "JOIN_RISK_LEDGER_PATH")
@@ -354,21 +388,6 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     require(run_root.is_absolute() and run_root.parent.resolve(strict=True) == run_root.parent,
             "JOIN_RUN_ROOT")
     require(ledger_path.resolve(strict=True) == ledger_path, "JOIN_LEDGER_PATH")
-    cap = external_fraction(spec["cost_cap"])
-    cost_weight = external_fraction(spec["cost_weight"])
-    net_margin = external_fraction(spec["net_margin"])
-    require(cap > 0 and type(spec["members"]) is list and 1 <= len(spec["members"]) <= 64,
-            "JOIN_MEMBERS_OR_CAP")
-    # Admit every declared cost field before creating a run or starting even a
-    # native metadata command. A malformed later member must not run earlier ones.
-    for row in spec["members"]:
-        costs = row["external_complete_cost_bounds"]
-        if costs is not None:
-            require(type(costs) is dict and set(costs) == {"parent", "candidate", "declared_source_sha256"},
-                    "JOIN_COST_FIELDS")
-            pin(costs["declared_source_sha256"])
-            for arm in ("parent", "candidate"):
-                interval(costs[arm], cap)
     run_root.mkdir(mode=0o700)
     save(run_root / "LOCK", {})
     sync_dir(run_root.parent)
