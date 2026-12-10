@@ -1,14 +1,48 @@
 //! Unix setup cursors. A slow connect, handshake or metadata reply cannot block
 //! already metadata-verified suppliers. Every socket step uses the original owner.
+//!
+//! Apple targets configure close-on-exec after socket creation, before connect
+//! or publication of the descriptor. This is not atomic with a concurrent
+//! process-wide fork/exec; callers requiring that exclusion must serialize it.
 
 use super::*;
 use crate::cell::bep52_peer::read_available;
 use rustix::{
     event::{poll, PollFd, PollFlags, Timespec},
+    fd::OwnedFd,
     io::Errno,
-    net::{connect, socket_with, AddressFamily, SocketFlags, SocketType},
+    net::{connect, AddressFamily, SocketType},
 };
 use std::io;
+
+#[cfg(not(target_vendor = "apple"))]
+fn setup_socket(family: AddressFamily) -> rustix::io::Result<OwnedFd> {
+    use rustix::net::{socket_with, SocketFlags};
+
+    socket_with(
+        family,
+        SocketType::STREAM,
+        SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+        None,
+    )
+}
+
+#[cfg(target_vendor = "apple")]
+fn setup_socket(family: AddressFamily) -> rustix::io::Result<OwnedFd> {
+    use rustix::{
+        fs::{fcntl_getfl, fcntl_setfl, OFlags},
+        io::{fcntl_getfd, fcntl_setfd, FdFlags},
+        net::socket,
+    };
+
+    // Apple has no SOCK_NONBLOCK/SOCK_CLOEXEC creation flags. Keep the sole
+    // OwnedFd private until both settings succeed; any error drops it before
+    // connect. Preserve all existing flags and introduce no raw descriptor.
+    let socket = socket(family, SocketType::STREAM, None)?;
+    fcntl_setfd(&socket, fcntl_getfd(&socket)? | FdFlags::CLOEXEC)?;
+    fcntl_setfl(&socket, fcntl_getfl(&socket)? | OFlags::NONBLOCK)?;
+    Ok(socket)
+}
 
 #[derive(Clone, Copy)]
 enum Phase {
@@ -49,13 +83,7 @@ impl PendingPeer {
         } else {
             AddressFamily::INET6
         };
-        let socket = socket_with(
-            family,
-            SocketType::STREAM,
-            SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
-            None,
-        )
-        .map_err(io::Error::from)?;
+        let socket = setup_socket(family).map_err(io::Error::from)?;
         match connect(&socket, &address) {
             Ok(()) | Err(Errno::INPROGRESS) => {}
             Err(error) => return Err(io::Error::from(error).into()),
@@ -258,4 +286,22 @@ pub(super) fn advance(
         session.check(session.deadline())?;
     }
     Ok(progress)
+}
+
+#[cfg(test)]
+mod socket_configuration_tests {
+    use super::*;
+    use rustix::{
+        fs::{fcntl_getfl, OFlags},
+        io::{fcntl_getfd, FdFlags},
+    };
+
+    #[test]
+    fn kernel_flags_are_nonblocking_and_cloexec_before_connect() {
+        for family in [AddressFamily::INET, AddressFamily::INET6] {
+            let socket = setup_socket(family).unwrap();
+            assert!(fcntl_getfl(&socket).unwrap().contains(OFlags::NONBLOCK));
+            assert!(fcntl_getfd(&socket).unwrap().contains(FdFlags::CLOEXEC));
+        }
+    }
 }
