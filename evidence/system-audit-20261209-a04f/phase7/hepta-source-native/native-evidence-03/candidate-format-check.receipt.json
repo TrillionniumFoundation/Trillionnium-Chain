@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "--edition",
+    "2024",
+    "--check",
+    "src/lib.rs",
+    "tests/source_root.rs"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.03161740303039551,
+  "timeout_seconds": 60
+}

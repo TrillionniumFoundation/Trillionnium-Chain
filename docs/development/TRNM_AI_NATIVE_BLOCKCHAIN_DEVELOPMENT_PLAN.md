@@ -18041,3 +18041,39 @@ adapter/API fixture execution gate only. Full pretrained-model behavior,
 aarch64/GPU, ordinary P2P-to-loader and CURRENT/resource/FinalUse integration,
 useful learning, independent PN5 WAN custody and production qualification
 remain open. All existing false qualification and installation flags remain.
+
+## 2026-12-10: real Hepta selected-source bridge native contract completed
+
+The [source-native readback](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/RUN_READBACK_ZH.md)
+records a separate integration workspace against the actual fixed Chain and
+Hepta source graphs. The Hepta workspace is a sibling projection; no upstream
+manifest, API, dependency implementation or curve patch was rewritten or
+vendored into this repository. A normal Cargo-generated combined lock resolves
+154 packages, with all 147 registry identities matched to the frozen upstream
+allowlist. The 2,058 selected inputs and toolchain identities matched before
+and after actual execution on the configured HeptaRuntime ROG host.
+
+Preserve the original workspace-prepare failure, yanked empty-lock resolution,
+two unrelated Windows archive timeouts, native01 private-constructor fixture
+compile failure and native02 strict-Clippy failure. The final fixture uses the
+existing public CellStoreV1::pack_file path and an equivalent expect_err
+assertion. Native03 actually passed 22/22 unique controls, strict Clippy and
+rustfmt; the preceding 22-pass native02 run is not another independent coverage
+denominator. The read-only source/evidence checker binds nine current bridge
+code/manifest/lock inputs to that execution and explicitly executes zero Rust
+tests. Its eight source-integrity controls passed after integration.
+
+The fixture has two F32 values and nine package members. Actual CURRENT,
+Ed25519 selection, SQLite, TCP, complete-byte readback and sealed-FD contracts
+are supported; pretrained-model usefulness, public-network throughput, the
+default evolution daemon, independent evaluator ownership and FinalUse are not.
+No qualification, production activation or effect-authority flag changes.
+
+The [actual Revoke owner map](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/REVOKE_CURRENT_OWNER_MAP_ZH.md)
+identifies a separate V2 provenance dependency. Current compatibility records
+store the V2 manifest digest in support_digest and do not retain a multi-parent
+lineage. The legacy direct-support dataset preparation therefore cannot attest
+complete V2 dataset withdrawal. A versioned explicit-artifact transaction must
+update host, reader, service and recovery together; full dataset closure then
+requires durable authenticated V2 provenance and coverage migration. Publication
+and a last CURRENT read still do not provide a recipient FinalUse fence.
