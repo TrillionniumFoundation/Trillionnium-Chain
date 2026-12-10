@@ -1,4 +1,4 @@
-"""Fresh real-Rust/provider qualification of the scoped private snapshot API.
+"""Fresh real-Rust/provider custody and held-WAL snapshot qualification.
 
 This entry never substitutes for the existing complete streamed-row physical
 gate. Every remaining strict snapshot resource control is reported explicitly.
@@ -35,7 +35,8 @@ def qualify(output, *, provider_directory=None):
     need(output.resolve()==output and not output.exists() and ROOT not in output.parents,
          'Fresh external canonical qualification directory required')
     output.mkdir(mode=0o700)
-    builder=None;semantic=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
+    builder=None;semantic=None;held_wal=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
+    control_status={name:'NOT_EXECUTED' for name in STRICT_CONTROLS}
     reference_before={name:identity(ROOT/name) for name in REFERENCE_SOURCES}
     owned_before=sorted(p for p in HERE.rglob('*') if p.is_file())
     unit=(ROOT/'hia/tests/test_state_import_snapshot_owner.py' if HERE==ROOT/'hia/platform/state_import_snapshot'
@@ -95,10 +96,30 @@ def qualify(output, *, provider_directory=None):
             provider_directory=output/'provider';ProviderBuild(dependency,provider_directory).run()
         builder=Build(output/'native',provider_directory)
         builder.run()
+        control_status['public-custody']='FAIL'
         semantic=public_corpus(builder.output,output/'public-custody',original,output/'original-reference.json',ROOT)
         need(semantic['status']=='SEMANTIC_PASS' and len(semantic['controls'])==12
              and semantic['native_public_calls']==132 and len(semantic['original_calls'])==21,
              'Incomplete actual public snapshot corpus')
+        control_status['public-custody']='PASS'
+        control_status['held-wal-interleave']='FAIL'
+        # Import after module initialization: the isolated worker shares this
+        # module's exact source roster and strict control identifiers.
+        from .qualification.wal_qualification import qualify as held_wal_corpus
+        held_wal=held_wal_corpus(builder.output,output/'held-wal',original,output/'original-reference.json')
+        worker=held_wal['worker'];process=held_wal['worker_process']
+        need(held_wal['status']=='HELD_WAL_PASS' and held_wal['failure'] is None
+             and held_wal['source_error'] is None and process['timed_out'] is False
+             and process['failure'] is None and process['leader_exit_code']==0
+             and process['owned_group_absent'] and process['stderr']['bytes']==0
+             and worker['status']=='HELD_WAL_PASS' and worker['source_equal']
+             and worker['predecessor_complete_rows']==6 and worker['successor_complete_rows']==5
+             and worker['native_public_calls']==15 and len(worker['original_calls'])==5
+             and worker['production_library']==builder.report['artifacts']['state-import-snapshot.so']
+             and worker['exact_production_objects']=={name:builder.report['artifacts'][name]
+                 for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
+             'Incomplete actual held-WAL snapshot corpus')
+        control_status['held-wal-interleave']='PASS'
     except BaseException as error:
         failure=repr(error);(output/'failure.txt').write_text(traceback.format_exc())
     finally:
@@ -119,16 +140,20 @@ def qualify(output, *, provider_directory=None):
             if sorted(p for p in HERE.rglob('*') if p.is_file())!=owned_before:
                 source_errors.append('Qualification source inventory changed')
         except BaseException as error:source_errors.append('Qualification source inventory unreadable: '+repr(error))
-        passed=failure is None and not source_errors and semantic is not None and semantic['status']=='SEMANTIC_PASS'
-        controls=[{**row,'status':'PASS' if row['id']=='public-custody' and passed else
-                    'FAIL' if row['id']=='public-custody' else 'NOT_EXECUTED'} for row in strict['required_controls']]
+        if source_errors:
+            control_status={name:'FAIL' if status=='PASS' else status for name,status in control_status.items()}
+        passed=failure is None and not source_errors and all(control_status[name]=='PASS'
+            for name in ('public-custody','held-wal-interleave'))
+        controls=[{**row,'status':control_status[row['id']]} for row in strict['required_controls']]
         strict_pass=all(row['status']=='PASS' for row in controls)
-        report={'schema':'trnm.snapshot-private-custody-qualification.v1',
-            'status':'SEMANTIC_PASS' if passed else 'FAIL','semantic_status':'PASS' if passed else 'FAIL',
-            'scope':'Only actual original private-snapshot custody semantics',
+        report={'schema':'trnm.snapshot-private-custody-qualification.v2',
+            'status':'SCOPED_CONTROLS_PASS' if passed else 'FAIL',
+            'semantic_status':control_status['public-custody'],
+            'held_wal_status':control_status['held-wal-interleave'],
+            'scope':'Actual original private-snapshot custody and held-WAL interleave only',
             'source_location':'canonical' if HERE==ROOT/'hia/platform/state_import_snapshot' else 'staging',
             'native_build':None if builder is None else builder.report,
-            'public_custody':semantic,'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},
+            'public_custody':semantic,'held_wal':held_wal,'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},
             'original_source_before':reference_before,'original_source_after':after,
             'qualification_source_before':helpers_before,'qualification_source_after':helpers_after,
             'strict_qualification':{'status':'PASS' if strict_pass else 'FAIL','controls':controls,
@@ -148,6 +173,6 @@ def main():
     parser.add_argument('--output',required=True,type=Path);parser.add_argument('--provider',type=Path)
     args=parser.parse_args();report=qualify(args.output,provider_directory=args.provider)
     print(json.dumps({name:report[name] for name in ('status','full_snapshot_qualification','physical_qualified','failure')},sort_keys=True))
-    return 0 if report['status']=='SEMANTIC_PASS' else 1
+    return 0 if report['status']=='SCOPED_CONTROLS_PASS' else 1
 
 if __name__=='__main__':raise SystemExit(main())

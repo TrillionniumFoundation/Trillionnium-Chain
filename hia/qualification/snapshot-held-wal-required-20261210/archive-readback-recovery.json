@@ -1,0 +1,42 @@
+{
+  "archive_bytes_unchanged": true,
+  "previous_reader": {
+    "at_unix_ms": 1796903704208,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a25fca1304-10ced-3700",
+    "launch_nonce": "c3ca0f9caf65ff89bac6b17b422aed5b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 96,
+        "stored": 96
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "qualification_results_unchanged": true,
+  "reason": "The first reader repeatedly sought backwards through xz for internal hardlinks. It was stopped after compression had completed; no source or qualification process was stopped. The unchanged completed archive was then validated with a forward-only reader."
+}

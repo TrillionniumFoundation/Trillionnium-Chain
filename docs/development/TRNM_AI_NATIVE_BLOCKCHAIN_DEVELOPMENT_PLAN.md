@@ -1,3 +1,28 @@
+## 2026-12-10 — Snapshot held-WAL 每次强制资格
+
+[最终执行、初版原始证据与明确失败控制](../../hia/qualification/snapshot-held-wal-required-20261210/README.md)
+把现有真实 held-WAL qualifier 接到 canonical Snapshot 资格入口。每次重新构建原 Rust、
+生产 provider 与原生 owner 后，完整 public-custody 和 held-WAL 必须依次实际执行；
+同一生产共享库与三个对象身份必须相同，不能用另一次 probe 的成功回填。
+
+真实原 writer 只在原生 reader 已固定 metadata 并到达暂停点后提交，旧 reader 必须
+读完六个 predecessor rows，新 reader 必须读完五个 successor rows。强制检查 15 次
+native public 调用、5 次原实现调用、进程成功／无 timeout／无 stderr／自有组消失，
+以及源代码、生产对象、清理与暂停／提交／恢复时序。已有 public-custody 的 12 控制、
+132 次 native 调用与 21 次原实现调用全部保留。
+
+新增拒绝测试先完整实际执行构建与 public-custody，再明确拒绝 WAL qualifier 入口；
+它只验证失败传播，不冒充成功的 WAL 证据。早先 SEMANTIC_PASS 不得掩盖 held-WAL
+异常；结束时任一来源 fence 失败必须把已有 PASS 降为 FAIL。负例保存在现有
+always-retained Snapshot 目录内，新37分片计划自动包含全部新增方法。
+
+初版完整六项实跑与最终代码差异均保留，最终原始生产命令、精确源码与结果以链接报告为准。
+报告只允许 public-custody 和 held-wal-interleave 两项真实控制形成 SCOPED_CONTROLS_PASS；
+strict 仍为 FAIL，native arena relocation、allocation failure、late SQLite failure、
+guarded carrier lifetimes、negative source integrity、existing stream full gate 六项继续
+分别闭合，不替代完整物理 Snapshot、Node 或退役资格。库存维持 537／170／946，
+26 原包保留、0 退役，九项全项目门保持 OPEN。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot 完整依赖闭包独立强制分片
 
 [真实分片执行、历史余量与全部拒绝证据](../../hia/qualification/snapshot-ci-shard-20261210/README.md)

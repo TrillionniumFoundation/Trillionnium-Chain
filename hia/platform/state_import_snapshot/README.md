@@ -116,15 +116,28 @@ retained before and after the build.
 ## Qualification scope
 
 [qualify.py](qualify.py) builds the actual locked original Rust reference and
-production provider, captures the native source graph, and runs the public
-custody corpus through the four opaque entries. Its successful result is
-`SEMANTIC_PASS`, scoped to that corpus. It does not execute resource fault
-controls or replace the unchanged row-stream full gate.
+production provider, captures the native source graph, and requires two actual
+controls: the public custody corpus through the four opaque entries and the
+held-WAL interleave on those same freshly built production objects. Its v2
+report returns `SCOPED_CONTROLS_PASS` only when both controls and the final
+source fence pass. A failed or unavailable held-WAL execution makes the scoped
+result FAIL even after public custody succeeds. Separate nested reports retain
+the actual observations from each control.
+
+The qualification-only [WAL observer](qualification/README.md) links the three
+captured production objects with a transparent provider observer. The observer
+pauses the real reader after metadata is pinned and allows the actual original
+Rust writer to commit. It does not replace provider results or choose business
+continuations. The original production library retains its exact four public
+exports. The isolated worker must exit successfully with no live owned process
+group; its source, object and provider identities remain bound to this run.
 
 [strict_qualification.json](strict_qualification.json) lists all eight required
-controls for the full snapshot gate. The scoped runner records public custody
-as PASS only after actual execution and records the remaining seven controls
-as `NOT_EXECUTED`. The strict result remains FAIL, with explicit false values
+controls for the full snapshot gate. Actual public custody and held-WAL evidence
+can mark only those two controls PASS. The remaining six controls are explicitly
+`NOT_EXECUTED`: native arena relocation, native allocation failure, late SQLite
+failure, guarded carrier lifetimes, negative source integrity, and the existing
+stream full gate. The strict result remains FAIL, with explicit false values
 for full snapshot qualification, physical qualification, production-node
 qualification and Rust retirement. Missing evidence never defaults to PASS.
 
