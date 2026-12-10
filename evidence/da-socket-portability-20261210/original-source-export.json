@@ -1,0 +1,76 @@
+{
+  "schema": "da-portability-actual-object-export-v1",
+  "status": "PASS_EXACT_TWO_FILE_CANDIDATE_EXPORT",
+  "head": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "base": "b96732a64989089fa2579e075025da82f9ec3f0e",
+  "qualification": false,
+  "production_activation": false,
+  "new_native_execution": false,
+  "objects": 15,
+  "changed_files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+      "baseline": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "938abb0e069d0f252d9c61dc1d220d506a6c7d96"
+      },
+      "candidate": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "877c765d07f97b62e0535f6f3470d6cc7b2828a5"
+      },
+      "bytes": 11255,
+      "sha256": "69d38df19663d3ce4e67c2b055d8a8355c2528c99ef62c0e8268beb827ddbd3c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "baseline": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "75e4594851039a8a209abd6a700a8b3c8112dc8b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8d69e2225182c0e37481912a42105f083a33a57c"
+      },
+      "bytes": 513009,
+      "sha256": "24bcf47a615d3c8855cd5cb1423b595af5757941370547c2ca38ed4ca0818402"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/source-export01/candidate-relative-b967.pack",
+      "bytes": 32654,
+      "sha256": "2858ae73f230b574062187c4e53ec8f701120aae90ce172349376b4eb8c54a3d"
+    },
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/source-export01/candidate.patch",
+      "bytes": 4753,
+      "sha256": "aeb5c0f2872219bf0bb67e1a51e7017392fe3fa8febc0dd4f4caa67b7ec164b3"
+    },
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence.tar.gz",
+      "bytes": 1501605,
+      "sha256": "50b2aaa807b83d79d5d947948ad3d50b015f8b7b50ab5ffe943001940c5da752"
+    },
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence02.tar.gz",
+      "bytes": 1876079,
+      "sha256": "b1e918979bcbf73b1fc2687a940b0ffd0ca34ba904bd3eca15cc7e28ed64fc7c"
+    },
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence03.tar.gz",
+      "bytes": 3177496,
+      "sha256": "3d46fe1de9a6d9f3040a8cdd8329a415a471605b758deaf5d6d5a69df3ac9054"
+    },
+    {
+      "path": "/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence03/cargo-metadata.json.gz",
+      "bytes": 53028,
+      "sha256": "5b092619e58b3252424b9f58e8c3f123e6b5a64cc531f34d0dc19bea69bffd90"
+    }
+  ],
+  "native_status_sha256": "436ec59945871475345f64d06d9037252a89a064dbbf369a30513fae3b4c0e6d"
+}

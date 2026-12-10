@@ -1,0 +1,25 @@
+{
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796922157823,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a260e82343-10ced-4fb7\",\n  \"launch_nonce\": \"fe20798ca9fba046b62d15b1b63bb325\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 680,\n      \"stored\": 680\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a260e82343-10ced-4fb7\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202274726e6d2d64612d736f757263652d636f6e74696e756174696f6e2d7631222c2022726571756573745f6b6579223a202274726e6d2d36653531322d64612d736f636b65742d736f757263652d636f6e74696e756174696f6e3032222c2022737461747573223a2022504153535f534f555243455f494e505554535f414e445f4f524947494e414c5f524546524553485f4f4e4c59222c2022626173655f636f6d6d6974223a202262393637333261363439383930383966613235373965303735303235646138326639656333663065222c2022626173655f74726565223a202236356434623566636436666564663832393634633333313563613732393133616466353561653335222c20227175616c696669636174696f6e223a2066616c73652c202270726f64756374696f6e5f61637469766174696f6e223a2066616c73652c20226e61746976655f74657374735f6578656375746564223a20302c20226e6574776f726b5f646f776e6c6f616473223a2066616c73652c20226f726967696e616c5f6661696c7572655f6d6f646966696564223a2066616c73652c2022736f757263655f7061746873223a20313932362c202267656e657261746f725f7061746873223a20313833372c20226f75747075745f736861323536223a202232346263663437613631356433633838353563643563623134323362353935616635373537393431333730353437633263613338656434636130383138343032222c20226f726967696e616c5f6661696c7572655f736861323536223a202264396534663661366230336138623661346333613637303633613165623938633531663136623162333365336134633537376538323737663432626133306237222c2022636f6d6d69745f63726561746564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 680,\n    \"offset\": 0,\n    \"size\": 680,\n    \"text\": \"{\\\"schema\\\": \\\"trnm-da-source-continuation-v1\\\", \\\"request_key\\\": \\\"trnm-6e512-da-socket-source-continuation02\\\", \\\"status\\\": \\\"PASS_SOURCE_INPUTS_AND_ORIGINAL_REFRESH_ONLY\\\", \\\"base_commit\\\": \\\"b96732a64989089fa2579e075025da82f9ec3f0e\\\", \\\"base_tree\\\": \\\"65d4b5fcd6fedf82964c3315ca72913adf55ae35\\\", \\\"qualification\\\": false, \\\"production_activation\\\": false, \\\"native_tests_executed\\\": 0, \\\"network_downloads\\\": false, \\\"original_failure_modified\\\": false, \\\"source_paths\\\": 1926, \\\"generator_paths\\\": 1837, \\\"output_sha256\\\": \\\"24bcf47a615d3c8855cd5cb1423b595af5757941370547c2ca38ed4ca0818402\\\", \\\"original_failure_sha256\\\": \\\"d9e4f6a6b03a8b6a4c3a67063a1eb98c51f16b1b33e3a4c577e8277f42ba30b7\\\", \\\"commit_created\\\": false}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

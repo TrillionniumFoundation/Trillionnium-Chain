@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "cwd": "/home/qian-qi/trnm-6e512-da-socket-linux-01/chain",
+  "started_utc": "2026-12-10T17:22:38.169910+00:00",
+  "finished_utc": "2026-12-10T17:23:20.203472+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "request_key": "trnm-6e512-da-socket-linux-native01",
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "source_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "stdout_bytes": 99536,
+  "stdout_sha256": "c6710ebf5e501043ea295741b12e535c235eff9d01766dd27c86c6145bfe359e",
+  "stderr_bytes": 2200,
+  "stderr_sha256": "8bea09d354bd5826f2377bb2ee6a5e04e2abad36630d5109ae2993aba8f61af2",
+  "stdout_retained": true
+}

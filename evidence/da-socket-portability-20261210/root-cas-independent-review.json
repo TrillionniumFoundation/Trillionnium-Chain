@@ -1,0 +1,47 @@
+{
+  "schema": "trnm-root-da-cas-independent-read-v1",
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "source_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "package_bytes": 1604016,
+  "package_sha256": "fe92c41de999184598ebdf07bc12bbead1c472b8ead925d89eeffcf93f37935c",
+  "decompressed_tar_bytes": 35051520,
+  "decompressed_tar_sha256": "ac7aba8366efcc571fcfb9f1f496e23c22659e985892b8e5276fecef47f9c4ec",
+  "index_sha256": "fee0b83037bc3b5444ee5e6e030250277cae26c61bff2d4ca2d652e9cbd68692",
+  "original_retained_files_checked": 294,
+  "unique_original_bytestrings_checked": 163,
+  "receipt_stream_checks": 171,
+  "original_unretained_streams_not_reconstructed": [
+    {
+      "receipt": "preparation01-failed/actual-baseline-source-objects.receipt.json",
+      "stream": "stdout",
+      "recorded_bytes": 31953509,
+      "sha256": "9b504b0b454c9d1f31df4618916af770f20da61c102a6e390d9261f02439c47a"
+    },
+    {
+      "receipt": "source02/actual-source-objects.receipt.json",
+      "stream": "stdout",
+      "recorded_bytes": 32601562,
+      "sha256": "e9ea005c132e04774065b6bec45fc32c6788503e0c9837d995d3eebb129ebfbd"
+    },
+    {
+      "receipt": "source02/inventory/actual-object-readback.receipt.json",
+      "stream": "stdout",
+      "recorded_bytes": 31792826,
+      "sha256": "3e5044e66be19f93979c47042a487448a16e5565d18019fa94db66af6dfa994d"
+    },
+    {
+      "receipt": "native03/actual-committed-build-inputs-objects.receipt.json",
+      "stream": "stdout",
+      "recorded_bytes": 32601820,
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41"
+    },
+    {
+      "receipt": "native03/terminal-source-objects.receipt.json",
+      "stream": "stdout",
+      "recorded_bytes": 32601820,
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41"
+    }
+  ],
+  "new_native_execution": false,
+  "qualification_changed": false
+}

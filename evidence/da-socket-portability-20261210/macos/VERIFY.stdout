@@ -1,0 +1,45 @@
+{
+  "schema": "da-original-evidence-verification-v1",
+  "result": "PASS_RETAINED_BYTES_RECEIPTS_AND_OPTIONAL_RESTORE_ONLY",
+  "archive_sha256": "fe92c41de999184598ebdf07bc12bbead1c472b8ead925d89eeffcf93f37935c",
+  "index_sha256": "fee0b83037bc3b5444ee5e6e030250277cae26c61bff2d4ca2d652e9cbd68692",
+  "retained_original_files": 294,
+  "unique_byte_objects": 163,
+  "receipt_stream_bindings_checked": 88,
+  "original_unretained_batch_stdout": [
+    {
+      "receipt": "preparation01-failed/actual-baseline-source-objects.receipt.json",
+      "sha256": "9b504b0b454c9d1f31df4618916af770f20da61c102a6e390d9261f02439c47a",
+      "bytes": 31953509
+    },
+    {
+      "receipt": "source02/actual-source-objects.receipt.json",
+      "sha256": "e9ea005c132e04774065b6bec45fc32c6788503e0c9837d995d3eebb129ebfbd",
+      "bytes": 32601562
+    },
+    {
+      "receipt": "source02/inventory/actual-object-readback.receipt.json",
+      "sha256": "3e5044e66be19f93979c47042a487448a16e5565d18019fa94db66af6dfa994d",
+      "bytes": 31792826
+    },
+    {
+      "receipt": "native03/actual-committed-build-inputs-objects.receipt.json",
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41",
+      "bytes": 32601820
+    },
+    {
+      "receipt": "native03/terminal-source-objects.receipt.json",
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41",
+      "bytes": 32601820
+    }
+  ],
+  "source_map_before_after_paths": 1926,
+  "observed_normal_controls": 3,
+  "restore_root": "/dev/shm/da-socket-evidence-6e512/mac/restored",
+  "target_code_executed": false,
+  "network_used": false,
+  "git_source_independently_read": false,
+  "independent_execution_attestation": false,
+  "qualification": false,
+  "production_activation": false
+}
