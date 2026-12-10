@@ -1,0 +1,164 @@
+{
+  "schema": "trnm-development-lock-source-preserving-merge-v1",
+  "parent": "ea91fe503b1bd6a244197a5895f88b2898fc7080",
+  "actual_execution_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+  "actual_execution_tree": "7fda444731acb216d71e1e765083dc3a3655cb67",
+  "native_source_files": {
+    "tests/fuzz/Cargo.lock": {
+      "bytes": 35602,
+      "sha256": "5736de32eb479e0be47c134e2c479ccdad0dd740c4a847e766e05616c67921bd"
+    }
+  },
+  "evidence_files": {
+    "evidence/da-socket-portability-20261210/linux-complete/FILES.json": {
+      "bytes": 3110,
+      "sha256": "7c5474ab69eed170785fa1f9566cc6e014d0d9e4c0541a3ba2e25e3c2558db3f"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/README.md": {
+      "bytes": 5301,
+      "sha256": "a949493ca6da0ed601f20244ff8196ffc265469df77f8ad70086119c9b69f457"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/TRANSPORT_RESULT.json": {
+      "bytes": 399,
+      "sha256": "e27b46aea5f4a40ceb3759c48ad3fa7d1d6e8a3cf1ab9b54e38e6680616d9a97"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/VERIFY.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/VERIFY.stdout": {
+      "bytes": 1650,
+      "sha256": "ca3335807246fe42f1a84e0cc6f5098259829a8f71b65ae9b55151c44dec5f30"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/VERIFY_EXECUTION.json": {
+      "bytes": 830,
+      "sha256": "80997ff9b789928a117dfd700ed135ec78a8679c7fcfce72f5e3324d08c28402"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-native01-files-original.json": {
+      "bytes": 19465,
+      "sha256": "384983e562f12bb7827cbf7565a1adc1c5368e3aff965c38b7e01318ee46240b"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-native01-start-original.json": {
+      "bytes": 1463,
+      "sha256": "5c02eb3a824e8fdb2b94df3a815a4d4b64c73db8703822c0c3a7d766c76e2c40"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-native01-terminal-originals.json": {
+      "bytes": 6215,
+      "sha256": "209272b7f360b3dc34d8936d7392e2407e9e264626ba1efe3edac24fdaf60338"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-package01-start-original.json": {
+      "bytes": 1473,
+      "sha256": "7f855b1bb200b10f5f1f95922adab9ae8406939706e4adc2d16b3efcf2cef694"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-package01-terminal-originals.json": {
+      "bytes": 4208,
+      "sha256": "d0f98bdacdf984590ba7a044aaf216ca16de0ae7e0b3ce408266add29787ac46"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-prepare01-read-original.json": {
+      "bytes": 3237,
+      "sha256": "80a95f8f9d07b4e2b5f35589b550f7b7a1af730c6ef2eeea02a0726207c645e5"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-prepare01-start-original.json": {
+      "bytes": 1464,
+      "sha256": "cbc18df744f26f0385f1e4f1dd505fbbe7f4050bcf688cd3225ca3399e372889"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-resource-probe01-terminal-originals.json": {
+      "bytes": 4812,
+      "sha256": "8614105452d911830b7dd3e807891af2120cb530d5bbaf86b4281a432d02bd93"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/linux-resource-probe02-start-original.json": {
+      "bytes": 2112,
+      "sha256": "a6d677f2b342693d6d3625879f1463757140fcefb5d4ca42323941f37048c84a"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/resource-and-package-terminal-originals.json": {
+      "bytes": 10466,
+      "sha256": "b9a4c1e247b11a784fd40cfd49078e215046f275dca2804f66b0c861399ebdc4"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/two-platform-source-and-artifact-readback.json": {
+      "bytes": 3070,
+      "sha256": "5bd158b1f3457a6d50b81a95393b33bce2b61cf20d1a93956b773fd3917ab936"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/verify_original_linux_evidence.py": {
+      "bytes": 5862,
+      "sha256": "4876b573575c1425e894b33b6121ffa06c1b5dee60109e0fac5d60ad028dd5ad"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/root-linux-cas-independent-review.json": {
+      "bytes": 8235,
+      "sha256": "a8418b5c97c390a4a1fe0383c9b210027f73b29f7ef9b1502686a90399a25b84"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/root-linux-portable-reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/root-linux-portable-reader.stdout": {
+      "bytes": 1604,
+      "sha256": "cd6ea1bbe3ea397cf89fb0e50ede9e6baf36cfd40f8d442c4dd5cac18cdb656d"
+    },
+    "evidence/development-lock-alignment-20261210/original-evidence.tar.xz": {
+      "bytes": 431940,
+      "sha256": "858debec55984d52cfa829298a630acef2a83180557f038db0e231648c9a9fa2"
+    },
+    "evidence/da-socket-portability-20261210/linux-complete/original-linux-evidence-cas.tar.xz": {
+      "bytes": 1430028,
+      "sha256": "beaea8759b63cc3bae128b2ff7833d49b1b81737d4eefee43855dc9bf2365f38"
+    },
+    "evidence/development-lock-alignment-20261210/original-export-result.json": {
+      "bytes": 45383,
+      "sha256": "4fb43b15347d2879e69509062549a13b04f37c616a0f6735f28a9727e7c90603"
+    },
+    "evidence/development-lock-alignment-20261210/verify_original_evidence.py": {
+      "bytes": 3729,
+      "sha256": "c68da9367ecd8cd8863078644d68b82de2bfe0b422d8874ca2b4e1635f98a6a9"
+    },
+    "evidence/development-lock-alignment-20261210/README.md": {
+      "bytes": 2608,
+      "sha256": "6cff5fc651394c186e41949dac649cc5a9c99c3ef7916fc53f46ddff948b6d73"
+    },
+    "evidence/development-lock-alignment-20261210/runtime-originals.json": {
+      "bytes": 56328,
+      "sha256": "73584018cbf428f648369f339de4f5461fe97bac0f2a2f77ed905dfee61da5ee"
+    },
+    "evidence/development-lock-alignment-20261210/verify_original_evidence_v2.py": {
+      "bytes": 3797,
+      "sha256": "b0392870fe6e8ac6bfbd4b315c90e0a531eaca7c735e634e8d4ab0096323ff57"
+    },
+    "evidence/development-lock-alignment-20261210/publication-preparation01-failure-originals.json": {
+      "bytes": 15178,
+      "sha256": "f48085f187f9ee790d53506a670e192341bed226fd4a1a92e3c9f466ff64386e"
+    },
+    "evidence/development-lock-alignment-20261210/portable-reader-original.stdout": {
+      "bytes": 640,
+      "sha256": "0dc073c04c6de2831cd08688436f489c47f07a65e9b48bdbeeea78621e1f7a18"
+    }
+  },
+  "source_only_changed_path": "tests/fuzz/Cargo.lock",
+  "actual_original_base_blob": {
+    "git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
+    "bytes": 35547,
+    "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13"
+  },
+  "actual_original_evidence_files_verified": 247,
+  "original_reader_bound_failure_job": "1a261170930-10ced-525b",
+  "corrected_reader_max_original_member_bytes": 4518146,
+  "corrected_reader_total_original_bytes": 11208829,
+  "lock_package_counts": {
+    "native": 188,
+    "independent_development": 155
+  },
+  "shared_dependency_version_mismatches": [],
+  "native_lock_unchanged": true,
+  "ordinary_metadata_commands_both_locked_offline": true,
+  "native_tests_executed": 0,
+  "fuzz_executed": false,
+  "linux_original_source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "linux_original_native_job": "1a260f9c151-10ced-50dd",
+  "linux_complete_retained_cas_files": 134,
+  "linux_unique_byte_objects": 82,
+  "linux_receipt_stream_bindings": 38,
+  "linux_root_independent_review_included": true,
+  "full_suite_pass": false,
+  "current_successor_ci_pass": false,
+  "whole_chain_pq_qualification": false,
+  "production_activation": false,
+  "created_at_utc": "2026-12-10T17:55:21.575890+00:00"
+}

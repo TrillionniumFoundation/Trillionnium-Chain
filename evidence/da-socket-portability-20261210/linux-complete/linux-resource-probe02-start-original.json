@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport json,os,platform,shutil\\nroots=[Path('/home/qian-qi/trnm-6e512-mldsa013-git-01'),Path('/home/qian-qi/trnm-6e512-mldsa013-01')]\\nmem={}\\nfor line in Path('/proc/meminfo').read_text().splitlines():\\n key,_,value=line.partition(':')\\n if key in ('MemTotal','MemAvailable'):mem[key]=value.strip()\\ntoolchains=Path('/home/qian-qi/.rustup/toolchains')\\nrecord={'schema':'da-linux-readonly-resource-probe-v1','machine':platform.machine(),'logical_cpus':os.cpu_count(),'load_average':os.getloadavg(),'memory':mem,'home_free_bytes':shutil.disk_usage('/home/qian-qi').free,'roots':{str(path):{'exists':path.is_dir(),'children':[item.name for item in path.iterdir()] if path.is_dir() else []} for path in roots},'rustup_toolchains':[path.name for path in toolchains.iterdir()] if toolchains.is_dir() else []}\\nprint(json.dumps(record))\\n\"\n    ],\n    \"created_unix_ms\": 1796922807315,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a260f21413-10ced-5060\",\n    \"idempotency_key\": \"trnm-6e512-da-socket-linux-resource-probe02\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a260f21413-10ced-5060\",\n    \"request_digest\": \"c851f5b5a9e2bf895d626bdbe7fdb9cc435e4aca963ac4c63934b13080119fa0\",\n    \"request_fingerprint\": 14434588441287245705,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a260f21413-10ced-5060\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a260f21413-10ced-5060\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

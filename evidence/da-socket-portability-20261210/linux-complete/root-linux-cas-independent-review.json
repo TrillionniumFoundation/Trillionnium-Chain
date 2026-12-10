@@ -1,0 +1,251 @@
+{
+  "schema": "trnm-root-independent-linux-retained-byte-review-v1",
+  "checked_at_utc": "2026-12-10T17:49:04.502198+00:00",
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "source_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "archive_sha256": "beaea8759b63cc3bae128b2ff7833d49b1b81737d4eefee43855dc9bf2365f38",
+  "files_manifest_sha256": "7c5474ab69eed170785fa1f9566cc6e014d0d9e4c0541a3ba2e25e3c2558db3f",
+  "complete_retained_original_files": 134,
+  "unique_byte_objects": 82,
+  "receipt_stream_bindings": 38,
+  "metadata_actual_nodes": 135,
+  "metadata_workspace_members": 26,
+  "source_paths_matched": 1926,
+  "portable_reader_exit_code": 0,
+  "portable_reader_stdout_sha256": "cd6ea1bbe3ea397cf89fb0e50ede9e6baf36cfd40f8d442c4dd5cac18cdb656d",
+  "commands": [
+    {
+      "path": "prepare01/actual-committed-build-inputs-objects.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": false
+    },
+    {
+      "path": "prepare01/actual-committed-build-inputs-tree.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/actual-head.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/actual-tree.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/checkout-fixed-395.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/generator-actual-tree.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/import-actual-395-candidate.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/import-actual-b967-parent.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/import-actual-compile-fixtures.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/init.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/original-generator-check.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/original-git-head-after.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/original-git-head.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/project-preflight.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/rustc-version.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/sparse-init.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/sparse-set.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "prepare01/terminal-clean.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/actual-source-before-native-objects.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": false
+    },
+    {
+      "path": "native01/actual-source-before-native-tree.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/cargo-check-four.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/cargo-clippy-four.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/cargo-fmt-all.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/cargo-metadata.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/cargo-test-compile.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/clean-before.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/head-before.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/normal-test-1.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/normal-test-2.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/normal-test-3.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/preflight-before-build.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/rustc-version.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/terminal-clean.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/terminal-head.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/terminal-source-objects.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": false
+    },
+    {
+      "path": "native01/terminal-source-tree.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/test-list.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    },
+    {
+      "path": "native01/tree-before.receipt.json",
+      "exit_code": 0,
+      "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+      "stdout_retained": true
+    }
+  ],
+  "native_or_fuzz_tests_executed_by_this_review": 0,
+  "remote_execution_independently_attested": false,
+  "full_suite_pass": false,
+  "whole_chain_pq_qualified": false,
+  "production_activation": false
+}
