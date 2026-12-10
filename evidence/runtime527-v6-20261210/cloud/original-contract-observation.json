@@ -1,0 +1,12 @@
+{
+  "schema": "trnm-runtime527-cloud-original-contract-observation-v1",
+  "observed_date_utc": "2026-12-10",
+  "router_source_path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v12-colab-live-capacity-6660/hepta_compute_base.py",
+  "router_source_sha256": "c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b",
+  "source_excerpt_first_line": 343,
+  "source_excerpt": "def validate_provider_intent(provider, intent, payload):\n    if type(intent.get(\"kaggle_internet\", False)) is not bool:\n        raise RouterError(\"INVALID_INTERNET_SETTING\")\n    refs = {kind: input_references(intent.get(\"kaggle_\" + kind + \"_sources\", []), kind)\n            for kind in INPUT_REFERENCE_KINDS}\n    if provider == \"colab\" and (intent.get(\"kaggle_internet\") or any(refs.values()) or intent.get(\"private_input_manifest_sha256\")):\n        raise RouterError(\"COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED\")\n    try:\n        payload.decode(\"utf-8\")\n    except UnicodeError:\n        raise RouterError(\"SOURCE_MUST_BE_UTF8\") from None\n    if provider == \"colab\":\n        if len(payload) > 262144:\n            raise RouterError(\"COLAB_SOURCE_LIMIT_EXCEEDED\")\n        if not 1 <= intent[\"timeout\"] <= 600:\n            raise RouterError(\"COLAB_PROFILE_WALL_LIMIT_EXCEEDED\")\n        if len(intent[\"artifacts\"]) > 32 or set(intent[\"artifacts\"]) & {\"stdout\", \"stderr\"}:",
+  "observation": "Colab CPython 3.12.3 exists, but the exact V6 task pins another interpreter identity, offline cache and supervisor resource contract. Router refuses Colab private-input manifest. Original V6 executed once on AI395; no claim that cloud CPython 3.12 is unavailable.",
+  "model_tests_executed_in_colab": false,
+  "old_unknown_requests_replayed": false,
+  "qualification": false
+}

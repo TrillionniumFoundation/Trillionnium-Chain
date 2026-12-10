@@ -18004,3 +18004,40 @@ source fragment was unchanged. Stages 3–6 and the 28 model controls did not ru
 Its ten transport controls do not establish model compatibility or migrate the
 two existing installation entry points. A new environment/source execution must
 declare its own interpreter, complete cache, budgets and provenance.
+
+
+## 2026-12-10: Runtime527 V3 isolated byte-loader controls completed
+
+The [V6 runtime record](../../evidence/runtime527-v6-20261210/README.md)
+publishes five additive opt-in paths without migrating an existing installation
+entry or changing the original loader, pilot campaign, ledger or work profile.
+The V3 namespace preserves the pinned BPE/Digits/ByteLevel tokenizer backend;
+it does not claim equivalence to the unadapted 5.27 automatic GPT2 converter.
+Its only model constructor remains in-memory, local-only, safetensors-only,
+with trust_remote_code=false, disabled external kernels and eager CPU execution.
+
+Preserve V4's actual 27-pass/1-failure result and V5's 8-pass/24-shared-setup-error
+result. V6 changes only the fixture's two optional BPE prefix/suffix arguments,
+whose omitted Rust defaults remain None. The 32 test-method ASTs, V3 adapter,
+profile and runner function bodies remain fixed; the test module and execution
+have new identities. AI395 job 1a2602c1ebb-10ced-4047 actually completed 32/32
+unique controls with zero failures, errors or skips and authoritative exit 0.
+The original 1-CPU/2-GiB/600-second limits, complete offline cache and exact
+CPython 3.12.16 executable/shared-library identity were retained. All 14 source
+members, 47 payloads and original archive passed final rechecks. Publication
+compares all 14 applied source bytes with that executed capsule.
+
+A new Colab inventory ran first and confirmed an installed CPython 3.12.3,
+then collected evidence and released its owned runtime. That observation does
+not meet the exact V6 interpreter/resource/input contract; the deployed router
+rejects Colab private-input manifests. It is not a claim that cloud cp312 is
+unavailable, and no old unknown task was replayed or counted as executed.
+
+The complete V4/V5 failure bundles and V6 output, frozen source capsule,
+command/identity and independent readback are retained without duplicating the
+254-MB cache. Frozen preparation labels remain attributable to their input
+snapshot; the new execution is recorded separately. This closes the tiny CPU
+adapter/API fixture execution gate only. Full pretrained-model behavior,
+aarch64/GPU, ordinary P2P-to-loader and CURRENT/resource/FinalUse integration,
+useful learning, independent PN5 WAN custody and production qualification
+remain open. All existing false qualification and installation flags remain.
