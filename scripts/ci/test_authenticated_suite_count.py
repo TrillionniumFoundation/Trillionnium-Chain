@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -324,7 +325,7 @@ WORKSPACE_FEATURE_WORKFLOWS = (
     (ROOT / '.github/workflows/pon-legacy-reorg-cost-20261104.yml', True),
 )
 WORKSPACE_EXPECTED_FEATURES = {
-    'trnm-pon-node': ['default', 'pq-native-openssl', 'pq-root-v3'],
+    'trnm-pon-node': ['default', 'hia-classical-auth-native', 'pq-native-openssl', 'pq-root-v3'],
     'trnm-mvcc-fee': ['default', 'pq-native-openssl'],
 }
 
@@ -456,6 +457,16 @@ def run_workspace_feature_assertion(guard, expected, crate, features):
 
 
 class WorkspaceArtifactFeatures(unittest.TestCase):
+    def test_literal_feature_rosters_match_reviewed_package_declarations(self):
+        # Keep explicit reviewed pins. A newly declared feature must make this
+        # guard test fail before another full workspace build is misclassified.
+        for crate, features in WORKSPACE_EXPECTED_FEATURES.items():
+            manifest = ROOT / 'trillionnium/crates' / crate / 'Cargo.toml'
+            with self.subTest(crate=crate):
+                declared = tomllib.loads(manifest.read_text())['features']
+                self.assertEqual(sorted(declared), features)
+                self.assertEqual(declared['default'], [])
+
     def test_exact_per_crate_features_pass_actual_workflow_assertions(self):
         for path, has_ancestry in WORKSPACE_FEATURE_WORKFLOWS:
             expected, guards = workspace_feature_contract(
@@ -549,6 +560,29 @@ class WorkspaceArtifactFeatures(unittest.TestCase):
                 declaration.value = ast.parse(repr(changed), mode='eval').body
                 with self.subTest(workflow=path.name, crate=crate):
                     with self.assertRaisesRegex(ValueError, 'reviewed exact per-crate feature lists'):
+                        workspace_feature_contract(tree, has_ancestry)
+
+    def test_missing_unknown_and_duplicate_crate_declarations_are_rejected(self):
+        for path, has_ancestry in WORKSPACE_FEATURE_WORKFLOWS:
+            source = workspace_artifact_code(path)
+            cases = {
+                'missing': "{'trnm-pon-node': ['default']}",
+                'unknown': repr({**WORKSPACE_EXPECTED_FEATURES, 'unexpected-crate': ['default']}),
+                'replaced': repr({'unexpected-crate': WORKSPACE_EXPECTED_FEATURES['trnm-pon-node'],
+                                  'trnm-mvcc-fee': WORKSPACE_EXPECTED_FEATURES['trnm-mvcc-fee']}),
+                'duplicate': repr(WORKSPACE_EXPECTED_FEATURES)[:-1] + ", 'trnm-pon-node': ['default']}",
+                'duplicate-replaces-m06': "{'trnm-pon-node': ['default'], 'trnm-pon-node': ['default']}",
+            }
+            for label, changed in cases.items():
+                tree = ast.parse(source)
+                declaration = next(node for node in tree.body
+                                   if isinstance(node, ast.Assign)
+                                   and len(node.targets) == 1
+                                   and isinstance(node.targets[0], ast.Name)
+                                   and node.targets[0].id == 'expected_features')
+                declaration.value = ast.parse(changed, mode='eval').body
+                with self.subTest(workflow=path.name, change=label):
+                    with self.assertRaisesRegex(ValueError, 'workspace feature guard:'):
                         workspace_feature_contract(tree, has_ancestry)
 
 

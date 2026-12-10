@@ -1,3 +1,18 @@
+## 2026-12-09 — 原全工作区 feature 证据校验同步原生 ingress
+
+历史 CPU run 48056821167 的 x86-64 原始 Cargo build 实际成功，耗时 22 分 54 秒；
+失败发生在后续 artifact 校验，其 Node feature 清单遗漏新增 hia-classical-auth-native。
+同步两处原工作区／reorg 工作流的精确 Node 清单，继续严格匹配完整 all-features 输出，
+M06 清单、构建命令、Cargo graph、原 profile、job 数量和时间预算不变。
+
+[实际保留 Cargo 输出的逐行回放](../../hia/qualification/workspace-feature-roster-20261209/after.json)
+证明旧清单拒绝、修正后全部 9 个适用 library／ancestry 记录接受；64 个缺失／未知／
+重复／跨 crate feature 变体仍拒绝。完整 authenticated-suite-count 脚本 20 项通过，
+新增 manifest 声明漂移及缺失／重复／未知 crate 清单检查。回放使用原 run 的真实输出，
+不记作重新执行全工作区测试。当前源码的独立全工作区构建及 CPU 选择执行继续运行；
+ARM 的先前 compile_error 已由既有 1083e91 修成启动前显式拒绝，当前 ARM 验证仍待实测。
+此修复不改变 HIA 全项目九门、旧包保留或生产激活状态。本文件仍是唯一开发计划。
+
 ## 2026-12-09 — 原生对照测试重新绑定已审查的原始源码树
 
 七个存量 HIA 对照模块仍绑定 ingress 接入前的 Rust tree，导致原测试在构建之前拒绝。
