@@ -1,0 +1,118 @@
+{
+  "schema": "chain-panel-rational-admission-validation-v1",
+  "source_base": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "source_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "082a9b9a66c114d5be39c52c5ab10f351972fc7f9a068c60073d445e7824bb4c",
+    "scripts/test_dev_retained_panel_rationals.py": "26ee9a99fc2d0bb8565826c3f5e7c43bd0487ee1d5d33f37525c3082278e78f4",
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c"
+  },
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 55818959,
+      "stdout_sha256": "6961625c257fecab789c5be255a7d4f8978ffee70759e2dd48c0621929f17dca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rational",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_retained_panel_rationals.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 157744266,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a7cbac172fcd74b9cd6ce3e055581de68246eb0837e5914d6891907120801e85"
+    },
+    {
+      "name": "panels",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_retained_panel*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 274845218,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a1373072443da869d47ce379c5ac6e391dd4a1e3003e5270b9fceef2a9967327"
+    },
+    {
+      "name": "ledger",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_clustered_usefulness*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 9561266128,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c63edba44bf6338b7e8bc00ff0da96b201f49122423ce447860ca6786fffd7e5"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 39070525,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source-integrity",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_ci_source_integrity.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 3300208516,
+      "stdout_sha256": "a0d622606ae3dfcfb554b8fd09405bdbc5bb4ba7a1c7027b62321ba6eb78c054",
+      "stderr_sha256": "d1dc59a2d44f19371d411ac77067ba012b4abb1cec1baa40ab72207ee1a708af"
+    }
+  ],
+  "all_passed": true,
+  "unique_relevant_tests": 49,
+  "new_test_methods": 6,
+  "native_execution": false,
+  "model_training": false,
+  "consensus_or_settlement_qualification": false,
+  "source_integrity_tests": 43,
+  "distinct_total_test_methods": 92
+}
