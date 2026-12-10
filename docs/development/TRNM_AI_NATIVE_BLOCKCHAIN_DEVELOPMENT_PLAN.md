@@ -18077,3 +18077,21 @@ complete V2 dataset withdrawal. A versioned explicit-artifact transaction must
 update host, reader, service and recovery together; full dataset closure then
 requires durable authenticated V2 provenance and coverage migration. Publication
 and a last CURRENT read still do not provide a recipient FinalUse fence.
+
+## 2026-12-10: retain exact-head static scan review and committed-source checks
+
+The [portable CodeQL review](../../evidence/codeql-da6053-static-review-20261210/README.md)
+retains all 1,054 original da6053 Rust/Python results, the two original head
+artifact ZIPs and API digest response. A local-object reader checks 1,434 source
+blobs, 1,050 excerpts and 1,014 actual test contexts. It executes no target code,
+does not dismiss alerts, and keeps the production JSON, examples and research
+boundaries explicit. Git lazy fetching and terminal prompts are disabled in
+that reader; missing objects must fail without changing this offline contract.
+
+An independent committed-tree comparison found that the reviewed storage
+acceptance document had not yet been added to the current source replacement
+map. Correct that one reviewed document and the sole plan in the current map;
+keep the original frozen V1 inputs and every qualification value unchanged.
+Earlier filesystem-only correspondence remains filesystem-only evidence. The
+new record checks the actual committed blobs against the reviewed map and
+must not transfer historical scan, native, security or lifetime qualification.

@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "9cd5dafbb5b73e3a9f5725ef68c41879ebc182b79b04ef07586454a4e31641cc"
-EXPECTED_CURRENT_BLOBS_SHA256 = "1c84ad5810fc5e613c0a1ee19f25b43f9cb8670042b18806d1feabfa5adee936"
+EXPECTED_MAP_SHA256 = "6a10c0d170d1a1484c831add6415f32d75d17bc0bbb17355877f16298d1b3479"
+EXPECTED_CURRENT_BLOBS_SHA256 = "dc04d4dd8fe35a32d3791ff6e21d34c6bd2e9ebcbc4c0a56186b98bf8bfcc836"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -51,6 +51,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "config/pon/w1-stark-route-registry-v1.json",
     "config/pon/w1-upstream-security-v1.json",
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
     "formal/pon-nakamoto-v1/bounded_process.py",
     "formal/pon-nakamoto-v1/joint_consensus_qualification.py",

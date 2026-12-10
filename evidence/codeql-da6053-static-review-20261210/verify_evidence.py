@@ -12,6 +12,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -123,15 +124,17 @@ def archive_members(raw):
 class GitSource:
     def __init__(self, repository):
         self.repository = repository
+        self.git_env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
         prefix = ["git", "--no-replace-objects", "-C", str(repository)]
         tree = subprocess.check_output(
-            prefix + ["rev-parse", COMMIT + "^{tree}"], text=True
+            prefix + ["rev-parse", COMMIT + "^{tree}"], text=True, env=self.git_env
         ).strip()
         require(tree == TREE, "fixed source tree missing or different")
         self.process = subprocess.Popen(
             prefix + ["cat-file", "--batch"],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
+            env=self.git_env,
         )
         self.cache = {}
 

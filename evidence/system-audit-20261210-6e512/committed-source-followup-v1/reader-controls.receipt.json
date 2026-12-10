@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_corpus_current_v2.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "seconds": 0.200912526997854,
+  "recorded_at_utc": "2026-12-10T14:40:02.510540+00:00",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b222fb62136081079e045688ca914618284d44f31e7f3ed49fdeaec7dd1e7aba"
+}
