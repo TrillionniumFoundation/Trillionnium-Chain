@@ -1,4 +1,4 @@
-"""Fresh real-Rust/provider custody and held-WAL snapshot qualification.
+"""Fresh custody, held-WAL and complete existing row-stream qualification.
 
 This entry never substitutes for the existing complete streamed-row physical
 gate. Every remaining strict snapshot resource control is reported explicitly.
@@ -17,6 +17,7 @@ from .build import Build, HERE, ROOT, EXPLICIT
 from .public_qualification import run as public_corpus
 from hia.platform.task_kernel.build_provider import ProviderBuild, identity, need
 from hia.platform.state_import_rows import qualify as rows_original
+from hia.platform.state_import_row_stream import build as stream_build
 from hia.tests import test_state_import_snapshot_shadow as snapshot_original
 
 REFERENCE_SOURCES = (
@@ -35,13 +36,16 @@ def qualify(output, *, provider_directory=None):
     need(output.resolve()==output and not output.exists() and ROOT not in output.parents,
          'Fresh external canonical qualification directory required')
     output.mkdir(mode=0o700)
-    builder=None;semantic=None;held_wal=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
+    builder=None;semantic=None;held_wal=None;stream=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
     control_status={name:'NOT_EXECUTED' for name in STRICT_CONTROLS}
     reference_before={name:identity(ROOT/name) for name in REFERENCE_SOURCES}
     owned_before=sorted(p for p in HERE.rglob('*') if p.is_file())
     unit=(ROOT/'hia/tests/test_state_import_snapshot_owner.py' if HERE==ROOT/'hia/platform/state_import_snapshot'
           else HERE.parent/'test_state_import_snapshot_owner.py')
-    helpers_before={str(p):identity(p) for p in (*owned_before,unit,*(ROOT/name for name in EXPLICIT))}
+    stream_owned_before=stream_build.owned_paths()
+    stream_helpers=sorted(set(stream_owned_before+list(stream_build.EXPLICIT)+list(stream_build.ORIGINAL)))
+    helpers_before={str(p):identity(p) for p in (*owned_before,unit,*(ROOT/name for name in EXPLICIT),
+        *(ROOT/name for name in stream_helpers))}
     strict=json.loads((HERE/'strict_qualification.json').read_text())
     need(strict['schema']=='trnm.hia.snapshot-strict-qualification-contract.v1', 'Wrong strict contract')
     need(tuple(row['id'] for row in strict['required_controls'])==STRICT_CONTROLS,
@@ -120,6 +124,25 @@ def qualify(output, *, provider_directory=None):
                  for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
              'Incomplete actual held-WAL snapshot corpus')
         control_status['held-wal-interleave']='PASS'
+        control_status['existing-stream-full-gate']='FAIL'
+        from hia.platform.state_import_row_stream.qualify import qualify as stream_corpus
+        stream=stream_corpus(output/'existing-stream-full-gate',provider_directory=provider_directory)
+        need(stream['status']=='PASS' and stream['primary_error'] is None
+             and stream['semantic_status']=='PASS' and stream['physical_status']=='PASS'
+             and stream['source_after']['status']=='PASS' and not stream['source_after']['errors']
+             and stream['controls_total']==10 and len(stream['controls'])==10
+             and all(row['status']=='PASS' for row in stream['controls'])
+             and len(stream['oracle_cases'])==22 and len(stream['sqlite_cases'])==3,
+             'Incomplete existing streamed-row full qualification')
+        retained=stream['build'];need(retained['status']=='PASS' and retained['source_after']['status']=='PASS'
+             and retained['failure'] is None,'Existing streamed-row native build failed')
+        row_sources={record['source']:builder.report['source_before'][record['source']]
+            for record in builder.report['function_sources']['rows'].values()}
+        need(all(retained['source_inputs'][str(Path(path).relative_to(ROOT))]==expected
+             for path,expected in row_sources.items()),'Existing full gate used different native row sources')
+        need(all(case['provider_artifact']==builder.report['artifacts']['provider.so']['sha256']
+             for case in stream['sqlite_cases']),'Existing full gate used a different production provider')
+        control_status['existing-stream-full-gate']='PASS'
     except BaseException as error:
         failure=repr(error);(output/'failure.txt').write_text(traceback.format_exc())
     finally:
@@ -140,26 +163,47 @@ def qualify(output, *, provider_directory=None):
             if sorted(p for p in HERE.rglob('*') if p.is_file())!=owned_before:
                 source_errors.append('Qualification source inventory changed')
         except BaseException as error:source_errors.append('Qualification source inventory unreadable: '+repr(error))
+        try:
+            if stream_build.owned_paths()!=stream_owned_before:
+                source_errors.append('Existing stream qualification source inventory changed')
+        except BaseException as error:source_errors.append('Existing stream inventory unreadable: '+repr(error))
+        stream_source_after={};stream_artifacts_after={};stream_errors=[]
+        if stream is not None and isinstance(stream.get('build'),dict):
+            retained=stream['build']
+            for name,expected in retained['source_inputs'].items():
+                try:stream_source_after[name]=identity(ROOT/name)
+                except BaseException as error:stream_source_after[name]={'read_failure':repr(error)}
+                if stream_source_after[name]!=expected:stream_errors.append('Stream source changed: '+name)
+            artifacts={name+'.image':expected for name,expected in retained['images'].items()}
+            if retained.get('executable') is not None:artifacts['owner.elf']=retained['executable']
+            for name,expected in artifacts.items():
+                try:stream_artifacts_after[name]=identity(output/'existing-stream-full-gate/build'/name)
+                except BaseException as error:stream_artifacts_after[name]={'read_failure':repr(error)}
+                if stream_artifacts_after[name]!=expected:stream_errors.append('Stream image changed: '+name)
+            source_errors.extend(stream_errors)
         if source_errors:
             control_status={name:'FAIL' if status=='PASS' else status for name,status in control_status.items()}
         passed=failure is None and not source_errors and all(control_status[name]=='PASS'
-            for name in ('public-custody','held-wal-interleave'))
+            for name in ('public-custody','held-wal-interleave','existing-stream-full-gate'))
         controls=[{**row,'status':control_status[row['id']]} for row in strict['required_controls']]
         strict_pass=all(row['status']=='PASS' for row in controls)
-        report={'schema':'trnm.snapshot-private-custody-qualification.v2',
+        report={'schema':'trnm.snapshot-private-custody-qualification.v3',
             'status':'SCOPED_CONTROLS_PASS' if passed else 'FAIL',
             'semantic_status':control_status['public-custody'],
             'held_wal_status':control_status['held-wal-interleave'],
-            'scope':'Actual original private-snapshot custody and held-WAL interleave only',
+            'existing_stream_status':control_status['existing-stream-full-gate'],
+            'scope':'Actual snapshot custody, held-WAL interleave and unchanged full streamed-row gate',
             'source_location':'canonical' if HERE==ROOT/'hia/platform/state_import_snapshot' else 'staging',
             'native_build':None if builder is None else builder.report,
-            'public_custody':semantic,'held_wal':held_wal,'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},
+            'public_custody':semantic,'held_wal':held_wal,'existing_stream_full_gate':stream,
+            'stream_source_after':stream_source_after,'stream_artifacts_after':stream_artifacts_after,
+            'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},
             'original_source_before':reference_before,'original_source_after':after,
             'qualification_source_before':helpers_before,'qualification_source_after':helpers_after,
             'strict_qualification':{'status':'PASS' if strict_pass else 'FAIL','controls':controls,
                 'contract':helpers_before[str(HERE/'strict_qualification.json')],
                 'missing_required_controls':[r['id'] for r in controls if r['status']!='PASS']},
-            'physical_status':'NOT_EXECUTED_BY_THIS_SCOPED_QUALIFIER',
+            'physical_status':'SNAPSHOT_RESOURCE_CONTROLS_NOT_EXECUTED',
             'full_snapshot_qualification':False,'full_qualification_passed':False,
             'physical_qualified':False,'production_node_qualified':False,'rust_retirement_authorized':False,
             'original_stream_full_gate_replaced':False,'source_finality_verified':False,

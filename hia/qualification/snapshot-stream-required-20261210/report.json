@@ -1,0 +1,276 @@
+{
+  "actual_final": {
+    "actual_build_validation": {
+      "actual_builds": 7,
+      "actual_log_checked_by_production_reader": true,
+      "all_actual_build_provenance_valid": true,
+      "all_five_original_oracles_fenced": true,
+      "backends": {
+        "direct": 2,
+        "selfhost": 5
+      },
+      "linked_builds": 0,
+      "native_calls_through_shared_runner": [
+        {
+          "backend": "direct",
+          "count": 4,
+          "outcome": "returned"
+        },
+        {
+          "backend": "selfhost",
+          "count": 4,
+          "outcome": "returned"
+        }
+      ],
+      "pinned_cold_compiler": true,
+      "scope": "Build and raw-log acceptance conditions on actual local output. Full hosted lineage and the other 36 actual jobs remain NOT_EXECUTED.",
+      "selfhost_builds": 5,
+      "status": "PASS"
+    },
+    "base": "8bab26c408a5a629f6174942ff1933600fafa2de",
+    "builds": 7,
+    "candidate_sources": {
+      "hia/platform/state_import_snapshot/README.md": {
+        "bytes": 10649,
+        "sha256": "4d63d17498539e61e1fca4f2442d65d51c3c2e5d239d47c5ad263692087b4ee6"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 15168,
+        "sha256": "2cf2653e6de8d0d658e86d0dfe4e57a20b43dac97d247f4516e02d0faf55021d"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 2642,
+        "sha256": "fde400b8391466b5342718230e1046fd7a81f6c577d8ceb1e2c283d5caf87f8c"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 12460,
+        "sha256": "fad26107d44f811677db90ade831e3befc683913ee64263e801ad3b25b004e28"
+      }
+    },
+    "elapsed_seconds": 184.05170939816162,
+    "failure": null,
+    "lineage_requested": false,
+    "linked_builds": 0,
+    "local_execution_not_hosted": true,
+    "qualification_status": "PASS",
+    "snapshot_controls": {
+      "all_full_scope_flags_false": true,
+      "candidate_four_inputs_unchanged": true,
+      "final_committable_source_map_equal": true,
+      "held_denial": {
+        "elapsed_ns": 28484683194,
+        "existing_stream_status": "NOT_EXECUTED",
+        "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+        "held_wal_status": "FAIL",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "FAIL"
+      },
+      "no_snapshot_physical_transfer": true,
+      "normal": {
+        "elapsed_ns": 67681018519,
+        "existing_stream_status": "PASS",
+        "failure": null,
+        "held_wal_status": "PASS",
+        "physical_status": "SNAPSHOT_RESOURCE_CONTROLS_NOT_EXECUTED",
+        "schema": "trnm.snapshot-private-custody-qualification.v3",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "SCOPED_CONTROLS_PASS"
+      },
+      "only_function_sources_and_provider_shared": true,
+      "row_images": {
+        "snapshot_rows_object": {
+          "bytes": 331336,
+          "sha256": "4a459aa5c933593a67a7a5d39b43442cb907d22804c195e092fe80843f15a80d"
+        },
+        "stream_owner_image": {
+          "bytes": 330753,
+          "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+        }
+      },
+      "row_images_byte_identical": false,
+      "status": "ACTUAL_CUSTODY_WAL_AND_COMPLETE_STREAM_PASS_NEGATIVE_GATES_REFUSED",
+      "stream": {
+        "all_57_sources_rechecked": true,
+        "all_three_sqlite_provider_ids_match": true,
+        "controls": [
+          {
+            "name": "captured-native-owner-original-rust-and-real-provider",
+            "status": "PASS"
+          },
+          {
+            "name": "empty-binary-boundaries-seal-clone-drop-and-native-growth",
+            "status": "PASS"
+          },
+          {
+            "name": "pending-invisibility-offset-ticket-replay-cancel-and-recovery",
+            "status": "PASS"
+          },
+          {
+            "name": "exact-new-framing-and-unchanged-source-row-lifecycle",
+            "status": "PASS"
+          },
+          {
+            "name": "interleaved-custody-drop-and-close-zero-entire-native-arena",
+            "status": "PASS"
+          },
+          {
+            "name": "original-invalid-row-prefix-order-and-full-count-admission",
+            "status": "PASS"
+          },
+          {
+            "name": "actual-sqlite-full-16mib-cold-held-wal-and-successor-private-rows",
+            "status": "PASS"
+          },
+          {
+            "name": "private-nonwrapping-transfer-ticket-and-guarded-zero-release",
+            "status": "PASS"
+          },
+          {
+            "name": "actual-kernel-mremap-growth",
+            "status": "PASS"
+          },
+          {
+            "name": "actual-kernel-allocation-refusal",
+            "status": "PASS"
+          }
+        ],
+        "controls_total": 10,
+        "native_images_rechecked": {
+          "linux_emitter.image": {
+            "bytes": 36767,
+            "sha256": "d67c3ceeca9724c0453128c950da07a5262bfda233ab6c8b6d4ce36b7d7c39ce"
+          },
+          "owner.elf": {
+            "bytes": 405008,
+            "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+          },
+          "owner.image": {
+            "bytes": 330753,
+            "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+          },
+          "root.image": {
+            "bytes": 72695,
+            "sha256": "6de62aca4f056a662830ab20d408ce7804c8410b98a6337e91115389bb2fcbbd"
+          }
+        },
+        "original_oracles": 22,
+        "physical_status": "PASS",
+        "provider": {
+          "bytes": 1972088,
+          "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+        },
+        "semantic_status": "PASS",
+        "source_inputs": 57,
+        "sqlite_cases": 3,
+        "status": "PASS"
+      },
+      "stream_denial": {
+        "elapsed_ns": 39029205434,
+        "existing_stream_status": "FAIL",
+        "failure": "RuntimeError('full streamed-row execution explicitly denied by negative gate test')",
+        "held_wal_status": "PASS",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "FAIL"
+      },
+      "strict_missing": [
+        "native-arena-relocation",
+        "native-allocation-failure",
+        "late-sqlite-failure",
+        "guarded-carrier-lifetimes",
+        "negative-source-integrity"
+      ]
+    },
+    "source_count": 4455,
+    "source_equal": true,
+    "stages": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_seconds": 0.09589526103809476,
+        "exit_code": 0,
+        "name": "preflight",
+        "timeout_seconds": 60
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "set -euo pipefail\nfor tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\npython3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import-snapshot --output \"$RUNNER_TEMP/hia-observations/qualification.json\" 2>&1 | tee \"$RUNNER_TEMP/hia-observations/qualification.log\"\n"
+        ],
+        "elapsed_seconds": 183.81057914393023,
+        "exit_code": 0,
+        "name": "actual-shard",
+        "timeout_seconds": 300
+      }
+    ],
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "failures": [],
+      "run": 7,
+      "skipped": []
+    }
+  },
+  "boundary": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.ci.test_project_boundary"
+    ],
+    "elapsed_seconds": 12.063018331304193,
+    "exit_code": 0
+  },
+  "candidate_sources": {
+    "hia/platform/state_import_snapshot/README.md": {
+      "bytes": 10649,
+      "sha256": "4d63d17498539e61e1fca4f2442d65d51c3c2e5d239d47c5ad263692087b4ee6"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 15168,
+      "sha256": "2cf2653e6de8d0d658e86d0dfe4e57a20b43dac97d247f4516e02d0faf55021d"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2642,
+      "sha256": "fde400b8391466b5342718230e1046fd7a81f6c577d8ceb1e2c283d5caf87f8c"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 12460,
+      "sha256": "fad26107d44f811677db90ade831e3befc683913ee64263e801ad3b25b004e28"
+    }
+  },
+  "final_source_matches_execution": true,
+  "hosted_all_37": "NOT_EXECUTED",
+  "old_stack_can_be_removed": false,
+  "parent": "8bab26c408a5a629f6174942ff1933600fafa2de",
+  "production_activation": false,
+  "row_stream_sources_unchanged": true,
+  "snapshot_physical_status": "SNAPSHOT_RESOURCE_CONTROLS_NOT_EXECUTED",
+  "source_count": 4455,
+  "status": "MANDATORY_EXISTING_STREAM_LOCAL_QUALIFICATION_PASS",
+  "strict_missing_controls": [
+    "native-arena-relocation",
+    "native-allocation-failure",
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity"
+  ],
+  "strict_status": "FAIL",
+  "whole_chain_native": false
+}

@@ -116,13 +116,14 @@ retained before and after the build.
 ## Qualification scope
 
 [qualify.py](qualify.py) builds the actual locked original Rust reference and
-production provider, captures the native source graph, and requires two actual
-controls: the public custody corpus through the four opaque entries and the
-held-WAL interleave on those same freshly built production objects. Its v2
-report returns `SCOPED_CONTROLS_PASS` only when both controls and the final
-source fence pass. A failed or unavailable held-WAL execution makes the scoped
-result FAIL even after public custody succeeds. Separate nested reports retain
-the actual observations from each control.
+production provider, captures the native source graph, and requires three actual
+controls: the public custody corpus through the four opaque entries, the
+held-WAL interleave on those same freshly built production objects, and the
+unchanged complete streamed-row qualification. Its v3 report returns
+`SCOPED_CONTROLS_PASS` only when all three controls and the final source fence
+pass. A failed or unavailable later control makes the scoped result FAIL even
+after earlier controls succeed. Separate nested reports retain each control's
+actual observations.
 
 The qualification-only [WAL observer](qualification/README.md) links the three
 captured production objects with a transparent provider observer. The observer
@@ -132,12 +133,21 @@ continuations. The original production library retains its exact four public
 exports. The isolated worker must exit successfully with no live owned process
 group; its source, object and provider identities remain bound to this run.
 
+The unchanged [streamed-row qualifier](../state_import_row_stream/qualify.py)
+executes all ten controls, including the real kernel mapping growth and
+allocation-refusal cases. Its complete semantic and physical execution must
+pass, retain all 22 original oracle cases and three SQLite cases, and use the
+same captured row source bytes and production provider as the snapshot build.
+The final fence rechecks the stream inputs and native image bytes. These are
+controls of the existing streamed-row owner; the snapshot's own carrier,
+allocation and late-failure obligations remain separately required.
+
 [strict_qualification.json](strict_qualification.json) lists all eight required
-controls for the full snapshot gate. Actual public custody and held-WAL evidence
-can mark only those two controls PASS. The remaining six controls are explicitly
-`NOT_EXECUTED`: native arena relocation, native allocation failure, late SQLite
-failure, guarded carrier lifetimes, negative source integrity, and the existing
-stream full gate. The strict result remains FAIL, with explicit false values
+controls for the full snapshot gate. Actual public custody, held-WAL and full
+stream-gate evidence can mark only those three controls PASS. The remaining
+five controls are explicitly `NOT_EXECUTED`: native arena relocation, native
+allocation failure, late SQLite failure, guarded carrier lifetimes, and
+negative source integrity. The strict result remains FAIL, with explicit false values
 for full snapshot qualification, physical qualification, production-node
 qualification and Rust retirement. Missing evidence never defaults to PASS.
 

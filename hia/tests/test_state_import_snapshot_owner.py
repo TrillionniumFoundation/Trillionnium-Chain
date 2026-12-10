@@ -1,4 +1,4 @@
-"""Actual snapshot custody and held-WAL gates; six strict controls remain."""
+"""Actual custody, held-WAL and full streamed-row gates; five controls remain."""
 import os
 from pathlib import Path
 import tempfile
@@ -11,9 +11,10 @@ class StateImportSnapshotOwner(unittest.TestCase):
         output=Path(supplied) if supplied else Path(tempfile.mkdtemp(prefix='trnm-native-snapshot-'))/'qualification'
         report=qualify(output,provider_directory=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_PROVIDER'))
         self.assertEqual(report['status'],'SCOPED_CONTROLS_PASS',f"{output}: {report['failure']}")
-        self.assertEqual(report['schema'],'trnm.snapshot-private-custody-qualification.v2')
+        self.assertEqual(report['schema'],'trnm.snapshot-private-custody-qualification.v3')
         self.assertEqual(report['semantic_status'],'PASS')
         self.assertEqual(report['held_wal_status'],'PASS')
+        self.assertEqual(report['existing_stream_status'],'PASS')
         self.assertEqual(report['source_after']['status'],'PASS')
         self.assertEqual(len(report['public_custody']['controls']),12)
         self.assertEqual(report['public_custody']['native_public_calls'],132)
@@ -21,10 +22,25 @@ class StateImportSnapshotOwner(unittest.TestCase):
         self.assertEqual(report['strict_qualification']['status'],'FAIL')
         self.assertEqual(report['strict_qualification']['missing_required_controls'],[
             'native-arena-relocation','native-allocation-failure','late-sqlite-failure',
-            'guarded-carrier-lifetimes','negative-source-integrity','existing-stream-full-gate'])
+            'guarded-carrier-lifetimes','negative-source-integrity'])
         controls={row['id']:row['status'] for row in report['strict_qualification']['controls']}
         self.assertEqual(controls['public-custody'],'PASS')
         self.assertEqual(controls['held-wal-interleave'],'PASS')
+        self.assertEqual(controls['existing-stream-full-gate'],'PASS')
+        stream=report['existing_stream_full_gate']
+        self.assertEqual(stream['status'],'PASS')
+        self.assertEqual(stream['semantic_status'],'PASS')
+        self.assertEqual(stream['physical_status'],'PASS')
+        self.assertEqual(stream['source_after']['status'],'PASS')
+        self.assertEqual(stream['controls_total'],10)
+        self.assertEqual(len(stream['oracle_cases']),22)
+        self.assertEqual(len(stream['sqlite_cases']),3)
+        self.assertEqual(report['stream_source_after'],stream['build']['source_inputs'])
+        self.assertEqual(report['stream_artifacts_after']['owner.elf'],stream['build']['executable'])
+        for case in stream['sqlite_cases']:
+            self.assertEqual(case['provider_artifact'],report['native_build']['artifacts']['provider.so']['sha256'])
+        self.assertFalse(stream['single_production_snapshot_owner'])
+        self.assertFalse(stream['full_100m_capacity_executed'])
         wal=report['held_wal'];worker=wal['worker'];process=wal['worker_process']
         self.assertEqual(wal['status'],'HELD_WAL_PASS')
         self.assertIsNone(wal['failure'])
@@ -68,6 +84,8 @@ class StateImportSnapshotOwner(unittest.TestCase):
         self.assertEqual(report['status'],'FAIL')
         self.assertEqual(report['semantic_status'],'PASS')
         self.assertEqual(report['held_wal_status'],'FAIL')
+        self.assertEqual(report['existing_stream_status'],'NOT_EXECUTED')
+        self.assertIsNone(report['existing_stream_full_gate'])
         self.assertIn('held-WAL execution explicitly denied',report['failure'])
         self.assertEqual(report['source_after']['status'],'PASS')
         self.assertEqual(report['public_custody']['status'],'SEMANTIC_PASS')
@@ -81,6 +99,39 @@ class StateImportSnapshotOwner(unittest.TestCase):
             'late-sqlite-failure':'NOT_EXECUTED','guarded-carrier-lifetimes':'NOT_EXECUTED',
             'negative-source-integrity':'NOT_EXECUTED','existing-stream-full-gate':'NOT_EXECUTED'})
         self.assertEqual(len(report['strict_qualification']['missing_required_controls']),7)
+        for key in ('full_snapshot_qualification','full_qualification_passed','physical_qualified',
+                    'production_node_qualified','rust_retirement_authorized','original_stream_full_gate_replaced'):
+            self.assertFalse(report[key],key)
+
+
+    def test_existing_stream_gate_failure_cannot_admit_snapshot_controls(self):
+        from unittest import mock
+        supplied=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT')
+        output=(Path(supplied)/'negative-stream-gate-denied' if supplied else
+                Path(tempfile.mkdtemp(prefix='trnm-native-stream-denied-'))/'qualification')
+        output.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+        with mock.patch('hia.platform.state_import_row_stream.qualify.qualify',
+                side_effect=RuntimeError('full streamed-row execution explicitly denied by negative gate test')) as stream:
+            report=qualify(output,provider_directory=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_PROVIDER'))
+        self.assertEqual(stream.call_count,1)
+        self.assertEqual(stream.call_args.args,(output/'existing-stream-full-gate',))
+        self.assertEqual(Path(stream.call_args.kwargs['provider_directory']).absolute(),
+            Path(report['native_build']['provider_build']).parent)
+        self.assertEqual(report['status'],'FAIL')
+        self.assertEqual(report['semantic_status'],'PASS')
+        self.assertEqual(report['held_wal_status'],'PASS')
+        self.assertEqual(report['held_wal']['status'],'HELD_WAL_PASS')
+        self.assertEqual(report['existing_stream_status'],'FAIL')
+        self.assertIn('full streamed-row execution explicitly denied',report['failure'])
+        self.assertIsNone(report['existing_stream_full_gate'])
+        self.assertEqual(report['source_after']['status'],'PASS')
+        self.assertEqual(report['strict_qualification']['status'],'FAIL')
+        controls={row['id']:row['status'] for row in report['strict_qualification']['controls']}
+        self.assertEqual(controls,{'public-custody':'PASS','held-wal-interleave':'PASS',
+            'native-arena-relocation':'NOT_EXECUTED','native-allocation-failure':'NOT_EXECUTED',
+            'late-sqlite-failure':'NOT_EXECUTED','guarded-carrier-lifetimes':'NOT_EXECUTED',
+            'negative-source-integrity':'NOT_EXECUTED','existing-stream-full-gate':'FAIL'})
+        self.assertEqual(len(report['strict_qualification']['missing_required_controls']),6)
         for key in ('full_snapshot_qualification','full_qualification_passed','physical_qualified',
                     'production_node_qualified','rust_retirement_authorized','original_stream_full_gate_replaced'):
             self.assertFalse(report[key],key)

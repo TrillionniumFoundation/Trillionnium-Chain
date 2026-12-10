@@ -1,3 +1,28 @@
+## 2026-12-10 — Snapshot 强制完整既有 RowStream 门禁
+
+[完整执行、原始物理观察与失败传播](../../hia/qualification/snapshot-stream-required-20261210/README.md)
+在当前 Snapshot 的 public-custody、held-WAL 两项实际控制之后，强制调用未修改的
+StateImportRowStreamOwner 完整资格入口。必须完整执行十个控制、22 个原 Rust oracle
+案例与3个SQLite案例，并同时取得真实 semantic／physical PASS。Snapshot 与该完整门
+绑定相同的逐字 row 函数源和生产 provider；结束时重新核验全部 stream 来源与原生镜像。
+
+真实结果只允许三个对应控制进入 SCOPED_CONTROLS_PASS。完整 stream 入口若被拒绝，
+此前实际 public-custody 和 held-WAL 的通过不能掩盖该失败；held-WAL 失败也不能让
+stream 被标成已执行。两个拒绝控制先真实执行其前置阶段，再明确拒绝后续入口，分别
+保留真实成功记录和整体失败，不以 mock 的返回值充当成功原生或物理证据。
+
+Snapshot 内嵌 row 对象与独立 RowStream owner 的程序头／链接布局不同；本增量校验
+相同函数源及各自实际镜像，并不声称两份 ELF 逐字相同。完整 RowStream 的真实 kernel
+mapping／allocation 控制只证明该 owner 自身，不会替 Snapshot carrier、arena 或
+late-SQLite 边界取得物理资格。原独立 stream 测试保留且未改写。
+
+早先独立完整 stream probe、初版五项执行和最终三模块七项生产命令均按各自源码保存，
+最终状态与原始证据以链接报告为准。strict Snapshot 仍为 FAIL，余下五项为 native arena
+relocation、native allocation failure、late SQLite failure、guarded carrier lifetimes
+与 negative source integrity；Node、hosted全37组、激活和退役继续独立闭合。原20分钟
+作业上限与37组强制集合不变，537／170／946库存、26原包保留、0退役及九门OPEN不变。
+本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot held-WAL 每次强制资格
 
 [最终执行、初版原始证据与明确失败控制](../../hia/qualification/snapshot-held-wal-required-20261210/README.md)

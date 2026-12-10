@@ -11,7 +11,7 @@
     {"id": "negative-source-integrity", "requirement": "Changed checked-entry body/import graph, native images, carrier code/relocations, private/public symbol binding and provider identities are actually rejected"},
     {"id": "existing-stream-full-gate", "requirement": "The unchanged StateImportRowStreamOwner ten-control full qualification passes on the final source; a scoped semantic result cannot replace it"}
   ],
-  "local_scoped_runner": "qualify.py requires actual public-custody and held-wal-interleave evidence from the same fresh native build and original Rust reference. Either failure makes the scoped result FAIL. The remaining six controls are NOT_EXECUTED and strict status remains FAIL.",
+  "local_scoped_runner": "qualify.py requires actual public-custody and held-wal-interleave evidence from the same fresh native build and original Rust reference, then executes the unchanged ten-control full streamed-row gate with the same row sources and production provider. Any failure makes the scoped result FAIL. The five snapshot resource/integrity controls remain NOT_EXECUTED and strict status remains FAIL.",
   "no_automatic_pass_from_build": true,
   "no_caller_supplied_success": true,
   "full_node_and_rust_retirement": "Neither semantic nor strict snapshot qualification alone authorizes the full persistent node, finality gate or Rust retirement."

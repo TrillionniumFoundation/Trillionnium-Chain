@@ -1,0 +1,53 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "bytes": 17274812,
+  "elapsed_seconds": 17.954148590099066,
+  "encoding": "tar internal hardlinks for byte-identical regular files; xz -T2 -6",
+  "excluded": [
+    {
+      "path": "snapshot-stream-v7-initial-five/qualification/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-initial-five/qualification/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-initial-five/qualification/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-initial-five/qualification/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-final-cli/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-final-cli/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-final-cli/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-stream-v7-final-cli/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "state-import-stream-v7-probe/qualification/original/target",
+      "reason": "Cargo/Python intermediate"
+    }
+  ],
+  "hardlink_members": 10806,
+  "members": 11979,
+  "readback_method": "Forward-only: every distinct stored payload decoded and hashed, every internal link checked against its earlier verified payload and the independent original-file hash for that logical member.",
+  "regular_bytes": 2050910635,
+  "sha256": "9370b8414736624a72b8f75f5b2d24b3e9fd20f54176ad55ef4c0c5b1884aa6f",
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "unique_regular_payloads": 1167,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}
