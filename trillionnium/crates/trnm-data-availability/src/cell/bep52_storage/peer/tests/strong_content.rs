@@ -195,6 +195,107 @@ fn copy_chunks(f: &StrongFixture, store: &CellStoreV1) {
 }
 
 #[test]
+fn checked_storage_witness_preserves_strong_digest_and_exact_manifest_checks() {
+    let f = strong_fixture(65_536, false);
+    let pinned = content_pin(&f.content);
+    let bytes = &f.transport.bytes[..65_536];
+    let checked = f
+        .transport
+        .binding
+        .checked_storage_bytes_until(0, bytes, limits().deadline)
+        .unwrap();
+    pinned.verify_checked_storage_chunk(&checked).unwrap();
+    let changed = changed_digest(&f, Some(0));
+    let changed_pin = content_pin(&changed);
+    changed_pin.verify_manifest(checked.manifest()).unwrap();
+    assert!(matches!(
+        changed_pin.verify_checked_storage_chunk(&checked),
+        Err(CellErrorV1::Invalid("content SHA512 chunk"))
+    ));
+    let foreign = fixture(65_787, 65_536);
+    let foreign_checked = foreign
+        .binding
+        .checked_storage_bytes_until(0, &foreign.bytes[..65_536], limits().deadline)
+        .unwrap();
+    assert!(matches!(
+        pinned.verify_checked_storage_chunk(&foreign_checked),
+        Err(CellErrorV1::Invalid("content undeclared file"))
+    ));
+}
+
+#[test]
+fn checked_storage_witness_cannot_replace_final_actual_cache_readback() {
+    let f = strong_fixture(65_536, false);
+    let pinned = content_pin(&f.content);
+    let path = f.transport.directory.path().join("final-readback.sqlite");
+    let destination = CellStoreV1::open(&path, config()).unwrap();
+    copy_chunks(&f, &destination);
+    let mut session = CellBep52PeerSessionV1::new([204; 32], limits()).unwrap();
+    let original_deadline = session.deadline();
+    let (missing, report) = prepare_fetch_pinned(
+        &destination,
+        &f.transport.binding,
+        Some(&pinned),
+        &[],
+        &mut session,
+    )
+    .unwrap();
+    assert!(missing.is_empty());
+    assert_eq!(report.cached_chunks, 2);
+    verify_complete_pinned(
+        &destination,
+        &f.transport.binding,
+        Some(&pinned),
+        &mut session,
+    )
+    .unwrap();
+    let chunk = &f.transport.binding.manifest().chunks()[0];
+    let earlier_bytes = destination.chunk(chunk.sha256).unwrap().unwrap();
+    let checked = f
+        .transport
+        .binding
+        .checked_storage_bytes_until(0, &earlier_bytes, original_deadline)
+        .unwrap();
+    pinned.verify_checked_storage_chunk(&checked).unwrap();
+    let mut corrupt = earlier_bytes.clone();
+    corrupt[0] ^= 1;
+    let connection = rusqlite::Connection::open(&path).unwrap();
+    assert_eq!(
+        connection
+            .execute(
+                "UPDATE cell_chunks_v1 SET bytes=?1 WHERE hash=?2",
+                rusqlite::params![corrupt, chunk.sha256.as_slice()],
+            )
+            .unwrap(),
+        1
+    );
+    // The earlier immutable borrow is still valid. It must never authorize a
+    // later SQL read; the production final scan must observe the corrupt row.
+    pinned.verify_checked_storage_chunk(&checked).unwrap();
+    let before = session.usage().clone();
+    assert!(matches!(
+        verify_complete_pinned(
+            &destination,
+            &f.transport.binding,
+            Some(&pinned),
+            &mut session,
+        ),
+        Err(CellErrorV1::Unavailable)
+    ));
+    assert_eq!(session.usage(), &before);
+    assert_eq!(session.usage().completed_fetches, 0);
+    assert_eq!(session.deadline(), original_deadline);
+    destination.put_chunk(chunk, &earlier_bytes).unwrap();
+    verify_complete_pinned(
+        &destination,
+        &f.transport.binding,
+        Some(&pinned),
+        &mut session,
+    )
+    .unwrap();
+}
+
+#[test]
 fn parallel_strong_content_cold_and_cached_4mib_member_retains_the_original_owner() {
     let f = strong_fixture(MAX_CHUNK_BYTES, false);
     let pinned = content_pin(&f.content);

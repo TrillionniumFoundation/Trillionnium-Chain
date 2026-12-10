@@ -1,0 +1,164 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs
+@@ -647,3 +647,161 @@
+     assert_eq!(owner.member_usage().attempts, 3);
+     assert_eq!(owner.member_usage().completed, 1);
+ }
++
++#[cfg(target_os = "linux")]
++#[test]
++fn complete_strong_late_sealed_checkpoints_refuse_pair_and_keep_original_cancel_latched() {
++    use crate::cell::{CellResidencyConfigV1, CellResidencyV1, CellSealedLoaderLimitsV1};
++
++    let (_directory, source, snapshot) = fixture();
++    let deadline = Instant::now() + Duration::from_secs(30);
++    let plan = plan(&source, &snapshot, deadline);
++    let (model, environment) = owners(&snapshot);
++    let expected = owner_expected(&snapshot, &model, &environment);
++    let pin = plan.commitment();
++    // Existing resident/sealer ownership prepares both real immutable objects;
++    // V3 does not create snapshots or acquire a new preparation allowance.
++    let preparation_cancel = AtomicBool::new(false);
++    let mut pool = CellResidencyV1::new(CellResidencyConfigV1 {
++        max_resident_bytes: 1 << 20,
++        max_resident_closures: 2,
++        max_chunk_references: 32,
++    })
++    .unwrap();
++    pool.prepare_cached(
++        &source,
++        plan.content.version().model().closure(),
++        &model,
++        deadline,
++        &preparation_cancel,
++    )
++    .unwrap();
++    pool.prepare_cached(
++        &source,
++        plan.content.version().environment(),
++        &environment,
++        deadline,
++        &preparation_cancel,
++    )
++    .unwrap();
++    let sealed_limits = CellSealedLoaderLimitsV1 {
++        max_snapshot_bytes: 1 << 20,
++        max_files: 16,
++    };
++    let model_bundle = pool
++        .seal_declared_loader(&model, sealed_limits, deadline, &preparation_cancel)
++        .unwrap();
++    let environment_bundle = pool
++        .seal_declared_loader(&environment, sealed_limits, deadline, &preparation_cancel)
++        .unwrap();
++
++    // Two independent fault cases: the boundary after the environment's last
++    // checked file, and the final checkpoint before returning the typed pair.
++    // Establish each case's unchanged positive execution first.
++    for final_pair_boundary in [false, true] {
++        let mut owner = CellBep52ReleaseContentSessionV3::new(
++            [221 + u8::from(final_pair_boundary); 32],
++            &plan,
++            pin,
++            &expected.version,
++            limits(&plan, deadline, 1),
++        )
++        .unwrap();
++        let readback = owner
++            .verify_complete(&source, pin, &expected.version)
++            .unwrap();
++        owner
++            .verify_sealed_version(
++                &readback,
++                &model_bundle,
++                &environment_bundle,
++                pin,
++                &expected.version,
++            )
++            .unwrap();
++        let mut positive_checkpoints = 0;
++        plan.content
++            .verify_sealed_version_controlled(
++                &model_bundle,
++                &environment_bundle,
++                &expected.version,
++                plan.content.commitment(),
++                deadline,
++                &mut || {
++                    positive_checkpoints += 1;
++                    owner.transport.session.check(deadline)
++                },
++            )
++            .unwrap();
++        let target = if final_pair_boundary {
++            positive_checkpoints
++        } else {
++            positive_checkpoints - 1
++        };
++        assert!(target > model_bundle.file_count() + environment_bundle.file_count());
++        let cancelled = owner.cancellation_handle();
++        let mut checkpoints = 0;
++        let mut actual_bytes_before_signal = 0u64;
++        let error = plan
++            .content
++            .verify_sealed_version_controlled(
++                &model_bundle,
++                &environment_bundle,
++                &expected.version,
++                plan.content.commitment(),
++                deadline,
++                &mut || {
++                    checkpoints += 1;
++                    if checkpoints == target {
++                        // This witness reads the exact two immutable objects,
++                        // after their real per-file checks on this path. It is
++                        // not an empty callback count or a sleep-based signal.
++                        for bundle in [&model_bundle, &environment_bundle] {
++                            for declared in bundle.closure().files() {
++                                let mut reader = bundle.file(&declared.path, declared.role)?;
++                                let mut actual = Vec::new();
++                                reader.read_to_end(&mut actual)?;
++                                let mut independent = Sha512::new();
++                                independent.update(b"TRNM/Cell/PayloadContent/v2\0");
++                                independent.update((actual.len() as u64).to_be_bytes());
++                                independent.update(&actual);
++                                assert_eq!(
++                                    <[u8; 64]>::from(independent.finalize()),
++                                    plan.content.file(declared.manifest)?.payload_sha512()
++                                );
++                                actual_bytes_before_signal += actual.len() as u64;
++                            }
++                        }
++                        cancelled.store(true, Ordering::Relaxed);
++                    }
++                    // This is the production V3 guard adapter, retaining its
++                    // original engine and irreversible cancellation latch.
++                    owner.transport.session.check(deadline)
++                },
++            )
++            .err()
++            .unwrap();
++        assert!(error.to_string().contains("cancelled"), "{error}");
++        assert_eq!(checkpoints, target);
++        assert_eq!(actual_bytes_before_signal, plan.transport.payload_bytes);
++        let charged = owner.readback_usage();
++        cancelled.store(false, Ordering::Relaxed);
++        let continued = owner
++            .verify_sealed_version(
++                &readback,
++                &model_bundle,
++                &environment_bundle,
++                pin,
++                &expected.version,
++            )
++            .err()
++            .unwrap();
++        assert!(continued.to_string().contains("cancelled"), "{continued}");
++        assert_eq!(owner.readback_usage(), charged);
++        assert_eq!(
++            owner.member_usage(),
++            CellBep52ReleaseContentMemberUsageV3::default()
++        );
++        assert_eq!(owner.deadline(), deadline);
++    }
++}

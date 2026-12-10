@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "16ce08133eaa66af5699c1f66c06e3969f3f39d8317385ba1a57ec544f0d2e82"
-EXPECTED_CURRENT_BLOBS_SHA256 = "7c2ed12a901f1b65d9876c6852cf030a893cd3fc83e333700b0849a573b9cffe"
+EXPECTED_MAP_SHA256 = "cb3278ef47ddabb178a663b17ec4269872baea56291ecb7256dfbf0fd9ca8b92"
+EXPECTED_CURRENT_BLOBS_SHA256 = "965fbc82b38518a64909ecf008f65630d5b24fc2ff60149ff33111b3833e08eb"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -57,6 +57,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "scripts/ci/check_ci_contract.py",
     "scripts/ci/ci_job.sh",
     "scripts/ci/hash_use_contract.py",
+    "scripts/ci/model-runtime-cpu-requirements.txt",
     "scripts/ci/pq_authority_effect_register.py",
     "scripts/ci/pq_lifetime_composition.py",
     "scripts/ci/pq_lifetime_current_v2.py",
@@ -92,6 +93,9 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs",
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs",
@@ -117,6 +121,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
 EXPECTED_ADDED_PATHS = frozenset((
     ".github/workflows/pon-owned-process-cleanup.yml",
     ".github/workflows/pon-throughput-evidence.yml",
+    "docs/development/specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md",
     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
     "evidence/pft-causal-feature-readout-20261129/replay_original_features.py",
     "evidence/pft-causal-feature-readout-20261129/run_causal_native.py",
@@ -142,6 +147,9 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",

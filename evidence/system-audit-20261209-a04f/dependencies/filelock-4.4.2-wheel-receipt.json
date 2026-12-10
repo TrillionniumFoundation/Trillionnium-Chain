@@ -1,0 +1,14 @@
+{
+  "package": "filelock",
+  "version": "4.4.2",
+  "wheel_filename": "filelock-4.4.2-py3-none-any.whl",
+  "wheel_url": "https://files.pythonhosted.org/packages/9a/79/1d12bfbd90d57f163e456ee402d6624255077ad704484b03725dd0a84fa6/filelock-4.4.2-py3-none-any.whl",
+  "wheel_sha256": "6387bd4d45630542a034e393a66e014c9b65a31c5f384b8bdbe383084d9ff55d",
+  "wheel_bytes": 248434,
+  "uploaded": "2026-12-10T00:55:43.286787Z",
+  "yanked": false,
+  "python": ">=3.11",
+  "default_dependencies": [],
+  "reason": "4.4.2 changelog has additional SoftFileLock/SoftReadWriteLock security fixes beyond original alert snapshot; supersedes exploratory 4.4.1 candidate",
+  "install_exit_code": 0
+}

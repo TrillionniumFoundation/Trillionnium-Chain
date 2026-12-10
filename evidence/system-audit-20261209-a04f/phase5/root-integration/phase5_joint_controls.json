@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "test_joint_consensus_qualification"
+  ],
+  "cwd": "/workspace/scratch/a04fb8dfc74f/chain-integration/formal/pon-nakamoto-v1",
+  "returncode": 0,
+  "seconds": 0.4700568159987597,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "a30be7276ce0c16100df90cdc1e0542a47113396d7473c0aed33b0a210e3900c"
+}

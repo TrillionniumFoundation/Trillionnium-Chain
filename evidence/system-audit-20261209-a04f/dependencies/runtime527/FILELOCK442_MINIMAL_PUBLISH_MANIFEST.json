@@ -1,0 +1,291 @@
+{
+  "schema": "trnm-filelock442-minimal-publication-manifest-v1",
+  "publication_claim": "ordinary-controls-pass; Kaggle01-failed; Kaggle02-unknown; full-old-model-compatibility-not-proven",
+  "local_ordinary_controls": 6,
+  "kaggle01_tests": 0,
+  "kaggle02_actual_tests": null,
+  "kaggle02_verified_passed_tests": 0,
+  "kaggle02_latest_observation_utc": "2026-12-10T04:24:08.066171+00:00",
+  "qualification": false,
+  "new_transformers527_candidate_included": false,
+  "frozen_proof_inputs_modified": false,
+  "items": [
+    {
+      "path": "audit/dependencies/FILELOCK_PUBLICATION_STATUS_ZH.md",
+      "bytes": 2867,
+      "sha256": "59936af1d669ad551e21f95238ea658bf34401882d71132d0ec3cba01a2f758c"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-candidate-preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-candidate-preflight.stdout",
+      "bytes": 171,
+      "sha256": "c90dfcbab0426ea2530424b3a227a89aee1e060d129de1fabb7daeabaa697e36"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-candidate.patch",
+      "bytes": 1390,
+      "sha256": "db1526cec8fcaf8a0920ef40c725009011aa93630d9548c8099da9f15f353801"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-install.stdout",
+      "bytes": 220,
+      "sha256": "c9369ba8bdd53b227aa1d1074dcf8836996fe23cddb641c12532b514fb2b9fd8"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-normal-compat.json",
+      "bytes": 1347,
+      "sha256": "07f26748208662c700eac22e479c57a8d70f7b924bb03193648f2653052eaab5"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-normal-compat.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock-4.4.2-wheel-receipt.json",
+      "bytes": 678,
+      "sha256": "be5436b0b64e3d96906cc4f31e93bced68f955a156ba898a2f4e5c69c6ad1a80"
+    },
+    {
+      "path": "audit/dependencies/filelock-base-material-current.receipt.json",
+      "bytes": 481,
+      "sha256": "a633e5b1906303aec4a8f19a2f37fe088c0ab50d5eba556aa468a1676c1071fe"
+    },
+    {
+      "path": "audit/dependencies/filelock-base-material-current.stderr",
+      "bytes": 109,
+      "sha256": "2d407504d003cfe404f23be48347e686ae1f67393860d4067d9a0bf06b1ddd60"
+    },
+    {
+      "path": "audit/dependencies/filelock-base-material-current.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock-ci-contract-current.receipt.json",
+      "bytes": 480,
+      "sha256": "9c3ebc813c59b2a0fcbce73102107be815d453befb8dc0c1cb3605bb95a11af4"
+    },
+    {
+      "path": "audit/dependencies/filelock-ci-contract-current.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock-ci-contract-current.stdout",
+      "bytes": 852,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    },
+    {
+      "path": "audit/dependencies/filelock-source-controls-interrupted.json",
+      "bytes": 507,
+      "sha256": "ba60f84b7834eb4375edf1a415c37e5ebbc93f27077c43d9c6e3604773c3e047"
+    },
+    {
+      "path": "audit/dependencies/filelock-source-current.receipt.json",
+      "bytes": 715,
+      "sha256": "1eaaa476df6bf57c2459a6673d2cedca1ba7b48f77b41ff14e943d05d4ed7c36"
+    },
+    {
+      "path": "audit/dependencies/filelock-source-current.stderr",
+      "bytes": 403,
+      "sha256": "95a0e5ceebab79677fe2e503e56554d7994a71716b0bbdb1738bd58dc29b76b2"
+    },
+    {
+      "path": "audit/dependencies/filelock-source-current.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/dependencies/filelock_normal_compat.py",
+      "bytes": 2915,
+      "sha256": "520b8ca06f4d434c90e5a240e8927e43764bc0537a8c7112185f299a734d0c0a"
+    },
+    {
+      "path": "audit/dependencies/runtime527/FAILED_KAGGLE01_ZH.md",
+      "bytes": 2400,
+      "sha256": "c7fe531c6dfe9455edc5f7b54475c59b4d9232dbf71829593a286bc5361ed463"
+    },
+    {
+      "path": "audit/dependencies/runtime527/KAGGLE01_PUBLISH_ITEMS.json",
+      "bytes": 3481,
+      "sha256": "e7ec3da89661c15ad523e8c507b8e790f8d39437e54dd535b7c69c0e8383a4fd"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-01-failure-classification.json",
+      "bytes": 1950,
+      "sha256": "5929df0757e97af20a5dcb8fad3c5f7bda4a5c0bb44c6bb3b8d23456a2139270"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-01-to-02-review.diff",
+      "bytes": 8253,
+      "sha256": "b1108ff0afa136f4c61820e9dbb8f7570f8b2547b20378c35fc18b3737b9d6e4"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-execute-launch.json",
+      "bytes": 1291,
+      "sha256": "98fe7030131b1841401b4452b986f2470a1613f9015add410a2fa47de123bfa6"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-execution-receipt.json",
+      "bytes": 4248,
+      "sha256": "1cf72908cdac615f4cf0cd4ea55aa68626d18abf5e002c86991c8d00b56d2c92"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-frozen-source-receipt.json",
+      "bytes": 1184,
+      "sha256": "3770aaee41c8cda97f7180ee41ab2bb66c5fd0b5a7c643fa7f4c397b1ec5ec9c"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-inspect-01.json",
+      "bytes": 4368,
+      "sha256": "93295640f5e64d5c44be5bb906028665a339a82ed18f23af5062faeeaac4460f"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-inspect-02.json",
+      "bytes": 4488,
+      "sha256": "129ea2ad28dbabab716f707b1d3ae33921be5392390c07b48cd54aa5a7fe8154"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-inspect-03.json",
+      "bytes": 4273,
+      "sha256": "cd5566bba98298728d640712d31043f7d9c069084c5988e1e3290e0a8c25e18e"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-plan-receipt.json",
+      "bytes": 3325,
+      "sha256": "a3846396c89052d1fe52b7dfd21d89eede34a55959f8950d6f1af13aef45d369"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-root-review.json",
+      "bytes": 1114,
+      "sha256": "b3f7add33109dcccc3fbdb24b221dde16c65cf8265cbcc07adb98906a4306c55"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-02-stage-receipt.json",
+      "bytes": 2218,
+      "sha256": "6647f2638dfc2851c7af65098f60040f611b0868699a8a60caff39159761b141"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-collection-receipt.json",
+      "bytes": 6979,
+      "sha256": "741d6dd8f792926516b7b728484cea954d5b67ae41b9fafcdcf19768a2df86cf"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-execute-launch.json",
+      "bytes": 1288,
+      "sha256": "e30c029a11a9f801ca86904184a3c30a1833bf486216f13720422b3a2d00b652"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-execution-receipt.json",
+      "bytes": 5391,
+      "sha256": "4c183dcd47d2294f313b94f180ddabc547682f6d8d71428055da84d1a0a8bb70"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-frozen-source-receipt.json",
+      "bytes": 809,
+      "sha256": "e437b60417560801d806239b2ca6c311cebf17dc7803bd59b05981f77bc3870d"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-inspect-01.json",
+      "bytes": 5745,
+      "sha256": "ab4260ad20611efcf3ade3fd29b80192d8c33f98567f3b5c9fd0ed2984b1063b"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-plan-process-status.json",
+      "bytes": 732,
+      "sha256": "323fe18a8c4041bb442931b7f33301aaef4d572c02c196eab4958bf5a27517a1"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-plan-receipt.json",
+      "bytes": 3324,
+      "sha256": "4b90e80066543645b2b081e63a2684b8cf34bcd92b0efdcc366d7f0fe68d00f9"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-provider-stdout.log",
+      "bytes": 1849,
+      "sha256": "aefe5dede415d163a83cdd138f097be5b9fa824ae11e2d769630bfc16bc1cc1d"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-root-review.json",
+      "bytes": 1014,
+      "sha256": "3d1f69f37c18026e177c738674b9ffd8c1fe067c15ab4338bbaccf7fafec31e2"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-stage-receipt.json",
+      "bytes": 2220,
+      "sha256": "bfb1082e86d4eae75b253e1f4719cf7e250762b3b65244d93e20bccd63490cce"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_02.py",
+      "bytes": 135992,
+      "sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_02_template.py",
+      "bytes": 9938,
+      "sha256": "f8b653661551228c4a6d1653b84a79f79bb3c642d42109436b1b1d7fbc4c7cb1"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_once.py",
+      "bytes": 133083,
+      "sha256": "7de8fbc93be15723f20b09b5bdab526a201f7bf4eb6f7701b86b48084b4278a1"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_template.py",
+      "bytes": 7893,
+      "sha256": "aefaf2676331e0f4f075b384ced6559b716a955e83012d33eaed074624f3910b"
+    },
+    {
+      "path": "audit/dependencies/runtime527/old-closure-wheel-budget.json",
+      "bytes": 50767,
+      "sha256": "df39b2a213940b27218038d3758c3f58522fbbc1453c3ddda7633f0d6df89fae"
+    },
+    {
+      "path": "audit/dependencies/runtime527/old-cpu-source-capsule.json",
+      "bytes": 288312,
+      "sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed"
+    },
+    {
+      "path": "audit/dependencies/runtime527/pip-26.3-bootstrap-receipt.json",
+      "bytes": 557,
+      "sha256": "ff7c3952c2555457051f65c3a2dd1a5d95de369d19ca995ec034bbdc60f045ea"
+    },
+    {
+      "path": "audit/dependencies/runtime527/pip-26.3-zip-bootstrap-smoke.json",
+      "bytes": 745,
+      "sha256": "3d50646fc458a2e66f5162b59e4c71e29f3b37d2eb87d79e4d7eeb94a5e89651"
+    },
+    {
+      "path": "audit/dependencies/runtime527/run_old_cpu_compat.py",
+      "bytes": 6132,
+      "sha256": "bc712349338d4123ac3588c44836c91506d1d282d585a6c7623174f598161cc9"
+    },
+    {
+      "path": "audit/dependencies/runtime527/run_old_cpu_compat_kaggle02.py",
+      "bytes": 7887,
+      "sha256": "6fd63d50a0724bbd323c3540ac87ec86872f06c49bec262d14ad7c3c72eeaf89"
+    },
+    {
+      "path": "audit/dependencies/runtime527/test_filelock442_model_compat.py",
+      "bytes": 5126,
+      "sha256": "1c9a8477238dab7cc9be399e4a8ef6a781fa6b54a0bc31060ba117555c037110"
+    },
+    {
+      "path": "audit/dependencies/runtime527/verify_collected_compat.py",
+      "bytes": 6532,
+      "sha256": "de476e1834bcce9feb70a814d05cceed0009626e1b93cc04c68c14534046b6d4"
+    }
+  ],
+  "files": 55,
+  "total_bytes": 738043
+}

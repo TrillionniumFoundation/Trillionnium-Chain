@@ -1,0 +1,16 @@
+{
+  "schema": "trnm-independent-execution-source-review-v1",
+  "reviewed_at": "2026-12-10T04:03:50.662874+00:00",
+  "request_id": "trnm-a04fb8df-kaggle-filelock442-02",
+  "source_sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54",
+  "capsule_sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed",
+  "original_twelve_file_capsule_unchanged": true,
+  "frozen_source_and_diff_reviewed": true,
+  "pip_bootstrap": "private venv without ensurepip; official pip26.3 exact wheel with hash checked; original failure cause remains unknown",
+  "acceptance": "child exit0, nine actual tests, no skips/errors/failures, exact locked versions, pip hash verification and disk observation; collector completion grants no compatibility claim",
+  "resource_semantics": "one CPU affinity, sampled groupRSS not hard cap, disk postmeasurement not hard cap, original600s request",
+  "plan_status": "REVIEWED_EXACT_FROZEN_PLAN",
+  "qualification": false,
+  "plan_reviewed_at": "2026-12-10T04:04:32.321779+00:00",
+  "plan_provider_request_id": "hc-6834afdd913f83cab8142c954ef412a664e91cf7"
+}

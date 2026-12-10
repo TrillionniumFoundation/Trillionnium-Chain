@@ -136,3 +136,124 @@ plus 59 additions) and 78 reviewed replacements. The four frozen V1 inputs,
 all false/null qualification fields, original API behavior and all thirteen
 OPEN/HOLD consensus obligations remain unchanged. Exact reader outputs and
 negative controls are in [phase3-source-checks](phase3-source-checks/).
+
+## Phase 4: actual matched strong-content cost
+
+The [full readback](phase4/READBACK_ZH.md) and
+[reproduction instructions](phase4/REPRODUCE.md) retain a new native experiment
+on exact `bf8121942397043195a1f82e295786f668668b0b`. Twelve rows compare old and
+strong parallel member APIs at one/two peers with three paired repetitions,
+32 MiB input, W64 and a same-host 20 ms delay proxy. The production workspace
+and lock, source owners, original cumulative limits, raw rows and authoritative
+terminal receipt are checked. Six negative reader controls refuse corrupted
+evidence. The old API already verifies its actual chunks and full payload;
+reported fully validated goodput adds an independent complete readback.
+
+| API | One peer MiB/s | Two peers MiB/s | One peer complete CPU ms | Two peers complete CPU ms |
+|---|---:|---:|---:|---:|
+| Original parallel | 27.353 | 46.061 | 359.122 | 426.234 |
+| TCV2 strong parallel | 24.999 | 39.843 | 478.454 | 551.733 |
+
+These are medians of three observations. Median paired strong/original
+goodput ratios are 0.91727 and 0.87375; complete CPU ratios are 1.33229 and
+1.28218. Strong two/one-peer goodput is 1.58618x with 1.14309x CPU. Do not
+substitute a ratio of medians for the paired statistic. The complete strong
+entry includes repeated legacy hashing and is not a standalone SHA-512 test.
+Staging is 4 MiB per peer and 8 MiB aggregate for the two-peer observation.
+There is no WAN, p99, independent-provider, whole-model or SLA qualification.
+
+The retained Matplotlib script writes
+[this exact chart](phase4/strong_matched_tradeoff.png) and its
+[vector form](phase4/strong_matched_tradeoff.svg). Whiskers are observed
+minimum/maximum, not confidence intervals. The separate archived presentation
+in the full readback is another view of the same raw data.
+
+The [reviewed duplicate-hash conditions](phase4/DUPLICATE_HASH_OPTIMIZATION_PROPOSAL.md)
+precede a distinct implementation and performance continuation. No expected
+speedup is counted as measured; all existing public verification, cache
+readback, original deadline, cancellation and budget contracts remain.
+
+## Phase 4b: remove one same-borrow duplicate hash
+
+The [reviewed implementation and complete readback](phase4b/READBACK_ZH.md)
+retain one private checked-byte borrow constructed by the original storage
+validator. The strong helper matches the full manifest and the same immutable
+bytes. Only the identical legacy SHA-256 calculation is omitted; the public
+dual verifier, current cache reads, final ordered payload checks and all
+original limits remain. Four new controls include strong-valid/legacy-invalid
+public verification, foreign binding rejection and mutable-cache corruption
+after an earlier valid borrow.
+
+The exact six changed files passed 1,078 DA all-target cases and 17 doctests,
+strict Clippy, formatting and the 26-member/183-node locked graph. Targeted
+selections overlap with these totals. The single twelve-row matched campaign
+keeps the original observer, content, counters, read/hash credits and budgets.
+No benchmark retry selected a more favorable observation.
+
+| Strong path | Baseline fully validated MiB/s | Optimized fully validated MiB/s | Baseline client CPU ms | Optimized client CPU ms |
+|---|---:|---:|---:|---:|
+| One peer | 24.999 | 25.316 | 263.708 | 246.976 |
+| Two peers | 39.843 | 41.125 | 263.278 | 243.076 |
+
+The table contains medians. Median per-repeat cross-campaign goodput changes
+are +1.39%/+3.08%, and client CPU changes are -6.54%/-6.97%. Separate time
+windows and three observations per arm cannot establish causal or stable
+performance. The original API control, all individual observations, six
+negative reader controls, a retained plotting failure and the exact native
+archive are included. This is a finite component optimization, without WAN,
+full-model, service, consensus or post-quantum qualification.
+
+## Phase 5: complete strong-content owner and exact combined validation
+
+The explicit V3 component joins the complete model/environment transport plan
+to an independently expected TCV2 content root. It retains one original peer
+engine across members and retries, separate finite all-cache work admission,
+one complete readback ledger and a private owner-instance identity. The full
+scanner checks every actual chunk under the original and strong content
+contracts and its original BEP52 mapping. On Linux the typed final pair borrows
+the exact already-sealed model and environment objects. The supplied current
+context is still an assertion by the caller; this component grants no live
+selection, execution, withdrawal override or FinalUse authority.
+
+The [exact combined native record](phase5/README.md) includes the phase-4b
+optimization, V3 production code, fifteen new V3/scanner controls, generated
+inventory and reviewed current-only correspondence. The first fourteen
+targeted controls passed on their original isolated source. Independent
+review then added one late-sealed-cancellation test, with two real progress
+cut points and a positive baseline. That additional test passed in the single
+combined full regression, without replacing or relabeling the earlier run.
+
+| Check on the frozen combined inputs | Observed result |
+|---|---|
+| DA default-feature all-target tests | 1,093 passed: 1,024 library and 69 other cases |
+| DA doctests | 17 passed |
+| DA all-target Clippy with warnings denied | passed |
+| Workspace format | passed |
+| Locked/offline graph | 26 workspace members, 183 resolved nodes |
+| Generated source inventory | passed |
+| Node examples consuming the generated inventory | compiled successfully |
+| Current source/PQ controls | 303 passed in a separate local run |
+| Joint consensus source controls | 35 passed in a separate local run; thirteen obligations remain open |
+
+The exact native process checked 1,886 workspace/configuration and changed
+source inputs before and after its stages. A temporary host transport outage
+interrupted observation, without restarting the original process. The same
+durable identity later returned authoritative `succeeded / 0`; no additional
+native launch or benchmark was used to obtain a favorable result. Targeted
+tests are subsets of the corresponding full regression, not extra coverage.
+
+The current corpus has 2,676 declared paths: 2,613 frozen paths plus 63 reviewed
+additions, with 82 reviewed replacements. All four frozen proof inputs and
+qualification values are unchanged. The nineteen-use hash semantics inventory
+retains its original scope; new public API exports do not turn it into complete
+callgraph coverage. Native test execution does not close independent-provider
+availability, device/model use, service-wide durable budgets, consensus or PQ.
+
+The separate [filelock candidate and provider records](dependencies/FILELOCK_PUBLICATION_STATUS_ZH.md)
+retain six ordinary API controls and
+source checks. Its first Kaggle compatibility request failed before any of
+the nine intended model tests ran; the second request's submit status requires
+reconciliation under its original identity. Neither provider state nor a
+collector's completion is accepted as model compatibility evidence. These
+remaining dependency tests and the withdrawn W1 proof-profile migration keep
+their independent blockers.

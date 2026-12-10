@@ -1,0 +1,17 @@
+
+running 12 tests
+test cell::bep52_peer::release::content_v3::tests::complete_strong_nine_real_tcp_members_keep_one_owner_and_full_readback ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_all_cached_members_still_exhaust_finite_attempts_without_network ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cached_byte_allowance_is_shared_across_members_and_failures ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cancellation_after_actual_checked_bytes_is_latched_across_retry ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_current_context_rejections_precede_cache_and_member_charges ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_environment_chunk_and_payload_reject_after_valid_metadata_admission ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_final_scan_retains_bep52_mapping_check_on_the_same_actual_bytes ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_fresh_root_and_complete_membership_are_admission_requirements ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_missing_environment_failed_retry_keeps_full_charge_then_refuses_before_io ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_original_deadline_expires_after_actual_progress_without_renewal ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_readback_byte_refusal_preserves_pre_io_attempt_semantics ... ok
+test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_real_refused_peer_remains_refused_for_another_member ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1007 filtered out; finished in 2.12s
+

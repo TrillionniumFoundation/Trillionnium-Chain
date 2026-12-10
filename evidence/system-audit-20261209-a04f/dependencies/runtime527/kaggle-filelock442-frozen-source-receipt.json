@@ -1,0 +1,26 @@
+{
+  "request_id": "trnm-a04fb8df-kaggle-filelock442-01",
+  "provider": "kaggle",
+  "account": "qiqian",
+  "private": true,
+  "internet": true,
+  "maximum_wall_seconds": 600,
+  "source_bytes": 133083,
+  "source_sha256": "7de8fbc93be15723f20b09b5bdab526a201f7bf4eb6f7701b86b48084b4278a1",
+  "capsule_sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed",
+  "harness_sha256": "0eeb37b747c9f7a0c80880a91e739c9490842b79869479a0f6b61d8456521159",
+  "wheel_count": 31,
+  "wheel_bytes": 242104054,
+  "source_execution": "NOT_RUN",
+  "planned_tests": {
+    "original_actual_tiny": 7,
+    "normal_peft_lora": 1,
+    "normal_hub_cache_lock": 1
+  },
+  "qualification": false,
+  "artifacts": [
+    "filelock442-environment.json",
+    "filelock442-summary.json",
+    "filelock442-evidence.json"
+  ]
+}

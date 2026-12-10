@@ -1,0 +1,18 @@
+{
+  "schema": "trnm-root-independent-combined-source-readback-v1",
+  "source_manifest_sha256": "a8ca734df19bbc3ffe67824e363a246d6703c30a1f5a4e1f19e3887e0f3dfb57",
+  "unique_inputs_verified": 1886,
+  "input_mismatches": [],
+  "archive_sha256": "7d1dd6bf61666f64795509ec78840ff86c5266c1c4fb9958e370b576b7b2d612",
+  "archive_bytes": 687709,
+  "archive_regular_files": 49,
+  "qualification": false,
+  "new_native_execution": false,
+  "prior_postprocessing_attempt": {
+    "result": "TypeError",
+    "cause": "read manifest.files numeric count as mapping",
+    "source_changed": false,
+    "tests_executed": false,
+    "native_relaunched": false
+  }
+}

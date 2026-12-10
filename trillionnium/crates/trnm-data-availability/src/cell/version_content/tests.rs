@@ -182,6 +182,47 @@ fn full_content_chunk_checker_rejects_unpinned_or_changed_chunks() {
 }
 
 #[test]
+fn public_chunk_checker_retains_independent_legacy_hash_and_error_order() {
+    let (_dir, store, content) = captured();
+    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
+    let environment = owner(
+        content.version().environment(),
+        CellFileRoleV1::Configuration,
+    );
+    let expected = CellVersionLoaderContextV1 {
+        commitment: content.version().commitment(),
+        model: &model,
+        environment: &environment,
+    };
+    let manifest = &content.version().manifests()[0];
+    let original = store.chunk(manifest.chunks()[0].sha256).unwrap().unwrap();
+    let pinned = content
+        .pin_for_owner(&expected, content.commitment())
+        .unwrap();
+    pinned.verify_chunk(manifest.id(), 0, &original).unwrap();
+    let mut changed_bytes = original.clone();
+    changed_bytes[0] ^= 1;
+    // Both hashes disagree: the unchanged public order reports strong first.
+    assert!(matches!(
+        pinned.verify_chunk(manifest.id(), 0, &changed_bytes),
+        Err(CellErrorV1::Invalid("content SHA512 chunk"))
+    ));
+    // Pin a real strong digest of the changed bytes while retaining the old
+    // TCM1 declaration. Metadata admission succeeds and SHA512 passes; only
+    // the public legacy check can reject these same-length changed bytes.
+    let mut strong_matches = content.clone();
+    strong_matches.contents[0].chunks_sha512[0] = chunk_digest(&changed_bytes);
+    let changed_pin = strong_matches
+        .pin_for_owner(&expected, strong_matches.commitment())
+        .unwrap();
+    changed_pin.verify_manifest(manifest).unwrap();
+    assert!(matches!(
+        changed_pin.verify_chunk(manifest.id(), 0, &changed_bytes),
+        Err(CellErrorV1::Invalid("chunk digest"))
+    ));
+}
+
+#[test]
 fn content_failed_scan_reservations_and_original_deadline_are_not_refunded() {
     let (_dir, store, content) = captured();
     let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
@@ -280,6 +321,124 @@ fn missing_actual_cache_payload_cannot_be_replaced_by_signed_metadata() {
         .verify_cached(&store, &expected, content.commitment(), &mut budget)
         .is_err());
     assert_eq!(budget.usage().reserved_chunks, 12);
+}
+
+#[test]
+fn complete_scanner_additional_validator_sees_each_actual_chunk_without_changing_v2_checkpoints() {
+    let (_dir, store, content) = captured();
+    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
+    let environment = owner(
+        content.version().environment(),
+        CellFileRoleV1::Configuration,
+    );
+    let expected = CellVersionLoaderContextV1 {
+        commitment: content.version().commitment(),
+        model: &model,
+        environment: &environment,
+    };
+    let mut old_budget = session(1);
+    let mut old_checkpoints = 0;
+    content
+        .verify_cached_controlled(
+            &store,
+            &expected,
+            content.commitment(),
+            &mut old_budget,
+            &mut || {
+                old_checkpoints += 1;
+                Ok(())
+            },
+        )
+        .unwrap();
+    let mut budget = session(1);
+    let mut checkpoints = 0;
+    let mut seen = Vec::new();
+    let verified = content
+        .verify_cached_validated_controlled(
+            &store,
+            &expected,
+            content.commitment(),
+            &mut budget,
+            &mut || {
+                checkpoints += 1;
+                Ok(())
+            },
+            &mut |manifest, index, actual| {
+                assert_eq!(
+                    store.chunk(manifest.chunks()[index].sha256)?.unwrap(),
+                    actual
+                );
+                assert_eq!(
+                    chunk_digest(actual),
+                    content.file(manifest.id())?.chunks_sha512()[index]
+                );
+                seen.push((manifest.id(), index));
+                Ok(())
+            },
+        )
+        .unwrap();
+    let expected_chunks: Vec<_> = content
+        .version()
+        .manifests()
+        .iter()
+        .flat_map(|manifest| (0..manifest.chunks().len()).map(move |index| (manifest.id(), index)))
+        .collect();
+    assert_eq!(seen, expected_chunks);
+    assert_eq!(verified.content(), &content);
+    assert_eq!(verified.usage(), old_budget.usage());
+    assert_eq!(checkpoints, old_checkpoints);
+}
+
+#[test]
+fn complete_scanner_additional_validator_refusal_keeps_the_complete_reservation() {
+    let (_dir, store, content) = captured();
+    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
+    let environment = owner(
+        content.version().environment(),
+        CellFileRoleV1::Configuration,
+    );
+    let expected = CellVersionLoaderContextV1 {
+        commitment: content.version().commitment(),
+        model: &model,
+        environment: &environment,
+    };
+    let mut budget = session(2);
+    let mut actual_chunks = 0;
+    let error = content
+        .verify_cached_validated_controlled(
+            &store,
+            &expected,
+            content.commitment(),
+            &mut budget,
+            &mut || Ok(()),
+            &mut |manifest, index, actual| {
+                assert_eq!(
+                    store.chunk(manifest.chunks()[index].sha256)?.unwrap(),
+                    actual
+                );
+                actual_chunks += 1;
+                Err(CellErrorV1::Invalid("test original-byte validator refusal"))
+            },
+        )
+        .err()
+        .unwrap();
+    assert!(error
+        .to_string()
+        .contains("test original-byte validator refusal"));
+    assert_eq!(actual_chunks, 1);
+    assert_eq!(
+        budget.usage(),
+        CellContentReadUsageV2 {
+            attempted_scans: 1,
+            reserved_payload_bytes: 4 * 32769,
+            reserved_chunks: 12,
+        }
+    );
+    content
+        .verify_cached(&store, &expected, content.commitment(), &mut budget)
+        .unwrap();
+    assert_eq!(budget.usage().attempted_scans, 2);
+    assert_eq!(budget.usage().reserved_payload_bytes, 8 * 32769);
 }
 
 #[cfg(target_os = "linux")]

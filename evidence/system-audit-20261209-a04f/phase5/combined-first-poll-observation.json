@@ -1,0 +1,10 @@
+{
+  "kind": "read_only_monitoring_error",
+  "job_id": "1a25e256100-10ced-c0b",
+  "observed_parser_error": "SyntaxError: Unexpected token 'r', remote hel... is not valid JSON",
+  "complete_original_error_body_retained": false,
+  "interpretation": "The first monitoring response was not JSON; its complete error text was not preserved before parsing. No inference about native success, failure, cancellation, or tunnel loss is made from this observation.",
+  "reconciliation": "A subsequent read of the same original job returned authoritative running state and its original durable log. No new job was started and no mutation was replayed.",
+  "native_source_changed": false,
+  "native_job_restarted": false
+}

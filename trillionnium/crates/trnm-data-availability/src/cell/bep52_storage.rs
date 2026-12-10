@@ -16,6 +16,7 @@ use super::{
 };
 
 mod peer;
+pub(super) use checked_bytes::CheckedStorageBytes;
 pub(in crate::cell) use peer::SourceWorkBudget;
 pub use peer::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
@@ -330,6 +331,15 @@ impl CellBep52StorageBindingV2 {
         Ok(())
     }
 
+    fn checked_storage_bytes_until<'a>(
+        &'a self,
+        index: u32,
+        bytes: &'a [u8],
+        deadline: Instant,
+    ) -> CellResultV1<CheckedStorageBytes<'a>> {
+        CheckedStorageBytes::new(self, index, bytes, deadline)
+    }
+
     fn checked_chunk_levels(
         &self,
         index: u32,
@@ -452,6 +462,51 @@ impl CellBep52StorageBindingV2 {
             bytes: Vec::with_capacity(expected.size as usize),
             deadline,
         })
+    }
+}
+
+// The private fields live in a child module so even the receiving peer module
+// cannot fabricate a witness. Its only constructor performs the complete
+// original byte and BEP52 checks under the caller's unchanged deadline.
+mod checked_bytes {
+    use super::{CellBep52StorageBindingV2, CellDigestV1, CellManifestV1, CellResultV1, Instant};
+
+    pub(in crate::cell) struct CheckedStorageBytes<'a> {
+        binding: &'a CellBep52StorageBindingV2,
+        storage_index: u32,
+        bytes: &'a [u8],
+    }
+
+    impl<'a> CheckedStorageBytes<'a> {
+        pub(super) fn new(
+            binding: &'a CellBep52StorageBindingV2,
+            storage_index: u32,
+            bytes: &'a [u8],
+            deadline: Instant,
+        ) -> CellResultV1<Self> {
+            binding.verify_storage_chunk_until(storage_index, bytes, Some(deadline))?;
+            Ok(Self {
+                binding,
+                storage_index,
+                bytes,
+            })
+        }
+
+        pub(in crate::cell) fn manifest(&self) -> &CellManifestV1 {
+            self.binding.manifest()
+        }
+
+        pub(in crate::cell) fn manifest_id(&self) -> CellDigestV1 {
+            self.binding.manifest_id()
+        }
+
+        pub(in crate::cell) fn index(&self) -> usize {
+            self.storage_index as usize
+        }
+
+        pub(in crate::cell) fn bytes(&self) -> &[u8] {
+            self.bytes
+        }
     }
 }
 

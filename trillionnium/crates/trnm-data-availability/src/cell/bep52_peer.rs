@@ -36,6 +36,13 @@ pub use dht::{
 #[cfg(unix)]
 pub(super) use nonblocking::read_available;
 pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
+#[cfg(target_os = "linux")]
+pub use release::VerifiedCellBep52ReleaseSealedContentV3;
+pub use release::{
+    CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
+    CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
+    CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
+};
 pub use release::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,

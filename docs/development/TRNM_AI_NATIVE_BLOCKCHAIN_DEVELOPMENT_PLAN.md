@@ -17832,7 +17832,7 @@ against both full-content commitments before incrementing completed fetches.
 The old entry and its declared contract remain available without a silent
 promotion. A plan hash over old digests is not a replacement for these byte checks.
 
-Retain the existing 4 MiB staging limit, connection/window policy, absolute owner
+Retain the existing 4 MiB per-peer staging limit, connection/window policy, absolute owner
 deadline, cumulative wire charges and irreversible cancellation. Twelve new
 controls cover real two-peer and cache acquisitions, wrong/foreign manifests,
 strong chunk and payload mismatches, duplicate old locators, charged retries,
@@ -17855,3 +17855,85 @@ This does not upgrade a complete release, the default product loader, current
 authorization, service-wide admission, hard-real-time cancellation, persistent
 data availability or whole-chain PQ qualification. All original false/null
 qualification fields and all thirteen OPEN consensus obligations remain.
+
+## 2026-12-09: measure strong content and remove same-borrow duplicate hashing
+
+The [phase-four matched observation](../../evidence/system-audit-20261209-a04f/phase4/READBACK_ZH.md)
+uses exact production source `bf8121942397043195a1f82e295786f668668b0b`:
+32 MiB, W64, one/two peers, old/strong APIs and three paired repetitions.
+All twelve rows, the single registration, both final source counters and six
+negative evidence-reader controls are retained. Source owners keep their
+original cumulative budgets and deadlines. Fully validated goodput includes
+an independent complete destination readback; the old API already verifies
+chunks and ordered SHA-256 payload. Median goodput is 27.353/46.061 MiB/s for
+the old one/two-peer path and 24.999/39.843 for strong content. Paired strong
+two/one-peer goodput is 1.5862x, with 1.1431x complete process CPU. These are
+same-host, 20 ms proxy, warm/unspecified source-cache observations, not WAN,
+p99, a complete model, an SLA or isolated SHA-512 cost. Staging is 4 MiB per
+peer; the observed two-peer aggregate is 8 MiB.
+
+An internal immutable `CheckedStorageBytes` borrow is constructible only after
+the original deadline-bounded SHA-256/BEP52 checks. The pinned content helper
+rechecks its exact manifest/index and actual SHA-512 bytes while omitting only
+the identical legacy hash already proved on that borrow. The public content
+chunk method retains its strong-then-legacy checks and error order. CAS writes,
+fresh SQL reads, final ordered payload commitments, cancellation, refusal and
+all original budgets remain. A token for an earlier read cannot authorize a
+later cache row. Exact source, functional controls and the separate matched
+performance continuation must be recorded before claiming any speedup.
+
+The [phase-four-b exact-source record](../../evidence/system-audit-20261209-a04f/phase4b/READBACK_ZH.md)
+now retains the reviewed six-file patch, four new controls, 1,078 passing DA
+all-target cases, 17 passing doctests, strict Clippy, format and the unchanged
+26-member/183-node locked graph. Its single matched twelve-row observation
+uses the same observer, content and original budgets. Strong one/two-peer
+fully validated median goodput is 25.316/41.125 MiB/s. Per-repeat cross-campaign
+ratios show client CPU reductions of 6.54%/6.97% and goodput increases of
+1.39%/3.08%; all three values per arm and the unfavorable observation remain.
+Two separate time windows with three repeats do not establish causal,
+steady-state, p99 or network-scale improvement. Source work credits are not
+reduced and the old public verification path keeps its original behavior.
+
+The Python CPU model lock separately replaces filelock 4.2.4 with the official
+4.4.2 wheel and its complete SHA-256. Ordinary lock controls and parser/source
+controls do not qualify the complete Torch/Transformers runtime; its explicit
+tiny tensor checks require a real exact-platform dependency closure. Preserve
+the old frozen corpus and historical runtime/campaign identities, update only
+reviewed current-source correspondence, and retain unresolved Transformers
+and Rust dependency migrations. The known RISC Zero 3.0.6 proof-profile
+withdrawal and empty approved-current list remain in force; dependency or
+storage tests never restore proof-use, consensus, model or release authority.
+
+## 2026-12-09: retain one strong-content owner for a complete release
+
+Add the explicit [complete-release content V3 component](specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md).
+Its fresh local root binds the exact complete TCV1 transport plan and TCV2
+content record. The consumer supplies the expected root independently before
+cache or socket effects. One non-cloneable session keeps the original network
+budget, absolute deadline, cancellation latch and refused peers across every
+model and environment member. Separate finite member-attempt and two-pass
+cache-read reservations cover all-cache calls and failures; one cumulative
+complete readback ledger remains the only spendable final-scan allowance.
+
+The complete scanner re-reads every declared byte, retains its legacy and
+strong chunk/ordered-payload checks, and adds each original BEP52 mapping's
+validation on the same actual chunk slice. The public V2 scanner preserves
+its original control checkpoints. A private complete-readback observation
+contains this owner's allocation identity, so even owners with the same
+public operation ID and root cannot interchange observations.
+
+On Linux the paired handoff checks the actual immutable model/environment
+objects and their private post-seal byte digests, then retains borrows of
+those exact objects. Controls use real nine-member TCP acquisition, complete
+readback and FD reads, independent environment/hash/mapping corruption,
+charged retries, finite cached work, cross-owner observations and late
+sealed-file/paired-return cancellation. Exact execution receipts distinguish
+the initial fourteen targeted controls from the additional late control and
+the subsequent combined-source regression.
+
+This component accepts an asserted current loader context and already-created
+sealed snapshots. It does not query live selection/withdrawal authority,
+create a durable service-wide reservation, prepare device memory, execute a
+model or supply FinalUse. Source uses of the new APIs remain outside the old
+nineteen-use hash semantics inventory. Default APIs, historical namespaces,
+frozen proof inputs and all false/null qualification fields remain unchanged.

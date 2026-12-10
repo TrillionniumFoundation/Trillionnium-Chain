@@ -1,0 +1,49 @@
+{
+  "request_id": "trnm-a04fb8df-kaggle-filelock442-01",
+  "provider_status": "ERROR",
+  "router_status": "COLLECTED",
+  "compatibility_result": "FAILED",
+  "tests_run": 0,
+  "test_pass_count": 0,
+  "child_exit_code": 1,
+  "specific_child_failure_cause": "UNKNOWN_NOT_RETRIEVED",
+  "provider_raw_log_sha256": "aefe5dede415d163a83cdd138f097be5b9fa824ae11e2d769630bfc16bc1cc1d",
+  "provider_raw_log_bytes": 1849,
+  "missing_expected_artifacts": [
+    "filelock442-environment.json",
+    "filelock442-evidence.json",
+    "filelock442-summary.json"
+  ],
+  "source_summary": {
+    "actual_test_count": 0,
+    "budget": {
+      "child_process_group_rss_bytes": 2147483648,
+      "disk_bytes": 2147483648,
+      "interpreter_install_allowed": false,
+      "maximum_wall_seconds": 600,
+      "pretrained_weight_bytes": 0,
+      "threads": 1,
+      "wheel_bytes": 242104054,
+      "wheel_count": 31
+    },
+    "elapsed_seconds": 0.7089967459999968,
+    "exit_code": 1,
+    "frozen_capsule_sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed",
+    "frozen_harness_sha256": "0eeb37b747c9f7a0c80880a91e739c9490842b79869479a0f6b61d8456521159",
+    "original_campaign_executed": false,
+    "pretrained_weights_downloaded": false,
+    "qualification": false,
+    "reason": null,
+    "request_id": "trnm-a04fb8df-kaggle-filelock442-01",
+    "resource_limit_reason": null,
+    "rss_measurement_scope": "sum of current child process group VmRSS sampled every 250ms; no cgroup claim",
+    "sampled_process_group_rss_peak": 42049536,
+    "schema": "trnm-kaggle-filelock442-normal-compatibility-v1",
+    "status": "FAIL"
+  },
+  "failure_evidence_retained": true,
+  "qualification": false,
+  "ensurepip_failure_proven": false,
+  "cloud_environment_python_version_proven": false,
+  "source_control_flow_inference": "A CPython 3.12 x86_64 candidate was selected before child launch, but exact path/version was only written to uncollected artifact."
+}

@@ -215,9 +215,11 @@ fn verify_pinned_storage_chunk(
     bytes: &[u8],
     deadline: Instant,
 ) -> CellResultV1<()> {
-    binding.verify_storage_chunk_until(index as u32, bytes, Some(deadline))?;
     if let Some(content) = content {
-        content.verify_chunk(binding.manifest_id(), index, bytes)?;
+        let checked = binding.checked_storage_bytes_until(index as u32, bytes, deadline)?;
+        content.verify_checked_storage_chunk(&checked)?;
+    } else {
+        binding.verify_storage_chunk_until(index as u32, bytes, Some(deadline))?;
     }
     check_deadline(deadline)
 }
