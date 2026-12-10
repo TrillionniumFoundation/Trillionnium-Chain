@@ -1,0 +1,23 @@
+{
+  "actual_ancestors": {
+    "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9": true,
+    "3950844bab5c0347de0d456c03476f895a7c266f": true,
+    "5ef164e951072c18cad4d3b1b9756b461e4244cc": true,
+    "6cbee28694add89d747566321a052a4b370b2429": true,
+    "948770dc3cc30e242afe8981d6940780ee961784": true,
+    "b96732a64989089fa2579e075025da82f9ec3f0e": true
+  },
+  "actual_object_count": 92,
+  "baseline_objects_required": "Actual fixed 948/395 repository history and declared source blobs are required; this is a minimal successor pack, not the complete repository.",
+  "native_metadata_source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+  "normal_git_index_pack_exit_code": 0,
+  "pack_bytes": 756297,
+  "pack_sha256": "de179bcc1b6b6dce19fe58153a3751c9c61ea2cd2c84f3c4f97c4eb79671a068",
+  "source_commit": "ff296105c8b2adb9173823254e0ef7901f89debc",
+  "source_tree": "f9c1dc9728ac23952e1f176a831484d2ab86bdbb",
+  "strict02_whole_graph_check_exit_code": 128,
+  "strict_missing_object": "a644a95db1ae359d0d62e36df0fdb6249cdda946",
+  "strict_whole_graph_check_exit_code": null,
+  "whole_repository_object_closure_certified": false,
+  "working_tree_clean_at_export": true
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "trnm-root-upstream-security-source-review-v1",
+  "reviewed_at_utc": "2026-12-10T17:56:13.673170+00:00",
+  "primary_sources_root_fetched_and_byte_matched": [
+    {
+      "bytes": 11108,
+      "git_blob_sha1": "431dbc90194e4b82f20f7aaabe139b59686ea913",
+      "path": "/workspace/scratch/6e512ffe68cd/w1_dependency/upstream-security-sdk310-22c5.md",
+      "sha256": "e4d7a8196b84c8fad0b41b95732d43924cbb16d778f68f597b4562169ad1576d",
+      "url": "https://github.com/risc0/risc0/blob/22c5fb90522cb4d9427d4af6c05e747d20be2b7f/website/api/security-model.md"
+    },
+    {
+      "bytes": 11113,
+      "git_blob_sha1": "32ae089af6abcc81c3bb7e7b7ecad10bd9029ea9",
+      "path": "/workspace/scratch/6e512ffe68cd/w1_dependency/upstream-security-version31-6b4b.md",
+      "sha256": "3bc0e59f3e859783ede0e44dd171143d84d3370c2aec38da719fae2fda6ee04f",
+      "url": "https://github.com/risc0/risc0/blob/6b4b78dca096e7689b38faebec56f19c48afdf29/website/api_versioned_docs/version-3.1/security-model.md"
+    },
+    {
+      "bytes": 11127,
+      "git_blob_sha1": "ab38c13f6f9c5eb77fdb942916c81c8640d544fd",
+      "path": "/workspace/scratch/6e512ffe68cd/w1_dependency/upstream-soundness-sdk310-22c5.rs",
+      "sha256": "6d814ec839d0f4b33f275cdfa2d382f4ce455957b1ec7932d9bc717ccf732921",
+      "url": "https://github.com/risc0/risc0/blob/22c5fb90522cb4d9427d4af6c05e747d20be2b7f/risc0/zkp/src/prove/soundness.rs"
+    }
+  ],
+  "findings_zh": [
+    "固定SDK和3.1版本文档均列ROM+Toy Problem猜想下RISC-V 96位、递归99位；STARK-to-SNARK为99+位且量子安全否。",
+    "soundness.rs将proven、conjectured_strict及toy_model_security分开；97位/95位头注释绑定各自segment大小，不能替代本次参数的量化安全分析。",
+    "文档Quantum Safe Yes与当前链全生命周期128-bit QROM证明不同；没有从表格或片段证明推出当前profile已合格。"
+  ],
+  "current_profile_lifetime_bound_established": false,
+  "proof_use_eligible_changed": false,
+  "qualification_changed": false
+}

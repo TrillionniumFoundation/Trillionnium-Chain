@@ -1,0 +1,138 @@
+{
+  "candidate_content_map_sha256": "6046e632bd5cd7905ef268df12b2b0bd4814ce4fd1fe9c6aafa68035ec82ed4d",
+  "independent_fuzz_lock": {
+    "fuzz_code_executed": false,
+    "original_result_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/continuation05.original.RESULT.json",
+    "sha256": "5736de32eb479e0be47c134e2c479ccdad0dd740c4a847e766e05616c67921bd",
+    "source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+    "v4_checks_fuzz_lock_content_identity_only": true
+  },
+  "lock": {
+    "graph_sha256": "110e106861e4ab8806604c79de02fa5857e75b85c469cf45eddccfd6dde1b689",
+    "packages": 188,
+    "sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8"
+  },
+  "metadata": {
+    "gzip_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/native-metadata.original.json.gz",
+    "gzip_sha256": "7c734cc153df89196526defe2655ab596ddb0f7e0b191175a653439c7b898842",
+    "platform": "mac",
+    "raw_bytes": 702210,
+    "raw_sha256": "8e5a0522559cf620bb8eb13384a08a02959e7cfd9bb9e3d8e2f0e5f7bf6d2d11",
+    "receipt_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/metadata-correspondence.receipt.json",
+    "receipt_sha256": "3f3e393bd0ad9c2565e0ea9cf6fe0a41c4e8ef504d1a0a19a0c221f81de0c1d4",
+    "target": "aarch64-apple-darwin"
+  },
+  "preserved_original_v3_failure": {
+    "exit_code": 1,
+    "reader_sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078",
+    "result": "FAIL",
+    "source_commit": "5ef164e951072c18cad4d3b1b9756b461e4244cc",
+    "stdout_sha256": "61aca612e0b3200a2683c2a3c5215fdc53ea6f0b573150ddb9736715de9ecb7c"
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "reviewed_changes": {
+    "tests/fuzz/Cargo.lock": {
+      "baseline_git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
+      "candidate_git_blob": "139e2cac31b71efe172c77697c23cffb2d9bc83f",
+      "candidate_sha256": "5736de32eb479e0be47c134e2c479ccdad0dd740c4a847e766e05616c67921bd",
+      "reason": "Actual independent Cargo 1.95 resolver at 33e8 aligns the fuzz workspace lock; no fuzz execution or new native tests. Root original 05 evidence records the independent graph."
+    },
+    "trillionnium/Cargo.lock": {
+      "baseline_git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "candidate_git_blob": "ecd52e1471a4fb21a5ffb53eeb08a8e4afcd7688",
+      "candidate_sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8",
+      "reason": "Actual Cargo-generated native lock binds the official 0.1.3 provider and resulting maintained dependency/zeroize graph."
+    },
+    "trillionnium/Cargo.toml": {
+      "baseline_git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "candidate_git_blob": "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f",
+      "candidate_sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "reason": "Exact test-profile selectors name the actual provider/module-lattice versions while keeping assertions and overflow checks."
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "baseline_git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+      "candidate_git_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+      "candidate_sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "baseline_git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "candidate_git_blob": "87a3c343a65654dab532405cb733fb2f8d051ff6",
+      "candidate_sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
+      "baseline_git_blob": "938abb0e069d0f252d9c61dc1d220d506a6c7d96",
+      "candidate_git_blob": "877c765d07f97b62e0535f6f3470d6cc7b2828a5",
+      "candidate_sha256": "69d38df19663d3ce4e67c2b055d8a8355c2528c99ef62c0e8268beb827ddbd3c",
+      "reason": "Original reviewed source395 Apple private socket flag setup; non-Apple atomic flags retained. Ordinary source395 controls do not establish atomic fork/exec exclusion."
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "baseline_git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "candidate_git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
+      "candidate_sha256": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
+      "candidate_git_blob": "b14219511f9bf3a1b076d9d68f257453b7db9860",
+      "candidate_sha256": "360bf7e9a3ee653d13c2df7b2b30f0176b0d9bc8fec80ff5ae97710656422260",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred."
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "candidate_git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+      "candidate_sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    }
+  },
+  "reviewed_source_basis": {
+    "commit": "d8c59288a7a5f05a99d8de9b9fa087575aeb0102",
+    "native_execution_not_inferred": true,
+    "native_metadata_source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+    "native_metadata_source_tree": "7fda444731acb216d71e1e765083dc3a3655cb67",
+    "tree": "e0cf425b2bf627d78289944335b31826e9a560d8"
+  },
+  "schema": "trnm-pq-source-provider-candidate-v4",
+  "scope_review": {
+    "ci_or_whole_native_success_inferred": false,
+    "historical_declared_paths": 2676,
+    "mandatory_supplemental_paths": 1,
+    "old_v1_v2_v3_rewritten": false
+  },
+  "status": "HOLD",
+  "supplemental_provider_inputs": {
+    "baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+    "baseline_content_map_sha256": "0085ff367b689c9ee39afa2ded97cf2f5c751d43041afac47aa03dcff330f476",
+    "baseline_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+    "candidate_content_map_sha256": "c90d87fd489b59c0fc89aa96e0ac631bc0c6a7cdafde2ce873732c720a821978",
+    "inputs": {
+      "trillionnium/crates/trnm-protocol/Cargo.toml": {
+        "baseline": {
+          "bytes": 684,
+          "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+          "mode": "100644",
+          "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+        },
+        "candidate": {
+          "bytes": 684,
+          "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+          "mode": "100644",
+          "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+        },
+        "reason": "Actual direct provider manifest absent from the unchanged historical 2676 domain; mandatory independent supplemental V1 coverage."
+      }
+    },
+    "schema": "trnm-pq-provider-supplemental-inputs-v1"
+  },
+  "upstream_archive": "evidence/system-audit-20261210-6e512/provider-v3-source395-v1/ml-dsa-0.1.3.crate"
+}

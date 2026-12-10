@@ -1,0 +1,15 @@
+{
+  "record": {
+    "strict_pack_check_exit_code": 128,
+    "stderr_sha256": "3b6ff9f31a94e871339112c1e1569bcb69c54240445f2c03b03b1ebbd29f59a3",
+    "observed_missing_object": "a644a95db1ae359d0d62e36df0fdb6249cdda946",
+    "actual_current_tree_entries": [
+      "100644 blob a644a95db1ae359d0d62e36df0fdb6249cdda946\tscripts/ci/run_pon_budget_controls.py"
+    ],
+    "actual_cat_file_exit_code": 128,
+    "actual_cat_file_stderr": "fatal: git cat-file: could not get object info\n",
+    "does_not_change_v4_full_scope_result": true,
+    "whole_repository_object_closure_certified": false
+  },
+  "correction": "The initial wrapper retained nonzero/error bytes but did not persist the numeric Git exit code. Its derived 128 value must not be treated as the original numeric observation."
+}

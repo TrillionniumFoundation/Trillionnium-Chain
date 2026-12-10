@@ -1,0 +1,7 @@
+{
+  "original_diff_sha256": "b2a69411c6203246cbad3a91f44b945d05089c86b61fc91133ceca5fe07209d8",
+  "original_diff_bytes": 9754,
+  "reason": "Preserve exact ordinary unified-diff context lines in gzip; their single-space blank context lines trip Git whitespace checks when added as raw evidence. No reader/test/source assertion was edited.",
+  "original_git_diff_check_exit_code": 2,
+  "source_diff_reencoded": false
+}
