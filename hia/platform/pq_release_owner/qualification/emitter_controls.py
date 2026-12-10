@@ -1,26 +1,15 @@
 """Ordinary native emitter ABI observations, including atomic refusal."""
 from pathlib import Path
 import ctypes as C
-import fcntl
 import hashlib
 import json
-import os
+from hia.platform.qualification_images import load_image
 
 def run(build, output):
     build, out = Path(build), Path(output)
     out.mkdir(mode=0o700)
     raw = (build / "release-owned-emitter.so").read_bytes()
-    descriptor = os.memfd_create("release-emitter-controls", os.MFD_ALLOW_SEALING)
-    try:
-        at = 0
-        while at < len(raw):
-            count = os.write(descriptor, raw[at:])
-            assert count > 0
-            at += count
-        fcntl.fcntl(descriptor, getattr(fcntl, "F_ADD_SEALS", 1033), 15)
-        library = C.CDLL("/proc/self/fd/" + str(descriptor))
-    finally:
-        os.close(descriptor)
+    library = load_image(raw, "release-emitter-controls")
     function = library.f0
     function.argtypes = [C.c_void_p, C.c_uint64] * 3
     function.restype = C.c_uint64

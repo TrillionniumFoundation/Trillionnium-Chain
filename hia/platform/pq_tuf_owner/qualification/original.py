@@ -41,7 +41,7 @@ def run(base,output,corpus):
         return (stage/"stdout.raw").read_bytes()
     sources={};artifacts={};inputs={}
     try:
-        command("preflight",["bash","scripts/project-preflight.sh"],30)
+        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
         proof=json.loads((base/"report.json").read_text())
         assert proof["status"]=="PASS" and proof["source_after"]=="PASS"
         assert proof["original_production_bytes_preserved"] is True

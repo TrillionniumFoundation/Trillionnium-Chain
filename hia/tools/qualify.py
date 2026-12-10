@@ -22,7 +22,7 @@ from weakref import WeakKeyDictionary
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from hia.tools.component_partition import (
-    PQ_ROOT_RECEIVERS, SQLITE_COLD_NODE_SHARDS, PLANS, SPLIT_GROUPS,
+    PQ_ROTATION_RECEIVERS, SQLITE_COLD_NODE_SHARDS, PLANS, SPLIT_GROUPS,
     ObservedResult, lineage, record_completion, select_suite, source_bound_plan,
 )
 RUST_ORACLES = ("TRNM_HIA_RUST_REFERENCE", "TRNM_HIA_RUST_PROTOCOL_REFERENCE",
@@ -32,7 +32,7 @@ ML_DSA_ORACLE = "TRNM_HIA_RUST_ML_DSA_REFERENCE"
 
 
 def rust_oracle_names(group):
-    if group not in (*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS, *PQ_ROOT_RECEIVERS, "all"):
+    if group not in (*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS, *PQ_ROTATION_RECEIVERS, "all"):
         raise ValueError("Unknown component shard")
     return (*RUST_ORACLES, ML_DSA_ORACLE) if group in ("ml-dsa", "all") else RUST_ORACLES
 
@@ -107,6 +107,11 @@ def sources():
         paths += sorted(directory.rglob("*includes.json"))
         paths += sorted(directory.rglob("*.S"))
         paths += sorted(directory.rglob("README.md"))
+    # These public ABI, export and assembly inputs are part of the complete new
+    # owners even though they do not use the generic source filename patterns.
+    paths += [ROOT / "hia/platform/pq_release_rotation" / name for name in (
+        "owned.map", "owned_exports.json", "rotation_linux_x64.inc",
+        "source-pins.json", "pq_release_rotation.h")]
     paths += [ROOT / "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h"]
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
@@ -815,7 +820,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--require-rust-oracle", action="store_true")
     parser.add_argument("--shard", choices=(*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS,
-                                          *PQ_ROOT_RECEIVERS, "all"), default="all")
+                                          *PQ_ROTATION_RECEIVERS, "all"), default="all")
     parser.add_argument("--partition-plan", choices=PLANS)
     args = parser.parse_args()
     if sys.flags.optimize or os.environ.get("PYTHONOPTIMIZE") not in (None, "", "0"):

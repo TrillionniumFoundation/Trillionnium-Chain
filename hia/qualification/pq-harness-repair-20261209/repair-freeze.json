@@ -1,0 +1,30 @@
+{
+  "regression_report": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_qualification_images"
+    ],
+    "exit_code": 0,
+    "seconds": 5.238578196000162,
+    "status": "PASS",
+    "timeout_seconds": 120
+  },
+  "repair_source_bytes": 118431,
+  "repair_sources": 15,
+  "review_archive": {
+    "bytes": 738971,
+    "sha256": "ef3c86d0dbfe001842e459543eba308b604bde2e72c76d594dc4dbd597e04e2d"
+  },
+  "root_stages_commits_and_pushes": true,
+  "rotation_inherited_manifest_sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d",
+  "rotation_inherited_sources": 300,
+  "source_overlay": {
+    "bytes": 30954,
+    "sha256": "e5152660a893843c5c64c3c839546dcacca37e615e92c375874d49acd6766d6b"
+  },
+  "status": "FROZEN"
+}

@@ -1,6 +1,7 @@
 """Source-bound semantic and evidence contract for the normal TUF public owner."""
 from pathlib import Path
 import hashlib,json
+from hia.platform.qualification_preflight import require_audit
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 PINS={
@@ -28,6 +29,7 @@ DEPENDENCIES=(
 "hia/platform/execution_state/build.py","hia/platform/execution_state/value.hepta",
 "hia/platform/model_state_owner/authoring/structured_ssa.py",
 "hia/tests/test_pq_tuf_owner.py",
+"hia/platform/qualification_images.py","hia/platform/qualification_preflight.py",
 "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
 "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tuf.rs",
 "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs",
@@ -69,11 +71,16 @@ def validate(directory,*,current_source=True):
     require(proof["status"]=="PASS" and proof["schema"]=="trnm.pq-tuf-sameprocess-owner-qualification.v1","Incomplete owner qualification")
     require(proof["limits"]==LIMITS and proof["open_scope"]==OPEN,"Scope or limits changed")
     before=json.loads((out/"source-before.json").read_text())
+    for name in ("hia/platform/qualification_images.py","hia/platform/qualification_preflight.py"):
+        require(name in before,"Mandatory qualification helper source omitted: "+name)
     require(before==proof["source_inputs"]==proof["source_after"],"Qualification source graph changed")
     if current_source:
         require_source_pins();require(sources()==before,"Current source differs")
     for name,value in before.items():require_identity(out/"source"/name,value)
     for name,value in proof["retained_files"].items():require_identity(out/name,value)
+    require_audit(out/"preflight")
+    require_audit(out/"normal-controls",prefix="preflight.")
+    require_audit(out/"original-public/preflight")
     build=json.loads((out/"native/build.json").read_text())
     require(build["status"]=="PASS" and build["source_before"]==build["source_after"],"Native build incomplete")
     from hia.platform.pq_tuf_owner.build import require_pq_receipt

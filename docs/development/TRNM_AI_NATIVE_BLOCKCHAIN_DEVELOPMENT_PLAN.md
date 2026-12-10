@@ -1,3 +1,52 @@
+## 2026-12-09 — 原生根轮换／恢复闭合与三个既有 PQ owner 完整复跑
+
+[原生 rotation owner](../../hia/platform/pq_release_rotation/README.md)完成原公开
+`rotate_root` 与 `recover_pinned`：新旧离线 signer 集预检后才进行实际原生验签，
+退役 key ID 不能重新进入，保留旧 root 过期时的原轮换语义，成功轮换按原次序失效
+current 授权。恢复先验证独立 initial root pin，再重放调用者借入的 journal，最后
+验证另行提供的 checkpoint。authority 拥有退役 ID 和 accepted-event counter，
+没有宣称拥有 8192 项持久化 journal。
+
+[最终完整资格](../../hia/qualification/pq-release-rotation-20261209/README.md)在 ROG
+通过四个方法，399.653 秒，300 项源码前后不变。8266 条实际原始／原生观察包含
+56 次根轮换成功、8145 次 release 接受、54 次拒绝、9 次 current 检查与 13 次恢复
+尝试，其中 4 次恢复成功；8278 次真实签名、4201 个实际 key 自然达到 4096 个退役
+ID 和 8192 个事件。原 release 67 测试实际执行；独立 fresh crypto 前提的 343
+测试、2 doctests、fmt 与 strict Clippy 也全部通过。并行阶段不能相加冒充总时长。
+12 个普通控制组、48 次完整状态原子拒绝、32 个并发 authority、10 emitter 控制及
+41 source/comparison 控制通过；独立复核实际重跑全部 36 个 proof mutants，
+55.970377 秒，基准证据不变。
+
+固定 DSO 为 1104552 字节、109 exports，四层构建／九个 units／31 个 compiler
+invocations／38 个 stages 均纳入 reader；系统 loader 和 libc 分配／复制／释放
+依赖明确保留。完整正面 payload 为 2705 文件、1631408423 字节，另有完整报告；
+提交的紧凑证据准确列出远端完整 proof，不将子集声称为全部可离线验证的原始文件。
+
+[共同资格脚手架修复与完整复跑](../../hia/qualification/pq-harness-repair-20261209/README.md)
+闭合旧 `9c310a5` 组合运行暴露的真实缺陷：897.471 秒失败，没有超时；只读 detached
+资格错误调用 `--dev`，以及 `/proc/self/fd/N` 复用导致 loader 在新 fd 哈希正确时
+仍返回旧 image。现在使用现有 `--audit` 并验证完整原始结果，开发分支限制不变；
+loader 保留 sealed fd／library 并采用实际 PID 路径，原 native object 不变。
+三项回归实际进行 60 次装载、180 次 ABI 调用，覆盖混合／倒序／重复／8 线程，
+8 个漏 helper 和 9 个重封 audit 伪造均拒绝；还原旧路径会重新触发实际返回码错误。
+
+修复后 initial／transition 在同一个 Python 进程完整执行 8 方法，572.703 秒；
+TUF 完整 4 方法，98.890 秒。分别得到 143／8309／206 条原始／原生对照，237／
+272／53 项源快照全部逐字一致，三个完整 current-source readers 均 PASS。其原
+public suites 是新执行；343+2 crypto 前提只在严格源码／provider／target 复核后
+复用，不冒充又一次执行。首次缺历史对象的 setup 失败与旧七阶段失败全部保留。
+
+[CI 新增强制 rotation 分组](../../hia/qualification/pq-rotation-ci-partition-20261209/README.md)，
+总组数 36；原 78 个 PQ／RootV3 方法及其余分配不变，新增四方法完整进入新组。
+100 项结构／控制测试 167.698 秒通过，workflow 489375 字节，原 490000 上限与
+20 分钟各 job 限制不变。早期 298-source 结构快照与最终 300-source runtime proof
+分别保留；三项共同 helper 回归进入既有 general-b。hosted 全 workflow 仍需实际资格。
+
+精确登记 537 kernels、169 foundations、945 HIA 源文件。下一步继续完整
+accept_bundle 回调组合、Worker Command spawn／wait／deadline 组合与 Node 接入；
+持久化、分配／unwind 等价、constant-time、跨目标与全 CI 门禁仍待完成。九项全项目
+门仍 OPEN，26 原包全部保留、0 退役。本文件继续作为唯一开发计划。
+
 ## 2026-12-09 — 原生 Worker 进程级并发安装与完整证据复核
 
 [共享安装 owner](../../hia/platform/worker_subreaper_shared/README.md)保留原 Rust 1.95

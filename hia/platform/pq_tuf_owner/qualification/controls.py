@@ -38,7 +38,7 @@ def run(image,image_sha256,output):
         assert p.returncode==0,name
         return receipt
     try:
-        command("preflight",["bash","scripts/project-preflight.sh"],30)
+        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
         normal=tape({"a":[1,True,None],"z":"immutable λ"})
         raw=buffer(normal);v=owned(tuf,"value_from_jvt1",raw,len(normal),kind=1)
         assert bytes(raw)==normal

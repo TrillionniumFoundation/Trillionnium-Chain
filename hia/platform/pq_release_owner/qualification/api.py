@@ -1,6 +1,7 @@
 """Qualification-only declarations for ordinary public native C calls."""
 from pathlib import Path
-import ctypes as C,fcntl,hashlib,os
+import ctypes as C,hashlib
+from hia.platform.qualification_images import load_image
 P=C.c_void_p;U=C.c_uint64
 class Result(C.Structure):_fields_=[("status",U),("value",P)]
 class View(C.Structure):_fields_=[("data",P),("size",U)]
@@ -21,14 +22,7 @@ def data(view):
  return C.string_at(view.data,view.size) if view.size else b""
 def load(path,sha):
  raw=Path(path).read_bytes();assert hashlib.sha256(raw).hexdigest()==sha
- fd=os.memfd_create("pq-release-initial-owner",os.MFD_ALLOW_SEALING)
- try:
-  at=0
-  while at<len(raw):
-   n=os.write(fd,raw[at:]);assert n>0;at+=n
-  fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
-  library=C.CDLL("/proc/self/fd/"+str(fd))
- finally:os.close(fd)
+ library=load_image(raw,"pq-release-initial-owner")
  tables=[]
  for prefix,signatures in (("trnm_pq_",PQ),("trnm_pq_release_",RELEASE)):
   functions={}

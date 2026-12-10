@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "bash",
+    "scripts/project-preflight.sh",
+    "--audit"
+  ],
+  "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+  "exit_code": 0,
+  "label": "preflight",
+  "seconds": 0.06398806697688997,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 169,
+    "sha256": "e8df8696d82ebe35f91cf2e5de6ef4840081129fb871698f6c2d6d34a334ef8e"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30
+}

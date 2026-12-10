@@ -106,6 +106,7 @@ def validate(directory, *, current_source=True):
             "Incomplete transition qualification")
     require(proof["limits"] == LIMITS and proof["open_scope"] == OPEN, "Transition scope/limits changed")
     before = json.loads((out / "source-before.json").read_text())
+    initial.require_qualification_sources(before)
     require(before == proof["source_inputs"] == proof["source_after"], "Source closure changed")
     if current_source:
         require_source_pins()

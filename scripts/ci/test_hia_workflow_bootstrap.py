@@ -27,6 +27,7 @@ STATE_RUST_PREP = "scripts/ci/build_original_rust_state_policies.sh"
 CORE_RUST_PREP_JOBS = {
     "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
     "native-components-pq-tuf", "native-components-pq-release", "native-components-root-v3",
+    "native-components-pq-release-rotation",
 }
 STATE_RUST_PREP_JOBS = {"native-components-state-root", "native-components-research"}
 ORIGINAL_RUST_PREP_JOBS = {
@@ -67,6 +68,7 @@ TYPED_STAGES = ("native", "produce", "cold", "bounds")
 SOURCE_BIND_JOBS = ORIGINAL_RUST_PREP_JOBS | {
     "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
     "native-components-pq-tuf", "native-components-pq-release", "native-components-root-v3",
+    "native-components-pq-release-rotation",
     "native-components-state-root", "native-components-research", "native-platform",
     "native-host", "native-executor", "native-transport", "native-node-delta",
     "native-response", "native-node-settings",
@@ -132,6 +134,7 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-components-ml-dsa",
     "native-components-pq-tuf",
     "native-components-pq-release",
+    "native-components-pq-release-rotation",
     "native-components-root-v3",
     "native-components-state-root",
     "native-components-research",
@@ -320,7 +323,7 @@ class BootstrapGuards(unittest.TestCase):
         from hia.tools import component_partition as part
         jobs = self._workflow_jobs(text)
         markers = [line for line in text.splitlines() if line.startswith(part.PLAN_TRACKED_PREFIX)]
-        self.assertEqual(markers, [part.PQ_ROOT_TRACKED_LINE])
+        self.assertEqual(markers, [part.PQ_ROTATION_TRACKED_LINE])
         common = ["Checkout exact chain candidate and archive history",
                   "Checkout the pinned HIA compiler source", "Bind exact source and finite migration scope",
                   "Bootstrap and self-reproduce the native HIA compiler", "Compile the original Rust reference policies",
@@ -330,6 +333,7 @@ class BootstrapGuards(unittest.TestCase):
             "pq-tuf": ["Retain complete original and native TUF message observations",
                        "Retain complete native TUF public owner observations"],
             "pq-release": ["Retain complete native release initial owner observations"],
+            "pq-release-rotation": ["Retain complete native release rotation and recovery observations"],
             "root-v3": ["Retain complete RootV3 owner observations", "Retain complete RootState bootstrap observations",
                         "Retain complete RootState Normal observations", "Retain complete RootState Revoke observations",
                         "Retain complete RootState successor-policy observations"],
@@ -377,7 +381,7 @@ class BootstrapGuards(unittest.TestCase):
                 self.assertIn("        if: always()\n", steps[step])
                 self.assertIn("          if-no-files-found: error\n", steps[step])
                 self.assertIn("${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", steps[step])
-            if group in ("pq-tuf", "pq-release"):
+            if group in ("pq-tuf", "pq-release", "pq-release-rotation"):
                 self.assertIn("            ${{ runner.temp }}/hia-pq-original/\n", steps[tail[-1]])
                 self.assertIn("            !${{ runner.temp }}/hia-pq-original/full-original/target/**\n", steps[tail[-1]])
                 self.assertNotIn("hia-ml-dsa/qualification/original", body)
@@ -386,14 +390,29 @@ class BootstrapGuards(unittest.TestCase):
                 for owner in ("OWNER", "TRANSITION"):
                     self.assertIn("HIA_PQ_RELEASE_" + owner + "_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original\n", steps[execute])
                     self.assertIn("HIA_PQ_RELEASE_" + owner + "_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target\n", steps[execute])
+            if group == "pq-release-rotation":
+                environment = dict(re.findall(r"(?m)^          ([A-Z_]+): (.+)$", steps[execute]))
+                self.assertEqual(environment, {
+                    "HIA_PQ_RELEASE_ROTATION_EVIDENCE": "${{ runner.temp }}/hia-pq-release-rotation",
+                    "HIA_PQ_RELEASE_ROTATION_FULL_ORIGINAL": "${{ runner.temp }}/hia-pq-original/full-original",
+                    "HIA_PQ_RELEASE_ROTATION_ORIGINAL_REPOSITORY": "${{ github.workspace }}/chain",
+                    "HIA_PQ_RELEASE_ROTATION_ORIGINAL_TARGET": "${{ runner.temp }}/hia-pq-original/full-original/target",
+                    "HIA_PQ_RELEASE_PROVIDER_ENV": "${{ runner.temp }}/hia-pq-original/provider.env",
+                })
+                self.assertIn('export HIA_PQ_RELEASE_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"', steps[execute])
+                paths = steps[uploads[0]].split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+                self.assertEqual([line.strip() for line in paths.splitlines()], [
+                    "${{ runner.temp }}/hia-pq-release-rotation/",
+                    "!${{ runner.temp }}/hia-pq-release-rotation/full-original/target/**",
+                ])
         reader = jobs["native-components-readback"]
         self.assertIn("    if: ${{ always() }}\n", reader)
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.PQ_ROOT_GROUPS}
+                    for group in part.PQ_ROTATION_GROUPS}
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
-        self.assertEqual(len(needs), 35)
+        self.assertEqual(len(needs), 36)
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(reader.count("--partition-plan " + part.PQ_ROOT_PLAN + " "), 1)
+        self.assertEqual(reader.count("--partition-plan " + part.PQ_ROTATION_PLAN + " "), 1)
         for group, name in expected.items():
             variable = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
             self.assertEqual(reader.count(variable + ": ${{ needs." + name + ".result }}"), 1)
@@ -410,7 +429,7 @@ class BootstrapGuards(unittest.TestCase):
         self._assert_pq_receiver_workflow(baseline)
         jobs = self._workflow_jobs(baseline)
         mutants = []
-        for group in ("pq-tuf", "pq-release", "root-v3"):
+        for group in ("pq-tuf", "pq-release", "root-v3", "pq-release-rotation"):
             body = jobs["native-components-" + group]
             mutants.append((group + "-missing-job", baseline.replace(body, "", 1)))
             for label, old, new in (
@@ -438,8 +457,21 @@ class BootstrapGuards(unittest.TestCase):
             ):
                 self.assertIn(old, reader)
                 mutants.append((group + "-" + label, baseline.replace(reader, reader.replace(old, new, 1), 1)))
-        mutants.append(("historical-source-plan", baseline.replace("# HIA component coverage plan: split-pq-root-margin-v1",
-                                                                   "# HIA component coverage plan: split-sqlite-node-cold-margin-v1", 1)))
+        rotation = jobs["native-components-pq-release-rotation"]
+        for label, old, new in (
+            ("wrong-original-checkout", "HIA_PQ_RELEASE_ROTATION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain",
+             "HIA_PQ_RELEASE_ROTATION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/other"),
+            ("wrong-original-target", "HIA_PQ_RELEASE_ROTATION_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target",
+             "HIA_PQ_RELEASE_ROTATION_ORIGINAL_TARGET: ${{ runner.temp }}/old-target"),
+            ("wrong-full-original", "HIA_PQ_RELEASE_ROTATION_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original",
+             "HIA_PQ_RELEASE_ROTATION_FULL_ORIGINAL: ${{ runner.temp }}/old-proof"),
+            ("omitted-native-evidence", "!${{ runner.temp }}/hia-pq-release-rotation/full-original/target/**",
+             "!${{ runner.temp }}/hia-pq-release-rotation/native/**"),
+        ):
+            self.assertIn(old, rotation)
+            mutants.append((label, baseline.replace(rotation, rotation.replace(old, new, 1), 1)))
+        mutants.append(("historical-source-plan", baseline.replace("# HIA component coverage plan: split-pq-release-rotation-margin-v1",
+                                                                   "# HIA component coverage plan: split-pq-root-margin-v1", 1)))
         mutants.append(("changed-private-ml-gate", baseline.replace("qualify_ml_dsa.py run", "qualify_ml_dsa.py readback", 1)))
         for name, changed in mutants:
             with self.subTest(mutation=name), self.assertRaises(AssertionError):

@@ -9390,7 +9390,7 @@
       "id": "platform/pq-tuf-sameprocess-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Ordinary Linux x86-64 C ABI extends the native PQ owner with actual HIA Value normalization, TUF OLPC/SHA-512 signing messages, ML-DSA-65 signing/self-verification and verification. Sixteen TUF interfaces preserve borrowed Value identity and add explicit independent cloned-Value ownership only after real verification. Complete original public methods compare 206 cases, 139 byte-identical signatures and 294 borrowed plus 294 owned verification variants; 31 normal controls, ten actual native-emitter controls and sixteen source/evidence refusals remain mandatory. The fixed 1269792-byte shared image has 71 exports including 55 retained PQ interfaces and explicitly uses libc allocation/copy/free and the system loader. Whole original crypto 343 tests/two doctests, strict Clippy, formatting, actual locked graph and original TUF library/eight integration tests remain required; exact-source prerequisite reuse never claims a new execution. Provider-owned key construction, TUF client/threshold/rotation/freshness, allocation-failure equivalence, constant-time/whole-process erasure, Node integration and retirement remain incomplete. Actual public-reference rlibs are bound to successful Cargo output, metadata, Cargo.lock, package, target, features and the original per-crate profiles. All 235 original TUF library tests remain mandatory. Crypto strict Clippy directly invokes the selected cargo-clippy with matching CARGO and driver plus before/after tool identities; the public caller's denied rustc warnings are recorded separately.",
+      "scope": "Ordinary Linux x86-64 C ABI extends the native PQ owner with actual HIA Value normalization, TUF OLPC/SHA-512 signing messages, ML-DSA-65 signing/self-verification and verification. Sixteen TUF interfaces preserve borrowed Value identity and add explicit independent cloned-Value ownership only after real verification. Complete original public methods compare 206 cases, 139 byte-identical signatures and 294 borrowed plus 294 owned verification variants; 31 normal controls, ten actual native-emitter controls and sixteen source/evidence refusals remain mandatory. The fixed 1269792-byte shared image has 71 exports including 55 retained PQ interfaces and explicitly uses libc allocation/copy/free and the system loader. Whole original crypto 343 tests/two doctests, strict Clippy, formatting, actual locked graph and original TUF library/eight integration tests remain required; exact-source prerequisite reuse never claims a new execution. Provider-owned key construction, TUF client/threshold/rotation/freshness, allocation-failure equivalence, constant-time/whole-process erasure, Node integration and retirement remain incomplete. Actual public-reference rlibs are bound to successful Cargo output, metadata, Cargo.lock, package, target, features and the original per-crate profiles. All 235 original TUF library tests remain mandatory. Crypto strict Clippy directly invokes the selected cargo-clippy with matching CARGO and driver plus before/after tool identities; the public caller's denied rustc warnings are recorded separately. Qualification-only shared image loading uses sealed retained descriptors and an actual-PID pathname to prevent legacy dlopen alias reuse; read-only detached preflights require the original --audit command/results, and three mandatory regressions cover real mixed/reverse/concurrent images, omitted helper sources and resealed preflight refusals. Native image semantics are unchanged by these harness repairs.",
       "sources": [
         "hia/platform/pq_tuf_owner/value.hepta",
         "hia/platform/pq_tuf_owner/owned_emitter.hepta"
@@ -9406,14 +9406,17 @@
         "hia/tests/test_pq_tuf_owner.py",
         "hia/tools/ml_dsa_original.py",
         "hia/tools/qualify_ml_dsa.py",
-        "hia/tests/test_ml_dsa_qualification.py"
+        "hia/tests/test_ml_dsa_qualification.py",
+        "hia/platform/qualification_images.py",
+        "hia/platform/qualification_preflight.py",
+        "hia/tests/test_qualification_images.py"
       ]
     },
     {
       "id": "platform/pq-release-initial-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Ordinary Linux x86-64 SysV owner implements the complete original PqReleaseRootV1 signing_message/digest, PqInitialRootKeyMaterialV1 prepare_pinned/matches_root and fresh PqReleaseAuthorityV1 bootstrap_pinned/bootstrap_pinned_with_material with initial read-only queries. Original header, role, key, pin, generation, expiry and cross-role error order is retained; actual native PQ verifiers prepare every key. Each authority owns its root and fresh initialization checkpoint/time, sharing only immutable key material. The fixed 1079968-byte shared image exposes 75 interfaces including 55 unchanged PQ interfaces and uses libc allocation/copy/free and the system loader. Four complete qualification methods compare 143 original/native cases and six public observation fields, nine independent error-order controls and 80 actual public keys; 14 normal C/C++/concurrency/lifetime groups, ten native emitter controls and 21 source/evidence refusals are required. Original crypto 343/two-doctest prerequisite and complete fresh release 67/zero-doctest tests, actual locked Cargo graph, unchanged crate-specific profiles, source fences, crate and observer strict Clippy and formatting remain mandatory. Exact-source crypto prerequisite reuse is recorded separately from fresh release build/test and observer execution. This owns one new HIA emitter source; existing PQ and hash bodies remain dependencies. Release acceptance, root rotation, recovery, current authorization after events, durable authority, allocation-failure equivalence, constant-time, Node integration, activation and retirement remain incomplete.",
+      "scope": "Ordinary Linux x86-64 SysV owner implements the complete original PqReleaseRootV1 signing_message/digest, PqInitialRootKeyMaterialV1 prepare_pinned/matches_root and fresh PqReleaseAuthorityV1 bootstrap_pinned/bootstrap_pinned_with_material with initial read-only queries. Original header, role, key, pin, generation, expiry and cross-role error order is retained; actual native PQ verifiers prepare every key. Each authority owns its root and fresh initialization checkpoint/time, sharing only immutable key material. The fixed 1079968-byte shared image exposes 75 interfaces including 55 unchanged PQ interfaces and uses libc allocation/copy/free and the system loader. Four complete qualification methods compare 143 original/native cases and six public observation fields, nine independent error-order controls and 80 actual public keys; 14 normal C/C++/concurrency/lifetime groups, ten native emitter controls and 21 source/evidence refusals are required. Original crypto 343/two-doctest prerequisite and complete fresh release 67/zero-doctest tests, actual locked Cargo graph, unchanged crate-specific profiles, source fences, crate and observer strict Clippy and formatting remain mandatory. Exact-source crypto prerequisite reuse is recorded separately from fresh release build/test and observer execution. This owns one new HIA emitter source; existing PQ and hash bodies remain dependencies. Release acceptance, root rotation, recovery, current authorization after events, durable authority, allocation-failure equivalence, constant-time, Node integration, activation and retirement remain incomplete. Qualification-only shared image loading uses sealed retained descriptors and an actual-PID pathname to prevent legacy dlopen alias reuse; read-only detached preflights require the original --audit command/results, and three mandatory regressions cover real mixed/reverse/concurrent images, omitted helper sources and resealed preflight refusals. Native image semantics are unchanged by these harness repairs.",
       "sources": [
         "hia/platform/pq_release_owner/owned_emitter.hepta"
       ],
@@ -9425,7 +9428,10 @@
         "hia/platform/pq_release_owner/qualification/controls.py",
         "hia/platform/pq_release_owner/qualification/emitter_controls.py",
         "hia/platform/pq_release_owner/rust_reference.rs",
-        "hia/tests/test_pq_release_owner.py"
+        "hia/tests/test_pq_release_owner.py",
+        "hia/platform/qualification_images.py",
+        "hia/platform/qualification_preflight.py",
+        "hia/tests/test_qualification_images.py"
       ]
     },
     {
@@ -9449,7 +9455,7 @@
       "id": "platform/pq-release-transition-owner",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Ordinary Linux x86-64 C ABI owns a continuous release authority from actual independently pinned root bootstrap through the complete original public accept and check_current paths. Actual native PQ verification, complete signer preflight, every supplied signature equation, exact rollback/manifest/time/version/checkpoint order, current publication, 4096-entry history and 8192-event limits are retained. Returned refusals leave the full authority allocation unchanged and successful result owners survive release of all input owners. The unchanged original release public methods must compare 8309 naturally constructed observations including 8205 accepted and 82 refused transitions,18 current checks,4096 unique history entries and4096 further renewals. All67 original release tests,343 crypto tests,two crypto doctests,unchanged profiles/locked graph,source-bound dependency provenance,ordinary C/C++/concurrency/lifetime controls,actual native emitter controls and independent mandatory retained-evidence refusal checks remain required. The fixed1089976-byte shared image has94 exports and uses the system loader/libc allocation-copy-free; existing native PQ and initial root objects remain unchanged. Root rotation,recovery,accept_bundle callback composition,durable publication,allocation-failure equivalence,constant-time,Node integration,activation and retirement remain incomplete.",
+      "scope": "Ordinary Linux x86-64 C ABI owns a continuous release authority from actual independently pinned root bootstrap through the complete original public accept and check_current paths. Actual native PQ verification, complete signer preflight, every supplied signature equation, exact rollback/manifest/time/version/checkpoint order, current publication, 4096-entry history and 8192-event limits are retained. Returned refusals leave the full authority allocation unchanged and successful result owners survive release of all input owners. The unchanged original release public methods must compare 8309 naturally constructed observations including 8205 accepted and 82 refused transitions,18 current checks,4096 unique history entries and4096 further renewals. All67 original release tests,343 crypto tests,two crypto doctests,unchanged profiles/locked graph,source-bound dependency provenance,ordinary C/C++/concurrency/lifetime controls,actual native emitter controls and independent mandatory retained-evidence refusal checks remain required. The fixed1089976-byte shared image has94 exports and uses the system loader/libc allocation-copy-free; existing native PQ and initial root objects remain unchanged. Root rotation,recovery,accept_bundle callback composition,durable publication,allocation-failure equivalence,constant-time,Node integration,activation and retirement remain incomplete. Qualification-only shared image loading uses sealed retained descriptors and an actual-PID pathname to prevent legacy dlopen alias reuse; read-only detached preflights require the original --audit command/results, and three mandatory regressions cover real mixed/reverse/concurrent images, omitted helper sources and resealed preflight refusals. Native image semantics are unchanged by these harness repairs.",
       "sources": [
         "hia/platform/pq_release_transition/owned_emitter.hepta"
       ],
@@ -9464,7 +9470,10 @@
         "hia/platform/pq_release_transition/qualification/readback_controls.py",
         "hia/platform/pq_release_transition/rust_reference.rs",
         "hia/tests/test_pq_release_transition.py",
-        "hia/platform/pq_release_transition/qualification/native_readback.py"
+        "hia/platform/pq_release_transition/qualification/native_readback.py",
+        "hia/platform/qualification_images.py",
+        "hia/platform/qualification_preflight.py",
+        "hia/tests/test_qualification_images.py"
       ]
     },
     {
@@ -9484,6 +9493,39 @@
         "hia/platform/worker_pipe_drain/verification.py",
         "hia/platform/worker_pipe_drain/rust_reference.rs",
         "hia/tests/test_worker_pipe_drain.py"
+      ]
+    },
+    {
+      "id": "platform/pq-release-rotation-owner",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary Linux x86-64 C ABI owns the complete original rotate_root and recover_pinned paths, extending the unchanged native initial-root and release-transition owners. Old and successor offline signer preflight precede actual native PQ verification, expired old roots retain original rotation semantics, retired keys cannot re-enter and current authorization is invalidated at the original point. Naturally constructed transitions reach4096 retired key IDs and8192 accepted events; the owner retains retired IDs and the accepted-event counter, while recovery borrows the caller journal. Recovery independently authenticates the initial root pin before replay and verifies the separately supplied final checkpoint. Complete qualification requires8266 naturally constructed original/native observations with56 successful rotations,8145 accepted releases,54 refusals,13 recovery attempts and9 current checks, plus67 original release tests,343 original crypto tests,two crypto doctests,unchanged locked graph/profiles,12 ordinary ownership/concurrency groups,10 emitter controls,41 source/comparison controls and the complete strict retained-evidence mutation roster. The fixed1104552-byte shared image has109 combined exports, including15 new functions, and explicitly uses the system loader and libc allocation/copy/free. Accepted-bundle callback composition,durable authority,allocation-failure equivalence,constant-time qualification,Node integration,cross-target parity,activation and retirement remain open. Qualification-only shared image loading uses sealed retained descriptors and an actual-PID pathname to prevent legacy dlopen alias reuse; read-only detached preflights require the original --audit command/results, and three mandatory regressions cover real mixed/reverse/concurrent images, omitted helper sources and resealed preflight refusals. Native image semantics are unchanged by these harness repairs. The current 300-source owner qualification passed all four methods in 399.653 seconds, including 36 retained-proof mutants; independent current-source readback replayed all 36 and left the baseline unchanged. This establishes the named component boundaries only.",
+      "sources": [
+        "hia/platform/pq_release_rotation/owned_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_release_rotation/authoring/compose_reference.py",
+        "hia/platform/pq_release_rotation/authoring/generate_owner.py",
+        "hia/platform/pq_release_rotation/build.py",
+        "hia/platform/pq_release_rotation/contract.py",
+        "hia/platform/pq_release_rotation/emit_owned.py",
+        "hia/platform/pq_release_rotation/qualification/api.py",
+        "hia/platform/pq_release_rotation/qualification/cases.py",
+        "hia/platform/pq_release_rotation/qualification/consumer.c",
+        "hia/platform/pq_release_rotation/qualification/controls.py",
+        "hia/platform/pq_release_rotation/qualification/emitter_controls.py",
+        "hia/platform/pq_release_rotation/qualification/native_cases.py",
+        "hia/platform/pq_release_rotation/qualification/native_readback.py",
+        "hia/platform/pq_release_rotation/qualification/original.py",
+        "hia/platform/pq_release_rotation/qualification/readback.py",
+        "hia/platform/pq_release_rotation/qualification/readback_controls.py",
+        "hia/platform/pq_release_rotation/qualification/session.py",
+        "hia/platform/pq_release_rotation/qualify.py",
+        "hia/platform/pq_release_rotation/rust_reference.rs",
+        "hia/tests/test_pq_release_rotation.py",
+        "hia/platform/qualification_images.py",
+        "hia/platform/qualification_preflight.py",
+        "hia/tests/test_qualification_images.py"
       ]
     },
     {

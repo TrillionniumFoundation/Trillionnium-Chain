@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_pq_release_rotation"
+  ],
+  "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+  "exit_code": 0,
+  "seconds": 399.83775998902274,
+  "source_after_matches": true,
+  "source_manifest_sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d",
+  "status": "PASS",
+  "stderr": {
+    "bytes": 995,
+    "sha256": "e9cebf6b44b1ab01a9bac094e382bea79e10be770df543aa7497ec82ed29093a"
+  },
+  "stdout": {
+    "bytes": 963,
+    "sha256": "6f5367e3e41fe00e19fa2e068e573dbd85e413e1cbd0f68de82e557a2f26d821"
+  },
+  "timed_out": false,
+  "timeout_seconds": 1200
+}

@@ -1,5 +1,42 @@
 # HIA native implementation
 
+## Native root rotation, pinned recovery and repaired PQ qualification, 2026-12-09
+
+The [rotation owner](platform/pq_release_rotation/README.md) completes the original
+public root-rotation and pinned-recovery paths. Both signer-set preflights precede
+native PQ verification. Retired key IDs cannot return; recovery authenticates the
+independent initial pin, replays the borrowed caller journal and checks the final
+checkpoint. The owner retains retired IDs and an event counter, with the original
+4,096-key and 8,192-event limits exercised by real signed operations.
+
+[The final four-method qualification](qualification/pq-release-rotation-20261209/README.md)
+passes in 399.653 seconds with 8,266 original/native observations and all 300
+source inputs unchanged. Independent replay validates all 36 retained-proof
+mutants. The fixed 1,104,552-byte image has 109 exports; the system loader and
+libc allocation/copy/free remain explicit dependencies.
+
+[The shared-harness repair](qualification/pq-harness-repair-20261209/README.md)
+also closes the actual detached-preflight and dynamic-loader cache-alias defects
+found in the old combined run. Fresh complete initial/transition modules pass
+all eight methods in the same Python process in 572.703 seconds; TUF passes all
+four in 98.890 seconds. Their 143, 8,309 and 206 original/native observations and
+237/272/53 source maps are retained. The original 343-test/two-doctest crypto
+prerequisite is strictly source/provider/target-validated reuse for these three
+reruns; rotation separately has a fresh original prerequisite. Old failures are
+preserved, not relabelled.
+
+[The mandatory CI partition](qualification/pq-rotation-ci-partition-20261209/README.md)
+now has 36 groups. All previous assignments and 78 PQ/RootV3 methods remain;
+the four rotation methods form the new group. One hundred orchestration controls
+pass, and the workflow is 489,375 bytes under the unchanged 490,000-byte cap.
+All original job deadlines remain unchanged. Whole hosted execution remains open.
+
+Registration is **537 kernels, 169 foundations and 945 HIA files**. Complete
+bundle callback composition, durable authority storage, allocation/unwind and
+constant-time qualification, Worker command/deadline composition, cross-target
+support and Node integration remain active work. All nine whole-project gates
+remain open; all 26 original packages remain retained and none is retired.
+
 ## Callable native Worker installation, 2026-12-09
 
 The [shared installation owner](platform/worker_subreaper_shared/README.md)

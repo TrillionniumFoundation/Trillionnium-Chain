@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/hia/platform/pq_release_rotation/qualification/native_cases.py",
+    "--image",
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/native/pq-release-rotation.so",
+    "--corpus",
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/fixtures/corpus.jsonl",
+    "--output",
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/native-public"
+  ],
+  "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+  "exit_code": 0,
+  "label": "native-public-command",
+  "seconds": 107.41822816198692,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 179,
+    "sha256": "568b182d00a3c9e142596f4e8957cac4ea8de187af508a379a986c0ea4ccf5b8"
+  },
+  "timed_out": false,
+  "timeout_seconds": 240
+}

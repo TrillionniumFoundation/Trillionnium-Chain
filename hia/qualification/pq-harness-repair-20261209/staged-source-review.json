@@ -1,0 +1,64 @@
+{
+  "all_hia_source_files": 945,
+  "excluded_unqualified_candidates": [
+    "pq_release_bundle",
+    "worker_command_spawn",
+    "pending_ci_extraction"
+  ],
+  "local_markdown_links_checked": 954,
+  "manifest_reviewed_files": 35,
+  "migration": {
+    "all_hia_source_files": 945,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 169,
+    "native_source_units": 537,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "migration_export_index_files": 2465,
+  "native_foundations": 169,
+  "native_source_units": 537,
+  "optional_whitespace_observation": {
+    "exit_code": 2,
+    "interpretation": "One unchanged qualified source ends with an extra blank line; the five raw diff context lines preserve their original single space. No mandatory project gate failed; exact qualification and evidence bytes are retained instead of cosmetically rewriting them.",
+    "stdout": "hia/platform/pq_release_rotation/qualification/readback.py:535: new blank line at EOF.\nhia/qualification/pq-harness-repair-20261209/repair.diff:11: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:111: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:157: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:163: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:195: trailing whitespace.\n+ \n"
+  },
+  "python_syntax_files": 37,
+  "rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "schema": "trnm.rotation-repair-staged-source-review.v1",
+  "source_maps": {
+    "harness_repair_15": 15,
+    "parent_overlay_337": 337,
+    "rotation_final_300": 300,
+    "rotation_owned_28": 28,
+    "six_frozen_globals": 6
+  },
+  "staged_paths": 109,
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_ci": false,
+  "workflow": {
+    "bytes": 489375,
+    "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+  }
+}

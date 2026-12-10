@@ -1,0 +1,57 @@
+{
+  "controls": 10,
+  "emitter_sha256": "aba63d6fa21c6820921cdd0e2e3d3dbedd52edf64ee61cbcb138d818a10ae749",
+  "rows": [
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "empty",
+      "status": 100
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "short",
+      "status": 100
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "long",
+      "status": 100
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "wrong-magic",
+      "status": 100
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "invalid-before-capacity",
+      "status": 100
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "no-output",
+      "status": 101
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "prefix-only",
+      "status": 101
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "one-byte-short",
+      "status": 101
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "exact",
+      "status": 0
+    },
+    {
+      "atomic_refusal_or_exact_output": true,
+      "name": "spare-tail",
+      "status": 0
+    }
+  ],
+  "status": "PASS"
+}

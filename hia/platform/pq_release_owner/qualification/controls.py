@@ -70,7 +70,7 @@ def run(image, image_sha256, keys_file, output):
         assert result.returncode == 0, name
         return receipt
     try:
-        command("preflight", ["bash", "scripts/project-preflight.sh"], 30)
+        command("preflight", ["bash", "scripts/project-preflight.sh", "--audit"], 30)
         keys = [(bytes.fromhex(row["key_id"]), bytes.fromhex(row["spki"]))
                 for row in json.loads(Path(keys_file).read_text())]
         assert len(keys) == 80 and len({key for key, _ in keys}) == 80

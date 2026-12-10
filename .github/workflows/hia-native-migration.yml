@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-pq-root-margin-v1
+# HIA component coverage plan: split-pq-release-rotation-margin-v1
 on:
   pull_request:
   push:
@@ -2392,6 +2392,110 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  native-components-pq-release-rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_core_policies.sh
+      - name: Prepare the exact original PQ provider and locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-pq-original"
+          touch "$RUNNER_TEMP/hia-pq-original/provider.env"
+          GITHUB_ENV="$RUNNER_TEMP/hia-pq-original/provider.env" \
+          TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/hia-pq-original/provider-receipts" \
+          CARGO_BUILD_JOBS=8 bash scripts/ci/prepare_pq_provider.sh
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stderr.raw"
+      - name: Execute the complete original crypto prerequisite
+        run: |
+          set -euo pipefail
+          rust_bin="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B -m hia.tools.ml_dsa_original \
+            --repository "$GITHUB_WORKSPACE/chain" \
+            --output "$RUNNER_TEMP/hia-pq-original/full-original" \
+            --rust-bin "$rust_bin" \
+            --provider-environment "$RUNNER_TEMP/hia-pq-original/provider.env" \
+            2>&1 | tee "$RUNNER_TEMP/hia-pq-original/full-original.log"
+      - name: Execute every assigned native HIA and independent reference case
+        env:
+          HIA_PQ_RELEASE_ROTATION_EVIDENCE: ${{ runner.temp }}/hia-pq-release-rotation
+          HIA_PQ_RELEASE_ROTATION_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original
+          HIA_PQ_RELEASE_ROTATION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
+          HIA_PQ_RELEASE_ROTATION_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target
+          HIA_PQ_RELEASE_PROVIDER_ENV: ${{ runner.temp }}/hia-pq-original/provider.env
+        run: |
+          set -euo pipefail
+          for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
+          export HIA_PQ_RELEASE_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard pq-release-rotation --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-pq-release-rotation-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete prerequisite and provider observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-release-rotation-prerequisite-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-original/
+            !${{ runner.temp }}/hia-pq-original/full-original/target/**
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete native release rotation and recovery observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-release-rotation-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-release-rotation/
+            !${{ runner.temp }}/hia-pq-release-rotation/full-original/target/**
+          if-no-files-found: error
+          retention-days: 30
+
   native-components-root-v3:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2768,7 +2872,7 @@ jobs:
 
 
   native-components-readback:
-    needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-release-finality-values, native-components-general-release-finality-owners, native-components-general-release-finality-raw, native-components-general-sqlite-held-node, native-components-general-sqlite-cold-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-pq-tuf, native-components-pq-release, native-components-root-v3, native-components-research, native-components-bench]
+    needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-release-finality-values, native-components-general-release-finality-owners, native-components-general-release-finality-raw, native-components-general-sqlite-held-node, native-components-general-sqlite-cold-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-pq-tuf, native-components-pq-release, native-components-pq-release-rotation, native-components-root-v3, native-components-research, native-components-bench]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2809,6 +2913,7 @@ jobs:
       TRNM_COMPONENT_ML_DSA_RESULT: ${{ needs.native-components-ml-dsa.result }}
       TRNM_COMPONENT_PQ_TUF_RESULT: ${{ needs.native-components-pq-tuf.result }}
       TRNM_COMPONENT_PQ_RELEASE_RESULT: ${{ needs.native-components-pq-release.result }}
+      TRNM_COMPONENT_PQ_RELEASE_ROTATION_RESULT: ${{ needs.native-components-pq-release-rotation.result }}
       TRNM_COMPONENT_ROOT_V3_RESULT: ${{ needs.native-components-root-v3.result }}
       TRNM_COMPONENT_RESEARCH_RESULT: ${{ needs.native-components-research.result }}
       TRNM_COMPONENT_BENCH_RESULT: ${{ needs.native-components-bench.result }}
@@ -2991,6 +3096,11 @@ jobs:
         with:
           name: hia-components-pq-release-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/component-pq-release-download
+      - name: Download complete pq-release-rotation partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-pq-release-rotation-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-pq-release-rotation-download
       - name: Download complete root-v3 partition from this run and attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
@@ -3010,7 +3120,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-pq-root-margin-v1 \
+            --partition-plan split-pq-release-rotation-margin-v1 \
             --consumer-source "$RUNNER_TEMP/component-readback/source.json" \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
@@ -3042,7 +3152,7 @@ jobs:
             --crypto-types "$RUNNER_TEMP/component-crypto-types-download" \
             --state-root "$RUNNER_TEMP/component-state-root-download" \
             --oracle "$RUNNER_TEMP/component-oracle-download" \
-            --ml-dsa "$RUNNER_TEMP/component-ml-dsa-download" --pq-tuf "$RUNNER_TEMP/component-pq-tuf-download" --pq-release "$RUNNER_TEMP/component-pq-release-download" --root-v3 "$RUNNER_TEMP/component-root-v3-download" \
+            --ml-dsa "$RUNNER_TEMP/component-ml-dsa-download" --pq-tuf "$RUNNER_TEMP/component-pq-tuf-download" --pq-release "$RUNNER_TEMP/component-pq-release-download" --pq-release-rotation "$RUNNER_TEMP/component-pq-release-rotation-download" --root-v3 "$RUNNER_TEMP/component-root-v3-download" \
             --research "$RUNNER_TEMP/component-research-download" \
             --output "$RUNNER_TEMP/component-readback/qualification.json" \
             2>&1 | tee "$RUNNER_TEMP/component-readback/readback.log"

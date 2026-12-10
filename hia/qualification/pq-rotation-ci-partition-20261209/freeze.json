@@ -1,0 +1,221 @@
+{
+  "assignment": {
+    "ml-dsa": 39,
+    "pq-release": 8,
+    "pq-release-rotation": 4,
+    "pq-tuf": 19,
+    "root-v3": 12
+  },
+  "controls_report": "controls-v3/report.json",
+  "controls_tests": 100,
+  "controls_unittest_seconds": 167.698,
+  "controls_wrapper_seconds": 168.05008611800076,
+  "independent_review": {
+    "findings": "Missing five nonstandard rotation sources reproduced and repaired; four-method ownership, exact full-original/provider/repository/target/retention/readback otherwise correct.",
+    "reviewer": "audit_hia_gaps"
+  },
+  "inherited_delta_from_a52": {
+    "hia/platform/pq_release_rotation/README.md": {
+      "bytes": 7708,
+      "kind": "new",
+      "sha256": "f5e62d93f8d2315c5e1ae495df52e6b0f54d5bcd0a1164be6091322f58027391"
+    },
+    "hia/platform/pq_release_rotation/abi.json": {
+      "bytes": 3061,
+      "kind": "new",
+      "sha256": "99da34481484f6b494534edcc3581a015d9919003c3db7d71760948984196dfe"
+    },
+    "hia/platform/pq_release_rotation/authoring/compose_reference.py": {
+      "bytes": 1997,
+      "kind": "new",
+      "sha256": "48e7a7ab4aaf2d9ba9c80e76d662c57d333dc45f8b7dbdd73ffc4f10a24d20de"
+    },
+    "hia/platform/pq_release_rotation/authoring/generate_owner.py": {
+      "bytes": 3846,
+      "kind": "new",
+      "sha256": "91abb616d80cc5560f07396e73bbd659c4e6cbf8a261c1cfb4bfdfc2f52a14bc"
+    },
+    "hia/platform/pq_release_rotation/build.py": {
+      "bytes": 9252,
+      "kind": "new",
+      "sha256": "73e01d6da5e7a7d95142fb4fb4a12ea6f296676286fe8b2edcf702ef4ca0f4f4"
+    },
+    "hia/platform/pq_release_rotation/contract.py": {
+      "bytes": 13579,
+      "kind": "new",
+      "sha256": "f73b210f93709e5661a001e4c00e261bfd1ca6e77f90335a71ba8b230574e253"
+    },
+    "hia/platform/pq_release_rotation/emit_owned.py": {
+      "bytes": 1454,
+      "kind": "new",
+      "sha256": "f2d0bcedc83b2200a22278791b32fc1bf18842bfb96e409da911711f77a56a0b"
+    },
+    "hia/platform/pq_release_rotation/owned.map": {
+      "bytes": 3811,
+      "kind": "new",
+      "sha256": "27a0c818af8f2fb99fd5a5716418d6ee4079f367ed79798a3277c4f82c01d91a"
+    },
+    "hia/platform/pq_release_rotation/owned_emitter.hepta": {
+      "bytes": 256626,
+      "kind": "new",
+      "sha256": "fb6e1b438ebe06e22be2b591d7d3e62a06da2529fcac708612ae3a36e523536a"
+    },
+    "hia/platform/pq_release_rotation/owned_exports.json": {
+      "bytes": 4075,
+      "kind": "new",
+      "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+    },
+    "hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "kind": "new",
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "hia/platform/pq_release_rotation/pq_release_rotation.h": {
+      "bytes": 3677,
+      "kind": "new",
+      "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+    },
+    "hia/platform/pq_release_rotation/qualification/api.py": {
+      "bytes": 7520,
+      "kind": "new",
+      "sha256": "beea89fdf6383704d391c5124d059a2312a3590193b915d6a4a1fac723c65028"
+    },
+    "hia/platform/pq_release_rotation/qualification/cases.py": {
+      "bytes": 26035,
+      "kind": "new",
+      "sha256": "baabf0122a09e86691f5af2e179a0c4e5064d626943fe73d77560d7643994d7e"
+    },
+    "hia/platform/pq_release_rotation/qualification/consumer.c": {
+      "bytes": 7275,
+      "kind": "new",
+      "sha256": "399209f0dd58e56ea0026346b70c398e57e4b43a5e53346bd4afa74bbaa01276"
+    },
+    "hia/platform/pq_release_rotation/qualification/controls.py": {
+      "bytes": 11782,
+      "kind": "new",
+      "sha256": "dfdff4a7492bff2393d16c2507f7bc184f1bd53d02fed8d518beb7356907d6db"
+    },
+    "hia/platform/pq_release_rotation/qualification/emitter_controls.py": {
+      "bytes": 2474,
+      "kind": "new",
+      "sha256": "5bf4e70388383cb95aeaf6baabd6ab79da576315a6b5af2980b6a51b45395586"
+    },
+    "hia/platform/pq_release_rotation/qualification/native_cases.py": {
+      "bytes": 1440,
+      "kind": "new",
+      "sha256": "8572bd548c7db9713925b245b75e6ceedc55f471e26497c2bce0b2d372580649"
+    },
+    "hia/platform/pq_release_rotation/qualification/native_readback.py": {
+      "bytes": 15687,
+      "kind": "new",
+      "sha256": "3e28675de51e7469924d38b1a22d055a462bf417c8352e7538990720e22ac7c6"
+    },
+    "hia/platform/pq_release_rotation/qualification/original.py": {
+      "bytes": 21178,
+      "kind": "new",
+      "sha256": "e4a90b5874d76e2fed2d18976841566682dbe5be575dee3d518e5663e2331d90"
+    },
+    "hia/platform/pq_release_rotation/qualification/readback.py": {
+      "bytes": 36593,
+      "kind": "new",
+      "sha256": "1595b537f72a3b8b4318171e5a6b77ba142229a137c242e81bf0a0607aca6e25"
+    },
+    "hia/platform/pq_release_rotation/qualification/readback_controls.py": {
+      "bytes": 20235,
+      "kind": "new",
+      "sha256": "3d44f82e62759b5519495f07a6cc35e8b7b789d20ed75f111c11f1aaab049421"
+    },
+    "hia/platform/pq_release_rotation/qualification/session.py": {
+      "bytes": 2369,
+      "kind": "new",
+      "sha256": "1be0a35a754920a5de42b7a4f4e9c7053faefb54c9f39eea02a27e2424942ba2"
+    },
+    "hia/platform/pq_release_rotation/qualify.py": {
+      "bytes": 14446,
+      "kind": "new",
+      "sha256": "401667c6dd32194c2d146488c930c6a60b3af274aff7852488d1d90e4e3fe3cf"
+    },
+    "hia/platform/pq_release_rotation/rotation_linux_x64.inc": {
+      "bytes": 18035,
+      "kind": "new",
+      "sha256": "ca43c6cb6911374c5fefd99948ab35fd6f772c67fd04c8d3317ad98ae5a397aa"
+    },
+    "hia/platform/pq_release_rotation/rust_reference.rs": {
+      "bytes": 10711,
+      "kind": "new",
+      "sha256": "a3d1fadb3a9a98dc7bd61dbfa88f57c0898a96a1bbb2f9ceb373f30340090aef"
+    },
+    "hia/platform/pq_release_rotation/source-pins.json": {
+      "bytes": 3428,
+      "kind": "new",
+      "sha256": "e325296e6a90bdf850c985510d5c288bec1d1ca7ea3b62c7612e63994900d1d5"
+    },
+    "hia/tests/test_pq_release_rotation.py": {
+      "bytes": 6842,
+      "kind": "new",
+      "sha256": "4141e9aa48c98d9fbc8a5a77478e4a95a165f9d4b540b95ddb52b62ac4d6dd6e"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 34614,
+      "kind": "changed",
+      "sha256": "f909d730c68af1d633caa262557ad8aeecda94f8e99de864d13473c69e386760"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59496,
+      "kind": "changed",
+      "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+    }
+  },
+  "job_timeout_minutes": 20,
+  "mandatory_groups": 36,
+  "method_union": 82,
+  "partition_schema": "trnm.hia.component-test-partition.v24",
+  "prior_runs": {
+    "controls-v1": "Actual100-test FAIL: missing five nonstandard rotation source inputs and stale single-provider-job assertion. Both guards fixed; Worker header also bound.",
+    "controls-v2": "INCOMPLETE_INTERRUPTED: unknown executor session, no terminal report, raw logs preserved. Not labelled timeout or PASS."
+  },
+  "readback_schema": "trnm.hia.component-ci-readback.v25",
+  "rotation_inherited_source_count": 298,
+  "schema": "trnm.hia.rotation-partition-freeze.v1",
+  "scope": "100 local source/orchestration/readback tests; no hosted36-job or rotation runtime qualification claim",
+  "source_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489375,
+      "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 203478,
+      "sha256": "8382cff5576c05a19732cb266aa36f014f6784eafcee7cf4074323ebd1d5b2ec"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 34614,
+      "sha256": "f909d730c68af1d633caa262557ad8aeecda94f8e99de864d13473c69e386760"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59496,
+      "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 21151,
+      "sha256": "4853ac05334afae1244a1f84eee4fd0927cb1de709efd4f02de2de1748908ac4"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 73555,
+      "sha256": "e10bba8f683e003b3e93441a87054e6228ba5ed8acdb0956746e5614d15494f4"
+    }
+  },
+  "status": "PASS",
+  "unchanged_helper_sha256": {
+    "scripts/ci/build_original_rust_core_policies.sh": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+    "scripts/ci/build_original_rust_state_policies.sh": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"
+  },
+  "unchanged_owner_test": {
+    "hia/tests/test_pq_release_owner.py": {
+      "bytes": 4483,
+      "sha256": "c3a142d6a9f41887d6f4c5f25e4c1efdfd4e30043824b3a45c00ed4ba7101542"
+    }
+  },
+  "worker_wiring": "Existing general-worker rule retains all four shared-install methods; one nested evidence environment and public header binding added. Its native evidence qualification is separate.",
+  "workflow_bytes": 489375,
+  "workflow_max_bytes": 490000
+}

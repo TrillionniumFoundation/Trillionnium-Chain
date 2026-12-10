@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib
 import json
+import re
+from hia.platform.qualification_preflight import require_audit
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -39,7 +41,9 @@ DEPENDENCIES = (
     "hia/platform/model_state_owner/authoring/structured_ssa.py",
     "trillionnium/Cargo.toml", "trillionnium/Cargo.lock", "rust-toolchain.toml",
     "hia/tests/test_pq_release_owner.py",
+    "hia/platform/qualification_images.py", "hia/platform/qualification_preflight.py",
 )
+QUALIFICATION_SOURCES = ("hia/platform/qualification_images.py", "hia/platform/qualification_preflight.py")
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -52,6 +56,13 @@ def file_identity(path):
     return identity(path.read_bytes())
 def require_identity(path, expected):
     require(file_identity(path) == expected, "Source or artifact identity changed: " + str(path))
+def require_qualification_sources(inputs):
+    for name in QUALIFICATION_SOURCES:
+        value = inputs.get(name)
+        require(type(value) is dict and set(value) == {"bytes", "sha256"}
+                and type(value["bytes"]) is int and value["bytes"] > 0
+                and type(value["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", value["sha256"]),
+                "Mandatory qualification helper source omitted or malformed: " + name)
 def require_source_pins(root=ROOT):
     for name, sha256 in PINS.items():
         require(file_identity(root / name)["sha256"] == sha256, "Reviewed release source changed: " + name)
@@ -114,6 +125,7 @@ def validate(directory, *, current_source=True):
             "Incomplete release owner qualification")
     require(proof["limits"] == LIMITS and proof["open_scope"] == OPEN, "Scope or limits changed")
     before = json.loads((out / "source-before.json").read_text())
+    require_qualification_sources(before)
     require(before == proof["source_inputs"] == proof["source_after"], "Qualification source graph changed")
     if current_source:
         require_source_pins()
@@ -122,6 +134,9 @@ def validate(directory, *, current_source=True):
         require_identity(out / "source" / name, expected)
     for name, expected in proof["retained_files"].items():
         require_identity(out / name, expected)
+    require_audit(out / "preflight")
+    require_audit(out / "normal-controls", prefix="preflight.")
+    require_audit(out / "original-public/preflight")
     build = json.loads((out / "native/build.json").read_text())
     require(build["status"] == "PASS" and build["source_before"] == build["source_after"],
             "Native build incomplete")

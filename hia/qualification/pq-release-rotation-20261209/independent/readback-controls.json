@@ -1,0 +1,572 @@
+{
+  "baseline": {
+    "build": {
+      "compiler_invocations": 31,
+      "exports": 109,
+      "frozen_transition_prerequisite": {
+        "compiler_invocations": 27,
+        "exports": 94,
+        "host_machine_emitter_used": false,
+        "layers": 3,
+        "recorded_stages": 29,
+        "status": "PASS",
+        "units": 8
+      },
+      "host_machine_emitter_used": false,
+      "layers": 4,
+      "recorded_stages": 38,
+      "status": "PASS",
+      "units": 9
+    },
+    "corpus": {
+      "accepted_releases": 8145,
+      "accepted_root_rotations": 56,
+      "cases": 8266,
+      "current_checks": 9,
+      "full_replayed_events": 8192,
+      "natural_retired_keys": 4096,
+      "recoveries": 13,
+      "refusals": 54,
+      "status": "PASS",
+      "successful_recoveries": 4
+    },
+    "native": {
+      "complete_atomic_refusals": 48,
+      "concurrent_authorities": 32,
+      "emitter_controls": 10,
+      "normal_controls": 12,
+      "status": "PASS"
+    },
+    "original": {
+      "fresh_observer_cases": 8266,
+      "original_crypto_doctests": 2,
+      "original_crypto_tests": 343,
+      "original_release_doctests": 0,
+      "original_release_tests": 67,
+      "release_executables": 1,
+      "release_stages": 13,
+      "retained_libraries": 69,
+      "status": "PASS"
+    },
+    "outer_execution": {
+      "fresh_fixture_native_replay_and_normal_controls": true,
+      "full_crypto_source_bound_reuse": true,
+      "recorded_commands": 4,
+      "status": "PASS"
+    },
+    "source_controls": {
+      "controls": 41,
+      "status": "PASS"
+    }
+  },
+  "controls": 36,
+  "original_evidence_unchanged": true,
+  "rows": [
+    {
+      "changes": {},
+      "deleted": [
+        "original-public/original-public"
+      ],
+      "expected_reason": "original-public/original-public",
+      "name": "missing-observer-executable",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/missing-observer-executable/original-public/original-public",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "original-public/report.json": {
+          "bytes": 50589,
+          "sha256": "cf2bfa029b1db70579be55feb5230fdc46b0afd8968843de62012e95d967b777"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "stage roster differs",
+      "name": "empty-original-stage-graph-library-rosters",
+      "reason": "Original release stage roster differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "full-original/report.json": {
+          "bytes": 186803,
+          "sha256": "066a2253072915e46c576cbe3d1a93c93cd7d03b0ededcba3b44e8ff5ff1af92"
+        },
+        "original-public/report.json": {
+          "bytes": 103436,
+          "sha256": "e6da6c222bd8cc5f515aa24981111e544dcd6fbf7c198b5b6b76d1cb7bc373b4"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Incomplete original Rust gate",
+      "name": "failed-full-original-with-zero-tests",
+      "reason": "Incomplete original Rust gate",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "emitter-controls/report.json": {
+          "bytes": 143,
+          "sha256": "924939b39a4e53f70b9afd8f77c3699bc87ce4cc189dd8138c06b5d56bdef366"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "emitter control roster differs",
+      "name": "empty-emitter-roster",
+      "reason": "Native emitter control roster differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "original-public/report.json": {
+          "bytes": 103034,
+          "sha256": "90f987d9a5cffaac5e1254eb01fc279272ce8b976e89fd4fdc2afc40def8fcc9"
+        }
+      },
+      "deleted": [
+        "original-public/dependencies/libtrnm_release_bundle.rlib"
+      ],
+      "expected_reason": "actual dependency roster differs",
+      "name": "omitted-required-rlib",
+      "reason": "Original actual dependency roster differs from Cargo graph",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "original-public/retained/00-trnm_release_bundle"
+      ],
+      "expected_reason": "retained/00-trnm_release_bundle",
+      "name": "omitted-original-test-executable",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/omitted-original-test-executable/original-public/retained/00-trnm_release_bundle",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "original-public/report.json": {
+          "bytes": 103436,
+          "sha256": "52ea309b03721de9e0ae6ccecd1f73c62f7b8f6318114aabb1ee6f32ae4e70b6"
+        },
+        "original-public/test-00/receipt.json": {
+          "bytes": 618,
+          "sha256": "2ec81b97c8837243db21399cb37a92c5943e77d89f865c534f7e429d853c2042"
+        },
+        "original-public/test-00/stdout.raw": {
+          "bytes": 7455,
+          "sha256": "017dc328146a8d74603d69090bf781cc69a24344bd1ff2f6db1d13b9503efae1"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "filtered or not fully executed",
+      "name": "forged-original-filtered-tests",
+      "reason": "Original release tests were filtered or not fully executed",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "original-public/report.json": {
+          "bytes": 103436,
+          "sha256": "d9f32ff90cc3018afaefcf2fb1114a15a18e85d41c8cd5b601ff70f67eea4848"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "selected library graph differs",
+      "name": "forged-original-library-profile",
+      "reason": "Original selected library graph differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "original-public/observations.jsonl"
+      ],
+      "expected_reason": "original-public/observations.jsonl",
+      "name": "omitted-original-observer-output",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/omitted-original-observer-output/original-public/observations.jsonl",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "emitter-controls/exact.output-after.raw": {
+          "bytes": 16905,
+          "sha256": "a4db3a616184df378caf012b5f4224c549759ace3686d08a66f6936638af18b1"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Emitter refusal/output bytes differ",
+      "name": "changed-emitter-output-bytes",
+      "reason": "Emitter refusal/output bytes differ",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native-public/report.json": {
+          "bytes": 191,
+          "sha256": "21cdd7001223358332d9b4935078da24a96f228c95f8c5116819eae17699af2e"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "image binding differs",
+      "name": "changed-native-image-binding",
+      "reason": "Native fixture/replay/control image binding differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "fixtures/report.json": {
+          "bytes": 728,
+          "sha256": "f2908ff1e5b8e69a7061f2e576eee0785c25f940a65fc7206c2577c2134d96db"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "image binding differs",
+      "name": "changed-fixture-image-binding",
+      "reason": "Native fixture/replay/control image binding differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "normal-controls/report.json": {
+          "bytes": 5256,
+          "sha256": "e3a9cfb1a8f2f53edf92d326a410f22b4fd1b359f039e2bfc55dd97b8e822038"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "image binding differs",
+      "name": "changed-normal-image-binding",
+      "reason": "Native fixture/replay/control image binding differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "normal-controls/report.json": {
+          "bytes": 3859,
+          "sha256": "9589042d99078ca56c80393e4d6d821d659997c5c2515289b39b5594242c5af3"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Normal native control roster differs",
+      "name": "empty-normal-control-roster",
+      "reason": "Normal native control roster differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "normal-controls/concurrent.json": {
+          "bytes": 21135,
+          "sha256": "cd722ecef0663af92d84291e435700b7d3bb9300890e8834552e1b936cc05a99"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "concurrency roster differs",
+      "name": "incomplete-concurrent-owner-roster",
+      "reason": "Independent native authority concurrency roster differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "original-public/observer-execute/receipt.json"
+      ],
+      "expected_reason": "observer-execute/receipt.json",
+      "name": "missing-original-raw-stage-receipt",
+      "reason": "Missing native provenance input: observer-execute/receipt.json",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [],
+      "expected_reason": "Complete retained file inventory differs",
+      "name": "omitted-retained-inventory-entry",
+      "reason": "Complete retained file inventory differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native/build.json": {
+          "bytes": 75248,
+          "sha256": "b70756c60e6ec5c3693c8bb1b09a352863c3f7a8b442d88452acd29072e4d844"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Native stage roster differs",
+      "name": "empty-native-stage-roster",
+      "reason": "Native stage roster differs: native",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native/build.json": {
+          "bytes": 85124,
+          "sha256": "6259d687385e8257581b2f4ee482c65784598daee04bb247dbb5c9975e8685d1"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Native compiler invocation roster differs",
+      "name": "duplicate-native-compiler-invocations",
+      "reason": "Native compiler invocation roster differs: native",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "native/public-symbols.stdout.raw"
+      ],
+      "expected_reason": "public-symbols.stdout.raw",
+      "name": "missing-native-symbol-stream",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/missing-native-symbol-stream/native/public-symbols.stdout.raw",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native/build.json": {
+          "bytes": 85162,
+          "sha256": "1b3649afe03dfc3d5996017e016c9395bcc6aaa444da084f50f434c96dfe724d"
+        },
+        "native/public-symbols.receipt.json": {
+          "bytes": 815,
+          "sha256": "57ae69c4c80ab54de8509ed0764dfe44267908b2e8e8520171f898905b6ed4a0"
+        },
+        "native/public-symbols.stdout.raw": {
+          "bytes": 5269,
+          "sha256": "8c1fc0afcbf473538c7e7cc990a4472b5b54c71e749009abe9a965bc8f446406"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Native raw symbol inventory differs",
+      "name": "resealed-native-symbol-mismatch",
+      "reason": "Native raw symbol inventory differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native/build.json": {
+          "bytes": 85164,
+          "sha256": "517a74375c3ef1ffdec473a2ce8920f5599e674ab7da62ea9a4258d74abab8d7"
+        },
+        "native/link-owned.receipt.json": {
+          "bytes": 2176,
+          "sha256": "783f1cdb8f647961b00c3ca5942f4c279c7f276b8deba37c41114bebf5620091"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Native build command/flags differ",
+      "name": "changed-native-link-flags",
+      "reason": "Native build command/flags differ: link-owned",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "native/native-rotation-emitter-02.stdout.raw"
+      ],
+      "expected_reason": "native-rotation-emitter-02.stdout.raw",
+      "name": "missing-native-compiler-stdout",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/missing-native-compiler-stdout/native/native-rotation-emitter-02.stdout.raw",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "transition-prerequisite/initial-native/native-sha256-02.stdout.raw"
+      ],
+      "expected_reason": "native-sha256-02.stdout.raw",
+      "name": "missing-initial-compiler-stream",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/missing-initial-compiler-stream/transition-prerequisite/initial-native/native-sha256-02.stdout.raw",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "fixtures/report.json": {
+          "bytes": 729,
+          "sha256": "b24994f0f4eb991990534cc869df926efd189c24efe1bb19e6a0ec0543f58033"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Complete actual rotation fixture differs",
+      "name": "short-history-fixture-flag",
+      "reason": "Complete actual rotation fixture differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "fixtures/report.json": {
+          "bytes": 728,
+          "sha256": "89cd60a3a84d285ef4ae349b6d3ceb0b24541662407eece5b1637a2d868f2c57"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Complete actual rotation fixture differs",
+      "name": "forged-retired-key-count",
+      "reason": "Complete actual rotation fixture differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "fixtures/report.json": {
+          "bytes": 728,
+          "sha256": "e4bb915e0b00b8f69457544c67fc2fe764447283264f35a27b4395e8b12d28c2"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Complete actual rotation fixture differs",
+      "name": "forged-replayed-event-count",
+      "reason": "Complete actual rotation fixture differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "normal-controls/refusal-state/00.before.raw"
+      ],
+      "expected_reason": "Complete refusal-state byte inventory differs",
+      "name": "missing-complete-refusal-state",
+      "reason": "Complete refusal-state byte inventory differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "normal-controls/refusal-state/00.after.raw": {
+          "bytes": 315590,
+          "sha256": "9e851b35e986b51511cedfb53859858cb86731fa743ec4f9f6482e1a0a778e6b"
+        },
+        "normal-controls/refusals.json": {
+          "bytes": 16329,
+          "sha256": "7fb32e41da431a9299744322e96a7b6585cfbab0a62207cbd13ee34b1f1ef3d2"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Complete refused native owner bytes changed",
+      "name": "changed-complete-refusal-state",
+      "reason": "Complete refused native owner bytes changed",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "normal-controls/c-execute.receipt.json"
+      ],
+      "expected_reason": "c-execute.receipt.json",
+      "name": "missing-normal-caller-receipt",
+      "reason": "Missing native provenance input: normal-controls/c-execute.receipt.json",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "fixtures/corpus.jsonl": {
+          "bytes": 84242985,
+          "sha256": "fe1a98908da239e670fee4a43ad349dec2a695df668afd32079949424891e443"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Maximum recovery must replay every accepted signed event in order",
+      "name": "truncated-natural-recovery-inputs",
+      "reason": "Maximum recovery must replay every accepted signed event in order",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "fixture-command/receipt.json"
+      ],
+      "expected_reason": "fixture-command/receipt.json",
+      "name": "missing-fixture-command-receipt",
+      "reason": "Missing native provenance input: fixture-command/receipt.json",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {},
+      "deleted": [
+        "native-public-command/stdout.raw"
+      ],
+      "expected_reason": "native-public-command/stdout.raw",
+      "name": "missing-native-replay-command-output",
+      "reason": "Nonregular source/evidence path: /home/qian-qi/trnm-hia-continuation-386149/release-readback-controls-l1o80g9o/missing-native-replay-command-output/native-public-command/stdout.raw",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "native-public-command/receipt.json": {
+          "bytes": 971,
+          "sha256": "7c3a975db0816c3ee66ae9d3c9c5a181696d4f09af58223de78ed5a416136ab2"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Outer command or budget differs: native-public-command",
+      "name": "resealed-native-replay-timeout",
+      "reason": "Outer command or budget differs: native-public-command",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "source-integrity-controls/report.json": {
+          "bytes": 92,
+          "sha256": "72c422ad4db0a52f102b7463f2024663f60a5ee347c7a4614c2ccae953a14562"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Complete source/comparison control roster differs",
+      "name": "empty-source-comparison-control-roster",
+      "reason": "Complete source/comparison control roster differs",
+      "refused": true,
+      "status": "PASS"
+    },
+    {
+      "changes": {
+        "preflight/receipt.json": {
+          "bytes": 513,
+          "sha256": "35405d1dab2f43259f4c85fed01b5af1812fd1814709049371fe403366d1dffb"
+        },
+        "preflight/stdout.raw": {
+          "bytes": 181,
+          "sha256": "20a811cf3bf20fd62f3a124ec3d2ee5247ed7356739270e669dee29cfc66eaf0"
+        },
+        "report.json": {
+          "bytes": 622385,
+          "sha256": "03398115cca574f0c0521693415e026a1a04ab31324867033003a42d28eca984"
+        }
+      },
+      "deleted": [],
+      "expected_reason": "Outer project preflight differs",
+      "name": "resealed-development-preflight-mode",
+      "reason": "Outer project preflight differs",
+      "refused": true,
+      "status": "PASS"
+    }
+  ],
+  "runtime_fault_injection": false,
+  "status": "PASS"
+}

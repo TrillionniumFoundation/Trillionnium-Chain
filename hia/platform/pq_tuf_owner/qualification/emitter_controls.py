@@ -1,17 +1,11 @@
 """Ordinary native emitter ABI observations; no runtime or source injection."""
 from pathlib import Path
-import ctypes as C,json,hashlib,fcntl,os
+import ctypes as C,json,hashlib
+from hia.platform.qualification_images import load_image
 def run(build,output):
     build=Path(build);out=Path(output);out.mkdir(mode=0o700)
     raw=(build/"tuf-owned-emitter.so").read_bytes()
-    fd=os.memfd_create("tuf-emitter-controls",os.MFD_ALLOW_SEALING)
-    try:
-        at=0
-        while at<len(raw):
-            n=os.write(fd,raw[at:]);assert n>0;at+=n
-        fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
-        library=C.CDLL("/proc/self/fd/"+str(fd))
-    finally:os.close(fd)
+    library=load_image(raw,"tuf-emitter-controls")
     f=library.f0;f.argtypes=[C.c_void_p,C.c_uint64]*3;f.restype=C.c_uint64
     expected=(build/"tuf-owned.o").read_bytes();needed=len(expected)+8
     rows=[]

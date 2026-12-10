@@ -1,11 +1,9 @@
 """Qualification-only ordinary C calls. No runtime release policy lives here."""
 from pathlib import Path
 import ctypes as C
-import fcntl
 import hashlib
-import os
 import struct
-import threading
+from hia.platform.qualification_images import load_image
 
 P = C.c_void_p
 U = C.c_uint64
@@ -37,35 +35,6 @@ PQ = {
     "signing_from_owned_seed": (Result, P, P), "sign_exact_message": (Result, P, P, U),
     "signature_bytes": (View, P), "drop": (U, P), "kind": (U, P),
 }
-
-# dlopen caches a pathname even after its original descriptor is closed. Keep
-# every sealed descriptor for this qualification process lifetime, and share an
-# exact image only under its SHA-256 identity. A reused /proc/self/fd/N must never
-# select a previously loaded different image after validating new input bytes.
-_IMAGE_LOCK = threading.Lock()
-_IMAGES = {}
-
-
-def load_image(raw, name="release-transition"):
-    digest = hashlib.sha256(raw).hexdigest()
-    with _IMAGE_LOCK:
-        if digest in _IMAGES:
-            return _IMAGES[digest][1]
-        fd = os.memfd_create(name, os.MFD_ALLOW_SEALING)
-        try:
-            position = 0
-            while position < len(raw):
-                count = os.write(fd, raw[position:])
-                assert count > 0
-                position += count
-            fcntl.fcntl(fd, getattr(fcntl, "F_ADD_SEALS", 1033), 15)
-            library = C.CDLL("/proc/self/fd/" + str(fd))
-        except BaseException:
-            os.close(fd)
-            raise
-        _IMAGES[digest] = (fd, library)
-        return library
-
 
 def buffer(raw):
     return C.create_string_buffer(raw, max(1, len(raw)))

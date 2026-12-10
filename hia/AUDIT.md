@@ -1,5 +1,67 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 complete root rotation/recovery and three-owner harness requalification
+
+The [native rotation owner](platform/pq_release_rotation/README.md) implements
+complete original `rotate_root` and `recover_pinned` behavior with actual native
+signature verification. Old and successor offline signer-set validation precede
+signature math; retired key IDs cannot re-enter, expired old-root behavior stays
+unchanged, and rotation invalidates current authorization. Recovery authenticates
+the initial pin before borrowed-journal replay and checks the separately supplied
+final checkpoint. Retired IDs and the event counter are owned; the replay journal
+is caller-owned. No durable journal or allocation/unwind parity is inferred.
+
+[Final runtime evidence](qualification/pq-release-rotation-20261209/README.md)
+passes four complete methods in 399.653 seconds, with 300 source inputs unchanged.
+Its 8,266 original/native observations contain 56 accepted rotations, 8,145
+accepted releases, 54 refusals, nine current checks and 13 recovery attempts.
+Real signing reaches 4,096 retired keys and 8,192 journal events. All 67 original
+release tests execute, and a separate fresh 343-test/two-doctest original crypto
+prerequisite passes strict formatting and Clippy. Twelve ordinary control groups,
+48 atomic-state refusals, 32 concurrent authorities, ten emitter controls and
+41 source/comparison controls pass. Independent current-source replay executes
+all 36 evidence mutants in 55.970377 seconds and leaves the baseline unchanged.
+
+The native DSO is 1,104,552 bytes, SHA-256
+`4d2deeda04d7c3e552911cbd368d78fb4bac406750016b9794ad652a5e749549`.
+The reader binds four construction layers, nine units, 31 compiler invocations,
+38 stages and 109 exports. The full retained payload is 2,705 files and
+1,631,408,423 bytes excluding its report; the published selection identifies the
+full remote evidence and does not claim to contain every executable or signature.
+
+[The qualification-harness repair](qualification/pq-harness-repair-20261209/README.md)
+addresses real defects found by the exact old `9c310a5` combined replay. That run
+failed in 897.471 seconds, without timing out: detached read-only qualification
+incorrectly invoked development mode, and reused `/proc/self/fd/N` pathnames let
+`dlopen` return an earlier image despite a valid hash of the new descriptor.
+The source repair retains sealed descriptors/libraries under actual-PID paths,
+centralizes affected loaders and strictly validates the existing audit preflight.
+The development policy is unchanged. Actual mixed/reverse/concurrent ABI probes,
+helper-omission and audit-forgery controls pass; reverting the namespace reproduces
+the native return-value failure. Native owner object bytes are unchanged.
+
+Fresh complete parent reruns pass eight initial/transition methods in one Python
+process (572.703 seconds) and four TUF methods (98.890 seconds). Their before/after
+237/272/53 input maps match publication source; the complete current-source readers
+also pass. Original public suites execute afresh, while their separate 343+2
+crypto prerequisite is explicitly strict source/provider/target-bound reuse.
+The old seven-stage failure and first source-setup failure remain available.
+
+[The 36-group partition](qualification/pq-rotation-ci-partition-20261209/README.md)
+adds all four rotation methods and preserves the previous 78-method union and
+every other assignment. One hundred local orchestration controls pass in
+167.698 seconds. Earlier failing and interrupted observations remain separate;
+the historical 298-input orchestration snapshot is not substituted for the final
+300-input runtime proof. Workflow size is 489,375 bytes under the unchanged cap,
+and original 20-minute job deadlines remain. The three loader/audit regressions
+enter the existing general-b group.
+
+The exact registered inventory is 537 kernels, 169 foundations and 945 HIA files.
+Accepted-bundle composition, durable authority, allocation/unwind behavior,
+constant-time and cross-target qualification, Node integration, full hosted CI,
+activation and retirement remain open. All nine project gates remain open and
+all 26 original packages remain retained.
+
 ## 2026-12-09 callable shared Worker installation
 
 The [shared native owner](platform/worker_subreaper_shared/README.md) extends the

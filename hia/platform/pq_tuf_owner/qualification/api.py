@@ -1,6 +1,7 @@
 """Test-only public ABI declarations; no TUF or ML-DSA business implementation."""
 from pathlib import Path
-import ctypes as C,fcntl,hashlib,os
+import ctypes as C,hashlib
+from hia.platform.qualification_images import load_image
 from hia.platform.pq_auth.qualification.api import Result,View,P,U,SIGNATURES,buffer,data
 TUF={
 "value_from_jvt1":(Result,P,U),"value_jvt1":(View,P),"kind":(U,P),"drop":(U,P),
@@ -13,14 +14,7 @@ assert len(TUF)==16
 def load(path,expected_sha256):
     raw=Path(path).read_bytes()
     assert hashlib.sha256(raw).hexdigest()==expected_sha256
-    fd=os.memfd_create("tuf-pq-public",os.MFD_ALLOW_SEALING)
-    try:
-        at=0
-        while at<len(raw):
-            n=os.write(fd,raw[at:]);assert n>0;at+=n
-        fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
-        library=C.CDLL("/proc/self/fd/"+str(fd))
-    finally:os.close(fd)
+    library=load_image(raw,"tuf-pq-public")
     tables=[]
     for prefix,signatures in (("trnm_pq_",SIGNATURES),("trnm_tuf_",TUF)):
         functions={}

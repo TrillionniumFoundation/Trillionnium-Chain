@@ -87,7 +87,7 @@ def qualify(output,*,rust_bin,provider_environment,original_base=None,full_origi
         return receipt
     save()
     try:
-        command("preflight",["bash","scripts/project-preflight.sh"],30)
+        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
         for name,value in before.items():
             target=out/"source"/name;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes((ROOT/name).read_bytes());contract.require_identity(target,value)
