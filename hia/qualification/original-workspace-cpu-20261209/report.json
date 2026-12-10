@@ -1,0 +1,285 @@
+{
+  "candidate": "739213430675f0df8c2bfb221ecd5d7e2f1fe978",
+  "cargo_cache_copied_without_configuration_or_credentials": true,
+  "exact_workflow_bodies": {
+    "build": "75bdbbfbdad0e55cff004dd82811d53996214a4dbfebe6ff9515d7e505e96e3a",
+    "growth_scale": "d294fd76e7fe361f15dd627dcfdeb23136e454b9c6809585c51f3db80188cfed",
+    "m06_binary_after": "5e895a97adbd1fede6419f7c91c36ac3c0f8e9fa3a6ab936f7f0db4e6563a30c",
+    "native_tests": "86295abc37320fec31e38456bb735f5552451b93017f6915c13e48cb3ca82092",
+    "node_binary_after": "aed7bf05503d83e68c86f1b3c2dd50e2d8a6227578cbbd17c28871d06da49136",
+    "semantic_controls": "8f4083a848e59aec1bb357fe5535283a83653e53ca3e8f3b2c606ae2935a872a",
+    "source": "16d0037fa6f0b1d7b0b6b34b6943651b80dbc127710bd9766bbb02f351800360",
+    "source_after": "534377964fd5662927e3e6a2ffe72dad7545a8933e12060a82c944609806c1d4"
+  },
+  "full_workspace_runtime_suite": false,
+  "github_hosted_execution": false,
+  "invocation_started_monotonic": 3899135.017669126,
+  "original_build_jobs": 2,
+  "original_total_budget_seconds": 10800,
+  "preexisting_toolchain": {
+    "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "rustc": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2"
+  },
+  "prospective_merge_execution": false,
+  "provider_after": "PASS",
+  "provider_before": {
+    "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/bin/openssl": {
+      "bytes": 8985944,
+      "sha256": "60c5783fb876f193defb6a69cb2234d003a03d1bf5d9424c6978660053afdea5"
+    },
+    "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/include/openssl/configuration.h": {
+      "bytes": 4729,
+      "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
+    },
+    "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/include/openssl/opensslv.h": {
+      "bytes": 3449,
+      "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
+    },
+    "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/lib/libcrypto.a": {
+      "bytes": 12442168,
+      "sha256": "4f34338ffb6e88db7456f2f335715362a4205f543f4d86f1cb210b48933a2126"
+    },
+    "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/lib/libssl.a": {
+      "bytes": 2149026,
+      "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
+    }
+  },
+  "provider_reused_from": {
+    "bytes": 2896,
+    "report": "/home/qq/trnm-hia-continuation-386149/provider/ci-observations/pq-provider/provider.json",
+    "sha256": "897ea13e4e4f77a99877063b2ee0dd11f2f11f66ae06b23a60a16c38e5595788"
+  },
+  "rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "rustc_identity": {
+    "bytes": 644784,
+    "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+  },
+  "schema": "trnm.current-original-workspace-cpu-local.v1",
+  "source_after": "PASS",
+  "stages": [
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "origin",
+        "739213430675f0df8c2bfb221ecd5d7e2f1fe978"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "fetch-exact-candidate",
+      "seconds": 4.8217557719908655,
+      "stderr": {
+        "bytes": 144,
+        "sha256": "2a8e348824a6c301e84c2c888391e9757e909917c4094d5a9bdd39702dea1cc0"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "739213430675f0df8c2bfb221ecd5d7e2f1fe978"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "checkout-exact-candidate",
+      "seconds": 0.06386295380070806,
+      "stderr": {
+        "bytes": 92,
+        "sha256": "11e16ad31a9451b7cc08c95001ab0b592918f7d7bf4f7df431cf55a462c1180c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/source.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "source",
+      "seconds": 7.544984544161707,
+      "stderr": {
+        "bytes": 119,
+        "sha256": "62a2d6e56df8a9e31976ae6af3f3e5cdf664e267fb089c9a7dd42f21123b4175"
+      },
+      "stdout": {
+        "bytes": 556,
+        "sha256": "193175f6520cfd8b9ce5ce2b6d19f11be4d3f0ecd62f3f144513848455c34a51"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/cp",
+        "-a",
+        "--reflink=auto",
+        "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home/registry",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/cargo-original-workspace-test-cpu"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "copy-existing-registry-cache",
+      "seconds": 1.9788334630429745,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/build.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "build",
+      "seconds": 826.9310828503221,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/native_tests.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "native_tests",
+      "seconds": 16.988964069169015,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 107143,
+        "sha256": "b08401d2924a43793978b31cb9b32cc5a29ec8703d4b112daecae2a65623ef48"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/semantic_controls.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "semantic_controls",
+      "seconds": 12.232529829721898,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 233534,
+        "sha256": "87375deaf4385759802823a4af74f4a2dcd564d4f66d372239b71fce411e8e4c"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/growth_scale.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "growth_scale",
+      "seconds": 192.9682454271242,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7615,
+        "sha256": "0c9d774cbd6c303bd112d18d4fb68b93e5d743e7092b617e2d9858c52ac2cf17"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/node_binary_after.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "node_binary_after",
+      "seconds": 0.6650908370502293,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/m06_binary_after.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "m06_binary_after",
+      "seconds": 0.11441446701064706,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/execution-v2/source_after.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/workspace-cpu-current-v1/source",
+      "exit_code": 0,
+      "label": "source_after",
+      "seconds": 10.93127966672182,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 423,
+        "sha256": "cedb110d3a18edb01d9c8f30953b56bf8a313952f3f67d920dbfb66ba3898b66"
+      },
+      "timed_out": false
+    }
+  ],
+  "status": "PASS",
+  "total_seconds": 2669.7222126019187,
+  "tree": "7a9de3304711a9beaba354df49d735609c4d3444",
+  "workflow_sha256": "e3f948ec0e2823debaa11c6f8c32064ba6de53ace262f3b55b44af5eb21a9325"
+}

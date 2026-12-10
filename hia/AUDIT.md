@@ -1,5 +1,33 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 fresh original complete-workspace CPU execution
+
+The [retained execution and independent review](qualification/original-workspace-cpu-20261209/README.md)
+bind source `739213430675f0df8c2bfb221ecd5d7e2f1fe978`, tree
+`7a9de3304711a9beaba354df49d735609c4d3444` and unchanged Rust tree
+`738781c06b435f19267409b39bbda6eefcc90ca3`. This is a fresh execution after the
+artifact feature-roster correction, separate from the earlier historical
+artifact replay. All eight executed bodies match the exact committed
+`pon-original-workspace-large-state-cpu.yml` byte for byte.
+
+The original full workspace/all-targets/all-features test-profile build passed
+in 826.931 seconds. Four selected CPU/reactor tests, all 60 selected semantic
+controls, growth-scale execution/readback, both final ELF guards and the full
+44,733-entry source guard passed. The original two Cargo jobs, locked graph,
+profile and 10,800-second budget remain unchanged. Total elapsed time including
+acquisition and the retained first-checkout repair is 2,669.722 seconds.
+
+The growth reader admits nine cohorts, nine cold reopens, nine cancelled
+admissions, 72 measured native blocks and 153 observed stages. It records only
+local wall time: stage CPU usage is unmeasured, p99 is absent and throughput
+qualification is false. Native executables remain at their authenticated ai395
+paths; the published 346,517-byte archive retains complete compact raw evidence
+and their identities. It does not substitute identity checks for runtime tests.
+
+No hosted CI, prospective-merge, ARM, full-workspace runtime, production-network
+or whole-chain completion result is inferred. All nine project gates remain
+open; 26 original packages remain retained and zero are retired.
+
 ## 2026-12-09 complete native Worker pipe collection helpers
 
 The [pipe owner](platform/worker_pipe_drain/README.md) owns the complete unchanged

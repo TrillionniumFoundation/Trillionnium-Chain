@@ -1,3 +1,25 @@
+## 2026-12-09 — 原完整工作区 CPU 门禁实际执行与源码闭合
+
+[原始执行与独立复核](../../hia/qualification/original-workspace-cpu-20261209/README.md)
+绑定提交 `739213430675f0df8c2bfb221ecd5d7e2f1fe978`、源码树
+`7a9de3304711a9beaba354df49d735609c4d3444` 和未改动 Rust 树
+`738781c06b435f19267409b39bbda6eefcc90ca3`。本次是在 feature roster 修复后
+实际重新执行，和此前保留构建产物的重放核查分开记录。八段实际 shell 与该提交
+`pon-original-workspace-large-state-cpu.yml` 的对应 run 字节完全相同。
+
+完整 workspace／all-targets／all-features 原 test-profile 构建 PASS，826.931 秒；
+四个 CPU／reactor 选择器 PASS，16.989 秒；60 项语义控制 PASS，12.233 秒；
+实际规模增长与独立读回 PASS，192.968 秒。最终 Node／M06 ELF、provider 和
+44,733 个跟踪条目、3,757,948,556 字节源码复核均 PASS。保留原 Cargo 两个 jobs、
+locked 图、profile 和 10,800 秒总预算；包括获取与首次 checkout 失败的实际 Git
+修复，总时长 2,669.722 秒。原失败和修复证据未覆盖。
+
+增长读回得到九个 cohort、九次冷重开、九次取消准入、72 个实际测量块和 153 个
+阶段观测；仅具有本地 wall-time，未测 stage CPU，p99 为空、吞吐资格为 false。
+346,517 字节归档保留完整紧凑原始证据；实际可执行文件留在已记录的 ai395 路径。
+不据此声称完整 workspace runtime suite、GitHub hosted、prospective merge、ARM、
+生产吞吐或公网上线通过。九项全项目门禁继续 OPEN，26 个旧包全部保留，退役数为零。
+
 ## 2026-12-09 — 原生 Worker 管道收集与描述符边界修复
 
 [原生管道 owner](../../hia/platform/worker_pipe_drain/README.md)完成原始 nonblocking 与

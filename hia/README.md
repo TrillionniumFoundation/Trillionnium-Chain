@@ -1,5 +1,21 @@
 # HIA native implementation
 
+## Fresh original workspace CPU gate, 2026-12-09
+
+The [exact-source CPU execution](qualification/original-workspace-cpu-20261209/README.md)
+passed at `7392134`, following the feature-roster correction. The complete
+original workspace/all-targets/all-features test-profile build took 826.931
+seconds; four actual CPU/reactor selectors, 60 semantic controls and the original
+growth observation also passed. All eight shell bodies equal their committed
+CPU workflow definitions, with the original two Cargo jobs and 10,800-second
+budget. Total elapsed time, including acquisition and repair, was 2,669.722 seconds.
+
+Final checks retain the exact source, original Node/M06 ELF and provider
+identities. Nine growth cohorts produce complete local wall-time observations;
+stage CPU usage, p99, production throughput and public-network qualification
+remain unproven. This local run is not the entire workspace runtime suite or a
+hosted/prospective-merge result. All nine whole-project gates remain open.
+
 ## Native Worker pipe capture, 2026-12-09
 
 The [native pipe owner](platform/worker_pipe_drain/README.md) implements the
