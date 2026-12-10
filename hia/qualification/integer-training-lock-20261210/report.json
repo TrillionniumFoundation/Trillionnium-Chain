@@ -1,0 +1,25 @@
+{
+  "base": "0b5f526f09e5331bb37125af0fb630010a9bcdc7",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_integer_training_backward",
+    "hia.tests.test_integer_training_batch_update",
+    "hia.tests.test_integer_training_fused",
+    "-v"
+  ],
+  "elapsed_seconds": 18.15934909088537,
+  "native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "old_yanked_failure_reproduced": true,
+  "production_activation": false,
+  "returncode": 0,
+  "schema": "trnm.integer-training-lock-repair.v1",
+  "source_count": 3516,
+  "sources_unchanged": true,
+  "stderr_sha256": "aad912a7bbeb0d4c269426572cd802540b501f1f8e027edd2e248d7e163dfa01",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "whole_chain_native": false
+}

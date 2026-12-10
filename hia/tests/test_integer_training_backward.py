@@ -12,6 +12,7 @@ import tomllib
 import unittest
 
 from hia.tests.native_support import NativeModule
+from hia.tests.original_locked_graph import project_original_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT/"hia/src/state/integer_training_backward.hepta"
@@ -24,6 +25,7 @@ PINS = {
     "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
 }
 LOCK_SHA = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+ORACLE_DEPS = ("serde 1.0.229", "serde_json 1.0.149")
 DIM, MAX_BATCH, LOGIT = 257, 64, 134746096
 ROW, BASE, ROW_OUT = 2096, 30848, 80
 
@@ -142,12 +144,14 @@ serde = {version = "=1.0.229", features = ["derive"]}
 serde_json = "=1.0.149"
 """)
         env={**os.environ,"CARGO_PROFILE_DEV_DEBUG":"0","CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"2","RUSTFLAGS":"-Dwarnings"}
-        run=subprocess.run(["cargo","generate-lockfile","--offline"],cwd=d,env=env,capture_output=True,timeout=15)
-        assert run.returncode==0,run.stderr
+        projected=project_original_lock(lock,LOCK_SHA,"trnm-hia-training-original",ORACLE_DEPS)
+        (root/"Cargo.lock").write_bytes(projected)
         closure=tomllib.loads((root/"Cargo.lock").read_text())["package"]
         assert all((r["name"],r["version"],r.get("checksum")) in allowed for r in closure if r["name"]!="trnm-hia-training-original")
         build=subprocess.run(["cargo","build","--locked","--offline"],cwd=d,env=env,capture_output=True,timeout=150)
         assert build.returncode==0,build.stderr
+        if (root/"Cargo.lock").read_bytes()!=projected:
+            raise ValueError("Original training build changed its locked dependency graph")
         exe=root/"target/debug/trnm-hia-training-original"
         wire="".join(" ".join(str(value) for row in rows for value in row)+"\n" for rows in cases).encode()
         sandbox=root/"inert"
@@ -158,7 +162,8 @@ serde_json = "=1.0.149"
         out=[json.loads(line) for line in run.stdout.splitlines()]
         return out,dict(original_artifact_sha256=sha(exe.read_bytes()), original_source_sha256=sha(raw),
                         original_train_body_sha256=train_body,original_stdout_sha256=sha(run.stdout),
-                        original_registered_source_pins=PINS,original_cargo_lock_sha256=LOCK_SHA)
+                        original_registered_source_pins=PINS,original_cargo_lock_sha256=LOCK_SHA,
+                        projected_cargo_lock_sha256=sha(projected),dep_closure=closure)
 
 
 def projection(stages, count):
@@ -173,6 +178,75 @@ def projection(stages, count):
         assert row["row"]==i
         fields.extend([*row["target"],*row["errors"],*row["d_logits"],row["loss"]])
     return struct.pack(f"<{len(fields)}q",*fields)
+
+
+class LockedTrainingGraphTests(unittest.TestCase):
+    def test_exact_original_graph_preserves_both_fixture_roots(self):
+        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        originals={(r["name"],r["version"]):r
+                   for r in tomllib.loads(lock.decode())["package"]}
+        expected={"serde":"1.0.229","serde_core":"1.0.229","serde_derive":"1.0.229",
+                  "serde_json":"1.0.149","itoa":"1.0.18","memchr":"2.8.0",
+                  "proc-macro2":"1.0.106","quote":"1.0.45","syn":"3.0.9",
+                  "unicode-ident":"1.0.24","zmij":"1.0.21"}
+        for package in ("trnm-hia-training-original","trnm-hia-cell-batch-oracle"):
+            with self.subTest(package=package):
+                graph=tomllib.loads(project_original_lock(lock,LOCK_SHA,package,ORACLE_DEPS).decode())
+                self.assertEqual(graph["version"],4)
+                rows={r["name"]:r for r in graph["package"]}
+                self.assertEqual(rows.pop(package),dict(name=package,version="0.0.0",
+                                                        dependencies=["serde","serde_json"]))
+                self.assertEqual({n:r["version"] for n,r in rows.items()},expected)
+                for name,row in rows.items():
+                    original=originals[(name,row["version"])]
+                    self.assertEqual({k:v for k,v in row.items() if k!="dependencies"},
+                                     {k:v for k,v in original.items() if k!="dependencies"})
+                    self.assertEqual(row.get("dependencies",[]),
+                                     [edge.split()[0] for edge in original.get("dependencies",[])])
+        self.assertEqual((ROOT/"trillionnium/Cargo.lock").read_bytes(),lock)
+
+    def test_lock_mutations_and_unpinned_direct_dependencies_refuse(self):
+        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        for changed in (lock+b"\n",lock.replace(b'1.0.229',b'1.0.230')):
+            with self.subTest(changed=sha(changed)),self.assertRaisesRegex(ValueError,"lock hash"):
+                project_original_lock(changed,LOCK_SHA,"inert-reference",ORACLE_DEPS)
+        for deps in (("serde",),("serde 1.0.230",),("serde 1.0.229","serde 1.0.229")):
+            with self.subTest(deps=deps),self.assertRaises(ValueError):
+                project_original_lock(lock,LOCK_SHA,"inert-reference",deps)
+
+    def fixture(self,rows,version=4):
+        raw=(f"version = {version}\n\n"+"\n\n".join("[[package]]\n"+"\n".join(
+            f"{key} = {json.dumps(value)}" for key,value in row.items()) for row in rows)).encode()
+        return project_original_lock(raw,sha(raw),"inert-reference",("alpha 1.0.0",))
+
+    def test_ambiguous_missing_and_conflicting_transitive_dependencies_refuse(self):
+        registry="registry+https://github.com/rust-lang/crates.io-index"
+        alpha=dict(name="alpha",version="1.0.0",source=registry,checksum="a"*64,
+                   dependencies=["beta 2.0.0"])
+        beta=dict(name="beta",version="2.0.0",source=registry,checksum="b"*64)
+        older=dict(beta,version="1.0.0",checksum="c"*64)
+        self.assertEqual({r["name"]:r["version"] for r in tomllib.loads(
+            self.fixture([alpha,beta,older]).decode())["package"]},
+            {"alpha":"1.0.0","beta":"2.0.0","inert-reference":"0.0.0"})
+        for rows in ([alpha], [alpha,beta,beta],
+                     [dict(alpha,dependencies=["beta"]),beta,older],
+                     [dict(alpha,dependencies=["beta 2.0.0","beta 1.0.0"]),beta,older]):
+            with self.subTest(rows=rows),self.assertRaisesRegex(ValueError,"Ambiguous|Multiple"):
+                self.fixture(rows)
+
+    def test_nonregistry_checksum_and_unsupported_graph_forms_refuse(self):
+        alpha=dict(name="alpha",version="1.0.0",
+                   source="registry+https://github.com/rust-lang/crates.io-index",checksum="a"*64)
+        for change in (dict(source="git+https://example.invalid/crate"),
+                       dict(source="registry+https://example.invalid/index"),
+                       dict(source=""),dict(checksum=""),dict(checksum="z"*64),
+                       dict(replace="other 1.0.0"),dict(dependencies=[17]),
+                       dict(dependencies=["alpha 1.0.0","alpha 1.0.0"]),
+                       dict(dependencies=["alpha 1.0.0 (registry+unreviewed)"])):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                self.fixture([dict(alpha,**change)])
+        with self.assertRaisesRegex(ValueError,"format"):
+            self.fixture([alpha],version=3)
 
 
 class IntegerTrainingBackward(unittest.TestCase):

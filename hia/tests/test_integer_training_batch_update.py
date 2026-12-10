@@ -10,8 +10,9 @@ import subprocess
 import tempfile
 import tomllib
 from hia.tests.test_integer_training_backward import (original,ROOT,LOCK_SHA,LOGIT,DIM,
-    PINS,frame,projection)
+    PINS,frame,projection,ORACLE_DEPS)
 from hia.tests.native_support import NativeModule
+from hia.tests.original_locked_graph import project_original_lock
 
 ORACLE_MAIN = br"""
 fn main() {
@@ -173,12 +174,14 @@ serde = {version = "=1.0.229", features = ["derive"]}
 serde_json = "=1.0.149"
 ''')
         env={**os.environ,"CARGO_PROFILE_DEV_DEBUG":"0","CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"2","RUSTFLAGS":"-Dwarnings"}
-        generate=subprocess.run(["cargo","generate-lockfile","--offline"],cwd=d,env=env,capture_output=True,timeout=15)
-        assert generate.returncode==0,generate.stderr
+        projected=project_original_lock(lock,LOCK_SHA,"trnm-hia-cell-batch-oracle",ORACLE_DEPS)
+        (root/"Cargo.lock").write_bytes(projected)
         closure=tomllib.loads((root/"Cargo.lock").read_text())["package"]
         assert all((r["name"],r["version"],r.get("checksum")) in allowed for r in closure if r["name"]!="trnm-hia-cell-batch-oracle")
         build=subprocess.run(["cargo","build","--locked","--offline"],cwd=d,env=env,capture_output=True,timeout=150)
         assert build.returncode==0,build.stderr
+        if (root/"Cargo.lock").read_bytes()!=projected:
+            raise ValueError("Original batch build changed its locked dependency graph")
         exe=root/"target/debug/trnm-hia-cell-batch-oracle"
         encoded_lists=[]
         for x in cases:
@@ -190,7 +193,8 @@ serde_json = "=1.0.149"
         assert (test.returncode,test.stderr)==(0,b""),test.stderr
         assert not list(sandbox.iterdir())
         proof=dict(body_sha256=body_sha,oracle_src_sha256=sha256(src).hexdigest(),stdout_sha256=sha256(test.stdout).hexdigest(),
-                   input_sha256=sha256(wire).hexdigest(),raw_pins=PINS,original_lock_sha256=LOCK_SHA,dep_closure=closure)
+                   input_sha256=sha256(wire).hexdigest(),raw_pins=PINS,original_lock_sha256=LOCK_SHA,
+                   projected_lock_sha256=sha256(projected).hexdigest(),dep_closure=closure)
         return [json.loads(line) for line in test.stdout.splitlines()],proof
 
 

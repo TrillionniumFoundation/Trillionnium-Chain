@@ -1,3 +1,17 @@
+## 2026-12-10 — 整数训练原始依赖锁修复与完整差分验证
+
+[实际证据](../../hia/qualification/integer-training-lock-20261210/README.md)
+保留原 offline resolver 对已撤回 serde1.0.229 的真实 exit101。新 helper 从固定
+SHA-256 的原 Cargo.lock 投影完整传递闭包，保持所有原版本、checksum、Rust 函数、
+locked/offline 条件及150秒构建限制；不再对历史对照依赖重新解析当前 registry。
+
+backward、batch-update、fused 三个完整模块共8项测试实际通过，18.005秒；
+producer18.159349秒，3516项源码前后逐字一致。4项实际原始／原生差分与4项
+锁图篡改／缺失／歧义拒绝均执行。现有general-b分组自动包含新回归和helper来源。
+此增量不升级原依赖，也不豁免当前供应链拒绝；hosted CI仍需独立通过。
+九项全项目门继续OPEN，26原包保留，0退役。下一步继续其他离线原始对照闭包、
+Worker完整journal文件／锁owner与原始函数差分，已有并行spawn/PQ改动保持独立。
+
 ## 2026-12-09 — CI 原脚本逐字抽取与实际 source closure 修复
 
 [十一处原脚本抽取证据](../../hia/qualification/ci-helper-extraction-20261209/README.md)
