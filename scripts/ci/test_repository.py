@@ -2,7 +2,7 @@
 """Negative boundary tests. A pass is not consensus or independent acceptance."""
 from __future__ import annotations
 import copy,json,pathlib,shutil,tempfile,unittest
-from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained
+from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained,RETAINED_RAW_JSON_CAPTURES,retained_raw_json_paths
 
 class EvidenceBoundaryTests(unittest.TestCase):
     def test_current_claims_are_unactivated(self):
@@ -103,6 +103,67 @@ class DependencyTests(unittest.TestCase):
     def test_undeclared_dependency_rejected(self):
         with self.assertRaises(Invalid):graph_acyclic({'a':{'missing'}})
 
+class RetainedRawCaptureTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='trnm-raw-capture-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root=pathlib.Path(self.temporary.name)
+        self.relative=next(iter(RETAINED_RAW_JSON_CAPTURES))
+        self.receipt=RETAINED_RAW_JSON_CAPTURES[self.relative]['receipt']
+        for relative in (self.relative,self.receipt):
+            path=self.root/relative
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes((ROOT/relative).read_bytes())
+    def test_original_failed_output_is_raw_and_still_not_json(self):
+        self.assertEqual(retained_raw_json_paths(self.root),frozenset({self.relative}))
+        receipt=load(self.root/self.receipt)
+        self.assertEqual(receipt['exit_code'],1)
+        self.assertEqual(receipt['stdout_sha256'],RETAINED_RAW_JSON_CAPTURES[self.relative]['sha256'])
+        with self.assertRaises(Invalid) as raised:load(self.root/self.relative)
+        self.assertIn(self.relative,str(raised.exception))
+    def test_changed_raw_bytes_are_refused_even_if_valid_json(self):
+        for raw in (b' ',b'\n',b'{}',b'null'):
+            with self.subTest(raw=raw):
+                (self.root/self.relative).write_bytes(raw)
+                with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_missing_raw_output_is_not_silently_skipped(self):
+        (self.root/self.relative).unlink()
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_missing_original_failure_receipt_is_refused(self):
+        (self.root/self.receipt).unlink()
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_rewritten_success_receipt_cannot_reclassify_the_capture(self):
+        receipt=load(self.root/self.receipt)
+        receipt['exit_code']=0
+        (self.root/self.receipt).write_text(json.dumps(receipt))
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_byte_identical_output_symlink_is_refused(self):
+        path=self.root/self.relative
+        path.unlink()
+        target=path.with_suffix('.original')
+        target.write_bytes(b'')
+        path.symlink_to(target.name)
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_byte_identical_receipt_symlink_is_refused(self):
+        path=self.root/self.receipt
+        target=path.with_suffix('.original')
+        path.rename(target)
+        path.symlink_to(target.name)
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_byte_identical_ancestor_alias_is_refused(self):
+        parent=(self.root/self.relative).parent
+        original=parent.with_name(parent.name+'-original')
+        parent.rename(original)
+        parent.symlink_to(original.name,target_is_directory=True)
+        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
+    def test_other_stdout_json_is_still_strict_with_path_diagnostics(self):
+        path=self.root/'unregistered.stdout.json'
+        for raw in (b'',b'{"value":NaN}',b'{"value":1,"value":2}',b'\xff'):
+            with self.subTest(raw=raw):
+                path.write_bytes(raw)
+                with self.assertRaises(Invalid) as raised:load(path)
+                self.assertIn(str(path),str(raised.exception))
+
 class RepositoryMutants(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -122,6 +183,35 @@ class RepositoryMutants(unittest.TestCase):
             data=json.loads(text);mutate(data);return json.dumps(data)
         self.reject_text(relative,transform)
     def test_actual_source(self):self.assertEqual(check(self.root)['workspace_packages'],len(json.loads((self.root/'config/portability-inventory-v1.json').read_text())['packages']))
+    def test_other_raw_named_json_cannot_bypass_the_repository_walk(self):
+        path=self.root/'evidence/unregistered.stdout.json'
+        self.assertFalse(path.exists())
+        try:
+            path.write_bytes(b'')
+            with self.assertRaises(Invalid) as raised:check(self.root)
+            self.assertIn('invalid JSON '+str(path),str(raised.exception))
+        finally:path.unlink(missing_ok=True)
+    def test_missing_registered_capture_fails_the_repository_walk(self):
+        relative=next(iter(RETAINED_RAW_JSON_CAPTURES))
+        path=self.root/relative
+        original=path.read_bytes()
+        try:
+            path.unlink()
+            with self.assertRaises(Invalid) as raised:check(self.root)
+            self.assertIn('missing/escaping file '+relative,str(raised.exception))
+        finally:path.write_bytes(original)
+    def test_similarly_named_checker_or_inventory_is_not_exempt(self):
+        for relative in ('scripts/ci/check_repository_injected.json',
+                         'scripts/ci/test_repository_injected.json',
+                         'config/portability-inventory-injected.json'):
+            with self.subTest(relative=relative):
+                path=self.root/relative
+                self.assertFalse(path.exists())
+                try:
+                    path.write_bytes(b'')
+                    with self.assertRaises(Invalid) as raised:check(self.root)
+                    self.assertIn('invalid JSON '+str(path),str(raised.exception))
+                finally:path.unlink(missing_ok=True)
     def test_duplicate_package(self):
         self.reject_json('config/portability-inventory-v1.json',lambda d:d['packages'].append(copy.deepcopy(d['packages'][0])))
     def test_omitted_package(self):

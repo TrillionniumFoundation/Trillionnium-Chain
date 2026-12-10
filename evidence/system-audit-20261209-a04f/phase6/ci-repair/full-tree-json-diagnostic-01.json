@@ -1,0 +1,32 @@
+{
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import sys,subprocess,pathlib,json,hashlib,time,datetime\\nroot=pathlib.Path(\\\"/Users/qianqi/chain-audit-publication-20261209-a04f\\\")\\nexpected=\\\"73c7e2b51aecc8358dff733e2a75826e61c5da8b\\\"\\ndef run(argv,timeout=30): return subprocess.run(argv,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)\\nhead=run([\\\"git\\\",\\\"rev-parse\\\",\\\"HEAD\\\"]); status=run([\\\"git\\\",\\\"status\\\",\\\"--porcelain\\\"])\\nassert head.returncode==status.returncode==0\\nassert head.stdout.decode().strip()==expected and not status.stdout,(head.stdout,status.stdout)\\nsys.path.insert(0,str(root/\\\"scripts/ci\\\"))\\nimport check_repository as checker\\nlisting=run([\\\"git\\\",\\\"ls-tree\\\",\\\"-r\\\",\\\"-z\\\",\\\"HEAD\\\"],60); assert listing.returncode==0\\nentries=[]\\nfor item in listing.stdout.split(b\\\"\\\\0\\\"):\\n if not item: continue\\n meta,name=item.split(b\\\"\\\\t\\\",1)\\n mode,kind,oid=meta.decode().split()\\n if name.endswith(b\\\".json\\\"): entries.append((name.decode(),oid,mode))\\nt=time.monotonic(); invalid=[]; size=0; materialized=0; missing=0\\nprocess=subprocess.Popen([\\\"git\\\",\\\"cat-file\\\",\\\"--batch\\\"],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\\ntry:\\n for name,oid,mode in sorted(entries):\\n  process.stdin.write((oid+\\\"\\\\n\\\").encode());process.stdin.flush()\\n  h=process.stdout.readline().decode().split();assert h[0]==oid and h[1]==\\\"blob\\\",h\\n  n=int(h[2]);raw=process.stdout.read(n);assert len(raw)==n and process.stdout.read(1)==b\\\"\\\\n\\\"\\n  size+=n\\n  p=root/name\\n  if p.is_file(): materialized+=1\\n  else: missing+=1\\n  try: json.loads(raw.decode(\\\"utf-8\\\"),object_pairs_hook=checker.unique,parse_constant=checker.reject_nonfinite_json_constant,parse_float=checker.parse_bounded_json_float)\\n  except (ValueError,UnicodeError) as exc: invalid.append({\\\"path\\\":name,\\\"git_blob\\\":oid,\\\"bytes\\\":n,\\\"sha256\\\":hashlib.sha256(raw).hexdigest(),\\\"error\\\":str(exc),\\\"type\\\":type(exc).__name__})\\n finally_unused=False\\nfinally:\\n process.stdin.close();process.wait(timeout=30)\\n assert process.returncode==0,process.stderr.read().decode()\\nend=run([\\\"git\\\",\\\"rev-parse\\\",\\\"HEAD\\\"]);clean=run([\\\"git\\\",\\\"status\\\",\\\"--porcelain\\\"])\\nassert end.stdout==head.stdout and not clean.stdout\\nresult={\\\"schema\\\":\\\"trnm-full-tree-strict-json-diagnostic-v1\\\",\\\"time_utc\\\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\\\"head\\\":expected,\\\"tree\\\":run([\\\"git\\\",\\\"rev-parse\\\",\\\"HEAD^{tree}\\\"]).stdout.decode().strip(),\\\"checker_sha256\\\":hashlib.sha256((root/\\\"scripts/ci/check_repository.py\\\").read_bytes()).hexdigest(),\\\"json_files\\\":len(entries),\\\"json_bytes\\\":size,\\\"materialized_json\\\":materialized,\\\"not_materialized_json\\\":missing,\\\"invalid_json_count\\\":len(invalid),\\\"invalid\\\":invalid,\\\"seconds\\\":time.monotonic()-t,\\\"source_unchanged\\\":True,\\\"network_used\\\":False}\\nprint(json.dumps(result,sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1796889826144,\n    \"cwd\": \"/Users/qianqi/chain-audit-publication-20261209-a04f\",\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a25efad360-10ced-2043\",\n    \"idempotency_key\": \"trnm-a04f-ci-full-tree-json-diagnosis-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a25efad360-10ced-2043\",\n    \"request_digest\": \"47f04ab1cd136bc5ecd33e3c0f2b47b4b3d4f38836f9eeb24fdac6bb3220d414\",\n    \"request_fingerprint\": 5183725298613709765,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25efad360-10ced-2043\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 91169,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a25efad360-10ced-2043\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796889826357,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a25efad360-10ced-2043\",\n  \"launch_nonce\": \"5185cd5808b8d0fecbe6e768e15ed122\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 169,\n      \"stored\": 169\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25efad360-10ced-2043\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737472696e673e222c206c696e6520392c20696e203c6d6f64756c653e0a20202020696d706f727420636865636b5f7265706f7369746f727920617320636865636b65720a4d6f64756c654e6f74466f756e644572726f723a204e6f206d6f64756c65206e616d65642027636865636b5f7265706f7369746f7279270a\",\n    \"eof\": true,\n    \"next_offset\": 169,\n    \"offset\": 0,\n    \"size\": 169,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 9, in <module>\\n    import check_repository as checker\\nModuleNotFoundError: No module named 'check_repository'\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

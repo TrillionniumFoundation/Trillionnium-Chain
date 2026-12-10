@@ -1,0 +1,14 @@
+{
+  "schema": "trnm.revoke-finaluse-local-evidence-check.v1",
+  "raw_result_sha256": "14cbb22eb7633c0d371bc7073e20856b04d7122c532b96a00a3e290ee5f2fc7c",
+  "raw_result_bytes": 50901,
+  "source_and_plan_match_start_and_end": true,
+  "raw_stdout_stderr_lossless_checked": true,
+  "authoritative_terminal_succeeded": true,
+  "local_execution_of_model": false,
+  "remote_model_jobs": 1,
+  "correct_graphs_exhausted": 2,
+  "expected_mutants_with_counterexamples": 5,
+  "actual_local_journal_controls": 7,
+  "production_gap_closed": false
+}

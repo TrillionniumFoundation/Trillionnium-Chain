@@ -1,0 +1,192 @@
+{
+  "kaggle": {
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "inspect",
+          "--request-id",
+          "trnm-a04fb8df-kaggle-filelock442-02",
+          "--json"
+        ],
+        "created_unix_ms": 1796891772400,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25f1885f0-10ced-23ff",
+        "idempotency_key": "chain-a04f-kaggle-filelock442-02-inspect06",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f1885f0-10ced-23ff",
+        "request_digest": "0004a51208b5de36b883e1fe9c09e77bb4c768a34fc1c3120d000a9d5c99a94a",
+        "request_fingerprint": 1307396780973622,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25f1885f0-10ced-23ff"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a25f1885f0-10ced-23ff"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1796891775261,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a25f1885f0-10ced-23ff",
+      "launch_nonce": "d68a7fab6f2c3e6700f24c4d82eac11d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 259,
+          "stored": 259
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a25f1885f0-10ced-23ff",
+      "stderr": {
+        "bytes_hex": "75736167653a20626f6f7473747261705f66697865642e7079205b2d685d205b2d2d76657273696f6e5d0a20202020202020202020202020202020202020202020202020207b6576616c756174652c706c616e2c657865637574652c696e73706563742c636f6c6c6563742c61646f7074696f6e2d696e74656e742c617574686f72697a652d61646f7074696f6e2c62617463682d706c616e2c62617463682d657865637574652c62617463682d696e73706563742c62617463682d636f6c6c6563747d202e2e2e0a626f6f7473747261705f66697865642e70793a206572726f723a20756e7265636f676e697a656420617267756d656e74733a202d2d6a736f6e0a",
+        "eof": true,
+        "next_offset": 259,
+        "offset": 0,
+        "size": 259,
+        "text": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\nbootstrap_fixed.py: error: unrecognized arguments: --json\n"
+      },
+      "stdout": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      }
+    }
+  },
+  "colab": {
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "inspect",
+          "--request-id",
+          "trnm-a04fb8df-runtime527-colab-cpu312-inventory-01",
+          "--json"
+        ],
+        "created_unix_ms": 1796891777396,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25f189974-10ced-2402",
+        "idempotency_key": "chain-a04f-colab-cpu312-inventory-01-inspect02",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f189974-10ced-2402",
+        "request_digest": "d15aae35981f8e4231b13c43097ee3455a964e73bd08f948b97e39f4dfc6f6e4",
+        "request_fingerprint": 15085561447039603000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25f189974-10ced-2402"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a25f189974-10ced-2402"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1796891781325,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a25f189974-10ced-2402",
+      "launch_nonce": "a079a2940644a3c1d1156b6748c6773d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 259,
+          "stored": 259
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a25f189974-10ced-2402",
+      "stderr": {
+        "bytes_hex": "75736167653a20626f6f7473747261705f66697865642e7079205b2d685d205b2d2d76657273696f6e5d0a20202020202020202020202020202020202020202020202020207b6576616c756174652c706c616e2c657865637574652c696e73706563742c636f6c6c6563742c61646f7074696f6e2d696e74656e742c617574686f72697a652d61646f7074696f6e2c62617463682d706c616e2c62617463682d657865637574652c62617463682d696e73706563742c62617463682d636f6c6c6563747d202e2e2e0a626f6f7473747261705f66697865642e70793a206572726f723a20756e7265636f676e697a656420617267756d656e74733a202d2d6a736f6e0a",
+        "eof": true,
+        "next_offset": 259,
+        "offset": 0,
+        "size": 259,
+        "text": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\nbootstrap_fixed.py: error: unrecognized arguments: --json\n"
+      },
+      "stdout": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      }
+    }
+  },
+  "provider_workload_executed": false,
+  "reason": "inspect parser rejected unsupported --json before dispatch"
+}

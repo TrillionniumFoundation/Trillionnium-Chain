@@ -1,0 +1,74 @@
+{
+  "actual_journal_controls": 7,
+  "actual_journal_effect": "SQLite INSERT into fresh task-owned effects table only",
+  "bounds": {
+    "competing_cas_intents": 2,
+    "crashes_each_path": 2,
+    "deliveries_each": 2,
+    "depth": 18,
+    "external_head_rollbacks": 1,
+    "op_ids": 2,
+    "payload_identities": 2,
+    "revocations_per_scope": 1,
+    "states_per_case": 80000,
+    "transitions_per_case": 1500000
+  },
+  "chain_source_candidate_unchanged": "d7edf27b3839a0022c916d1b8f3a6e96eb7fc93c74144a1a7130805b4e42c04c",
+  "evidence": [
+    "RUN_STARTED.json",
+    "result.json",
+    "seven task-local SQLite journals",
+    "protocol_model.py",
+    "model-plan.json"
+  ],
+  "hepta_reference_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "hepta_repository_modified": false,
+  "hypotheses": [
+    "Actual withdrawal authentication and FinalUse authorization are prerequisites outside this finite model.",
+    "Receiver authority checks, effect commit and dedup share one durable serializable transaction domain with revocation fence CAS.",
+    "Durable committed model state survives logical process crashes; SQLite connection reopen is not power-loss evidence.",
+    "Tokens and digests are abstract identities with no modeled forgery/collision.",
+    "Scope is permanently revoked; publish completion does not authorize reopening; re-grants/new scope permissions are out of scope.",
+    "External chain rollback never rolls back correct local durable epoch/dedup."
+  ],
+  "idempotency_key": "chain-a04f-revoke-finaluse-model-once-01",
+  "mutants": [
+    "unchecked_last_current",
+    "effect_before_durable_dedup",
+    "publication_ack_before_fence",
+    "rollback_couples_local_authority",
+    "ignore_expected_head"
+  ],
+  "native_source_candidate_tests_executed": 0,
+  "no_network_or_downloads": true,
+  "open_gates": [
+    "INT-REVOCATION-CURRENT-PUBLICATION",
+    "actual Hepta FinalUse purpose/issuer authorization",
+    "actual effect-recipient shared fence",
+    "real filesystem signed CURRENT/checkpoint/floor crash implementation",
+    "distributed asynchronous liveness and partition policy"
+  ],
+  "positive_models": [
+    "shared_transaction_protocol",
+    "exact_expected_head_cas"
+  ],
+  "qualification": false,
+  "remote_root": "/home/qian-qi/chain-a04f-revoke-finaluse-model-01",
+  "resources": {
+    "cpu_quota_percent": 100,
+    "internal_seconds": 90,
+    "memory_max_bytes": 268435456,
+    "nice": 10,
+    "outer_seconds": 120
+  },
+  "schema": "trnm.revoke-finaluse-finite-model.v1",
+  "scope": "finite safety and conditional recovery; local protocol-model concurrent schedule witness only",
+  "source": {
+    "bytes": 34541,
+    "filename": "protocol_model.py",
+    "sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "task_id": "trnm-a04fb8df-revoke-finaluse-model-01",
+  "unknown_state_rule": "inspect original id only; no replay under a new task key"
+}

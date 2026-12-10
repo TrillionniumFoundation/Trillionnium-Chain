@@ -1,0 +1,58 @@
+--- review-before-redirect-rejection/acquire_runtime527_ai395_v3_once.py
++++ acquire_runtime527_ai395_v3_once.py
+@@ -90,8 +90,7 @@
+ 
+ class FrozenRedirects(urllib.request.HTTPRedirectHandler):
+     def redirect_request(self, request, fp, code, message, headers, newurl):
+-        checked_url(newurl)
+-        return super().redirect_request(request,fp,code,message,headers,newurl)
++        raise RuntimeError('HTTP redirect refused; only the frozen direct URLs may be requested')
+ 
+ 
+ def check_time():
+--- review-before-redirect-rejection/test_runtime527_acquisition_controls.py
++++ test_runtime527_acquisition_controls.py
+@@ -3,6 +3,7 @@
+ import base64
+ from contextlib import redirect_stdout
+ import copy
++from email.message import Message
+ import hashlib
+ import importlib.util
+ import io
+@@ -14,7 +15,7 @@
+ import time
+ from types import SimpleNamespace
+ import unittest
+-from unittest.mock import patch
++from unittest.mock import Mock, patch
+ import zipfile
+ 
+ HERE=Path(__file__).resolve().parent
+@@ -101,6 +102,17 @@
+         self.assertEqual(acq.HTTP_RECORDS[0]['body_bytes'],0)
+         self.assertFalse((self.root/'control.whl').exists())
+ 
++    def test_actual_redirect_handler_refuses_even_allowlisted_targets_without_followup_get(self):
++        handler=acq.FrozenRedirects()
++        handler.parent=Mock()
++        request=acq.urllib.request.Request('https://download.pytorch.org/whl/cpu/control.whl')
++        headers=Message()
++        headers['Location']='https://download-r2.pytorch.org/whl/cpu/control.whl'
++        for code in (301,302,303,307,308):
++            with self.assertRaisesRegex(RuntimeError,'HTTP redirect refused'):
++                getattr(handler,'http_error_'+str(code))(request,io.BytesIO(b''),code,'Redirect',headers)
++        handler.parent.open.assert_not_called()
++
+     def test_wrong_206_extent_refuses_before_reading_body(self):
+         response=Response(b'abcd',status=206,content_range='bytes 0-3/184378187')
+         with self.assertRaisesRegex(RuntimeError,'resume response range'):
+@@ -160,7 +172,7 @@
+     result=unittest.TextTestRunner(verbosity=2).run(suite)
+     receipt=dict(schema='trnm-runtime527-local-transport-controls-v1',tests_run=result.testsRun,
+         skipped=len(result.skipped),failures=len(result.failures),errors=len(result.errors),
+-        passed=result.wasSuccessful() and result.testsRun==9 and not result.skipped,
++        passed=result.wasSuccessful() and result.testsRun==10 and not result.skipped,
+         native_model_tests_run=0,downloads_executed=False,qualification=False,
+         source_hashes={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in
+             ('acquire_runtime527_ai395_v3_once.py','run_runtime527_cpu312_offline_v3_once.py')})

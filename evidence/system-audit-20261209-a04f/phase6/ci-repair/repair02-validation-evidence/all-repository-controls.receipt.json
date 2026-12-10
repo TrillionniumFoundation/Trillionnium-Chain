@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "\nimport json,pathlib,sys,unittest\nimport test_repository\nsuite=unittest.defaultTestLoader.loadTestsFromModule(test_repository)\ndef ids(node):\n    for item in node:\n        if isinstance(item,unittest.TestSuite):yield from ids(item)\n        else:yield item.id()\nplanned=list(ids(suite));assert len(planned)==70 and len(set(planned))==70\nclass Result(unittest.TextTestResult):\n    def __init__(self,*a,**k):super().__init__(*a,**k);self.started=[]\n    def startTest(self,test):self.started.append(test.id());super().startTest(test)\nresult=unittest.TextTestRunner(verbosity=2,resultclass=Result).run(suite)\nreport=dict(planned_test_ids=planned,started_test_ids=result.started,tests_run=result.testsRun,\n            failures=[x.id() for x,_ in result.failures],errors=[x.id() for x,_ in result.errors],\n            skipped=[x.id() for x,_ in result.skipped],success=result.wasSuccessful())\nreport[\"passed\"]=report[\"success\"] and result.testsRun==70 and not result.skipped and sorted(result.started)==sorted(planned)\npathlib.Path(sys.argv[1]).write_text(json.dumps(report,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(report,sort_keys=True))\nsys.exit(0 if report[\"passed\"] else 1)\n",
+    "/home/qq/chain-ci-complete-tree-73c7-a04f-02/repair-02/evidence/tests-summary.json"
+  ],
+  "cwd": "/home/qq/chain-ci-complete-tree-73c7-a04f-02/repair-01/checkout/scripts/ci",
+  "exit_code": 0,
+  "seconds": 157.30746527388692,
+  "tmpdir": "/home/qq/chain-ci-complete-tree-73c7-a04f-02/repair-02/tmp"
+}

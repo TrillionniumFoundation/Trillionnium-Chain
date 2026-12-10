@@ -1,0 +1,20 @@
+{
+  "schema": "trnm-root-revoke-finite-model-review-v1",
+  "source_sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d",
+  "result_sha256": "14cbb22eb7633c0d371bc7073e20856b04d7122c532b96a00a3e290ee5f2fc7c",
+  "manifest_sha256": "bd6cc150102bb4f1bcf9f09c9e4e0662a240686d7556354ad6b42b7da9ac9ee6",
+  "verified_manifest_files": 13,
+  "counterexample_witnesses_replayed_locally": 9,
+  "counterexample_transitions_replayed_locally": 37,
+  "additional_remote_experiments": 0,
+  "hepta_production_code_executed": false,
+  "raw_sqlite_files_downloaded_by_root": false,
+  "reviewed_assumptions": [
+    "The effect recipient and revoker share a durable serializable write domain.",
+    "The abstract immutable snapshot and verified authority are assumptions, not implemented cryptographic evidence.",
+    "Correct graph searches exhausted their finite declared domains only.",
+    "Recovery observations are connection reopen and conditional finite schedules, not power-loss or distributed liveness.",
+    "The current/floor ordering in the model must not replace the actual upstream publication contract."
+  ],
+  "production_gates_closed": false
+}

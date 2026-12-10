@@ -1,0 +1,359 @@
+{
+  "acceptance": {
+    "acquisition_terminal_exit": 0,
+    "archive_end_hash_required": true,
+    "cache_end_payload_hashes": 47,
+    "cpu_max_percent": 100,
+    "disk_limit_is_postcheck_not_quota": true,
+    "fixed_pip_version": "26.3",
+    "memory_max_bytes": 2147483648,
+    "model_installed_wheels": 46,
+    "native_errors": 0,
+    "native_exact_test_ids_required": true,
+    "native_failures": 0,
+    "native_skipped": 0,
+    "native_terminal_exit": 0,
+    "native_tests_run": 28,
+    "native_wall_seconds_max": 600,
+    "new_model_target_plus_received_archive_final_bytes_max": 2147483648,
+    "qualification": false,
+    "source_end_hashes": 14,
+    "verified_complete_payloads": 47
+  },
+  "acquirer": {
+    "bytes": 20340,
+    "path": "audit/dependencies/runtime527/acquisition/acquire_runtime527_ai395_v3_once.py",
+    "sha256": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da"
+  },
+  "acquisition_preparation_capsule": {
+    "bytes": 57760,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json",
+    "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+  },
+  "active_installation_entrances_migrated": false,
+  "binding_namespace": "_trnm_base_material_527_v2",
+  "capsule": {
+    "bytes": 364953,
+    "path": "audit/dependencies/runtime527/runtime527-cpu312-v2-source-capsule.json",
+    "sha256": "4f76db7c1216bb6cfa7a0d200c3d0c69cb1d6806015368a02675392a164c0271"
+  },
+  "cloud_attempts_retained_separately": true,
+  "collection_rules": {
+    "acquisition_success_not_native_success": true,
+    "failed_stages_retained": true,
+    "no_large_payload_collection_to_scratch": true,
+    "process_success_not_model_success": true,
+    "small_json_and_logs_only": true,
+    "source_or_budget_change_requires_new_reviewed_identity": true,
+    "unknown_stage_only_original_identity_inspection": true
+  },
+  "complete_47_payload_inventory": {
+    "bytes": 13420,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-complete-47-payloads.csv",
+    "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+  },
+  "complete_payload_bytes": 254272932,
+  "expected_cache_zip_bytes": 254280682,
+  "expected_tests": {
+    "test_llm_base_material_527_v2_torch.ActualBaseMaterial527Tests": [
+      "test_real_bytes_loading_matches_original_path_loader_and_forward",
+      "test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer",
+      "test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered",
+      "test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change",
+      "test_actual_rope_and_rms_config_changes_are_refused",
+      "test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor",
+      "test_make_contract_uses_loaded_configuration_even_after_source_directory_removal"
+    ],
+    "test_llm_base_material_527_v2_torch.Runtime527BoundaryTests": [
+      "test_extra_token_properties_are_bound_when_public_strings_and_backend_do_not_change",
+      "test_actual_rms_behavior_and_rope_buffers_cannot_change_under_unchanged_config",
+      "test_loaded_parameter_bytes_cannot_change_under_unchanged_config_and_types",
+      "test_same_class_and_weight_module_replacement_is_a_different_bound_object",
+      "test_kernel_network_and_foreign_module_boundaries_are_actual",
+      "test_config_code_kernel_and_fusion_selectors_refuse_before_model_constructor",
+      "test_new_binding_is_not_accepted_by_the_original_runtime_namespace",
+      "test_strict_actual_rope_mapping_does_not_normalize_unsupported_fields_away",
+      "test_new_loader_supports_real_lora_update_without_relabeling_it_pristine",
+      "test_hidden_rotary_fallback_runs_without_kernel_resolution_or_network",
+      "test_hidden_rotary_wrapper_mutations_are_refused",
+      "test_global_rotary_wrapper_changes_are_refused",
+      "test_same_forward_function_on_a_foreign_self_and_call_shadows_are_refused"
+    ],
+    "test_model_runtime527_candidate.Runtime527CandidateControls": [
+      "test_gpt2_fast_alias_retains_exact_wordlevel_backend_and_ids",
+      "test_legacy_theta_maps_to_explicit_default_rope",
+      "test_unsupported_rope_forms_and_head_dimensions_are_refused",
+      "test_actual_in_memory_bf16_to_fp32_load_and_tied_weights",
+      "test_positive_load_never_calls_kernelize_or_socket_connect",
+      "test_kernel_environment_change_refuses_before_constructor",
+      "test_extra_special_tokens_have_explicit_new_binding",
+      "test_lora_finite_gradient_frozen_backbone_and_local_adapter_roundtrip"
+    ]
+  },
+  "frozen_acquisition_input": {
+    "bytes": 22421,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-native-v3-input.json",
+    "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+  },
+  "full_payloads_fetched": false,
+  "http_redirects_allowed": false,
+  "local_transport_controls": {
+    "bytes": 487,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-local-transport-controls.json",
+    "sha256": "431b762d5bd2689f149489a3063ced764074b4ec7d6143818344cc091570f1e0"
+  },
+  "lock_sha256": "b268444fae314544ac776aca7b0c84aaa8bb3be559aa69fe6c9fb04d586b9e3a",
+  "maximum_http_concurrency": 3,
+  "maximum_payload_HTTP_GETs": 49,
+  "maximum_payload_HTTP_GETs_semantics": "at most 49 direct payload GET attempts; all redirects rejected before any follow-up request; no retries; excludes TLS/HTTP header and internal SSH overhead",
+  "model_profile": "trnm-transformers527-cpu312-base-material-v2",
+  "native_model_tests_executed": false,
+  "new_network_payload_body_bytes_max": 187426212,
+  "offline_execution_lock": {
+    "bytes": 4589,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-offline-cpu312-x86_64-requirements.txt",
+    "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+  },
+  "offline_runner": {
+    "bytes": 26679,
+    "path": "audit/dependencies/runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py",
+    "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+  },
+  "old_kaggle02_replayed": false,
+  "old_v2_result_or_directory_mutated": false,
+  "partial": {
+    "bytes": 66846720,
+    "destination": "/home/qq/chain-a04f-runtime527-wheelcache-03/inputs/torch-partial.bin",
+    "original_source_must_remain_unchanged": true,
+    "sha256": "b3bce149b8552aef6b9481e0ebd6c85e7c7e625ce31631baa7980eba56dc5409",
+    "source_host": "rog",
+    "source_path": "/home/qian-qi/chain-a04f-runtime527-cpu312-02/tmp/pip-unpack-mtjnslje/torch-2.9.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "source_version": "66306:31589106:66846720:1796878692185859761:1796878692185859761"
+  },
+  "preparer": {
+    "bytes": 2225,
+    "path": "audit/dependencies/runtime527/acquisition/prepare_runtime527_acquisition_v3_once.py",
+    "sha256": "ab1ab3f52ddf92e4dfd632046336611869173264ec4dfa62e5923ac37aa0eb1a"
+  },
+  "private_target": "/home/qian-qi/chain-a04f-runtime527-offline-cpu312-03",
+  "qualification": false,
+  "resume_ranges": [
+    {
+      "bytes": 39177156,
+      "end": 106023875,
+      "index": 0,
+      "start": 66846720
+    },
+    {
+      "bytes": 39177156,
+      "end": 145201031,
+      "index": 1,
+      "start": 106023876
+    },
+    {
+      "bytes": 39177155,
+      "end": 184378186,
+      "index": 2,
+      "start": 145201032
+    }
+  ],
+  "runner_delta": {
+    "bytes": 16254,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff",
+    "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+  },
+  "same_28_test_code_and_ids": true,
+  "same_original_14_source_bytes": true,
+  "schema": "trnm-runtime527-acquisition-offline-proposal-v3",
+  "shared_scratch_receives_large_payloads": false,
+  "stages": [
+    {
+      "gate": "source capsule SHA; private target must not exist; two prepared source files hash match; no payload acquisition",
+      "idempotency_key": "chain-a04f-runtime527-v3-prepare-ai395-01",
+      "name": "prepare_fresh_ai395_private_source",
+      "parameters": {
+        "args": [
+          "-I",
+          "-c",
+          "\"\"\"Create only a fresh, private source/input directory. No network or installs.\"\"\"\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport sys\n\nWORKFLOW='trnm-a04fb8df-runtime527-offline-cpu312-03'\nROOT=Path('/home/qq/chain-a04f-runtime527-wheelcache-03')\nCAPSULE_SHA256='0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121'\nraw=sys.stdin.buffer.read(131073)\nif len(raw)>131072 or hashlib.sha256(raw).hexdigest()!=CAPSULE_SHA256:\n    raise RuntimeError('exact new source preparation capsule required')\nvalue=json.loads(raw)\nif value['workflow_id']!=WORKFLOW or value['private_root']!=str(ROOT):\n    raise RuntimeError('preparation workflow identity differs')\nif ROOT.exists() or ROOT.is_symlink():\n    raise RuntimeError('private target already exists; inspect the original preparation instead of replaying')\nexpected={'source/acquire_runtime527_ai395_v3_once.py','source/runtime527-acquisition-native-v3-input.json'}\nif set(value['files'])!=expected:\n    raise RuntimeError('wrong prepared source roster')\ndecoded={}\nfor name,entry in value['files'].items():\n    data=base64.b64decode(entry['base64'],validate=True)\n    if len(data)!=entry['bytes'] or hashlib.sha256(data).hexdigest()!=entry['sha256']:\n        raise RuntimeError('prepared source bytes differ')\n    decoded[name]=data\nROOT.mkdir(mode=0o700)\nfor directory in ('source','inputs','evidence'):\n    (ROOT/directory).mkdir(mode=0o700)\nfor name,data in decoded.items():\n    with (ROOT/name).open('xb') as stream:\n        stream.write(data)\n        stream.flush()\n        os.fsync(stream.fileno())\n    (ROOT/name).chmod(0o600)\nreceipt=dict(schema='trnm-runtime527-private-preparation-v3',workflow_id=WORKFLOW,\n    private_root=str(ROOT),capsule_sha256=CAPSULE_SHA256,input_sha256=value['input_sha256'],\n    files={name:{key:entry[key] for key in ('bytes','sha256')} for name,entry in value['files'].items()},\n    partial_file_present=False,network_fetch_executed=False,model_tests_executed=False)\nwith (ROOT/'prepared.json').open('x') as stream:\n    json.dump(receipt,stream,sort_keys=True,indent=2)\n    stream.write('\\n')\n    stream.flush()\n    os.fsync(stream.fileno())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+        ],
+        "cpu_quota_percent": 50,
+        "executable": "/usr/bin/python3",
+        "host": "ai395",
+        "memory_max_bytes": 134217728,
+        "nice": 10,
+        "timeout_seconds": 30
+      },
+      "stdin_artifact": {
+        "bytes": 57760,
+        "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json",
+        "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+      },
+      "tool": "h_process_start"
+    },
+    {
+      "gate": "fresh empty input directory; original source full SHA/version before and after copy unchanged; destination full SHA/size equal frozen 66846720B fragment; no claim that fragment is a complete wheel",
+      "idempotency_key": "chain-a04f-runtime527-v3-copy-partial-01",
+      "name": "copy_preserved_partial_via_hepta_mac",
+      "parameters": {
+        "args": [
+          "-3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "ConnectionAttempts=1",
+          "rog-ts:/home/qian-qi/chain-a04f-runtime527-cpu312-02/tmp/pip-unpack-mtjnslje/torch-2.9.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "ai395-lan:/home/qq/chain-a04f-runtime527-wheelcache-03/inputs/torch-partial.bin"
+        ],
+        "executable": "/usr/bin/scp",
+        "host": "mac",
+        "timeout_seconds": 120
+      },
+      "tool": "h_process_start",
+      "transfer_memory_limit": "no Linux cgroup claim on Mac; streaming scp, fixed source file and wall deadline"
+    },
+    {
+      "expected_outputs": [
+        "evidence/acquisition-summary.json",
+        "evidence/acquisition-evidence.json",
+        "evidence/environment.json",
+        "evidence/copied-partial-validation.json",
+        "evidence/source-start-integrity.json",
+        "evidence/source-end-integrity.json",
+        "runtime527-wheel-cache.zip"
+      ],
+      "gate": "source hash/prepared marker; actual cgroup; partial hash; 3 exact nonoverlapping If-Range206 extents; final whole Torch SHA; remaining46 complete payload hashes; deterministic47member ZIP; source end rehash; HTTP body budget and <=1GiB final directory",
+      "idempotency_key": "chain-a04f-runtime527-v3-acquire-ai395-01",
+      "name": "acquire_and_fully_validate_47_payload_cache",
+      "parameters": {
+        "args": [
+          "-I",
+          "/home/qq/chain-a04f-runtime527-wheelcache-03/source/acquire_runtime527_ai395_v3_once.py"
+        ],
+        "cpu_quota_percent": 100,
+        "executable": "/usr/bin/python3",
+        "host": "ai395",
+        "memory_max_bytes": 2147483648,
+        "nice": 10,
+        "timeout_seconds": 600
+      },
+      "soft_deadline_seconds": 540,
+      "stdin_artifact": {
+        "bytes": 22421,
+        "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-native-v3-input.json",
+        "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+      },
+      "tool": "h_process_start"
+    },
+    {
+      "gate": "acquisition PASS terminal0 and all47 payload/ZIP evidence verified; receive directory absent",
+      "idempotency_key": "chain-a04f-runtime527-v3-prepare-receive-01",
+      "name": "prepare_fresh_received_cache_directory",
+      "parameters": {
+        "args": [
+          "-I",
+          "-c",
+          "from pathlib import Path;import json;p=Path('/home/qian-qi/chain-a04f-runtime527-received-cache-03');p.mkdir(mode=0o700);print(json.dumps({'workflow_id':'trnm-a04fb8df-runtime527-offline-cpu312-03','created_private_receive_directory':str(p),'archive_present':False}))"
+        ],
+        "cpu_quota_percent": 25,
+        "executable": "/usr/bin/python3.12",
+        "host": "rog",
+        "memory_max_bytes": 134217728,
+        "nice": 10,
+        "timeout_seconds": 20
+      },
+      "tool": "h_process_start"
+    },
+    {
+      "gate": "single fixed ZIP, expected254280682B; independent h_file_info fullSHA on source and receiver must equal acquired archive SHA; source/target hashes and actual transfer terminal retained; no payload in shared scratch",
+      "idempotency_key": "chain-a04f-runtime527-v3-copy-complete-cache-01",
+      "name": "copy_complete_verified_cache_via_hepta_mac",
+      "parameters": {
+        "args": [
+          "-3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "-o",
+          "ConnectionAttempts=1",
+          "ai395-lan:/home/qq/chain-a04f-runtime527-wheelcache-03/runtime527-wheel-cache.zip",
+          "rog-ts:/home/qian-qi/chain-a04f-runtime527-received-cache-03/runtime527-wheel-cache.zip"
+        ],
+        "executable": "/usr/bin/scp",
+        "host": "mac",
+        "timeout_seconds": 300
+      },
+      "tool": "h_process_start",
+      "transfer_memory_limit": "no Linux cgroup claim on Mac; streaming scp and wall deadline"
+    },
+    {
+      "expected_outputs": [
+        "evidence-bundle.json",
+        "evidence/run-summary.json",
+        "evidence/tests-summary.json",
+        "evidence/install-report.json",
+        "evidence/cache-extraction-validation.json",
+        "evidence/final-cache-integrity.json",
+        "evidence/final-source-integrity.json"
+      ],
+      "gate": "entire acquisition/transfer lineage verified; source upload SHA; original14 source capsule exact; new private model directory absent; exactCPython3.12.3 x86_64/glibc>=2.34 and cgroup1CPU/2GiB; independent47 payload extraction SHA; derived lock f90b...; pip file sources only; original28 IDs/0skip; final14source+47payload+archive rehash and combined2GiB disk observation",
+      "idempotency_key": "chain-a04f-runtime527-v3-offline-rog-01",
+      "model_test_step_seconds": 120,
+      "name": "offline_original_28_component_tests_on_rog",
+      "network_semantics": "pip --no-index and local file URIs; local tiny fixtures and existing HF offline guards; no claim of OS network namespace isolation or packet byte measurement",
+      "parameters": {
+        "args": [
+          "-I",
+          "/home/qian-qi/chain-a04f-runtime527-offline-source-03/run_runtime527_cpu312_offline_v3_once.py",
+          "<verified acquired and received archive SHA256>",
+          "254280682"
+        ],
+        "cpu_quota_percent": 100,
+        "executable": "/usr/bin/python3.12",
+        "host": "rog",
+        "memory_max_bytes": 2147483648,
+        "nice": 10,
+        "timeout_seconds": 600
+      },
+      "pip_install_step_seconds": 240,
+      "small_source_create_before_launch": {
+        "command": "create",
+        "content_artifact": {
+          "bytes": 26679,
+          "path": "audit/dependencies/runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py",
+          "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+        },
+        "path": "ssh://rog/home/qian-qi/chain-a04f-runtime527-offline-source-03/run_runtime527_cpu312_offline_v3_once.py",
+        "tool": "h_text_editor"
+      },
+      "soft_deadline_seconds": 575,
+      "stdin_artifact": {
+        "bytes": 364953,
+        "path": "audit/dependencies/runtime527/runtime527-cpu312-v2-source-capsule.json",
+        "sha256": "4f76db7c1216bb6cfa7a0d200c3d0c69cb1d6806015368a02675392a164c0271"
+      },
+      "tool": "h_process_start"
+    }
+  ],
+  "status": "PREPARED_NOT_EXECUTED",
+  "stop_rule": "any failed or unknown stage retains its exact identity; do not run dependent stages, rotate accounts, overwrite old evidence, or retry under a new key",
+  "task_id": "trnm-a04fb8df-runtime527-offline-cpu312-03",
+  "test_counts": {
+    "executed": 0,
+    "migration_probes_retained": 8,
+    "new_v2_kernel_boundaries": 4,
+    "original_snapshot_obligations": 7,
+    "total": 28,
+    "v1_adapter_boundaries_retained": 9
+  },
+  "torch_transport_url": "https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "transport_http_retries": 0,
+  "workflow_id": "trnm-a04fb8df-runtime527-offline-cpu312-03"
+}

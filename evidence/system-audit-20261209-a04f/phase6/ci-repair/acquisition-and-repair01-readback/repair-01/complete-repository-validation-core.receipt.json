@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import json;from check_repository import check;print(json.dumps(check(),sort_keys=True))"
+  ],
+  "cwd": "/home/qq/chain-ci-complete-tree-73c7-a04f-02/repair-01/checkout/scripts/ci",
+  "exit_code": 0,
+  "seconds": 14.488728844095021
+}

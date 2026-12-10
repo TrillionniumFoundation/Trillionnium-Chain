@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-c",
+      "import json,os,stat\np='/home/qq/chain-a04f-runtime527-wheelcache-03/inputs'\ns=os.lstat(p)\nassert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)\nnames=os.listdir(p)\nassert names==[], 'new input directory is not empty'\nprint(json.dumps({'path':p,'directory_empty':True,'mode':oct(stat.S_IMODE(s.st_mode)),'file_copy_started':False},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1796892127761,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25f1df211-10ced-24b2",
+    "idempotency_key": "chain-a04f-runtime527-v3-empty-input-read01",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25f1df211-10ced-24b2",
+    "request_digest": "beb6c7453ba0a3bf095ebc811cfd13235e3457627e294bc6e3ac0aa626d78131",
+    "request_fingerprint": 13742390413134700000,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25f1df211-10ced-24b2"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25f1df211-10ced-24b2"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

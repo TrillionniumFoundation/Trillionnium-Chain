@@ -17937,3 +17937,65 @@ create a durable service-wide reservation, prepare device memory, execute a
 model or supply FinalUse. Source uses of the new APIs remain outside the old
 nineteen-use hash semantics inventory. Default APIs, historical namespaces,
 frozen proof inputs and all false/null qualification fields remain unchanged.
+
+## 2026-12-10: preserve failed raw output while repairing complete-tree CI
+
+The [complete-source CI readback](../../evidence/system-audit-20261209-a04f/phase6/ci-repair/READBACK_ZH.md)
+retains the original three failed hosted jobs and both CPQ1 artifacts. All
+45,568 files / 4,057,621,540 bytes from exact source `73c7e2b` matched the
+predeclared Git blobs and executable modes. Strict parsing of 16,443 JSON
+files found one historical empty diagnostic stdout; its original exit-1
+receipt and both original byte strings remain unchanged.
+
+Classify only that exact raw-capture path after requiring its original length,
+SHA-256 and independently pinned failure receipt. Missing, altered or aliased
+captures and receipts refuse. The ordinary JSON parser remains strict, including
+for other stdout-named JSON. Narrow three existing prefix skips to their exact
+filenames so similarly named injected JSON cannot escape the repository walk.
+
+The complete repository check passed over the two-file repair, including 9,081
+local links and the existing 26-package workspace. The first full test attempt
+was killed by the kernel at its original 2 GiB limit while copying the complete
+source into tmpfs. Preserve the failed job and its first 18 completed tests.
+An explicit successor kept the exact repair, all 70 test IDs and the same
+resource limit, but placed its temporary fixture on task-owned ext4 storage.
+All 70 controls then passed with zero skips/failures/errors under CPython 3.14.4;
+all 45,568 source files matched before and after. This observation does not
+execute Rust or replace subsequent hosted CI. Newly retained evidence and this
+plan require their own final-source/link correspondence. Update only this
+reviewed plan's current-corpus correspondence; frozen inputs and all original
+qualification fields stay unchanged.
+
+## 2026-12-10: measure the revocation/effect ordering gap in an explicit model
+
+The [Revoke/CURRENT/FinalUse contract and result](../../evidence/system-audit-20261209-a04f/phase6/revoke-model01/PROTOCOL_CONTRACT_AND_RESULT_ZH.md)
+retains one bounded task with real thread barriers and seven fresh SQLite-journal
+controls. A final CURRENT observation followed by a committed withdrawal still
+allows a later effect when the recipient omits the shared fence. The same
+schedule with authority/fence, effect and dedup in one durable serialized write
+transaction rejects it. A prior successful operation may return its old receipt
+after withdrawal but cannot create another effect or accept a different payload.
+
+Two finite graphs were exhausted: 3,280 states / 10,024 transitions for the
+effect protocol and 680 / 1,700 for competing exact-head CAS. Five specific
+mutations produced shortest counterexamples within the declared action model;
+the original states, transitions, coverage and fixed bounds remain available.
+The no-new-fault recovery path checks establish conditional existence only.
+SQLite connection reopen is not process-kill, power-loss or filesystem evidence.
+
+This model assumes authenticated withdrawal/FinalUse inputs and a shared durable
+linearization domain. It does not invoke Hepta APIs or encode signed CURRENT.
+The [actual source gap](../../evidence/system-audit-20261209-a04f/phase6/REVOCATION_CURRENT_GAP_ROOT_REVIEW_ZH.md)
+remains: preparing a Revoke successor and installing an in-memory frontier do
+not provide the public durable signed-CURRENT publication path. Actual recipient
+fencing, authority, distributed liveness, physical publication ordering and
+whole-chain PQ remain open. External chain rollback must never reset local
+epoch, dedup or effects. This experiment grants no source bridge effect authority.
+
+The [runtime 5.27 V3 transfer failure](../../evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/FAILED_RUNTIME527_V3_TRANSFER_ZH.md)
+also remains an original failed observation: stage 2 timed out after about
+120.619 seconds with only 8,878,080 destination bytes; the original 66,846,720-byte
+source fragment was unchanged. Stages 3–6 and the 28 model controls did not run.
+Its ten transport controls do not establish model compatibility or migrate the
+two existing installation entry points. A new environment/source execution must
+declare its own interpreter, complete cache, budgets and provenance.

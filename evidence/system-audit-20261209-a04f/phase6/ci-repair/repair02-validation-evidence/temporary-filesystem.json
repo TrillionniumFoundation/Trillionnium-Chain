@@ -1,0 +1,9 @@
+{
+  "filesystems": [
+    {
+      "fstype": "ext4",
+      "source": "/dev/nvme0n1p2",
+      "target": "/"
+    }
+  ]
+}
