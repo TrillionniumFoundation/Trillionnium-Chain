@@ -1,5 +1,31 @@
 # HIA native implementation
 
+## Callable native Worker installation, 2026-12-09
+
+The [shared installation owner](platform/worker_subreaper_shared/README.md)
+preserves the original process-wide Rust 1.95 Once behavior with a native
+initializer, private futex waits, cached success or errno, and independent
+owned results. The original procfs, property recheck, pidfd and wait-capability
+syscall body remains byte-bound to the existing installation image. The new
+40,960-byte static ELF has separate RX and RW pages and no dynamic loader.
+
+The [retained qualification](qualification/worker-subreaper-shared-20261209/README.md)
+records a fresh four-method run in 22.335 seconds. Nine paired original/native
+scenarios use 16 simultaneous initial callers and an actual kernel-held SET
+with a sleeping futex contender. Fourteen ordinary executable routes,
+C11/C++17 callers, eight emitter cases and 27 evidence-mutation refusals pass.
+Independent replay also rejects the exact three forgery cases accepted by the
+previous reader. The earlier failures remain recorded; the new 42-source proof
+is distinct from those attempts.
+
+All four methods remain mandatory in the existing Worker CI group, with complete
+positive and negative evidence retained. Registration is 537 kernels, 168
+foundations and 944 HIA files. Full Worker command spawn, signaling, collection,
+leader wait and deadline composition remain open, as do allocation-failure and
+unwind parity, cross-target support, Node integration and original-package
+retirement. This is a local component qualification, with no new hosted or
+whole-chain completion claim.
+
 ## Mandatory PQ and RootV3 CI groups, 2026-12-09
 
 The [component partition](qualification/pq-root-ci-partition-20261209/README.md)

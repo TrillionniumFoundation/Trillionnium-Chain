@@ -9485,6 +9485,27 @@
         "hia/platform/worker_pipe_drain/rust_reference.rs",
         "hia/tests/test_worker_pipe_drain.py"
       ]
+    },
+    {
+      "id": "platform/worker-subreaper-shared",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 callable native Worker installation retains the original process-wide Rust1.95 OnceLock state machine with one actual initializer, queued private futex waits/wake, release publication of cached success or errno and independent per-call scratch/result mappings. The frozen native installation syscall body retains actual property recheck, procfs parsing, task directory, self pidfd and wait-capability semantics. A failed initial SET stays cached; fork inherits the private Once state. Complete qualification requires nine freshly compiled original/native16-caller scenarios with actual kernel notification-held SET and an observed sleeping futex contender, independent result lifetimes/munmap, fourteen ordinary executable routes, C11/C++17 callers,eight native emitter invocations and27 resealed omission/forgery controls. The fixed40960-byte HIA-emitted static ELF has36864RX bytes and one private4096-byteRW page with no writable-executable segment or dynamic loader. Allocation-failure parity,caught Rust unwind,destruction during an active call,full command spawn/signaling/collection/leader wait,Node/CLI integration,cross-target parity,activation andretirement remain open.",
+      "sources": [
+        "hia/platform/worker_subreaper_shared/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_subreaper_shared/authoring/generate_emitter.py",
+        "hia/platform/worker_subreaper_shared/build.py",
+        "hia/platform/worker_subreaper_shared/contract.py",
+        "hia/platform/worker_subreaper_shared/controls.py",
+        "hia/platform/worker_subreaper_shared/normal.py",
+        "hia/platform/worker_subreaper_shared/original.py",
+        "hia/platform/worker_subreaper_shared/qualify.py",
+        "hia/platform/worker_subreaper_shared/rust_reference.rs",
+        "hia/platform/worker_subreaper_shared/verification.py",
+        "hia/tests/test_worker_subreaper_shared.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

@@ -1,0 +1,304 @@
+{
+  "adapter_sha256": "a3ba109f955041209343605259f89db533295a51c7b3c2660e654ed401162f38",
+  "artifacts": {
+    "worker-install": {
+      "bytes": 29038,
+      "elf": {
+        "dynamic_linker": false,
+        "entry": 4194480,
+        "format": "ELF64LE",
+        "instruction_semantics_verified_by_this_check": false,
+        "interpreter": null,
+        "load_flags": "RX",
+        "machine": "x86_64",
+        "qualification_property_controls": false,
+        "stack_flags": "RW",
+        "type": "ET_EXEC"
+      },
+      "sha256": "b72117071f5a05597513d54613654eb60bed3e1fca87659d3d7626b533f8593c"
+    }
+  },
+  "backend": "selfhost-only",
+  "bounded_read_body_unchanged": true,
+  "bridged_reader_sha256": "517336e11281bc4df5469d855ef54e32926e8f869dca1cbb58510c3ce81c2558",
+  "build_tools_sha256": {
+    "as": "68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+    "objcopy": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+    "objdump": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+    "readelf": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb"
+  },
+  "complete_parser_text_unchanged": true,
+  "continuous_private_install_state": true,
+  "directory_fgetfd_guard_added": false,
+  "emitter_atomic_refusals": 8,
+  "emitter_receipt": {
+    "artifact_bytes": 50024,
+    "artifact_sha256": "be34e2228bb008a0bbbb53d39e00d7cf51a5f3b080c46516b7c83c69d5ada2d4",
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "7b6d43eb62ff72ff34ef6b2e038cd2071b359b3b054c4a81cb0380c5cdc2ec7a",
+      "core_sha256": "ce857f0c5dc31dc6de3325c440128ee31c28a41f5022c491c9779853a8473dbd",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "platform/worker_subreaper_install/emitter.hepta",
+          "sha256": "7b6d43eb62ff72ff34ef6b2e038cd2071b359b3b054c4a81cb0380c5cdc2ec7a"
+        },
+        {
+          "path": "components.json",
+          "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+        }
+      ],
+      "source_sha256": "7b6d43eb62ff72ff34ef6b2e038cd2071b359b3b054c4a81cb0380c5cdc2ec7a",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "claims": {
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "python_emitter_used": false,
+      "self_hosted": true,
+      "whole_native_delivery_qualified": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "efa47e3472cba213078f0797e66a7ac4208b824302fc14c0da2cc9ff715a0399",
+    "exports": [
+      "f0"
+    ],
+    "kind": "shared",
+    "object_sha256": "7bc5f718deca35d8f9a3841a7bf92c949e3ac704a265870f0d3a3ee77fe713a5",
+    "ok": true,
+    "output": "/tmp/trnm-hia-native-2gs7u5rf/module.so",
+    "output_profile_selection": "selfhost_elf",
+    "schema": "trnm.hia.selfhost-build.v1",
+    "status": "native_emitted_not_executed"
+  },
+  "full_descendant_owner_complete": false,
+  "io_safety_abort_targets_only_actual_self": true,
+  "ordinary_reader_failures_return_to_owner": true,
+  "ordinary_runtime_property_mutation_controls": false,
+  "ownedfd_guard_only_ebadf_aborts": true,
+  "pidfd_ownedfd_close_guard_added": true,
+  "private_mapping_bytes": 1114112,
+  "private_reader_entry_stack_mod16": 0,
+  "production_activation": false,
+  "qualification_differing_byte_offsets": [],
+  "reader_build": {
+    "adapter_text_bytes": 719,
+    "adapter_text_sha256": "e39fe66eb05610f8a8d3ee45f287a1c731c0f404e51414769abc4a0567047c8c",
+    "artifacts": {
+      "proc-identity": {
+        "bytes": 24942,
+        "elf": {
+          "actual_entry": 4194480,
+          "dynamic_linker": false,
+          "entry": 4194480,
+          "format": "ELF64LE",
+          "instruction_semantics_verified_by_this_check": false,
+          "interpreter": null,
+          "load_flags": "RX",
+          "machine": "x86_64",
+          "qualification_only_inherited_fd": false,
+          "stack_flags": "RW",
+          "type": "ET_EXEC"
+        },
+        "sha256": "e1fb21ee2ce1a0041e1bbbecd3f5d14a9171509dc16cd5a945d0599fc177da36"
+      }
+    },
+    "backend": "selfhost-only",
+    "build_tools_sha256": {
+      "as": "68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+      "objcopy": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+      "objdump": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+      "readelf": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb"
+    },
+    "close_error_overrides_original_outcome": false,
+    "close_retries": 0,
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "embedded_operation_deadline": false,
+    "emitter_atomic_refusals": 9,
+    "fixture_differing_byte_offsets": [],
+    "maximum_actual_read_bytes": 1048577,
+    "original_maximum_input_bytes": 1048576,
+    "parser_image_offset": 4096,
+    "parser_text_bytes": 20846,
+    "parser_text_sha256": "574267128700674b15b99cd2afbc137040fc8823992449023433a4281453fbe3",
+    "process_control_authority": false,
+    "production_activation": false,
+    "receipts": {
+      "emitter": {
+        "artifact_bytes": 29544,
+        "artifact_sha256": "cf56881e3ddf706e9ecca34f992c9d5a29aee1b406016b3a01335fb291ece343",
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+          "core_sha256": "b822cddc24e70b9397c41fcd72b3a6a2bb5fda62e124a52e559e104b4055d9d7",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "platform/worker_proc_identity/emitter.hepta",
+              "sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9"
+            },
+            {
+              "path": "components.json",
+              "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+            }
+          ],
+          "source_sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "claims": {
+          "direct_machine_code": true,
+          "external_linker_used": true,
+          "fallback_used": false,
+          "python_emitter_used": false,
+          "self_hosted": true,
+          "whole_native_delivery_qualified": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "778189e8a5822223c6d241ca9f156c67e1b01b217cebd7535806591615924873",
+        "exports": [
+          "f0"
+        ],
+        "kind": "shared",
+        "object_sha256": "ed72ceb6171d6008329e59a6e71722091ce7b7368acd0b59ac85b21302c3183a",
+        "ok": true,
+        "output": "/tmp/trnm-hia-native-ibenxpjc/module.so",
+        "output_profile_selection": "selfhost_elf",
+        "schema": "trnm.hia.selfhost-build.v1",
+        "status": "native_emitted_not_executed"
+      },
+      "parser": {
+        "artifact_bytes": 21424,
+        "artifact_sha256": "43f41a3d84f6256a61f014bcce7cb97bcc9471ee6d143193c9d0106e1018452a",
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "ff9e7c1e671f29aa5e116335a8acf94ac550ce25d2914819debf39ac21bd5183",
+          "core_sha256": "1a50575b10a901f9709ca97ec2022db3cb37f8163a85051f9ae55fad4dbe33c5",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "src/worker_agent/proc_identity.hepta",
+              "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+            },
+            {
+              "path": "components.json",
+              "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+            },
+            {
+              "path": "src/codec/json_primitives.hepta",
+              "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+            },
+            {
+              "path": "src/worker_agent/audit_metadata_normalize.hepta",
+              "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+            }
+          ],
+          "source_sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "claims": {
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "python_emitter_used": false,
+          "self_hosted": true,
+          "whole_native_delivery_qualified": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "a4500ae99eaa7d6607404f3810957720c25f78a96aa4d07d106c42b56b3ff618",
+        "exports": [
+          "f0"
+        ],
+        "kind": "object",
+        "object_sha256": "43f41a3d84f6256a61f014bcce7cb97bcc9471ee6d143193c9d0106e1018452a",
+        "ok": true,
+        "output": "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/native/frozen-install/reader/proc-parser.o",
+        "output_profile_selection": "selfhost_elf",
+        "schema": "trnm.hia.selfhost-build.v1",
+        "status": "native_emitted_not_executed"
+      }
+    },
+    "runtime_accepts_claimed_identity": false,
+    "runtime_accepts_path_or_descriptor": false,
+    "runtime_dynamic_loader": false,
+    "runtime_host_language": false,
+    "schema": "trnm.worker-proc-identity-build.v1",
+    "shared_adapter_body_identical": false,
+    "source_inputs": {
+      "components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+      "platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+      "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+      "platform/worker_proc_identity/abi.json": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+      "platform/worker_proc_identity/adapter_linux_x64.S": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+      "platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+      "platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+      "platform/worker_proc_identity/emitter.hepta": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+      "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+      "src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+      "src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+      "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+      "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "status": "PASS"
+  },
+  "reader_close_syscall_store_return_unchanged": true,
+  "reader_file_close_guard_added": true,
+  "reader_internal_fault_exits": 71,
+  "reader_original_sha256": "e1fb21ee2ce1a0041e1bbbecd3f5d14a9171509dc16cd5a945d0599fc177da36",
+  "reader_patches": [
+    {
+      "adapter_offset": 622,
+      "new_hex": "c39090",
+      "new_image_offset": 4894,
+      "old_hex": "4531f6",
+      "reader_image_offset": 798
+    },
+    {
+      "adapter_offset": 682,
+      "new_hex": "e851f9ffff",
+      "new_image_offset": 4954,
+      "old_hex": "b803000000",
+      "reader_image_offset": 858
+    }
+  ],
+  "runtime_accepts_claimed_identity": false,
+  "runtime_accepts_external_pid": false,
+  "runtime_host_language": false,
+  "schema": "trnm.worker-subreaper-install-build.v1",
+  "source_inputs": {
+    "components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+    "platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+    "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+    "platform/worker_proc_identity/abi.json": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+    "platform/worker_proc_identity/adapter_linux_x64.S": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+    "platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+    "platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+    "platform/worker_proc_identity/emitter.hepta": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+    "platform/worker_subreaper_install/README.md": "487c532b30507d3a124d43845b312f3cca3bfc4424706a377e5ce97b2215af61",
+    "platform/worker_subreaper_install/abi.json": "b06abdb2d6d1ef5139e8225a3199888f901c1e30964d5067f79d5754e310da7e",
+    "platform/worker_subreaper_install/adapter_linux_x64.S": "336fbe958ce2c758345520218a5175ced2d7e3f1a24d6d9ae6813e05ef8d1862",
+    "platform/worker_subreaper_install/authoring/generate_emitter.py": "c690f1f62e071fa8e9fa5896c30623ad8ebe5327162bb847bd58f77f2084e3fc",
+    "platform/worker_subreaper_install/build.py": "627d5e70bc39235382d52a29b6f1a3476dd79f623ac9412bbf7a51c9f077a876",
+    "platform/worker_subreaper_install/emitter.hepta": "7b6d43eb62ff72ff34ef6b2e038cd2071b359b3b054c4a81cb0380c5cdc2ec7a",
+    "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+    "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+    "src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+    "src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+    "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+    "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+    "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "status": "PASS"
+}

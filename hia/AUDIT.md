@@ -1,5 +1,44 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 callable shared Worker installation
+
+The [shared native owner](platform/worker_subreaper_shared/README.md) extends the
+unchanged sequential installation body with the original Rust 1.95 Once states,
+actual private futex contention and independent per-call result mappings. One
+initializer publishes the actual SET result; a failed SET remains cached. Every
+call still performs its own original property/procfs/pidfd/wait checks. Fork
+inherits the private completed state, and result release performs actual munmap.
+The 40,960-byte static image has SHA-256
+`7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73`.
+Its 36,864 RX bytes and one 4,096-byte RW page have no RWX or dynamic-loader
+segment. The unsafe private ABI does not claim allocator or caught-unwind parity.
+
+The [fresh V3 evidence](qualification/worker-subreaper-shared-20261209/README.md)
+passed all four methods in 22.335 seconds on ai395, with all 42 source inputs
+unchanged. Nine original/native scenarios use 16 concurrent initial callers,
+including an actual seccomp-held initializer and an observed sleeping futex
+contender, cached failure, property disable/recovery, fork and thread-local
+failures. Fourteen ordinary protocol paths, C11/C++17 consumers, independent
+result lifetimes and eight emitter controls pass.
+
+V1 failed in the proof reader after native execution because a local variable
+shadowed the Rust compiler identity. V2 passed its four methods and 24 controls,
+but independent review accepted three resealed forgeries: omitted inspection
+tools, omitted linker identities and a correlated zero initializer TID. Those
+were real reader defects. V3 binds the complete retained tool roster and positive
+representable kernel IDs, adds all three controls, and reruns the full gate.
+Independent V3 replay validates the baseline and all 27 mandatory controls,
+then rejects all three exact earlier forgeries without changing the baseline.
+No previous failed or incomplete observation is relabelled.
+
+The four methods remain in the existing mandatory Worker group and its original
+20-minute budget. Positive and negative evidence use its always-retained
+observations directory. The precise staged inventory is 537 kernels, 168
+foundations and 944 HIA files. Full command-runtime composition, original
+allocation/unwind behavior, cross-target qualification and Node/CLI integration
+remain open. All nine project gates and all 26 original packages remain open
+and retained; no original Rust package is retired.
+
 ## 2026-12-09 mandatory PQ and RootV3 CI partition
 
 The [partition evidence](qualification/pq-root-ci-partition-20261209/README.md)

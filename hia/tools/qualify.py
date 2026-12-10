@@ -107,6 +107,7 @@ def sources():
         paths += sorted(directory.rglob("*includes.json"))
         paths += sorted(directory.rglob("*.S"))
         paths += sorted(directory.rglob("README.md"))
+    paths += [ROOT / "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h"]
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]

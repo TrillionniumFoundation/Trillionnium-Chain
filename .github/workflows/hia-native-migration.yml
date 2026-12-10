@@ -1765,6 +1765,7 @@ jobs:
           HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot
           HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap
           HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain
+          HIA_WORKER_SUBREAPER_SHARED_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-subreaper-shared
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"

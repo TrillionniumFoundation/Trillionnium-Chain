@@ -1,3 +1,29 @@
+## 2026-12-09 — 原生 Worker 进程级并发安装与完整证据复核
+
+[共享安装 owner](../../hia/platform/worker_subreaper_shared/README.md)保留原 Rust 1.95
+Once 状态机：唯一实际初始化者、私有 futex 等待与唤醒、成功或 errno 的发布缓存，
+以及每次调用独立的 scratch/result。原安装映像的属性复查、procfs、pidfd 和 wait
+系统调用保持不变；失败 SET 不重试，fork 继承私有 Once 状态。新 40,960 字节静态
+ELF 使用分离 RX/RW 页，无 RWX 或动态加载器；私有 unsafe ABI 的分配失败、Rust
+panic/unwind 和并发销毁等价性仍开放。
+
+[实际资格与独立复核](../../hia/qualification/worker-subreaper-shared-20261209/README.md)
+记录 V3 全部 4 方法 22.335 秒通过，42 项输入前后逐字节一致。9 组原始／原生对照
+各使用 16 个并发初始调用者，实际内核 notification 挂起 SET，并观察真实 futex
+睡眠竞争者；覆盖永久失败缓存、属性关闭与恢复、fork、线程局部错误、独立结果与
+实际 munmap。14 条普通执行路径、C11/C++17 调用、8 项 emitter 控制和 27 项证据
+篡改拒绝均通过。
+
+V1 的 reader 变量遮蔽错误、V2 通过自带测试后被独立发现的 3 项漏验全部保留。
+V3 补齐实际工具／linker 字节身份和正数可表示内核 TID 校验；独立复跑确认基准、
+27 项原控制及原先可绕过的 3 项案例均按预期处理。没有把 V2 的表面通过当作闭合。
+
+4 方法继续进入既有强制 Worker 分组，正负完整证据均使用 always-retained 路径，
+原 20 分钟上限不变。此次精确提交登记 537 kernels、168 foundations、944 HIA
+源文件。完整命令 spawn、信号、收集、leader wait/deadline 组合、跨平台、Node/CLI
+接入、26 原 Rust 包退役及 9 项全局门禁继续推进；本地组件结果不代替 hosted 或
+全链资格。
+
 ## 2026-12-09 — PQ／RootV3 完整方法拆为 35 个强制 CI 分组
 
 [分组与实际控制证据](../../hia/qualification/pq-root-ci-partition-20261209/README.md)
