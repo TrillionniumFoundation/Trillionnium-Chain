@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-81b89/ci-final-rust-checks-v1/campaign.py", line 40, in <module>
+    run('original-workspace-strict-clippy',['cargo','clippy','--locked','--offline','--manifest-path','trillionnium/Cargo.toml','--workspace','--all-targets','--all-features','--','-D','warnings'])
+  File "/home/qq/trnm-hia-continuation-81b89/ci-final-rust-checks-v1/campaign.py", line 32, in run
+    if expired or p.returncode:raise RuntimeError(name+' failed; actual streams retained')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: original-workspace-strict-clippy failed; actual streams retained

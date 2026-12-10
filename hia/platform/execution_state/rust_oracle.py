@@ -484,7 +484,9 @@ def original_include_dependencies(repository):
 
 
 def original_manifest(repository):
-    repository=canonical_root(repository);rows={}
+    repository=canonical_root(repository)
+    # Keep rustup selection bound when the complete source is copied outside the checkout.
+    rows={"rust-toolchain.toml":file_identity(canonical_path(repository,"rust-toolchain.toml"))}
     for dirname in ('trillionnium','config','formal'):
         directory=canonical_path(repository,dirname,directory=True)
         for path in sorted(directory.rglob('*')):

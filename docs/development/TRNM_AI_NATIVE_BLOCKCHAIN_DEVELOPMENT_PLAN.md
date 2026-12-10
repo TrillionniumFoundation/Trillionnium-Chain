@@ -18041,3 +18041,29 @@ own final gate and archive readbacks.
 See [the exact continuation evidence](../../evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md)
 for native receipts, per-call costs, independent review, failed/corrected binding
 observations, complete branch maps and source identities.
+
+### 2026-12-10 original-reference toolchain and model qualification repair (81b89)
+
+The continuation fixes five authoring inputs without changing the original Rust
+implementation or the native product kernels. The isolated State and Settings
+references now carry the repository's exact Rust 1.95.0 toolchain file; the
+standalone model State composer initializes the validated HIA import root before
+importing its compiler module. The Settings pin now names the unchanged current
+Node manifest, and the model evidence-admission workflow creates the required
+parent directory before starting its fresh qualification.
+
+The first recorded runs on parent 180da966 passed all 30 actual Settings cases,
+all eight standalone model State integrity tests, and the complete model
+Candidate, Evaluation Freeze, Contribution and Evidence Admission comparisons.
+The broad local groups still failed because of recorded environment and input
+preparation gaps, including long Unix-socket paths, a missing Python crypto
+package, read-only default Cargo output, omitted M06/M09 preparation and absent
+historical Git inputs. Those failures remain evidence, not successful gates.
+
+The five repaired code files are carried byte-for-byte onto the Bench successor
+8bd9d146. Exact candidate preparation, final executions, their limitations and
+all prior failures are recorded in
+[the reference-repair evidence](../../hia/qualification/ci-reference-repairs-20261210/README.md).
+The exact original Rust subtree and Cargo.lock remain unchanged. This increment
+does not retire any Rust package, admit the full native node, activate consensus,
+or assert that the hosted workflow or all project gates have passed.

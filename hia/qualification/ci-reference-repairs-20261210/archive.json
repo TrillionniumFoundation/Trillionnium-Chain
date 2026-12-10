@@ -1,0 +1,26 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "bytes": 814546316,
+  "complete_qualification_tree_rehydration_claimed": false,
+  "encoding": "tar internal backward hardlinks; xz preset 6",
+  "full_build_filesystem_claimed": false,
+  "hardlinks": 53340,
+  "logical_bytes": 11501208273,
+  "logical_members": 76746,
+  "manifest": {
+    "bytes": 1316784,
+    "sha256": "0b128a4f430e438830efbb7be27b86f7c8fba751dbeda09c604605ecaf9761a5"
+  },
+  "omitted_cargo_cache_count": 40,
+  "omitted_compiled_payload_bytes": 3290606000,
+  "omitted_compiled_payload_count": 734,
+  "prior_duplicate_archive_payload_reincluded": false,
+  "prior_raw_logical_records_preserved": true,
+  "seconds": 1326.841916311998,
+  "sha256": "e94f124ce56c254085b6d86fda4d3b115b5bde7f7007619bc3dd6efb618dcdd6",
+  "source_count": 4462,
+  "source_equal": true,
+  "standalone_production_reader_replay_claimed": false,
+  "status": "PASS",
+  "verified_members": 76746
+}

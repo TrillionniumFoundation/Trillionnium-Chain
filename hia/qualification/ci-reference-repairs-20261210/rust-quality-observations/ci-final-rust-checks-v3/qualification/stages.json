@@ -1,0 +1,179 @@
+[
+  {
+    "name": "preflight",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "timeout_seconds": 2699.999997919891,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.16442527389153838,
+    "stdout": {
+      "bytes": 163,
+      "sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "rust-version",
+    "argv": [
+      "rustc",
+      "--version",
+      "--verbose"
+    ],
+    "timeout_seconds": 2699.835114310961,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.22226072615012527,
+    "stdout": {
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "clippy-version",
+    "argv": [
+      "cargo",
+      "clippy",
+      "--version"
+    ],
+    "timeout_seconds": 2699.592514541,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.16412166878581047,
+    "stdout": {
+      "bytes": 38,
+      "sha256": "35a36a02149eb682cc65a0f29c482942cab20c49fe19f75208155febbcbb78e8"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "format-version",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--version"
+    ],
+    "timeout_seconds": 2699.4277734118514,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.11413798620924354,
+    "stdout": {
+      "bytes": 45,
+      "sha256": "21e923568a260155c34a6f780f9513d3962c088aa3bbe8c91ab5385f470547d1"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "retained-prepared-provider-version",
+    "argv": [
+      "/home/qq/trnm-hia-continuation-81b89/ci-final-rust-checks-v2/qualification/trnm-pq-provider-3.5.9.BTqLUyql/install/bin/openssl",
+      "version"
+    ],
+    "timeout_seconds": 2699.243874497246,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.0015942729078233242,
+    "stdout": {
+      "bytes": 63,
+      "sha256": "ce02e695a9cdef937642d2397d874af20e0dbca21e9f43e0395d6809813a0547"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "exact-locked-cargo-graph",
+    "argv": [
+      "cargo",
+      "metadata",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all-features",
+      "--format-version",
+      "1"
+    ],
+    "timeout_seconds": 2699.242089548148,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.5645124963484704,
+    "stdout": {
+      "bytes": 935079,
+      "sha256": "a557e37470825cda66adb62a652c427f76c3584fef1289637c63f06105e74e93"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "original-workspace-format",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "timeout_seconds": 2698.676218477078,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 8.229810618329793,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "original-workspace-strict-clippy",
+    "argv": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "timeout_seconds": 2690.4456857661717,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 23.360197914764285,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 2766,
+      "sha256": "086dbb1e18345e984564ca543b56e6cf97e6060f6dc2af8147927cb1f42f8fdb"
+    }
+  }
+]

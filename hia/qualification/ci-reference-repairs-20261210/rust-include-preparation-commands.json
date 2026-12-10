@@ -1,0 +1,1004 @@
+[
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "python3",
+      "-B",
+      "-c",
+      "import json;from hia.tools import qualify;print(json.dumps(qualify.sources(),sort_keys=True))"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d59e97ad721cedb1cec4afad07ccccb88e32727cfb17d70c70e3936f3dbf4c8d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "python3",
+      "-B",
+      "-c",
+      "import json;from hia.tools import qualify;print(json.dumps(qualify.sources(),sort_keys=True))"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d59e97ad721cedb1cec4afad07ccccb88e32727cfb17d70c70e3936f3dbf4c8d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "evidence/cell-capacity-release-dc0357-20261109/model/index.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "6932d26ad292c39fb6e562591e09f966beacc7acaa33979bcebb8bd8093b31ed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "evidence/cell-capacity-release-dc0357-20261109/model/index.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "6932d26ad292c39fb6e562591e09f966beacc7acaa33979bcebb8bd8093b31ed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "0473c40aa0a8ce43f6b23a1648119ef2e829ceb61326531d9989c3ac26933d3c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "0473c40aa0a8ce43f6b23a1648119ef2e829ceb61326531d9989c3ac26933d3c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "d4448691af1d23c9f48f42e34791404aa15295ab"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "12be018a805506efc4f8dc9ba47186f7c95a67565e29d1f611429d6b199e0bc1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "12c6ca2efd9431abdfa76ba9431373a914081db40319625ffc6972bff75d8317",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "12c6ca2efd9431abdfa76ba9431373a914081db40319625ffc6972bff75d8317",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "3f134a30554189a88462b6b94f07052b74193d5d"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "249a5070ae5361cceb995505bab14aed3e00b3953be7203b55d614c79f4bb4e3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-dependency-closure-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e01fcce6ce2d38551cc25551781bf2f1a8d0dfd7a924c089e3fba4ee54bb0246",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-dependency-closure-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e01fcce6ce2d38551cc25551781bf2f1a8d0dfd7a924c089e3fba4ee54bb0246",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "6dabf6de8fcbeda8193557f2784d05e6542d9e6f"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b563eb566cd1aafaab05eaeb77fd805b2bfca087771dfa04119ce8b26b5d3d55",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "606109aa1d7997aa1775319c5ba8c484e5018e80824acc80bb3205daeec6b6a7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "606109aa1d7997aa1775319c5ba8c484e5018e80824acc80bb3205daeec6b6a7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "cbabc0747dacd024fd771feb409157ae63f3c50a"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "2ebfd36fb7e75f1f63fb42f676eacbe2e097ee87c2108aafc85ea30ed913873d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-model-root-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "05e73d6d005288a01f4f2e3046e6c6ecd63189de143840f1979b37913fc87893",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-model-root-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "05e73d6d005288a01f4f2e3046e6c6ecd63189de143840f1979b37913fc87893",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "70a86b8415baa8d1e601f46442679d4a4ed09b51"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1c705da485adafc4dc218193a9a7c24a2bba6b7723b0ae5353d48dcb8bbbf2a9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a016d266ba58a3c50413105515bfd756c3a16c2e63bc0c4a229bc81b8bfe8947",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a016d266ba58a3c50413105515bfd756c3a16c2e63bc0c4a229bc81b8bfe8947",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "74fa3cb156be88d9d6ecbe8ec473365721793105"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "919bdc2354f3d60a85b0f804eaf0700c0dd7ea06c4b7cc1f62c449e039fe0f56",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c22e11573485737675efcb25191292483ecb3da37b54f7085f6e13cd109162e3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c22e11573485737675efcb25191292483ecb3da37b54f7085f6e13cd109162e3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "95fbcac4b9f001c2653459053ed3790ce24d6fbc"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "6bbae88790796cc5f4953fcd368fc13ea4614f8f38f50159e9b73758ae5f9c96",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a7c9547f503af4cc7111f10ee424f6dce79e671bd64dfe8954c8f5efc314f2f2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b8fe6e67ee567b1f90a7444dda4109b05b756cfe1fb2dd9a43a5170f009af9d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "ls-tree",
+      "HEAD",
+      "--",
+      "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a7c9547f503af4cc7111f10ee424f6dce79e671bd64dfe8954c8f5efc314f2f2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c4249e9518c40740f5f58b3cd62c3f4e959fec217706ad93819d1a1e6a8b244f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c4249e9518c40740f5f58b3cd62c3f4e959fec217706ad93819d1a1e6a8b244f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "4613e496f3b08a40c8dbdf6f426afdb8cf0e7c98c26746982dbd3ba1484b78e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "4613e496f3b08a40c8dbdf6f426afdb8cf0e7c98c26746982dbd3ba1484b78e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d94867f7dcbe7370675f88b6da3b611001aab76ca8b4d4bb7c5fbb0749a31fa7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d94867f7dcbe7370675f88b6da3b611001aab76ca8b4d4bb7c5fbb0749a31fa7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1c3ea852c647ebbf1eac7a9aebc60c11e4e64ca3768d2344f32f83b995ffa883",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1c3ea852c647ebbf1eac7a9aebc60c11e4e64ca3768d2344f32f83b995ffa883",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "79831e7ce2358cc2e9fce0c9e1a8a2d4d59e5ff9913358a92d601366fcdb0d04",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "79831e7ce2358cc2e9fce0c9e1a8a2d4d59e5ff9913358a92d601366fcdb0d04",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "5147996157138a6fa706c817bf7403f4e7af6f95fd7aa08a9686aff0bb043904",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "5147996157138a6fa706c817bf7403f4e7af6f95fd7aa08a9686aff0bb043904",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1e420054c74e6677153000c000dfd1222859830d6ddea17ea72fe2c6ce6dee76",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1e420054c74e6677153000c000dfd1222859830d6ddea17ea72fe2c6ce6dee76",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1e268e82851adcc72f5dd29558505d25351ef3f392f7f3a3ef6ace4b681a5e9f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1e268e82851adcc72f5dd29558505d25351ef3f392f7f3a3ef6ace4b681a5e9f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ecc7cb5560c6140b29a0501d43627696ddc64c45b9146ef52b3a3eea303840ef",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "dee43435b4b24b5a877b910a34a713f6f76698e36419bd60113934c0f4170b15",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "f21cc523fce1cd3ff5204095f48bb447a39046f35c187b333cfafcc1062cac07",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "dee43435b4b24b5a877b910a34a713f6f76698e36419bd60113934c0f4170b15",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "python3",
+      "-B",
+      "-c",
+      "import json;from hia.tools import qualify;print(json.dumps(qualify.sources(),sort_keys=True))"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d59e97ad721cedb1cec4afad07ccccb88e32727cfb17d70c70e3936f3dbf4c8d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "python3",
+      "-B",
+      "-c",
+      "import json;from hia.tools import qualify;print(json.dumps(qualify.sources(),sort_keys=True))"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d59e97ad721cedb1cec4afad07ccccb88e32727cfb17d70c70e3936f3dbf4c8d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

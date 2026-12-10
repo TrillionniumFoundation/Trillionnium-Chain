@@ -29,9 +29,10 @@ def owned_paths(repository:Path=REPOSITORY)->list[str]:
 
 
 def compose(repository:Path=REPOSITORY)->tuple[dict[str,bytes],dict[str,dict],dict[str,dict]]:
-    from hepta.hia_agent_assembly import assemble_program,render_assembly
-    from hia.tools.toolchain import compose_source
     if repository.absolute()!=REPOSITORY or repository.resolve()!=repository:raise ValueError('Import the exact real repository')
+    from hia.tools.toolchain import compose_source,pinned_toolchain
+    pinned_toolchain()
+    from hepta.hia_agent_assembly import assemble_program,render_assembly
     original,captured=old_compose(repository)
     def capture(name):
         raw=regular(repository,name).read_bytes();row=identity(raw)

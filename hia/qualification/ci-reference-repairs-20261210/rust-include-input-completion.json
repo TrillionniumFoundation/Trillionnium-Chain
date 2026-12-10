@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "path": "evidence/cell-capacity-release-dc0357-20261109/model/index.json",
+      "git_blob": "3acd1f39c4078aea1ea4c28b545dff5a349d5f12",
+      "mode": "100644",
+      "bytes": 25761,
+      "sha256": "7fca2784bd10f7dd2643f3b6b113bb04a50bfe2588dc116bdc959e3297597031"
+    },
+    {
+      "path": "evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json",
+      "git_blob": "eb49bb867ee310dd1a196dd192a873ac78b0f9ba",
+      "mode": "100644",
+      "bytes": 10219,
+      "sha256": "488b838dfdf05ab9768fff18ee81c0874b7bb471cbceeefdf15ab42c5dde6d48"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json",
+      "git_blob": "d4448691af1d23c9f48f42e34791404aa15295ab",
+      "mode": "100644",
+      "bytes": 5379,
+      "sha256": "12be018a805506efc4f8dc9ba47186f7c95a67565e29d1f611429d6b199e0bc1"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-dependency-closure-v1.json",
+      "git_blob": "3f134a30554189a88462b6b94f07052b74193d5d",
+      "mode": "100644",
+      "bytes": 4862,
+      "sha256": "249a5070ae5361cceb995505bab14aed3e00b3953be7203b55d614c79f4bb4e3"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json",
+      "git_blob": "6dabf6de8fcbeda8193557f2784d05e6542d9e6f",
+      "mode": "100644",
+      "bytes": 5176,
+      "sha256": "b563eb566cd1aafaab05eaeb77fd805b2bfca087771dfa04119ce8b26b5d3d55"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-model-root-v1.json",
+      "git_blob": "cbabc0747dacd024fd771feb409157ae63f3c50a",
+      "mode": "100644",
+      "bytes": 3424,
+      "sha256": "2ebfd36fb7e75f1f63fb42f676eacbe2e097ee87c2108aafc85ea30ed913873d"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json",
+      "git_blob": "70a86b8415baa8d1e601f46442679d4a4ed09b51",
+      "mode": "100644",
+      "bytes": 1138,
+      "sha256": "1c705da485adafc4dc218193a9a7c24a2bba6b7723b0ae5353d48dcb8bbbf2a9"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json",
+      "git_blob": "74fa3cb156be88d9d6ecbe8ec473365721793105",
+      "mode": "100644",
+      "bytes": 11105,
+      "sha256": "919bdc2354f3d60a85b0f804eaf0700c0dd7ea06c4b7cc1f62c449e039fe0f56"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json",
+      "git_blob": "95fbcac4b9f001c2653459053ed3790ce24d6fbc",
+      "mode": "100644",
+      "bytes": 11090,
+      "sha256": "6bbae88790796cc5f4953fcd368fc13ea4614f8f38f50159e9b73758ae5f9c96"
+    }
+  ],
+  "root_paths": [
+    "/home/qq/trnm-hia-continuation-81b89/ci-final-qualified-source",
+    "/home/qq/trnm-hia-continuation-81b89/ci-reference-repairs-publish-source"
+  ],
+  "source_count": 4462,
+  "all_watched_sources_unchanged": true,
+  "seven_frozen_source_pins_unchanged": true,
+  "source_index_flags_modified": false,
+  "complete_checkout_claimed": false,
+  "all_data_matches_current_commit": true
+}

@@ -811,6 +811,7 @@ jobs:
           TRNM_HIA_MODEL_CONTRIBUTION_LITERALS_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-literals
         run: |
           set -euo pipefail
+          mkdir -p "$(dirname "$TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR")"
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-model-node-values --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
       - name: Verify candidate sources remained unchanged
         if: always()

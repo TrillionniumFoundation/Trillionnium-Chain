@@ -138,6 +138,15 @@ class RustOracle:
                 destination.write_bytes(raw)
                 self.sources[relative.as_posix()] = {'bytes': len(raw), 'sha256': digest(raw)}
         copy_original_embedded_inputs(self.repository, self.isolated, self.sources)
+        # The isolated directory must retain the repository's rustup selection.
+        toolchain_name = "rust-toolchain.toml"
+        toolchain_source = self.repository / toolchain_name
+        if toolchain_source.is_symlink():
+            raise ValueError("Symlinked original Rust toolchain input")
+        toolchain_bytes = toolchain_source.read_bytes()
+        with (self.isolated / toolchain_name).open("xb") as target:
+            target.write(toolchain_bytes)
+        self.sources[toolchain_name] = {"bytes": len(toolchain_bytes), "sha256": digest(toolchain_bytes)}
         original_lib = self.isolated / LIB
         self.original_lib = original_lib.read_bytes()
         if b'mod hia_settings_reference' in self.original_lib:
