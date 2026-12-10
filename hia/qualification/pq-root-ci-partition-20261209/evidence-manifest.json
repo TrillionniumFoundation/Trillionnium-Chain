@@ -1,0 +1,86 @@
+{
+  "baseline/manifest.json": {
+    "bytes": 967,
+    "sha256": "217917ae91c95a1e0c54df9ed714f84b79671d9e5feed2dd45209011aff7d778"
+  },
+  "build_original_rust_core_policies.original-inline.raw": {
+    "bytes": 4121,
+    "sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"
+  },
+  "build_original_rust_state_policies.original-inline.raw": {
+    "bytes": 3045,
+    "sha256": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"
+  },
+  "controls-v1/report.json": {
+    "bytes": 498,
+    "sha256": "6f613714e35e30cfe8b4e48635b1f056d25f66f73ea5f4dad1e1fd16fb274ee6"
+  },
+  "controls-v1/stderr.raw": {
+    "bytes": 18520,
+    "sha256": "599175105ed37f303eee67a1f4bb47b057a9bf9b8873b571159695fd73cee512"
+  },
+  "controls-v1/stdout.raw": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controls-v2/report.json": {
+    "bytes": 2445,
+    "sha256": "a088a47e45f1a82788c17e45550ac56e5a5f541314efb1ebaf8b67d46b8090be"
+  },
+  "controls-v2/stderr.raw": {
+    "bytes": 18787,
+    "sha256": "c5980f4e7703bd39fb00ec32851b26464c455207e3e23f2396cbe7a741196507"
+  },
+  "controls-v2/stdout.raw": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "frozen-missing-object-ids.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "frozen-object-ids.json": {
+    "bytes": 85873,
+    "sha256": "674c8b9af675f6950da2aa14e75b4f7817c3402c5ef033b1def3f5a13a4255fc"
+  },
+  "packaging-attempts.json": {
+    "bytes": 545,
+    "sha256": "90ca7d5e3b8acfe4d529cc62d1267e7db2fb76d397eab3dca128d7805bf1bed3"
+  },
+  "qualified-source/.github/workflows/hia-native-migration.yml": {
+    "bytes": 483254,
+    "sha256": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e"
+  },
+  "qualified-source/hia/tests/test_component_partition.py": {
+    "bytes": 191343,
+    "sha256": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661"
+  },
+  "qualified-source/hia/tools/component_partition.py": {
+    "bytes": 33692,
+    "sha256": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6"
+  },
+  "qualified-source/hia/tools/qualify.py": {
+    "bytes": 59038,
+    "sha256": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98"
+  },
+  "qualified-source/hia/tools/qualify_components_ci.py": {
+    "bytes": 21037,
+    "sha256": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1"
+  },
+  "qualified-source/scripts/ci/build_original_rust_core_policies.sh": {
+    "bytes": 4121,
+    "sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"
+  },
+  "qualified-source/scripts/ci/build_original_rust_state_policies.sh": {
+    "bytes": 3045,
+    "sha256": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"
+  },
+  "qualified-source/scripts/ci/test_hia_workflow_bootstrap.py": {
+    "bytes": 70907,
+    "sha256": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+  },
+  "review.json": {
+    "bytes": 16792,
+    "sha256": "a75a0be524e19f81a9e70b7046862a154af2a0471bb0529c535f6a433ca0dc78"
+  }
+}

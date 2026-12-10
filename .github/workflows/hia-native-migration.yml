@@ -1,5 +1,5 @@
 name: hia-native-migration
-# HIA component coverage plan: split-sqlite-node-cold-margin-v1
+# HIA component coverage plan: split-pq-root-margin-v1
 on:
   pull_request:
   push:
@@ -1853,54 +1853,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
-        run: |
-          set -euo pipefail
-          rustc --version
-          rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
-          rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
-          "$RUNNER_TEMP/trnm-rust-original-tests"
-          cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee -p trnm-types --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
-          python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
-          import json, os, pathlib, subprocess, sys
-          events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
-          serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-          if len(serde) != 1:
-              raise SystemExit('one actual locked serde_json artifact required')
-          if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-              raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-          if set(serde[0]['features']) != {'default', 'std'}:
-              raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-          rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-          if len(rlibs) != 1:
-              raise SystemExit('one original serde_json rlib required')
-          sha2 = [row for row in events if row.get('reason') == 'compiler-artifact'
-                  and row['target']['name'] == 'sha2' and row['package_id'].endswith('sha2@0.10.9')]
-          if len(sha2) != 1:
-              raise SystemExit('one locked sha2 0.10.9 artifact required for the original control-plane crate')
-          sha2_rlibs = [name for name in sha2[0]['filenames'] if name.endswith('.rlib')]
-          if len(sha2_rlibs) != 1:
-              raise SystemExit('one original sha2 rlib required')
-          types = [row for row in events if row.get('reason') == 'compiler-artifact'
-                   and row['target']['name'] == 'trnm_types']
-          if len(types) != 1 or types[0]['features'] != []:
-              raise SystemExit('one unchanged original trnm-types dependency profile required')
-          types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
-          if len(types_rlibs) != 1:
-              raise SystemExit('one original trnm-types rlib required')
-          with open(os.environ['GITHUB_ENV'], 'a') as out:
-              out.write('HIA_CONTROL_PLANE_SHA2=' + sha2_rlibs[0] + '\n')
-              out.write('TRNM_HIA_RUST_TYPES_RLIB=' + types_rlibs[0] + '\n')
-          target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
-          subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
-          PYCODE
-          rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
-          rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
-          rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
-          printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: source scripts/ci/build_original_rust_core_policies.sh
       - name: Compile both exact original Oracle dependency profiles
         run: |
           set -euo pipefail
@@ -2055,54 +2008,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
-        run: |
-          set -euo pipefail
-          rustc --version
-          rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
-          rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
-          "$RUNNER_TEMP/trnm-rust-original-tests"
-          cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee -p trnm-types --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
-          python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
-          import json, os, pathlib, subprocess, sys
-          events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
-          serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-          if len(serde) != 1:
-              raise SystemExit('one actual locked serde_json artifact required')
-          if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-              raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-          if set(serde[0]['features']) != {'default', 'std'}:
-              raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-          rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-          if len(rlibs) != 1:
-              raise SystemExit('one original serde_json rlib required')
-          sha2 = [row for row in events if row.get('reason') == 'compiler-artifact'
-                  and row['target']['name'] == 'sha2' and row['package_id'].endswith('sha2@0.10.9')]
-          if len(sha2) != 1:
-              raise SystemExit('one locked sha2 0.10.9 artifact required for the original control-plane crate')
-          sha2_rlibs = [name for name in sha2[0]['filenames'] if name.endswith('.rlib')]
-          if len(sha2_rlibs) != 1:
-              raise SystemExit('one original sha2 rlib required')
-          types = [row for row in events if row.get('reason') == 'compiler-artifact'
-                   and row['target']['name'] == 'trnm_types']
-          if len(types) != 1 or types[0]['features'] != []:
-              raise SystemExit('one unchanged original trnm-types dependency profile required')
-          types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
-          if len(types_rlibs) != 1:
-              raise SystemExit('one original trnm-types rlib required')
-          with open(os.environ['GITHUB_ENV'], 'a') as out:
-              out.write('HIA_CONTROL_PLANE_SHA2=' + sha2_rlibs[0] + '\n')
-              out.write('TRNM_HIA_RUST_TYPES_RLIB=' + types_rlibs[0] + '\n')
-          target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
-          subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
-          PYCODE
-          rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
-          rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
-          rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
-          printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: source scripts/ci/build_original_rust_core_policies.sh
       - name: Execute every assigned cryptographic and types method
         env:
           TRNM_HIA_TRANSFER_REPORT_DIR: ${{ runner.temp }}/hia-transfer-original
@@ -2187,54 +2093,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
-        run: |
-          set -euo pipefail
-          rustc --version
-          rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
-          rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
-          "$RUNNER_TEMP/trnm-rust-original-tests"
-          cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee -p trnm-types --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
-          python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
-          import json, os, pathlib, subprocess, sys
-          events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
-          serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-          if len(serde) != 1:
-              raise SystemExit('one actual locked serde_json artifact required')
-          if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-              raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-          if set(serde[0]['features']) != {'default', 'std'}:
-              raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-          rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-          if len(rlibs) != 1:
-              raise SystemExit('one original serde_json rlib required')
-          sha2 = [row for row in events if row.get('reason') == 'compiler-artifact'
-                  and row['target']['name'] == 'sha2' and row['package_id'].endswith('sha2@0.10.9')]
-          if len(sha2) != 1:
-              raise SystemExit('one locked sha2 0.10.9 artifact required for the original control-plane crate')
-          sha2_rlibs = [name for name in sha2[0]['filenames'] if name.endswith('.rlib')]
-          if len(sha2_rlibs) != 1:
-              raise SystemExit('one original sha2 rlib required')
-          types = [row for row in events if row.get('reason') == 'compiler-artifact'
-                   and row['target']['name'] == 'trnm_types']
-          if len(types) != 1 or types[0]['features'] != []:
-              raise SystemExit('one unchanged original trnm-types dependency profile required')
-          types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
-          if len(types_rlibs) != 1:
-              raise SystemExit('one original trnm-types rlib required')
-          with open(os.environ['GITHUB_ENV'], 'a') as out:
-              out.write('HIA_CONTROL_PLANE_SHA2=' + sha2_rlibs[0] + '\n')
-              out.write('TRNM_HIA_RUST_TYPES_RLIB=' + types_rlibs[0] + '\n')
-          target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
-          subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
-          PYCODE
-          rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
-          rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
-          rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
-          printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: source scripts/ci/build_original_rust_core_policies.sh
       - name: Prepare the exact original PQ provider and locked dependencies
         run: |
           set -euo pipefail
@@ -2278,31 +2137,9 @@ jobs:
           TRNM_HIA_ML_DSA_OBSERVATIONS: ${{ runner.temp }}/hia-ml-dsa/component-observations
           TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env
           TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json
-          TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner
-          TRNM_HIA_ROOT_V3_STATE_OUTPUT: ${{ runner.temp }}/hia-root-v3-state
-          TRNM_HIA_ROOT_V3_NORMAL_OUTPUT: ${{ runner.temp }}/hia-root-v3-normal
-          TRNM_HIA_ROOT_V3_REVOKE_OUTPUT: ${{ runner.temp }}/hia-root-v3-revoke
-          TRNM_HIA_ROOT_V3_POLICY_OUTPUT: ${{ runner.temp }}/hia-root-v3-policy
-          HIA_PQ_TUF_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf
-          HIA_PQ_TUF_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
-          HIA_PQ_TUF_ORIGINAL_PREPARED: ${{ runner.temp }}/hia-ml-dsa/qualification/original
-          HIA_PQ_TUF_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf-owner
-          HIA_PQ_TUF_OWNER_ORIGINAL_BASE: ${{ runner.temp }}/hia-pq-tuf/original-tuf
-          HIA_PQ_TUF_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
-          HIA_PQ_RELEASE_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner
-          HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
-          HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
-          HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET: ${{ runner.temp }}/hia-ml-dsa/qualification/original/target
-          HIA_PQ_RELEASE_TRANSITION_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner/transition
-          HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL: ${{ runner.temp }}/hia-ml-dsa/qualification/original
-          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
-          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET: ${{ runner.temp }}/hia-ml-dsa/qualification/original/target
-          HIA_PQ_RELEASE_PROVIDER_ENV: ${{ runner.temp }}/hia-ml-dsa/provider.env
         run: |
           set -euo pipefail
           for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
-          export HIA_PQ_TUF_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
-          export HIA_PQ_RELEASE_RUST_BIN="$HIA_PQ_TUF_RUST_BIN"
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard ml-dsa --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
       - name: Verify candidate sources remained unchanged
         if: always()
@@ -2326,6 +2163,315 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-ml-dsa/
             !${{ runner.temp }}/hia-ml-dsa/qualification/original/target/**
+          if-no-files-found: error
+          retention-days: 30
+  native-components-pq-tuf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_core_policies.sh
+      - name: Prepare the exact original PQ provider and locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-pq-original"
+          touch "$RUNNER_TEMP/hia-pq-original/provider.env"
+          GITHUB_ENV="$RUNNER_TEMP/hia-pq-original/provider.env" \
+          TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/hia-pq-original/provider-receipts" \
+          CARGO_BUILD_JOBS=8 bash scripts/ci/prepare_pq_provider.sh
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stderr.raw"
+      - name: Execute the complete original crypto prerequisite
+        run: |
+          set -euo pipefail
+          rust_bin="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B -m hia.tools.ml_dsa_original \
+            --repository "$GITHUB_WORKSPACE/chain" \
+            --output "$RUNNER_TEMP/hia-pq-original/full-original" \
+            --rust-bin "$rust_bin" \
+            --provider-environment "$RUNNER_TEMP/hia-pq-original/provider.env" \
+            2>&1 | tee "$RUNNER_TEMP/hia-pq-original/full-original.log"
+      - name: Execute every assigned native HIA and independent reference case
+        env:
+          HIA_PQ_TUF_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf
+          HIA_PQ_TUF_PROVIDER_ENV: ${{ runner.temp }}/hia-pq-original/provider.env
+          HIA_PQ_TUF_ORIGINAL_PREPARED: ${{ runner.temp }}/hia-pq-original/full-original
+          HIA_PQ_TUF_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-tuf-owner
+          HIA_PQ_TUF_OWNER_ORIGINAL_BASE: ${{ runner.temp }}/hia-pq-tuf/original-tuf
+          HIA_PQ_TUF_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original
+        run: |
+          set -euo pipefail
+          for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
+          export HIA_PQ_TUF_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard pq-tuf --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete prerequisite and provider observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-tuf-prerequisite-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-original/
+            !${{ runner.temp }}/hia-pq-original/full-original/target/**
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete original and native TUF message observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-tuf/
+            !${{ runner.temp }}/hia-pq-tuf/full-original/target/**
+            !${{ runner.temp }}/hia-pq-tuf/original-tuf/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain complete native TUF public owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-tuf-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-tuf-owner/
+            !${{ runner.temp }}/hia-pq-tuf-owner/full-original/target/**
+            !${{ runner.temp }}/hia-pq-tuf-owner/original-tuf/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+  native-components-pq-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_core_policies.sh
+      - name: Prepare the exact original PQ provider and locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-pq-original"
+          touch "$RUNNER_TEMP/hia-pq-original/provider.env"
+          GITHUB_ENV="$RUNNER_TEMP/hia-pq-original/provider.env" \
+          TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/hia-pq-original/provider-receipts" \
+          CARGO_BUILD_JOBS=8 bash scripts/ci/prepare_pq_provider.sh
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-pq-original/cargo-fetch.stderr.raw"
+      - name: Execute the complete original crypto prerequisite
+        run: |
+          set -euo pipefail
+          rust_bin="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B -m hia.tools.ml_dsa_original \
+            --repository "$GITHUB_WORKSPACE/chain" \
+            --output "$RUNNER_TEMP/hia-pq-original/full-original" \
+            --rust-bin "$rust_bin" \
+            --provider-environment "$RUNNER_TEMP/hia-pq-original/provider.env" \
+            2>&1 | tee "$RUNNER_TEMP/hia-pq-original/full-original.log"
+      - name: Execute every assigned native HIA and independent reference case
+        env:
+          HIA_PQ_RELEASE_OWNER_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner
+          HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original
+          HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
+          HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target
+          HIA_PQ_RELEASE_TRANSITION_EVIDENCE: ${{ runner.temp }}/hia-pq-release-owner/transition
+          HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original
+          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_REPOSITORY: ${{ github.workspace }}/chain
+          HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target
+          HIA_PQ_RELEASE_PROVIDER_ENV: ${{ runner.temp }}/hia-pq-original/provider.env
+        run: |
+          set -euo pipefail
+          for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
+          export HIA_PQ_RELEASE_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard pq-release --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-pq-release-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete prerequisite and provider observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-release-prerequisite-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-original/
+            !${{ runner.temp }}/hia-pq-original/full-original/target/**
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete native release initial owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-pq-release-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-pq-release-owner/
+            !${{ runner.temp }}/hia-pq-release-owner/full-original/target/**
+          if-no-files-found: error
+          retention-days: 30
+
+  native-components-root-v3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    steps:
+      - name: Checkout exact chain candidate and archive history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the pinned HIA compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples
+            docs
+            tests
+            formal
+      - name: Bind exact source and finite migration scope
+        run: source scripts/ci/bind_native_component_source.sh
+      - name: Bootstrap and self-reproduce the native HIA compiler
+        run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Compile the original Rust reference policies
+        run: source scripts/ci/build_original_rust_core_policies.sh
+      - name: Prepare the exact original PQ provider and locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-root-v3-provider"
+          touch "$RUNNER_TEMP/hia-root-v3-provider/provider.env"
+          GITHUB_ENV="$RUNNER_TEMP/hia-root-v3-provider/provider.env" \
+          TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/hia-root-v3-provider/provider-receipts" \
+          CARGO_BUILD_JOBS=8 bash scripts/ci/prepare_pq_provider.sh
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            >"$RUNNER_TEMP/hia-root-v3-provider/cargo-fetch.stdout.raw" \
+            2>"$RUNNER_TEMP/hia-root-v3-provider/cargo-fetch.stderr.raw"
+      - name: Execute every assigned native HIA and independent reference case
+        env:
+          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-root-v3-provider/provider.env
+          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-root-v3-provider/provider-receipts/pq-provider/provider.json
+          TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner
+          TRNM_HIA_ROOT_V3_STATE_OUTPUT: ${{ runner.temp }}/hia-root-v3-state
+          TRNM_HIA_ROOT_V3_NORMAL_OUTPUT: ${{ runner.temp }}/hia-root-v3-normal
+          TRNM_HIA_ROOT_V3_REVOKE_OUTPUT: ${{ runner.temp }}/hia-root-v3-revoke
+          TRNM_HIA_ROOT_V3_POLICY_OUTPUT: ${{ runner.temp }}/hia-root-v3-policy
+        run: |
+          set -euo pipefail
+          for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done
+          python3 -B hia/tools/qualify.py --require-rust-oracle --shard root-v3 --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+      - name: Verify candidate sources remained unchanged
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"
+      - name: Retain success and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-components-root-v3-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-observations/
+            ${{ runner.temp }}/hia-bootstrap/bootstrap.json
+            ${{ runner.temp }}/original-rust-build.jsonl
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain complete prerequisite and provider observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-root-v3-prerequisite-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-root-v3-provider/
           if-no-files-found: error
           retention-days: 30
       - name: Retain complete RootV3 owner observations
@@ -2383,41 +2529,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Retain complete original and native TUF message observations
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: hia-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hia-pq-tuf/
-            !${{ runner.temp }}/hia-pq-tuf/full-original/target/**
-            !${{ runner.temp }}/hia-pq-tuf/original-tuf/target/**
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Retain complete native TUF public owner observations
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: hia-pq-tuf-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hia-pq-tuf-owner/
-            !${{ runner.temp }}/hia-pq-tuf-owner/full-original/target/**
-            !${{ runner.temp }}/hia-pq-tuf-owner/original-tuf/target/**
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Retain complete native release initial owner observations
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: hia-pq-release-owner-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hia-pq-release-owner/
-            !${{ runner.temp }}/hia-pq-release-owner/full-original/target/**
-          if-no-files-found: error
-          retention-days: 30
-
   native-components-state-root:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2453,37 +2564,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
-        run: |
-          set -euo pipefail
-          rustc --version
-          rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
-          rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
-          "$RUNNER_TEMP/trnm-rust-original-tests"
-          cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
-          python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
-          import json, pathlib, subprocess, sys
-          events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
-          serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-          if len(serde) != 1:
-              raise SystemExit('one actual locked serde_json artifact required')
-          if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-              raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-          if set(serde[0]['features']) != {'default', 'std'}:
-              raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-          rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-          if len(rlibs) != 1:
-              raise SystemExit('one original serde_json rlib required')
-          target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
-          subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
-          PYCODE
-          rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
-          rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
-          rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
-          printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: source scripts/ci/build_original_rust_state_policies.sh
       - name: Execute every assigned native HIA and independent reference case
         run: |
           set -euo pipefail
@@ -2537,37 +2618,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies
-        run: |
-          set -euo pipefail
-          rustc --version
-          rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
-          rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
-          "$RUNNER_TEMP/trnm-rust-original-tests"
-          cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
-          python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
-          import json, pathlib, subprocess, sys
-          events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
-          serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-          if len(serde) != 1:
-              raise SystemExit('one actual locked serde_json artifact required')
-          if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-              raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-          if set(serde[0]['features']) != {'default', 'std'}:
-              raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-          rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-          if len(rlibs) != 1:
-              raise SystemExit('one original serde_json rlib required')
-          target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
-          subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
-          PYCODE
-          rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
-          rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
-          rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
-          printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: source scripts/ci/build_original_rust_state_policies.sh
       - name: Fetch the unchanged locked dependencies for every offline Research reference
         run: |
           set -euo pipefail
@@ -2716,7 +2767,7 @@ jobs:
 
 
   native-components-readback:
-    needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-release-finality-values, native-components-general-release-finality-owners, native-components-general-release-finality-raw, native-components-general-sqlite-held-node, native-components-general-sqlite-cold-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-research, native-components-bench]
+    needs: [native-components-general-checkpoint-values, native-components-general-model-node-values, native-components-general-node-history-owner, native-components, native-components-general-b, native-components-general-da, native-components-general-da-bep52, native-components-general-cell-model, native-components-general-da-cell, native-components-general-da-tensor, native-components-general-da-tensor-readback, native-components-general-checkpoint-activation, native-components-general-node-history, native-components-general-cell-values, native-components-general-da-cell-cache, native-components-general-c, native-components-general-release-sqlite, native-components-general-release-finality-values, native-components-general-release-finality-owners, native-components-general-release-finality-raw, native-components-general-sqlite-held-node, native-components-general-sqlite-cold-node, native-components-general-worker, native-components-general-settlement, native-components-general-settlement-held-replay, native-components-general-state-import, native-components-crypto-types, native-components-state-root, native-components-oracle, native-components-ml-dsa, native-components-pq-tuf, native-components-pq-release, native-components-root-v3, native-components-research, native-components-bench]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -2755,6 +2806,9 @@ jobs:
       TRNM_COMPONENT_STATE_ROOT_RESULT: ${{ needs.native-components-state-root.result }}
       TRNM_COMPONENT_ORACLE_RESULT: ${{ needs.native-components-oracle.result }}
       TRNM_COMPONENT_ML_DSA_RESULT: ${{ needs.native-components-ml-dsa.result }}
+      TRNM_COMPONENT_PQ_TUF_RESULT: ${{ needs.native-components-pq-tuf.result }}
+      TRNM_COMPONENT_PQ_RELEASE_RESULT: ${{ needs.native-components-pq-release.result }}
+      TRNM_COMPONENT_ROOT_V3_RESULT: ${{ needs.native-components-root-v3.result }}
       TRNM_COMPONENT_RESEARCH_RESULT: ${{ needs.native-components-research.result }}
       TRNM_COMPONENT_BENCH_RESULT: ${{ needs.native-components-bench.result }}
     steps:
@@ -2926,6 +2980,21 @@ jobs:
         with:
           name: hia-components-ml-dsa-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/component-ml-dsa-download
+      - name: Download complete pq-tuf partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-pq-tuf-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-pq-tuf-download
+      - name: Download complete pq-release partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-pq-release-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-pq-release-download
+      - name: Download complete root-v3 partition from this run and attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hia-components-root-v3-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/component-root-v3-download
       - name: Download complete Research partition from this run and attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
@@ -2940,7 +3009,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_components_ci.py \
-            --partition-plan split-sqlite-node-cold-margin-v1 \
+            --partition-plan split-pq-root-margin-v1 \
             --consumer-source "$RUNNER_TEMP/component-readback/source.json" \
             --bench "$RUNNER_TEMP/component-bench-download" \
             --general-a "$RUNNER_TEMP/component-general-a-download" \
@@ -2972,7 +3041,7 @@ jobs:
             --crypto-types "$RUNNER_TEMP/component-crypto-types-download" \
             --state-root "$RUNNER_TEMP/component-state-root-download" \
             --oracle "$RUNNER_TEMP/component-oracle-download" \
-            --ml-dsa "$RUNNER_TEMP/component-ml-dsa-download" \
+            --ml-dsa "$RUNNER_TEMP/component-ml-dsa-download" --pq-tuf "$RUNNER_TEMP/component-pq-tuf-download" --pq-release "$RUNNER_TEMP/component-pq-release-download" --root-v3 "$RUNNER_TEMP/component-root-v3-download" \
             --research "$RUNNER_TEMP/component-research-download" \
             --output "$RUNNER_TEMP/component-readback/qualification.json" \
             2>&1 | tee "$RUNNER_TEMP/component-readback/readback.log"

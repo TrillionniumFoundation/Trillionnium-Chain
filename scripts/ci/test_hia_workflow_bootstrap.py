@@ -22,6 +22,13 @@ WORKFLOW = ROOT / ".github/workflows/hia-native-migration.yml"
 # future edits so this mandatory workflow cannot silently produce zero jobs.
 WORKFLOW_MAX_BYTES = 490_000
 ORIGINAL_RUST_PREP = "scripts/ci/build_original_rust_component_policies.sh"
+CORE_RUST_PREP = "scripts/ci/build_original_rust_core_policies.sh"
+STATE_RUST_PREP = "scripts/ci/build_original_rust_state_policies.sh"
+CORE_RUST_PREP_JOBS = {
+    "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
+    "native-components-pq-tuf", "native-components-pq-release", "native-components-root-v3",
+}
+STATE_RUST_PREP_JOBS = {"native-components-state-root", "native-components-research"}
 ORIGINAL_RUST_PREP_JOBS = {
     "native-components",
     "native-components-general-b",
@@ -59,6 +66,7 @@ TYPED_ARCHIVE_HELPER = "scripts/ci/archive_typed_store_observations.sh"
 TYPED_STAGES = ("native", "produce", "cold", "bounds")
 SOURCE_BIND_JOBS = ORIGINAL_RUST_PREP_JOBS | {
     "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
+    "native-components-pq-tuf", "native-components-pq-release", "native-components-root-v3",
     "native-components-state-root", "native-components-research", "native-platform",
     "native-host", "native-executor", "native-transport", "native-node-delta",
     "native-response", "native-node-settings",
@@ -122,6 +130,9 @@ EXPECTED_BOOTSTRAP_JOBS = (
     "native-components-bench",
     "native-components-crypto-types",
     "native-components-ml-dsa",
+    "native-components-pq-tuf",
+    "native-components-pq-release",
+    "native-components-root-v3",
     "native-components-state-root",
     "native-components-research",
     "native-platform",
@@ -235,15 +246,204 @@ class BootstrapGuards(unittest.TestCase):
     def test_workflow_fits_hosted_admission_and_uses_exact_shared_prep_jobs(self):
         self.assertLessEqual(WORKFLOW.stat().st_size, WORKFLOW_MAX_BYTES)
         headers = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))
-        step = ("      - name: Compile the original Rust reference policies\n"
-                f"        run: source {ORIGINAL_RUST_PREP}\n")
-        observed = Counter()
-        for i, header in enumerate(headers):
-            end = headers[i + 1].start() if i + 1 < len(headers) else len(self.workflow_text)
-            observed[header.group("job")] += self.workflow_text[header.end():end].count(step)
-        self.assertEqual(+observed, Counter(ORIGINAL_RUST_PREP_JOBS))
-        self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_PREP), len(ORIGINAL_RUST_PREP_JOBS))
-        subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_PREP)], check=True, timeout=8)
+        for helper, jobs in ((ORIGINAL_RUST_PREP, ORIGINAL_RUST_PREP_JOBS),
+                             (CORE_RUST_PREP, CORE_RUST_PREP_JOBS),
+                             (STATE_RUST_PREP, STATE_RUST_PREP_JOBS)):
+            step = ("      - name: Compile the original Rust reference policies\n"
+                    f"        run: source {helper}\n")
+            observed = Counter()
+            for i, header in enumerate(headers):
+                end = headers[i + 1].start() if i + 1 < len(headers) else len(self.workflow_text)
+                observed[header.group("job")] += self.workflow_text[header.end():end].count(step)
+            self.assertEqual(+observed, Counter(jobs))
+            self.assertEqual(self.workflow_text.count(helper), len(jobs))
+            subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
+
+    def test_new_policy_helpers_preserve_the_exact_original_inline_bytes(self):
+        for helper, length, digest in (
+            (CORE_RUST_PREP, 4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
+            (STATE_RUST_PREP, 3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+        ):
+            raw = (ROOT / helper).read_bytes()
+            self.assertEqual(len(raw), length)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+            self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
+            self.assertNotIn(b"trnm-research-protocol", raw)
+        self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
+
+    def test_extracted_policy_helpers_stop_on_compiler_and_piped_cargo_failure(self):
+        # These executables test shell control flow only, never native execution.
+        with tempfile.TemporaryDirectory(prefix="policy helper controls ") as tmp:
+            root = Path(tmp)
+            tools = root / "tools"
+            tools.mkdir()
+            stub = (
+                f"#!{sys.executable}\n"
+                "import json, os, pathlib, sys\n"
+                "name=pathlib.Path(sys.argv[0]).name\n"
+                "with open(os.environ['CALL_CAPTURE'],'a') as f: f.write(json.dumps([name,*sys.argv[1:]])+'\\n')\n"
+                "if name==os.environ['FAIL_TOOL']: raise SystemExit(23)\n"
+                "if name=='rustc' and '-o' in sys.argv:\n"
+                " p=pathlib.Path(sys.argv[sys.argv.index('-o')+1]); p.write_text('#!/bin/sh\\nexit 0\\n'); p.chmod(0o700)\n"
+            )
+            for name in ("rustc", "cargo"):
+                path = tools / name
+                path.write_text(stub)
+                path.chmod(0o700)
+            for helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+                for failed in ("rustc", "cargo"):
+                    case = root / (Path(helper).stem + "-" + failed)
+                    case.mkdir()
+                    github_env = case / "github.env"
+                    github_env.touch()
+                    capture = case / "calls.jsonl"
+                    result = subprocess.run(
+                        ["/bin/bash", "-c", 'source "$1"; printf "finished\\n"', "helper", str(ROOT / helper)],
+                        cwd=ROOT, capture_output=True, timeout=10,
+                        env={**os.environ, "PATH": str(tools) + ":/usr/bin:/bin", "RUNNER_TEMP": str(case),
+                             "GITHUB_ENV": str(github_env), "FAIL_TOOL": failed, "CALL_CAPTURE": str(capture)})
+                    self.assertEqual(result.returncode, 23, result.stderr)
+                    self.assertNotIn(b"finished", result.stdout)
+                    calls = [json.loads(line) for line in capture.read_text().splitlines()]
+                    self.assertEqual(calls[-1][0], failed)
+                    self.assertEqual(len(calls), 1 if failed == "rustc" else 4)
+                    self.assertEqual(github_env.read_bytes(), b"")
+
+    @staticmethod
+    def _workflow_jobs(text):
+        headers = list(JOB_HEADER.finditer(text, text.index("\njobs:\n")))
+        return {header.group("job"): text[header.start():
+                    headers[index + 1].start() if index + 1 < len(headers) else len(text)]
+                for index, header in enumerate(headers)}
+
+    def _assert_pq_receiver_workflow(self, text):
+        from hia.tools import component_partition as part
+        jobs = self._workflow_jobs(text)
+        markers = [line for line in text.splitlines() if line.startswith(part.PLAN_TRACKED_PREFIX)]
+        self.assertEqual(markers, [part.PQ_ROOT_TRACKED_LINE])
+        common = ["Checkout exact chain candidate and archive history",
+                  "Checkout the pinned HIA compiler source", "Bind exact source and finite migration scope",
+                  "Bootstrap and self-reproduce the native HIA compiler", "Compile the original Rust reference policies",
+                  "Prepare the exact original PQ provider and locked dependencies"]
+        sidecars = {
+            "ml-dsa": ["Retain complete original and native ML-DSA execution and provider inputs"],
+            "pq-tuf": ["Retain complete original and native TUF message observations",
+                       "Retain complete native TUF public owner observations"],
+            "pq-release": ["Retain complete native release initial owner observations"],
+            "root-v3": ["Retain complete RootV3 owner observations", "Retain complete RootState bootstrap observations",
+                        "Retain complete RootState Normal observations", "Retain complete RootState Revoke observations",
+                        "Retain complete RootState successor-policy observations"],
+        }
+        for group, uploads in sidecars.items():
+            name = "native-components-" + group
+            self.assertIn(name, jobs)
+            body = jobs[name]
+            self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", body), ["20"])
+            self.assertNotRegex(body, r"(?m)^    (?:if|strategy|env):")
+            self.assertNotIn("continue-on-error:", body)
+            headers = list(re.finditer(r"(?m)^      - name: (.+)\n", body))
+            steps = {header[1]: body[header.start():headers[index + 1].start()
+                                    if index + 1 < len(headers) else len(body)]
+                     for index, header in enumerate(headers)}
+            self.assertEqual(len(steps), len(headers))
+            original = (["Execute the complete original and native ML-DSA gate"] if group == "ml-dsa" else
+                        ["Execute the complete original crypto prerequisite"] if group != "root-v3" else [])
+            execute = ("Execute all ML-DSA methods in the complete disjoint component roster" if group == "ml-dsa"
+                       else "Execute every assigned native HIA and independent reference case")
+            tail = ["Verify candidate sources remained unchanged", "Retain success and failure observations"]
+            if group != "ml-dsa":
+                tail.append("Retain complete prerequisite and provider observations")
+            self.assertEqual(list(steps), common + original + [execute] + tail + uploads)
+            self.assertIn("run: source " + CORE_RUST_PREP + "\n", steps[common[4]])
+            self.assertIn("run: source " + SOURCE_BIND_HELPER + "\n", steps[common[2]])
+            self.assertIn("run: source " + BOOTSTRAP_HELPER + "\n", steps[common[3]])
+            for step in common + original + [execute]:
+                self.assertNotRegex(steps[step], r"(?m)^        (?:if|timeout-minutes):")
+            provider = textwrap.dedent(steps[common[-1]].split("        run: |\n", 1)[1])
+            provider = provider.replace("hia-pq-original", "hia-ml-dsa").replace("hia-root-v3-provider", "hia-ml-dsa")
+            self.assertEqual(hashlib.sha256(provider.encode()).hexdigest(),
+                             "3f5601c4b6ae278f8714980749f790b3965591a6250f6836b98e69b8cdb6ec0c")
+            if original:
+                raw = textwrap.dedent(steps[original[0]].split("        run: |\n", 1)[1]).encode()
+                digest = ("daf6137e856f5b07040dd9a13279d1780a5273c07c9b92b7642139351c27d261" if group == "ml-dsa"
+                          else "d65e1adec63e303ea91917114e0eb2d876ccf02c95ba81e94adfd395e00ee983")
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+            self.assertEqual(steps[execute].count("qualify.py --require-rust-oracle --shard " + group + " --output"), 1)
+            self.assertIn('for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done', steps[execute])
+            after = steps[tail[0]]
+            self.assertIn("        if: always()\n", after)
+            self.assertIn('--expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/hia-observations/source-after.json"', after)
+            for step in tail[1:] + uploads:
+                self.assertIn("        if: always()\n", steps[step])
+                self.assertIn("          if-no-files-found: error\n", steps[step])
+                self.assertIn("${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}", steps[step])
+            if group in ("pq-tuf", "pq-release"):
+                self.assertIn("            ${{ runner.temp }}/hia-pq-original/\n", steps[tail[-1]])
+                self.assertIn("            !${{ runner.temp }}/hia-pq-original/full-original/target/**\n", steps[tail[-1]])
+                self.assertNotIn("hia-ml-dsa/qualification/original", body)
+            if group == "pq-release":
+                self.assertNotIn("!${{ runner.temp }}/hia-pq-release-owner/transition", body)
+                for owner in ("OWNER", "TRANSITION"):
+                    self.assertIn("HIA_PQ_RELEASE_" + owner + "_FULL_ORIGINAL: ${{ runner.temp }}/hia-pq-original/full-original\n", steps[execute])
+                    self.assertIn("HIA_PQ_RELEASE_" + owner + "_ORIGINAL_TARGET: ${{ runner.temp }}/hia-pq-original/full-original/target\n", steps[execute])
+        reader = jobs["native-components-readback"]
+        self.assertIn("    if: ${{ always() }}\n", reader)
+        expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
+                    for group in part.PQ_ROOT_GROUPS}
+        needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
+        self.assertEqual(len(needs), 35)
+        self.assertEqual(set(needs), set(expected.values()))
+        self.assertEqual(reader.count("--partition-plan " + part.PQ_ROOT_PLAN + " "), 1)
+        for group, name in expected.items():
+            variable = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+            self.assertEqual(reader.count(variable + ": ${{ needs." + name + ".result }}"), 1)
+            self.assertEqual(reader.count("--" + group + ' "$RUNNER_TEMP/component-' + group + '-download"'), 1)
+            artifact = "name: hia-components-" + group + "-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}"
+            self.assertEqual(reader.count(artifact), 1)
+            self.assertEqual(jobs[name].count(artifact), 1)
+
+    def test_pq_workflow_requires_complete_originals_and_same_run_receivers(self):
+        self._assert_pq_receiver_workflow(self.workflow_text)
+
+    def test_actual_pq_workflow_omission_and_weakening_mutants_refuse(self):
+        baseline = self.workflow_text
+        self._assert_pq_receiver_workflow(baseline)
+        jobs = self._workflow_jobs(baseline)
+        mutants = []
+        for group in ("pq-tuf", "pq-release", "root-v3"):
+            body = jobs["native-components-" + group]
+            mutants.append((group + "-missing-job", baseline.replace(body, "", 1)))
+            for label, old, new in (
+                ("longer-budget", "    timeout-minutes: 20\n", "    timeout-minutes: 21\n"),
+                ("missing-original-oracles", "--require-rust-oracle ", ""),
+                ("wrong-policy-graph", CORE_RUST_PREP, STATE_RUST_PREP),
+                ("changed-provider-jobs", "CARGO_BUILD_JOBS=8", "CARGO_BUILD_JOBS=9"),
+                ("success-only-source-fence", "        if: always()\n", "        if: success()\n"),
+                ("optional-artifact", "if-no-files-found: error", "if-no-files-found: warn"),
+            ):
+                self.assertIn(old, body)
+                mutants.append((group + "-" + label, baseline.replace(body, body.replace(old, new, 1), 1)))
+            if group != "root-v3":
+                omitted = re.sub(r"(?ms)^      - name: Execute the complete original crypto prerequisite\n.*?(?=^      - name:)", "", body, count=1)
+                self.assertNotEqual(omitted, body)
+                mutants.append((group + "-missing-full-original", baseline.replace(body, omitted, 1)))
+            reader = jobs["native-components-readback"]
+            variable = "      TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT: ${{ needs.native-components-" + group + ".result }}\n"
+            for label, old, new in (
+                ("missing-need", "native-components-" + group + ", ", ""),
+                ("missing-job-result", variable, ""),
+                ("missing-artifact-argument", "--" + group + ' "$RUNNER_TEMP/component-' + group + '-download"', ""),
+                ("foreign-download", "name: hia-components-" + group + "-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}",
+                 "name: hia-components-" + group + "-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-43-2"),
+            ):
+                self.assertIn(old, reader)
+                mutants.append((group + "-" + label, baseline.replace(reader, reader.replace(old, new, 1), 1)))
+        mutants.append(("historical-source-plan", baseline.replace("# HIA component coverage plan: split-pq-root-margin-v1",
+                                                                   "# HIA component coverage plan: split-sqlite-node-cold-margin-v1", 1)))
+        mutants.append(("changed-private-ml-gate", baseline.replace("qualify_ml_dsa.py run", "qualify_ml_dsa.py readback", 1)))
+        for name, changed in mutants:
+            with self.subTest(mutation=name), self.assertRaises(AssertionError):
+                self._assert_pq_receiver_workflow(changed)
 
     def test_shared_source_and_m06_m09_steps_keep_exact_jobs_and_order(self):
         headers = list(JOB_HEADER.finditer(self.workflow_text, self.workflow_text.index("\njobs:\n")))

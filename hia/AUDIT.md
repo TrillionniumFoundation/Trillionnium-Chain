@@ -1,5 +1,29 @@
 # Current HIA rewrite audit
 
+## 2026-12-09 mandatory PQ and RootV3 CI partition
+
+The [partition evidence](qualification/pq-root-ci-partition-20261209/README.md)
+retains all 78 former ML-DSA methods in four disjoint groups: 39 ML-DSA,
+19 TUF, eight release and 12 RootV3. The other 31 groups retain their assignments.
+The source-selected v23 partition and v24 readback require all 35 matching
+same-run artifacts and successful job outcomes. Every job keeps the original
+20-minute limit and complete owner evidence. New TUF/release jobs execute their
+complete original crypto prerequisite; the private ML-DSA gate body is unchanged.
+
+Ninety-six controls pass in 171.976 seconds, including real omission/forgery
+mutants, source and sidecar substitutions, exact helper body preservation and
+actual compiler/piped-Cargo failure propagation. All eight modified source files
+remain unchanged through the complete run. The historical 1,700-blob archive
+guard also passes unchanged after its actual object presence was reverified;
+the previous failed run remains in the evidence archive.
+
+The 4,121-byte core and 3,045-byte state helpers equal their previous inline
+bodies at all five original call sites. Their bytes are included in source
+snapshots. The workflow is 483,254 bytes under the existing 490,000-byte cap.
+Actual whole-job budget and hosted CI completion are not established by these
+structural controls. Native owner code, original Rust, all nine open project
+gates and the 26 retained original packages are unchanged.
+
 ## 2026-12-09 fresh original complete-workspace CPU execution
 
 The [retained execution and independent review](qualification/original-workspace-cpu-20261209/README.md)

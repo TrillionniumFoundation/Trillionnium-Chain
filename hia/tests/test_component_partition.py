@@ -102,6 +102,11 @@ COLD_NODE_IDS = FINALITY_MARGIN_IDS + [
     "test_native_nonblocking_lock_and_same_original_node",
     "hia.tests.test_sqlite_node_metadata.SqliteNodeMetadata.test_fixed_metadata_live_and_cold_original_node",
 ]
+PQ_ROOT_IDS = COLD_NODE_IDS + [
+    f"hia.tests.{module}.Example.test_{method}"
+    for modules in part.PQ_ROOT_MODULES.values() for module in sorted(modules)
+    for method in ("complete_original", "retained_readback")
+]
 PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.GENERAL_PLAN: GENERAL_IDS, part.SETTLEMENT_PLAN: SETTLEMENT_IDS,
                  part.STATE_IMPORT_PLAN: STATE_IMPORT_IDS, part.DA_PLAN: DA_IDS,
@@ -115,7 +120,8 @@ PLAN_FIXTURES = {part.LEGACY_PLAN: IDS, part.SPLIT_PLAN: SPLIT_IDS,
                  part.SQLITE_HELD_NODE_PLAN: SQLITE_HELD_IDS,
                  part.RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_IDS,
                  part.FINALITY_MARGIN_PLAN: FINALITY_MARGIN_IDS,
-                 part.SQLITE_COLD_NODE_PLAN: COLD_NODE_IDS}
+                 part.SQLITE_COLD_NODE_PLAN: COLD_NODE_IDS,
+                 part.PQ_ROOT_PLAN: PQ_ROOT_IDS}
 LINEAGE = {"git_head": "a" * 40, "run_id": "42", "attempt": 1}
 SOURCES = {"hia/src/fixture.hepta": "d" * 64, "hia/components.json": "f" * 64}
 SOURCES.update(word_fixture.fixture()[2])
@@ -232,6 +238,8 @@ class ComponentPartitions(unittest.TestCase):
             "hia/platform/root_v3/adapter_linux_x64.S",
             "rust-toolchain.toml",
             "scripts/ci/bind_native_component_source.sh",
+            "scripts/ci/build_original_rust_core_policies.sh",
+            "scripts/ci/build_original_rust_state_policies.sh",
             "scripts/ci/prepare_original_m06_m09_components.sh",
             "scripts/ci/bind_typed_store_lineage.sh",
             "scripts/ci/archive_typed_store_observations.sh",
@@ -420,7 +428,7 @@ class ComponentPartitions(unittest.TestCase):
             suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests." + module)
             actual.extend(case.id() for case in part.flatten(suite))
         self.assertEqual(sorted(actual), sorted(expected))
-        self.assertEqual(len(part.groups_for(plan)), 32)
+        self.assertEqual(len(part.groups_for(plan)), 35)
         for identifier in actual:
             self.assertEqual(part.group_for(identifier, plan), part.MODEL_EVIDENCE_ADMISSION_SHARD)
             self.assertEqual(part.group_for(identifier, part.FINALITY_MARGIN_PLAN), "general-b")
@@ -465,7 +473,7 @@ class ComponentPartitions(unittest.TestCase):
             "hia.tests.test_model_evidence_admission_owner.ModelEvidenceAdmissionOwnerTests."
             "test_complete_original_state_view_and_two_native_backends"
         ])
-        self.assertEqual(len(part.groups_for(plan)), 32)
+        self.assertEqual(len(part.groups_for(plan)), 35)
         for identifier in identifiers:
             self.assertEqual(part.group_for(identifier, plan), part.MODEL_EVIDENCE_ADMISSION_SHARD)
             self.assertEqual(part.group_for(identifier, part.FINALITY_MARGIN_PLAN), "general-b")
@@ -497,7 +505,7 @@ class ComponentPartitions(unittest.TestCase):
     def test_release_initial_owner_keeps_complete_originals_and_full_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
-        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        job = re.search(r"(?ms)^  native-components-pq-release:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
         suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_release_owner")
         actual = []
@@ -510,18 +518,18 @@ class ComponentPartitions(unittest.TestCase):
         collect(suite)
         self.assertEqual(len(actual), 4)
         for identifier in actual:
-            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "pq-release")
             self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "ml-dsa")
         for variable, value in (
             ("HIA_PQ_RELEASE_OWNER_EVIDENCE", "${{ runner.temp }}/hia-pq-release-owner"),
-            ("HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_RELEASE_OWNER_FULL_ORIGINAL", "${{ runner.temp }}/hia-pq-original/full-original"),
             ("HIA_PQ_RELEASE_OWNER_ORIGINAL_REPOSITORY", "${{ github.workspace }}/chain"),
-            ("HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET", "${{ runner.temp }}/hia-ml-dsa/qualification/original/target"),
-            ("HIA_PQ_RELEASE_PROVIDER_ENV", "${{ runner.temp }}/hia-ml-dsa/provider.env"),
+            ("HIA_PQ_RELEASE_OWNER_ORIGINAL_TARGET", "${{ runner.temp }}/hia-pq-original/full-original/target"),
+            ("HIA_PQ_RELEASE_PROVIDER_ENV", "${{ runner.temp }}/hia-pq-original/provider.env"),
         ):
             self.assertEqual(text.count(variable + ": " + value), 1)
             self.assertIn(variable + ": " + value, job)
-        self.assertIn('export HIA_PQ_RELEASE_RUST_BIN="$HIA_PQ_TUF_RUST_BIN"', job)
+        self.assertIn('export HIA_PQ_RELEASE_RUST_BIN="$(dirname "$(rustup which --toolchain 1.95.0 rustc)")"', job)
         upload = re.search(
             r"(?ms)^      - name: Retain complete native release initial owner observations\n(.*?)(?=^      - name:|\Z)",
             job)[1]
@@ -559,19 +567,19 @@ class ComponentPartitions(unittest.TestCase):
     def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
-        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        job = re.search(r"(?ms)^  native-components-pq-release:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
         suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_release_transition")
         actual = [case.id() for case in part.flatten(suite)]
         self.assertEqual(len(actual), 4)
         for identifier in actual:
-            for plan in (part.source_plan(root), part.RUNTIME_MARGIN_PLAN):
-                self.assertEqual(part.group_for(identifier, plan), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "pq-release")
+            self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "ml-dsa")
         for variable, value in (
             ("HIA_PQ_RELEASE_TRANSITION_EVIDENCE", "${{ runner.temp }}/hia-pq-release-owner/transition"),
-            ("HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_RELEASE_TRANSITION_FULL_ORIGINAL", "${{ runner.temp }}/hia-pq-original/full-original"),
             ("HIA_PQ_RELEASE_TRANSITION_ORIGINAL_REPOSITORY", "${{ github.workspace }}/chain"),
-            ("HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET", "${{ runner.temp }}/hia-ml-dsa/qualification/original/target"),
+            ("HIA_PQ_RELEASE_TRANSITION_ORIGINAL_TARGET", "${{ runner.temp }}/hia-pq-original/full-original/target"),
         ):
             self.assertEqual(text.count(variable + ": " + value), 1)
             self.assertIn(variable + ": " + value, job)
@@ -586,7 +594,7 @@ class ComponentPartitions(unittest.TestCase):
     def test_tuf_public_owner_keeps_complete_originals_and_full_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
-        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        job = re.search(r"(?ms)^  native-components-pq-tuf:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
         suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_tuf_owner")
         actual = []
@@ -599,12 +607,12 @@ class ComponentPartitions(unittest.TestCase):
         collect(suite)
         self.assertEqual(len(actual), 4)
         for identifier in actual:
-            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "pq-tuf")
             self.assertEqual(part.group_for(identifier, part.RUNTIME_MARGIN_PLAN), "ml-dsa")
         for variable, value in (
             ("HIA_PQ_TUF_OWNER_EVIDENCE", "${{ runner.temp }}/hia-pq-tuf-owner"),
             ("HIA_PQ_TUF_OWNER_ORIGINAL_BASE", "${{ runner.temp }}/hia-pq-tuf/original-tuf"),
-            ("HIA_PQ_TUF_OWNER_FULL_ORIGINAL", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_TUF_OWNER_FULL_ORIGINAL", "${{ runner.temp }}/hia-pq-original/full-original"),
         ):
             self.assertEqual(text.count(variable + ": " + value), 1)
             self.assertIn(variable + ": " + value, job)
@@ -626,7 +634,7 @@ class ComponentPartitions(unittest.TestCase):
     def test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
-        job = re.search(r"(?ms)^  native-components-ml-dsa:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        job = re.search(r"(?ms)^  native-components-pq-tuf:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
         suite = unittest.defaultTestLoader.loadTestsFromName("hia.tests.test_pq_tuf")
         actual = []
@@ -639,11 +647,11 @@ class ComponentPartitions(unittest.TestCase):
         collect(suite)
         self.assertEqual(len(actual), 5)
         for identifier in actual:
-            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "ml-dsa")
+            self.assertEqual(part.group_for(identifier, part.source_plan(root)), "pq-tuf")
         for variable, value in (
             ("HIA_PQ_TUF_EVIDENCE", "${{ runner.temp }}/hia-pq-tuf"),
-            ("HIA_PQ_TUF_PROVIDER_ENV", "${{ runner.temp }}/hia-ml-dsa/provider.env"),
-            ("HIA_PQ_TUF_ORIGINAL_PREPARED", "${{ runner.temp }}/hia-ml-dsa/qualification/original"),
+            ("HIA_PQ_TUF_PROVIDER_ENV", "${{ runner.temp }}/hia-pq-original/provider.env"),
+            ("HIA_PQ_TUF_ORIGINAL_PREPARED", "${{ runner.temp }}/hia-pq-original/full-original"),
         ):
             self.assertEqual(text.count(variable + ": " + value), 1)
             self.assertIn(variable + ": " + value, job)
@@ -669,7 +677,7 @@ class ComponentPartitions(unittest.TestCase):
         jobs = {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
                 for index, match in enumerate(headers)}
         expected = {group: "native-components" + ("-" + group if group != "general-a" else "")
-                    for group in part.SQLITE_COLD_NODE_GROUPS}
+                    for group in part.PQ_ROOT_GROUPS}
         for group, name in expected.items():
             job = jobs[name]
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
@@ -1053,11 +1061,11 @@ class ComponentPartitions(unittest.TestCase):
         reader = jobs["native-components-readback"]
         needs = re.search(r"(?m)^    needs: \[(.*)\]$", reader)[1].split(", ")
         self.assertEqual(set(needs), set(expected.values()))
-        self.assertEqual(len(needs), 32)
+        self.assertEqual(len(needs), 35)
         self.assertIn('--consumer-source "$RUNNER_TEMP/component-readback/source.json"', reader)
         self.assertIn('cmp "$RUNNER_TEMP/component-readback/source.json" "$RUNNER_TEMP/component-readback/source-after.json"', reader)
-        self.assertIn(" --partition-plan " + part.SQLITE_COLD_NODE_PLAN + " ", reader)
-        self.assertEqual(part.source_plan(root), part.SQLITE_COLD_NODE_PLAN)
+        self.assertIn(" --partition-plan " + part.PQ_ROOT_PLAN + " ", reader)
+        self.assertEqual(part.source_plan(root), part.PQ_ROOT_PLAN)
         self.assertEqual(jobs[expected[part.SQLITE_HELD_NODE_SHARD]].replace(
             part.SQLITE_HELD_NODE_SHARD, part.SQLITE_COLD_NODE_SHARD),
             jobs[expected[part.SQLITE_COLD_NODE_SHARD]])
@@ -1074,7 +1082,7 @@ class ComponentPartitions(unittest.TestCase):
                            part.HEAVY_COMPONENT_PLAN, part.TENSOR_READBACK_PLAN, part.REPEAT_TIMEOUT_PLAN,
                            part.RELEASE_SQLITE_PLAN, part.MARGIN_PLAN, part.LATE_SETTLEMENT_PLAN,
                            part.DA_CELL_CONTENT_PLAN, part.SQLITE_HELD_NODE_PLAN, part.RUNTIME_MARGIN_PLAN,
-                           part.FINALITY_MARGIN_PLAN):
+                           part.FINALITY_MARGIN_PLAN, part.SQLITE_COLD_NODE_PLAN):
             with self.assertRaisesRegex(ValueError, "differs from tracked source"):
                 part.source_bound_plan(root, historical)
         for group, producer in expected.items():
@@ -1315,7 +1323,7 @@ class ComponentPartitions(unittest.TestCase):
         ids = [case.id() for case in part.flatten(unittest.defaultTestLoader.discover(
             str(root / "hia/tests"), pattern="test_*.py", top_level_dir=str(root)))]
         previous = part.FINALITY_MARGIN_PLAN
-        plan = part.source_bound_plan(root, part.SQLITE_COLD_NODE_PLAN)
+        plan = part.SQLITE_COLD_NODE_PLAN
         donor, held, cold = part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD, part.SQLITE_COLD_NODE_SHARD
         old = {g: part.descriptor(ids, g, previous)["selected_tests"] for g in part.groups_for(previous)}
         current = {g: part.descriptor(ids, g, plan)["selected_tests"] for g in part.groups_for(plan)}
@@ -1347,6 +1355,70 @@ class ComponentPartitions(unittest.TestCase):
             "hia.tests.test_sqlite_node_metadata_future.Example.test_kept_with_donor", plan), donor)
         for module in part.SQLITE_COLD_NODE_MODULES:
             self.assertEqual(part.group_for("hia.tests." + module + ".Future.test_whole_module", plan), cold)
+
+    def test_pq_root_split_preserves_all_78_methods_and_the_other_31_groups(self):
+        root = Path(__file__).resolve().parents[2]
+        ids = [case.id() for case in part.flatten(unittest.defaultTestLoader.discover(
+            str(root / "hia/tests"), pattern="test_*.py", top_level_dir=str(root)))]
+        previous, plan = part.SQLITE_COLD_NODE_PLAN, part.source_bound_plan(root, part.PQ_ROOT_PLAN)
+        before = {group: part.descriptor(ids, group, previous)["selected_tests"]
+                  for group in part.groups_for(previous)}
+        after = {group: part.descriptor(ids, group, plan)["selected_tests"]
+                 for group in part.groups_for(plan)}
+        modules = {
+            "ml-dsa": {"test_ml_dsa", "test_ml_dsa_qualification", "test_slh_dsa_sha2_256s"},
+            "pq-tuf": {"test_pq_content_checked", "test_pq_tuf", "test_pq_tuf_owner"},
+            "pq-release": {"test_pq_release_owner", "test_pq_release_transition"},
+            "root-v3": {"test_root_v3_owner", "test_root_v3_stream_readback",
+                        "test_root_v3_revoke", "test_root_v3_policy"},
+        }
+        self.assertEqual(len(before), 32)
+        self.assertEqual(len(after), 35)
+        self.assertEqual(len(before["ml-dsa"]), 78)
+        self.assertEqual({group: len(after[group]) for group in modules},
+                         {"ml-dsa": 39, "pq-tuf": 19, "pq-release": 8, "root-v3": 12})
+        self.assertEqual(sorted(identifier for group in modules for identifier in after[group]),
+                         before["ml-dsa"])
+        for group, expected_modules in modules.items():
+            self.assertEqual({identifier.split(".")[2] for identifier in after[group]}, expected_modules)
+            for module in expected_modules:
+                self.assertEqual(part.group_for("hia.tests." + module + ".Future.test_whole_fixture", plan), group)
+                future = "hia.tests." + module + "_future.Future.test_not_implicitly_moved"
+                self.assertEqual(part.group_for(future, plan), part.group_for(future, previous))
+        self.assertEqual({group: selected for group, selected in after.items() if group not in modules},
+                         {group: selected for group, selected in before.items() if group != "ml-dsa"})
+        union = [identifier for selected in after.values() for identifier in selected]
+        self.assertEqual(sorted(union), sorted(ids))
+        self.assertEqual(len(union), len(set(union)))
+        for group in part.PQ_ROOT_RECEIVERS:
+            self.assertEqual(ci.qualify.rust_oracle_names(group), ci.qualify.RUST_ORACLES)
+            self.assertEqual(ci.qualify.pinned_rust_oracles(group, {}), {})
+            self.assertNotIn(group, part.SHA_WORD_GROUPS)
+        with self.assertRaisesRegex(ValueError, "Unknown component shard"):
+            ci.qualify.rust_oracle_names("pq-release-future")
+
+    def test_pq_plan_is_selected_only_by_one_valid_tracked_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workflow = root / ".github/workflows/hia-native-migration.yml"
+            workflow.parent.mkdir(parents=True)
+            for plan in part.PLANS:
+                workflow.write_text("" if plan == part.LEGACY_PLAN else
+                                    f"{part.PLAN_TRACKED_PREFIX} {plan}\n")
+                self.assertEqual(part.source_bound_plan(root, plan), plan)
+                if plan != part.PQ_ROOT_PLAN:
+                    with self.assertRaisesRegex(ValueError, "differs from tracked source"):
+                        part.source_bound_plan(root, part.PQ_ROOT_PLAN)
+            workflow.write_text(part.PQ_ROOT_TRACKED_LINE + "\n")
+            for historical in part.PLANS[:-1]:
+                with self.assertRaisesRegex(ValueError, "differs from tracked source"):
+                    part.source_bound_plan(root, historical)
+            for text in (part.PQ_ROOT_TRACKED_LINE + "\n" + part.PQ_ROOT_TRACKED_LINE + "\n",
+                         part.PQ_ROOT_TRACKED_LINE + "\n" + part.SQLITE_COLD_NODE_TRACKED_LINE + "\n",
+                         part.PQ_ROOT_TRACKED_LINE + "-unknown\n"):
+                workflow.write_text(text)
+                with self.assertRaisesRegex(ValueError, "Invalid component coverage plan"):
+                    part.source_plan(root)
 
     def test_live_finality_margin_moves_all_and_only_whole_finality_modules(self):
         root = Path(__file__).resolve().parents[2]
@@ -1536,9 +1608,23 @@ class ComponentPartitions(unittest.TestCase):
             self.assertEqual(ci.qualify.rust_oracle_names(group), (*ci.qualify.RUST_ORACLES, ci.qualify.ML_DSA_ORACLE))
         workflow = (Path(__file__).resolve().parents[2] / ".github/workflows/hia-native-migration.yml").read_text()
         body = workflow.split("  native-components-ml-dsa:\n", 1)[1].split("\n  native-", 1)[0]
-        required = (
+        for line in (
             "          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-ml-dsa/provider.env\n",
             "          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-ml-dsa/provider-receipts/pq-provider/provider.json\n",
+        ):
+            self.assertEqual(body.count(line), 1)
+            self.assertEqual(workflow.count(line), 1)
+            self.assertLess(body.index("bash scripts/ci/prepare_pq_provider.sh"), body.index(line))
+            self.assertLess(body.index(line), body.index("--shard ml-dsa --output"))
+        self.assertIn("    timeout-minutes: 20\n", body)
+        self.assertNotIn("continue-on-error:", body)
+        self.assertNotIn("TRNM_HIA_ROOT_V3_", body)
+        self.assertIn("python3 -B hia/tools/qualify_ml_dsa.py run", body)
+        self.assertIn("python3 -B hia/tools/qualify_ml_dsa.py readback", body)
+        body = workflow.split("  native-components-root-v3:\n", 1)[1].split("\n  native-", 1)[0]
+        required = (
+            "          TRNM_HIA_SLH_PROVIDER_ENVIRONMENT: ${{ runner.temp }}/hia-root-v3-provider/provider.env\n",
+            "          TRNM_HIA_SLH_PROVIDER_RECEIPT: ${{ runner.temp }}/hia-root-v3-provider/provider-receipts/pq-provider/provider.json\n",
             "          TRNM_HIA_ROOT_V3_OUTPUT: ${{ runner.temp }}/hia-root-v3-owner\n",
             "          TRNM_HIA_ROOT_V3_STATE_OUTPUT: ${{ runner.temp }}/hia-root-v3-state\n",
             "          TRNM_HIA_ROOT_V3_NORMAL_OUTPUT: ${{ runner.temp }}/hia-root-v3-normal\n",
@@ -1549,7 +1635,7 @@ class ComponentPartitions(unittest.TestCase):
             self.assertEqual(body.count(line), 1)
             self.assertEqual(workflow.count(line), 1)
             self.assertLess(body.index("bash scripts/ci/prepare_pq_provider.sh"), body.index(line))
-            self.assertLess(body.index(line), body.index("--shard ml-dsa --output"))
+            self.assertLess(body.index(line), body.index("--shard root-v3 --output"))
         self.assertIn("    timeout-minutes: 20\n", body)
         self.assertNotIn("continue-on-error:", body)
         self.assertIn('for tool in strace as readelf objcopy nm; do command -v "$tool" >/dev/null; done', body)
@@ -2552,6 +2638,162 @@ class ComponentReadback(unittest.TestCase):
                             k: value for k, value in statuses.items() if k != key}
                         with self.assertRaisesRegex(ValueError, "must succeed: " + group):
                             ci.validate_job_results(modified, plan)
+
+    def test_all_35_same_run_artifacts_and_new_receiver_job_results_are_mandatory(self):
+        plan, previous = part.PQ_ROOT_PLAN, part.SQLITE_COLD_NODE_PLAN
+        groups = part.groups_for(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            current = {group: self.make_bundle(root / "current", group, plan) for group in groups}
+            consumer_source = json.loads((current["ml-dsa"] / "hia-observations/source.json").read_bytes())
+
+            def verify(bundles):
+                return ci.verify_all(bundles, LINEAGE, SOURCES, PQ_ROOT_IDS,
+                                     COMPILER, "f" * 40, plan, consumer_source=consumer_source)
+
+            passed = verify(current)
+            self.assertEqual(passed["schema"], ci.PQ_ROOT_SCHEMA)
+            self.assertEqual(set(passed["partitions"]), set(groups))
+            self.assertEqual(passed["tests"], len(PQ_ROOT_IDS))
+            self.assertTrue(passed["complete_disjoint_coverage"])
+            self.assertFalse(passed["actual_runtime_reexecuted"])
+            for missing in groups:
+                with self.subTest(missing=missing), self.assertRaises(ValueError):
+                    verify({group: path for group, path in current.items() if group != missing})
+            old = self.make_bundle(root / "prior", "ml-dsa", previous)
+            for wrong in ({**current, "ml-dsa": old}, {**current, "unregistered": old}):
+                with self.assertRaises(ValueError):
+                    verify(wrong)
+            statuses = {"TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT": "success"
+                        for group in groups}
+            ci.validate_job_results(statuses, plan)
+            for group in ("ml-dsa", *part.PQ_ROOT_RECEIVERS):
+                with self.subTest(group=group):
+                    key = "TRNM_COMPONENT_" + group.upper().replace("-", "_") + "_RESULT"
+                    for status in (None, "cancelled", "failure", "skipped", "", True):
+                        wrong = {**statuses, key: status} if status is not None else {
+                            name: value for name, value in statuses.items() if name != key}
+                        with self.assertRaisesRegex(ValueError, "must succeed: " + group):
+                            ci.validate_job_results(wrong, plan)
+                    other = "pq-release" if group != "pq-release" else "pq-tuf"
+                    with self.assertRaises(ValueError):
+                        verify({**current, group: current[other]})
+                    for name in sorted(ci.artifact_files(group)):
+                        path = current[group] / name
+                        raw = path.read_bytes()
+                        path.unlink()
+                        try:
+                            with self.assertRaisesRegex(ValueError, "missing or extra files"):
+                                verify(current)
+                        finally:
+                            path.write_bytes(raw)
+            self.assertEqual(verify(current)["tests"], len(PQ_ROOT_IDS))
+
+    def test_resealed_pq_receiver_omissions_lineage_and_source_forgeries_refuse(self):
+        plan = part.PQ_ROOT_PLAN
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            current = {group: self.make_bundle(root, group, plan) for group in part.groups_for(plan)}
+            consumer_source = json.loads((current["ml-dsa"] / "hia-observations/source.json").read_bytes())
+
+            def verify():
+                return ci.verify_all(current, LINEAGE, SOURCES, PQ_ROOT_IDS,
+                                     COMPILER, "f" * 40, plan, consumer_source=consumer_source)
+
+            self.assertEqual(verify()["status"], "PASS")
+
+            for group in ("ml-dsa", *part.PQ_ROOT_RECEIVERS):
+                report_path = current[group] / "hia-observations/qualification.json"
+                log_path = current[group] / "hia-observations/qualification.log"
+                report_raw, log_raw = report_path.read_bytes(), log_path.read_bytes()
+                good = json.loads(report_raw)
+                variants = []
+                for field, value in (("attempt", 2), ("run_id", "43"), ("git_head", "b" * 40)):
+                    wrong = copy.deepcopy(good)
+                    wrong["lineage"][field] = value
+                    variants.append(("foreign-" + field, wrong))
+                for mode in ("missing-method", "duplicate-method", "foreign-method"):
+                    wrong = copy.deepcopy(good)
+                    selected = list(wrong["test_partition"]["selected_tests"])
+                    if mode == "missing-method":
+                        selected = selected[:-1]
+                    elif mode == "duplicate-method":
+                        selected = selected[1:] + selected[:1] + selected[:1]
+                    else:
+                        selected = [PQ_ROOT_IDS[0], *selected[1:]]
+                    wrong["test_partition"].update(selected_tests=selected,
+                        selected_sha256=part.object_hash(selected), started_tests=selected,
+                        finished_tests=selected, all_selected_completed=True)
+                    wrong["tests"]["run"] = len(selected)
+                    variants.append((mode, wrong))
+                for field, value in (("status", "FAIL"), ("rust_oracles", {}),
+                                     ("rust_oracles_before", {})):
+                    wrong = copy.deepcopy(good)
+                    wrong[field] = value
+                    variants.append((field, wrong))
+                wrong = copy.deepcopy(good)
+                wrong["test_partition"]["schema"] = part.SQLITE_COLD_NODE_SCHEMA
+                wrong["test_partition"]["groups"] = list(part.SQLITE_COLD_NODE_GROUPS)
+                variants.append(("old-plan-with-self-consistent-completion", wrong))
+                wrong = copy.deepcopy(good)
+                wrong["source_inputs"] = {**SOURCES, "scripts/ci/omitted-helper.sh": "a" * 64}
+                wrong["source_set_sha256"] = part.object_hash(wrong["source_inputs"])
+                variants.append(("changed-source-closure", wrong))
+                for name, wrong in variants:
+                    report_path.write_text(json.dumps(wrong))
+                    log_path.write_bytes(log_for(wrong))
+                    try:
+                        with self.subTest(group=group, mutation=name), self.assertRaises(ValueError):
+                            verify()
+                    finally:
+                        report_path.write_bytes(report_raw)
+                        log_path.write_bytes(log_raw)
+                before_path = current[group] / "hia-observations/source.json"
+                after_path = current[group] / "hia-observations/source-after.json"
+                before_raw, after_raw = before_path.read_bytes(), after_path.read_bytes()
+                changed = json.loads(before_raw)
+                changed["tested_tree"] = "b" * 40
+                before_path.write_text(json.dumps(changed))
+                after_path.write_text(json.dumps(changed))
+                try:
+                    with self.assertRaisesRegex(ValueError, "consumer source fence"):
+                        verify()
+                finally:
+                    before_path.write_bytes(before_raw)
+                    after_path.write_bytes(after_raw)
+            self.assertEqual(verify()["status"], "PASS")
+
+    def test_new_policy_helper_actual_bytes_are_bound_and_resealed_omissions_refuse(self):
+        repository = Path(__file__).resolve().parents[2]
+        names = ("scripts/ci/build_original_rust_core_policies.sh",
+                 "scripts/ci/build_original_rust_state_policies.sh")
+        live = ci.qualify.sources()
+        bindings = {}
+        for name in names:
+            bindings[name] = hashlib.sha256((repository / name).read_bytes()).hexdigest()
+            self.assertEqual(live[name], bindings[name])
+        sources = {**SOURCES, **bindings}
+        good = complete_report("pq-release", part.PQ_ROOT_PLAN)
+        good.update(source_inputs=sources, source_set_sha256=part.object_hash(sources))
+
+        def validate(report, current=sources):
+            return ci.validate_report(report, "pq-release", LINEAGE, current, PQ_ROOT_IDS,
+                                      COMPILER, part.PQ_ROOT_PLAN, require_oracle_fence=True)
+
+        self.assertEqual(validate(good), good["test_partition"]["selected_tests"])
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in names:
+                wrong = copy.deepcopy(good)
+                del wrong["source_inputs"][name]
+                wrong["source_set_sha256"] = part.object_hash(wrong["source_inputs"])
+                with self.subTest(omitted=name), self.assertRaises(ValueError):
+                    validate(wrong)
+                copied = Path(tmp) / Path(name).name
+                copied.write_bytes((repository / name).read_bytes() + b"# changed isolated helper bytes\n")
+                changed = {**sources, name: hashlib.sha256(copied.read_bytes()).hexdigest()}
+                self.assertNotEqual(changed[name], sources[name])
+                with self.subTest(replaced=name), self.assertRaises(ValueError):
+                    validate(good, changed)
 
     def test_finality_margin_requires_every_same_run_producer_and_current_plan(self):
         plan, old = part.FINALITY_MARGIN_PLAN, part.RUNTIME_MARGIN_PLAN

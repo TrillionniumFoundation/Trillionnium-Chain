@@ -1,0 +1,260 @@
+{
+  "actual_method_union": [
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_01_complete_selected_official_verification_and_original",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_02_complete_selected_official_key_generation_and_original",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_03_complete_selected_official_signatures_and_original_public_surface",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_04_candidate_complete_lifecycle_matches_original",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_05_candidate_mixed_error_priority_and_content_mutations",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_06_signature_z_norm_exact_boundaries",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_07_hint_canonical_encoding_and_error_precedence",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_08_candidate_algorithm_and_every_error_display",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_09_owned_key_error_priority_and_reinitialization_refusal",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_10_selfverification_and_secret_failure_cleanup",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_11_all_public_envelopes_refuse_before_caller_writes",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_12_diagnostic_secret_encoding_failure_clears_work",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_13_pure_internal_mu_and_context_separation",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_14_minimum_capacity_and_full_borrow_tail_preservation",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_15_actual_last_nonce_and_explicit_overflow_refusal",
+    "hia.tests.test_ml_dsa.MlDsaNativeTests.test_16_real_private_allocations_unaligned_lifetimes_and_capacity_refusals",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_actual_provider_input_mutation_is_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_clippy_warning_gate_is_mandatory",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_complete_serialization_fixture_is_accepted_without_execution_claim",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_cross_crate_includes_and_example_support_cannot_be_omitted",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_cwd_and_timeout_are_part_of_the_original_stage_identity",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_duplicate_json_keys_and_worker_literal_damage_are_visible",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_failed_and_partial_native_reports_never_read_back_as_complete",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_failure_and_missing_original_stages_are_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_ignored_filtered_or_missing_tests_are_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_inherited_build_runtime_overrides_and_cargo_config_are_rejected_before_output",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_locked_offline_all_features_cannot_be_removed_from_both_receipts",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_missing_original_source_and_changed_canonical_dependency_are_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_original_adapter_source_and_library_are_bound",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_original_no_run_event_must_bind_each_test_executable",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_original_profile_cannot_change_in_both_cargo_events_and_report",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_readback_does_not_promote_foreign_alias_or_constant_time_scope",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_readonly_preflight_accepts_detached_head_and_preserves_boundary_guards",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_receipt_mismatch_and_raw_mutation_are_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_test_filter_and_alternate_binary_are_rejected_even_with_matching_receipt",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_traversal_and_symlink_inputs_are_rejected",
+    "hia.tests.test_ml_dsa_qualification.MlDsaQualificationIntegrity.test_wrong_rust_host_is_rejected_after_self_consistent_raw_update",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_actual_signatures_all_five_content_kinds_both_algorithms_and_multisigner_order",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_complete_claim_and_observation_context_bytes_are_bound",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_exact_transport_extent_no_caller_capability_and_full_native_input_bound",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_fragmented_pipe_input_reaches_the_same_complete_private_consumer",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_genuine_signatures_cannot_override_content_profile_purpose_generation_or_full_record",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_original_wire_and_signature_errors_follow_successful_content_binding",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_private_cumulative_signature_budget_and_binding_failures_are_never_refunded",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_read_budget_eof_charge_sticky_failure_and_decode_before_reservation",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_real_verifier_construction_pins_and_original_constructor_error_order",
+    "hia.tests.test_pq_content_checked.PqContentCheckedTests.test_seeded_mixed_raw_mutations_still_match_complete_original",
+    "hia.tests.test_pq_release_owner.PqReleaseInitialOwnerTests.test_actual_native_emitter_and_source_bound_readback",
+    "hia.tests.test_pq_release_owner.PqReleaseInitialOwnerTests.test_changed_sources_images_and_observations_are_refused",
+    "hia.tests.test_pq_release_owner.PqReleaseInitialOwnerTests.test_complete_original_public_methods_and_error_order",
+    "hia.tests.test_pq_release_owner.PqReleaseInitialOwnerTests.test_normal_abi_concurrency_and_owned_lifetimes",
+    "hia.tests.test_pq_release_transition.PqReleaseTransitionTests.test_actual_hia_emitter_exact_image_and_complete_readback",
+    "hia.tests.test_pq_release_transition.PqReleaseTransitionTests.test_changed_sources_and_coincidentally_wrong_observations_refuse",
+    "hia.tests.test_pq_release_transition.PqReleaseTransitionTests.test_complete_public_original_history_and_exact_limits",
+    "hia.tests.test_pq_release_transition.PqReleaseTransitionTests.test_normal_c_abi_full_state_refusal_and_result_lifetimes",
+    "hia.tests.test_pq_tuf.PqTufMessageTests.test_actual_native_emitter_refusals_and_complete_source_fence",
+    "hia.tests.test_pq_tuf.PqTufMessageTests.test_changed_native_or_retained_original_source_is_refused",
+    "hia.tests.test_pq_tuf.PqTufMessageTests.test_complete_original_crypto_and_tuf_message_comparisons",
+    "hia.tests.test_pq_tuf.PqTufMessageTests.test_filtered_or_missing_original_prerequisite_is_refused",
+    "hia.tests.test_pq_tuf.PqTufMessageTests.test_ordinary_protocol_failure_prefixes_and_owned_mapping_lifetime",
+    "hia.tests.test_pq_tuf_owner.PqTufOwnerTests.test_actual_native_emitter_and_source_bound_readback",
+    "hia.tests.test_pq_tuf_owner.PqTufOwnerTests.test_changed_sources_images_and_observations_are_refused",
+    "hia.tests.test_pq_tuf_owner.PqTufOwnerTests.test_complete_original_and_public_method_results",
+    "hia.tests.test_pq_tuf_owner.PqTufOwnerTests.test_normal_abi_concurrency_and_independent_owned_lifetimes",
+    "hia.tests.test_root_v3_owner.RootV3Owner.test_actual_dual_family_verification_private_budget_and_kernel_refusals",
+    "hia.tests.test_root_v3_owner.RootV3Owner.test_original_root_state_bootstrap_private_custody_and_full_checkpoint",
+    "hia.tests.test_root_v3_owner.RootV3Owner.test_original_root_state_normal_apply_current_intent_and_atomic_refusal",
+    "hia.tests.test_root_v3_policy.RootV3Policy.test_original_all_successor_policies_shared_budget_and_atomic_commit",
+    "hia.tests.test_root_v3_revoke.RootV3Revoke.test_original_revoke_actual_quorum_retained_intents_and_atomic_refusal",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_allocator_difference_preserves_semantics_without_claiming_equal_raw_streams",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_each_missing_stream_identity_refuses_even_when_the_file_remains",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_extra_stream_identity_refuses_even_when_its_hash_matches",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_forged_case_allocator_observation_refuses",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_nonzero_terminal_native_blocks_refuse_despite_consistent_declarations",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_payload_difference_refuses_after_hash_receipt_and_case_are_rebound",
+    "hia.tests.test_root_v3_stream_readback.RootV3StreamReadback.test_raw_equality_is_computed_from_the_complete_streams",
+    "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_original_evp_complete_signature_and_all_native_stages",
+    "hia.tests.test_slh_dsa_sha2_256s.SlhDsaSha2256sTests.test_provider_binding_refuses_missing_changed_and_redirected_inputs"
+  ],
+  "assignment": {
+    "ml-dsa": 39,
+    "pq-release": 8,
+    "pq-tuf": 19,
+    "root-v3": 12
+  },
+  "controls": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "hia.tests.test_component_partition",
+      "hia.tests.test_sha256_word_evidence",
+      "scripts.ci.test_hia_workflow_bootstrap",
+      "-v"
+    ],
+    "changed_sources_unchanged": true,
+    "exit_code": 0,
+    "seconds": 172.52208467700075,
+    "source_after": {
+      ".github/workflows/hia-native-migration.yml": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e",
+      "hia/tests/test_component_partition.py": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661",
+      "hia/tools/component_partition.py": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6",
+      "hia/tools/qualify.py": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98",
+      "hia/tools/qualify_components_ci.py": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1",
+      "scripts/ci/build_original_rust_core_policies.sh": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+      "scripts/ci/build_original_rust_state_policies.sh": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355",
+      "scripts/ci/test_hia_workflow_bootstrap.py": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+    },
+    "source_inputs": {
+      ".github/workflows/hia-native-migration.yml": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e",
+      "hia/tests/test_component_partition.py": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661",
+      "hia/tools/component_partition.py": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6",
+      "hia/tools/qualify.py": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98",
+      "hia/tools/qualify_components_ci.py": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1",
+      "scripts/ci/build_original_rust_core_policies.sh": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+      "scripts/ci/build_original_rust_state_policies.sh": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355",
+      "scripts/ci/test_hia_workflow_bootstrap.py": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+    },
+    "streams": {
+      "stderr.raw": {
+        "bytes": 18787,
+        "sha256": "c5980f4e7703bd39fb00ec32851b26464c455207e3e23f2396cbe7a741196507"
+      },
+      "stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "head_at_review": "0351c3b8f99ac2afee16c54aaf6aec955384cf32",
+  "helper_extraction": [
+    {
+      "byte_identical": true,
+      "identity": {
+        "bytes": 4121,
+        "sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"
+      },
+      "original_donor": "native-components-ml-dsa",
+      "path": "scripts/ci/build_original_rust_core_policies.sh"
+    },
+    {
+      "byte_identical": true,
+      "identity": {
+        "bytes": 3045,
+        "sha256": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"
+      },
+      "original_donor": "native-components-state-root",
+      "path": "scripts/ci/build_original_rust_state_policies.sh"
+    }
+  ],
+  "hosted_ci_pass_claimed": false,
+  "independent_review": {
+    "agent": "audit_toolchain",
+    "result": "No concrete prerequisite/readback regression",
+    "scope": "Source/orchestration and exact helper byte comparison, no hosted or timing claim"
+  },
+  "job_timeout_minutes": {
+    "ml-dsa": 20,
+    "pq-release": 20,
+    "pq-tuf": 20,
+    "root-v3": 20
+  },
+  "mandatory_groups": [
+    "general-a",
+    "general-b",
+    "general-c",
+    "general-settlement",
+    "general-state-import",
+    "general-da",
+    "general-worker",
+    "general-cell-model",
+    "general-da-cell",
+    "general-da-tensor",
+    "general-da-tensor-readback",
+    "general-checkpoint-activation",
+    "general-node-history",
+    "general-cell-values",
+    "general-da-cell-cache",
+    "general-release-sqlite",
+    "general-da-bep52",
+    "general-settlement-held-replay",
+    "general-sqlite-held-node",
+    "general-checkpoint-values",
+    "general-model-node-values",
+    "general-node-history-owner",
+    "general-release-finality-values",
+    "general-release-finality-owners",
+    "general-release-finality-raw",
+    "general-sqlite-cold-node",
+    "crypto-types",
+    "state-root",
+    "oracle",
+    "ml-dsa",
+    "research",
+    "bench",
+    "pq-tuf",
+    "pq-release",
+    "root-v3"
+  ],
+  "no_native_owner_rust_or_budget_changes": true,
+  "other_31_groups_unchanged": true,
+  "partition_schema": "trnm.hia.component-test-partition.v23",
+  "prior_attempt": {
+    "causes": [
+      "Two existing 32-group assertions corrected to exact 35-group roster.",
+      "Unchanged frozen archive test observed missing actual historical tree in partial local object store."
+    ],
+    "historical_tree": "563bb7e471b3db278d50feceb3cbac7de4ab281a",
+    "later_observation": "All 1997 actual required objects subsequently present; unchanged 1700-blob archive guard passed in full v2. Shared-store materialization cause not established. No synthetic objects, guard changes, or object imports by this agent.",
+    "missing_inventory": "frozen-missing-object-ids.json",
+    "object_inventory": "frozen-object-ids.json",
+    "report": "controls-v1/report.json",
+    "status": "FAIL"
+  },
+  "readback_schema": "trnm.hia.component-ci-readback.v24",
+  "receiver_capacity_measured": false,
+  "schema": "trnm.hia.pq-root-partition-implementation-review.v1",
+  "scope": "Local source/orchestration and evidence-reader controls; not hosted CI or receiver timing",
+  "source_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 483254,
+      "sha256": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 191343,
+      "sha256": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 33692,
+      "sha256": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59038,
+      "sha256": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98"
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 21037,
+      "sha256": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1"
+    },
+    "scripts/ci/build_original_rust_core_policies.sh": {
+      "bytes": 4121,
+      "sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"
+    },
+    "scripts/ci/build_original_rust_state_policies.sh": {
+      "bytes": 3045,
+      "sha256": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 70907,
+      "sha256": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+    }
+  },
+  "source_plan": "split-pq-root-margin-v1",
+  "status": "PASS",
+  "workflow_bytes": 483254,
+  "workflow_limit_bytes": 490000
+}

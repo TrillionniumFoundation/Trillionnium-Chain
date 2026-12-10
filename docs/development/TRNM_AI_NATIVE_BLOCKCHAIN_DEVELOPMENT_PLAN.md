@@ -1,3 +1,21 @@
+## 2026-12-09 — PQ／RootV3 完整方法拆为 35 个强制 CI 分组
+
+[分组与实际控制证据](../../hia/qualification/pq-root-ci-partition-20261209/README.md)
+将原 ML-DSA 组的全部 78 个实际方法分到 ML-DSA 39、TUF 19、release 8、RootV3 12，
+并集与原组完全相同且无重复；其余 31 组归属不变。每组保留原 20 分钟限制、原始
+前置测试和完整成功／失败证据。source-selected v23 partition／v24 reader 必须
+收到全部 35 组同 run、attempt、head、tree 的产物和成功 job 结果，缺组、伪造、
+缺 sidecar 或源码改变均拒绝。TUF／release 新组实际执行完整原 crypto prerequisite。
+
+96 项分组、缺失／伪造、源码、原 helper 字节、编译器及 pipe 内 Cargo 失败传播
+控制 PASS，171.976 秒；八个改动文件在运行前后逐字节一致。原 1700-blob 历史
+归档检查在实际对象复核后保持原限制通过，首次失败没有覆盖或跳过。
+4121 字节 core 与 3045 字节 state helper 保持原五个调用点的完整 shell 字节，
+并纳入源码闭包。workflow 为 483254 字节，原 490000 字节上限不变。
+
+上述通过属于结构与控制验证；新组整段实际预算、hosted CI 成功仍须独立取得。
+原 Rust、native owner、26 个旧包和九项 OPEN 全项目门禁均不改动。
+
 ## 2026-12-09 — 原完整工作区 CPU 门禁实际执行与源码闭合
 
 [原始执行与独立复核](../../hia/qualification/original-workspace-cpu-20261209/README.md)

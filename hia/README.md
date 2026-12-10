@@ -1,5 +1,19 @@
 # HIA native implementation
 
+## Mandatory PQ and RootV3 CI groups, 2026-12-09
+
+The [component partition](qualification/pq-root-ci-partition-20261209/README.md)
+now requires 35 groups. The previous 78-method ML-DSA group is preserved as the
+disjoint union of ML-DSA (39), TUF (19), release (8) and RootV3 (12); the other
+31 group assignments are unchanged. Each job retains its 20-minute limit,
+original prerequisites and complete success/failure evidence. The final reader
+requires all 35 matching artifacts and job results.
+
+All 96 partition, source, original-helper, forgery and workflow controls pass.
+Two exact inline-body extractions keep the workflow at 483,254 bytes under the
+unchanged 490,000-byte limit. Whole-job capacity and hosted execution are separate
+uncompleted gates; no native owner or original Rust code changed in this step.
+
 ## Fresh original workspace CPU gate, 2026-12-09
 
 The [exact-source CPU execution](qualification/original-workspace-cpu-20261209/README.md)

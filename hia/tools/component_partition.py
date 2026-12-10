@@ -46,10 +46,12 @@ SQLITE_HELD_NODE_PLAN = "split-sqlite-held-node-margin-v1"
 RUNTIME_MARGIN_PLAN = "split-checkpoint-model-history-margin-v1"
 FINALITY_MARGIN_PLAN = "split-release-finality-margin-v1"
 SQLITE_COLD_NODE_PLAN = "split-sqlite-node-cold-margin-v1"
+PQ_ROOT_PLAN = "split-pq-root-margin-v1"
 PLANS = (LEGACY_PLAN, SPLIT_PLAN, GENERAL_PLAN, SETTLEMENT_PLAN, STATE_IMPORT_PLAN,
          DA_PLAN, WORKER_PLAN, HEAVY_COMPONENT_PLAN, TENSOR_READBACK_PLAN, REPEAT_TIMEOUT_PLAN,
          RELEASE_SQLITE_PLAN, MARGIN_PLAN, LATE_SETTLEMENT_PLAN, DA_CELL_CONTENT_PLAN,
-         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN)
+         SQLITE_HELD_NODE_PLAN, RUNTIME_MARGIN_PLAN, FINALITY_MARGIN_PLAN, SQLITE_COLD_NODE_PLAN,
+         PQ_ROOT_PLAN)
 SPLIT_GROUPS = (*GROUPS, "bench")
 SPLIT_SCHEMA = "trnm.hia.component-test-partition.v6"
 GENERAL_SHARDS = ("general-a", "general-b", "general-c")
@@ -118,6 +120,18 @@ SQLITE_COLD_NODE_SHARD = "general-sqlite-cold-node"
 SQLITE_COLD_NODE_SHARDS = (*FINALITY_MARGIN_SHARDS, SQLITE_COLD_NODE_SHARD)
 SQLITE_COLD_NODE_GROUPS = (*SQLITE_COLD_NODE_SHARDS, *SPLIT_GROUPS[1:])
 SQLITE_COLD_NODE_SCHEMA = "trnm.hia.component-test-partition.v22"
+# Keep each complete PQ/RootV3 fixture under the original 20-minute job cap.
+# Historical ML jobs already used 752/789 seconds before the new owner work;
+# the current full receiver jobs still require their own measured qualification.
+PQ_ROOT_RECEIVERS = ("pq-tuf", "pq-release", "root-v3")
+PQ_ROOT_GROUPS = (*SQLITE_COLD_NODE_GROUPS, *PQ_ROOT_RECEIVERS)
+PQ_ROOT_SCHEMA = "trnm.hia.component-test-partition.v23"
+PQ_ROOT_MODULES = {
+    "pq-tuf": frozenset(("test_pq_content_checked", "test_pq_tuf", "test_pq_tuf_owner")),
+    "pq-release": frozenset(("test_pq_release_owner", "test_pq_release_transition")),
+    "root-v3": frozenset(("test_root_v3_owner", "test_root_v3_stream_readback",
+                           "test_root_v3_revoke", "test_root_v3_policy")),
+}
 # These independent physical Node proofs both compile a distinct pinned,
 # cold test-only overlay. The already dedicated held-lock proof stays put.
 SQLITE_COLD_NODE_MODULES = frozenset((
@@ -153,6 +167,7 @@ SQLITE_HELD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_HELD_NODE_PLAN}"
 RUNTIME_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {RUNTIME_MARGIN_PLAN}"
 FINALITY_MARGIN_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {FINALITY_MARGIN_PLAN}"
 SQLITE_COLD_NODE_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {SQLITE_COLD_NODE_PLAN}"
+PQ_ROOT_TRACKED_LINE = f"{PLAN_TRACKED_PREFIX} {PQ_ROOT_PLAN}"
 
 # Keep complete unittest modules together, including their shared fixtures.
 GENERAL_A_LAST = "test_control_guard"
@@ -307,7 +322,8 @@ def groups_for(plan):
             MARGIN_PLAN: MARGIN_GROUPS, LATE_SETTLEMENT_PLAN: MARGIN_GROUPS,
             DA_CELL_CONTENT_PLAN: MARGIN_GROUPS, SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_GROUPS,
             RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_GROUPS, FINALITY_MARGIN_PLAN: FINALITY_MARGIN_GROUPS,
-            SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_GROUPS}[plan]
+            SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_GROUPS,
+            PQ_ROOT_PLAN: PQ_ROOT_GROUPS}[plan]
 
 
 def source_plan(root):
@@ -321,7 +337,8 @@ def source_plan(root):
                    [HEAVY_COMPONENT_TRACKED_LINE], [TENSOR_READBACK_TRACKED_LINE],
                    [REPEAT_TIMEOUT_TRACKED_LINE], [RELEASE_SQLITE_TRACKED_LINE], [MARGIN_TRACKED_LINE],
                    [LATE_SETTLEMENT_TRACKED_LINE], [DA_CELL_CONTENT_TRACKED_LINE], [SQLITE_HELD_NODE_TRACKED_LINE],
-                   [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE], [SQLITE_COLD_NODE_TRACKED_LINE]),
+                   [RUNTIME_MARGIN_TRACKED_LINE], [FINALITY_MARGIN_TRACKED_LINE], [SQLITE_COLD_NODE_TRACKED_LINE],
+                   [PQ_ROOT_TRACKED_LINE]),
          "Invalid component coverage plan in source")
     return {(): LEGACY_PLAN, (PLAN_TRACKED_LINE,): SPLIT_PLAN,
             (GENERAL_TRACKED_LINE,): GENERAL_PLAN,
@@ -339,7 +356,8 @@ def source_plan(root):
             (SQLITE_HELD_NODE_TRACKED_LINE,): SQLITE_HELD_NODE_PLAN,
             (RUNTIME_MARGIN_TRACKED_LINE,): RUNTIME_MARGIN_PLAN,
             (FINALITY_MARGIN_TRACKED_LINE,): FINALITY_MARGIN_PLAN,
-            (SQLITE_COLD_NODE_TRACKED_LINE,): SQLITE_COLD_NODE_PLAN}[tuple(lines)]
+            (SQLITE_COLD_NODE_TRACKED_LINE,): SQLITE_COLD_NODE_PLAN,
+            (PQ_ROOT_TRACKED_LINE,): PQ_ROOT_PLAN}[tuple(lines)]
 
 
 def source_bound_plan(root, requested):
@@ -370,6 +388,12 @@ def group_for(identifier, plan=LEGACY_PLAN):
     need(type(identifier) is str and identifier.startswith("hia.tests.")
          and all(part.isidentifier() for part in identifier.split(".")),
          "Noncanonical component test identity")
+    if plan == PQ_ROOT_PLAN:
+        module = identifier.split(".")[2]
+        for receiver, modules in PQ_ROOT_MODULES.items():
+            if module in modules:
+                return receiver
+        return group_for(identifier, SQLITE_COLD_NODE_PLAN)
     if identifier.startswith(ROOT_TEST_MODULE):
         return "state-root"
     if identifier.startswith(CRYPTO_TYPES_MODULES):
@@ -513,7 +537,8 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
                        SQLITE_HELD_NODE_PLAN: SQLITE_HELD_NODE_SCHEMA,
                        RUNTIME_MARGIN_PLAN: RUNTIME_MARGIN_SCHEMA,
                        FINALITY_MARGIN_PLAN: FINALITY_MARGIN_SCHEMA,
-                       SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA}[plan],
+                       SQLITE_COLD_NODE_PLAN: SQLITE_COLD_NODE_SCHEMA,
+                       PQ_ROOT_PLAN: PQ_ROOT_SCHEMA}[plan],
             "group": group, "groups": list(groups),
             "discovered_tests": ordered, "discovered_sha256": object_hash(ordered),
             "selected_tests": selected, "selected_sha256": object_hash(selected)}
