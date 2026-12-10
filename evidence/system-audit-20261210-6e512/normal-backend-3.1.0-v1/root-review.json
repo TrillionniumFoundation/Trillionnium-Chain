@@ -1,0 +1,93 @@
+{
+  "schema": "trnm-positive-backend-and-historical-source-root-review-v1",
+  "base": "ff63535f417e8b6021f8f09b61ec972b74366502",
+  "reviewed_at_utc": "2026-12-10T16:37:32.605984+00:00",
+  "files": {
+    "evidence/pq-provider-v3-fixed-base-read-20261210/ACQUISITION_CHECKPOINT_FILES.json": {
+      "bytes": 1429,
+      "sha256": "5f7905c8b8c8eb232496e6c6d25ef2bb09b3cb8ba8dcb5315584d25bf6a7cb98"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/FIXED_BASE_COMPLETE_READ.json": {
+      "bytes": 3735,
+      "sha256": "90c94baa76a3ab3d7cfd3178a0ec9fd050fa8dacfc1e0317e96989be81a70c5e"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/OFFICIAL_OBJECT_RECEIPTS.json": {
+      "bytes": 2656,
+      "sha256": "58d0f40f4d54aff4c082d4a875dcfe5c333bc99fe58a790f77f355b5ec401d82"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/ORIGINAL_EXECUTION_OBSERVATION.json": {
+      "bytes": 863,
+      "sha256": "80da1a83013d6bbaec7dbfbce468f54fcca9800a057e116faa3b56eb5d019b02"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/PACKAGE_READBACK.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/README.md": {
+      "bytes": 4719,
+      "sha256": "e4fb8831f9b1b59ea24d6f9bf24ad1aaf1b3da7382cb2d953abb613dfe858118"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/FIXED_BASE_CONTENT_IDENTITIES.json.gz": {
+      "bytes": 202657,
+      "sha256": "569ebbe4b6d166c6e029ee6ca7e493d5502d04bcff5ded4e864cd73650a5ece2"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/FILES.json": {
+      "bytes": 2150,
+      "sha256": "9973bc64cc767e627c01eb757d53db99214798068376e0cdbc8876990992c60a"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/verify_baseline.py": {
+      "bytes": 4730,
+      "sha256": "1164cb96997e3902877b962a41667d50e0fa821397281a1fdbe99cfa9e890775"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/PACKAGE_READBACK.json": {
+      "bytes": 1433,
+      "sha256": "a22b5621e1db84613ebeef1ff51269bf8279d82742c974c3c69e9cb00c109193"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/PRESERVED_INPUTS.json": {
+      "bytes": 1938,
+      "sha256": "8431b7031aeb50512528cbdd3e7d8af48476ad383ff45825f2435342b134f3c1"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/PACKAGE_EXECUTION_RECEIPT.json": {
+      "bytes": 863,
+      "sha256": "2dff0d5752854b7578d3e29dfdb38508b16ad190b536d0b7549de0bf60dd6614"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/previous/mac-size-read.stderr": {
+      "bytes": 894,
+      "sha256": "446c28069db413a5a72fdaaaa0b00c5260bd3e6962c9d9f0c0a699f4938604fd"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/previous/mac-size-read-terminal.json": {
+      "bytes": 5793,
+      "sha256": "1424c1a904f5478d545619e93766b93d4a59ee89fbd60686591eaee83dd4ab08"
+    },
+    "evidence/pq-provider-v3-fixed-base-read-20261210/previous/mac-size-read.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/normal-backend-3.1.0-v1/normal-backend-3.1.0-review45.zip": {
+      "bytes": 778729,
+      "sha256": "f58b1088957b8af0bb423b358e7954211f46ac6ab0688cc29ac59578a0ce7dab"
+    },
+    "evidence/system-audit-20261210-6e512/normal-backend-3.1.0-v1/REVIEW_ZH.md": {
+      "bytes": 5930,
+      "sha256": "e28d4a802a790bd08d45fa66d41a12560be1775e1b554a5ab804db4dea337f84"
+    },
+    "evidence/system-audit-20261210-6e512/normal-backend-3.1.0-v1/ark-051-static-reachability45.json": {
+      "bytes": 1861,
+      "sha256": "bfb64a63f2ff0959ff0b84f6a810453d81e38c0a17c67e6de950c41d8b6c5139"
+    }
+  },
+  "normal_original_members_checked": 64,
+  "normal_backend_small_guest_verified": true,
+  "independent_cryptographic_implementation": false,
+  "full_w1_relation_verified": false,
+  "full_provider_gate_executed": false,
+  "qualification_changed": false,
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  }
+}
