@@ -5,11 +5,13 @@ import json
 import os
 import struct
 import tempfile
+import tomllib
 import unittest
 from functools import lru_cache
 
-from hia.tests.history_page_fold_original import original
+from hia.tests.history_page_fold_original import original,LOCKED_DEPS,PACKAGE,RUST_ROOT,SOURCES
 from hia.tests.native_support import NativeModule
+from hia.tests.original_locked_graph import project_original_lock
 
 SOURCE=Path(__file__).resolve().parents[1]/"src/node/history_page_fold.hepta"
 O=b"\xb9"
@@ -44,6 +46,32 @@ def cases():
           actual=[[name,len(f),sha(f),status,len(o),sha(o),list(struct.unpack_from("<4Q",l)),sha(l)]
                   for name,f,status,o,l in out]),indent=2,sort_keys=True)+"\n")
     return out
+
+
+class HistoryOriginalLockTests(unittest.TestCase):
+    def test_original_sqlite_graph_preserves_both_hashbrown_revisions(self):
+        lock=(RUST_ROOT/"Cargo.lock").read_bytes()
+        original_rows={(r["name"],r["version"],r.get("source")):r
+                       for r in tomllib.loads(lock.decode())["package"]}
+        raw=project_original_lock(lock,SOURCES["Cargo.lock"],PACKAGE,LOCKED_DEPS)
+        packages=tomllib.loads(raw.decode())["package"]
+        rows={(r["name"],r["version"]):r for r in packages}
+        self.assertEqual(len(rows),33)
+        self.assertEqual(rows.pop((PACKAGE,"0.0.0")),
+                         dict(name=PACKAGE,version="0.0.0",dependencies=["rusqlite"]))
+        self.assertEqual({v for n,v in rows if n=="hashbrown"},{"0.16.1","0.17.1"})
+        self.assertEqual(rows[("hashlink","0.12.2")]["dependencies"],["hashbrown 0.17.1"])
+        self.assertEqual(rows[("rsqlite-vfs","0.1.1")]["dependencies"],
+                         ["hashbrown 0.16.1","thiserror"])
+        for version in ("0.16.1","0.17.1"):
+            self.assertEqual(rows[("hashbrown",version)]["dependencies"],["foldhash"])
+        self.assertIn(("cc","1.2.59"),rows)
+        self.assertIn(("syn","3.0.9"),rows)
+        for (name,version),row in rows.items():
+            original=original_rows[(name,version,row["source"])]
+            self.assertEqual({k:v for k,v in row.items() if k!="dependencies"},
+                             {k:v for k,v in original.items() if k!="dependencies"})
+        self.assertEqual((RUST_ROOT/"Cargo.lock").read_bytes(),lock)
 
 
 class HistoryHeldPageFold(unittest.TestCase):

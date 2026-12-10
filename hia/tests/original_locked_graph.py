@@ -73,23 +73,22 @@ def project_original_lock(raw, expected_sha256, package, dependencies, *, inacti
     def visit(edge):
         row = resolve(edge)
         name = row["name"]
-        if name in selected:
-            if row != selected[name]:
-                raise ValueError("Multiple original revisions required: " + name)
+        identity = (name, row["version"])
+        if identity in selected:
             return
-        selected[name] = row
-        retained_edges[name] = []
+        selected[identity] = row
+        retained_edges[identity] = []
         edges = row.get("dependencies", [])
         if (not isinstance(edges, list) or any(not isinstance(child, str) for child in edges)
                 or len(edges) != len(set(edges))):
             raise ValueError("Invalid original dependency list: " + name)
         for child in edges:
             child_row = resolve(child)
-            key = ((name, row["version"]), (child_row["name"], child_row["version"]))
+            key = (identity, (child_row["name"], child_row["version"]))
             if key in inactive:
                 consumed.add(key)
                 continue
-            retained_edges[name].append(child)
+            retained_edges[identity].append(child)
             visit(child)
 
     if not isinstance(dependencies, (tuple, list)) or not dependencies:
@@ -100,23 +99,33 @@ def project_original_lock(raw, expected_sha256, package, dependencies, *, inacti
         if not isinstance(edge, str) or len(edge.split()) != 2:
             raise ValueError("Original fixture dependency requires an exact version")
         visit(edge)
-        roots.append(edge.split()[0])
-    if package in by_name or len(roots) != len(set(roots)):
+        roots.append(edge)
+    root_names = [edge.split()[0] for edge in roots]
+    if package in by_name or len(root_names) != len(set(root_names)):
         raise ValueError("Original fixture root is not distinct")
     if consumed != inactive:
         raise ValueError("Inactive original dependency edge is absent from the selected graph")
-    rows = {name: {**row, "dependencies": retained_edges[name]} for name, row in selected.items()}
-    rows[package] = {"name": package, "version": "0.0.0", "dependencies": roots}
+    counts = {}
+    for name, _ in selected:
+        counts[name] = counts.get(name, 0) + 1
+
+    def normalized_edge(edge):
+        row = resolve(edge)
+        name = row["name"]
+        # Cargo needs the revision suffix when this projection keeps multiple
+        # revisions. Resolve using the original graph before removing any suffix.
+        return name if counts[name] == 1 else name + " " + row["version"]
+
+    rows = {key: {**row, "dependencies": retained_edges[key]} for key, row in selected.items()}
+    rows[(package, "0.0.0")] = {"name": package, "version": "0.0.0", "dependencies": roots}
     text = ["version = 4", ""]
     for _, row in sorted(rows.items()):
         text.append("[[package]]")
         text.extend(f"{key} = {json.dumps(row[key])}"
                     for key in ("name", "version", "source", "checksum") if key in row)
         if row.get("dependencies"):
-            # Exactly one selected revision exists for every name, so qualifiers
-            # used only to disambiguate the larger workspace can be removed.
             text.append("dependencies = [")
-            text.extend(f" {json.dumps(edge.split()[0])}," for edge in row["dependencies"])
+            text.extend(f" {json.dumps(normalized_edge(edge))}," for edge in row["dependencies"])
             text.append("]")
         text.append("")
     return "\n".join(text).encode("ascii")

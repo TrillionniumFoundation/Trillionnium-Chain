@@ -214,13 +214,13 @@ class LockedTrainingGraphTests(unittest.TestCase):
             with self.subTest(deps=deps),self.assertRaises(ValueError):
                 project_original_lock(lock,LOCK_SHA,"inert-reference",deps)
 
-    def fixture(self,rows,version=4,*,inactive_edges=()):
+    def fixture(self,rows,version=4,*,inactive_edges=(),dependencies=("alpha 1.0.0",)):
         raw=(f"version = {version}\n\n"+"\n\n".join("[[package]]\n"+"\n".join(
             f"{key} = {json.dumps(value)}" for key,value in row.items()) for row in rows)).encode()
-        return project_original_lock(raw,sha(raw),"inert-reference",("alpha 1.0.0",),
+        return project_original_lock(raw,sha(raw),"inert-reference",dependencies,
                                      inactive_edges=inactive_edges)
 
-    def test_ambiguous_missing_and_conflicting_transitive_dependencies_refuse(self):
+    def test_ambiguous_and_missing_transitive_dependencies_refuse(self):
         registry="registry+https://github.com/rust-lang/crates.io-index"
         alpha=dict(name="alpha",version="1.0.0",source=registry,checksum="a"*64,
                    dependencies=["beta 2.0.0"])
@@ -230,9 +230,8 @@ class LockedTrainingGraphTests(unittest.TestCase):
             self.fixture([alpha,beta,older]).decode())["package"]},
             {"alpha":"1.0.0","beta":"2.0.0","inert-reference":"0.0.0"})
         for rows in ([alpha], [alpha,beta,beta],
-                     [dict(alpha,dependencies=["beta"]),beta,older],
-                     [dict(alpha,dependencies=["beta 2.0.0","beta 1.0.0"]),beta,older]):
-            with self.subTest(rows=rows),self.assertRaisesRegex(ValueError,"Ambiguous|Multiple"):
+                     [dict(alpha,dependencies=["beta"]),beta,older]):
+            with self.subTest(rows=rows),self.assertRaisesRegex(ValueError,"Ambiguous"):
                 self.fixture(rows)
         inactive=(("alpha 1.0.0","beta 2.0.0"),)
         pruned=tomllib.loads(self.fixture([alpha,beta,older],inactive_edges=inactive).decode())
@@ -244,6 +243,32 @@ class LockedTrainingGraphTests(unittest.TestCase):
                            (("missing 1.0.0","beta 2.0.0"),),"alpha beta"):
             with self.subTest(exclusions=exclusions),self.assertRaises(ValueError):
                 self.fixture([alpha,beta,older],inactive_edges=exclusions)
+
+    def test_duplicate_names_keep_both_revisions_and_exact_edge_targets(self):
+        registry="registry+https://github.com/rust-lang/crates.io-index"
+        alpha=dict(name="alpha",version="1.0.0",source=registry,checksum="a"*64,
+                   dependencies=["beta 1.0.0","beta 2.0.0"])
+        beta=dict(name="beta",version="2.0.0",source=registry,checksum="b"*64,
+                  dependencies=["gamma"])
+        older=dict(beta,version="1.0.0",checksum="c"*64)
+        gamma=dict(name="gamma",version="1.0.0",source=registry,checksum="d"*64)
+        rows=[alpha,beta,older,gamma]
+        graph=tomllib.loads(self.fixture(rows).decode())["package"]
+        got={(r["name"],r["version"]):r for r in graph}
+        self.assertEqual(set(got),{("alpha","1.0.0"),("beta","1.0.0"),("beta","2.0.0"),
+                                  ("gamma","1.0.0"),("inert-reference","0.0.0")})
+        for original in rows:
+            self.assertEqual(got[(original["name"],original["version"])],original)
+        for kwargs in (dict(inactive_edges=(("alpha 1.0.0","beta 1.0.0"),)),
+                       dict(dependencies=("beta 2.0.0",))):
+            with self.subTest(kwargs=kwargs):
+                remaining=tomllib.loads(self.fixture(rows,**kwargs).decode())["package"]
+                selected={(r["name"],r["version"]):r for r in remaining}
+                self.assertNotIn(("beta","1.0.0"),selected)
+                self.assertEqual(selected[("beta","2.0.0")],beta)
+                parent="alpha" if "inactive_edges" in kwargs else "inert-reference"
+                version="1.0.0" if parent=="alpha" else "0.0.0"
+                self.assertEqual(selected[(parent,version)]["dependencies"],["beta"])
 
     def test_nonregistry_checksum_and_unsupported_graph_forms_refuse(self):
         alpha=dict(name="alpha",version="1.0.0",

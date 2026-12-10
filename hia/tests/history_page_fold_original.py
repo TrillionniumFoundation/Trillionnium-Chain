@@ -8,9 +8,11 @@ import tomllib
 
 from hia.tests.cell_held_rows_original import run
 from hia.tests.history_inline_record_original import RUST_ROOT, ROOT, ORIGINAL, SOURCES, PREFIX
+from hia.tests.original_locked_graph import project_original_lock
 
 REFERENCE=Path(__file__).with_name("rust_history_page_fold_reference.rs")
 PACKAGE="trnm-held-history-page-reference"
+LOCKED_DEPS=("rusqlite 0.41.1",)
 
 
 def sha(data):
@@ -82,7 +84,8 @@ publish = false
 [dependencies]
 rusqlite = {{ version = "=0.41.1", features = ["bundled", "fallible_uint", "hooks"] }}
 """)
-    base=tomllib.loads((RUST_ROOT/"Cargo.lock").read_text())["package"]
+    original_lock=(RUST_ROOT/"Cargo.lock").read_bytes()
+    base=tomllib.loads(original_lock.decode())["package"]
     closed={(x["name"],x["version"],x.get("source"),x.get("checksum")) for x in base}
     channel=tomllib.loads((ROOT/"rust-toolchain.toml").read_text())["toolchain"]["channel"]
     rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")
@@ -93,8 +96,8 @@ rusqlite = {{ version = "=0.41.1", features = ["bundled", "fallible_uint", "hook
     target=where/"target"
     env={**os.environ,"RUSTC":rustc,"CARGO_TARGET_DIR":str(target),
          "CARGO_PROFILE_DEV_DEBUG":"0","CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"1"}
-    run([cargo,"generate-lockfile","--offline"],cwd=where,env=env)
-    lock=(where/"Cargo.lock").read_bytes()
+    lock=project_original_lock(original_lock,SOURCES["Cargo.lock"],PACKAGE,LOCKED_DEPS)
+    (where/"Cargo.lock").write_bytes(lock)
     subset=tomllib.loads(lock.decode())["package"]
     exact_deps={(x["name"],x["version"],x.get("source"),x.get("checksum")) for x in subset if x["name"]!=PACKAGE}
     if not exact_deps or not exact_deps<=closed or any(not d[3] for d in exact_deps):

@@ -1,0 +1,14 @@
+{
+  "changes_made": false,
+  "findings": [
+    "Full original graph uniquely resolves name and exact version before suffix normalization.",
+    "Projection retains version suffixes when multiple selected revisions share a name.",
+    "Inactive edges specify exact revisions at both ends and must be consumed from selected original edges.",
+    "Original lock SHA256, registry source and per-package checksum constraints remain enforced.",
+    "No erroneous edge binding, implicit version upgrade or checksum/locked bypass found by read-only review."
+  ],
+  "reviewer": "toolchain_audit",
+  "schema": "trnm.original-lock-independent-review.v1",
+  "source": "hia/tests/original_locked_graph.py",
+  "source_sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+}

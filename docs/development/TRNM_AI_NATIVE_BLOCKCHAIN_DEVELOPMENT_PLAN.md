@@ -1,3 +1,22 @@
+## 2026-12-10 — 原始 SQLite 锁图恢复与全部 History 调用方验证
+
+[完整失败与通过证据](../../hia/qualification/history-original-lock-20261210/README.md)
+保留离线重新解析选中 31 个包、其中 16 个身份不在原锁中的实际观察。现在从已认证的
+原 Cargo.lock 投影 32 个原 registry 包，保留 hashbrown 0.16.1／0.17.1 的独立身份；
+先在完整原图解析每条边，再按投影是否仍有同名多版本保留版本后缀。原版本、checksum、
+Rust 函数、SQLite bundled／features、locked／offline 条件及原期限全部保持不变。
+
+实际三个完整 cohort 共 33 项通过：训练／Cell 21 项、History 11 项及完整原 Node／model
+forward 1 项；覆盖三个整数训练模块、八个 Cell 调用模块及八个 History 调用模块。
+外层耗时分别 77.803／119.657／84.595 秒，不相加冒充并发总时长。前后源码逐字相同，
+所有原始 proof 与日志保留。首次 History 的 3 个缺 compiler-cold 输入错误原样保留；
+按精确 HEAD blob 补齐两份稀疏遗漏证据后，未改任何检查，完整 11 项重新通过。
+
+独立只读审阅未发现绑边、隐式升级或 checksum／locked 绕过；新增回归进入既有
+general-b／general-node-history。原 Rust tree 与 Cargo.lock 不变，hia/tests 已无
+generate-lockfile 调用。本修复不豁免当前供应链门禁；hosted、整链接线及九项全项目门
+继续独立推进，26 原包保留、0 退役。本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Cell 原始对照闭包恢复与全部调用方验证
 
 [完整原始观察](../../hia/qualification/cell-original-lock-20261210/README.md)
