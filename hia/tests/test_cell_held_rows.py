@@ -4,10 +4,13 @@ from pathlib import Path
 import random
 import struct
 import tempfile
+import tomllib
 import unittest
 
-from hia.tests.cell_held_rows_original import locked_original
+from hia.tests.cell_held_rows_original import (locked_original,INACTIVE_EDGES,LOCKED_DEPS,
+                                              ORIGINAL_LOCK,PINS,PKG)
 from hia.tests.native_support import NativeModule
+from hia.tests.original_locked_graph import project_original_lock
 
 SOURCE=Path(__file__).parents[1]/"src/state/cell_held_rows.hepta"
 PRODUCT=67368952
@@ -84,6 +87,28 @@ def original_cases():
     if at!=len(encoded):
         raise ValueError("Extra original observation")
     return obs,pins
+
+
+class CellOriginalLockTests(unittest.TestCase):
+    def test_default_sha2_features_keep_exact_original_registry_versions(self):
+        original=ORIGINAL_LOCK.read_bytes()
+        full=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS).decode())
+        projected=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS,
+                                                     inactive_edges=INACTIVE_EDGES).decode())
+        before={r["name"]:r for r in full["package"]}
+        after={r["name"]:r for r in projected["package"]}
+        self.assertEqual(before.keys()-after.keys(),{"sha2-asm","cc","find-msvc-tools","shlex"})
+        self.assertFalse(after.keys()-before.keys())
+        self.assertEqual(after[PKG]["dependencies"],["hex","serde","serde_json","sha2"])
+        for name,row in after.items():
+            expected=before[name]
+            if name=="sha2":
+                expected={**expected,"dependencies":[edge for edge in expected["dependencies"]
+                                                    if edge!="sha2-asm"]}
+            self.assertEqual(row,expected)
+        self.assertEqual(after["serde"]["version"],"1.0.229")
+        self.assertEqual(after["serde_json"]["version"],"1.0.149")
+        self.assertEqual(ORIGINAL_LOCK.read_bytes(),original)
 
 
 class CellHeldRowsTests(unittest.TestCase):

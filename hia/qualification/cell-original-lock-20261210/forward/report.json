@@ -1,0 +1,34 @@
+{
+  "base": "7ec76b45e214432e257071fdf86f6c3c1904b776",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_cell_trained_ctrx_model_held_forward",
+    "-v"
+  ],
+  "elapsed_seconds": 86.16834586812183,
+  "native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "original_workspace_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "production_activation": false,
+  "proofs": {
+    "model-held-forward.json": "b125309955401f25e9f7efbf7e9228e3a25218b356a29b23287f98af9f06c34a"
+  },
+  "returncode": 0,
+  "schema": "trnm.cell-original-lock-forward.v1",
+  "source_count": 6618,
+  "source_patches": {
+    "hia/tests/cell_held_rows_original.py": "ee5d03e42e3adfee8c2ccac7e1a35cacf0d86f01239bd74f580b44ec858c31e7",
+    "hia/tests/original_locked_graph.py": "062af90b10fde01de5e0db10f75091cd8a82d690a75c6420e9dbb1c55a2d1e9f",
+    "hia/tests/test_cell_held_rows.py": "31b4ac41b04f59c653406d82f3222615842d666447cf0b5389a47348bf9bec72",
+    "hia/tests/test_integer_training_backward.py": "fc0885501d5d5086016ef309812dc4b2f22f21a74e629a9e4ec058218a286cab",
+    "hia/tests/test_integer_training_batch_update.py": "5f2dbbb349c9a2d691eed2ae66ca4ffd01ec51c2a63648a2306d9575ab0217f2"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "673a8b8b1939d54ee873fb15e65b9140b6fcfe3b987298d8f2895c3a59d4512d",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests_run": 1,
+  "timed_out": false,
+  "whole_chain_native": false
+}

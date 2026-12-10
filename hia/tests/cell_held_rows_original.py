@@ -8,6 +8,7 @@ import subprocess
 import tomllib
 
 from hia.tests.cell_training_coordinate_original import PINS as TRAIN_PINS
+from hia.tests.original_locked_graph import project_original_lock
 
 ROOT=Path(__file__).resolve().parents[2]
 NODE=ROOT/"trillionnium/crates/trnm-pon-node/src"
@@ -15,6 +16,11 @@ WIRE=ROOT/"trillionnium/crates/trnm-protocol/src/pon_wire.rs"
 HARNESS=Path(__file__).with_name("rust_cell_held_rows_reference.rs")
 PINS={**TRAIN_PINS,WIRE:"ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"}
 PKG="trnm-cell-held-rows-reference"
+ORIGINAL_LOCK=ROOT/"trillionnium/Cargo.lock"
+LOCKED_DEPS=("hex 0.4.3","serde 1.0.229","serde_json 1.0.149","sha2 0.10.9")
+# The workspace enables SHA2 assembly elsewhere. This fixture requests only
+# SHA2's default features; Cargo --locked verifies this exact inactive edge.
+INACTIVE_EDGES=(("sha2 0.10.9","sha2-asm 0.6.4"),)
 
 
 def sha(b):
@@ -85,7 +91,8 @@ serde_json = "=1.0.149"
 hex = "=0.4.3"
 sha2 = "=0.10.9"
 """)
-    locked=tomllib.loads((ROOT/"trillionnium/Cargo.lock").read_text())["package"]
+    original_lock=ORIGINAL_LOCK.read_bytes()
+    locked=tomllib.loads(original_lock.decode())["package"]
     allowed={(x["name"],x["version"],x.get("source"),x.get("checksum")) for x in locked}
     requested_rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")
     requested_cargo=os.environ.get("TRNM_HIA_CARGO","cargo")
@@ -108,8 +115,9 @@ sha2 = "=0.10.9"
     target=directory/"target"
     env={**os.environ,"RUSTC":str(rustc),"CARGO_TARGET_DIR":str(target),
          "CARGO_INCREMENTAL":"0","CARGO_PROFILE_DEV_DEBUG":"0","CARGO_BUILD_JOBS":"2"}
-    run([cargo,"generate-lockfile","--offline"],cwd=directory,env=env)
-    lock=(directory/"Cargo.lock").read_bytes()
+    lock=project_original_lock(original_lock,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS,
+                               inactive_edges=INACTIVE_EDGES)
+    (directory/"Cargo.lock").write_bytes(lock)
     selected=tomllib.loads(lock.decode())["package"]
     graph={(x["name"],x["version"],x.get("source"),x.get("checksum"))
            for x in selected if x["name"]!=PKG}

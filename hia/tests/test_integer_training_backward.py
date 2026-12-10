@@ -214,10 +214,11 @@ class LockedTrainingGraphTests(unittest.TestCase):
             with self.subTest(deps=deps),self.assertRaises(ValueError):
                 project_original_lock(lock,LOCK_SHA,"inert-reference",deps)
 
-    def fixture(self,rows,version=4):
+    def fixture(self,rows,version=4,*,inactive_edges=()):
         raw=(f"version = {version}\n\n"+"\n\n".join("[[package]]\n"+"\n".join(
             f"{key} = {json.dumps(value)}" for key,value in row.items()) for row in rows)).encode()
-        return project_original_lock(raw,sha(raw),"inert-reference",("alpha 1.0.0",))
+        return project_original_lock(raw,sha(raw),"inert-reference",("alpha 1.0.0",),
+                                     inactive_edges=inactive_edges)
 
     def test_ambiguous_missing_and_conflicting_transitive_dependencies_refuse(self):
         registry="registry+https://github.com/rust-lang/crates.io-index"
@@ -233,6 +234,16 @@ class LockedTrainingGraphTests(unittest.TestCase):
                      [dict(alpha,dependencies=["beta 2.0.0","beta 1.0.0"]),beta,older]):
             with self.subTest(rows=rows),self.assertRaisesRegex(ValueError,"Ambiguous|Multiple"):
                 self.fixture(rows)
+        inactive=(("alpha 1.0.0","beta 2.0.0"),)
+        pruned=tomllib.loads(self.fixture([alpha,beta,older],inactive_edges=inactive).decode())
+        self.assertEqual({r["name"] for r in pruned["package"]},{"alpha","inert-reference"})
+        self.assertNotIn("dependencies",next(r for r in pruned["package"] if r["name"]=="alpha"))
+        for exclusions in (inactive*2,(("alpha","beta 2.0.0"),),
+                           (("alpha 1.0.0","beta 1.0.0"),),
+                           (("beta 2.0.0","alpha 1.0.0"),),
+                           (("missing 1.0.0","beta 2.0.0"),),"alpha beta"):
+            with self.subTest(exclusions=exclusions),self.assertRaises(ValueError):
+                self.fixture([alpha,beta,older],inactive_edges=exclusions)
 
     def test_nonregistry_checksum_and_unsupported_graph_forms_refuse(self):
         alpha=dict(name="alpha",version="1.0.0",

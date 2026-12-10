@@ -15,7 +15,7 @@ import tomllib
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 
 
-def project_original_lock(raw, expected_sha256, package, dependencies):
+def project_original_lock(raw, expected_sha256, package, dependencies, *, inactive_edges=()):
     if sha256(raw).hexdigest() != expected_sha256:
         raise ValueError("Original Cargo.lock hash differs")
     if not isinstance(package, str) or not re.fullmatch(r"[a-z][a-z0-9_-]*", package):
@@ -31,9 +31,8 @@ def project_original_lock(raw, expected_sha256, package, dependencies):
         if not isinstance(row, dict) or not isinstance(row.get("name"), str):
             raise ValueError("Invalid original Cargo.lock package")
         by_name.setdefault(row["name"], []).append(row)
-    selected = {}
 
-    def visit(edge):
+    def resolve(edge):
         if not isinstance(edge, str):
             raise ValueError("Invalid original locked dependency edge")
         parts = edge.split()
@@ -51,16 +50,46 @@ def project_original_lock(raw, expected_sha256, package, dependencies):
                 or not isinstance(row.get("checksum"), str)
                 or re.fullmatch(r"[0-9a-f]{64}", row["checksum"]) is None):
             raise ValueError("Original dependency is not an exact registry package: " + name)
+        return row
+
+    # Workspace feature unification may retain optional edges that the inert
+    # fixture does not enable. Exclusions must name both exact revisions, exist
+    # in the selected original graph and be consumed; Cargo --locked then checks
+    # the projected graph against the fixture manifest and registry manifests.
+    if not isinstance(inactive_edges, (tuple, list)):
+        raise ValueError("Invalid inactive original dependency edges")
+    inactive = set()
+    for pair in inactive_edges:
+        if (not isinstance(pair, (tuple, list)) or len(pair) != 2
+                or any(not isinstance(edge, str) or len(edge.split()) != 2 for edge in pair)):
+            raise ValueError("Inactive original dependency requires exact revisions")
+        key = tuple(tuple(edge.split()) for edge in pair)
+        if key in inactive:
+            raise ValueError("Duplicate inactive original dependency edge")
+        inactive.add(key)
+    consumed = set()
+    selected, retained_edges = {}, {}
+
+    def visit(edge):
+        row = resolve(edge)
+        name = row["name"]
         if name in selected:
             if row != selected[name]:
                 raise ValueError("Multiple original revisions required: " + name)
             return
         selected[name] = row
+        retained_edges[name] = []
         edges = row.get("dependencies", [])
         if (not isinstance(edges, list) or any(not isinstance(child, str) for child in edges)
                 or len(edges) != len(set(edges))):
             raise ValueError("Invalid original dependency list: " + name)
         for child in edges:
+            child_row = resolve(child)
+            key = ((name, row["version"]), (child_row["name"], child_row["version"]))
+            if key in inactive:
+                consumed.add(key)
+                continue
+            retained_edges[name].append(child)
             visit(child)
 
     if not isinstance(dependencies, (tuple, list)) or not dependencies:
@@ -74,8 +103,10 @@ def project_original_lock(raw, expected_sha256, package, dependencies):
         roots.append(edge.split()[0])
     if package in by_name or len(roots) != len(set(roots)):
         raise ValueError("Original fixture root is not distinct")
-    rows = {**selected, package: {"name": package, "version": "0.0.0",
-                                  "dependencies": roots}}
+    if consumed != inactive:
+        raise ValueError("Inactive original dependency edge is absent from the selected graph")
+    rows = {name: {**row, "dependencies": retained_edges[name]} for name, row in selected.items()}
+    rows[package] = {"name": package, "version": "0.0.0", "dependencies": roots}
     text = ["version = 4", ""]
     for _, row in sorted(rows.items()):
         text.append("[[package]]")

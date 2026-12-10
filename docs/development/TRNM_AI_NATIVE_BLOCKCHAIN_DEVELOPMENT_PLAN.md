@@ -1,3 +1,17 @@
+## 2026-12-10 — Cell 原始对照闭包恢复与全部调用方验证
+
+[完整原始观察](../../hia/qualification/cell-original-lock-20261210/README.md)
+将 Cell 原始对照改为从已认证的原 Cargo.lock 取精确闭包。该 fixture 的 SHA2
+仅用默认 features，显式排除唯一未启用的 sha2 0.10.9 → sha2-asm 0.6.4 边；
+四个失去引用的包随之退出。所有保留包的原版本和 checksum 不变，实际
+offline/locked 构建验证闭包并保持锁文件逐字一致，异常排除继续拒绝。
+
+完整组合 20 项通过（测试 80.584 秒），另一个完整 trained-forward 调用方
+1 项通过（86.168 秒）；覆盖全部八个 Cell 实际调用模块及三个整数训练模块。
+两次各 6618 项源码前后逐字相同，八份输出证明、原始日志和压缩来源表全部保留。
+原 Rust tree、Cargo.lock、构建期限和源码对照不变。此修复不豁免当前依赖安全门；
+hosted CI 及整链接线继续独立验证。九门 OPEN、26 原包保留、0 退役。
+
 ## 2026-12-10 — 整数训练原始依赖锁修复与完整差分验证
 
 [实际证据](../../hia/qualification/integer-training-lock-20261210/README.md)
