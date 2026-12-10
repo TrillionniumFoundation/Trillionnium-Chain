@@ -19,6 +19,10 @@ permissions:
   security-events: read
   checks: read
   pull-requests: read
+# This exporter never uses an Actions cache. Deny the cache token's read/write
+# capability for every trigger, including dispatches in the default-branch scope.
+# Read-only GITHUB_TOKEN permissions alone do not restrict that separate token.
+cache-mode: none
 concurrency:
   group: codeql-analysis-export-${{ github.event_name }}-${{ github.event.workflow_run.id || github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: false

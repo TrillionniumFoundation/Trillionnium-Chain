@@ -1,3 +1,19 @@
+## 2026-12-09 — CodeQL 导出任务收紧独立缓存权限
+
+当前 `1083e91402f7fe2b4741f4790e56a51dcc522c65` 的 CodeQL 聚合检查
+`148677235560` 报告两个 `actions/cache-poisoning/poisonable-step` 高危发现，
+均指向导出工作流的候选源码执行步骤。该任务不使用 Actions 缓存；现通过平台原生
+`cache-mode: none` 明确撤销全部触发方式下的缓存读取和写入能力。
+GITHUB_TOKEN 的只读权限、PR 与 completion 来源检查、完整 SARIF／失败保留、
+30 分钟监督上限及原导出行为均保留。缓存 token 与 GITHUB_TOKEN 分别授权，
+因此只读 contents／security-events 不是本修复的安全依据。
+
+19 项 retention／源码控制和 31 项完整 exporter 离线测试已通过；新增控制拒绝
+删除缓存策略、所有权限扩张和任一 job 的覆盖声明。依据为 GitHub 官方
+[缓存权限语义](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#controlling-cache-access-with-cache-mode)。
+这些测试不模拟或替代远端 CodeQL；告警关闭需新提交的实际托管分析确认。
+HIA 重写继续保持 26 原包、0 退役、九项全项目门 OPEN，不作整链完成声明。
+
 ## 2026-12-09 — 原生 release 初始根、共享材料和初始授权
 
 [Release 初始 owner](../../hia/platform/pq_release_owner/README.md) 实现原始根消息／摘要、

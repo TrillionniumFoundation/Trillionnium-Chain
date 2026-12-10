@@ -132,6 +132,7 @@ class CodeqlRetentionTests(unittest.TestCase):
                                 re.MULTILINE | re.DOTALL).group(1)
         self.assertEqual(permissions, "  contents: read\n  security-events: read\n"
                          "  checks: read\n  pull-requests: read\n")
+        self.require_no_export_cache_capability(exporter)
         self.assertRegex(exporter, r"      head_sha:\n        description: [^\n]+\n"
                          r"        required: true\n        type: string\n")
         validation, consumer = exporter.split("  validate-exporter:\n", 1)[1].split("  export:\n", 1)
@@ -164,6 +165,30 @@ class CodeqlRetentionTests(unittest.TestCase):
     def test_export_wait_starts_after_managed_analysis_and_runs_trusted_consumer_only(self):
         exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
         self.require_export_completion_contract(exporter)
+
+    def require_no_export_cache_capability(self, exporter):
+        # The Actions cache token is distinct from GITHUB_TOKEN permissions.
+        # A job override can restore write access despite a workflow-level ban.
+        # Check every declaration, not just the top-level setting.
+        self.assertEqual(re.findall(r"^cache-mode: (.+)$", exporter, re.MULTILINE), ["none"])
+        declarations = re.findall(r"^([ ]*)cache-mode:[ ]*([^\n]*)$", exporter, re.MULTILINE)
+        self.assertEqual(declarations, [("", "none")])
+
+    def test_exporter_has_no_cache_capability_even_on_default_branch_dispatch(self):
+        exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
+        self.require_no_export_cache_capability(exporter)
+        self.assertNotIn("actions/cache", exporter)
+        for change in ("", "cache-mode: read\n", "cache-mode: write\n",
+                       "cache-mode: write-only\n", "cache-mode: none\ncache-mode: write\n"):
+            with self.subTest(workflow_cache=change):
+                with self.assertRaises(AssertionError):
+                    self.require_no_export_cache_capability(exporter.replace("cache-mode: none\n", change, 1))
+        for job in ("validate-exporter", "export"):
+            for mode in ("read", "write", "write-only", "none", "${{ inputs.cache_mode }}"):
+                with self.subTest(job=job, cache_override=mode):
+                    changed = exporter.replace(f"  {job}:\n", f"  {job}:\n    cache-mode: {mode}\n", 1)
+                    with self.assertRaises(AssertionError):
+                        self.require_no_export_cache_capability(changed)
 
     def test_completion_privilege_source_and_budget_mutations_are_refused(self):
         exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
