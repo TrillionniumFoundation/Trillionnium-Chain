@@ -1,0 +1,804 @@
+{
+  "actual_final": {
+    "actual_build_validation": {
+      "actual_builds": 10,
+      "actual_log_checked_by_production_reader": true,
+      "all_actual_build_provenance_valid": true,
+      "all_five_original_oracles_fenced": true,
+      "backends": {
+        "direct": 2,
+        "selfhost": 8
+      },
+      "linked_builds": 0,
+      "native_calls_through_shared_runner": [
+        {
+          "backend": "direct",
+          "count": 4,
+          "outcome": "returned"
+        },
+        {
+          "backend": "selfhost",
+          "count": 4,
+          "outcome": "returned"
+        }
+      ],
+      "pinned_cold_compiler": true,
+      "scope": "Build and raw-log acceptance conditions on actual local output. Full hosted lineage and the other 36 actual jobs remain NOT_EXECUTED.",
+      "selfhost_builds": 8,
+      "status": "PASS"
+    },
+    "base": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+    "bootstrap_scope": "Existing exact pinned compiler reused; all original policies/fetch and assigned cases execute here",
+    "builds": 10,
+    "candidate_sources": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 484988,
+        "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+      },
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "1c3e95ba5defb7a0591eb8ecb1232ed5fb1f774858494d672602f6d37a224026"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1484839,
+        "sha256": "7895f30330cb7be456761800b00409609dde1087ea9cfa3e1d8a97d3bb9402ac"
+      },
+      "hia/platform/execution_state/rust_oracle.py": {
+        "bytes": 59569,
+        "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+      },
+      "hia/platform/model_state_owner/build.py": {
+        "bytes": 9811,
+        "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+      },
+      "hia/platform/state_import_snapshot/qualification/build_sqlite_observer.py": {
+        "bytes": 9647,
+        "sha256": "002e11789632f53b808798cbc43718d4a8dd8d31cdf99393f252f34c74ada3d6"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite/README.md": {
+        "bytes": 7992,
+        "sha256": "84e89c606a52be0960eae62cafe932f1d39fd0a939b2e2a5c830fc078478389e"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite/abi.json": {
+        "bytes": 2627,
+        "sha256": "8baac5c2dd2875baefbdeb2af795e1ee5e4be30dae679aaa30399f4b96d8604d"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_qualification.py": {
+        "bytes": 31274,
+        "sha256": "3d4e6ca49f40621f53fc01e365a7eb710ff4479c2c9aeb2157bc7ebe0458fbaa"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+        "bytes": 6069,
+        "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_trace.py": {
+        "bytes": 11420,
+        "sha256": "b955273bc599b518d0c4a9a8560038f0bcd722fc93dbefdb981bfc1da7a0dca1"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 25558,
+        "sha256": "ecc1319d3017fef41fe30c75f6779d27432d890a38b97eebf04d28d328230783"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 3149,
+        "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+      },
+      "hia/tests/oracles/settings_original_sources.json": {
+        "bytes": 2876,
+        "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+      },
+      "hia/tests/snapshot_sqlite_close_return_contract.json": {
+        "bytes": 8877,
+        "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+      },
+      "hia/tests/snapshot_sqlite_observer.c": {
+        "bytes": 11634,
+        "sha256": "2161251ad9a8428f89ae099bc0b5349aa51fad2c99a5b99a223671c425c0b71e"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 28697,
+        "sha256": "b9e8b93c7a46d63d02518c9cab734f92e033cc0fb94e67806de415cdb1b590e4"
+      },
+      "hia/tools/qualify_settings_original.py": {
+        "bytes": 17549,
+        "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+      }
+    },
+    "cold_bootstrap_executed": false,
+    "elapsed_seconds": 622.1932063521817,
+    "exact_final_source_map_unchanged": true,
+    "exact_runtime_source_map_unchanged": true,
+    "failure": null,
+    "final_policy_source_map_sha256": "3318af6f0c22cb5b5926d0a085eb98dde55c23e5fe29b3859019107dbc7dee55",
+    "final_runtime_source_and_plan_pin_fixed": true,
+    "frozen_parent_ci_seven": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 484988,
+        "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+      },
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "0a7d2012fbe936b402a17d4582e3d9a6f7afad20a45ced3eb468ebb3a9920b97"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1481872,
+        "sha256": "c74e130409a9d12e500fc4f849036e440eeb01e129a893a74c9f1e429a5d2a7a"
+      },
+      "hia/platform/execution_state/rust_oracle.py": {
+        "bytes": 59569,
+        "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+      },
+      "hia/platform/model_state_owner/build.py": {
+        "bytes": 9811,
+        "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+      },
+      "hia/tests/oracles/settings_original_sources.json": {
+        "bytes": 2876,
+        "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+      },
+      "hia/tools/qualify_settings_original.py": {
+        "bytes": 17549,
+        "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+      }
+    },
+    "git_ci_parent_adoption_pending": true,
+    "lineage_requested": false,
+    "linked_builds": 0,
+    "local_execution_not_hosted": true,
+    "original_job_seconds": 1200,
+    "original_preparation_reexecuted": true,
+    "parent_ci_sources_integrated_uncommitted": true,
+    "project_boundary_tests": {
+      "run": 28,
+      "status": "PASS"
+    },
+    "qualification_status": "PASS",
+    "snapshot_controls": {
+      "all_full_scope_flags_false": true,
+      "hosted_all_37": "NOT_EXECUTED",
+      "negatives": {
+        "allocation": {
+          "elapsed_ns": 92768260899,
+          "existing_stream_status": "PASS",
+          "failure": "RuntimeError('Snapshot allocation execution explicitly denied by negative gate test')",
+          "held_wal_status": "PASS",
+          "late_sqlite_status": "NOT_EXECUTED",
+          "native_allocation_status": "FAIL",
+          "native_arena_status": "PASS",
+          "semantic_status": "PASS",
+          "status": "FAIL"
+        },
+        "arena": {
+          "elapsed_ns": 69305719730,
+          "existing_stream_status": "PASS",
+          "failure": "RuntimeError('Snapshot arena execution explicitly denied by negative gate test')",
+          "held_wal_status": "PASS",
+          "late_sqlite_status": "NOT_EXECUTED",
+          "native_allocation_status": "NOT_EXECUTED",
+          "native_arena_status": "FAIL",
+          "semantic_status": "PASS",
+          "status": "FAIL"
+        },
+        "held-wal": {
+          "elapsed_ns": 28790087052,
+          "existing_stream_status": "NOT_EXECUTED",
+          "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+          "held_wal_status": "FAIL",
+          "late_sqlite_status": "NOT_EXECUTED",
+          "native_allocation_status": "NOT_EXECUTED",
+          "native_arena_status": "NOT_EXECUTED",
+          "semantic_status": "PASS",
+          "status": "FAIL"
+        },
+        "late-sqlite": {
+          "elapsed_ns": 135549231395,
+          "existing_stream_status": "PASS",
+          "failure": "RuntimeError('late SQLite execution explicitly denied by negative gate test')",
+          "held_wal_status": "PASS",
+          "late_sqlite_status": "FAIL",
+          "native_allocation_status": "PASS",
+          "native_arena_status": "PASS",
+          "semantic_status": "PASS",
+          "status": "FAIL"
+        },
+        "stream-gate": {
+          "elapsed_ns": 37063208075,
+          "existing_stream_status": "FAIL",
+          "failure": "RuntimeError('full streamed-row execution explicitly denied by negative gate test')",
+          "held_wal_status": "PASS",
+          "late_sqlite_status": "NOT_EXECUTED",
+          "native_allocation_status": "NOT_EXECUTED",
+          "native_arena_status": "NOT_EXECUTED",
+          "semantic_status": "PASS",
+          "status": "FAIL"
+        }
+      },
+      "original_job_minutes": 20,
+      "physical_final_inputs": 301,
+      "positive": {
+        "elapsed_ns": 179029583709,
+        "existing_stream_status": "PASS",
+        "failure": null,
+        "held_wal_status": "PASS",
+        "late_sqlite_status": "SCOPED_RETURN_CHAINS_PASS",
+        "native_allocation_status": "PASS",
+        "native_arena_status": "PASS",
+        "physical_status": "SCOPED_SNAPSHOT_ARENA_AND_ALLOCATION_PASS",
+        "schema": "trnm.snapshot-private-custody-qualification.v5",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "SCOPED_CONTROLS_PASS"
+      },
+      "status": "FIVE_CONTROLS_AND_REQUIRED_SQLITE_CASES_PASS_FIVE_DENIED_CONTROLS_REFUSED",
+      "strict_missing": [
+        "late-sqlite-failure",
+        "guarded-carrier-lifetimes",
+        "negative-source-integrity"
+      ]
+    },
+    "source_count": 4470,
+    "source_equal": true,
+    "stages": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_seconds": 0.11373612703755498,
+        "exit_code": 0,
+        "name": "preflight",
+        "original_stage_ceiling_seconds": 60,
+        "timeout_seconds": 60
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "source scripts/ci/build_original_rust_component_policies.sh\n"
+        ],
+        "elapsed_seconds": 15.603001903742552,
+        "exit_code": 0,
+        "name": "original-reference-policies",
+        "original_stage_ceiling_seconds": 180,
+        "timeout_seconds": 180
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "bash scripts/ci/fetch_original_rust_component_inputs.sh\n"
+        ],
+        "elapsed_seconds": 0.6408492648042738,
+        "exit_code": 0,
+        "name": "exact-locked-fetch",
+        "original_stage_ceiling_seconds": 600,
+        "timeout_seconds": 600
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "set -euo pipefail\nfor tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\npython3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import-snapshot --output \"$RUNNER_TEMP/hia-observations/qualification.json\" 2>&1 | tee \"$RUNNER_TEMP/hia-observations/qualification.log\"\n"
+        ],
+        "elapsed_seconds": 592.8111339267343,
+        "exit_code": 0,
+        "name": "actual-shard",
+        "original_stage_ceiling_seconds": 1100,
+        "timeout_seconds": 1100
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "scripts.ci.test_project_boundary"
+        ],
+        "elapsed_seconds": 12.871764531824738,
+        "exit_code": 0,
+        "name": "project-boundaries",
+        "original_stage_ceiling_seconds": 180,
+        "timeout_seconds": 180
+      }
+    ],
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "failures": [],
+      "run": 11,
+      "skipped": []
+    }
+  },
+  "boundary": {
+    "run": 28,
+    "status": "PASS"
+  },
+  "candidate_sources": {
+    "hia/platform/state_import_snapshot/qualification/build_sqlite_observer.py": {
+      "bytes": 9647,
+      "sha256": "002e11789632f53b808798cbc43718d4a8dd8d31cdf99393f252f34c74ada3d6"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/README.md": {
+      "bytes": 7992,
+      "sha256": "84e89c606a52be0960eae62cafe932f1d39fd0a939b2e2a5c830fc078478389e"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/abi.json": {
+      "bytes": 2627,
+      "sha256": "8baac5c2dd2875baefbdeb2af795e1ee5e4be30dae679aaa30399f4b96d8604d"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_qualification.py": {
+      "bytes": 31274,
+      "sha256": "3d4e6ca49f40621f53fc01e365a7eb710ff4479c2c9aeb2157bc7ebe0458fbaa"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+      "bytes": 6069,
+      "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_trace.py": {
+      "bytes": 11420,
+      "sha256": "b955273bc599b518d0c4a9a8560038f0bcd722fc93dbefdb981bfc1da7a0dca1"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 25558,
+      "sha256": "ecc1319d3017fef41fe30c75f6779d27432d890a38b97eebf04d28d328230783"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 3149,
+      "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+    },
+    "hia/tests/snapshot_sqlite_close_return_contract.json": {
+      "bytes": 8877,
+      "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+    },
+    "hia/tests/snapshot_sqlite_observer.c": {
+      "bytes": 11634,
+      "sha256": "2161251ad9a8428f89ae099bc0b5349aa51fad2c99a5b99a223671c425c0b71e"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 28697,
+      "sha256": "b9e8b93c7a46d63d02518c9cab734f92e033cc0fb94e67806de415cdb1b590e4"
+    }
+  },
+  "ci_parent_adoption": {
+    "changed_parent_paths": [
+      ".github/workflows/hia-native-migration.yml",
+      "config/pon/pq-cross-branch-corpus-v1.json",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "hia/platform/execution_state/rust_oracle.py",
+      "hia/platform/model_state_owner/build.py",
+      "hia/qualification/ci-reference-repairs-20261210/README.md",
+      "hia/qualification/ci-reference-repairs-20261210/archive-scope.json",
+      "hia/qualification/ci-reference-repairs-20261210/archive.json",
+      "hia/qualification/ci-reference-repairs-20261210/candidate-sources.json",
+      "hia/qualification/ci-reference-repairs-20261210/markdown-link-check.json",
+      "hia/qualification/ci-reference-repairs-20261210/parent.json",
+      "hia/qualification/ci-reference-repairs-20261210/publication-parts.json",
+      "hia/qualification/ci-reference-repairs-20261210/qualified-source-map.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence-manifest.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part001",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part002",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part003",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part004",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part005",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part006",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part007",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part008",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part009",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part010",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part011",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part012",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part013",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part014",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part015",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part016",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part017",
+      "hia/qualification/ci-reference-repairs-20261210/raw-evidence.tar.xz.part018",
+      "hia/qualification/ci-reference-repairs-20261210/reports/boundary-bootstrap-v2.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/general-b-v3-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/general-b-v4-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/general-b-v5-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/general-b-v6.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/model-values-v1-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/model-values-v2-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/model-values-v3.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/peer-lease-private-tmp-v1.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/rust-quality-v1-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/rust-quality-v2-failed.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/rust-quality-v3.json",
+      "hia/qualification/ci-reference-repairs-20261210/reports/settings-v2.json",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archive-bindings.json",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/final-manifest.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/final-receipt.json",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/final-scope.json",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/prior-manifest.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/prior-receipt.json",
+      "hia/qualification/ci-reference-repairs-20261210/retained-full-archives/prior-scope.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-include-input-completion.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-include-preparation-commands.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/campaign.py",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/cargo-cache-source.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/container-command.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/container.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/container.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/execution.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/preflight-host.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/preflight-host.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/clippy-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/clippy-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/exact-locked-cargo-graph.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/exact-locked-cargo-graph.stdout.raw.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/format-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/format-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/original-workspace-format.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/original-workspace-format.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/original-workspace-strict-clippy.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/original-workspace-strict-clippy.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/preflight.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/preflight.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/producer-failure.txt",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/report.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/rust-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/rust-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/sources-after.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/sources-before.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v1/qualification/stages.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/campaign.py",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/cargo-cache-source.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/container-command.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/container.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/container.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/execution.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/preflight-host.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/preflight-host.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/clippy-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/clippy-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/exact-locked-cargo-graph.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/exact-locked-cargo-graph.stdout.raw.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/format-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/format-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/github.env",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/observations/pq-provider/build-and-smoke.log",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/observations/pq-provider/provider.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/original-workspace-format.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/original-workspace-format.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/original-workspace-strict-clippy.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/original-workspace-strict-clippy.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/pinned-pq-provider.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/pinned-pq-provider.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/preflight.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/preflight.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/producer-failure.txt",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/provider-environment.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/report.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/rust-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/rust-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/sources-after.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/sources-before.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v2/qualification/stages.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/cache-preparation.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/campaign.py",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/cargo-cache-source.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/container-command.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/container.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/container.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/execution.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/preflight-host.stderr",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/preflight-host.stdout",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/clippy-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/clippy-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/exact-locked-cargo-graph.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/exact-locked-cargo-graph.stdout.raw.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/format-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/format-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/github.env",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/original-workspace-format.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/original-workspace-format.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/original-workspace-strict-clippy.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/original-workspace-strict-clippy.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/preflight.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/preflight.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/progress.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/provider-environment.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/report.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/retained-prepared-provider-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/retained-prepared-provider-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/reused-provider-readback.json",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/rust-version.stderr.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/rust-version.stdout.raw",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/sources-after.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/sources-before.json.xz",
+      "hia/qualification/ci-reference-repairs-20261210/rust-quality-observations/ci-final-rust-checks-v3/qualification/stages.json",
+      "hia/qualification/ci-reference-repairs-20261210/selected-byte-readback.json",
+      "hia/qualification/ci-reference-repairs-20261210/source-repair.diff",
+      "hia/qualification/ci-reference-repairs-20261210/summary.json",
+      "hia/qualification/ci-reference-repairs-20261210/verify-published-observations.py",
+      "hia/tests/oracles/settings_original_sources.json",
+      "hia/tools/qualify_settings_original.py"
+    ],
+    "final_plan_blob": "a64799b82b66df2f795189295f8de3c93a9e9b5f",
+    "final_source_count": 4470,
+    "final_tested_files": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 484988,
+        "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+      },
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "1c3e95ba5defb7a0591eb8ecb1232ed5fb1f774858494d672602f6d37a224026"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1484839,
+        "sha256": "7895f30330cb7be456761800b00409609dde1087ea9cfa3e1d8a97d3bb9402ac"
+      },
+      "hia/platform/execution_state/rust_oracle.py": {
+        "bytes": 59569,
+        "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+      },
+      "hia/platform/model_state_owner/build.py": {
+        "bytes": 9811,
+        "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+      },
+      "hia/platform/state_import_snapshot/qualification/build_sqlite_observer.py": {
+        "bytes": 9647,
+        "sha256": "002e11789632f53b808798cbc43718d4a8dd8d31cdf99393f252f34c74ada3d6"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite/README.md": {
+        "bytes": 7992,
+        "sha256": "84e89c606a52be0960eae62cafe932f1d39fd0a939b2e2a5c830fc078478389e"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite/abi.json": {
+        "bytes": 2627,
+        "sha256": "8baac5c2dd2875baefbdeb2af795e1ee5e4be30dae679aaa30399f4b96d8604d"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_qualification.py": {
+        "bytes": 31274,
+        "sha256": "3d4e6ca49f40621f53fc01e365a7eb710ff4479c2c9aeb2157bc7ebe0458fbaa"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+        "bytes": 6069,
+        "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+      },
+      "hia/platform/state_import_snapshot/qualification/sqlite_trace.py": {
+        "bytes": 11420,
+        "sha256": "b955273bc599b518d0c4a9a8560038f0bcd722fc93dbefdb981bfc1da7a0dca1"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 25558,
+        "sha256": "ecc1319d3017fef41fe30c75f6779d27432d890a38b97eebf04d28d328230783"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 3149,
+        "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+      },
+      "hia/tests/oracles/settings_original_sources.json": {
+        "bytes": 2876,
+        "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+      },
+      "hia/tests/snapshot_sqlite_close_return_contract.json": {
+        "bytes": 8877,
+        "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+      },
+      "hia/tests/snapshot_sqlite_observer.c": {
+        "bytes": 11634,
+        "sha256": "2161251ad9a8428f89ae099bc0b5349aa51fad2c99a5b99a223671c425c0b71e"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 28697,
+        "sha256": "b9e8b93c7a46d63d02518c9cab734f92e033cc0fb94e67806de415cdb1b590e4"
+      },
+      "hia/tools/qualify_settings_original.py": {
+        "bytes": 17549,
+        "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+      }
+    },
+    "frozen_parent_seven": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 484988,
+        "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+      },
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "bytes": 525351,
+        "sha256": "0a7d2012fbe936b402a17d4582e3d9a6f7afad20a45ced3eb468ebb3a9920b97"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1481872,
+        "sha256": "c74e130409a9d12e500fc4f849036e440eeb01e129a893a74c9f1e429a5d2a7a"
+      },
+      "hia/platform/execution_state/rust_oracle.py": {
+        "bytes": 59569,
+        "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+      },
+      "hia/platform/model_state_owner/build.py": {
+        "bytes": 9811,
+        "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+      },
+      "hia/tests/oracles/settings_original_sources.json": {
+        "bytes": 2876,
+        "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+      },
+      "hia/tools/qualify_settings_original.py": {
+        "bytes": 17549,
+        "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+      }
+    },
+    "head_changed_only_after_completed_final_execution": true,
+    "index_untouched": true,
+    "only_reviewed_plan_pin_changed": true,
+    "parent": "09fa3c211873bc1601ee09924f82bdad7a25be43",
+    "parent_tree": "8dbe6a9ffe1bfa7972702739de13c859a7d42829",
+    "qualified_hosted_lineage_claimed": false,
+    "runtime_and_post_adoption_global_source_equal": true,
+    "runtime_git_head": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+    "status": "ACTUAL_CI_PARENT_ADOPTED_WITH_IDENTICAL_FINAL_TESTED_BYTES"
+  },
+  "coverage_review_rebinding": {
+    "all_full_scope_flags_false": true,
+    "exact_production_provider_objects": {
+      "provider.o": {
+        "bytes": 15464,
+        "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+      },
+      "sqlite.o": {
+        "bytes": 3217392,
+        "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+      },
+      "witness.o": {
+        "bytes": 2520,
+        "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+      }
+    },
+    "exact_sqlite_source": {
+      "bytes": 9582521,
+      "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+    },
+    "final_source_proof": {
+      "bytes": 34241,
+      "sha256": "e4aa4d59bd2c14549cfe85ad3303667b6a7c45e4f310966981ab51a23b67e77f"
+    },
+    "prior_raw_traces_remain_prior_run_evidence": true,
+    "prior_review": {
+      "bytes": 14598,
+      "sha256": "bd5d888722c2d3a90479dfdd7d69da974415b1adf1b28156d568fc8cb175a2c3"
+    },
+    "prior_review_summary": {
+      "bytes": 36349,
+      "sha256": "87a633a8a870890437efad43b0e6f1919b1289314bb772bc271e13c77902a48a"
+    },
+    "provider_cleanup_sites": {
+      "sqlite3_close": 2,
+      "sqlite3_close_v2": 1,
+      "sqlite3_finalize": 3,
+      "trnm_task_provider_reset": 1
+    },
+    "row_rs_only_post_run_readonly_review_not_producer_fence": true,
+    "source_review_did_not_execute_new_runtime": true,
+    "sqlite_reset_not_wrapped": true,
+    "status": "UNCHANGED_REVIEWED_CODE_AND_PROVIDER_OBJECT_BOUND_TO_FINAL_RUNTIME",
+    "strict_control_admitted": false
+  },
+  "final_source_matches_execution": true,
+  "final_tested_files": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 484988,
+      "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "1c3e95ba5defb7a0591eb8ecb1232ed5fb1f774858494d672602f6d37a224026"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1484839,
+      "sha256": "7895f30330cb7be456761800b00409609dde1087ea9cfa3e1d8a97d3bb9402ac"
+    },
+    "hia/platform/execution_state/rust_oracle.py": {
+      "bytes": 59569,
+      "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+    },
+    "hia/platform/model_state_owner/build.py": {
+      "bytes": 9811,
+      "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+    },
+    "hia/platform/state_import_snapshot/qualification/build_sqlite_observer.py": {
+      "bytes": 9647,
+      "sha256": "002e11789632f53b808798cbc43718d4a8dd8d31cdf99393f252f34c74ada3d6"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/README.md": {
+      "bytes": 7992,
+      "sha256": "84e89c606a52be0960eae62cafe932f1d39fd0a939b2e2a5c830fc078478389e"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/abi.json": {
+      "bytes": 2627,
+      "sha256": "8baac5c2dd2875baefbdeb2af795e1ee5e4be30dae679aaa30399f4b96d8604d"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_qualification.py": {
+      "bytes": 31274,
+      "sha256": "3d4e6ca49f40621f53fc01e365a7eb710ff4479c2c9aeb2157bc7ebe0458fbaa"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+      "bytes": 6069,
+      "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_trace.py": {
+      "bytes": 11420,
+      "sha256": "b955273bc599b518d0c4a9a8560038f0bcd722fc93dbefdb981bfc1da7a0dca1"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 25558,
+      "sha256": "ecc1319d3017fef41fe30c75f6779d27432d890a38b97eebf04d28d328230783"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 3149,
+      "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+    },
+    "hia/tests/oracles/settings_original_sources.json": {
+      "bytes": 2876,
+      "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+    },
+    "hia/tests/snapshot_sqlite_close_return_contract.json": {
+      "bytes": 8877,
+      "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+    },
+    "hia/tests/snapshot_sqlite_observer.c": {
+      "bytes": 11634,
+      "sha256": "2161251ad9a8428f89ae099bc0b5349aa51fad2c99a5b99a223671c425c0b71e"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 28697,
+      "sha256": "b9e8b93c7a46d63d02518c9cab734f92e033cc0fb94e67806de415cdb1b590e4"
+    },
+    "hia/tools/qualify_settings_original.py": {
+      "bytes": 17549,
+      "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+    }
+  },
+  "hosted_all_37": "NOT_EXECUTED",
+  "independent_close_failure_observed": false,
+  "independent_post_scan_select_finalize_failure_observed": false,
+  "late_sqlite_status": "SCOPED_RETURN_CHAINS_PASS",
+  "late_sqlite_strict_control": "INCOMPLETE",
+  "old_stack_can_be_removed": false,
+  "original_strict_requirements_unchanged": true,
+  "parent": "09fa3c211873bc1601ee09924f82bdad7a25be43",
+  "production_activation": false,
+  "production_source_paths_unchanged": [
+    "trillionnium",
+    "hia/platform/state_import_row_stream",
+    "hia/tests/test_state_import_row_stream_owner.py",
+    ".github/workflows/hia-native-migration.yml",
+    "hia/tools/qualify.py",
+    "hia/tools/qualify_components_ci.py",
+    "hia/platform/execution_state/rust_oracle.py",
+    "hia/platform/model_state_owner/build.py",
+    "hia/tests/oracles/settings_original_sources.json",
+    "hia/tools/qualify_settings_original.py",
+    "hia/platform/task_kernel",
+    "hia/platform/state_import_snapshot/driver",
+    "hia/platform/state_import_snapshot/build.py",
+    "hia/platform/state_import_snapshot/coordinator.hepta",
+    "hia/platform/state_import_snapshot/checked_scan.hepta",
+    "hia/platform/state_import_snapshot/public_qualification.py",
+    "hia/platform/state_import_snapshot/public.h",
+    "hia/platform/state_import_snapshot/abi.json",
+    "hia/platform/state_import_snapshot/includes.json",
+    "hia/platform/state_import_snapshot/exports.map"
+  ],
+  "runtime_git_head": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+  "source_count": 4470,
+  "status": "MANDATORY_SNAPSHOT_LATE_SQLITE_LOCAL_SCOPED_QUALIFICATION_PASS",
+  "strict_missing_controls": [
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity"
+  ],
+  "strict_status": "FAIL",
+  "whole_chain_native": false
+}

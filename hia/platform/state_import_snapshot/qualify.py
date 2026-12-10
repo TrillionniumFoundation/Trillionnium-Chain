@@ -1,4 +1,4 @@
-"""Fresh custody, held-WAL, stream, native arena and allocation qualification.
+"""Fresh custody, WAL, stream, arena, allocation and scoped SQLite qualification.
 
 This entry never substitutes for the existing complete streamed-row physical
 gate. Every remaining strict snapshot resource control is reported explicitly.
@@ -36,7 +36,7 @@ def qualify(output, *, provider_directory=None):
     need(output.resolve()==output and not output.exists() and ROOT not in output.parents,
          'Fresh external canonical qualification directory required')
     output.mkdir(mode=0o700)
-    builder=None;semantic=None;held_wal=None;stream=None;arena=None;resources=None;failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
+    builder=None;semantic=None;held_wal=None;stream=None;arena=None;resources=None;late_sqlite=None;late_sqlite_status='NOT_EXECUTED';failure=None;source_errors=[];commands=[];started=time.monotonic_ns()
     control_status={name:'NOT_EXECUTED' for name in STRICT_CONTROLS}
     reference_before={name:identity(ROOT/name) for name in REFERENCE_SOURCES}
     owned_before=sorted(p for p in HERE.rglob('*') if p.is_file())
@@ -44,7 +44,8 @@ def qualify(output, *, provider_directory=None):
           else HERE.parent/'test_state_import_snapshot_owner.py')
     stream_owned_before=stream_build.owned_paths()
     stream_helpers=sorted(set(stream_owned_before+list(stream_build.EXPLICIT)+list(stream_build.ORIGINAL)))
-    helpers_before={str(p):identity(p) for p in (*owned_before,unit,*(ROOT/name for name in EXPLICIT),
+    helpers_before={str(p):identity(p) for p in (*owned_before,unit,ROOT/'hia/tests/snapshot_sqlite_observer.c',
+        ROOT/'hia/tests/snapshot_sqlite_close_return_contract.json',*(ROOT/name for name in EXPLICIT),
         *(ROOT/name for name in stream_helpers))}
     strict=json.loads((HERE/'strict_qualification.json').read_text())
     need(strict['schema']=='trnm.hia.snapshot-strict-qualification-contract.v1', 'Wrong strict contract')
@@ -199,6 +200,42 @@ def qualify(output, *, provider_directory=None):
                      for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
                  'Incomplete actual '+mode+' allocation refusal, permanent invalidation or cleanup')
         control_status['native-allocation-failure']='PASS'
+        control_status['late-sqlite-failure']='FAIL';late_sqlite_status='FAIL'
+        from .qualification.sqlite_qualification import qualify as sqlite_corpus
+        late_sqlite=sqlite_corpus(builder.output,output/'late-sqlite',original,output/'original-reference.json')
+        need(late_sqlite['status']=='SCOPED_RETURN_CHAINS_PASS' and late_sqlite['failure'] is None
+             and late_sqlite['source_error'] is None and late_sqlite['source_equal']
+             and late_sqlite['strict_control_admitted'] is False
+             and late_sqlite['independent_close_failure_observed'] is False
+             and late_sqlite['provider_return_replacement'] is False
+             and late_sqlite['sqlite_return_replacement'] is False
+             and late_sqlite['production_objects_modified'] is False
+             and len(late_sqlite['cases'])==len(late_sqlite['required_cases'])==6
+             and len(late_sqlite['negative_evidence_reader'])==3
+             and all(row['status']=='REJECTED' and row['actual_execution_evidence'] is False
+                     for row in late_sqlite['negative_evidence_reader'].values()),
+             'Incomplete actual late SQLite return/cleanup corpus')
+        proof=late_sqlite['close_source_proof']
+        need(proof['status']=='SOURCE_BINDING_PASS' and proof['source_before']==proof['source_after']
+             and proof['actual_provider_library']==builder.report['artifacts']['provider.so']
+             and proof['strict_control_admitted'] is False
+             and proof['strict_requirement_unchanged']==next(row['requirement']
+                 for row in strict['required_controls'] if row['id']=='late-sqlite-failure'),
+             'Actual close return-path proof is not bound to the unchanged strict requirement')
+        for key,item in late_sqlite['cases'].items():
+            worker=item['worker'];process=item['process']
+            need(worker['status']=='ACTUAL_CASE_PASS' and worker['failure'] is None and worker['source_equal']
+                 and process['failure'] is None and not process['timed_out']
+                 and process['leader_exit_code']==0 and process['owned_group_absent'] and process['stderr']['bytes']==0
+                 and worker['production_library']==builder.report['artifacts']['state-import-snapshot.so']
+                 and worker['production_provider']==builder.report['artifacts']['provider.so']
+                 and worker['exact_snapshot_objects']=={name:builder.report['artifacts'][name]
+                     for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')},
+                 'Incomplete actual SQLite worker: '+key)
+        # The six observed return/cleanup cases are mandatory. No independent
+        # CLOSE failure was observed, so the original strict item remains open.
+        late_sqlite_status='SCOPED_RETURN_CHAINS_PASS'
+        control_status['late-sqlite-failure']='INCOMPLETE'
     except BaseException as error:
         failure=repr(error);(output/'failure.txt').write_text(traceback.format_exc())
     finally:
@@ -242,6 +279,8 @@ def qualify(output, *, provider_directory=None):
         if arena is not None and isinstance(arena.get('worker'),dict):physical_workers.append(arena['worker'])
         if resources is not None and isinstance(resources.get('workers'),dict):
             physical_workers.extend(worker for worker in resources['workers'].values() if isinstance(worker,dict))
+        if late_sqlite is not None and isinstance(late_sqlite.get('source_before'),dict):
+            physical_workers.append(late_sqlite)
         for worker in physical_workers:
             for path,expected in worker['source_before'].items():
                 if path in physical_source_before and physical_source_before[path]!=expected:
@@ -252,24 +291,27 @@ def qualify(output, *, provider_directory=None):
             except BaseException as error:physical_source_after[path]={'read_failure':repr(error)}
             if physical_source_after[path]!=expected:source_errors.append('Physical source/artifact changed: '+path)
         if source_errors:
+            if late_sqlite_status!='NOT_EXECUTED':
+                late_sqlite_status='FAIL';control_status['late-sqlite-failure']='FAIL'
             control_status={name:'FAIL' if status=='PASS' else status for name,status in control_status.items()}
-        passed=failure is None and not source_errors and all(control_status[name]=='PASS'
+        passed=failure is None and not source_errors and late_sqlite_status=='SCOPED_RETURN_CHAINS_PASS' and all(control_status[name]=='PASS'
             for name in ('public-custody','held-wal-interleave','existing-stream-full-gate',
                          'native-arena-relocation','native-allocation-failure'))
         controls=[{**row,'status':control_status[row['id']]} for row in strict['required_controls']]
         strict_pass=all(row['status']=='PASS' for row in controls)
-        report={'schema':'trnm.snapshot-private-custody-qualification.v4',
+        report={'schema':'trnm.snapshot-private-custody-qualification.v5',
             'status':'SCOPED_CONTROLS_PASS' if passed else 'FAIL',
             'semantic_status':control_status['public-custody'],
             'held_wal_status':control_status['held-wal-interleave'],
             'existing_stream_status':control_status['existing-stream-full-gate'],
             'native_arena_status':control_status['native-arena-relocation'],
             'native_allocation_status':control_status['native-allocation-failure'],
-            'scope':'Actual snapshot custody, held-WAL, full stream gate, own arena relocation and private allocation refusal',
+            'late_sqlite_status':late_sqlite_status,
+            'scope':'Actual custody, WAL, full stream, arena, allocation and mandatory partial late SQLite return/cleanup chains',
             'source_location':'canonical' if HERE==ROOT/'hia/platform/state_import_snapshot' else 'staging',
             'native_build':None if builder is None else builder.report,
             'public_custody':semantic,'held_wal':held_wal,'existing_stream_full_gate':stream,
-            'native_arena':arena,'native_allocation':resources,
+            'native_arena':arena,'native_allocation':resources,'late_sqlite':late_sqlite,
             'physical_source_before':physical_source_before,'physical_source_after':physical_source_after,
             'stream_source_after':stream_source_after,'stream_artifacts_after':stream_artifacts_after,
             'source_after':{'status':'PASS' if not source_errors else 'FAIL','errors':source_errors},

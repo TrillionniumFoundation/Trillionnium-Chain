@@ -1,3 +1,38 @@
+## 2026-12-10 — Snapshot 晚期 SQLite 返回与真实清理链持续强制证据
+
+[六个真实场景、原始失败与返回路径审阅](../../hia/qualification/snapshot-late-sqlite-required-20261210/README.md)
+在已强制的 public-custody、held-WAL、完整 RowStream、Snapshot arena 与分配失败控制之后，
+增加六个必须实际执行的 SQLite 场景：原生与原 Rust 各自的正常、COMMIT progress 中断、
+COMMIT authorizer 拒绝。观察器转发真实参数、返回和 errno，使用 SQLite 的正常 callback
+接口；未替换 provider/SQLite 返回值、伪造成功控制或修改生产 HIA、driver、provider、
+原 Rust 与 Cargo.lock。测试 C 与来源合同位于既有测试捕获范围，未放宽全局源清单。
+
+原生真实 seal/info 与完整六行、16 MiB value、隐藏 heap 前缀逐字对照原 Rust；
+post-seal provider 操作通过 raw trace 字节偏移绑定到实际 SQLite 调用。中断真实返回
+COMMIT step=9、FINALIZE=9；授权拒绝真实返回 prepare=23。错误路径不发布候选，
+真实清零 row heap 并分别回收两项／一项资源；原 Rust 真实 ROLLBACK 后关闭。
+所有实际 CLOSE 都为0，不将成功关闭写成独立关闭错误。
+
+SQLite 3.54.1 的完整固定源码、实际编译选项、原始依赖与 HIA provider 对象均有来源证明。
+只读审阅保留 DONE→FINALIZE 返回路径、正常／错误清理及全部7个清理／析构调用点。
+DONE 后成功终结和有效独占零 statement 时成功关闭，均为有明确前提的源码解释，
+并非独立错误执行。原 Rust Rows 的 reset 路由来自固定源码审阅；本轮未包装 reset，
+新增 row.rs 也未冒称已进入原 producer 的编译前后围栏。
+
+包含父级五项 CI 源修复的完整生产分片已实际通过11项，随后28项项目边界通过；
+总耗时664.479秒，原20分钟预算未变。4470项源保持不变，10次实际构建（2 direct、
+8 selfhost）、5个原 oracle 围栏及生产原始日志读取器均通过。五个明确拒绝回归先真实
+执行前置控制再拒绝后续入口，整体必须 FAIL；原始目录放置、栈保护导入、未触发的
+heap-limit 尝试、嵌套 trace 假设与来源捕获失败均保留。最终父级与唯一计划 pin 后的
+运行、归档读回和发布门禁见证据，不将此前来源冒充最终来源。
+
+本增量的 SQLite 状态仅为 SCOPED_RETURN_CHAINS_PASS；strict Snapshot 仍 FAIL，
+late-sqlite-failure 保持 INCOMPLETE，guarded-carrier-lifetimes 与 negative-source-integrity
+仍开放。原文既未被改成“每类 SQLite 错误都必须注入”，也未被单条成功错误链自动闭合。
+独立 CLOSE 与 post-scan SELECT-FINALIZE 错误未观测，第三方 SQLite C 未冒称纯 HIA；
+Node、hosted全37组、激活及退役仍需独立完成。537／170／946库存、26原包保留、
+0退役、九门OPEN及唯一开发计划保持不变。
+
 ## 2026-12-10 — Bench Unicode 无值开关诊断范围对齐
 
 [原始失败、完整主进程门与逐成员读回](../../hia/qualification/bench-unicode-scope-20261210/README.md)

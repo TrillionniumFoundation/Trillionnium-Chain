@@ -1,4 +1,4 @@
-"""Actual five-control Snapshot gate; three full-qualification controls remain."""
+"""Five full controls plus mandatory partial SQLite cases; strict remains open."""
 import os
 from pathlib import Path
 import tempfile
@@ -11,7 +11,7 @@ class StateImportSnapshotOwner(unittest.TestCase):
         output=Path(supplied) if supplied else Path(tempfile.mkdtemp(prefix='trnm-native-snapshot-'))/'qualification'
         report=qualify(output,provider_directory=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_PROVIDER'))
         self.assertEqual(report['status'],'SCOPED_CONTROLS_PASS',f"{output}: {report['failure']}")
-        self.assertEqual(report['schema'],'trnm.snapshot-private-custody-qualification.v4')
+        self.assertEqual(report['schema'],'trnm.snapshot-private-custody-qualification.v5')
         self.assertEqual(report['semantic_status'],'PASS')
         self.assertEqual(report['held_wal_status'],'PASS')
         self.assertEqual(report['existing_stream_status'],'PASS')
@@ -97,6 +97,57 @@ class StateImportSnapshotOwner(unittest.TestCase):
                 self.assertEqual(process['stderr']['bytes'],0)
                 self.assertTrue(allocation['kernel_confirmations'][mode]['actual_kernel_failure'])
                 self.assertEqual(len(allocation['kernel_confirmations'][mode]['actual_mapping_release']),2)
+        self.assertEqual(report['late_sqlite_status'],'SCOPED_RETURN_CHAINS_PASS')
+        self.assertEqual(controls['late-sqlite-failure'],'INCOMPLETE')
+        late=report['late_sqlite'];proof=late['close_source_proof']
+        self.assertEqual(late['status'],'SCOPED_RETURN_CHAINS_PASS')
+        self.assertIsNone(late['failure'])
+        self.assertIsNone(late['source_error'])
+        self.assertTrue(late['source_equal'])
+        self.assertFalse(late['strict_control_admitted'])
+        self.assertFalse(late['independent_close_failure_observed'])
+        self.assertEqual(set(late['cases']),set(late['required_cases']))
+        self.assertEqual(len(late['cases']),6)
+        self.assertEqual(proof['status'],'SOURCE_BINDING_PASS')
+        self.assertEqual(proof['source_before'],proof['source_after'])
+        self.assertEqual(proof['sqlite_version_number'],3054001)
+        self.assertEqual(proof['actual_provider_library'],report['native_build']['artifacts']['provider.so'])
+        self.assertEqual(len(proof['source_excerpts']),20)
+        self.assertFalse(proof['strict_control_admitted'])
+        self.assertIn('independent-CLOSE-error',late['unobserved_boundaries'])
+        self.assertEqual(len(late['negative_evidence_reader']),3)
+        for row in late['negative_evidence_reader'].values():
+            self.assertEqual(row['status'],'REJECTED')
+            self.assertFalse(row['actual_execution_evidence'])
+        for key,item in late['cases'].items():
+            with self.subTest(actual_sqlite_case=key):
+                worker=item['worker'];process=item['process']
+                self.assertEqual(worker['status'],'ACTUAL_CASE_PASS')
+                self.assertIsNone(worker['failure'])
+                self.assertTrue(worker['source_equal'])
+                self.assertEqual(process['leader_exit_code'],0)
+                self.assertFalse(process['timed_out'])
+                self.assertTrue(process['owned_group_absent'])
+                self.assertEqual(process['stderr']['bytes'],0)
+                self.assertEqual(worker['sqlite']['audit']['live_external_handles_after'],0)
+                self.assertFalse(worker['sqlite']['audit']['independent_close_failure_observed'])
+                self.assertFalse(worker['sqlite']['audit']['complete_internal_sqlite_call_graph_claimed'])
+                self.assertFalse(worker['strict_control_admitted'])
+                self.assertEqual(item['original_cold_export_after'],
+                    late['cases']['original-passive']['original_cold_export_after'])
+                self.assertTrue(all(row['return_code']==0 and row['live_statements_before']==0
+                    for row in worker['sqlite']['audit']['close_results']))
+                if worker['mode']=='commit-interrupt':
+                    self.assertEqual([list(row) for row in worker['sqlite']['audit']['commit_results']],[[2,0],[3,9],[4,9]])
+                if worker['lane']=='native':
+                    self.assertEqual(worker['complete_original_rows'],6)
+                    self.assertFalse(worker['observer_errors'])
+                    self.assertTrue(worker['actual_row_close'][0]['all_zero'])
+                    self.assertEqual(worker['actual_provider_resets'][0]['released_resources'],
+                        {'passive':0,'commit-interrupt':2,'commit-authorization-denied':1}[worker['mode']])
+                    self.assertEqual(len(worker['native_public_calls']),8 if worker['mode']=='passive' else 3)
+                    self.assertEqual(worker['exact_snapshot_objects'],{name:report['native_build']['artifacts'][name]
+                        for name in ('snapshot-driver-public.o','coordinator-named.o','rows-named.o')})
         stream=report['existing_stream_full_gate']
         self.assertEqual(stream['status'],'PASS')
         self.assertEqual(stream['semantic_status'],'PASS')
@@ -258,6 +309,33 @@ class StateImportSnapshotOwner(unittest.TestCase):
             self.assertFalse(report[key],key)
 
 
+    def test_late_sqlite_execution_failure_cannot_admit_prior_controls(self):
+        from unittest import mock
+        supplied=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT')
+        output=(Path(supplied)/'negative-late-sqlite-denied' if supplied else
+                Path(tempfile.mkdtemp(prefix='trnm-native-late-sqlite-denied-'))/'qualification')
+        output.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+        with mock.patch('hia.platform.state_import_snapshot.qualification.sqlite_qualification.qualify',
+                side_effect=RuntimeError('late SQLite execution explicitly denied by negative gate test')) as late:
+            report=qualify(output,provider_directory=os.environ.get('TRNM_HIA_STATE_IMPORT_SNAPSHOT_PROVIDER'))
+        late.assert_called_once_with(output/'native',output/'late-sqlite',
+            output/'original/snapshot-owner',output/'original-reference.json')
+        self.assertEqual(report['status'],'FAIL')
+        for name in ('semantic_status','held_wal_status','existing_stream_status','native_arena_status','native_allocation_status'):
+            self.assertEqual(report[name],'PASS')
+        self.assertEqual(report['late_sqlite_status'],'FAIL')
+        self.assertIsNone(report['late_sqlite'])
+        self.assertIn('late SQLite execution explicitly denied',report['failure'])
+        self.assertEqual(report['source_after']['status'],'PASS')
+        self.assertEqual(report['strict_qualification']['missing_required_controls'],[
+            'late-sqlite-failure','guarded-carrier-lifetimes','negative-source-integrity'])
+        controls={row['id']:row['status'] for row in report['strict_qualification']['controls']}
+        self.assertEqual(controls['late-sqlite-failure'],'FAIL')
+        for key in ('full_snapshot_qualification','full_qualification_passed','physical_qualified',
+                    'production_node_qualified','rust_retirement_authorized','original_stream_full_gate_replaced'):
+            self.assertFalse(report[key],key)
+
+
 class SnapshotCheckedDelegateBinding(unittest.TestCase):
     def test_current_checked_entry_is_an_exact_renamed_delegate(self):
         from hia.platform.state_import_snapshot import build
@@ -310,11 +388,18 @@ class SnapshotArenaSourceCapture(unittest.TestCase):
         from hia.tools.qualify import sources
         captured=sources()
         for suffix in ('arena_observer.S','arena/exports.map','arena/abi.json',
-                       'build_arena_observer.py','arena_qualification.py','resource_qualification.py','arena/README.md'):
+                       'build_arena_observer.py','arena_qualification.py','resource_qualification.py','arena/README.md',
+                       'build_sqlite_observer.py','sqlite_qualification.py','sqlite_trace.py','sqlite_source.py',
+                       'sqlite/abi.json','sqlite/README.md'):
             name='hia/platform/state_import_snapshot/qualification/'+suffix
             with self.subTest(source=name):
                 raw=(ROOT/name).read_bytes()
                 self.assertIn(name,captured)
                 self.assertEqual(captured[name],hashlib.sha256(raw).hexdigest())
+
+        for fixture in ('hia/tests/snapshot_sqlite_observer.c','hia/tests/snapshot_sqlite_close_return_contract.json'):
+            with self.subTest(test_fixture=fixture):
+                self.assertIn(fixture,captured)
+                self.assertEqual(captured[fixture],hashlib.sha256((ROOT/fixture).read_bytes()).hexdigest())
 
 if __name__=='__main__':unittest.main()
