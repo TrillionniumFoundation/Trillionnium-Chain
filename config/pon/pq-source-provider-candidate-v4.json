@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "0d78f1b3d716031b65f014d25c89eed425706d74382f39dd195b6a270c22082a",
+  "candidate_content_map_sha256": "7689cee11cce055b3696cc0a1cc943f3606eeb5171ea49d5ee55081fc18a4c4f",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/continuation05.original.RESULT.json",
@@ -42,33 +42,39 @@
   "reviewed_changes": {
     ".github/workflows/cpq1-full-content.yml": {
       "baseline_git_blob": "b43d8861a4fd38e9f0ed0f78bcfebd8e2bf0a715",
-      "candidate_git_blob": "2f4d59f2f0a5856a704aa4eef3524b404fa12417",
-      "candidate_sha256": "cc85d0cbd74694cb04bb8cb54d1d7a3fd5a0c3b3e0a5d4d07c39aff0f3cacb9f",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+      "candidate_git_blob": "cce136beb74e1d711c6d13026b56909ff60f860f",
+      "candidate_sha256": "ac3c86e0ede1278b91c31162d11eeec6fdb89742a8abdf659fa3600d44f24aee",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer."
     },
     ".github/workflows/pon-pq-system-continuation.yml": {
       "baseline_git_blob": "44b7631f543a9f90c29ef55fa369995acabc608a",
-      "candidate_git_blob": "3f843d4474f0ba9d37d8941b12e613da8eb193c0",
-      "candidate_sha256": "67a0f6e3c8c2b9340ecc85d63499eaf82e0b9a719e12a15f3a9b0aed596b05b1",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+      "candidate_git_blob": "b386fc7319ed13e08b52b13e4eea5727d01536e7",
+      "candidate_sha256": "254e2d07d5025f27a702e18eb251299e3a7113fad1e46e7df16c656eab193bd9",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer."
     },
     ".github/workflows/pon-throughput-evidence.yml": {
       "baseline_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
-      "candidate_git_blob": "256d0a294ed994245e29764233515798a7184bac",
-      "candidate_sha256": "d968dafe4fc3852afabb4b1b952767c5368ecdc5bddd4fc509902be3ea00f4d6",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+      "candidate_git_blob": "0f1a203498887f9c49102fc49bde086a7c440c27",
+      "candidate_sha256": "a8e3748fab3795b21c83b4e02703f67afc1f9a96194ecb29b34791cb83c9dfd2",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer."
+    },
+    ".github/workflows/pon-w1-qrom-implementation.yml": {
+      "baseline_git_blob": "eca8b1d4733f452a685894e8e942461f64f74a1e",
+      "candidate_git_blob": "da0f380193489c4bfe2c5a191406779d746e08af",
+      "candidate_sha256": "8b59903d9ee90af27a8aeb396d8828e344ec74639f1e1b7d85c83d4822f594cf",
+      "reason": "Preserve full historical V1/V2 QROM jobs and exact old control IDs; add separately named current V3 head/prospective-merge observations with real source guards, complete 81-ID roster and unchanged HOLD qualification."
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
-      "candidate_git_blob": "fbc67f745031de904500f0e2dc9957279f139028",
-      "candidate_sha256": "7b878f324fb7448398e47e7b5e9ab9789d9415c258991a013fd0a2d1d3227cf3",
-      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred."
+      "candidate_git_blob": "6d4e854caf092f1108ac96182c2e46fd495f2f52",
+      "candidate_sha256": "1d15b16c4b0a0b8d15534af625fdf9e1f900e20f73d16969b0d1cbd8d1069a32",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations."
     },
     "scripts/ci/test_cpq1_current_gate.py": {
       "baseline_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
-      "candidate_git_blob": "95812d4377fba4d48d81f8d030e1f9431c641e11",
-      "candidate_sha256": "cca4687a38926f94303e5286f3491166a9bd53934e338407d37aa5bf5e0b45b8",
-      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred."
+      "candidate_git_blob": "5bd0f3bbab115f99fdc8447e4d6977426411eda6",
+      "candidate_sha256": "4af8dda2f147e1c05bce76f2e92c6d384a6ddc8ec1ce338e658b37645ae6fc02",
+      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer."
     },
     "tests/fuzz/Cargo.lock": {
       "baseline_git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
@@ -106,6 +112,36 @@
       "candidate_sha256": "69d38df19663d3ce4e67c2b055d8a8355c2528c99ef62c0e8268beb827ddbd3c",
       "reason": "Original reviewed source395 Apple private socket flag setup; non-Apple atomic flags retained. Ordinary source395 controls do not establish atomic fork/exec exclusion."
     },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs": {
+      "baseline_git_blob": "f1bf1975b35d5f4ee6706c65a7d73ffbf199fb58",
+      "candidate_git_blob": "c172a1054f124dd133106cb473a67fc6fb6a5b0d",
+      "candidate_sha256": "9304486f4bedb98b25e95730708e28593b8b737c28838c38e3c345832f076acd",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/rarest_tests.rs": {
+      "baseline_git_blob": "eead173cd3d562a930982a972802bb8872bd0341",
+      "candidate_git_blob": "b53a7dc0479c88c98cf8960d738b6678fb2ac3a4",
+      "candidate_sha256": "366737c25ef8d273b3a83c44ed343cbff3e7cac2e2d75fe942171b25c08cfd88",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs": {
+      "baseline_git_blob": "7db76c5f46476cc3b0f7d8eeec6a6f5e4b1d94a1",
+      "candidate_git_blob": "050f289ea6d9ec436919df31098fad73541d4c31",
+      "candidate_sha256": "82a78ddfcfeb51b08cdcd07f1718ffa77268d38f7f2ce9741447b2ec6b21a5bb",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs": {
+      "baseline_git_blob": "ee37a45ca055dcbacdc3dffda3c8e95b7aa3d0c9",
+      "candidate_git_blob": "a8f86252799d9b5a9d9a0a92c0050b03ede0c7b4",
+      "candidate_sha256": "114ece6e7539fdb7a3782b04d1484948061787803e86027e79b4877e14608b29",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs": {
+      "baseline_git_blob": "208d6d6030dd0a2314ebae43cb98d2c56da49fb2",
+      "candidate_git_blob": "fae581af82f47c5a66a2ef3c5cecddac4a86fb71",
+      "candidate_sha256": "5da547b91b62a9f103fac9d7a44028ec641cbfbdeac1512ecdb19697f858c454",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
     "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
       "baseline_git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
       "candidate_git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
@@ -114,9 +150,9 @@
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
       "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
-      "candidate_git_blob": "21205e7e21b66ebf2ee06231d070580f5bb1c116",
-      "candidate_sha256": "16f49863b64ace87ae1dc1ec49ce29046f8c2dea26e68160e42915ae2e08954b",
-      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred."
+      "candidate_git_blob": "5cac0e0e46db7bc13c7f1bda3f9ffa0b7cd4b2b1",
+      "candidate_sha256": "0be72bf4bf3acc5bc5f35f52dbb76a6cdacd7355cf3e287c3d223cd2e6d946d0",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging."
     },
     "trillionnium/crates/trnm-protocol/Cargo.toml": {
       "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",

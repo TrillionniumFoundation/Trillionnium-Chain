@@ -27,6 +27,18 @@ on:
       - .github/workflows/pon-pq-system-continuation.yml
       - scripts/ci/cpq1_current_gate.py
       - scripts/ci/test_cpq1_current_gate.py
+      - scripts/ci/cpq1_ci_migration_v3.py
+      - scripts/ci/cpq1_provider_current_gate_v3.py
+      - scripts/ci/run_cpq1_shard_v3.py
+      - scripts/ci/check_cpq1_shards_v3.py
+      - scripts/ci/test_cpq1_shards_v3.py
+      - config/pon/cpq1-orchestration-v3.json
+      - scripts/ci/**
+      - config/**
+      - tests/fuzz/**
+      - scripts/project-preflight.sh
+      - scripts/refresh_distributed_source_inventory.py
+      - rust-toolchain.toml
       - scripts/ci/cpq1_provider_current_gate_v2.py
       - scripts/ci/cpq1_ci_migration_v2.py
       - scripts/ci/test_cpq1_provider_current_gate_v2.py
@@ -432,7 +444,7 @@ jobs:
             bash "$PQ_OUT/run-command.sh" "${test_file%.py}" python3 -m unittest discover -s scripts/ci -p "$test_file" -v
           done
           bash "$PQ_OUT/run-command.sh" provider-current-contract-controls python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v
-          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_provider_current_gate_v2.py --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --expected-commit "$EXPECTED_TESTED"
+          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_provider_current_gate_v3.py --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --expected-commit "$EXPECTED_TESTED"
           bash "$PQ_OUT/run-command.sh" pq-hold python3 scripts/ci/pq_chain_claim_guard.py
           bash "$PQ_OUT/run-command.sh" repository python3 scripts/ci/check_repository.py
           bash "$PQ_OUT/run-command.sh" inventory python3 scripts/refresh_distributed_source_inventory.py --check

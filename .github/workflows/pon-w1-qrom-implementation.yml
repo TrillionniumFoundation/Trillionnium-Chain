@@ -1,20 +1,7 @@
 name: PoN W1 QROM implementation observations
 on:
+  # The V3 owner reads complete Git source domains; no path filter may omit an input.
   pull_request:
-    paths:
-      - formal/pon-nakamoto-v1/**
-      - trillionnium/**
-      - scripts/w1_*.py
-      - scripts/ci/**
-      - scripts/project-preflight.sh
-      - evidence/pon-w1-*/**
-      - config/**
-      - .cargo/**
-      - rust-toolchain.toml
-      - AGENTS.md
-      - PROJECT_ID
-      - PROJECT_BOUNDARY.json
-      - .github/workflows/pon-w1-qrom-implementation.yml
 permissions:
   contents: read
 concurrency:
@@ -683,18 +670,17 @@ jobs:
           retention-days: 30
 
   qrom-current-implementation:
-    name: W1 QROM current V2 (${{ matrix.source }}, x64)
+    name: W1 QROM historical V2 (fixed 948770d, x64)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        source: [head, prospective-merge]
     env:
-      SOURCE_KIND: ${{ matrix.source }}
-      EXPECTED_SOURCE: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
-      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
-      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+      # Preserve the original V2 positive controls at their actual immutable source.
+      # The distinct V3 owner below observes this PR's current source.
+      SOURCE_KIND: head
+      EXPECTED_SOURCE: 948770dc3cc30e242afe8981d6940780ee961784
+      EXPECTED_HEAD: 948770dc3cc30e242afe8981d6940780ee961784
+      EXPECTED_BASE: ""
+      OBSERVATION_SCOPE: fixed-historical-V2-positive-replay-only
     steps:
       - name: Reserve current-source observations
         id: observations
@@ -1175,7 +1161,101 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w1-qrom-current-v2-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/pon-w1-qrom-current-v2-${{ matrix.source }}-x64-${{ github.run_id }}-${{ github.run_attempt }}/
+          name: w1-qrom-historical-v2-fixed-948770d-${{ env.SOURCE_KIND }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pon-w1-qrom-current-v2-${{ env.SOURCE_KIND }}-x64-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 30
+
+  qrom-current-provider-v3:
+    name: W1 QROM current V3 structural (${{ matrix.source }}, x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [head, prospective-merge]
+    env:
+      SOURCE_KIND: ${{ matrix.source }}
+      EXPECTED_SOURCE: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - name: Reserve V3 observations for the actual selected source
+        id: observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          qrom_v3_out="$RUNNER_TEMP/pon-w1-qrom-provider-v3-$SOURCE_KIND-x64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$qrom_v3_out"
+          printf 'W1_QROM_V3_OUT=%s\n' "$qrom_v3_out" >> "$GITHUB_ENV"
+          printf 'V3 structural re-evaluation on the actual selected Git source, with fresh V4 inspection. Original V1 and V2 positive controls run at separate fixed historical sources. No native, quantum, cryptographic, production or consensus qualification transfers.\n' > "$qrom_v3_out/SCOPE.txt"
+          python3 --version > "$qrom_v3_out/python-version.txt" 2>&1
+      - name: Checkout actual current source without persistent credentials
+        id: checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify complete actual source before V3 observations
+        id: source_before
+        if: always() && steps.observations.outcome == 'success' && steps.checkout.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--kind "$SOURCE_KIND" --expected-head "$EXPECTED_HEAD")
+          if test "$SOURCE_KIND" = prospective-merge; then
+            args+=(--expected-base "$EXPECTED_BASE" --expected-merge "$EXPECTED_SOURCE")
+          fi
+          python3 scripts/ci/verify_ci_source.py "${args[@]}" --output "$W1_QROM_V3_OUT/source-before.json" 2>&1 | tee "$W1_QROM_V3_OUT/source-before.log"
+      - name: Audit the actual current project boundary
+        id: preflight
+        if: always() && steps.source_before.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/project-preflight.sh --audit 2>&1 | tee "$W1_QROM_V3_OUT/preflight.log"
+      - name: Execute preserved mathematics and exact new V3 control rosters
+        id: named_tests
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/w1_qrom_provider_ci_v3.py named --repo-root "$GITHUB_WORKSPACE" --out "$W1_QROM_V3_OUT" --expected-source "$EXPECTED_SOURCE" 2>&1 | tee "$W1_QROM_V3_OUT/named-tests.log"
+      - name: Observe the actual current V3 source and fresh complete V4 provider
+        id: implementation
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/w1_qrom_provider_ci_v3.py observe --repo-root "$GITHUB_WORKSPACE" --out "$W1_QROM_V3_OUT" --expected-source "$EXPECTED_SOURCE" 2>&1 | tee "$W1_QROM_V3_OUT/implementation.log"
+      - name: Verify complete actual source after V3 observations
+        id: source_after
+        if: always() && steps.source_before.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--kind "$SOURCE_KIND" --expected-head "$EXPECTED_HEAD")
+          if test "$SOURCE_KIND" = prospective-merge; then
+            args+=(--expected-base "$EXPECTED_BASE" --expected-merge "$EXPECTED_SOURCE")
+          fi
+          python3 scripts/ci/verify_ci_source.py "${args[@]}" --output "$W1_QROM_V3_OUT/source-after.json" 2>&1 | tee "$W1_QROM_V3_OUT/source-after.log"
+      - name: Require every current V3 source and named observation
+        id: status
+        if: always()
+        shell: bash
+        env:
+          W1_QROM_V3_STEP_RESULTS: ${{ toJSON(steps) }}
+        run: |
+          set -euo pipefail
+          qrom_v3_out="$RUNNER_TEMP/pon-w1-qrom-provider-v3-$SOURCE_KIND-x64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$qrom_v3_out"
+          python3 scripts/ci/w1_qrom_provider_ci_v3.py verify --repo-root "$GITHUB_WORKSPACE" --out "$qrom_v3_out" --kind "$SOURCE_KIND" --expected-source "$EXPECTED_SOURCE" --expected-head "$EXPECTED_HEAD" --expected-base "$EXPECTED_BASE" 2>&1 | tee "$qrom_v3_out/provider-ci-status.log"
+      - name: Retain V3 actual source identities and every observation or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w1-qrom-current-provider-v3-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pon-w1-qrom-provider-v3-${{ matrix.source }}-x64-${{ github.run_id }}-${{ github.run_attempt }}/
           if-no-files-found: error
           retention-days: 30

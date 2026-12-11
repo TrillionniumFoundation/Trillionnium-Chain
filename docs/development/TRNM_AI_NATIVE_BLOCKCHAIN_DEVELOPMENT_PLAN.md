@@ -18138,3 +18138,120 @@ owner fence. New source qualification must also retain the existing full-W1,
 joint-consensus, evaluator independence, DA fault-domain, model-quality and
 whole-chain PQ blockers. None of those obligations is closed by this model or
 by repairing the CI source-domain mismatch.
+
+### 2026-12-11 UTC: accepted TCP socket mode and unchanged helper validation (ccee9c v2)
+
+This bounded portability candidate is based on commit
+`0238dcc20039f71b78c34eddfcbc848fd1cf6550`, tree
+`533a79a6d11460dc97c4e8a734c7f5b806103deb`. It is not a whole-chain,
+PoN, provider, or macOS node qualification.
+
+The two production accept paths in
+[serving.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs)
+and [persistent.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs)
+now explicitly select blocking mode after computing the existing absolute
+request/connection deadline. A mode-setting failure takes the existing failure
+and join-all path. Worker caps, cancellation, response-byte accounting,
+connection allowances, and absolute deadlines retain their existing semantics.
+
+One ordinary valid split-request regression in
+[serving/tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs)
+was executed first against unchanged production: 0 passed / 1 failed.
+The identical test file then passed against the two production changes:
+1 passed / 0 failed. The frozen three-file staged tree for those observations
+was `5b523e7cf9c471b1670e22fa810a8d7d67844ad4`.
+Its full serving module result remains 19 passed / 2 failed, and its original
+persistent module result remains 25 passed / 5 failed. These receipts are
+retained, not replaced by later results.
+
+The two raw test-peer helpers in
+[persistent/tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs)
+and [persistent/rarest_tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent/rarest_tests.rs)
+also now explicitly select blocking mode before their existing bounded reads.
+The latter retains its already-computed absolute deadline. Each helper gained
+only one explanatory comment and one mode-setting call; removal of those
+exact additions recovers its original bytes. No assertions, test attributes,
+frame limits, timeouts, retries, byte budgets, or connection budgets changed.
+
+One subsequent full persistent-module execution on the real Mac produced
+30 passed / 0 failed / 0 ignored, with the same 30 test names as the retained
+25/5 run and 965 other tests filtered. The harness reported 0.66 seconds.
+The cargo command wall time was 14.174396915826946 seconds; compiler output
+reported 12.09 seconds. No cargo cache-lock waiting banner was observed.
+These are ordinary test execution timings, not model/network throughput.
+
+The five-code-file staged tree for the new helper observation is
+`ce3f9b2ffd33b9a3248e6afc7b8c8a9466f04294`. The original three source
+files remained byte-for-byte identical during this helper verification.
+Formatting, development and staged preflight, exact path staging, and
+whitespace checks passed. The isolated worktree retained the same 2678
+materialized source paths and 43514 absent historical paths; the separately
+authorized 2706-path shared source was also unchanged by this verification.
+
+The previously observed Mac DA result of 869 passed / 125 failed remains
+part of the evidence. No full DA rerun was performed. The serving DatabaseBusy
+failure and the ordinary capacity-refusal errno 22 failure are not closed by
+the helper changes. Any temporary error-callsite instrumentation is maintained
+outside this five-file candidate and must not enter the commit package.
+Existing Linux-only platform admission checks remain unchanged.
+
+This section is an exact append to the complete development plan at the
+base commit. Its bytes were not present during the native source run; the
+staged tree above identifies the five code files only. The parent integration
+must refresh and verify the explicit reviewed source map and run the required
+current-provider/head/merge CI against the actual resulting commit. No
+provider map, workflow qualification, W1 receipt, or PoN release gate is
+silently promoted by these ordinary portability results.
+
+
+### 2026-12-11 — QROM current-provider V3 structural re-evaluation candidate
+
+The exact 0238 audit found a valid current-V2 source refusal: Cargo.lock is 42,182 bytes versus the old 42,127-byte pin; its global 2 MiB ceiling is unchanged. The actual fixed 948770 baseline and current 0238 source have 156 selected inputs, 152 identical Git identities and four explicit Cargo differences, already present at prior fb77.
+
+A separate V3 candidate preserves original V1/V2 contracts/readers, refusals, proof parameters and false/null qualifications. It requires actual full V4 inspection and actual committed HEAD/tree binding, and supplies a labelled private V3 data view to unchanged local-closure and pure mapping functions. It does not monkeypatch an original reader or transfer an old acceptance.
+
+Twenty-five finite controls passed with all exact registered/started/successful IDs. A copied-source reference run completed the pure mapping and 146-input closure, with original source bytes unchanged. This reference run did not execute the real V3 Git-source gate or a fresh V4 inspector. No native, cryptographic, quantum, theorem, consensus or production qualification is granted. Independent review, actual committed-source validation and explicit Hosted workflow migration remain required. Separate lifetime, root-register and historical-budget failures remain separate blockers.
+
+The V3 revision-2 candidate additionally compares the complete actual baseline/current Git Rust inventories and the original absent-build-input set, so sparse materialization cannot substitute for that committed inventory. Original filesystem checks remain in force.
+
+Independent review added separate actual Git/worktree before-after bindings for all V1/V2 reader/contract orchestration, bounded exact-path SELF reading, complete committed local directory leaf checks and absence of committed build-input ancestors. These guards preserve the 156-input count and all qualification boundaries. Final candidate revision3 has 25 exact finite controls; real committed-source/Hosted integration remains required.
+
+### QROM current provider V3 and explicit historical CI owners
+
+The original V1/V2 QROM readers and mathematical contracts remain unchanged.
+The original V2 refusal on the current 42,182-byte Cargo.lock is retained; the
+old row's exact 42,127-byte pin is not enlarged or relabelled. A separate V3
+structural adapter binds the actual baseline948/current source identities for
+156 selected inputs (152 unchanged and exactly four reviewed Cargo changes),
+the four preserved V1/V2 orchestration files, bounded regular working reads,
+complete committed Rust/build-input metadata and a fresh full V4 inspection.
+Its derived input view only re-evaluates preserved pure mapping functions.
+All native, post-quantum, quantum-work, production and consensus qualifications
+stay false; unresolved theorem obligations and unknown lifetime bounds remain.
+
+Hosted routing preserves original V1 at fixed 0c830e0 and gives all original V2
+77 controls plus both 8/16 supplemental suites an actual fixed948 positive
+replay. Original shell commands and semantic gates remain intact. A distinct
+current V3 head/prospective-merge owner binds its own actual selected commit,
+the unchanged full source guard before/after, all 81 explicitly named current
+controls (48 preserved mathematics +25 adapter +8 CI), every required stage,
+retained source observations and a fresh actual V3/V4 inspection. No path
+filter may omit inputs from this complete source-domain owner. Every report
+keeps scope HOLD and retains failures and source identities.
+
+The candidate's actual finite local controls completed 81/81 on unchanged
+copied source. Actual combined-commit source validation, Hosted execution and
+historical positive replays remain separate evidence requirements until their
+own real terminal artifacts exist. Earlier0238 native results are not evidence
+for a later combined commit. Current V3 must not be generalized to separate
+QROM lifetime closure or PQ root-register contracts without a separate review.
+
+## CPQ V3 explicit current orchestration and cumulative CI budget closure
+
+The exact0238 CPQ Linux x86_64 and aarch64 jobs retained 18 successful main commands each, one compiling/incomplete all-features node-history command, and two unstarted format/strict-Clippy commands before their 40-minute cancellation. These original outcomes remain unchanged.
+
+Add a separate V3 current orchestration owner with five shards on both original Linux runners. Preserve every original logical label once per architecture and all native/graph/quality argv; explicitly migrate only the current source-integrity entry from V2 to V3. Keep original V2 gate/helper/profile and 13 controls unchanged. Change only the migration-helper import in the original 8- and 10-control consumers, preserving all IDs and historical literal assertions. Retain OpenSSL 3.5.9 preparation; provider maintenance remains a separate blocker.
+
+Keep each native job's original 40-minute cap, Cargo build jobs 2 and one Rust test thread. Explicitly record the total native-matrix cap change from 80 to 400 runner-minutes, plus one 10-minute aggregate reader. Require ten current artifact owners, all 42 original main records, complete source-bound logs, each shard's own provider preparation, exact named controls and whole-source before/after checks. Missing, running, cancelled or incomplete records remain unaccepted.
+
+Finite metadata controls and reads of retained0238 logs do not constitute actual V3 Git/V4/Hosted or native execution. Close the current scheduling blocker only after the final exact source map, real gates and full new matrix/aggregate complete. Do not transfer historical native success or grant PoN/PQ/production qualification from a CI schema.
