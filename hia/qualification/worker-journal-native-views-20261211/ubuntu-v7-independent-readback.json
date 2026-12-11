@@ -1,0 +1,17 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 303832424,
+    "sha256": "deaba148000c311e4b2c34d1f98c53d9ff2a2408ebc576d2611b715c0a617328"
+  },
+  "campaign_status": "FAIL",
+  "hardlink_members": 212600,
+  "independent_process": true,
+  "manifest_sha256": "37f1c10856957b4dd05c018684d706718bbda91f94ef4a5d67f38aeba17ddfc1",
+  "members": 299886,
+  "seconds": 21.583191806916147,
+  "status": "PASS",
+  "unique_regular_payloads": 23706,
+  "xz_integrity_test_passed": true
+}

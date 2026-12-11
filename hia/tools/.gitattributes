@@ -1,0 +1,3 @@
+# Preserve the exact qualified generator sources, including their final blank lines.
+generate_worker_journal_ack_set.py whitespace=-blank-at-eof
+generate_worker_journal_ingress_pack.py whitespace=-blank-at-eof

@@ -1842,6 +1842,13 @@ jobs:
           HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-snapshot-digest
           HIA_WORKER_JOURNAL_REPLACE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-replace
           HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-lines-plan
+          HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-encode
+          HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-encode
+          HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-submission-decode
+          TRNM_JOURNAL_TYPED_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-typed-read
+          HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-pack
+          HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-set
+          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"

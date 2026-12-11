@@ -1,3 +1,28 @@
+## 2026-12-11 — 完整日志序列化、typed read 与 Ack 集合
+
+第三批已按真实提交 e0a9ffc2090f96af0496e0bc2dafaf02c228fce9 正常快进发布；
+其 Ubuntu 24.04 完整 general-worker 172 项通过，仍为原 1200 秒预算。
+第四批沿用这份源基线，增加 AckRecord 序列化、WorkerEvent／ProgressRecord／
+SubmissionRecord 三种日志序列化、完整 SubmissionRecord 解析、完整 Ack／ingress
+typed-read 平台 owner、ingress 视图打包，以及 accepted task 集合和 membership。
+
+业务过滤、排序、查询、字段解析和序列化均由真正 HIA 执行。typed read 复用实际
+raw-reader、HIA 行跨度计划和完整解码对象，保留文件准入先于 typed decode 的原次序，
+返回包含所有字段的只读拥有视图。系统调用、分配与六标量 ABI 调用保持明确的
+审阅平台 ISA 边界；不把构造器当作已经消除该边界的证明。
+
+六个独立模块共有 31 个实际测试方法；还保留进程控制器的五项覆盖／receipt 测试。
+完整 integrated-source 运行使用同一 general-worker 分区内两路独立进程调度完整模块，
+记录全部 selected IDs、实际 start／finish、每次 NativeModule build／call 和原始实现
+对照。完整嵌套 receipt 与日志进入原 always-retained 观察目录。既有 37 外部分组、
+1200 秒总预算、所有原测试和源完整性门保持不变；不靠加时或省略测试过门。
+
+本次 admission 只登记已独立验收的源和即将执行的集成候选；第四批仍须新的完整
+冻结源运行。独立 lane PASS 不冒充本批集成 PASS。登记数为 552 kernels／177
+foundations／968 HIA，26 个原包保留、0 退役，九项全项目门继续 OPEN。snapshot
+digest 的后续组合、独立 loader 历史门、allocator／unwind、跨目标与 Worker／Node
+激活仍各按实际证据推进。本文件继续是唯一开发计划。
+
 ## 2026-12-11 — 完整记录解析、编码与日志事务组合
 
 本批继续把 Worker 日志路径中的业务语义改写为真正 HIA：WorkerState、完整 AckRecord、

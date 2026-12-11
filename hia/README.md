@@ -1,5 +1,36 @@
 # HIA native implementation
 
+## Complete Worker journal serialization and typed reads, 2026-12-11
+
+Six new genuine HIA kernels complete AckRecord serialization, the three
+WorkerEvent/ProgressRecord/SubmissionRecord serializers, SubmissionRecord
+decoding, ingress view packing, and accepted-task set/membership operations.
+The complete typed-read platform owner composes the admitted raw reader with
+the genuine line planner and Ack/ingress decoders; it returns all fields in
+immutable owned views. Explicit OS, allocation and ABI sequencing remains the
+reviewed platform boundary. Original Rust packages and prior failures remain.
+
+The qualified isolated handoffs add 31 actual test methods. Their source,
+original/native comparisons, capacities and public C/C++ observations remain
+separate from the next complete integrated-source campaign. The process
+controller adds five coverage/receipt controls and schedules complete modules
+in two independent processes, retaining every selected test and native call.
+Its nested logs and receipts remain inside the existing observation artifact.
+
+Inventory: 552 kernels, 177 foundations, 968 HIA sources. The external 37 CI
+groups and the 1200-second general-worker limit are unchanged. No test, source
+identity check or existing evidence path is removed. All 26 original packages
+remain, zero retirements are accepted, and all nine whole-project gates stay
+open. The exact frozen fourth candidate still requires its own full campaign;
+isolated component results do not substitute for that integration result.
+
+See the [typed-read public contract](platform/worker_journal_typed_read/README.md),
+[Ack serialization](platform/worker_journal_ack_encode/README.md),
+[three log serializers](platform/worker_journal_log_encode/README.md),
+[Submission decoding](platform/worker_journal_submission_decode/README.md),
+[ingress packing](src/worker_agent/journal_ingress_pack.md), and
+[accepted-task projection](src/worker_agent/journal_ack_set.md).
+
 ## Complete typed journal components, 2026-12-11
 
 The WorkerState, AckRecord and complete MessageIngressRecord parsers now have

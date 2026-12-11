@@ -1,0 +1,38 @@
+{
+  "controller_contract_path": "hia/tools/WORKER_SUITE_PROCESSES.md",
+  "explicit_paths_for_new_business_contracts": [
+    "hia/platform/worker_journal_ack_encode/abi.md",
+    "hia/platform/worker_journal_log_encode/abi.md",
+    "hia/platform/worker_journal_submission_decode/abi.md",
+    "hia/src/worker_agent/journal_ingress_pack.md",
+    "hia/src/worker_agent/journal_ack_set.md"
+  ],
+  "glob_captured_new_headers": [
+    "hia/platform/worker_journal_ack_encode/worker_journal_ack_encode.h",
+    "hia/platform/worker_journal_log_encode/worker_journal_log_encode.h",
+    "hia/platform/worker_journal_submission_decode/worker_journal_submission_decode.h",
+    "hia/platform/worker_journal_typed_read/worker_journal_typed_read.h"
+  ],
+  "new_declared_owner_sources": [
+    "hia/platform/worker_journal_typed_read/README.md",
+    "hia/platform/worker_journal_typed_read/abi.json",
+    "hia/platform/worker_journal_typed_read/adapter_linux_x64.S",
+    "hia/platform/worker_journal_typed_read/authoring/generate_emitter.py",
+    "hia/platform/worker_journal_typed_read/build.py",
+    "hia/platform/worker_journal_typed_read/caller.c",
+    "hia/platform/worker_journal_typed_read/contract.py",
+    "hia/platform/worker_journal_typed_read/emitter.hepta",
+    "hia/platform/worker_journal_typed_read/fixtures.py",
+    "hia/platform/worker_journal_typed_read/normal_linux_x64.inc",
+    "hia/platform/worker_journal_typed_read/observe.py",
+    "hia/platform/worker_journal_typed_read/original.py",
+    "hia/platform/worker_journal_typed_read/owned.map",
+    "hia/platform/worker_journal_typed_read/owner_sections.ld",
+    "hia/platform/worker_journal_typed_read/qualify.py",
+    "hia/platform/worker_journal_typed_read/rust_reference.rs",
+    "hia/platform/worker_journal_typed_read/verification.py",
+    "hia/platform/worker_journal_typed_read/worker_journal_typed_read.h"
+  ],
+  "owner": "/root",
+  "qualify_py_modified_here": false
+}

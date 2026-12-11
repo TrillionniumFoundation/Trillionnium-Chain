@@ -6208,6 +6208,66 @@
       "tests": [
         "hia/tests/test_worker_journal_lines_plan.py"
       ]
+    },
+    {
+      "id": "worker-agent/journal-ack-record-encode",
+      "node_integration_complete": false,
+      "scope": "Complete genuine HIA AckRecord serialization from WJACKR01, preserving all seven fields, full u128 timestamp and u64 task ID, exact string escaping, option distinctions and declaration order. Actual Direct/Selfhost and locked original comparisons include successful JSON above the journal byte cap, with no premature append-stage refusal. Clock acquisition, record construction, durable append, independent loader and whole-worker retirement remain separate.",
+      "source": "hia/src/worker_agent/journal_ack_record_encode.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_ack_encode.py"
+      ]
+    },
+    {
+      "id": "worker-agent/journal-log-record-encode",
+      "node_integration_complete": false,
+      "scope": "Complete genuine HIA WorkerEvent, ProgressRecord and SubmissionRecord serialization from WJLOGR01, preserving all original fields, full integers, signed return codes, optional nonce and exact Serde escaping. Only explicitly selected genuine HIA byte/numeric helpers are composed. Clock/template construction, private-journal I/O, durable append and whole-worker retirement remain separate.",
+      "source": "hia/src/worker_agent/journal_log_record_encode.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_log_encode.py"
+      ]
+    },
+    {
+      "id": "worker-agent/journal-submission-record-decode",
+      "node_integration_complete": false,
+      "scope": "Complete genuine HIA SubmissionRecord derive parsing for the original automatic-submission callsite, preserving map/sequence, option, full u128/u64, unknown-value and diagnostic behavior. The same live WJLOGR01 result enters the freshly built genuine log serializer. No early journal cap, host parser or DTO repacking is used. Private journal I/O, replay/commitment checks, outer context and Worker activation remain separate.",
+      "source": "hia/src/worker_agent/journal_submission_record_decode.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_submission_decode.py"
+      ]
+    },
+    {
+      "id": "worker-agent/journal-ingress-pack",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA complete packing of a successful typed-read ingress view into WJINGE01 for the existing JSONL encoder. Validates and measures the owner envelope, preserves every typed field and record order, and admits typed wire above 64 MiB when raw input is within the original limit. The later encoder owns final JSONL capacity. This kernel performs no file acquisition, record parsing, clock or digest operation.",
+      "source": "hia/src/worker_agent/journal_ingress_pack.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_ingress_pack.py"
+      ]
+    },
+    {
+      "id": "worker-agent/journal-ack-set",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA accepted-task projection from complete Ack typed-read views: exact accepted status, full u64 IDs, unsigned heapsort and deduplication, bounded 100000-record domain and atomic capacity admission. The deterministic private sorted set does not claim HashSet iteration-order equivalence. Original filtering functions are retained unchanged in the observer; preceding filesystem read and Worker activation remain separate.",
+      "source": "hia/src/worker_agent/journal_ack_set.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_ack_set.py"
+      ]
+    },
+    {
+      "id": "worker-agent/journal-ack-contains",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA membership over the complete validated private WJACKS01 sorted set, using full unsigned u64 binary search while preserving the borrowed query and result suffix. Original is_task_acked results and the actual HIA producer are compared. No runtime host set service, filesystem owner, independent-loader closure or whole-worker retirement is claimed.",
+      "source": "hia/src/worker_agent/journal_ack_contains.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_ack_set.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6319,7 +6379,13 @@
         "worker-agent/journal-append-policy",
         "worker-agent/journal-ingress-encode",
         "worker-agent/journal-snapshot-digest",
-        "worker-agent/journal-lines-plan"
+        "worker-agent/journal-lines-plan",
+        "worker-agent/journal-ack-record-encode",
+        "worker-agent/journal-log-record-encode",
+        "worker-agent/journal-submission-record-decode",
+        "worker-agent/journal-ingress-pack",
+        "worker-agent/journal-ack-set",
+        "worker-agent/journal-ack-contains"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",
@@ -9795,6 +9861,28 @@
         "hia/platform/worker_journal_replace/original.py",
         "hia/platform/worker_journal_replace/rust_reference.rs",
         "hia/tests/test_worker_journal_replace.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-typed-read",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete Linux x86-64 read<AckRecord> and read<MessageIngressRecord> owner composes the exact admitted raw reader, genuine HIA line planner and full record decoders in original admission and line order. Publishes complete immutable owned views, including optional and nested fields, with original error context and independently observed C/C++ lifetimes. Allocation, six-scalar ABI calls and OS ownership sequencing remain reviewed emitted ISA. Snapshot digest ordering, allocator/unwind, other targets, historical loader holds, Worker/Node activation and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_journal_typed_read/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_typed_read/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_typed_read/build.py",
+        "hia/platform/worker_journal_typed_read/caller.c",
+        "hia/platform/worker_journal_typed_read/contract.py",
+        "hia/platform/worker_journal_typed_read/fixtures.py",
+        "hia/platform/worker_journal_typed_read/observe.py",
+        "hia/platform/worker_journal_typed_read/original.py",
+        "hia/platform/worker_journal_typed_read/qualify.py",
+        "hia/platform/worker_journal_typed_read/rust_reference.rs",
+        "hia/platform/worker_journal_typed_read/verification.py",
+        "hia/tests/test_worker_journal_typed_read.py"
       ]
     }
   ],

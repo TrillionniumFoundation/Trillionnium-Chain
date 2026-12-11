@@ -113,6 +113,14 @@ def sources():
               ROOT / "hia/src/types/RELAY_AUTH_PREFLIGHT.md",
               ROOT / "hia/src/state/INTEGER_FACTOR_BINDING.md",
               ROOT / "hia/src/types/RELAY_AUTH_HISTORY.md"]
+    paths += [ROOT / "hia/tools/WORKER_SUITE_PROCESSES.md"]
+    paths += [
+        ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
+        ROOT / "hia/platform/worker_journal_log_encode/abi.md",
+        ROOT / "hia/platform/worker_journal_submission_decode/abi.md",
+        ROOT / "hia/src/worker_agent/journal_ingress_pack.md",
+        ROOT / "hia/src/worker_agent/journal_ack_set.md",
+    ]
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
@@ -814,33 +822,8 @@ def linked_build_record(module, source_inputs):
     return value
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--require-rust-oracle", action="store_true")
-    parser.add_argument("--shard", choices=(*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS,
-                                          *PQ_ROTATION_RECEIVERS, SNAPSHOT_SHARD, "all"), default="all")
-    parser.add_argument("--partition-plan", choices=PLANS)
-    args = parser.parse_args()
-    if sys.flags.optimize or os.environ.get("PYTHONOPTIMIZE") not in (None, "", "0"):
-        parser.error("Native component qualification refuses optimized Python")
-    if args.output.exists() or args.output.is_symlink():
-        parser.error("Observation output must be a new file")
-    oracle_names = rust_oracle_names(args.shard)
-    missing = [key for key in oracle_names if not os.environ.get(key)]
-    if args.require_rust_oracle and missing:
-        parser.error("The independent Rust oracles are required: " + ", ".join(missing))
-    pinned_oracles = pinned_rust_oracles(args.shard)
-    oracles_before = oracle_snapshot(args.shard)
-    oracle_before_records = oracle_records(oracles_before)
-    if args.require_rust_oracle and set(oracles_before) != set(oracle_names):
-        parser.error("Original Rust oracle roster changed before execution")
-    actual_lineage = lineage()
-    head_before = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    if actual_lineage is not None and actual_lineage["git_head"] != head_before:
-        parser.error("Actual component checkout differs from CI lineage")
-    plan = source_bound_plan(ROOT, args.partition_plan)
-    before = sources()
+def observe_suite(before, action):
+    """Observe actual builds and calls, including test-import work."""
     from hia.tests.native_support import NativeModule
     from hia.tools import toolchain
     builds, calls = [], Counter()
@@ -894,16 +877,65 @@ def main():
 
     NativeModule.__init__, NativeModule.call_many = record_init, record_many
     toolchain.build_native = record_build
-    started = time.monotonic()
     try:
-        suite = unittest.defaultTestLoader.discover(str(ROOT / "hia/tests"),
-                                                   pattern="test_*.py", top_level_dir=str(ROOT))
-        suite, partition = select_suite(suite, args.shard, plan)
-        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=2,
-                                         resultclass=ObservedResult).run(suite)
+        toolchain.pinned_toolchain()
+        result = action()
     finally:
         NativeModule.__init__, NativeModule.call_many = original_init, original_many
         toolchain.build_native = original_build
+    return result, builds, calls, linked_builds
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--require-rust-oracle", action="store_true")
+    parser.add_argument("--shard", choices=(*SPLIT_GROUPS, *SQLITE_COLD_NODE_SHARDS,
+                                          *PQ_ROTATION_RECEIVERS, SNAPSHOT_SHARD, "all"), default="all")
+    parser.add_argument("--partition-plan", choices=PLANS)
+    args = parser.parse_args()
+    if sys.flags.optimize or os.environ.get("PYTHONOPTIMIZE") not in (None, "", "0"):
+        parser.error("Native component qualification refuses optimized Python")
+    if args.output.exists() or args.output.is_symlink():
+        parser.error("Observation output must be a new file")
+    oracle_names = rust_oracle_names(args.shard)
+    missing = [key for key in oracle_names if not os.environ.get(key)]
+    if args.require_rust_oracle and missing:
+        parser.error("The independent Rust oracles are required: " + ", ".join(missing))
+    pinned_oracles = pinned_rust_oracles(args.shard)
+    oracles_before = oracle_snapshot(args.shard)
+    oracle_before_records = oracle_records(oracles_before)
+    if args.require_rust_oracle and set(oracles_before) != set(oracle_names):
+        parser.error("Original Rust oracle roster changed before execution")
+    actual_lineage = lineage()
+    head_before = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if actual_lineage is not None and actual_lineage["git_head"] != head_before:
+        parser.error("Actual component checkout differs from CI lineage")
+    plan = source_bound_plan(ROOT, args.partition_plan)
+    before = sources()
+    started = time.monotonic()
+
+    def execute():
+        suite = unittest.defaultTestLoader.discover(str(ROOT / "hia/tests"),
+                                                   pattern="test_*.py", top_level_dir=str(ROOT))
+        suite, selected_partition = select_suite(suite, args.shard, plan)
+        if args.shard == "general-worker":
+            from hia.tools.worker_suite import run_parallel_suite
+            child_observation = run_parallel_suite(suite, before, head_before,
+                args.output.parent / (args.output.stem + "-worker-processes"))
+            return child_observation[0], selected_partition, child_observation
+        observed = unittest.TextTestRunner(stream=sys.stderr, verbosity=2,
+                                           resultclass=ObservedResult).run(suite)
+        return observed, selected_partition, None
+
+    observed, builds, calls, linked_builds = observe_suite(before, execute)
+    result, partition, children = observed
+    process_observation = None
+    if children is not None:
+        _, child_builds, child_calls, child_linked, process_observation = children
+        builds.extend(child_builds)
+        calls.update(child_calls)
+        linked_builds.update(child_linked)
     after = sources()
     head_after = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     stable = before == after and head_before == head_after
@@ -935,6 +967,7 @@ def main():
         "source_commit_observed": head_before,
         "lineage": actual_lineage,
         "test_partition": partition,
+        "worker_processes": process_observation,
         "independent_rust_oracles_required": args.require_rust_oracle,
         "working_tree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True)),
         "source_inputs": before, "source_set_sha256": digest(json.dumps(before, sort_keys=True, separators=(",", ":")).encode()),

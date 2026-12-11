@@ -1,0 +1,44 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "archive": {
+    "bytes": 303832424,
+    "sha256": "deaba148000c311e4b2c34d1f98c53d9ff2a2408ebc576d2611b715c0a617328"
+  },
+  "campaign_status": "FAIL",
+  "declared_sources": 4774,
+  "excluded_live_fixtures": 4,
+  "failed_sources_preserved": true,
+  "global_sources": 4769,
+  "members": 299886,
+  "packaging_staging": "/home/qq/trnm-chain-c70609a5/fourth-batch-v7-failed-evidence-staging-v1",
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v7-failed-complete-evidence.tar.xz.part-00",
+      "sha256": "d54f2aa9d15ced47e02b2e63a286cb943b337cb143b39a878bfb05d27c2e7e33"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v7-failed-complete-evidence.tar.xz.part-01",
+      "sha256": "e700aee2f4deaa760205b9875a7e343d12750e6efdace3b8c97604102e0f621f"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v7-failed-complete-evidence.tar.xz.part-02",
+      "sha256": "ad1656cb60e06d7b0ec257c4ea6adaa54f0bf2ff874fd6094c008d434974fc15"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v7-failed-complete-evidence.tar.xz.part-03",
+      "sha256": "c4520609d60a30122dd7b07617f2e02af4c275eae5d7fe3cdf51aedf927ed046"
+    },
+    {
+      "bytes": 35396968,
+      "path": "fourth-batch-ubuntu-v7-failed-complete-evidence.tar.xz.part-04",
+      "sha256": "8af6331b37463168c796389c99e2554e38c8491975281405bf54d7d826ce0aab"
+    }
+  ],
+  "shared_production_sources_modified": false,
+  "source_staging": "/home/qq/trnm-chain-c70609a5/fourth-batch-v7-failed-source-snapshot-v1",
+  "status": "PACKAGED_PENDING_SEPARATE_READBACK"
+}

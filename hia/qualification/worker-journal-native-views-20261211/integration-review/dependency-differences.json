@@ -1,0 +1,62 @@
+[
+  {
+    "candidate": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "component": "journal-ack-encode-handoff-v1",
+    "path": "hia/platform/worker_journal_write/contract.py",
+    "qualified": {
+      "bytes": 9941,
+      "sha256": "8a8dd58d6c5f4764b5cc499fc8f3f50ac1244420a9cfffb98a2098e13ef35fba"
+    }
+  },
+  {
+    "candidate": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "component": "journal-log-encode-handoff-v1",
+    "path": "hia/platform/worker_journal_write/contract.py",
+    "qualified": {
+      "bytes": 9941,
+      "sha256": "8a8dd58d6c5f4764b5cc499fc8f3f50ac1244420a9cfffb98a2098e13ef35fba"
+    }
+  },
+  {
+    "candidate": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "component": "journal-submission-decode-handoff-v1",
+    "path": "hia/platform/worker_journal_write/contract.py",
+    "qualified": {
+      "bytes": 9941,
+      "sha256": "8a8dd58d6c5f4764b5cc499fc8f3f50ac1244420a9cfffb98a2098e13ef35fba"
+    }
+  },
+  {
+    "candidate": {
+      "bytes": 5127,
+      "sha256": "def7782238b7298332dbf10623aaefddc96253fa9fd5501bf3ddc6ec2ea8df7e"
+    },
+    "component": "journal-typed-read-handoff-v1",
+    "path": "hia/platform/worker_journal_next_task/authoring/generate_emitter.py",
+    "qualified": {
+      "bytes": 5148,
+      "sha256": "da8b4fb047723386c4acc0e7cefe80bf3b44a696b6243ee9e61020a0d7520ece"
+    }
+  },
+  {
+    "candidate": {
+      "bytes": 12834,
+      "sha256": "58030d9e8f807f0779d32cee446605bd1fd13e3225b31f648a8a4d0c2dee6afd"
+    },
+    "component": "journal-typed-read-handoff-v1",
+    "path": "hia/platform/worker_journal_next_task/contract.py",
+    "qualified": {
+      "bytes": 11494,
+      "sha256": "5a7384673ebe2d319ea461990968828ba7e5a0b5ef72a8ce1834c454ff1cf795"
+    }
+  }
+]

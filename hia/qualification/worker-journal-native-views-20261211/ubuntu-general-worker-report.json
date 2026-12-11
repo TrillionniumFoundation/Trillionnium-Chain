@@ -1,0 +1,118 @@
+{
+  "campaign_budget_seconds": 1200,
+  "compiler_bootstrap_reexecuted": false,
+  "current_host_glibc243_parity_claimed": false,
+  "declared_source_count": 4774,
+  "declared_sources_unchanged": true,
+  "elapsed_seconds": 813.5620764861815,
+  "existing_pinned_compiler_used": true,
+  "failure": null,
+  "head_after": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "head_before": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "hosted_ci_executed": false,
+  "qualification_status": "PASS",
+  "runtime": {
+    "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+    "libc": "glibc 2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "uid": 1000
+  },
+  "schema": "trnm.current-general-worker.runtime-profile.v1",
+  "source_count": 4769,
+  "source_unchanged": true,
+  "stages": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.16736167715862393,
+      "exit_code": 0,
+      "name": "preflight",
+      "remaining_seconds": 1195.6983461519703,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,os; from pathlib import Path; from hia.tools.ml_dsa_original import check_environment; print(json.dumps(check_environment(Path.cwd(),dict(os.environ)),sort_keys=True))"
+      ],
+      "elapsed_seconds": 0.2141920649446547,
+      "exit_code": 0,
+      "name": "environment-admission",
+      "remaining_seconds": 1195.530372983776,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 94,
+        "sha256": "222b0f23c508fa1aa16d3f2fd861a3451c767cae7ba967addb66a737ff2af9fe"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/ci/build_original_rust_component_policies.sh"
+      ],
+      "elapsed_seconds": 23.560068217106164,
+      "exit_code": 0,
+      "name": "original-policies",
+      "remaining_seconds": 1195.315592227038,
+      "stderr": {
+        "bytes": 3266,
+        "sha256": "ae456795b80e96f432c3f12a9b66cd16c7b52fdccc242bc220648608169c8fce"
+      },
+      "stdout": {
+        "bytes": 97899,
+        "sha256": "50705da6d3a3e85015b53231b219683a3849e8ae416a7a7e4ace0a8bc9a60795"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/qualify.py",
+        "--require-rust-oracle",
+        "--shard",
+        "general-worker",
+        "--output",
+        "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v8/qualification.json"
+      ],
+      "elapsed_seconds": 784.1372111993842,
+      "exit_code": 0,
+      "name": "general-worker",
+      "remaining_seconds": 1171.7545174350962,
+      "stderr": {
+        "bytes": 5765,
+        "sha256": "d81a74ab5f0351c9f270aa8f1a8c09e7a099c71c38c4fcaae883195eb7f9e19a"
+      },
+      "stdout": {
+        "bytes": 228,
+        "sha256": "29dd2a1ad9e3a6b62a4eda883219ba736bfb4a495614fc827c1860ed094b9954"
+      },
+      "timed_out": false
+    }
+  ],
+  "status": "PASS",
+  "tests": {
+    "errors": [],
+    "failures": [],
+    "run": 208,
+    "skipped": []
+  },
+  "whole_chain_native": false
+}

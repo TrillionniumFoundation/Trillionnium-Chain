@@ -1,0 +1,39 @@
+{
+  "all_failed_attempts_retained": true,
+  "excluded": [],
+  "formal_v1_effective_status": "FAIL",
+  "handoff": {
+    "bytes": 12661,
+    "sha256": "07099cf614a5353aa58f838be5768a71b8782566125d3edc0ff96a7b876dbfbd"
+  },
+  "hardlink_members": 830,
+  "manifest": {
+    "bytes": 2523,
+    "sha256": "c75553fc6bdfc16ed57cba09be5e9ae1db549db52457c813a01c07c170fe996a"
+  },
+  "members": 1982,
+  "parts": [
+    {
+      "bytes": 50006672,
+      "path": "worker-submission-decode-complete-v1.tar.xz.part-00",
+      "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4"
+    }
+  ],
+  "qualified_source_files": 85,
+  "regular_bytes": 543748249,
+  "rust_retired": false,
+  "schema": "trnm.complete-submission-record-decode-evidence-readback.v1",
+  "second_independent_readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 830,
+    "members": 1982,
+    "unique_regular_payloads": 704,
+    "xz_integrity_test_passed": true
+  },
+  "sources_unchanged": true,
+  "status": "PASS",
+  "unique_regular_payloads": 704,
+  "unobserved_launches": [],
+  "whole_worker_native": false
+}

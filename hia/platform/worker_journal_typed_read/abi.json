@@ -1,0 +1,119 @@
+{
+  "blob": {
+    "ack_packet": "complete WJACKR01 header and UTF-8 arena",
+    "byte_limit": 67108864,
+    "decoder_header_bytes": 256,
+    "encoded_length_bound": "raw_length + 2048",
+    "end": "last encoded byte; 160 bytes when empty",
+    "endianness": "little",
+    "header_bytes": 160,
+    "immutable_until_release": true,
+    "index_offset": 160,
+    "index_stride": 40,
+    "index_words": [
+      "physical_line_1based",
+      "raw_offset",
+      "raw_length",
+      "encoded_offset",
+      "encoded_length"
+    ],
+    "ingress_packet": "complete WJINGD01 header and its WJINGE01 count-one wire",
+    "magic": "WJTRD01\u0000",
+    "next_record_offset": "align8(previous encoded end)",
+    "padding": "zero bytes only",
+    "payload_offset": "160 + 40 * record_count",
+    "read_only": true,
+    "record_alignment": 8,
+    "record_limit": 100000,
+    "standalone_blob_is_ownership_proof": false,
+    "word_bytes": 8,
+    "words": [
+      "magic",
+      "blob_bytes",
+      "kind",
+      "record_count",
+      "raw_bytes",
+      "physical_lines",
+      "index_offset",
+      "index_stride",
+      "payload_offset",
+      "decoder_header_bytes",
+      "byte_limit",
+      "record_limit",
+      "read_only",
+      "allocation_bytes",
+      "read_calls",
+      "metadata_length",
+      "missing_path",
+      "reserved0",
+      "reserved1",
+      "reserved2"
+    ]
+  },
+  "error": {
+    "bytes": 320,
+    "context": "The unchanged caller raw path plus physical line; inner JSON position retained in full decoder header.",
+    "decoder_header_bytes": 256,
+    "decoder_header_offset": 64,
+    "initial_abi_refusal": "all outputs unchanged",
+    "outer_words": [
+      "magic",
+      "kind",
+      "phase",
+      "physical_line_1based",
+      "raw_offset",
+      "raw_length",
+      "utf8_valid_up_to",
+      "utf8_error_len"
+    ],
+    "owner_output_on_refusal": "unchanged",
+    "phases": {
+      "private_invariant": 3,
+      "reader": 1,
+      "success": 0,
+      "typed_decoder": 2
+    }
+  },
+  "error_magic": "WJTRER1\\0",
+  "functions": [
+    "trnm_worker_journal_typed_read_ack_v1",
+    "trnm_worker_journal_typed_read_ingress_v1",
+    "trnm_worker_journal_typed_read_view_v1",
+    "trnm_worker_journal_typed_read_snapshot_v1",
+    "trnm_worker_journal_typed_read_record_v1",
+    "trnm_worker_journal_typed_read_release_v1"
+  ],
+  "historical_loader_hold_resolved": false,
+  "kinds": {
+    "AckRecord": 1,
+    "MessageIngressRecord": 2
+  },
+  "order": [
+    "complete qualified read_raw",
+    "complete genuine HIA line plan",
+    "typed decoder in physical order",
+    "optional future snapshot digest stage",
+    "release private intermediates",
+    "protect and publish typed owner"
+  ],
+  "platform": "GNU/Linux x86-64 SysV",
+  "production_activation": false,
+  "release": "exclusive; successful release invalidates views, refused munmap preserves owner for retry",
+  "schema": "trnm.worker-journal-typed-read-owned-abi.v1",
+  "spans": "valid, live and disjoint; writable outputs cannot overlap owner, inputs or one another",
+  "statuses": {
+    "allocation_category": 5,
+    "private_category": 4,
+    "private_reasons": {
+      "component_invariant": 4,
+      "invalid_arguments": 1,
+      "invalid_owner": 2,
+      "out_of_range": 3
+    },
+    "reader_categories": "1..6 unchanged",
+    "success": 0,
+    "typed_category": 9,
+    "typed_reason": "genuine decoder function status"
+  },
+  "whole_worker_native": false
+}

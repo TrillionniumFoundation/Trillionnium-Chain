@@ -1,0 +1,935 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_log_record_encode_v1
+fn f0(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:usize = buffer.len(v2)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":128}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 admit(v0,v1,v2) short_scratch(v0,v1,v2)
+block short_scratch(v7:readbuf,v8:mutbuf,v9:mutbuf)
+  v10:u64 = const() {"value":100}
+  v11:u32 = int.cast(v10) {"mode":"wrap"}
+  ret(v11)
+block admit(v12:readbuf,v13:mutbuf,v14:mutbuf)
+  v15:u64 = call(v12,v13,v14) {"function":"jl_admit"}
+  v16:u64 = const() {"value":1}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 measure(v12,v13,v14) bad_frame(v12,v13,v14)
+block bad_frame(v18:readbuf,v19:mutbuf,v20:mutbuf)
+  v21:u64 = const() {"value":102}
+  v22:u32 = int.cast(v21) {"mode":"wrap"}
+  ret(v22)
+block measure(v23:readbuf,v24:mutbuf,v25:mutbuf)
+  v26:u64 = const() {"value":0}
+  v27:u64 = const() {"value":16}
+  v28:u64 = call(v25,v26,v27) {"function":"ja_mput"}
+  v29:u64 = const() {"value":8}
+  v30:u64 = const() {"value":0}
+  v31:u64 = call(v25,v29,v30) {"function":"ja_mput"}
+  v32:u64 = const() {"value":16}
+  v33:u64 = const() {"value":0}
+  v34:u64 = call(v25,v32,v33) {"function":"ja_mput"}
+  v35:u64 = call(v23,v24,v25) {"function":"jl_record"}
+  v36:u64 = const() {"value":16}
+  v37:u64 = call(v25,v36) {"function":"ja_mget"}
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  branch v39 capacity(v23,v24,v25) overflow(v23,v24,v25)
+block overflow(v40:readbuf,v41:mutbuf,v42:mutbuf)
+  v43:u64 = const() {"value":103}
+  v44:u32 = int.cast(v43) {"mode":"wrap"}
+  ret(v44)
+block capacity(v45:readbuf,v46:mutbuf,v47:mutbuf)
+  v48:u64 = const() {"value":0}
+  v49:u64 = call(v47,v48) {"function":"ja_mget"}
+  v50:usize = buffer.len(v46)
+  v51:u64 = int.cast(v50) {"mode":"wrap"}
+  v52:bool = compare.ge(v51,v49)
+  branch v52 emit(v45,v46,v47,v49) short_output(v45,v46,v47)
+block short_output(v53:readbuf,v54:mutbuf,v55:mutbuf)
+  v56:u64 = const() {"value":101}
+  v57:u32 = int.cast(v56) {"mode":"wrap"}
+  ret(v57)
+block emit(v58:readbuf,v59:mutbuf,v60:mutbuf,v61:u64)
+  v62:u64 = const() {"value":0}
+  v63:u64 = const() {"value":3544414576874113623}
+  v64:u64 = call(v59,v62,v63) {"function":"ja_mput"}
+  v65:u64 = const() {"value":8}
+  v66:u64 = const() {"value":16}
+  v67:u64 = int.sub.wrap(v61,v66)
+  v68:u64 = call(v59,v65,v67) {"function":"ja_mput"}
+  v69:u64 = const() {"value":0}
+  v70:u64 = const() {"value":16}
+  v71:u64 = call(v60,v69,v70) {"function":"ja_mput"}
+  v72:u64 = const() {"value":8}
+  v73:u64 = const() {"value":1}
+  v74:u64 = call(v60,v72,v73) {"function":"ja_mput"}
+  v75:u64 = const() {"value":16}
+  v76:u64 = const() {"value":0}
+  v77:u64 = call(v60,v75,v76) {"function":"ja_mput"}
+  v78:u64 = call(v58,v59,v60) {"function":"jl_record"}
+  v79:u64 = const() {"value":0}
+  v80:u32 = int.cast(v79) {"mode":"wrap"}
+  ret(v80)
+end
+
+fn jl_admit(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:usize = buffer.len(v0)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":256}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 header(v0,v1,v2) bad(v0,v1,v2)
+block header(v7:readbuf,v8:mutbuf,v9:mutbuf)
+  v10:u64 = const() {"value":0}
+  v11:u64 = call(v7,v10) {"function":"ja_read"}
+  v12:u64 = const() {"value":3544423372967135831}
+  v13:bool = compare.eq(v11,v12)
+  v14:u64 = const() {"value":8}
+  v15:u64 = call(v7,v14) {"function":"ja_read"}
+  v16:usize = buffer.len(v7)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:bool = compare.eq(v15,v17)
+  v19:bool = bool.and(v13,v18)
+  v20:u64 = const() {"value":56}
+  v21:u64 = call(v7,v20) {"function":"ja_read"}
+  v22:u64 = const() {"value":0}
+  v23:bool = compare.eq(v21,v22)
+  v24:bool = bool.and(v19,v23)
+  v25:u64 = const() {"value":64}
+  v26:u64 = call(v7,v25) {"function":"ja_read"}
+  v27:u64 = const() {"value":0}
+  v28:bool = compare.eq(v26,v27)
+  v29:bool = bool.and(v24,v28)
+  v30:u64 = const() {"value":72}
+  v31:u64 = call(v7,v30) {"function":"ja_read"}
+  v32:u64 = const() {"value":0}
+  v33:bool = compare.eq(v31,v32)
+  v34:bool = bool.and(v29,v33)
+  v35:u64 = const() {"value":80}
+  v36:u64 = call(v7,v35) {"function":"ja_read"}
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  v39:bool = bool.and(v34,v38)
+  v40:u64 = const() {"value":88}
+  v41:u64 = call(v7,v40) {"function":"ja_read"}
+  v42:u64 = const() {"value":0}
+  v43:bool = compare.eq(v41,v42)
+  v44:bool = bool.and(v39,v43)
+  v45:u64 = const() {"value":232}
+  v46:u64 = call(v7,v45) {"function":"ja_read"}
+  v47:u64 = const() {"value":0}
+  v48:bool = compare.eq(v46,v47)
+  v49:bool = bool.and(v44,v48)
+  v50:u64 = const() {"value":240}
+  v51:u64 = call(v7,v50) {"function":"ja_read"}
+  v52:u64 = const() {"value":0}
+  v53:bool = compare.eq(v51,v52)
+  v54:bool = bool.and(v49,v53)
+  v55:u64 = const() {"value":248}
+  v56:u64 = call(v7,v55) {"function":"ja_read"}
+  v57:u64 = const() {"value":0}
+  v58:bool = compare.eq(v56,v57)
+  v59:bool = bool.and(v54,v58)
+  v60:u64 = const() {"value":16}
+  v61:u64 = call(v7,v60) {"function":"ja_read"}
+  v62:u64 = const() {"value":1}
+  v63:bool = compare.ge(v61,v62)
+  v64:u64 = const() {"value":3}
+  v65:bool = compare.le(v61,v64)
+  v66:bool = bool.and(v63,v65)
+  v67:bool = bool.and(v59,v66)
+  v68:u64 = const() {"value":1}
+  v69:bool = compare.eq(v61,v68)
+  v70:u64 = const() {"value":2}
+  v71:bool = compare.eq(v61,v70)
+  v72:u64 = const() {"value":7}
+  v73:u64 = const() {"value":63}
+  v74:u64 = select(v71,v72,v73)
+  v75:u64 = const() {"value":15}
+  v76:u64 = select(v69,v75,v74)
+  v77:u64 = const() {"value":120}
+  v78:u64 = call(v7,v77) {"function":"ja_read"}
+  v79:bool = compare.eq(v78,v76)
+  v80:bool = bool.and(v67,v79)
+  v81:u64 = const() {"value":224}
+  v82:u64 = call(v7,v81) {"function":"ja_read"}
+  v83:usize = buffer.len(v7)
+  v84:u64 = int.cast(v83) {"mode":"wrap"}
+  v85:u64 = const() {"value":256}
+  v86:u64 = int.sub.wrap(v84,v85)
+  v87:bool = compare.eq(v82,v86)
+  v88:bool = bool.and(v80,v87)
+  branch v88 scalars(v7,v8,v9) bad(v7,v8,v9)
+block scalars(v89:readbuf,v90:mutbuf,v91:mutbuf)
+  v92:u64 = call(v89,v90,v91) {"function":"jl_scalars"}
+  v93:u64 = const() {"value":1}
+  v94:bool = compare.eq(v92,v93)
+  branch v94 slots(v89,v90,v91) bad(v89,v90,v91)
+block slots(v95:readbuf,v96:mutbuf,v97:mutbuf)
+  v98:u64 = const() {"value":0}
+  v99:u64 = const() {"value":0}
+  jump slot(v95,v96,v97,v98,v99)
+block slot(v100:readbuf,v101:mutbuf,v102:mutbuf,v103:u64,v104:u64)
+  v105:u64 = const() {"value":6}
+  v106:bool = compare.eq(v103,v105)
+  branch v106 complete(v100,v101,v102,v104) slot_value(v100,v101,v102,v103,v104)
+block slot_value(v107:readbuf,v108:mutbuf,v109:mutbuf,v110:u64,v111:u64)
+  v112:u64 = const() {"value":1}
+  v113:u64 = int.shl.checked(v112,v110)
+  v114:u64 = const() {"value":120}
+  v115:u64 = call(v107,v114) {"function":"ja_read"}
+  v116:u64 = bit.and(v115,v113)
+  v117:u64 = const() {"value":0}
+  v118:bool = compare.ne(v116,v117)
+  v119:u64 = const() {"value":16}
+  v120:u64 = int.mul.wrap(v110,v119)
+  v121:u64 = const() {"value":128}
+  v122:u64 = int.add.wrap(v120,v121)
+  v123:u64 = call(v107,v122) {"function":"ja_read"}
+  v124:u64 = const() {"value":8}
+  v125:u64 = int.add.wrap(v122,v124)
+  v126:u64 = call(v107,v125) {"function":"ja_read"}
+  branch v118 present(v107,v108,v109,v110,v111,v123,v126) absent(v107,v108,v109,v110,v111,v123,v126)
+block absent(v127:readbuf,v128:mutbuf,v129:mutbuf,v130:u64,v131:u64,v132:u64,v133:u64)
+  v134:u64 = const() {"value":0}
+  v135:bool = compare.eq(v132,v134)
+  v136:u64 = const() {"value":0}
+  v137:bool = compare.eq(v133,v136)
+  v138:bool = bool.and(v135,v137)
+  branch v138 next(v127,v128,v129,v130,v131) bad(v127,v128,v129)
+block present(v139:readbuf,v140:mutbuf,v141:mutbuf,v142:u64,v143:u64,v144:u64,v145:u64)
+  v146:u64 = const() {"value":224}
+  v147:u64 = call(v139,v146) {"function":"ja_read"}
+  v148:bool = compare.le(v144,v147)
+  branch v148 bounded_start(v139,v140,v141,v142,v143,v144,v145,v147) bad(v139,v140,v141)
+block bounded_start(v149:readbuf,v150:mutbuf,v151:mutbuf,v152:u64,v153:u64,v154:u64,v155:u64,v156:u64)
+  v157:u64 = int.sub.wrap(v156,v154)
+  v158:bool = compare.le(v155,v157)
+  v159:u64 = int.sub.wrap(v156,v153)
+  v160:bool = compare.le(v155,v159)
+  v161:bool = bool.and(v158,v160)
+  branch v161 utf8(v149,v150,v151,v152,v153,v154,v155) bad(v149,v150,v151)
+block utf8(v162:readbuf,v163:mutbuf,v164:mutbuf,v165:u64,v166:u64,v167:u64,v168:u64)
+  v169:u64 = const() {"value":256}
+  v170:u64 = int.add.wrap(v167,v169)
+  v171:u64 = call(v162,v170,v168) {"function":"value_utf8"}
+  v172:u64 = const() {"value":1}
+  v173:bool = compare.eq(v171,v172)
+  v174:u64 = int.add.wrap(v166,v168)
+  branch v173 next(v162,v163,v164,v165,v174) bad(v162,v163,v164)
+block next(v175:readbuf,v176:mutbuf,v177:mutbuf,v178:u64,v179:u64)
+  v180:u64 = const() {"value":1}
+  v181:u64 = int.add.wrap(v178,v180)
+  jump slot(v175,v176,v177,v181,v179)
+block complete(v182:readbuf,v183:mutbuf,v184:mutbuf,v185:u64)
+  v186:u64 = const() {"value":224}
+  v187:u64 = call(v182,v186) {"function":"ja_read"}
+  v188:bool = compare.eq(v185,v187)
+  branch v188 overlap(v182,v183,v184) bad(v182,v183,v184)
+block overlap(v189:readbuf,v190:mutbuf,v191:mutbuf)
+  v192:u64 = const() {"value":128}
+  v193:u64 = call(v189,v192) {"function":"ja_read"}
+  v194:u64 = const() {"value":136}
+  v195:u64 = call(v189,v194) {"function":"ja_read"}
+  v196:u64 = const() {"value":144}
+  v197:u64 = call(v189,v196) {"function":"ja_read"}
+  v198:u64 = const() {"value":152}
+  v199:u64 = call(v189,v198) {"function":"ja_read"}
+  v200:u64 = const() {"value":0}
+  v201:bool = compare.ne(v195,v200)
+  v202:u64 = const() {"value":0}
+  v203:bool = compare.ne(v199,v202)
+  v204:bool = bool.and(v201,v203)
+  v205:u64 = int.add.wrap(v197,v199)
+  v206:bool = compare.lt(v193,v205)
+  v207:u64 = int.add.wrap(v193,v195)
+  v208:bool = compare.lt(v197,v207)
+  v209:bool = bool.and(v206,v208)
+  v210:bool = bool.and(v204,v209)
+  branch v210 bad(v189,v190,v191) pair_0_1(v189,v190,v191)
+block pair_0_1(v211:readbuf,v212:mutbuf,v213:mutbuf)
+  v214:u64 = const() {"value":128}
+  v215:u64 = call(v211,v214) {"function":"ja_read"}
+  v216:u64 = const() {"value":136}
+  v217:u64 = call(v211,v216) {"function":"ja_read"}
+  v218:u64 = const() {"value":160}
+  v219:u64 = call(v211,v218) {"function":"ja_read"}
+  v220:u64 = const() {"value":168}
+  v221:u64 = call(v211,v220) {"function":"ja_read"}
+  v222:u64 = const() {"value":0}
+  v223:bool = compare.ne(v217,v222)
+  v224:u64 = const() {"value":0}
+  v225:bool = compare.ne(v221,v224)
+  v226:bool = bool.and(v223,v225)
+  v227:u64 = int.add.wrap(v219,v221)
+  v228:bool = compare.lt(v215,v227)
+  v229:u64 = int.add.wrap(v215,v217)
+  v230:bool = compare.lt(v219,v229)
+  v231:bool = bool.and(v228,v230)
+  v232:bool = bool.and(v226,v231)
+  branch v232 bad(v211,v212,v213) pair_0_2(v211,v212,v213)
+block pair_0_2(v233:readbuf,v234:mutbuf,v235:mutbuf)
+  v236:u64 = const() {"value":128}
+  v237:u64 = call(v233,v236) {"function":"ja_read"}
+  v238:u64 = const() {"value":136}
+  v239:u64 = call(v233,v238) {"function":"ja_read"}
+  v240:u64 = const() {"value":176}
+  v241:u64 = call(v233,v240) {"function":"ja_read"}
+  v242:u64 = const() {"value":184}
+  v243:u64 = call(v233,v242) {"function":"ja_read"}
+  v244:u64 = const() {"value":0}
+  v245:bool = compare.ne(v239,v244)
+  v246:u64 = const() {"value":0}
+  v247:bool = compare.ne(v243,v246)
+  v248:bool = bool.and(v245,v247)
+  v249:u64 = int.add.wrap(v241,v243)
+  v250:bool = compare.lt(v237,v249)
+  v251:u64 = int.add.wrap(v237,v239)
+  v252:bool = compare.lt(v241,v251)
+  v253:bool = bool.and(v250,v252)
+  v254:bool = bool.and(v248,v253)
+  branch v254 bad(v233,v234,v235) pair_0_3(v233,v234,v235)
+block pair_0_3(v255:readbuf,v256:mutbuf,v257:mutbuf)
+  v258:u64 = const() {"value":128}
+  v259:u64 = call(v255,v258) {"function":"ja_read"}
+  v260:u64 = const() {"value":136}
+  v261:u64 = call(v255,v260) {"function":"ja_read"}
+  v262:u64 = const() {"value":192}
+  v263:u64 = call(v255,v262) {"function":"ja_read"}
+  v264:u64 = const() {"value":200}
+  v265:u64 = call(v255,v264) {"function":"ja_read"}
+  v266:u64 = const() {"value":0}
+  v267:bool = compare.ne(v261,v266)
+  v268:u64 = const() {"value":0}
+  v269:bool = compare.ne(v265,v268)
+  v270:bool = bool.and(v267,v269)
+  v271:u64 = int.add.wrap(v263,v265)
+  v272:bool = compare.lt(v259,v271)
+  v273:u64 = int.add.wrap(v259,v261)
+  v274:bool = compare.lt(v263,v273)
+  v275:bool = bool.and(v272,v274)
+  v276:bool = bool.and(v270,v275)
+  branch v276 bad(v255,v256,v257) pair_0_4(v255,v256,v257)
+block pair_0_4(v277:readbuf,v278:mutbuf,v279:mutbuf)
+  v280:u64 = const() {"value":128}
+  v281:u64 = call(v277,v280) {"function":"ja_read"}
+  v282:u64 = const() {"value":136}
+  v283:u64 = call(v277,v282) {"function":"ja_read"}
+  v284:u64 = const() {"value":208}
+  v285:u64 = call(v277,v284) {"function":"ja_read"}
+  v286:u64 = const() {"value":216}
+  v287:u64 = call(v277,v286) {"function":"ja_read"}
+  v288:u64 = const() {"value":0}
+  v289:bool = compare.ne(v283,v288)
+  v290:u64 = const() {"value":0}
+  v291:bool = compare.ne(v287,v290)
+  v292:bool = bool.and(v289,v291)
+  v293:u64 = int.add.wrap(v285,v287)
+  v294:bool = compare.lt(v281,v293)
+  v295:u64 = int.add.wrap(v281,v283)
+  v296:bool = compare.lt(v285,v295)
+  v297:bool = bool.and(v294,v296)
+  v298:bool = bool.and(v292,v297)
+  branch v298 bad(v277,v278,v279) pair_0_5(v277,v278,v279)
+block pair_0_5(v299:readbuf,v300:mutbuf,v301:mutbuf)
+  v302:u64 = const() {"value":144}
+  v303:u64 = call(v299,v302) {"function":"ja_read"}
+  v304:u64 = const() {"value":152}
+  v305:u64 = call(v299,v304) {"function":"ja_read"}
+  v306:u64 = const() {"value":160}
+  v307:u64 = call(v299,v306) {"function":"ja_read"}
+  v308:u64 = const() {"value":168}
+  v309:u64 = call(v299,v308) {"function":"ja_read"}
+  v310:u64 = const() {"value":0}
+  v311:bool = compare.ne(v305,v310)
+  v312:u64 = const() {"value":0}
+  v313:bool = compare.ne(v309,v312)
+  v314:bool = bool.and(v311,v313)
+  v315:u64 = int.add.wrap(v307,v309)
+  v316:bool = compare.lt(v303,v315)
+  v317:u64 = int.add.wrap(v303,v305)
+  v318:bool = compare.lt(v307,v317)
+  v319:bool = bool.and(v316,v318)
+  v320:bool = bool.and(v314,v319)
+  branch v320 bad(v299,v300,v301) pair_1_2(v299,v300,v301)
+block pair_1_2(v321:readbuf,v322:mutbuf,v323:mutbuf)
+  v324:u64 = const() {"value":144}
+  v325:u64 = call(v321,v324) {"function":"ja_read"}
+  v326:u64 = const() {"value":152}
+  v327:u64 = call(v321,v326) {"function":"ja_read"}
+  v328:u64 = const() {"value":176}
+  v329:u64 = call(v321,v328) {"function":"ja_read"}
+  v330:u64 = const() {"value":184}
+  v331:u64 = call(v321,v330) {"function":"ja_read"}
+  v332:u64 = const() {"value":0}
+  v333:bool = compare.ne(v327,v332)
+  v334:u64 = const() {"value":0}
+  v335:bool = compare.ne(v331,v334)
+  v336:bool = bool.and(v333,v335)
+  v337:u64 = int.add.wrap(v329,v331)
+  v338:bool = compare.lt(v325,v337)
+  v339:u64 = int.add.wrap(v325,v327)
+  v340:bool = compare.lt(v329,v339)
+  v341:bool = bool.and(v338,v340)
+  v342:bool = bool.and(v336,v341)
+  branch v342 bad(v321,v322,v323) pair_1_3(v321,v322,v323)
+block pair_1_3(v343:readbuf,v344:mutbuf,v345:mutbuf)
+  v346:u64 = const() {"value":144}
+  v347:u64 = call(v343,v346) {"function":"ja_read"}
+  v348:u64 = const() {"value":152}
+  v349:u64 = call(v343,v348) {"function":"ja_read"}
+  v350:u64 = const() {"value":192}
+  v351:u64 = call(v343,v350) {"function":"ja_read"}
+  v352:u64 = const() {"value":200}
+  v353:u64 = call(v343,v352) {"function":"ja_read"}
+  v354:u64 = const() {"value":0}
+  v355:bool = compare.ne(v349,v354)
+  v356:u64 = const() {"value":0}
+  v357:bool = compare.ne(v353,v356)
+  v358:bool = bool.and(v355,v357)
+  v359:u64 = int.add.wrap(v351,v353)
+  v360:bool = compare.lt(v347,v359)
+  v361:u64 = int.add.wrap(v347,v349)
+  v362:bool = compare.lt(v351,v361)
+  v363:bool = bool.and(v360,v362)
+  v364:bool = bool.and(v358,v363)
+  branch v364 bad(v343,v344,v345) pair_1_4(v343,v344,v345)
+block pair_1_4(v365:readbuf,v366:mutbuf,v367:mutbuf)
+  v368:u64 = const() {"value":144}
+  v369:u64 = call(v365,v368) {"function":"ja_read"}
+  v370:u64 = const() {"value":152}
+  v371:u64 = call(v365,v370) {"function":"ja_read"}
+  v372:u64 = const() {"value":208}
+  v373:u64 = call(v365,v372) {"function":"ja_read"}
+  v374:u64 = const() {"value":216}
+  v375:u64 = call(v365,v374) {"function":"ja_read"}
+  v376:u64 = const() {"value":0}
+  v377:bool = compare.ne(v371,v376)
+  v378:u64 = const() {"value":0}
+  v379:bool = compare.ne(v375,v378)
+  v380:bool = bool.and(v377,v379)
+  v381:u64 = int.add.wrap(v373,v375)
+  v382:bool = compare.lt(v369,v381)
+  v383:u64 = int.add.wrap(v369,v371)
+  v384:bool = compare.lt(v373,v383)
+  v385:bool = bool.and(v382,v384)
+  v386:bool = bool.and(v380,v385)
+  branch v386 bad(v365,v366,v367) pair_1_5(v365,v366,v367)
+block pair_1_5(v387:readbuf,v388:mutbuf,v389:mutbuf)
+  v390:u64 = const() {"value":160}
+  v391:u64 = call(v387,v390) {"function":"ja_read"}
+  v392:u64 = const() {"value":168}
+  v393:u64 = call(v387,v392) {"function":"ja_read"}
+  v394:u64 = const() {"value":176}
+  v395:u64 = call(v387,v394) {"function":"ja_read"}
+  v396:u64 = const() {"value":184}
+  v397:u64 = call(v387,v396) {"function":"ja_read"}
+  v398:u64 = const() {"value":0}
+  v399:bool = compare.ne(v393,v398)
+  v400:u64 = const() {"value":0}
+  v401:bool = compare.ne(v397,v400)
+  v402:bool = bool.and(v399,v401)
+  v403:u64 = int.add.wrap(v395,v397)
+  v404:bool = compare.lt(v391,v403)
+  v405:u64 = int.add.wrap(v391,v393)
+  v406:bool = compare.lt(v395,v405)
+  v407:bool = bool.and(v404,v406)
+  v408:bool = bool.and(v402,v407)
+  branch v408 bad(v387,v388,v389) pair_2_3(v387,v388,v389)
+block pair_2_3(v409:readbuf,v410:mutbuf,v411:mutbuf)
+  v412:u64 = const() {"value":160}
+  v413:u64 = call(v409,v412) {"function":"ja_read"}
+  v414:u64 = const() {"value":168}
+  v415:u64 = call(v409,v414) {"function":"ja_read"}
+  v416:u64 = const() {"value":192}
+  v417:u64 = call(v409,v416) {"function":"ja_read"}
+  v418:u64 = const() {"value":200}
+  v419:u64 = call(v409,v418) {"function":"ja_read"}
+  v420:u64 = const() {"value":0}
+  v421:bool = compare.ne(v415,v420)
+  v422:u64 = const() {"value":0}
+  v423:bool = compare.ne(v419,v422)
+  v424:bool = bool.and(v421,v423)
+  v425:u64 = int.add.wrap(v417,v419)
+  v426:bool = compare.lt(v413,v425)
+  v427:u64 = int.add.wrap(v413,v415)
+  v428:bool = compare.lt(v417,v427)
+  v429:bool = bool.and(v426,v428)
+  v430:bool = bool.and(v424,v429)
+  branch v430 bad(v409,v410,v411) pair_2_4(v409,v410,v411)
+block pair_2_4(v431:readbuf,v432:mutbuf,v433:mutbuf)
+  v434:u64 = const() {"value":160}
+  v435:u64 = call(v431,v434) {"function":"ja_read"}
+  v436:u64 = const() {"value":168}
+  v437:u64 = call(v431,v436) {"function":"ja_read"}
+  v438:u64 = const() {"value":208}
+  v439:u64 = call(v431,v438) {"function":"ja_read"}
+  v440:u64 = const() {"value":216}
+  v441:u64 = call(v431,v440) {"function":"ja_read"}
+  v442:u64 = const() {"value":0}
+  v443:bool = compare.ne(v437,v442)
+  v444:u64 = const() {"value":0}
+  v445:bool = compare.ne(v441,v444)
+  v446:bool = bool.and(v443,v445)
+  v447:u64 = int.add.wrap(v439,v441)
+  v448:bool = compare.lt(v435,v447)
+  v449:u64 = int.add.wrap(v435,v437)
+  v450:bool = compare.lt(v439,v449)
+  v451:bool = bool.and(v448,v450)
+  v452:bool = bool.and(v446,v451)
+  branch v452 bad(v431,v432,v433) pair_2_5(v431,v432,v433)
+block pair_2_5(v453:readbuf,v454:mutbuf,v455:mutbuf)
+  v456:u64 = const() {"value":176}
+  v457:u64 = call(v453,v456) {"function":"ja_read"}
+  v458:u64 = const() {"value":184}
+  v459:u64 = call(v453,v458) {"function":"ja_read"}
+  v460:u64 = const() {"value":192}
+  v461:u64 = call(v453,v460) {"function":"ja_read"}
+  v462:u64 = const() {"value":200}
+  v463:u64 = call(v453,v462) {"function":"ja_read"}
+  v464:u64 = const() {"value":0}
+  v465:bool = compare.ne(v459,v464)
+  v466:u64 = const() {"value":0}
+  v467:bool = compare.ne(v463,v466)
+  v468:bool = bool.and(v465,v467)
+  v469:u64 = int.add.wrap(v461,v463)
+  v470:bool = compare.lt(v457,v469)
+  v471:u64 = int.add.wrap(v457,v459)
+  v472:bool = compare.lt(v461,v471)
+  v473:bool = bool.and(v470,v472)
+  v474:bool = bool.and(v468,v473)
+  branch v474 bad(v453,v454,v455) pair_3_4(v453,v454,v455)
+block pair_3_4(v475:readbuf,v476:mutbuf,v477:mutbuf)
+  v478:u64 = const() {"value":176}
+  v479:u64 = call(v475,v478) {"function":"ja_read"}
+  v480:u64 = const() {"value":184}
+  v481:u64 = call(v475,v480) {"function":"ja_read"}
+  v482:u64 = const() {"value":208}
+  v483:u64 = call(v475,v482) {"function":"ja_read"}
+  v484:u64 = const() {"value":216}
+  v485:u64 = call(v475,v484) {"function":"ja_read"}
+  v486:u64 = const() {"value":0}
+  v487:bool = compare.ne(v481,v486)
+  v488:u64 = const() {"value":0}
+  v489:bool = compare.ne(v485,v488)
+  v490:bool = bool.and(v487,v489)
+  v491:u64 = int.add.wrap(v483,v485)
+  v492:bool = compare.lt(v479,v491)
+  v493:u64 = int.add.wrap(v479,v481)
+  v494:bool = compare.lt(v483,v493)
+  v495:bool = bool.and(v492,v494)
+  v496:bool = bool.and(v490,v495)
+  branch v496 bad(v475,v476,v477) pair_3_5(v475,v476,v477)
+block pair_3_5(v497:readbuf,v498:mutbuf,v499:mutbuf)
+  v500:u64 = const() {"value":192}
+  v501:u64 = call(v497,v500) {"function":"ja_read"}
+  v502:u64 = const() {"value":200}
+  v503:u64 = call(v497,v502) {"function":"ja_read"}
+  v504:u64 = const() {"value":208}
+  v505:u64 = call(v497,v504) {"function":"ja_read"}
+  v506:u64 = const() {"value":216}
+  v507:u64 = call(v497,v506) {"function":"ja_read"}
+  v508:u64 = const() {"value":0}
+  v509:bool = compare.ne(v503,v508)
+  v510:u64 = const() {"value":0}
+  v511:bool = compare.ne(v507,v510)
+  v512:bool = bool.and(v509,v511)
+  v513:u64 = int.add.wrap(v505,v507)
+  v514:bool = compare.lt(v501,v513)
+  v515:u64 = int.add.wrap(v501,v503)
+  v516:bool = compare.lt(v505,v515)
+  v517:bool = bool.and(v514,v516)
+  v518:bool = bool.and(v512,v517)
+  branch v518 bad(v497,v498,v499) pair_4_5(v497,v498,v499)
+block pair_4_5(v519:readbuf,v520:mutbuf,v521:mutbuf)
+  v522:u64 = const() {"value":1}
+  ret(v522)
+block bad(v523:readbuf,v524:mutbuf,v525:mutbuf)
+  v526:u64 = const() {"value":0}
+  ret(v526)
+end
+
+fn jl_scalars(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:u64 = const() {"value":16}
+  v4:u64 = call(v0,v3) {"function":"ja_read"}
+  v5:u64 = const() {"value":1}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 event(v0,v1,v2) other(v0,v1,v2)
+block event(v7:readbuf,v8:mutbuf,v9:mutbuf)
+  v10:u64 = const() {"value":24}
+  v11:u64 = call(v7,v10) {"function":"ja_read"}
+  v12:u64 = const() {"value":4294967295}
+  v13:bool = compare.le(v11,v12)
+  v14:u64 = const() {"value":32}
+  v15:u64 = call(v7,v14) {"function":"ja_read"}
+  v16:u64 = const() {"value":4294967295}
+  v17:bool = compare.le(v15,v16)
+  v18:bool = bool.and(v13,v17)
+  v19:u64 = const() {"value":40}
+  v20:u64 = call(v7,v19) {"function":"ja_read"}
+  v21:u64 = const() {"value":0}
+  v22:bool = compare.eq(v20,v21)
+  v23:u64 = const() {"value":48}
+  v24:u64 = call(v7,v23) {"function":"ja_read"}
+  v25:u64 = const() {"value":0}
+  v26:bool = compare.eq(v24,v25)
+  v27:bool = bool.and(v22,v26)
+  v28:bool = bool.and(v18,v27)
+  branch v28 good(v7,v8,v9) bad(v7,v8,v9)
+block other(v29:readbuf,v30:mutbuf,v31:mutbuf)
+  v32:u64 = const() {"value":16}
+  v33:u64 = call(v29,v32) {"function":"ja_read"}
+  v34:u64 = const() {"value":2}
+  v35:bool = compare.eq(v33,v34)
+  branch v35 progress(v29,v30,v31) submission(v29,v30,v31)
+block progress(v36:readbuf,v37:mutbuf,v38:mutbuf)
+  v39:u64 = const() {"value":24}
+  v40:u64 = call(v36,v39) {"function":"ja_read"}
+  v41:u64 = const() {"value":0}
+  v42:bool = compare.eq(v40,v41)
+  v43:u64 = const() {"value":32}
+  v44:u64 = call(v36,v43) {"function":"ja_read"}
+  v45:u64 = const() {"value":0}
+  v46:bool = compare.eq(v44,v45)
+  v47:bool = bool.and(v42,v46)
+  v48:u64 = const() {"value":40}
+  v49:u64 = call(v36,v48) {"function":"ja_read"}
+  v50:u64 = const() {"value":0}
+  v51:bool = compare.eq(v49,v50)
+  v52:bool = bool.and(v47,v51)
+  v53:u64 = const() {"value":48}
+  v54:u64 = call(v36,v53) {"function":"ja_read"}
+  v55:u64 = const() {"value":0}
+  v56:bool = compare.eq(v54,v55)
+  v57:bool = bool.and(v52,v56)
+  branch v57 good(v36,v37,v38) bad(v36,v37,v38)
+block submission(v58:readbuf,v59:mutbuf,v60:mutbuf)
+  v61:u64 = const() {"value":40}
+  v62:u64 = call(v58,v61) {"function":"ja_read"}
+  v63:u64 = const() {"value":24}
+  v64:u64 = call(v58,v63) {"function":"ja_read"}
+  v65:u64 = const() {"value":0}
+  v66:bool = compare.eq(v64,v65)
+  v67:u64 = const() {"value":32}
+  v68:u64 = call(v58,v67) {"function":"ja_read"}
+  v69:u64 = const() {"value":0}
+  v70:bool = compare.eq(v68,v69)
+  v71:bool = bool.and(v66,v70)
+  v72:u64 = const() {"value":1}
+  v73:bool = compare.le(v62,v72)
+  v74:bool = bool.and(v71,v73)
+  v75:u64 = const() {"value":1}
+  v76:bool = compare.eq(v62,v75)
+  v77:u64 = const() {"value":48}
+  v78:u64 = call(v58,v77) {"function":"ja_read"}
+  v79:u64 = const() {"value":0}
+  v80:bool = compare.eq(v78,v79)
+  v81:bool = bool.or(v76,v80)
+  v82:bool = bool.and(v74,v81)
+  branch v82 good(v58,v59,v60) bad(v58,v59,v60)
+block good(v83:readbuf,v84:mutbuf,v85:mutbuf)
+  v86:u64 = const() {"value":1}
+  ret(v86)
+block bad(v87:readbuf,v88:mutbuf,v89:mutbuf)
+  v90:u64 = const() {"value":0}
+  ret(v90)
+end
+
+fn jl_i32(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf,v3:u64)
+  v4:u64 = const() {"value":2147483648}
+  v5:bool = compare.ge(v3,v4)
+  branch v5 negative(v0,v1,v2,v3) digits(v0,v1,v2,v3)
+block negative(v6:readbuf,v7:mutbuf,v8:mutbuf,v9:u64)
+  v10:u64 = const() {"value":45}
+  v11:u64 = const() {"value":1}
+  v12:u64 = call(v6,v7,v8,v10,v11) {"function":"ja_word"}
+  v13:u64 = const() {"value":4294967296}
+  v14:u64 = int.sub.wrap(v13,v9)
+  jump digits(v6,v7,v8,v14)
+block digits(v15:readbuf,v16:mutbuf,v17:mutbuf,v18:u64)
+  v19:u64 = const() {"value":64}
+  v20:u64 = const() {"value":0}
+  v21:u64 = call(v17,v19,v18,v20) {"function":"bt_u64"}
+  v22:u64 = call(v15,v16,v17,v21) {"function":"ja_digits"}
+  v23:u64 = const() {"value":0}
+  ret(v23)
+end
+
+fn jl_record(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:u64 = const() {"value":16}
+  v4:u64 = call(v0,v3) {"function":"ja_read"}
+  v5:u64 = const() {"value":1}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 event(v0,v1,v2) other(v0,v1,v2)
+block event(v7:readbuf,v8:mutbuf,v9:mutbuf)
+  v10:u64 = call(v7,v8,v9) {"function":"jl_event"}
+  v11:u64 = const() {"value":0}
+  ret(v11)
+block other(v12:readbuf,v13:mutbuf,v14:mutbuf)
+  v15:u64 = const() {"value":16}
+  v16:u64 = call(v12,v15) {"function":"ja_read"}
+  v17:u64 = const() {"value":2}
+  v18:bool = compare.eq(v16,v17)
+  branch v18 progress(v12,v13,v14) submission(v12,v13,v14)
+block progress(v19:readbuf,v20:mutbuf,v21:mutbuf)
+  v22:u64 = call(v19,v20,v21) {"function":"jl_progress"}
+  v23:u64 = const() {"value":0}
+  ret(v23)
+block submission(v24:readbuf,v25:mutbuf,v26:mutbuf)
+  v27:u64 = call(v24,v25,v26) {"function":"jl_submission"}
+  v28:u64 = const() {"value":0}
+  ret(v28)
+end
+
+fn jl_event(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:u64 = const() {"value":7597138674239939195}
+  v4:u64 = const() {"value":8}
+  v5:u64 = call(v0,v1,v2,v3,v4) {"function":"ja_word"}
+  v6:u64 = const() {"value":63919639846776}
+  v7:u64 = const() {"value":6}
+  v8:u64 = call(v0,v1,v2,v6,v7) {"function":"ja_word"}
+  v9:u64 = const() {"value":64}
+  v10:u64 = const() {"value":96}
+  v11:u64 = call(v0,v10) {"function":"ja_read"}
+  v12:u64 = const() {"value":104}
+  v13:u64 = call(v0,v12) {"function":"ja_read"}
+  v14:u64 = const() {"value":0}
+  v15:u64 = call(v2,v9,v11,v13,v14) {"function":"bt_u128"}
+  v16:u64 = call(v0,v1,v2,v15) {"function":"ja_digits"}
+  v17:u64 = const() {"value":7235419204368867884}
+  v18:u64 = const() {"value":8}
+  v19:u64 = call(v0,v1,v2,v17,v18) {"function":"ja_word"}
+  v20:u64 = const() {"value":14882}
+  v21:u64 = const() {"value":2}
+  v22:u64 = call(v0,v1,v2,v20,v21) {"function":"ja_word"}
+  v23:u64 = const() {"value":0}
+  v24:u64 = call(v0,v1,v2,v23) {"function":"ja_string"}
+  v25:u64 = const() {"value":6878243912958681644}
+  v26:u64 = const() {"value":8}
+  v27:u64 = call(v0,v1,v2,v25,v26) {"function":"ja_word"}
+  v28:u64 = const() {"value":63919405169012}
+  v29:u64 = const() {"value":6}
+  v30:u64 = call(v0,v1,v2,v28,v29) {"function":"ja_word"}
+  v31:u64 = const() {"value":1}
+  v32:u64 = call(v0,v1,v2,v31) {"function":"ja_string"}
+  v33:u64 = const() {"value":7592905640070357548}
+  v34:u64 = const() {"value":8}
+  v35:u64 = call(v0,v1,v2,v33,v34) {"function":"ja_word"}
+  v36:u64 = const() {"value":3809892}
+  v37:u64 = const() {"value":3}
+  v38:u64 = call(v0,v1,v2,v36,v37) {"function":"ja_word"}
+  v39:u64 = const() {"value":64}
+  v40:u64 = const() {"value":112}
+  v41:u64 = call(v0,v40) {"function":"ja_read"}
+  v42:u64 = const() {"value":0}
+  v43:u64 = call(v2,v39,v41,v42) {"function":"bt_u64"}
+  v44:u64 = call(v0,v1,v2,v43) {"function":"ja_digits"}
+  v45:u64 = const() {"value":8319683848551211564}
+  v46:u64 = const() {"value":8}
+  v47:u64 = call(v0,v1,v2,v45,v46) {"function":"ja_word"}
+  v48:u64 = const() {"value":14882}
+  v49:u64 = const() {"value":2}
+  v50:u64 = call(v0,v1,v2,v48,v49) {"function":"ja_word"}
+  v51:u64 = const() {"value":2}
+  v52:u64 = call(v0,v1,v2,v51) {"function":"ja_string"}
+  v53:u64 = const() {"value":7957705928737956396}
+  v54:u64 = const() {"value":8}
+  v55:u64 = call(v0,v1,v2,v53,v54) {"function":"ja_word"}
+  v56:u64 = const() {"value":16363367521280863}
+  v57:u64 = const() {"value":7}
+  v58:u64 = call(v0,v1,v2,v56,v57) {"function":"ja_word"}
+  v59:u64 = const() {"value":3}
+  v60:u64 = call(v0,v1,v2,v59) {"function":"ja_string"}
+  v61:u64 = const() {"value":8388356097741890092}
+  v62:u64 = const() {"value":8}
+  v63:u64 = call(v0,v1,v2,v61,v62) {"function":"ja_word"}
+  v64:u64 = const() {"value":249685045855}
+  v65:u64 = const() {"value":5}
+  v66:u64 = call(v0,v1,v2,v64,v65) {"function":"ja_word"}
+  v67:u64 = const() {"value":24}
+  v68:u64 = call(v0,v67) {"function":"ja_read"}
+  v69:u64 = call(v0,v1,v2,v68) {"function":"jl_i32"}
+  v70:u64 = const() {"value":7809634788019675692}
+  v71:u64 = const() {"value":8}
+  v72:u64 = call(v0,v1,v2,v70,v71) {"function":"ja_word"}
+  v73:u64 = const() {"value":249685045855}
+  v74:u64 = const() {"value":5}
+  v75:u64 = call(v0,v1,v2,v73,v74) {"function":"ja_word"}
+  v76:u64 = const() {"value":32}
+  v77:u64 = call(v0,v76) {"function":"ja_read"}
+  v78:u64 = call(v0,v1,v2,v77) {"function":"jl_i32"}
+  v79:u64 = const() {"value":125}
+  v80:u64 = const() {"value":1}
+  v81:u64 = call(v0,v1,v2,v79,v80) {"function":"ja_word"}
+  v82:u64 = const() {"value":0}
+  ret(v82)
+end
+
+fn jl_progress(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:u64 = const() {"value":7597138674239939195}
+  v4:u64 = const() {"value":8}
+  v5:u64 = call(v0,v1,v2,v3,v4) {"function":"ja_word"}
+  v6:u64 = const() {"value":63919639846776}
+  v7:u64 = const() {"value":6}
+  v8:u64 = call(v0,v1,v2,v6,v7) {"function":"ja_word"}
+  v9:u64 = const() {"value":64}
+  v10:u64 = const() {"value":96}
+  v11:u64 = call(v0,v10) {"function":"ja_read"}
+  v12:u64 = const() {"value":104}
+  v13:u64 = call(v0,v12) {"function":"ja_read"}
+  v14:u64 = const() {"value":0}
+  v15:u64 = call(v2,v9,v11,v13,v14) {"function":"bt_u128"}
+  v16:u64 = call(v0,v1,v2,v15) {"function":"ja_digits"}
+  v17:u64 = const() {"value":7235419204368867884}
+  v18:u64 = const() {"value":8}
+  v19:u64 = call(v0,v1,v2,v17,v18) {"function":"ja_word"}
+  v20:u64 = const() {"value":14882}
+  v21:u64 = const() {"value":2}
+  v22:u64 = call(v0,v1,v2,v20,v21) {"function":"ja_word"}
+  v23:u64 = const() {"value":0}
+  v24:u64 = call(v0,v1,v2,v23) {"function":"ja_string"}
+  v25:u64 = const() {"value":7592905640070357548}
+  v26:u64 = const() {"value":8}
+  v27:u64 = call(v0,v1,v2,v25,v26) {"function":"ja_word"}
+  v28:u64 = const() {"value":3809892}
+  v29:u64 = const() {"value":3}
+  v30:u64 = call(v0,v1,v2,v28,v29) {"function":"ja_word"}
+  v31:u64 = const() {"value":64}
+  v32:u64 = const() {"value":112}
+  v33:u64 = call(v0,v32) {"function":"ja_read"}
+  v34:u64 = const() {"value":0}
+  v35:u64 = call(v2,v31,v33,v34) {"function":"bt_u64"}
+  v36:u64 = call(v0,v1,v2,v35) {"function":"ja_digits"}
+  v37:u64 = const() {"value":2478515131851678252}
+  v38:u64 = const() {"value":8}
+  v39:u64 = call(v0,v1,v2,v37,v38) {"function":"ja_word"}
+  v40:u64 = const() {"value":58}
+  v41:u64 = const() {"value":1}
+  v42:u64 = call(v0,v1,v2,v40,v41) {"function":"ja_word"}
+  v43:u64 = const() {"value":1}
+  v44:u64 = call(v0,v1,v2,v43) {"function":"ja_string"}
+  v45:u64 = const() {"value":4189022154168082988}
+  v46:u64 = const() {"value":8}
+  v47:u64 = call(v0,v1,v2,v45,v46) {"function":"ja_word"}
+  v48:u64 = const() {"value":2}
+  v49:u64 = call(v0,v1,v2,v48) {"function":"ja_string"}
+  v50:u64 = const() {"value":125}
+  v51:u64 = const() {"value":1}
+  v52:u64 = call(v0,v1,v2,v50,v51) {"function":"ja_word"}
+  v53:u64 = const() {"value":0}
+  ret(v53)
+end
+
+fn jl_submission(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:u64 = const() {"value":7597138674239939195}
+  v4:u64 = const() {"value":8}
+  v5:u64 = call(v0,v1,v2,v3,v4) {"function":"ja_word"}
+  v6:u64 = const() {"value":63919639846776}
+  v7:u64 = const() {"value":6}
+  v8:u64 = call(v0,v1,v2,v6,v7) {"function":"ja_word"}
+  v9:u64 = const() {"value":64}
+  v10:u64 = const() {"value":96}
+  v11:u64 = call(v0,v10) {"function":"ja_read"}
+  v12:u64 = const() {"value":104}
+  v13:u64 = call(v0,v12) {"function":"ja_read"}
+  v14:u64 = const() {"value":0}
+  v15:u64 = call(v2,v9,v11,v13,v14) {"function":"bt_u128"}
+  v16:u64 = call(v0,v1,v2,v15) {"function":"ja_digits"}
+  v17:u64 = const() {"value":7592905640070357548}
+  v18:u64 = const() {"value":8}
+  v19:u64 = call(v0,v1,v2,v17,v18) {"function":"ja_word"}
+  v20:u64 = const() {"value":3809892}
+  v21:u64 = const() {"value":3}
+  v22:u64 = call(v0,v1,v2,v20,v21) {"function":"ja_word"}
+  v23:u64 = const() {"value":64}
+  v24:u64 = const() {"value":112}
+  v25:u64 = call(v0,v24) {"function":"ja_read"}
+  v26:u64 = const() {"value":0}
+  v27:u64 = call(v2,v23,v25,v26) {"function":"bt_u64"}
+  v28:u64 = call(v0,v1,v2,v27) {"function":"ja_digits"}
+  v29:u64 = const() {"value":8243112832212083244}
+  v30:u64 = const() {"value":8}
+  v31:u64 = call(v0,v1,v2,v29,v30) {"function":"ja_word"}
+  v32:u64 = const() {"value":14882}
+  v33:u64 = const() {"value":2}
+  v34:u64 = call(v0,v1,v2,v32,v33) {"function":"ja_word"}
+  v35:u64 = const() {"value":0}
+  v36:u64 = call(v0,v1,v2,v35) {"function":"ja_string"}
+  v37:u64 = const() {"value":2478496495904367148}
+  v38:u64 = const() {"value":8}
+  v39:u64 = call(v0,v1,v2,v37,v38) {"function":"ja_word"}
+  v40:u64 = const() {"value":58}
+  v41:u64 = const() {"value":1}
+  v42:u64 = call(v0,v1,v2,v40,v41) {"function":"ja_word"}
+  v43:u64 = const() {"value":40}
+  v44:u64 = call(v0,v43) {"function":"ja_read"}
+  v45:u64 = const() {"value":1}
+  v46:bool = compare.eq(v44,v45)
+  branch v46 nonce(v0,v1,v2) null(v0,v1,v2)
+block nonce(v47:readbuf,v48:mutbuf,v49:mutbuf)
+  v50:u64 = const() {"value":64}
+  v51:u64 = const() {"value":48}
+  v52:u64 = call(v47,v51) {"function":"ja_read"}
+  v53:u64 = const() {"value":0}
+  v54:u64 = call(v49,v50,v52,v53) {"function":"bt_u64"}
+  v55:u64 = call(v47,v48,v49,v54) {"function":"ja_digits"}
+  jump fields(v47,v48,v49)
+block null(v56:readbuf,v57:mutbuf,v58:mutbuf)
+  v59:u64 = const() {"value":1819047278}
+  v60:u64 = const() {"value":4}
+  v61:u64 = call(v56,v57,v58,v59,v60) {"function":"ja_word"}
+  jump fields(v56,v57,v58)
+block fields(v62:readbuf,v63:mutbuf,v64:mutbuf)
+  v65:u64 = const() {"value":8388356097741890092}
+  v66:u64 = const() {"value":8}
+  v67:u64 = call(v62,v63,v64,v65,v66) {"function":"ja_word"}
+  v68:u64 = const() {"value":16363380656924767}
+  v69:u64 = const() {"value":7}
+  v70:u64 = call(v62,v63,v64,v68,v69) {"function":"ja_word"}
+  v71:u64 = const() {"value":1}
+  v72:u64 = call(v62,v63,v64,v71) {"function":"ja_string"}
+  v73:u64 = const() {"value":8389209344368058924}
+  v74:u64 = const() {"value":8}
+  v75:u64 = call(v62,v63,v64,v73,v74) {"function":"ja_word"}
+  v76:u64 = const() {"value":16363380656924767}
+  v77:u64 = const() {"value":7}
+  v78:u64 = call(v62,v63,v64,v76,v77) {"function":"ja_word"}
+  v79:u64 = const() {"value":2}
+  v80:u64 = call(v62,v63,v64,v79) {"function":"ja_string"}
+  v81:u64 = const() {"value":7520857911572242988}
+  v82:u64 = const() {"value":8}
+  v83:u64 = call(v62,v63,v64,v81,v82) {"function":"ja_word"}
+  v84:u64 = const() {"value":975337573}
+  v85:u64 = const() {"value":4}
+  v86:u64 = call(v62,v63,v64,v84,v85) {"function":"ja_word"}
+  v87:u64 = const() {"value":3}
+  v88:u64 = call(v62,v63,v64,v87) {"function":"ja_string"}
+  v89:u64 = const() {"value":8388356097741890092}
+  v90:u64 = const() {"value":8}
+  v91:u64 = call(v62,v63,v64,v89,v90) {"function":"ja_word"}
+  v92:u64 = const() {"value":63919388189535}
+  v93:u64 = const() {"value":6}
+  v94:u64 = call(v62,v63,v64,v92,v93) {"function":"ja_word"}
+  v95:u64 = const() {"value":4}
+  v96:u64 = call(v62,v63,v64,v95) {"function":"ja_string"}
+  v97:u64 = const() {"value":7809634788019675692}
+  v98:u64 = const() {"value":8}
+  v99:u64 = call(v62,v63,v64,v97,v98) {"function":"ja_word"}
+  v100:u64 = const() {"value":63919388189535}
+  v101:u64 = const() {"value":6}
+  v102:u64 = call(v62,v63,v64,v100,v101) {"function":"ja_word"}
+  v103:u64 = const() {"value":5}
+  v104:u64 = call(v62,v63,v64,v103) {"function":"ja_string"}
+  v105:u64 = const() {"value":125}
+  v106:u64 = const() {"value":1}
+  v107:u64 = call(v62,v63,v64,v105,v106) {"function":"ja_word"}
+  v108:u64 = const() {"value":0}
+  ret(v108)
+end

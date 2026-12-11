@@ -1,0 +1,71 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 32172096,
+    "sha256": "7d724d799b398973a6d9d9088aa8f376df30375085633559723be79b84ed7391"
+  },
+  "bytes": 32172096,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-ack-encode-evidence-package-v1/worker-ack-encode-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 25.97348091006279,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 254,
+  "maximum_part_bytes": 67108864,
+  "members": 1061,
+  "members_manifest": {
+    "bytes": 30316,
+    "path": "worker-ack-encode-complete-v1.members.json.xz",
+    "sha256": "766dd3e05ba3292c5bd5ab4974c184502d9f165a89157df383084d6ccfd0cc83"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 264857714,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "7d724d799b398973a6d9d9088aa8f376df30375085633559723be79b84ed7391",
+  "source_roots": [
+    "bootstrap-driver.py",
+    "bootstrap-v1-pass",
+    "development-differential",
+    "development-differential-driver.py",
+    "formal-v1-shell-launch-fail",
+    "formal-v2-pass",
+    "formal-wrapper-v1.py",
+    "formal-wrapper-v2.py",
+    "handoff-driver.py",
+    "lane-admission",
+    "original-development-driver.py",
+    "original-development-probe",
+    "package-driver.py",
+    "qualified-handoff",
+    "runtime-records",
+    "strict-packager.py"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 32172096,
+      "path": "worker-ack-encode-complete-v1.tar.xz.part-00",
+      "sha256": "7d724d799b398973a6d9d9088aa8f376df30375085633559723be79b84ed7391"
+    }
+  ],
+  "unique_regular_payloads": 576,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

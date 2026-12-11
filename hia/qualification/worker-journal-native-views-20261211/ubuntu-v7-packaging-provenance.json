@@ -1,0 +1,18 @@
+{
+  "archive_output_outside_repository": true,
+  "base_helper": {
+    "bytes": 18378,
+    "path": "/home/qq/trnm-chain-c70609a5/source/hia/qualification/worker-journal-typed-records-20261211/package_third_batch_ubuntu_evidence.py",
+    "sha256": "82cbfa4da31d0935b7788c98998ba2bec25d2bc5b2cf709bb33930ee98695639"
+  },
+  "derived_helper": {
+    "bytes": 18378,
+    "path": "package_fourth_batch_v7_failed_evidence.py",
+    "sha256": "ae234eb7809d1b05871fe6a278bd2eb07347b28486030ddcb77fc66c82655fe5"
+  },
+  "no_declared_retained_payload_omitted": true,
+  "no_original_evidence_modified": true,
+  "only_behavioral_change": "Replace four exact V6 fixture paths with corresponding four V7 paths. All permission, inode, ownership, timestamp, size and actual owner retained-roster proof guards are unchanged.",
+  "schema": "trnm.fourth-batch-v7-failed-packaging.v1",
+  "source_snapshot_outside_repository": true
+}

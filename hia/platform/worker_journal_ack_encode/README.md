@@ -1,0 +1,97 @@
+# Genuine HIA complete AckRecord serialization
+
+This owner closes the serialization operation used by the active worker's
+append_ack in trillionnium/crates/trnm-worker-agent/src/main.rs. The original
+constructs the complete derived AckRecord, calls serde_json::to_string(&rec),
+then calls append_json_line. The native product accepts the same record through
+the existing successful WJACKR01 private DTO packet and emits complete compact
+JSON. It preserves all seven fields, the full u128 timestamp, full u64 task ID,
+exact String escapes, optional None versus Some(""), and Rust declaration order.
+
+The implementation is hia/src/worker_agent/journal_ack_record_encode.hepta.
+authoring/generate_encoder.py deterministically authors that HIA source.
+Existing genuine HIA bt_u64, bt_u128, value_utf8 and value_word are explicitly
+selected as helpers. No business operation is delegated to Rust, Python, an
+imported parser, or a runtime host proxy.
+
+## Active original source binding
+
+The complete defining main.rs is pinned to
+479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d.
+The unchanged AckRecord declaration is pinned to
+8b7e04f980a8b952b64f17918e2a9c90184ceb09cabac4837e53b8da45b67f67.
+The complete append_ack callsite is pinned to
+e0a8f07f07098ef4bec31d39fa4e2b21fc5c499bfbf63e2be6f7580a084b6a8a.
+
+original.py captures that declaration and callsite. Its observer constructs the
+original derived type from the private transport and calls the original
+serde_json::to_string operation. The observer is freshly compiled against the
+locked original dependency graph with Rust 1.95.0, --offline and --locked.
+Complete Serde package archives are checked against Cargo.lock, and every
+cached package input is compared with those archives before compilation.
+The exact compiler tools, source archives, compiled libraries, commands and
+raw outputs are retained.
+
+Clock acquisition and record construction in append_ack remain the caller's
+responsibility. This component returns JSON without LF. The subsequent append
+transaction, including its 64 MiB policy, remains independently composed.
+
+## Actual native builds
+
+build.py checks authored HIA bytes, selected helper closure, composed source,
+Core and the actual native compiler wire. The fixed Selfhost compiler is
+sha256 87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54,
+at Hepta revision f33d8da316de8fdf27b504371f1a5310997ff548.
+
+The exact Selfhost product is 60,920 bytes, sha256
+df49b9baf223028e102856d726bfc78c77918e16a9b31c9be70db067270ab6fc.
+Its 60,343-byte text section has sha256
+3fda400c2cf733485c57d36cc6feba2bbfde36146933dbb967ad187f8b2c3f19.
+There are no imports or relocations; f0 is the sole public entry at offset zero.
+The shared-link step preserves those instruction bytes and exports only f0.
+
+The actual fixed compiler is captured in a sealed memfd and invoked on the
+retained wire under an empty PATH. Its output must equal the ordinary Selfhost
+build byte for byte. The independent reader reconstructs Core from retained
+HIA, verifies every source and product, and checks the held compiler and linker
+invocations. Direct and Selfhost are distinct actual builds.
+
+## Qualification
+
+Run from the repository root after project-preflight:
+
+    python -m unittest -v hia.tests.test_worker_journal_ack_encode
+
+HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE selects a persistent external evidence
+directory. It must not contain an existing qualification child. The test
+retains full sources, actual original and native artifacts, compressed complete
+input and output records, and all raw commands.
+
+The corpus contains 2,050 records: 935 integer boundary pairs, 280 complete
+string/escape placements, 81 optional combinations, 121 physical arena-order
+cases, 256 deterministic mixed records, 357 private-record refusals, 14 live
+capacity/precedence cases, three wide fields and three full-domain outputs.
+Direct covers 2,044 cases within its stock 1 MiB foreign-span wrapper.
+Selfhost covers all 2,050, including successful JSON outputs of exactly
+64 MiB - 1, 64 MiB and 64 MiB + 1. No truncation, hidden chunking, lowered cap
+or synthetic length substitutes for these actual ordinary buffers.
+
+A separate 137-case composition freshly rebuilds the already qualified native
+AckRecord decoder, calls it on actual JSON, and passes its actual WJACKR01 result
+to this native serializer. Both real native entries are called. All emitted
+JSON bytes are compared with actual original serialization responses.
+Nine offline receipt controls change evidence copies only; no modified product
+is executed. Complete independent readback rechecks input/output byte hashes,
+record order, capacities, compiler provenance and all comparisons.
+
+## Scope
+
+See abi.md and worker_journal_ack_encode.h for the exact private contract.
+Short-buffer and malformed-record refusal is atomic for output. Only the first
+128 scratch bytes may change after admission; output and scratch suffixes are
+checked with live-buffer sentinels.
+
+This is a serialization owner, not a whole-worker activation or Rust retirement
+claim. Historical held loader gates remain unchanged and open. Qualification
+uses ordinary valid memory and caller-owned DTO input. The 64 MiB journal cap
+is deliberately deferred to the append owner, preserving original stage order.

@@ -1,0 +1,25 @@
+{
+  "archive": {
+    "bytes": 3057860,
+    "sha256": "951e7fe6deefedae0ea38487fc1bfef589616df1b24fee9802403bde7c47deab"
+  },
+  "delivery_bundle_original_intact": true,
+  "exclusions": [],
+  "hosted_ci_executed": false,
+  "independent_readbacks": 2,
+  "manifest": {
+    "bytes": 2050,
+    "sha256": "d09910be701036f5e454241b57dd7bc365c9b448167023acf0e378fb987f6a2d"
+  },
+  "members": 149,
+  "one_duplicate_git_delivery_bundle_not_duplicated": true,
+  "original_failed_attempts_preserved": true,
+  "scope": "Exact-commit Markdown, repository controls, full-checkout identity and normal fast-forward publication observations",
+  "second_readback": {
+    "bytes": 234,
+    "sha256": "00487ca95d6b9cf6ab2185b549a633dffc8e7bcfe49022cac52c73ee67c31e33"
+  },
+  "status": "SEALED_FULL_READBACK_PASS",
+  "subject_commit": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "whole_chain_native": false
+}
