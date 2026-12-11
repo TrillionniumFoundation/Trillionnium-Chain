@@ -662,6 +662,68 @@ class ComponentPartitions(unittest.TestCase):
         self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-journal-read", upload)
         self.assertNotIn("continue-on-error:", job)
 
+    def test_native_owner_linker_and_build_metadata_are_source_bound(self):
+        root = ci.qualify.ROOT
+        sources = ci.qualify.sources()
+        required = (
+            "hia/platform/worker_journal_write/owned.map",
+            "hia/platform/worker_journal_write/owner_sections.ld",
+            "hia/platform/worker_journal_lock/authoring/path_parts_source.json",
+            "hia/platform/worker_journal_next_task/owned.map",
+            "hia/platform/worker_journal_next_task/owner_sections.ld",
+            "hia/platform/worker_journal_next_task/authoring/parser_sources.json",
+            "hia/platform/worker_journal_next_task/native_profile.json",
+            "hia/platform/worker_journal_next_task/qualification/state_cases.json",
+            "hia/platform/pq_auth/owned.map",
+            "hia/platform/pq_auth/owned_exports.json",
+            "hia/platform/pq_release_transition/source-pins.json",
+            "hia/platform/state_import_snapshot/driver/driver_private.map",
+            "hia/platform/task_kernel/store_owned.map",
+        )
+        for name in required:
+            with self.subTest(name=name):
+                self.assertEqual(sources.get(name),
+                                 hashlib.sha256((root / name).read_bytes()).hexdigest())
+        for lane in ("platform", "storage"):
+            for pattern in ("*.map", "*.ld", "*.inc", "*.json"):
+                for path in (root / "hia" / lane).rglob(pattern):
+                    name = path.relative_to(root).as_posix()
+                    with self.subTest(name=name):
+                        self.assertEqual(sources.get(name), hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def test_worker_journal_transactions_keep_ci_ownership_and_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-worker:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        cases = (
+            ("test_worker_journal_write", 4, "HIA_WORKER_JOURNAL_WRITE_EVIDENCE", "worker-journal-write"),
+            ("test_worker_journal_lock", 4, "HIA_WORKER_JOURNAL_LOCK_EVIDENCE", "worker-journal-lock"),
+            ("test_worker_journal_next_task", 1, "HIA_WORKER_JOURNAL_NEXT_TASK_EVIDENCE", "worker-journal-next-task"),
+            ("test_worker_journal_next_task_consumers", 1, "HIA_WORKER_JOURNAL_NEXT_TASK_CONSUMERS_EVIDENCE", "worker-journal-next-task-consumers"),
+            ("test_worker_journal_value_validate", 6, "TRNM_JOURNAL_VALUE_EVIDENCE", "worker-journal-value"),
+        )
+        upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("            ${{ runner.temp }}/hia-observations/\n", upload)
+        self.assertNotIn("continue-on-error:", job)
+        for module, count, variable, directory in cases:
+            name = "hia.tests." + module
+            identifiers = [case.id() for case in part.flatten(
+                unittest.defaultTestLoader.loadTestsFromName(name))]
+            self.assertEqual(len(identifiers), count)
+            self.assertEqual(len(identifiers), len(set(identifiers)))
+            for identifier in identifiers:
+                with self.subTest(identifier=identifier):
+                    self.assertTrue(identifier.startswith(name + "."))
+                    self.assertEqual(part.group_for(identifier, part.source_plan(root)), "general-worker")
+            binding = variable + ": ${{ runner.temp }}/hia-observations/" + directory
+            self.assertEqual(text.count(binding), 1)
+            self.assertIn(binding, job)
+            self.assertNotIn("!${{ runner.temp }}/hia-observations/" + directory, upload)
+
+
     def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()

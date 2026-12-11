@@ -1830,6 +1830,11 @@ jobs:
           HIA_WORKER_SUBREAPER_SHARED_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-subreaper-shared
           HIA_WORKER_JOURNAL_FILE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-file
           HIA_WORKER_JOURNAL_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-read
+          HIA_WORKER_JOURNAL_WRITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-write
+          HIA_WORKER_JOURNAL_LOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-lock
+          HIA_WORKER_JOURNAL_NEXT_TASK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-next-task
+          HIA_WORKER_JOURNAL_NEXT_TASK_CONSUMERS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-next-task-consumers
+          TRNM_JOURNAL_VALUE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-value
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"

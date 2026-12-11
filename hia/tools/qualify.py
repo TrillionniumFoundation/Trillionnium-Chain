@@ -98,21 +98,11 @@ def sources():
         paths += sorted((ROOT / "hia/tests").rglob(pattern))
     for name in ("platform", "storage"):
         directory = ROOT / "hia" / name
-        paths += sorted(directory.rglob("*.py"))
-        paths += sorted(directory.rglob("*.rs"))
-        paths += sorted(directory.rglob("*.c"))
-        paths += sorted(directory.rglob("*.h"))
-        paths += sorted(directory.rglob("exports.map"))
-        paths += sorted(directory.rglob("abi.json"))
-        # Bind complete standalone import closures and native assembly inputs.
-        paths += sorted(directory.rglob("*includes.json"))
-        paths += sorted(directory.rglob("*.S"))
-        paths += sorted(directory.rglob("README.md"))
-    # These public ABI, export and assembly inputs are part of the complete new
-    # owners even though they do not use the generic source filename patterns.
-    paths += [ROOT / "hia/platform/pq_release_rotation" / name for name in (
-        "owned.map", "owned_exports.json", "rotation_linux_x64.inc",
-        "source-pins.json")]
+        # Source-bound qualification includes public interfaces, linker scripts,
+        # export maps, build profiles and retained semantic case rosters.
+        for pattern in ("*.py", "*.rs", "*.c", "*.h", "*.map", "*.ld",
+                        "*.inc", "*.json", "*.S", "README.md"):
+            paths += sorted(directory.rglob(pattern))
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
@@ -127,6 +117,7 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
     paths += [ROOT / "hia/src/worker_agent/journal_stream_validate.md"]
+    paths += [ROOT / "hia/src/worker_agent/journal_value_validate.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_IDENTITY.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_CHILDREN.md",
               ROOT / "hia/src/worker_agent/authoring/proc_children.py",
@@ -149,6 +140,8 @@ def sources():
               ROOT / "hia/qualification/q24_residual_48de/RUST_ORACLE_SOURCE.json",
               ROOT / "hia/qualification/q24_residual_48de/compiler_sources.json"]
     paths += [ROOT / "hia/qualification/compiler-binding.json"]
+    paths += [ROOT / "hia/platform/elf_object_storage.md",
+              ROOT / "hia/platform/worker_task_state_static/native/selfhost.hex"]
     paths += [ROOT / "hia/src/crypto/ML_DSA.md",
               ROOT / "hia/tests/vectors/ml_dsa_acvp_975de31.json.xz"]
     # Bind the mandatory CI reader, its retained real bytes and negative controls.

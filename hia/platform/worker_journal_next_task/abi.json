@@ -1,0 +1,123 @@
+{
+  "accepted_actual_bytes": 4096,
+  "actual_read_limit": 4097,
+  "advance_source_sha256": "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9",
+  "dynamic_platform_boundary": true,
+  "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "ignored_any_depth_cap": null,
+  "json_categories": {
+    "data": 2,
+    "eof": 3,
+    "syntax": 1
+  },
+  "json_error_codes": {
+    "1": "eof_list",
+    "10": "invalid_escape",
+    "11": "invalid_number",
+    "12": "number_out_of_range",
+    "13": "invalid_unicode_code_point",
+    "14": "control_character",
+    "15": "key_must_be_string",
+    "16": "lone_leading_surrogate",
+    "17": "trailing_comma",
+    "18": "trailing_characters",
+    "19": "unexpected_end_hex_escape",
+    "2": "eof_object",
+    "3": "eof_string",
+    "4": "eof_value",
+    "40": "missing_field",
+    "41": "duplicate_field",
+    "42": "invalid_length_zero",
+    "43": "invalid_type_struct",
+    "44": "invalid_type_u64",
+    "45": "invalid_value_u64",
+    "5": "expected_colon",
+    "6": "expected_list_comma_or_end",
+    "7": "expected_object_comma_or_end",
+    "8": "expected_identifier",
+    "9": "expected_value"
+  },
+  "lock_image_sha256": "9b203eaccfdbbd4e60bca40043b0bbf5eeca68b523819c46dd5bdcd07ede79c1",
+  "metadata_byte_limit": 4096,
+  "missing_state_value": 1000,
+  "native_parser_span_cap": null,
+  "new_semantic_reasons": {
+    "identity_exhausted": 14,
+    "state_byte_capacity": 13
+  },
+  "next_entry": "trnm_worker_journal_next_task_id_v1",
+  "next_result_magic_hex": "574a4e4558543100",
+  "original_type": "derive Deserialize WorkerState { last_task_id: u64 }",
+  "parser_entry": "trnm_worker_state_parse_v1",
+  "parser_result_magic_hex": "574a535441544531",
+  "production_activation": false,
+  "protocol_commands": {
+    "next_task_id": 1,
+    "parse_state": 2
+  },
+  "protocol_exit_codes": {
+    "clean_eof": 0,
+    "input_or_frame": 64,
+    "resource_or_output": 71
+  },
+  "protocol_magic": "WJNORM01",
+  "protocol_request_bytes": 32,
+  "protocol_response_bytes": 64,
+  "protocol_result_words": 6,
+  "result_bytes": 80,
+  "result_fields": [
+    "magic",
+    "value",
+    "json_line",
+    "json_column",
+    "json_category",
+    "json_code",
+    "unexpected_kind",
+    "unexpected_bits",
+    "token_begin",
+    "token_end"
+  ],
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.worker-journal-next-task-abi.v1",
+  "scope_exclusions": [
+    "Rust allocator growth and abort/unwind identity",
+    "read-buffer syscall partitioning",
+    "byte-for-byte human diagnostic rendering",
+    "concurrent image destruction"
+  ],
+  "serde_core_features": [
+    "alloc",
+    "result",
+    "std"
+  ],
+  "serde_features": [
+    "alloc",
+    "default",
+    "derive",
+    "serde_derive",
+    "std"
+  ],
+  "serde_json_features": [
+    "default",
+    "std"
+  ],
+  "serde_json_version": "1.0.149",
+  "serde_version": "1.0.229",
+  "single_shared_file_image_statx_cache": true,
+  "snapshot_lock_held_through_atomic_write": true,
+  "state_close_before_advance": true,
+  "status_categories": {
+    "invalid_abi": 4,
+    "invalid_native_advance": 6,
+    "native_allocation_errno": 5,
+    "original_semantic": 3,
+    "rustix_errno": 2,
+    "serde_json": 9,
+    "stdio_errno": 1,
+    "wrapped_entropy_internal": 8,
+    "wrapped_entropy_os_errno": 7
+  },
+  "target": "x86_64-linux-gnu",
+  "whole_worker_native": false,
+  "writer_object_sha256": "4fa0d28a48e8d564c47dc2bc80bf0c52ac0e6b26361a7059f67e2139bc3f4e49"
+}

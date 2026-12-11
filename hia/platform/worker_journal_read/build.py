@@ -10,7 +10,7 @@ from hia.platform.build import new_output
 from hia.platform.qualification_preflight import COMMAND, require_audit
 from hia.platform.worker_proc_identity.build import TOOLS, run_tool, instructions
 from hia.platform.worker_journal_read.authoring.generate_emitter import reference, generate
-from hia.platform.worker_journal_read import contract
+from hia.platform.worker_journal_read import contract, validator
 from hia.tests.native_support import NativeModule
 from hia.tools.toolchain import HIA_ROOT, pinned_toolchain, build_native
 
@@ -42,9 +42,10 @@ def build(output):
         (out / "inspection-tools" / name).write_bytes(path.read_bytes())
     if contract.digest((HERE / "adapter_linux_x64.S").read_bytes()) != contract.ASSEMBLY_SHA256:
         raise ValueError("Reviewed complete syscall owner source changed")
-    if (HERE / "emitter.hepta").read_bytes() != generate():
+    validator_text, validator_proof = validator.build(out / "validator")
+    if (HERE / "emitter.hepta").read_bytes() != generate(validator_text):
         raise ValueError("Source-owned journal emitter differs")
-    expected, body = reference()
+    expected, body = reference(validator_text)
     if (len(body), contract.digest(body)) != (contract.BODY_BYTES, contract.BODY_SHA256):
         raise ValueError("Reviewed complete syscall instructions changed")
     (out / "adapter.text").write_bytes(body)
@@ -75,19 +76,20 @@ def build(output):
         (directory / "receipt.json").write_text(json.dumps(value,sort_keys=True,indent=2)+"\n")
         calls.append(value)
     with NativeModule(HERE / "emitter.hepta", byte_exports=("f0",), backend="selfhost") as emitter:
-        args = [contract.REQUEST, b"\xa5" * (contract.IMAGE_BYTES + 17), b"retained-canary"]
+        emitter_request = contract.REQUEST + validator_text
+        args = [emitter_request, b"\xa5" * (contract.IMAGE_BYTES + 17), b"retained-canary"]
         observed = emitter.call("f0", args).require_returned()
         if ((observed.abi_status, observed.value) != (0, contract.IMAGE_BYTES)
-                or observed.arguments != [contract.REQUEST, expected + b"\xa5"*17, b"retained-canary"]):
+                or observed.arguments != [emitter_request, expected + b"\xa5"*17, b"retained-canary"]):
             raise ValueError("HIA image differs from independently assembled complete syscall owner")
         raw = observed.arguments[1][:contract.IMAGE_BYTES]
         capture_call("exact",args,observed)
         failures = [(name, request, size) for name, request, size in (
-            ("empty", b"", contract.IMAGE_BYTES), ("short", contract.REQUEST[:-1], contract.IMAGE_BYTES),
-            ("long", contract.REQUEST+b"x", contract.IMAGE_BYTES),
-            ("wrong", b"wrongtag", contract.IMAGE_BYTES),
-            ("empty-output", contract.REQUEST, 0), ("short-output", contract.REQUEST, contract.IMAGE_BYTES-1),
-            ("invalid-before-capacity", b"wrongtag", 0))]
+            ("empty", b"", contract.IMAGE_BYTES), ("short", emitter_request[:-1], contract.IMAGE_BYTES),
+            ("long", emitter_request+b"x", contract.IMAGE_BYTES),
+            ("wrong", b"wrongtag"+validator_text, contract.IMAGE_BYTES),
+            ("empty-output", emitter_request, 0), ("short-output", emitter_request, contract.IMAGE_BYTES-1),
+            ("invalid-before-capacity", b"wrongtag"+validator_text, 0))]
         refusal_rows = []
         for name, request, size in failures:
             args = [request, b"\xa5"*size, b"unchanged"]
@@ -200,7 +202,7 @@ def build(output):
              "repository_source_inputs": root_inputs, "repository_source_after": root_inputs.copy(),
              "preflight": preflight_receipt, "build_tools_sha256": tools, "emitter": receipt, "emitter_refusals": refusal_rows,
              "emitter_calls":calls,"emitter_object_receipt":object_receipt,"emitter_link_receipt":link_receipt,
-             "compiler_invocation":compiler_call,
+             "compiler_invocation":compiler_call, "validator": validator_proof,
              "runtime_host_language": False, "runtime_host_business_proxy": False,
              "whole_worker_native": False, "production_activation": False}
     (out / "build.json").write_text(json.dumps(proof, indent=2, sort_keys=True)+"\n")

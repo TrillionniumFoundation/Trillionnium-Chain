@@ -58,6 +58,20 @@ class WorkerJournalReadTests(unittest.TestCase):
         for name in ('whole_worker_native', 'whole_journal_native', 'rust_retired', 'production_activation'):
             self.assertFalse(self.proof[name])
 
+    def test_genuine_hia_semantics_are_bound_in_callable_image(self):
+        proof = self.proof['native']['validator']
+        self.assertEqual(proof['schema'], 'trnm.worker-journal-read-hia-validator.v1')
+        self.assertEqual(proof['object_receipt']['exports'], ['f0'])
+        self.assertFalse(proof['object_receipt']['claims']['fallback_used'])
+        self.assertFalse(proof['object_receipt']['claims']['python_emitter_used'])
+        self.assertEqual(proof['imports'], [])
+        self.assertEqual(proof['relocations'], [])
+        owner = (self.directory / 'native/owner.elf').read_bytes()
+        text = (self.directory / 'native/validator/validator.text').read_bytes()
+        self.assertEqual(owner[contract.VALIDATOR_IMAGE_AT:contract.VALIDATOR_IMAGE_AT+len(text)], text)
+        self.assertEqual(len(text), contract.VALIDATOR_TEXT_BYTES)
+        self.assertEqual(proof['compiler_invocation']['seals'], 15)
+
     def test_independent_reader_and_all_refusals(self):
         self.assertEqual(validate(self.directory)['status'], 'PASS')
         self.assertEqual(len(self.proof['readback_controls']['rows']), len(MUTATIONS))

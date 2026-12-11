@@ -1,0 +1,39 @@
+{
+  "allocator_unwind_parity": false,
+  "entries": {
+    "lock_snapshot": 3048,
+    "release": 4584,
+    "snapshot": 4328,
+    "try_lock_path": 2280
+  },
+  "file_image_offset": 8192,
+  "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "image_bytes": 20480,
+  "image_sha256": "9b203eaccfdbbd4e60bca40043b0bbf5eeca68b523819c46dd5bdcd07ede79c1",
+  "production_activation": false,
+  "protocol_magic": "WJLOCK01",
+  "request_header_bytes": 32,
+  "response_bytes": 128,
+  "runtime_host_business_proxy": false,
+  "rw_bytes": 4096,
+  "rx_bytes": 16384,
+  "schema": "trnm.worker-journal-lock-abi.v1",
+  "shared_statx_state_offset": 16384,
+  "snapshot_bytes": 96,
+  "snapshot_words": [
+    "magic",
+    "fd",
+    "path_length",
+    "dev",
+    "ino",
+    "mode",
+    "nlink",
+    "uid",
+    "size",
+    "writable",
+    "create",
+    "last_successful_lock_mode"
+  ],
+  "target": "x86_64-linux-gnu",
+  "whole_worker_native": false
+}

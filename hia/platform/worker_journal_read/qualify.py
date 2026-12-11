@@ -29,7 +29,9 @@ MUTATIONS = ('missing-original-binary', 'missing-original-library', 'changed-ori
              'wrong-read-result', 'wrong-utf8-detail', 'wrong-result-bytes', 'wrong-record-count',
              'omitted-result-release', 'writable-result', 'wrong-observer-command',
              'fabricated-syscall-success', 'omitted-controlled-action', 'missing-protocol-stream',
-             'missing-c-consumer', 'changed-current-source', 'false-retirement')
+             'missing-c-consumer', 'changed-current-source', 'false-retirement',
+             'missing-validator-object', 'changed-validator-core', 'correlated-validator-object',
+             'missing-validator-invocation', 'missing-validator-source', 'changed-validator-text')
 
 
 def source_paths():
@@ -151,9 +153,33 @@ def _apply_mutation(work, name):
         'missing-native-compiler': 'native/native-compiler.elf',
         'missing-protocol-stream': 'protocols/ordinary/native.stdout.raw',
         'missing-c-consumer': 'callers/c11/caller',
+        'missing-validator-object': 'native/validator/validator.o',
+        'missing-validator-invocation': 'native/validator/compiler-invocation.stdout.raw',
+        'missing-validator-source': 'native/source/src/worker_agent/journal_stream_validate.hepta',
     }
     if name in omitted:
         (work / omitted[name]).unlink()
+    elif name in ('changed-validator-core', 'correlated-validator-object', 'changed-validator-text'):
+        native = proof['native']
+        validator = native['validator']
+        if name == 'changed-validator-core':
+            path = work / 'native/validator/validator.core.json'
+            value = json.loads(path.read_text()); value['module'] = 'unreviewed'
+            _replace_json(path, value)
+        elif name == 'changed-validator-text':
+            path = work / 'native/validator/validator.text'
+            raw = bytearray(path.read_bytes()); raw[0] ^= 1
+            _replace_bytes(path, raw)
+        else:
+            path = work / 'native/validator/validator.o'
+            raw = bytearray(path.read_bytes()); raw[-1] ^= 1
+            _replace_bytes(path, raw)
+            validator['object_sha256'] = digest(raw)
+            receipt = validator['object_receipt']
+            receipt['object_sha256'] = receipt['artifact_sha256'] = digest(raw)
+            _replace_json(work / 'native/validator/validator.receipt.json', receipt)
+            _replace_json(work / 'native/validator/build.json', validator)
+        _replace_json(work / 'native/build.json', native)
     elif name == 'changed-native-image':
         path = work / 'native/owner.elf'
         raw = bytearray(path.read_bytes()); raw[contract.ENTRY] ^= 1

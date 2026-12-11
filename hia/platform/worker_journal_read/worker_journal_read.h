@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "../worker_journal_file/worker_journal_file.h"
 /* Private Linux x86-64 SysV callable entries are in abi.json. Map the complete
- * image once per process: first16384 bytes RX, final4096 RW. Its exact embedded
+ * image once per process: first49152 bytes RX, final4096 RW. Its exact embedded
  * journal_file owner shares one actual statx cache with these read operations.
  * File owners passed here must come from that embedded image's callable open.
  * All non-null pointers denote live accessible allocations; writable outputs

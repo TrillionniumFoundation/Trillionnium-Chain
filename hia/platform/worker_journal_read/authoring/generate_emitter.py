@@ -1,4 +1,4 @@
-"""Author a literal HIA journal reader from independently reviewed native code."""
+"""Compose reviewed I/O instructions with freshly compiled genuine HIA validation."""
 from pathlib import Path
 import argparse
 import struct
@@ -7,17 +7,25 @@ import tempfile
 from hia.platform.worker_proc_identity.authoring.generate_emitter import MAIN, unique_values
 from hia.platform.worker_journal_file.authoring.generate_emitter import reference as file_reference
 from hia.platform.worker_journal_file import contract as file_contract
+from hia.platform.worker_journal_read import contract, validator
 
 HERE = Path(__file__).resolve().parents[1]
-IMAGE_BYTES = 20480
-RX_BYTES = 16384
+IMAGE_BYTES = 53248
+RX_BYTES = 49152
 ENTRY = 232
-FILE_IMAGE_AT = 8192
+VALIDATOR_IMAGE_AT = 8192
+FILE_IMAGE_AT = 40960
 REQUEST = b"WJRIMAGE"
 FILE_IMAGE_SHA256 = "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6"
 
 
-def reference():
+def reference(validator_text=None):
+    if validator_text is None:
+        with tempfile.TemporaryDirectory(prefix="trnm-journal-read-validator-") as temporary:
+            validator_text, _ = validator.build(Path(temporary) / "validator")
+    if (len(validator_text), file_contract.digest(validator_text)) != (
+            contract.VALIDATOR_TEXT_BYTES, contract.VALIDATOR_TEXT_SHA256):
+        raise ValueError("Fresh genuine HIA validator text differs")
     with tempfile.TemporaryDirectory(prefix="trnm-journal-read-author-") as temporary:
         root = Path(temporary)
         obj, body = root / "adapter.o", root / "adapter.text"
@@ -31,6 +39,10 @@ def reference():
         text = body.read_bytes()
     if len(text) != FILE_IMAGE_AT - ENTRY:
         raise ValueError("Journal reader code does not end at the bound file-image position")
+    at = VALIDATOR_IMAGE_AT - ENTRY
+    if any(text[at:]):
+        raise ValueError("Reserved validator instruction span is not empty")
+    text = text[:at] + validator_text + text[at+len(validator_text):]
     file_image, _ = file_reference()
     file_contract.inspect_image(file_image)
     if file_contract.digest(file_image) != FILE_IMAGE_SHA256:
@@ -49,14 +61,14 @@ def reference():
     return image, text
 
 
-def generate():
-    image, _ = reference()
-    source = f'''hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_read_emitter_v1
+def generate(validator_text=None):
+    image, _ = reference(validator_text)
+    source = f'''hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_read_composer_v2
 
 fn f0(request:readbuf,image:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(request:readbuf,image:mutbuf,scratch:mutbuf)
   n:usize = buffer.len(request)
-  eight:usize = const() {{"value":8}}
+  eight:usize = const() {{"value":{8+contract.VALIDATOR_TEXT_BYTES}}}
   valid:bool = compare.eq(n,eight)
   branch valid tag(request,image) refuse()
 block tag(request:readbuf,image:mutbuf)
@@ -64,14 +76,15 @@ block tag(request:readbuf,image:mutbuf)
   value:u64 = call(request,zero) {{"function":"wpio_read64"}}
   expected:u64 = const() {{"value":{int.from_bytes(REQUEST, "little")}}}
   valid:bool = compare.eq(value,expected)
-  branch valid capacity(image) refuse()
-block capacity(image:mutbuf)
+  branch valid capacity(request,image) refuse()
+block capacity(request:readbuf,image:mutbuf)
   n:usize = buffer.len(image)
   required:usize = const() {{"value":{IMAGE_BYTES}}}
   valid:bool = compare.ge(n,required)
-  branch valid construct(image) refuse()
-block construct(image:mutbuf)
+  branch valid construct(request,image) refuse()
+block construct(request:readbuf,image:mutbuf)
   ignored:u64 = call(image) {{"function":"wpio_prefix"}}
+  copied:u64 = call(request,image) {{"function":"wjr_validator_copy"}}
   size:u32 = const() {{"value":{IMAGE_BYTES}}}
   ret(size)
 block refuse()
@@ -83,7 +96,8 @@ end
     source += MAIN[MAIN.index("fn wpio_read64"):MAIN.index("fn wpio_prefix")]
     source += MAIN[MAIN.index("fn wpio_prefix"):].replace('"value":4096', '"value":'+str(IMAGE_BYTES))
     words = [(at, int.from_bytes(image[at:at+8], "little"))
-             for at in range(0, IMAGE_BYTES, 8) if any(image[at:at+8])]
+             for at in range(0, IMAGE_BYTES, 8) if any(image[at:at+8])
+             and not VALIDATOR_IMAGE_AT <= at < VALIDATOR_IMAGE_AT+contract.VALIDATOR_TEXT_BYTES]
     groups = [words[start:start+128] for start in range(0, len(words), 128)]
     # The pinned native compiler admits bounded functions. Keep each literal
     # writer within that existing profile instead of changing compiler limits.
@@ -100,6 +114,32 @@ end
                        f'  ignored_{at}:u64 = call(out,at_{at},value_{at}) '
                        '{"function":"wpio_put64"}\n')
         source += '  zero:u64 = const() {"value":0}\n  ret(zero)\nend\n\n'
+    source += f'''fn wjr_validator_copy(request:readbuf,image:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,image:mutbuf)
+  zero:u64 = const() {{"value":0}}
+  jump loop(request,image,zero)
+block loop(request:readbuf,image:mutbuf,index:u64)
+  size:u64 = const() {{"value":{contract.VALIDATOR_TEXT_BYTES}}}
+  complete:bool = compare.eq(index,size)
+  branch complete done() copy(request,image,index)
+block copy(request:readbuf,image:mutbuf,index:u64)
+  prefix:u64 = const() {{"value":8}}
+  input_offset:u64 = int.add.wrap(index,prefix)
+  input_index:usize = int.cast(input_offset) {{"mode":"wrap"}}
+  byte:u8 = buffer.load(request,input_index)
+  target:u64 = const() {{"value":{VALIDATOR_IMAGE_AT}}}
+  output_offset:u64 = int.add.wrap(index,target)
+  output_index:usize = int.cast(output_offset) {{"mode":"wrap"}}
+  _ = buffer.store(image,output_index,byte)
+  one:u64 = const() {{"value":1}}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(request,image,next)
+block done()
+  zero:u64 = const() {{"value":0}}
+  ret(zero)
+end
+
+'''
     return unique_values(source).encode()
 
 

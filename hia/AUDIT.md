@@ -1,5 +1,28 @@
 # Current HIA rewrite audit
 
+## Worker journal transactions and HIA parsing, 2026-12-11
+
+The read owner now calls the genuine HIA streaming validator for the full
+original byte/record domain. Platform I/O remains the reviewed ISA boundary.
+The new genuine HIA Value-admission kernel preserves serde_json's string,
+number, recursion and error-position behavior without imposing an early
+journal capacity cap; it does not construct a Value tree or complete append.
+
+The atomic writer, path-lock and next-task platform owners retain separate
+original/native qualifications. New ordinary C11/C++17 next-task clients use
+trusted products and live private buffers; historical independent-loader
+gates and paused experiments are not promoted by those observations.
+
+All native-owner linker maps, linker scripts, includes and JSON build metadata
+are now included in global source capture. New tests remain in general-worker
+under the existing 20-minute budget and always-retained evidence paths.
+[Current batch and preserved observations](qualification/worker-journal-transactions-20261211/README.md)
+distinguish isolated handoffs from the current integrated-source execution.
+
+The inventory is 539 kernels, 174 foundations and 952 HIA sources. All 26
+original packages remain, zero retirements are accepted, and all nine project
+gates remain open.
+
 ## Worker journal continuation, 2026-12-11
 
 The new HIA stream validator covers the original 64 MiB and 100000-record byte

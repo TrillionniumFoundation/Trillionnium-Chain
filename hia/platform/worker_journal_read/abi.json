@@ -17,26 +17,26 @@
   },
   "entry": 232,
   "file_composition_entries": {
-    "checked_close": 14824,
-    "metadata": 13800,
-    "ordinary_init": 15592,
-    "ordinary_stdin_read": 16104,
-    "ordinary_stdout_write": 14312
+    "checked_close": 47592,
+    "metadata": 46568,
+    "ordinary_init": 48360,
+    "ordinary_stdin_read": 48872,
+    "ordinary_stdout_write": 47080
   },
   "file_entries": {
-    "check_named": 12264,
-    "check_named_at": 15080,
-    "lock_for_io": 11496,
-    "open": 9960,
-    "release": 13288,
-    "snapshot": 13032,
-    "try_lock": 10984
+    "check_named": 45032,
+    "check_named_at": 47848,
+    "lock_for_io": 44264,
+    "open": 42728,
+    "release": 46056,
+    "snapshot": 45800,
+    "try_lock": 43752
   },
-  "file_image_offset": 8192,
+  "file_image_offset": 40960,
   "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
-  "file_metadata_entry": 13800,
-  "image_bytes": 20480,
-  "image_sha256": "55440d0834b035a0de8f989318909520afec890b6a562d67f7180590a70c1d04",
+  "file_metadata_entry": 46568,
+  "image_bytes": 53248,
+  "image_sha256": "32030a2cd758efcce065662e94135f460c1c8ccfa7ac04f62fe371e29ffb95df",
   "missing_result_mapping_bytes": 8192,
   "ordinary_sigpipe_policy": "ignore",
   "ordinary_stdin_buffer_bytes": 8192,
@@ -53,7 +53,7 @@
   "runtime_host_business_proxy": false,
   "rust_retired": false,
   "rw_bytes": 4096,
-  "rx_bytes": 16384,
+  "rx_bytes": 49152,
   "schema": "trnm.worker-journal-read-abi.v1",
   "snapshot_bytes": 128,
   "status_categories": {
@@ -64,11 +64,16 @@
     "stdio_errno": 1,
     "utf8_error": 6
   },
-  "statx_cache_offset": 16384,
+  "statx_cache_offset": 49152,
   "target": "x86_64-linux",
   "utf8_detail_words": [
     "valid_up_to",
     "error_len_zero_means_none"
   ],
+  "validator_chunk_bytes": 65536,
+  "validator_source": "src/worker_agent/journal_stream_validate.hepta",
+  "validator_text_bytes": 29719,
+  "validator_text_offset": 8192,
+  "validator_text_sha256": "9795228d4cfa95e3f8b03d27684bdb26b340a8278028b08deab59ff5f5e85581",
   "whole_worker_native": false
 }

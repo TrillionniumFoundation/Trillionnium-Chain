@@ -5,17 +5,17 @@ import json
 import math
 import struct
 
-from hia.platform.worker_journal_read import contract
+from hia.platform.worker_journal_read import contract, validator
 from hia.platform.worker_journal_read.original import (
     DECLARATIONS, CONSTANTS, ORIGINAL_SHA256, digest, fixture_source, identity, require,
 )
 # Independently reviewed deterministic products of this checked-in emitter and
 # the exact compiler. A source change must regenerate and review these pins;
 # matching caller-controlled receipt hashes is not sufficient provenance.
-CORE_FILE_SHA256 = '1e28a45e54b63060c7f452f27d2557331888b8a5a5b9b230471465d396f168c4'
-CORE_SHA256 = '62fed162185ec68f26172ba0e492e338a244438da50e53748b9848e5fb65290f'
-WIRE_SHA256 = '4cb9a2852f07d381edd7f42cd2627b055f01abc34cd7504dd7f34b1b4e69da4f'
-OBJECT_SHA256 = '40a8550fa7284f531d2cbc75a230cd4efd9414001495bb5bbc9854bde057412d'
+CORE_FILE_SHA256 = 'ce1bce3675604c09e28903f5bcd32063949ca7c1358a79b741b9deeff5d121d2'
+CORE_SHA256 = '980e465062c31f1b3c1fc7b0bdd323bf003fe293675c6f38b0866a8d7f339115'
+WIRE_SHA256 = 'f1ec675cacfd24ccb2e824376c7e2dee5c7038e461683c1a695d5c631a9570b7'
+OBJECT_SHA256 = '269262820240501c2306ff3e7ae82e80c5aa6393622bba9b1ab38ec031a1b350'
 
 
 def command(directory, stem, expected_argv=None, expected_code=0):
@@ -134,6 +134,13 @@ def native(directory, proof, sources, executed=None):
         require(sources['hia/' + name]['sha256'] == value
                 and identity(directory / 'source' / name)['sha256'] == value,
                 'Retained/current native source differs: ' + name)
+    text = validator.verify(directory / 'validator', proof['validator'], sources, executed / 'validator')
+    require(raw[contract.VALIDATOR_IMAGE_AT:contract.VALIDATOR_IMAGE_AT+len(text)] == text
+            and (directory / 'adapter.text').read_bytes() == raw[contract.ENTRY:contract.FILE_IMAGE_AT]
+            and identity(directory / 'adapter.text') == {'bytes': contract.BODY_BYTES,
+                                                        'sha256': contract.BODY_SHA256}
+            and identity(directory / 'source/platform/worker_journal_read/adapter_linux_x64.S')['sha256']
+                == contract.ASSEMBLY_SHA256, 'Actual HIA validator and reviewed I/O composition differs')
     from hia.tools.ml_dsa_original import boundary_inputs
     from hia.platform.worker_journal_read.original import ROOT
     expected_root = set(contract.ROOT_INPUTS) | set(boundary_inputs(ROOT))
@@ -221,7 +228,7 @@ def native(directory, proof, sources, executed=None):
         before = [(at / (name + '.before.raw')).read_bytes() for name in ('request', 'output', 'scratch')]
         after = [(at / (name + '.after.raw')).read_bytes() for name in ('request', 'output', 'scratch')]
         if row['name'] == 'exact':
-            require(row['value'] == contract.IMAGE_BYTES and before[0] == contract.REQUEST
+            require(row['value'] == contract.IMAGE_BYTES and before[0] == contract.REQUEST + text
                     and after == [before[0], raw + b'\xa5'*17, before[2]], 'Native emitted image differs')
         else:
             require(row['value'] == 0xfffffffe and after == before, 'Emitter refusal modified caller buffers')

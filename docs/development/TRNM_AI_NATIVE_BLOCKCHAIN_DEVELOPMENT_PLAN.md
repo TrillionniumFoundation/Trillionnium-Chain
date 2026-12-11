@@ -1,3 +1,52 @@
+## 2026-12-11 — Worker 日志事务与真正 HIA 解析组合
+
+## 2026-12-11 journal object reference storage portability
+
+The integrated transaction candidate now retains GNU as raw objects and an
+explicit zero-padding storage conversion. Every instruction, constant, symbol,
+relocation, section flag and runtime alignment stays unchanged; the complete
+writer and next-task object pins and actual HIA constructors are unchanged.
+The independent seven storage tests passed on the authoring host and admitted
+Ubuntu 24.04/glibc 2.39. Ubuntu writer tests passed four of four; after restoring
+one exact declared static fixture omitted from the isolated transfer, the
+next-task and ordinary C11/C++17 tests passed two of two with 68 client calls.
+The earlier missing-input failure and disk-exhausted full-group attempt remain
+retained. These targeted results do not substitute for the integrated full group.
+
+The current full-group run, original 1,200-second budget, source equality, raw
+observations and remaining gates are recorded in
+[the transaction acceptance record](../../hia/qualification/worker-journal-transactions-20261211/README.md).
+The storage helper remains in the existing general-b test partition; journal
+business tests remain in general-worker. The global source map also binds the
+helper contract and the declared task-state static object fixture. No original
+Rust package is retired, no production activation is accepted, and all nine
+project gates remain open.
+
+
+读取器现在把完整 64 MiB／100000 记录的 UTF-8、空白行、末尾 LF 与拒绝顺序交给
+真正 HIA 流校验器的机器码执行。读取、锁、metadata、映射和系统调用仍是显式审阅的
+平台 ISA 边界；HIA 字节构造器的证明不冒充平台指令语义证明。旧读取批次与构造器
+首次失败均保留，当前组合重新构建并验收原实现对照、公共调用方与证据读回。
+
+纳入完整原子写入、路径锁和 next_task_id 的受限平台实现。next_task_id 的普通原始
+实现／新实现观察与新 C11／C++17 公共接口调用分别保留。新调用方只加载可信构建
+产物并使用自有有效缓冲区；历史独立 loader 门和此前暂停的实验保持原状态，不能
+将这组普通调用升级为那些门通过。
+
+新增真正 HIA 的 serde_json::Value admission：复用 HIA 数字与软件 binary64 内核，
+保持严格字符串、重复键值先后验证、有限数值、默认递归深度与准确行列诊断。入口
+不提前施加日志的 64 MiB 限制；超过该大小的实际单次 Selfhost 调用已纳入对照。
+它只验证一个值，不构建 Value 树；完整 append／decode／replacement 及分配失败
+语义仍需组合验收。
+
+全局资格来源捕获补齐 platform/storage 的链接映射、链接脚本、include 与 JSON
+构建资料，保留所有先前输入。新增测试继续归属 general-worker，五条新增证据路径
+进入现有 always-retained 目录；37 组、20 分钟作业预算与 workflow 大小限制不变。
+
+[本批来源、独立观察、失败与当前组合验收](../../hia/qualification/worker-journal-transactions-20261211/README.md)
+分别记录。登记为 539 kernels／174 foundations／952 HIA 文件；26 个原包继续保留、
+0 退役，九项全项目门仍 OPEN。本文件保持唯一开发计划。
+
 ## 2026-12-11 — Worker 日志完整字节域与原生读取接续
 
 新增 HIA 流式校验器覆盖原 `read_locked` 的完整 64 MiB／100000 非空记录字节合同，

@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "bytes": 24468428,
+    "sha256": "1bf469e3d83941bc8d236a215dd428422084b6ae547b6cc235f7f4201d0c1eb9"
+  },
+  "failed_literal_constructor_preserved": true,
+  "manifest": {
+    "bytes": 2295,
+    "path": "complete-evidence/read-hia-composition-complete-evidence.manifest.json",
+    "sha256": "1e24a522140a9a6593dfad0d141adbd5ce4d0d56f0854f10d093f2f04cce542b"
+  },
+  "no_test_status_promoted": true,
+  "schema": "trnm.worker-journal-read-hia-independent-archive-readback.v1",
+  "seconds": 2.5029242979362607,
+  "status": "PASS",
+  "verification": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 50519,
+    "members": 64532,
+    "unique_regular_payloads": 753,
+    "xz_integrity_test_passed": true
+  }
+}

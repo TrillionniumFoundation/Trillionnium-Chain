@@ -518,24 +518,72 @@ locked_read_count:
  mov [r15+48],rbx
  jmp locked_read
 locked_validate:
- cmp rbx,MAX_BYTES
- ja locked_capacity
- test rbx,rbx
- jz locked_utf8
- cmp byte ptr [r15+rbx+DATA_AT-1],10
- jne locked_incomplete
-locked_utf8:
- lea rdi,[r15+DATA_AT]
- mov rsi,rbx
- mov rdx,r14
- call validate_utf8
- test rax,rax
- jnz locked_cleanup
- lea rdi,[r15+DATA_AT]
- mov rsi,rbx
- call count_nonblank
- cmp rax,MAX_RECORDS
- ja locked_records
+/* All bounded I/O has completed. Genuine HIA carries LF/UTF8/count state
+ * over 64KiB spans and reports semantic failures only in original order.
+ * result[32] and state[96] are private disjoint stack spans; metadata was
+ * already captured in the result header. No caller checkpoint is trusted.
+ */
+ mov rdi,rsp
+ xor eax,eax
+ mov ecx,16
+ cld
+ rep stosq
+ xor ebp,ebp
+locked_validator_chunk:
+ mov r12,rbx
+ sub r12,rbp
+ cmp r12,CHUNK_BYTES
+ jbe locked_validator_count
+ mov r12d,CHUNK_BYTES
+locked_validator_count:
+ mov qword ptr [rsp+32],0
+ lea rax,[rbp+r12]
+ cmp rax,rbx
+ jne locked_validator_call
+ mov qword ptr [rsp+32],1
+locked_validator_call:
+ lea rdi,[r15+rbp+DATA_AT]
+ mov rsi,r12
+ mov rdx,rsp
+ mov ecx,32
+ lea r8,[rsp+32]
+ mov r9d,96
+ call validator_image
+ mov rdx,rax
+ shr rdx,32
+ jnz cleanup_fatal
+ test eax,eax
+ jz locked_validator_more
+ cmp eax,1
+ je locked_validator_done
+ cmp eax,2
+ je locked_capacity
+ cmp eax,3
+ je locked_incomplete
+ cmp eax,4
+ je locked_validator_utf8
+ cmp eax,5
+ je locked_records
+ jmp cleanup_fatal
+locked_validator_more:
+ add rbp,r12
+ cmp rbp,rbx
+ jae cleanup_fatal
+ jmp locked_validator_chunk
+locked_validator_utf8:
+ mov rax,[rsp+16]
+ mov [r14],rax
+ mov rax,[rsp+24]
+ mov [r14+8],rax
+ movabs rax,UTF8TAG
+ jmp locked_cleanup
+locked_validator_done:
+ add rbp,r12
+ cmp rbp,rbx
+ jne cleanup_fatal
+ cmp [rsp],rbx
+ jne cleanup_fatal
+ mov rax,[rsp+8]
  mov [r15+32],rax
  mov [r15+24],rbx
  mov qword ptr [r15+72],1
@@ -769,198 +817,13 @@ cleanup_fatal:
  mov edi,134
  jmp exit_process
 
-/* Exact scalar UTF8 validity and Rust Utf8Error byte ranges.
- * Successful validation does not modify the detail output.
+/* Read-only empty name for AT_EMPTY_PATH metadata; semantic validation
+ * above calls genuine HIA machine text rather than local ISA decoders.
  */
-.org 0x1700
-validate_utf8:
- xor ecx,ecx
-utf8_next:
- cmp rcx,rsi
- jae utf8_valid
- movzx r9d,byte ptr [rdi+rcx]
- cmp r9d,128
- jb utf8_ascii
- cmp r9d,0xc2
- jb utf8_error_one
- cmp r9d,0xf4
- ja utf8_error_one
- lea r8,[rcx+1]
- cmp r8,rsi
- jae utf8_error_incomplete
- movzx r10d,byte ptr [rdi+r8]
- cmp r10d,0x80
- jb utf8_error_one
- cmp r10d,0xbf
- ja utf8_error_one
- cmp r9d,0xdf
- jbe utf8_two_valid
- cmp r9d,0xef
- ja utf8_four
- cmp r9d,0xe0
- jne utf8_three_surrogate
- cmp r10d,0xa0
- jb utf8_error_one
-utf8_three_surrogate:
- cmp r9d,0xed
- jne utf8_three_tail
- cmp r10d,0x9f
- ja utf8_error_one
-utf8_three_tail:
- lea r8,[rcx+2]
- cmp r8,rsi
- jae utf8_error_incomplete
- movzx r10d,byte ptr [rdi+r8]
- sub r10d,0x80
- cmp r10d,0x3f
- ja utf8_error_two
- add rcx,3
- jmp utf8_next
-utf8_four:
- cmp r9d,0xf0
- jne utf8_four_maximum
- cmp r10d,0x90
- jb utf8_error_one
-utf8_four_maximum:
- cmp r9d,0xf4
- jne utf8_four_tail
- cmp r10d,0x8f
- ja utf8_error_one
-utf8_four_tail:
- lea r8,[rcx+2]
- cmp r8,rsi
- jae utf8_error_incomplete
- movzx r10d,byte ptr [rdi+r8]
- sub r10d,0x80
- cmp r10d,0x3f
- ja utf8_error_two
- lea r8,[rcx+3]
- cmp r8,rsi
- jae utf8_error_incomplete
- movzx r10d,byte ptr [rdi+r8]
- sub r10d,0x80
- cmp r10d,0x3f
- ja utf8_error_three
- add rcx,4
- jmp utf8_next
-utf8_two_valid:
- add rcx,2
- jmp utf8_next
-utf8_ascii:
- inc rcx
- jmp utf8_next
-utf8_error_one:
- mov r10d,1
- jmp utf8_failure
-utf8_error_two:
- mov r10d,2
- jmp utf8_failure
-utf8_error_three:
- mov r10d,3
- jmp utf8_failure
-utf8_error_incomplete:
- xor r10d,r10d
-utf8_failure:
- mov [rdx],rcx
- mov [rdx+8],r10
- movabs rax,UTF8TAG
- ret
-utf8_valid:
- xor eax,eax
- ret
-
-/* Input is fully validated UTF8 and empty or LF-terminated.
- * Rust str::lines separates LF/CRLF only. A row is nonblank iff any
- * character is outside Rust1.95 Unicode White_Space. U2028/U2029 are
- * whitespace within a row, never additional line separators.
- */
-.org 0x1a00
-count_nonblank:
- xor r8d,r8d
- xor r9d,r9d
- xor r10d,r10d
-rows_next:
- cmp r8,rsi
- jae rows_done
- movzx eax,byte ptr [rdi+r8]
- inc r8
- cmp eax,10
- je rows_newline
- test r9,r9
- jnz rows_next
- cmp eax,128
- jb rows_ascii
- cmp eax,0xdf
- ja rows_three
- and eax,0x1f
- shl eax,6
- movzx ecx,byte ptr [rdi+r8]
- and ecx,0x3f
- or eax,ecx
- inc r8
- jmp rows_whitespace
-rows_three:
- cmp eax,0xef
- ja rows_four_nonblank
- and eax,0x0f
- shl eax,12
- movzx ecx,byte ptr [rdi+r8]
- and ecx,0x3f
- shl ecx,6
- or eax,ecx
- movzx ecx,byte ptr [rdi+r8+1]
- and ecx,0x3f
- or eax,ecx
- add r8,2
- jmp rows_whitespace
-rows_four_nonblank:
- add r8,3
- jmp rows_mark
-rows_ascii:
- cmp eax,32
- je rows_next
- sub eax,9
- cmp eax,4
- jbe rows_next
- jmp rows_mark
-rows_whitespace:
- cmp eax,0x85
- je rows_next
- cmp eax,0xa0
- je rows_next
- cmp eax,0x1680
- je rows_next
- cmp eax,0x2000
- jb rows_mark
- cmp eax,0x200a
- jbe rows_next
- cmp eax,0x2028
- je rows_next
- cmp eax,0x2029
- je rows_next
- cmp eax,0x202f
- je rows_next
- cmp eax,0x205f
- je rows_next
- cmp eax,0x3000
- je rows_next
-rows_mark:
- mov r9d,1
- jmp rows_next
-rows_newline:
- test r9,r9
- jz rows_next
- inc r10
- cmp r10,MAX_RECORDS
- ja rows_done
- xor r9d,r9d
- jmp rows_next
-rows_done:
- mov rax,r10
- ret
-
 empty_path:
  .byte 0
-/* Authoring appends the exact frozen file ELF at this byte position. */
+/* Authoring places the exact relocation-free HIA .text in this zero span. */
 .org 8192-232
+validator_image:
+.org 40960-232
 file_image:

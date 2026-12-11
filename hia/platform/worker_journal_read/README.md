@@ -7,13 +7,26 @@ limit. Its callable data owner can hold the full limit; the 65536-byte
 ordinary transport chunk size never narrows the journal domain.
 
 The runtime is a standalone native ELF emitted by real pinned HIA execution.
-It contains the exact qualified `worker_journal_file` image at offset8192,
+It contains the exact qualified `worker_journal_file` image at offset40960,
 including its actual open, shared lock, named inode checks, file destruction
 and one process-global Rust1.95-compatible statx availability byte. The
 embedded image SHA is pinned in the authoring generator, contract and ABI.
 There is no runtime Python, Rust, libc, host business proxy or fixture answer.
-The independent assembly is a verification input; the build executes the HIA
-emitter and compares every resulting byte with that independent reference.
+The file and syscall owner remains an explicit reviewed ISA boundary.
+Journal validation is implemented by the genuine HIA program
+`src/worker_agent/journal_stream_validate.hepta`. Every build freshly compiles
+that source with the exact native compiler, retains its Core, wire and
+relocation-free object, and embeds its29719-byte machine text at offset8192.
+The I/O adapter calls that entry directly; it contains no local UTF-8 decoder,
+terminal-LF validator or nonblank-record counter. The build then executes the
+HIA image composer and compares every resulting byte with this composition.
+The composer's private request is the eight-byte tag followed by the exact
+freshly compiled validator text. Its HIA copy loop places this bound payload
+into the reserved image span. Source/object/text pins and the retained request
+bind this build input; the constructor does not authenticate arbitrary code
+payloads supplied by a caller. No journal or business logic runs in the build
+driver. This avoids expanding the validator into thousands of source literals
+and keeps the pinned compiler and existing byte-buffer profiles unchanged.
 
 ## Original operation and refusal order
 
@@ -30,12 +43,18 @@ read EINTR is retried. No synthetic file contents or metadata substitute for
 these kernel operations. The borrowed file's real offset is never restored,
 including after read, byte-capacity, record-completeness or validation errors.
 
-The resulting bytes must be empty or end in LF. Next, the entire byte slice
-is validated as UTF-8, preserving the original error's `valid_up_to` and
-`error_len`. Only a successful whole-slice UTF-8 pass permits record counting.
-Thus invalid UTF-8 after the 100001st row still wins over record capacity;
-a missing terminal LF wins over either. The second pass counts lines having
-any character outside Rust1.95 Unicode White_Space, stopping at100001.
+After bounded I/O finishes, genuine HIA processes the actual returned bytes in
+spans of at most65536 bytes. It carries a private96-byte decoder/count
+checkpoint and a32-byte result on the adapter's stack; callers cannot supply
+or mutate this checkpoint. The final call alone determines semantic success.
+The resulting bytes must be empty or end in LF, the entire byte slice must
+be valid UTF-8, and at most100000 lines may be nonblank, in that order.
+The HIA decoder preserves the original UTF-8 error's `valid_up_to` and
+`error_len`; counting saturates at100001. It defers UTF-8 and count failures
+while processing later chunks, so a missing terminal LF still wins over
+invalid UTF-8 and invalid UTF-8 after the100001st row still wins over capacity.
+The HIA byte-capacity check also precedes these final validation results.
+Read/seek errors retain precedence because validation starts after I/O.
 
 Rust `str::lines` splits LF and CRLF. Bare CR, U0085, U2028 and U2029 never
 create extra records here. Blankness recognizes ASCII U0009..U000D and U0020,
@@ -56,7 +75,7 @@ the original debug EBADF abort, before a successful result is published.
 
 `worker_journal_read.h` describes the complete private SysV ABI. `abi.json`
 contains fixed image-relative function offsets and the composed file entries.
-The entire20480-byte image is mapped with16384 bytes RX and4096 bytes RW;
+The entire53248-byte image is mapped with49152 bytes RX and4096 bytes RW;
 no RWX mapping or dynamic loader is required. The result is a separate
 anonymous mapping, protected read-only before publication. Its first128
 bytes are the snapshot header; data begins at offset4096. Each result owns
@@ -139,7 +158,7 @@ buffer sizes. This owner maps67117056 bytes once after the successful seek
 and reads chunks of at most65536 bytes, always respecting the original
 67108865-byte `take` ceiling and retrying EINTR. Missing-path empty results
 use8192 bytes. The full successful result mapping becomes read-only with
-mprotect. The two-pass validator never raises an existing HIA harness cap.
+mprotect. The chunked HIA validator never raises an existing HIA harness cap.
 
 Allocation failure and mprotect failure return category5 with native errno.
 Private internal cleanup failures abort rather than publish leaked or stale
@@ -195,7 +214,7 @@ a test-harness deadlock without weakening the compared read operation.
 Fifteen complete ordinary-process streams and separately compiled C11 and
 C++17 consumers exercise the public ABI, raw Unix paths, independent result
 ownership, result retention after unlink, borrowed descriptor preservation,
-bounded chunks and actual release. Twenty-five deliberately damaged retained
+bounded chunks and actual release. Thirty-one deliberately damaged retained
 evidence variants must be rejected. The reader pins the independently
 reviewed source-derived compiler core, wire and native object, then verifies
 the real sealed compiler invocation, object relink, original helper/dependency
@@ -203,9 +222,18 @@ construction, full source closure and every observation. Negative controls
 share immutable evidence through hardlinks and atomically detach any changed
 file; the baseline evidence inventory must remain unchanged.
 
-The pinned HIA compiler compiles the source emitter and its real invocation
-produces the final ELF. File, syscall, UTF-8 and record-count instruction
-semantics remain within the separately reviewed emitted-ISA boundary in this
-batch. The HIA Core effect system does not thereby prove the behavior of
-arbitrary emitted instruction bytes. A future direct HIA validator composition
-requires its own source binding and complete original-operation evidence.
+The readback separately pins the genuine validator's source, canonical Core,
+compiler wire, native object and extracted instructions. A second retained
+sealed-compiler invocation must reproduce that object byte for byte.
+Its sole export is `f0` at offset0, with no imports, relocations, runtime
+allocator or host callback. The reader checks that those exact instructions
+occupy the callable owner image. Six additional negative controls refuse
+omitted or altered validator source, Core, object, text and producer streams,
+including coordinated changes to receipt hashes.
+
+The pinned HIA compiler compiles both the semantic validator and the image
+emitter. UTF-8 decoding, Unicode nonblank counting, cumulative byte bounds and
+final LF/error precedence are genuine HIA runtime computations. The file,
+metadata, locking, allocation, result lifetime and syscall adapter remain the
+explicit reviewed ISA boundary. HIA Core checks do not prove arbitrary
+emitted I/O instructions, complete Worker integration or package retirement.

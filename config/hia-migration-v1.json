@@ -5332,6 +5332,16 @@
       ]
     },
     {
+      "id": "worker-agent/journal-value-validate",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA admission of the pinned serde_json::Value grammar with strict strings, duplicate-value order, finite-number and recursion semantics, exact diagnostic positions and real single-call inputs above 64 MiB. Reuses HIA number/binary64 helpers; no host parser or early journal byte cap. Does not construct Value trees, preserve allocator-failure identity, complete append/decode/replacement, or grant Worker/Node authority.",
+      "source": "hia/src/worker_agent/journal_value_validate.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_value_validate.py"
+      ]
+    },
+    {
       "id": "worker-agent/audit-export-preselection",
       "node_integration_complete": false,
       "scope": "One bounded HIA transaction selects exact literal statuses from all ordered preconverted typed candidates, reuses one attendance mask for JSONL/Markdown and compact index ordinals, and compares all three artifacts to independent actual original locked CLI files. Original raw reader/conversion, file authority and production routing unchanged.",
@@ -6231,7 +6241,8 @@
         "worker-agent/pipe-collection-round",
         "worker-agent/proc-identity",
         "worker-agent/proc-children",
-        "worker-agent/journal-stream-validate"
+        "worker-agent/journal-stream-validate",
+        "worker-agent/journal-value-validate"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",
@@ -9584,7 +9595,7 @@
       "id": "platform/worker-journal-read",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Linux x86-64 HIA-emitted complete read_locked/read_raw operations with the exact embedded file owner, full 64 MiB and 100000-record domain, actual metadata/seek/read and error ordering, shared-lock deadline, both named checks, immutable owned results and exact UTF-8 diagnostics. Qualification requires all original/native scenarios, ordinary transport, C/C++ callers and source-bound readback. ISA emission remains a separate trusted boundary. Append/replacement/durability, allocation/unwind equivalence, Worker/Node integration, cross-target support and retirement remain open.",
+      "scope": "Linux x86-64 complete read_locked/read_raw operations call the genuine HIA streaming validator for the original 64 MiB and 100000-record byte domain and exact refusal order. The source-bound HIA machine text is composed with the exact embedded file owner; filesystem, locking, mapping and syscall ISA remain explicit trusted boundaries. Full original/native, ordinary transport, C/C++ and independent evidence readback are required. Append/replacement/durability, allocation/unwind equivalence, Worker/Node integration, cross-target support and retirement remain open.",
       "sources": [
         "hia/platform/worker_journal_read/emitter.hepta"
       ],
@@ -9597,7 +9608,75 @@
         "hia/platform/worker_journal_read/qualify.py",
         "hia/platform/worker_journal_read/verification.py",
         "hia/platform/worker_journal_read/rust_reference.rs",
-        "hia/tests/test_worker_journal_read.py"
+        "hia/tests/test_worker_journal_read.py",
+        "hia/platform/worker_journal_read/validator.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-write",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 HIA-emitted complete atomic_write platform owner, with the exact retained original, getrandom 0.4.2 boundary, process protocols, C11/C++17 consumers and independent source-bound evidence. Reviewed ISA remains an explicit trusted boundary. Full append/replacement composition, allocation/unwind parity, Worker/Node integration, cross-target support, durability beyond the observed process profile and retirement remain open.",
+      "sources": [
+        "hia/platform/worker_journal_write/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_write/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_write/build.py",
+        "hia/platform/worker_journal_write/contract.py",
+        "hia/platform/worker_journal_write/observe.py",
+        "hia/platform/worker_journal_write/original.py",
+        "hia/platform/worker_journal_write/qualification/build_provider.py",
+        "hia/platform/worker_journal_write/qualification/caller.c",
+        "hia/platform/worker_journal_write/qualification/entropy_provider.c",
+        "hia/platform/worker_journal_write/qualify.py",
+        "hia/platform/worker_journal_write/rust_reference.rs",
+        "hia/platform/worker_journal_write/verification.py",
+        "hia/tests/test_worker_journal_write.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-lock",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 HIA-emitted path locking and snapshot custody through the exact file image, existing genuine HIA path components, full original/native observations, ordinary protocols and C11/C++17 clients. Platform syscall ISA remains trusted. Whole-journal and Worker/Node composition, cross-target support and original-package retirement remain open.",
+      "sources": [
+        "hia/platform/worker_journal_lock/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_lock/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_lock/build.py",
+        "hia/platform/worker_journal_lock/contract.py",
+        "hia/platform/worker_journal_lock/observe.py",
+        "hia/platform/worker_journal_lock/original.py",
+        "hia/platform/worker_journal_lock/qualify.py",
+        "hia/platform/worker_journal_lock/rust_reference.rs",
+        "hia/platform/worker_journal_lock/verification.py",
+        "hia/tests/test_worker_journal_lock.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-next-task",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 next_task_id platform composition with the exact original WorkerState serde profile, existing genuine HIA task-state advancement, ordinary parser/transaction/process comparisons and separate trusted-product C11/C++17 clients. The parser and I/O retain reviewed ISA in this batch. Historical independent-loader gates, full independent qualification, complete journal/Worker/Node integration, cross-target support and retirement remain open.",
+      "sources": [
+        "hia/platform/worker_journal_next_task/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_next_task/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_next_task/build.py",
+        "hia/platform/worker_journal_next_task/contract.py",
+        "hia/platform/worker_journal_next_task/observe.py",
+        "hia/platform/worker_journal_next_task/ordinary_consumers.py",
+        "hia/platform/worker_journal_next_task/original.py",
+        "hia/platform/worker_journal_next_task/qualification/ordinary_consumer.c",
+        "hia/platform/worker_journal_next_task/qualification/parser_cases.py",
+        "hia/platform/worker_journal_next_task/qualify.py",
+        "hia/platform/worker_journal_next_task/rust_reference.rs",
+        "hia/platform/worker_journal_next_task/verification.py",
+        "hia/tests/test_worker_journal_next_task.py",
+        "hia/tests/test_worker_journal_next_task_consumers.py"
       ]
     }
   ],
