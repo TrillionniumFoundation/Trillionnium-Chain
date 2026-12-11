@@ -1,0 +1,27 @@
+{
+  "failed_attempts_preserved": true,
+  "runs": [
+    {
+      "actual_status": "FAIL",
+      "name": "root-checks-v1",
+      "receipt_sha256": "b71df2723e22fdea067e276a872a4c04dcbf4b9c7c8c1413106a3222c1bb0d2c"
+    },
+    {
+      "actual_status": "PASS",
+      "name": "root-checks-v2",
+      "receipt_sha256": "db86d155a88c3384f961e611a2befc59278bf26a344aeb72faf214b7f888a79d"
+    },
+    {
+      "actual_status": "PASS",
+      "name": "worker-prereqs-v1",
+      "receipt_sha256": "08fee6038900e7f7a3c010d927e5251c21243b2f0455b2ceac07282e6eef8e21"
+    },
+    {
+      "actual_returncode": 0,
+      "actual_status": "PASS",
+      "name": "stream-tests-v1",
+      "receipt_sha256": "bb6e1f2c78c954dac5ca3d7d180e34eaaf730169377920da38ce6b3358e6ddf0"
+    }
+  ],
+  "schema": "trnm.worker-journal-continuation-check-receipts.v1"
+}

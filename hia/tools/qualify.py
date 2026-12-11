@@ -101,6 +101,7 @@ def sources():
         paths += sorted(directory.rglob("*.py"))
         paths += sorted(directory.rglob("*.rs"))
         paths += sorted(directory.rglob("*.c"))
+        paths += sorted(directory.rglob("*.h"))
         paths += sorted(directory.rglob("exports.map"))
         paths += sorted(directory.rglob("abi.json"))
         # Bind complete standalone import closures and native assembly inputs.
@@ -111,9 +112,7 @@ def sources():
     # owners even though they do not use the generic source filename patterns.
     paths += [ROOT / "hia/platform/pq_release_rotation" / name for name in (
         "owned.map", "owned_exports.json", "rotation_linux_x64.inc",
-        "source-pins.json", "pq_release_rotation.h")]
-    paths += [ROOT / "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h"]
-    paths += [ROOT / "hia/platform/worker_journal_file/worker_journal_file.h"]
+        "source-pins.json")]
     paths += [ROOT / "config/hia-migration-v1.json", ROOT / "rust-toolchain.toml",
               ROOT / "hia/components.json", ROOT / "hia/toolchain.lock.json",
               ROOT / "hia/state-value-abi.json", ROOT / "hia/STATE_VALUE.md"]
@@ -127,6 +126,7 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_DRAIN_QUANTUM.md"]
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
+    paths += [ROOT / "hia/src/worker_agent/journal_stream_validate.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_IDENTITY.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_CHILDREN.md",
               ROOT / "hia/src/worker_agent/authoring/proc_children.py",

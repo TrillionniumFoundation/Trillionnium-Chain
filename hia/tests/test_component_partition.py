@@ -286,6 +286,16 @@ class ComponentPartitions(unittest.TestCase):
                 expected = hashlib.sha256((ci.qualify.ROOT / name).read_bytes()).hexdigest()
                 self.assertEqual(sources.get(name), expected)
 
+    def test_all_native_owner_headers_are_bound_by_component_reports(self):
+        sources = ci.qualify.sources()
+        headers = sorted(path for lane in ("platform", "storage")
+                         for path in (ci.qualify.ROOT / "hia" / lane).rglob("*.h"))
+        self.assertTrue(headers)
+        for path in headers:
+            name = path.relative_to(ci.qualify.ROOT).as_posix()
+            with self.subTest(name=name):
+                self.assertEqual(sources.get(name), hashlib.sha256(path.read_bytes()).hexdigest())
+
     def test_cell_native_original_files_bound_by_component_reports(self):
         # The private training reference and the public Model oracle depend
         # on this owner. Bind source bytes, not just the caller and lockfile.
@@ -624,6 +634,32 @@ class ComponentPartitions(unittest.TestCase):
         self.assertIn("if-no-files-found: error", upload)
         self.assertIn("            ${{ runner.temp }}/hia-observations/\n", upload)
         self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-journal-file", upload)
+        self.assertNotIn("continue-on-error:", job)
+
+    def test_worker_journal_read_and_stream_keep_ci_ownership_and_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / ".github/workflows/hia-native-migration.yml").read_text()
+        job = re.search(r"(?ms)^  native-components-general-worker:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
+        for module in ("test_worker_journal_read", "test_worker_journal_stream_validate"):
+            name = "hia.tests." + module
+            identifiers = [case.id() for case in part.flatten(
+                unittest.defaultTestLoader.loadTestsFromName(name))]
+            self.assertGreaterEqual(len(identifiers), 4)
+            self.assertEqual(len(identifiers), len(set(identifiers)))
+            for identifier in identifiers:
+                with self.subTest(identifier=identifier):
+                    self.assertTrue(identifier.startswith(name + "."))
+                    self.assertEqual(part.group_for(identifier, part.source_plan(root)),
+                                     "general-worker")
+        binding = "HIA_WORKER_JOURNAL_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-read"
+        self.assertEqual(text.count(binding), 1)
+        self.assertIn(binding, job)
+        upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+        self.assertIn("if: always()", upload)
+        self.assertIn("if-no-files-found: error", upload)
+        self.assertIn("            ${{ runner.temp }}/hia-observations/\n", upload)
+        self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-journal-read", upload)
         self.assertNotIn("continue-on-error:", job)
 
     def test_release_transition_keeps_complete_originals_and_nested_artifacts(self):

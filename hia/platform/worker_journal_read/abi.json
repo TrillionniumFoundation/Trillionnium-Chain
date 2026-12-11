@@ -1,0 +1,74 @@
+{
+  "additional_semantic_reasons": {
+    "byte_capacity": 8,
+    "incomplete_record": 9,
+    "record_capacity": 10
+  },
+  "byte_limit": 67108864,
+  "data_offset": 4096,
+  "entries": {
+    "copy_chunk": 5352,
+    "read_fd": 4328,
+    "read_locked": 3048,
+    "read_raw": 2280,
+    "release": 5864,
+    "snapshot": 4840,
+    "view": 5096
+  },
+  "entry": 232,
+  "file_composition_entries": {
+    "checked_close": 14824,
+    "metadata": 13800,
+    "ordinary_init": 15592,
+    "ordinary_stdin_read": 16104,
+    "ordinary_stdout_write": 14312
+  },
+  "file_entries": {
+    "check_named": 12264,
+    "check_named_at": 15080,
+    "lock_for_io": 11496,
+    "open": 9960,
+    "release": 13288,
+    "snapshot": 13032,
+    "try_lock": 10984
+  },
+  "file_image_offset": 8192,
+  "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "file_metadata_entry": 13800,
+  "image_bytes": 20480,
+  "image_sha256": "55440d0834b035a0de8f989318909520afec890b6a562d67f7180590a70c1d04",
+  "missing_result_mapping_bytes": 8192,
+  "ordinary_sigpipe_policy": "ignore",
+  "ordinary_stdin_buffer_bytes": 8192,
+  "ordinary_stdout_transactions": "header-flush-then-payload-flush",
+  "owner_magic": 3550034172263946068,
+  "production_activation": false,
+  "protocol_chunk_bytes": 65536,
+  "protocol_magic": "WJREAD01",
+  "protocol_response_bytes": 192,
+  "read_chunk_bytes": 65536,
+  "read_limit": 67108865,
+  "record_limit": 100000,
+  "result_mapping_bytes": 67117056,
+  "runtime_host_business_proxy": false,
+  "rust_retired": false,
+  "rw_bytes": 4096,
+  "rx_bytes": 16384,
+  "schema": "trnm.worker-journal-read-abi.v1",
+  "snapshot_bytes": 128,
+  "status_categories": {
+    "invalid_abi": 4,
+    "native_allocation_errno": 5,
+    "original_semantic": 3,
+    "rustix_errno": 2,
+    "stdio_errno": 1,
+    "utf8_error": 6
+  },
+  "statx_cache_offset": 16384,
+  "target": "x86_64-linux",
+  "utf8_detail_words": [
+    "valid_up_to",
+    "error_len_zero_means_none"
+  ],
+  "whole_worker_native": false
+}

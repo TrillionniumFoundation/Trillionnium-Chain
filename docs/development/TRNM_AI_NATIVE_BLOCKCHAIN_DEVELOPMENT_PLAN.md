@@ -1,3 +1,27 @@
+## 2026-12-11 — Worker 日志完整字节域与原生读取接续
+
+新增 HIA 流式校验器覆盖原 `read_locked` 的完整 64 MiB／100000 非空记录字节合同，
+保留跨 chunk UTF-8 解码、精确错误位置、Rust Unicode 空白、空 chunk 与 CRLF 行为，
+并按 byte capacity、terminal LF、UTF-8、record capacity 的原顺序拒绝。连续状态由
+调用方私有持有；它不是可接受外部声明的文件来源或 Node 权威证明。原 64 KiB／64 行
+framing 内核仍保留其既有范围。
+
+接续已有未发布的 `worker_journal_read` 实现，完整读取通过真实描述符、metadata、
+seek/read、固定 500 ms 共享锁、前后两次命名文件检查以及独立只读结果完成。完整
+Rust 对照、普通进程协议、C/C++ 调用方与来源读回是该 owner 的验证要求。HIA 生成
+Linux ISA 的系统调用边界仍明确受信；新增纯 HIA 字节校验器与该 owner 分别登记，
+不把尚未完成的组合称为已接线。
+
+全局 CI 来源捕获现在统一登记 platform/storage 的所有 C 接口头文件，保留原有来源，
+避免新增公共 ABI 被遗漏。新增日志测试归属既有 general-worker 分片，完整读取证据
+进入原 always-retained 路径；37 组、20 分钟作业预算及 490000 字节 workflow 限制不变。
+
+[本轮实际执行与保留失败](../../hia/qualification/worker-journal-continuation-20261211/README.md)
+区分先前观察、执行环境中断及最终源码上的新执行，不用旧补测替代完整资格。
+登记为 538 kernels／171 foundations／948 HIA 文件；26 原包保留、0 退役，九项全项目
+门仍 OPEN。完整 append／replacement／durability、Worker／Node 接线、分配／unwind、
+跨目标与原整套退役继续各自验收；本文件仍为唯一开发计划。
+
 ## 2026-12-10 — Snapshot 晚期 SQLite 返回与真实清理链持续强制证据
 
 [六个真实场景、原始失败与返回路径审阅](../../hia/qualification/snapshot-late-sqlite-required-20261210/README.md)

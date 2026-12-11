@@ -1,5 +1,24 @@
 # Current HIA rewrite audit
 
+## Worker journal continuation, 2026-12-11
+
+The new HIA stream validator covers the original 64 MiB and 100000-record byte
+contract with private continuation state, exact Rust Unicode/UTF-8 behavior and
+original refusal ordering. The separate native read owner implements complete
+read_locked/read_raw through the existing file image and independent immutable
+results. Its syscall ISA emission remains an explicit trusted boundary; the
+stream validator is not yet the read owner's validator implementation.
+
+All platform/storage C headers are now included in the global CI source map.
+The new tests remain assigned to general-worker under the existing deadlines
+and retained-evidence path. [Execution and preserved failures](qualification/worker-journal-continuation-20261211/README.md)
+distinguish earlier observations from the final integrated source's execution.
+
+Registration is 538 kernels, 171 foundations and 948 HIA sources. All 26 original
+packages remain, with zero retirements and all nine project gates open. Journal
+writes/durability, full Worker/Node composition, cross-target qualification and
+old-stack retirement remain separate obligations.
+
 ## 2026-12-10 complete Worker journal file and lock owner
 
 [The full retained evidence](qualification/worker-journal-file-20261210/README.md)

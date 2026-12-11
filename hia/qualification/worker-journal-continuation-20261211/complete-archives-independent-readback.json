@@ -1,0 +1,68 @@
+{
+  "archives": [
+    {
+      "archive": {
+        "bytes": 23884088,
+        "sha256": "5945cc4de0d914eb9e2efbe50ea75e1dd6b60e21d318c45b56e4e6e94fc4d64f"
+      },
+      "label": "read-complete-evidence",
+      "manifest": {
+        "bytes": 2169,
+        "sha256": "8eb365c2239c998db9c6e638a18e9dee8c46ea4015c17848883f553c5f934340"
+      },
+      "seconds": 2.548257617279887,
+      "verification": {
+        "all_logical_members_independently_read_back": true,
+        "all_parts_reread_and_ordered_stream_sha256_verified": true,
+        "hardlink_members": 41630,
+        "members": 53713,
+        "unique_regular_payloads": 1110,
+        "xz_integrity_test_passed": true
+      }
+    },
+    {
+      "archive": {
+        "bytes": 76323036,
+        "sha256": "b21272d36cc15e77443af6f762dfa8c53a81e87a3ec49ea964d0331bc46d34bd"
+      },
+      "label": "checks-complete-evidence",
+      "manifest": {
+        "bytes": 2563,
+        "sha256": "be9bdc2cde9a5997a0103afcacb75dc99f346d2513568dc33b3b783c4bd726bb"
+      },
+      "seconds": 2.7864129371009767,
+      "verification": {
+        "all_logical_members_independently_read_back": true,
+        "all_parts_reread_and_ordered_stream_sha256_verified": true,
+        "hardlink_members": 254,
+        "members": 5946,
+        "unique_regular_payloads": 5087,
+        "xz_integrity_test_passed": true
+      }
+    },
+    {
+      "archive": {
+        "bytes": 46940548,
+        "sha256": "db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875"
+      },
+      "label": "general-worker-failed-evidence",
+      "manifest": {
+        "bytes": 4163,
+        "sha256": "03a4c2b3dc65478333e86936e992d8ad7dd0cba82d7a4957a327e18ee11debd3"
+      },
+      "seconds": 5.356820501852781,
+      "verification": {
+        "all_logical_members_independently_read_back": true,
+        "all_parts_reread_and_ordered_stream_sha256_verified": true,
+        "hardlink_members": 108565,
+        "members": 141782,
+        "unique_regular_payloads": 8158,
+        "xz_integrity_test_passed": true
+      }
+    }
+  ],
+  "no_test_status_promoted": true,
+  "qualification_status_of_general_worker_v1": "FAIL",
+  "schema": "trnm.qualification-archives-post-cancellation-readback.v1",
+  "status": "PASS"
+}

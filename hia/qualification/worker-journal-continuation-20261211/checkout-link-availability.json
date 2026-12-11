@@ -1,0 +1,1546 @@
+{
+  "missing": {
+    "evidence/branch-consolidation-20261114": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/ARTIFACT_INDEX.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/bindings/FINAL_BINDING_EVIDENCE.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/continuation-20261115-c3/README.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md": [
+      "docs/security/W1_QROM_CURRENT_SOURCE_MAPPING_V2.md",
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/branch-consolidation-20261114/failures/confirmation-causal-review-v1.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/download-summary.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/native/macos-retention/controlled-restore-macos-full-module-failure.log": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/native/macos-retention/retention-failed-arena-later-readback.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/native/macos-retention/retention-public-api-canonical-probe.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/remote/queue-refresh-0521-v3/summary.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/remote/required-trigger-and-legacy-delete-review-v1.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/security/dependency-short-results.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-20261114/security/final-delta/summary.json": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-followup-20261114/native-collector-history-v1/README.md": [
+      "docs/research/W1_ORACLE_EVIDENCE_SCOPE_V1.md",
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/branch-consolidation-followup-20261114/source-binding-integration-v1/README.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-adoption-20261108/README.md": [
+      "docs/development/specs/pon/CELL_ADOPTION_READBACK_V1.md"
+    ],
+    "evidence/cell-bt-owner-convergence-20261112/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md",
+      "docs/development/specs/pon/CELL_NATIVE_SHARD_RESEARCH_V2.md",
+      "docs/development/specs/pon/CELL_SEALED_PAGED_RESEARCH_NEXT_USE_V1.md"
+    ],
+    "evidence/cell-capacity-release-dc0357-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-contract-continuation-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-delta-cancellation-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-discovery-auth-epoch-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-discovery-deadline-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-learning-business-readback-20261109/bindings": [
+      "docs/development/CELL_LEARNING_BUSINESS_READBACK_V1.md"
+    ],
+    "evidence/cell-learning-completion-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_LEARNING_COMPLETION_JOIN_V1.md"
+    ],
+    "evidence/cell-paged-consumer-34e09-20261110/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_STORAGE_CAPACITY_V2.md"
+    ],
+    "evidence/cell-paged-model-34e09-20261110/README.md": [
+      "docs/development/specs/pon/CELL_SEALED_PAGED_RESEARCH_NEXT_USE_V1.md"
+    ],
+    "evidence/cell-paged-model-release-34e09-20261110/README.md": [
+      "docs/development/specs/pon/CELL_SEALED_PAGED_RESEARCH_NEXT_USE_V1.md"
+    ],
+    "evidence/cell-python-runtime-review-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-residency-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-six-capabilities-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md"
+    ],
+    "evidence/cell-storage-continuation-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_MODEL_STORAGE_V1.md"
+    ],
+    "evidence/cell-storage-continuation-20261104/boundary-followup/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-storage-continuation-20261104/boundary-followup/late-publication-integration.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/cell-storage-convergence-f2568-20261109/README.md": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/development/specs/pon/CELL_STORAGE_CONVERGENCE_DEV_V1.md"
+    ],
+    "evidence/cell-storage-convergence-f2568-20261109/ci-source-maintenance19.members.json": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md"
+    ],
+    "evidence/cell-storage-four-gates-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_STORAGE_FOUR_GATE_CONTINUATION_V1.md",
+      "docs/development/specs/pon/CELL_SEALED_PAGED_RESEARCH_NEXT_USE_V1.md"
+    ],
+    "evidence/cell-storage-owner-boundaries-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_MODEL_STORAGE_V1.md"
+    ],
+    "evidence/cell-storage-runtime-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/CELL_MODEL_STORAGE_V1.md"
+    ],
+    "evidence/cell-transient-capacity-retry-v1/README.md": [
+      "docs/security/CELL_TRANSIENT_CAPACITY_RETRY_V1.md"
+    ],
+    "evidence/chain-architecture-boundaries-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/ARCHITECTURE_BOUNDARIES_20261109.md"
+    ],
+    "evidence/chain-fullpath-root-source-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-fullpath-schedule-readback-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-hepta-closure-20261109-481716/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-incentive-counterexamples-20261112/node-genesis-split/native.json": [
+      "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md"
+    ],
+    "evidence/chain-six-full-20261108/CURRENT_PQ_COMPOSITION.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-six-full-20261108/NATIVE_HISTORY_CHECKPOINT_ATTRIBUTION.md": [
+      "docs/research/PON_JOINT_RESOURCE_CONTRACT_20261108.md"
+    ],
+    "evidence/chain-six-full-20261108/OBSERVED_RESULTS.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-six-full-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-source-composition-v6-20261112-6478/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-source-composition-v6-20261112-6478/recovery-and-archive-manifest.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-source-incentive-v6-20261112/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-throughput-budget-20261110-065438/recovery-order/README.md": [
+      "docs/protocol/pon-nakamoto-v1/details/HISTORY_STATE_RESOURCE_BOUNDS_V1.md"
+    ],
+    "evidence/chain-throughput-budget-20261110-065438/source-lock-review/README.md": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md"
+    ],
+    "evidence/chain-throughput-budget-20261110-065438/source-lock-review/publication-reanchor.json": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md"
+    ],
+    "evidence/chain-throughput-continuation-20261110-0b5320/EXCLUSIVE_HISTORY_FINDINGS.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/chain-throughput-continuation-20261110-0b5320/NATIVE_EXECUTION.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/crypto-profile-20261104/README.md": [
+      "docs/security/CRYPTO_PROFILE_V1_20261104.md"
+    ],
+    "evidence/crypto-profile-20261104/continuation-59f75acd/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/crypto-profile-20261104/cpq1-owner-continuation/REPRODUCE.md": [
+      "docs/security/CRYPTO_PROFILE_V1_20261104.md",
+      "docs/security/CRYPTO_PROFILE_V1_20261104.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/crypto-profile-20261104/retirement-53a90ad6/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/hash-content-closure-20261111-976f/README.md": [
+      "docs/security/CONTENT_GRAPH_AND_HISTORY_READBACK_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/hash-use-current-source-review-20261114/README.md": [
+      "docs/security/HASH_USE_CONTRACT_V1.md",
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/heplcp03-interop-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/HEPLCP03_TRAINER_NO_UPDATE_INTEROP_V1.md"
+    ],
+    "evidence/heplcp04-interop-20261111/reproduce_native.py": [
+      "docs/development/specs/pon/HEPLCP04_LOCAL_DECISION_INTEROP_V1.md"
+    ],
+    "evidence/hepta-real-native-adoption-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/hepta-real-native-learning-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/joint-source-closure-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/model-evaluation-integrity-20261104/REPRODUCE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/model-evaluation-owner-20261104/REPRODUCE.md": [
+      "scripts/llm_runtime_README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/model-owner-completion-20261104/REPRODUCE.md": [
+      "scripts/llm_runtime_README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/model-owner-completion-20261104/final-integration-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/model-owner-completion-20261104/hosted-run-41951536925/README.md": [
+      "scripts/llm_runtime_README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/native-liveness-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/node-local-adoption-20261110-227d/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-131f-native-and-pq-readback-20261028/README.md": [
+      "docs/security/PUBLIC_V3_FIXED_HOST_ROOT_EXPERIMENT_R10.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-actual-certificates-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-actual-certificates-20261107/observability": [
+      "formal/pon-nakamoto-v1/CERTIFICATE_OBSERVABILITY_V1.md"
+    ],
+    "evidence/pon-architecture-continuation-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/ARCHITECTURE_COMPARISON_V1.md"
+    ],
+    "evidence/pon-blocker-continuation-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-business-gates-819309-final-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/STATE_RECOVERY.md"
+    ],
+    "evidence/pon-business-gates-readback-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-cache-rate-continuation-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-cell-concurrent-revalidation-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/USEFUL_CELL_NATIVE_V1.md"
+    ],
+    "evidence/pon-cell-hepta-readback-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-cell-integration-v1-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-ci-closure-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-ci-exact-count-review-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-client-confirmation-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-closed-round-v1/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-complete-cost-continuation-20261104/compare_v4.py": [
+      "docs/modules/M06_EXECUTION_TECHNICAL_SPEC_V1.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    ],
+    "evidence/pon-complete-cost-continuation-20261104/comparison-preregistration.json": [
+      "docs/modules/M06_EXECUTION_TECHNICAL_SPEC_V1.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    ],
+    "evidence/pon-complete-cost-continuation-20261104/reproduction.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-complete-cost-continuation-20261104/retained-single-pass-copy-prefix.patch": [
+      "docs/modules/M06_EXECUTION_TECHNICAL_SPEC_V1.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    ],
+    "evidence/pon-complete-cost-continuation-20261104/retained-two-pass-candidate.patch": [
+      "docs/modules/M06_EXECUTION_TECHNICAL_SPEC_V1.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    ],
+    "evidence/pon-concurrent-composition-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-consensus-resource-v2-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-contract-authority-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md"
+    ],
+    "evidence/pon-cpu-observer-budget-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/NATIVE_PACKET_STATUS_OBSERVATION_V1.md"
+    ],
+    "evidence/pon-credit-envelope-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/CLASSICAL_QUANTUM_COST_AUDIT_20261108.md"
+    ],
+    "evidence/pon-demand-evaluation-upgrade-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-e25-phase-startup-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-evaluation-bundle-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/EVALUATION_BUNDLE.md"
+    ],
+    "evidence/pon-f0-controller-resources-r11-20261028/README.md": [
+      "docs/security/PUBLIC_V3_FIXED_HOST_ROOT_EXPERIMENT_R10.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-f0-detached-preflight-r11-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-fc23-native-host-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-final-resource-completion-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-fixed-joint-source-binding-20261114/README.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md",
+      "docs/protocol/pon-nakamoto-v1/details/JOINT_CONSENSUS_QUALIFICATION_V1.md"
+    ],
+    "evidence/pon-fixed-joint-source-binding-20261114/f1/README.md": [
+      "docs/protocol/pon-nakamoto-v1/details/FIXED_PROBABILITY_COST_CONTRACT_V1.md"
+    ],
+    "evidence/pon-four-priority-audit-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-full-closure-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-full-integration-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-full-integration-20261104/w1-fixed-strategy-sensitivity.json": [
+      "docs/protocol/pon-nakamoto-v1/details/WORK_COST_DAA_BOUNDARIES.md"
+    ],
+    "evidence/pon-fuzz-lock-consistency-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-hepta-682-pair-host-readback-r8-20261028/README.md": [
+      "docs/security/PUBLIC_V3_FIXED_HOST_ROOT_EXPERIMENT_R10.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-hepta-accounting-convergence-20261109/source-inputs.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-hepta-preservation-20261108/README.md": [
+      "docs/development/specs/pon/HEPTA_OPERATING_BOUNDARIES_V1.md"
+    ],
+    "evidence/pon-history-checkpoint-r8-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-history-close-deadline-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-history-close-deadline-20261103/validation-b280/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-history-close-deadline-20261103/validation/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-history-owner-next-20261027/HOST_BUDGET_APPLICABILITY.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-history-owner-next-20261027/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-host-build-separation-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-integrated-source-qualification-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-joint-production-tail-20261110/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-joint-state-risk-ledger-20261107/joint-state": [
+      "formal/pon-nakamoto-v1/FINITE_JOINT_STATE_CERTIFICATE_V1.md"
+    ],
+    "evidence/pon-learning-outcome-composition-20261111/QUALIFICATION.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-learning-outcome-composition-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-legacy-reader-pq-layout-r8-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-lifecycle-closure-20261107/README.md": [
+      "formal/pon-nakamoto-v1/README.md"
+    ],
+    "evidence/pon-monotone-daa-20261111/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/JOINT_CONSENSUS_DAA_AUDIT_20261108.md"
+    ],
+    "evidence/pon-native-cell-v1-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/USEFUL_CELL_NATIVE_V1.md"
+    ],
+    "evidence/pon-native-completion-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-demand-acceptance-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/GROUPED_MULTI_OWNER_NATIVE_EVIDENCE_V1.md"
+    ],
+    "evidence/pon-native-fullpath-20261108-a1a69c624/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-fullpath-20261108-inventory-reconciliation/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-liveness-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-node-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-node-v1/model-current/model/evaluation-bundle.json": [
+      "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md"
+    ],
+    "evidence/pon-native-node-v1/model-current/model/evaluation_a.json": [
+      "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md"
+    ],
+    "evidence/pon-native-profile-closure-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/GROUPED_MULTI_OWNER_NATIVE_EVIDENCE_V1.md"
+    ],
+    "evidence/pon-native-profile-closure-20261107/ci-source-pin-repair-v1/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-session-v1/README.md": [
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-session-v1/publication-failures/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-native-session-v1/work-cost/README.md": [
+      "docs/modules/M01_CRYPTO_IDENTITY_TECHNICAL_SPEC_V1.md",
+      "docs/modules/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md"
+    ],
+    "evidence/pon-open-consensus-continuation-20261110-2334/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-ordered-request-cost-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-original-business-continuation-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-account-native-20261028/README.md": [
+      "docs/security/PQ_NATIVE_ACCOUNT_OWNER_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-authorization-inventory-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-backend-contract-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-cell-deadline-native-v1/README.md": [
+      "docs/security/PQ_CELL_DEADLINE_NATIVE_CRYPTO_V1.md"
+    ],
+    "evidence/pon-pq-cell-release-v2/README.md": [
+      "docs/security/PQ_CELL_RELEASE_RESEARCH_V1.md"
+    ],
+    "evidence/pon-pq-local-origin-runtime-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-local-origin-source-review-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-native-readback-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-native-reconstruction-20261027/README.md": [
+      "docs/security/PQ_NATIVE_NETWORK_OWNER_V1.md"
+    ],
+    "evidence/pon-pq-owner-composition-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-qtx1-v1/README.md": [
+      "docs/security/PQ_QTX1_TRANSACTION_RESEARCH_V1.md"
+    ],
+    "evidence/pon-pq-system-continuation-20261101/README.md": [
+      "docs/security/PQ_SYSTEM_CONTINUATION_20261101.md",
+      "docs/security/PQ_NETWORK_WITNESS_RECONSTRUCTED_REVIEW_20261101.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-pq-system-continuation-20261101/validation-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-proof-publication-latency-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/PROOF_PUBLICATION_LATENCY_V1.md"
+    ],
+    "evidence/pon-public-readiness-v1/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/README.md"
+    ],
+    "evidence/pon-pure-workpackages-20261027/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-construction-20261104/README.md": [
+      "docs/research/W1_ORACLE_EVIDENCE_SCOPE_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md"
+    ],
+    "evidence/pon-quantum-domain-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-event-resources-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/QUANTUM_DAA_RESEARCH.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/EXECUTION_RECORD.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/execution-summary.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/validation-evidence.members.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/validation-evidence.packaging.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-quantum-lifetime-20261111-e464/validation-evidence.tar.xz": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-r14-reader-repair-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-reconstructed-host-fix-20261027/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-runtime-fixture-closure-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-runtime-fixture-closure-20261103/c5dd-exact-commit-gates.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-runtime-fixture-closure-20261103/fixture-composed-terminal/terminal-summary.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-runtime-fixture-closure-20261103/hosted-current/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-schema-readback-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-scoped-root-continuation-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-security-work-metering-20261107/README.md": [
+      "docs/development/specs/pon/GROUPED_SECURITY_WORK_METERING_V1.md"
+    ],
+    "evidence/pon-shared-material-cost-v2-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-shared-material-v1-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/SHARED_CELL_WORK_V1.md"
+    ],
+    "evidence/pon-six-axis-continuation-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-axis-execution-v1/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    ],
+    "evidence/pon-six-axis-measurement-20261103/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/ci-security-before.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/codeql-current-readback.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/current-871269-ci/branch-encoding-original-failures.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/current-871269-ci/campaign-full-artifact-readback.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/current-871269-ci/native-growth-failure-summary.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/current-871269-ci/security-export-exact-source.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/source-42424a-followup/raw-evidence.gzip.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/source-42424a-followup/readback.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-gate-closure-20261022/source-42424a-followup/security-terminal.gzip.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-workpackages-20261106/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-workpackages-20261106/composition/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-workpackages-20261106/next/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-six-workpackages-20261106/next/sqlite/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/throughput-v1/README.md"
+    ],
+    "evidence/pon-throughput-business-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-closure-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-continuation-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-continuation-20261104/parent-and-tail/final-native/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-continuation-20261104/parent-and-tail/graph-candidate/README.md": [
+      "docs/protocol/pon-nakamoto-v1/details/NATIVE_AUTHENTICATED_STORAGE_V1.md"
+    ],
+    "evidence/pon-throughput-continuation-20261104/request-working-data/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-throughput-engineering-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/throughput-v1/EXECUTION_PROFILE_V1.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/aggregate-charge-wait-20261023/SCOPE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/cell-tcl4-release-three-host-20261024/SCOPE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/host-child-groups-preparation-20261024/SCOPE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/host-memcg-phase-boundary-20261023/SCOPE.md": [
+      "scripts/llm_runtime_README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/host-namespace-pristine-failure-20261023/SCOPE.md": [
+      "scripts/llm_runtime_README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/SCOPE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/real-model-owner-controlled-20261025/SCOPE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md"
+    ],
+    "evidence/pon-upgrade-implementation-20261018/native-rounds/real-model-owner-controlled-20261025/integrated-b27-original-native.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-useful-cell-multimodal-v3-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/USEFUL_CELL_MULTIMODAL_V3.md"
+    ],
+    "evidence/pon-useful-cell-stateful-v2-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/USEFUL_CELL_RELATION_V2.md"
+    ],
+    "evidence/pon-useful-cell-stateful-v2-20261107/late-historical-live-check.json": [
+      "docs/development/specs/pon/USEFUL_CELL_RELATION_V2.md"
+    ],
+    "evidence/pon-v1/README.md": [
+      "docs/README.md",
+      "docs/modules/README.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md",
+      "formal/pon-nakamoto-v1/README.md"
+    ],
+    "evidence/pon-v3/README.md": [
+      "docs/modules/README.md",
+      "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md",
+      "formal/pon-nakamoto-v1/README.md"
+    ],
+    "evidence/pon-v4/README.md": [
+      "docs/modules/README.md"
+    ],
+    "evidence/pon-w1-batch-build-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/w1_batch/STAGED_PILOT_CONTRACT.md",
+      "formal/pon-nakamoto-v1/w1_batch/README.md",
+      "formal/pon-nakamoto-v1/w1_batch/EXPERIMENT_CONTRACT.md",
+      "formal/pon-nakamoto-v1/w1_batch/EXPERIMENT_CONTRACT.md"
+    ],
+    "evidence/pon-w1-batch-ruint-security-20261028-r8/README.md": [
+      "formal/pon-nakamoto-v1/w1_batch/README.md"
+    ],
+    "evidence/pon-w1-batch-source-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-complete-succinct-20261028/README.md": [
+      "formal/pon-nakamoto-v1/w1_hardened_verifier/README.md",
+      "formal/pon-nakamoto-v1/w1_batch/README.md"
+    ],
+    "evidence/pon-w1-complete-succinct-20261028/measurements/fresh-hardened-full-gate/stdout.log": [
+      "formal/pon-nakamoto-v1/w1_hardened_verifier/README.md"
+    ],
+    "evidence/pon-w1-factorial-v3-20261102/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/W1_LOCAL_SECURITY_PROFILE.md"
+    ],
+    "evidence/pon-w1-four-gates-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-fresh-runtime-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-fresh-runtime-20261107/summary.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-full-v2-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/specs/pon/PROOF_PUBLICATION_LATENCY_V1.md",
+      "formal/pon-nakamoto-v1/w1_zkvm/RETAINED_V2_GUEST.md"
+    ],
+    "evidence/pon-w1-lifetime-20261107/counterexamples.json": [
+      "docs/security/W1_LIFETIME_AND_INDEPENDENT_ACCEPTANCE_20261107.md"
+    ],
+    "evidence/pon-w1-lifetime-20261107/observation.json": [
+      "docs/security/W1_LIFETIME_AND_INDEPENDENT_ACCEPTANCE_20261107.md"
+    ],
+    "evidence/pon-w1-lifetime-20261107/project-report.json": [
+      "docs/security/W1_LIFETIME_AND_INDEPENDENT_ACCEPTANCE_20261107.md"
+    ],
+    "evidence/pon-w1-lifetime-current-20261109/README.md": [
+      "docs/security/W1_LIFETIME_AND_INDEPENDENT_ACCEPTANCE_20261107.md"
+    ],
+    "evidence/pon-w1-oracle-scope-20261110/README.md": [
+      "docs/research/W1_ORACLE_EVIDENCE_SCOPE_V1.md"
+    ],
+    "evidence/pon-w1-packaging-audit-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-pinned-rebuild-20261105/README.md": [
+      "formal/pon-nakamoto-v1/w1_zkvm/RETAINED_V2_GUEST.md"
+    ],
+    "evidence/pon-w1-profile-binding-20261112/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-budget-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/README.md": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-final-manifest.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-final-summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-native/key-fifteen-completion.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-native/native-summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-python/report.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-repository/initial-report.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-repository/restored-report.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-service-diagnostic/diagnostic-summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/candidate-1e4b-source-review/service-window-source-review.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/failure-classification.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/hosted-1a14/verification.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/hosted-7150-all-checks-snapshot.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/hosted-gate-forensics-42374726461.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/native-7150-failure-diagnostics/diagnostics-summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/native-7150-observations.tar.gz": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/native-7150-sealed-fields/test-correction.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/native-summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/obligation-disposition.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/publication-1a14/publication-report.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/publication.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/repository-truth-7150-inventory-failure.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/root-role-decode-probe/summary.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/source-pin-followup/refresh.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/theorem-native-retrieval.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-closure-20261107/theorem-source-followup.json": [
+      "docs/security/W1_QROM_CLOSURE_CONTINUATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-formal-bridge-20261107/README.md": [
+      "docs/security/W1_QROM_FORMAL_OBLIGATIONS_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-formal-bridge-20261107/theorem-review.json": [
+      "docs/protocol/pon-nakamoto-v1/details/STARK_THREE_ROUTE_LITERATURE_20261109.md"
+    ],
+    "evidence/pon-w1-qrom-implementation-20261107/README.md": [
+      "docs/security/W1_STARK_REVIEW_20261106.md",
+      "docs/security/W1_QROM_IMPLEMENTATION_MAP_20261107.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz": [
+      "docs/security/W1_FRI_QUERY_REPLAY_20261108.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/manuscript-comparison.json": [
+      "docs/protocol/pon-nakamoto-v1/details/STARK_THREE_ROUTE_LITERATURE_20261109.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/manuscript-pdf-manifest.json": [
+      "docs/protocol/pon-nakamoto-v1/details/STARK_THREE_ROUTE_LITERATURE_20261109.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/p3-dependency-source-manifest.json": [
+      "docs/security/W1_P3_QUERY_EXPRESSION_20261108.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/p3-source-manifest.json": [
+      "docs/security/W1_P3_QUERY_EXPRESSION_20261108.md"
+    ],
+    "evidence/pon-w1-qrom-proof-chain-20261108/proof-chain-status.json": [
+      "docs/protocol/pon-nakamoto-v1/details/STARK_THREE_ROUTE_LITERATURE_20261109.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/README.md": [
+      "docs/security/W1_QROM_SEMANTICS_AUDIT_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/control-id-execution.json": [
+      "docs/security/W1_ZKR_CONTROL_ID_RECOMPUTATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/control-id-join.json": [
+      "docs/security/W1_ZKR_CONTROL_ID_RECOMPUTATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/control-ids-all27.json": [
+      "docs/security/W1_ZKR_CONTROL_ID_RECOMPUTATION_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/report.json": [
+      "docs/security/W1_QROM_SEMANTICS_AUDIT_20261107.md"
+    ],
+    "evidence/pon-w1-qrom-semantics-20261107/zkr-programs.json": [
+      "docs/security/W1_ZKR_CONTROL_ID_RECOMPUTATION_20261107.md",
+      "docs/security/W1_QROM_SEMANTICS_AUDIT_20261107.md"
+    ],
+    "evidence/pon-w1-runtime-recovery-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-rust1911-acquisition-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/w1_batch/README.md",
+      "formal/pon-nakamoto-v1/w1_batch/EXPERIMENT_CONTRACT.md"
+    ],
+    "evidence/pon-w1-service-readback-20261112/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-source-closure-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-source-snapshot-20261106/README.md": [
+      "docs/security/W1_STARK_REVIEW_20261106.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-staged-source-20261028-r8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-staged-typed-source-20261028-r10/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-stark-review-20261106/README.md": [
+      "docs/security/W1_STARK_REVIEW_20261106.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-statement-v2-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-transparent-profile-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-transparent-profile-20261104/security-map.json": [
+      "formal/pon-nakamoto-v1/w1_hardened_verifier/README.md"
+    ],
+    "evidence/pon-w1-v5-twoarch-readback-20261112/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-verifier-hardening-20261028/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/w1_hardened_verifier/README.md"
+    ],
+    "evidence/pon-w1-work-security-20261101/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md"
+    ],
+    "evidence/pon-w1-work-security-ci-followup-20261101/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-w1-zero-paired-lazy-20261112/README.md": [
+      "docs/research/PON_W1_ZERO_PAIRED_LAZY_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md"
+    ],
+    "evidence/pon-work-expensive-v1-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pon-work-native-certificates-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "formal/pon-nakamoto-v1/README.md"
+    ],
+    "evidence/pon-work-native-certificates-20261107/native_w1/native_execution_source_facts.json": [
+      "formal/pon-nakamoto-v1/NATIVE_EXECUTION_CERTIFICATE_V1.md"
+    ],
+    "evidence/pon-work-scale-contract-20261107/README.md": [
+      "formal/pon-nakamoto-v1/WORK_SCALE_SECURITY_CONTRACT_V1.md"
+    ],
+    "evidence/pon-workpackage-cross-review-20261028/README.md": [
+      "docs/security/PUBLIC_V3_FIXED_HOST_ROOT_EXPERIMENT_R10.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-authority-preflight-20261108-9d315/README.md": [
+      "docs/security/PQ_AUTHORITY_PREFLIGHT_20261108.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-composition-source-lock-review-20261108/README.md": [
+      "docs/security/PQ_COMPOSITION_SOURCE_LOCK_REVIEW_20261108.md"
+    ],
+    "evidence/pq-composition-source-lock-review-20261108/review.json": [
+      "docs/security/PQ_COMPOSITION_SOURCE_LOCK_REVIEW_20261108.md"
+    ],
+    "evidence/pq-content-chain-review-20261110/input-manifest.json": [
+      "docs/security/PQ_CONTENT_CHAIN_REVIEW_V1.md"
+    ],
+    "evidence/pq-historical-migration-20261104/README.md": [
+      "docs/security/PQ_HISTORICAL_ACCOUNT_MIGRATION_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-integration-20261106/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-integration-20261106/qualification.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-integration-20261106/source-publication-map.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-integration-20261106/witness/publication/archive-index.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-live-retry-20261111-fa62381e/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-live-retry-20261111-fa62381e/c4-final-output-evidence.tar.xz": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-live-retry-20261111-fa62381e/native-campaign-failure-evidence.parts.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-m15-native-followthrough-20261107/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-migration-qualification-20261108/README.md": [
+      "docs/security/PQ_MIGRATION_OWNED_JOURNAL_V1.md",
+      "docs/security/PQ_SEED_RELATION_REVIEW_V1.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-migration-recovery-20261107-e1dee/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-owner-boundaries-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-recovery-release-sdk-v1/REPRODUCE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-recovery-release-transport-20261104/REPRODUCE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-root-continuation-v4-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-root-native-v3-20261109/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-seven-layer-composition-20261108/remote-candidate-observation.json": [
+      "docs/security/PQ_SEVEN_LAYER_REVIEW_20261108.md"
+    ],
+    "evidence/pq-seven-layer-composition-20261108/upstream-796-inventory-readback.json": [
+      "docs/security/PQ_SEVEN_LAYER_REVIEW_20261108.md"
+    ],
+    "evidence/pq-seven-layer-composition-20261108/upstream-796-inventory-summary.json": [
+      "docs/security/PQ_SEVEN_LAYER_REVIEW_20261108.md"
+    ],
+    "evidence/pq-seven-layer-composition-20261108/upstream-796-root-quorum-result.json": [
+      "docs/security/PQ_SEVEN_LAYER_REVIEW_20261108.md"
+    ],
+    "evidence/pq-seven-layer-continuation-20261107/README.md": [
+      "docs/security/PQ_AUTHORITY_SURFACE_AUDIT_20261031.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-seven-layer-continuation-20261107/publication-source/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-six-domain-owner-completion-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-workflow-continuation-20261104/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-workflow-continuation-20261104/frozen-d9954903/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq-workflow-continuation-20261105/frozen-b5bb-367e/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq128-lifetime-budget-20261108/README.md": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md"
+    ],
+    "evidence/pq128-lifetime-source-binding-20261114/README.md": [
+      "docs/security/PQ128_LIFETIME_COMPOSITION_V2.md",
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/pq128-lifetime-source-binding-20261114/historical": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md"
+    ],
+    "evidence/pq128-lifetime-source-binding-20261114/original-full-lane/summary.json": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md",
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/pq128-lifetime-source-binding-20261114/reviewed-source-mapping.json": [
+      "docs/security/PQ128_LIFETIME_BUDGET_V1.md"
+    ],
+    "evidence/public-readiness-selected-body-binding-20261114/README.md": [
+      "docs/development/BRANCH_CONSOLIDATION_AUDIT_20261114.md"
+    ],
+    "evidence/smollm-cell-replica-research-v1/README.md": [
+      "docs/security/SMOLLM_CELL_REPLICA_RESEARCH_V1.md"
+    ],
+    "evidence/smollm-same-iteration-20261108/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/system-integration-20261105/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/system-integration-20261105/fixed-pair.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/system-integration-20261105/frozen-source-619/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/system-integration-20261105/observations-through-2a8/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "evidence/throughput-contracts-20261104/REPRODUCE.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ARCHIVES.md": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/additional-owners-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/application-mempool-ci-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/bench-unicode-scope-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/binding-v2-link-repair-20261206/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/candidate-runtime-ci-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/cell-original-lock-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/checkpoint-store-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ci-326-observed-failures.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ci-326-protocol-contract-failures.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ci-helper-extraction-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ci-reference-repairs-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/cleanup-exit-race-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/component-evidence-reader-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/continuation-development.json": [
+      "hia/AUDIT.md"
+    ],
+    "hia/qualification/control-guard-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/control-plane-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/delta-root-owner-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/derive-ci-owner-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/escrow-vault-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-application-ci.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-application-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-batch-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-ci-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-prepare-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/execution-state-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/executor-original-ci.json": [
+      "hia/src/executor/README.md"
+    ],
+    "hia/qualification/executor-original-linking-fix.json": [
+      "hia/src/executor/README.md"
+    ],
+    "hia/qualification/executor-recovery-20261206/report.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/genesis-ci.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/governance-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/history-original-lock-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/host-production-ci-success.json": [
+      "hia/platform/host_resource/README.md",
+      "hia/platform/host_checkpoint/README.md"
+    ],
+    "hia/qualification/host-production-trace-parser-development.json": [
+      "hia/platform/host_checkpoint/README.md"
+    ],
+    "hia/qualification/host-resource-development.json": [
+      "hia/platform/host_resource/README.md"
+    ],
+    "hia/qualification/host-resource-production-development.json": [
+      "hia/platform/host_resource/README.md"
+    ],
+    "hia/qualification/host-standalone-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/integer-training-lock-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/json-primitives-extraction.json": [
+      "hia/src/codec/README.md"
+    ],
+    "hia/qualification/mempool-full-qos-20261206/report.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/mempool-owner-development.json": [
+      "hia/README.md",
+      "hia/src/mempool/OWNER.md"
+    ],
+    "hia/qualification/mempool-typed-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/ml-dsa-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/model-admission-20261208/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/native-content-history-20261207/report.json": [
+      "hia/AUDIT.md",
+      "hia/README.md"
+    ],
+    "hia/qualification/native-crypto-rowsets-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/native-owner-bindings-20261207/report.json": [
+      "hia/AUDIT.md"
+    ],
+    "hia/qualification/native-owner-recovery-20261208/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/node-ingress-integration-20261208/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/node-owner-development.json": [
+      "hia/README.md"
+    ],
+    "hia/qualification/node-stdin-deadline.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/node-work-ci-corrections.json": [
+      "hia/README.md"
+    ],
+    "hia/qualification/oracle-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/original-workspace-binding-20261209/review.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/original-workspace-cpu-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/paid-cpu-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/payload-metadata-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/peer-lease-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/pq-harness-repair-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/pq-release-rotation-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/pq-release-transition-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/pq-root-ci-partition-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/pq-rotation-ci-partition-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/priority-ci-diagnostic.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/relay-locked-fetch-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/root-policy-maximum-20261206/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/rootstate-bootstrap-integration-20261204.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/row-stream-focused-20261206/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/rs46-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/runtime-word-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/shared-sha-pq-peer-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-arena-allocation-required-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-checked-delegate-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-ci-shard-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-held-wal-required-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-late-sqlite-required-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/snapshot-stream-required-20261210/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/sqlite-checked-write-20261206/report.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/state-handoff-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/state-import-snapshot-20261206/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/state-root-development.json": [
+      "hia/STATE.md",
+      "hia/README.md"
+    ],
+    "hia/qualification/state-root-entry-extraction.json": [
+      "hia/STATE.md"
+    ],
+    "hia/qualification/task-operation-binding-v2-20261206/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/terminal-handoff-root-codecs-development.json": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/thread-cpu-ci.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/types-development.json": [
+      "hia/README.md"
+    ],
+    "hia/qualification/types-development.parts/manifest.json": [
+      "hia/README.md"
+    ],
+    "hia/qualification/whole-project-ci-findings.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-handshake-development.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-host-integration.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-owner-ci-development.tar.xz": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-owner-ci.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-owner-development.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/work-owner-toolchain-ci.json": [
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/worker-journal-file-20261210/README.md": [
+      "hia/AUDIT.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/worker-pipe-drain-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/worker-proc-identity-20261208/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/worker-subreaper-shared-20261209/README.md": [
+      "hia/AUDIT.md",
+      "hia/README.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "hia/qualification/workspace-feature-roster-20261209/after.json": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "qualification/full-pq-r3/README.md": [
+      "docs/security/PQ_APPLICATION_AUTHORIZATION_V6.md",
+      "docs/security/PQ_NATIVE_NETWORK_OWNER_V2.md"
+    ],
+    "qualification/full-pq-v6-r2/README.md": [
+      "docs/security/PQ_APPLICATION_AUTHORIZATION_V6.md",
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "qualification/pn-convergence-20261031/PROFILE_COMPATIBILITY.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ],
+    "qualification/pn-convergence-20261031/README.md": [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    ]
+  },
+  "target_count": 451,
+  "tracked_file_count": 446
+}

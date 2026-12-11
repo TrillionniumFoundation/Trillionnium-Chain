@@ -5322,6 +5322,16 @@
       ]
     },
     {
+      "id": "worker-agent/journal-stream-validate",
+      "node_integration_complete": false,
+      "scope": "HIA streaming admission of the full original 64 MiB and 100000-record journal byte domain. Retains Unicode whitespace, UTF-8 diagnostics, byte/LF/UTF-8/count error order and atomic rejected calls. The unauthenticated checkpoint must remain private; filesystem custody, JSON parsing, journal composition and Node authority remain separate.",
+      "source": "hia/src/worker_agent/journal_stream_validate.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_journal_stream_validate.py"
+      ]
+    },
+    {
       "id": "worker-agent/audit-export-preselection",
       "node_integration_complete": false,
       "scope": "One bounded HIA transaction selects exact literal statuses from all ordered preconverted typed candidates, reuses one attendance mask for JSONL/Markdown and compact index ordinals, and compares all three artifacts to independent actual original locked CLI files. Original raw reader/conversion, file authority and production routing unchanged.",
@@ -6220,7 +6230,8 @@
         "worker-agent/pipe-drain-quantum",
         "worker-agent/pipe-collection-round",
         "worker-agent/proc-identity",
-        "worker-agent/proc-children"
+        "worker-agent/proc-children",
+        "worker-agent/journal-stream-validate"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",
@@ -9567,6 +9578,26 @@
         "hia/platform/worker_journal_file/verification.py",
         "hia/platform/worker_journal_file/rust_reference.rs",
         "hia/tests/test_worker_journal_file.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-read",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 HIA-emitted complete read_locked/read_raw operations with the exact embedded file owner, full 64 MiB and 100000-record domain, actual metadata/seek/read and error ordering, shared-lock deadline, both named checks, immutable owned results and exact UTF-8 diagnostics. Qualification requires all original/native scenarios, ordinary transport, C/C++ callers and source-bound readback. ISA emission remains a separate trusted boundary. Append/replacement/durability, allocation/unwind equivalence, Worker/Node integration, cross-target support and retirement remain open.",
+      "sources": [
+        "hia/platform/worker_journal_read/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_read/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_read/build.py",
+        "hia/platform/worker_journal_read/contract.py",
+        "hia/platform/worker_journal_read/original.py",
+        "hia/platform/worker_journal_read/observe.py",
+        "hia/platform/worker_journal_read/qualify.py",
+        "hia/platform/worker_journal_read/verification.py",
+        "hia/platform/worker_journal_read/rust_reference.rs",
+        "hia/tests/test_worker_journal_read.py"
       ]
     }
   ],
