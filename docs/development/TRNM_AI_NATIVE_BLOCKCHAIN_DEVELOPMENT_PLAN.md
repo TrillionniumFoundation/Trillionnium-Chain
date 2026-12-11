@@ -18095,3 +18095,46 @@ keep the original frozen V1 inputs and every qualification value unchanged.
 Earlier filesystem-only correspondence remains filesystem-only evidence. The
 new record checks the actual committed blobs against the reviewed map and
 must not transfer historical scan, native, security or lifetime qualification.
+
+## 2026-12-10: explicit current-provider CI and declared-source revocation model
+
+The [current-provider CI specification](specs/pon/CPQ1_CURRENT_PROVIDER_CI_V2.md)
+composes the unchanged historical CPQ1 predicates with the existing actual
+ML-DSA 0.1.3 V4 inspector. The fixed 0.1.1 historical profile retains its
+identity. The new nine-path orchestration domain is separate from the old
+2,676-path map; exact workflow migration retains native commands, matrices,
+budgets and failure recording. All nine direct orchestration inputs, including
+the provider CI test and the three mutually read workflows, trigger each of
+the three affected PR workflows. Actual head or ordered merge parents must
+match the invocation. Source PASS remains HOLD and grants no native, whole-chain
+PQ, production or old-campaign qualification. A fresh actual CI outcome is
+required for each final candidate; local source-map preparation is not that
+outcome.
+
+The [declared-source revocation model](../../formal/source-revocation-dag-v1/README.md)
+is a separate finite research namespace. It preserves full multi-parent
+provenance, validates complete reverse indexes, computes exactly the descendants
+of withdrawn declared sources, and permits only monotonic withdrawal-frontier
+extensions. Its chain-view operation cannot rewind that retained history. The
+written conditional correctness argument is not machine-checked and assumes
+complete truthful declared dependencies and an independently trusted current
+frontier. It does not authenticate real training provenance or grant FinalUse.
+
+The [retained Colab CPU execution](../../evidence/system-audit-20261210-ccee9c/revocation-dag-colab-v1/README.md)
+used the exact five computation modules and 66,307-byte capsule. It passed
+39/39 unit methods, 128 random DAGs, 1,536 comparisons with each of two
+independent oracles, 1,536 monotonicity checks, 18 benchmark configurations,
+54 measured comparisons and 18 warmups. The original runtime channel recorded
+successful collection and release of its single owned runtime. Raw failures,
+denominators, source identities and transport records are retained. The
+14.669542695-second CPU run contains no artificial waiting period and grants
+only finite-reference-model evidence. It is not chain throughput, large-model
+training, independent provider attestation or end-to-end native integration.
+
+Production work still requires durable authenticated V2 provenance and full
+coverage migration, a persistent current withdrawal frontier with independent
+rollback resistance, atomic expected-head publication/recovery and a real-use
+owner fence. New source qualification must also retain the existing full-W1,
+joint-consensus, evaluator independence, DA fault-domain, model-quality and
+whole-chain PQ blockers. None of those obligations is closed by this model or
+by repairing the CI source-domain mismatch.
