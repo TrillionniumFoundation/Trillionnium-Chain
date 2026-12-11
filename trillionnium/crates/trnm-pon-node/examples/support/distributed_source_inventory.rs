@@ -57,6 +57,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/cpq1-provider-current-gate-v2.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cpq1-provider-current-gate-v2.json"
+        )),
+    ),
+    (
         "config/pon/decentralization-audit-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),

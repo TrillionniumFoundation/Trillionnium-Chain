@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "6046e632bd5cd7905ef268df12b2b0bd4814ce4fd1fe9c6aafa68035ec82ed4d",
+  "candidate_content_map_sha256": "c25e8401609e639bb76dd017308f2aeb9c5f89f1ba28b18a7bd01efb2718521d",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/continuation05.original.RESULT.json",
@@ -40,6 +40,30 @@
     "whole_chain_pq_qualified": false
   },
   "reviewed_changes": {
+    ".github/workflows/cpq1-full-content.yml": {
+      "baseline_git_blob": "b43d8861a4fd38e9f0ed0f78bcfebd8e2bf0a715",
+      "candidate_git_blob": "2f4d59f2f0a5856a704aa4eef3524b404fa12417",
+      "candidate_sha256": "cc85d0cbd74694cb04bb8cb54d1d7a3fd5a0c3b3e0a5d4d07c39aff0f3cacb9f",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+    },
+    ".github/workflows/pon-pq-system-continuation.yml": {
+      "baseline_git_blob": "44b7631f543a9f90c29ef55fa369995acabc608a",
+      "candidate_git_blob": "3f843d4474f0ba9d37d8941b12e613da8eb193c0",
+      "candidate_sha256": "67a0f6e3c8c2b9340ecc85d63499eaf82e0b9a719e12a15f3a9b0aed596b05b1",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+    },
+    ".github/workflows/pon-throughput-evidence.yml": {
+      "baseline_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
+      "candidate_git_blob": "256d0a294ed994245e29764233515798a7184bac",
+      "candidate_sha256": "d968dafe4fc3852afabb4b1b952767c5368ecdc5bddd4fc509902be3ea00f4d6",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred."
+    },
+    "scripts/ci/test_cpq1_current_gate.py": {
+      "baseline_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
+      "candidate_git_blob": "95812d4377fba4d48d81f8d030e1f9431c641e11",
+      "candidate_sha256": "cca4687a38926f94303e5286f3491166a9bd53934e338407d37aa5bf5e0b45b8",
+      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred."
+    },
     "tests/fuzz/Cargo.lock": {
       "baseline_git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
       "candidate_git_blob": "139e2cac31b71efe172c77697c23cffb2d9bc83f",
@@ -84,9 +108,9 @@
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
       "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
-      "candidate_git_blob": "b14219511f9bf3a1b076d9d68f257453b7db9860",
-      "candidate_sha256": "360bf7e9a3ee653d13c2df7b2b30f0176b0d9bc8fec80ff5ae97710656422260",
-      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred."
+      "candidate_git_blob": "21205e7e21b66ebf2ee06231d070580f5bb1c116",
+      "candidate_sha256": "16f49863b64ace87ae1dc1ec49ce29046f8c2dea26e68160e42915ae2e08954b",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred."
     },
     "trillionnium/crates/trnm-protocol/Cargo.toml": {
       "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",

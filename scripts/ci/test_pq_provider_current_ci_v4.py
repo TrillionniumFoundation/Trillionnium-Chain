@@ -127,7 +127,10 @@ class CurrentProviderCiControls(unittest.TestCase):
         self.assertNotIn("continue-on-error", body)
 
     def test_original_native_workflows_are_not_silently_migrated(self):
-        body = (ROOT / ".github/workflows/pon-pq-system-continuation.yml").read_bytes()
+        import cpq1_ci_migration_v2 as migration
+        migration.inspect_repository_workflows(ROOT)
+        # Historical identity and old-command assertions remain unchanged.
+        body = migration.historical_workflow(ROOT, ".github/workflows/pon-pq-system-continuation.yml")
         self.assertEqual(hashlib.sha256(body).hexdigest(),
                          "f9febd55fc8416ace730988f54ee711a1ca9f99b680601ac67f7ba9362db0934")
         self.assertIn(b'pq-source python3 -B scripts/ci/cpq1_current_gate.py', body)

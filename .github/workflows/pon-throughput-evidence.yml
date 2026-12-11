@@ -5,6 +5,15 @@ on:
       - .github/workflows/pon-throughput-evidence.yml
       - scripts/ci/cpq1_current_gate.py
       - scripts/ci/test_cpq1_current_gate.py
+      - scripts/ci/cpq1_provider_current_gate_v2.py
+      - scripts/ci/cpq1_ci_migration_v2.py
+      - scripts/ci/test_cpq1_provider_current_gate_v2.py
+      - scripts/ci/test_pq_provider_current_ci_v4.py
+      - config/pon/cpq1-provider-current-gate-v2.json
+      - scripts/ci/check_pq_source_provider_candidate_v4.py
+      - config/pon/pq-source-provider-candidate-v4.json
+      - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-pq-system-continuation.yml
       - scripts/ci/pq_corpus_current_v2.py
       - config/pon/pq-corpus-current-source-v2.json
       - formal/throughput-v1/**
@@ -67,7 +76,8 @@ jobs:
       - name: Verify unchanged source guards and original resource controls
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/cpq1_current_gate.py
+          python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v
+          python3 -B scripts/ci/cpq1_provider_current_gate_v2.py --kind head --candidate "$TRNM_EXPECTED_SOURCE_SHA" --expected-commit "$TRNM_EXPECTED_SOURCE_SHA"
           python3 scripts/refresh_distributed_source_inventory.py --check
           python3 scripts/ci/check_ci_contract.py
           python3 scripts/ci/check_repository.py
