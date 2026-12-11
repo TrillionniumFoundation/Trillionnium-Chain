@@ -239,7 +239,7 @@ class CurrentCpqGateTests(unittest.TestCase):
                     self.put_json(path, self.policies[path])
 
     def test_cpq_workflow_keeps_original_commands_caps_and_current_gate(self):
-        import cpq1_ci_migration_v3 as migration
+        import cpq1_ci_migration_v4 as migration
         migration.inspect_repository_workflows(ROOT)
         # Keep every original literal assertion on the fixed historical bytes.
         workflow = migration.historical_workflow(ROOT, ".github/workflows/cpq1-full-content.yml").decode("utf-8")

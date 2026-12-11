@@ -48,11 +48,19 @@ on:
       - scripts/ci/pq_corpus_current_v2.py
       - config/pon/pq-corpus-current-source-v2.json
       - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
 permissions:
   contents: read
 jobs:
   native-components:
-    name: CPQ1 V3 (${{ matrix.runner }}, ${{ matrix.shard }})
+    name: CPQ1 V4 (${{ matrix.runner }}, ${{ matrix.shard }})
     strategy:
       fail-fast: false
       matrix:
@@ -80,45 +88,52 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export CARGO_TARGET_DIR="$RUNNER_TEMP/cpq1-full-content-v3-target"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/cpq1-full-content-v4-target"
           printf '%s\n' "CARGO_TARGET_DIR=$CARGO_TARGET_DIR" >> "$GITHUB_ENV"
           bash scripts/project-preflight.sh --audit
-          out="$RUNNER_TEMP/cpq1-full-content-v3"
+          out="$RUNNER_TEMP/cpq1-full-content-v4"
           mkdir "$out"
           mkdir "$out/guards"
-          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label shard-source --output "$out/guards" -- python3 -B scripts/ci/cpq1_provider_current_gate_v3.py --kind head --candidate "$EXPECTED_HEAD" --expected-commit "$EXPECTED_HEAD"
-      - name: Run the finite V3 orchestration controls
+          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label shard-source --output "$out/guards" -- python3 -B scripts/ci/cpq1_provider_current_gate_v4.py --kind head --candidate "$EXPECTED_HEAD" --expected-commit "$EXPECTED_HEAD"
+      - name: Run the finite V4 orchestration controls
         if: matrix.shard == 'contracts'
         shell: bash
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/cpq1-full-content-v3"
-          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label v3-controls --output "$out/guards" -- python3 -B scripts/ci/test_cpq1_shards_v3.py -v
-      - name: Prepare and record the unchanged pinned optional-feature provider
+          out="$RUNNER_TEMP/cpq1-full-content-v4"
+          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label v4-controls --output "$out/guards" -- python3 -B scripts/ci/test_cpq1_shards_v4.py -v
+      - name: Execute unchanged historical 32 13 and 9 controls on their fixed source
+        if: matrix.shard == 'contracts'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cpq1-full-content-v4"
+          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label historical-controls --output "$out/guards" -- python3 -B scripts/ci/run_cpq1_historical_controls_v4.py --root "$GITHUB_WORKSPACE" --expected-commit "$EXPECTED_HEAD" --output "$out/historical-controls"
+      - name: Prepare and record the explicitly versioned OpenSSL 3.5.10 provider
         shell: bash
         run: |
           set -euo pipefail
           bash scripts/project-preflight.sh --audit
-          out="$RUNNER_TEMP/cpq1-full-content-v3/provider"
+          out="$RUNNER_TEMP/cpq1-full-content-v4/provider"
           mkdir "$out"
           export TRNM_CI_RECEIPT_DIR="$out"
-          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label provider --output "$out" -- bash scripts/ci/prepare_pq_provider.sh
-      - name: Execute exactly the assigned original commands and explicit V3 source entry
+          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label provider --output "$out" -- bash scripts/ci/prepare_pq_provider_3510_v1.sh
+      - name: Execute exactly the assigned original commands and explicit V4 source entry
         shell: bash
         run: |
           set -euo pipefail
           bash scripts/project-preflight.sh --audit
-          python3 -B scripts/ci/run_cpq1_shard_v3.py --root "$GITHUB_WORKSPACE" --expected-commit "$EXPECTED_HEAD" --runner "$CPQ_RUNNER" --shard "$CPQ_SHARD" --output "$RUNNER_TEMP/cpq1-full-content-v3"
+          python3 -B scripts/ci/run_cpq1_shard_v4.py --root "$GITHUB_WORKSPACE" --expected-commit "$EXPECTED_HEAD" --runner "$CPQ_RUNNER" --shard "$CPQ_SHARD" --output "$RUNNER_TEMP/cpq1-full-content-v4"
       - name: Retain every shard including incomplete and failed command records
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cpq1-full-content-v3-${{ matrix.runner }}-${{ matrix.shard }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/cpq1-full-content-v3/
+          name: cpq1-full-content-v4-${{ matrix.runner }}-${{ matrix.shard }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-full-content-v4/
           if-no-files-found: error
           retention-days: 14
   complete-records:
-    name: CPQ1 V3 complete matrix records
+    name: CPQ1 V4 complete matrix records
     needs: native-components
     if: always()
     runs-on: ubuntu-24.04
@@ -140,31 +155,31 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/project-preflight.sh --audit
-          mkdir "$RUNNER_TEMP/cpq1-v3-aggregate"
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-v3-aggregate/source-before.json"
+          mkdir "$RUNNER_TEMP/cpq1-v4-aggregate"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-v4-aggregate/source-before.json"
       - name: Read only this run's exact current matrix artifacts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: cpq1-full-content-v3-*-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/cpq1-v3-artifacts
+          pattern: cpq1-full-content-v4-*-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-v4-artifacts
           merge-multiple: false
       - name: Require every original command, current source owner and provider record
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/check_cpq1_shards_v3.py --root "$GITHUB_WORKSPACE" --artifacts "$RUNNER_TEMP/cpq1-v3-artifacts" --expected-commit "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --matrix-result "${{ needs.native-components.result }}" > "$RUNNER_TEMP/cpq1-v3-aggregate/result.json" 2> "$RUNNER_TEMP/cpq1-v3-aggregate/reader.stderr"
+          python3 -B scripts/ci/check_cpq1_shards_v4.py --root "$GITHUB_WORKSPACE" --artifacts "$RUNNER_TEMP/cpq1-v4-artifacts" --expected-commit "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --matrix-result "${{ needs.native-components.result }}" > "$RUNNER_TEMP/cpq1-v4-aggregate/result.json" 2> "$RUNNER_TEMP/cpq1-v4-aggregate/reader.stderr"
       - name: Retain exact source identity after the matrix read attempt
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-v3-aggregate/source-after.json"
-          cmp "$RUNNER_TEMP/cpq1-v3-aggregate/source-before.json" "$RUNNER_TEMP/cpq1-v3-aggregate/source-after.json"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-v4-aggregate/source-after.json"
+          cmp "$RUNNER_TEMP/cpq1-v4-aggregate/source-before.json" "$RUNNER_TEMP/cpq1-v4-aggregate/source-after.json"
       - name: Retain aggregate observations including refusals
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cpq1-v3-aggregate-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/cpq1-v3-aggregate/
+          name: cpq1-v4-aggregate-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-v4-aggregate/
           if-no-files-found: error
           retention-days: 14

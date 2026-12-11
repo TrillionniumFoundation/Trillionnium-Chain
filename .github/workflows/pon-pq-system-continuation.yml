@@ -50,6 +50,14 @@ on:
       - .github/workflows/pon-throughput-evidence.yml
       - scripts/ci/pq_corpus_current_v2.py
       - config/pon/pq-corpus-current-source-v2.json
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
 permissions:
   contents: read
 jobs:
@@ -444,7 +452,7 @@ jobs:
             bash "$PQ_OUT/run-command.sh" "${test_file%.py}" python3 -m unittest discover -s scripts/ci -p "$test_file" -v
           done
           bash "$PQ_OUT/run-command.sh" provider-current-contract-controls python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v
-          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_provider_current_gate_v3.py --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --expected-commit "$EXPECTED_TESTED"
+          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_provider_current_gate_v4.py --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --expected-commit "$EXPECTED_TESTED"
           bash "$PQ_OUT/run-command.sh" pq-hold python3 scripts/ci/pq_chain_claim_guard.py
           bash "$PQ_OUT/run-command.sh" repository python3 scripts/ci/check_repository.py
           bash "$PQ_OUT/run-command.sh" inventory python3 scripts/refresh_distributed_source_inventory.py --check
@@ -455,7 +463,7 @@ jobs:
         run: |
           set -euo pipefail
           export TRNM_CI_RECEIPT_DIR="$PQ_OUT"
-          bash scripts/ci/prepare_pq_provider.sh
+          bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Record compiler, exact locked graph and formatting
         id: pq_build
         shell: bash

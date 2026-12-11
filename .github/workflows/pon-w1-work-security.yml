@@ -16,6 +16,15 @@ on:
       - rust-toolchain.toml
       - .github/workflows/pon-w1-work-security.yml
       - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-pq-system-continuation.yml
+      - .github/workflows/pon-throughput-evidence.yml
+      - .github/workflows/trnm-required-baseline.yml
 permissions:
   contents: read
 concurrency:
@@ -412,7 +421,7 @@ jobs:
           python3 scripts/ci/check_w1_native_roster.py --profile history-import "$OUT/history-import-tests.log"
       - name: Prepare pinned provider required by native all-feature controls
         shell: bash
-        run: bash scripts/ci/prepare_pq_provider.sh
+        run: bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Run strict native lint for all affected owners
         shell: bash
         run: |

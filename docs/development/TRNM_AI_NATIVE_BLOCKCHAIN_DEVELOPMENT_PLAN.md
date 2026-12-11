@@ -18255,3 +18255,81 @@ Add a separate V3 current orchestration owner with five shards on both original 
 Keep each native job's original 40-minute cap, Cargo build jobs 2 and one Rust test thread. Explicitly record the total native-matrix cap change from 80 to 400 runner-minutes, plus one 10-minute aggregate reader. Require ten current artifact owners, all 42 original main records, complete source-bound logs, each shard's own provider preparation, exact named controls and whole-source before/after checks. Missing, running, cancelled or incomplete records remain unaccepted.
 
 Finite metadata controls and reads of retained0238 logs do not constitute actual V3 Git/V4/Hosted or native execution. Close the current scheduling blocker only after the final exact source map, real gates and full new matrix/aggregate complete. Do not transfer historical native success or grant PoN/PQ/production qualification from a CI schema.
+
+### Current lifetime and complete closure V3 successor — audit ccee9c
+
+Keep original V1/V2 readers, the old 110-name current closure owner and its
+8339 refusal frozen. Lifetime V3 explicitly reviews two Cargo inputs and the
+single ML-DSA 0.1.1 to 0.1.3 survey predicate; unknown bounds and false
+qualification flags remain. Complete current closure maps 14 lifetime cases
+to 19, versions all 31 routing/collector controls, and retains 65 other tests:
+115 actual loaded IDs. Eight routing controls are separate. Three baseline
+callers migrate the same three argv. Historical job, current head/merge,
+semantics correspondence, two locks, other commands and 20-minute budgets remain.
+
+The isolated candidate passed 115/115 named controls, including the original
+eight finite C/OpenMP controls, plus 8 routing and 21 baseline caller controls.
+The 115-test run took 24.748985144 seconds under a 120-second bound. No Rust or
+prover ran; sources matched.
+Actual original V1/V2 refusals and earlier failed preparations are retained.
+This is not a project committed Git gate or Hosted CI result. Root integration
+still needs the combined reviewed source map, original preflight, exact commit
+and fresh complete source observations in both current contexts. No production,
+consensus, whole-chain PQ or complete-W1/QROM qualification is granted.
+
+### OpenSSL 3.5.10 current provider and separate ordinary interop — audit ccee9c
+
+Preserve the original OpenSSL 3.5.9 preparation script and historical CPQ
+V2/V3 owners. Add a separately versioned 3.5.10 script with exactly two literal
+changes: release version and the official archive SHA256
+`809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03`.
+The new script SHA256 is
+`ca071784947ae74e71f75383bfad645feddab9b33d6ba2add54ad92da1fc38f7`.
+Nine current workflows migrate twelve preparation calls through explicit,
+reversible whole-file transitions. The original 21 command labels per Linux
+architecture, native/graph/format/strict Clippy argv, five-shard partition and
+400 plus 10 runner-minute ceilings remain; only the source-integrity owner
+changes explicitly to V4. Historical results cannot fill the new provider
+denominator. The original 8/10 current controls retain their IDs/assertions
+and change only their migration import. Original 32/13/9 controls remain
+preserved and receive separate fixed-source execution records.
+
+The isolated candidate passed 48 named metadata controls and 54 historical
+controls over exact 8339 source copies. Two independent static reviews checked
+the unchanged original command denominator, nine reversible workflow changes,
+provider inputs, failure records and separate qualification boundaries. The
+new interop trigger domain is independently derived from the original source
+map and static include inputs; it covers native crypto sources, workspace
+Cargo.lock and the actual provider configuration. This finite candidate
+validation does not establish a new committed-source or Hosted result.
+
+A separate ordinary interoperability workflow has two Linux architectures
+and head/prospective-merge contexts: four cells, two unchanged exact named
+signature tests per cell. Each cell retains fresh 3.5.10 preparation,
+unfiltered selected-feature Cargo metadata, compilation records, actual test
+results, and before/after identities for both ELF test files. The observer
+records size, SHA256, ELF architecture, full readelf output and five provider
+input identities through ordinary file descriptors; it rejects dynamic
+libssl/libcrypto. These observations are not kernel execution tracing or
+independent remote attestation. The separate four-cell ceiling is 80 plus 10
+runner-minutes and does not replace any original CPQ label or budget.
+
+An independently reviewed Kaggle Linux x64 experiment on unchanged commit
+`8339b71d499afcec43d5f00c40037da8e3b4cae4` and the external versioned provider
+completed in 294.903939949 seconds. The provider preparation took 186.482752201
+seconds and the two-target compilation 57.48726545 seconds. Both original
+ordinary tests passed exactly once, with zero failures or ignored tests.
+Its complete selected crypto-feature graph contains 188 packages/nodes;
+2,656 materialized source files and the complete 46,204-entry index matched
+before/after. The experiment observed ELF identities before tests only; it
+does not supply the new workflow's after-test, ARM or merge observations.
+It is not a TLS or full CPQ/protocol result. Original logs and all thirteen
+collected files were independently checked; no executable or private key was
+exported. Old 3.5.9, historical SDK and failed observations are retained.
+
+Integration must append to this sole plan, add exactly four new configuration
+inputs to the original distributed source inventory, and derive the reviewed
+content-map delta over the actual staged tree while retaining the original
+2676-path domain and seven protected inputs. Actual committed-source checks
+and fresh Hosted 3.5.10 matrices remain required. No production, consensus,
+complete W1, whole-chain PQ or B15 closure is granted by these changes.

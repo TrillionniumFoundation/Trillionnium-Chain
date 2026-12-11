@@ -44,6 +44,14 @@ on:
       - evidence/pon-throughput-business-20261109/**
       - evidence/pon-throughput-20261108/**
       - config/pon/pq-cross-branch-corpus-v1.json
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -90,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v
-          python3 -B scripts/ci/cpq1_provider_current_gate_v3.py --kind head --candidate "$TRNM_EXPECTED_SOURCE_SHA" --expected-commit "$TRNM_EXPECTED_SOURCE_SHA"
+          python3 -B scripts/ci/cpq1_provider_current_gate_v4.py --kind head --candidate "$TRNM_EXPECTED_SOURCE_SHA" --expected-commit "$TRNM_EXPECTED_SOURCE_SHA"
           python3 scripts/refresh_distributed_source_inventory.py --check
           python3 scripts/ci/check_ci_contract.py
           python3 scripts/ci/check_repository.py
@@ -138,13 +146,13 @@ jobs:
           printf 'RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
           rustc +1.95.0 -Vv > "$TRNM_COMPONENT_RECEIPTS/rustc.txt"
           cargo +1.95.0 -V > "$TRNM_COMPONENT_RECEIPTS/cargo.txt"
-      - name: Prepare pinned OpenSSL 3.5.9 PQ provider
+      - name: Prepare pinned OpenSSL 3.5.10 PQ provider
         id: pq_provider
         shell: bash
         run: |
           set -euo pipefail
           export TRNM_CI_RECEIPT_DIR="$TRNM_COMPONENT_RECEIPTS"
-          bash scripts/ci/prepare_pq_provider.sh
+          bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Check locked graphs, formatting and strict component Clippy
         shell: bash
         run: |

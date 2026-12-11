@@ -1,0 +1,213 @@
+name: PoN versioned provider ordinary interop V4
+on:
+  pull_request:
+    paths:
+      - .github/workflows/**
+      - PROJECT_BOUNDARY.json
+      - config/**
+      - docs/development/**
+      - docs/protocol/**
+      - docs/research/**
+      - docs/security/**
+      - evidence/cell-capacity-release-dc0357-20261109/**
+      - evidence/cell-storage-convergence-f2568-20261109/**
+      - evidence/chain-incentive-counterexamples-20261112/**
+      - evidence/chain-source-composition-v6-20261112-6478/**
+      - evidence/chain-system-security-20261111-306929/**
+      - evidence/checkpoint-socket-probe-20261112-df05/**
+      - evidence/checkpoint-socket-probe-format-20261112-df05/**
+      - evidence/crypto-profile-20261104/**
+      - evidence/hash-content-closure-20261111-976f/**
+      - evidence/pft-candidate-readback-20261128/**
+      - evidence/pft-causal-feature-readout-20261129/**
+      - evidence/pft-historical-selected-readout-20261128/**
+      - evidence/pft-native-loader-20261128/**
+      - evidence/pft-selected-inspection-20261128/**
+      - evidence/pft-selected-owner-controls-20261128/**
+      - evidence/pft-selected-readout-20261128/**
+      - evidence/pon-cost-tail-transfer-20261110-0238/**
+      - evidence/pon-fixed-success-frontier-20261109/**
+      - evidence/pon-pq-account-native-20261028/**
+      - evidence/pon-pq-boundary-closure-20261112/**
+      - evidence/pon-pq-cell-deadline-native-v1/**
+      - evidence/pon-pq-pql10-pem-source-v1/**
+      - evidence/pon-pq-pql11b-source-guard-v1/**
+      - evidence/pon-pq-spki-v1/**
+      - evidence/pon-pq-tpq1-native-v1/**
+      - evidence/pon-quantum-lifetime-20261111-e464/**
+      - evidence/pon-six-workpackages-20261106/**
+      - evidence/pon-w1-backend-sdk-20261107/**
+      - evidence/pon-w1-conditional-sampling-20261110/**
+      - evidence/pon-w1-full-v2-20261105/**
+      - evidence/pon-w1-lifetime-account-boundary-20261110/**
+      - evidence/pon-w1-lifetime-current-20261109/**
+      - evidence/pon-w1-lifetime-current-20261111/**
+      - evidence/pon-w1-lifetime-five-claims-20261111/**
+      - evidence/pon-w1-oracle-scope-20261110/**
+      - evidence/pon-w1-profile-binding-20261112/**
+      - evidence/pon-w1-qrom-semantics-20261107/**
+      - evidence/pon-w1-qrom-semantics-current-20261109/**
+      - evidence/pon-w1-qrom-semantics-current-20261114/**
+      - evidence/pon-w1-service-readback-20261112/**
+      - evidence/pon-w1-statement-v2-20261105/**
+      - evidence/pon-w1-v5-twoarch-readback-20261112/**
+      - evidence/pon-w1-zero-paired-lazy-20261112/**
+      - evidence/pq-authority-preflight-20261108-9d315/**
+      - evidence/pq-chain-convergence-20261111-d4d2/**
+      - evidence/pq-content-chain-review-20261110/**
+      - evidence/pq-live-retry-20261111-fa62381e/**
+      - evidence/pq-root-lifetime-inventory-20261110/**
+      - evidence/pq-root-witness-provider-readback-20261112/**
+      - evidence/pq128-lifetime-composition-20261109/**
+      - evidence/pq128-lifetime-query-tail-20261110/**
+      - evidence/root-execution-v6-20261112-df05-v3/**
+      - evidence/seven-gates-followup-20261108/**
+      - evidence/sqlite-open-boundary-20261112/**
+      - evidence/system-audit-20261210-6e512/**
+      - formal/pon-nakamoto-v1/**
+      - formal/pon-native-fullpath-v1/**
+      - formal/release-finality-v2/**
+      - formal/throughput-v1/**
+      - qualification/full-pq-r3/README.md
+      - rust-toolchain.toml
+      - scripts/**
+      - tests/**
+      - trillionnium/**
+permissions:
+  contents: read
+jobs:
+  ordinary-interop:
+    name: OpenSSL 3.5.10 ordinary interop (${{ matrix.runner }}, ${{ matrix.source }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        source: [head, prospective-merge]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      RUST_TEST_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+      EXPECTED_MERGE: ${{ github.sha }}
+      SOURCE_KIND: ${{ matrix.source }}
+      CPQ_RUNNER: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the original pinned native compiler
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Bind actual head or ordered target merge and the current provider owner
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cpq1-provider-interop-v4"
+          mkdir "$out"
+          mkdir "$out/guards" "$out/provider"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/cpq1-provider-interop-v4-target"
+          printf '%s\n' "CARGO_TARGET_DIR=$CARGO_TARGET_DIR" >> "$GITHUB_ENV"
+          tested="$EXPECTED_HEAD"
+          if test "$SOURCE_KIND" = prospective-merge; then tested="$EXPECTED_MERGE"; fi
+          printf '%s\n' "EXPECTED_TESTED=$tested" >> "$GITHUB_ENV"
+          identity=(--kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --tested "$tested")
+          guard=(--kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --expected-commit "$tested")
+          if test "$SOURCE_KIND" = prospective-merge; then
+            identity+=(--base "$EXPECTED_BASE")
+            guard+=(--base "$EXPECTED_BASE")
+          fi
+          bash scripts/project-preflight.sh --audit
+          python3 scripts/ci/record_pq_native_command.py "${identity[@]}" --label interop-source --output "$out/guards" -- python3 -B scripts/ci/cpq1_provider_current_gate_v4.py "${guard[@]}"
+      - name: Prepare a fresh versioned 3.5.10 provider for this separate cell
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cpq1-provider-interop-v4/provider"
+          export TRNM_CI_RECEIPT_DIR="$out"
+          identity=(--kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_TESTED")
+          if test "$SOURCE_KIND" = prospective-merge; then identity+=(--base "$EXPECTED_BASE"); fi
+          bash scripts/project-preflight.sh --audit
+          python3 scripts/ci/record_pq_native_command.py "${identity[@]}" --label provider --output "$out" -- bash scripts/ci/prepare_pq_provider_3510_v1.sh
+      - name: Execute the separate compiler graph compile and two original ordinary signature tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--root "$GITHUB_WORKSPACE" --expected-commit "$EXPECTED_TESTED" --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --runner "$CPQ_RUNNER" --output "$RUNNER_TEMP/cpq1-provider-interop-v4")
+          if test "$SOURCE_KIND" = prospective-merge; then args+=(--base "$EXPECTED_BASE"); fi
+          bash scripts/project-preflight.sh --audit
+          python3 -B scripts/ci/run_cpq1_provider_interop_v4.py "${args[@]}"
+      - name: Retain actual source after every attempt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--kind "$SOURCE_KIND" --expected-head "$EXPECTED_HEAD")
+          if test "$SOURCE_KIND" = prospective-merge; then args+=(--expected-base "$EXPECTED_BASE" --expected-merge "$EXPECTED_MERGE"); fi
+          python3 scripts/ci/verify_ci_source.py "${args[@]}" --output "$RUNNER_TEMP/cpq1-provider-interop-v4/source-after.json"
+      - name: Retain separate failures and complete ordinary records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpq1-provider-interop-v4-${{ matrix.runner }}-${{ matrix.source }}-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-provider-interop-v4/
+          if-no-files-found: error
+          retention-days: 14
+  complete-interop-records:
+    name: Separate ordinary provider interop complete records
+    needs: ordinary-interop
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+      EXPECTED_MERGE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire the exact public ordered merge object and bind aggregate source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$EXPECTED_MERGE"
+          bash scripts/project-preflight.sh --audit
+          mkdir "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/source-before.json"
+      - name: Read only this run and attempt's separate artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cpq1-provider-interop-v4-*-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-provider-interop-v4-artifacts
+          merge-multiple: false
+      - name: Require exact four cells and eight original ordinary test executions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/check_cpq1_provider_interop_v4.py --root "$GITHUB_WORKSPACE" --artifacts "$RUNNER_TEMP/cpq1-provider-interop-v4-artifacts" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --merge "$EXPECTED_MERGE" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --matrix-result "${{ needs.ordinary-interop.result }}" > "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/result.json" 2> "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/reader.stderr"
+      - name: Retain unchanged aggregate source after the read attempt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/source-after.json"
+          cmp "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/source-before.json" "$RUNNER_TEMP/cpq1-provider-interop-v4-aggregate/source-after.json"
+      - name: Retain separate aggregate result including refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpq1-provider-interop-v4-aggregate-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpq1-provider-interop-v4-aggregate/
+          if-no-files-found: error
+          retention-days: 14

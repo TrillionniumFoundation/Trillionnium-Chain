@@ -4,6 +4,55 @@ on:
     paths:
       - .github/workflows/pon-baseline-diagnostic-readback.yml
       - trillionnium/**
+      - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-pq-system-continuation.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-throughput-evidence.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
+      - config/pon/cpq1-orchestration-v3.json
+      - config/pon/cpq1-orchestration-v4.json
+      - config/pon/cpq1-provider-current-gate-v2.json
+      - config/pon/pq-corpus-current-source-v2.json
+      - config/pon/pq-cross-branch-corpus-v1.json
+      - config/pon/pq-source-provider-candidate-v4.json
+      - scripts/ci/check_cpq1_provider_interop_v4.py
+      - scripts/ci/check_cpq1_shards_v3.py
+      - scripts/ci/check_cpq1_shards_v4.py
+      - scripts/ci/check_pq_research_integration.py
+      - scripts/ci/check_pq_source_provider_candidate_v4.py
+      - scripts/ci/cpq1_ci_migration_v2.py
+      - scripts/ci/cpq1_ci_migration_v3.py
+      - scripts/ci/cpq1_ci_migration_v4.py
+      - scripts/ci/cpq1_current_gate.py
+      - scripts/ci/cpq1_historical_controls_worker_v4.py
+      - scripts/ci/cpq1_provider_current_gate_v2.py
+      - scripts/ci/cpq1_provider_current_gate_v3.py
+      - scripts/ci/cpq1_provider_current_gate_v4.py
+      - scripts/ci/observe_cpq1_interop_binaries_v4.py
+      - scripts/ci/pinned_native_process.py
+      - scripts/ci/pq_corpus_current_v2.py
+      - scripts/ci/pq_provider_current_ci_v4.py
+      - scripts/ci/pq_provider_wiring_3510_v1.py
+      - scripts/ci/pq_source_reader.py
+      - scripts/ci/prepare_pq_provider.sh
+      - scripts/ci/prepare_pq_provider_3510_v1.sh
+      - scripts/ci/record_pq_native_command.py
+      - scripts/ci/run_cpq1_historical_controls_v4.py
+      - scripts/ci/run_cpq1_provider_interop_v4.py
+      - scripts/ci/run_cpq1_shard_v3.py
+      - scripts/ci/run_cpq1_shard_v4.py
+      - scripts/ci/test_cpq1_current_gate.py
+      - scripts/ci/test_cpq1_provider_current_gate_v2.py
+      - scripts/ci/test_cpq1_shards_v3.py
+      - scripts/ci/test_cpq1_shards_v4.py
+      - scripts/ci/test_pq_provider_ci.py
+      - scripts/ci/test_pq_provider_current_ci_v4.py
+      - scripts/ci/verify_ci_source.py
 permissions:
   contents: read
   actions: read
@@ -378,13 +427,13 @@ jobs:
       - name: Install source-pinned compiler and lint tools
         id: tools
         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
-      - name: Prepare pinned OpenSSL 3.5.9 PQ provider
+      - name: Prepare pinned OpenSSL 3.5.10 PQ provider
         id: pq_provider
         shell: bash
         run: |
           set -euo pipefail
           export TRNM_CI_RECEIPT_DIR="$TRNM_CI_RECEIPT_DIR"
-          bash scripts/ci/prepare_pq_provider.sh
+          bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Preserve exact formatter diagnostics without changing source
         if: ${{ !cancelled() && steps.source.outcome == 'success' && steps.tools.outcome == 'success' }}
         run: |
