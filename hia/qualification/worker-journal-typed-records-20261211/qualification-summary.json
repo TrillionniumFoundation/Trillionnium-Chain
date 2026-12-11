@@ -1,0 +1,31 @@
+{
+  "all_declared_retained_payloads_present": true,
+  "base_c260_full_checkout_identity_claimed": false,
+  "base_c260_markdown_links": 10295,
+  "base_c260_repository_tests": 58,
+  "campaign_seconds": 1174.3185506942682,
+  "complete_archive": {
+    "bytes": 272921848,
+    "sha256": "6092de1b50cebf49c68b358419de822a832a7b7a2fc036587850a128fc906304"
+  },
+  "declared_sources": 4700,
+  "errors": 0,
+  "failures": 0,
+  "global_sources": 4696,
+  "hosted_ci_executed": false,
+  "independent_readback": {
+    "bytes": 550,
+    "sha256": "70ffbe0120205ed6342adf3f59634e6270450b8f1b2ff3645e96aa2753151b54"
+  },
+  "metadata_only_nonrequired_live_fixtures": 4,
+  "original_rust_changed": false,
+  "rust_retired": false,
+  "schema": "trnm.third-batch.current-source-qualification.v1",
+  "skipped": 0,
+  "source_base_commit": "c260bf5e6872ac4d2550ff88cbb583d1680880bb",
+  "source_sha256_maps_unchanged": true,
+  "status": "PASS",
+  "tests": 172,
+  "unchanged_budget_seconds": 1200,
+  "whole_chain_native": false
+}

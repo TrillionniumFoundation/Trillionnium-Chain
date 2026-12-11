@@ -6,6 +6,7 @@ import struct
 from hia.platform.worker_journal_file import contract as file_contract
 from hia.platform.worker_journal_lock import contract as lock_contract
 from hia.platform.worker_journal_write import contract as write_contract
+from hia.platform.worker_journal_next_task import state_parser
 
 HERE = Path(__file__).resolve().parent
 REQUEST = b'WJNOBJ01'
@@ -16,7 +17,8 @@ ENTRIES = {NEXT_ENTRY, PARSE_ENTRY}
 INTERPRETER = write_contract.INTERPRETER
 IMPORTS = write_contract.IMPORTS
 OBJECT_IMPORTS = {'__libc_start_main', 'wjw_file_image',
-                  'trnm_worker_journal_atomic_write_v1', 'trnm_worker_task_state_hia_v1'}
+                  'trnm_worker_journal_atomic_write_v1', 'trnm_worker_task_state_hia_v1',
+                  'trnm_worker_state_hia_v1'}
 ADVANCE_SOURCE_SHA256 = 'c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9'
 ADVANCE_OBJECT_SHA256 = '637bd44ab83cb0282a91781e87c511b8c4e53ba61b0630dfb793288f97911579'
 ADVANCE_RENAMED_SHA256 = 'e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da'
@@ -24,7 +26,8 @@ ADVANCE_TEXT_SHA256 = 'a36a57ea6f09a9bcec4dd5e25d4e41045f3b5b9ab55e547d0fca6cf14
 FILE_IMAGE_SHA256 = file_contract.IMAGE_SHA256
 LOCK_IMAGE_SHA256 = lock_contract.IMAGE_SHA256
 NATIVE_FILES = (
-    'adapter_linux_x64.S', 'state_parser_linux_x64.S', 'pow10_linux_x64.S',
+    'adapter_linux_x64.S', 'state_parser_linux_x64.S', 'state_parser.py',
+    'authoring/generate_state_parser.py',
     'authoring/generate_emitter.py', 'native_profile.json', 'emitter.hepta',
     'build.py', 'contract.py', 'abi.json', 'worker_journal_next_task.h', 'README.md',
     'owned.map', 'owner_sections.ld', 'authoring/parser_sources.json',
@@ -35,6 +38,7 @@ OWN_FILES = NATIVE_FILES + ('original.py', 'rust_reference.rs', 'observe.py',
 BUILD_INPUTS = tuple(dict.fromkeys(
     tuple('platform/worker_journal_next_task/' + name for name in NATIVE_FILES)
     + lock_contract.BUILD_INPUTS + write_contract.BUILD_INPUTS
+    + tuple(state_parser.INPUTS) + ('components.json',)
     + ('src/worker_agent/task_state_advance.hepta',
        'platform/worker_task_state_static/native/selfhost.hex',
        'platform/worker_task_state_static/src/lib.rs')
@@ -71,8 +75,8 @@ def profile():
             and result['lock_image_sha256'] == LOCK_IMAGE_SHA256
             and result['business_qualification_claimed'] is False,
             'Next-task source profile/scope differs')
-    require(set(result['assembly']) == {'adapter_linux_x64.S', 'state_parser_linux_x64.S',
-                                        'pow10_linux_x64.S'}, 'Complete next-task assembly roster required')
+    require(set(result['assembly']) == {'adapter_linux_x64.S', 'state_parser_linux_x64.S'},
+            'Only transaction syscalls and public parser ABI bridge belong in the ISA roster')
     for name, expected in result['assembly'].items():
         require(digest((HERE / name).read_bytes()) == expected, 'Reviewed native source changed: ' + name)
     return result
@@ -155,6 +159,18 @@ def inspect_linked(raw, kind):
     lock_image = head['data'] + rx['data'] + rw['data']
     lock_contract.inspect_image(lock_image)
     file_contract.inspect_image(rx['data'] + rw['data'])
+    # The genuine HIA parser object has no relocations. Its complete text is
+    # therefore bound byte-for-byte inside each final ordinary artifact.
+    parser_symbols = [row for row in symbols('.symtab') if row['name'] == 'trnm_worker_state_hia_v1']
+    require(len(parser_symbols) == 1, 'Actual linked genuine HIA parser entry is absent/ambiguous')
+    parser_symbol = parser_symbols[0]
+    parser_section = next((row for row in sections.values() if row['index'] == parser_symbol['section']), None)
+    require(parser_section is not None and parser_section['flags'] == 6,
+            'Linked genuine parser is not executable read-only text')
+    parser_offset = parser_symbol['value'] - parser_section['address']
+    require(0 <= parser_offset and parser_offset + 206155 <= parser_section['bytes']
+            and digest(parser_section['data'][parser_offset:parser_offset+206155]) == state_parser.TEXT_SHA256,
+            'Actual final artifact does not contain the complete genuine HIA parser text')
     syms = symbols('.dynsym')
     undefined = {row['name'] for row in syms if row['section'] == 0 and row['name']}
     exports = {row['name'] for row in syms if row['section'] and row['info'] >> 4 == 1}
@@ -189,4 +205,7 @@ def inspect_linked(raw, kind):
             'bind_now': True, 'rwx': False, 'lock_image_sha256': digest(lock_image),
             'file_image_sha256': digest(rx['data'] + rw['data']),
             'lock_rx_address': head['address'], 'file_rx_address': rx['address'],
-            'shared_statx_address': rw['address'], 'instruction_semantics_verified_by_this_check': False}
+            'shared_statx_address': rw['address'],
+            'state_parser_text_sha256': state_parser.TEXT_SHA256,
+            'state_parser_entry_address': parser_symbol['value'],
+            'instruction_semantics_verified_by_this_check': False}

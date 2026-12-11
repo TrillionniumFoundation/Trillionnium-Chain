@@ -37,6 +37,8 @@ uint64_t trnm_worker_journal_next_task_id_v1(
  * limit is imposed on IgnoredAny. It performs no filesystem calls/allocation.
  * On success value is the original last_task_id, without incrementing it.
  */
+/* JSON semantics execute in genuine HIA; the native bridge owns only span
+ * admission, a call-local 512-byte private context and the unchanged result ABI. */
 uint64_t trnm_worker_state_parse_v1(
     const uint8_t *bytes, uint64_t bytes_length, trnm_worker_journal_task_result *out,
     uint8_t *scratch, uint64_t scratch_length);

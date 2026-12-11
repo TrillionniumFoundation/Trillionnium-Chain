@@ -12,7 +12,7 @@ from hia.platform.worker_journal_lock import contract as lock_contract
 
 HERE = Path(__file__).resolve().parents[1]
 REQUEST = b"WJNOBJ01"
-ASSEMBLY_FILES = ("adapter_linux_x64.S", "state_parser_linux_x64.S", "pow10_linux_x64.S")
+ASSEMBLY_FILES = ("adapter_linux_x64.S", "state_parser_linux_x64.S")
 
 
 def reference(retained=None):

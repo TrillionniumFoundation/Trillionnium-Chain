@@ -1,0 +1,70 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 20287392,
+    "sha256": "ef273957081d4f83f2001c4171885e1cf53629e848038d4037dabf6d1a8611e9"
+  },
+  "bytes": 20287392,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-replace-evidence-package-v1/journal-replace-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 23.47962860809639,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 3228,
+  "maximum_part_bytes": 67108864,
+  "members": 5750,
+  "members_manifest": {
+    "bytes": 68636,
+    "path": "journal-replace-complete-evidence.members.json.xz",
+    "sha256": "d2bad387b80c546dcf9e46cda784f8ef9acff9f1e94b9f8cc4486cc88f0c59a9"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 2125903018,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "ef273957081d4f83f2001c4171885e1cf53629e848038d4037dabf6d1a8611e9",
+  "source_roots": [
+    "journal-replace-constructor-v1",
+    "journal-replace-handoff-driver-v1.py",
+    "journal-replace-handoff-driver-v2.py",
+    "journal-replace-handoff-driver-v3.py",
+    "journal-replace-handoff-v1",
+    "journal-replace-handoff-v3",
+    "journal-replace-source-integration-v1",
+    "journal-replace-tests-v1",
+    "journal-replace-tests-v2",
+    "journal-replace-tests-v3",
+    "journal-snapshot-digest-tests-v1",
+    "journal-snapshot-digest-tests-v2",
+    "runtime-frozen"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 20287392,
+      "path": "journal-replace-complete-evidence.tar.xz.part-00",
+      "sha256": "ef273957081d4f83f2001c4171885e1cf53629e848038d4037dabf6d1a8611e9"
+    }
+  ],
+  "unique_regular_payloads": 1161,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

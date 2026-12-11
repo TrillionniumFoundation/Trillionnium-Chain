@@ -1,3 +1,29 @@
+## 2026-12-11 — 完整记录解析、编码与日志事务组合
+
+本批继续把 Worker 日志路径中的业务语义改写为真正 HIA：WorkerState、完整 AckRecord、
+22 字段 MessageIngressRecord 与五字段嵌套 provenance 的解析，以及完整 ingress JSONL
+编码、原始日志 SHA-256 比较和 Rust lines/trim 等价的行跨度计划。WorkerState 的业务
+汇编改为真正 HIA 对象，保留明确的 ABI 桥；固定编译器及其容量限制未修改。
+
+完整 Linux append 保持原有新行／Value admission、文件副作用、历史验证与后置容量
+检查次序；完整 replace<MessageIngressRecord> 保持先编码、快照锁、原始读取、摘要
+比较再原子替换。两者复用实际 HIA 产品；操作系统、分配与平台调用顺序仍保留审阅的
+x86-64 边界，不把 HIA 构造器等同于全部业务源码已改写。原 Rust 声明、旧失败和
+所有独立原始实现／新实现观察均保留。
+
+独立验收已经覆盖：完整 Ack 解析 16824／16832 组 Direct／Selfhost 对照；完整 ingress
+解析 17861／17869 组；编码 974 次观察；摘要 534 次观察；逐行计划 471 次观察；
+实际 64 MiB 边界、100000 记录、完整 u128、深层未知字段及普通 C11／C++17 调用。
+本次集成源码仍须新的完整 general-worker 运行；独立 lane 的 PASS 不冒充集成 PASS。
+
+新测试沿用现有 general-worker 分区、37 组、20 分钟预算与 always-retained 证据路径。
+声明为 546 kernels／176 foundations／961 HIA 文件；26 个原包仍保留、0 退役，九项
+全项目门继续 OPEN。完整 typed read 的平台组合、后续 Worker/Node 接线与原包退役
+仍按各自证据门推进，不因局部组件已完成而关闭。
+
+[本批来源、完整失败与独立证据](../../hia/qualification/worker-journal-typed-records-20261211/README.md)
+记录独立结果和后续集成执行。本文件继续是唯一开发计划。
+
 ## 2026-12-11 — Worker 日志事务与真正 HIA 解析组合
 
 ## 2026-12-11 journal object reference storage portability

@@ -4,6 +4,28 @@
   "advance_source_sha256": "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9",
   "dynamic_platform_boundary": true,
   "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "genuine_hia_parser": {
+    "business_semantics": "WorkerState derive and IgnoredAny in genuine HIA",
+    "imports": [],
+    "input_or_depth_cap_added": false,
+    "native_isa_scope": "borrowed-span admission and private HIA call/result bridge",
+    "object_sha256": "907bac0bf9340ac2317ad3601b850a4ebd6a96dbee9ba4487a3e7f9e9e80ffd0",
+    "private_arguments": [
+      "input_ptr",
+      "input_len",
+      "context_ptr",
+      "context_len",
+      "scratch_ptr",
+      "scratch_len"
+    ],
+    "private_context_bytes": 512,
+    "private_entry": "trnm_worker_state_hia_v1",
+    "public_result_bytes": 80,
+    "relocations": [],
+    "source": "src/worker_agent/journal_state_parse.hepta",
+    "source_sha256": "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01",
+    "text_sha256": "ddcb59731467d5cca29f2aa62b617ebaa1c0b3a6389301e075c1e4f92ed0617c"
+  },
   "ignored_any_depth_cap": null,
   "json_categories": {
     "data": 2,

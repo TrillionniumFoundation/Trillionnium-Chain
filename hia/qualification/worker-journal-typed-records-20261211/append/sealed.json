@@ -1,0 +1,61 @@
+{
+  "all_included_regular_bytes_independently_read_back": true,
+  "archive": "/home/qq/trnm-chain-c70609a5/journal-append-evidence-package-v1/worker-journal-append-source-and-evidence-v1.tar.xz",
+  "archive_members": 8200,
+  "archive_readback": {
+    "bytes": 513,
+    "sha256": "dc8d767d4e84feb194e7cf74e653dd2ab6238d9536de804881c866912200570b"
+  },
+  "bytes": 145994356,
+  "every_required_retained_file_present": true,
+  "failed_build_and_retired_launch_preserved": true,
+  "handoff": {
+    "bytes": 3858,
+    "sha256": "25e81f29b737131cd91ba7601e659ce82486228a6159ab749881f89867f8f087"
+  },
+  "hardlinks_verified": 37,
+  "historical_held_gates_changed": false,
+  "host_qualification_preserved": true,
+  "host_readback": {
+    "bytes": 980,
+    "sha256": "4a2a37ad41fef0234ed469f13561b80a692c8e49abc9f1b0f7ec4de75628fb30"
+  },
+  "integration_roster": {
+    "bytes": 6007,
+    "sha256": "01032c16d2d022fa185d056b3bda76f2ffa08f50b2008c45a9584fd9a6dfb70d"
+  },
+  "native_owner_executed_by_archival_readback": false,
+  "new_owner_files": 20,
+  "nonrequired_fixture_omissions": [],
+  "old_native_object_and_constructor_unchanged": true,
+  "parts": [
+    {
+      "bytes": 67108864,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part001",
+      "sha256": "8296b0d2153e05928716c54f128c0341a4f190da75abf0e2cf48c3a2939cf95a"
+    },
+    {
+      "bytes": 67108864,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part002",
+      "sha256": "7d3821330933b9b2ba7b8bf6e4eb1f37f1bf7505a3b3f6da9337f82d33a0ccb0"
+    },
+    {
+      "bytes": 11776628,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part003",
+      "sha256": "1b30763d025c4c49ce88ba966d52d775efcddec2f16fa8cb6e9878cbb164bc8b"
+    }
+  ],
+  "production_activation": false,
+  "required_retained_files": 5145,
+  "schema": "trnm.worker-journal-append.complete-evidence.v1",
+  "seconds": 52.6219487846829,
+  "sha256": "b66962569a99dcee8eab0886a9241d7fa919e104badddc306f7965a026ba2ed1",
+  "source_union": 76,
+  "status": "PASS",
+  "ubuntu_readback": {
+    "bytes": 1014,
+    "sha256": "84d91a7242a8391b65171b21a8ef2bf2f66ee2f4c15cfd814c5bd7cbc05ba21c"
+  },
+  "unchanged_dependency_files": 6,
+  "whole_worker_native": false
+}

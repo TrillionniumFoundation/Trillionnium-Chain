@@ -1,0 +1,190 @@
+{
+  "base": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "code_root": "/home/qq/trnm-chain-c70609a5/ingress-serializer-handoff-v1/code",
+  "complete_evidence_archive_pending": true,
+  "component_delta": {
+    "action": "merge_new_key_only",
+    "includes": [
+      {
+        "functions": [
+          "bt_u64",
+          "bt_u128"
+        ],
+        "source": "src/bench/text.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8",
+          "value_word"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      }
+    ],
+    "key": "src/worker_agent/journal_ingress_encode.hepta"
+  },
+  "files": {
+    "hia/src/worker_agent/journal_ingress_encode.hepta": {
+      "bytes": 45077,
+      "sha256": "fe0f00f2b4897a12961b550246a35a3fb9207e074484f59dfd908b7242ed374e"
+    },
+    "hia/src/worker_agent/journal_ingress_encode.md": {
+      "bytes": 6699,
+      "sha256": "16c25930dda2f671f6555feacac87ccc584dffadfe21a0f44196abd8856b460a"
+    },
+    "hia/tests/test_worker_journal_ingress_encode.py": {
+      "bytes": 28446,
+      "sha256": "b69d4f5336aa4ad76b18d98d6cac2fa67a8f393ccee59232320ec781a30e77e4"
+    },
+    "hia/tools/generate_worker_journal_ingress_encode.py": {
+      "bytes": 20455,
+      "sha256": "cc5ad536dcf0bc5dfc4380b2afc9472b9ef5489a6d72a0e4ada786adb7486caa"
+    }
+  },
+  "full_runtime_group_executed": false,
+  "native": {
+    "by_backend": {
+      "direct": 484,
+      "selfhost": 490
+    },
+    "by_test": {
+      "test_atomic_output_and_private_wire_admission": 256,
+      "test_byte_capacity_exact_one_over_and_accumulated": 4,
+      "test_complete_fields_unicode_and_full_integer_domains": 290,
+      "test_options_nested_provenance_and_multi_record_order": 422,
+      "test_record_capacity_exact_and_one_over": 2
+    },
+    "large_cases": [
+      {
+        "backend": "selfhost",
+        "capacity": 67108881,
+        "encoded_bytes": 67108864,
+        "encoded_sha256": "82f0d42b4a44ae61515d2f3fd5c9aa5ad338e0c535d2a21fb9cf1c5e9a34d446",
+        "fixture": {
+          "count": 1,
+          "empty_jsonl_bytes": 444,
+          "kind": "bytes",
+          "target": 67108864
+        },
+        "input_bytes": 67108529,
+        "input_sha256": "5f529feb70cda79153179b9d68eaf81e3662043310af0b893242b1cedbbdf62d",
+        "seconds": 3.5836387891322374,
+        "status": 67108864,
+        "test": "test_byte_capacity_exact_one_over_and_accumulated"
+      },
+      {
+        "backend": "selfhost",
+        "capacity": 31,
+        "fixture": {
+          "count": 1,
+          "empty_jsonl_bytes": 444,
+          "kind": "bytes",
+          "target": 67108865
+        },
+        "input_bytes": 67108530,
+        "input_sha256": "f5769c2e00bc39c77940f67014b9b83b52746bdd6499c7eb7e52ad4ac28811f9",
+        "seconds": 1.155015483032912,
+        "status": 4294967292,
+        "test": "test_byte_capacity_exact_one_over_and_accumulated"
+      },
+      {
+        "backend": "selfhost",
+        "capacity": 67108881,
+        "encoded_bytes": 67108864,
+        "encoded_sha256": "9d485fade1553f512d1ba5625435236a47dc89d203f9ef6f583ca39024c44f74",
+        "fixture": {
+          "count": 2,
+          "empty_jsonl_bytes": 444,
+          "kind": "bytes",
+          "target": 67108864
+        },
+        "input_bytes": 67108178,
+        "input_sha256": "4cf1a5634bdf9555a1ee5be309421d9e76449a0127e365d7fe2e08f5c0c07cdc",
+        "seconds": 3.660828704945743,
+        "status": 67108864,
+        "test": "test_byte_capacity_exact_one_over_and_accumulated"
+      },
+      {
+        "backend": "selfhost",
+        "capacity": 31,
+        "fixture": {
+          "count": 2,
+          "empty_jsonl_bytes": 444,
+          "kind": "bytes",
+          "target": 67108865
+        },
+        "input_bytes": 67108179,
+        "input_sha256": "86624d9c2c432c0166c157d45fdbafd0adebf5a85c3e9b53e17db92b4346f6c9",
+        "seconds": 1.1513609350658953,
+        "status": 4294967292,
+        "test": "test_byte_capacity_exact_one_over_and_accumulated"
+      },
+      {
+        "backend": "selfhost",
+        "capacity": 44400017,
+        "encoded_bytes": 44400000,
+        "encoded_sha256": "a651d7ce613dfa6d26c360b1765476b17fa49f6f59ee9ca57ada7a0a92dee43a",
+        "fixture": {
+          "count": 100000,
+          "empty_jsonl_bytes": 444,
+          "kind": "count"
+        },
+        "input_bytes": 9300016,
+        "input_sha256": "f6dcb47b4a5a76ce5dd303c41779ca634139af2ccba6cd75055ccb7f97620ac3",
+        "seconds": 2.618761375080794,
+        "status": 44400000,
+        "test": "test_record_capacity_exact_and_one_over"
+      },
+      {
+        "backend": "selfhost",
+        "capacity": 31,
+        "fixture": {
+          "count": 100001,
+          "empty_jsonl_bytes": 444,
+          "kind": "count"
+        },
+        "input_bytes": 9300109,
+        "input_sha256": "46cd1a5fb6451e6f939172bc75e73cf3ba0270a6a0b469ec977a1ad32636d3b6",
+        "seconds": 1.3587996363639832e-05,
+        "status": 4294967293,
+        "test": "test_record_capacity_exact_and_one_over"
+      }
+    ],
+    "object_bytes": 66752,
+    "object_equals_tested_selfhost_product_input": true,
+    "object_sha256": "63c283dd8b0aae1426264c69edc0048d819b8fe88f9c95aac28844235fbc6b59",
+    "observation_count": 974,
+    "production_activation": false,
+    "rust_retired": false,
+    "status": "PASS",
+    "tested_source_sha256": "fe0f00f2b4897a12961b550246a35a3fb9207e074484f59dfd908b7242ed374e",
+    "whole_worker_native": false
+  },
+  "production_activation": false,
+  "qualified_input_count": 16,
+  "rust_retired": false,
+  "schema": "trnm.worker-ingress-encode-handoff.v1",
+  "scope": "Complete concrete encode<MessageIngressRecord>, private typed ABI; no filesystem/digest/read/decode replacement",
+  "source_root": "/home/qq/trnm-chain-c70609a5/ingress-serializer-source",
+  "source_unchanged_after_tests": true,
+  "status": "DIRECT_SELFHOST_ORIGINAL_COMPARISON_PASS",
+  "tests": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "hia.tests.test_worker_journal_ingress_encode",
+      "-v"
+    ],
+    "exit_code": 0,
+    "seconds": 19.67406900320202,
+    "source_count": 16,
+    "source_unchanged": true,
+    "status": "PASS",
+    "stderr_sha256": "5b0969d54640e583016f7595dd6ec5a34ab679810819b9ccaa55bdbea516ebeb",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  "whole_journal_native": false,
+  "whole_worker_native": false
+}

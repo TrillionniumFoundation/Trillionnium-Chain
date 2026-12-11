@@ -28,7 +28,8 @@ decoded UTF8 at the closing quote, preserving earlier escape/error precedence.
 
 The default-feature number parser retains unsigned accumulation, signed
 integer underflow, negative zero, long-mantissa truncation, decimal/exponent
-overflow and the original309-entry binary64 power table. Typed JSON errors
+overflow and the same binary64 powers of ten through the existing HIA
+numeric helpers. Typed JSON errors
 preserve category, source reason, byte-based line/column and unexpected numeric
 bits. The C header documents this structured diagnostic ABI; it does not claim
 byte-for-byte human error rendering or Rust panic/unwind equivalence.
@@ -47,10 +48,23 @@ complete qualified20480-byte lock image. Both lock and writer therefore use
 one actual file image and statx cache. The linker layout and runtime mappings
 are checked independently; no duplicate cache is substituted by a receipt.
 
-The new transaction/parser object, complete writer object and existing task
-advance object are each produced by the pinned actual HIA compiler. Only the
-unused writer process entry and advance symbol are renamed on private object
-copies; instruction, constant and relocation bytes remain unchanged. Final
+JSON parsing now executes directly in
+`hia/src/worker_agent/journal_state_parse.hepta`. The HIA source owns the
+WorkerState visitor, iterative IgnoredAny stack, strict/ignored strings, UTF-8,
+typed number conversion and error positions. The former 27,984-byte assembly
+parser is replaced by a 1,727-byte span-admission/call/result ABI bridge.
+The obsolete assembly power table is removed. The complete HIA parser object
+is 206,736 bytes, with 206,155 instruction bytes and no imports or relocations.
+
+The transaction/ABI bridge, complete writer, existing task advance and genuine
+state parser are four separately produced objects from the pinned actual HIA
+compiler. The transaction syscalls and span bridge remain a reviewed ISA
+boundary; no JSON grammar is emitted as assembly literals. Only the unused
+writer process entry and the two private HIA entry symbols are renamed on
+private object copies; instruction, constant and relocation bytes remain
+unchanged. Both final artifact forms bind the complete genuine parser text
+byte-for-byte. Its 512-byte private context is call-local; caller scratch is
+at least the input length and stores the iterative ignored-container frames. Final
 linking admits the writer's existing explicit libc/system-loader primitives,
 with eager binding, GNU RELRO and separate executable/writable pages.
 
@@ -118,3 +132,12 @@ successful status distinct from complete independent qualification:
 The gate captures this test source alongside the implementation and observer
 sources. Historical review holds remain exactly as recorded above; neither
 this entrypoint nor a fresh ordinary pass executes those paused experiments.
+
+The same test entrypoint also compares six independent borrowed-span boundary
+inputs with the fresh original Rust library: ignored arrays at depth 10,000,
+ignored objects at depth 3,000, four inputs larger than 1 MiB, ignored invalid
+UTF-8, unbounded ignored exponents, and strict escape-error precedence. These
+exercise the parser's original span contract without changing the separate
+4096-byte state-file rule. Eight offline source/receipt controls require the
+genuine-parser evidence reader to refuse unbound records; altered evidence
+is never executed. Baseline sources and evidence must remain unchanged.

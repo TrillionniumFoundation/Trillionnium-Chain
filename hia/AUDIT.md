@@ -1,5 +1,25 @@
 # Current HIA rewrite audit
 
+## Complete typed journal components, 2026-12-11
+
+The WorkerState, AckRecord and complete MessageIngressRecord parsers now have
+genuine HIA implementations, including original option/order/error semantics.
+The all-field ingress encoder, raw SHA-256 comparison and exact Rust lines/trim
+planner also execute in HIA. The former WorkerState business assembly is reduced
+to a declared ABI bridge. The fixed compiler and its limits remain unchanged.
+
+The complete Linux append and concrete ingress snapshot replacement owners use
+these actual HIA products with the admitted file, reader, lock and writer owners.
+Reviewed x86-64 OS/ABI sequencing remains an explicit boundary. Fresh isolated
+original comparisons include complete byte/record limits and ordinary C/C++
+clients; the current integrated source still requires its own full campaign.
+[Sources, complete evidence and integration status](qualification/worker-journal-typed-records-20261211/README.md)
+keep that distinction and preserve previous failed attempts.
+
+Inventory: 546 kernels, 176 foundations, 961 HIA sources. All 26 original
+packages remain, no retirement is accepted, and all nine project gates are open.
+The existing 37 CI groups and 20-minute general-worker budget are unchanged.
+
 ## Worker journal transactions and HIA parsing, 2026-12-11
 
 The read owner now calls the genuine HIA streaming validator for the full

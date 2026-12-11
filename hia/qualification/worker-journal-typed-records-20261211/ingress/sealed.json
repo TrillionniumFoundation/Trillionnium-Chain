@@ -1,0 +1,114 @@
+{
+  "all_failure_attempts_retained": true,
+  "archive": {
+    "bytes": 41479304,
+    "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420"
+  },
+  "differences": 0,
+  "direct_original_pairs": 17861,
+  "excluded": [],
+  "full_independent_readbacks": 2,
+  "handoff": {
+    "bytes": 10559,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-handoff-v1/handoff.json",
+    "sha256": "b7b13a893c24a8c49ec1fef8d50885132948ff663112e74a423974f4e6157a6c"
+  },
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "internal_hardlinks": 239,
+  "logical_members": 1039,
+  "logical_regular_bytes": 287214845,
+  "manifest": {
+    "bytes": 2430,
+    "path": "worker-ingress-record-complete-v1.manifest.json",
+    "sha256": "381cd38622cee1e39f917604f9f259946034bc21ddb39ceeaa3aa2ce2a1f194f"
+  },
+  "member_manifest": {
+    "bytes": 30160,
+    "path": "worker-ingress-record-complete-v1.members.json.xz",
+    "sha256": "904160b82797d1e7432dfb039c02882776bde2d374c59e90582855401b7afc54"
+  },
+  "offline_receipt_controls": 8,
+  "ordinary_capacity_calls": 24,
+  "packaging_job": "1a265c9c2e3-10ced-9a03",
+  "packaging_runtime": {
+    "child.json": {
+      "bytes": 118,
+      "sha256": "2ad583de9c055a035a7a67d9060a9ed5a68682592dfd42b5dfe15b8758a1e1a9"
+    },
+    "exit.json": {
+      "bytes": 501,
+      "sha256": "13c742dfdd64812007d241ce68fe6814d3b673c39667ee7c29b919708c45b008"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "sha256": "b057158aa9760e043d44e89737ffdbb3e2b83eca02336a0c792fbe761c0dfc71"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "sha256": "2026c50b17d64175df0909377f7a43dca382aa7bca2d8fd19097443053f4409d"
+    },
+    "launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "sha256": "500dc57e6024d8e96ed97b5f28451a64f6ebbea382d7dfeb6f9ec0fa208014f8"
+    },
+    "owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "request.json": {
+      "bytes": 1325,
+      "sha256": "662ba35a0f17b9264dc130f3641a0a5f978fb03a0f924a14b3468a47838c7b49"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "sha256": "500dc57e6024d8e96ed97b5f28451a64f6ebbea382d7dfeb6f9ec0fa208014f8"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1014,
+      "sha256": "3e89822bf254f3c2660fa5b5abfa2f894e12892bf1d165b69295e4dfbbc6c9da"
+    }
+  },
+  "parts": [
+    {
+      "bytes": 41479304,
+      "path": "worker-ingress-record-complete-v1.tar.xz.part-00",
+      "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420"
+    }
+  ],
+  "production_activation": false,
+  "qualification": {
+    "bytes": 143002,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-full-tests-v1/qualification/qualification.json",
+    "sha256": "317b3e38aae0d52cff35a79252a51e84f007ab18f6f7329ee7c5bd8790488bcd"
+  },
+  "readback": {
+    "bytes": 1134,
+    "path": "readback.json",
+    "sha256": "6d64cf245979946cfc3e16be486a17908b40f7b633c0a396f328cf13453b83b8"
+  },
+  "rust_retired": false,
+  "schema": "trnm.complete-ingress-record-sealed-handoff.v1",
+  "selfhost_original_pairs": 17869,
+  "source_changes_in_shared_tree": false,
+  "source_files": 74,
+  "sources_unchanged": true,
+  "status": "PASS",
+  "tests": 4,
+  "unique_regular_payloads": 576,
+  "unobserved_launches": [],
+  "whole_journal_read_composition": false,
+  "whole_worker_native": false
+}

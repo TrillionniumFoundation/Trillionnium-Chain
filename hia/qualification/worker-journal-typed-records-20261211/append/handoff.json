@@ -1,0 +1,101 @@
+{
+  "allocator_panic_unwind_equivalence": false,
+  "base_commit_does_not_contain_new_append_owner": true,
+  "base_git_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "complete_native_append_api": true,
+  "components_instruction": "Merge only the append-policy includes row; compare existing Value includes. Do not replace components.json.",
+  "concurrent_calls_in_one_image_qualified": false,
+  "constructor_unchanged": {
+    "bytes": 180036,
+    "sha256": "f73ba2e77364fdfb2bbc3035a61f8bfcc25e234d752a8c356ffe6f79f8b5f5d6"
+  },
+  "declared_source_inputs": 76,
+  "evidence_environment": "TRNM_JOURNAL_APPEND_EVIDENCE=/absolute/new/qualification",
+  "genuine_hia_value_admission": true,
+  "historical_loader_hold_resolved": false,
+  "host_before_storage_integration": {
+    "evidence": "/home/qq/trnm-chain-c70609a5/journal-append-tests-v1",
+    "seconds": 43.166527218185365,
+    "source_inputs": 73,
+    "status": "PASS",
+    "tests": 4
+  },
+  "independent_retained_readbacks": {
+    "host": {
+      "bytes": 980,
+      "sha256": "4a2a37ad41fef0234ed469f13561b80a692c8e49abc9f1b0f7ec4de75628fb30"
+    },
+    "ubuntu": {
+      "bytes": 1014,
+      "sha256": "84d91a7242a8391b65171b21a8ef2bf2f66ee2f4c15cfd814c5bd7cbc05ba21c"
+    }
+  },
+  "integration_roster": {
+    "bytes": 6007,
+    "sha256": "01032c16d2d022fa185d056b3bda76f2ffa08f50b2008c45a9584fd9a6dfb70d"
+  },
+  "new_owner_files": 20,
+  "normal_transport": "WJAPN01 persistent stdin/stdout",
+  "observations_per_qualification": {
+    "direct_public_calls": 20,
+    "ordinary_protocol_pairs": 38,
+    "persistent_process_pairs": 1,
+    "persistent_requests": 6,
+    "real_c_cpp_processes": 4,
+    "transaction_pairs": 60
+  },
+  "owner_object_unchanged": {
+    "bytes": 62632,
+    "sha256": "b6d60c3d6e13d9e2a65a5a5d28a7bd44369b08fad0e44e8481544996568ed540"
+  },
+  "platform_boundary": "Reviewed x86-64 adapter emitted by a real HIA constructor; libc/syscalls perform platform I/O.",
+  "production_activation": false,
+  "public_api": "trnm_worker_journal_append_v1",
+  "pure_hia_semantics": [
+    "proposed line CR/LF admission",
+    "Unicode blank-line admission",
+    "complete locked serde_json Value validation and exact numeric error details",
+    "qualified reader UTF-8/terminal-LF/record capacity validation"
+  ],
+  "registration_owner": "root",
+  "remote_push_performed_by_this_agent": false,
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.worker-journal-append.handoff.v1",
+  "shared_source_edited": false,
+  "source_candidate": "/home/qq/trnm-chain-c70609a5/journal-append-object-storage-source",
+  "source_manifest": {
+    "bytes": 11787,
+    "sha256": "9fbc4e04abd28516b2947c17b4f6f049be2d5e23618e9a2aec245dab484c281b"
+  },
+  "status": "ORDINARY_QUALIFICATION_PASS",
+  "storage_normalization": {
+    "all_section_payloads_symbols_relocations_preserved": true,
+    "raw_ubuntu": {
+      "bytes": 63456,
+      "sha256": "23d68aeb135cf69b17cf8ddeb053abe72c089873d84c8e1709f633fb845c1268"
+    },
+    "removed_zero_padding_bytes": 824
+  },
+  "test_module": "hia.tests.test_worker_journal_append",
+  "ubuntu_after_storage_integration": {
+    "evidence": "/home/qq/trnm-chain-c70609a5/journal-append-object-storage-ubuntu-v1",
+    "runtime": {
+      "as": "GNU assembler (GNU Binutils for Ubuntu) 2.42",
+      "as_identity": {
+        "bytes": 745768,
+        "sha256": "bdf8b7e09a08c8923151a2faacb93c489f712bad4d523978b357342f2bfb193c"
+      },
+      "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+      "libc": "glibc 2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "uid": 1000
+    },
+    "seconds": 44.16493839584291,
+    "source_inputs": 76,
+    "status": "PASS",
+    "tests": 5
+  },
+  "unchanged_dependency_files": 6,
+  "whole_worker_native": false
+}

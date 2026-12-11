@@ -673,6 +673,13 @@ class ComponentPartitions(unittest.TestCase):
             "hia/platform/worker_journal_next_task/owner_sections.ld",
             "hia/platform/worker_journal_next_task/authoring/parser_sources.json",
             "hia/platform/worker_journal_next_task/native_profile.json",
+            "hia/platform/worker_journal_ack_decode/owned.map",
+            "hia/platform/worker_journal_ingress_decode/owned.map",
+            "hia/platform/worker_journal_append/owner_sections.ld",
+            "hia/platform/worker_journal_replace/owner_sections.ld",
+            "hia/src/worker_agent/journal_ingress_encode.md",
+            "hia/src/worker_agent/journal_snapshot_digest.md",
+            "hia/src/worker_agent/journal_lines_plan.md",
             "hia/platform/worker_journal_next_task/qualification/state_cases.json",
             "hia/platform/pq_auth/owned.map",
             "hia/platform/pq_auth/owned_exports.json",
@@ -699,9 +706,16 @@ class ComponentPartitions(unittest.TestCase):
         cases = (
             ("test_worker_journal_write", 4, "HIA_WORKER_JOURNAL_WRITE_EVIDENCE", "worker-journal-write"),
             ("test_worker_journal_lock", 4, "HIA_WORKER_JOURNAL_LOCK_EVIDENCE", "worker-journal-lock"),
-            ("test_worker_journal_next_task", 1, "HIA_WORKER_JOURNAL_NEXT_TASK_EVIDENCE", "worker-journal-next-task"),
+            ("test_worker_journal_next_task", 3, "HIA_WORKER_JOURNAL_NEXT_TASK_EVIDENCE", "worker-journal-next-task"),
             ("test_worker_journal_next_task_consumers", 1, "HIA_WORKER_JOURNAL_NEXT_TASK_CONSUMERS_EVIDENCE", "worker-journal-next-task-consumers"),
             ("test_worker_journal_value_validate", 6, "TRNM_JOURNAL_VALUE_EVIDENCE", "worker-journal-value"),
+            ("test_worker_journal_ack_decode", 4, "HIA_WORKER_JOURNAL_ACK_DECODE_EVIDENCE", "worker-journal-ack-decode"),
+            ("test_worker_journal_ingress_decode", 4, "HIA_WORKER_JOURNAL_INGRESS_DECODE_EVIDENCE", "worker-journal-ingress-decode"),
+            ("test_worker_journal_append", 5, "TRNM_JOURNAL_APPEND_EVIDENCE", "worker-journal-append"),
+            ("test_worker_journal_ingress_encode", 5, "TRNM_JOURNAL_INGRESS_ENCODE_EVIDENCE", "worker-journal-ingress-encode"),
+            ("test_worker_journal_snapshot_digest", 3, "HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE", "worker-snapshot-digest"),
+            ("test_worker_journal_replace", 5, "HIA_WORKER_JOURNAL_REPLACE_EVIDENCE", "worker-journal-replace"),
+            ("test_worker_journal_lines_plan", 4, "HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE", "worker-journal-lines-plan"),
         )
         upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
         self.assertIn("if: always()", upload)

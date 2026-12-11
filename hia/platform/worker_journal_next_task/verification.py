@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import struct
 
-from hia.platform.worker_journal_next_task import contract, observe
+from hia.platform.worker_journal_next_task import contract, observe, state_parser
 from hia.platform.elf_object_storage import verify_retained
 from hia.platform.worker_journal_next_task.original import fixture_source, projected_lock, check_metadata
 from hia.platform.worker_journal_next_task.qualification.parser_cases import retained, extended
@@ -37,7 +37,8 @@ def native(directory):
     proof = read_json(directory / 'build.json')
     require(proof['schema'] == 'trnm.worker-journal-next-task-build.v1'
             and proof['status'] == 'PASS' and proof['semantic_qualification_by_this_build'] is False
-            and proof['dependency_gates'] == contract.DEPENDENCY_GATES,
+            and proof['dependency_gates'] == contract.DEPENDENCY_GATES
+            and proof['genuine_hia_state_parser'] is True,
             'Ordinary HIA build scope or open dependency gates differ')
     require(proof['entries'] == sorted(contract.ENTRIES)
             and proof['file_image_sha256'] == contract.FILE_IMAGE_SHA256
@@ -73,6 +74,13 @@ def native(directory):
     require(sha((directory / 'advance.o').read_bytes()) == contract.ADVANCE_OBJECT_SHA256
             and sha((directory / 'advance-owned.o').read_bytes()) == contract.ADVANCE_RENAMED_SHA256,
             'Existing actual HIA advance dependency differs')
+    parser_shape = state_parser.verify(directory / 'state-parser')
+    require(proof['state_parser'] == read_json(directory / 'state-parser/build.json')
+            and proof['dependencies']['state_parser'] == parser_shape
+            and sha((directory / 'state-parser-owned.o').read_bytes()) == state_parser.RENAMED_SHA256,
+            'Actual genuine HIA WorkerState dependency differs')
+    require(set(contract.BUILD_INPUTS) <= set(proof['source_inputs']),
+            'Complete current native source closure is absent')
     from hia.platform.worker_journal_write import contract as writer
     require(sha((directory / 'writer/owner.o').read_bytes()) == writer.OBJECT_SHA256,
             'Frozen actual HIA writer dependency differs')
@@ -82,6 +90,8 @@ def native(directory):
     for label, source, renamed, old, new in (
         ('writer', directory / 'writer/owner.o', directory / 'writer-owned.o', '_start', 'trnm_wjw_unused_start'),
         ('advance', directory / 'advance.o', directory / 'advance-owned.o', 'f0', 'trnm_worker_task_state_hia_v1'),
+        ('state-parser', directory / 'state-parser/state-parser.o', directory / 'state-parser-owned.o',
+         'f0', 'trnm_worker_state_hia_v1'),
     ):
         result = contract.verify_renamed_object(source.read_bytes(), renamed.read_bytes(), old, new)
         require(all(proof['composition_renames'][label][key] == value for key, value in result.items()),

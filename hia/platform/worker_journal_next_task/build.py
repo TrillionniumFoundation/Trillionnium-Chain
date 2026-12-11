@@ -9,7 +9,7 @@ import time
 from hia.platform.build import new_output
 from hia.platform.qualification_preflight import COMMAND, require_audit
 from hia.platform.worker_journal_next_task.authoring.generate_emitter import reference, generate
-from hia.platform.worker_journal_next_task import contract
+from hia.platform.worker_journal_next_task import contract, state_parser
 from hia.platform.worker_journal_write.build import build as build_writer
 from hia.platform.worker_journal_write import contract as write_contract
 from hia.tests.native_support import NativeModule
@@ -193,10 +193,12 @@ def build(output):
     advance_producer_dir.mkdir()
     advance_produced, advance_producer = held_producer(advance_producer_dir, advance_wire, compiler)
     contract.require(advance_produced == advance_before, "Held native compiler did not reproduce actual task advance")
+    parser_path, parser_proof = state_parser.build(out / 'state-parser', held_producer)
     renames = {}
     for label, source, target, before_name, after_name in (
         ("writer", writer_path.parent / "owner.o", out / "writer-owned.o", "_start", "trnm_wjw_unused_start"),
         ("advance", out / "advance.o", out / "advance-owned.o", "f0", "trnm_worker_task_state_hia_v1"),
+        ("state-parser", parser_path, out / "state-parser-owned.o", "f0", "trnm_worker_state_hia_v1"),
     ):
         argv = [str(TOOLS["objcopy"]), "--redefine-sym", before_name + "=" + after_name, str(source), str(target)]
         result = subprocess.run(argv, capture_output=True, timeout=30, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
@@ -211,7 +213,10 @@ def build(output):
                                                                    before_name, after_name)}
     contract.require(contract.digest((out / "advance-owned.o").read_bytes()) == contract.ADVANCE_RENAMED_SHA256,
                      "Canonical task advance object rename differs")
-    composition_objects = [out / "owner.o", out / "writer-owned.o", out / "advance-owned.o"]
+    contract.require(contract.digest((out / "state-parser-owned.o").read_bytes()) == state_parser.RENAMED_SHA256,
+                     "Canonical genuine state parser object rename differs")
+    composition_objects = [out / "owner.o", out / "writer-owned.o", out / "advance-owned.o",
+                           out / "state-parser-owned.o"]
     final, platform_inputs, links = {}, {}, {}
     for kind, filename in (("shared", "owner.so"), ("normal", "owner.elf")):
         target = out / filename
@@ -229,9 +234,9 @@ def build(output):
         save_json(out / (kind+"-link.receipt.json"), link)
         contract.require(result.returncode == 0 and not result.stderr, "Actual complete next-task native link failed")
         traced = result.stdout.decode("utf-8").splitlines()
-        contract.require(traced[:3] == [str(path) for path in composition_objects],
+        contract.require(traced[:len(composition_objects)] == [str(path) for path in composition_objects],
                          "Actual complete HIA object composition is absent from link trace")
-        for name in traced[3:]:
+        for name in traced[len(composition_objects):]:
             path = Path(name)
             contract.require(path.is_absolute() and path.is_file(), "Unaccounted native platform link input")
             value = {"resolved": str(path.resolve(strict=True)), **identity(path)}
@@ -253,10 +258,11 @@ def build(output):
                          "Platform link input changed after actual linking")
         (out / "platform-inputs" / str(index)).write_bytes(Path(name).read_bytes())
         value["retained"] = "platform-inputs/"+str(index)
-    for row in receipt["chain_migration"]["inputs"]:
-        name, value = row["path"], row["sha256"]
-        contract.require(name not in captured or captured[name] == value, "Native source changed between stages")
-        captured[name] = value
+    for actual_receipt in (receipt, advance_receipt, parser_proof["compiler_receipt"]):
+        for row in actual_receipt["chain_migration"]["inputs"]:
+            name, value = row["path"], row["sha256"]
+            contract.require(name not in captured or captured[name] == value, "Native source changed between stages")
+            captured[name] = value
     for name, value in captured.items():
         path = HIA_ROOT / name
         contract.require(contract.digest(path.read_bytes()) == value, "Native next-task source changed: "+name)
@@ -277,7 +283,9 @@ def build(output):
         "entries": sorted(contract.ENTRIES), "file_image_sha256": contract.FILE_IMAGE_SHA256,
         "lock_image_sha256": contract.LOCK_IMAGE_SHA256,
         "dependencies": {"writer": writer_proof["object"],
-                         "advance": {"bytes": len(advance_before), "sha256": contract.digest(advance_before)}},
+                         "advance": {"bytes": len(advance_before), "sha256": contract.digest(advance_before)},
+                         "state_parser": parser_proof["object"]},
+        "state_parser": parser_proof, "genuine_hia_state_parser": True,
         "composition_renames": renames, "advance_receipt": advance_receipt,
         "advance_compiler_invocation": advance_producer,
         "source_inputs": captured, "source_after": captured.copy(),

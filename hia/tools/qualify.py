@@ -118,6 +118,9 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/PIPE_COLLECTION_ROUND.md"]
     paths += [ROOT / "hia/src/worker_agent/journal_stream_validate.md"]
     paths += [ROOT / "hia/src/worker_agent/journal_value_validate.md"]
+    paths += [ROOT / "hia/src/worker_agent/journal_ingress_encode.md",
+              ROOT / "hia/src/worker_agent/journal_snapshot_digest.md",
+              ROOT / "hia/src/worker_agent/journal_lines_plan.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_IDENTITY.md"]
     paths += [ROOT / "hia/src/worker_agent/PROC_CHILDREN.md",
               ROOT / "hia/src/worker_agent/authoring/proc_children.py",
