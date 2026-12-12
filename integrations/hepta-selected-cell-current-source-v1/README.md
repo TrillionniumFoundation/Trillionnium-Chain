@@ -1,11 +1,13 @@
 # Current-source profile for the V1 selected Cell bridge
 
-This is an independent Cargo dependency and source-validation profile for Chain
+This independent Cargo dependency profile was introduced for Chain
 `9f53ce833268a0734a0e22df1f3e412f5a357bb2` and Hepta
-`5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7`. It directly compiles the unchanged
-[V1 library](../hepta-selected-cell-source-v1/src/lib.rs) and its unchanged test
-sources. There is no copied implementation, new wire protocol, changed signature
-domain, permission grant, or replacement CURRENT reader.
+`5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7`. The initial observations below used
+the unchanged [V1 library](../hepta-selected-cell-source-v1/src/lib.rs) and test
+sources at that pair. The target paths still compile V1 directly; later source
+deltas require their own observations, including the portability follow-up below.
+There is no copied implementation, new wire protocol, changed signature domain,
+permission grant, or replacement CURRENT reader.
 
 The library target retains the original Rust crate name so the original tests
 compile without edits. The Cargo package name, manifest, lockfile, source pair,
@@ -91,6 +93,24 @@ failure. Normal resolution, library checking and test-target compilation passed,
 but strict Clippy rejected the original V1 `owner` field as unused on Darwin.
 No test case executed in that attempt, and formatting was not reached. The
 frozen V1 source and lint settings were not changed to hide this limitation.
+
+### Subsequent portability follow-up
+
+A later candidate retains the private per-owner `Arc<()>` identity on every
+target and renames its field to `_owner_identity`. The Linux sealed-readback
+path still checks the same pointer identity and observation in the same order.
+Imports used only by the existing Linux test/helper bodies now have matching
+Linux conditions. Test functions, assertions and ownership lifetimes are retained;
+no new lint allowance, wire change or permission change is introduced.
+
+On macOS with the same 144-record lock (95 packages in the target-filtered graph),
+strict all-target Clippy and formatting passed. The existing ordinary generations
+case ran once: one passed, 18 filtered, with 0.38 seconds inside the test harness.
+The 16 existing project-boundary controls also passed. These observations retain
+the earlier macOS failure above and the intermediate import-warning failure.
+They do not inherit the initial Linux execution or qualify a Linux-only case by
+filtering it out on macOS. Further source-bound observations keep separate input,
+execution and result identities; the initial stored receipts are unchanged.
 
 The [dependency scan](validation/dependency-scan-v1.json) used cargo-audit 0.23.0
 and RustSec snapshot `9af89d8dc6de67777f9d58b78106c8add835ea2b`. It matched zero
