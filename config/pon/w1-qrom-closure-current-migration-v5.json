@@ -1,0 +1,600 @@
+{
+  "added_lifetime_ids": [],
+  "additional_callers": [],
+  "baseline_callers": [
+    {
+      "after_sha256": "3dea13bd3441364e915f9be0b3e97a60491d4200869a83b0d5f52c02114e4f8b",
+      "before_sha256": "3825aaa95aa20429f61c4e64fd8b74372ec0118ba89c6110385a8b6139b81f22",
+      "path": "scripts/ci/ci_job.sh",
+      "replacements": [
+        {
+          "after": "python3 scripts/ci/test_w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/ci/test_w1_lifetime_current_observation_v3.py",
+          "count": 1
+        },
+        {
+          "after": "python3 scripts/w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/w1_lifetime_current_observation_v3.py",
+          "count": 1
+        },
+        {
+          "after": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py",
+          "before": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_sha256": "eaf9eee4c4f77870163eb23348f9195840b1c0a7a8bd587c4beb494682e8e838",
+      "before_sha256": "5bbabaa184d9606e8f380185c32ceb4594ceca59b6c5c7281e2ccc41b283c4e5",
+      "path": "scripts/ci/check_ci_contract.py",
+      "replacements": [
+        {
+          "after": "python3 scripts/ci/test_w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/ci/test_w1_lifetime_current_observation_v3.py",
+          "count": 2
+        },
+        {
+          "after": "python3 scripts/w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/w1_lifetime_current_observation_v3.py",
+          "count": 2
+        },
+        {
+          "after": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py",
+          "before": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "after_sha256": "ae3633fc21cafe90f86c2e45a1222907c104ba71db4308324e42335a03a79d8b",
+      "before_sha256": "6e6dda18abfd9ad8884ad4d6441c4d16d313d459a0e731732213e79bb38a2edf",
+      "path": "scripts/ci/test_ci_contract.py",
+      "replacements": [
+        {
+          "after": "python3 scripts/ci/test_w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/ci/test_w1_lifetime_current_observation_v3.py",
+          "count": 2
+        },
+        {
+          "after": "python3 scripts/w1_lifetime_current_observation_v4.py",
+          "before": "python3 scripts/w1_lifetime_current_observation_v3.py",
+          "count": 1
+        },
+        {
+          "after": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py",
+          "before": "python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "current_required_tests": 115,
+  "current_roster_sha256": "de1e6dc4c6071335b3d3a2445fbce74033440526ee4998bb17598bbe74b3a116",
+  "current_source_files": {
+    "config/pon/w1-lifetime-current-source-v4.json": "662a9c79c14f6b13f0ff84291beb2cf8fe65f01f9020ca24f0e5e96cfc4c4b9c",
+    "scripts/ci/test_w1_lifetime_current_observation_v4.py": "e2b9e23a52d3605be87580af56f9e7288ffe465de57e0c3dcb2b17e9b4ad2898",
+    "scripts/w1_lifetime_current_observation_v4.py": "6d38cda6ce176b7bae75838bf3cc549f5f1b1c2ee1a345bd041d85759a95dafc"
+  },
+  "current_workflow_sha256": "9d5dad298054e67621cef7fca8c20493c8ebf97f82a285f32e6d78d7fbdd492b",
+  "extra_integration_tests_in_separate_denominator": 8,
+  "historical_refusals_remain_failures_under_original_owners": true,
+  "literal_assertion_historical_workflow_sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921",
+  "preserved_files": {
+    "config/pon/w1-lifetime-current-source-v3.json": "ea69e1240828d16afec1a8bc925f9e85d3ded3a6132549fddc2c668e043a23c1",
+    "config/pon/w1-qrom-closure-current-migration-v3.json": "bee9206f1e9d4d2dbff80eaf97b74b7a52b727568c37cd62c43816ad617be25e",
+    "config/pon/w1-qrom-closure-current-migration-v4.json": "b8342cc2ba87f8bf93992e0ea9aa7d2568055fa7486bf1a1bee01758b0da6542",
+    "config/pon/w1-qrom-closure-current-required-tests-v2.json": "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
+    "config/pon/w1-qrom-closure-current-required-tests-v3.json": "2dda8023e502ae96cf6fdee40cfa6e496ecad592be1b04fb48d7db374cc3e74f",
+    "config/pon/w1-qrom-closure-current-required-tests-v4.json": "40a4d6f464a6c5108c76a556769b21fa2ebd7365181da1a7b9ef84786b0523a3",
+    "scripts/ci/test_retained_research_ci.py": "f882dc66b01313f6ea788e99a9638b3f214483e16d5a9d81d62506b463221aa6",
+    "scripts/ci/test_w1_lifetime_current_observation_v3.py": "482fcdbbbc0cf9c868af03c758757720bdc356ccb2fd900881db39134466c9e8",
+    "scripts/ci/test_w1_qrom_closure_current_controls.py": "da6ef8fe424bda44ea9d9707387d26e2810eabcf13725998c887b061890c87f7",
+    "scripts/ci/test_w1_qrom_closure_current_controls_v3.py": "e2c3db8995111526690e70f0c035575faa768a43233645bcdd53608ef503ec41",
+    "scripts/ci/test_w1_qrom_closure_current_controls_v4.py": "4d8d4d6d57a1958b6c87625dcb38fd12abf5a1a143424499fa850c0c7824329b",
+    "scripts/ci/test_w1_qrom_closure_current_migration_v3.py": "f417b0ed7b10651b21bd913cfccace992e5c7ae988b9f76470c70e0277c03881",
+    "scripts/ci/test_w1_qrom_closure_current_migration_v4.py": "4f36e2a351adcc5633c270763ca08a5afc6f7fcfdaa41f59e82c3b04e0e06557",
+    "scripts/ci/test_w1_qrom_composition_budget.py": "4c165a372057793436b10ccb280d17905c6570a5d1936dcacef460c166b3eab8",
+    "scripts/ci/test_w1_qrom_joint_oracle_diagnostic.py": "883d1333e1c934a2bec211ecb4972064a8caee01202d6ce99818f4cb24fff39b",
+    "scripts/ci/test_w1_qrom_semantics_audit.py": "d8de82b10efa2b21eac503a451578f675e6e79bb27710747b4551e6f0c41ddd7",
+    "scripts/ci/test_w1_zkr_artifact_audit.py": "b269985f8416fa5740f6fd6a33322595be0ed7cd36d045c88f7698d7c53c7cce",
+    "scripts/ci/test_w1_zkr_control_id_audit.py": "6df5b2a105fab667c0bb96b6d6ebc1c3f8fd9c9fd824e2e4fc94a28e53550963",
+    "scripts/ci/w1_qrom_closure_current_controls.py": "92994b799069282b9aa0b1531e91bd8105650c1a61aed72260377b9125478148",
+    "scripts/ci/w1_qrom_closure_current_controls_v3.py": "43ffc95486c473faff0af90bd2acc03cb392b666aa1154c146f78512639842a2",
+    "scripts/ci/w1_qrom_closure_current_controls_v4.py": "be5712405b01cd293e23662ff5a5b04f5d0f5716f258a7fd28655b3454cb901a",
+    "scripts/ci/w1_qrom_closure_current_migration_v3.py": "af234c393c859ad6dc45b6220d8433da7e3f786f8729f3f25b74917c9da40471",
+    "scripts/ci/w1_qrom_closure_current_migration_v4.py": "c853dd534cab8b73315e6f9d216930511dd1049b9659cf94c28922f03bf7bc36",
+    "scripts/w1_lifetime_current_observation_v3.py": "8f55dca0bafb91d73edd7741a5718661acda3c7942b7c8cf0dca19dcff419918"
+  },
+  "previous_required_tests": 115,
+  "previous_roster_sha256": "40a4d6f464a6c5108c76a556769b21fa2ebd7365181da1a7b9ef84786b0523a3",
+  "previous_to_current_ids": [
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_cli_rejects_changed_source_without_success_report",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_cli_rejects_changed_source_without_success_report"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_cli_rejects_external_execution_path",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_cli_rejects_external_execution_path"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_cli_rejects_orchestration_worktree_drift",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_cli_rejects_orchestration_worktree_drift"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_cli_rejects_wrong_actual_head",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_cli_rejects_wrong_actual_head"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_cli_reports_new_schema_without_historical_comparison",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_cli_reports_new_schema_without_historical_comparison"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_current_selected_source_observation_preserves_unknown_security",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_current_selected_source_observation_preserves_unknown_security"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_exact_survey_version_transition_and_original_function_survive",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_exact_survey_version_transition_and_original_function_survive"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_historical_reader_and_contract_hashes_are_independently_frozen",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_historical_reader_and_contract_hashes_are_independently_frozen"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_historical_reader_mutation_is_refused",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_historical_reader_mutation_is_refused"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_historical_reader_still_rejects_current_source",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_historical_reader_still_rejects_current_source"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_ledger_arithmetic_and_input_semantics_are_not_rewritten",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_ledger_arithmetic_and_input_semantics_are_not_rewritten"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_missing_file_and_symlink_do_not_count_as_source_observations",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_missing_file_and_symlink_do_not_count_as_source_observations"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_noncanonical_paths_and_symlink_roots_are_refused",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_noncanonical_paths_and_symlink_roots_are_refused"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_only_the_reviewed_store_source_delta_is_present",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_only_the_reviewed_store_source_delta_is_present"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_other_selected_source_mutation_is_refused",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_other_selected_source_mutation_is_refused"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_previous_v2_still_refuses_current_source",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_previous_v2_still_refuses_current_source"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_private_current_context_does_not_change_legacy_function_or_pins",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_private_current_context_does_not_change_legacy_function_or_pins"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_source_and_manifest_changed_together_do_not_repin_the_reader",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_source_and_manifest_changed_together_do_not_repin_the_reader"
+    },
+    {
+      "current_id": "test_w1_lifetime_current_observation_v4.CurrentLifetimeObservationV4Tests.test_store_source_mutation_is_refused",
+      "previous_id": "test_w1_lifetime_current_observation_v3.CurrentLifetimeObservationV3Tests.test_store_source_mutation_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_cli_duplicate_nonfinite_deep_and_oversized_input_fail_structurally",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_cli_duplicate_nonfinite_deep_and_oversized_input_fail_structurally"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_cli_example_roundtrip_retains_exact_inputs",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_cli_example_roundtrip_retains_exact_inputs"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_component_must_cover_shifted_queries_not_only_original_t",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_component_must_cover_shifted_queries_not_only_original_t"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_enlarged_query_points_and_commutator_are_not_simple_error_sum",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_enlarged_query_points_and_commutator_are_not_simple_error_sum"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_exact_target_boundary_and_large_expression_are_not_clamped",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_exact_target_boundary_and_large_expression_are_not_clamped"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_input_cannot_override_version_security_or_qualification",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_input_cannot_override_version_security_or_qualification"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_intermediate_size_requires_common_slice_coverage",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_intermediate_size_requires_common_slice_coverage"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_known_parameter_or_instance_slice_mismatch_is_refused",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_known_parameter_or_instance_slice_mismatch_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_missing_description_blocks_conditional_claim_not_raw_arithmetic",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_missing_description_blocks_conditional_claim_not_raw_arithmetic"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_numeric_coercion_negative_coefficients_and_unknown_models_are_refused",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_numeric_coercion_negative_coefficients_and_unknown_models_are_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_only_dependencies_of_missing_query_cost_are_suppressed",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_only_dependencies_of_missing_query_cost_are_suppressed"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_strict_relaxed_and_all_oracle_components_must_match",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_strict_relaxed_and_all_oracle_components_must_match"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_unknown_commutativity_does_not_disappear_under_zero_coefficient",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_unknown_commutativity_does_not_disappear_under_zero_coefficient"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_unknown_inputs_never_become_zero_or_security_bits",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_unknown_inputs_never_become_zero_or_security_bits"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_zero_assumed_errors_never_qualify_three_independent_security_lines",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_zero_assumed_errors_never_qualify_three_independent_security_lines"
+    },
+    {
+      "current_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_zero_envelope_without_domain_or_parameter_scope_stays_unknown",
+      "previous_id": "test_w1_qrom_composition_budget.CompositionBudgetTests.test_zero_envelope_without_domain_or_parameter_scope_stays_unknown"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_absent_range_or_bytes_remain_unknown",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_absent_range_or_bytes_remain_unknown"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cardinality_is_explicit_and_no_native_digest_conversion_is_accepted",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cardinality_is_explicit_and_no_native_digest_conversion_is_accepted"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cli_examples_roundtrip_with_exact_fractions",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cli_examples_roundtrip_with_exact_fractions"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cli_malformed_deep_duplicate_and_oversized_inputs_fail_structurally",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_cli_malformed_deep_duplicate_and_oversized_inputs_fail_structurally"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_degenerate_one_element_range_does_not_claim_distinguishability",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_degenerate_one_element_range_does_not_claim_distinguishability"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_distinct_encoded_inputs_positive_control_matches_product_law",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_distinct_encoded_inputs_positive_control_matches_product_law"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_empty_encoding_is_an_actual_byte_string_not_unknown",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_empty_encoding_is_an_actual_byte_string_not_unknown"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_exhaustive_joint_distribution_has_uniform_marginals_and_nonzero_alias_gap",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_exhaustive_joint_distribution_has_uniform_marginals_and_nonzero_alias_gap"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_gap_and_guess_success_use_distinct_advantage_conventions",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_gap_and_guess_success_use_distinct_advantage_conventions"
+    },
+    {
+      "current_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_noncanonical_or_unbounded_encoding_is_refused",
+      "previous_id": "test_w1_qrom_joint_oracle_diagnostic.JointOracleDiagnosticTests.test_noncanonical_or_unbounded_encoding_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_bound_responds_to_higher_degree_operation_mutation",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_bound_responds_to_higher_degree_operation_mutation"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_conditional_mix_includes_condition_degree",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_conditional_mix_includes_condition_degree"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_public_and_extension_constants_are_fixed_coefficients",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_public_and_extension_constants_are_fixed_coefficients"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_returns_selected_constraint_bound_not_unused_field_maximum",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_returns_selected_constraint_bound_not_unused_field_maximum"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_unknown_operations_forward_refs_and_wrong_input_banks_rejected",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_air_unknown_operations_forward_refs_and_wrong_input_banks_rejected"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_complete_crate_archive_tamper_rejected_before_member_reads",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_complete_crate_archive_tamper_rejected_before_member_reads"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_rejects_truncated_tables_segments_and_address_overflow",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_rejects_truncated_tables_segments_and_address_overflow"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_rejects_wrong_class_endian_machine_and_entry",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_rejects_wrong_class_endian_machine_and_entry"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_resource_limit_rejects_unbounded_memory_expansion",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_elf_resource_limit_rejects_unbounded_memory_expansion"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_fixed_generated_air_dag_degree_and_register_counts",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_fixed_generated_air_dag_degree_and_register_counts"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_fixed_r0bf_reconstructs_exact_v2_image_and_memory_root",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_fixed_r0bf_reconstructs_exact_v2_image_and_memory_root"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_later_segments_and_user_memory_override_in_source_order",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_later_segments_and_user_memory_override_in_source_order"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_loaded_instruction_byte_changes_recomputed_image",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_loaded_instruction_byte_changes_recomputed_image"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_memory_pair_rejects_malformed_or_noncanonical_field_words",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_memory_pair_rejects_malformed_or_noncanonical_field_words"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_nonloaded_elf_byte_changes_file_hash_but_preserves_image_inputs",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_nonloaded_elf_byte_changes_file_hash_but_preserves_image_inputs"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_page_word_byte_order_and_child_order_are_observable",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_page_word_byte_order_and_child_order_are_observable"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_partial_words_and_bss_follow_little_endian_source_loop",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_partial_words_and_bss_follow_little_endian_source_loop"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_r0bf_embedded_kernel_matches_complete_locked_release_archive",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_r0bf_embedded_kernel_matches_complete_locked_release_archive"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_r0bf_rejects_bad_magic_version_header_and_lengths",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_r0bf_rejects_bad_magic_version_header_and_lengths"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_reconstruction_does_not_promote_compiler_trace_or_qrom_claims",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_reconstruction_does_not_promote_compiler_trace_or_qrom_claims"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_shared_poseidon_input_vector_exposes_missing_independence_premise",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_shared_poseidon_input_vector_exposes_missing_independence_premise"
+    },
+    {
+      "current_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_upstream_memory_known_answers_include_nonzero_kernel_image",
+      "previous_id": "test_w1_qrom_semantics_audit.W1SemanticsAuditTests.test_upstream_memory_known_answers_include_nonzero_kernel_image"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_artifact_digest_pin_rejects_unrelated_content_before_zip_parsing",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_artifact_digest_pin_rejects_unrelated_content_before_zip_parsing"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_missing_duplicate_extra_and_path_shaped_zip_entries_rejected",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_missing_duplicate_extra_and_path_shaped_zip_entries_rejected"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_noncanonical_field_words_fail_the_lossless_encoding_claim",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_noncanonical_field_words_fail_the_lossless_encoding_claim"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_over_capacity_and_wrong_exponents_are_rejected",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_over_capacity_and_wrong_exponents_are_rejected"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_partial_words_and_partial_rows_are_rejected",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_partial_words_and_partial_rows_are_rejected"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_recorded_actual_zip_inventory_has_all_32_and_default_27",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_recorded_actual_zip_inventory_has_all_32_and_default_27"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_recorded_join_povw_has_only_eight_capacity_rows_remaining",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_recorded_join_povw_has_only_eight_capacity_rows_remaining"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_shape_and_record_do_not_claim_control_id_or_trace_semantics",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_shape_and_record_do_not_claim_control_id_or_trace_semantics"
+    },
+    {
+      "current_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_shape_uses_little_endian_canonical_words_and_exact_width",
+      "previous_id": "test_w1_zkr_artifact_audit.W1ZkrArtifactAuditTests.test_shape_uses_little_endian_canonical_words_and_exact_width"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_degree_order_roots_match_small_reference_dft_and_inverse",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_degree_order_roots_match_small_reference_dft_and_inverse"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_rejects_partial_rows_noncanonical_words_and_bad_limits",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_rejects_partial_rows_noncanonical_words_and_bad_limits"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_rejects_boolean_numeric_aliases_and_nonfinite_observations",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_rejects_boolean_numeric_aliases_and_nonfinite_observations"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_rejects_missing_extra_and_null_payloads",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_rejects_missing_extra_and_null_payloads"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_requires_root_bytes_normal_words_and_exact_geometry",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_result_requires_root_bytes_normal_words_and_exact_geometry"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_seven_independent_known_answers_pass",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_seven_independent_known_answers_pass"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_zero_code_commitment_matches_analytic_constant_tree",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_native_zero_code_commitment_matches_analytic_constant_tree"
+    },
+    {
+      "current_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_source_integrity_and_requested_roster_fail_before_native_execution",
+      "previous_id": "test_w1_zkr_control_id_audit.W1ZkrControlIdAuditTests.test_source_integrity_and_requested_roster_fail_before_native_execution"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_boolean_test_count_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_boolean_test_count_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_complete_actual_named_test_accepted_without_qualification",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_complete_actual_named_test_accepted_without_qualification"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_completion_overwrite_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_completion_overwrite_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_duplicate_and_nonfinite_json_are_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_duplicate_and_nonfinite_json_are_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_duplicate_success_cannot_replace_missing_started_id",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_duplicate_success_cannot_replace_missing_started_id"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_empty_completion_suites_are_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_empty_completion_suites_are_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_expected_failure_actual_test_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_expected_failure_actual_test_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_extra_unreviewed_actual_test_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_extra_unreviewed_actual_test_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_missing_completion_after_zero_exit_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_missing_completion_after_zero_exit_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_real_load_tests_system_exit_zero_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_real_load_tests_system_exit_zero_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_roster_drift_is_refused_before_execution",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_roster_drift_is_refused_before_execution"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_scope_upgrade_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_scope_upgrade_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_skipped_actual_test_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_skipped_actual_test_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureControlsTests.test_unregistered_required_test_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureControlsTests.test_unregistered_required_test_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_current_lifetime_or_refusal_scope_drift_cannot_pass_completion",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_current_lifetime_or_refusal_scope_drift_cannot_pass_completion"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_current_roster_digest_matches_workflow_and_preserves_distinct_namespace",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_current_roster_digest_matches_workflow_and_preserves_distinct_namespace"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_current_workflow_keeps_historical_fixed_source_and_original_roster",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_current_workflow_keeps_historical_fixed_source_and_original_roster"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_final_status_cannot_overwrite_an_old_completion",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_final_status_cannot_overwrite_an_old_completion"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_malformed_consumed_json_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_malformed_consumed_json_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_matching_record_cannot_mask_failed_or_missing_stage",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_matching_record_cannot_mask_failed_or_missing_stage"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_real_fixture_completion_retains_unqualified_scope",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_real_fixture_completion_retains_unqualified_scope"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_reserves_a_fresh_directory_without_reuse",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_reserves_a_fresh_directory_without_reuse"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_source_identity_remains_strict_under_optimization",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_source_identity_remains_strict_under_optimization"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentClosureWorkflowCompletionTests.test_workflow_zero_exit_without_named_completion_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentClosureWorkflowCompletionTests.test_workflow_zero_exit_without_named_completion_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_actual_report_has_only_the_reviewed_lock_provenance_delta",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_actual_report_has_only_the_reviewed_lock_provenance_delta"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_any_other_report_field_change_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_any_other_report_field_change_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_changed_current_lock_bytes_cannot_be_relabelled_in_report",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_changed_current_lock_bytes_cannot_be_relabelled_in_report"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_changed_other_lock_sha_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_changed_other_lock_sha_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_historical_report_bytes_are_frozen_even_for_json_whitespace",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_historical_report_bytes_are_frozen_even_for_json_whitespace"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_missing_or_relabelled_reviewed_lock_entry_is_refused",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_missing_or_relabelled_reviewed_lock_entry_is_refused"
+    },
+    {
+      "current_id": "test_w1_qrom_closure_current_controls_v5.CurrentSemanticsCorrespondenceTests.test_real_cli_accepts_actual_observation_and_rejects_scope_change",
+      "previous_id": "test_w1_qrom_closure_current_controls_v4.CurrentSemanticsCorrespondenceTests.test_real_cli_accepts_actual_observation_and_rejects_scope_change"
+    }
+  ],
+  "previous_workflow_sha256": "2d9a3e99e20d9bde4ac30e1c0e5172c5f77cae4028cbc00ea25b9f5dbebb0da3",
+  "qualification": {
+    "complete_w1_soundness_qualified": false,
+    "consensus_admission": false,
+    "post_quantum_soundness_qualified": false,
+    "pq_signature_qualification_inferred": false,
+    "production_qualified": false,
+    "quantum_work_qualified": false,
+    "unconditional_project_security_bits": null
+  },
+  "reviewed_source_basis": {
+    "actual_future_dependency_input_commit": null,
+    "candidate_baseline_commit": "d2bed08553068b44d2e93241d387d54f50fbdca4",
+    "candidate_baseline_tree": "e98be43c0cfb3c9439486f8298922125ff62dc0e",
+    "fifth_package_migration_profile_sha256": "b8342cc2ba87f8bf93992e0ea9aa7d2568055fa7486bf1a1bee01758b0da6542"
+  },
+  "root_composition_v4_changed": false,
+  "schema": "TRNM-W1-QROM-CLOSURE-CURRENT-MIGRATION5",
+  "selected20_delta_from_v3": [
+    "trillionnium/Cargo.lock"
+  ],
+  "unchanged_original_other_tests": 65,
+  "unchanged_tests": 65,
+  "version4_pins_rewritten": false,
+  "versioned_closure_tests": 31,
+  "versioned_lifetime_tests": 19,
+  "workflow": ".github/workflows/pon-w1-qrom-closure.yml"
+}

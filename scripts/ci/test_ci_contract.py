@@ -3217,11 +3217,11 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'conditional_sampler': ('repository-truth', '    python3 scripts/w1_stark_route_audit.py\n    # Conditional iid counting does not establish the actual transcript distribution.\n', (
             '    python3 scripts/ci/test_w1_fri_ideal_sampler.py\n',
             '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n',
-        ), '    # Current lifetime source observation is separate from historical positive replay.\n    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py\n'),
+        ), '    # Current lifetime source observation is separate from historical positive replay.\n    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n'),
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
-            '    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py\n',
-            '    python3 scripts/w1_lifetime_current_observation_v3.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"\n',
-            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py\n',
+            '    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n',
+            '    python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"\n',
+            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_adversarial_search.py' -v\n", (

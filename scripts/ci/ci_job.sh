@@ -58,9 +58,9 @@ case "${1:?required job}" in
     python3 scripts/ci/test_w1_fri_ideal_sampler.py
     python3 scripts/w1_fri_query_replay.py --ideal-sampler-law
     # Current lifetime source observation is separate from historical positive replay.
-    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py
-    python3 scripts/w1_lifetime_current_observation_v3.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"
-    python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py
+    python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"
+    python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
     python3 scripts/ci/test_hash_use_contract.py
