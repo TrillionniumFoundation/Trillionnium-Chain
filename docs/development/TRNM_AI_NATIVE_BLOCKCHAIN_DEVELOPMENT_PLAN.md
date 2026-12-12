@@ -18340,3 +18340,25 @@ false／null 与 HOLD 资格不变；增加紧邻前一锁快照的拒绝控制�
 ### 2026-12-12 current dependency graph: selected proof descriptor readback
 
 The original proof-profile binding module retained one failure and one error because its exact-profile positive control and candidate workflow still named the preceding descriptor. This descriptor commits to the reviewed mapping contract and selected source pins. The current pin is 0a14e49ae0e35d280c4c1909e2995a80462cee63770339e3ec63cffe24e12aa2; the SDK, guest image, proof parameters and profile ID are unchanged. The historical ee72d9913bb7f32ab824f83c005b87779795e4ce451d00068b88b8154db9fac8 identity remains retained and is added to the existing wrong-current-descriptor refusal controls. The workflow still requires exactly one current pin. This source/profile binding maintenance grants no security or activation: the selected upstream-revoked profile remains HOLD, current proof use remains ineligible, all qualification flags and unknown lifetime terms remain unchanged, and the original failed observation remains retained separately.
+
+
+### 2026-12-12 current bootstrap fixture synchronization
+
+The complete 32-method bootstrap suite on integration source
+`376c2c46532464a2b12368e923d2b8b6fd80bf01` retained six assertion failures
+(including five source subtests) and two errors. Three existing fixture methods
+were stale after the reviewed current-lock integration: the shared audit COMMAND,
+the two exact policy helper byte pins, and the synthetic M05 binding's required
+current Rust reference record. This fixture-only correction keeps all 32 methods,
+all production validators, the original archive/readback checks, and the other
+29 method bodies unchanged. Its independently reviewed test-file SHA256 is
+`e9dd2c2436ba98074296efb6a4154fa0706a133f02bce27efc167dc8cd7ea6cb`.
+The separate frozen Rust archive error was missing historical Git objects; those
+exact objects were recovered without changing the archive test. The repository
+mutant suite also exhausted its /tmp quota and requires a task-owned temporary
+directory with sufficient capacity. Original failed records remain retained.
+The amended bootstrap and repository suites require fresh complete execution on
+the resulting committed source; source review alone does not establish PASS.
+Native observations on the earlier integration source retain their original
+source identity and do not become new executions by this fixture synchronization.
+No owner activation, whole-chain completion, production budget or PQ claim changes.

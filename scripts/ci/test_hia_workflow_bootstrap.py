@@ -306,13 +306,21 @@ class BootstrapGuards(unittest.TestCase):
         # These artifact builders run on the exact detached CI checkout. Their
         # audit admission must not request a development branch or alter the
         # separate dev/staged/push gates tested by test_project_boundary.py.
+        from hia.platform import qualification_preflight
+        expected = ["bash", "scripts/project-preflight.sh", "--audit"]
+        self.assertEqual(qualification_preflight.COMMAND, expected)
         sources = [f"hia/platform/worker_journal_{name}/qualify.py" for name in
                    ("ack_decode", "ack_encode", "ingress_decode", "log_encode", "submission_decode")]
         sources.append("hia/platform/worker_journal_ack_lookup/build.py")
         for name in sources:
             with self.subTest(source=name):
                 calls = []
-                for node in ast.walk(ast.parse((ROOT / name).read_text(encoding="utf-8"))):
+                tree = ast.parse((ROOT / name).read_text(encoding="utf-8"))
+                imports = [alias for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.module == "hia.platform.qualification_preflight"
+                           for alias in node.names if alias.name == "COMMAND"]
+                for node in ast.walk(tree):
                     if not isinstance(node, ast.Call):
                         continue
                     for argument in node.args:
@@ -321,7 +329,20 @@ class BootstrapGuards(unittest.TestCase):
                                 and [item.value for item in argument.elts[:2]] ==
                                 ["bash", "scripts/project-preflight.sh"]):
                             calls.append(ast.literal_eval(argument))
-                self.assertEqual(calls, [["bash", "scripts/project-preflight.sh", "--audit"]])
+                        elif isinstance(argument, ast.Name) and argument.id == "COMMAND":
+                            self.assertEqual([(alias.name, alias.asname) for alias in imports],
+                                             [("COMMAND", None)])
+                            self.assertIsInstance(node.func, ast.Attribute)
+                            self.assertEqual(node.func.attr, "run")
+                            self.assertEqual(ast.unparse(node.func.value), "original")
+                            self.assertEqual(ast.literal_eval(node.args[1]), "preflight")
+                            self.assertEqual([ast.literal_eval(item.value) for item in node.keywords
+                                              if item.arg == "timeout"], [30])
+                            self.assertFalse(any(isinstance(item, ast.Name)
+                                                 and isinstance(item.ctx, ast.Store)
+                                                 and item.id == "COMMAND" for item in ast.walk(tree)))
+                            calls.append(qualification_preflight.COMMAND)
+                self.assertEqual(calls, [expected])
 
     def _assert_worker_original_rust_selection(self, text):
         body = self._workflow_jobs(text)["native-components-general-worker"]
@@ -500,8 +521,10 @@ class BootstrapGuards(unittest.TestCase):
         from hia.tools import qualify
         source_inputs = qualify.sources()
         for helper, length, digest in (
-            (CORE_RUST_PREP, 4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
-            (STATE_RUST_PREP, 3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+            # Reviewed current-lock helpers retain original build commands and
+            # validate the actual current serializer artifact before linking.
+            (CORE_RUST_PREP, 3907, "89b41ff7aeb59addb9f4cb6dbb9cf99862159015e599131830364ab12e7d2612"),
+            (STATE_RUST_PREP, 2831, "ebbc55d7b7d970695d65aa8dc4b21ee0f8d279c8808c3b54ff92cc8e0cba6806"),
             (POOL_BOOTSTRAP_HELPER, 749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
             (ORIGINAL_RUST_INSTALL_HELPER, 636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
         ):
@@ -1393,6 +1416,8 @@ class BootstrapGuards(unittest.TestCase):
                 identity = pack.lineage()
                 pack.write(observation / "binding.json", {
                     "schema": pack.SCHEMA, "kind": "original-m05", "status": "PASS",
+                    "current_rust_reference": pack.reference.capture(
+                        pack.REPOSITORY, readers=(Path(pack.__file__).resolve(),)),
                     "lineage": identity, **pack.SCOPE})
                 for kind in pack.KINDS:
                     for status in ("success", "failure", "cancelled", "skipped", "unknown"):
