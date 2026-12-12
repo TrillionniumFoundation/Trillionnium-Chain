@@ -1,0 +1,172 @@
+{
+  "schema": "trnm.automatic-record-handoff.v2",
+  "root": "/workspace/scratch/a73dad494e26/chain-automatic-submission-record",
+  "base_commit": "5c728b939f59e69740d66ee77dd88b34c034e56b",
+  "files": {
+    "hia/src/worker_agent/automatic_submission_record.hepta": {
+      "bytes": 41597,
+      "sha256": "99cd3ed8876b09366f21cd78db4142e3be750c7fd47f16aeb40643abcd447356"
+    },
+    "hia/src/worker_agent/automatic_submission_record.md": {
+      "bytes": 9494,
+      "sha256": "d84f164b942eb76b3d0485058ae6e012bd2149450714dd5a739babf9c74210c6"
+    },
+    "hia/tools/generate_worker_automatic_submission_record.py": {
+      "bytes": 17138,
+      "sha256": "9f1569ce9ca02427f43c31c99869c4a1304d8f09a001e2d79ddedd1e142fc542"
+    },
+    "hia/tests/worker_automatic_submission_record_original.py": {
+      "bytes": 13249,
+      "sha256": "4afe07d1d2dbf10da53c81742734e57c1afc509a169eb43466ed473af69af797"
+    },
+    "hia/tests/test_worker_automatic_submission_record.py": {
+      "bytes": 24388,
+      "sha256": "54c86d3fbc1dab24214f55fa3ab1d072b68a04b77fa32c23668955693813948e"
+    }
+  },
+  "component": "src/worker_agent/automatic_submission_record.hepta",
+  "includes": [
+    {
+      "source": "src/codec/json_primitives.hepta",
+      "functions": [
+        "value_utf8",
+        "value_word"
+      ]
+    },
+    {
+      "source": "src/crypto/sha256_stream.hepta",
+      "functions": [
+        "tr_read",
+        "tr_put",
+        "tr_get",
+        "tr_sha_compress",
+        "tr_sha_feed_limit",
+        "tr_sha_final_full",
+        "tr_sha_final_limit",
+        "tr_sha_init",
+        "tr_sha_rotr",
+        "tr_sha_update_full",
+        "tr_sha_update_limit",
+        "tr_sha_update_work_full",
+        "tr_sha_update_work_limit"
+      ]
+    },
+    {
+      "source": "src/worker_agent/workflow_templates.hepta",
+      "functions": [
+        "wft_checked_add",
+        "wft_safe",
+        "wft_token_size",
+        "wft_decimal_size",
+        "wft_decimal_write",
+        "wft_prefix",
+        "wft_token_write"
+      ]
+    },
+    {
+      "source": "src/worker_agent/execute_payload_digest.hepta",
+      "functions": [
+        "worker_hex_digit"
+      ]
+    },
+    {
+      "source": "src/worker_agent/commitment_hash.hepta",
+      "functions": [
+        "wcm_total",
+        "wcm_hex"
+      ]
+    },
+    {
+      "source": "src/worker_agent/journal_ack_record_encode.hepta",
+      "functions": [
+        "ja_read",
+        "ja_mget",
+        "ja_mput",
+        "ja_reserve",
+        "ja_word",
+        "ja_digits",
+        "ja_string"
+      ]
+    },
+    {
+      "source": "src/bench/text.hepta",
+      "functions": [
+        "bt_u64",
+        "bt_u128"
+      ]
+    },
+    {
+      "source": "src/worker_agent/journal_log_record_encode.hepta",
+      "functions": [
+        "jl_admit",
+        "jl_scalars",
+        "jl_i32",
+        "jl_record",
+        "jl_event",
+        "jl_progress",
+        "jl_submission"
+      ]
+    },
+    {
+      "source": "src/worker_agent/automatic_submission_replay.hepta",
+      "functions": [
+        "war_hex",
+        "war_equal"
+      ]
+    }
+  ],
+  "qualified_scope": {
+    "native_smoke": "Direct and Selfhost actual PASS",
+    "native_four_methods": "PASS16.254s",
+    "actual_original_seven_methods": "PASS7/7 20.259s",
+    "complete_original_function": false,
+    "filesystem_owner": false
+  },
+  "native_evidence": "/workspace/scratch/a73dad494e26/automatic-record-native-v1",
+  "preserved_preparation_failures": [
+    "/workspace/scratch/a73dad494e26/automatic-record-local-prep-v1"
+  ],
+  "source_frozen": true,
+  "overlay": {
+    "bytes": 71718,
+    "sha256": "8cb5bd60981659bbec4690456d63cf9359b4f28cee349eb5fb1b50a1d50333b9"
+  },
+  "actual_full_qualification": {
+    "remote": "/home/qq/work/trnm-hia-a73dad-20261212/automatic-record-full-v1",
+    "job": "1a269be4af4-10ced-e152",
+    "unittest_seconds": 20.259,
+    "process_seconds": 20.395350663922727,
+    "methods": 7,
+    "outer_source_inputs": 841,
+    "composed_source_inputs": 41,
+    "source_unchanged": true,
+    "retained_rows": 3233,
+    "groups": {
+      "actual-original-explicit-timestamp": 824,
+      "actual-original-real-clock": 802,
+      "direct-full-u64-checked-capacity": 1,
+      "late-capacity": 192,
+      "ordinary": 800,
+      "private-transport": 614
+    },
+    "real_clock_original_records": 401,
+    "timestamp_value_original_records": 412,
+    "original_large_records": 6,
+    "owned_large_native_cases": 6,
+    "registry_packages": 27,
+    "large_output_span_bytes": 67108881,
+    "large_output_json_bytes": 37575,
+    "case_timeout_seconds": 60,
+    "receipt_sha256": "a6665dfc6ff31f4510d878a21db3b4a9a1d9fc63f5da7001adc006be90e66063",
+    "unittest_log_sha256": "1685fc83a5197e7d625d71710cc186fd38b27011568f51bff85a610d15272ff8",
+    "observations": {
+      "bytes": 16971330,
+      "sha256": "d1aa30ce9e32dc8faa1610a9b3d4df719e89196bf0d887f770ac8a11fa3a0b10"
+    },
+    "original_receipt": {
+      "bytes": 122518,
+      "sha256": "a9e702526238ba7e3b3cd2e9d7039e044faabfdcd09191f022a3ee67f0b69b75"
+    }
+  },
+  "codec_dependency": "Unchanged prior Ack/log serializer source from exact 5c728 base; literal-run optimization is a separate qualified source interval."
+}

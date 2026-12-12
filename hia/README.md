@@ -1,5 +1,27 @@
 # HIA native implementation
 
+## Private manual transaction and automatic new-record values, 2026-12-12
+
+The [private manual owner](platform/worker_private_manual_append/README.md)
+qualifies the complete original operation: one process-local singleton, retained
+inode flock, genuine HIA domain decisions and original durable I/O order.
+Its actual seven-method suite passed 85 comparison pairs, nine real 64 MiB
+capacity cases, shared cross-path locking and ordinary C/C++ consumers.
+
+The [automatic new-record component](src/worker_agent/automatic_submission_record.md)
+binds the commitment computed before the clock, constructs full templates and
+SubmissionRecord JSON, and applies the original late checked-capacity decision.
+Its independent seven-method suite passed actual original real-clock and
+explicit u128 value comparisons. This value component grants no filesystem
+ownership. Complete automatic composition is still a separate operation.
+
+The exact combined candidate requires fresh manual/new-record execution because
+integration changes two qualified manual dependency identities. Historical
+isolated results and failed controls stay in the
+[qualification record](qualification/worker-journal-composition-20261212/README.md).
+Inventory: 557 kernels, 182 foundations, 979 HIA sources; 26 retained Rust
+packages, no accepted retirement and nine global gates open.
+
 ## Real clock and complete u128 conversion, 2026-12-12
 
 The [native clock owner](platform/worker_clock/README.md) acquires actual GNU/Linux

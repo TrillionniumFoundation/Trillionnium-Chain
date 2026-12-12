@@ -256,3 +256,88 @@ before native calls. Its complete failed source and observation are retained in
 [the exact archive](next-worker-components/clock-authoring-failure-v1.tar.xz) with
 [byte identities](next-worker-components/clock-authoring-failure-v1.tar.json).
 The qualified source uses the language's actual bit operations.
+
+### Private manual submission transaction
+
+The [complete private manual owner](../../platform/worker_private_manual_append/README.md)
+retains the original shared process mutex, one inode flock and durable operation
+order. Genuine HIA owns line/privacy/capacity/tail/named-identity decisions;
+reviewed ISA owns kernel calls and lifetime. Old history remains opaque, with
+no 100000-record limit. A bare filename retains the original late empty-parent
+failure after its data write and fsync.
+
+The [actual fresh v2 run](next-worker-components/private-manual-full-v2.json)
+passed all seven methods in 26.651 seconds unittest / 26.709 seconds process.
+It includes 85 full comparison pairs: 37 ordinary, 36 exact failures, nine real
+64 MiB capacity cases and three inode interleavings; 33 native HIA policy cases,
+the cross-path singleton-mutex case, and four C11/C++17 clients with 13 calls
+per implementation also passed. The [complete compact proof archive](next-worker-components/private-manual-proof-v2.tar.gz)
+retains 205 files, including qualification, full source maps, all comparison
+summaries, actual original diagnostics, retained inode observations and the
+previous failed attempt. The [frozen manifest](next-worker-components/private-manual-frozen-v2.json)
+was sealed before execution; its pending qualification flag remains historical.
+
+The first full v1 attempt failed in its named-inode control after ordinary,
+failure and capacity comparisons. Unlinking while the child still waited for
+flock made nlink zero before the original privacy check, so expecting an append
+was wrong. The revised later-stage controls wait for observed actual metadata
+and successful file fsync before replacing the name, without changing child
+registers, memory or syscall returns. A distinct early-unlink case now requires
+the real metadata refusal and no writes. The native owner image remained
+unchanged across this qualifier correction; v1 FAIL is retained.
+
+[The dependency comparison](next-worker-components/private-manual-dependency-review-v1.json)
+finds 94 of 96 component inputs byte-identical to the current integration base.
+The include manifest and subreaper original-reference helper have newer bytes.
+The latter changes an unrelated compile function and adds a libc-profile import;
+its reused locked-library helpers remain unchanged. The exact merged candidate
+must nevertheless execute its own complete manual/new-record suites. These
+isolated observations are not relabeled as an exact merged-source pass.
+
+### Automatic submission new-record values
+
+The [new-record value kernel](../../src/worker_agent/automatic_submission_record.md)
+uses the prepared pre-clock commitment, actual supplied u128 timestamp, original
+command templates and complete SubmissionRecord serializer, then applies the
+original late checked 64 MiB journal limit. It preserves the original worker
+length 1–4096 and exact result/salt argument rules. No private filesystem or
+clock authority is conferred by this value handoff.
+
+[All seven methods passed](next-worker-components/automatic-record/receipt.json)
+in 20.259 seconds unittest / 20.395 seconds process, with 841 present source
+inputs and 41 component inputs unchanged. The [complete readback](next-worker-components/automatic-record/complete-readback.json)
+retains 3233 observations: 1616 per genuine native backend plus one full-u64
+capacity family; actual unchanged original real-clock comparisons cover 401
+cases and explicitly labeled u128 value comparisons cover 412. Six additional
+owned large-input/capacity observations keep the 60-second limits.
+
+The largest output allocation is 67,108,881 bytes, containing 37,575 JSON bytes
+and a fully preserved tail. It is not a 64 MiB serialized record. Actual 64 MiB
+and 64 MiB-plus-one invalid worker fields are refused under the unchanged
+4096-byte original limit. The original new-record branch and actual now_ms are
+qualified here; complete replay/open/flock/append/sync and clock-failure/panic
+semantics remain separate. The [handoff](next-worker-components/automatic-record/manifest.json)
+and [earlier preparation failures](next-worker-components/automatic-record/preserved-local-prep-v1-failure.txt)
+retain their exact scope.
+
+### Published clock and bounded snapshot diagnosis
+
+The [clock commit's thirteen exact gates](committed-5d0d6/exact-quality-v1.json)
+passed again, including all 393 retained Worker tests and 43 source-integrity
+controls. Its [administrator publication](committed-5d0d6/publication-v1.json)
+was a normal fast-forward with exact remote readback. The complete Worker
+campaign's FAIL remains unchanged.
+
+The single [snapshot CPU diagnostic](next-worker-components/snapshot-cpu-diagnostic-v1.json)
+used the original 60-second limits and returned in 40.922 seconds: 40.56 user CPU
+seconds, 0.31 system CPU seconds, 527496 KiB peak RSS and no major page faults.
+The native read returned at 39.830 seconds; that boundary includes raw read,
+typed decode and HIA SHA-256. It does not isolate those three costs. Complete
+pack emission finished at 40.665 seconds. Exact input and product identities
+were unchanged. This diagnosis does not overwrite the earlier 60-second failure
+or establish a successful complete Worker campaign.
+
+The combined manual/new-record worktree passed the four existing discovery,
+workflow, platform-source and report-input controls in 1.201 seconds, with
+4875 qualification inputs unchanged. [The control receipt](next-worker-components/private-submission-controls-v1.json)
+does not replace the pending exact-commit fourteen-method runtime replay.
