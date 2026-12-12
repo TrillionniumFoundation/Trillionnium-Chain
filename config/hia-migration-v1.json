@@ -6278,6 +6278,16 @@
       "tests": [
         "hia/tests/test_worker_workflow_templates.py"
       ]
+    },
+    {
+      "id": "worker-agent/commitment-hash",
+      "node_integration_complete": false,
+      "scope": "Complete active Worker commitment value in genuine HIA: exact full-u64 decimal and UTF-8 field bytes, unchanged separator domain, streaming SHA-256 and lowercase hex with checked complete extents and atomic normal refusal. Fixed Rust original and both native backends agree; private submission ownership, active caller wiring, allocation/unwind and retirement remain separate.",
+      "source": "hia/src/worker_agent/commitment_hash.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_commitment_hash.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -9931,6 +9941,24 @@
         "hia/platform/worker_journal_ingress_snapshot/native.py",
         "hia/platform/worker_journal_ingress_snapshot/original.py",
         "hia/tests/test_worker_journal_ingress_snapshot.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-log-append",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original event/progress append composition: genuine HIA full record serialization precedes the unchanged ordinary native append transaction, complete error diagnostics, late byte/record capacity decisions and original filesystem effects. Reviewed platform ISA owns allocation/calls/lifetime; SubmissionRecord/private append, clocks, allocation/unwind equivalence, Worker activation and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_journal_log_append/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_log_append/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_log_append/build.py",
+        "hia/platform/worker_journal_log_append/caller.c",
+        "hia/platform/worker_journal_log_append/observe.c",
+        "hia/platform/worker_journal_log_append/original.py",
+        "hia/platform/worker_journal_log_append/rust_reference.rs",
+        "hia/tests/test_worker_journal_log_append.py"
       ]
     }
   ],

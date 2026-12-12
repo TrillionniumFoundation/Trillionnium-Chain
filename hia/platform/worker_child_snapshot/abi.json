@@ -76,7 +76,10 @@
   },
   "native_layout": {
     "reviewed_image_bytes": 127896,
-    "reviewed_image_sha256": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52",
+    "reviewed_image_sha256_by_libc_profile": {
+      "cleanup-errno": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52",
+      "construction-errno": "a5904638daba89022fc3eaaec0483f657abd82f225c58566d2addfe101fc2250"
+    },
     "adapter_image_offset": 176,
     "single_shared_scan_offset": 351,
     "single_shared_result_builder_offset": 2188,
@@ -120,5 +123,11 @@
     "requires_visible_proc_children_and_owned_process_ptrace": true
   },
   "full_descendant_owner_complete": false,
+  "directory_construction_profile": {
+    "selection": "exact actual loaded libc SHA-256 and version; unknown identities refused",
+    "normal_runtime_override": false,
+    "failed_stat_eacces_close_eio_detail": {"cleanup-errno": 5, "construction-errno": 13},
+    "actual_cleanup_return_independently_recorded": true
+  },
   "production_activation": false
 }

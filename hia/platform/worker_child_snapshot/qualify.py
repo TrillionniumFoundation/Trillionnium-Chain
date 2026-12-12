@@ -20,6 +20,7 @@ from hia.platform.worker_child_snapshot.contract import (
     REQUIRED_NATIVE_INPUTS, validate_image,
 )
 from hia.platform.worker_child_snapshot.original import compile_original
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current, require_process
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -170,6 +171,8 @@ class Process:
     def __init__(self, raw, label, directory, *, mode=None, fault=None, controls=0, late=False):
         self.directory, self.label, self.raw, self.mode = directory, label, raw, mode
         self.sent, self.received, self.frames = bytearray(), bytearray(), []
+        self.libc_profile = current_profile() if mode is not None else None
+        self.loaded_libc = None
         self.pipes = [os.pipe2(os.O_CLOEXEC) for _ in range(controls)]
         self.child_read_fds = [read for read, _ in self.pipes]
         self.writers = [write for _, write in self.pipes]
@@ -248,6 +251,8 @@ class Process:
             require(pos == len(payload), "Qualification record has trailing or missing bytes")
             if kind == 3:
                 require(equivalent(frame["native"], frame["original"]), "Same-process complete original child_ids mismatch")
+        if self.libc_profile is not None and self.loaded_libc is None:
+            self.loaded_libc = require_process(self.process.pid, self.libc_profile)
         self.frames.append(frame)
         return frame
 
@@ -303,6 +308,7 @@ class Process:
             (self.directory / (self.label + "." + suffix)).write_bytes(value)
         proof = {"pid": self.process.pid, "mode": self.mode, "artifact_sha256": digest(self.raw),
                  "filter_sha256": digest(self.filter), "exit_code": self.process.returncode,
+                 "loaded_libc": self.loaded_libc,
                  "extra_stdout_bytes": len(tail), "timed_out": timed_out,
                  "stdout_sha256": digest(self.received), "stderr_sha256": digest(errors),
                  "stderr_bytes": len(errors), "elapsed_ns": time.monotonic_ns() - self.started,
@@ -408,6 +414,8 @@ class Qualification:
         self.output, self.image, self.build = output, image, native_build
         reference, self.original_build = compile_original(output, image)
         self.reference = reference.read_bytes()
+        require(self.original_build["libc_profile"] == self.build["libc_profile"],
+                "Original and native snapshot selected different libc profiles")
         self.observations, self.protocols = [], []
 
     def compare_executables(self, name, *, fault=None, expired=False, repeats=2, fatal=None,
@@ -652,6 +660,7 @@ def prepared_image(directory):
     proof = json.loads((directory / "build.json").read_bytes())
     image = (directory / "worker-child-snapshot.elf").read_bytes()
     validate_image(image)
+    require_current(proof["libc_profile"])
     artifact = proof["artifacts"]["worker-child-snapshot"]
     require(proof["schema"] == "trnm.worker-child-snapshot-build.v1" and proof["status"] == "PASS"
             and digest(image) == artifact["sha256"] and len(image) == artifact["bytes"],
@@ -686,6 +695,7 @@ def qualify(output, *, prepared=None):
             inputs[path] = value
         session = Qualification(output, image, native_build)
         session.execute()
+        require_current(session.build["libc_profile"])
         require(all(p.is_file() and not p.is_symlink() and digest(p.read_bytes()) == value for p, value in inputs.items()),
                 "Snapshot sources changed during actual qualification")
         require(all(digest(Path(path).read_bytes()) == value

@@ -10,6 +10,7 @@ from hia.platform.build import new_output
 from hia.platform.worker_subreaper_shared import contract, controls, normal
 from hia.platform.worker_subreaper_shared.build import build, save_json
 from hia.platform.worker_subreaper_shared.original import ROOT, compile_original
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current
 from hia.platform.worker_subreaper_shared.verification import (
     SCENARIOS, control_argv, require, require_native, require_original, require_pair, require_normal, execution,
 )
@@ -25,7 +26,8 @@ MUTANT_NAMES=('missing-original-library','missing-original-executable','empty-or
     'empty-native-source-closure','minimal-native-emitter-receipt','missing-held-compiler-execution',
     'renamed-emitter-controls','missing-protocol-raw','wrong-protocol-command','missing-c-caller',
     'empty-case-roster','changed-image-relabelled','false-whole-worker-claim',
-    'empty-native-inspection-tool-identities','missing-native-linker-identity','zero-initializer-thread-identity')
+    'empty-native-inspection-tool-identities','missing-native-linker-identity','zero-initializer-thread-identity',
+    'wrong-libc-profile','missing-profile-image','empty-profile-emitter-calls','profile-alias-swapped')
 
 
 def identity(path):
@@ -60,9 +62,11 @@ def validate(directory,*,current_source=True,negatives=True):
         require(identity(out/'source'/name)==expected,'Retained shared qualification source differs')
     require(proof['retained_files']==retained(out),'Complete retained file roster/bytes differ')
     native=json.loads((out/'native/build.json').read_text());require_native(out/'native',native,proof['source_inputs'])
+    require(proof.get('libc_profile')==native.get('libc_profile'),'Shared qualification libc profile differs')
     require(proof['image']==native['artifact'],'Actual native image summary differs')
     original=json.loads((out/'original/original-build.json').read_text())
     require_original(out/'original',original,executed/'original')
+    require(original.get('libc_profile')==proof['libc_profile'],'Original/native shared libc profile differs')
     require(proof['original']==original,'Actual original execution summary differs')
     driver=proof['driver'];python=Path(driver['path'])
     require(python.is_absolute() and identity(out/'driver/python-retained')==driver['identity'],
@@ -182,6 +186,20 @@ def mutation_controls(out):
                 raw=bytearray.fromhex(event['request_hex']);struct.pack_into('<I',raw,8,0);event['request_hex']=raw.hex()
                 next(row for row in p['phases'][0]['rows'] if row['tid']==old)['tid']=0
             report('success','native',zero_initializer)
+        elif name=='wrong-libc-profile':
+            other=next(key for key in contract.IMAGE_SHA256_BY_PROFILE if key!=proof['libc_profile']['profile'])
+            change('native/build.json',lambda p:p['libc_profile'].update(profile=other))
+        elif name=='missing-profile-image':
+            other=next(key for key in contract.IMAGE_SHA256_BY_PROFILE if key!=proof['libc_profile']['profile'])
+            (target/'native'/(other+'.elf')).unlink()
+        elif name=='empty-profile-emitter-calls':
+            change('native/build.json',lambda p:p.update(profile_emitter_calls=[]))
+        elif name=='profile-alias-swapped':
+            other=next(key for key in contract.IMAGE_SHA256_BY_PROFILE if key!=proof['libc_profile']['profile'])
+            raw=(target/'native'/(other+'.elf')).read_bytes()
+            replace('native/worker-subreaper-shared.elf',raw)
+            change('native/build.json',lambda p:p['artifact'].update(sha256=contract.digest(raw)))
+            proof['image']['sha256']=contract.digest(raw)
         else:raise ValueError('Unknown mandatory readback control')
         proof['retained_files']=retained(target);replace('qualification.json',(json.dumps(proof,sort_keys=True,indent=2)+'\n').encode())
         try:validate(target,negatives=False)
@@ -196,10 +214,13 @@ def mutation_controls(out):
 
 def qualify(output):
     out=new_output(Path(output));before=sources()
+    selected_libc=current_profile()
     for name in before:
         dest=out/'source'/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((ROOT/name).read_bytes())
     image,native=build(out/'native')
     original_out=out/'original';original_out.mkdir();artifacts,original=compile_original(original_out)
+    require(native.get('libc_profile')==original.get('libc_profile')==selected_libc,
+            'Original/native shared libc profile changed during construction')
     python=Path(sys.executable).resolve(strict=True);driver_out=out/'driver';driver_out.mkdir()
     shutil.copyfile(python,driver_out/'python-retained')
     receipt,stdout,stderr=normal.execute([python,'--version'],driver_out,'python-version',timeout=10)
@@ -217,8 +238,10 @@ def qualify(output):
     protocol=normal.protocol(image,artifacts['bin'],out/'protocol')
     c=normal.c_callers(image,out/'c-callers')
     after=sources();require(before==after,'Qualification sources changed during actual execution')
+    require_current(selected_libc)
     proof={'schema':'trnm.worker-subreaper-shared-qualification.v1','status':'PASS','executed_output':str(out),
            'source_inputs':before,'source_after':after,'image':native['artifact'],'original':original,'driver':driver,
+           'libc_profile':selected_libc,
            'cases':cases,'protocol':protocol,'c_callers':c,'retained_files':retained(out),
            'runtime_host_business_proxy':False,'whole_worker_native':False,'production_activation':False,'rust_retired':False}
     save_json(out/'qualification.json',proof);validate(out,negatives=False)

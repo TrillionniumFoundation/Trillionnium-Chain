@@ -1192,6 +1192,8 @@ jobs:
         run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Select the exact original Rust compiler binaries
+        run: source scripts/ci/install_original_linux_rust_1_95.sh
       - name: Compile the original Rust reference policies
         run: source scripts/ci/build_original_rust_component_policies.sh
       - name: Fetch the unchanged locked dependencies for every offline general reference
@@ -1853,6 +1855,8 @@ jobs:
           HIA_WORKER_TEMPLATES_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-workflow-templates
           TRNM_JOURNAL_ACK_LOOKUP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-lookup
           TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot
+          HIA_WORKER_COMMITMENT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-commitment
+          TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail

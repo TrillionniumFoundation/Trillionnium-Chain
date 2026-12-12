@@ -68,7 +68,7 @@ add one.
 | Successful task-directory construction, then close returns `EINTR` | Continue, matching the original DirStream destructor |
 | Successful task-directory construction, then close returns another error | Exit 101, matching the original panic termination; no result for that call |
 | Failed task-directory construction, then cleanup close succeeds | Return the original construction errno |
-| Failed task-directory construction, then cleanup close fails | Return the final close errno, matching libc's final errno at failed `opendir` |
+| Failed task-directory construction, then cleanup close fails | Use the exact selected libc construction profile; retain actual close status separately |
 
 No close is retried. A seccomp rule that denies close can leave the actual FD
 open until process exit; qualification records those descriptors explicitly and
@@ -154,12 +154,64 @@ and stack balance. Ordinary reader errors return to the persistent owner;
 internal reader faults remain fatal and cannot become installation success.
 Repeated live calls independently check stable stack and mapping addresses.
 
-Both images are 29,038 bytes, with RX load and RW non-executable stack:
+All four images are 29,038 bytes, with RX load and RW non-executable stack:
 
-| Image | SHA-256 |
+| Profile and entry | SHA-256 |
 | --- | --- |
-| Normal | `b72117071f5a05597513d54613654eb60bed3e1fca87659d3d7626b533f8593c` |
-| Qualification | `ea2d3de77fc667bb6f1f914cf480cbfb512e8b4569c68d3150127d1be8a55949` |
+| `cleanup-errno`, normal | `b72117071f5a05597513d54613654eb60bed3e1fca87659d3d7626b533f8593c` |
+| `cleanup-errno`, qualification | `ea2d3de77fc667bb6f1f914cf480cbfb512e8b4569c68d3150127d1be8a55949` |
+| `construction-errno`, normal | `7c3592fb4ae87f0bf33e858fed688f1de8b972255189723a1a6291384bbf4ae6` |
+| `construction-errno`, qualification | `7a9e85f05d3f95c650769ee01be11a45d5919ee5856c7273da9c6025cae95565` |
+
+## Directory-construction libc profiles
+
+The static syscall boundary must reproduce the libc used by the exact Rust
+original. Failed `opendir` construction does not have one uniform cleanup errno
+contract across all glibc releases. The reviewed older constructor calls
+`__close_nocancel`, which can replace errno; the reviewed newer constructor calls
+`__close_nocancel_nostatus`, which preserves the construction errno.
+
+[libc_profile.py](libc_profile.py) selects only exact reviewed loaded-library
+hashes, together with their recorded version. It rejects unknown identities;
+there is no version-range inference or caller override. It records library path,
+bytes, SHA-256 and selected profile, and rechecks them after construction and
+qualification. Every live original that returns a result is independently checked
+for the same actual mapped libc. The original build receipt also records the
+actual Rust compiler path and binary SHA-256.
+
+The current exact identity roster is:
+
+| glibc version | Library SHA-256 | Profile |
+| --- | --- | --- |
+| 2.39 | `097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514` | `cleanup-errno` |
+| 2.41 | `c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde` | `cleanup-errno` |
+| 2.43 | `84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476` | `construction-errno` |
+
+The 2.39 library hash was read from the same retained immutable Ubuntu image
+used by the historical complete original qualification, image
+`sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593`.
+That is an immutable-image readback, not a contemporaneous library hash in the
+old receipt. Its preserved original cases returned detail 5. The observed 2.43
+original cases returned detail 13. A new vendor build or security update needs
+its own reviewed identity and complete qualification before acceptance.
+
+| Profile | Actual stat `EACCES`, cleanup `EIO` | Actual cleanup observation |
+| --- | --- | --- |
+| `cleanup-errno` | Exact detail 5 | `task_close=-5` |
+| `construction-errno` | Exact detail 13 | `task_close=-5` |
+
+This profile is fixed in each product. The ordinary runtime accepts no profile
+argument. The cleanup images remain byte-identical to their historical pins.
+The constructor-preserving variants change only 15 bytes at adapter offsets
+`0x472..0x480`, without moving any syscall, call or private bridge. Both exact
+variants are emitted by actual pinned HIA machine code and compared against
+independent assembly. This remains an explicit ISA/OS boundary, not a claim
+that emitted assembly literals are HIA business logic.
+
+The complete original comparison still requires one exact byte projection on
+the selected profile. The combined stat/close history checks the primary errno,
+both actual failed closes, the unattempted pidfd close, and persistent descriptor
+observations independently. It does not accept either errno interchangeably.
 
 ## Independent original comparison
 
@@ -185,13 +237,16 @@ requests. It compares the 64-byte projection of original operation outcomes,
 cache state, call order, real property and wait results byte for byte. Native
 identity values are also checked against independent physical procfs reads.
 
-The complete suite contains 44 histories, 232 matching returned records, and
+The complete suite contains 47 histories, 233 matching returned records, and
 15 normal-entry protocol observations. It includes 128 consecutive installs,
 actual property and UTF-8 comm recovery, persistent initial errors after real
 kernel recovery, syscall-specific failure/unsupported-kernel cases, real close
 faults, and early and late fatal destructor/IO-safety failures. Targeted FD
-filters retain actual proc FD 4, task FD 5, and pidfd 6 to prove which destructor
-performs F_GETFD. Nine histories end fatally with the same original termination;
+filters bind File, DirStream and pidfd roles from the sole inherited executable
+FD and independently check the real descriptor table. They do not assume that
+the executable always occupies FD 3. A regression holds four ordinary parent
+descriptors and repeats the directory non-guard and File/pidfd fatal checks to
+prove that parent descriptor occupancy does not change the tested roles. Eleven histories end fatally with the same original termination;
 three preserve four already published prefix records. Every fatal call adds
 zero stdout bytes. Permanent seccomp errors are tested as repeated failures;
 the suite does not claim to remove those filters to demonstrate recovery.
@@ -199,9 +254,11 @@ the suite does not claim to remove those filters to demonstrate recovery.
 Development qualification preserved and corrected three actual discrepancies:
 directory close EIO initially returned success instead of exit 101; failed
 directory construction initially preserved the fstat errno instead of the final
-cleanup errno; and F_GETFD EBADF initially returned success instead of aborting.
-The failed observations remain separate from later passing runs. Expectations
-were not weakened to hide them.
+cleanup errno on the historical glibc 2.39 profile; and F_GETFD EBADF initially
+returned success instead of aborting. A later glibc 2.43 run exposed the opposite
+construction-error contract. The profile-bound variants preserve both exact
+behaviors. Failed observations remain separate from later passing runs;
+expectations are not weakened to accept multiple results.
 
 Run from the repository root with the pinned HIA/Rust environment and cached
 locked Cargo dependencies, or the exact captured dependency closure:

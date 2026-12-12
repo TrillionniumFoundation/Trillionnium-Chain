@@ -1,0 +1,21 @@
+{
+  "schema": "trnm.next-integration-controls.v1",
+  "result": "PASS across complete and corrective invocations",
+  "distinct_successful_methods": 184,
+  "first_invocation": {
+    "selected_with_import_placeholder": 142,
+    "successful_methods": 141,
+    "errors": 1,
+    "seconds": 199.53807314200094,
+    "failure": "module invocation of unchanged script expected its direct script-directory import path"
+  },
+  "correct_direct_entry": {
+    "successful_methods": 43,
+    "seconds": 3.7629945409971697
+  },
+  "source_inputs": 4826,
+  "source_unchanged": true,
+  "source_set_sha256": "6c0c671800c6956c0009d0fc184f35aea75bc939f1a476e9bbfea8eb1e43ed87",
+  "single_fresh_184_method_run": false,
+  "whole_chain_native": false
+}

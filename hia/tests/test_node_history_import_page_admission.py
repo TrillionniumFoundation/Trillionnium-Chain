@@ -2,11 +2,14 @@
 from pathlib import Path
 import random
 import struct
+import subprocess
 import tempfile
 import unittest
 
+from hia.tests import history_import_page_original as reference
 from hia.tests.history_import_page_original import original
 from hia.tests.native_support import NativeModule
+from hia.tests.sqlite_owner_stat_original import frozen_original
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -98,3 +101,57 @@ class HistoryImportPageAdmission(unittest.TestCase):
                             result.require_returned()
                             self.assertEqual(result.value, status)
                             self.assertEqual(list(result.arguments), supplied)
+
+
+class HistoryImportPageSourceGuards(unittest.TestCase):
+    def test_native_auth_refresh_preserves_exact_original_dependencies(self):
+        old = frozen_original()
+        old_sources = {name: old[Path(reference.PREFIX + name)][0] for name in reference.SOURCES}
+        new_sources = {name: (ROOT / (reference.PREFIX + name)).read_bytes()
+                       for name in reference.SOURCES}
+        self.assertNotEqual(old_sources["ingress.rs"], new_sources["ingress.rs"])
+        self.assertEqual(old_sources["lib.rs"], new_sources["lib.rs"])
+        self.assertEqual(old_sources["ingress/history_import.rs"],
+                         new_sources["ingress/history_import.rs"])
+        self.assertEqual(reference.extract_source(old_sources), reference.exact_source())
+        self.assertEqual(reference.extract_source(new_sources), reference.exact_source())
+
+    def test_dirty_and_committed_original_source_changes_are_refused(self):
+        with tempfile.TemporaryDirectory(prefix="history-source-guard-") as directory:
+            root = Path(directory)
+            for name in reference.SOURCES:
+                path = root / (reference.PREFIX + name)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / (reference.PREFIX + name)).read_bytes())
+
+            def git(*args):
+                return subprocess.run(["git", "-c", "user.name=Original source guard",
+                                       "-c", "user.email=source-guard@example.invalid", *args],
+                                      cwd=root, check=True, capture_output=True, timeout=30)
+
+            git("init", "-q")
+            git("add", ".")
+            git("commit", "-qm", "Exact source fixture")
+            self.assertEqual(reference.exact_source(root=root), reference.exact_source())
+            path = root / (reference.PREFIX + "ingress.rs")
+            path.write_bytes(path.read_bytes() + b"\n// Changed unrelated source still fails the full-file guard.\n")
+            with self.assertRaises(subprocess.CalledProcessError):
+                reference.exact_source(root=root)
+            git("add", ".")
+            git("commit", "-qm", "Changed original source")
+            with self.assertRaisesRegex(ValueError, "Frozen history validator source changed"):
+                reference.exact_source(root=root)
+
+    def test_changed_or_ambiguous_extracted_dependencies_are_refused(self):
+        sources = {name: (ROOT / (reference.PREFIX + name)).read_bytes()
+                   for name in reference.SOURCES}
+        changed = dict(sources)
+        changed["ingress.rs"] = changed["ingress.rs"].replace(
+            b"const MAX_FRAME: usize = 2 * 1024 * 1024;",
+            b"const MAX_FRAME: usize = 3 * 1024 * 1024;")
+        with self.assertRaisesRegex(ValueError, "validation dependencies changed"):
+            reference.extract_source(changed)
+        duplicate = dict(sources)
+        duplicate["ingress.rs"] += b"\nconst MAX_FRAME: usize = 2 * 1024 * 1024;\n"
+        with self.assertRaisesRegex(ValueError, "Missing unique original validation dependency"):
+            reference.extract_source(duplicate)

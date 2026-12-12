@@ -594,14 +594,20 @@ class ComponentPartitions(unittest.TestCase):
         self.assertNotIn("!${{ runner.temp }}/hia-observations/worker-pipe-drain", upload)
         self.assertNotIn("continue-on-error:", job)
 
-    def test_worker_shared_install_keeps_four_methods_and_all_nested_proof(self):
+    def test_worker_shared_install_keeps_all_methods_and_all_nested_proof(self):
         root = Path(__file__).resolve().parents[2]
         text = (root / ".github/workflows/hia-native-migration.yml").read_text()
         job = re.search(r"(?ms)^  native-components-general-worker:\n.*?(?=^  [a-z][a-z0-9-]*:\n|\Z)", text)[0]
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: ([0-9]+)$", job), ["20"])
         actual = [case.id() for case in part.flatten(unittest.defaultTestLoader.loadTestsFromName(
             "hia.tests.test_worker_subreaper_shared"))]
-        self.assertEqual(len(actual), 4)
+        self.assertEqual(actual, [
+            "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_actual_contended_once_has_one_initializer_and_independent_results",
+            "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_cached_errno_property_recheck_fork_and_thread_local_failures",
+            "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_full_readback_rejects_resealed_omissions_and_correlated_wrong_results",
+            "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_normal_elf_c11_cxx17_and_actual_owned_release",
+            "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_selected_libc_profile_keeps_both_exact_images_distinct",
+        ])
         for identifier in actual:
             self.assertEqual(part.group_for(identifier, part.source_plan(root)), "general-worker")
             self.assertEqual(part.group_for(identifier, part.PQ_ROOT_PLAN), "general-worker")
@@ -1071,6 +1077,8 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_TEMPLATES_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-workflow-templates\n'
             '          TRNM_JOURNAL_ACK_LOOKUP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-lookup\n'
             '          TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot\n'
+            '          HIA_WORKER_COMMITMENT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-commitment\n'
+            '          TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )
         worker_install_upload = (
@@ -1141,8 +1149,14 @@ class ComponentPartitions(unittest.TestCase):
         self.assertIn('mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"', worker_script)
         self.assertIn('evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"', worker_script)
         self.assertNotIn('$RUNNER_TEMP/hia-observations', worker_script)
-        self.assertEqual(settlement.replace("general-settlement", part.RELEASE_SQLITE_SHARD), release_sqlite)
-        self.assertEqual(release_sqlite.replace(part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD),
+        exact_rust_step = (
+            "      - name: Select the exact original Rust compiler binaries\n"
+            "        run: source scripts/ci/install_original_linux_rust_1_95.sh\n"
+        )
+        self.assertEqual(release_sqlite.count(exact_rust_step), 1)
+        release_sqlite_base = release_sqlite.replace(exact_rust_step, "", 1)
+        self.assertEqual(settlement.replace("general-settlement", part.RELEASE_SQLITE_SHARD), release_sqlite_base)
+        self.assertEqual(release_sqlite_base.replace(part.RELEASE_SQLITE_SHARD, part.SQLITE_HELD_NODE_SHARD),
                          jobs[expected[part.SQLITE_HELD_NODE_SHARD]])
         self.assertEqual(settlement.replace("general-settlement", part.SETTLEMENT_HELD_SHARD),
                          jobs[expected[part.SETTLEMENT_HELD_SHARD]])
@@ -1323,7 +1337,7 @@ class ComponentPartitions(unittest.TestCase):
                 "        env:\n"
                 "          TRNM_HIA_RELEASE_FINALITY_CARGO_TARGET: ${{ runner.temp }}/original-release-finality-target\n"
             )
-            self.assertEqual(release_sqlite.replace(part.RELEASE_SQLITE_SHARD, receiver).replace(execute, cached),
+            self.assertEqual(release_sqlite_base.replace(part.RELEASE_SQLITE_SHARD, receiver).replace(execute, cached),
                              jobs[expected[receiver]])
         for historical in (part.SPLIT_PLAN, part.GENERAL_PLAN, part.SETTLEMENT_PLAN,
                            part.STATE_IMPORT_PLAN, part.DA_PLAN, part.WORKER_PLAN,
@@ -1446,7 +1460,18 @@ class ComponentPartitions(unittest.TestCase):
             "hia.tests.test_sqlite_node_lock_handoff.SqliteNodeLockHandoff."
             "test_original_open_description_holds_native_acquired_lock"
         ])
-        self.assertEqual(len(sqlite) - len(metadata) - len(acquire) - len(handoff), 21)
+        reference = [value for value in sqlite if ".test_sqlite_owner_stat_reference." in value]
+        self.assertEqual(reference, [
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatReferenceTests.test_original_held_stat_and_bind",
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatReferenceTests.test_pinned_native_and_original_same_inode_stat",
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatSourceGuards.test_added_missing_and_linked_crate_inputs_are_refused",
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatSourceGuards.test_archive_and_manifest_changes_are_refused_before_use",
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatSourceGuards.test_current_crate_workspace_and_lock_changes_are_refused",
+            "hia.tests.test_sqlite_owner_stat_reference.SqliteOwnerStatSourceGuards.test_frozen_full_tree_and_live_dependency_are_exact",
+        ])
+        # Keep the measured 19 other methods and both original stat methods,
+        # while requiring all four additional immutable-reference controls.
+        self.assertEqual(len(sqlite) - len(metadata) - len(acquire) - len(handoff) - len(reference), 19)
         self.assertTrue(any(".test_release_file_descriptor." in value for value in active["general-b"]))
         self.assertTrue(any(".test_task_archive_" in value for value in active["general-c"]))
         self.assertTrue(any(".test_sha256_words." in value for value in active["general-c"]))

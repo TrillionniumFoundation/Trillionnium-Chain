@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "scripts/ci/test_ci_source_integrity.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 3.7629945409971697,
+  "source_inputs": 4826,
+  "source_unchanged": true,
+  "source_set_sha256": "6c0c671800c6956c0009d0fc184f35aea75bc939f1a476e9bbfea8eb1e43ed87",
+  "scope": "exact direct entry of unchanged source-integrity suite; previous module-import failure retained"
+}

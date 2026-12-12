@@ -128,12 +128,14 @@ class LinkedFiles(NativeModule):
                                                  for block in fn["blocks"])}
                 objects.append(private)
             common = [tools["cc"], "-std=c17", "-O2", "-Wall", "-Wextra", "-Werror",
+                     "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=3", "-fstack-protector-strong",
                       "-fPIC", "-fvisibility=hidden", "-fno-strict-aliasing", "-fno-ident"]
             carrier = out / "carrier.o"
             command([*common, *(["-DTRNM_FINALITY_FILE_OBSERVER"] if observed else []),
                      "-c", HERE / "carrier.c", "-o", carrier])
             surface = inspect_object_symbols(carrier.read_bytes(), "ELF64", 62)
-            effects = {"calloc", "free", "memcpy", "memset", "__errno_location"}
+            effects = {"calloc", "free", "memcpy", "memset", "__errno_location",
+                       "__memcpy_chk", "__stack_chk_fail"}
             io = {"openat", "fstat", "read", "close"}
             if observed:
                 io = {"trnm_file_" + name for name in io} | {
@@ -160,7 +162,9 @@ class LinkedFiles(NativeModule):
                         if row.strip()}
             allowed_imports = effects | {"openat", "fstat", "read", "close", "abort"}
             if observed:
-                allowed_imports |= {"getenv", "strcmp", "write", "snprintf", "fcntl", "ftruncate", "futimens", "strlen"}
+                # Checked formatting is confined to the qualification observer.
+                allowed_imports |= {"getenv", "strcmp", "write", "snprintf", "__snprintf_chk",
+                                    "fcntl", "ftruncate", "futimens", "strlen"}
             require(imported <= allowed_imports, "Unexpected dynamic I/O import")
             tags = command([tools["readelf"], "-dW", self.library]).decode().splitlines()
             needed = [row.rsplit("[", 1)[-1].removesuffix("]") for row in tags if "(NEEDED)" in row]

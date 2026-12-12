@@ -2,14 +2,19 @@
 import hashlib
 import struct
 from hia.platform.worker_subreaper_shared.authoring.generate_emitter import (
-    ENTRY, IMAGE_BYTES, STATE, FROZEN_BYTES, FROZEN_SHA256, REQUEST, PUBLISH,
+    ENTRY, IMAGE_BYTES, STATE, FROZEN_BYTES, FROZEN_SHA256, FROZEN_SHA256_BY_PROFILE, REQUEST, PUBLISH,
 )
+from hia.platform.worker_subreaper_install.libc_profile import current_profile
 
 COMPILER_SHA256="87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 ASSEMBLY_SHA256="c90e24a78e70510afa6f9c83359a6302b58515feb8e2a952265c780704b83988"
 BODY_SHA256="b736e75c15590a92d44e4fda7fb8e17e14fa61284cfd696a15a6013151482183"
 BODY_BYTES=1837
 IMAGE_SHA256="7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73"
+IMAGE_SHA256_BY_PROFILE={
+    "cleanup-errno":IMAGE_SHA256,
+    "construction-errno":"66468218d82f858a54bf44657a3c1a0b51cf64cd1ec348ddd9d5a734913344c3",
+}
 ENTRIES={"install":ENTRY+0x200,"snapshot":ENTRY+0x600,"release":ENTRY+0x700}
 MEMORY=1114112
 EMITTER_OBJECT_SHA256='c1b74932e6b34bb0ecbf961e45d5ec84122a8d9396757bf50ae222a510fbd530'
@@ -27,6 +32,7 @@ BUILD_INPUTS=tuple('platform/worker_subreaper_shared/'+name for name in OWN_FILE
     'platform/worker_proc_identity/emitter.hepta','platform/worker_subreaper_install/README.md',
     'platform/worker_subreaper_install/abi.json','platform/worker_subreaper_install/adapter_linux_x64.S',
     'platform/worker_subreaper_install/authoring/generate_emitter.py','platform/worker_subreaper_install/build.py',
+    'platform/worker_subreaper_install/libc_profile.py',
     'platform/worker_subreaper_install/emitter.hepta','qualification/compiler-binding.json',
     'src/codec/json_primitives.hepta','src/worker_agent/audit_metadata_normalize.hepta',
     'src/worker_agent/proc_identity.hepta','tests/native_support.py','toolchain.lock.json','tools/toolchain.py')
@@ -36,8 +42,20 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def inspect_image(raw):
-    if len(raw)!=IMAGE_BYTES or digest(raw)!=IMAGE_SHA256:
+def image_sha256(profile=None):
+    selected=current_profile()['profile'] if profile is None else profile
+    if selected not in IMAGE_SHA256_BY_PROFILE:raise ValueError('Unknown shared-install libc profile')
+    return IMAGE_SHA256_BY_PROFILE[selected]
+
+
+def frozen_sha256(profile=None):
+    selected=current_profile()['profile'] if profile is None else profile
+    if selected not in FROZEN_SHA256_BY_PROFILE:raise ValueError('Unknown shared-install libc profile')
+    return FROZEN_SHA256_BY_PROFILE[selected]
+
+
+def inspect_image(raw,*,profile=None):
+    if len(raw)!=IMAGE_BYTES or digest(raw)!=image_sha256(profile):
         raise ValueError("Complete shared native installation image differs")
     ident=b"\x7fELF\x02\x01\x01"+bytes(9)
     expected=(ident,2,62,1,0x400000+ENTRY,64,0,0,64,56,3,0,0,0)

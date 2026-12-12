@@ -68,7 +68,7 @@ precompiled DirStream path does not execute this extra File check.
 | Successfully constructed directory, close returns 0 or `EINTR` | Preserve the completed scan outcome |
 | Successfully constructed directory, close returns another errno | Fatal exit 101, no result for that call |
 | Failed directory construction, cleanup close succeeds | Preserve the construction errno |
-| Failed directory construction, cleanup close fails | Return the final cleanup errno, matching failed libc `opendir` |
+| Failed directory construction, cleanup close fails | Use the exact selected libc construction profile; retain the actual close return separately |
 | Children File `F_GETFD=EBADF` | Self `SIGABRT`, no result for that call |
 | Children File close fails | Preserve the read/parse outcome, matching ordinary File drop |
 
@@ -76,6 +76,16 @@ Close is never retried. A seccomp rule that denies close may keep the descriptor
 open until process exit. Evidence records this condition explicitly; it is not
 counted as successful closure. Ordinary returned calls independently check that
 no task-directory or children-file descriptor remains open.
+
+Failed construction is libc-sensitive. The reviewed `cleanup-errno` image
+returns detail 5 when directory stat returns `EACCES` and cleanup returns `EIO`;
+the reviewed `construction-errno` image returns detail 13 for the same calls.
+Both preserve `directory_close_return=-5`. These are separate fixed products,
+selected before execution from the actual loaded libc's exact SHA-256, with
+unknown identities refused. See the shared [libc profile contract](../worker_subreaper_install/README.md#directory-construction-libc-profiles).
+Qualification compares one exact expected detail for that selected profile; it
+never accepts a set of alternative results. The old failure streams remain
+separate evidence. The normal native program has no profile-selection command.
 
 ## Native state and publication
 
@@ -176,8 +186,19 @@ checked for absence of syscalls and copied unchanged at their fixed offsets.
 [authoring/generate_emitter.py](authoring/generate_emitter.py) reproduces the
 emitter source; it is not a runtime fallback.
 
-The reviewed image is 127,896 bytes, SHA-256
-`2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52`.
+Both reviewed images are 127,896 bytes:
+
+| Libc construction profile | SHA-256 |
+| --- | --- |
+| `cleanup-errno` | `2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52` |
+| `construction-errno` | `a5904638daba89022fc3eaaec0483f657abd82f225c58566d2addfe101fc2250` |
+
+The cleanup profile remains byte-identical to the original qualified image.
+The second image replaces only 15 bytes at adapter offsets `0x56c..0x57a` with
+NOPs; every call, syscall, borrowed entry and HIA kernel offset stays fixed.
+The HIA emitter constructs both exact variants, each checked against independent
+assembly and its own immutable image pin. A prepared image is accepted only
+when its pinned profile and recorded libc identity match the current host.
 It has an RX load segment, RW non-executable stack and no dynamic interpreter.
 Nine malformed emitter envelopes, unsupported modes and short output buffers
 are rejected without changing either caller buffer. Transferred build evidence

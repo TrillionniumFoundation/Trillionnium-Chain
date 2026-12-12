@@ -89,5 +89,11 @@
   "directory_extra_fgetfd_guard": false,
   "runtime_host_language": false,
   "whole_descendant_owner_complete": false,
+  "directory_construction_profile": {
+    "selection": "exact actual loaded libc SHA-256 and version; unknown identities refused",
+    "normal_runtime_override": false,
+    "failed_stat_eacces_close_eio_detail": {"cleanup-errno": 5, "construction-errno": 13},
+    "actual_cleanup_return_independently_recorded": true
+  },
   "production_activation": false
 }

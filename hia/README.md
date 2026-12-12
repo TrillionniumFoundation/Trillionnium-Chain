@@ -1,5 +1,28 @@
 # HIA native implementation
 
+## Complete commitment hashing, event append and exact platform profiles, 2026-12-12
+
+The genuine HIA commitment kernel streams the original decimal task/string
+framing into SHA-256 and lowercase hexadecimal output. Complete event and
+progress append compose real HIA serializers with the admitted journal owner,
+preserving full original byte/record limits and filesystem ordering. Both
+six-method isolated suites passed actual Rust 1.95.0 comparisons; ordinary C/C++
+clients and retained capacity observations remain available in the
+[qualification record](qualification/worker-journal-composition-20261212/README.md).
+
+Exact reviewed libc profiles repair directory-construction error precedence
+without accepting alternative outcomes in one run. Historical SQLite originals
+remain pinned to their complete 1710-file tree, while current SQLite/Cargo inputs
+retain independent guards. The finality C platform profile preserves compiler
+hardening and every pinned ELF check while admitting its two checked-runtime
+imports. Full frozen-candidate execution remains separate from isolated results.
+
+Inventory: 554 kernels, 180 foundations, 973 HIA sources; 26 original Rust
+packages retained, zero retirements and nine global gates open. Private manual
+and automatic submission, time-dependent Ack append and complete Worker/Node
+integration remain work in progress. The 37 CI groups and 1200-second Worker
+budget are unchanged.
+
 ## Native snapshots, accepted-task queries and complete templates, 2026-12-12
 
 The ingress snapshot owner composes admitted raw reading, complete genuine HIA

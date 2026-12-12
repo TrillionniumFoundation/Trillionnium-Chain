@@ -1,0 +1,176 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "preflight",
+      "seconds": 0.028784350026398897,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 164,
+        "sha256": "78d73315422e71d6977d7d2d870f62a0af7ef40bb603e895132d039f4c1e8e33"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "fmt",
+      "seconds": 7.302624026779085,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "metadata-default",
+      "seconds": 0.13984405295923352,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 894170,
+        "sha256": "032230ea3b6fab72c9e9044ce4f3f89de7ceb71039e6e3b6ef3ebb2893491c62"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all-features",
+        "--format-version",
+        "1"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "metadata-all-features",
+      "seconds": 0.06945393234491348,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 910307,
+        "sha256": "7fcc367b1ba3b9ce779265936aa436e1acf476ef3135717a285971a720c6c358"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--target-dir",
+        "/home/qq/work/trnm-hia-a73dad-20261212/scoped-quality-b1f4373-v1/cargo-target",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "clippy",
+      "seconds": 75.6830613669008,
+      "stderr": {
+        "bytes": 7299,
+        "sha256": "ec15c8eea2d7aef75b2a57f9c65208d23018ede50922e704f0aa263c0957e907"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-worker-agent",
+        "--all-targets",
+        "--all-features",
+        "--target-dir",
+        "/home/qq/work/trnm-hia-a73dad-20261212/scoped-quality-b1f4373-v1/cargo-target"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "retained-worker-tests",
+      "seconds": 18.136279268655926,
+      "stderr": {
+        "bytes": 2596,
+        "sha256": "ece81806a65baea9f4810ae8104733c5d05db454a0b42fdab5bc7e86a2df614d"
+      },
+      "stdout": {
+        "bytes": 41400,
+        "sha256": "bd5862688c3f351b15dc3e0ac92f4ee8d387150913c44fcf78cbc79972e47c8b"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_ci_source_integrity.py"
+      ],
+      "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-worker",
+      "exit_code": 0,
+      "label": "negative-source-integrity",
+      "seconds": 1.8701980500482023,
+      "stderr": {
+        "bytes": 6414,
+        "sha256": "9b690a31b18c69576ea67b00b292d4d97a3320c8a096d90886643a07d881f528"
+      },
+      "stdout": {
+        "bytes": 868,
+        "sha256": "02cbe2d9ab2fc41fbae7628507edc85cb6d8f0922db63cf108f90981c4dc1853"
+      }
+    }
+  ],
+  "full_repository_source_admission": "pending independent full checkout gate",
+  "head": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "hosted_ci_admission_claimed": false,
+  "retained_test_scope": "entire original trnm-worker-agent package; all targets and all features",
+  "schema": "trnm.committed-scoped-cargo-quality.v1",
+  "source_count": 2209,
+  "source_unchanged": true,
+  "status": "PASS"
+}

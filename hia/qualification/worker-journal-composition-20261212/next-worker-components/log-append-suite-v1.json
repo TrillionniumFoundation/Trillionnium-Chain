@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_worker_journal_log_append",
+    "-v"
+  ],
+  "base": "c52fafe1540fc3ac0d788fa0a2ee7c011265f6dd",
+  "case_timeout_seconds": 60,
+  "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-log-append",
+  "evidence": "/home/qq/work/trnm-hia-a73dad-20261212/log-append-full-v1-evidence",
+  "exit_code": 0,
+  "git_status": "?? hia/platform/worker_journal_log_append/\n?? hia/tests/test_worker_journal_log_append.py\n",
+  "production_activation": false,
+  "schema": "trnm.log-append-isolated-full-suite.v1",
+  "seconds": 379.53399900719523,
+  "source_overlay_unchanged": true,
+  "status": "PASS",
+  "stderr": {
+    "bytes": 1250,
+    "sha256": "4c9e12e86218bc408f080312bb2cf30d3e8494b4ba74225ba531d8a44e01f8ae"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "whole_worker_native": false
+}

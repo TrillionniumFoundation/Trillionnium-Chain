@@ -102,12 +102,13 @@ Fourteen normal executable runs cover both original and native EOF, repeated
 requests, invalid commands, retained valid prefixes and invalid argument count.
 Independent C11 and C++17 consumers use the published unsafe header and verify
 two simultaneously live results plus their actual release. Eight HIA emitter
-calls retain full input/output/canary bytes and exact atomic refusals.
+calls retain full input/output/canary bytes and exact atomic refusals. Two
+additional actual HIA calls retain both complete libc profile compositions.
 
 The proof reader requires the complete source closure, retained compiler and
 Cargo execution streams, exact dependency graph, actual held native compiler
 invocation, all named normal controls and every raw kernel/lifetime record.
-Twenty-seven resealed omission/forgery controls replay the reader, including
+Thirty-one resealed omission/forgery controls replay the reader, including
 identically corrupted observations from both backends. A later readback repeats
 those actual refusals instead of accepting their summary count.
 
@@ -121,3 +122,29 @@ The `qualification` child contains the complete positive proof; its sibling
 `qualification-readback-mutants` retains the negative inputs. Qualification
 watchdogs bound only owned test processes. They do not add a timeout or shortcut
 to the native installation operation.
+
+## Exact libc profile propagation
+
+The shared Once adapter and HIA emitter remain byte-for-byte unchanged. Their
+embedded complete installation image uses the exact profile selected by
+`worker_subreaper_install/libc_profile.py`; unknown libc identities are refused.
+Builds execute and retain both HIA compositions. The ordinary image alias and
+all actual original/native comparisons use one current profile throughout.
+
+| Profile | Complete 40,960-byte shared image SHA256 |
+| --- | --- |
+| `cleanup-errno` | `7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73` |
+| `construction-errno` | `66468218d82f858a54bf44657a3c1a0b51cf64cd1ec348ddd9d5a734913344c3` |
+
+Both compositions retain the same ELF layout, W^X split, callable offsets and
+single publication-return derivation. Full readback verifies both fixed hashes,
+their corresponding complete installation dependencies, and the actual HIA
+input/output/tail records. Each concurrency fixture identifies its actual
+loaded libc before and after the original or native operation. The profile
+selector is part of both construction and qualification source captures.
+
+Four added resealed controls reject a changed libc claim, a missing profile
+image, omitted actual profile-emission receipts and a swapped ordinary alias.
+Pure byte-admission controls also reject an image from the other named profile.
+These checks do not execute a mismatched image or accept either of two errno
+values in a comparison.

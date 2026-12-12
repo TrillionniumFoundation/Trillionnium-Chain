@@ -1,6 +1,7 @@
 """Original-side descriptor observation prerequisite, not a native HIA claim."""
 
 import hashlib
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ import unittest
 from hia.tests.test_settlement_schema_read import execute
 from hia.platform.build import Build, inspect_executable
 from hia.tests.native_support import NativeModule
+from hia.tests.sqlite_owner_stat_original import checked_original
+from hia.tests import sqlite_owner_stat_original as frozen
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "hia/platform/service_settlement/qualification/original_sources.json"
@@ -34,33 +37,6 @@ def pinned(path, expected):
     return data
 
 
-def checked_original():
-    manifest = json.loads(pinned(MAP, "550069046f636b11b1536aa6fe0f3bf72149d02867f39cd17c53f16417897102"))
-    tree = execute(["git", "-C", ROOT, "ls-tree", "-rz", "--full-tree", "HEAD", "trillionnium"]).stdout
-    records = {}
-    for line in tree.rstrip(b"\0").split(b"\0"):
-        meta, raw = line.split(b"\t", 1)
-        mode, kind, blob = meta.decode().split()
-        rel = raw.decode("utf-8")
-        if mode not in ("100644", "100755") or kind != "blob":
-            raise ValueError(f"Nonordinary original source: {rel}")
-        records[rel] = (blob, mode)
-    if len(manifest) != 1710 or records.keys() != manifest.keys():
-        raise ValueError("Original immutable source roster differs")
-    captured = {}
-    for rel, entry in manifest.items():
-        blob, mode = records[rel]
-        path = ROOT / rel
-        if not path.is_file() or path.resolve(strict=True) != path:
-            raise ValueError(f"Nonordinary original workspace input: {rel}")
-        data = pinned(path, entry["sha256"])
-        git_blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-        if len(data) != entry["bytes"] or git_blob != blob or blob != entry["git_blob"]:
-            raise ValueError(f"Original immutable bytes differ: {rel}")
-        captured[Path(rel)] = (data, int(mode, 8) & 0o777)
-    return captured
-
-
 def tool_environment():
     pin = tomllib.loads(pinned(TOOLCHAIN, "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a").decode())["toolchain"]["channel"]
     requested = os.environ.get("TRNM_HIA_RUSTC", "rustc")
@@ -72,6 +48,107 @@ def tool_environment():
             or not lib.is_dir() or os.environ.get("LD_LIBRARY_PATH") not in (None, "", str(lib))):
         raise ValueError("Original build tool or approved canonical loader differs")
     return cargo, {**os.environ, "RUSTC": str(rustc), "LD_LIBRARY_PATH": str(lib), "CARGO_BUILD_JOBS": "2"}
+
+
+class SqliteOwnerStatSourceGuards(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.originals = frozen.frozen_original()
+
+    @contextmanager
+    def current_fixture(self):
+        with tempfile.TemporaryDirectory(prefix="sqlite-original-source-guard-") as directory:
+            root = Path(directory)
+            for rel, (data, mode) in self.originals.items():
+                if rel.is_relative_to(frozen.CRATE) or rel in frozen.WORKSPACE:
+                    path = root / rel
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                    path.chmod(mode)
+            self.git(root, "init", "-q")
+            self.git(root, "add", ".")
+            self.git(root, "commit", "-qm", "Exact current SQLite fixture")
+            frozen.require_current(self.originals, root=root)
+            yield root
+
+    @staticmethod
+    def git(root, *args):
+        return subprocess.run(["git", "-c", "user.name=Original source guard",
+                               "-c", "user.email=source-guard@example.invalid", *args],
+                              cwd=root, capture_output=True, check=True, timeout=30)
+
+    def test_frozen_full_tree_and_live_dependency_are_exact(self):
+        self.assertEqual(len(self.originals), 1710)
+        self.assertEqual(sum(len(data) for data, _ in self.originals.values()), 29073850)
+        self.assertEqual(frozen.git_tree(self.originals), frozen.ORIGINAL_TREE)
+        self.assertEqual(checked_original(), self.originals)
+        with self.current_fixture() as root:
+            unrelated = root / "trillionnium/crates/other-component/new_source.rs"
+            unrelated.parent.mkdir(parents=True)
+            unrelated.write_text("// An unrelated crate may evolve.\n")
+            self.git(root, "add", ".")
+            self.git(root, "commit", "-qm", "Unrelated current component")
+            self.assertEqual(checked_original(root=root), self.originals)
+
+    def test_current_crate_workspace_and_lock_changes_are_refused(self):
+        with self.current_fixture() as root:
+            for rel in (LIB, frozen.CRATE / "Cargo.toml", *frozen.WORKSPACE):
+                with self.subTest(path=rel):
+                    path = root / rel
+                    original, mode = self.originals[rel]
+                    path.write_bytes(original + b"\n")
+                    with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
+                        frozen.require_current(self.originals, root=root)
+                    path.write_bytes(original)
+                    path.chmod(0o600)
+                    with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
+                        frozen.require_current(self.originals, root=root)
+                    path.chmod(mode)
+            path = root / LIB
+            path.write_bytes(path.read_bytes() + b"\n// A committed change is still not frozen.\n")
+            self.git(root, "add", ".")
+            self.git(root, "commit", "-qm", "Changed current SQLite implementation")
+            with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
+                frozen.require_current(self.originals, root=root)
+
+    def test_added_missing_and_linked_crate_inputs_are_refused(self):
+        with self.current_fixture() as root:
+            extra = root / frozen.CRATE / "src/added.rs"
+            extra.write_bytes(b"// Additional crate input\n")
+            with self.assertRaisesRegex(ValueError, "Current SQLite workspace roster differs"):
+                frozen.require_current(self.originals, root=root)
+            extra.unlink()
+            path = root / LIB
+            data, mode = self.originals[LIB]
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "Current SQLite workspace roster differs"):
+                frozen.require_current(self.originals, root=root)
+            target = root / "private-lib.rs"
+            target.write_bytes(data)
+            path.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "Nonordinary current SQLite workspace entry"):
+                frozen.require_current(self.originals, root=root)
+            path.unlink()
+            path.write_bytes(data)
+            path.chmod(mode)
+            frozen.require_current(self.originals, root=root)
+
+    def test_archive_and_manifest_changes_are_refused_before_use(self):
+        with tempfile.TemporaryDirectory(prefix="sqlite-frozen-archive-guard-") as directory:
+            root = Path(directory)
+            archive, manifest = root / "original.tar.xz", root / "original_sources.json"
+            for label, source, target, keyword in (
+                    ("archive", frozen.ARCHIVE, archive, "archive_path"),
+                    ("manifest", frozen.MANIFEST, manifest, "manifest_path")):
+                with self.subTest(input=label):
+                    data = source.read_bytes()
+                    target.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+                    with self.assertRaisesRegex(ValueError, "Immutable original input differs"):
+                        frozen.frozen_original(**{keyword: target})
+                    target.unlink()
+                    target.symlink_to(source)
+                    with self.assertRaisesRegex(ValueError, "Nonordinary frozen original input"):
+                        frozen.frozen_original(**{keyword: target})
 
 
 class SqliteOwnerStatReferenceTests(unittest.TestCase):

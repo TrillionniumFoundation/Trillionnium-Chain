@@ -42258,6 +42258,45 @@
         ],
         "source": "src/crypto/sha256_stream.hepta"
       }
+    ],
+    "src/worker_agent/commitment_hash.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_full",
+          "tr_sha_update_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "wft_decimal_size",
+          "wft_decimal_write"
+        ],
+        "source": "src/worker_agent/workflow_templates.hepta"
+      },
+      {
+        "functions": [
+          "worker_hex_digit"
+        ],
+        "source": "src/worker_agent/execute_payload_digest.hepta"
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

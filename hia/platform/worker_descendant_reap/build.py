@@ -10,6 +10,7 @@ import struct
 from hia.platform.build import inspect_executable, new_output
 from hia.platform.worker_child_snapshot.build import build as build_snapshot
 from hia.platform.worker_child_snapshot.contract import validate_image as validate_snapshot
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current, PROFILES
 from hia.platform.worker_proc_identity.build import TOOLS, build as build_reader, instructions, run_tool
 from hia.tests.native_support import NativeModule
 from hia.tools.toolchain import HIA_ROOT, pinned_toolchain
@@ -78,6 +79,7 @@ def bridge_reader(frozen):
 def build(output):
     output = new_output(Path(output))
     pinned_toolchain()
+    selected_libc = current_profile()
     captured = {}
 
     def retain(rows):
@@ -94,25 +96,32 @@ def build(output):
     prefix = reference(output)
     readers, reader = build_reader(output / "reader")
     snapshots, snapshot = build_snapshot(output / "snapshot")
+    if snapshot.get("libc_profile") != selected_libc:
+        raise ValueError("Native descendant snapshot libc profile changed")
     retain(reader["source_inputs"])
     retain(snapshot["source_inputs"])
     frozen_reader = readers["proc-identity"].read_bytes()
-    frozen_snapshot = snapshots["worker-child-snapshot"].read_bytes()
-    validate_snapshot(frozen_snapshot)
     derived, patches = bridge_reader(frozen_reader)
-    payload = derived.ljust(SNAPSHOT_OFFSET - READER_OFFSET, b"\0") + frozen_snapshot
-    size = PREFIX + len(payload)
-    expected = bytearray(prefix)
-    struct.pack_into("<QQ", expected, 96, size, size)
-    expected = bytes(expected) + payload
-    envelope = struct.pack("<QQ", 0, len(payload)) + payload
+    images, artifacts = {}, {}
     with NativeModule(HERE / "emitter.hepta", byte_exports=("f0",), backend="selfhost") as emitter:
-        args = [envelope, b"\xa5" * (size + 17), b"retained-canary"]
-        result = emitter.call("f0", args).require_returned()
-        if ((result.abi_status, result.value) != (0, size)
-                or result.arguments != [envelope, expected + b"\xa5"*17, b"retained-canary"]):
-            raise ValueError("Actual HIA reaper image differs from independent complete construction")
-        raw = result.arguments[1][:size]
+        for profile_name in PROFILES:
+            frozen_snapshot = snapshots[profile_name].read_bytes()
+            validate_snapshot(frozen_snapshot, profile=profile_name)
+            payload = derived.ljust(SNAPSHOT_OFFSET - READER_OFFSET, b"\0") + frozen_snapshot
+            size = PREFIX + len(payload)
+            expected = bytearray(prefix)
+            struct.pack_into("<QQ", expected, 96, size, size)
+            expected = bytes(expected) + payload
+            envelope = struct.pack("<QQ", 0, len(payload)) + payload
+            args = [envelope, b"\xa5" * (size + 17), b"retained-canary"]
+            result = emitter.call("f0", args).require_returned()
+            if ((result.abi_status, result.value) != (0, size)
+                    or result.arguments != [envelope, expected + b"\xa5"*17, b"retained-canary"]):
+                raise ValueError("Actual HIA reaper image differs from independent complete construction")
+            raw = result.arguments[1][:size]
+            validate_image(raw, profile=profile_name)
+            images[profile_name] = raw
+            artifacts[profile_name] = {"bytes": size, "sha256": digest(raw), "elf": inspect_executable(raw)}
         failures = ((b"", size), (bytes(15), size), (bytes(16), size),
                     (envelope[:-1], size), (envelope+b"x", size), (envelope, size-1),
                     (struct.pack("<QQ", 1, len(payload))+payload, size),
@@ -130,13 +139,19 @@ def build(output):
     retain(captured.copy())
     if any(digest(TOOLS[name].read_bytes()) != value for name, value in tools.items()):
         raise ValueError("Native descendant reference tool changed")
-    profile = inspect_executable(raw)
-    validate_image(raw)
+    require_current(selected_libc)
+    for profile_name, raw in images.items():
+        variant = output / (profile_name + ".elf")
+        variant.write_bytes(raw)
+        variant.chmod(0o500)
+    raw = images[selected_libc["profile"]]
+    validate_image(raw, profile=selected_libc["profile"])
     path = output / "worker-descendant-reap.elf"
     path.write_bytes(raw)
     path.chmod(0o500)
     proof = {"schema": "trnm.worker-descendant-reap-build.v1", "status": "PASS",
-             "artifact": {"bytes": size, "sha256": digest(raw), "elf": profile},
+             "artifact": artifacts[selected_libc["profile"]],
+             "libc_profile": selected_libc, "profile_images": artifacts,
              "source_inputs": captured, "build_tools_sha256": tools, "emitter": receipt,
              "reader": reader, "snapshot": snapshot, "reader_patches": patches,
              "reader_image_offset": READER_OFFSET, "snapshot_image_offset": SNAPSHOT_OFFSET,

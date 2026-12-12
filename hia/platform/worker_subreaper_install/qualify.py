@@ -17,6 +17,7 @@ from hia.platform.build import new_output, sealed_executable
 from hia.platform.worker_proc_identity.qualify import SockFilter, SockProgram
 from hia.platform.worker_subreaper_install.build import build
 from hia.platform.worker_subreaper_install.original import compile_original
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current, require_process
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -33,7 +34,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def filter_wire(kind, value):
+def filter_wire(kind, value, *, targets=None):
     """The identical checked classic-BPF bytes feed both actual processes."""
     require(0 <= value <= 4095, "Unexpected kernel fault detail")
     allow, fault = (6, 0, 0, 0x7FFF0000), (6, 0, 0, 0x50000 | value)
@@ -61,11 +62,13 @@ def filter_wire(kind, value):
     elif kind == "getfd":
         rows = [(0x20, 0, 0, 0), (0x15, 0, 3, 72), (0x20, 0, 0, 24),
                 (0x15, 0, 1, 1), fault, allow]
-    elif kind.startswith("getfd-at-"):
-        # Real close=EINTR retains proc fd 4, directory fd 5 and pidfd 6.
-        # This independently distinguishes File and OwnedFd from DirStream.
-        target = int(kind.removeprefix("getfd-at-"))
-        require(target in (4, 5, 6), "Unexpected held descriptor guard target")
+    elif kind in ("getfd-file", "getfd-directory", "getfd-pidfd"):
+        # Real close=EINTR retains the descriptors opened by the original.
+        # Target their roles from the sole inherited executable FD, then check
+        # the actual descriptor table. Parent descriptor occupancy can vary.
+        require(targets is not None and set(targets) == {"file", "directory", "pidfd"},
+                "Missing actual inherited-descriptor plan")
+        target = targets[kind.removeprefix("getfd-")]
         rows = [(0x20, 0, 0, 0), (0x15, 6, 0, 3), (0x15, 0, 6, 72),
                 (0x20, 0, 0, 24), (0x15, 0, 4, 1), (0x20, 0, 0, 16),
                 (0x15, 0, 2, target), fault, (6, 0, 0, 0x50000 | errno.EINTR), allow]
@@ -135,25 +138,50 @@ def read_exact(fd, count):
     return bytes(output)
 
 
+def descriptor_targets(executable_fd):
+    require(executable_fd >= 3, "Qualification requires three actual standard descriptors")
+    occupied = {0, 1, 2, executable_fd}
+    targets = {}
+    for role in ("file", "directory", "pidfd"):
+        target = next(fd for fd in range(3, 7) if fd not in occupied)
+        targets[role] = target
+        occupied.add(target)
+    return targets
+
+
+def require_guard_ownership(row):
+    for observer in ("native_idle", "original_idle"):
+        links, targets = row[observer]["fd_links"], row[observer]["descriptor_targets"]
+        require(links[str(targets["file"])].endswith("/stat")
+                and links[str(targets["directory"])].endswith("/task")
+                and links[str(targets["pidfd"])] == "anon_inode:[pidfd]",
+                "Guard-target descriptors do not match real File/DirStream/pidfd ownership")
+
+
 class Process:
     def __init__(self, raw, label, directory, *, native, qualification, fault):
         self.raw, self.label, self.directory = raw, label, directory
         self.native = native
+        self.libc_profile = current_profile() if not native else None
+        self.loaded_libc = None
         self.sent, self.received = bytearray(), bytearray()
         self.observations = []
         fd = sealed_executable(raw, label)
+        self.executable_fd = fd
+        self.descriptor_targets = descriptor_targets(fd)
+        self.filter = filter_wire(*fault, targets=self.descriptor_targets) if fault else b""
         args = [f"/proc/self/fd/{fd}"]
         if not native:
             fault_path = "-"
             if fault:
                 fault_path = str(directory / "filter.bin")
-                Path(fault_path).write_bytes(fault)
+                Path(fault_path).write_bytes(self.filter)
             args += ["qualification" if qualification else "normal", fault_path]
         try:
             self.process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                             stderr=subprocess.PIPE, pass_fds=(fd,), env={"PATH": ""},
                                             start_new_session=True,
-                                            preexec_fn=own_filter(fault) if native and fault else None)
+                                            preexec_fn=own_filter(self.filter) if native and fault else None)
         finally:
             os.close(fd)
         self.started = time.monotonic_ns()
@@ -162,6 +190,8 @@ class Process:
         self.send(command)
         raw = read_exact(self.process.stdout.fileno(), 128 if self.native else 64)
         self.received.extend(raw)
+        if self.libc_profile is not None and self.loaded_libc is None:
+            self.loaded_libc = require_process(self.process.pid, self.libc_profile)
         return raw
 
     def send(self, command):
@@ -195,7 +225,8 @@ class Process:
                     "Native owner did not retain exactly one bounded private mapping")
         return {"blocked_syscall": text.strip(), "stack_pointer": int(fields[-2], 16),
                 "instruction_pointer": int(fields[-1], 16), "fd_links": links,
-                "owned_descriptors_still_open": owned, "private_mapping": mapping}
+                "owned_descriptors_still_open": owned, "private_mapping": mapping,
+                "descriptor_targets": self.descriptor_targets, "inherited_executable_fd": self.executable_fd}
 
     def finish(self, *, failed=False):
         if failed and self.process.poll() is None:
@@ -218,6 +249,8 @@ class Process:
         (self.directory / (self.label + ".stdout")).write_bytes(self.received)
         (self.directory / (self.label + ".stderr")).write_bytes(errors)
         proof = {"pid": self.process.pid, "artifact_sha256": digest(self.raw),
+                 "loaded_libc": self.loaded_libc, "descriptor_targets": self.descriptor_targets,
+                 "inherited_executable_fd": self.executable_fd, "filter_sha256": digest(self.filter),
                  "stdin_sha256": digest(self.sent), "stdout_sha256": digest(self.received),
                  "stderr_sha256": digest(errors), "stderr_bytes": len(errors),
                  "extra_stdout_bytes": len(extra),
@@ -234,25 +267,30 @@ class Qualification:
         self.images = {name: path.read_bytes() for name, path in paths.items()}
         reference, self.original_build = compile_original(output)
         self.original = reference.read_bytes()
+        require(self.original_build["libc_profile"] == self.build["libc_profile"],
+                "Original and native install selected different libc profiles")
 
     def history(self, name, commands, *, qualification=False, fault=None, expected_failure=None,
                 terminal_command=None, terminal_exit=101,
                 terminal_diagnostic=b"unexpected error during closedir"):
         directory = self.output / name
         directory.mkdir()
-        filter_raw = filter_wire(*fault) if fault else b""
         native_image = self.images["install-qualification" if qualification else "worker-install"]
         native = Process(native_image, "native", directory, native=True,
-                         qualification=qualification, fault=filter_raw)
+                         qualification=qualification, fault=fault)
+        filter_raw = native.filter
         original = None
         rows = []
         complete = False
         denied_close = fault[1] if fault and fault[0] == "close" else None
-        if fault and fault[0].startswith("getfd-at-"):
+        if fault and fault[0] in ("getfd-file", "getfd-directory", "getfd-pidfd"):
             denied_close = errno.EINTR
         try:
             original = Process(self.original, "original", directory, native=False,
-                               qualification=qualification, fault=filter_raw)
+                               qualification=qualification, fault=fault)
+            require(native.filter == original.filter
+                    and native.descriptor_targets == original.descriptor_targets,
+                    "Native/original inherited-descriptor plans or fault bytes differ")
             for ordinal, command in enumerate(commands, 1):
                 actual = native.request(command)
                 expected = original.request(command)
@@ -275,10 +313,10 @@ class Qualification:
                     denied_close = {6: errno.EIO, 7: errno.EBADF, 8: errno.EINTR}[command]
                 if fault and fault[0] == "task-stat-and-close":
                     require(record["failed"] == 1 and record["stage"] == 5
-                            and record["detail"] == errno.EIO
+                            and record["detail"] == self.build["libc_profile"]["failed_construction_detail"]
                             and record["proc_close"] == record["task_close"] == -errno.EIO
                             and record["pidfd_close"] == -4096,
-                            "Failed opendir cleanup did not preserve original final errno precedence")
+                            "Failed opendir cleanup differs from the selected exact libc errno contract")
                     require(len(native_idle["owned_descriptors_still_open"]) == 2 * ordinal
                             and len(original_idle["owned_descriptors_still_open"]) == 2 * ordinal,
                             "Failed-construction close errors were not observed separately")
@@ -398,8 +436,9 @@ class Qualification:
         for name, kind, error, stage in faults:
             self.history(name, [1, 1], fault=(kind, error), expected_failure=(1, stage, error))
         self.history("close-denied-eintr", [1, 1], fault=("close", errno.EINTR), expected_failure=(0, 8, 0))
-        self.history("failed-opendir-close-eio-overrides-stat-eacces", [1, 1],
-                     fault=("task-stat-and-close", errno.EACCES), expected_failure=(1, 5, errno.EIO))
+        self.history("failed-opendir-stat-eacces-and-close-eio", [1, 1],
+                     fault=("task-stat-and-close", errno.EACCES),
+                     expected_failure=(1, 5, self.build["libc_profile"]["failed_construction_detail"]))
         for label, value, command in (("eio", errno.EIO, 6), ("ebadf", errno.EBADF, 7)):
             self.history("directory-drop-" + label, [], fault=("close", value), terminal_command=1)
             self.history("published-prefix-before-directory-drop-" + label, [1, 1, 1, command],
@@ -418,16 +457,30 @@ class Qualification:
             self.history("published-prefix-before-getfd-" + label, [1, 1, 1, command, 1, 1],
                          qualification=True)
         rows = self.history("directory-does-not-use-ownedfd-getfd", [1],
-                            fault=("getfd-at-5", errno.EBADF), expected_failure=(0, 8, 0))
-        for observer in ("native_idle", "original_idle"):
-            links = rows[0][observer]["fd_links"]
-            require(links["4"].endswith("/stat") and links["5"].endswith("/task")
-                    and links["6"] == "anon_inode:[pidfd]",
-                    "Guard-target descriptors do not match real File/DirStream/pidfd ownership")
-        for label, kind in (("file", "getfd-at-4"), ("pidfd", "getfd-at-6"),
+                            fault=("getfd-directory", errno.EBADF), expected_failure=(0, 8, 0))
+        require_guard_ownership(rows[0])
+        for label, kind in (("file", "getfd-file"), ("pidfd", "getfd-pidfd"),
                             ("proc-read-error", "proc-read-and-getfd")):
             self.history(label + "-ownedfd-getfd-ebadf", [], fault=(kind, errno.EBADF),
                          terminal_command=1, terminal_exit=-6, terminal_diagnostic=io_safety)
+        held = []
+        try:
+            for _ in range(4):
+                held.append(os.open(os.devnull, os.O_RDONLY | os.O_CLOEXEC))
+            rows = self.history("parent-descriptors-directory-guard", [1],
+                                fault=("getfd-directory", errno.EBADF), expected_failure=(0, 8, 0))
+            require_guard_ownership(rows[0])
+            expected_targets = rows[0]["native_idle"]["descriptor_targets"]
+            for label in ("file", "pidfd"):
+                self.history("parent-descriptors-" + label + "-guard", [],
+                             fault=("getfd-" + label, errno.EBADF), terminal_command=1,
+                             terminal_exit=-6, terminal_diagnostic=io_safety)
+                for observer in ("native", "original"):
+                    require(self.histories[-1][observer]["descriptor_targets"] == expected_targets,
+                            "Parent-descriptor regression changed its measured ownership plan")
+        finally:
+            for fd in held:
+                os.close(fd)
         for command in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 255):
             self.protocol("protocol-" + str(command), bytes([command]))
         self.protocol("no-runtime-qualification-option", b"\x01", arguments=("--qualification",))
@@ -445,6 +498,7 @@ def qualify(output):
     try:
         session = Qualification(output)
         session.execute()
+        require_current(session.build["libc_profile"])
         require(all(not path.is_symlink() and digest(path.read_bytes()) == value for path, value in inputs.items()),
                 "Install source changed during qualification")
         require(all(digest(Path(path).read_bytes()) == value

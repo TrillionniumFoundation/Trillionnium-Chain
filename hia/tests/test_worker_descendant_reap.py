@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from hia.platform.worker_descendant_reap import build as native_build, original
 from hia.platform.worker_descendant_reap.contract import (
-    BORROWED_ENTRY, BORROWED_RELEASE, FILE_GUARD, IMAGE_SHA256, digest,
+    BORROWED_ENTRY, BORROWED_RELEASE, FILE_GUARD, IMAGE_SHA256_BY_PROFILE, image_sha256, digest, validate_image,
 )
 from hia.platform.worker_descendant_reap.qualify import prepared_image, qualify
 
@@ -85,7 +85,8 @@ class WorkerDescendantReapTests(unittest.TestCase):
         self.assertEqual(rows["retained-prefix"]["exit_code"], 64)
         self.assertEqual(rows["retained-prefix"]["stdout_bytes"], 128)
         self.assertEqual(rows["repeated"]["stdout_bytes"], 16*128)
-        self.assertEqual(self.proof["build"]["artifact"]["sha256"], IMAGE_SHA256)
+        self.assertEqual(self.proof["build"]["artifact"]["sha256"],
+                         image_sha256(self.proof["libc_profile"]["profile"]))
         self.assertEqual(self.proof["build"]["emitter_atomic_refusals"], 9)
         self.assertFalse(self.proof["build"]["runtime_host_language"])
         self.assertFalse(self.proof["build"]["runtime_accepts_proc_bytes_or_child_list"])
@@ -96,6 +97,8 @@ class WorkerDescendantReapTests(unittest.TestCase):
         image, proof = prepared_image(self.native)
         target = self.directory / "mutated"
         target.mkdir()
+        for name in IMAGE_SHA256_BY_PROFILE:
+            (target / (name + ".elf")).write_bytes((self.native / (name + ".elf")).read_bytes())
         for offset in (0, 24, 176, BORROWED_ENTRY, BORROWED_RELEASE, FILE_GUARD, 16384, 65536, len(image)-1):
             with self.subTest(offset=offset):
                 changed = bytearray(image)
@@ -130,6 +133,38 @@ class WorkerDescendantReapTests(unittest.TestCase):
                 native_build.reference(target)
         for name, value in self.proof["source_inputs"].items():
             self.assertEqual(digest((original.ROOT / name).read_bytes()), value, name)
+
+    def test_exact_libc_profile_and_cross_profile_substitution_are_refused(self):
+        selected = self.proof["libc_profile"]
+        self.assertEqual(self.proof["build"]["libc_profile"], selected)
+        self.assertEqual(self.proof["build"]["snapshot"]["libc_profile"], selected)
+        self.assertEqual(self.proof["original"]["libc_profile"], selected)
+        self.assertEqual(set(self.proof["build"]["profile_images"]), set(IMAGE_SHA256_BY_PROFILE))
+        for name, expected in IMAGE_SHA256_BY_PROFILE.items():
+            image = (self.native / (name + ".elf")).read_bytes()
+            self.assertEqual(digest(image), expected)
+            validate_image(image, profile=name)
+            other = next(key for key in IMAGE_SHA256_BY_PROFILE if key != name)
+            with self.assertRaisesRegex(ValueError, "Reviewed complete descendant reaper image differs"):
+                validate_image(image, profile=other)
+        with self.assertRaisesRegex(ValueError, "Unknown descendant reaper libc profile"):
+            validate_image(image, profile="unreviewed")
+        target = self.directory / "profile-substitution"
+        target.mkdir()
+        for name in IMAGE_SHA256_BY_PROFILE:
+            (target / (name + ".elf")).write_bytes((self.native / (name + ".elf")).read_bytes())
+        image, proof = prepared_image(self.native)
+        (target / "worker-descendant-reap.elf").write_bytes(image)
+        changed = copy.deepcopy(proof)
+        changed["libc_profile"]["profile"] = next(key for key in IMAGE_SHA256_BY_PROFILE if key != selected["profile"])
+        (target / "build.json").write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, "Transferred reaper libc profile differs"):
+            prepared_image(target)
+        changed = copy.deepcopy(proof)
+        changed["profile_images"] = {}
+        (target / "build.json").write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, "Transferred reaper profile image roster differs"):
+            prepared_image(target)
 
 
 if __name__ == "__main__":

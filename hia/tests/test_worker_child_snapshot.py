@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from hia.platform.worker_child_snapshot import build as native_build, original
 from hia.platform.worker_child_snapshot.contract import (
-    BORROWED_ENTRY, BORROWED_RELEASE, SCAN_ENTRY, REQUIRED_NATIVE_INPUTS,
+    BORROWED_ENTRY, BORROWED_RELEASE, SCAN_ENTRY, REQUIRED_NATIVE_INPUTS, validate_image,
 )
 from hia.platform.worker_child_snapshot.qualify import prepared_image, qualify
 
@@ -58,6 +58,20 @@ class WorkerChildSnapshotTests(unittest.TestCase):
         self.assertEqual(rows["expired-getdents-5"]["frames"][0]["native"]["native"]["outcome"], 2)
         self.assertEqual(rows["expired-getdents-2"]["frames"][0]["native"]["native"]["outcome"], 0)
         self.assertEqual(rows["expired-directory-open-13"]["frames"][0]["native"]["native"]["detail"], 13)
+        selected_libc = proof["build"]["libc_profile"]
+        self.assertEqual(selected_libc, proof["original_build"]["libc_profile"])
+        self.assertEqual(rows["normal-stat-and-close-13"]["original"]["loaded_libc"], selected_libc)
+        expected_detail = selected_libc["failed_construction_detail"]
+        construction = rows["normal-stat-and-close-13"]["frames"]
+        self.assertEqual(len(construction), 2)
+        for frame in construction:
+            native = frame["native"]["native"]
+            reference = frame["original"]["original"]
+            self.assertEqual((native["outcome"], native["stage"], native["detail"]), (1, 1, expected_detail))
+            self.assertEqual((reference["outcome"], reference["detail"]), (1, expected_detail))
+            self.assertEqual(native["directory_close"], -5)
+            self.assertEqual((native["children"], native["changed_tasks"]), ([], False))
+            self.assertEqual(native["deadline"], reference["deadline"])
 
     def test_real_tasks_children_rescan_and_owned_result_lifetimes(self):
         rows = {row["name"]: row for row in self.proof["observations"]}
@@ -112,6 +126,17 @@ class WorkerChildSnapshotTests(unittest.TestCase):
                 (directory / "build.json").write_text(json.dumps(changed))
                 with self.assertRaisesRegex(ValueError, "Transferred snapshot call contract differs"):
                     prepared_image(directory)
+        selected = proof["libc_profile"]["profile"]
+        opposite = "construction-errno" if selected == "cleanup-errno" else "cleanup-errno"
+        other_image = (self.native / (opposite + ".elf")).read_bytes()
+        validate_image(other_image, profile=opposite)
+        with self.assertRaisesRegex(ValueError, "Reviewed actual snapshot image differs"):
+            validate_image(other_image, profile=selected)
+        changed = copy.deepcopy(proof)
+        changed["libc_profile"]["profile"] = opposite
+        (directory / "build.json").write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, "Directory-construction libc identity changed"):
+            prepared_image(directory)
         for name in sorted(REQUIRED_NATIVE_INPUTS):
             with self.subTest(name=name):
                 changed = copy.deepcopy(proof)

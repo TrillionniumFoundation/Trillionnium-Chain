@@ -95,7 +95,8 @@ BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
 POOL_BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_pool_compiler.sh"
 ORIGINAL_RUST_INSTALL_HELPER = "scripts/ci/install_original_linux_rust_1_95.sh"
 ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node'}
-ORIGINAL_RUST_SELECT_JOBS = {"native-components-general-worker"}
+ORIGINAL_RUST_SELECT_JOBS = {"native-components-general-worker",
+                             "native-components-general-release-sqlite"}
 BOOTSTRAP = re.compile(
     r"(?ms)^ {10}python3(?: -B)? - \"\$RUNNER_TEMP/hia-bootstrap/bootstrap\.json\" \"\$GITHUB_ENV\" <<'PY'\n(?P<body>.*?)^ {10}PY$"
 )
@@ -323,8 +324,8 @@ class BootstrapGuards(unittest.TestCase):
                             calls.append(ast.literal_eval(argument))
                 self.assertEqual(calls, [["bash", "scripts/project-preflight.sh", "--audit"]])
 
-    def _assert_worker_original_rust_selection(self, text):
-        body = self._workflow_jobs(text)["native-components-general-worker"]
+    def _assert_original_rust_selection(self, text, job):
+        body = self._workflow_jobs(text)[job]
         title = "      - name: Select the exact original Rust compiler binaries\n"
         self.assertEqual(body.count(title), 1)
         start = body.index(title)
@@ -332,28 +333,31 @@ class BootstrapGuards(unittest.TestCase):
         step = body[start:end]
         self.assertEqual(step, title + f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
         self.assertLess(body.index("run: source " + BOOTSTRAP_HELPER), start)
-        for original in (
+        originals = [
             "run: source " + ORIGINAL_RUST_PREP,
             "run: bash " + LOCKED_RUST_FETCH,
-            "qualify.py --require-rust-oracle --shard general-worker",
-            "run: bash scripts/ci/qualify_original_worker_display_cli.sh",
-        ):
+            "qualify.py --require-rust-oracle --shard " + job.removeprefix("native-components-"),
+        ]
+        if job == "native-components-general-worker":
+            originals.append("run: bash scripts/ci/qualify_original_worker_display_cli.sh")
+        for original in originals:
             self.assertLess(end, body.index(original))
         return body, step
 
-    def test_worker_requires_exact_rust_selection_before_original_oracles(self):
-        body, step = self._assert_worker_original_rust_selection(self.workflow_text)
-        without = body.replace(step, "", 1)
-        late_marker = "      - name: Verify candidate sources remained unchanged\n"
-        for label, changed in (
-            ("missing", without),
-            ("late", without.replace(late_marker, step + late_marker, 1)),
-            ("optional", body.replace(step, step.replace("        run:", "        if: false\n        run:"), 1)),
-            ("shim-selection", body.replace(step, step.replace(ORIGINAL_RUST_INSTALL_HELPER,
-                                                               "scripts/ci/build_original_rust_component_policies.sh"), 1)),
-        ):
-            with self.subTest(change=label), self.assertRaises(AssertionError):
-                self._assert_worker_original_rust_selection(self.workflow_text.replace(body, changed, 1))
+    def test_component_jobs_require_exact_rust_selection_before_original_oracles(self):
+        for job in sorted(ORIGINAL_RUST_SELECT_JOBS):
+            body, step = self._assert_original_rust_selection(self.workflow_text, job)
+            without = body.replace(step, "", 1)
+            late_marker = "      - name: Verify candidate sources remained unchanged\n"
+            for label, changed in (
+                ("missing", without),
+                ("late", without.replace(late_marker, step + late_marker, 1)),
+                ("optional", body.replace(step, step.replace("        run:", "        if: false\n        run:"), 1)),
+                ("shim-selection", body.replace(step, step.replace(ORIGINAL_RUST_INSTALL_HELPER,
+                                                                   "scripts/ci/build_original_rust_component_policies.sh"), 1)),
+            ):
+                with self.subTest(job=job, change=label), self.assertRaises(AssertionError):
+                    self._assert_original_rust_selection(self.workflow_text.replace(body, changed, 1), job)
 
     def test_exact_rust_helper_selects_real_binaries_before_rustup_shims(self):
         # Fixture executables exercise the actual shell helper's PATH and
