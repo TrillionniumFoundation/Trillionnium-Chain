@@ -1,0 +1,102 @@
+name: PoN honest online single case
+
+on:
+  push:
+    branches: [fix/chain-honest-online-ci-20261212]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pon-honest-online-one-case-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  honest-online:
+    if: >-
+      github.repository == 'TrillionniumFoundation/Trillionnium-Chain' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/fix/chain-honest-online-ci-20261212'
+    runs-on: ubuntu-24.04
+    # Keep the existing hosted Rust-lane ceiling. The original fixture retains
+    # its 12-second mining / 32-second service windows and native timeout=None.
+    timeout-minutes: 180
+    env:
+      CI: "true"
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      RUST_TEST_THREADS: "1"
+      CARGO_TERM_COLOR: never
+      PYTHONDONTWRITEBYTECODE: "1"
+      TRNM_EXPECTED_SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - name: Reserve this actual candidate's observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pon-honest-online-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$out"
+          printf 'OUT=%s\n' "$out" >> "$GITHUB_ENV"
+          printf 'TRNM_CI_RECEIPT_DIR=%s\n' "$out" >> "$GITHUB_ENV"
+          printf 'CARGO_HOME=%s/cargo-honest-online\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/target-honest-online\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf '%s\n' "$TRNM_EXPECTED_SOURCE_SHA" > "$out/expected-candidate.txt"
+          printf '%s\n' 'One original honest mining/fresh-follower case. No throughput, WAN, independent-operator, PQ, model-efficacy or activation qualification.' > "$out/SCOPE.txt"
+
+      - name: Checkout the complete actual candidate without retained credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the original boundary and actual tracked source
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/project-preflight.sh --audit 2>&1 | tee "$OUT/preflight.log"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$TRNM_CI_RECEIPT_DIR/source.json" > "$OUT/source-before.log" 2>&1
+
+      - name: Prepare the original compiler and locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy 2>&1 | tee "$OUT/toolchain-install.log"
+          rustc +1.95.0 -Vv > "$OUT/rustc-version.txt"
+          cargo +1.95.0 -Vv > "$OUT/cargo-version.txt"
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml --target x86_64-unknown-linux-gnu 2>&1 | tee "$OUT/dependency-fetch.log"
+
+      - name: Run exactly the original honest online case through its Host adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Cargo supplies the current test ELF and CLI to current_elf_host.
+          # The original adapter owns the root lease, fixed parent, supervision
+          # and cleanup. No manual Host, child marker, PID or limit is supplied.
+          cargo +1.95.0 test --offline --locked --manifest-path trillionnium/Cargo.toml \
+            -p trnm-pon-node --test mining_service_budget \
+            mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain \
+            -- --exact --nocapture --test-threads=1 2>&1 | tee "$OUT/cargo-test.log"
+          python3 scripts/ci/check_required_native_test.py "$OUT/cargo-test.log" \
+            --test mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain \
+            > "$OUT/cargo-named-execution.json"
+          python3 scripts/ci/check_required_native_test.py \
+            "$TRNM_CI_RECEIPT_DIR/public-fixtures/mining_service_budget/mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain/native.log" \
+            --test mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain \
+            > "$OUT/native-named-execution.json"
+
+      - name: Always verify the actual candidate source after the attempt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$OUT/source-after.json" > "$OUT/source-after.log" 2>&1
+
+      - name: Retain original source, Host, process and failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pon-honest-online-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pon-honest-online-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 7
