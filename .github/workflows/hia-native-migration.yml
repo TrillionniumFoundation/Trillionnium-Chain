@@ -1814,6 +1814,8 @@ jobs:
             formal
       - name: Bind exact source and finite migration scope
         run: source scripts/ci/bind_native_component_source.sh
+      - name: Install the explicitly selected original Rust compiler
+        run: source scripts/ci/install_original_linux_rust_1_95.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Compile the original Rust reference policies

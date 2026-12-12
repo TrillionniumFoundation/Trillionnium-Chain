@@ -93,7 +93,7 @@ COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4e
 BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
 POOL_BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_pool_compiler.sh"
 ORIGINAL_RUST_INSTALL_HELPER = "scripts/ci/install_original_linux_rust_1_95.sh"
-ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node'}
+ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node', 'native-components-general-worker'}
 BOOTSTRAP = re.compile(
     r"(?ms)^ {10}python3(?: -B)? - \"\$RUNNER_TEMP/hia-bootstrap/bootstrap\.json\" \"\$GITHUB_ENV\" <<'PY'\n(?P<body>.*?)^ {10}PY$"
 )
@@ -295,6 +295,34 @@ class BootstrapGuards(unittest.TestCase):
         self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_INSTALL_HELPER), len(ORIGINAL_RUST_INSTALL_JOBS))
         subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_INSTALL_HELPER)], check=True, timeout=8)
 
+
+    def _assert_worker_original_toolchain(self, text):
+        body = self._workflow_jobs(text)["native-components-general-worker"]
+        step = ("      - name: Install the explicitly selected original Rust compiler\n"
+                f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
+        self.assertEqual(body.count(step), 1)
+        self.assertNotIn("continue-on-error:", body)
+        self.assertLess(body.index("run: source " + SOURCE_BIND_HELPER), body.index(step))
+        for successor in (BOOTSTRAP_HELPER, ORIGINAL_RUST_PREP, LOCKED_RUST_FETCH,
+                          "qualify.py --require-rust-oracle --shard general-worker"):
+            self.assertLess(body.index(step), body.index(successor))
+        return body, step
+
+    def test_worker_selects_real_original_tools_before_outside_checkout_references(self):
+        self._assert_worker_original_toolchain(self.workflow_text)
+
+    def test_missing_late_or_optional_worker_toolchain_selection_is_refused(self):
+        body, step = self._assert_worker_original_toolchain(self.workflow_text)
+        without = body.replace(step, "", 1)
+        marker = "      - name: Compare ordinary Worker CLI command previews against the frozen original\n"
+        variants = (without,
+                    without.replace(marker, step + marker, 1),
+                    body.replace(step, step.replace("        run:", "        if: false\n        run:"), 1),
+                    body.replace(step, step.replace("        run:", "        continue-on-error: true\n        run:"), 1))
+        for changed in variants:
+            with self.subTest(change_sha256=hashlib.sha256(changed.encode()).hexdigest()), \
+                    self.assertRaises(AssertionError):
+                self._assert_worker_original_toolchain(self.workflow_text.replace(body, changed, 1))
 
     def _assert_relay_locked_fetch(self, text):
         body = self._workflow_jobs(text)["native-components-crypto-types"]

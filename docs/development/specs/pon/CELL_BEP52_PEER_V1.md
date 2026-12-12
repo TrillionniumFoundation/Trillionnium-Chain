@@ -2,7 +2,10 @@
 
 Status: bounded native network component for the existing PN5 candidate. This
 adds an explicit TCP transfer path to [the offline BEP52 binding](CELL_BEP52_BINDING_V1.md).
-An explicit one-hop, read-only UDP DHT query can return bounded candidate hints.
+An explicit one-hop, read-only UDP DHT query and a separately selected bounded
+iterative IPv4 lookup can return candidate hints. The current source also has
+separate storage-chunk and complete-release V2 profiles, described below; V1's
+16 KiB-only binding and original limits remain unchanged.
 Production, public discovery, independent custody, WAN SLA and ordinary Hepta
 execution remain `HOLD_NO_GO`.
 
@@ -76,7 +79,7 @@ envelope in [BEP10](https://www.bittorrent.org/beps/bep_0010.html), and
 | Cancellation | Caller cancellation is latched at observation and checked throughout socket and cache phases |
 | Local storage | Existing CAS quota, verified reads, deadline-aware writes and complete payload verification |
 
-The profile has one `cell.bin`, 16 KiB pieces, at most 16,384 leaves and at most
+The V1 profile has one `cell.bin`, 16 KiB pieces, at most 16,384 leaves and at most
 256 MiB of raw payload. A single short piece is valid. BEP9 transfers the info
 dictionary only: external piece layers are not part of that exchange. The
 downloader already has all independently pinned TCM1 chunk hashes and verifies
@@ -96,6 +99,50 @@ connection. It does not implement tit-for-tat, general torrent layouts, uTP,
 trackers, peer exchange, encryption, hybrid SHA-1 torrents, automatic endpoint
 discovery or an always-running swarm owner. Requests are sequential; there is
 no unbounded upload queue. Unsolicited piece/hash responses are refused.
+
+## Separate storage-chunk and complete-release V2 profiles
+
+The [storage binding V2](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs)
+keeps BEP52's 16 KiB hash leaves separate from the original TCM1 storage chunks,
+which can be as large as 4 MiB. Its piece roots are built from actual leaf bytes;
+the SHA-256 of a complete larger storage chunk is never substituted for a
+BEP52 Merkle subtree root. The mapping, full infohash and TCM1 remain
+independently pinned. A received leaf is staged within its original chunk;
+only a completely verified original chunk can enter the cache.
+
+`fetch_cell_bep52_storage_v2` and `CellBep52StorageSeedV2` provide the corresponding
+explicit transfer and source entry points. Their current requests are sequential.
+The TCM1 schema admits at most 64 GiB per manifest and the mapping admits at
+most 16,384 original chunks. These representation limits are not a promise
+that a particular session can transfer that size: its admitted bytes, messages,
+connections, readback budget and original deadline still constrain the operation.
+
+The [complete-release V2 owner](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs)
+adds a distinct `CellBep52ReleasePlanV2` and `CellBep52ReleaseSessionV2` over the
+complete declared TCV1 model/environment union. The plan requires exact canonical
+membership and one owner-pinned commitment over the version and every mapping.
+
+| Explicit profile | Source-enforced boundary |
+| --- | --- |
+| V1 pinned peer | Original 256 MiB payload and eight combined TCP/UDP attempts |
+| Storage binding V2 | 16 KiB transport leaves, original TCM1 chunks up to 4 MiB, bounded mapping and complete original-chunk verification |
+| Complete-release V2 | At most 16 GiB of declared payload and 4,096 original chunks across all members |
+| Complete-release V2 transport | At most 1,024 connections, 8,500,000 combined message attempts, and 32 GiB + 64 MiB in each wire-byte allowance |
+| Complete-release V2 final readback | At most eight admitted full readback attempts, with cumulative byte/chunk charges retained after failures |
+
+These are separately selected ceilings. The V2 constructor does not increase
+the public V1 constructor's limits. Member calls, retries and final readback
+retain one cancellation latch, refusal history, absolute deadline and cumulative
+reservation. Complete readback rechecks the actual original chunks and ordered
+payload bytes; a plan, mapping or completed transfer alone confers no storage
+funding, independent custody, model selection or execution authority.
+
+The source includes [release-owner controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs)
+for a nine-member real TCP transfer, retained readback charges, exact membership,
+V1/V2 limit separation and cancellation/deadline preservation. Their presence
+does not supply a new execution receipt or qualify 16 GiB performance. Larger
+complete versions require a separately reviewed profile and capacity, recovery
+and actual-use evidence; increasing an integer limit is insufficient.
 
 ## One original reservation
 
@@ -182,10 +229,43 @@ infohash is the caller's original lookup context; BEP5 itself queries only its
 the independent TCM1 pins. A DHT result supplies no provider signature, release
 selection, current permission or independence evidence.
 
-This is a bounded query seam, not an iterative public DHT implementation.
+This one-hop query does not itself follow the returned node hints.
 Returned candidates can only be used after the enclosing owner independently
 applies its endpoint/export policy. The authenticated Cell discovery directory
 and its durable identity/sequence history are not populated from these hints.
+
+## Opt-in bounded iterative IPv4 lookup
+
+The separate
+[`lookup_cell_bep52_dht_peers` entry point](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs)
+can follow admitted BEP5 `nodes` hints under the same read-only protocol and
+session. It queries caller-supplied bootstraps first, then orders admitted
+advertisements by XOR distance to the truncated infohash. It deduplicates
+endpoints and node identifiers and correlates each followed node's reply with
+the advertised identifier. These checks establish correlation, not identity.
+
+The caller supplies one to eight distinct bootstraps and one to eight fresh,
+nonzero, unpredictable transaction identifiers. The original session's combined
+TCP/UDP attempt cap remains eight, including earlier operations. A lookup can
+therefore leave fewer attempts for later payload acquisition. No hop renews
+the original byte, message, request-time or overall-deadline reservation.
+It retains at most eight bootstrap plus 64 advertised node endpoints, and
+returns at most 32 peer hints with an explicit stop reason.
+
+`CellBep52DhtEndpointPolicyV1` selects either a conservative public IPv4 unicast
+scope or an exact allowlist of one to 64 IPv4 endpoints, including ports.
+Received advertisements cannot extend that allowlist. IPv6 and mixed-family
+lookup are outside this wire profile. Every queried endpoint sees the truncated
+content identifier and requires the enclosing owner's disclosure policy.
+
+This implemented query client sends no `announce_peer`, persists no routing
+table, answers no inbound DHT requests, and automatically dials no returned
+TCP peer. It does not establish a continuously available public swarm or
+independent bootstrap operators. The
+[lookup controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup/tests.rs)
+cover an admitted second hop, distance ordering, cycle suppression, endpoint
+scope and preservation of the original reservation. New execution and WAN
+qualification require their own exact-source evidence.
 
 ## Verification and retained limits
 
@@ -221,4 +301,6 @@ The next network qualification needs independently operated peers, third-party
 client captures, the original resource/service contracts, failures in the
 denominator and current owner/export admission. Public discovery remains an
 explicit open gate: the one-hop UDP query does not establish a routing network,
-independent operators or resistance to DHT eclipse/Sybil attacks.
+independent operators or resistance to DHT eclipse/Sybil attacks. The bounded
+iterative entry point and complete-release V2 owner add component mechanisms;
+they do not close those operational gates.

@@ -2,6 +2,7 @@
 from pathlib import Path
 import copy
 import hashlib
+import importlib
 import json
 import os
 import shutil
@@ -9,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from hia.platform.qualification_preflight import COMMAND, require_audit
 from hia.tools.toolchain import build_native
@@ -293,6 +295,55 @@ class QualificationImageTests(unittest.TestCase):
                 require_audit(out)
             refusals.append({"name": name, "status": "REFUSED", "error": str(error.exception)})
         (self.output / "audit-preflight-refusals.json").write_text(json.dumps(refusals, indent=2) + "\n")
+
+
+class WorkerPreflightTests(unittest.TestCase):
+    def test_worker_callers_bind_audit_receipts_before_native_build_and_on_readback(self):
+        class BeforeNativeBuild(Exception):
+            pass
+
+        legacy_schemas = {
+            "ack_decode": "trnm.complete-ack-record-qualification.v1",
+            "ack_encode": "trnm.complete-ack-record-encode-qualification.v1",
+            "ingress_decode": "trnm.complete-ingress-record-qualification.v1",
+            "log_encode": "trnm.complete-worker-log-record-encode-qualification.v1",
+            "submission_decode": "trnm.complete-submission-record-qualification.v1",
+        }
+        for suffix, legacy_schema in legacy_schemas.items():
+            with self.subTest(module=suffix), tempfile.TemporaryDirectory(prefix="worker-audit-call-") as tmp:
+                qualifier = importlib.import_module("hia.platform.worker_journal_" + suffix + ".qualify")
+                self.assertIn(ROOT / "hia/platform/qualification_preflight.py", qualifier.source_paths())
+                out = Path(tmp) / "qualification"
+                # Execute the actual retained project preflight. Stop before
+                # source capture or either native/original build; this checks
+                # the harness boundary, never a Worker qualification outcome.
+                with mock.patch.object(qualifier, "sources", side_effect=BeforeNativeBuild):
+                    with self.assertRaises(BeforeNativeBuild):
+                        qualifier.qualify(out)
+                command = json.loads((out / "preflight.command.json").read_text())
+                receipt = json.loads((out / "preflight.receipt.json").read_text())
+                self.assertEqual(command, receipt)
+                self.assertEqual(command["argv"], COMMAND)
+                self.assertEqual(command["timeout_seconds"], 30)
+                self.assertEqual(require_audit(out, prefix="preflight.")["status"], "PASS")
+                # A deliberately absent native proof makes the success path
+                # stop immediately after the real preflight readback checks.
+                (out / "qualification.json").write_text("{}")
+                with self.assertRaisesRegex(KeyError, "schema"):
+                    qualifier.verify(out)
+                (out / "qualification.json").write_text(json.dumps({"schema": legacy_schema}))
+                with self.assertRaisesRegex(ValueError, "qualification source/(?:operation/)?scope differs"):
+                    qualifier.verify(out)
+                (out / "qualification.json").write_text("{}")
+                changed = copy.deepcopy(command)
+                changed["argv"] = COMMAND[:2]
+                (out / "preflight.command.json").write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "command and receipt differ"):
+                    qualifier.verify(out)
+                (out / "preflight.command.json").write_text(json.dumps(command))
+                (out / "preflight.stdout.raw").write_text('{"result":"PASS"}\n')
+                with self.assertRaisesRegex(ValueError, "raw stream binding differs"):
+                    qualifier.verify(out)
 
 
 if __name__ == "__main__":
