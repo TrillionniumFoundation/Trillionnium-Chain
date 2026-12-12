@@ -28,7 +28,16 @@ SOURCE = ROOT / "hia/src/worker_agent/journal_ingress_encode.hepta"
 ORIGINAL = ROOT / "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
 ORIGINAL_SHA = "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
 MAIN_SHA = "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
-LOCK_SHA = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+LOCK_SHA = "3de92e6457a227f016af38f6141873c8da314477a74df9c99945e40a5cebc949"
+REFERENCE_SCHEMA = "trnm.worker-ingress-encode-original-current.v1"
+PROJECT_NAME = "trnm-worker-ingress-encode-original"
+ORIGINAL_MANIFEST = (
+    '[package]\nname="' + PROJECT_NAME + '"\nversion="0.0.0"\nedition="2021"\n'
+    '[workspace]\n[dependencies]\nanyhow="=1.0.103"\n'
+    'serde={version="=1.0.230",features=["derive","alloc"]}\nserde_json="=1.0.157"\n')
+CURRENT_READERS = (Path(__file__).resolve(), ROOT / "hia/tests/original_locked_graph.py",
+                   ROOT / "hia/tools/ml_dsa_original.py", ORIGINAL,
+                   ORIGINAL.with_name("main.rs"), ROOT / "rust-toolchain.toml")
 MAGIC = b"WJINGE01"
 MAX_BYTES, MAX_RECORDS = 64 << 20, 100_000
 MALFORMED, SHORT, RECORDS, BYTES, WORKSPACE = (0xffffffff, 0xfffffffe, 0xfffffffd, 0xfffffffc, 0xfffffffb)
@@ -114,18 +123,18 @@ def original_source():
 def compile_original(directory):
     from hia.tests.original_locked_graph import project_original_lock
     from hia.tools.ml_dsa_original import check_environment
+    from hia.tools import current_rust_reference
+    from hia.platform.worker_journal_next_task import dependency_profile
     guard = check_environment(ROOT, os.environ)
+    reference = current_rust_reference.capture(ROOT, readers=CURRENT_READERS)
     project = directory / "original"
     (project / "src").mkdir(parents=True)
     driver, declarations = original_source()
     (project / "src/main.rs").write_bytes(driver)
-    name = "trnm-worker-ingress-encode-original"
-    manifest = ('[package]\nname="' + name + '"\nversion="0.0.0"\nedition="2021"\n'
-                '[workspace]\n[dependencies]\nanyhow="=1.0.103"\n'
-                'serde={version="=1.0.229",features=["derive","alloc"]}\nserde_json="=1.0.149"\n')
-    (project / "Cargo.toml").write_text(manifest)
+    name = PROJECT_NAME
+    (project / "Cargo.toml").write_text(ORIGINAL_MANIFEST)
     lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA, name,
-                                 ("anyhow 1.0.103", "serde 1.0.229", "serde_json 1.0.149"))
+                                 ("anyhow 1.0.103", "serde 1.0.230", "serde_json 1.0.157"))
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
     if tools["rustc"].parent != tools["cargo"].parent:
@@ -141,7 +150,7 @@ def compile_original(directory):
         ("metadata", [tools["cargo"], "metadata", "--offline", "--locked", "--format-version=1",
                       "--manifest-path", project / "Cargo.toml"]),
         ("build", [tools["cargo"], "build", "--offline", "--locked", "--release",
-                   "--manifest-path", project / "Cargo.toml"]),
+                   "--message-format=json-render-diagnostics", "--manifest-path", project / "Cargo.toml"]),
     ):
         start = time.monotonic()
         result = subprocess.run(argv, capture_output=True, timeout=60)
@@ -168,12 +177,17 @@ def compile_original(directory):
             for row in data["packages"]:
                 if row["source"] != original_packages[(row["name"], row["version"])].get("source"):
                     raise AssertionError("Original package source differs")
+    json_artifact = dependency_profile.serde_json_artifact(
+        [json.loads(line) for line in (directory / "original-build.stdout.raw").read_text().splitlines() if line])
     artifact = project / "target/release" / name
     if not artifact.read_bytes().startswith(b"\x7fELF\x02\x01"):
         raise AssertionError("Original observer is not ELF64")
     if original_source() != (driver, declarations):
         raise AssertionError("Original source changed during compilation")
-    receipt = {"status": "PASS", "original_journal_sha256": ORIGINAL_SHA,
+    receipt = {"schema": REFERENCE_SCHEMA, "current_rust_reference": reference,
+               "serde_json_artifact": json_artifact,
+               "manifest": {"bytes": len(ORIGINAL_MANIFEST.encode()), "sha256": sha(ORIGINAL_MANIFEST.encode())},
+               "status": "PASS", "original_journal_sha256": ORIGINAL_SHA,
                "original_main_sha256": MAIN_SHA, "original_declarations": declarations,
                "driver_sha256": sha(driver), "full_lock_sha256": LOCK_SHA,
                "projected_lock_sha256": sha(lock), "tools": tool_inputs, "commands": commands,
@@ -181,7 +195,111 @@ def compile_original(directory):
                "artifact": {"bytes": artifact.stat().st_size, "sha256": sha(artifact.read_bytes())},
                "original_encode_and_types_unchanged": True, "whole_worker_replaced": False}
     (directory / "original-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    verify_original_current(directory)
     return artifact
+
+
+
+def verify_original_current(directory, receipt=None):
+    from hia.tools import current_rust_reference
+    from hia.platform.worker_journal_next_task import dependency_profile
+    from hia.tests.original_locked_graph import project_original_lock
+    if receipt is None:
+        receipt = json.loads((directory / "original-receipt.json").read_text())
+    if receipt.get("schema") != REFERENCE_SCHEMA or receipt.get("status") != "PASS":
+        raise ValueError("Current ingress encoder reference namespace/status required")
+    reference = current_rust_reference.require_record(
+        receipt.get("current_rust_reference"), ROOT, readers=CURRENT_READERS)
+    project = directory / "original"
+    name = PROJECT_NAME
+    driver, declarations = original_source()
+    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA, name,
+                                 ("anyhow 1.0.103", "serde 1.0.230", "serde_json 1.0.157"))
+    if (receipt.get("manifest") != {"bytes": len(ORIGINAL_MANIFEST.encode()), "sha256": sha(ORIGINAL_MANIFEST.encode())}
+            or (project / "Cargo.toml").read_bytes() != ORIGINAL_MANIFEST.encode()
+            or receipt.get("original_journal_sha256") != ORIGINAL_SHA
+            or receipt.get("original_main_sha256") != MAIN_SHA
+            or receipt.get("original_declarations") != declarations
+            or receipt.get("driver_sha256") != sha(driver)
+            or (project / "src/main.rs").read_bytes() != driver
+            or receipt.get("full_lock_sha256") != LOCK_SHA
+            or receipt.get("projected_lock_sha256") != sha(lock)
+            or (project / "Cargo.lock").read_bytes() != lock):
+        raise ValueError("Current ingress encoder source or projected lock differs")
+    tools = receipt.get("tools", {})
+    if set(tools) != {"rustc", "cargo"}:
+        raise ValueError("Current ingress encoder exact tool identities required")
+    if Path(tools["rustc"]["path"]).parent != Path(tools["cargo"]["path"]).parent:
+        raise ValueError("Current ingress encoder tool families differ")
+    versions = (directory / "original-rustc-version.raw").read_bytes()
+    if not versions.startswith(b"rustc 1.95.0 ") or b"host: x86_64-unknown-linux-gnu\n" not in versions:
+        raise ValueError("Current ingress encoder Rust version differs")
+    for row in tools.values():
+        path = Path(row["path"])
+        if path.stat().st_size != row["bytes"] or sha(path.read_bytes()) != row["sha256"]:
+            raise ValueError("Current ingress encoder tool bytes differ")
+    expected_commands = [
+        [tools["cargo"]["path"], "metadata", "--offline", "--locked", "--format-version=1",
+         "--manifest-path", str(project / "Cargo.toml")],
+        [tools["cargo"]["path"], "build", "--offline", "--locked", "--release",
+         "--message-format=json-render-diagnostics", "--manifest-path", str(project / "Cargo.toml")],
+    ]
+    if len(receipt.get("commands", [])) != 2:
+        raise ValueError("Current ingress encoder retained commands required")
+    for label, row, argv in zip(("metadata", "build"), receipt["commands"], expected_commands, strict=True):
+        if row.get("argv") != argv or type(row.get("exit_code")) is not int or row["exit_code"] != 0:
+            raise ValueError("Current ingress encoder retained command differs")
+        for stream in ("stdout", "stderr"):
+            if sha((directory / ("original-" + label + "." + stream + ".raw")).read_bytes()) != row.get(stream + "_sha256"):
+                raise ValueError("Current ingress encoder retained command bytes differ")
+    data = json.loads((directory / "original-metadata.stdout.raw").read_bytes())
+    packages = {row["id"]: row for row in data["packages"]}
+    features = {packages[row["id"]]["name"]: row["features"] for row in data["resolve"]["nodes"]}
+    locked = {(row["name"], row["version"]): row for row in tomllib.loads(lock.decode())["package"]}
+    if (features.get("serde_json") != ["default", "std"]
+            or features.get("serde") != ["alloc", "default", "derive", "serde_derive", "std"]
+            or receipt.get("features") != features
+            or set(locked) != {(row["name"], row["version"]) for row in data["packages"]}
+            or any(row["source"] != locked[(row["name"], row["version"])].get("source")
+                   for row in data["packages"])):
+        raise ValueError("Current ingress encoder complete metadata graph/features differ")
+    artifact = project / "target/release" / name
+    if receipt.get("artifact") != {"bytes": artifact.stat().st_size, "sha256": sha(artifact.read_bytes())}:
+        raise ValueError("Current ingress encoder artifact differs")
+    actual = dependency_profile.serde_json_artifact(
+        [json.loads(line) for line in (directory / "original-build.stdout.raw").read_text().splitlines() if line])
+    if receipt.get("serde_json_artifact") != actual:
+        raise ValueError("Current ingress encoder compiled dependency differs")
+    return {"schema": "trnm.worker-ingress-encode-original-readback.v1",
+            "status": "CURRENT_REFERENCE_INPUTS_VERIFIED",
+            "source_set_sha256": reference["source_set_sha256"], "semantic_qualification": False}
+
+
+def current_reference_controls(directory):
+    receipt = json.loads((directory / "original-receipt.json").read_text())
+    observed = verify_original_current(directory)
+    controls = []
+    for label in ("legacy-unversioned", "historical-dependency-profile",
+                  "boolean-exit-code", "changed-manifest-identity"):
+        altered = copy.deepcopy(receipt)
+        if label == "legacy-unversioned":
+            altered.pop("schema")
+        elif label == "historical-dependency-profile":
+            altered["current_rust_reference"]["lock_profile"]["id"] = "serde-1.0.229-serde_json-1.0.149"
+        elif label == "boolean-exit-code":
+            altered["commands"][1]["exit_code"] = False
+        else:
+            altered["manifest"]["sha256"] = "0" * 64
+        try:
+            verify_original_current(directory, altered)
+        except ValueError:
+            controls.append(label)
+        else:
+            raise AssertionError("Historical ingress encoder reference was admitted: " + label)
+    if verify_original_current(directory) != observed:
+        raise AssertionError("Ingress encoder reference changed during offline controls")
+    (directory / "original-readback.json").write_text(
+        json.dumps({**observed, "rejected_profiles": controls}, indent=2) + "\n")
 
 
 def large_native_worker():
@@ -252,6 +370,7 @@ class WorkerJournalIngressEncode(unittest.TestCase):
     def tearDownClass(cls):
         if hasattr(cls, "observations"):
             (cls.directory / "observations.json").write_text(json.dumps(cls.observations, indent=2) + "\n")
+            current_reference_controls(cls.directory)
 
     def oracle(self, inputs, *, label=None):
         frames = struct.pack("<Q", len(inputs)) + b"".join(struct.pack("<Q", len(raw)) + raw for raw in inputs)
