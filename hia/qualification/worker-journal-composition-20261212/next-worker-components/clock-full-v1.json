@@ -1,0 +1,97 @@
+{
+  "schema": "trnm.worker-clock-remote-readback.v1",
+  "host": "ai395",
+  "job_id": "1a269a7743f-10ced-de97",
+  "base": "5c728b939f59e69740d66ee77dd88b34c034e56b",
+  "selected_methods": 6,
+  "prior_worker_quiescent_before_execution": true,
+  "source_overlay": {
+    "base": "5c728b939f59e69740d66ee77dd88b34c034e56b",
+    "files": {
+      "hia/platform/worker_clock/README.md": {
+        "bytes": 2515,
+        "sha256": "9c686c4092c9298ee7e17893216259a6bc88f4c3b5b9ece2bb350ae4b23ecdd3"
+      },
+      "hia/platform/worker_clock/adapter_linux_x64.S": {
+        "bytes": 1315,
+        "sha256": "06b427128f928dbe11c28e55dac8aaafda0f1d6405bb81561444e5aae6922560"
+      },
+      "hia/platform/worker_clock/authoring/generate_emitter.py": {
+        "bytes": 3923,
+        "sha256": "f66d61cf17c73c50e9139d90dc13ffebf76b9d0ec5f2a6619087e7e6813f6c50"
+      },
+      "hia/platform/worker_clock/build.py": {
+        "bytes": 7698,
+        "sha256": "5c3efb47e04d177780c6794434064c430cda41964dce65c2c016a0c588843205"
+      },
+      "hia/platform/worker_clock/elf_profile.py": {
+        "bytes": 11468,
+        "sha256": "f76c4a728af4c4c7157694053b07af938dcc73c874b8ba68b5843c9b533bc8b1"
+      },
+      "hia/platform/worker_clock/emitter.hepta": {
+        "bytes": 29859,
+        "sha256": "39b8d3e22f92978761080a8ea6adc812967427570749314c1ca1cc476bcca28a"
+      },
+      "hia/platform/worker_clock/owned.map": {
+        "bytes": 50,
+        "sha256": "8177bfeb15699829f014449110b8e70e3e5db13994f4583b674e4f116010613b"
+      },
+      "hia/platform/worker_clock/qualification/caller.c": {
+        "bytes": 1093,
+        "sha256": "ffecf9b4449b5eb2c387bf654e7456747fe91fc0d2cc9f4c1b538340f855a5ad"
+      },
+      "hia/platform/worker_clock/qualification/clock_fixture.c": {
+        "bytes": 1250,
+        "sha256": "829a0a0e02d32555905e190584fdd4de443cc87d3228023fcf65da504ae0422b"
+      },
+      "hia/platform/worker_clock/qualification/original.rs": {
+        "bytes": 1168,
+        "sha256": "621e9e540e72f9b7a62abfc46af5ccc974d68579f2fc9de0959c62a8f629fba4"
+      },
+      "hia/platform/worker_clock/worker_clock.h": {
+        "bytes": 977,
+        "sha256": "d0d5c2f6343ea13bef8fce3d427e73f621872f000ad92c4acae3cdc8c0dc0ca7"
+      },
+      "hia/src/worker_agent/clock_millis.hepta": {
+        "bytes": 9449,
+        "sha256": "a5204defbf9afb01103e3f2912d177d3895a6ef0ac6b8e5f4f4f168a3396e168"
+      },
+      "hia/src/worker_agent/clock_millis.md": {
+        "bytes": 1907,
+        "sha256": "5cfae79ec84f5c77d4a5634dec12b657bf6da388f21c7ffcd30ac5fe2248f67e"
+      },
+      "hia/tests/test_worker_clock.py": {
+        "bytes": 14011,
+        "sha256": "b747b44533e40759c3b02f0e835272af2b026dc8b374613842fff08dac36f2c6"
+      },
+      "hia/tools/generate_worker_clock_millis.py": {
+        "bytes": 3596,
+        "sha256": "a1607161feb67fe9e6fd720549978978eaa646fa67d07a481b657a2a0daa655e"
+      }
+    },
+    "local_native_selected": 5,
+    "local_native_passed": 5,
+    "local_unittest_seconds": 36.897,
+    "full_original_comparison": "pending actual Rust1.95 sixth method"
+  },
+  "source_records": [
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/worker-clock-full-v1/receipt.json",
+      "bytes": 468,
+      "sha256": "d2cc33a5c04ccaea2e66154564c7f453bc4f2d88763c77b9dc123042b593e9ee",
+      "text": "{\n  \"base\": \"5c728b939f59e69740d66ee77dd88b34c034e56b\",\n  \"error\": null,\n  \"exit_code\": 0,\n  \"overlay_files\": 15,\n  \"overlay_manifest_sha256\": \"274c90dce0e1ca3f338f2de5cf1d79e77b3e7c1d8062c7ca2b79886d893591a5\",\n  \"production_activation\": false,\n  \"qualification_only_clock_observer\": true,\n  \"schema\": \"trnm.worker-clock-full-suite.v1\",\n  \"seconds\": 20.045651043299586,\n  \"selected_methods\": 6,\n  \"source_count\": 4845,\n  \"source_unchanged\": true,\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/worker-clock-full-v1/unittest.stderr",
+      "bytes": 1119,
+      "sha256": "874e5980e99d62b8359326e2b65e3b226370d95f65ce2c026d29783b049a0fa2",
+      "text": "test_exact_elf_profile_and_genuine_instruction_binding (hia.tests.test_worker_clock.WorkerClock.test_exact_elf_profile_and_genuine_instruction_binding) ... ok\ntest_full_signed_seconds_exact_u128_milliseconds_on_both_backends (hia.tests.test_worker_clock.WorkerClock.test_full_signed_seconds_exact_u128_milliseconds_on_both_backends) ... ok\ntest_ordinary_c_and_cpp_callers_clock_order_errno_and_real_time (hia.tests.test_worker_clock.WorkerClock.test_ordinary_c_and_cpp_callers_clock_order_errno_and_real_time) ... ok\ntest_original_source_guard_and_no_unreviewed_import (hia.tests.test_worker_clock.WorkerClock.test_original_source_guard_and_no_unreviewed_import) ... ok\ntest_private_frames_capacity_precedence_and_preservation (hia.tests.test_worker_clock.WorkerClock.test_private_frames_capacity_precedence_and_preservation) ... ok\ntest_unchanged_original_now_ms_with_actual_pinned_rust_and_clock_abi (hia.tests.test_worker_clock.WorkerClock.test_unchanged_original_now_ms_with_actual_pinned_rust_and_clock_abi) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 19.925s\n\nOK\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/worker-clock-full-v1-evidence/source-comparison.json",
+      "bytes": 121,
+      "sha256": "57d37488e5175cc9b01d8aae91cc129e1ea237fceaaa0fb5cb8b7442ae5387f1",
+      "text": "{\n  \"scope\": \"source identity only; unittest outcome is independent\",\n  \"source_count\": 27,\n  \"source_unchanged\": true\n}\n"
+    }
+  ]
+}

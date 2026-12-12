@@ -1079,6 +1079,7 @@ class ComponentPartitions(unittest.TestCase):
             '          TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot\n'
             '          HIA_WORKER_COMMITMENT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-commitment\n'
             '          HIA_WORKER_AUTOMATIC_REPLAY_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-replay\n'
+            '          HIA_WORKER_CLOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-clock\n'
             '          TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )

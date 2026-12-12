@@ -1,0 +1,19 @@
+{
+  "status": "AUTHORING_FAILURE_RETAINED",
+  "files": {
+    "generate_worker_clock_millis.py": {
+      "bytes": 3596,
+      "sha256": "64f84107bb609d9060e8f06db544417e6f8b87fb5dcb009f7d099f12fc095435"
+    },
+    "clock_millis.hepta": {
+      "bytes": 9449,
+      "sha256": "95df907ccdcf6ee8a1bad6f344cddba1da1caef482571054d9b8f82676b232a5"
+    },
+    "observation.json": {
+      "bytes": 285,
+      "sha256": "d1c5ff982b18c2c27a204fcf5ea5e0498e520af5ecb14e053d1efbed02a2f309"
+    }
+  },
+  "archive_sha256": "8e2375a37e7bdf44245371f9b754b515fce9bfe68cc9076b26ffb68c98d10bbf",
+  "reason": "Unsupported int.or before native calls; corrected to language bit operations, full six-method evidence remains separate"
+}

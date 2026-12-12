@@ -6298,6 +6298,16 @@
       "tests": [
         "hia/tests/test_worker_automatic_submission_replay.py"
       ]
+    },
+    {
+      "id": "worker-agent/clock-millis",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA complete u128 milliseconds from normalized signed-seconds and nanoseconds, retaining pre-epoch zero, full positive range, truncation and atomic malformed-frame refusal. Real clock acquisition is separately qualified; original Rust clock failure panics and private native errno refusal does not establish panic/unwind equivalence.",
+      "source": "hia/src/worker_agent/clock_millis.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_clock.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -9969,6 +9979,25 @@
         "hia/platform/worker_journal_log_append/original.py",
         "hia/platform/worker_journal_log_append/rust_reference.rs",
         "hia/tests/test_worker_journal_log_append.py"
+      ]
+    },
+    {
+      "id": "platform/worker-clock",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual GNU/Linux x86-64 CLOCK_REALTIME acquisition followed by separately compiled genuine HIA u128 conversion. Exact platform ELF imports, ordinary C11/C++17 clients, actual clock ABI observations, original Rust 1.95 now_ms, live time and failure recovery qualified. Explicit errno failure is not original panic/unwind equivalence; integrating callers and other targets remain separate.",
+      "sources": [
+        "hia/platform/worker_clock/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_clock/authoring/generate_emitter.py",
+        "hia/platform/worker_clock/build.py",
+        "hia/platform/worker_clock/elf_profile.py",
+        "hia/platform/worker_clock/qualification/caller.c",
+        "hia/platform/worker_clock/qualification/clock_fixture.c",
+        "hia/platform/worker_clock/qualification/original.rs",
+        "hia/platform/worker_clock/worker_clock.h",
+        "hia/tests/test_worker_clock.py"
       ]
     }
   ],

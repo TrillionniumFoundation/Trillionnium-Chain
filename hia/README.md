@@ -1,5 +1,22 @@
 # HIA native implementation
 
+## Real clock and complete u128 conversion, 2026-12-12
+
+The [native clock owner](platform/worker_clock/README.md) acquires actual GNU/Linux
+CLOCK_REALTIME once and delegates the complete conversion to genuine HIA. Its
+six-method full suite passed actual Rust 1.95 comparisons, both native backends,
+C11/C++17 callers, live time and actual ABI fault/recovery observations in
+20.046 seconds, with 4845 source inputs unchanged. Original clock failure panics;
+the private explicit errno refusal does not qualify panic/unwind equivalence.
+
+The complete 5c728b9 Worker campaign reached the unchanged 1200-second deadline.
+Snapshot parsing and log append capacity initialization hit their original
+60-second case limits. All failed and unstarted observations remain retained;
+this isolated clock PASS does not reclassify that complete campaign.
+
+Inventory: 556 kernels, 181 foundations, 976 HIA sources; all 26 original packages
+remain, no retirement is accepted and all nine global gates stay open.
+
 ## Complete private automatic replay, 2026-12-12
 
 The genuine HIA [automatic replay component](src/worker_agent/automatic_submission_replay.md)

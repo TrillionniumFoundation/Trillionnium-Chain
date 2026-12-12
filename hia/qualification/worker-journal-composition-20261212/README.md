@@ -196,3 +196,63 @@ The integrated replay wiring also passed the four existing discovery, workflow,
 platform-source and report-input controls in 1.695 seconds, with all 4831
 qualification inputs unchanged. [That control receipt](next-worker-components/automatic-replay-controls-v1.json)
 is a worktree integration result, separate from the complete committed Worker run.
+
+### Real clock and complete epoch conversion
+
+The [clock owner](../../platform/worker_clock/README.md) calls the actual GNU/Linux
+clock ABI once, then executes separately compiled genuine HIA for full u128
+milliseconds. All six methods [passed](next-worker-components/clock-full-v1.json)
+in 19.925 seconds unittest / 20.046 seconds process. The before/after interval
+binds 4845 sources and the exact fifteen-file overlay, including the unchanged
+original Rust 1.95 now_ms body, actual compiled standard library, four ordinary
+C11/C++17 callers, both HIA backends, live time, errno failures and recovery.
+The [frozen manifest](next-worker-components/clock-frozen-v1.json) predates the
+remote sixth-method execution; its pending label remains a historical fact.
+
+The original panics if acquiring the clock fails. Native explicit nonzero errno
+is an error boundary and never a successful zero-time fallback; panic/unwind
+parity remains unqualified. The original ELF rules remain unchanged except for
+the platform's two explicitly reviewed imports; genuine HIA keeps its original
+profile. Full integrating owners and cross-target acceptance remain separate.
+
+### Published exact-source gates and the retained Worker timeout
+
+Both [71e0de9 exact gates](committed-71e0/exact-quality-v1.json) and
+[5c728b9 exact gates](committed-5c728/exact-quality-v1.json) passed thirteen
+commands: complete tracked source before/after, repository links, formatting,
+locked default/all-feature Cargo graphs, strict whole-workspace all-target
+all-feature Clippy, all 393 retained Worker tests, all 43 negative source
+controls and the exact push boundary. These are separate scoped gates.
+
+The complete [5c728b9 Worker campaign](committed-5c728/worker-timeout-v1.json)
+failed at its unchanged 1200-second outer deadline. Exactly 247 methods in
+83 modules were selected. Of 226 methods with finished records, 225 recorded
+PASS and one snapshot method recorded an error. Six log-append methods never
+started after setup failure, one audit method was interrupted without a final
+module receipt, and fourteen were never requested. Sixty-eight modules wrote
+receipts; only sixty-seven had been validated by the parent at termination.
+One of the 225 PASS records is in that unvalidated module. There is no final
+qualification report, complete parent success or successful outer receipt.
+
+Snapshot's first full 64 MiB native read timed out at 60.098 seconds, while its
+later paired invocation completed in 57.641 seconds. The log-append setup's
+67,108,865-byte encoded-record / 100,000-row history case timed out at 60.083
+seconds; its unchanged original completed in 7.036 seconds. These are actual
+performance failures. All 4831 source inputs remained unchanged after timeout.
+Subsequent diagnostic or isolated passes do not overwrite these outcomes.
+The scheduler still uses at most two child processes, all original cases and
+the existing child limits. Shared HIA parser/encoder work proceeds separately.
+
+The clock integration passed the four existing discovery, workflow, platform-source
+and report-input controls in 1.170 seconds, with 4846 qualification inputs
+unchanged. [This control receipt](next-worker-components/clock-controls-v1.json)
+is separate from the isolated six-method runtime suite and complete Worker gate.
+Normal administrator fast-forward publications of
+[71e0de9](committed-71e0/publication-v1.json) and
+[5c728b9](committed-5c728/publication-v1.json) retain exact remote readback.
+
+The first clock authoring attempt used an unsupported integer opcode and failed
+before native calls. Its complete failed source and observation are retained in
+[the exact archive](next-worker-components/clock-authoring-failure-v1.tar.xz) with
+[byte identities](next-worker-components/clock-authoring-failure-v1.tar.json).
+The qualified source uses the language's actual bit operations.
