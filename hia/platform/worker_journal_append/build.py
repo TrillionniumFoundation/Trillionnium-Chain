@@ -50,6 +50,8 @@ def sources():
         "hia/platform/worker_journal_file/original.py",
         "hia/platform/worker_journal_next_task/original.py",
         "hia/tests/original_locked_graph.py", "hia/tools/ml_dsa_original.py",
+        "hia/platform/worker_journal_next_task/dependency_profile.py",
+        "hia/tools/current_rust_reference.py", "tests/fuzz/Cargo.lock",
         "rust-toolchain.toml",
     })
     if (REPOSITORY / "hia/tests/test_worker_journal_append.py").exists():

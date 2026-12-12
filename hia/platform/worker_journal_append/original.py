@@ -1,5 +1,6 @@
 """Compile complete original append/helper bodies under the retained worker graph."""
 from pathlib import Path
+import json
 import os
 import re
 import shutil
@@ -7,6 +8,7 @@ from hia.platform.worker_journal_file.original import execute, identity, require
 from hia.platform.worker_journal_next_task.original import (
     MANIFEST, projected_lock, check_metadata, FEATURES, ORIGINAL_SHA256, LOCK_SHA256)
 from hia.tools.ml_dsa_original import check_environment
+from hia.platform.worker_journal_next_task import dependency_profile as current_graph
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -39,6 +41,7 @@ def compile_original(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     guard = check_environment(ROOT, os.environ)
+    current_profile = current_graph.require_current_locks(ROOT)
     driver, journal, declarations = fixture_source()
     (directory / "reference.rs").write_bytes(driver)
     (directory / "worker_journal.rs").write_bytes(journal)
@@ -78,6 +81,9 @@ def compile_original(directory):
     dependency_command, _, _ = execute(command, directory, "cargo-build", timeout=60, env=environment)
     require(dependency_command["exit_code"] == 0 and not dependency_command["timed_out"]
             and (dependency / "Cargo.lock").read_bytes() == lock, "Exact locked library build failed")
+    artifact_events = [json.loads(line) for line in (directory / "cargo-build.stdout.raw").read_bytes().splitlines()
+                       if line.startswith(b"{")]
+    serde_artifact = current_graph.serde_json_artifact(artifact_events)
     libraries = directory / "dependency-target/debug/deps"
     externs = []
     for name in ("anyhow", "rustix", "serde", "serde_json"):
@@ -95,7 +101,12 @@ def compile_original(directory):
     for name, path in tools.items():
         require(identity(path) == {key: tool_inputs[name][key] for key in ("bytes", "sha256")},
                 "Pinned Rust build tool changed")
+    require(current_graph.require_current_locks(ROOT) == current_profile,
+            "Current append dependency profile changed")
     proof = {
+        "schema": "trnm.original-worker-journal-append.v2",
+        "dependency_profile": current_profile, "manifest": identity(dependency / "Cargo.toml"),
+        "serde_json_artifact": serde_artifact,
         "status": "PASS", "source_sha256": ORIGINAL_SHA256,
         "driver_sha256": digest(driver), "projected_module_sha256": digest(journal),
         "declarations_sha256": declarations, "original_operation_bodies_unchanged": True,

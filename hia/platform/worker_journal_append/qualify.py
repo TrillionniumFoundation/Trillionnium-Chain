@@ -8,7 +8,7 @@ import time
 from hia.platform.build import new_output
 from hia.platform.worker_journal_append import contract, fixtures, observe
 from hia.platform.worker_journal_append.build import REPOSITORY, build, save, sources
-from hia.platform.worker_journal_append.original import compile_original
+from hia.platform.worker_journal_append.original import compile_original, current_graph
 
 def qualify(output):
     out = new_output(Path(output))
@@ -70,7 +70,8 @@ def qualify(output):
         contract.require(before == after == build_proof["source_inputs"],
                          "Qualification source changed or build used another source set")
         proof = {
-            "schema": "trnm.worker-journal-append-qualification.v1",
+            "schema": "trnm.worker-journal-append-qualification.v2",
+            "dependency_profile": current_graph.profile(),
             "status": "PASS", "seconds": time.monotonic()-started,
             "source_inputs": before, "source_after": after,
             "transactions": transaction_rows, "transaction_pairs": len(transaction_rows),

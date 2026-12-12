@@ -7,7 +7,7 @@ import os
 import re
 from hia.platform.worker_journal_append import contract, fixtures, observe
 from hia.platform.worker_journal_append.build import identity, inspect_linked, sources
-from hia.platform.worker_journal_append.original import DECLARATIONS, ORIGINAL_SHA256, LOCK_SHA256
+from hia.platform.worker_journal_append.original import DECLARATIONS, ORIGINAL_SHA256, LOCK_SHA256, MANIFEST, projected_lock, current_graph
 from hia.platform.worker_journal_next_task.original import check_metadata
 from hia.platform.elf_object_storage import verify_retained
 
@@ -25,7 +25,8 @@ def raw_identity(raw):
     return {"bytes": len(raw), "sha256": contract.digest(raw)}
 
 def summary_shape(proof):
-    require(proof["schema"] == "trnm.worker-journal-append-qualification.v1"
+    require(proof["schema"] == "trnm.worker-journal-append-qualification.v2"
+            and proof.get("dependency_profile") == current_graph.profile()
             and proof["status"] == "PASS", "missing successful qualification")
     require(proof["transaction_pairs"] == 60
             and proof["ordinary_protocol_pairs"] == 38
@@ -172,9 +173,11 @@ def native_build(directory, source_inputs):
             "native build scope expanded")
     return build
 
-def original_build(directory, source_root):
-    proof = load(directory / "original-build.json")
-    require(proof["status"] == "PASS" and proof["original_operation_bodies_unchanged"] is True,
+def original_build(directory, source_root, *, override=None):
+    proof = load(directory / "original-build.json") if override is None else override
+    require(proof.get("schema") == "trnm.original-worker-journal-append.v2"
+            and proof.get("dependency_profile") == current_graph.require_current_locks(source_root) == current_graph.profile()
+            and proof["status"] == "PASS" and proof["original_operation_bodies_unchanged"] is True,
             "original build failed or edited original operation")
     source = (source_root / "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs").read_bytes()
     require(contract.digest(source) == proof["source_sha256"] == ORIGINAL_SHA256,
@@ -202,11 +205,20 @@ def original_build(directory, source_root):
             == proof["full_lock_sha256"] == LOCK_SHA256
             and contract.digest((directory / "dependencies/Cargo.lock").read_bytes())
             == proof["projected_lock_sha256"], "locked original dependency inputs differ")
+    require((directory / "dependencies/Cargo.toml").read_bytes() == MANIFEST.encode()
+            and proof["manifest"] == identity(directory / "dependencies/Cargo.toml")
+            and (directory / "dependencies/Cargo.lock").read_bytes() == projected_lock(),
+            "current original manifest/projected lock differs")
     check_metadata((directory / "cargo-metadata.stdout.raw").read_bytes())
+    artifact_events = [json.loads(line) for line in (directory / "cargo-build.stdout.raw").read_bytes().splitlines()
+                       if line.startswith(b"{")]
+    require(current_graph.serde_json_artifact(artifact_events) == proof["serde_json_artifact"],
+            "actual current serializer artifact differs")
     for stem, label in (("cargo-metadata", "metadata_command"), ("cargo-build", "dependency_command"),
                         ("compile", "compiler_command")):
         row = load(directory / (stem+".command.json"))
-        require(row == proof[label] and row["exit_code"] == 0 and row["timed_out"] is False
+        require(row == proof[label] and type(proof[label]["exit_code"]) is int
+                and type(row["exit_code"]) is int and row["exit_code"] == 0 and row["timed_out"] is False
                 and row["timeout_seconds"] <= 60, "original build command failed")
         for stream in ("stdin", "stdout", "stderr"):
             require(contract.digest((directory / (stem+"."+stream+".raw")).read_bytes())
