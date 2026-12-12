@@ -533,6 +533,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-lifetime-current-source-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-lifetime-current-source-v4.json"
+        )),
+    ),
+    (
         "config/pon/w1-qrom-closure-current-migration-v3.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -544,6 +551,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/w1-qrom-closure-current-migration-v4.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-migration-v5.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-migration-v5.json"
         )),
     ),
     (
@@ -568,6 +582,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-qrom-closure-current-required-tests-v5.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-required-tests-v5.json"
+        )),
+    ),
+    (
         "config/pon/w1-qrom-closure-required-tests-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -582,10 +603,24 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-qrom-current-provider-tests-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-tests-v4.json"
+        )),
+    ),
+    (
         "config/pon/w1-qrom-current-provider-v3.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/w1-qrom-current-provider-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-current-provider-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-v4.json"
         )),
     ),
     (
