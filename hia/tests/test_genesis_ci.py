@@ -66,6 +66,7 @@ class GenesisEvidenceGates(unittest.TestCase):
         return {
             "schema": gate.SCHEMA, "stage": "genesis-semantic", "status": "PASS",
             "lineage": gate.lineage(), "native_controls": 30, "native_processes": 62,
+            "current_rust_reference": gate.reference.capture(gate.ROOT, readers=(Path(gate.__file__).resolve(),)),
             "semantic_cases": 30, "original_rust": "NOT_RUN",
             "whole_node_or_successor_admission": False, "arbitrary_commit": False,
             "physical_power_loss": False, "continuous_hostile_same_uid_safety": False,
@@ -77,6 +78,9 @@ class GenesisEvidenceGates(unittest.TestCase):
         self.okay("same-complete-semantic-predecessor", lambda: gate.check_parent(value, gate.lineage()))
         mutations = {
             "foreign-schema": lambda v: v.update(schema=gate.base.SCHEMA),
+            "missing-current-reference": lambda v: v.pop("current_rust_reference"),
+            "historical-lock-profile": lambda v: v["current_rust_reference"]["lock_profile"].update(id="serde-1.0.229-serde_json-1.0.149"),
+            "different-json-features": lambda v: v["current_rust_reference"].update(serde_json_feature_profiles=[["arbitrary_precision", "default", "std"]]),
             "wrong-stage": lambda v: v.update(stage="genesis-crash"),
             "failed-stage": lambda v: v.update(status="FAIL"),
             "foreign-head": lambda v: v["lineage"].update(git_head="c" * 40),

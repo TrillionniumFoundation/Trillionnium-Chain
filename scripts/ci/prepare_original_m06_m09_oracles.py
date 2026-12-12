@@ -10,13 +10,15 @@ import re
 import subprocess
 import tomllib
 
+from hia.tools import current_rust_reference as reference
+
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 LOCK = ROOT/"trillionnium/Cargo.lock"
 M06 = {
-    "serde_json": ("1.0.149", ("default", "std")),
+    "serde_json": ("1.0.157", ("default", "std")),
     "hex": ("0.4.3", ("alloc", "default", "std")),
-    "serde_core": ("1.0.229", ("result", "std")),
+    "serde_core": ("1.0.230", ("result", "std")),
     "itoa": ("1.0.18", ()),
     "memchr": ("2.8.0", ("alloc", "std")),
     "zmij": ("1.0.21", ()),
@@ -242,6 +244,7 @@ def main():
     out_env=args.github_env.absolute()
     need(output.parent.resolve(strict=True)==output.parent,"expected direct proof parent directory")
     output.mkdir(mode=0o700)
+    current_reference=reference.capture(ROOT, readers=(Path(__file__).resolve(),))
     lock_bytes=regular(LOCK)
     rows=tomllib.loads(lock_bytes.decode())["package"]
     rust=toolchain()
@@ -255,7 +258,9 @@ def main():
                  for line in regular(out_env).splitlines()),"original oracle environment is already assigned")
     updates=f"HIA_M06_ORACLE_PREBUILT={args.general_target.absolute()}\nHIA_M09_SHA2_RLIB={sha2}\n"
     need("\r" not in updates and updates.count("\n")==2,"unsafe environment path")
-    proof={"schema":"trnm.ci.original-m06-m09-oracles.v1","status":"PASS","rustc":rust,
+    reference.require_record(current_reference, ROOT, readers=(Path(__file__).resolve(),))
+    proof={"schema":"trnm.ci.original-m06-m09-oracles.v2","status":"PASS","rustc":rust,
+           "current_rust_reference":current_reference,
            "prep_source_sha256":digest(regular(Path(__file__).resolve())),
            "workspace_lock_sha256":digest(lock_bytes),"general_cargo_events_sha256":digest(events),
            "m06_actual_artifacts":m06,"m06_link_graph":m06_links,"m09":m09}

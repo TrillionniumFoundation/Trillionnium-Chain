@@ -27,9 +27,11 @@ from hia.platform.execution_batch.bundle import admit_complete, validate_bundle
 from hia.platform.execution_batch.physical_evidence import validate_physical
 from hia.platform.execution_batch.lifecycle import validate_report as validate_lifecycle
 
+from hia.tools import current_rust_reference as reference
+
 REPOSITORY = graph.REPOSITORY
-SCHEMA = "trnm.execution-batch-ci.v1"
-ARCHIVE_SCHEMA = "trnm.execution-batch-ci-archive.v1"
+SCHEMA = "trnm.execution-batch-ci.v2"
+ARCHIVE_SCHEMA = "trnm.execution-batch-ci-archive.v2"
 need, same, identity, digest = safe.need, safe.same, safe.identity, graph.digest
 KIND = ("batch", "prefix", "physical", "scoped", "original-batch", "original-prefix")
 SNAPSHOT = "source-capture"
@@ -370,7 +372,7 @@ def actual_serde(directory, report, rows, repository, library_row, target, captu
          "Actual resolved serde features differ")
     lock = tomllib.loads(safe.read(repository, "trillionnium/Cargo.lock").decode())
     locked = [row for row in lock["package"] if row.get("name") == "serde_json"]
-    need(same(locked, [serde["locked_package"]]) and locked[0]["version"] == "1.0.149" and
+    need(same(locked, [serde["locked_package"]]) and locked[0]["version"] == "1.0.157" and
          locked[0]["source"] == package["source"] and
          package["source"].startswith("registry+"),
          "Actual registry source differs from locked original")
@@ -413,7 +415,7 @@ def check_captured_registry(capture_dir, serde):
         for member in packed:
             parts = relative(member.name).parts
             need(member.isfile() and len(parts) >= 2 and
-                 parts[0] == "serde_json-1.0.149" and
+                 parts[0] == "serde_json-1.0.157" and
                  member.linkname == "" and 0 <= member.size <= 8 << 20,
                  "Unsafe registry archive member")
             name = "/".join(parts[1:])
@@ -588,6 +590,7 @@ def original_result(repository, directory, bundles, profile, capture=False):
 def validate(repository, kind, native=None, original=None, bundles=(), capture=False):
     repository = Path(repository).absolute()
     need(kind in KIND, "Unknown exact batch qualification stage")
+    current_reference = reference.capture(repository, readers=(Path(__file__).resolve(),))
     if kind in ("batch", "prefix"):
         admitted, summary = semantic(repository, Path(native), kind)
         sources, originals = admitted["source_inputs"], admitted["original_sources"]
@@ -611,8 +614,10 @@ def validate(repository, kind, native=None, original=None, bundles=(), capture=F
         admitted, summary = original_result(repository, Path(original), bundles, profile, capture)
         sources, originals = admitted["source_inputs"], admitted["original_sources"]
     graph.check_sources(sources, originals, repository)
+    reference.require_record(current_reference, repository, readers=(Path(__file__).resolve(),))
     return {
         "schema": SCHEMA, "kind": kind, "status": "PASS",
+        "current_rust_reference": current_reference,
         "source_inputs": sources, "source_set_sha256": digest(sources),
         "original_source_set_sha256": digest(originals), "original_source_files": len(originals),
         "actual": summary, "complete_node": False, "admission_persistence": False,
@@ -689,7 +694,8 @@ def bind(repository, kind, observations, native=None, original=None, bundles=(),
     source_observations = source_pair(repository, observations, expected)
     result = validate(repository, kind, native, original, bundles, capture=kind.startswith("original-"))
     originals = graph.original_manifest(repository)
-    committed_sources(repository, {**originals, **result["source_inputs"]})
+    committed_sources(repository, {**originals, **result["source_inputs"],
+                                   **result["current_rust_reference"]["source_inputs"]})
     predecessor_receipts = []
     if kind.startswith("original-"):
         profile = kind.removeprefix("original-")
@@ -701,12 +707,13 @@ def bind(repository, kind, observations, native=None, original=None, bundles=(),
             transfer = safe.load(parent, "transfer-receipt.json")
             prior = safe.load(parent, "native-binding.json")
             need(set(transfer) == {"schema", "status", "lineage", "binding", "manifest", "archive"} and
-                 transfer["schema"] == "trnm.execution-batch-ci-transfer.v1" and
+                 transfer["schema"] == "trnm.execution-batch-ci-transfer.v2" and
                  transfer["status"] == "VERIFIED_COMPLETE_REGULAR_BYTES_TRANSFERRED" and
                  same(transfer["lineage"], expected) and
                  same(transfer["binding"], file_identity(parent, "native-binding.json")),
                  "Current original run did not consume a complete same-run predecessor")
-            need(prior["kind"] == profile and same(prior["lineage"], expected) and
+            reference.require_record(prior.get("current_rust_reference"), repository, readers=(Path(__file__).resolve(),))
+            need(prior.get("schema") == SCHEMA and prior["kind"] == profile and same(prior["lineage"], expected) and
                  same(prior["source_inputs"], result["source_inputs"]) and
                  prior["original_source_set_sha256"] == result["original_source_set_sha256"] and
                  Path(bundle).absolute() == parent / "native/bundle",
@@ -846,6 +853,7 @@ def pack(roots, destination, kind, observations, stage_status):
         need(binding.get("schema") == SCHEMA and binding.get("kind") == kind and
              binding.get("status") == "PASS" and
              same(binding.get("lineage"), lineage()), "Successful stage has no actual CI binding")
+        reference.require_record(binding.get("current_rust_reference"), REPOSITORY, readers=(Path(__file__).resolve(),))
     else:
         need(stage_status in ("failure", "cancelled", "skipped", "unknown"),
              "Actual stage conclusion is required")
@@ -1073,10 +1081,11 @@ def unpack(repository, artifact, destination, profile, part):
          same(source_pair(repository, Path(destination) / "observations", expected),
               binding["source_observations"]),
          "Transferred full-source observation differs")
-    committed_sources(repository, {**graph.original_manifest(repository), **actual["source_inputs"]})
+    committed_sources(repository, {**graph.original_manifest(repository), **actual["source_inputs"],
+                                   **actual["current_rust_reference"]["source_inputs"]})
     safe.write_json(Path(destination) / "native-binding.json", binding)
     receipt = {
-        "schema": "trnm.execution-batch-ci-transfer.v1",
+        "schema": "trnm.execution-batch-ci-transfer.v2",
         "status": "VERIFIED_COMPLETE_REGULAR_BYTES_TRANSFERRED",
         "lineage": expected, "binding": file_identity(destination, "native-binding.json"),
         "manifest": file_identity(artifact, "manifest.json"),

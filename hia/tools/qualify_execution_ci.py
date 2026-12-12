@@ -18,11 +18,12 @@ import tarfile
 import traceback
 
 from hia.tools import qualify_foundation_ci as base
+from hia.tools import current_rust_reference as reference
 from hia.tools import qualify_genesis_ci as transfer
 
 ROOT = base.ROOT
-SCHEMA = "trnm.hia.execution-ci-binding.v1"
-PACKAGE = "trnm.hia.execution-ci-evidence.v1"
+SCHEMA = "trnm.hia.execution-ci-binding.v2"
+PACKAGE = "trnm.hia.execution-ci-evidence.v2"
 STAGES = ("execution-state", "prepare-semantic", "prepare-physical", "prepare-original")
 require, read, write_new = base.require, base.read, base.write_new
 identity, object_hash, lineage = base.identity, base.object_hash, base.lineage
@@ -257,7 +258,7 @@ def serde_binding(directory, report, rows, repository, component, *, capture):
     import tomllib
     lock = tomllib.loads(base.regular(repository / "trillionnium/Cargo.lock").read_text())
     locked = [row for row in lock["package"] if row.get("name") == "serde_json"]
-    require(locked == [serde["locked_package"]] and locked[0]["version"] == "1.0.149"
+    require(locked == [serde["locked_package"]] and locked[0]["version"] == "1.0.157"
             and locked[0]["source"] == package["source"],
             "Actual serde package differs from the committed Cargo lock")
     archive = serde["registry_archive"]
@@ -795,6 +796,7 @@ def check_parent(value, expected):
             and value.get("whole_node_or_commit_authority") is False
             and value.get("batch_execution_qualified") is False,
             "Complete same-source/run/attempt preparation predecessor required")
+    reference.require_record(value.get("current_rust_reference"), ROOT, readers=(Path(__file__).resolve(),))
     source = value.get("source_observations")
     require(isinstance(source, dict), "Predecessor full source observations absent")
     for name in ("before", "after"):
@@ -811,8 +813,10 @@ def bind(stage, root):
     require(stage in STAGES, "Unknown execution stage")
     expected = lineage()
     observed = observations(root, stage)
+    current_reference = reference.capture(ROOT, readers=(Path(__file__).resolve(),))
     result = {"schema": SCHEMA, "stage": stage, "status": "PASS", "lineage": expected,
               "whole_node_or_commit_authority": False, "batch_execution_qualified": False,
+              "current_rust_reference": current_reference,
               "source_observations": transfer.source_pair(observed, expected)}
     if stage == "execution-state":
         from hia.platform.execution_state import rust_oracle as oracle
@@ -859,7 +863,8 @@ def bind(stage, root):
         result.update(preparation_original(root / "hia-prepare-original", ROOT, admitted, capture=True,
                                            expected_target=root / "hia-prepare-cargo-target"))
         originals = admitted[4]
-    base.check_committed_sources({**originals, **result["source_inputs"]})
+    base.check_committed_sources({**originals, **result["source_inputs"], **current_reference["source_inputs"]})
+    reference.require_record(current_reference, ROOT, readers=(Path(__file__).resolve(),))
     write_new(observed / "binding.json", result)
     return result
 
@@ -875,6 +880,7 @@ def unpack(root):
             "Preparation download is from another or failed qualification")
     parent = read(download / "native-binding.json")
     check_parent(parent, expected)
+    base.check_committed_sources(parent["current_rust_reference"]["source_inputs"], ROOT)
     require(identity(download / "native-binding.json") == package["binding"]
             and all(parent["source_observations"]["before"].get(key) == before.get(key)
                     for key in ("tested_tree", "tracked_entries")),
@@ -997,6 +1003,7 @@ def pack(stage, root):
             value = read(binding)
             require(value.get("schema") == SCHEMA and value.get("stage") == stage and value.get("status") == "PASS"
                     and value.get("lineage") == record["lineage"], "Qualification binding changed before packaging")
+            reference.require_record(value.get("current_rust_reference"), ROOT, readers=(Path(__file__).resolve(),))
             transfer.source_pair(observed, record["lineage"])
             destination = output / ("native-binding.json" if stage == "prepare-semantic" else "binding.json")
             captured_file(binding, destination, identity(binding))

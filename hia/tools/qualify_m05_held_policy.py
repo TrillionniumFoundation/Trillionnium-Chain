@@ -23,11 +23,12 @@ from hia.platform.mempool_node.rust_oracle import capture_loader_directory
 from hia.platform.mempool_node.safe import same
 from hia.tests.native_support import NativeModule
 from hia.tests.test_m05_local_pool_policy import expected
+from hia.tools import current_rust_reference as reference
 
 ADAPTER = ROOT / "hia/tests/rust_m05_held_policy_reference.rs"
 POLICY = ROOT / "hia/src/mempool/local_pool_policy.hepta"
 MARKER = b"dot-m05-disposable-policy-fixture\n"
-SCHEMA = "trnm.hia.m05-held-policy.local-proof.v2"
+SCHEMA = "trnm.hia.m05-held-policy.local-proof.v3"
 SQLITE_FENCE = "sqlite-3.54.1-normal-native-linux-layout-v4"
 SQLITE_SOURCE = "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
 SETTINGS = ("network", "parameters", "genesis", "preview_miner")
@@ -199,7 +200,7 @@ def cargo_observations(messages):
          "Exact newly compiled original Node library required")
     serde, = [e for e in entries if e.get("reason") == "compiler-artifact"
               and e["target"]["name"] == "serde_json" and e["target"]["kind"] == ["lib"]]
-    need(serde["package_id"] == "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149"
+    need(serde["package_id"] == "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157"
          and set(serde["features"]) == {"default", "std"}, "Original serde_json differs")
     sqlite, = [e for e in entries if e.get("reason") == "build-script-executed"
                and "/trnm-sqlite-io-boundary#" in e["package_id"]]
@@ -235,6 +236,7 @@ def publish_observation(args):
     head = ids("HEAD")
     need(head["head"] == args.expect_source and not git("status", "--porcelain", "--untracked-files=no"),
          "Expected exact clean original source")
+    current_reference = reference.capture(ROOT, readers=(Path(__file__).resolve(),))
     build_source = build_source_binding(args.original_build_source or args.expect_source, head)
     target = args.cargo_target.absolute()
     need(target == target.resolve(strict=True) and target.is_dir(), "Exact original Cargo target required")
@@ -284,7 +286,9 @@ def publish_observation(args):
          and not git("status", "--porcelain", "--untracked-files=no"), "Original inputs changed")
     derived = validate_observations(phases, native)
     artifacts = {k: file_identity(root / k) for k in (*selected, "link.stdout", "link.stderr")}
+    reference.require_record(current_reference, ROOT, readers=(Path(__file__).resolve(),))
     report = {"schema": SCHEMA, "source": head, "scope": "retained-build-local-observation",
+              "current_rust_reference": current_reference,
               "original_build_source_binding": build_source,
               "original_build_reexecuted_by_this_observer": False, "original_locked_build_inputs": bound,
               "bridge": binary, "loader": loader, "phases": phases, "native": native,
@@ -302,6 +306,7 @@ def readback(root, digest, expect_source, original_build_source=None):
     need(report["schema"] == SCHEMA and report["scope"] == "retained-build-local-observation"
          and report["source"] == ids(expect_source)
          and report["original_build_reexecuted_by_this_observer"] is False, "Unexpected retained scope/source")
+    reference.require_record(report.get("current_rust_reference"), ROOT, readers=(Path(__file__).resolve(),))
     need(report["original_build_source_binding"] ==
          build_source_binding(original_build_source or expect_source, report["source"]),
          "Retained original build source binding differs")

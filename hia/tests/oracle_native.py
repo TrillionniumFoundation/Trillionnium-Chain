@@ -11,6 +11,7 @@ import sys
 import traceback
 
 from hia.tests.native_support import MAX_EXTENT, NativeCall
+from hia.tools import current_rust_reference as reference
 
 ROOT = Path(__file__).resolve().parents[2]
 _REAL_RUN = subprocess.run
@@ -41,6 +42,7 @@ class Evidence:
         self.teardown_checks_passed = False
         self.finalization_error = None
         self.dependency_inputs = []
+        self.current_rust_reference = None
         self.source_stable = False
         self.finalized = False
         self.write()
@@ -108,11 +110,13 @@ class Evidence:
 
     def write(self):
         complete = (self.finalized and self.source_stable and self.teardown_checks_passed
+                    and self.current_rust_reference is not None
                     and not self.setup_error and not self.finalization_error
                     and self.started == self.expected
                     and [x['method'] for x in self.completed] == self.expected)
         passed = complete and all(x['passed'] for x in self.completed)
-        report = {'schema': 'trnm.hia.oracle.development.v1',
+        report = {'schema': 'trnm.hia.oracle.development.v2',
+                  'current_rust_reference': self.current_rust_reference,
                   'result': 'PASS' if passed else 'FAIL' if self.finalized or self.setup_error or self.finalization_error else 'INCOMPLETE',
                   'finalized': passed, 'complete_roster_and_identity_checks': complete,
                   'source_stable': self.source_stable,
@@ -126,8 +130,8 @@ class Evidence:
                   'native_calls': len(self.native), 'original_comparisons': len(self.comparisons),
                   'original_retained_tests_each_profile': 118,
                   'arithmetic_profiles': ['release-wrapping', 'dev-test-checked'],
-                  'serde_json_profiles': ['serde_json 1.0.149 default from_slice/to_vec',
-                      'serde_json 1.0.149 arbitrary_precision from_slice/to_vec'],
+                  'serde_json_profiles': ['serde_json 1.0.157 default from_slice/to_vec',
+                      'serde_json 1.0.157 arbitrary_precision from_slice/to_vec'],
                   'original_retained_tests_total': 472,
                   'whole_package_retired': False, 'node_consumer_integrated': False,
                   'external_network_observed': False, 'whole_chain_native': False}
@@ -147,6 +151,10 @@ class Evidence:
             for item in self.dependency_inputs:
                 if digest(item['path']) != item['sha256']:
                     raise AssertionError('Dependency changed before final report: '+item['path'])
+            if self.setup_error is None:
+                reference.require_record(self.current_rust_reference, ROOT,
+                    readers=(ROOT/'hia/tests/test_oracle.py', ROOT/'hia/tests/oracle_native.py'),
+                    features=reference.ORACLE_FEATURES)
             self.finalized = True
         except BaseException:
             self.finalization_error = traceback.format_exc()

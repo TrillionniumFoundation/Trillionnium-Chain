@@ -36,6 +36,7 @@ class ExecutionEvidenceBoundaries(unittest.TestCase):
                   "kind": "head", "tracked_worktree_verified": True, "tracked_entries": 7}
         return {"schema": gate.SCHEMA, "stage": "prepare-semantic", "status": "PASS",
                 "lineage": gate.lineage(), "native_cases": 723, "native_processes": 1,
+                "current_rust_reference": gate.reference.capture(gate.ROOT, readers=(Path(gate.__file__).resolve(),)),
                 "original_rust": "NOT_RUN", "whole_node_or_commit_authority": False,
                 "batch_execution_qualified": False,
                 "source_observations": {"before": source, "after": copy.deepcopy(source)}}
@@ -45,6 +46,9 @@ class ExecutionEvidenceBoundaries(unittest.TestCase):
         gate.check_parent(parent, gate.lineage())
         mutations = [
             lambda v: v.update(schema=gate.base.SCHEMA),
+            lambda v: v.pop("current_rust_reference"),
+            lambda v: v["current_rust_reference"]["lock_profile"].update(id="serde-1.0.229-serde_json-1.0.149"),
+            lambda v: v["current_rust_reference"].update(serde_json_feature_profiles=[["arbitrary_precision", "default", "std"]]),
             lambda v: v.update(stage="prepare-physical"),
             lambda v: v.update(status="FAIL"),
             lambda v: v["lineage"].update(git_head="c" * 40),

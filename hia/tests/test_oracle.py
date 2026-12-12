@@ -21,11 +21,12 @@ import unittest
 from unittest.mock import patch
 
 from hia.tests.oracle_native import Evidence, OracleNative, ROOT, digest
+from hia.tools import current_rust_reference as reference
 from hia.tests.oracle_cases import (I128_MIN,I128_MAX,U32_MAX,U64_MAX,U128_MAX,WHITESPACE,
     word,string,frame,json_frame,json_decode,snapshot,policy,validate,report,replace_word,
     json_values,json_roundtrip_cases)
 
-VERSIONS={'sha2':'0.10.9','serde':'1.0.229','serde_json':'1.0.149',
+VERSIONS={'sha2':'0.10.9','serde':'1.0.230','serde_json':'1.0.157',
           'hex':'0.4.3','thiserror':'1.0.69'}
 
 
@@ -113,6 +114,10 @@ class OracleNativeTests(unittest.TestCase):
                 for name in ('values','serde_json'):
                     checked=toolchain.checked_source(ROOT/('hia/src/oracle/'+name+'.hepta'))
                     source_paths.update(path for path,_ in checked[4])
+            cls.e.current_rust_reference=reference.capture(ROOT,
+                readers=(ROOT/'hia/tests/test_oracle.py', ROOT/'hia/tests/oracle_native.py'),
+                features=reference.ORACLE_FEATURES)
+            source_paths.update(ROOT/name for name in cls.e.current_rust_reference['source_inputs'])
             cls.e.snapshot(source_paths)
             default,first=dependencies(False)
             workspace,second=dependencies(True)

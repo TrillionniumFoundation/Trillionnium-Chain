@@ -11,10 +11,12 @@ from hia.platform.mempool_node import build, safe, evidence, observations as obs
 from hia.platform.mempool_node import node_observations, cross_observations, native_contract
 from hia.platform.mempool_node import rust_oracle as oracle
 
+from hia.tools import current_rust_reference as reference
+
 REPOSITORY=build.ROOT
 need,same,identity=safe.need,safe.same,safe.identity
-SCHEMA="trnm.node-pool-ci.v1"
-ARCHIVE_SCHEMA="trnm.node-pool-ci-archive.v1"
+SCHEMA="trnm.node-pool-ci.v2"
+ARCHIVE_SCHEMA="trnm.node-pool-ci-archive.v2"
 NATIVE=("smoke","boundaries","capacity","node","cross")
 KINDS=(*NATIVE,"original-m05","original-node")
 STAGE_FIELDS={"stage","argv","cwd","wall_limit_seconds","cleanup_limit_seconds","started_monotonic_ns","exit_code","timed_out","launch_error","cleanup_error","pid","finished_monotonic_ns","elapsed_ns","stdout","stderr","output_files_closed","status"}
@@ -118,7 +120,7 @@ def check_captured_registry(capture_dir, serde):
         for member in packed:
             parts = relative(member.name).parts
             need(member.isfile() and len(parts) >= 2 and
-                 parts[0] == "serde_json-1.0.149" and
+                 parts[0] == "serde_json-1.0.157" and
                  member.linkname == "" and 0 <= member.size <= 8 << 20,
                  "Unsafe registry archive member")
             name = "/".join(parts[1:])
@@ -419,7 +421,7 @@ def actual_serde(directory,report,rows,library_row,target):
     need(same(nodes,[serde["resolve_node"]]) and {"default","std"}<=set(nodes[0]["features"]),"Actual metadata feature union")
     lock=tomllib.loads(read(REPOSITORY,"trillionnium/Cargo.lock").decode())
     locked=[p for p in lock["package"] if p.get("name")=="serde_json"]
-    need(same(locked,[serde["locked_package"]]) and locked[0]["version"]=="1.0.149" and locked[0]["source"]==package["source"]
+    need(same(locked,[serde["locked_package"]]) and locked[0]["version"]=="1.0.157" and locked[0]["source"]==package["source"]
          and package["source"].startswith("registry+"),"Actual locked registry source")
     crate=absolute(serde["crate_directory"])
     need(package["manifest_path"]==str(crate/"Cargo.toml") and library_row["target"]["src_path"]==str(crate/"src/lib.rs")
@@ -655,6 +657,7 @@ def original_result(directory,group,artifacts,capture=False):
 
 def validate(kind,artifacts,original=None,capture=False):
     need(kind in KINDS,"Known CI stage")
+    current_reference=reference.capture(REPOSITORY, readers=(Path(__file__).resolve(),))
     captured_native,captured_original=sources()
     if kind in NATIVE:
         need(set(artifacts)=={kind} and original is None,"One exact native partition")
@@ -665,6 +668,8 @@ def validate(kind,artifacts,original=None,capture=False):
         result=original_result(original,kind.removeprefix("original-"),artifacts,capture)
     current_native,current_original=sources()
     need(same(captured_native,current_native) and same(captured_original,current_original),"CI reader source drift")
+    reference.require_record(current_reference, REPOSITORY, readers=(Path(__file__).resolve(),))
+    result["current_rust_reference"]=current_reference
     return result
 
 def bind(kind,observations,artifacts,original=None,parents=()):
@@ -672,7 +677,7 @@ def bind(kind,observations,artifacts,original=None,parents=()):
     before=source_pair(REPOSITORY,Path(observations),expected)
     actual=validate(kind,artifacts,original,capture=original is not None)
     native,original_map=sources()
-    committed_sources(REPOSITORY,{**original_map,**native})
+    committed_sources(REPOSITORY,{**original_map,**native,**actual["current_rust_reference"]["source_inputs"]})
     parent_rows=[]
     if kind.startswith("original-"):
         required={"node"} if kind=="original-node" else {"smoke","boundaries","capacity","cross"}
@@ -682,6 +687,7 @@ def bind(kind,observations,artifacts,original=None,parents=()):
             p=load(Path(path).parent,Path(path).name)
             need(p.get("schema")==SCHEMA and p.get("status")=="PASS" and same(p.get("lineage"),expected)
                  and p.get("kind") in required and p["kind"] not in seen and all(p.get(k) is v for k,v in SCOPE.items()),"Actual same-run predecessor kind/scope")
+            reference.require_record(p.get("current_rust_reference"), REPOSITORY, readers=(Path(__file__).resolve(),))
             kind0=p["kind"];seen.add(kind0)
             replay,_=native_partition(kind0,artifacts[kind0])
             replay["original_source_set_sha256"]=identity(oracle.canonical(original_map))["sha256"]
@@ -873,6 +879,7 @@ def pack(roots,destination,kind,observations,stage_status):
         binding=load(observations,"binding.json")
         need(binding["schema"]==SCHEMA and binding["kind"]==kind and binding["status"]=="PASS"
              and same(binding["lineage"],lineage()) and all(binding.get(k) is v for k,v in SCOPE.items()),"Successful actual stage binding required")
+        reference.require_record(binding.get("current_rust_reference"), REPOSITORY, readers=(Path(__file__).resolve(),))
     else:need(stage_status in ("failure","cancelled","skipped","unknown"),"Actual stage conclusion")
     def inventory():
         entries={}
@@ -1073,9 +1080,9 @@ def unpack(artifact,destination,group):
     need(all(same(binding.get(k),v) for k,v in actual.items()),"Transferred source/build/raw is not the bound predecessor")
     need(same(load(Path(destination)/"observations","binding.json"),binding)
          and same(source_pair(REPOSITORY,Path(destination)/"observations",expected),binding["source_observations"]),"Actual predecessor full source observation")
-    native,original=sources();committed_sources(REPOSITORY,{**original,**native})
+    native,original=sources();committed_sources(REPOSITORY,{**original,**native,**actual["current_rust_reference"]["source_inputs"]})
     write(Path(destination)/"native-binding.json",binding)
-    result={"schema":"trnm.node-pool-ci-transfer.v1","status":"VERIFIED_COMPLETE_REGULAR_BYTES_TRANSFERRED","lineage":expected,
+    result={"schema":"trnm.node-pool-ci-transfer.v2","status":"VERIFIED_COMPLETE_REGULAR_BYTES_TRANSFERRED","lineage":expected,
             "binding":file_identity(destination,"native-binding.json"),"manifest":file_identity(artifact,"manifest.json"),"archive":manifest["archive"]}
     write(Path(destination)/"transfer-receipt.json",result)
     return result

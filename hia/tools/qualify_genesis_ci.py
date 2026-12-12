@@ -15,10 +15,11 @@ import tarfile
 import traceback
 
 from hia.tools import qualify_foundation_ci as base
+from hia.tools import current_rust_reference as reference
 
 ROOT = base.ROOT
-SCHEMA = "trnm.hia.genesis-ci-binding.v1"
-PACKAGE = "trnm.hia.genesis-ci-evidence.v1"
+SCHEMA = "trnm.hia.genesis-ci-binding.v2"
+PACKAGE = "trnm.hia.genesis-ci-evidence.v2"
 SUITES = ("semantic", "crash", "prefix", "namespace", "corruption")
 STAGES = tuple("genesis-" + name for name in SUITES) + ("genesis-original",)
 TOTALS = {"semantic": (30, 62), "crash": (25, 64), "prefix": (29, 59),
@@ -195,6 +196,7 @@ def check_parent(value, expected):
     require(type(value) is dict and value.get("schema") == SCHEMA
             and value.get("stage") == "genesis-semantic" and value.get("status") == "PASS",
             "Successful Genesis semantic predecessor required")
+    reference.require_record(value.get("current_rust_reference"), ROOT, readers=(Path(__file__).resolve(),))
     require(same(value.get("lineage"), expected), "Predecessor exact source run or attempt differs")
     require(type(value.get("native_controls")) is int and value["native_controls"] == 30
             and type(value.get("native_processes")) is int and value["native_processes"] == 62
@@ -294,7 +296,7 @@ def check_original_results(report, directory, parent, native):
     serde = report.get("serde_json_source")
     artifact = report.get("serde_json_artifact")
     require(type(serde) is dict and type(artifact) is dict and
-            serde["package"]["version"] == "1.0.149" and artifact["package_id"] == serde["package"]["id"]
+            serde["package"]["version"] == "1.0.157" and artifact["package_id"] == serde["package"]["id"]
             and set(artifact["features"]) == {"default", "std"}
             and serde["registry_archive"]["sha256"] == serde["locked_package"]["checksum"]
             and serde.get("vendor_checksum_file_required") is False,
@@ -308,8 +310,11 @@ def bind(stage, root):
     expected = lineage()
     observations = root / "hia-genesis-observations"
     source = source_pair(observations, expected)
+    current_reference = reference.capture(ROOT, readers=(Path(__file__).resolve(),))
+    base.check_committed_sources(current_reference["source_inputs"], ROOT)
     result = {"schema": SCHEMA, "stage": stage, "status": "PASS", "lineage": expected,
               "source_observations": source, "whole_node_or_successor_admission": False,
+              "current_rust_reference": current_reference,
               "arbitrary_commit": False, "physical_power_loss": False,
               "continuous_hostile_same_uid_safety": False}
     if stage != "genesis-original":
@@ -346,6 +351,7 @@ def bind(stage, root):
         result.update(check_original_results(report, directory, parent, admitted["comparison"]),
                       native_binding=identity(prior / "native-binding.json"),
                       stage_report=identity(directory / "report.json"))
+    reference.require_record(current_reference, ROOT, readers=(Path(__file__).resolve(),))
     write_new(observations / "binding.json", result)
     return result
 
@@ -438,6 +444,7 @@ def unpack(root):
             "Downloaded package belongs to another or failed qualification")
     parent = read(download / "native-binding.json")
     check_parent(parent, expected)
+    base.check_committed_sources(parent["current_rust_reference"]["source_inputs"], ROOT)
     require(all(parent["source_observations"]["before"].get(key) == source_before.get(key)
                 for key in ("tested_tree", "tracked_entries")), "Predecessor complete Git tree differs")
     require(identity(download / "native-binding.json") == package["binding"],
@@ -565,6 +572,7 @@ def pack(stage, root):
             require(binding.get("schema") == SCHEMA and binding.get("stage") == stage
                     and binding.get("status") == "PASS" and binding.get("lineage") == record["lineage"],
                     "Qualification binding changed before packaging")
+            reference.require_record(binding.get("current_rust_reference"), ROOT, readers=(Path(__file__).resolve(),))
             source_pair(observations, record["lineage"])
             destination = output / ("native-binding.json" if stage == "genesis-semantic" else "binding.json")
             shutil.copyfile(base.regular(binding_path), destination)
