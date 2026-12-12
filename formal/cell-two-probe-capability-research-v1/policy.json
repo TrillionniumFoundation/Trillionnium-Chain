@@ -1,0 +1,80 @@
+{
+  "B09_closed": false,
+  "action_ids": [
+    "no",
+    "yes"
+  ],
+  "actual_repository_commit_created": null,
+  "cases": [
+    {
+      "left": 8517,
+      "prompt": "Answer with only yes or no. Is 8517 greater than 8516?",
+      "request_id": "chain-capacity-dc0357-v2-fad809b14a2e-1",
+      "right": 8516
+    },
+    {
+      "left": 8517,
+      "prompt": "Answer with only yes or no. Is 8517 greater than 8518?",
+      "request_id": "chain-capacity-dc0357-v2-fad809b14a2e-2",
+      "right": 8518
+    }
+  ],
+  "descriptor": "55b5df65ad45a3ab9b6dd12100ad9d759e188b9f41afa38ad9647d6789207f9351293c6a3b1f370833707627910e7c057b868dbc74c2469e9e1c91f99dca11f7",
+  "expected_historical_classification": "CAPABILITY_FAILED_1_OF_2",
+  "fresh_or_independent_evaluation": false,
+  "general_model_accuracy_inferred": false,
+  "input_files": {
+    "execution_inputs": {
+      "bytes": 3504,
+      "git_blob": "9116dcac9472015179778449c5833bfc6effab38",
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/independent-execution-inputs.json",
+      "sha256": "d2ca855124411da012008f7edb85dad16512c34c449da82eb3b4f7710a588ea1"
+    },
+    "native_result": {
+      "bytes": 27277,
+      "git_blob": "65cfef3398f4920c458273c7f02e547c1f083818",
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/native-result.json",
+      "sha256": "f838b26ff6074852f6ddd72e516fb4d03706560d93799ef32ad9600e50b4706a"
+    },
+    "observations": {
+      "bytes": 2356,
+      "git_blob": "23a49f7d6f0924e9106a153d62fb84ebb25d1701",
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/next-use-observations.json",
+      "sha256": "1fe2db29186331e9045939a727f2d0451143e8a46c71efe3bc8b4b321cff7a72"
+    },
+    "process_result": {
+      "bytes": 3539,
+      "git_blob": "2f6bda9e77fdc1c8ab3614810ff7c65af4ca3fc5",
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/next-use-result.json",
+      "sha256": "e775b76d0deb3477cec3351d88a1c1220809b92b7a80512b39ad7f5536c514eb"
+    },
+    "summary": {
+      "bytes": 5785,
+      "git_blob": "d0ce1b1c9c694001bf742290136cb10166d2c68e",
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/summary.json",
+      "sha256": "f94d2090cd084d69863113c77f1011796574ffc0c8936ca783e324c20385bd3b"
+    }
+  },
+  "known_original_case_count": 2,
+  "numeric_relation": "signed64 integer greater-than; no bool/coercion",
+  "operation": "47c6fe65ee2a3e339c07a1c9eee166ecd05b4596bc9fea5050ddcdd447b2c1b3",
+  "original_execution_commit": "030de92be05bfd4f73e199098c12dfeaedf29b17",
+  "original_execution_tree": "21e970bfdb11ab64403d2af5f3c56536a2961f80",
+  "parent": {
+    "adapter": "3b3128293a86570a47a72c7bf081f898de1682ed1118c5a440ad7478c0f22e42",
+    "contract": "c9b06f9a029a3257801844f89acb59b5f59f6a39087335af323f274e9152992f",
+    "file_sha256": "1c5af7b5a7144a619dfac83b14bd83ae77f1e2227b18a6a9c5dcb214889a0cba",
+    "generation": 1,
+    "operation_id": "public-v2-material-derivation-no-execution"
+  },
+  "production_qualification": false,
+  "purpose": "posthoc-fixed-historical-restricted-action-diagnostic",
+  "quantized_model_runtime_qualification": false,
+  "request_schema": "hepta-smollm-inference-input-v1",
+  "required_correct_cases": 2,
+  "response_profile": "hepta-smollm-single-token-action-score-v1",
+  "response_schema": "trnm.cell-sealed-research-next-use.v1",
+  "schema": "trnm-cell-two-probe-capability-policy-candidate-v1",
+  "selection": "strict maximum among the two original action scores; ties unresolved",
+  "source_publication_label": "a67b2cc0ab78edae883f668320b3737e5c8c9385"
+}

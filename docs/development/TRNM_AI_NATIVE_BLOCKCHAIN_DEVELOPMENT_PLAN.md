@@ -18459,3 +18459,48 @@ No top-level blocker is closed by this publication. Run the unchanged project
 preflight and the required actual committed-source checks; preserve any refusal
 under its own source identity. Hosted/native/release qualification remains
 separate from the source-only publication.
+
+## 2026-12-12 — Historical two-probe capability observation companion
+
+Preserve the complete 1,366,479-byte plan at input D
+`a67b2cc0ab78edae883f668320b3737e5c8c9385` and append only this notice.
+The new [observation companion](../../formal/cell-two-probe-capability-research-v1/README.md)
+keeps the reviewed reader, nine ordinary controls and policy byte-identical to
+their isolated research candidate. The policy's original execution commit
+`030de92be05bfd4f73e199098c12dfeaedf29b17` and D source label remain historical
+identities; this source publication does not replay that model or create a new
+execution under its future commit.
+
+The five retained original JSON inputs distinguish successful process completion
+from correctness of two restricted-action judgments. Both original choices were
+`yes`: 8517 > 8516 is true, while 8517 > 8518 is false. The retained classification
+is therefore `execution_complete=true`, `capability_pass=false`, correct 1/2.
+The companion's original observation returns 1 for this capability failure;
+schema, input, binding or retention refusal is separately 2. Neither may be
+silently treated as a passing capability result. The nine ordinary metadata
+controls have their own recorded source and execution identity; publication is
+not another run, a fresh evaluation or evidence of general model accuracy.
+
+No historical fixture is copied into a new repository namespace. The original
+five paths remain bound by full bytes, SHA-256 and Git blob identities. The
+current sparse Mac checkout does not materialize those five paths, so an actual
+post-commit observation requires an explicit exact-input acquisition step or a
+complete checkout; no missing-input result is replaced by a successful stub.
+Existing process-success semantics, runtime callers, thresholds, signed domains,
+Cargo manifests/locks, workflows, proof profiles and activation state do not
+change. B09 remains OPEN. A later diagnostic must compare the same model, LoRA,
+tokenizer, input and toolchain across reference and Cell loading paths, retaining
+weights, token sequences and original logits; this companion does not infer a
+cause for the wrong answer or authorize that experiment.
+
+The original native inventory remains exactly 1,856 entries. The preserved
+provider domain remains 2,676 paths plus its mandatory supplemental input, with
+31 reviewed rows. Only this existing plan row and the content-map digest change;
+the other 30 rows, all non-map fields and original A metadata execution ownership
+remain unchanged. The four new research files are bound separately by the exact
+publication manifest and are not added to the historical provider domain.
+
+Run the unchanged preflight and required actual committed-source checks, retain
+every refusal under its own identity, and keep native, Hosted, model adoption,
+reward, Node, full Composite and post-quantum acceptance separate. No top-level
+blocker or production qualification is closed by this source-only addition.
