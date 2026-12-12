@@ -1861,6 +1861,7 @@ jobs:
           HIA_WORKER_CLOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-clock
           TRNM_PRIVATE_MANUAL_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-append
           TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append
+          TRNM_JOURNAL_STRING_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-runs
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail

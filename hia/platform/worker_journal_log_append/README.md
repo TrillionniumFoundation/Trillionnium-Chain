@@ -57,13 +57,19 @@ business proxy.
 [build.py](build.py) freshly builds both existing owners. The ordinary append
 object remains the fixed 62,632-byte product with SHA256
 `b6d60c3d6e13d9e2a65a5a5d28a7bd44369b08fad0e44e8481544996568ed540`.
-The log serializer remains the fixed 78,736-byte Selfhost object with SHA256
-`6a7dabc0c92aa98daaae75b0da9a95ae82787599d89f9c74669050cf9ef0242d`.
+The log serializer is the fixed 83,632-byte Selfhost object with SHA256
+`3ea22b406b305cab620f492ecb02169519e2a68e07041a4a5a68070a9993e093`.
 Its sole symbol is renamed with the existing scoped ELF checker. The build
 verifies genuine HIA instruction bytes after linking, unchanged embedded reader
 bytes and layout, exact exports, separate executable/writable mappings, the
 non-executable stack, source closure, native tools and actual linker inputs.
-None of the old primitive sources or pins is changed.
+The ordinary append primitive source and pin remain unchanged. The serializer's
+shared HIA literal-run implementation and its exact composed-source, Core, wire
+and object pins are rebound together in the encoder builder. This composition
+continues to invoke that serializer once before entering the existing append
+owner. Its checked `6 * input_bytes + 1024` allocation, complete JSON bytes,
+late journal limits and filesystem side-effect order are unchanged. The full
+original append qualification remains required after this dependency change.
 
 ## Private ABI and observations
 

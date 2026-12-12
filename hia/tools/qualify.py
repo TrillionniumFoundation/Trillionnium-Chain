@@ -124,6 +124,7 @@ def sources():
               ROOT / "hia/platform/worker_private_manual_append/INTERNAL_ABI.md"]
     paths += [
         ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
+        ROOT / "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt",
         ROOT / "hia/platform/worker_journal_log_encode/abi.md",
         ROOT / "hia/platform/worker_journal_submission_decode/abi.md",
         ROOT / "hia/src/worker_agent/journal_ingress_pack.md",

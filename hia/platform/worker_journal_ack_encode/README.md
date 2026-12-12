@@ -14,6 +14,44 @@ Existing genuine HIA bt_u64, bt_u128, value_utf8 and value_word are explicitly
 selected as helpers. No business operation is delegated to Rust, Python, an
 imported parser, or a runtime host proxy.
 
+## Ordinary string runs
+
+`ja_string` scans each maximal run of ordinary JSON string bytes in HIA block
+parameters, reserves the run once, then uses HIA `buffer.copy_range` during the
+emission pass. Complete field UTF-8 admission still precedes measurement. A
+valid non-ASCII scalar's UTF-8 bytes therefore pass through unchanged, just as
+they did in the prior one-byte loop. Quotes, backslashes, short control escapes
+and six-byte control escapes retain their existing paths.
+
+The old ordinary-byte path called `ja_word` and `ja_reserve` for every byte.
+Each pass performed five eight-byte scratch reads and two eight-byte scratch
+writes per ordinary byte. The new path performs six such reads and two writes
+per ordinary run, independently of run length. This is an instruction-structure
+comparison; actual timings belong to retained native observations.
+
+Measurement and complete output-capacity admission still precede any output
+write. An existing error stays sticky. If a private measurement starts near
+`u64::MAX`, a failing run reservation leaves the cursor at `u64::MAX`, matching
+the old one-byte loop's consumed prefix. The closing quote still sets the final
+scratch amount word to one. All scratch bytes, including untouched suffixes,
+are compared with the prior implementation.
+
+`qualification/legacy_string.hepta.txt` retains the exact 4,984-byte old
+`ja_string` definition from commit
+`5c728b939f59e69740d66ee77dd88b34c034e56b`, with SHA256
+`d8dd9485f64fadc900b97b212a2edc1385c3a4b595b8f4d18b2261e2c2efb337`.
+It is a test-only historical HIA excerpt. Substituting it for the new function
+must reconstruct both complete historical composed sources exactly. Native
+private-helper probes only pass real bounded buffers; near-maximum cursors are
+used exclusively for measurement or already sticky refusal.
+
+The four methods in `hia.tests.test_worker_journal_string_runs` compare Direct
+and Selfhost output plus complete scratch for literal runs, all control escapes,
+Unicode, overflow, sticky errors, malformed UTF-8, capacity refusal, Ack and all
+three log record types. They supplement the unchanged full Rust comparison and
+actual 64 MiB domain cases below. Set `TRNM_JOURNAL_STRING_RUNS_EVIDENCE` to retain
+their source intervals, compiled fixtures, exact inputs and complete outputs.
+
 ## Active original source binding
 
 The complete defining main.rs is pinned to
@@ -43,10 +81,10 @@ Core and the actual native compiler wire. The fixed Selfhost compiler is
 sha256 87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54,
 at Hepta revision f33d8da316de8fdf27b504371f1a5310997ff548.
 
-The exact Selfhost product is 60,920 bytes, sha256
-df49b9baf223028e102856d726bfc78c77918e16a9b31c9be70db067270ab6fc.
-Its 60,343-byte text section has sha256
-3fda400c2cf733485c57d36cc6feba2bbfde36146933dbb967ad187f8b2c3f19.
+The exact Selfhost product is 65,816 bytes, sha256
+3769252d921508e672da4f8504306ae2184d0faa5be462f11f9d59088265c6bc.
+Its 65,234-byte text section has sha256
+8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a.
 There are no imports or relocations; f0 is the sole public entry at offset zero.
 The shared-link step preserves those instruction bytes and exports only f0.
 

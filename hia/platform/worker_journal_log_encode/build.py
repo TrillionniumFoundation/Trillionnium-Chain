@@ -13,15 +13,15 @@ from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_log_record_encode.hepta"
 SOURCE_SHA256 = "1009c472273fd8390e4105f9ea3177c857d5969e73eb0f3ad1deca3dba253aa7"
-COMPOSED_SHA256 = "ac8552e9972be7966a249853e5c38caa9546072575bbf7bb78cd0586bee4c866"
-CORE_SHA256 = "91fb61320cbb84e12edc3f6c9364bd709669d4d876ed84bb94dbe3e6a97e713e"
-WIRE_SHA256 = "ed7e8ece06cb3ef98dc5578f9b578c78d6c0b33729085cb7d178ec4248abb4de"
-OBJECT_SHA256 = "6a7dabc0c92aa98daaae75b0da9a95ae82787599d89f9c74669050cf9ef0242d"
+COMPOSED_SHA256 = "2d317a8b3414a902e06102d29e10d077afdcc2a9490bba6a1f85fa28f2211e69"
+CORE_SHA256 = "838a7bee27eb53f34489bce6c5dc93dceb06bcc1129305ce0a0ea9b6dfdc8911"
+WIRE_SHA256 = "a3b143243da758e3df56a300a0cb4644ee07224cd38aaf97041ab513536064b0"
+OBJECT_SHA256 = "3ea22b406b305cab620f492ecb02169519e2a68e07041a4a5a68070a9993e093"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
     SOURCE:SOURCE_SHA256,
-    "src/worker_agent/journal_ack_record_encode.hepta":"33612fd1e2a379d8ac7776771d6fc356d3856d943d60927c2649e6ab7f17c790",
+    "src/worker_agent/journal_ack_record_encode.hepta":"27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1",
     "src/bench/text.hepta":"70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d",
     "src/bench/workload.hepta":"8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3",
     "src/codec/json_primitives.hepta":"63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
@@ -104,7 +104,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==78736 and sha(raw)==OBJECT_SHA256,"Fixed genuine worker log record object differs")
+    require(len(raw)==83632 and sha(raw)==OBJECT_SHA256,"Fixed genuine worker log record object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]

@@ -341,3 +341,50 @@ The combined manual/new-record worktree passed the four existing discovery,
 workflow, platform-source and report-input controls in 1.201 seconds, with
 4875 qualification inputs unchanged. [The control receipt](next-worker-components/private-submission-controls-v1.json)
 does not replace the pending exact-commit fourteen-method runtime replay.
+
+### Published integrated private-submission components
+
+The [exact committed thirteen-gate readback](committed-8a42849/quality-v1.json)
+passed on `8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a`, including strict Clippy,
+393 retained Worker tests, 43 negative source controls and the complete tracked
+47,348-entry / 7,736,076,446-byte source interval. The subsequent
+[complete fourteen-method replay](committed-8a42849/component-rebase-v1.json)
+executed all manual7 and new-record7 methods on those exact merged dependencies:
+46.017 seconds unittest / 46.184 seconds process, 4875 qualification inputs and
+29 frozen files unchanged, followed by a new full tracked-source check. These
+results close the prior component rebase obligation, while the complete Worker
+campaign remains separate. The [normal administrator fast-forward](committed-8a42849/publication-v1.json)
+records the exact remote before/after values and both required receipt hashes.
+
+### Shared JSON literal-run encoding
+
+The reviewed `ja_string` transformation uses genuine HIA block parameters and
+one checked `buffer.copy_range` per ordinary literal run. Exact overflow,
+sticky-error, escape, complete-output and final-private-scratch observations
+are preserved. Each source/Core/wire/object pin remains a single actual fixed
+compiler output; no native profile or compiler check is broadened.
+
+[The full 21-method receipt](next-worker-components/journal-string-runs-v2/full-v2.json)
+records 159.273 seconds unittest / 159.462 seconds process with all 7198 source
+inputs unchanged. It runs all five Ack encoder methods, all six log encoder
+methods, all six complete log-append methods and four actual old/new HIA
+controls. The 240-second encoder and 60-second append/control limits remain.
+The [complete comparison summary](next-worker-components/journal-string-runs-v2/complete-summary.json)
+includes 2044 Direct and 2050 Selfhost Ack cases, 137 decoder pipeline cases,
+5890 Direct and 5906 Selfhost log cases, complete 64 MiB-size outputs, 35 file
+cases and 17 actual capacity pairs. The helper controls compare 2326 complete
+old/new outputs and scratch allocations across 4652 native calls.
+
+The formerly timed-out `oversized-history-count-precedence` native observation
+finished in 2.206 seconds in this isolated run, keeping its 60-second limit and
+original error result. This does not reclassify the earlier failed complete
+Worker run or establish general cross-host performance parity.
+
+The [85-file verified proof archive](next-worker-components/journal-string-runs-v2/complete-proof.tar.gz)
+and its [exact manifest](next-worker-components/journal-string-runs-v2/manifest.json)
+retain complete component receipts, source intervals, compiler pins, all
+capacity comparisons and earlier wrapper/preparation failures. Canonical full
+capacity payloads remain at the manifest's original observation location.
+[Five integrated controls](next-worker-components/journal-string-runs-v2/integrated-controls-v1.json)
+passed with 4877 source inputs unchanged; the historical `.txt` helper and
+all four new method IDs are bound to the unchanged Worker CI ownership.
