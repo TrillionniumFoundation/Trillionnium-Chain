@@ -132,7 +132,7 @@ def compile_original(directory):
     document = graph.check_metadata(metadata)
     if (dep/"Cargo.lock").read_bytes() != lock:
         raise ValueError("Original projected lock changed")
-    primary = json.loads((graph.HERE/"authoring/parser_sources.json").read_bytes())["primary_inputs"]
+    primary = graph.primary_sources()["primary_inputs"]
     package_roots = {row["name"]:Path(row["manifest_path"]).parent for row in document["packages"]}
     captured = {}
     for name, expected in primary.items():
@@ -215,7 +215,7 @@ def compile_original(directory):
         for relative,expected in record["files"].items():
             if identity(package_roots[package]/relative)!=expected:
                 raise ValueError("Original package input changed during actual compilation")
-    proof={"schema":"trnm.original-worker-log-record-encode-build.v1","status":"PASS",
+    proof={"schema":"trnm.original-worker-log-record-encode-build.v2","status":"PASS",
            "environment_guard":guard,"main":identity(MAIN),
            "original_types":{name:identity(directory/(name+".rs")) for name in TYPE_ORDER},
            "serialization_callsites":{name:identity(directory/(TYPE_PINS[name]["function"]+".rs")) for name in TYPE_ORDER},
@@ -223,6 +223,7 @@ def compile_original(directory):
            "clock_acquisition_replaced":False,"template_construction_replaced":False,"append_io_replaced":False,
            "fixture":identity(directory/"oracle.rs"),"library":identity(directory/"oracle.so"),
            "full_lock_sha256":graph.LOCK_SHA256,
+           "dependency_profile":graph.dependency_profile.profile(),
            "projected_lock":identity(dep/"Cargo.lock"),"features":graph.FEATURES,
            "tools":tool_inputs,"rustc_version":versions.decode().splitlines()[0],
            "parser_sources":captured,"complete_serde_sources_checked":source_checks,

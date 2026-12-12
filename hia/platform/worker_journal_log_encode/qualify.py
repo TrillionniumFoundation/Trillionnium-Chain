@@ -19,6 +19,7 @@ import traceback
 
 from . import build, original
 from hia.platform.qualification_preflight import COMMAND, require_audit
+from hia.platform.worker_journal_next_task.dependency_profile import profile as dependency_profile, require_current_locks
 from .authoring import generate_encoder
 from .qualification.cases import cases
 from .qualification.observe import original_response, native_response, text_file
@@ -48,7 +49,7 @@ def source_paths():
     paths.update(ROOT/"hia"/name for name in build.INPUTS)
     paths.update(ROOT/name for name in (
         "hia/components.json","hia/toolchain.lock.json","rust-toolchain.toml",
-        "trillionnium/Cargo.toml","trillionnium/Cargo.lock",
+        "trillionnium/Cargo.toml","trillionnium/Cargo.lock","tests/fuzz/Cargo.lock",
         "trillionnium/crates/trnm-worker-agent/src/main.rs",
         "hia/platform/worker_journal_next_task/authoring/parser_sources.json",
         "hia/tests/test_worker_journal_log_encode.py","scripts/project-preflight.sh",
@@ -236,7 +237,15 @@ def negative_controls(directory):
 
 def verify_original(directory,source_root):
     op=load(directory/"build.json")
-    require(op["schema"]=="trnm.original-worker-log-record-encode-build.v1"
+    require(op["schema"]=="trnm.original-worker-log-record-encode-build.v2"
+            and op["dependency_profile"]==dependency_profile()
+            and op["full_lock_sha256"]==original.graph.LOCK_SHA256,
+            "Original build current dependency profile differs")
+    require_current_locks(source_root)
+    require((directory/"dependencies/Cargo.lock").read_bytes()==original.graph.projected_lock()
+            and op["projected_lock"]==original.identity(directory/"dependencies/Cargo.lock"),
+            "Original retained complete projected lock differs")
+    require(op["schema"]=="trnm.original-worker-log-record-encode-build.v2"
             and op["status"]=="PASS" and op["main"]["sha256"]==original.MAIN_SHA256
             and op["original_types"]=={n:original.TYPE_PINS[n]["declaration"] for n in original.TYPE_ORDER}
             and op["serialization_callsites"]=={n:original.TYPE_PINS[n]["callsite"] for n in original.TYPE_ORDER}
@@ -315,7 +324,8 @@ def verify(directory):
     require_audit(directory,prefix="preflight.")
     require(load(directory/"preflight.command.json")==load(directory/"preflight.receipt.json"),
             "Retained audit preflight command and receipt differ")
-    require(proof["schema"]=="trnm.complete-worker-log-record-encode-qualification.v2"
+    require(proof["schema"]=="trnm.complete-worker-log-record-encode-qualification.v3"
+            and proof["dependency_profile"]==dependency_profile()
             and proof["status"]=="COMPLETE_ORIGINAL_DIRECT_SELFHOST_PASS"
             and proof["source_before"]==proof["source_after"]
             and proof["historical_held_gates_changed"] is False
@@ -377,6 +387,7 @@ def qualify(directory):
         _,_,preflight=original.run(directory,"preflight",COMMAND,cwd=ROOT,timeout=30)
         original.save(directory/"preflight.receipt.json",preflight)
         require_audit(directory,prefix="preflight.")
+        require_current_locks(ROOT)
         before=sources()
         for name,expected in before.items():
             src=ROOT/name;dst=directory/"source"/name;dst.parent.mkdir(parents=True,exist_ok=True)
@@ -399,8 +410,9 @@ def qualify(directory):
         comparisons={name:compare(directory,name,roster) for name in ("direct","selfhost")}
         phase="offline-readback-controls";controls=negative_controls(directory)
         after=sources();require(before==after,"Worker serializer qualification inputs changed")
-        proof={"schema":"trnm.complete-worker-log-record-encode-qualification.v2",
+        proof={"schema":"trnm.complete-worker-log-record-encode-qualification.v3",
                "status":"COMPLETE_ORIGINAL_DIRECT_SELFHOST_PASS",
+               "dependency_profile":dependency_profile(),
                "source_before":before,"source_after":after,
                "libraries":{name:original.identity(path) for name,path in libraries.items()},
                "corpus":corpus_proof,"completions":completions,"comparisons":comparisons,

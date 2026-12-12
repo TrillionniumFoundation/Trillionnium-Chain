@@ -5,7 +5,8 @@ import struct
 
 from hia.platform.worker_journal_next_task import contract, observe, state_parser
 from hia.platform.elf_object_storage import verify_retained
-from hia.platform.worker_journal_next_task.original import fixture_source, projected_lock, check_metadata
+from hia.platform.worker_journal_next_task.original import fixture_source, projected_lock, check_metadata, primary_sources, LOCK_SHA256
+from hia.platform.worker_journal_next_task import dependency_profile
 from hia.platform.worker_journal_next_task.qualification.parser_cases import retained, extended
 
 require = contract.require
@@ -112,6 +113,11 @@ def native(directory):
 def original(directory):
     directory = Path(directory)
     proof = read_json(directory / 'original-build.json')
+    require(proof['schema'] == 'trnm.worker-journal-next-task-original-current-build.v1'
+            and proof['dependency_profile'] == dependency_profile.profile()
+            and proof['full_lock_sha256'] == LOCK_SHA256
+            and proof['parser_sources'] == primary_sources()['primary_inputs'],
+            'Original current graph/primary-input identity differs')
     driver, declarations = fixture_source()
     require(proof['status'] == 'PASS' and proof['original_operation_bodies_unchanged'] is True
             and proof['original_complete_worker_suite_run'] is False

@@ -8,16 +8,17 @@ import tomllib
 from hia.platform.worker_journal_file.original import execute, digest, identity, require, save
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tools.ml_dsa_original import check_environment
+from hia.platform.worker_journal_next_task import dependency_profile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 ORIGINAL = ROOT / 'trillionnium/crates/trnm-worker-agent/src/worker_journal.rs'
 ORIGINAL_SHA256 = '7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08'
-LOCK_SHA256 = '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f'
+LOCK_SHA256 = dependency_profile.LOCKS['trillionnium/Cargo.lock']['sha256']
 DECLARATIONS = ('parent', 'open_regular', 'try_lock', 'lock_for_io', 'check_named_file',
                 'lock_snapshot', 'atomic_write', 'next_task_id')
 PACKAGES = ('anyhow 1.0.103', 'getrandom 0.4.2', 'hex 0.4.3', 'rustix 1.1.6',
-            'serde 1.0.229', 'serde_json 1.0.149')
+            'serde 1.0.230', 'serde_json 1.0.157')
 FEATURES = {'anyhow': ['default', 'std'], 'getrandom': ['sys_rng'],
             'hex': ['alloc', 'default', 'std'],
             'serde': ['default', 'derive', 'serde_derive', 'std'],
@@ -39,7 +40,7 @@ TARGET_FEATURES = {**FEATURES, 'bitflags': ['std'], 'cfg-if': [], 'errno': ['std
     'libc': ['std'], 'rand_core': [], 'trnm-worker-journal-next-task-oracle-deps': [],
     'linux-raw-sys': ['auxvec', 'elf', 'errno', 'general', 'if_ether', 'ioctl',
                       'net', 'netlink', 'no_std', 'prctl', 'xdp']}
-TARGET_GRAPH.update({('itoa', '1.0.18'): (), ('memchr', '2.8.0'): (), ('proc-macro2', '1.0.106'): ('unicode-ident',), ('quote', '1.0.45'): ('proc-macro2',), ('serde', '1.0.229'): ('serde_core', 'serde_derive'), ('serde_core', '1.0.229'): (), ('serde_derive', '1.0.229'): ('proc-macro2', 'quote', 'syn'), ('serde_json', '1.0.149'): ('itoa', 'memchr', 'serde_core', 'zmij'), ('syn', '3.0.9'): ('proc-macro2', 'quote', 'unicode-ident'), ('unicode-ident', '1.0.24'): (), ('zmij', '1.0.21'): ()})
+TARGET_GRAPH.update({('itoa', '1.0.18'): (), ('memchr', '2.8.0'): (), ('proc-macro2', '1.0.106'): ('unicode-ident',), ('quote', '1.0.45'): ('proc-macro2',), ('serde', '1.0.230'): ('serde_core', 'serde_derive'), ('serde_core', '1.0.230'): (), ('serde_derive', '1.0.230'): ('proc-macro2', 'quote', 'syn'), ('serde_json', '1.0.157'): ('itoa', 'memchr', 'serde_core', 'zmij'), ('syn', '3.0.9'): ('proc-macro2', 'quote', 'unicode-ident'), ('unicode-ident', '1.0.24'): (), ('zmij', '1.0.21'): ()})
 TARGET_FEATURES.update({'itoa': [], 'memchr': ['alloc', 'std'], 'proc-macro2': ['proc-macro'], 'quote': ['proc-macro'], 'serde': ['default', 'derive', 'serde_derive', 'std'], 'serde_core': ['result', 'std'], 'serde_derive': ['default'], 'serde_json': ['default', 'std'], 'syn': ['clone-impls', 'derive', 'parsing', 'printing', 'proc-macro'], 'unicode-ident': [], 'zmij': []})
 # The complete getrandom WASI/WIT lock closure unifies these feature labels
 # even in Cargo's filtered Linux metadata view. All package versions/edges stay
@@ -64,9 +65,15 @@ anyhow = "=1.0.103"
 getrandom = { version = "=0.4.2", features = ["sys_rng"] }
 hex = "=0.4.3"
 rustix = { version = "=1.1.6", features = ["fs", "process", "event", "net", "rand", "time"] }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.149"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 '''
+
+
+def primary_sources():
+    import json
+    return dependency_profile.require_primary(
+        json.loads((HERE / 'authoring/parser_sources.json').read_bytes()))
 
 
 def fixture_source():
@@ -90,7 +97,7 @@ def fixture_source():
         declarations[name] = digest(found[0])
         driver = driver.replace(marker, found[0])
     import json
-    primary = json.loads((HERE / 'authoring/parser_sources.json').read_bytes())
+    primary = primary_sources()
     require(declarations['WorkerState'] == primary['original_WorkerState']['sha256']
             and declarations['next_task_id'] == primary['original_next_task_id']['sha256'],
             'Complete original type/function parser source binding differs')
@@ -98,6 +105,7 @@ def fixture_source():
 
 
 def projected_lock():
+    dependency_profile.require_current_locks(ROOT)
     return project_original_lock((ROOT / 'trillionnium/Cargo.lock').read_bytes(), LOCK_SHA256,
         'trnm-worker-journal-next-task-oracle-deps', PACKAGES,
         inactive_edges=(('hashbrown 0.16.1', 'foldhash 0.2.0'),))
@@ -216,7 +224,7 @@ def compile_original(directory):
         target.write_bytes((package_root / name).read_bytes())
         backend[name] = identity(target)
     import json
-    primary = json.loads((HERE / 'authoring/parser_sources.json').read_bytes())
+    primary = primary_sources()
     parser_inputs = {}
     package_roots = {row['name']: Path(row['manifest_path']).parent for row in metadata['packages']}
     for name, expected in primary['primary_inputs'].items():
@@ -232,7 +240,9 @@ def compile_original(directory):
     require(fixture_source() == (driver, declarations), 'Original helper source changed during compilation')
     require(all(identity(path) == {key: tool_inputs[name][key] for key in ('bytes', 'sha256')}
                 for name, path in tools.items()), 'Original compiler changed during actual execution')
-    proof = {'status': 'PASS', 'source_root': str(ROOT), 'executed_directory': str(directory),
+    proof = {'schema': 'trnm.worker-journal-next-task-original-current-build.v1',
+        'dependency_profile': dependency_profile.profile(),
+        'status': 'PASS', 'source_root': str(ROOT), 'executed_directory': str(directory),
         'source_sha256': ORIGINAL_SHA256, 'driver_sha256': digest(driver),
         'declarations_sha256': declarations, 'original_operation_bodies_unchanged': True,
         'original_complete_worker_suite_run': False, 'environment_guard': guard,
