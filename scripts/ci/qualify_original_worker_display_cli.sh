@@ -26,3 +26,4 @@ qualify hia.tests.check_worker_task_state_advance_cli worker-cli-task-state
 # Keep the frozen graph above; populate the separately locked current profile.
 cargo fetch --locked --target x86_64-unknown-linux-gnu --manifest-path trillionnium/Cargo.toml
 qualify hia.tests.check_worker_task_state_normal_cli worker-cli-task-state-normal
+qualify hia.tests.check_worker_task_lock_consumer worker-cli-task-lock-consumer

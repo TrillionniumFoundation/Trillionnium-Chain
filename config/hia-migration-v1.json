@@ -10131,7 +10131,7 @@
       "id": "platform/worker-task-lock",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Complete task path, nonblocking native flock and explicit unlock before File release, including retained duplicate-descriptor behavior. Genuine HIA preserves raw Unix parent, UTF-8 filename fallback and full u64 formatting. Fresh native-only observations pass; exact original/runtime qualification, whole Worker entry, other targets and retirement remain separate.",
+      "scope": "Complete task path, nonblocking native flock and explicit unlock before File release, including retained duplicate-descriptor behavior. Genuine HIA preserves raw Unix parent, UTF-8 filename fallback and full u64 formatting. The ordinary Worker flush consumer can explicitly select this complete owner with worker-task-lock-candidate and TRNM_WORKER_TASK_LOCK_PROFILE=selfhost; a source-bound static archive preserves one native lock lifetime through the unchanged operation. The original Rust owner and complete original Worker tests remain available. Exact original/runtime qualification, allocator and cleanup-fault equivalence, whole Worker/Node integration, other targets and retirement remain separate.",
       "sources": [
         "hia/platform/worker_task_lock/emitter.hepta"
       ],
@@ -10146,8 +10146,10 @@
         "hia/platform/worker_task_lock/qualification/reuse_client.c",
         "hia/platform/worker_task_lock/qualify.py",
         "hia/platform/worker_task_lock/rust_reference.rs",
+        "hia/platform/worker_task_lock/static_build.py",
         "hia/platform/worker_task_lock/value_qualification.py",
         "hia/platform/worker_task_lock/worker_task_lock.h",
+        "hia/tests/check_worker_task_lock_consumer.py",
         "hia/tests/test_worker_task_lock.py"
       ]
     }

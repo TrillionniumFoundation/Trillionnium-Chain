@@ -2,9 +2,13 @@
 """Refresh only the embedded native runner inventory; never scan host/private files."""
 from pathlib import Path
 import argparse
+from hashlib import sha256
+import json
 import subprocess
 import os
+import re
 import shutil
+import stat
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +25,54 @@ WORKER_STATIC_INPUTS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex",
 )
 
+TASK_LOCK_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json"
+TASK_LOCK_MANIFEST_SHA256 = "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
+TASK_LOCK_STATIC_INPUTS = (
+    TASK_LOCK_MANIFEST,
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_sections.ld",
+)
+
+
+def source_file(name):
+    """Resolve only canonical, unaliased files beneath this repository root."""
+    if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_./+-]+", name):
+        raise ValueError(f"invalid source path: {name!r}")
+    parts = name.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        raise ValueError(f"noncanonical source path: {name}")
+    item = ROOT
+    for index, part in enumerate(parts):
+        item /= part
+        metadata = item.lstat()
+        if stat.S_ISLNK(metadata.st_mode):
+            raise ValueError(f"linked source path: {name}")
+        if index != len(parts) - 1 and not stat.S_ISDIR(metadata.st_mode):
+            raise ValueError(f"not a source directory: {name}")
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+        raise ValueError(f"not an unaliased regular source file: {name}")
+    return item
+
+
+def task_lock_inputs():
+    """Include the reviewed owner's entire source closure without a HIA glob."""
+    raw = source_file(TASK_LOCK_MANIFEST).read_bytes()
+    if sha256(raw).hexdigest() != TASK_LOCK_MANIFEST_SHA256:
+        raise ValueError("reviewed Worker task-lock manifest identity differs")
+    manifest = json.loads(raw)
+    inputs = manifest["sources"]
+    if (manifest["schema"] != "trnm.worker-task-lock-static-binding.v1"
+            or manifest["target"] != "x86_64-unknown-linux-gnu"
+            or len(inputs) != 109
+            or manifest["linker_script"]["path"] != TASK_LOCK_STATIC_INPUTS[3]):
+        raise ValueError("reviewed Worker task-lock source closure differs")
+    for name, expected in inputs.items():
+        content = source_file(name).read_bytes()
+        if expected != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"Worker task-lock source identity differs: {name}")
+    return set(inputs) | set(TASK_LOCK_STATIC_INPUTS)
+
 
 def render():
     if shutil.which("rg"):
@@ -36,11 +88,10 @@ def render():
                  if Path(path).suffix in {".rs", ".json", ".der"} or Path(path).name == "Cargo.toml"}
     paths.update(("trillionnium/Cargo.toml", "trillionnium/Cargo.lock", str(OUTPUT.relative_to(ROOT))))
     paths.update(WORKER_STATIC_INPUTS)
+    paths.update(task_lock_inputs())
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
-        item = ROOT / path
-        if item.is_symlink() or not item.is_file():
-            raise ValueError(f"not a regular source file: {path}")
+        source_file(path)
         rows.extend(("    (", f'        "{path}",', "        include_bytes!(concat!(", '            env!("CARGO_MANIFEST_DIR"),', f'            "/../../../{path}"', "        )),", "    ),"))
     rows.append("];")
     return "\n".join(rows) + "\n"

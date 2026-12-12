@@ -1,5 +1,9 @@
-//! Narrow Worker task-state Selfhost ABI. Filesystem and lock authority do not cross it.
+//! Explicit Worker Selfhost candidates. Task-state and digest APIs are pure
+//! values; the separately selected task_lock module owns a real native lock.
 #![deny(unsafe_op_in_unsafe_fn)]
+
+#[cfg(worker_task_lock_hia)]
+pub mod task_lock;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AdvanceError {

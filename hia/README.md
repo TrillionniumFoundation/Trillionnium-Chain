@@ -1,5 +1,23 @@
 # HIA native implementation
 
+## Ordinary Worker TaskLock consumer, 2026-12-12
+
+The real `process_submission_record` can now select the complete native TaskLock
+with `worker-task-lock-candidate` and `TRNM_WORKER_TASK_LOCK_PROFILE=selfhost`.
+One statically linked native guard covers the unchanged flush operation. The
+original Rust owner and complete original Worker tests remain available.
+The deterministic archive binds 109 exact inputs and both genuine HIA objects;
+actual final-ELF inspection checks its instruction bytes and RX/RW layout.
+
+Four C11/C++17 static consumers and five Rust/native-flush tests pass. Complete
+component runs pass task-lock 6/6, Ack append 7/7 and typed manual submission 8/8.
+The [consumer qualification record](qualification/worker-task-lock-consumer-20261212/README.md)
+separates these observations from retained environment, original Worker and
+workspace failures. No failed or unexecuted whole-product gate is promoted.
+Inventory remains 558 kernels, 186 foundations, 988 HIA sources, 26 retained
+original packages, zero retirements and nine open global gates. The 37 CI groups
+and 1200-second general Worker budget are unchanged.
+
 ## Complete Worker owners and task lifetime, 2026-12-12
 
 Four complete operations now have native ownership: [Ack append](platform/worker_journal_ack_append/README.md),

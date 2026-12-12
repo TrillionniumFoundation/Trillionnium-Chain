@@ -6,9 +6,20 @@ use crate::{
     append_ack, append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,
     load_ingress_snapshot, persisted_ack_hashes_for_task, run_adapter_with_retry_bounded,
     save_ingress_snapshot, should_execute_reveal, transition_request_status,
-    trim_boundary_audit_fillers, try_acquire_task_lock, AdapterExecResult, ProgressRecord,
-    SubmissionRecord, WorkerEvent, RC_SKIPPED,
+    trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent,
+    RC_SKIPPED,
 };
+
+// Keep the original main.rs owner byte-for-byte as the baseline oracle. Only
+// this explicit build profile changes the real flush consumer's whole lock
+// lifetime; an acquisition failure never retries through the Rust owner.
+#[cfg(not(worker_task_lock_hia))]
+use crate::try_acquire_task_lock;
+#[cfg(worker_task_lock_hia)]
+#[path = "native_task_lock.rs"]
+mod native_task_lock;
+#[cfg(worker_task_lock_hia)]
+use native_task_lock::try_acquire_task_lock;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum FlushRecordOutcome {

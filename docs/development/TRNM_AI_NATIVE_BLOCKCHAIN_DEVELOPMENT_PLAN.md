@@ -1,3 +1,22 @@
+## 2026-12-12 — TaskLock 接入真实 Worker flush 消费路径
+
+完整原生TaskLock通过显式feature/profile接入真正的process_submission_record。
+原flush函数体、main.rs锁实现和全部原测试逐字保留；同一个原生guard覆盖完整操作，
+成功、错误返回及调用方unwinding均释放一次，失败不回退重做Rust操作。确定性静态archive
+绑定109项输入、两个实际HIA对象、固定编译器和最终Worker的RX/RW布局。
+
+四种普通C/C++静态消费者、五项Rust/native flush接线测试及改动两包严格Clippy通过。
+完整组件原版对照为任务锁6/6、Ack追加7/7、类型化手工提交8/8。自动提交原版inode
+窗口被当前环境ptrace EPERM拒绝；默认Worker383项中347通过、36项原descendant
+cleanup失败；完整workspace Clippy原Node编译被SIGKILL终止。失败原样保留，完整
+profile/CI继续独立验收，不改测试、不跳过失败、不延长限额。详见
+[本批接线记录](../../hia/qualification/worker-task-lock-consumer-20261212/README.md)。
+
+下一段优先将完整Ack追加owner接入实际flush，再推进事件／进度追加；私有提交三入口
+必须共用同一个mutex/cache，完整错误诊断和时钟panic差异仍须独立闭合。
+登记仍为558 kernels／186 foundations／988 HIA，26个原Rust包保留、0退役、九门OPEN。
+本文件继续是唯一开发计划。
+
 ## 2026-12-12 — 完整 Worker 事务与任务锁组合继续集成
 
 本批接入完整 Ack 追加、私有自动提交、类型化手工提交和任务锁生命周期四个原生 owner。

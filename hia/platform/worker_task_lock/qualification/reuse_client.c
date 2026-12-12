@@ -1,6 +1,8 @@
 #define _GNU_SOURCE 1
 #include "../worker_task_lock.h"
+#ifndef TRNM_STATIC_TASK_LOCK
 #include <dlfcn.h>
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
@@ -14,6 +16,7 @@
 #define CHECK(expression) do { if (!(expression)) { \
     fprintf(stderr, "line %d: %s errno %d\n", __LINE__, #expression, errno); return 1; } } while (0)
 
+#ifndef TRNM_STATIC_TASK_LOCK
 static int load(void *image, const char *prefix, const char *operation, void *output, size_t bytes) {
     char name[128];
     int count = snprintf(name, sizeof name, "%s%s_v1", prefix, operation);
@@ -23,8 +26,16 @@ static int load(void *image, const char *prefix, const char *operation, void *ou
     memcpy(output, &symbol, bytes);
     return 1;
 }
+#endif
 
 int main(int argc, char **argv) {
+#ifdef TRNM_STATIC_TASK_LOCK
+    CHECK(argc == 2);
+    trnm_worker_task_lock_acquire_fn acquire = trnm_worker_task_lock_acquire_v1;
+    trnm_worker_task_lock_observe_fn observe = trnm_worker_task_lock_snapshot_v1;
+    trnm_worker_task_lock_release_fn release = trnm_worker_task_lock_release_v1;
+    CHECK(chdir(argv[1]) == 0);
+#else
     CHECK(argc == 4);
     const char *prefix = strcmp(argv[2], "native") == 0 ? "trnm_worker_task_lock_" : "trnm_original_task_lock_";
     CHECK(strcmp(argv[2], "native") == 0 || strcmp(argv[2], "original") == 0);
@@ -37,6 +48,7 @@ int main(int argc, char **argv) {
     CHECK(load(image, prefix, "snapshot", &observe, sizeof observe));
     CHECK(load(image, prefix, "release", &release, sizeof release));
     CHECK(chdir(argv[3]) == 0);
+#endif
     CHECK(mkdir("nested", 0700) == 0);
     const char *sidecar = "nested/.acks.task-18446744073709551615.lock";
     const char retained[] = "already-present lock bytes\n";
@@ -95,7 +107,9 @@ int main(int argc, char **argv) {
     CHECK(busy == sentinel && acquired == UINT64_MAX);
     CHECK(release(NULL) == (UINT64_C(4) << 32));
     CHECK(observe(NULL, &first) == (UINT64_C(4) << 32));
+#ifndef TRNM_STATIC_TASK_LOCK
     CHECK(dlclose(image) == 0);
+#endif
     puts("{\"status\":\"PASS\",\"live_contention\":true,\"independent_tasks\":true,\"retained_dup_explicit_unlock\":true,\"owned_fd_closed\":true,\"stable_inode\":true,\"retained_bytes\":true,\"repeated_owners\":32,\"abi_refusal_unchanged\":true}");
     return 0;
 }

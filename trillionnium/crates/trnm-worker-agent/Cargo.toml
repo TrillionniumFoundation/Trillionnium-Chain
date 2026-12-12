@@ -8,6 +8,10 @@ authors.workspace = true
 
 [features]
 worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
+worker-task-lock-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/task-lock-candidate",
+]
 
 [dependencies]
 trnm-worker-task-state-boundary = { version = "=0.1.0", path = "../trnm-worker-task-state-boundary", optional = true }

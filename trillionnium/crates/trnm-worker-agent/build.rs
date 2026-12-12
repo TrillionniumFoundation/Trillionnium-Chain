@@ -1,6 +1,9 @@
 fn main() {
     const PROFILE: &str = "TRNM_WORKER_TASK_STATE_PROFILE";
     const DIGEST_PROFILE: &str = "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE";
+    const TASK_LOCK_PROFILE: &str = "TRNM_WORKER_TASK_LOCK_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_task_lock_hia)");
+    println!("cargo::rerun-if-env-changed={TASK_LOCK_PROFILE}");
     println!("cargo::rustc-check-cfg=cfg(worker_payload_digest_hia)");
     println!("cargo::rerun-if-env-changed={DIGEST_PROFILE}");
     println!("cargo::rustc-check-cfg=cfg(worker_task_state_hia)");
@@ -28,5 +31,35 @@ fn main() {
             "unsupported Worker payload digest build profile"
         );
         println!("cargo::rustc-cfg=worker_payload_digest_hia");
+    }
+    if let Some(profile) = std::env::var_os(TASK_LOCK_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_TASK_LOCK_CANDIDATE").is_some(),
+            "Worker task-lock build profile requires --features worker-task-lock-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker task-lock build profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker task-lock requires x86_64-unknown-linux-gnu host and target"
+        );
+        // A dependency's rustc-link-arg does not reach this executable. The
+        // boundary has already verified and staged this exact source-owned
+        // script; apply its RX/RW/cache layout assertions at the final link,
+        // including the normal Worker test binary.
+        let script = std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_TASK_LOCK_LINKER_SCRIPT")
+            .expect("verified native Worker task-lock linker script metadata is missing");
+        assert!(
+            std::path::Path::new(&script).is_absolute()
+                && !script.contains([',', '\n', '\r', '\0']),
+            "invalid verified native Worker task-lock linker script path"
+        );
+        println!("cargo::rerun-if-changed={script}");
+        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
+        println!("cargo::rustc-cfg=worker_task_lock_hia");
     }
 }

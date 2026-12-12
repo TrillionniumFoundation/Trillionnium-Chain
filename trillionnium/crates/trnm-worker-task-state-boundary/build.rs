@@ -8,6 +8,7 @@ use std::{
 };
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
+mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
 const ARCHIVE: &str = "native/selfhost.hex";
 const ARCHIVE_SHA: &str = "35032eac69ec1de97556e53bbbfd2821f3cd7e8581308b91eba9d3eb91b15786";
@@ -35,6 +36,7 @@ fn main() {
     }
     select_task_state();
     select_payload_digest();
+    task_lock_build::configure();
 }
 
 fn select_task_state() {
