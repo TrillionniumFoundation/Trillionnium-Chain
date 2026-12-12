@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.hia.snapshot-strict-qualification-contract.v1",
+  "full_pass_rule": "Every required control must have actual successful execution evidence on the exact final source, images, carrier and provider. Missing, denied, unexecuted or failed evidence means strict FAIL.",
+  "required_controls": [
+    {
+      "id": "public-custody",
+      "requirement": "Original Rust metadata and every retained native row, complete16MiB values, public framing, immutable state, independent owners, retained results and actual normal/abort cleanup"
+    },
+    {
+      "id": "held-wal-interleave",
+      "requirement": "Actual original writer commits after this native reader has pinned metadata; reader returns complete predecessor rows and a new reader returns complete successor"
+    },
+    {
+      "id": "native-arena-relocation",
+      "requirement": "Observe actual row mapping relocation with retained pending offsets, preserved SQL continuation and no consumed SQL retry"
+    },
+    {
+      "id": "native-allocation-failure",
+      "requirement": "Actual permitted allocation failure during private arena/output/result allocation emits no successful result and releases or permanently invalidates all owned resources"
+    },
+    {
+      "id": "late-sqlite-failure",
+      "requirement": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence"
+    },
+    {
+      "id": "guarded-carrier-lifetimes",
+      "requirement": "Guarded buffer extents, exact close erasure and independent result destruction across normal, rejected and interrupted lifetimes"
+    },
+    {
+      "id": "negative-source-integrity",
+      "requirement": "Changed checked-entry body/import graph, native images, carrier code/relocations, private/public symbol binding and provider identities are actually rejected"
+    },
+    {
+      "id": "existing-stream-full-gate",
+      "requirement": "The unchanged StateImportRowStreamOwner ten-control full qualification passes on the final source; a scoped semantic result cannot replace it"
+    }
+  ],
+  "local_scoped_runner": "qualify.py requires actual public custody, held-WAL on the same fresh production objects, the unchanged complete streamed-row gate, actual Snapshot arena relocation and actual heap/output/publication allocation refusal. It also requires passive and real post-seal SQLite authorization/interruption cases against unchanged original Rust, propagated FINALIZE errors, actual normal/error CLOSE cleanup and exact source-bound close return paths. These six SQLite cases are mandatory partial evidence; independent CLOSE and post-scan SELECT-FINALIZE errors remain unobserved, and the original late-sqlite-failure requirement is unchanged and INCOMPLETE. Guarded carrier lifetimes and negative source integrity remain NOT_EXECUTED. Strict status remains FAIL.",
+  "no_automatic_pass_from_build": true,
+  "no_caller_supplied_success": true,
+  "full_node_and_rust_retirement": "Neither semantic nor strict snapshot qualification alone authorizes the full persistent node, finality gate or Rust retirement."
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/generation_sqlite_owner_v2/build.py", line 183, in __init__
+    linked_native_bytes(image, elf_object((provider / "provider.o").read_bytes()),
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/task_kernel/readback_provider.py", line 173, in linked_native_bytes
+    require(stub[skip:skip + 2] == b'\xff\x25', 'Native foreign call does not target an admitted PLT slot')
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/platform/task_kernel/readback_provider.py", line 66, in require
+    raise ValueError(message)
+ValueError: Native foreign call does not target an admitted PLT slot

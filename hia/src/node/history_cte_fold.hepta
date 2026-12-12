@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_private_history_cte_fold
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"hcf_fold"}
+  ret(status)
+end
+
+fn hcf_fold(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  framed:u32 = call(r,w) {"function":"hca_frame"}
+  ok:u32 = const() {"value":0}
+  ready:bool = compare.eq(framed,ok)
+  branch ready allocate(o,w) refusal(framed)
+block allocate(ao:mutbuf,aw:mutbuf)
+  n:usize = const() {"value":512}
+  scratch:buffer,admitted:bool = buffer.try_new(n)
+  branch admitted fold(ao,aw,scratch) exhausted(scratch)
+block fold(fo:mutbuf,fw:mutbuf,owned:buffer)
+  scratch_mut:mutbuf = borrow.mut(owned)
+  frame:readbuf = borrow.read(fw)
+  zero:u64 = const() {"value":0}
+  first:u64 = const() {"value":8}
+  length:u64 = call(frame,zero) {"function":"tr_read"}
+  end:u64 = int.add.wrap(first,length)
+  result:u32 = call(frame,fo,scratch_mut,first,end) {"function":"hpf_fold"}
+  _ = loan.end(frame)
+  _ = loan.end(scratch_mut)
+  _ = owner.drop(owned)
+  ret(result)
+block exhausted(empty:buffer)
+  _ = owner.drop(empty)
+  no_space:u32 = const() {"value":102}
+  ret(no_space)
+block refusal(status:u32)
+  ret(status)
+end

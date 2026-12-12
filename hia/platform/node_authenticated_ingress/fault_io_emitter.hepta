@@ -1,0 +1,199 @@
+hia-asm.v1 hepta.hia.program.v8 selfhost_exec
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(source:readbuf,output:mutbuf,workspace:mutbuf)
+  cap:usize = buffer.len(output)
+  need:usize = const() {"value":437}
+  bad:bool = compare.lt(cap,need)
+  branch bad refuse() emit(output)
+block refuse()
+  badcode:u32 = const() {"value":4294967294}
+  ret(badcode)
+block emit(o:mutbuf)
+  p0:usize = const() {"value":0}
+  w0:u64 = const() {"value":282584257676671}
+  n0:usize = const() {"value":8}
+  p1:usize = call(o,p0,w0,n0) {"function":"emit_io_le"}
+  w1:u64 = const() {"value":0}
+  n1:usize = const() {"value":8}
+  p2:usize = call(o,p1,w1,n1) {"function":"emit_io_le"}
+  w2:u64 = const() {"value":4299030530}
+  n2:usize = const() {"value":8}
+  p3:usize = call(o,p2,w2,n2) {"function":"emit_io_le"}
+  w3:u64 = const() {"value":4194480}
+  n3:usize = const() {"value":8}
+  p4:usize = call(o,p3,w3,n3) {"function":"emit_io_le"}
+  w4:u64 = const() {"value":64}
+  n4:usize = const() {"value":8}
+  p5:usize = call(o,p4,w4,n4) {"function":"emit_io_le"}
+  w5:u64 = const() {"value":0}
+  n5:usize = const() {"value":8}
+  p6:usize = call(o,p5,w5,n5) {"function":"emit_io_le"}
+  w6:u64 = const() {"value":15762873573703680}
+  n6:usize = const() {"value":8}
+  p7:usize = call(o,p6,w6,n6) {"function":"emit_io_le"}
+  w7:u64 = const() {"value":2}
+  n7:usize = const() {"value":8}
+  p8:usize = call(o,p7,w7,n7) {"function":"emit_io_le"}
+  w8:u64 = const() {"value":21474836481}
+  n8:usize = const() {"value":8}
+  p9:usize = call(o,p8,w8,n8) {"function":"emit_io_le"}
+  w9:u64 = const() {"value":0}
+  n9:usize = const() {"value":8}
+  p10:usize = call(o,p9,w9,n9) {"function":"emit_io_le"}
+  w10:u64 = const() {"value":4194304}
+  n10:usize = const() {"value":8}
+  p11:usize = call(o,p10,w10,n10) {"function":"emit_io_le"}
+  w11:u64 = const() {"value":4194304}
+  n11:usize = const() {"value":8}
+  p12:usize = call(o,p11,w11,n11) {"function":"emit_io_le"}
+  w12:u64 = const() {"value":437}
+  n12:usize = const() {"value":8}
+  p13:usize = call(o,p12,w12,n12) {"function":"emit_io_le"}
+  w13:u64 = const() {"value":437}
+  n13:usize = const() {"value":8}
+  p14:usize = call(o,p13,w13,n13) {"function":"emit_io_le"}
+  w14:u64 = const() {"value":4096}
+  n14:usize = const() {"value":8}
+  p15:usize = call(o,p14,w14,n14) {"function":"emit_io_le"}
+  w15:u64 = const() {"value":27455186257}
+  n15:usize = const() {"value":8}
+  p16:usize = call(o,p15,w15,n15) {"function":"emit_io_le"}
+  w16:u64 = const() {"value":0}
+  n16:usize = const() {"value":8}
+  p17:usize = call(o,p16,w16,n16) {"function":"emit_io_le"}
+  w17:u64 = const() {"value":0}
+  n17:usize = const() {"value":8}
+  p18:usize = call(o,p17,w17,n17) {"function":"emit_io_le"}
+  w18:u64 = const() {"value":0}
+  n18:usize = const() {"value":8}
+  p19:usize = call(o,p18,w18,n18) {"function":"emit_io_le"}
+  w19:u64 = const() {"value":0}
+  n19:usize = const() {"value":8}
+  p20:usize = call(o,p19,w19,n19) {"function":"emit_io_le"}
+  w20:u64 = const() {"value":0}
+  n20:usize = const() {"value":8}
+  p21:usize = call(o,p20,w20,n20) {"function":"emit_io_le"}
+  w21:u64 = const() {"value":16}
+  n21:usize = const() {"value":8}
+  p22:usize = call(o,p21,w21,n21) {"function":"emit_io_le"}
+  w22:u64 = const() {"value":17043044862430839624}
+  n22:usize = const() {"value":8}
+  p23:usize = call(o,p22,w22,n22) {"function":"emit_io_le"}
+  w23:u64 = const() {"value":5255952017641177088}
+  n23:usize = const() {"value":8}
+  p24:usize = call(o,p23,w23,n23) {"function":"emit_io_le"}
+  w24:u64 = const() {"value":13849101229405301891}
+  n24:usize = const() {"value":8}
+  p25:usize = call(o,p24,w24,n24) {"function":"emit_io_le"}
+  w25:u64 = const() {"value":628854906099007281}
+  n25:usize = const() {"value":8}
+  p26:usize = call(o,p25,w25,n25) {"function":"emit_io_le"}
+  w26:u64 = const() {"value":364758761836904448}
+  n26:usize = const() {"value":8}
+  p27:usize = call(o,p26,w26,n26) {"function":"emit_io_le"}
+  w27:u64 = const() {"value":9604181794525578056}
+  n27:usize = const() {"value":8}
+  p28:usize = call(o,p27,w27,n27) {"function":"emit_io_le"}
+  w28:u64 = const() {"value":5260204367999274944}
+  n28:usize = const() {"value":8}
+  p29:usize = call(o,p28,w28,n28) {"function":"emit_io_le"}
+  w29:u64 = const() {"value":15452423152089023489}
+  n29:usize = const() {"value":8}
+  p30:usize = call(o,p29,w29,n29) {"function":"emit_io_le"}
+  w30:u64 = const() {"value":18267516137169620804}
+  n30:usize = const() {"value":8}
+  p31:usize = call(o,p30,w30,n30) {"function":"emit_io_le"}
+  w31:u64 = const() {"value":4683743615175102210}
+  n31:usize = const() {"value":8}
+  p32:usize = call(o,p31,w31,n31) {"function":"emit_io_le"}
+  w32:u64 = const() {"value":174302909562243}
+  n32:usize = const() {"value":8}
+  p33:usize = call(o,p32,w32,n32) {"function":"emit_io_le"}
+  w33:u64 = const() {"value":9313730058731078656}
+  n33:usize = const() {"value":8}
+  p34:usize = call(o,p33,w33,n33) {"function":"emit_io_le"}
+  w34:u64 = const() {"value":10126078779842363644}
+  n34:usize = const() {"value":8}
+  p35:usize = call(o,p34,w34,n34) {"function":"emit_io_le"}
+  w35:u64 = const() {"value":6301913039637577728}
+  n35:usize = const() {"value":8}
+  p36:usize = call(o,p35,w35,n35) {"function":"emit_io_le"}
+  w36:u64 = const() {"value":13762772862337288632}
+  n36:usize = const() {"value":8}
+  p37:usize = call(o,p36,w36,n36) {"function":"emit_io_le"}
+  w37:u64 = const() {"value":4097398808576}
+  n37:usize = const() {"value":8}
+  p38:usize = call(o,p37,w37,n37) {"function":"emit_io_le"}
+  w38:u64 = const() {"value":5260204365351371008}
+  n38:usize = const() {"value":8}
+  p39:usize = call(o,p38,w38,n38) {"function":"emit_io_le"}
+  w39:u64 = const() {"value":3550525356228198599}
+  n39:usize = const() {"value":8}
+  p40:usize = call(o,p39,w39,n39) {"function":"emit_io_le"}
+  w40:u64 = const() {"value":6879460109479907273}
+  n40:usize = const() {"value":8}
+  p41:usize = call(o,p40,w40,n40) {"function":"emit_io_le"}
+  w41:u64 = const() {"value":124129576841808201}
+  n41:usize = const() {"value":8}
+  p42:usize = call(o,p41,w41,n41) {"function":"emit_io_le"}
+  w42:u64 = const() {"value":7499415552}
+  n42:usize = const() {"value":8}
+  p43:usize = call(o,p42,w42,n42) {"function":"emit_io_le"}
+  w43:u64 = const() {"value":5540141452173282635}
+  n43:usize = const() {"value":8}
+  p44:usize = call(o,p43,w43,n43) {"function":"emit_io_le"}
+  w44:u64 = const() {"value":18228463837127899689}
+  n44:usize = const() {"value":8}
+  p45:usize = call(o,p44,w44,n44) {"function":"emit_io_le"}
+  w45:u64 = const() {"value":5276106328799503476}
+  n45:usize = const() {"value":8}
+  p46:usize = call(o,p45,w45,n45) {"function":"emit_io_le"}
+  w46:u64 = const() {"value":5032617446034228993}
+  n46:usize = const() {"value":8}
+  p47:usize = call(o,p46,w46,n46) {"function":"emit_io_le"}
+  w47:u64 = const() {"value":1890330144133}
+  n47:usize = const() {"value":8}
+  p48:usize = call(o,p47,w47,n47) {"function":"emit_io_le"}
+  w48:u64 = const() {"value":9892156581519474432}
+  n48:usize = const() {"value":8}
+  p49:usize = call(o,p48,w48,n48) {"function":"emit_io_le"}
+  w49:u64 = const() {"value":364510094840412902}
+  n49:usize = const() {"value":8}
+  p50:usize = call(o,p49,w49,n49) {"function":"emit_io_le"}
+  w50:u64 = const() {"value":9460064407426466632}
+  n50:usize = const() {"value":8}
+  p51:usize = call(o,p50,w50,n50) {"function":"emit_io_le"}
+  w51:u64 = const() {"value":931118334092837368}
+  n51:usize = const() {"value":8}
+  p52:usize = call(o,p51,w51,n51) {"function":"emit_io_le"}
+  w52:u64 = const() {"value":13764666221360318399}
+  n52:usize = const() {"value":8}
+  p53:usize = call(o,p52,w52,n52) {"function":"emit_io_le"}
+  w53:u64 = const() {"value":66760971649089}
+  n53:usize = const() {"value":8}
+  p54:usize = call(o,p53,w53,n53) {"function":"emit_io_le"}
+  w54:u64 = const() {"value":47496630016}
+  n54:usize = const() {"value":5}
+  p55:usize = call(o,p54,w54,n54) {"function":"emit_io_le"}
+  result:u32 = const() {"value":437}
+  ret(result)
+end
+fn emit_io_le(o0:mutbuf,pos0:usize,word0:u64,count0:usize) -> (usize) effects(write,trap) entry(e0)
+block e0(o0:mutbuf,pos0:usize,word0:u64,count0:usize)
+  index0:usize = const() {"value":0}
+  jump e1(o0,pos0,word0,count0,index0)
+block e1(o1:mutbuf,pos1:usize,word1:u64,count1:usize,index1:usize)
+  done1:bool = compare.eq(index1,count1)
+  branch done1 e3(pos1) e2(o1,pos1,word1,count1,index1)
+block e2(o2:mutbuf,pos2:usize,word2:u64,count2:usize,index2:usize)
+  byte2:u8 = int.cast(word2) {"mode":"wrap"}
+  _ = buffer.store(o2,pos2,byte2)
+  one2:usize = const() {"value":1}
+  eight2:u64 = const() {"value":8}
+  nextpos2:usize = int.add.checked(pos2,one2)
+  nextindex2:usize = int.add.checked(index2,one2)
+  nextword2:u64 = int.shr.checked(word2,eight2)
+  jump e1(o2,nextpos2,nextword2,count2,nextindex2)
+block e3(finalpos3:usize)
+  ret(finalpos3)
+end

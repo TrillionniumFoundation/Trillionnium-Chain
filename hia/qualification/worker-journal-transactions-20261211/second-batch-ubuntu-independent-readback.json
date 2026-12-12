@@ -1,0 +1,21 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 306667792,
+    "sha256": "4cf3e9bdaf22fc5e392e645d9b20695de656acfcd1d4fb386b712961e335329f"
+  },
+  "declared_sources_unchanged": 4620,
+  "fresh_process_readback": true,
+  "global_sources_unchanged": 4618,
+  "hardlink_members": 356735,
+  "helper_sha256": "c1450ba68d7b6d722cbfe71830a1b53b79021b4183805c68e414118e0716b715",
+  "manifest_sha256": "685ba895b2a779b0710598e8e2e217e1bd5d226edaba72cdf09878bdcbdf0255",
+  "members": 469811,
+  "schema": "trnm.second-batch.ubuntu-independent-readback.v1",
+  "seconds": 21.75737560307607,
+  "source_head": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "status": "PASS",
+  "unique_regular_payloads": 16608,
+  "xz_integrity_test_passed": true
+}

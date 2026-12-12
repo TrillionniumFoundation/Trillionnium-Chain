@@ -1,0 +1,128 @@
+{
+  "frozen_v2_source_modified": false,
+  "integration_note": "Parent owns components/migration registration and final exact merged-tree qualification. Standalone receipts predate the later unrelated components keys, while emitted artifacts exactly match those exercised by the final normal suite.",
+  "native_profiles": [
+    {
+      "backend": "selfhost",
+      "functions": 65,
+      "path": "/tmp/generation-held-snapshot-selfhost.so",
+      "same_artifact_sha_observed_in_final_suite": true,
+      "sha256": "10fb7e4ca369e56dbe5e66e246c6c2c91cc177a7480c91fc684055eaeecce081",
+      "standalone_build_receipt": "generation-held-snapshot-selfhost-receipt.json"
+    },
+    {
+      "backend": "direct",
+      "functions": 65,
+      "path": "/tmp/generation-held-snapshot-direct.so",
+      "same_artifact_sha_observed_in_final_suite": true,
+      "sha256": "2f7f6c478405d65306c79ca64a231d3de8deca76464ea6a5135cc21a2bdf122c",
+      "standalone_build_receipt": "generation-held-snapshot-direct-receipt.json"
+    }
+  ],
+  "new_directory": "hia/platform/generation_sqlite_held_snapshot_v3",
+  "normal_suite": {
+    "backends": 2,
+    "command": "python -B -m unittest hia.tests.test_settlement_generation_sqlite_held_snapshot_v3 -v",
+    "complete_native_scans": 12,
+    "elapsed_seconds": 43.709,
+    "exit_code": 0,
+    "fixture_write_commit_outside_native_leaf": true,
+    "log": "generation-held-snapshot-normal-tests-verified.log",
+    "mode1_valid_suffix_cases": 2,
+    "normal_scenarios": 4,
+    "original_journals": 2,
+    "original_rust_post_scenario_cold_checkpoints": 4,
+    "unittest_count": 1
+  },
+  "old_gates_modified": false,
+  "preserved_development_failures": [
+    {
+      "classification": "new-source duplicate SSA names, corrected before native execution",
+      "log": "generation-held-snapshot-native-build.log"
+    },
+    {
+      "classification": "fixture prepare response consumed-SQL-length expectation corrected; HIA source unchanged",
+      "log": "generation-held-snapshot-normal-tests.log"
+    },
+    {
+      "classification": "test expected plain BEGIN instead of retained BEGIN DEFERRED; HIA source unchanged",
+      "log": "generation-held-snapshot-normal-tests-final.log"
+    }
+  ],
+  "private_abi": {
+    "closed_terminal": {
+      "database_handle": 0,
+      "opcode": 3,
+      "phase": 23,
+      "statement_handle": 0
+    },
+    "held_terminal": {
+      "database_handle_offset": 32,
+      "opcode": 0,
+      "phase": 24,
+      "raw_snapshot_offset": 4096,
+      "request_bytes": 0,
+      "statement_handle": 0
+    },
+    "initial": "journal32 || pathname[1..512]",
+    "mode0": "same held write transaction; exact expected172 header; no OPEN/BEGIN/COMMIT/CLOSE",
+    "mode1": "same connection after actual writer COMMIT; BEGIN DEFERRED/full scan/read COMMIT/CLOSE; identity/config132 and actual_count>=expected_count; coordinator validates complete committed prefix",
+    "repeat_command_bytes": 188,
+    "repeat_magic": "GHS3RPT!",
+    "state_bytes": 1048576,
+    "workspace_min_bytes": 1328
+  },
+  "result": "PASS",
+  "schema": "trnm.hia.generation-held-snapshot-delivery.v3",
+  "scope_limits": [
+    "snapshot capacity remains 1 MiB",
+    "mode1 leaf alone does not certify expected committed root/prefix; native coordinator must check full raw prefix and business replay",
+    "fixture COMMIT is actual provider setup, not attributed to native coordinating owner",
+    "original busy timeout 5 seconds, explicit synchronous FULL and journal_mode setup not migrated here",
+    "production Node/recovery authority/rollback/reorg/Rust owner retirement not qualified",
+    "pre-open path checks do not prove path-to-descriptor identity"
+  ],
+  "source_files": [
+    {
+      "bytes": 6319,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/README.md",
+      "sha256": "396942c0ddfe9dd3e2bc22310179cb77f82560a7be1cde5fd884462f70eab07b"
+    },
+    {
+      "bytes": 345,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+      "sha256": "47a49be06cb27900eef85907a121bfb19b2e95fe2d2ef39162a442f21a07e905"
+    },
+    {
+      "bytes": 1841,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+      "sha256": "cbab33eacb85d7abee2fcc6bb76769d1348ff3c1046fa5f32748262d9eefb023"
+    },
+    {
+      "bytes": 5393,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/component-fragment.json",
+      "sha256": "368275d4ec326d4c8a9d3c3a1ef24106851bebceca545c6f2f874ac11759ff2a"
+    },
+    {
+      "bytes": 3370,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+      "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+    },
+    {
+      "bytes": 7088,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/fixture_host.py",
+      "sha256": "6df921be6cfa9c167c79aaceffdda23e2209baa919a4c33aa9d72a17e647d02f"
+    },
+    {
+      "bytes": 13121,
+      "path": "hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+      "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+    },
+    {
+      "bytes": 5509,
+      "path": "hia/tests/test_settlement_generation_sqlite_held_snapshot_v3.py",
+      "sha256": "ee1a4f63b41d987e29f12b6af327a8a5c086474822218cbc24078a34207d65fe"
+    }
+  ],
+  "source_sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+}

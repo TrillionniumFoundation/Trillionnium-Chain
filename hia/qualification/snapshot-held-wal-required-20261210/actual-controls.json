@@ -1,0 +1,71 @@
+{
+  "all_full_scope_flags_false": true,
+  "candidate_four_inputs_unchanged": true,
+  "denial": {
+    "elapsed_ns": 25130237089,
+    "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+    "held_wal_status": "FAIL",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "FAIL"
+  },
+  "final_committable_source_map_equal": true,
+  "held_wal": {
+    "actual_library": {
+      "bytes": 639624,
+      "sha256": "57bc079dfac6be7796970093f11a4f3b1cabeb14691cc752feb32378bf91426e"
+    },
+    "exact_production_objects": {
+      "coordinator-named.o": {
+        "bytes": 290896,
+        "sha256": "52642c858780d26abdd54a0a4c57f594f5cb38a97c163f6ea88420276ec7a6d2"
+      },
+      "rows-named.o": {
+        "bytes": 331360,
+        "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+      },
+      "snapshot-driver-public.o": {
+        "bytes": 5496,
+        "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+      }
+    },
+    "exit_code": 0,
+    "failure": null,
+    "native_public_calls": 15,
+    "original_calls": 5,
+    "owned_group_absent": true,
+    "predecessor_complete_rows": 6,
+    "source_error": null,
+    "status": "HELD_WAL_PASS",
+    "stderr_bytes": 0,
+    "successor_complete_rows": 5,
+    "timed_out": false,
+    "timeline_ordered": true,
+    "worker_source_equal": true
+  },
+  "normal": {
+    "elapsed_ns": 34950770094,
+    "failure": null,
+    "held_wal_status": "PASS",
+    "physical_status": "NOT_EXECUTED_BY_THIS_SCOPED_QUALIFIER",
+    "schema": "trnm.snapshot-private-custody-qualification.v2",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "SCOPED_CONTROLS_PASS"
+  },
+  "status": "ACTUAL_PUBLIC_AND_HELD_WAL_PASS_NEGATIVE_GATE_REFUSED",
+  "strict_missing": [
+    "native-arena-relocation",
+    "native-allocation-failure",
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity",
+    "existing-stream-full-gate"
+  ]
+}

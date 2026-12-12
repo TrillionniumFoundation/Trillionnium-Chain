@@ -1,0 +1,207 @@
+{
+  "admitted_runtime": {
+    "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+    "libc": "glibc 2.39",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "uid": 1000
+  },
+  "all_declared_retained_evidence_payloads_archived": true,
+  "archive": {
+    "bytes": 426489100,
+    "sha256": "cd77657dc7d72c28d72fa979f920a6de95c874ed9d890de88df828d750d2e68f"
+  },
+  "archive_manifest": {
+    "bytes": 4906,
+    "path": "ubuntu-general-worker-complete-evidence.manifest.json",
+    "sha256": "b9cf9d6bf3ec2c10d57fc58230b97fbe019243b20978f6f42c796cc780b5cceb"
+  },
+  "archive_scope": "All readable files and directory/symbolic/FIFO metadata of the three original run directories; exact 4504 qualified source files; invalid v1 extra-source byte bindings; packaging provenance/helper; compact run receipts.",
+  "classification_by_version": {
+    "v1": "INVALID_CANDIDATE_STAGING",
+    "v2": "ENVIRONMENT_GUARD_REJECTION_FAIL",
+    "v3": "ADMITTED_RUNTIME_PASS"
+  },
+  "compiler_bootstrap_reexecuted": false,
+  "guard_correction": "v3 removes the launcher's explicit RUSTC override while keeping the pinned Rust 1.95 PATH and unchanged check_environment guard. No production source or test guard changed.",
+  "head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "host_glibc243_parity_claimed": false,
+  "hosted_ci_executed": false,
+  "only_omitted_payloads": [
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796993935294558166,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 75023083,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796993935293244605,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-ubuntu2404-v3/hia-observations/worker-journal-file/qualification/cases/open-mode000/original/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796993935547084935,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 75023090,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796993935546241179,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-ubuntu2404-v3/hia-observations/worker-journal-file/qualification/cases/open-mode000/native/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "prior_host_failure": {
+    "manifest": {
+      "bytes": 4163,
+      "path": "general-worker-failed-evidence.manifest.json",
+      "sha256": "03a4c2b3dc65478333e86936e992d8ad7dd0cba82d7a4957a327e18ee11debd3"
+    },
+    "runtime_review": {
+      "bytes": 10051,
+      "path": "worker-runtime-profile-review.json",
+      "sha256": "41ffb9dd79d6ecf24dca7844f1fe44e5447b9187f616240178f0ec481eb36c8e"
+    },
+    "status": "FAIL"
+  },
+  "production_activation": false,
+  "runs": [
+    {
+      "compact_receipts": {
+        "candidate-admission.json": {
+          "bytes": 673,
+          "mode": 384,
+          "sha256": "d43f435980329f2c650f587851ec4b59d99e1fe34fdb7d6a6163ad8f0a8f6122"
+        },
+        "launch.json": {
+          "bytes": 454,
+          "mode": 384,
+          "sha256": "c1378e2bdc5ee7ae1ea68f70d09bd86482bde2a7d3e129739c61ce96b95e5cca"
+        },
+        "receipt.json": {
+          "bytes": 800,
+          "mode": 384,
+          "sha256": "2697cfe5569723256b4ce6ed8344bb50ed088c4c2c2f00c1cd2fc8b8001b8df7"
+        },
+        "runtime.json": {
+          "bytes": 243,
+          "mode": 420,
+          "sha256": "381087fbcd05f139f82135139644e47e998ae14214a8b668fead75797d42c973"
+        }
+      },
+      "run_directory": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v1",
+      "source_inputs": 5452,
+      "status": "INVALID_CANDIDATE_STAGING",
+      "tests": null,
+      "version": 1
+    },
+    {
+      "compact_receipts": {
+        "launch.json": {
+          "bytes": 454,
+          "mode": 384,
+          "sha256": "a4d3200f308a057b314100896d85d019c2279220acd10dc25758a5361d086c7b"
+        },
+        "receipt.json": {
+          "bytes": 797,
+          "mode": 384,
+          "sha256": "59fe05b47bdf4a86a313e1aaf69d022da7996c99a39aacd0cda7aeec1e9369e2"
+        },
+        "report.json": {
+          "bytes": 6636,
+          "mode": 420,
+          "sha256": "8c1d09883daa3765cb48dec4b7514ab120fc06e08b941e3fe37027ad6fbfedd9"
+        },
+        "runtime.json": {
+          "bytes": 243,
+          "mode": 420,
+          "sha256": "381087fbcd05f139f82135139644e47e998ae14214a8b668fead75797d42c973"
+        }
+      },
+      "run_directory": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v2",
+      "source_inputs": 4504,
+      "status": "FAIL",
+      "tests": {
+        "errors": [
+          [
+            "setUpClass (hia.tests.test_worker_journal_file.WorkerJournalFileTests)",
+            "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_file.py\", line 21, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_file/qualify.py\", line 578, in qualify\n    check_environment(ROOT, os.environ)\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+          ],
+          [
+            "setUpClass (hia.tests.test_worker_journal_read.WorkerJournalReadTests)",
+            "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_read.py\", line 26, in setUpClass\n    cls.proof = qualify(cls.directory)\n                ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_read/qualify.py\", line 256, in qualify\n    check_environment(ROOT, os.environ)\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+          ],
+          [
+            "setUpClass (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests)",
+            "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_pipe_drain.py\", line 17, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_pipe_drain/qualify.py\", line 336, in qualify\n    binary, original = compile_original(out / \"original\",image.read_bytes())\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_pipe_drain/original.py\", line 100, in compile_original\n    guard=ml_dsa_original.check_environment(ROOT,os.environ)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+          ],
+          [
+            "setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests)",
+            "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_subreaper_shared.py\", line 16, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_shared/qualify.py\", line 202, in qualify\n    original_out=out/'original';original_out.mkdir();artifacts,original=compile_original(original_out)\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_shared/original.py\", line 45, in compile_original\n    directory=Path(directory);guard=ml_dsa_original.check_environment(ROOT,os.environ)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+          ]
+        ],
+        "failures": [],
+        "run": 107,
+        "skipped": []
+      },
+      "version": 2
+    },
+    {
+      "compact_receipts": {
+        "environment-admission.stdout.raw": {
+          "bytes": 94,
+          "mode": 420,
+          "sha256": "222b0f23c508fa1aa16d3f2fd861a3451c767cae7ba967addb66a737ff2af9fe"
+        },
+        "launch.json": {
+          "bytes": 454,
+          "mode": 384,
+          "sha256": "da2d244201186537bc4915ec956e747d82b694a1694ae53813d4ab59e8225a46"
+        },
+        "receipt.json": {
+          "bytes": 798,
+          "mode": 384,
+          "sha256": "a7c9a2c26af533aa3fbdf1f44cadef3a7e7ddbfafc0bde01ea6be11df1706bea"
+        },
+        "report.json": {
+          "bytes": 3490,
+          "mode": 420,
+          "sha256": "ac919be05f2a6bc0748896504a3aac6e8f13c2f8b41647f1377d1afc4462044b"
+        },
+        "runtime.json": {
+          "bytes": 243,
+          "mode": 420,
+          "sha256": "381087fbcd05f139f82135139644e47e998ae14214a8b668fead75797d42c973"
+        }
+      },
+      "run_directory": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v3",
+      "source_inputs": 4504,
+      "status": "PASS",
+      "tests": {
+        "errors": [],
+        "failures": [],
+        "run": 123,
+        "skipped": []
+      },
+      "version": 3
+    }
+  ],
+  "rust_retired": false,
+  "schema": "trnm.ubuntu-general-worker-evidence-summary.v1",
+  "v1_extra_staged_sources": {
+    "bindings_member": "packaging/invalid-v1-extra-source-bindings.json",
+    "content_bound_to_archived_canonical_sources": true,
+    "count": 948,
+    "physical_staging_recreated": false
+  },
+  "whole_chain_native": false
+}

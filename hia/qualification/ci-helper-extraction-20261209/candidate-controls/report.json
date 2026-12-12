@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "scope": "Candidate workflow and candidate guard module read with real repository helper files; actual repository workflow/test files remain frozen; no runtime or hosted CI claim",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-c",
+    "import importlib.util,unittest;from pathlib import Path;spec=importlib.util.spec_from_file_location('reviewed_bootstrap_candidate','/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/test_hia_workflow_bootstrap.candidate.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.ROOT=Path('/workspace/scratch/38614996936d/chain-work');module.WORKFLOW=Path('/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/workflow.candidate.yml');suite=unittest.defaultTestLoader.loadTestsFromModule(module);result=unittest.TextTestRunner(verbosity=2).run(suite);raise SystemExit(0 if result.wasSuccessful() else 1)"
+  ],
+  "cwd": "/workspace/scratch/38614996936d/chain-work",
+  "seconds": 37.40841978299795,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 300,
+  "source_before": {
+    "/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/workflow.candidate.yml": {
+      "bytes": 480444,
+      "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+    },
+    "/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/test_hia_workflow_bootstrap.candidate.py": {
+      "bytes": 76267,
+      "sha256": "25f19887a0fb5e67ea09710c29c41d0a374a8efbbfd6660c6c8a7924c440d505"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "bytes": 749,
+      "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/install_original_linux_rust_1_95.sh": {
+      "bytes": 636,
+      "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+    },
+    "/workspace/scratch/38614996936d/chain-work/.github/workflows/hia-native-migration.yml": {
+      "bytes": 489375,
+      "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 73555,
+      "sha256": "e10bba8f683e003b3e93441a87054e6228ba5ed8acdb0956746e5614d15494f4"
+    }
+  },
+  "source_after": {
+    "/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/workflow.candidate.yml": {
+      "bytes": 480444,
+      "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+    },
+    "/workspace/scratch/38614996936d/ci-repeated-step-extraction-audit/test_hia_workflow_bootstrap.candidate.py": {
+      "bytes": 76267,
+      "sha256": "25f19887a0fb5e67ea09710c29c41d0a374a8efbbfd6660c6c8a7924c440d505"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "bytes": 749,
+      "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/install_original_linux_rust_1_95.sh": {
+      "bytes": 636,
+      "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+    },
+    "/workspace/scratch/38614996936d/chain-work/.github/workflows/hia-native-migration.yml": {
+      "bytes": 489375,
+      "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+    },
+    "/workspace/scratch/38614996936d/chain-work/scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 73555,
+      "sha256": "e10bba8f683e003b3e93441a87054e6228ba5ed8acdb0956746e5614d15494f4"
+    }
+  },
+  "source_unchanged": true
+}

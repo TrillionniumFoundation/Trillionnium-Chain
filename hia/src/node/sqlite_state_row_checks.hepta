@@ -1,0 +1,136 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_sqlite_state_row_checks_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  total:usize = buffer.len(i)
+  zero:usize = const() {"value":0}
+  exists:bool = compare.gt(total,zero)
+  branch exists mode(i,o,total,zero) malformed()
+block mode(mi:readbuf,mo:mutbuf,mn:usize,mz:usize)
+  md:u8 = buffer.load(mi,mz)
+  d0:u8 = const() {"value":0}
+  dim:bool = compare.eq(md,d0)
+  branch dim dim_shape(mi,mo,mn) reuse_shape(mi,mo,mn,md)
+block dim_shape(di:readbuf,do:mutbuf,dn:usize)
+  dim_extent:usize = const() {"value":33}
+  dim_ok:bool = compare.eq(dn,dim_extent)
+  branch dim_ok dims(di,do) malformed()
+block dims(xi:readbuf,xo:mutbuf)
+  count_at:usize = const() {"value":1}
+  limit_at:usize = const() {"value":9}
+  key_at:usize = const() {"value":17}
+  value_at:usize = const() {"value":25}
+  count:u64 = call(xi,count_at) {"function":"sc_load"}
+  limit:u64 = call(xi,limit_at) {"function":"sc_load"}
+  k:u64 = call(xi,key_at) {"function":"sc_load"}
+  v:u64 = call(xi,value_at) {"function":"sc_load"}
+  max_k:u64 = const() {"value":160}
+  max_v:u64 = const() {"value":4096}
+  count_good:bool = compare.lt(count,limit)
+  key_good:bool = compare.le(k,max_k)
+  val_good:bool = compare.le(v,max_v)
+  lengths:bool = bool.and(key_good,val_good)
+  verdict:bool = bool.and(lengths,count_good)
+  jump publish(xo,verdict)
+block reuse_shape(ri:readbuf,ro:mutbuf,rn:usize,rm:u8)
+  min:usize = const() {"value":6}
+  m1:u8 = const() {"value":1}
+  mode_ok:bool = compare.eq(rm,m1)
+  enough_reuse:bool = compare.ge(rn,min)
+  re_ok:bool = bool.and(mode_ok,enough_reuse)
+  branch re_ok read(ri,ro,rn,min) malformed()
+block read(ai:readbuf,ao:mutbuf,an:usize,ah:usize)
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  p4:usize = const() {"value":4}
+  p5:usize = const() {"value":5}
+  tag:u8 = buffer.load(ai,p1)
+  tl:u8 = buffer.load(ai,p2)
+  th:u8 = buffer.load(ai,p3)
+  ul:u8 = buffer.load(ai,p4)
+  uh:u8 = buffer.load(ai,p5)
+  tlw:usize = int.cast(tl) {"mode":"wrap"}
+  thw:usize = int.cast(th) {"mode":"wrap"}
+  ulw:usize = int.cast(ul) {"mode":"wrap"}
+  uhw:usize = int.cast(uh) {"mode":"wrap"}
+  scale:usize = const() {"value":256}
+  tf:usize = int.mul.wrap(thw,scale)
+  uf:usize = int.mul.wrap(uhw,scale)
+  left:usize = int.add.wrap(tlw,tf)
+  right:usize = int.add.wrap(ulw,uf)
+  mid:usize = int.add.wrap(ah,left)
+  end:usize = int.add.wrap(mid,right)
+  exact:bool = compare.eq(end,an)
+  cap:usize = const() {"value":4096}
+  fit_l:bool = compare.le(left,cap)
+  fit_r:bool = compare.le(right,cap)
+  both:bool = bool.and(fit_l,fit_r)
+  one:u8 = const() {"value":1}
+  z:usize = const() {"value":0}
+  t_ok:bool = compare.le(tag,one)
+  has:bool = compare.eq(tag,one)
+  empty:bool = compare.eq(left,z)
+  option:bool = bool.or(has,empty)
+  ok_a:bool = bool.and(t_ok,option)
+  ok_b:bool = bool.and(both,exact)
+  ready:bool = bool.and(ok_a,ok_b)
+  lengths_same:bool = compare.eq(left,right)
+  potential:bool = bool.and(has,lengths_same)
+  branch ready reuse(ai,ao,ah,mid,potential) malformed()
+block reuse(vi:readbuf,vo:mutbuf,va:usize,vm:usize,vok:bool)
+  branch vok compare(vi,vo,va,vm,vm) unequal(vo)
+block compare(qi:readbuf,qo:mutbuf,qa:usize,qb:usize,qe:usize)
+  done:bool = compare.eq(qa,qe)
+  branch done equal(qo) byte(qi,qo,qa,qb,qe)
+block byte(bi:readbuf,bo:mutbuf,ba:usize,bb:usize,be:usize)
+  x:u8 = buffer.load(bi,ba)
+  y:u8 = buffer.load(bi,bb)
+  same:bool = compare.eq(x,y)
+  step:usize = const() {"value":1}
+  na:usize = int.add.wrap(ba,step)
+  nb:usize = int.add.wrap(bb,step)
+  branch same compare(bi,bo,na,nb,be) unequal(bo)
+block equal(eo:mutbuf)
+  yes:bool = const() {"value":true}
+  jump publish(eo,yes)
+block unequal(uo:mutbuf)
+  no:bool = const() {"value":false}
+  jump publish(uo,no)
+block publish(po:mutbuf,pv:bool)
+  plen:usize = buffer.len(po)
+  at:usize = const() {"value":0}
+  has_room:bool = compare.gt(plen,at)
+  branch has_room write(po,pv,at) insufficient()
+block write(wo:mutbuf,wv:bool,wa:usize)
+  y1:u8 = const() {"value":1}
+  n0:u8 = const() {"value":0}
+  output_byte:u8 = select(wv,y1,n0)
+  _ = buffer.store(wo,wa,output_byte)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block insufficient()
+  short:u32 = const() {"value":2}
+  ret(short)
+end
+fn sc_load(i:readbuf,p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize)
+  zero:u64 = const() {"value":0}
+  jump load(i,p,zero,zero)
+block load(li:readbuf,la:usize,lv:u64,ls:u64)
+  b:u8 = buffer.load(li,la)
+  v:u64 = int.cast(b) {"mode":"wrap"}
+  part:u64 = int.shl.checked(v,ls)
+  all:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  step_shift:u64 = const() {"value":8}
+  limit:u64 = const() {"value":56}
+  done:bool = compare.eq(ls,limit)
+  next:usize = int.add.wrap(la,one)
+  more:u64 = int.add.wrap(ls,step_shift)
+  branch done result(all) load(li,next,all,more)
+block result(w:u64)
+  ret(w)
+end

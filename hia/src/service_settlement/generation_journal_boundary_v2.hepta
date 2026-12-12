@@ -1,0 +1,129 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_journal_boundary_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  meta_width:usize = const() {"value":308}
+  head_width:usize = const() {"value":81}
+  is_meta:bool = compare.eq(n,meta_width)
+  is_head:bool = compare.eq(n,head_width)
+  branch is_meta meta_frame(r,o) head_frame(r,o,is_head)
+block meta_frame(fr:readbuf,fo:mutbuf)
+  a0:usize = const() {"value":0}
+  j0:usize = const() {"value":33}
+  c0:usize = const() {"value":166}
+  h0:usize = const() {"value":275}
+  tag:u8 = buffer.load(fr,a0)
+  journal:u8 = buffer.load(fr,j0)
+  config:u8 = buffer.load(fr,c0)
+  root:u8 = buffer.load(fr,h0)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  right_tag:bool = compare.eq(tag,zero)
+  canonical_j:bool = compare.le(journal,one)
+  canonical_c:bool = compare.le(config,one)
+  canonical_h:bool = compare.le(root,one)
+  a:bool = bool.and(right_tag,canonical_j)
+  b:bool = bool.and(canonical_c,canonical_h)
+  known:bool = bool.and(a,b)
+  found_j:bool = compare.eq(journal,one)
+  found_c:bool = compare.eq(config,one)
+  found_h:bool = compare.eq(root,one)
+  branch known meta_capacity(fr,fo,found_j,found_c,found_h) malformed()
+block meta_capacity(cr:readbuf,co:mutbuf,cj:bool,cc:bool,ch:bool)
+  extent:usize = buffer.len(co)
+  need:usize = const() {"value":72}
+  enough:bool = compare.ge(extent,need)
+  branch enough journal_check(cr,co,cj,cc,ch) short()
+block journal_check(jr:readbuf,jo:mutbuf,jj:bool,jc:bool,jh:bool)
+  a_j:usize = const() {"value":1}
+  b_j:usize = const() {"value":34}
+  digest_j:usize = const() {"value":32}
+  same_j:bool = call(jr,a_j,b_j,digest_j) {"function":"grl_equal"}
+  journal_ok:bool = bool.and(jj,same_j)
+  branch journal_ok root_check(jr,jo,jc,jh) wrong_journal()
+block root_check(rr:readbuf,ro:mutbuf,rc:bool,rh:bool)
+  branch rh config_check(rr,ro,rc) root_size()
+block config_check(kr:readbuf,ko:mutbuf,kc:bool)
+  a_k:usize = const() {"value":66}
+  b_k:usize = const() {"value":167}
+  width_k:usize = const() {"value":100}
+  same_k:bool = call(kr,a_k,b_k,width_k) {"function":"grl_equal"}
+  seen_k:bool = bool.and(kc,same_k)
+  branch seen_k count_check(kr,ko) wrong_config()
+block count_check(tr:readbuf,to:mutbuf)
+  max_records_at:usize = const() {"value":162}
+  count_at:u64 = const() {"value":267}
+  multiplier:u64 = const() {"value":12}
+  max_records:u64 = call(tr,max_records_at) {"function":"gev2_read_u32"}
+  gathered:u64 = call(tr,count_at) {"function":"tr_read"}
+  limit:u64 = int.mul.wrap(max_records,multiplier)
+  acceptable:bool = compare.le(gathered,limit)
+  branch acceptable publish_meta(tr,to) wrong_config()
+block publish_meta(pr:readbuf,po:mutbuf)
+  count_dst:usize = const() {"value":0}
+  count_src:usize = const() {"value":267}
+  count_len:usize = const() {"value":8}
+  root_dst:usize = const() {"value":8}
+  root_src:usize = const() {"value":276}
+  root_len:usize = const() {"value":32}
+  journal_dst:usize = const() {"value":40}
+  journal_src:usize = const() {"value":34}
+  _ = buffer.copy_range(po,pr,count_dst,count_src,count_len)
+  _ = buffer.copy_range(po,pr,root_dst,root_src,root_len)
+  _ = buffer.copy_range(po,pr,journal_dst,journal_src,root_len)
+  jump good()
+block head_frame(hr:readbuf,ho:mutbuf,hh:bool)
+  branch hh head_mode(hr,ho) malformed()
+block head_mode(mr:readbuf,mo:mutbuf)
+  at_m:usize = const() {"value":0}
+  tag_m:u8 = buffer.load(mr,at_m)
+  one_m:u8 = const() {"value":1}
+  okay_m:bool = compare.eq(tag_m,one_m)
+  branch okay_m head_capacity(mr,mo) malformed()
+block head_capacity(zr:readbuf,zo:mutbuf)
+  size_z:usize = buffer.len(zo)
+  min_z:usize = const() {"value":40}
+  enough_z:bool = compare.ge(size_z,min_z)
+  branch enough_z seal_check(zr,zo) short()
+block seal_check(sr:readbuf,so:mutbuf)
+  a_s:usize = const() {"value":1}
+  b_s:usize = const() {"value":9}
+  n_s:usize = const() {"value":8}
+  a_root:usize = const() {"value":17}
+  b_root:usize = const() {"value":49}
+  n_root:usize = const() {"value":32}
+  same_count:bool = call(sr,a_s,b_s,n_s) {"function":"grl_equal"}
+  same_root:bool = call(sr,a_root,b_root,n_root) {"function":"grl_equal"}
+  agrees:bool = bool.and(same_count,same_root)
+  branch agrees publish_head(sr,so) wrong_head()
+block publish_head(yr:readbuf,yo:mutbuf)
+  head_out:usize = const() {"value":0}
+  n_head:usize = const() {"value":8}
+  actual_count:usize = const() {"value":9}
+  actual_root:usize = const() {"value":49}
+  digest_len:usize = const() {"value":32}
+  _ = buffer.copy_range(yo,yr,head_out,actual_count,n_head)
+  _ = buffer.copy_range(yo,yr,n_head,actual_root,digest_len)
+  jump good()
+block good()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block wrong_journal()
+  journal_rc:u32 = const() {"value":1}
+  ret(journal_rc)
+block root_size()
+  root_rc:u32 = const() {"value":2}
+  ret(root_rc)
+block wrong_config()
+  config_rc:u32 = const() {"value":3}
+  ret(config_rc)
+block wrong_head()
+  head_rc:u32 = const() {"value":4}
+  ret(head_rc)
+block malformed()
+  frame_rc:u32 = const() {"value":101}
+  ret(frame_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+end

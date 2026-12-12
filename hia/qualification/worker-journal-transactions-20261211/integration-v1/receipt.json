@@ -1,0 +1,45 @@
+{
+  "base_commit": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "name": "preflight",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "exit_code": 0,
+      "name": "migration",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b37c72dbfce4620a26de70f158160507db9a59ca9ed232fe33b187b879d21728"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "diff-check",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_full_group_qualified": false,
+  "foundations": 174,
+  "hia_files": 952,
+  "kernels": 539,
+  "rust_sources_modified": false,
+  "source_files_imported": 74,
+  "status": "INTEGRATED",
+  "whole_chain_native": false
+}

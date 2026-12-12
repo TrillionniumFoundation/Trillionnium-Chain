@@ -1,0 +1,4 @@
+{
+  "reason": "The actual shared sources() mapping contains SHA-256 strings, not byte-count dictionaries. Correct only the new regression expectation. Initial five failures remain retained; two are the real missing inputs and three were this new-test shape error.",
+  "initial_failure_preserved": "sourcecapture-before.stderr.raw"
+}

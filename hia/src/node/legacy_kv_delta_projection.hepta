@@ -1,0 +1,128 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_legacy_kv_delta_projection_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  hdr:usize = const() {"value":11}
+  max:usize = const() {"value":12299}
+  short:bool = compare.lt(n,hdr)
+  long:bool = compare.gt(n,max)
+  wrong:bool = bool.or(short,long)
+  branch wrong malformed() header(input,output,n,hdr)
+block header(hi:readbuf,ho:mutbuf,hn:usize,hh:usize)
+  z:usize = const() {"value":0}
+  p2:usize = const() {"value":2}
+  p4:usize = const() {"value":4}
+  a:usize = call(hi,z) {"function":"kd_u16"}
+  b:usize = call(hi,p2) {"function":"kd_u16"}
+  mode:u8 = buffer.load(hi,p4)
+  one:u8 = const() {"value":1}
+  ma:usize = const() {"value":17483}
+  mb:usize = const() {"value":12609}
+  aok:bool = compare.eq(a,ma)
+  bok:bool = compare.eq(b,mb)
+  m_ok:bool = compare.le(mode,one)
+  valid_magic:bool = bool.and(aok,bok)
+  valid:bool = bool.and(valid_magic,m_ok)
+  detach:bool = compare.eq(mode,one)
+  branch valid lengths(hi,ho,hn,hh,detach) malformed()
+block lengths(li:readbuf,lo:mutbuf,ln:usize,lh:usize,ld:bool)
+  p5:usize = const() {"value":5}
+  p7:usize = const() {"value":7}
+  p9:usize = const() {"value":9}
+  actual_raw:usize = call(li,p5) {"function":"kd_u16"}
+  before_raw:usize = call(li,p7) {"function":"kd_u16"}
+  after_raw:usize = call(li,p9) {"function":"kd_u16"}
+  nul:usize = const() {"value":65535}
+  zero:usize = const() {"value":0}
+  anull:bool = compare.eq(actual_raw,nul)
+  bnull:bool = compare.eq(before_raw,nul)
+  cnull:bool = compare.eq(after_raw,nul)
+  an:usize = select(anull,zero,actual_raw)
+  bn:usize = select(bnull,zero,before_raw)
+  cn:usize = select(cnull,zero,after_raw)
+  max_value:usize = const() {"value":4096}
+  afits:bool = compare.le(an,max_value)
+  bfits:bool = compare.le(bn,max_value)
+  cfits:bool = compare.le(cn,max_value)
+  bp:usize = int.add.wrap(lh,an)
+  cp:usize = int.add.wrap(bp,bn)
+  end:usize = int.add.wrap(cp,cn)
+  exact:bool = compare.eq(end,ln)
+  first:bool = bool.and(afits,bfits)
+  second:bool = bool.and(cfits,exact)
+  good:bool = bool.and(first,second)
+  ep:usize = select(ld,cp,bp)
+  en:usize = select(ld,cn,bn)
+  enull:bool = select(ld,cnull,bnull)
+  np:usize = select(ld,bp,cp)
+  nn:usize = select(ld,bn,cn)
+  nnull:bool = select(ld,bnull,cnull)
+  branch good shape(li,lo,lh,an,anull,ep,en,enull,np,nn,nnull) malformed()
+block shape(si:readbuf,so:mutbuf,sa:usize,san:usize,sa_null:bool,se:usize,sen:usize,se_null:bool,sn:usize,snn:usize,sn_null:bool)
+  equal_presence:bool = compare.eq(sa_null,se_null)
+  equal_extent:bool = compare.eq(san,sen)
+  comparable:bool = bool.and(equal_presence,equal_extent)
+  branch comparable verify(si,so,sa,se,san,sn,snn,sn_null) mismatch()
+block verify(vi:readbuf,vo:mutbuf,va:usize,ve:usize,vremaining:usize,vn:usize,vnn:usize,vn_null:bool)
+  v_zero:usize = const() {"value":0}
+  finished:bool = compare.eq(vremaining,v_zero)
+  branch finished project(vi,vo,vn,vnn,vn_null) pair(vi,vo,va,ve,vremaining,vn,vnn,vn_null)
+block pair(pi:readbuf,po:mutbuf,pa:usize,pe:usize,pr:usize,pn:usize,pnn:usize,pn_null:bool)
+  observed:u8 = buffer.load(pi,pa)
+  expected:u8 = buffer.load(pi,pe)
+  matching:bool = compare.eq(observed,expected)
+  p_step:usize = const() {"value":1}
+  pa_next:usize = int.add.wrap(pa,p_step)
+  pe_next:usize = int.add.wrap(pe,p_step)
+  p_left:usize = int.sub.wrap(pr,p_step)
+  branch matching verify(pi,po,pa_next,pe_next,p_left,pn,pnn,pn_null) mismatch()
+block project(ji:readbuf,jo:mutbuf,jp:usize,jn:usize,j_null:bool)
+  branch j_null deletion() capacity(ji,jo,jp,jn)
+block capacity(ci:readbuf,co:mutbuf,cp0:usize,cn0:usize)
+  room:usize = buffer.len(co)
+  enough:bool = compare.ge(room,cn0)
+  end0:usize = int.add.wrap(cp0,cn0)
+  c_zero:usize = const() {"value":0}
+  branch enough copy(ci,co,cp0,end0,c_zero,cn0) insufficient()
+block copy(wi:readbuf,wo:mutbuf,wp:usize,we:usize,wd:usize,wn:usize)
+  done:bool = compare.eq(wp,we)
+  branch done emitted(wn) write(wi,wo,wp,we,wd,wn)
+block write(ki:readbuf,ko:mutbuf,kp:usize,ke:usize,kd:usize,kn:usize)
+  value:u8 = buffer.load(ki,kp)
+  _ = buffer.store(ko,kd,value)
+  k_step:usize = const() {"value":1}
+  next_p:usize = int.add.wrap(kp,k_step)
+  next_d:usize = int.add.wrap(kd,k_step)
+  jump copy(ki,ko,next_p,ke,next_d,kn)
+block emitted(bytes_written:usize)
+  v:u32 = int.cast(bytes_written) {"mode":"wrap"}
+  one_ret:u32 = const() {"value":1}
+  code:u32 = int.add.wrap(v,one_ret)
+  ret(code)
+block deletion()
+  delete_code:u32 = const() {"value":0}
+  ret(delete_code)
+block mismatch()
+  mismatch_code:u32 = const() {"value":65536}
+  ret(mismatch_code)
+block malformed()
+  shape_code:u32 = const() {"value":65537}
+  ret(shape_code)
+block insufficient()
+  capacity_code:u32 = const() {"value":65538}
+  ret(capacity_code)
+end
+
+fn kd_u16(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  low:u8 = buffer.load(r,at)
+  lo:usize = int.cast(low) {"mode":"wrap"}
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(at,step)
+  high:u8 = buffer.load(r,next)
+  hi:usize = int.cast(high) {"mode":"wrap"}
+  multiplier:usize = const() {"value":256}
+  shifted:usize = int.mul.wrap(hi,multiplier)
+  word:usize = int.add.wrap(shifted,lo)
+  ret(word)
+end

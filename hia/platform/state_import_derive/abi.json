@@ -1,0 +1,173 @@
+{
+  "schema": "trnm.state-import-derive-private-data-abi.v1",
+  "architecture": "linux-x86_64",
+  "wire": {
+    "transport": "u64LE complete payload extent followed by SVP00001 fixed header and owned payload",
+    "fixed_header_bytes": 64,
+    "new_commands_have_zero_key_and_data": true,
+    "unused_fields_must_be_zero": true
+  },
+  "private_owner": {
+    "magic": "SVPDRV01",
+    "derived_kind": 7,
+    "target_kind_required": 4,
+    "publication": "Only after both immutable inputs have been measured, complete capacity reserved, every operation copied and hashed, and complete Merkle root sealed.",
+    "not_accepted_as_delta_kind": 6,
+    "cloneable_kinds": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "mutation_through_output_handle": false
+  },
+  "commands": [
+    {
+      "op": 16,
+      "name": "derive_canonical_data",
+      "a": "live sealed target rowset",
+      "b": "live sealed target rowset",
+      "arg": 0,
+      "data_bytes": 0,
+      "result": "fresh private kind-7 owner",
+      "input_consumed": false
+    },
+    {
+      "op": 17,
+      "name": "derived_data_info",
+      "a": "live kind-7 owner",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "result": 7,
+      "output_bytes": 272
+    },
+    {
+      "op": 18,
+      "name": "derived_operation",
+      "a": "live kind-7 owner",
+      "b": 0,
+      "arg": "zero-based operation index",
+      "data_bytes": 0,
+      "output": "namespace length u64LE, key length u64LE, value length u64LE, option tag u64LE, complete namespace/key/value bytes, original canonical operation digest32"
+    },
+    {
+      "op": 5,
+      "name": "clone",
+      "result": "new monotonic handle sharing one immutable group"
+    },
+    {
+      "op": 8,
+      "name": "drop",
+      "result": "releases handle, final reference erases full group and rows"
+    },
+    {
+      "op": 26,
+      "name": "close",
+      "result": "erases complete private arena; natural process exit"
+    }
+  ],
+  "info272": [
+    {
+      "offset": 0,
+      "bytes": 8,
+      "name": "actual operation count",
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 8,
+      "bytes": 8,
+      "name": "present operations",
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 16,
+      "bytes": 8,
+      "name": "actual namespace + key + present value bytes",
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 24,
+      "bytes": 8,
+      "name": "actual base row count",
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 32,
+      "bytes": 8,
+      "name": "actual target row count",
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 40,
+      "bytes": 8,
+      "name": "data schema version",
+      "value": 1,
+      "encoding": "u64LE"
+    },
+    {
+      "offset": 48,
+      "bytes": 32,
+      "name": "canonical incremental delta Merkle root"
+    },
+    {
+      "offset": 80,
+      "bytes": 96,
+      "name": "base full export Merkle + ordered rows digest + target rows digest"
+    },
+    {
+      "offset": 176,
+      "bytes": 96,
+      "name": "target full export Merkle + ordered rows digest + target rows digest"
+    }
+  ],
+  "limits": {
+    "namespace_bytes": 128,
+    "key_bytes": 65536,
+    "value_bytes": 16777216,
+    "input_rows": 100000000,
+    "derived_operations": 1000000,
+    "count_source": "complete private lists, never caller count labels",
+    "native_child_seconds": 240,
+    "cleanup_seconds": 3
+  },
+  "status": {
+    "0": "success",
+    "64": "malformed command",
+    "65": "unknown or consumed handle",
+    "67": "monotonic handle or reference overflow",
+    "68": "wrong private type",
+    "80": "invalid row",
+    "81": "forbidden authority namespace",
+    "82": "input order refusal",
+    "83": "input count domain/incomplete builder",
+    "86": "operation index out of bounds",
+    "121": "actual canonical operations exceed 1000000"
+  },
+  "native_dispatch": {
+    "1": "complete response",
+    "2": "grow actual private arena and retry exact command",
+    "3": "grow output and retry exact command",
+    "4": "closed",
+    "6": "fatal invariant/resource refusal; no successful owner"
+  },
+  "semantics": {
+    "order": "unsigned lexicographic (namespace,key)",
+    "unchanged_values": "compare every byte and omit",
+    "deletion": "None, zero bytes",
+    "insertion_or_change": "Some complete target value; Some(empty) is distinct from None",
+    "digest_domain": "trnm.migration.incremental-delta-row.v0",
+    "root_domain": "trnm.migration.incremental-delta-node.v0",
+    "empty_root_domain": "trnm.migration.empty-delta-root.v0",
+    "odd_levels": "duplicate final digest at each level"
+  },
+  "authority": {
+    "source_finality_verified": false,
+    "verified_context_issued": false,
+    "application_root_recomputed": false,
+    "authenticated_delta_issued": false,
+    "application_root_callback": false,
+    "full_original_derive_api_implemented": false
+  },
+  "runtime_host_proxy": false
+}

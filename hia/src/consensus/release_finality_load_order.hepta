@@ -1,0 +1,144 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_load_order_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  code:u32 = call(input,output,scratch) {"function":"rlo_load_three"}
+  ret(code)
+end
+fn rlo_load_three(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  minimum:usize = const() {"value":32}
+  maximum:usize = const() {"value":6291491}
+  lo:bool = compare.ge(n,minimum)
+  hi:bool = compare.le(n,maximum)
+  framed:bool = bool.and(lo,hi)
+  branch framed header(input,output,scratch,n) frame_error()
+block header(r:readbuf,o:mutbuf,w:mutbuf,n_h:usize)
+  at0:u64 = const() {"value":0}
+  at8:u64 = const() {"value":8}
+  at16:u64 = const() {"value":16}
+  at24:u64 = const() {"value":24}
+  magic:u64 = call(r,at0) {"function":"tr_read"}
+  b:u64 = call(r,at8) {"function":"tr_read"}
+  m:u64 = call(r,at16) {"function":"tr_read"}
+  c:u64 = call(r,at24) {"function":"tr_read"}
+  expected:u64 = const() {"value":3544385890736819282}
+  exact_magic:bool = compare.eq(magic,expected)
+  n64:u64 = int.cast(n_h) {"mode":"wrap"}
+  overhead:u64 = const() {"value":32}
+  payload:u64 = int.sub.checked(n64,overhead)
+  bg:bool = compare.le(b,payload)
+  mg:bool = compare.le(m,payload)
+  cg:bool = compare.le(c,payload)
+  bm:bool = bool.and(bg,mg)
+  cm:bool = bool.and(cg,exact_magic)
+  bounded:bool = bool.and(bm,cm)
+  branch bounded sum(r,o,w,n64,b,m,c) frame_error()
+block sum(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:u64,b_s:u64,m_s:u64,c_s:u64)
+  pair:u64 = int.add.checked(b_s,m_s)
+  documents:u64 = int.add.checked(pair,c_s)
+  head:u64 = const() {"value":32}
+  total:u64 = int.add.checked(documents,head)
+  exact:bool = compare.eq(total,n_s)
+  branch exact capacity(r_s,o_s,w_s,b_s,m_s,c_s) frame_error()
+block capacity(r_c:readbuf,o_c:mutbuf,w_c:mutbuf,b_c:u64,m_c:u64,c_c:u64)
+  out_n:usize = buffer.len(o_c)
+  need_out:usize = const() {"value":24}
+  room:bool = compare.ge(out_n,need_out)
+  branch room workspace(r_c,o_c,w_c,b_c,m_c,c_c) output_error()
+block workspace(r_w:readbuf,o_w:mutbuf,w_w:mutbuf,b_w:u64,m_w:u64,c_w:u64)
+  work_n:usize = buffer.len(w_w)
+  need_work:usize = const() {"value":16384}
+  room_work:bool = compare.ge(work_n,need_work)
+  branch room_work bundle(r_w,o_w,w_w,b_w,m_w,c_w) scratch_error()
+block bundle(r_b:readbuf,o_b:mutbuf,w_b:mutbuf,b_b:u64,m_b:u64,c_b:u64)
+  first:usize = const() {"value":32}
+  bundle_size:usize = int.cast(b_b) {"mode":"wrap"}
+  bundle_code:u32 = call(r_b,first,bundle_size,w_b) {"function":"rlo_load_span"}
+  zero_b:u32 = const() {"value":0}
+  bundle_ok:bool = compare.eq(bundle_code,zero_b)
+  branch bundle_ok committee(r_b,o_b,w_b,b_b,m_b,c_b) refused(bundle_code)
+block committee(r_m:readbuf,o_m:mutbuf,w_m:mutbuf,b_m:u64,m_m:u64,c_m:u64)
+  head_m:u64 = const() {"value":32}
+  start_m64:u64 = int.add.checked(head_m,b_m)
+  start_m:usize = int.cast(start_m64) {"mode":"wrap"}
+  size_m:usize = int.cast(m_m) {"mode":"wrap"}
+  committee_code:u32 = call(r_m,start_m,size_m,w_m) {"function":"rlo_load_span"}
+  zero_m:u32 = const() {"value":0}
+  committee_ok:bool = compare.eq(committee_code,zero_m)
+  branch committee_ok context(r_m,o_m,w_m,b_m,m_m,c_m) refused(committee_code)
+block context(r_t:readbuf,o_t:mutbuf,w_t:mutbuf,b_t:u64,m_t:u64,c_t:u64)
+  head_t:u64 = const() {"value":32}
+  bm_t:u64 = int.add.checked(b_t,m_t)
+  start_t64:u64 = int.add.checked(head_t,bm_t)
+  start_t:usize = int.cast(start_t64) {"mode":"wrap"}
+  size_t:usize = int.cast(c_t) {"mode":"wrap"}
+  context_code:u32 = call(r_t,start_t,size_t,w_t) {"function":"rlo_load_span"}
+  zero_t:u32 = const() {"value":0}
+  context_ok:bool = compare.eq(context_code,zero_t)
+  branch context_ok publish(o_t,b_t,m_t,c_t) refused(context_code)
+block publish(o_p:mutbuf,b_p:u64,m_p:u64,c_p:u64)
+  p0:u64 = const() {"value":0}
+  p8:u64 = const() {"value":8}
+  p16:u64 = const() {"value":16}
+  wrote_b:u64 = call(o_p,p0,b_p) {"function":"tr_put"}
+  wrote_m:u64 = call(o_p,p8,m_p) {"function":"tr_put"}
+  wrote_c:u64 = call(o_p,p16,c_p) {"function":"tr_put"}
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block refused(code_failed:u32)
+  ret(code_failed)
+block frame_error()
+  bad_frame:u32 = const() {"value":1}
+  ret(bad_frame)
+block output_error()
+  short_output:u32 = const() {"value":2}
+  ret(short_output)
+block scratch_error()
+  short_work:u32 = const() {"value":3}
+  ret(short_work)
+end
+fn rlo_load_span(raw:readbuf,start:usize,length:usize,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(raw:readbuf,start:usize,length:usize,scratch:mutbuf)
+  limit:usize = const() {"value":2097152}
+  fits:bool = compare.le(length,limit)
+  branch fits range(raw,start,length,scratch) size_error()
+block range(r_r:readbuf,s_r:usize,n_r:usize,w_r:mutbuf)
+  available:usize = buffer.len(r_r)
+  inside:bool = compare.le(s_r,available)
+  branch inside remaining(r_r,s_r,n_r,w_r,available) frame_error()
+block remaining(r_n:readbuf,s_n:usize,n_n:usize,w_n:mutbuf,cap_n:usize)
+  left:usize = int.sub.checked(cap_n,s_n)
+  enough:bool = compare.le(n_n,left)
+  branch enough nonempty(r_n,s_n,n_n,w_n) frame_error()
+block nonempty(r_z:readbuf,s_z:usize,n_z:usize,w_z:mutbuf)
+  zero:usize = const() {"value":0}
+  positive:bool = compare.gt(n_z,zero)
+  branch positive allocate(r_z,s_z,n_z,w_z) canonical_error()
+block allocate(r_a:readbuf,s_a:usize,n_a:usize,w_a:mutbuf)
+  owner:buffer,allocated:bool = buffer.try_new(n_a)
+  branch allocated copy(r_a,s_a,n_a,w_a,owner) allocation_error(owner)
+block copy(r_c:readbuf,s_c:usize,n_c:usize,w_c:mutbuf,owner_c:buffer)
+  target:mutbuf = borrow.mut(owner_c)
+  dst:usize = const() {"value":0}
+  _ = buffer.copy_range(target,r_c,dst,s_c,n_c)
+  _ = loan.end(target)
+  held:readbuf = borrow.read(owner_c)
+  code:u32 = call(held,w_c) {"function":"rle_load"}
+  _ = loan.end(held)
+  _ = owner.drop(owner_c)
+  ret(code)
+block allocation_error(owner_no:buffer)
+  _ = owner.drop(owner_no)
+  no_memory:u32 = const() {"value":4}
+  ret(no_memory)
+block size_error()
+  too_large:u32 = const() {"value":23}
+  ret(too_large)
+block canonical_error()
+  empty:u32 = const() {"value":24}
+  ret(empty)
+block frame_error()
+  bad_range:u32 = const() {"value":1}
+  ret(bad_range)
+end

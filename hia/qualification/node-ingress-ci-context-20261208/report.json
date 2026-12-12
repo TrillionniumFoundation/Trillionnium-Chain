@@ -1,0 +1,341 @@
+{
+  "actual_source_methods": 145,
+  "base_commit": "c2260ab754cea9962b038374e755f89e5f7f308e",
+  "corrected_hosted_execution": "NOT_YET_OBSERVED",
+  "edit_validation": {
+    "actual_original_invalid_workflow_refused": true,
+    "all_four_stages_and_original_limits_retained": true,
+    "base_commit": "c2260ab754cea9962b038374e755f89e5f7f308e",
+    "documented_context_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+    "files": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 481276,
+        "sha256": "b5f938b2f6719d7491b1cdcc13e68d59658a8aca77d53da8d4a27dbceefa7281"
+      },
+      "scripts/ci/prepare_node_authenticated_ingress.sh": {
+        "bytes": 1657,
+        "sha256": "f35433e25986d416f61d6519df8e2fca34fd165058435ce93142380c9d76d249"
+      },
+      "scripts/ci/test_node_authenticated_ingress_ci.py": {
+        "bytes": 19778,
+        "sha256": "01db6ea3a8d921fd618f3a924b8771d92f04288d000a69750b020eaacb6d1c0a"
+      }
+    },
+    "original_rust_subtree_unchanged": "aa25e0a8ef75766530df907e136bea3cc66e3328",
+    "status": "PASS"
+  },
+  "focused_ci_methods": 16,
+  "hosted_failure_jobs": 0,
+  "hosted_failure_runs": [
+    48036055671,
+    48036074397
+  ],
+  "new_Node_runtime_execution_claimed": false,
+  "original_hosted_annotation_available": false,
+  "original_invalid_workflow_actually_refused": true,
+  "original_rust_and_lockfile_unchanged": true,
+  "original_rust_tree": "aa25e0a8ef75766530df907e136bea3cc66e3328",
+  "previous_focused_methods_retained": 15,
+  "previous_source_methods_retained": 144,
+  "raw_archive": {
+    "all_members_readback": "PASS",
+    "bytes": 329356,
+    "members": 48,
+    "sha256": "295522f40bbd729388acfc04761ba53ba79d125d242cee23e0e0e456d2edb68e"
+  },
+  "runner_context_initialized_in_actual_step": true,
+  "schema": "trnm.node-ingress-ci-context-correction.v1",
+  "source_guards": {
+    "additional_retained_test_source_sha256": "69717cf5e55737a7e911ef84352d8fcac17d4063c61482dd4b7ddb19fe432efc",
+    "rows": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.031848404090851545,
+        "stage": "preflight",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 178,
+          "sha256": "827ff11b0c268785feb0a3da0af5ad779f0ffb1829273c7a395ef285da165f06"
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.31418440071865916,
+        "stage": "inventory",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 685,
+          "sha256": "f49c40c8765868cfde7757e1c82bb3151e45884367c1148bcd98e8c0ac0eb5af"
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_native_support",
+          "hia.tests.test_component_partition",
+          "hia.tests.test_migration_inventory",
+          "scripts.ci.test_hia_workflow_bootstrap",
+          "scripts.ci.test_release_pq_hosted_evidence",
+          "hia.platform.model_state_owner.test_integrity",
+          "scripts.ci.test_project_boundary",
+          "scripts.ci.test_node_authenticated_ingress_ci"
+        ],
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 53.549508658237755,
+        "stage": "unit-guards",
+        "stderr": {
+          "bytes": 26853,
+          "sha256": "2df33e3d342a4b7565b261f4fc90e9a2169cd660d4142ce480ddd7b234435dff"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.03180300910025835,
+        "stage": "diff-check",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "source_inputs": 4152,
+    "source_set_sha256": "66e30e8ffe477a6e6225dd216e6eee1fff5b6469d8d416ac304be140ae7b9989",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "source_inputs": 4152,
+  "source_set_sha256": "66e30e8ffe477a6e6225dd216e6eee1fff5b6469d8d416ac304be140ae7b9989",
+  "source_unchanged_through_validation": true,
+  "status": "PASS_LOCAL_CI_CORRECTION",
+  "whole_chain": {
+    "open_gates": 9,
+    "original_packages": 26,
+    "production_activation": false,
+    "retired_packages": 0
+  },
+  "workspace_gates": {
+    "profile_overrides": false,
+    "retained_test_scope": "six existing package libraries; Node actual runtime comparison is independently required",
+    "retained_test_summaries": [
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 231
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 10,
+        "measured": 0,
+        "passed": 195
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 2,
+        "measured": 0,
+        "passed": 114
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 55
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 214
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 5
+      }
+    ],
+    "retained_test_totals": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 12,
+      "measured": 0,
+      "passed": 814
+    },
+    "rows": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.06450138194486499,
+        "stage": "preflight",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 178,
+          "sha256": "827ff11b0c268785feb0a3da0af5ad779f0ffb1829273c7a395ef285da165f06"
+        },
+        "timeout_seconds": 60
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version=1"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.16539208916947246,
+        "stage": "metadata",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 927798,
+          "sha256": "f77b7c65f21c2b64d8d4f4034a50aafce00d8e998501973196ec5b1dda564b5a"
+        },
+        "timeout_seconds": 180
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 119.50803997181356,
+        "stage": "clippy",
+        "stderr": {
+          "bytes": 4789,
+          "sha256": "f56e3e75a1f499aaf5a85f5f3ee136d92b077902552c1b2e787b6493cefbadd6"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 900
+      },
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--check"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 7.324879270046949,
+        "stage": "format",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 180
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-types",
+          "-p",
+          "trnm-verification-profiles",
+          "-p",
+          "trnm-mvcc-fee",
+          "-p",
+          "trnm-crypto-primitives",
+          "-p",
+          "trnm-protocol",
+          "-p",
+          "trnm-release-bundle",
+          "--lib"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 164.63980032596737,
+        "stage": "retained",
+        "stderr": {
+          "bytes": 2045,
+          "sha256": "9273c44d88ea249e20f013342b8c9b162382332cac2e4eea78830fa9f864987a"
+        },
+        "stdout": {
+          "bytes": 88367,
+          "sha256": "dcdbaaf0810305da55d73b2bc48c9bfd3beed0056c756737fe627f03fb560654"
+        },
+        "timeout_seconds": 900
+      }
+    ],
+    "source_set_sha256": "66e30e8ffe477a6e6225dd216e6eee1fff5b6469d8d416ac304be140ae7b9989",
+    "source_unchanged": true,
+    "status": "PASS",
+    "strict_clippy_scope": "workspace/all-targets/all-features"
+  }
+}

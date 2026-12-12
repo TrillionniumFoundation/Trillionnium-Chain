@@ -1,0 +1,265 @@
+{
+  "full_original_crypto_reexecuted": false,
+  "full_proof_self_contained_in_archive": false,
+  "github_hosted_execution": false,
+  "lanes": {
+    "release": {
+      "directory": "/home/qq/trnm-hia-continuation-386149/pq-harness-release-full-v1",
+      "full_original_prerequisite": {
+        "directory": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1",
+        "doctests": 2,
+        "passed": 343,
+        "provider_environment": {
+          "bytes": 492,
+          "sha256": "afcaf1b1ba7213979f904b708a529778683ffd05c035a6891eda63e2f2d23e10"
+        },
+        "report": {
+          "bytes": 184112,
+          "sha256": "b99a396b14568452cd46625c5774dd60b2242aff90752f85c31b0d1985d7df01"
+        },
+        "rust_bin": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
+        "strict_source_reader": "hia.tools.qualify_ml_dsa.validate_original",
+        "target": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target"
+      },
+      "report": {
+        "bytes": 194765,
+        "sha256": "75a18ae3ede00443a133f316416b2e09c29335de639c8b2805b066ab2c85a073"
+      },
+      "seconds": 581.3285833750851,
+      "stages": [
+        {
+          "argv": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--audit"
+          ],
+          "cwd": "/home/qq/trnm-hia-continuation-386149/pq-harness-source-v2",
+          "exit_code": 0,
+          "label": "preflight",
+          "seconds": 0.06369209196418524,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 176,
+            "sha256": "5cb334261cce983f70bfadc3d129964b1e1d64f36518fabde58f5fd4b5a01e48"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "hia.tests.test_pq_release_owner",
+            "hia.tests.test_pq_release_transition"
+          ],
+          "cwd": "/home/qq/trnm-hia-continuation-386149/pq-harness-source-v2",
+          "exit_code": 0,
+          "label": "complete-owners",
+          "seconds": 572.8525747111998,
+          "stderr": {
+            "bytes": 1774,
+            "sha256": "54254122c25895001cdf4a144cebd5143522f04ecfcac45c35f507b30285f393"
+          },
+          "stdout": {
+            "bytes": 1933,
+            "sha256": "5821b6c64163fdf57c699197ede4aca8fd41afeb5573999a24e5aeee4313bfe7"
+          },
+          "timed_out": false,
+          "timeout_seconds": 1200
+        }
+      ]
+    },
+    "tuf": {
+      "directory": "/home/qq/trnm-hia-continuation-386149/pq-harness-tuf-full-v1",
+      "full_original_prerequisite": {
+        "directory": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1",
+        "doctests": 2,
+        "passed": 343,
+        "provider_environment": {
+          "bytes": 492,
+          "sha256": "afcaf1b1ba7213979f904b708a529778683ffd05c035a6891eda63e2f2d23e10"
+        },
+        "report": {
+          "bytes": 184112,
+          "sha256": "b99a396b14568452cd46625c5774dd60b2242aff90752f85c31b0d1985d7df01"
+        },
+        "rust_bin": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
+        "strict_source_reader": "hia.tools.qualify_ml_dsa.validate_original",
+        "target": "/home/qq/trnm-hia-continuation-386149/full-original-crypto-v1/target"
+      },
+      "report": {
+        "bytes": 20790,
+        "sha256": "1c9e68235d72885b9714a4a5844f2b978c0cad70b205b818a60ac58bb9f4ffb9"
+      },
+      "seconds": 100.70006011519581,
+      "stages": [
+        {
+          "argv": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--audit"
+          ],
+          "cwd": "/home/qq/trnm-hia-continuation-386149/pq-harness-source-v2",
+          "exit_code": 0,
+          "label": "preflight",
+          "seconds": 0.06435397872701287,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 176,
+            "sha256": "5cb334261cce983f70bfadc3d129964b1e1d64f36518fabde58f5fd4b5a01e48"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "hia.tests.test_pq_tuf_owner"
+          ],
+          "cwd": "/home/qq/trnm-hia-continuation-386149/pq-harness-source-v2",
+          "exit_code": 0,
+          "label": "complete-owners",
+          "seconds": 99.0058771148324,
+          "stderr": {
+            "bytes": 846,
+            "sha256": "deda3dfee604136a169fafadc6805c3d641c54fb9c5e0e350cda53c523b40cf3"
+          },
+          "stdout": {
+            "bytes": 584,
+            "sha256": "88ea72bbc9d6888ed158660c94000395eec791dc00cf43fcb8e4e9bc73e7f8e0"
+          },
+          "timed_out": false,
+          "timeout_seconds": 1200
+        }
+      ]
+    }
+  },
+  "original_crypto_scope": "strict source/provider-bound 343 tests plus 2 doctests reused; actual owner originals freshly executed",
+  "owners": {
+    "initial": {
+      "comparison": {
+        "cases": 143,
+        "complete_original_error_order_controls": 9,
+        "maximum_real_public_keys": 80,
+        "public_observation_fields": 6,
+        "root_digests_compared": 143,
+        "root_messages_compared": 143,
+        "status": "PASS"
+      },
+      "complete_retained_file_count": 1309,
+      "current_source_validation": "PASS",
+      "directory": "/home/qq/trnm-hia-continuation-386149/pq-harness-release-full-v1/initial",
+      "image": {
+        "bytes": 1079968,
+        "sha256": "d918d0183c09be539211bb65571111cc015a27579653d4c7c8e226c182225a13"
+      },
+      "omitted_file_count": 840,
+      "report": {
+        "bytes": 317951,
+        "sha256": "05a18b78263d080dead53162f38f415d6b00867da2e13a35a6a6a52f0376654d"
+      },
+      "seconds": 105.61303320620209,
+      "selected_file_count": 470,
+      "source_after": {
+        "bytes": 40855,
+        "sha256": "48d2dc39fc5e8c28425be4bd17ace4a64aa0d7efe738f8d80dd717267f9f05a1"
+      },
+      "source_before": {
+        "bytes": 40855,
+        "sha256": "48d2dc39fc5e8c28425be4bd17ace4a64aa0d7efe738f8d80dd717267f9f05a1"
+      },
+      "source_count": 237,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "transition": {
+      "comparison": {
+        "accepted_transitions": 8205,
+        "cases": 8309,
+        "current_checks": 18,
+        "full_history_renewals": 4096,
+        "full_history_unique": 4096,
+        "refused_transitions": 82,
+        "status": "PASS"
+      },
+      "complete_retained_file_count": 1835,
+      "current_source_validation": "PASS",
+      "directory": "/home/qq/trnm-hia-continuation-386149/pq-harness-release-full-v1/transition",
+      "image": {
+        "bytes": 1089976,
+        "sha256": "9a71ab9052492df11fa2d6b8355a6c2e7def1a8e43f8e57a85752900fb0d2e3c"
+      },
+      "omitted_file_count": 1190,
+      "report": {
+        "bytes": 427776,
+        "sha256": "16524cffbb8777e811a0c3e6881baf601753998d76c1ca758540d48014dcfc5f"
+      },
+      "seconds": 453.9638741337694,
+      "selected_file_count": 646,
+      "source_after": {
+        "bytes": 46494,
+        "sha256": "bcd1e5e21414c7b2867040f3412129ce20f4b51b149fbab7e0d82070c7fc6111"
+      },
+      "source_before": {
+        "bytes": 46494,
+        "sha256": "bcd1e5e21414c7b2867040f3412129ce20f4b51b149fbab7e0d82070c7fc6111"
+      },
+      "source_count": 272,
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "tuf": {
+      "comparison": {
+        "borrowed_variants": 294,
+        "cases": 206,
+        "normalization_byte_comparisons": 206,
+        "owned_variants": 294,
+        "signatures": 139,
+        "status": "PASS"
+      },
+      "complete_retained_file_count": 5270,
+      "current_source_validation": "PASS",
+      "directory": "/home/qq/trnm-hia-continuation-386149/pq-harness-tuf-full-v1/tuf",
+      "image": {
+        "bytes": 1269792,
+        "sha256": "228bb8a3c9db4b2108d1c41d94158d492ad8e23bc9e1a84dd49be34b00d0cf64"
+      },
+      "omitted_file_count": 4762,
+      "report": {
+        "bytes": 1201165,
+        "sha256": "898ab9b2d34f0ace1b97ea57c8b088fe9cada1402e4c7f558adaf6c4c0eb851d"
+      },
+      "seconds": 96.94499518210068,
+      "selected_file_count": 509,
+      "source_after": {
+        "bytes": 8074,
+        "sha256": "0b73bc67a6721fca0453774b9c471eba37eeb0bb5f5f94f8912cf64cf07fa4d4"
+      },
+      "source_before": {
+        "bytes": 8074,
+        "sha256": "0b73bc67a6721fca0453774b9c471eba37eeb0bb5f5f94f8912cf64cf07fa4d4"
+      },
+      "source_count": 53,
+      "source_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "schema": "trnm.pq-owner-harness-complete-review.v1",
+  "seconds": 10.584966300055385,
+  "selection": "Complete owner reports, source maps, comparisons, raw outer module/preflight stages; all command receipts and stdout/stderr up to 1 MiB; all report.json and observation JSONL. Full retained binaries, corpora and large raw disassembly remain at the exact remote paths and are hash-bound by the full owner reports.",
+  "status": "PASS",
+  "whole_ci": false
+}

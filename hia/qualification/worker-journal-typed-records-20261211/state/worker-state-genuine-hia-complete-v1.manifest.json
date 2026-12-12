@@ -1,0 +1,109 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 52249332,
+    "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d"
+  },
+  "bytes": 52249332,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/state-parser-evidence-package-v1/worker-state-genuine-hia-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 38.05213275598362,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [
+    {
+      "absent_from_owner_retained_files": true,
+      "actual_read_errno": 13,
+      "bytes": 19,
+      "ctime_ns": 1796997529110911970,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 76955196,
+      "kind": "file-payload-not-readable",
+      "mode": 128,
+      "mtime_ns": 1796997529110911970,
+      "owner_qualification": "qualification/qualification.json",
+      "path": "complete-next-task-v1/qualification/transactions/original/fixtures/state-no-read/state",
+      "reason": "Original ordinary permission fixture remains mode0200; preserve metadata without chmod or invented payload hash.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "actual_read_errno": 13,
+      "bytes": 19,
+      "ctime_ns": 1796997530998844159,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 76959179,
+      "kind": "file-payload-not-readable",
+      "mode": 128,
+      "mtime_ns": 1796997530998844159,
+      "owner_qualification": "qualification/qualification.json",
+      "path": "complete-next-task-v1/qualification/transactions/native/fixtures/state-no-read/state",
+      "reason": "Original ordinary permission fixture remains mode0200; preserve metadata without chmod or invented payload hash.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 6300,
+  "maximum_part_bytes": 67108864,
+  "members": 11728,
+  "members_manifest": {
+    "bytes": 120324,
+    "path": "worker-state-genuine-hia-complete-v1.members.json.xz",
+    "sha256": "b1895e9b337a9c40be8aeb3009dd5023980e24fdcd7930c54312e4b833d65185"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 979483908,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d",
+  "source_roots": [
+    "complete-next-task-v1",
+    "consumer-transfer-v1",
+    "core-failure-v1",
+    "corrected-handoff-job",
+    "corrected-handoff-v2",
+    "first-launch-reconciliation-v1",
+    "invalid-handoff-v1",
+    "native-bootstrap-v1",
+    "ordinary-c11-cpp17-v1",
+    "packager",
+    "packaging-driver",
+    "predecessor-source-v1",
+    "pure-parser-differential-v1",
+    "runtime-records-v1",
+    "runtime-records-v2",
+    "source-code-v1",
+    "source-preimage-v1"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 52249332,
+      "path": "worker-state-genuine-hia-complete-v1.tar.xz.part-00",
+      "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d"
+    }
+  ],
+  "unique_regular_payloads": 1813,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

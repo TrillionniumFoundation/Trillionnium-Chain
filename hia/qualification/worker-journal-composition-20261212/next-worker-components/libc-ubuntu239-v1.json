@@ -1,0 +1,14 @@
+{
+  "schema": "trnm.worker-libc-profile-ubuntu239-suite.v1",
+  "status": "PASS",
+  "base": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+  "libc_sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+  "exit_code": 0,
+  "seconds": 39.58329478185624,
+  "selected_methods": 17,
+  "source_count": 38,
+  "source_unchanged": true,
+  "budgets_unchanged": true,
+  "production_activation": false
+}

@@ -1,0 +1,28 @@
+setUpClass (hia.tests.test_mempool_quota.NativeMempoolQuotaTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_mempool_quota.NativeMempoolQuotaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tests/test_mempool_quota.py", line 143, in setUpClass
+    cls.native = NativeModule(SOURCE, byte_exports=("f0",))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tests/native_support.py", line 84, in __init__
+    self.receipt, self.document = build_native(self.source, self.library,
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tools/toolchain.py", line 184, in build_native
+    checked, raw, root, pin, inputs = checked_source(source)
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tools/toolchain.py", line 168, in checked_source
+    raw, inputs = compose_source(source)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tools/toolchain.py", line 105, in compose_source
+    _source_path(key)
+  File "/tmp/trnm-hia-429080377f83/recovered-chain/hia/tools/toolchain.py", line 68, in _source_path
+    raise ValueError("Missing HIA dependency")
+ValueError: Missing HIA dependency
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.089s
+
+FAILED (errors=1)

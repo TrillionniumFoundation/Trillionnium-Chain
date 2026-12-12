@@ -1,0 +1,19 @@
+test_original_committee_admission_and_identity_on_both_native_emitters (hia.tests.test_release_finality_committee.ReleaseFinalityCommitteeTests.test_original_committee_admission_and_identity_on_both_native_emitters) ... {"adapter_source_sha256": "2cf710082acc4ff1455743ca06b27dd63643c766600819f0dcb6313c031b8e18", "cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f", "combined_source_sha256": "f00348d5301dd27bbd59ea773ea2e385a86bb0acc71d4e4c6b6f58025434e5fc", "committee_fixture_sha256": "9e1f4ce6e09b130bfc8ccabd7b9d6bc6d86bbf0b39194666d30bf13b5225f9ea", "dependency_artifact_sha256": {"hex": "dc5c09bd83920cc7cf13b0e94712d1ba3d4425a57bbbbb9aae63e0307f78e369", "serde_json": "708dbd565b2d93553bc57cd5dc30a769efd5e2325ba70ff2257b0dd33bdea026", "sha2": "87ea045d8861ccfa95726225bf16d22efc8102f1ae02056163cab51328744a76", "trnm_crypto_primitives": "468f72cdd5a3be98abe5adc44ecaa258d1383bae53887b07452b281f9f665d6e"}, "oracle_binary_sha256": "a98615b35dc0086d0f7a0babdde87a3bad830bc9e08f5ac144664bd77b26c02c", "oracle_stdout_sha256": "7d6d32f8cb01f83b748ddbbcde864f0f3492f727450de4ee536912eb823f6f79", "original_source_sha256": "5a70f3985c511a5bec6b107e9184ea5f5a6f533aa4be647b9ced23be0b7232df"}
+{"actual_original_comparisons": 252, "artifact_sha256": "2aaea1735973ea6d4f675917d2bc6e1899a3fd1eee6310611405eccce3a79c7d", "backend": "selfhost", "local_abi_controls": 13, "status_counts": {"0": 135, "16": 11, "17": 106}}
+{"actual_original_comparisons": 252, "artifact_sha256": "aba59f75ba54c248730320feed1e093ebfc9d443fa761ec3a3a1dcb3fe1079e6", "backend": "direct", "local_abi_controls": 13, "status_counts": {"0": 135, "16": 11, "17": 106}}
+ok
+test_live_release_sqlite_moves_only_the_measured_general_c_modules (hia.tests.test_component_partition.ComponentPartitions.test_live_release_sqlite_moves_only_the_measured_general_c_modules) ... ok
+test_distinct_owners_may_share_a_real_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_distinct_owners_may_share_a_real_test_caller) ... ok
+test_duplicate_source_or_identity_cannot_hide_ownership (hia.tests.test_migration_inventory.CompleteSourceInventory.test_duplicate_source_or_identity_cannot_hide_ownership) ... ok
+test_each_owner_requires_a_nonempty_distinct_test_roster (hia.tests.test_migration_inventory.CompleteSourceInventory.test_each_owner_requires_a_nonempty_distinct_test_roster) ... ok
+test_finite_foundation_cannot_claim_node_integration_or_retirement (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_foundation_cannot_claim_node_integration_or_retirement) ... ok
+test_finite_kernel_cannot_claim_node_integration (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_kernel_cannot_claim_node_integration) ... ok
+test_hia_source_cannot_substitute_for_a_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_hia_source_cannot_substitute_for_a_test_caller) ... ok
+test_kernels_runtime_and_native_callers_are_all_accounted_for (hia.tests.test_migration_inventory.CompleteSourceInventory.test_kernels_runtime_and_native_callers_are_all_accounted_for) ... ok
+test_missing_aliased_or_escaping_inputs_are_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_missing_aliased_or_escaping_inputs_are_refused) ... ok
+test_unlisted_source_in_any_hia_subdirectory_is_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_unlisted_source_in_any_hia_subdirectory_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 27.554s
+
+OK

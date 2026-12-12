@@ -1,0 +1,12 @@
+{
+  "status": "INVALID_CANDIDATE_STAGING",
+  "reason": "948 generated .hepta evidence staging copies were present inside q.sources capture; final canonical candidate must capture4504 original inputs outside this transient staging",
+  "captured_source_count": 5452,
+  "native_semantic_change": false,
+  "general_worker_pass_claimed": false,
+  "stop_requested_at": 1796992335.1392605,
+  "owned_container_id": "5153fe8c37c063b26da1ac06e24662eb916faa5c08cd368875564f9c376a0d41",
+  "container_was_running": true,
+  "stop_exit_code": 0,
+  "stop_stdout": "Flag --time has been deprecated, use --timeout instead\n5153fe8c37c063b26da1ac06e24662eb916faa5c08cd368875564f9c376a0d41"
+}

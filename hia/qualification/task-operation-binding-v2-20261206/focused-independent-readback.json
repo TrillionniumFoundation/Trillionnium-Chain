@@ -1,0 +1,20 @@
+{
+  "schema": "trnm.task-binding-v2.independent-observation-readback.v1",
+  "status": "PASS",
+  "profile": "FOCUSED_BINDING_VALUE_DIFFERENTIAL",
+  "full_service_qualification": false,
+  "counts": {
+    "direct": {
+      "actual_native_calls": 3314,
+      "actual_original_commands": 2764,
+      "complete_records": 109
+    },
+    "selfhost": {
+      "actual_native_calls": 3314,
+      "actual_original_commands": 2764,
+      "complete_records": 109
+    }
+  },
+  "source_artifacts_rehashed": 24,
+  "reader_sha256": "087e51f3abf6ea103ad3864127d7eb19e02bd3adcd51ab8035fbf9ddca01d842"
+}

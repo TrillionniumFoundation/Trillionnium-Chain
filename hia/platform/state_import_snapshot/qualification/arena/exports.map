@@ -1,0 +1,9 @@
+{
+  global:
+    trnm_state_import_snapshot_v1_new;
+    trnm_state_import_snapshot_v1_invoke;
+    trnm_state_import_snapshot_v1_result_free;
+    trnm_state_import_snapshot_v1_free;
+    trnm_snapshot_arena_observer_set;
+  local: *;
+};

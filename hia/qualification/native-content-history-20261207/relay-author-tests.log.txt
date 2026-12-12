@@ -1,0 +1,18 @@
+test_all_constructors_shape_priority_and_fresh_process_reset (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_all_constructors_shape_priority_and_fresh_process_reset) ... ok
+test_classical_callback_hex_width_and_field_boundary (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_classical_callback_hex_width_and_field_boundary) ... ok
+test_classical_callback_rejects_wrong_key_encoding_and_signature_bits (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_classical_callback_rejects_wrong_key_encoding_and_signature_bits) ... ok
+test_classical_callback_weak_noncanonical_points_and_scalars (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_classical_callback_weak_noncanonical_points_and_scalars) ... ok
+test_complete_key_scopes_unicode_and_nonce_identity (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_complete_key_scopes_unicode_and_nonce_identity) ... ok
+test_failures_skip_real_callback_and_never_advance_private_state (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_failures_skip_real_callback_and_never_advance_private_state) ... ok
+test_full_u128_freshness_boundaries_and_backward_time_priority (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_full_u128_freshness_boundaries_and_backward_time_priority) ... ok
+test_large_payload_integrity_and_private_profile_capacities (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_large_payload_integrity_and_private_profile_capacities) ... ok
+test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry) ... ok
+test_real_signature_and_private_sequence_nonce_commits (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_real_signature_and_private_sequence_nonce_commits) ... ok
+test_seeded_mixed_histories_match_original_owned_maps (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_seeded_mixed_histories_match_original_owned_maps) ... ok
+{"relay_history": {"capacity_fixture_artifacts": {"direct": "e56a24e3048cf0ab295fb9d8abcc0eb2ec4bcec15ca6b371235f18161760a7d4", "selfhost": "3bba9ede70f24342557336ed28e165e55d27312179cdd2094ca8c3cc5e0949c9"}, "history_envelopes": 318, "native_artifacts": {"direct": "844443b25290c41c47258de29bf02d55121ff64d03ee1037607a5aab2cec6681", "selfhost": "ba24e44dc78f0d2ccee1278b8fdfa3a071576d4df81d89c6a6304a4c0ed3d022"}, "native_capacity_records_constructed": 999996, "native_cases": 422, "native_worker_processes": 230, "original_capacity_records_constructed": 599998, "original_processes": 43, "original_requests": 291, "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"}}
+
+----------------------------------------------------------------------
+Ran 11 tests in 46.987s
+
+OK
+QUALIFICATION_EVIDENCE /tmp/trnm-relay-owner/qualified-final

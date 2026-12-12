@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_peer_lease",
+    "-v"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 35.15339882299304,
+  "source_equal": true,
+  "source_count": 4462,
+  "test_count": 13,
+  "unittest_seconds": 34.715,
+  "tmpdir": "/tmp",
+  "temporary_root_mode": "0700",
+  "runtime_libc": "glibc 2.39",
+  "existing_pinned_compiler_used": true,
+  "hosted_CI_claimed": false,
+  "retained_original_test_domain_modified": false,
+  "original_600_second_stage_budget_unchanged": true
+}

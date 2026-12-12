@@ -1,0 +1,253 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_identity_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rci_committee_identity"}
+  ret(status)
+end
+
+fn rci_committee_identity(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":64}
+  max:usize = const() {"value":1088}
+  mask:usize = const() {"value":31}
+  zero:usize = const() {"value":0}
+  rem:usize = bit.and(n,mask)
+  aligned:bool = compare.eq(rem,zero)
+  lo:bool = compare.ge(n,min)
+  hi:bool = compare.le(n,max)
+  bounded:bool = bool.and(lo,hi)
+  ok:bool = bool.and(bounded,aligned)
+  branch ok header(r,o,w,n) frame()
+block header(r_h:readbuf,o_h:mutbuf,w_h:mutbuf,n_h:usize)
+  at:usize = const() {"value":0}
+  want:u64 = const() {"value":3544385890686487634}
+  found:u64 = call(r_h,at) {"function":"rfv_read64"}
+  same:bool = compare.eq(want,found)
+  branch same numbers(r_h,o_h,w_h,n_h) frame()
+block numbers(r_n:readbuf,o_n:mutbuf,w_n:mutbuf,n_n:usize)
+  ea:usize = const() {"value":8}
+  fa:usize = const() {"value":16}
+  qa:usize = const() {"value":24}
+  e:u64 = call(r_n,ea) {"function":"rfv_read64"}
+  f:u64 = call(r_n,fa) {"function":"rfv_read64"}
+  q:u64 = call(r_n,qa) {"function":"rfv_read64"}
+  max_i:u64 = const() {"value":9223372036854775807}
+  zero_i:u64 = const() {"value":0}
+  eok:bool = compare.le(e,max_i)
+  fok:bool = compare.le(f,max_i)
+  qok:bool = compare.le(q,max_i)
+  pos:bool = compare.gt(q,zero_i)
+  aok:bool = bool.and(eok,fok)
+  bok:bool = bool.and(qok,pos)
+  all:bool = bool.and(aok,bok)
+  branch all count(r_n,o_n,w_n,n_n,f,q) integer()
+block count(r_c:readbuf,o_c:mutbuf,w_c:mutbuf,n_c:usize,f_c:u64,q_c:u64)
+  total:u64 = int.cast(n_c) {"mode":"wrap"}
+  header_n:u64 = const() {"value":64}
+  shift:u64 = const() {"value":5}
+  rest:u64 = int.sub.checked(total,header_n)
+  m:u64 = int.shr.checked(rest,shift)
+  fl:bool = compare.lt(f_c,m)
+  ql:bool = compare.le(q_c,m)
+  limits:bool = bool.and(fl,ql)
+  branch limits policy(r_c,o_c,w_c,n_c,m,f_c,q_c) committee()
+block policy(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,n_p:usize,m_p:u64,f_p:u64,q_p:u64)
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  a:u64 = int.mul.checked(f_p,three)
+  b:u64 = int.mul.checked(q_p,two)
+  c:u64 = int.add.checked(m_p,f_p)
+  d:u64 = int.sub.checked(m_p,f_p)
+  aok_p:bool = compare.gt(m_p,a)
+  bok_p:bool = compare.gt(b,c)
+  cok_p:bool = compare.le(q_p,d)
+  both:bool = bool.and(aok_p,bok_p)
+  safe:bool = bool.and(both,cok_p)
+  base:usize = const() {"value":64}
+  second:usize = const() {"value":96}
+  branch safe order(r_p,o_p,w_p,n_p,base,second) committee()
+block order(r_l:readbuf,o_l:mutbuf,w_l:mutbuf,n_l:usize,prev:usize,cur:usize)
+  more:bool = compare.lt(cur,n_l)
+  branch more check(r_l,o_l,w_l,n_l,prev,cur) capacity(r_l,o_l,w_l,n_l)
+block check(r_ch:readbuf,o_ch:mutbuf,w_ch:mutbuf,n_ch:usize,prev_ch:usize,cur_ch:usize)
+  asc:bool = call(r_ch,prev_ch,cur_ch) {"function":"rfq_key_less"}
+  step:usize = const() {"value":32}
+  next:usize = int.add.checked(cur_ch,step)
+  branch asc order(r_ch,o_ch,w_ch,n_ch,cur_ch,next) committee()
+block capacity(r_ca:readbuf,o_ca:mutbuf,w_ca:mutbuf,n_ca:usize)
+  min_o:usize = const() {"value":32}
+  min_w:usize = const() {"value":4096}
+  n_o:usize = buffer.len(o_ca)
+  n_w:usize = buffer.len(w_ca)
+  ok_o:bool = compare.ge(n_o,min_o)
+  ok_w:bool = compare.ge(n_w,min_w)
+  room:bool = bool.and(ok_o,ok_w)
+  branch room hash(r_ca,o_ca,w_ca,n_ca) short()
+block hash(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:usize)
+  start_s:usize = const() {"value":1536}
+  end_s:usize = call(r_s,w_s,n_s,start_s) {"function":"rci_encode"}
+  size_s:usize = int.sub.checked(end_s,start_s)
+  offset:u64 = int.cast(start_s) {"mode":"wrap"}
+  width_s:u64 = int.cast(size_s) {"mode":"wrap"}
+  _digest:u64 = call(w_s,offset,width_s) {"function":"pl_hash"}
+  zero_s:usize = const() {"value":0}
+  digest_at:usize = const() {"value":1280}
+  jump publish(o_s,w_s,zero_s,digest_at)
+block publish(o_pub:mutbuf,w_pub:mutbuf,i:usize,j:usize)
+  byte:u8 = buffer.load(w_pub,j)
+  _ = buffer.store(o_pub,i,byte)
+  one:usize = const() {"value":1}
+  full:usize = const() {"value":32}
+  i2:usize = int.add.checked(i,one)
+  j2:usize = int.add.checked(j,one)
+  again:bool = compare.lt(i2,full)
+  branch again publish(o_pub,w_pub,i2,j2) success()
+block success()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block frame()
+  fmt:u32 = const() {"value":1}
+  ret(fmt)
+block short()
+  space:u32 = const() {"value":2}
+  ret(space)
+block integer()
+  num:u32 = const() {"value":16}
+  ret(num)
+block committee()
+  com:u32 = const() {"value":17}
+  ret(com)
+end
+fn rci_num(r:readbuf,w:mutbuf,a:usize,b:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,a:usize,b:usize)
+  x:u64 = call(r,a) {"function":"rfv_read64"}
+  n:usize = call(x) {"function":"rfv_digits"}
+  after:usize = call(w,b,x,n) {"function":"rfv_decimal"}
+  ret(after)
+end
+fn rci_encode(r:readbuf,w:mutbuf,n:usize,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,n:usize,at:usize)
+  ep:usize = const() {"value":8}
+  fa:usize = const() {"value":16}
+  genesis:usize = const() {"value":32}
+  first:usize = const() {"value":64}
+  t0:usize = call(w,at) {"function":"rci_l0"}
+  t1:usize = call(r,w,ep,t0) {"function":"rci_num"}
+  t2:usize = call(w,t1) {"function":"rci_l1"}
+  t3:usize = call(r,w,fa,t2) {"function":"rci_num"}
+  t4:usize = call(w,t3) {"function":"rci_l2"}
+  t5:usize = call(r,w,genesis,t4) {"function":"rfv_hex32"}
+  t6:usize = call(w,t5) {"function":"rci_l3"}
+  have:bool = compare.lt(first,n)
+  branch have key(r,w,n,first,t6) tail(r,w,t6)
+block key(r_k:readbuf,w_k:mutbuf,n_k:usize,i:usize,dst:usize)
+  open:usize = call(w_k,dst) {"function":"rci_quote"}
+  hex:usize = call(r_k,w_k,i,open) {"function":"rfv_hex32"}
+  close:usize = call(w_k,hex) {"function":"rci_quote"}
+  step:usize = const() {"value":32}
+  next:usize = int.add.checked(i,step)
+  more:bool = compare.lt(next,n_k)
+  branch more comma(r_k,w_k,n_k,next,close) tail(r_k,w_k,close)
+block comma(r_c:readbuf,w_c:mutbuf,n_c:usize,i_c:usize,dst_c:usize)
+  new:usize = call(w_c,dst_c) {"function":"rci_comma"}
+  jump key(r_c,w_c,n_c,i_c,new)
+block tail(r_t:readbuf,w_t:mutbuf,dst_t:usize)
+  q:usize = const() {"value":24}
+  intro:usize = call(w_t,dst_t) {"function":"rci_l4"}
+  encoded:usize = call(r_t,w_t,q,intro) {"function":"rci_num"}
+  done:usize = call(w_t,encoded) {"function":"rci_l5"}
+  ret(done)
+end
+fn rci_l0(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":5495889274799542868}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":5641117168508813637}
+  n8:usize = const() {"value":8}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  p16:u64 = const() {"value":3627136411582942273}
+  n16:usize = const() {"value":8}
+  t16:usize = call(w,t8,p16,n16) {"function":"rfv_put"}
+  p24:u64 = const() {"value":7521978331162639104}
+  n24:usize = const() {"value":8}
+  t24:usize = call(w,t16,p24,n24) {"function":"rfv_put"}
+  p32:u64 = const() {"value":14882}
+  n32:usize = const() {"value":2}
+  t32:usize = call(w,t24,p32,n32) {"function":"rfv_put"}
+  ret(t32)
+end
+fn rci_l1(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":6878241782302646828}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":16363363394482018}
+  n8:usize = const() {"value":7}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  ret(t8)
+end
+fn rci_l2(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":7598528521126224428}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":574235251}
+  n8:usize = const() {"value":4}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  ret(t8)
+end
+fn rci_l3(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":7305521827938446370}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":391817360242}
+  n8:usize = const() {"value":5}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  ret(t8)
+end
+fn rci_l4(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":8462949199982505053}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":3809901}
+  n8:usize = const() {"value":3}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  ret(t8)
+end
+fn rci_l5(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":7020378893159965228}
+  n0:usize = const() {"value":8}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  p8:u64 = const() {"value":3273393942021945890}
+  n8:usize = const() {"value":8}
+  t8:usize = call(w,t0,p8,n8) {"function":"rfv_put"}
+  p16:u64 = const() {"value":3271147566505158002}
+  n16:usize = const() {"value":8}
+  t16:usize = call(w,t8,p16,n16) {"function":"rfv_put"}
+  p24:u64 = const() {"value":7310596091285434211}
+  n24:usize = const() {"value":8}
+  t24:usize = call(w,t16,p24,n24) {"function":"rfv_put"}
+  p32:u64 = const() {"value":137585828965733}
+  n32:usize = const() {"value":6}
+  t32:usize = call(w,t24,p32,n32) {"function":"rfv_put"}
+  ret(t32)
+end
+fn rci_quote(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":34}
+  n0:usize = const() {"value":1}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  ret(t0)
+end
+fn rci_comma(w:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,at:usize)
+  p0:u64 = const() {"value":44}
+  n0:usize = const() {"value":1}
+  t0:usize = call(w,at,p0,n0) {"function":"rfv_put"}
+  ret(t0)
+end

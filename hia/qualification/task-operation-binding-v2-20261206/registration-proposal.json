@@ -1,0 +1,71 @@
+{
+  "schema": "trnm.binding-v2.registration-proposal.v1",
+  "status": "AWAITING_PARENT_INSTALL_IN_MAIN_GRAPH",
+  "components_json_includes": {
+    "src/service_settlement/task_operation_binding_v2.hepta": [
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ]
+      }
+    ]
+  },
+  "migration_components_append": {
+    "id": "service-settlement/task-operation-binding-v2",
+    "node_integration_complete": false,
+    "scope": "Exact original immutable NativeTaskOperationBindingV2 value validation, complete six-variant Borsh syntax and canonical encoding, and native SHA-256 ID. Only Contribution/Evaluation bindings are admissible; complete original errors and u64 boundaries are preserved. One-time begin, funding/target authority, durable Event state, contract observations, payment readback and production Node integration remain open.",
+    "source": "hia/src/service_settlement/task_operation_binding_v2.hepta",
+    "state": "native-kernel-implemented",
+    "tests": [
+      "hia/tests/rust_task_operation_binding_v2_reference.rs",
+      "hia/tests/test_task_operation_binding_v2.py"
+    ]
+  },
+  "suggested_test_partition": {
+    "module": "test_task_operation_binding_v2",
+    "current_default": "general-c",
+    "suggestion": "general-settlement",
+    "reason": "Actual original Service Cargo library and locked target are shared with the existing Settlement suites; parent owns any source-bound partition amendment. All three tests remain mandatory."
+  },
+  "original_rust_modified": false,
+  "main_global_or_index_modified": false,
+  "files": [
+    {
+      "path": "hia/src/service_settlement/task_operation_binding_v2.hepta",
+      "bytes": 9012,
+      "sha256": "5ca3978b121283f286a9a241da6460a1faa8a13700f339b26012087e54001f07"
+    },
+    {
+      "path": "hia/tests/rust_task_operation_binding_v2_reference.rs",
+      "bytes": 2787,
+      "sha256": "26e4765aee0c97bfbc3b9d4f0da455a455a8d744e22b18aa670568056a8fb141"
+    },
+    {
+      "path": "hia/tests/test_task_operation_binding_v2.py",
+      "bytes": 15496,
+      "sha256": "cb39198360177afa18e38f4e84b8e9e41d238dcaf3a69d1d2f00d2312dac55f8"
+    },
+    {
+      "path": "hia/platform/service_settlement/TASK_OPERATION_BINDING_V2.md",
+      "bytes": 6042,
+      "sha256": "b6bec38ade0bfdb4fb9124d3b2d5047337678090f75d56cabcb0ac9814f3cd51"
+    }
+  ],
+  "focused_observation": {
+    "report": "/workspace/scratch/1e67c7876368/binding-v2-focused-01/report.json",
+    "status": "PASS",
+    "profile": "FOCUSED_BINDING_VALUE_DIFFERENTIAL",
+    "actual_native_calls": 6628,
+    "fresh_persistent_unittest_on_main_graph": "NOT_YET_RUN",
+    "full_service_qualification": "FAIL separate full gate; never upgraded"
+  }
+}

@@ -1,0 +1,140 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_recovery_checkpoint_v3
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  exact:usize = const() {"value":104}
+  shape_ok:bool = compare.eq(n,exact)
+  branch shape_ok capacity(input,output,work) bad_shape()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf)
+  out_len:usize = buffer.len(co)
+  work_len:usize = buffer.len(cw)
+  out_min:usize = const() {"value":72}
+  work_min:usize = const() {"value":133120}
+  out_ok:bool = compare.ge(out_len,out_min)
+  work_ok:bool = compare.ge(work_len,work_min)
+  room:bool = bool.and(out_ok,work_ok)
+  branch room read_count(ci,co,cw) short()
+block read_count(ri:readbuf,ro:mutbuf,rw:mutbuf)
+  start:usize = const() {"value":64}
+  zero:u64 = const() {"value":0}
+  jump count_loop(ri,ro,rw,start,zero)
+block count_loop(li:readbuf,lo:mutbuf,lw:mutbuf,at:usize,total:u64)
+  end:usize = const() {"value":72}
+  more:bool = compare.lt(at,end)
+  branch more count_byte(li,lo,lw,at,total) increment(li,lo,lw,total)
+block count_byte(bi:readbuf,bo:mutbuf,bw:mutbuf,ba:usize,bt:u64)
+  b:u8 = buffer.load(bi,ba)
+  extended:u64 = int.cast(b) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shift:u64 = int.shl.checked(bt,eight)
+  sum:u64 = bit.or(shift,extended)
+  one:usize = const() {"value":1}
+  after:usize = int.add.wrap(ba,one)
+  jump count_loop(bi,bo,bw,after,sum)
+block increment(ii:readbuf,io:mutbuf,iw:mutbuf,events:u64)
+  max:u64 = const() {"value":18446744073709551615}
+  one_u:u64 = const() {"value":1}
+  valid:bool = compare.ne(events,max)
+  sequence:u64 = int.add.wrap(events,one_u)
+  branch valid domain(ii,io,iw,sequence) overflow()
+block domain(di:readbuf,do0:mutbuf,dw:mutbuf,ds:u64)
+  _domain:u64 = call(dw) {"function":"generation_recovery_checkpoint_prefix"}
+  index:usize = const() {"value":0}
+  jump input_loop(di,do0,dw,ds,index)
+block input_loop(xi:readbuf,xo:mutbuf,xw:mutbuf,xs:u64,p:usize)
+  limit:usize = const() {"value":104}
+  is_byte:bool = compare.lt(p,limit)
+  branch is_byte input_byte(xi,xo,xw,xs,p) sequence_start(xw,xo,xs)
+block input_byte(yi:readbuf,yo:mutbuf,yw:mutbuf,ys:u64,yp:usize)
+  copied:u8 = buffer.load(yi,yp)
+  prefix:usize = const() {"value":48}
+  dst:usize = int.add.wrap(yp,prefix)
+  _ = buffer.store(yw,dst,copied)
+  step:usize = const() {"value":1}
+  pn:usize = int.add.wrap(yp,step)
+  jump input_loop(yi,yo,yw,ys,pn)
+block sequence_start(ssw:mutbuf,sso:mutbuf,sss:u64)
+  end_seq:usize = const() {"value":119}
+  start_seq:usize = const() {"value":112}
+  jump sequence_bytes(ssw,sso,sss,end_seq,start_seq)
+block sequence_bytes(sw:mutbuf,so:mutbuf,sv:u64,sa:usize,sl:usize)
+  sequence_byte:u8 = int.cast(sv) {"mode":"wrap"}
+  _ = buffer.store(sw,sa,sequence_byte)
+  eight_s:u64 = const() {"value":8}
+  less:u64 = int.shr.checked(sv,eight_s)
+  one_s:usize = const() {"value":1}
+  earlier:usize = int.sub.wrap(sa,one_s)
+  last:bool = compare.eq(sa,sl)
+  branch last hash(sw,so) sequence_bytes(sw,so,less,earlier,sl)
+block hash(hw:mutbuf,ho:mutbuf)
+  length:usize = const() {"value":152}
+  rc:u32 = call(hw,length) {"function":"sha512_arena"}
+  expected:u32 = const() {"value":64}
+  ok:bool = compare.eq(rc,expected)
+  first:usize = const() {"value":0}
+  branch ok publish_sequence(hw,ho,first) internal()
+block publish_sequence(psw:mutbuf,pso:mutbuf,psp:usize)
+  eight_p:usize = const() {"value":8}
+  move:bool = compare.lt(psp,eight_p)
+  branch move publish_seq_byte(psw,pso,psp) publish_digest(psw,pso,psp)
+block publish_seq_byte(sbw:mutbuf,sbo:mutbuf,sbp:usize)
+  seq_base:usize = const() {"value":112}
+  seq_at:usize = int.add.wrap(sbp,seq_base)
+  sbyte:u8 = buffer.load(sbw,seq_at)
+  _ = buffer.store(sbo,sbp,sbyte)
+  step_s:usize = const() {"value":1}
+  next_s:usize = int.add.wrap(sbp,step_s)
+  jump publish_sequence(sbw,sbo,next_s)
+block publish_digest(pw:mutbuf,po:mutbuf,pp:usize)
+  out_end:usize = const() {"value":72}
+  remaining:bool = compare.lt(pp,out_end)
+  branch remaining publish_digest_byte(pw,po,pp) success()
+block publish_digest_byte(pbw:mutbuf,pbo:mutbuf,pbp:usize)
+  digest_base_minus_eight:usize = const() {"value":131160}
+  digest_at:usize = int.add.wrap(pbp,digest_base_minus_eight)
+  digest_byte:u8 = buffer.load(pbw,digest_at)
+  _ = buffer.store(pbo,pbp,digest_byte)
+  step_p:usize = const() {"value":1}
+  next_p:usize = int.add.wrap(pbp,step_p)
+  jump publish_digest(pbw,pbo,next_p)
+block success()
+  status_ok:u32 = const() {"value":0}
+  ret(status_ok)
+block overflow()
+  status_overflow:u32 = const() {"value":1}
+  ret(status_overflow)
+block bad_shape()
+  status_shape:u32 = const() {"value":101}
+  ret(status_shape)
+block short()
+  status_short:u32 = const() {"value":102}
+  ret(status_short)
+block internal()
+  status_internal:u32 = const() {"value":103}
+  ret(status_internal)
+end
+
+fn generation_recovery_checkpoint_prefix(work:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(work:mutbuf)
+  domain_base:u64 = const() {"value":0}
+  domain_offset0:u64 = const() {"value":0}
+  domain_word0:u64 = const() {"value":3616756841310999124}
+  _d0:u64 = call(work,domain_base,domain_offset0,domain_word0) {"function":"sha512_store64"}
+  domain_offset1:u64 = const() {"value":8}
+  domain_word1:u64 = const() {"value":7306858864131270191}
+  _d1:u64 = call(work,domain_base,domain_offset1,domain_word1) {"function":"sha512_store64"}
+  domain_offset2:u64 = const() {"value":16}
+  domain_word2:u64 = const() {"value":7957695015158965614}
+  _d2:u64 = call(work,domain_base,domain_offset2,domain_word2) {"function":"sha512_store64"}
+  domain_offset3:u64 = const() {"value":24}
+  domain_word3:u64 = const() {"value":8243124913752601133}
+  _d3:u64 = call(work,domain_base,domain_offset3,domain_word3) {"function":"sha512_store64"}
+  domain_offset4:u64 = const() {"value":32}
+  domain_word4:u64 = const() {"value":8100677641950146425}
+  _d4:u64 = call(work,domain_base,domain_offset4,domain_word4) {"function":"sha512_store64"}
+  domain_offset5:u64 = const() {"value":40}
+  domain_word5:u64 = const() {"value":14485170001176943}
+  _d5:u64 = call(work,domain_base,domain_offset5,domain_word5) {"function":"sha512_store64"}
+  zero:u64 = const() {"value":0}
+  ret(zero)
+end

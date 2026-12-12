@@ -1,0 +1,27 @@
+{
+  "schema": "trnm.pq-release-transition-abi.v1",
+  "target": "x86_64-linux-gnu",
+  "calling_convention": "SysV",
+  "result": ["u64 status", "owned opaque pointer or null"],
+  "view": ["borrowed immutable byte pointer", "u64 size"],
+  "abi_statuses": {"0": "inspect owned result kind", "103": "allocation refusal", "104": "typed argument refusal", "105": "internal native refusal"},
+  "kinds": {"1": "authority", "2": "metadata", "3": "verified observation", "4": "signing message", "5": "unit result", "6": "error display", "255": "original business error"},
+  "rlm1": {
+    "extent": 184,
+    "tag": "RLPMETA1",
+    "fields_after_tag": [
+      [0, 32, "network bytes"], [32, 8, "role LE u64, 1..4"],
+      [40, 8, "root generation LE u64"], [48, 8, "role version LE u64"],
+      [56, 8, "expiry LE u64"], [64, 32, "expected checkpoint"],
+      [96, 8, "previous-content presence LE u64, 0 or 1"],
+      [104, 32, "previous content, all zero when absent"], [136, 32, "content"],
+      [168, 8, "rollback approval LE u64, 0 or 1"]
+    ],
+    "scope": "canonical local representation of already typed original metadata; not a network format"
+  },
+  "signature_row": [[0, 32, "key ID"], [32, 8, "stable borrowed signature pointer"], [40, 8, "signature byte length"]],
+  "limits": {"signatures": 16, "signature_bytes": 3309, "retained_role_content_pairs": 4096, "accepted_events": 8192},
+  "business_error_codes_in_order": ["InvalidThreshold", "InvalidKey", "InvalidRoot", "MissingRole", "CrossRoleKey", "RootPin", "RootSequence", "RetiredKey", "ClockRollback", "Expired", "WrongAuthority", "CheckpointConflict", "NotCurrent", "VersionRollback", "InvalidContent", "RollbackApproval", "UnpublishedActivation", "HistoryFull", "InsufficientSignatures", "DuplicateSigner", "UnknownSigner", "SignatureRejected", "BundleBinding", "InvalidBundle"],
+  "ownership": "Root/metadata/signature inputs are borrowed for the call. The new owner exclusively owns a genuine initial native authority. Accept and drop require exclusive custody. Verified/message/error-display results own independent allocations. Views expire with their owner. Stale or forged pointers and racing mutation/destruction are outside the C contract.",
+  "open": ["root rotation", "event recovery", "accept_bundle callback path", "durable state", "Node integration", "allocation failure equivalence", "constant time", "production activation"]
+}

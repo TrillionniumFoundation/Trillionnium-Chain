@@ -1,0 +1,20 @@
+{
+  "schema": "trnm.task-binding-v2.source-focused.lossless.v1",
+  "status": "FULL_MEMBER_READBACK_PASS",
+  "archive": "/workspace/scratch/1e67c7876368/binding-v2-delivery-evidence-01/binding-v2-source-focused.tar.xz",
+  "bytes": 4477396,
+  "sha256": "8ae07a201461b42f5f088b923beb6741151add571a7a9de05bde0d2a5df3730d",
+  "data_files": 55,
+  "total_regular_members": 56,
+  "uncompressed_bytes": 28134468,
+  "manifest_sha256": "44c1c08f09bcca6f496574cde815a71e27a6f11b1daceaac7350a4854a7b7f21",
+  "profile": "FOCUSED_BINDING_VALUE_DIFFERENTIAL",
+  "focused_status": "PASS",
+  "independent_observation_readback": "PASS",
+  "native_calls": 6628,
+  "full_service_qualification_status": "FAIL",
+  "fresh_main_graph_persistent_unit_status": "UNRUN",
+  "original_compiled_library_provenance_archive_sha256": "c00ea28a2a45d590895467a03f8c8acb86e3de85af4ce669fb6337629d074865",
+  "initial_core_failure_preserved": true,
+  "initial_diagnostic_display_failure_preserved": true
+}

@@ -1,0 +1,59 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 36166700,
+    "sha256": "0122fa60783c68a97944ed7cdc9f1dfeba2d44a80c41f32f4f9e90b0b72681bb"
+  },
+  "bytes": 36166700,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-next-task-public-consumers-package-v1/public-consumers-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 25.41516137123108,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 453,
+  "maximum_part_bytes": 67108864,
+  "members": 1236,
+  "members_manifest": {
+    "bytes": 27136,
+    "path": "public-consumers-complete-evidence.members.json.xz",
+    "sha256": "db2c1dd385165acd7312d099aa7561ba2efbeea8a25690fa8a70bf0626d1ceb9"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 281771844,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "0122fa60783c68a97944ed7cdc9f1dfeba2d44a80c41f32f4f9e90b0b72681bb",
+  "source_roots": [
+    "public-consumers-prototype-v1",
+    "public-consumers-v1"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 36166700,
+      "path": "public-consumers-complete-evidence.tar.xz.part-00",
+      "sha256": "0122fa60783c68a97944ed7cdc9f1dfeba2d44a80c41f32f4f9e90b0b72681bb"
+    }
+  ],
+  "unique_regular_payloads": 468,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

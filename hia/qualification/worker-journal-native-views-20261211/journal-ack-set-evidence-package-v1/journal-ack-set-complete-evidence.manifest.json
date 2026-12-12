@@ -1,0 +1,64 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 4105508,
+    "sha256": "d9b31eb93efb0208ba8dea3aa480de5dd3c6dbf01a5267cd58c9bd79f2763b83"
+  },
+  "bytes": 4105508,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-ack-set-evidence-package-v1/journal-ack-set-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 5.830215828027576,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 863,
+  "maximum_part_bytes": 67108864,
+  "members": 1975,
+  "members_manifest": {
+    "bytes": 38456,
+    "path": "journal-ack-set-complete-evidence.members.json.xz",
+    "sha256": "0d848a4fa535384e52fc42a273531c52890651768b035b9e0b1a4aa98ead1fb8"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 91723653,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "d9b31eb93efb0208ba8dea3aa480de5dd3c6dbf01a5267cd58c9bd79f2763b83",
+  "source_roots": [
+    "journal-ack-set-clone-v1",
+    "journal-ack-set-entry-profile-fix-v1",
+    "journal-ack-set-handoff-v1",
+    "journal-ack-set-source-write-v1",
+    "journal-ack-set-tests-v1",
+    "journal-ack-set-tests-v2",
+    "runtime-frozen"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 4105508,
+      "path": "journal-ack-set-complete-evidence.tar.xz.part-00",
+      "sha256": "d9b31eb93efb0208ba8dea3aa480de5dd3c6dbf01a5267cd58c9bd79f2763b83"
+    }
+  ],
+  "unique_regular_payloads": 765,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

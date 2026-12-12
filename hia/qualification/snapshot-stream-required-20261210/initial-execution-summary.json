@@ -1,0 +1,156 @@
+{
+  "held_denied": {
+    "existing_stream_status": "NOT_EXECUTED",
+    "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+    "held_wal_status": "FAIL",
+    "status": "FAIL"
+  },
+  "normal": {
+    "elapsed_ns": 63245465501,
+    "existing_stream_status": "PASS",
+    "held_wal_status": "PASS",
+    "semantic_status": "PASS",
+    "status": "SCOPED_CONTROLS_PASS",
+    "stream_artifacts": {
+      "linux_emitter.image": {
+        "bytes": 36767,
+        "sha256": "d67c3ceeca9724c0453128c950da07a5262bfda233ab6c8b6d4ce36b7d7c39ce"
+      },
+      "owner.elf": {
+        "bytes": 405008,
+        "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+      },
+      "owner.image": {
+        "bytes": 330753,
+        "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+      },
+      "root.image": {
+        "bytes": 72695,
+        "sha256": "6de62aca4f056a662830ab20d408ce7804c8410b98a6337e91115389bb2fcbbd"
+      }
+    },
+    "stream_controls": [
+      {
+        "name": "captured-native-owner-original-rust-and-real-provider",
+        "status": "PASS"
+      },
+      {
+        "name": "empty-binary-boundaries-seal-clone-drop-and-native-growth",
+        "status": "PASS"
+      },
+      {
+        "name": "pending-invisibility-offset-ticket-replay-cancel-and-recovery",
+        "status": "PASS"
+      },
+      {
+        "name": "exact-new-framing-and-unchanged-source-row-lifecycle",
+        "status": "PASS"
+      },
+      {
+        "name": "interleaved-custody-drop-and-close-zero-entire-native-arena",
+        "status": "PASS"
+      },
+      {
+        "admitted_count": 100000000,
+        "capacity_rows_executed": 1,
+        "name": "original-invalid-row-prefix-order-and-full-count-admission",
+        "status": "PASS"
+      },
+      {
+        "held_generation_original_writer": true,
+        "max_value_bytes": 16777216,
+        "name": "actual-sqlite-full-16mib-cold-held-wal-and-successor-private-rows",
+        "status": "PASS"
+      },
+      {
+        "name": "private-nonwrapping-transfer-ticket-and-guarded-zero-release",
+        "status": "PASS"
+      },
+      {
+        "name": "actual-kernel-mremap-growth",
+        "status": "PASS"
+      },
+      {
+        "name": "actual-kernel-allocation-refusal",
+        "status": "PASS"
+      }
+    ],
+    "stream_oracle_cases": 22,
+    "stream_source_count": 57,
+    "stream_sqlite_cases": 3,
+    "strict_missing": [
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity"
+    ],
+    "strict_status": "FAIL"
+  },
+  "outer": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_state_import_snapshot_owner"
+    ],
+    "base": "68584154c15447250d49dd44b9b2e5ebfb05dbd3",
+    "candidate_sources": {
+      "hia/platform/state_import_snapshot/README.md": {
+        "bytes": 10649,
+        "sha256": "4d63d17498539e61e1fca4f2442d65d51c3c2e5d239d47c5ad263692087b4ee6"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 15168,
+        "sha256": "2cf2653e6de8d0d658e86d0dfe4e57a20b43dac97d247f4516e02d0faf55021d"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 2642,
+        "sha256": "fde400b8391466b5342718230e1046fd7a81f6c577d8ceb1e2c283d5caf87f8c"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 12460,
+        "sha256": "fad26107d44f811677db90ade831e3befc683913ee64263e801ad3b25b004e28"
+      }
+    },
+    "elapsed_seconds": 124.23571057291701,
+    "environment": {
+      "CARGO_HOME": "/home/qq/.cargo",
+      "HIA_NATIVE_COMPILER": "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/native/native-compiler.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/Hepta-toolchain",
+      "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPYCACHEPREFIX": "/home/qq/trnm-hia-continuation-81b89/snapshot-stream-v7-initial-five-unused-pycache",
+      "TRNM_HIA_CARGO": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "TRNM_HIA_RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT": "/home/qq/trnm-hia-continuation-81b89/snapshot-stream-v7-initial-five/qualification"
+    },
+    "exit_code": 0,
+    "failure": null,
+    "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+    "source_count": 6620,
+    "source_equal": true,
+    "status": "PASS"
+  },
+  "row_images": {
+    "byte_identical": false,
+    "composition_body_identical": true,
+    "snapshot": {
+      "bytes": 331336,
+      "sha256": "4a459aa5c933593a67a7a5d39b43442cb907d22804c195e092fe80843f15a80d"
+    },
+    "stream": {
+      "bytes": 330753,
+      "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+    }
+  },
+  "stream_denied": {
+    "existing_stream_status": "FAIL",
+    "failure": "RuntimeError('full streamed-row execution explicitly denied by negative gate test')",
+    "held_wal_status": "PASS",
+    "status": "FAIL"
+  }
+}

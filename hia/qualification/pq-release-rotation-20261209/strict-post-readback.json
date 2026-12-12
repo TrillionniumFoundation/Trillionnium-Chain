@@ -1,0 +1,187 @@
+{
+  "comparison": {
+    "accepted_releases": 8145,
+    "accepted_root_rotations": 56,
+    "cases": 8266,
+    "current_checks": 9,
+    "full_replayed_events": 8192,
+    "natural_retired_keys": 4096,
+    "recoveries": 13,
+    "refusals": 54,
+    "status": "PASS",
+    "successful_recoveries": 4
+  },
+  "fixture": {
+    "counts": {
+      "accepted_releases": 8145,
+      "accepted_rotations": 56,
+      "accepts": 8146,
+      "actual_signatures": 8278,
+      "checks": 9,
+      "natural_limit_events": 8192,
+      "natural_retired_keys": 4096,
+      "recoveries": 13,
+      "refused_operations": 54,
+      "resets": 3,
+      "rotations": 95,
+      "rows": 8266,
+      "successful_recoveries": 4
+    },
+    "development_only_until_independent_original_comparison": true,
+    "full_history": true,
+    "independent_native_signing_threads": 8,
+    "native_image_sha256": "4d2deeda04d7c3e552911cbd368d78fb4bac406750016b9794ad652a5e749549",
+    "owned_handles_remaining": 0,
+    "private_state_injected": false,
+    "public_keys": 4201,
+    "seconds": 195.00177580100717,
+    "status": "PASS"
+  },
+  "full_original": {
+    "doctests": 2,
+    "report": {
+      "bytes": 186805,
+      "sha256": "9387e8d42b0228d0389dd1174ff4b2e9781486e209d9bee6dddcce61c9cc893c"
+    },
+    "source_bound_reused": true,
+    "tests": 343
+  },
+  "job_id": "1a25e95f890-10ced-15f3",
+  "native_build": {
+    "compiler_invocations": 31,
+    "exports": 109,
+    "frozen_transition_prerequisite": {
+      "compiler_invocations": 27,
+      "exports": 94,
+      "host_machine_emitter_used": false,
+      "layers": 3,
+      "recorded_stages": 29,
+      "status": "PASS",
+      "units": 8
+    },
+    "host_machine_emitter_used": false,
+    "layers": 4,
+    "recorded_stages": 38,
+    "status": "PASS",
+    "units": 9
+  },
+  "native_controls": {
+    "complete_atomic_refusals": 48,
+    "concurrent_authorities": 32,
+    "emitter_controls": 10,
+    "normal_controls": 12,
+    "status": "PASS"
+  },
+  "native_replay": {
+    "cases": 8266,
+    "image_sha256": "4d2deeda04d7c3e552911cbd368d78fb4bac406750016b9794ad652a5e749549",
+    "owned_handles_remaining": 0,
+    "seconds": 107.33007680304581,
+    "status": "PASS"
+  },
+  "open_scope": {
+    "accept_bundle_ported": false,
+    "allocation_failure_equivalence_qualified": false,
+    "complete_release_authority": false,
+    "constant_time_qualified": false,
+    "durable_authority_ported": false,
+    "node_integration_complete": false,
+    "production_activation": false,
+    "recovery_ported": true,
+    "retirement_accepted": false,
+    "root_rotation_ported": true,
+    "whole_chain_native": false,
+    "whole_ci": false
+  },
+  "original_public_doctests": 0,
+  "original_public_passed": 67,
+  "original_public_seconds": 125.70452155696694,
+  "qualification_seconds": 383.9787154739606,
+  "readback_controls": {
+    "controls": 36,
+    "names": [
+      "missing-observer-executable",
+      "empty-original-stage-graph-library-rosters",
+      "failed-full-original-with-zero-tests",
+      "empty-emitter-roster",
+      "omitted-required-rlib",
+      "omitted-original-test-executable",
+      "forged-original-filtered-tests",
+      "forged-original-library-profile",
+      "omitted-original-observer-output",
+      "changed-emitter-output-bytes",
+      "changed-native-image-binding",
+      "changed-fixture-image-binding",
+      "changed-normal-image-binding",
+      "empty-normal-control-roster",
+      "incomplete-concurrent-owner-roster",
+      "missing-original-raw-stage-receipt",
+      "omitted-retained-inventory-entry",
+      "empty-native-stage-roster",
+      "duplicate-native-compiler-invocations",
+      "missing-native-symbol-stream",
+      "resealed-native-symbol-mismatch",
+      "changed-native-link-flags",
+      "missing-native-compiler-stdout",
+      "missing-initial-compiler-stream",
+      "short-history-fixture-flag",
+      "forged-retired-key-count",
+      "forged-replayed-event-count",
+      "missing-complete-refusal-state",
+      "changed-complete-refusal-state",
+      "missing-normal-caller-receipt",
+      "truncated-natural-recovery-inputs",
+      "missing-fixture-command-receipt",
+      "missing-native-replay-command-output",
+      "resealed-native-replay-timeout",
+      "empty-source-comparison-control-roster",
+      "resealed-development-preflight-mode"
+    ],
+    "status": "PASS"
+  },
+  "report": {
+    "bytes": 622385,
+    "sha256": "0a757d62fe0a5dd75692d26cc06403f2bea2ac378b6dfecb537d155811a21b10"
+  },
+  "source_after": {
+    "bytes": 51147,
+    "sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d"
+  },
+  "source_before": {
+    "bytes": 51147,
+    "sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d"
+  },
+  "source_controls": {
+    "controls": 41,
+    "status": "PASS"
+  },
+  "source_count": 300,
+  "status": "PASS",
+  "strict_post_readback_seconds": 9.809038037026767,
+  "wrapper": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_pq_release_rotation"
+    ],
+    "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+    "exit_code": 0,
+    "seconds": 399.83775998902274,
+    "source_after_matches": true,
+    "source_manifest_sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d",
+    "status": "PASS",
+    "stderr": {
+      "bytes": 995,
+      "sha256": "e9cebf6b44b1ab01a9bac094e382bea79e10be770df543aa7497ec82ed29093a"
+    },
+    "stdout": {
+      "bytes": 963,
+      "sha256": "6f5367e3e41fe00e19fa2e068e573dbd85e413e1cbd0f68de82e557a2f26d821"
+    },
+    "timed_out": false,
+    "timeout_seconds": 1200
+  }
+}

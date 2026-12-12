@@ -1,0 +1,30 @@
+test_all_constructors_shape_priority_and_fresh_process_reset (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_all_constructors_shape_priority_and_fresh_process_reset) ... ok
+test_classical_callback_rejects_wrong_key_encoding_and_signature_bits (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_classical_callback_rejects_wrong_key_encoding_and_signature_bits) ... ok
+test_complete_key_scopes_unicode_and_nonce_identity (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_complete_key_scopes_unicode_and_nonce_identity) ... ok
+test_failures_skip_real_callback_and_never_advance_private_state (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_failures_skip_real_callback_and_never_advance_private_state) ... ok
+test_full_u128_freshness_boundaries_and_backward_time_priority (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_full_u128_freshness_boundaries_and_backward_time_priority) ... ok
+test_large_payload_integrity_and_private_profile_capacities (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_large_payload_integrity_and_private_profile_capacities) ... ok
+test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry) ... FAIL
+test_real_signature_and_private_sequence_nonce_commits (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_real_signature_and_private_sequence_nonce_commits) ... ok
+test_seeded_mixed_histories_match_original_owned_maps (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_seeded_mixed_histories_match_original_owned_maps) ... ok
+{"relay_history": {"capacity_fixture_artifacts": {"direct": "e56a24e3048cf0ab295fb9d8abcc0eb2ec4bcec15ca6b371235f18161760a7d4", "selfhost": "3bba9ede70f24342557336ed28e165e55d27312179cdd2094ca8c3cc5e0949c9"}, "history_envelopes": 210, "native_artifacts": {"direct": "844443b25290c41c47258de29bf02d55121ff64d03ee1037607a5aab2cec6681", "selfhost": "ba24e44dc78f0d2ccee1278b8fdfa3a071576d4df81d89c6a6304a4c0ed3d022"}, "native_cases": 306, "native_worker_processes": 114, "original_processes": 37, "original_requests": 230, "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"}}
+
+======================================================================
+FAIL: test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry (hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/agent/trnm-hia-77729e81c62e/chain-hia/hia/tests/test_relay_auth_history.py", line 307, in test_real_100000_full_key_capacity_fixture_is_separate_from_history_entry
+    self.assertEqual([[row[0] for row in rows] for rows in outputs], [[0, 34], [34, 34], [0, 34], [34, 34]])
+AssertionError: Lists differ: [[0, 34], [34, 32], [0, 34], [34, 32]] != [[0, 34], [34, 34], [0, 34], [34, 34]]
+
+First differing element 1:
+[34, 32]
+[34, 34]
+
+- [[0, 34], [34, 32], [0, 34], [34, 32]]
++ [[0, 34], [34, 34], [0, 34], [34, 34]]
+
+----------------------------------------------------------------------
+Ran 9 tests in 35.606s
+
+FAILED (failures=1)

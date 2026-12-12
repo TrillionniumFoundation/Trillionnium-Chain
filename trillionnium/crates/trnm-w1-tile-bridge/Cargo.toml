@@ -1,0 +1,16 @@
+[package]
+name = "trnm-w1-tile-bridge"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[package.metadata.trnm]
+module = "M01"
+role = "portable-component"
+profile = "portable-local-v2"
+production_activation = false
+consensus_authority = false
+
+[build-dependencies]
+sha2 = "0.10"

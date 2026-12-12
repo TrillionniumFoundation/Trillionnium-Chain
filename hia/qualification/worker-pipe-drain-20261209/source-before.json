@@ -1,0 +1,118 @@
+{
+  "hia/components.json": {
+    "bytes": 1000417,
+    "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+  },
+  "hia/platform/bench/main_build.py": {
+    "bytes": 20825,
+    "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+  },
+  "hia/platform/build.py": {
+    "bytes": 11808,
+    "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+  },
+  "hia/platform/worker_pipe_drain/README.md": {
+    "bytes": 3870,
+    "sha256": "b141013006c306798c82f8b926048a6fef336433c77a33ea2f489ca9b295d3f3"
+  },
+  "hia/platform/worker_pipe_drain/abi.json": {
+    "bytes": 658,
+    "sha256": "d9b7181a4ec114649923c45fec438ce4e02f00c2dc07efa1e9c183fc9fddee10"
+  },
+  "hia/platform/worker_pipe_drain/adapter_linux_x64.S": {
+    "bytes": 8599,
+    "sha256": "f8fb1ac7426474b41c37ba5beb49476507a8100d6e5ff4c0c84738d1f096331f"
+  },
+  "hia/platform/worker_pipe_drain/authoring/generate_emitter.py": {
+    "bytes": 3926,
+    "sha256": "0232fe4dd7e5faaaf8060355c1cbbdfd9d6da827334a6c030d5b334c082dfa25"
+  },
+  "hia/platform/worker_pipe_drain/build.py": {
+    "bytes": 11786,
+    "sha256": "e45aeea7e5a4d6ad5d6b75f0e65ed01ec1b0af3e2c6dc9f820dfc3fb70459d4a"
+  },
+  "hia/platform/worker_pipe_drain/contract.py": {
+    "bytes": 1932,
+    "sha256": "6fe3f149e21ce9cbdedad38449bcc262b978933b4b961bbce900aa80f6800508"
+  },
+  "hia/platform/worker_pipe_drain/controls.py": {
+    "bytes": 12573,
+    "sha256": "eab3fbbe1a442613dc3364f731141a00f4db4d128ad26be7ac5db5f9bf1dd1df"
+  },
+  "hia/platform/worker_pipe_drain/emitter.hepta": {
+    "bytes": 52838,
+    "sha256": "f7490272f5f95e360cc55756bcd16d92cb5215d9f0700e7e25de4ab641b61e85"
+  },
+  "hia/platform/worker_pipe_drain/original.py": {
+    "bytes": 10116,
+    "sha256": "63453085070c43689f91fc07c0a0a670aad619705ccda5c8c6b1db3c5b5ebc42"
+  },
+  "hia/platform/worker_pipe_drain/qualify.py": {
+    "bytes": 22655,
+    "sha256": "0776e13fb747a8c6ae679508dfe5e104bb5b62cc6594ce6017a712693a502229"
+  },
+  "hia/platform/worker_pipe_drain/rust_reference.rs": {
+    "bytes": 15468,
+    "sha256": "addb4fd7cce5c0207fd38d8c76968422c286028c8a6166628722bbf7c7773157"
+  },
+  "hia/platform/worker_pipe_drain/verification.py": {
+    "bytes": 22136,
+    "sha256": "f8a7a8f5e0f94a025ca8141185e8b71992a28218cddbfe0e48e78ac97623ac30"
+  },
+  "hia/platform/worker_pipe_drain/worker_pipe_drain.h": {
+    "bytes": 2288,
+    "sha256": "e216c0eb3290ade621aac0f158ec0b3e41d373fa03c69d4579b3954bb238f344"
+  },
+  "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
+    "bytes": 9375,
+    "sha256": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8"
+  },
+  "hia/platform/worker_proc_identity/build.py": {
+    "bytes": 12291,
+    "sha256": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9"
+  },
+  "hia/platform/worker_subreaper_install/original.py": {
+    "bytes": 11157,
+    "sha256": "4e3b2d8772f838e192a2cb27a75189ac53bf7e898132fa14ee1b508ab5e8cf79"
+  },
+  "hia/qualification/compiler-binding.json": {
+    "bytes": 878,
+    "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
+  },
+  "hia/tests/native_support.py": {
+    "bytes": 11826,
+    "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+  },
+  "hia/tests/test_worker_pipe_drain.py": {
+    "bytes": 2992,
+    "sha256": "269dc438e7f6fd7a422c748253b13365703ff3c8f302be969b5b6e34034e14c8"
+  },
+  "hia/tests/test_worker_proc_identity.py": {
+    "bytes": 12015,
+    "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+  },
+  "hia/toolchain.lock.json": {
+    "bytes": 221,
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "hia/tools/ml_dsa_original.py": {
+    "bytes": 16262,
+    "sha256": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992"
+  },
+  "hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "rust-toolchain.toml": {
+    "bytes": 86,
+    "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+  },
+  "trillionnium/Cargo.lock": {
+    "bytes": 42397,
+    "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+  },
+  "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+    "bytes": 31092,
+    "sha256": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040"
+  }
+}

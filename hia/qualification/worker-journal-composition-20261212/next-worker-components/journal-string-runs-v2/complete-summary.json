@@ -1,0 +1,728 @@
+{
+  "ack": {
+    "commands": {
+      "direct": 0.903880363330245,
+      "original": 5.531157534103841,
+      "selfhost": 6.13119879597798
+    },
+    "comparisons": {
+      "direct": {
+        "cases": 2044,
+        "differences": 0,
+        "full_domain": [],
+        "statuses": {
+          "0": 1678,
+          "100": 5,
+          "101": 4,
+          "102": 357
+        }
+      },
+      "pipeline": {
+        "cases": 137,
+        "differences": 0,
+        "full_domain": [],
+        "statuses": {
+          "0": 137
+        }
+      },
+      "selfhost": {
+        "cases": 2050,
+        "differences": 0,
+        "full_domain": [
+          {
+            "json_bytes": 67108863,
+            "json_sha256": "83798d7bdc2ea51d2266ad980a5c0c5bd61c6dbf6fedc9ee1c7215f47f31ef7e",
+            "name": "full-output-67108863",
+            "status": 0
+          },
+          {
+            "json_bytes": 67108864,
+            "json_sha256": "0d015fd0de3bcc906027a9fb6c27b5f0696c3c3e5eee811d5f0ec355c85527bf",
+            "name": "full-output-67108864",
+            "status": 0
+          },
+          {
+            "json_bytes": 67108865,
+            "json_sha256": "c03e83f42c26e1ce8bb7063e903ab6d1ba59faadbad0b81cf5e0326a36673a05",
+            "name": "full-output-67108865",
+            "status": 0
+          }
+        ],
+        "statuses": {
+          "0": 1684,
+          "100": 5,
+          "101": 4,
+          "102": 357
+        }
+      }
+    },
+    "corpus": {
+      "cases": 2050,
+      "decoder_pipeline_cases": 137,
+      "groups": {
+        "arena-order": 121,
+        "capacity": 14,
+        "full-domain": 3,
+        "integers": 935,
+        "options": 81,
+        "private-refusal": 357,
+        "strings": 280,
+        "varied": 256,
+        "wide": 3
+      },
+      "identity": {
+        "bytes": 1519358,
+        "sha256": "5a4d1130906496684b87c5e40d1371390137415e0f4d71085cc172a07115c312"
+      },
+      "largest_input": 67109004
+    },
+    "offline_controls": 9,
+    "ordinary_private_capacity_cases": 14,
+    "seconds": 22.604330475907773,
+    "source_count": 81,
+    "source_unchanged": true
+  },
+  "append": {
+    "capacity": [
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-1-encoded-67108863",
+          "replies": [
+            [
+              13845386771581527,
+              0,
+              13845395109857879,
+              2,
+              67108863,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-1-encoded-67108863",
+        "times": {
+          "native": 2.150619604624808,
+          "original": 3.667739739641547
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-1-encoded-67108864",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              67108864,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-1-encoded-67108864",
+        "times": {
+          "native": 2.0928772748447955,
+          "original": 3.6381844109855592
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-1-encoded-67108865",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              67108865,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-1-encoded-67108865",
+        "times": {
+          "native": 2.092919494025409,
+          "original": 3.6460063280537724
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-2-encoded-67108863",
+          "replies": [
+            [
+              13845386771581527,
+              0,
+              13845395109857879,
+              2,
+              67108863,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-2-encoded-67108863",
+        "times": {
+          "native": 2.1333024469204247,
+          "original": 3.64793355204165
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-2-encoded-67108864",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              67108864,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-2-encoded-67108864",
+        "times": {
+          "native": 2.1440630448050797,
+          "original": 3.672806875780225
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "kind-2-encoded-67108865",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              67108865,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "kind-2-encoded-67108865",
+        "times": {
+          "native": 2.0974697186611593,
+          "original": 3.6335834437049925
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "escaped-size-before-late-cap",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              67108865,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "escaped-size-before-late-cap",
+        "times": {
+          "native": 7.331797006074339,
+          "original": 2.7756106979213655
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "oversized-history-json-precedence",
+          "replies": [
+            [
+              13845386771581527,
+              38654705673,
+              13845395109857879,
+              2,
+              67108865,
+              0,
+              13845395360795223,
+              1,
+              1,
+              1,
+              9,
+              2,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "oversized-history-json-precedence",
+        "times": {
+          "native": 2.137590912170708,
+          "original": 3.6250681062228978
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "oversized-history-count-precedence",
+          "replies": [
+            [
+              13845386771581527,
+              12884901898,
+              13845395109857879,
+              2,
+              67108865,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "oversized-history-count-precedence",
+        "times": {
+          "native": 2.206050865817815,
+          "original": 3.6505278069525957
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "record-99999",
+          "replies": [
+            [
+              13845386771581527,
+              0,
+              13845395109857879,
+              2,
+              192,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "record-99999",
+        "times": {
+          "native": 0.07384179579094052,
+          "original": 0.03157674428075552
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "record-100000",
+          "replies": [
+            [
+              13845386771581527,
+              12884901898,
+              13845395109857879,
+              2,
+              131,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "record-100000",
+        "times": {
+          "native": 0.06916147703304887,
+          "original": 0.030164668802171946
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "history-json-before-append-count",
+          "replies": [
+            [
+              13845386771581527,
+              38654705673,
+              13845395109857879,
+              2,
+              192,
+              0,
+              13845395360795223,
+              1,
+              1,
+              1,
+              9,
+              2,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "history-json-before-append-count",
+        "times": {
+          "native": 0.00393703393638134,
+          "original": 0.009810271207243204
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "reader-count-before-history-json",
+          "replies": [
+            [
+              13845386771581527,
+              12884901898,
+              13845395109857879,
+              2,
+              131,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "reader-count-before-history-json",
+        "times": {
+          "native": 0.004664690233767033,
+          "original": 0.00946598220616579
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "metadata-byte-cap",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              192,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "metadata-byte-cap",
+        "times": {
+          "native": 0.0014457739889621735,
+          "original": 0.0020480272360146046
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "full-valid-history-byte-cap",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              131,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "full-valid-history-byte-cap",
+        "times": {
+          "native": 1.9233109909109771,
+          "original": 0.18755668913945556
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "full-invalid-history-before-byte-cap",
+          "replies": [
+            [
+              13845386771581527,
+              38654705673,
+              13845395109857879,
+              2,
+              192,
+              0,
+              13845395360795223,
+              1,
+              67108863,
+              1,
+              9,
+              2,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "full-invalid-history-before-byte-cap",
+        "times": {
+          "native": 2.4009924340061843,
+          "original": 2.5640088580548763
+        }
+      },
+      {
+        "comparison": {
+          "complete_before_after_bytes_compared": true,
+          "name": "full-blank-history-byte-cap",
+          "replies": [
+            [
+              13845386771581527,
+              12884901896,
+              13845395109857879,
+              2,
+              131,
+              0,
+              13845395360795223,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "requests": 1,
+          "status": "PASS"
+        },
+        "name": "full-blank-history-byte-cap",
+        "times": {
+          "native": 1.6808556150645018,
+          "original": 2.1276950859464705
+        }
+      }
+    ],
+    "capacity_pairs": 17,
+    "complete_file_contents_retained": true,
+    "complete_original_functions_executed": true,
+    "consumer_calls": 28,
+    "consumer_executions": 4,
+    "filesystem_pairs": 35,
+    "ordinary_requests": 116,
+    "private_refusal_requests": 42
+  },
+  "controls": {
+    "genuine_native_calls": 4652,
+    "groups": {
+      "literal-and-escape": 476,
+      "overflow-and-sticky": 1694,
+      "public-ack": 46,
+      "public-log-types": 110
+    },
+    "methods": 4,
+    "pairs": 2326
+  },
+  "log": {
+    "commands": {
+      "direct": 1.0976684149354696,
+      "original": 5.847089535091072,
+      "selfhost": 6.550706684123725
+    },
+    "comparisons": {
+      "direct": {
+        "cases": 5890,
+        "differences": 0,
+        "full_domain": [],
+        "record_kinds": {
+          "1": 1773,
+          "2": 1586,
+          "3": 2531
+        },
+        "statuses": {
+          "0": 4816,
+          "100": 15,
+          "101": 12,
+          "102": 1047
+        }
+      },
+      "selfhost": {
+        "cases": 5906,
+        "differences": 0,
+        "full_domain": [
+          {
+            "json_bytes": 67108863,
+            "json_sha256": "5b3367bb584b27c70877c56da4f90de6e2b0417bd806d3a592fa84a638755aea",
+            "name": "1-full-output-67108863",
+            "record_kind": 1,
+            "status": 0
+          },
+          {
+            "json_bytes": 67108864,
+            "json_sha256": "07b653656805dafbb187668533ca6939f0c8ab1254cb077149d193565f07354b",
+            "name": "2-full-output-67108864",
+            "record_kind": 2,
+            "status": 0
+          },
+          {
+            "json_bytes": 67108865,
+            "json_sha256": "f0640b8f33c6f15e35f2f7cb82766eae1c8ab3ab8de70ed53b3140ba9ce82b33",
+            "name": "3-full-output-67108865",
+            "record_kind": 3,
+            "status": 0
+          }
+        ],
+        "record_kinds": {
+          "1": 1778,
+          "2": 1590,
+          "3": 2538
+        },
+        "statuses": {
+          "0": 4832,
+          "100": 15,
+          "101": 12,
+          "102": 1047
+        }
+      }
+    },
+    "corpus": {
+      "cases": 5906,
+      "groups": {
+        "arena-order": 763,
+        "capacity": 42,
+        "full-domain": 3,
+        "integers": 2805,
+        "nonce": 24,
+        "private-refusal": 1044,
+        "signed": 100,
+        "strings": 728,
+        "varied": 384,
+        "wide": 13
+      },
+      "identity": {
+        "bytes": 1845787,
+        "sha256": "549cd998e47139a182bba739ef416c3f97a5c2cdcf0f019a24aa72cf4efe9368"
+      },
+      "largest_input": 67109002,
+      "record_kinds": {
+        "1": 1778,
+        "2": 1590,
+        "3": 2538
+      }
+    },
+    "offline_controls": 9,
+    "ordinary_private_capacity_cases": 42,
+    "seconds": 19.24504525307566,
+    "source_count": 73,
+    "source_unchanged": true
+  }
+}

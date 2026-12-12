@@ -1,0 +1,77 @@
+{
+  "schema": "trnm.hia.sqlite-snapshot-mechanical-private.v1",
+  "status": "SOURCE_ONLY_UNCOMPILED",
+  "target": "x86_64-unknown-linux-gnu",
+  "hia_entry": "uint32_t (const unsigned char*,uint64_t,unsigned char*,uint64_t,unsigned char*,uint64_t)",
+  "provider_entry": "unchanged trnm_task_provider u64 ABI; native HIA provider plus pinned SQLite C",
+  "provider_fence": "trnm-hia-task-kernel-sqlite-3.54.1-hia-provider-x86_64-v2",
+  "private_symbols": [
+    "trnm_snapshot_driver_new",
+    "trnm_snapshot_driver_invoke",
+    "trnm_snapshot_driver_result_free",
+    "trnm_snapshot_driver_free",
+    "trnm_snapshot_coordinator_step",
+    "trnm_snapshot_rows_step"
+  ],
+  "public_input_maximum": 640,
+  "public_input_bound_derivation": "128-byte expected digests plus existing checked path maximum 512; queries 24 and close 0; rejected before locking or allocating without changing owner",
+  "buffers": {
+    "sql_state": 1048576,
+    "sql_work": 1048576,
+    "provider_response": 1048576,
+    "row_heap_initial": 65536,
+    "row_output_initial": 4096,
+    "distinct_external_input_capture": true,
+    "distinct_row_command_capture": true
+  },
+  "coordinator_fields": {
+    "mode": 900000,
+    "handle": 900008,
+    "ticket": 900016,
+    "received": 900024,
+    "declared": 900032,
+    "count": 900040,
+    "row_command_length": 900048,
+    "saved_sql_status": 900056,
+    "action": 900064,
+    "publish_source": 900072,
+    "publish_offset": 900080,
+    "publish_length": 900088,
+    "row_command_bytes": 900256,
+    "last_row_reply_sequence": 900096,
+    "expected_chunk_received": 900104,
+    "sealed_verified": 900112,
+    "requested_row_index": 900120
+  },
+  "coordinator_dispatch": {
+    "0": "HIA declared final span; source 0 SQL state or source 1 row output, checked against actual allocation extent, independently owned result copy",
+    "100": "terminal HIA refusal; permanently invalidate context, reset provider, erase buffers, publish nothing",
+    "198": "provider op@SQL+8, length@SQL+16, request@SQL+256; unchanged real response becomes next HIA input",
+    "199": "copy declared SVP frame without outer pipe length; execute exact row image with private heap/output",
+    "201": "wipe fixed provider-response buffer, perform real provider_reset, return actual u64 resource count as eight LE bytes; no host acceptance decision"
+  },
+  "row_dispatch": {
+    "1": "real response span length from row heap+96, >=64 and <=actual output capacity",
+    "2": "requested heap extent at heap+80; grow only this anonymous mapping and retry same captured row input",
+    "3": "requested output extent at heap+88; grow only this anonymous mapping and retry same captured row input",
+    "4": "copy exact 64-byte actual close response into freshly cleared provider-response buffer, wipe entire row-output mapping, zero/free captured row input, deliver preserved 64 bytes; heap already fully zero and not read for response length",
+    "6": "fatal invariant; no fabricated response; permanently invalidate, reset and erase"
+  },
+  "growth": {
+    "method": "mremap(MREMAP_MAYMOVE) of distinct anonymous read/write mappings",
+    "capacity": "powers of two starting at existing row defaults; checked double, carry/sign/actual allocation failure refused",
+    "repeat_scope": "only the same captured row call; never repeat an already consumed SQL continuation or provider operation"
+  },
+  "lifetime": {
+    "results": "independent allocation with private LE64 length prefix, explicitly zeroed and freed by result_free; may outlive owner",
+    "free": "requests HIA empty-input close once for a live context, releases any result, then physically resets/frees/erases; destructor is not a close certificate",
+    "same_owner_concurrency": "exclusive borrow; no concurrent invoke/free or caller mutation during capture",
+    "poisoned": "no further HIA calls; may only be destroyed"
+  },
+  "host_business_decisions": false,
+  "generated_driver_executed": false,
+  "compiled": false,
+  "runtime_qualified": false,
+  "physical_controls_qualified": false
+}
+

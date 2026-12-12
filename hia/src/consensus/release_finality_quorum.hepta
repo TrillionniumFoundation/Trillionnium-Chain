@@ -1,0 +1,134 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_quorum_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  total:usize = buffer.len(input)
+  header_size:usize = const() {"value":24}
+  minimum:bool = compare.ge(total,header_size)
+  branch minimum frame(input,total,header_size) bad_frame()
+block frame(r:readbuf,extent:usize,header:usize)
+  at_zero:usize = const() {"value":0}
+  magic:u64 = call(r,at_zero) {"function":"rfq_le64"}
+  expected:u64 = const() {"value":3544385890820705362}
+  recognized:bool = compare.eq(magic,expected)
+  payload:usize = int.sub.checked(extent,header)
+  low_mask:usize = const() {"value":31}
+  low:usize = bit.and(payload,low_mask)
+  zero:usize = const() {"value":0}
+  complete:bool = compare.eq(low,zero)
+  exact:bool = bool.and(recognized,complete)
+  branch exact numbers(r,payload,header) bad_frame()
+block numbers(r_num:readbuf,payload_num:usize,h_num:usize)
+  fault_at:usize = const() {"value":8}
+  quorum_at:usize = const() {"value":16}
+  fault:u64 = call(r_num,fault_at) {"function":"rfq_le64"}
+  quorum:u64 = call(r_num,quorum_at) {"function":"rfq_le64"}
+  max_integer:u64 = const() {"value":9223372036854775807}
+  one:u64 = const() {"value":1}
+  fault_in_range:bool = compare.le(fault,max_integer)
+  quorum_in_range:bool = compare.le(quorum,max_integer)
+  quorum_positive:bool = compare.ge(quorum,one)
+  both_in_range:bool = bool.and(fault_in_range,quorum_in_range)
+  integers:bool = bool.and(both_in_range,quorum_positive)
+  branch integers length(r_num,payload_num,h_num,fault,quorum) bad_integer()
+block length(r_len:readbuf,payload_len:usize,h_len:usize,f_len:u64,q_len:u64)
+  shift:usize = const() {"value":5}
+  member_count:usize = int.shr.checked(payload_len,shift)
+  min_count:usize = const() {"value":1}
+  max_count:usize = const() {"value":32}
+  positive:bool = compare.ge(member_count,min_count)
+  bounded:bool = compare.le(member_count,max_count)
+  in_range:bool = bool.and(positive,bounded)
+  branch in_range limits(r_len,h_len,member_count,f_len,q_len) bad_committee()
+block limits(r_lim:readbuf,h_lim:usize,n_lim:usize,f_lim:u64,q_lim:u64)
+  n:u64 = int.cast(n_lim) {"mode":"wrap"}
+  f_fits:bool = compare.lt(f_lim,n)
+  q_fits:bool = compare.le(q_lim,n)
+  fits:bool = bool.and(f_fits,q_fits)
+  branch fits policy(r_lim,h_lim,n_lim,n,f_lim,q_lim) bad_committee()
+block policy(r_pol:readbuf,h_pol:usize,ns:usize,np:u64,fp:u64,qp:u64)
+  three:u64 = const() {"value":3}
+  two:u64 = const() {"value":2}
+  three_f:u64 = int.mul.checked(fp,three)
+  two_q:u64 = int.mul.checked(qp,two)
+  n_plus_f:u64 = int.add.checked(np,fp)
+  n_minus_f:u64 = int.sub.checked(np,fp)
+  enough_members:bool = compare.gt(np,three_f)
+  intersects:bool = compare.gt(two_q,n_plus_f)
+  attainable:bool = compare.le(qp,n_minus_f)
+  safe_overlap:bool = bool.and(enough_members,intersects)
+  safe:bool = bool.and(safe_overlap,attainable)
+  branch safe start_order(r_pol,h_pol,ns) bad_committee()
+block start_order(r_start:readbuf,h_start:usize,n_start:usize)
+  one_count:usize = const() {"value":1}
+  more_than_one:bool = compare.gt(n_start,one_count)
+  left:usize = int.sub.checked(n_start,one_count)
+  branch more_than_one order(r_start,h_start,left) pass()
+block order(r_order:readbuf,prev:usize,remaining:usize)
+  width:usize = const() {"value":32}
+  next:usize = int.add.checked(prev,width)
+  asc:bool = call(r_order,prev,next) {"function":"rfq_key_less"}
+  branch asc advance(r_order,next,remaining) bad_committee()
+block advance(r_adv:readbuf,next_adv:usize,remaining_adv:usize)
+  unit:usize = const() {"value":1}
+  rest:usize = int.sub.checked(remaining_adv,unit)
+  more:bool = compare.gt(remaining_adv,unit)
+  branch more order(r_adv,next_adv,rest) pass()
+block pass()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad_frame()
+  format:u32 = const() {"value":1}
+  ret(format)
+block bad_integer()
+  integer:u32 = const() {"value":16}
+  ret(integer)
+block bad_committee()
+  committee:u32 = const() {"value":17}
+  ret(committee)
+end
+fn rfq_key_less(r:readbuf,a:usize,b:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:usize,b:usize)
+  initial:usize = const() {"value":0}
+  jump scan(r,a,b,initial)
+block scan(r_scan:readbuf,a_scan:usize,b_scan:usize,i:usize)
+  ai:usize = int.add.checked(a_scan,i)
+  bi:usize = int.add.checked(b_scan,i)
+  x:u8 = buffer.load(r_scan,ai)
+  y:u8 = buffer.load(r_scan,bi)
+  same:bool = compare.eq(x,y)
+  branch same increment(r_scan,a_scan,b_scan,i) decide(x,y)
+block increment(r_inc:readbuf,a_inc:usize,b_inc:usize,i_inc:usize)
+  one:usize = const() {"value":1}
+  extent:usize = const() {"value":32}
+  next:usize = int.add.checked(i_inc,one)
+  more:bool = compare.lt(next,extent)
+  branch more scan(r_inc,a_inc,b_inc,next) equal()
+block decide(x_decide:u8,y_decide:u8)
+  less:bool = compare.lt(x_decide,y_decide)
+  ret(less)
+block equal()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn rfq_le64(r:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,offset:usize)
+  initial:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump load(r,offset,initial,zero)
+block load(r_load:readbuf,base:usize,i:usize,word:u64)
+  address:usize = int.add.checked(base,i)
+  byte:u8 = buffer.load(r_load,address)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  byte_index:u64 = int.cast(i) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  bit:u64 = int.mul.checked(byte_index,eight)
+  shifted:u64 = int.shl.checked(wide,bit)
+  packed:u64 = bit.or(word,shifted)
+  one:usize = const() {"value":1}
+  count:usize = const() {"value":8}
+  next:usize = int.add.checked(i,one)
+  more:bool = compare.lt(next,count)
+  branch more load(r_load,base,next,packed) done(packed)
+block done(result:u64)
+  ret(result)
+end

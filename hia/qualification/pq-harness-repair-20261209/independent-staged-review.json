@@ -1,0 +1,478 @@
+{
+  "all_declared_index_bytes_equal_working": true,
+  "exact_declared_paths": 109,
+  "general_b_review_report_sha256": "fcb682690e7722e67a323269cd0c442dcce209933e537ea6ca5fd082d46730bc",
+  "head": "16706d2eef2e77fa650f412a4eada1800d70e8b4",
+  "index_sha256": "1c988fba5a40d3689064a65eada7693025c0d7a288ea0f161347168199fe1a8c",
+  "runtime_rerun": false,
+  "schema": "trnm.pq-rotation-repair-exact-staged-review.v1",
+  "source_closures": {
+    "all337_overlay": {
+      "files": 337,
+      "status": "PASS"
+    },
+    "repaired15": {
+      "files": 15,
+      "status": "PASS"
+    },
+    "rotation28": {
+      "files": 28,
+      "status": "PASS"
+    },
+    "rotation300": {
+      "files": 300,
+      "status": "PASS"
+    }
+  },
+  "staged_identities": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489375,
+      "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 553674,
+      "sha256": "acb557bbfc7889105a2875475bc71528f5c3399cb749c02b9ac86419998ab887"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "99de2634bee84ee195d969bf9c5f0a4703302d1870ba4e1ec8ee829b22cfeb0a"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1459005,
+      "sha256": "195ba3d846d7dff647a33448c560285171073f682e50f1f4fab6cc63916fac2e"
+    },
+    "hia/AUDIT.md": {
+      "bytes": 114395,
+      "sha256": "2846b604b3a5145b1638d26b7d7703b2404d6b9947f283ca9fb89d0b7799080e"
+    },
+    "hia/README.md": {
+      "bytes": 80524,
+      "sha256": "c7767aeb0614cd1f2065961078ebef75a67b5c336c756458faf647cb42dc06cd"
+    },
+    "hia/platform/pq_release_owner/contract.py": {
+      "bytes": 12747,
+      "sha256": "9c4988c95e060320ec168c76e65e23d8547e4b41a4961b62c93139498ab14cad"
+    },
+    "hia/platform/pq_release_owner/qualification/api.py": {
+      "bytes": 1703,
+      "sha256": "fd3b719bbff7f31ee77ceda415acd9c5f006a67ef83dca38b9825aa49c715743"
+    },
+    "hia/platform/pq_release_owner/qualification/controls.py": {
+      "bytes": 13437,
+      "sha256": "66dabe0eb9aed3c8997c1fceda98bd5b3700bd87b86718edafa42a0b7be77069"
+    },
+    "hia/platform/pq_release_owner/qualification/emitter_controls.py": {
+      "bytes": 2450,
+      "sha256": "75a91f602d1dea162b6b960aca5110b0f2e1f12a0d1b9d684fe9e67198a81fb3"
+    },
+    "hia/platform/pq_release_rotation/README.md": {
+      "bytes": 7708,
+      "sha256": "f5e62d93f8d2315c5e1ae495df52e6b0f54d5bcd0a1164be6091322f58027391"
+    },
+    "hia/platform/pq_release_rotation/abi.json": {
+      "bytes": 3061,
+      "sha256": "99da34481484f6b494534edcc3581a015d9919003c3db7d71760948984196dfe"
+    },
+    "hia/platform/pq_release_rotation/authoring/compose_reference.py": {
+      "bytes": 1997,
+      "sha256": "48e7a7ab4aaf2d9ba9c80e76d662c57d333dc45f8b7dbdd73ffc4f10a24d20de"
+    },
+    "hia/platform/pq_release_rotation/authoring/generate_owner.py": {
+      "bytes": 3846,
+      "sha256": "91abb616d80cc5560f07396e73bbd659c4e6cbf8a261c1cfb4bfdfc2f52a14bc"
+    },
+    "hia/platform/pq_release_rotation/build.py": {
+      "bytes": 9252,
+      "sha256": "73e01d6da5e7a7d95142fb4fb4a12ea6f296676286fe8b2edcf702ef4ca0f4f4"
+    },
+    "hia/platform/pq_release_rotation/contract.py": {
+      "bytes": 13640,
+      "sha256": "e5d8ef61ba714fee848ea38c1df851e038ae3b90fe017c9d0de3e865438f9e20"
+    },
+    "hia/platform/pq_release_rotation/emit_owned.py": {
+      "bytes": 1454,
+      "sha256": "f2d0bcedc83b2200a22278791b32fc1bf18842bfb96e409da911711f77a56a0b"
+    },
+    "hia/platform/pq_release_rotation/owned.map": {
+      "bytes": 3811,
+      "sha256": "27a0c818af8f2fb99fd5a5716418d6ee4079f367ed79798a3277c4f82c01d91a"
+    },
+    "hia/platform/pq_release_rotation/owned_emitter.hepta": {
+      "bytes": 256626,
+      "sha256": "fb6e1b438ebe06e22be2b591d7d3e62a06da2529fcac708612ae3a36e523536a"
+    },
+    "hia/platform/pq_release_rotation/owned_exports.json": {
+      "bytes": 4075,
+      "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+    },
+    "hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "hia/platform/pq_release_rotation/pq_release_rotation.h": {
+      "bytes": 3677,
+      "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+    },
+    "hia/platform/pq_release_rotation/qualification/api.py": {
+      "bytes": 7520,
+      "sha256": "beea89fdf6383704d391c5124d059a2312a3590193b915d6a4a1fac723c65028"
+    },
+    "hia/platform/pq_release_rotation/qualification/cases.py": {
+      "bytes": 26035,
+      "sha256": "baabf0122a09e86691f5af2e179a0c4e5064d626943fe73d77560d7643994d7e"
+    },
+    "hia/platform/pq_release_rotation/qualification/consumer.c": {
+      "bytes": 7275,
+      "sha256": "399209f0dd58e56ea0026346b70c398e57e4b43a5e53346bd4afa74bbaa01276"
+    },
+    "hia/platform/pq_release_rotation/qualification/controls.py": {
+      "bytes": 11782,
+      "sha256": "dfdff4a7492bff2393d16c2507f7bc184f1bd53d02fed8d518beb7356907d6db"
+    },
+    "hia/platform/pq_release_rotation/qualification/emitter_controls.py": {
+      "bytes": 2474,
+      "sha256": "5bf4e70388383cb95aeaf6baabd6ab79da576315a6b5af2980b6a51b45395586"
+    },
+    "hia/platform/pq_release_rotation/qualification/native_cases.py": {
+      "bytes": 1440,
+      "sha256": "8572bd548c7db9713925b245b75e6ceedc55f471e26497c2bce0b2d372580649"
+    },
+    "hia/platform/pq_release_rotation/qualification/native_readback.py": {
+      "bytes": 15687,
+      "sha256": "3e28675de51e7469924d38b1a22d055a462bf417c8352e7538990720e22ac7c6"
+    },
+    "hia/platform/pq_release_rotation/qualification/original.py": {
+      "bytes": 21178,
+      "sha256": "e4a90b5874d76e2fed2d18976841566682dbe5be575dee3d518e5663e2331d90"
+    },
+    "hia/platform/pq_release_rotation/qualification/readback.py": {
+      "bytes": 36593,
+      "sha256": "1595b537f72a3b8b4318171e5a6b77ba142229a137c242e81bf0a0607aca6e25"
+    },
+    "hia/platform/pq_release_rotation/qualification/readback_controls.py": {
+      "bytes": 20235,
+      "sha256": "3d44f82e62759b5519495f07a6cc35e8b7b789d20ed75f111c11f1aaab049421"
+    },
+    "hia/platform/pq_release_rotation/qualification/session.py": {
+      "bytes": 2369,
+      "sha256": "1be0a35a754920a5de42b7a4f4e9c7053faefb54c9f39eea02a27e2424942ba2"
+    },
+    "hia/platform/pq_release_rotation/qualify.py": {
+      "bytes": 14446,
+      "sha256": "401667c6dd32194c2d146488c930c6a60b3af274aff7852488d1d90e4e3fe3cf"
+    },
+    "hia/platform/pq_release_rotation/rotation_linux_x64.inc": {
+      "bytes": 18035,
+      "sha256": "ca43c6cb6911374c5fefd99948ab35fd6f772c67fd04c8d3317ad98ae5a397aa"
+    },
+    "hia/platform/pq_release_rotation/rust_reference.rs": {
+      "bytes": 10711,
+      "sha256": "a3d1fadb3a9a98dc7bd61dbfa88f57c0898a96a1bbb2f9ceb373f30340090aef"
+    },
+    "hia/platform/pq_release_rotation/source-pins.json": {
+      "bytes": 3428,
+      "sha256": "31ed4f6927d7b051ce9c6852c17931b82b86b07e39c0e22364101e975ad801c8"
+    },
+    "hia/platform/pq_release_transition/contract.py": {
+      "bytes": 11704,
+      "sha256": "5738cb2764d7c8c54fc416c4bc83256c5be129467d4fd3f5c97285dfdc24520d"
+    },
+    "hia/platform/pq_release_transition/qualification/api.py": {
+      "bytes": 7943,
+      "sha256": "0e6a97eabce6a44e34b2202703bd28a4d06ad41e4582d2bc5524b6664a2e6ca9"
+    },
+    "hia/platform/pq_tuf_owner/contract.py": {
+      "bytes": 8686,
+      "sha256": "2c6b033c96b7e22fca11e1ee10bc455f97cc30ff557d550333d95e2156f3bc46"
+    },
+    "hia/platform/pq_tuf_owner/qualification/api.py": {
+      "bytes": 1260,
+      "sha256": "40f4e1044da8d78dbf3c36fa7080741bdf81698d13252d3aeb9d03cf1888ae94"
+    },
+    "hia/platform/pq_tuf_owner/qualification/controls.py": {
+      "bytes": 9475,
+      "sha256": "1e6c3648552558a84e206a6833857eff1f549627f053ef3b34a1047c4e72dde6"
+    },
+    "hia/platform/pq_tuf_owner/qualification/emitter_controls.py": {
+      "bytes": 2090,
+      "sha256": "29878c9a9e98574cd9b05c1cf1cd991d7f8a745b0c1479933d918e5b6b9c49bc"
+    },
+    "hia/platform/pq_tuf_owner/qualification/original.py": {
+      "bytes": 12683,
+      "sha256": "99519ad651bb65adf9dcbe1790e074c4a678735b8280bb56f17b3f1f0abfa413"
+    },
+    "hia/platform/pq_tuf_owner/qualify.py": {
+      "bytes": 12193,
+      "sha256": "7ef1ae5980949bbe3505f3815a24a24a71993c241c4ef782443b1aa33805f425"
+    },
+    "hia/platform/qualification_images.py": {
+      "bytes": 1475,
+      "sha256": "aaee7f8f284e967850b0014596ff7109e86c6d0109a63361eeba75e26b5a11dc"
+    },
+    "hia/platform/qualification_preflight.py": {
+      "bytes": 1904,
+      "sha256": "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"
+    },
+    "hia/qualification/pq-harness-repair-20261209/README.md": {
+      "bytes": 6460,
+      "sha256": "f0075e75d7b49be3612ac50f6a6fbb588f11aaa5bd708e980cc68018703eaf7d"
+    },
+    "hia/qualification/pq-harness-repair-20261209/old9c-complete-failure-review.tar.gz": {
+      "bytes": 420297,
+      "sha256": "d8d136efd35c22c4c02e6b2744ccff0ae8a7c0885ca327aba74bce89de3f5829"
+    },
+    "hia/qualification/pq-harness-repair-20261209/repair-freeze.json": {
+      "bytes": 795,
+      "sha256": "14877a45eed945b7a43a790a00781e31042fc98e851ef9f4e54af8e6dc4ae787"
+    },
+    "hia/qualification/pq-harness-repair-20261209/repair-publication-review.json": {
+      "bytes": 622,
+      "sha256": "6a2fad5222d87d1e2bb0f99b564d36788a48d9e626593370e3aba80a0365790b"
+    },
+    "hia/qualification/pq-harness-repair-20261209/repair-review.tar.gz": {
+      "bytes": 738971,
+      "sha256": "ef3c86d0dbfe001842e459543eba308b604bde2e72c76d594dc4dbd597e04e2d"
+    },
+    "hia/qualification/pq-harness-repair-20261209/repair-source-identities.json": {
+      "bytes": 2407,
+      "sha256": "9c1926ae7bbe3a0607bb56ea116675c2562b5d0bb53333a33a70ffbbbd1c0ce6"
+    },
+    "hia/qualification/pq-harness-repair-20261209/repair.diff": {
+      "bytes": 16065,
+      "sha256": "234cf9ce26ccc7e3012f4d1659ac7d1950ecd0921d9aefdd3c917409f518596c"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-manifest.json": {
+      "bytes": 23626,
+      "sha256": "5f6348145fbd2aa52d20640dcec62233346bb22887b5586df32601cba7963986"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-publication.json": {
+      "bytes": 891,
+      "sha256": "5ad98b1ac444a4e6ce25ab9762e2815f96a9550d19239617869074e186b9bc25"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-publication.tar.gz": {
+      "bytes": 2268709,
+      "sha256": "4a0b5c036201216b296ccc1bc2dd471b997c52e6e8145a7ea3ad0bbe015a2225"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-root-review.json": {
+      "bytes": 5415,
+      "sha256": "0d47952547cb90b42e94ee6f7b63fb48c64d98a4eb7ab3e1aa3bb8a4934017d2"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-source-inputs.json": {
+      "bytes": 56858,
+      "sha256": "2c9db084a5bd060f9468edd5097906b47935231b785a769b7ba3097bf95b19d3"
+    },
+    "hia/qualification/pq-harness-repair-20261209/requalification-summary.json": {
+      "bytes": 9368,
+      "sha256": "821e4a2437d9cdd00806ee6b39b226380c50080346e7c04396da5985f6116964"
+    },
+    "hia/qualification/pq-release-rotation-20261209/README.md": {
+      "bytes": 4893,
+      "sha256": "86ebfa5f24250cd6633dd3fb39c1efcafa5f6bc2367debd477c2883648102fe3"
+    },
+    "hia/qualification/pq-release-rotation-20261209/independent/readback-controls.json": {
+      "bytes": 18931,
+      "sha256": "c5071095e8ff3dc2ad9bc522289e1faafdf81132bc529139fd83b51ff3901952"
+    },
+    "hia/qualification/pq-release-rotation-20261209/independent/report.json": {
+      "bytes": 2409,
+      "sha256": "bd0d17cca38ded668072babd1dc9828d53a47c8afe53512fbcf8858eded6314f"
+    },
+    "hia/qualification/pq-release-rotation-20261209/owned-source-manifest-v2.json": {
+      "bytes": 4656,
+      "sha256": "620167d0a11e51bd233115ffe5e7b4dab309758e18e54735069a996a1b004d05"
+    },
+    "hia/qualification/pq-release-rotation-20261209/pq-harness-v2-repair-source-identities.json": {
+      "bytes": 2407,
+      "sha256": "9c1926ae7bbe3a0607bb56ea116675c2562b5d0bb53333a33a70ffbbbd1c0ce6"
+    },
+    "hia/qualification/pq-release-rotation-20261209/pq-harness-v2-rotation-inherited-sources.json": {
+      "bytes": 51147,
+      "sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d"
+    },
+    "hia/qualification/pq-release-rotation-20261209/pq-rotation-full-v1.wrapper.json": {
+      "bytes": 689,
+      "sha256": "fb69913eca0d2906e73946d522ba07099c967e2a07ab30f6f879f07ca7603074"
+    },
+    "hia/qualification/pq-release-rotation-20261209/pq-rotation-full-v1.wrapper.stderr.raw": {
+      "bytes": 995,
+      "sha256": "e9cebf6b44b1ab01a9bac094e382bea79e10be770df543aa7497ec82ed29093a"
+    },
+    "hia/qualification/pq-release-rotation-20261209/pq-rotation-full-v1.wrapper.stdout.raw": {
+      "bytes": 963,
+      "sha256": "6f5367e3e41fe00e19fa2e068e573dbd85e413e1cbd0f68de82e557a2f26d821"
+    },
+    "hia/qualification/pq-release-rotation-20261209/publication-review.json": {
+      "bytes": 1515,
+      "sha256": "ecfd3bb2ae9dc32f62c9f866e4b4ef2d196b3ee2e150ab07ed0f6e6be9e4f839"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/comparison.json": {
+      "bytes": 257,
+      "sha256": "7263754630af247e6de9745d69bf8cbf9f09d36fbdea02467cdc3a1dddaac8d1"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/emitter-controls/report.json": {
+      "bytes": 1208,
+      "sha256": "6296c334891cc5e175091da2f0383576092a57d128e0c8a686459d53ca82e259"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/fixture-command/receipt.json": {
+      "bytes": 846,
+      "sha256": "c30ddf8253bfab5c46aa0b5ebf756f933486b09d67df1e964471c0e5987fe199"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/fixture-command/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/fixture-command/stdout.raw": {
+      "bytes": 1316,
+      "sha256": "c69f11ea12d192be20a6fca13d134ec3d8bde7ff5ac074287aa7b6fb1292ced6"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/fixtures/report.json": {
+      "bytes": 728,
+      "sha256": "2ac93210000df2ce654f104fdf68e0331469ddb539b5198954152932a465cf27"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/full-original/report.json": {
+      "bytes": 186805,
+      "sha256": "9387e8d42b0228d0389dd1174ff4b2e9781486e209d9bee6dddcce61c9cc893c"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/native-public-command/receipt.json": {
+      "bytes": 971,
+      "sha256": "813c8dc53ea3d0afe05ae39a258115c253afac5bb473dedbf0cfad25e3392998"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/native-public-command/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/native-public-command/stdout.raw": {
+      "bytes": 179,
+      "sha256": "568b182d00a3c9e142596f4e8957cac4ea8de187af508a379a986c0ea4ccf5b8"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/native-public/report.json": {
+      "bytes": 191,
+      "sha256": "c21dfa34c0cb5f13f5624228c0b370a6d75c76a1aa30634e3751b0a0437e50c4"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/normal-controls-command/receipt.json": {
+      "bytes": 972,
+      "sha256": "f782d761c57ab340cb529e961bcf3bc3ab688f8b231126da0da0961fc083cb48"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/normal-controls-command/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/normal-controls-command/stdout.raw": {
+      "bytes": 4196,
+      "sha256": "08e8895d8713cce30245e5664082c2b01f723efa0562af8adf6296b73eeb2454"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/normal-controls/report.json": {
+      "bytes": 5256,
+      "sha256": "588a08fe5ac29c5248edda845795d071c01bffe075f35fe8739e42c12fcd31f2"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/original-public/report.json": {
+      "bytes": 103436,
+      "sha256": "95bca5ee10c68e1003a9c3a12a5e4d018c85d35026b8adfa5df9c37e8a16bb96"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/preflight/receipt.json": {
+      "bytes": 513,
+      "sha256": "7e9fac31856d0434cf0ab75f8a3434bc96ca8dc7abc33dbb196b8522a8013bb3"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/preflight/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/preflight/stdout.raw": {
+      "bytes": 169,
+      "sha256": "e8df8696d82ebe35f91cf2e5de6ef4840081129fb871698f6c2d6d34a334ef8e"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/readback-controls/report.json": {
+      "bytes": 18930,
+      "sha256": "93d79038e1ab7258a83046e4bcbb82273d919c066e686bb219abbbaea02aebb7"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/report.json": {
+      "bytes": 622385,
+      "sha256": "0a757d62fe0a5dd75692d26cc06403f2bea2ac378b6dfecb537d155811a21b10"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/source-after.json": {
+      "bytes": 51147,
+      "sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/source-before.json": {
+      "bytes": 51147,
+      "sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d"
+    },
+    "hia/qualification/pq-release-rotation-20261209/qualification/source-integrity-controls/report.json": {
+      "bytes": 2459,
+      "sha256": "9b8bba8f24efb8acc4d005becb11161e5ad2364043c233d4f5d7df23d9559e94"
+    },
+    "hia/qualification/pq-release-rotation-20261209/review-manifest.json": {
+      "bytes": 5271,
+      "sha256": "003475f2815768f4073dd0b6b973b22b8691c77157fc9de3ceabca6287ddf31a"
+    },
+    "hia/qualification/pq-release-rotation-20261209/rotation-final-overlay-v2.json": {
+      "bytes": 56511,
+      "sha256": "e2039c09c2e8c96027e3e801a6653df6cc25b38fdbf0860694165c91ace7be15"
+    },
+    "hia/qualification/pq-release-rotation-20261209/rotation-owned-v2-overlay.json": {
+      "bytes": 607,
+      "sha256": "670c9756353b33cf9b87b54446dedaa9b19c1294f68e0a5de355b4143684b083"
+    },
+    "hia/qualification/pq-release-rotation-20261209/strict-post-readback.json": {
+      "bytes": 5631,
+      "sha256": "41c82fbe4ee80a148fc729074657b998a2119cbbe08360a4f00e851f0d7f9851"
+    },
+    "hia/qualification/pq-rotation-ci-partition-20261209/README.md": {
+      "bytes": 1914,
+      "sha256": "016b9e2a5b950c2d6fff7a77f197036b92fc5fb1b330052a14f00c4043a9ee91"
+    },
+    "hia/qualification/pq-rotation-ci-partition-20261209/controls.tar.gz": {
+      "bytes": 144093,
+      "sha256": "bb4128ba136fcb9e0d640a6563c70857d129b3a7a56546f666f3cfc934f9f308"
+    },
+    "hia/qualification/pq-rotation-ci-partition-20261209/freeze.json": {
+      "bytes": 8869,
+      "sha256": "3a2f5ac69daff9e89b3a8a64b211b7a216fd9f9687e0740adadf67df6c6de96c"
+    },
+    "hia/qualification/pq-rotation-ci-partition-20261209/publication-review.json": {
+      "bytes": 417,
+      "sha256": "327e15fe4bd5fce9f83b96481d4b70e016590d43354a41b63f54f82031549d36"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 203478,
+      "sha256": "8382cff5576c05a19732cb266aa36f014f6784eafcee7cf4074323ebd1d5b2ec"
+    },
+    "hia/tests/test_pq_release_rotation.py": {
+      "bytes": 6842,
+      "sha256": "4141e9aa48c98d9fbc8a5a77478e4a95a165f9d4b540b95ddb52b62ac4d6dd6e"
+    },
+    "hia/tests/test_qualification_images.py": {
+      "bytes": 18681,
+      "sha256": "2fbbf6498076dd359e14c7fc0da1d214b0a8e3eafbf4e65ef6d3f09fc1f39589"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 34614,
+      "sha256": "f909d730c68af1d633caa262557ad8aeecda94f8e99de864d13473c69e386760"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59496,
+      "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 21151,
+      "sha256": "4853ac05334afae1244a1f84eee4fd0927cb1de709efd4f02de2de1748908ac4"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 73555,
+      "sha256": "e10bba8f683e003b3e93441a87054e6228ba5ed8acdb0956746e5614d15494f4"
+    }
+  },
+  "status": "PASS",
+  "whitespace_observation": {
+    "classification": "One syntactically irrelevant extra newline at EOF in frozen Python; five required unified-diff blank context markers in raw repair evidence. Preserved unchanged; not a clean-diff claim.",
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 2,
+    "stderr": "",
+    "stdout": "hia/platform/pq_release_rotation/qualification/readback.py:535: new blank line at EOF.\nhia/qualification/pq-harness-repair-20261209/repair.diff:11: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:111: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:157: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:163: trailing whitespace.\n+ \nhia/qualification/pq-harness-repair-20261209/repair.diff:195: trailing whitespace.\n+ \n"
+  }
+}

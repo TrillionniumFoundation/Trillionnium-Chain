@@ -1,0 +1,48 @@
+{
+  "schema": "trnm.hia.generation-owner-v4-ready.v1",
+  "files": {
+    "hia/platform/generation_sqlite_owner_v4/README.md": "57e92ff1e60f9110160615925c79bfe97e6a1f9eab2f1c3c0887a846385ac3f1",
+    "hia/platform/generation_sqlite_owner_v4/binding.json": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890",
+    "hia/platform/generation_sqlite_owner_v4/binding.py": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f",
+    "hia/platform/generation_sqlite_owner_v4/build.py": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976",
+    "hia/platform/generation_sqlite_owner_v4/carrier.c": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844",
+    "hia/platform/generation_sqlite_owner_v4/exports.map": "931b9346ef4586fa2a14cf6b8ccde2f3a7ef7924fcf242de69bf1bd89ed710a4",
+    "hia/platform/generation_sqlite_owner_v4/fixture_host.py": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25",
+    "hia/platform/generation_sqlite_owner_v4/held_binding.hepta": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90",
+    "hia/platform/generation_sqlite_owner_v4/policy_fixture.py": "d1a3f890450a3c027dc9c3892f26d9e4398a3645ae8247521062de97d4595bd3",
+    "hia/platform/generation_sqlite_owner_v4/snapshot.hepta": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b",
+    "hia/tests/test_settlement_generation_sqlite_owner_v4.py": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152",
+    "hia/tests/rust_generation_sqlite_owner_v4_reference.rs": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+  },
+  "formal_tests": {
+    "status": "PASS",
+    "tests": 7,
+    "seconds": 116.358,
+    "log": "/tmp/generation-owner-v4-tests-second.log"
+  },
+  "preserved_failed_fixture_observation": "/tmp/generation-owner-v4-tests-first.log",
+  "snapshot_functions": 81,
+  "snapshot_operations": 4140,
+  "original_generation_module_sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257",
+  "original_budget_path_module_sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81",
+  "unchanged_v2_and_v3": true,
+  "existing_connection_policy": {
+    "busy_timeout_ms": 5000,
+    "synchronous": "FULL",
+    "journal_mode": "WAL",
+    "schema_checked_before_wal": true
+  },
+  "database_initialization_qualified": false,
+  "whole_persistent_node_qualified": false,
+  "original_rust_owner_retired": false,
+  "artifacts": {
+    "selfhost": {
+      "path": "/tmp/m12-sqlite-owner-e0aa4b-dev/v4-selfhost-fixed/generation-owner.so",
+      "sha256": "279c8221d320f789a38b57096a928b0821c3c6fd61cf6e347a7dae8f5cb312ff"
+    },
+    "direct": {
+      "path": "/tmp/m12-sqlite-owner-e0aa4b-dev/v4-direct-fixed/generation-owner.so",
+      "sha256": "b59cb4e2427433e2890ac91646d8339832683006bde3039d15877c6a5a9a2fcc"
+    }
+  }
+}

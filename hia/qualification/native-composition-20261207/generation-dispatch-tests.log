@@ -1,0 +1,14 @@
+test_actual_allocation_failures_release_private_buffers (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_actual_allocation_failures_release_private_buffers) ... ok
+test_all_eight_dispatches_and_every_state_bit (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_all_eight_dispatches_and_every_state_bit) ... {"generation_dispatch": "test_all_eight_dispatches_and_every_state_bit", "native_calls": 16, "original_cases": 8, "statuses": {"0": 8}}
+{"generation_dispatch": "test_all_eight_dispatches_and_every_state_bit", "native_calls": 3584, "original_cases": 1792, "statuses": {"0": 116, "1": 384, "3": 608, "4": 232, "6": 452}}
+ok
+test_codec_refusals_capacities_and_exact_extent (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_codec_refusals_capacities_and_exact_extent) ... {"generation_dispatch": "test_codec_refusals_capacities_and_exact_extent", "native_calls": 76, "original_cases": 38, "statuses": {"101": 38}}
+ok
+test_native_candidates_drive_original_ordered_histories (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_native_candidates_drive_original_ordered_histories) ... ok
+test_original_error_order_payloads_and_census_limits (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_original_error_order_payloads_and_census_limits) ... {"generation_dispatch": "test_original_error_order_payloads_and_census_limits", "native_calls": 72, "original_cases": 36, "statuses": {"0": 14, "1": 4, "2": 6, "3": 4, "6": 6, "101": 1, "105": 1}}
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 35.099s
+
+OK

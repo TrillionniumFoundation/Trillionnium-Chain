@@ -1,0 +1,269 @@
+{
+  "src/worker_agent/journal_ack_record_decode.hepta": [
+    {
+      "functions": [
+        "sp_get",
+        "sp_put",
+        "sp_peek",
+        "sp_ws",
+        "sp_colon",
+        "sp_ident",
+        "sp_scalar",
+        "sp_utf8",
+        "sp_hex",
+        "sp_string",
+        "sp_number",
+        "sp_ignore_number",
+        "sp_ignore",
+        "sp_invalid",
+        "sp_typed_u64"
+      ],
+      "source": "src/worker_agent/journal_state_parse.hepta"
+    },
+    {
+      "functions": [
+        "jf_fixup",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_pow10_m",
+        "jf_power",
+        "jn_parts",
+        "jn_pow10"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ],
+  "src/worker_agent/journal_append_policy.hepta": [
+    {
+      "functions": [
+        "jv_position",
+        "jv_ws",
+        "jv_literal",
+        "jv_hex",
+        "jv_string",
+        "jv_number",
+        "jv_frame",
+        "jv_document"
+      ],
+      "source": "src/worker_agent/journal_value_validate.hepta"
+    },
+    {
+      "functions": [
+        "jn_peek",
+        "jn_pow10",
+        "jn_parts",
+        "jn_parse",
+        "jf_format64",
+        "jf_odd",
+        "jf_power",
+        "jf_pow10_m",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_fixup"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put",
+        "tr_read"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    },
+    {
+      "functions": [
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_exponent",
+        "fp64_pack",
+        "fp64_from_u64",
+        "fp64_product_low",
+        "fp64_product_high",
+        "fp64_mul",
+        "fp64_div"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "value_integer_size",
+        "value_integer_write",
+        "value_utf8"
+      ],
+      "source": "src/codec/json_primitives.hepta"
+    }
+  ],
+  "src/worker_agent/journal_ingress_encode.hepta": [
+    {
+      "functions": [
+        "bt_u64",
+        "bt_u128"
+      ],
+      "source": "src/bench/text.hepta"
+    },
+    {
+      "functions": [
+        "value_utf8",
+        "value_word"
+      ],
+      "source": "src/codec/json_primitives.hepta"
+    }
+  ],
+  "src/worker_agent/journal_ingress_record_decode.hepta": [
+    {
+      "functions": [
+        "ak_u128"
+      ],
+      "source": "src/worker_agent/journal_ack_record_decode.hepta"
+    },
+    {
+      "functions": [
+        "sp_get",
+        "sp_put",
+        "sp_peek",
+        "sp_ws",
+        "sp_colon",
+        "sp_ident",
+        "sp_scalar",
+        "sp_utf8",
+        "sp_hex",
+        "sp_string",
+        "sp_number",
+        "sp_ignore_number",
+        "sp_ignore",
+        "sp_invalid",
+        "sp_typed_u64"
+      ],
+      "source": "src/worker_agent/journal_state_parse.hepta"
+    },
+    {
+      "functions": [
+        "jf_fixup",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_pow10_m",
+        "jf_power",
+        "jn_parts",
+        "jn_pow10"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ],
+  "src/worker_agent/journal_lines_plan.hepta": [
+    {
+      "functions": [
+        "jn_peek"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ],
+  "src/worker_agent/journal_snapshot_digest.hepta": [
+    {
+      "functions": [
+        "tr_sha_init",
+        "tr_sha_update",
+        "tr_sha_update_limit",
+        "tr_sha_update_full",
+        "tr_sha_update_work",
+        "tr_sha_update_work_limit",
+        "tr_sha_update_work_full",
+        "tr_sha_feed",
+        "tr_sha_feed_limit",
+        "tr_sha_final",
+        "tr_sha_final_limit",
+        "tr_sha_final_full",
+        "tr_sha_rotr",
+        "tr_sha_compress",
+        "tr_get",
+        "tr_put",
+        "tr_read"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ],
+  "src/worker_agent/journal_state_parse.hepta": [
+    {
+      "functions": [
+        "jf_fixup",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_pow10_m",
+        "jf_power",
+        "jn_parts",
+        "jn_pow10"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ]
+}

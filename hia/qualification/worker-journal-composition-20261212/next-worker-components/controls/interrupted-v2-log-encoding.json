@@ -1,0 +1,10 @@
+{
+  "raw_file": "interrupted-v2-stderr.raw",
+  "raw_bytes": 8897,
+  "raw_sha256": "30fc2e1be99fac6fb874982f0b25781779041e5cd498c157172fa5cab19e4ec7",
+  "retained_file": "interrupted-v2-stderr.raw.gz",
+  "encoding": "gzip",
+  "compressed_bytes": 1462,
+  "compressed_sha256": "f50acb60f0e784e9c3c8cdc6087ac35cf8bd1c2397535a56c096e1b75f622681",
+  "reason": "Preserve exact interrupted output, including its final trailing space, in a binary container"
+}

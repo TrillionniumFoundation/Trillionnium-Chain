@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "arguments": [
+      "read_ptr",
+      "read_len_u64",
+      "out_ptr",
+      "out_len_u64",
+      "scratch_ptr",
+      "scratch_len_u64"
+    ],
+    "packed_return": "u64",
+    "symbol": "f0"
+  },
+  "original_qualification": "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24",
+  "pieces": {
+    "adf": {
+      "composed_sha256": "82cc27a663ef5489158bc0f69930722a2d7d59e0e14abc1a4a6cece7192af711",
+      "direct": {
+        "bytes": 121512,
+        "exports": [
+          "adf_append_level",
+          "adf_finish_next",
+          "adf_offset",
+          "f0",
+          "tr_sha_rotr"
+        ],
+        "imports": [
+          "abort",
+          "memset"
+        ],
+        "sha256": "ba3bc7cf86f0a92bd3f6fb27f71bea6b894822eb9f9011d2e5b4462a6231277e"
+      },
+      "inputs": [
+        {
+          "path": "src/node/sqlite_auth_delta_frontier.hepta",
+          "sha256": "0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4"
+        },
+        {
+          "path": "src/node/sqlite_auth_delta_root.hepta",
+          "sha256": "47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7"
+        },
+        {
+          "path": "src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        }
+      ],
+      "selfhost": {
+        "bytes": 111464,
+        "exports": [
+          "f0"
+        ],
+        "imports": [],
+        "sha256": "15c5e4c92ec20f2054993911ddc036bc8a366a750f587681f9d164b3c2fc8075"
+      },
+      "source": "hia/src/node/sqlite_auth_delta_frontier.hepta",
+      "source_sha256": "0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4"
+    },
+    "dtr2": {
+      "composed_sha256": "a1db5fa61b68eee06d8ce97b0e7b59f3b658d486c11384c74f55ab2864299bac",
+      "direct": {
+        "bytes": 42888,
+        "exports": [
+          "f0",
+          "json_short_escape",
+          "value_integer_size"
+        ],
+        "imports": [
+          "abort"
+        ],
+        "sha256": "e929cdb7fbbdf7ed22ba1943fd12a5285fccf836e93f42eb461fb8883f43faaf"
+      },
+      "inputs": [
+        {
+          "path": "src/node/sqlite_delta_tuple_json_wide.hepta",
+          "sha256": "05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222"
+        },
+        {
+          "path": "src/node/sqlite_auth_borrowed_rows_structure.hepta",
+          "sha256": "a3fed2b83d684702c4a3a6478d4b2dde1870a0c181aa5ab15022001c5c296bef"
+        },
+        {
+          "path": "src/codec/json_value_encode.hepta",
+          "sha256": "c5bbfa3378698e689dedab8c14618b56c3b3f67b9b0d929285c0fd4209eef8fd"
+        },
+        {
+          "path": "src/codec/json_number.hepta",
+          "sha256": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd"
+        },
+        {
+          "path": "src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        {
+          "path": "src/math/binary64.hepta",
+          "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+        },
+        {
+          "path": "src/codec/json_primitives.hepta",
+          "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        {
+          "path": "src/state/json_string.hepta",
+          "sha256": "cfc6dc4302db90b8e183532f7e46ee757850a719f194dbd08ce4581d5f835fbd"
+        }
+      ],
+      "selfhost": {
+        "bytes": 41832,
+        "exports": [
+          "f0"
+        ],
+        "imports": [],
+        "sha256": "247d31bbea59abb41b53f13c50d386288a3583d30344aba4929390c825c45132"
+      },
+      "source": "hia/src/node/sqlite_delta_tuple_json_wide.hepta",
+      "source_sha256": "05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222"
+    }
+  },
+  "rust_tree": "563bb7e471b3db278d50feceb3cbac7de4ab281a",
+  "schema": "trnm.auth-delta-candidate-abi.v1",
+  "selfhost_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "target": "x86_64-linux-gnu",
+  "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

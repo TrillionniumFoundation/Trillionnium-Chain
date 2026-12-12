@@ -1,0 +1,26 @@
+{
+  "files": {
+    "hia/platform/generation_sqlite_owner_v2/README.md": "9f94242b9958fcb971b2acd94dcc1089d080346e95e6784cc4b05573876e07bf",
+    "hia/platform/generation_sqlite_owner_v2/append_binding.hepta": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f",
+    "hia/platform/generation_sqlite_owner_v2/bindings.json": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33",
+    "hia/platform/generation_sqlite_owner_v2/build.py": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3",
+    "hia/platform/generation_sqlite_owner_v2/carrier.c": "611cffc562ab10dedc5229a294dee1fb524608949b41ffec86922c65803deda8",
+    "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63",
+    "hia/platform/generation_sqlite_owner_v2/exports.map": "641d69b07a3fd9f40aef486aad008c0adac9edadf0cd7c053c597ee17cd5f3c3",
+    "hia/platform/generation_sqlite_owner_v2/fixture_host.py": "683d93d7671a3b70e0bd669736d29c6f9ae39bba9bf2f927b80f71d9afef9e96",
+    "hia/platform/generation_sqlite_owner_v2/link_readback.py": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313",
+    "hia/platform/generation_sqlite_owner_v2/observer.c": "7132a1c09207be6e1b74d810f08a9acb2eb76425657ee47c3e1ad20a4a47f071",
+    "hia/platform/generation_sqlite_owner_v2/owner.hepta": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42",
+    "hia/tests/test_settlement_generation_sqlite_owner_v2.py": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f",
+    "hia/tests/rust_generation_sqlite_owner_v2_reference.rs": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+  },
+  "tests": {
+    "tests": 6,
+    "status": "PASS",
+    "seconds": 74.236,
+    "log": "/tmp/generation-owner-tests.log"
+  },
+  "independent_counterexample_regression": "/tmp/generation-owner-independent-audit/retain-offset-fixed-regression.json",
+  "independent_precommit_kill": "/tmp/generation-owner-independent-audit/phase31-crash-regression.json",
+  "whole_persistent_owner_qualified": false
+}

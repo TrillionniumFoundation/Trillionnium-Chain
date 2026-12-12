@@ -1,0 +1,8 @@
+{
+  "status": "REVIEW_DRIVER_FAILURE",
+  "exit_code": 1,
+  "tool_chunk": "0c6b51",
+  "driver_sha256": "dec33aefa76d421d6c0996eb3f3f02c8e5dd44c2e7d6b7d42a0938e93cdb3843",
+  "failure": "Incorrect reviewer assumption runs-on == ubuntu-latest; actual all eleven sites use ubuntu-24.04 with explicit bash and working-directory chain. No source or runtime implementation defect.",
+  "script_line": 40
+}

@@ -1,0 +1,150 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_native_lifecycle_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":2544}
+  max:usize = const() {"value":34994}
+  lo:bool = compare.ge(n,min)
+  hi:bool = compare.le(n,max)
+  fit:bool = bool.and(lo,hi)
+  branch fit read_sizes(r,o,w,n) malformed()
+block read_sizes(sr:readbuf,so:mutbuf,sw:mutbuf,sn:usize)
+  jpos:usize = const() {"value":0}
+  vpos:usize = const() {"value":4}
+  spos:usize = const() {"value":8}
+  j:u64 = call(sr,jpos) {"function":"gev2_read_u32"}
+  v:u64 = call(sr,vpos) {"function":"gev2_read_u32"}
+  s:u64 = call(sr,spos) {"function":"gev2_read_u32"}
+  jmin:u64 = const() {"value":133}
+  jmax:u64 = const() {"value":645}
+  vmin:u64 = const() {"value":545}
+  smin:u64 = const() {"value":285}
+  event_max:u64 = const() {"value":16384}
+  jlo:bool = compare.ge(j,jmin)
+  jhi:bool = compare.le(j,jmax)
+  vlo:bool = compare.ge(v,vmin)
+  vhi:bool = compare.le(v,event_max)
+  slo:bool = compare.ge(s,smin)
+  shi:bool = compare.le(s,event_max)
+  jok:bool = bool.and(jlo,jhi)
+  vok:bool = bool.and(vlo,vhi)
+  sok:bool = bool.and(slo,shi)
+  first_ok:bool = bool.and(jok,vok)
+  all:bool = bool.and(first_ok,sok)
+  branch all exact(sr,so,sw,sn,j,v,s) malformed()
+block exact(er:readbuf,eo:mutbuf,ew:mutbuf,en:usize,ej:u64,ev:u64,es:u64)
+  jn:usize = int.cast(ej) {"mode":"wrap"}
+  vn:usize = int.cast(ev) {"mode":"wrap"}
+  ss:usize = int.cast(es) {"mode":"wrap"}
+  prefix_head:usize = const() {"value":1215}
+  tail_paid:usize = const() {"value":354}
+  wire_header:usize = const() {"value":12}
+  pn:usize = int.add.wrap(prefix_head,jn)
+  rest0:usize = int.add.wrap(vn,ss)
+  rest:usize = int.add.wrap(rest0,tail_paid)
+  head:usize = int.add.wrap(wire_header,pn)
+  whole:usize = int.add.wrap(head,rest)
+  complete:bool = compare.eq(en,whole)
+  branch complete capacity(er,eo,ew,pn,jn,head,rest) malformed()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cp:usize,cj:usize,ch:usize,ct:usize)
+  out_n:usize = buffer.len(co)
+  work_n:usize = buffer.len(cw)
+  out_need:usize = const() {"value":241}
+  work_need:usize = const() {"value":1264}
+  out_ok:bool = compare.ge(out_n,out_need)
+  work_ok:bool = compare.ge(work_n,work_need)
+  room:bool = bool.and(out_ok,work_ok)
+  branch room allocate_in(cr,co,cw,cp,cj,ch,ct) short()
+block allocate_in(ar:readbuf,ao:mutbuf,aw:mutbuf,ap:usize,aj:usize,ah:usize,at:usize)
+  owner_i:buffer,got_i:bool = buffer.try_new(ap)
+  branch got_i allocate_out(ar,ao,aw,ap,aj,ah,at,owner_i) alloc1(owner_i)
+block allocate_out(br:readbuf,bo:mutbuf,bw:mutbuf,bp:usize,bj:usize,bh:usize,bt:usize,bi:buffer)
+  extra:usize = const() {"value":216}
+  bytes_o:usize = int.add.wrap(bj,extra)
+  owner_o:buffer,got_o:bool = buffer.try_new(bytes_o)
+  branch got_o run_prefix(br,bo,bw,bp,bh,bt,bi,owner_o) alloc2(bi,owner_o)
+block run_prefix(fr:readbuf,fo:mutbuf,fw:mutbuf,fp:usize,fh:usize,ft:usize,fi:buffer,fout:buffer)
+  input_mut:mutbuf = borrow.mut(fi)
+  start:usize = const() {"value":12}
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(input_mut,fr,zero,start,fp)
+  _ = loan.end(input_mut)
+  input_read:readbuf = borrow.read(fi)
+  out_mut:mutbuf = borrow.mut(fout)
+  prefix_rc:u32 = call(input_read,out_mut,fw) {"function":"grx_prefix"}
+  _ = loan.end(out_mut)
+  _ = loan.end(input_read)
+  _ = owner.drop(fi)
+  ok0:u32 = const() {"value":0}
+  accepted:bool = compare.eq(prefix_rc,ok0)
+  branch accepted allocate_suffix(fr,fo,fw,fh,ft,fout) fail_prefix(fout,prefix_rc)
+block fail_prefix(fail_own:buffer,fail_rc:u32)
+  _ = owner.drop(fail_own)
+  ret(fail_rc)
+block allocate_suffix(kr:readbuf,ko:mutbuf,kw:mutbuf,kh:usize,kt:usize,kprev:buffer)
+  suffix_prefix:usize = const() {"value":889}
+  suffix_size:usize = int.add.wrap(suffix_prefix,kt)
+  suffix_owner:buffer,got_s:bool = buffer.try_new(suffix_size)
+  branch got_s run_suffix(kr,ko,kw,kh,kt,kprev,suffix_owner) alloc2(kprev,suffix_owner)
+block run_suffix(tr:readbuf,to:mutbuf,tw:mutbuf,th:usize,tt:usize,tp:buffer,ti:buffer)
+  sink:mutbuf = borrow.mut(ti)
+  prev:readbuf = borrow.read(tp)
+  cfg_dst:usize = const() {"value":0}
+  cfg_src:usize = const() {"value":12}
+  cfg_width:usize = const() {"value":96}
+  anchor_dst:usize = const() {"value":96}
+  anchor_src:usize = const() {"value":73}
+  anchor_width:usize = const() {"value":176}
+  record_dst:usize = const() {"value":272}
+  record_src:usize = const() {"value":9}
+  record_width:usize = const() {"value":32}
+  stmt_dst:usize = const() {"value":304}
+  stmt_src:usize = const() {"value":329}
+  stmt_width:usize = const() {"value":569}
+  funding_dst:usize = const() {"value":873}
+  funding_src:usize = const() {"value":962}
+  funding_width:usize = const() {"value":8}
+  lens_dst:usize = const() {"value":881}
+  lens_src:usize = const() {"value":4}
+  lens_width:usize = const() {"value":8}
+  event_dst:usize = const() {"value":889}
+  _ = buffer.copy_range(sink,tr,cfg_dst,cfg_src,cfg_width)
+  _ = buffer.copy_range(sink,prev,anchor_dst,anchor_src,anchor_width)
+  _ = buffer.copy_range(sink,prev,record_dst,record_src,record_width)
+  _ = buffer.copy_range(sink,tr,stmt_dst,stmt_src,stmt_width)
+  _ = buffer.copy_range(sink,tr,funding_dst,funding_src,funding_width)
+  _ = buffer.copy_range(sink,tr,lens_dst,lens_src,lens_width)
+  _ = buffer.copy_range(sink,tr,event_dst,th,tt)
+  _ = loan.end(prev)
+  _ = loan.end(sink)
+  _ = owner.drop(tp)
+  src:readbuf = borrow.read(ti)
+  suffix_rc:u32 = call(src,to,tw) {"function":"gns_suffix"}
+  _ = loan.end(src)
+  _ = owner.drop(ti)
+  okay_code:u32 = const() {"value":0}
+  okay_s:bool = compare.eq(suffix_rc,okay_code)
+  branch okay_s success() failed_suffix(suffix_rc)
+block failed_suffix(bad_stage:u32)
+  suffix_base:u32 = const() {"value":4000}
+  code:u32 = int.add.wrap(suffix_base,bad_stage)
+  ret(code)
+block success()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block malformed()
+  bad:u32 = const() {"value":101}
+  ret(bad)
+block short()
+  tiny:u32 = const() {"value":102}
+  ret(tiny)
+block alloc1(a1:buffer)
+  _ = owner.drop(a1)
+  alloc_fail1:u32 = const() {"value":103}
+  ret(alloc_fail1)
+block alloc2(a2:buffer,a3:buffer)
+  _ = owner.drop(a2)
+  _ = owner.drop(a3)
+  alloc_fail2:u32 = const() {"value":103}
+  ret(alloc_fail2)
+end

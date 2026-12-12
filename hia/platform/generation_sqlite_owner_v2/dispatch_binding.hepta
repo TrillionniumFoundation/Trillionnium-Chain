@@ -1,0 +1,98 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_owner_dispatch_binding_v2
+fn gpo_dispatch(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  shape:bool = call(r) {"function":"grd_shape"}
+  branch shape allocate_event(r,o,w) bad()
+block allocate_event(ar:readbuf,ao:mutbuf,aw:mutbuf)
+  len_at:usize = const() {"value":4}
+  len64:u64 = call(ar,len_at) {"function":"gev2_read_u32"}
+  length:usize = int.cast(len64) {"mode":"wrap"}
+  event:buffer,allocated:bool = buffer.try_new(length)
+  branch allocated capture(ar,ao,aw,event,length) event_oom(event)
+block capture(cr:readbuf,co:mutbuf,cw:mutbuf,ce:buffer,cn:usize)
+  event_dest:mutbuf = borrow.mut(ce)
+  event_start:usize = const() {"value":935}
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(event_dest,cr,zero,event_start,cn)
+  _ = loan.end(event_dest)
+  event_read:readbuf = borrow.read(ce)
+  decoded:u32,_span1:u64,_span2:u64 = call(event_read) {"function":"gev2_validate"}
+  tag:u8 = buffer.load(event_read,zero)
+  _ = loan.end(event_read)
+  zero_code:u32 = const() {"value":0}
+  valid:bool = compare.eq(decoded,zero_code)
+  branch valid capacity(cr,co,cw,ce,tag) release_event(ce,decoded)
+block capacity(rr:readbuf,ro:mutbuf,rw:mutbuf,re:buffer,rt:u8)
+  body:usize = call(rt) {"function":"grd_result_size"}
+  head:usize = const() {"value":44}
+  total:usize = int.add.wrap(body,head)
+  available:usize = buffer.len(ro)
+  workspace:usize = buffer.len(rw)
+  minimum_work:usize = const() {"value":1264}
+  enough_output:bool = compare.ge(available,total)
+  enough_work:bool = compare.ge(workspace,minimum_work)
+  enough:bool = bool.and(enough_output,enough_work)
+  branch enough payment_identity(rr,ro,rw,re,rt,body) release_short(re)
+block payment_identity(ir:readbuf,io:mutbuf,iw:mutbuf,ie:buffer,it:u8,ib:usize)
+  payment_tag:u8 = const() {"value":7}
+  payment:bool = compare.eq(it,payment_tag)
+  branch payment identity_check(ir,io,iw,ie,it,ib) allocate_projection(ir,io,iw,ie,it,ib)
+block identity_check(kr:readbuf,ko:mutbuf,kw:mutbuf,ke:buffer,kt:u8,kb:usize)
+  status:u32 = call(kr,kw) {"function":"grd_payment_identity"}
+  zero_k:u32 = const() {"value":0}
+  matches:bool = compare.eq(status,zero_k)
+  branch matches allocate_projection(kr,ko,kw,ke,kt,kb) release_event(ke,status)
+block allocate_projection(pr:readbuf,po:mutbuf,pw:mutbuf,pe:buffer,pt:u8,pb:usize)
+  projection_length:usize = call(pr,pt) {"function":"grd_projection_size"}
+  projected:buffer,allocated_p:bool = buffer.try_new(projection_length)
+  branch allocated_p allocate_candidate(pr,po,pw,pe,pt,pb,projected) projection_oom(pe,projected)
+block allocate_candidate(qr:readbuf,qo:mutbuf,qw:mutbuf,qe:buffer,qt:u8,qb:usize,qp:buffer)
+  candidate:buffer,allocated_q:bool = buffer.try_new(qb)
+  branch allocated_q project(qr,qo,qw,qe,qt,qp,candidate) candidate_oom(qe,qp,candidate)
+block project(xr:readbuf,xo:mutbuf,xw:mutbuf,xe:buffer,xt:u8,xp:buffer,xq:buffer)
+  raw_event:readbuf = borrow.read(xe)
+  projection:mutbuf = borrow.mut(xp)
+  _ = call(xr,raw_event,projection,xt) {"function":"grd_project"}
+  _ = loan.end(projection)
+  _ = loan.end(raw_event)
+  prepared:readbuf = borrow.read(xp)
+  staged:mutbuf = borrow.mut(xq)
+  applied:u32 = call(prepared,staged,xw,xt) {"function":"grd_apply"}
+  _ = loan.end(staged)
+  _ = loan.end(prepared)
+  success_code:u32 = const() {"value":0}
+  success:bool = compare.eq(applied,success_code)
+  branch success publish(xr,xo,xe,xt,xp,xq) release_all(xe,xp,xq,applied)
+block publish(yr:readbuf,yo:mutbuf,ye:buffer,yt:u8,yp:buffer,yq:buffer)
+  original_event:readbuf = borrow.read(ye)
+  result:mutbuf = borrow.mut(yq)
+  _ = call(yr,original_event,result,yo,yt) {"function":"grd_publish"}
+  _ = loan.end(result)
+  _ = loan.end(original_event)
+  zero_y:u32 = const() {"value":0}
+  jump release_all(ye,yp,yq,zero_y)
+block release_all(de:buffer,dp:buffer,dq:buffer,dc:u32)
+  _ = owner.drop(dq)
+  _ = owner.drop(dp)
+  _ = owner.drop(de)
+  ret(dc)
+block candidate_oom(fe:buffer,fp:buffer,fq:buffer)
+  code_q:u32 = const() {"value":104}
+  jump release_all(fe,fp,fq,code_q)
+block projection_oom(ge:buffer,gp:buffer)
+  _ = owner.drop(gp)
+  code_p:u32 = const() {"value":104}
+  jump release_event(ge,code_p)
+block event_oom(he:buffer)
+  code_e:u32 = const() {"value":104}
+  jump release_event(he,code_e)
+block release_short(se:buffer)
+  code_s:u32 = const() {"value":102}
+  jump release_event(se,code_s)
+block release_event(ee:buffer,ec:u32)
+  _ = owner.drop(ee)
+  ret(ec)
+block bad()
+  malformed:u32 = const() {"value":101}
+  ret(malformed)
+end

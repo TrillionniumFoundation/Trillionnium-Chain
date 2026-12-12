@@ -1,0 +1,30 @@
+{
+  "actual_maximum_value_bytes": 16777216,
+  "all_streams_unchanged_at_end": true,
+  "calls_record": {
+    "bytes": 44725,
+    "sha256": "17b6b016e8a5dacdf4e76e64a41de6db3b2203e0fc379d8f51183026b12c2da0"
+  },
+  "complete_metadata_checked": 15,
+  "complete_native_rows_checked": 51,
+  "full_snapshot_qualification": false,
+  "limit": "Reads actual stored wires and full row hashes. Does not independently prove opaque pointer identity or post-destruction memory reads; those remain scoped runtime assertions in the retained qualifier.",
+  "missing_row_responses": 8,
+  "native_calls": 132,
+  "native_execution_performed": false,
+  "original_calls": 21,
+  "original_full_rows": 48,
+  "physical_qualified": false,
+  "precopy_carrier_refusals": 4,
+  "qualification_directory": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v2",
+  "qualification_report": {
+    "bytes": 214401,
+    "sha256": "56028be6e6da3958db45d98ff6166b41c1ef6d8db2ab2f7f144dac9b2d131cdb"
+  },
+  "repeated_close_responses": 10,
+  "retained_stream_files_checked": 302,
+  "schema": "trnm.hia.snapshot-public-independent-readback.v1",
+  "source_qualification_rerun": false,
+  "status": "PASS",
+  "zero_resource_close_responses": 4
+}

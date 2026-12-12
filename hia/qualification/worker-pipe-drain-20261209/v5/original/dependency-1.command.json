@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--lib",
+    "--manifest-path",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/dependencies/Cargo.toml",
+    "--target-dir",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/dependency-target",
+    "--message-format=json"
+  ],
+  "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "seconds": 1.4869128200225532,
+  "stderr_sha256": "1cd1fdffe581e99d6bcd6a493be3c3301e7aed89b6635a968bce8288f29200ca",
+  "stdout_sha256": "ee4b4b587b37d943813ccd630f427c3b96068c1a8b199bce3dee2a9b10b4c4ce",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "trnm.finality-c-profile-remote-readback.v2",
+  "host": "ai395",
+  "attempts": [
+    {
+      "job_id": "1a26974fef9-10ced-d95f",
+      "selected": 8,
+      "passed": 5,
+      "unstarted": 3,
+      "status": "FAIL retained"
+    },
+    {
+      "job_id": "1a26985077a-10ced-daa2",
+      "selected": 3,
+      "passed": 3,
+      "status": "PASS"
+    }
+  ],
+  "scope": "The unaffected five methods passed in the first invocation; the exact Files-only repair passed all remaining three in the second invocation. This is not a single eight-method PASS invocation.",
+  "source_records": [
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-c-profile-full-v1/receipt.json",
+      "bytes": 574,
+      "sha256": "e21239b9f13d3e98ae38274bdbf37f1a39c37e715832f3ae292c86b8257da562",
+      "text": "{\n  \"argv\": [\n    \"python3\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"-v\",\n    \"hia.tests.test_release_finality_linked_shadow\",\n    \"hia.tests.test_release_finality_availability_order\",\n    \"hia.tests.test_release_finality_files\"\n  ],\n  \"base\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"exit_code\": 1,\n  \"ordinary_child_budgets_unchanged\": true,\n  \"production_activation\": false,\n  \"schema\": \"trnm.finality-c-profile-full-regression.v1\",\n  \"seconds\": 151.20805666875094,\n  \"selected_methods\": 8,\n  \"source_count\": 4799,\n  \"source_unchanged\": true,\n  \"status\": \"FAIL\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-c-profile-full-v1/unittest.stderr",
+      "bytes": 2456,
+      "sha256": "1f197023964cbe0aaf3d0ceb0875c1cc837bf246a3d7b35b174e4e319a05ea9b",
+      "text": "test_actual_checked_copy_and_stack_guard_preserve_ordinary_bytes (hia.tests.test_release_finality_linked_shadow.FinalityCPlatformProfileTests.test_actual_checked_copy_and_stack_guard_preserve_ordinary_bytes) ... ok\ntest_an_unreviewed_actual_libc_import_is_still_refused (hia.tests.test_release_finality_linked_shadow.FinalityCPlatformProfileTests.test_an_unreviewed_actual_libc_import_is_still_refused) ... ok\ntest_every_pinned_elf_check_is_preserved_with_only_two_guard_imports (hia.tests.test_release_finality_linked_shadow.FinalityCPlatformProfileTests.test_every_pinned_elf_check_is_preserved_with_only_two_guard_imports) ... ok\ntest_linked_native_stages_match_locked_node (hia.tests.test_release_finality_linked_shadow.ReleaseFinalityLinkedShadowTests.test_linked_native_stages_match_locked_node) ... ok\ntest_linked_original_signature_precedes_semantically_malformed_commit (hia.tests.test_release_finality_availability_order.ReleaseFinalityAvailabilityOrderTests.test_linked_original_signature_precedes_semantically_malformed_commit) ... ok\nsetUpClass (hia.tests.test_release_finality_files.ReleaseFinalityFileTests) ... ERROR\n/usr/lib/python3.14/tempfile.py:961: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/trnm-finality-files-ebia4328'>\n  _warnings.warn(warn_message, ResourceWarning)\n\n======================================================================\nERROR: setUpClass (hia.tests.test_release_finality_files.ReleaseFinalityFileTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/work/trnm-hia-a73dad-20261212/chain-finality-c-profile/hia/tests/test_release_finality_files.py\", line 68, in setUpClass\n    cls.observed[backend] = LinkedFiles(backend, observed=True)\n                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/work/trnm-hia-a73dad-20261212/chain-finality-c-profile/hia/platform/release_finality_files/build.py\", line 166, in __init__\n    require(imported <= allowed_imports, \"Unexpected dynamic I/O import\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/work/trnm-hia-a73dad-20261212/chain-finality-c-profile/hia/platform/release_finality_files/build.py\", line 30, in require\n    raise ValueError(reason)\nValueError: Unexpected dynamic I/O import\n\n----------------------------------------------------------------------\nRan 5 tests in 150.910s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-c-profile-full-v1/source-overlay.json",
+      "bytes": 1727,
+      "sha256": "21afecb76adde80fc298944fc5b71016af485310a68a9afd2781e0deddb8d207",
+      "text": "{\n  \"base_commit\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"files\": {\n    \"hia/platform/release_finality_availability_shadow/README.md\": {\n      \"bytes\": 2602,\n      \"sha256\": \"4c43ac8e0ae272ee72e66f04623ae500d66444221c1f541cfd0bd744cbe88080\"\n    },\n    \"hia/platform/release_finality_availability_shadow/build.py\": {\n      \"bytes\": 6056,\n      \"sha256\": \"3d1bb7ceb747e5095a9b120f6514c3ae99762d013c9131d815c1f90a38b3f58e\"\n    },\n    \"hia/platform/release_finality_files/README.md\": {\n      \"bytes\": 10621,\n      \"sha256\": \"b7d3f18c2dea730aaa466e2eedb28c9ccb1459147e3b197c592a4b55cca37f90\"\n    },\n    \"hia/platform/release_finality_files/build.py\": {\n      \"bytes\": 13226,\n      \"sha256\": \"3e49a1ab57bd80722d39e1af60adc8d0ebbb68f93ce7e713f419768f6818de7c\"\n    },\n    \"hia/platform/release_finality_shadow/README.md\": {\n      \"bytes\": 3261,\n      \"sha256\": \"96a8d8b2bbd4304bcdfb0c978efd7452c08c61b8c9b9899386e621b29bb61e45\"\n    },\n    \"hia/platform/release_finality_shadow/build.py\": {\n      \"bytes\": 8116,\n      \"sha256\": \"65521f4c341678a1ea7a23abd72818308c96fdd6594d3c121900fa663152b4f8\"\n    },\n    \"hia/platform/release_finality_shadow/c_platform_elf_profile.py\": {\n      \"bytes\": 11837,\n      \"sha256\": \"ae6215bbd44ef03aa6bd0e80be49220ddebcbcd597c989f4f503ac26c6d931a6\"\n    },\n    \"hia/tests/test_release_finality_linked_shadow.py\": {\n      \"bytes\": 10266,\n      \"sha256\": \"cdacef04d0c5832246f250e5211dd2f6d311bded36c5472e0950e00f4dee1391\"\n    }\n  },\n  \"full_original_regression\": \"pending\",\n  \"local_controls\": 3,\n  \"local_native_selfhost_builds\": [\n    \"shadow\",\n    \"availability\",\n    \"files\"\n  ],\n  \"ordinary_checked_copy_cases\": 33,\n  \"scope\": \"finality C compiler guard ABI; pinned Hepta/HIA checks unchanged\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-files-v2/receipt.json",
+      "bytes": 523,
+      "sha256": "f498956010d43aa7e930878fdd002c6fdf32f2584ce3b2bcad98f8273c430281",
+      "text": "{\n  \"base\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"exit_code\": 0,\n  \"ordinary_child_budgets_unchanged\": true,\n  \"production_activation\": false,\n  \"retained_prior_attempt\": \"/home/qq/work/trnm-hia-a73dad-20261212/finality-c-profile-full-v1\",\n  \"schema\": \"trnm.finality-files-regression.v2\",\n  \"seconds\": 94.11341633182019,\n  \"selected_methods\": 3,\n  \"source_count\": 4799,\n  \"source_package_sha256\": \"97c11ddb57ba5cfe93ff8afb088a5b945448044e023b5bd8a9033c53b2389600\",\n  \"source_unchanged\": true,\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-files-v2/unittest.stderr",
+      "bytes": 667,
+      "sha256": "e4f85255979f644d1a3a61e6eed368dd26fc66b83d088d58081ace5c15bbf464",
+      "text": "test_actual_files_match_original_public_verifier (hia.tests.test_release_finality_files.ReleaseFinalityFileTests.test_actual_files_match_original_public_verifier) ... ok\ntest_final_link_rejects_changed_native_bytes_and_call_target (hia.tests.test_release_finality_files.ReleaseFinalityFileTests.test_final_link_rejects_changed_native_bytes_and_call_target) ... ok\ntest_io_failures_release_descriptors_and_preserve_full_abi_status (hia.tests.test_release_finality_files.ReleaseFinalityFileTests.test_io_failures_release_descriptors_and_preserve_full_abi_status) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 93.968s\n\nOK\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-files-v2/source-overlay.json",
+      "bytes": 1710,
+      "sha256": "63311bd0061cba47a80624e27564e6158a315a767d5db0fabd17256f46f27dbf",
+      "text": "{\n  \"base\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"files\": {\n    \"hia/platform/release_finality_availability_shadow/README.md\": {\n      \"bytes\": 2602,\n      \"sha256\": \"4c43ac8e0ae272ee72e66f04623ae500d66444221c1f541cfd0bd744cbe88080\"\n    },\n    \"hia/platform/release_finality_availability_shadow/build.py\": {\n      \"bytes\": 6056,\n      \"sha256\": \"3d1bb7ceb747e5095a9b120f6514c3ae99762d013c9131d815c1f90a38b3f58e\"\n    },\n    \"hia/platform/release_finality_files/README.md\": {\n      \"bytes\": 10990,\n      \"sha256\": \"ba230211ae01f01a17bc06b2e74f2412621173151e8b916f72100469f5af4c96\"\n    },\n    \"hia/platform/release_finality_files/build.py\": {\n      \"bytes\": 13360,\n      \"sha256\": \"bd2aef5a630e4573e157aff19819179273f57b250feb5128585e3ceae0cbb549\"\n    },\n    \"hia/platform/release_finality_shadow/README.md\": {\n      \"bytes\": 3261,\n      \"sha256\": \"96a8d8b2bbd4304bcdfb0c978efd7452c08c61b8c9b9899386e621b29bb61e45\"\n    },\n    \"hia/platform/release_finality_shadow/build.py\": {\n      \"bytes\": 8116,\n      \"sha256\": \"65521f4c341678a1ea7a23abd72818308c96fdd6594d3c121900fa663152b4f8\"\n    },\n    \"hia/platform/release_finality_shadow/c_platform_elf_profile.py\": {\n      \"bytes\": 11837,\n      \"sha256\": \"ae6215bbd44ef03aa6bd0e80be49220ddebcbcd597c989f4f503ac26c6d931a6\"\n    },\n    \"hia/tests/test_release_finality_files.py\": {\n      \"bytes\": 15219,\n      \"sha256\": \"96ea3ed0254e32eb43895b9284c713937033f777bf41fb1b736c768dc55bac4e\"\n    },\n    \"hia/tests/test_release_finality_linked_shadow.py\": {\n      \"bytes\": 10266,\n      \"sha256\": \"cdacef04d0c5832246f250e5211dd2f6d311bded36c5472e0950e00f4dee1391\"\n    }\n  },\n  \"source_package_sha256\": \"97c11ddb57ba5cfe93ff8afb088a5b945448044e023b5bd8a9033c53b2389600\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/finality-observed-import-diagnostic-v1/receipt.json",
+      "bytes": 950,
+      "sha256": "ee3bbd931ca74e916aea43bc2c67a9a6452259eab93278fbc0c99a7283a0a502",
+      "text": "{\n  \"expected_failure_type\": \"ValueError\",\n  \"reason\": \"Unexpected dynamic I/O import\",\n  \"observations\": [\n    {\n      \"imported\": [\n        \"__errno_location\",\n        \"__snprintf_chk\",\n        \"__stack_chk_fail\",\n        \"abort\",\n        \"calloc\",\n        \"close\",\n        \"fcntl\",\n        \"free\",\n        \"fstat\",\n        \"ftruncate\",\n        \"futimens\",\n        \"getenv\",\n        \"openat\",\n        \"read\",\n        \"strcmp\",\n        \"strlen\",\n        \"write\"\n      ],\n      \"allowed\": [\n        \"__errno_location\",\n        \"__memcpy_chk\",\n        \"__stack_chk_fail\",\n        \"abort\",\n        \"calloc\",\n        \"close\",\n        \"fcntl\",\n        \"free\",\n        \"fstat\",\n        \"ftruncate\",\n        \"futimens\",\n        \"getenv\",\n        \"memcpy\",\n        \"memset\",\n        \"openat\",\n        \"read\",\n        \"snprintf\",\n        \"strcmp\",\n        \"strlen\",\n        \"write\"\n      ],\n      \"unexpected\": [\n        \"__snprintf_chk\"\n      ]\n    }\n  ]\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "trnm.hia.native-owner-bindings-development.v1",
+  "observed_at_utc": "2026-12-08T04:51:20.507091+00:00",
+  "baseline_commit": "550f7b0efc0ceddae6df44154cfd7ffd425d176b",
+  "prior_batch_commit": "809f2e1cffd50941286b676e0ce055963821e07e",
+  "original_rust_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+  "concurrent_integration_preserved": true,
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "native_tests": {
+    "passed": 42,
+    "failed": 0,
+    "seconds": 59.834,
+    "includes_prior_batch_regression": true,
+    "second_batch_methods": 23,
+    "consumer_profile": "static selfhost-only Linux x86-64 ELF",
+    "value_kernel_backends": [
+      "direct",
+      "selfhost"
+    ],
+    "model_binding_original_cases": 221,
+    "relay_preflight_original_cases": 1531,
+    "relay_preflight_native_calls": 3818,
+    "private_consumer_native_processes": 70,
+    "private_consumer_original_comparisons": 67
+  },
+  "source_integrity_tests": {
+    "passed": 59,
+    "failed": 0,
+    "seconds": 58.074,
+    "pinned_toolchain_python_path_present": true
+  },
+  "independent_review": {
+    "relay_original_cases": 764,
+    "relay_native_calls": 1528,
+    "model_binding_original_check_cases": 468,
+    "model_binding_native_calls": 936,
+    "mismatches": 0,
+    "raw_receipt": "independent-review.receipt.json",
+    "script": "independent-review.py"
+  },
+  "retained_original_library_tests": {
+    "passed": 414,
+    "existing_ignored": 10,
+    "failed": 0,
+    "source_tree_identical_before_and_after_concurrent_integration": true,
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-types",
+      "-p",
+      "trnm-verification-profiles",
+      "-p",
+      "trnm-mvcc-fee",
+      "--lib"
+    ],
+    "wall_seconds": 18.98838946700016
+  },
+  "workspace_format": {
+    "name": "workspace-format",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 15.896588726000118,
+    "log": "/tmp/trnm-second-batch-workspace-format.log"
+  },
+  "workspace_clippy": {
+    "name": "workspace-clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 50.20024514099896,
+    "log": "/tmp/trnm-second-batch-workspace-clippy.log",
+    "build_script_warning": "SQLite I/O boundary remains UNQUALIFIED because Cargo supplied nonabsolute RUSTC; Clippy success does not qualify this boundary"
+  },
+  "private_consumer": {
+    "artifact_sha256": "a38a4aa91f6c7c43ed7cc4acc6848c6281fb25a64a633274e83f6d4f04cab131",
+    "artifact_bytes": 175185,
+    "runtime_host_language": false,
+    "caller_checked_values_accepted": false,
+    "direct_build_input_digests_bound": true,
+    "native_source_closure_bound": true
+  },
+  "candidate_sources": {
+    ".gitattributes": "3d4aa8984a16b273374a8f9c19bef893cb5d239e27c485dceae2884d3bab3978",
+    "config/hia-migration-v1.json": "6e4177e6c379f35941b5cb556d6b291fade2279b681444fc22ecd58daa242ae6",
+    "hia/AUDIT.md": "3dc93f49ec9fbde576c3cfd5b404a07bbc14a8f9c8173c238b666f443ff6ec25",
+    "hia/README.md": "dda51f7568a40509a2dfc432bd8feba7fa7165f46db2106ecfdd499d3c4be20b",
+    "hia/components.json": "21c3d6fb81afc3929390cebda3273af3da47f4e49256c48293981cde549cec5d",
+    "hia/platform/integer_linear_checked/README.md": "b8b675d3e5487a7990242e7dd8fc97d09eef339c831e8c1aab974a42563cd558",
+    "hia/platform/integer_linear_checked/build.py": "2ec8a8a02961b251e4ee0d989416a8a65de8103e908dac2d3983c12e41788e9a",
+    "hia/platform/integer_linear_checked/compare.hepta": "af80b080308cf0d8fbad632da5747dd0da0225a13ccbc9907abfc0198a9db628",
+    "hia/platform/integer_linear_checked/emitter.hepta": "c18b76853ab92d7fdda265e738e78fba134cb7016e2fc9a13763eed9648f31aa",
+    "hia/src/state/INTEGER_EVOLUTION_BINDING.md": "bb1a9c8f7b672b561448c1a94a8c83422ac17073bb826bf5b0ed72f020bcbe1a",
+    "hia/src/state/integer_evolution_binding.hepta": "5773534f902612b2d0ceb2d1a6e3f9cee5e3163dd4047c5bdbde987035de4b65",
+    "hia/src/types/RELAY_AUTH_PREFLIGHT.md": "a49fdea50324d1790d9281c968b528fbcc95629e042815770d56c8d90a770a0b",
+    "hia/src/types/relay_auth_preflight.hepta": "c42d1dd6d163c6180bb950ad3ba95a230f2d40f50783f1c65ffa8bca7dae3581",
+    "hia/tests/rust_integer_evolution_binding_reference.rs": "67ca9a53d8390ae74c9ee946b24b22d66249f7b9da516070edfc15d1e6b79017",
+    "hia/tests/rust_integer_linear_checked_reference.rs": "ab2d4fcd21c3f7c7a8d7617b74a94a4ca1b3bcb11e0902ec3ddacf17293eb984",
+    "hia/tests/rust_relay_auth_preflight_reference.rs": "5678f7092e2949ab52bd208143fabd23ebe82b41effbc9564ffdb4d902ededa0",
+    "hia/tests/test_component_partition.py": "8d0b6d00ede94249b9ac6d580d981a9194219dc54fa054fd145f183ccf058844",
+    "hia/tests/test_integer_evolution_binding.py": "b5a1c791fe95df3f8cdeb32e99698abdafcb00347dd38e335058fe9486945b8d",
+    "hia/tests/test_integer_linear_checked.py": "d804ec4ace133c1694b642f1ec84b470eeff173c5555069e5f6e51ca5bb18979",
+    "hia/tests/test_relay_auth_preflight.py": "f39ec1db9b5be234e90cfad3aa523d2a5e665fa09111bda54140a4e887354a9e",
+    "hia/tools/component_partition.py": "02c68e7becc56676eca738bdf6ae51b68f46556c2fc4c8685b6718cb48d06e78",
+    "hia/tools/qualify.py": "59636f78f913c29f4f9064584843f303b16ac84a0f2538aed64eaba40e37aa8b"
+  },
+  "observations": {
+    "consumer-adapter-disassembly.log.txt": {
+      "bytes": 5260,
+      "sha256": "b92098038f4c666d554b8ff9046aca397ff5d2efefb6a28dc5c7746859d15aa9"
+    },
+    "consumer-build.json": {
+      "bytes": 10383,
+      "sha256": "f5198f864b185cf3df448347a558736e1e092d1d133921151a738285f2c86b3f"
+    },
+    "independent-review-transient-missing-source.log.txt": {
+      "bytes": 754,
+      "sha256": "830a59e5ac887e6b0152946c9fe3b793e64bed03f55087bdd72e643e8152507c"
+    },
+    "independent-review-transient-missing-source.receipt.json": {
+      "bytes": 316,
+      "sha256": "692ab46dbba4650fc1b6b667934351db24115de5b2290cf86c86ebca327b5eb8"
+    },
+    "independent-review.log.txt": {
+      "bytes": 1009,
+      "sha256": "f31c9a44a6ecdc8d79260ef2f4ea73656e89a157c0c087f43fc30ce167008426"
+    },
+    "independent-review.py": {
+      "bytes": 3499,
+      "sha256": "776a6b24f42b6c5ce0c33deeda8001da695b55eb2a772fe17be6c23d670cfa4c"
+    },
+    "independent-review.receipt.json": {
+      "bytes": 315,
+      "sha256": "98d0a676087393864d190931143219fdabf02c60b7e78954a246256ec8d2eb15"
+    },
+    "native-tests-before-integration.log.txt": {
+      "bytes": 5869,
+      "sha256": "a633016c32a4ae35bcbe6250054f5c7c66ea83dd50546dc5e5f7a06586997cf2"
+    },
+    "native-tests.log.txt": {
+      "bytes": 10305,
+      "sha256": "57f3e27ebc9318479007056b4c484595fabc637d8f191414aa45a1e352cbfd61"
+    },
+    "original-tests.log.txt": {
+      "bytes": 45563,
+      "sha256": "ae1296896ac7bee1e39d61dbc6112de06aad47bcb33ab18a552afaaae5eee61f"
+    },
+    "source-integrity-missing-toolchain.log.txt": {
+      "bytes": 2226,
+      "sha256": "1cfc7ea2c7d208bf5d5045faa0d3ac4ab52e261233b240734bbccf272b7ed7e0"
+    },
+    "source-integrity-tests.log.txt": {
+      "bytes": 11452,
+      "sha256": "7742afd04ba2c5b2ecd6ecba4ed42112e964cfc24b5d1db1beb6148011b9867c"
+    },
+    "workspace-clippy.log.txt": {
+      "bytes": 274,
+      "sha256": "6adf56c1755f6b64211871359d326733b03f12ff4ce834f930a5421fcde7df64"
+    },
+    "workspace-format.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "failed_observations_preserved": [
+    {
+      "observation": "isolated prelinked worker regression initially omitted pinned Hepta Python import path",
+      "tests_run": 58,
+      "subtest_errors": 2,
+      "raw_log": "source-integrity-missing-toolchain.log.txt",
+      "resolution": "same integrated tests rerun with exact pinned checkout import path; 59 tests pass"
+    },
+    {
+      "observation": "independent review overlapped temporary stash during concurrent integration and found its Rust fixture absent",
+      "raw_log": "independent-review-transient-missing-source.log.txt",
+      "receipt": "independent-review-transient-missing-source.receipt.json",
+      "resolution": "restored all 14 source files byte-identically and reran same review script; exit zero"
+    },
+    {
+      "observation": "initial evidence copy and staging failed because the shared workspace device had no free space; sparse-checkout add also rejected an unsupported no-cone flag",
+      "resolution": "moved only this session clones and rebuildable Cargo cache to available storage, preserved source bytes, rechecked preflight/inventory, recopied original observations and used the existing noncone sparse mode"
+    }
+  ],
+  "scope": {
+    "native_kernels": 529,
+    "native_foundations": 148,
+    "hia_sources": 898,
+    "retained_original_packages": 26,
+    "retired_packages": 0,
+    "whole_chain_native": false,
+    "production_activation": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "post_push_ci": "not_yet_observed",
+    "prior_batch_native_ci": "run 47987817115 cancelled after concurrent integration"
+  }
+}

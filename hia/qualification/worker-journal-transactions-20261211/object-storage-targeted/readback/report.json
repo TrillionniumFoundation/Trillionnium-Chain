@@ -1,0 +1,51 @@
+{
+  "consumer_status": "ORDINARY_C11_CPP17_CONSUMERS_PASS_DEPENDENCY_GATES_OPEN",
+  "historical_held_gates_changed": false,
+  "native_owner_executed_by_readback": false,
+  "next_task_status": "ORDINARY_OBSERVATIONS_PASS_INDEPENDENT_GATES_OPEN",
+  "reference_receipts": [
+    {
+      "canonical": {
+        "bytes": 22032,
+        "sha256": "4fa0d28a48e8d564c47dc2bc80bf0c52ac0e6b26361a7059f67e2139bc3f4e49"
+      },
+      "directory": "/home/qq/trnm-chain-c70609a5/journal-object-storage-ubuntu-v1/writer/qualification/native/reference-storage"
+    },
+    {
+      "canonical": {
+        "bytes": 18368,
+        "sha256": "6265d82c08943a1305d836bf0de32cca45fc945cf09ade89ba0f7ddf67708c31"
+      },
+      "directory": "/home/qq/trnm-chain-c70609a5/journal-object-storage-ubuntu-v2/next-task/qualification/native/reference-storage"
+    },
+    {
+      "canonical": {
+        "bytes": 22032,
+        "sha256": "4fa0d28a48e8d564c47dc2bc80bf0c52ac0e6b26361a7059f67e2139bc3f4e49"
+      },
+      "directory": "/home/qq/trnm-chain-c70609a5/journal-object-storage-ubuntu-v2/next-task/qualification/native/writer/reference-storage"
+    },
+    {
+      "canonical": {
+        "bytes": 18368,
+        "sha256": "6265d82c08943a1305d836bf0de32cca45fc945cf09ade89ba0f7ddf67708c31"
+      },
+      "directory": "/home/qq/trnm-chain-c70609a5/journal-object-storage-ubuntu-v2/consumers/qualification/native/reference-storage"
+    },
+    {
+      "canonical": {
+        "bytes": 22032,
+        "sha256": "4fa0d28a48e8d564c47dc2bc80bf0c52ac0e6b26361a7059f67e2139bc3f4e49"
+      },
+      "directory": "/home/qq/trnm-chain-c70609a5/journal-object-storage-ubuntu-v2/consumers/qualification/native/writer/reference-storage"
+    }
+  ],
+  "runtime": {
+    "libc": "glibc 2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "uid": 1000
+  },
+  "schema": "trnm.object-storage.independent-retained-readback.v1",
+  "status": "PASS",
+  "writer_status": "PASS"
+}

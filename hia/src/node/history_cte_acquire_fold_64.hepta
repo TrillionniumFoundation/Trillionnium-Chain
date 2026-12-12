@@ -1,0 +1,276 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_private_held_history_cte_fold_64
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  size:usize = buffer.len(s)
+  spare:usize = buffer.len(w)
+  wide:usize = const() {"value":65536}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(size,wide)
+  no_spare:bool = compare.eq(spare,empty)
+  fit:bool = bool.and(exact,no_spare)
+  branch fit dispatch(r,s,w,wide) bad()
+block dispatch(dr:readbuf,ds:mutbuf,dw:mutbuf,need:usize)
+  phase_at:u64 = const() {"value":0}
+  published_at:u64 = const() {"value":24}
+  stage_at:u64 = const() {"value":48}
+  phase:u64 = call(ds,phase_at) {"function":"cp_get"}
+  stage:u64 = call(ds,stage_at) {"function":"cp_get"}
+  published:u64 = call(ds,published_at) {"function":"cp_get"}
+  not_yet:bool = compare.eq(published,phase_at)
+  finalized_tag:u64 = const() {"value":6}
+  cte_tag:u64 = const() {"value":4}
+  is_finalize:bool = compare.eq(phase,finalized_tag)
+  cte:bool = compare.eq(stage,cte_tag)
+  after_cte:bool = bool.and(is_finalize,cte)
+  branch not_yet route(dr,ds,dw,need,phase,stage,after_cte) bad()
+block route(rr:readbuf,rs:mutbuf,rw:mutbuf,rneed:usize,rphase:u64,rstage:u64,cte_done:bool)
+  branch cte_done after_select(rr,rs,rw,rneed) commit_reply(rr,rs,rw,rneed,rphase,rstage)
+block commit_reply(mr:readbuf,ms:mutbuf,mw:mutbuf,mneed:usize,mphase:u64,mstage:u64)
+  commit_stage:u64 = const() {"value":5}
+  step_tag:u64 = const() {"value":4}
+  finish_tag:u64 = const() {"value":6}
+  is_commit:bool = compare.eq(mstage,commit_stage)
+  is_step:bool = compare.eq(mphase,step_tag)
+  is_finish:bool = compare.eq(mphase,finish_tag)
+  scalar_phase:bool = bool.or(is_step,is_finish)
+  needs_scalar:bool = bool.and(is_commit,scalar_phase)
+  branch needs_scalar check_commit_reply(mr,ms,mw,mneed) closes(mr,ms,mw,mneed,mphase)
+block check_commit_reply(mcr:readbuf,mcs:mutbuf,mcw:mutbuf,mcneed:usize)
+  mcn:usize = buffer.len(mcr)
+  mccode:u64 = call(mcr,mcn) {"function":"hct_failure_scalar"}
+  invalid:u64 = const() {"value":18446744073709551615}
+  valid:bool = compare.ne(mccode,invalid)
+  branch valid pass(mcr,mcs,mcw,mcneed) bad()
+block closes(cr:readbuf,cs:mutbuf,cw:mutbuf,cneed:usize,cphase:u64)
+  happy:u64 = const() {"value":7}
+  refused:u64 = const() {"value":11}
+  close_ok:bool = compare.eq(cphase,happy)
+  close_bad:bool = compare.eq(cphase,refused)
+  terminal:bool = bool.or(close_ok,close_bad)
+  branch terminal closed(cr,cs,close_ok) pass(cr,cs,cw,cneed)
+block pass(pr:readbuf,ps:mutbuf,pw:mutbuf,pneed:usize)
+  forwarded:u32 = call(pr,ps,pw,pneed) {"function":"hct_read"}
+  ret(forwarded)
+block after_select(ar:readbuf,as_:mutbuf,aw:mutbuf,an:usize)
+  response_size:usize = buffer.len(ar)
+  code:u64 = call(ar,response_size) {"function":"hct_failure_scalar"}
+  zero:u64 = const() {"value":0}
+  finalized:bool = compare.eq(code,zero)
+  branch finalized fold(ar,as_,aw,an) bad()
+block fold(fr:readbuf,fs:mutbuf,fw:mutbuf,fneed:usize)
+  business:u32 = call(fs) {"function":"hheld_stage"}
+  zero_f:u32 = const() {"value":0}
+  ready:bool = compare.eq(business,zero_f)
+  branch ready pass(fr,fs,fw,fneed) reject_close(fs,business)
+block reject_close(rs0:mutbuf,reason:u32)
+  reason_at:u64 = const() {"value":104}
+  as_word:u64 = int.cast(reason) {"mode":"wrap"}
+  _reason:u64 = call(rs0,reason_at,as_word) {"function":"cp_put"}
+  db_at:u64 = const() {"value":32}
+  db:u64 = call(rs0,db_at) {"function":"cp_get"}
+  refusal:u64 = const() {"value":11}
+  close_op:u64 = const() {"value":3}
+  closing:u32 = call(rs0,refusal,close_op,db) {"function":"sr_handle"}
+  ret(closing)
+block closed(xr:readbuf,xs:mutbuf,happy_path:bool)
+  reply_len:usize = buffer.len(xr)
+  code_x:u64 = call(xr,reply_len) {"function":"hct_failure_scalar"}
+  zero_x:u64 = const() {"value":0}
+  okay:bool = compare.eq(code_x,zero_x)
+  branch okay finished(xs,happy_path) bad()
+block finished(s0:mutbuf,did_commit:bool)
+  branch did_commit visibility(s0) refusal(s0)
+block refusal(s1:mutbuf)
+  failure_at:u64 = const() {"value":104}
+  error:u64 = call(s1,failure_at) {"function":"cp_get"}
+  generic:u32 = const() {"value":100}
+  no_rows:u64 = const() {"value":40}
+  is_empty:bool = compare.eq(error,no_rows)
+  empty_fold:u32 = const() {"value":40}
+  report:u32 = select(is_empty,empty_fold,generic)
+  ret(report)
+block visibility(vs:mutbuf)
+  stored_at:u64 = const() {"value":112}
+  n:u64 = call(vs,stored_at) {"function":"cp_get"}
+  first:u64 = const() {"value":72}
+  max:u64 = const() {"value":584}
+  min_ok:bool = compare.le(first,n)
+  max_ok:bool = compare.le(n,max)
+  ok_n:bool = bool.and(min_ok,max_ok)
+  branch ok_n publish(vs,n) bad()
+block publish(ts:mutbuf,tn:u64)
+  public_at:usize = const() {"value":4096}
+  internal_at:usize = const() {"value":2048}
+  exact_n:usize = int.cast(tn) {"mode":"wrap"}
+  _ = buffer.move_within(ts,public_at,internal_at,exact_n)
+  published_at_p:u64 = const() {"value":24}
+  _published:u64 = call(ts,published_at_p,tn) {"function":"cp_put"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  refusal_code:u32 = const() {"value":100}
+  ret(refusal_code)
+end
+
+fn hheld_stage(s:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(s:mutbuf)
+  rows_at:u64 = const() {"value":64}
+  cursor_at:u64 = const() {"value":80}
+  mode_at:u64 = const() {"value":88}
+  rows:u64 = call(s,rows_at) {"function":"cp_get"}
+  cursor:u64 = call(s,cursor_at) {"function":"cp_get"}
+  mode:u64 = call(s,mode_at) {"function":"cp_get"}
+  max_rows:u64 = const() {"value":64}
+  min_cursor:u64 = const() {"value":4104}
+  max_cursor:u64 = const() {"value":65536}
+  max_mode:u64 = const() {"value":2}
+  rows_ok:bool = compare.le(rows,max_rows)
+  low_ok:bool = compare.le(min_cursor,cursor)
+  hi_ok:bool = compare.le(cursor,max_cursor)
+  mode_ok:bool = compare.le(mode,max_mode)
+  cursor_ok:bool = bool.and(low_ok,hi_ok)
+  scope_ok:bool = bool.and(rows_ok,mode_ok)
+  ok:bool = bool.and(cursor_ok,scope_ok)
+  branch ok alloc_input(s,rows,cursor,mode) invalid_stage()
+block alloc_input(ai:mutbuf,ar:u64,ac:u64,am:u64)
+  before:u64 = const() {"value":3968}
+  hca_len:u64 = int.sub.wrap(ac,before)
+  hca_bytes:usize = int.cast(hca_len) {"mode":"wrap"}
+  hca:buffer,success_a:bool = buffer.try_new(hca_bytes)
+  branch success_a with_input(ai,ar,ac,am,hca_len,hca) drop_failed(hca)
+block with_input(wi:mutbuf,wr:u64,wc:u64,wm:u64,wn:u64,wo:buffer)
+  dst:mutbuf = borrow.mut(wo)
+  _written:u64 = call(dst,wi,wr,wc,wm) {"function":"hheld_envelope"}
+  _ = loan.end(dst)
+  stage_rows:u64 = const() {"value":32}
+  overhead:u64 = int.mul.wrap(wr,stage_rows)
+  capacity:u64 = int.add.wrap(wn,overhead)
+  hca_read:readbuf = borrow.read(wo)
+  rc:u32 = call(hca_read,wi,capacity) {"function":"hheld_scratch"}
+  _ = loan.end(hca_read)
+  _ = owner.drop(wo)
+  ret(rc)
+block drop_failed(empty_owner:buffer)
+  _ = owner.drop(empty_owner)
+  cap_status:u32 = const() {"value":102}
+  ret(cap_status)
+block invalid_stage()
+  malformed:u32 = const() {"value":100}
+  ret(malformed)
+end
+
+fn hheld_envelope(out:mutbuf,state:mutbuf,rows:u64,cursor:u64,mode:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,state:mutbuf,rows:u64,cursor:u64,mode:u64)
+  zero:u64 = const() {"value":0}
+  at16:u64 = const() {"value":16}
+  at32:u64 = const() {"value":32}
+  at64:u64 = const() {"value":64}
+  at128:u64 = const() {"value":128}
+  id66:u64 = const() {"value":66}
+  id63:u64 = const() {"value":63}
+  one:u64 = const() {"value":1}
+  mag:u64 = const() {"value":3544385890266727240}
+  full:bool = compare.eq(mode,zero)
+  short:bool = compare.eq(mode,one)
+  short_or_empty:u64 = select(short,id63,id66)
+  after:u64 = select(full,zero,short_or_empty)
+  _magic:u64 = call(out,zero,mag) {"function":"cp_put"}
+  _limit:u64 = call(out,at16,at16) {"function":"cp_put"}
+  _start:u64 = call(out,at32,id66) {"function":"hheld_id"}
+  _after:u64 = call(out,at64,after) {"function":"hheld_id"}
+  at96:u64 = const() {"value":96}
+  _genesis:u64 = call(out,at96,zero) {"function":"hheld_id"}
+  _count:u64 = call(out,at128,rows) {"function":"cp_put"}
+  payload_start:u64 = const() {"value":4104}
+  header:usize = const() {"value":136}
+  from:usize = const() {"value":4104}
+  diff:u64 = int.sub.wrap(cursor,payload_start)
+  bytes:usize = int.cast(diff) {"mode":"wrap"}
+  input:readbuf = borrow.read(state)
+  _ = buffer.copy_range(out,input,header,from,bytes)
+  _ = loan.end(input)
+  ret(diff)
+end
+
+fn hheld_id(out:mutbuf,start:u64,id:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,start:u64,id:u64)
+  fill:u64 = const() {"value":6293595036912670551}
+  eight:u64 = const() {"value":8}
+  _id:u64 = call(out,start,id) {"function":"cp_put"}
+  b:u64 = int.add.wrap(start,eight)
+  _b:u64 = call(out,b,fill) {"function":"cp_put"}
+  c:u64 = int.add.wrap(b,eight)
+  _c:u64 = call(out,c,fill) {"function":"cp_put"}
+  d:u64 = int.add.wrap(c,eight)
+  _d:u64 = call(out,d,fill) {"function":"cp_put"}
+  ret(d)
+end
+
+fn hheld_scratch(input:readbuf,state:mutbuf,extent:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,state:mutbuf,extent:u64)
+  n:usize = int.cast(extent) {"mode":"wrap"}
+  stage:buffer,ok:bool = buffer.try_new(n)
+  branch ok hold(input,state,stage) no_alloc(stage)
+block hold(hr:readbuf,hs:mutbuf,hstage:buffer)
+  ws:mutbuf = borrow.mut(hstage)
+  outcome:u32 = call(hr,hs,ws) {"function":"hheld_output"}
+  _ = loan.end(ws)
+  _ = owner.drop(hstage)
+  ret(outcome)
+block no_alloc(failed:buffer)
+  _ = owner.drop(failed)
+  short:u32 = const() {"value":102}
+  ret(short)
+end
+
+fn hheld_output(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  fixed:usize = const() {"value":584}
+  result:buffer,got:bool = buffer.try_new(fixed)
+  branch got run(r,s,w,result) no_buffer(result)
+block run(rr:readbuf,rs:mutbuf,rw:mutbuf,ro:buffer)
+  out:mutbuf = borrow.mut(ro)
+  result_code:u32 = call(rr,out,rw) {"function":"hcf_fold"}
+  _ = loan.end(out)
+  pass:u32 = const() {"value":0}
+  ready:bool = compare.eq(result_code,pass)
+  branch ready record(rs,ro) refuse(ro,result_code)
+block record(record_s:mutbuf,record_o:buffer)
+  exact:readbuf = borrow.read(record_o)
+  code:u32 = call(record_s,exact) {"function":"hheld_record"}
+  _ = loan.end(exact)
+  _ = owner.drop(record_o)
+  ret(code)
+block refuse(refused_o:buffer,refused_status:u32)
+  _ = owner.drop(refused_o)
+  ret(refused_status)
+block no_buffer(denied:buffer)
+  _ = owner.drop(denied)
+  short:u32 = const() {"value":102}
+  ret(short)
+end
+
+fn hheld_record(s:mutbuf,r:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,r:readbuf)
+  count_at:u64 = const() {"value":40}
+  count:u64 = call(r,count_at) {"function":"tr_read"}
+  limit:u64 = const() {"value":16}
+  in_range:bool = compare.le(count,limit)
+  branch in_range stage(s,r,count) bad_count()
+block stage(ss:mutbuf,sr:readbuf,sc:u64)
+  width:u64 = const() {"value":32}
+  header:u64 = const() {"value":72}
+  ids:u64 = int.mul.wrap(sc,width)
+  len:u64 = int.add.wrap(header,ids)
+  n:usize = int.cast(len) {"mode":"wrap"}
+  to:usize = const() {"value":2048}
+  from:usize = const() {"value":0}
+  _ = buffer.copy_range(ss,sr,to,from,n)
+  length_at:u64 = const() {"value":112}
+  _length:u64 = call(ss,length_at,len) {"function":"cp_put"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad_count()
+  malformed:u32 = const() {"value":100}
+  ret(malformed)
+end

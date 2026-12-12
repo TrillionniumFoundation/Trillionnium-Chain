@@ -1,0 +1,165 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_m13_snapshot_checked_scan_delegate_v1
+fn sp_checked_scan(input:readbuf,mem:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,mem:mutbuf,work:mutbuf)
+  a:usize = buffer.len(mem)
+  b:usize = buffer.len(work)
+  size:usize = const() {"value":1048576}
+  enough:bool = compare.eq(a,size)
+  paired:bool = compare.eq(b,size)
+  right_size:bool = bool.and(enough,paired)
+  branch right_size choose(input,mem,work) refuse()
+block choose(raw:readbuf,st:mutbuf,hash:mutbuf)
+  stage_at:u64 = const() {"value":88}
+  stage:u64 = call(st,stage_at) {"function":"cp_get"}
+  zero:u64 = const() {"value":0}
+  fresh:bool = compare.eq(stage,zero)
+  progress:u64 = const() {"value":1}
+  checking:bool = compare.eq(stage,progress)
+  branch fresh start(raw,st) onward(raw,st,hash,checking,stage)
+block start(sr:readbuf,sm:mutbuf)
+  skip:usize = const() {"value":128}
+  n:usize = buffer.len(sr)
+  enough_input:bool = compare.gt(n,skip)
+  branch enough_input classify_request(sr,sm,skip) refuse()
+block classify_request(cq_r:readbuf,cq_m:mutbuf,cq_at:usize)
+  cq_first:u8 = buffer.load(cq_r,cq_at)
+  cq_slash:u8 = const() {"value":47}
+  cq_existing:bool = compare.eq(cq_first,cq_slash)
+  branch cq_existing check_first(cq_r,cq_m,cq_at) reconcile_request(cq_r,cq_m)
+block reconcile_request(rr_r:readbuf,rr_m:mutbuf)
+  rr_size:usize = buffer.len(rr_r)
+  rr_path:usize = const() {"value":625}
+  rr_minimum:bool = compare.gt(rr_size,rr_path)
+  branch rr_minimum reconcile_marker(rr_r,rr_m,rr_path) refuse()
+block reconcile_marker(rm_r:readbuf,rm_m:mutbuf,rm_path:usize)
+  rm_at:u64 = const() {"value":128}
+  rm_have:u64 = call(rm_r,rm_at) {"function":"tr_read"}
+  rm_magic:u64 = const() {"value":3544418957789442381}
+  rm_recognized:bool = compare.eq(rm_have,rm_magic)
+  branch rm_recognized retain_receipt(rm_r,rm_m,rm_path) refuse()
+block retain_receipt(rt_r:readbuf,rt_m:mutbuf,rt_path:usize)
+  rt_from:u64 = const() {"value":136}
+  rt_to:u64 = const() {"value":8192}
+  rt_width:u64 = const() {"value":489}
+  rt_save:u64 = call(rt_r,rt_from,rt_m,rt_to,rt_width) {"function":"cp_copy"}
+  rt_mode:u64 = const() {"value":8960}
+  rt_on:u64 = const() {"value":1}
+  rt_active:u64 = call(rt_m,rt_mode,rt_on) {"function":"cp_put"}
+  jump check_first(rt_r,rt_m,rt_path)
+block check_first(cr:readbuf,cm:mutbuf,base:usize)
+  status:u32 = call(cr,cm,base) {"function":"pf_start"}
+  requested:u32 = const() {"value":198}
+  started:bool = compare.eq(status,requested)
+  branch started save_binding(cr,cm,status) forward(status)
+block save_binding(br:readbuf,bm:mutbuf,next:u32)
+  zero_idx:u64 = const() {"value":0}
+  dest:u64 = const() {"value":1800}
+  limit:u64 = const() {"value":128}
+  _binding:u64 = call(br,zero_idx,bm,dest,limit) {"function":"cp_copy"}
+  guard_at:u64 = const() {"value":88}
+  walking:u64 = const() {"value":1}
+  _guard:u64 = call(bm,guard_at,walking) {"function":"cp_put"}
+  ret(next)
+block onward(nr:readbuf,nm:mutbuf,nw:mutbuf,pending:bool,current:u64)
+  branch pending check_result(nr,nm,nw) allowed_scan(nr,nm,nw,current)
+block allowed_scan(ar:readbuf,am:mutbuf,aw:mutbuf,c:u64)
+  accepted:u64 = const() {"value":2}
+  okay_scan:bool = compare.eq(c,accepted)
+  branch okay_scan sqlite(ar,am,aw) reconcile_bad_extent(am)
+block check_result(rr:readbuf,rm:mutbuf,rw:mutbuf)
+  observed:u32 = call(rr,rm) {"function":"pf_resume"}
+  okay:u32 = const() {"value":0}
+  admitted:bool = compare.eq(observed,okay)
+  branch admitted begin_open(rm,rw) forward(observed)
+block begin_open(om:mutbuf,ow:mutbuf)
+  begin:bool = call(om,ow) {"function":"rc_begin"}
+  branch begin retained_open(om) refuse()
+block retained_open(stored:mutbuf)
+  saved_len_at:u64 = const() {"value":72}
+  saved_len:u64 = call(stored,saved_len_at) {"function":"cp_get"}
+  saved_path:u64 = const() {"value":4096}
+  open_path:u64 = const() {"value":272}
+  _same_path:u64 = call(stored,saved_path,open_path,saved_len) {"function":"cp_wcopy"}
+  flag_at:u64 = const() {"value":256}
+  open_flags:u64 = const() {"value":16777217}
+  _flags:u64 = call(stored,flag_at,open_flags) {"function":"cp_put"}
+  len_at:u64 = const() {"value":264}
+  _len:u64 = call(stored,len_at,saved_len) {"function":"cp_put"}
+  output_at:u64 = const() {"value":56}
+  _out:u64 = call(stored,output_at,saved_path) {"function":"cp_put"}
+  partial_at:u64 = const() {"value":80}
+  empty:u64 = const() {"value":0}
+  _partial:u64 = call(stored,partial_at,empty) {"function":"cp_put"}
+  guard_at_open:u64 = const() {"value":88}
+  allowed:u64 = const() {"value":2}
+  _admit:u64 = call(stored,guard_at_open,allowed) {"function":"cp_put"}
+  over:u64 = const() {"value":16}
+  width:u64 = int.add.wrap(saved_len,over)
+  phase:u64 = const() {"value":1}
+  opcode:u64 = const() {"value":2}
+  ask:u32 = call(stored,phase,opcode,width) {"function":"sr_issue"}
+  ret(ask)
+block sqlite(qr:readbuf,qm:mutbuf,qw:mutbuf)
+  reopened:u32 = call(qr,qm,qw) {"function":"ds_scan"}
+  qr_mode:u64 = const() {"value":8960}
+  qr_flag:u64 = call(qm,qr_mode) {"function":"cp_get"}
+  qr_one:u64 = const() {"value":1}
+  qr_reconcile:bool = compare.eq(qr_flag,qr_one)
+  qr_pending:u32 = const() {"value":198}
+  qr_wait:bool = compare.eq(reopened,qr_pending)
+  qr_done:bool = bool.not(qr_wait)
+  qr_resolve:bool = bool.and(qr_reconcile,qr_done)
+  branch qr_resolve reconcile_terminal(qm,reopened) forward(reopened)
+block reconcile_terminal(rz_m:mutbuf,rz_status:u32)
+  rz_stage:u64 = const() {"value":88}
+  rz_terminal:u64 = const() {"value":3}
+  rz_latch:u64 = call(rz_m,rz_stage,rz_terminal) {"function":"cp_put"}
+  rz_zero:u32 = const() {"value":0}
+  rz_closed:bool = compare.eq(rz_status,rz_zero)
+  branch rz_closed reconcile_extent(rz_m) reconcile_refuse(rz_m,rz_status)
+block reconcile_extent(re_m:mutbuf)
+  re_publish_at:u64 = const() {"value":24}
+  re_size:u64 = call(re_m,re_publish_at) {"function":"cp_get"}
+  re_width:u64 = const() {"value":489}
+  re_complete:bool = compare.eq(re_size,re_width)
+  branch re_complete compare_receipt(re_m) reconcile_bad_extent(re_m)
+block compare_receipt(ca_m:mutbuf)
+  ca_zero:u64 = const() {"value":0}
+  jump receipt_byte(ca_m,ca_zero)
+block receipt_byte(rb_m:mutbuf,rb_i:u64)
+  rb_size:u64 = const() {"value":489}
+  rb_done:bool = compare.eq(rb_i,rb_size)
+  branch rb_done receipt_match() receipt_compare(rb_m,rb_i)
+block receipt_compare(rp_m:mutbuf,rp_i:u64)
+  rp_current:u64 = const() {"value":4096}
+  rp_expected:u64 = const() {"value":8192}
+  rp_ix:u64 = int.add.wrap(rp_current,rp_i)
+  rp_old:u64 = int.add.wrap(rp_expected,rp_i)
+  rp_a:usize = int.cast(rp_ix) {"mode":"wrap"}
+  rp_b:usize = int.cast(rp_old) {"mode":"wrap"}
+  rp_got:u8 = buffer.load(rp_m,rp_a)
+  rp_want:u8 = buffer.load(rp_m,rp_b)
+  rp_equal:bool = compare.eq(rp_got,rp_want)
+  rp_one:u64 = const() {"value":1}
+  rp_next:u64 = int.add.wrap(rp_i,rp_one)
+  branch rp_equal receipt_byte(rp_m,rp_next) receipt_no_match(rp_m)
+block receipt_match()
+  rm_match:u32 = const() {"value":0}
+  ret(rm_match)
+block receipt_no_match(rn_m:mutbuf)
+  rn_mismatch:u32 = const() {"value":105}
+  jump reconcile_refuse(rn_m,rn_mismatch)
+block reconcile_bad_extent(ra_m:mutbuf)
+  ra_missing:u32 = const() {"value":100}
+  jump reconcile_refuse(ra_m,ra_missing)
+block reconcile_refuse(rf_m:mutbuf,rf_status:u32)
+  rf_publish:u64 = const() {"value":24}
+  rf_zero:u64 = const() {"value":0}
+  rf_clear:u64 = call(rf_m,rf_publish,rf_zero) {"function":"cp_put"}
+  ret(rf_status)
+block forward(code:u32)
+  ret(code)
+block refuse()
+  deny:u32 = const() {"value":100}
+  ret(deny)
+end

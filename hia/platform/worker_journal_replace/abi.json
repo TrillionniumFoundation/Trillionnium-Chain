@@ -1,0 +1,150 @@
+{
+  "allocator_unwind_equivalence": false,
+  "arguments": [
+    {
+      "kind": "read pointer",
+      "name": "path"
+    },
+    {
+      "kind": "u64",
+      "maximum": 9223372036854775807,
+      "name": "path_length"
+    },
+    {
+      "format": "WJINGE01",
+      "kind": "read pointer",
+      "name": "typed_wire"
+    },
+    {
+      "kind": "u64",
+      "maximum": 9223372036854775807,
+      "name": "typed_wire_length"
+    },
+    {
+      "bytes": 32,
+      "kind": "read pointer",
+      "name": "expected_digest"
+    },
+    {
+      "bytes": 80,
+      "kind": "write pointer",
+      "name": "result"
+    }
+  ],
+  "entry": "trnm_worker_journal_replace_v1",
+  "genuine_hia_business": [
+    "complete MessageIngressRecord encoding",
+    "SHA-256 and comparison"
+  ],
+  "independent_dynamic_loader_qualified": false,
+  "limits": {
+    "encoded_bytes": 67108864,
+    "encoded_records": 100000,
+    "raw_current_bytes": 67108864,
+    "raw_current_nonblank_records": 100000
+  },
+  "normal": {
+    "framing_exit": 64,
+    "persistent": true,
+    "request_header_words": [
+      1,
+      "path_length",
+      "wire_length",
+      0
+    ],
+    "request_tail": [
+      "path",
+      "typed_wire",
+      "expected_digest_32"
+    ],
+    "response_bytes": 96,
+    "response_magic": 13878380643633751,
+    "response_words": [
+      "magic",
+      "status",
+      "diagnostic_10_words"
+    ]
+  },
+  "order": [
+    "validate and measure complete typed encoding",
+    "allocate and encode",
+    "snapshot lock",
+    "read raw with original admission",
+    "genuine HIA SHA-256 comparison",
+    "qualified atomic write",
+    "drop owned read handle and lock and encoded allocation"
+  ],
+  "ownership": "valid live pairwise-disjoint caller-owned spans for the synchronous call; nonempty input pointers are non-null",
+  "platform": "Linux x86_64 SysV",
+  "production_activation": false,
+  "remaining_owner_glue": "reviewed x86-64 sequencing emitted by actual HIA constructor",
+  "result": {
+    "actual_digest": {
+      "available_after": "digest computation at stage 4",
+      "bytes": 32,
+      "offset": 48
+    },
+    "bytes": 80,
+    "endianness": "little",
+    "words": [
+      {
+        "name": "magic",
+        "value": 13876181720520532,
+        "word": 0
+      },
+      {
+        "name": "encoded_bytes",
+        "word": 1
+      },
+      {
+        "name": "current_raw_bytes",
+        "word": 2
+      },
+      {
+        "name": "utf8_valid_up_to",
+        "word": 3
+      },
+      {
+        "name": "utf8_error_len_or_zero",
+        "word": 4
+      },
+      {
+        "name": "reached_stage",
+        "word": 5
+      }
+    ]
+  },
+  "rust_retired": false,
+  "schema": "trnm.worker-journal-replace-abi.v1",
+  "stages": {
+    "1": "encode",
+    "2": "snapshot lock",
+    "3": "raw read",
+    "4": "digest comparison",
+    "5": "atomic write",
+    "6": "complete"
+  },
+  "status": {
+    "inherited_categories": {
+      "1": "stdio",
+      "2": "rustix",
+      "3": "semantic",
+      "4": "ABI",
+      "5": "allocation",
+      "6": "UTF-8",
+      "7": "entropy source",
+      "8": "entropy or internal owner error"
+    },
+    "private_wire_refusal": {
+      "category": 4,
+      "low_word": 1
+    },
+    "semantic_low_words": {
+      "10": "record capacity",
+      "15": "stale snapshot",
+      "8": "byte capacity"
+    },
+    "zero": "success"
+  },
+  "whole_worker_native": false
+}

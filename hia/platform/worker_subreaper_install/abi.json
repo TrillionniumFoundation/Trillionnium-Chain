@@ -1,0 +1,99 @@
+{
+  "schema": "trnm.worker-subreaper-install-abi.v1",
+  "platform": "linux-x86_64",
+  "runtime": "static syscall-only ELF; persistent private installation state",
+  "namespace": "WSUB0001",
+  "normal_entry": {
+    "argc": 1,
+    "stdin": "one byte per call: 1 invokes retained install; EOF ends the owner",
+    "accepted_commands": [1],
+    "external_pid_path_fd_or_identity": false,
+    "qualification_flag": false
+  },
+  "qualification_entry": {
+    "separate_image": true,
+    "only_elf_differing_byte": 24,
+    "commands": {
+      "1": "actual install",
+      "2": "actual PR_SET_CHILD_SUBREAPER=0",
+      "3": "actual PR_SET_CHILD_SUBREAPER=1",
+      "4": "actual PR_SET_NAME with fixed invalid UTF-8 comm",
+      "5": "actual PR_SET_NAME with fixed valid comm",
+      "6": "actual self seccomp: close returns EIO",
+      "7": "actual self seccomp: close returns EBADF",
+      "8": "actual self seccomp: close returns EINTR",
+      "9": "actual self seccomp: F_GETFD returns EBADF",
+      "10": "actual self seccomp: F_GETFD returns EIO",
+      "11": "actual self seccomp: F_GETFD returns EINTR"
+    }
+  },
+  "record": {
+    "bytes": 128,
+    "byte_order": "little-endian",
+    "fields": [
+      {"offset": 0, "bytes": 8, "type": "ascii", "name": "WSUB0001"},
+      {"offset": 8, "bytes": 4, "type": "u32", "name": "command"},
+      {"offset": 12, "bytes": 4, "type": "u32", "name": "failed", "values": [0, 1]},
+      {"offset": 16, "bytes": 4, "type": "u32", "name": "stage"},
+      {"offset": 20, "bytes": 4, "type": "u32", "name": "detail"},
+      {"offset": 24, "bytes": 4, "type": "u32", "name": "initial_set_cache"},
+      {"offset": 28, "bytes": 4, "type": "u32", "name": "initial_set_errno"},
+      {"offset": 32, "bytes": 8, "type": "u64", "name": "request_ordinal"},
+      {"offset": 40, "bytes": 8, "type": "u64", "name": "initial_set_attempts"},
+      {"offset": 48, "bytes": 4, "type": "u32", "name": "actual_self_pid"},
+      {"offset": 52, "bytes": 4, "type": "u32", "name": "actual_subreaper_property", "not_queried": 4294967295},
+      {"offset": 56, "bytes": 4, "type": "u32", "name": "parsed_self_pid"},
+      {"offset": 60, "bytes": 4, "type": "u32", "name": "parsed_self_parent"},
+      {"offset": 64, "bytes": 4, "type": "u32", "name": "parsed_self_group"},
+      {"offset": 68, "bytes": 8, "type": "u64", "name": "parsed_self_starttime"},
+      {"offset": 76, "bytes": 4, "type": "u32", "name": "reader_outcome", "not_called": 4294967295},
+      {"offset": 80, "bytes": 4, "type": "u32", "name": "reader_detail"},
+      {"offset": 84, "bytes": 4, "type": "zero", "name": "reserved"},
+      {"offset": 88, "bytes": 8, "type": "i64", "name": "proc_close_return", "not_called": -4096},
+      {"offset": 96, "bytes": 8, "type": "i64", "name": "task_close_return", "not_called": -4096},
+      {"offset": 104, "bytes": 8, "type": "i64", "name": "pidfd_close_return", "not_called": -4096},
+      {"offset": 112, "bytes": 8, "type": "i64", "name": "waitid_return", "not_called": -4096},
+      {"offset": 120, "bytes": 8, "type": "zero", "name": "reserved_tail"}
+    ]
+  },
+  "cache_states": {"0": "uninitialized", "1": "initial SET succeeded", "2": "initial SET failed forever"},
+  "stages": {
+    "1": "cached initial SET failure",
+    "2": "actual GET failure",
+    "3": "subreaper property disabled",
+    "4": "actual self identity read or parse failure",
+    "5": "task directory construction failure",
+    "6": "actual self pidfd_open failure",
+    "7": "waitid result was not ECHILD",
+    "8": "install succeeded",
+    "9": "qualification property control",
+    "10": "qualification comm control",
+    "11": "qualification seccomp control"
+  },
+  "exits": {
+    "0": "EOF after all complete records; inspect each record for success",
+    "64": "invalid argc or command; no record for the refused command",
+    "71": "setup, internal ABI or output delivery failure",
+    "101": "successful DirStream construction followed by non-EINTR close failure",
+    "SIGABRT": "retained File or OwnedFd debug F_GETFD guard returned EBADF",
+    "134": "fatal fallback if actual self SIGABRT delivery is denied"
+  },
+  "private_mapping_bytes": 1114112,
+  "proc_read_maximum_bytes": 1048577,
+  "accepted_proc_input_maximum_bytes": 1048576,
+  "embedded_install_deadline": false,
+  "frozen_reader_patches": [
+    {"reader_offset": 798, "image_offset": 4894, "old_hex": "4531f6", "new_hex": "c39090", "purpose": "return after private record completion"},
+    {"reader_offset": 858, "image_offset": 4954, "old_hex": "b803000000", "new_hex": "e851f9ffff", "purpose": "call private F_GETFD guard before unchanged close syscall"}
+  ],
+  "directory_extra_fgetfd_guard": false,
+  "runtime_host_language": false,
+  "whole_descendant_owner_complete": false,
+  "directory_construction_profile": {
+    "selection": "exact actual loaded libc SHA-256 and version; unknown identities refused",
+    "normal_runtime_override": false,
+    "failed_stat_eacces_close_eio_detail": {"cleanup-errno": 5, "construction-errno": 13},
+    "actual_cleanup_return_independently_recorded": true
+  },
+  "production_activation": false
+}

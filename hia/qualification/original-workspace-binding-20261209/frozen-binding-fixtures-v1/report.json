@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "CARGO_HOME": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home",
+    "HIA_NATIVE_COMPILER": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/hia-bootstrap/native-compiler",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/Hepta-toolchain",
+    "OPENSSL_CONF": "/dev/null",
+    "OPENSSL_DIR": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install",
+    "OPENSSL_MODULES": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/lib/ossl-modules",
+    "OPENSSL_STATIC": "1",
+    "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "TMPDIR": "/home/qq/trnm-hia-continuation-386149/frozen-binding-fixtures-v1/tmp",
+    "TRNM_HIA_RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TRNM_PQ_OPENSSL": "/home/qq/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.AnPeTKKN/install/bin/openssl",
+    "TRNM_PQ_OPENSSL_SHA256": "60c5783fb876f193defb6a69cb2234d003a03d1bf5d9424c6978660053afdea5",
+    "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
+  },
+  "hosted_receiver_executed": false,
+  "internal_timeouts_and_features_preserved": true,
+  "lane": "fixtures",
+  "modules": [
+    "hia.tests.test_da_cell_adoption_transition",
+    "hia.tests.cell_host_research_frame_held_link",
+    "hia.tests.test_da_cell_resident_task_usage",
+    "hia.tests.test_da_cell_sealed_member_copy",
+    "hia.tests.test_da_cell_selected_cold_guard"
+  ],
+  "provider": {
+    "bytes": 492,
+    "sha256": "afcaf1b1ba7213979f904b708a529778683ffd05c035a6891eda63e2f2d23e10"
+  },
+  "schema": "trnm.frozen-source-binding-requalification.v1",
+  "seconds": 196.49010503385216,
+  "source": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "source_after": "PASS",
+  "source_before": "PASS",
+  "stages": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "preflight",
+      "seconds": 0.029687759000808,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168,
+        "sha256": "ddf2f878ef781daf4c4f012e6f587de0e5af10972cec340af9a3af0cc4c7891b"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_da_cell_adoption_transition"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "00-test_da_cell_adoption_transition",
+      "seconds": 37.681199138984084,
+      "stderr": {
+        "bytes": 315,
+        "sha256": "614b1b0970cf74b6de240357b57b55a3e3ab4ecd21a3c9d579b37302f7c2d4a9"
+      },
+      "stdout": {
+        "bytes": 809,
+        "sha256": "7812a3324161cd5656501ffd3291cd0b35ec989b6a7a4cbc0d6ae752525496e3"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.tests.cell_host_research_frame_held_link"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "01-cell_host_research_frame_held_link",
+      "seconds": 33.847503470722586,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 375,
+        "sha256": "f1eb6dee43bfc62cb0b35c1884c68f9ec9ce929f299d5c744616a582698a8600"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_da_cell_resident_task_usage"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "02-test_da_cell_resident_task_usage",
+      "seconds": 32.148618537932634,
+      "stderr": {
+        "bytes": 308,
+        "sha256": "0e768eb5a79486f36419d1b6bdb125e3d00f515ab7d53a2b2f0d2e4bb2cedf2e"
+      },
+      "stdout": {
+        "bytes": 223,
+        "sha256": "b489c31931d601e5429b24d48692aed74b6acaa91bd32ded410f0c54d754cc23"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_da_cell_sealed_member_copy"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "03-test_da_cell_sealed_member_copy",
+      "seconds": 69.62596135539934,
+      "stderr": {
+        "bytes": 316,
+        "sha256": "86c8cad79eea6e317d17e79b4060afcb66a954aba112bbb390cc529f822fa4b2"
+      },
+      "stdout": {
+        "bytes": 6186,
+        "sha256": "80125879ac9355f575936b407f84931234b47811b9686a7517062e1ce5e3cf8e"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_da_cell_selected_cold_guard"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "name": "04-test_da_cell_selected_cold_guard",
+      "seconds": 23.09586858097464,
+      "stderr": {
+        "bytes": 304,
+        "sha256": "759bb9074216ef38bc17643468f79f09a194583c417710643f2d8a0adb3500aa"
+      },
+      "stdout": {
+        "bytes": 256,
+        "sha256": "75c19efd08ace9f44cc28b5ccee3b0dec3123cbfb4bbfe8a1dfe811acceedd1b"
+      }
+    }
+  ],
+  "status": "PASS",
+  "tests_unchanged_except_reviewed_bindings": true
+}

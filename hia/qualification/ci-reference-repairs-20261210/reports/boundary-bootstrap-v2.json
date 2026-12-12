@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "source_count": 4462,
+  "source_equal": true,
+  "base": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+  "stages": [
+    {
+      "name": "boundary",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "scripts.ci.test_project_boundary",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 12.169267260003835,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 4966,
+        "sha256": "62db85067782fd993be0345bdc352b188196baddb394e6bf0d9f9cc7f982d084"
+      }
+    },
+    {
+      "name": "bootstrap",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "scripts.ci.test_hia_workflow_bootstrap",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 26.415795053355396,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 5212,
+        "sha256": "d0f667fbbe53b1373c6348f514e42dbbe5c3982fce311cd7ed1873f01c716006"
+      }
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.040869459975510836,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "earlier_boundary_launch_response": "MCP timeout, no result claimed; later combined gate after exact input completion"
+}

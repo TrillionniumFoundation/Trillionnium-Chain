@@ -1,0 +1,44 @@
+{
+  "cause": "The first preparer admitted only add/modify action labels, while the already reviewed and byte-pinned hia/components.json entry explicitly declares merge_6_new_includes_keys_only.",
+  "correction": "The second preparer admits that exact action only for hia/components.json and exactly six distinct reviewed keys. All83 source hashes, scope, no-deletion, qualified-source and Git-byte guards remain enforced.",
+  "index_staging_started": false,
+  "native_tests_executed": false,
+  "original_failure_directory": "/home/qq/trnm-chain-c70609a5/fourth-batch-stage-validation-v1",
+  "phase": "prepublication validator preparation before index staging",
+  "preserved_original_files": {
+    "failure.json": {
+      "bytes": 366,
+      "sha256": "703184517acbaf8fe6fccbe7e659784c9e237177fdc726d32e68c30bc93c974d"
+    },
+    "head-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "head-before.stdout.raw": {
+      "bytes": 41,
+      "sha256": "f9bbf1f6a308c9b471bfd02075e4aff8162fc20e91eae98e354167e4ba51ecc7"
+    },
+    "preflight.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight.stdout.raw": {
+      "bytes": 157,
+      "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+    },
+    "stages.json": {
+      "bytes": 556,
+      "sha256": "996fefe60ad0d5f29bfb6b8c6678cf6c87fe31f54489969414447b3775db2f47"
+    },
+    "status-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status-before.stdout.raw": {
+      "bytes": 24310,
+      "sha256": "8c77fa085a073b20479a2661cbd1953e0fc35c062bfc6dd66433832956cec6de"
+    }
+  },
+  "production_source_failure": false,
+  "status": "FAIL"
+}

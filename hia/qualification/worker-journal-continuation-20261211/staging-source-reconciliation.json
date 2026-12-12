@@ -1,0 +1,24 @@
+{
+  "action": "staging already absent; no move claimed",
+  "destination": null,
+  "failed_move_guard_job": "1a265189893-10ced-90ee",
+  "initial_path_state": {
+    "added_source_inputs": 0,
+    "preferred_destination_exists": false,
+    "source_staging_exists": false
+  },
+  "migration_argv": [
+    "python3",
+    "hia/tools/check_migration.py"
+  ],
+  "migration_exit_code": 0,
+  "migration_stderr": "",
+  "migration_stdout": "{\"all_hia_source_files\": 948, \"archive_index_sha256\": \"c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b\", \"legacy_packages_accounted_for\": 26, \"native_foundations\": 171, \"native_source_units\": 538, \"old_stack_can_be_removed\": false, \"open_gates\": [\"system-io\", \"persistent-node\", \"cryptography\", \"node-integration\", \"service-budget\", \"cross-target\", \"model-loop\", \"consensus-research\", \"retirement\"], \"result\": \"PASS\", \"retained_compiler_qualification\": {\"compiler_sha256\": \"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\", \"nested_checks\": 5049, \"outer_checks\": 11, \"wall_seconds\": 154.807339324}, \"retired_packages\": 0, \"whole_chain_native\": false}\n",
+  "native_semantics_modified": false,
+  "original4504_hashes_unchanged": true,
+  "original_source_count": 4504,
+  "source_count_after": 4504,
+  "status": "PASS",
+  "unknown_read_fenced_job": "1a2651ac745-10ced-910a",
+  "v1_ubuntu_admission": "INVALID_CANDIDATE_STAGING"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "trnm.genuine-ingress-record-buffer-abi.v1",
+  "module": "trnm_worker_journal_ingress_record_decode_v1",
+  "entry": "f0",
+  "calling_convention": "SysV x86_64 six scalars",
+  "buffers": [
+    {
+      "role": "input",
+      "access": "read",
+      "capacity": "input byte length"
+    },
+    {
+      "role": "result_and_private_workspace",
+      "access": "write",
+      "capacity": "input byte length + 2048"
+    },
+    {
+      "role": "scratch",
+      "access": "write",
+      "capacity": "input byte length + 2048"
+    }
+  ],
+  "spans": "valid, live, caller-owned and disjoint",
+  "result": {
+    "magic": "WJINGD01",
+    "header_bytes": 256,
+    "word_bytes": 8,
+    "endianness": "little",
+    "encoded_length_word": 1,
+    "status_word": 5,
+    "diagnostic_words": {
+      "line": 2,
+      "column": 3,
+      "category": 4,
+      "status": 5,
+      "unexpected_kind": 6,
+      "bits_or_decoded_length": 7,
+      "token_begin": 8,
+      "token_end": 9,
+      "field_index_or_u64max": 10,
+      "sequence_length": 11,
+      "sequence_record": 15
+    },
+    "success": {
+      "wire_offset_word": 12,
+      "wire_length_word": 13,
+      "wire_count_word": 14,
+      "wire_offset": 256,
+      "wire_magic": "WJINGE01",
+      "wire_count": 1
+    },
+    "main_fields": [
+      "request_id",
+      "task_id",
+      "channel",
+      "user_id",
+      "session_id",
+      "text",
+      "idempotency_key",
+      "status",
+      "created_at_unix_ms",
+      "assigned_worker",
+      "assigned_at_unix_ms",
+      "model_output",
+      "provider_request_id",
+      "provenance_schema_version",
+      "llm_provenance",
+      "result_hash",
+      "verifier_status",
+      "resolution_code",
+      "commit_tx_hash",
+      "reveal_tx_hash",
+      "adapter_error",
+      "reputation_delta"
+    ],
+    "nested_fields": [
+      "provider",
+      "model",
+      "adapter",
+      "agent_protocol",
+      "compliance_profile"
+    ],
+    "nested_error_field_base": 32
+  },
+  "capacity_refusal": 100,
+  "capacity_refusal_preserves_writable_buffers": true,
+  "semantic_input_limit": null,
+  "unknown_depth_limit": null,
+  "direct_foreign_span_limit": 1048576,
+  "selfhost_foreign_span_limit": null,
+  "standalone_whole_journal_io": false,
+  "whole_worker_native": false,
+  "rust_retired": false
+}

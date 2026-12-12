@@ -1,0 +1,25 @@
+{
+  "schema": "trnm.ordered-artifact-parts.v1",
+  "status": "SPLIT_AND_READ_BACK",
+  "original": {
+    "name": "journal-owners-source-and-retained-evidence-v2.tar.xz",
+    "bytes": 120282484,
+    "sha256": "4a52cdb88e549dd4c6527690b9a6fcf55f630d17747d6bac672ed16da9a163cf"
+  },
+  "part_limit_bytes": 67108864,
+  "order": "Concatenate the parts in exactly this array order without separators",
+  "parts": [
+    {
+      "name": "journal-owners-source-and-retained-evidence-v2.tar.xz.part-001",
+      "bytes": 67108864,
+      "sha256": "eb336f0f8fa2ac9a540d0975eed6f2cfe28079fbdfe9754f6d2017ce0ae01ae1"
+    },
+    {
+      "name": "journal-owners-source-and-retained-evidence-v2.tar.xz.part-002",
+      "bytes": 53173620,
+      "sha256": "ac54edeb2c62be82020f340f35a452ad4d970af376c3ce378d4cbdb51e19b79f"
+    }
+  ],
+  "original_archive_preserved": true,
+  "prior_failed_archive_preserved": true
+}

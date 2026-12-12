@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "bytes": 6966916,
+    "sha256": "e9beb37e28e1485ac50f4c6904ee5bb6da80b03b20140876cc822d0f436f5740"
+  },
+  "excluded": [],
+  "handoff": {
+    "bytes": 18504,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-pack-handoff-v2/handoff.json",
+    "sha256": "8aca956a05dc9eb94339aea7cc8e7d60f6bd78e4b5dfa22a361b11d1390d4347"
+  },
+  "manifest": {
+    "bytes": 2344,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-pack-evidence-package-v1/journal-ingress-pack-complete-evidence.manifest.json",
+    "sha256": "801eb89fa5c97cca462ea79d7bbdeb58e7f5fd28a634e590ebbe6001f2573410"
+  },
+  "members": 2477,
+  "preflight_rule_unchanged": true,
+  "prior_preflight_branch_refusal_preserved": true,
+  "production_activation": false,
+  "readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 1107,
+    "members": 2477,
+    "unique_regular_payloads": 892,
+    "xz_integrity_test_passed": true
+  },
+  "rust_retired": false,
+  "status": "ALL_EVIDENCE_ARCHIVED_AND_INDEPENDENTLY_READ_BACK",
+  "whole_read_owner_exercised": false,
+  "whole_worker_native": false
+}

@@ -1,0 +1,110 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_member_copy_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  start:usize = const() {"value":9}
+  head:bool = compare.ge(n,start)
+  branch head shape(input,output,n) bad()
+block shape(i:readbuf,o:mutbuf,extent:usize)
+  zero:usize = const() {"value":0}
+  four:usize = const() {"value":4}
+  tag:usize = call(i,zero) {"function":"csc_le32"}
+  magic:usize = const() {"value":826495811}
+  known:bool = compare.eq(tag,magic)
+  declared:usize = call(i,four) {"function":"csc_le32"}
+  cap:usize = const() {"value":65536}
+  declared_ok:bool = compare.le(declared,cap)
+  d_nonempty:bool = compare.gt(declared,zero)
+  cpos:usize = const() {"value":8}
+  raw_count:u8 = buffer.load(i,cpos)
+  count:usize = int.cast(raw_count) {"mode":"wrap"}
+  count_max:usize = const() {"value":128}
+  limited:bool = compare.le(count,count_max)
+  some:bool = compare.gt(count,zero)
+  table_n:usize = int.mul.wrap(count,four)
+  table:usize = const() {"value":9}
+  body:usize = int.add.wrap(table,table_n)
+  table_fits:bool = compare.le(body,extent)
+  td:bool = bool.and(known,declared_ok)
+  nc:bool = bool.and(some,limited)
+  tf:bool = bool.and(table_fits,td)
+  tf2:bool = bool.and(nc,d_nonempty)
+  allowed:bool = bool.and(tf,tf2)
+  branch allowed lengths(i,o,extent,declared,table,body,count,zero) bad()
+block lengths(li:readbuf,lo:mutbuf,ln:usize,ld:usize,lp:usize,lb:usize,lc:usize,lused:usize)
+  lz:usize = const() {"value":0}
+  last:bool = compare.eq(lc,lz)
+  branch last final_shape(li,lo,ln,ld,lb,lused) add_length(li,lo,ln,ld,lp,lb,lc,lused)
+block add_length(ai:readbuf,ao:mutbuf,an:usize,ad:usize,ap:usize,ab:usize,ac:usize,used:usize)
+  amount:usize = call(ai,ap) {"function":"csc_le32"}
+  remaining:usize = int.sub.wrap(ad,used)
+  small_enough:bool = compare.le(amount,remaining)
+  az:usize = const() {"value":0}
+  positive:bool = compare.gt(amount,az)
+  accept:bool = bool.and(small_enough,positive)
+  a_step:usize = const() {"value":4}
+  a_one:usize = const() {"value":1}
+  pnext:usize = int.add.wrap(ap,a_step)
+  cnext:usize = int.sub.wrap(ac,a_one)
+  new_used:usize = int.add.wrap(used,amount)
+  branch accept lengths(ai,ao,an,ad,pnext,ab,cnext,new_used) length_refused()
+block final_shape(fi:readbuf,fo:mutbuf,fn_:usize,fd:usize,fb:usize,fu:usize)
+  matches_dec:bool = compare.eq(fu,fd)
+  body_len:usize = int.sub.wrap(fn_,fb)
+  matches_frame:bool = compare.eq(fu,body_len)
+  exact:bool = bool.and(matches_dec,matches_frame)
+  branch exact capacity(fi,fo,fb,fd) length_refused()
+block capacity(ci:readbuf,co:mutbuf,cb:usize,cd:usize)
+  room:usize = buffer.len(co)
+  enough:bool = compare.ge(room,cd)
+  pos0:usize = const() {"value":0}
+  branch enough copy(ci,co,cb,pos0,cd) short_output()
+block copy(xi:readbuf,xo:mutbuf,xsrc:usize,xdst:usize,xn:usize)
+  xzero:usize = const() {"value":0}
+  done:bool = compare.eq(xn,xzero)
+  branch done success() byte(xi,xo,xsrc,xdst,xn)
+block byte(bi:readbuf,bo:mutbuf,bs:usize,bd:usize,bn:usize)
+  item:u8 = buffer.load(bi,bs)
+  _ = buffer.store(bo,bd,item)
+  one:usize = const() {"value":1}
+  next_s:usize = int.add.wrap(bs,one)
+  next_d:usize = int.add.wrap(bd,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump copy(bi,bo,next_s,next_d,left)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad()
+  malformed:u32 = const() {"value":256}
+  ret(malformed)
+block length_refused()
+  wrong_length:u32 = const() {"value":10}
+  ret(wrong_length)
+block short_output()
+  short:u32 = const() {"value":102}
+  ret(short)
+end
+
+fn csc_le32(input:readbuf,a:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(input:readbuf,a:usize)
+  zero:usize = const() {"value":0}
+  four:usize = const() {"value":4}
+  jump loop(input,a,four,zero,zero)
+block loop(li:readbuf,la:usize,ln:usize,shift:usize,acc:usize)
+  z:usize = const() {"value":0}
+  done:bool = compare.eq(ln,z)
+  branch done exit(acc) add(li,la,ln,shift,acc)
+block add(ai:readbuf,aa:usize,an:usize,a_shift:usize,a_acc:usize)
+  raw:u8 = buffer.load(ai,aa)
+  wide:usize = int.cast(raw) {"mode":"wrap"}
+  positive:usize = int.shl.checked(wide,a_shift)
+  updated:usize = bit.or(a_acc,positive)
+  step:usize = const() {"value":1}
+  eight:usize = const() {"value":8}
+  next_s:usize = int.add.wrap(a_shift,eight)
+  next_a:usize = int.add.wrap(aa,step)
+  left:usize = int.sub.wrap(an,step)
+  jump loop(ai,next_a,left,next_s,updated)
+block exit(v:usize)
+  ret(v)
+end

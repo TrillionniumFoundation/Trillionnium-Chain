@@ -1,0 +1,69 @@
+{
+  "full_build_filesystem_claimed": false,
+  "full_checkout_or_hosted_ci_claimed": false,
+  "included_roots": [
+    "ci-general-b-final-ubuntu-v6",
+    "ci-reference-publish-preparation-v1"
+  ],
+  "omitted_cargo_intermediate_caches": [
+    {
+      "path": "ci-general-b-final-ubuntu-v6/default-cargo-target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "17fe652c3027f2a188099f13d96e9d03a8e64a44999452d142799bb8c7aa4b4a"
+      }
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/original-rust-values",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "17fe652c3027f2a188099f13d96e9d03a8e64a44999452d142799bb8c7aa4b4a"
+      }
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/hia-model-candidate-owner/original/original-src/trillionnium/target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "17fe652c3027f2a188099f13d96e9d03a8e64a44999452d142799bb8c7aa4b4a"
+      }
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/hia-model-candidate-owner/original/cargo-target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included"
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/m06-m09-original-oracles/m09-ordinary-sha2/target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "d0286014cc4714c76f5d3c6970922499b51dd844b0a68459848ef9cbd5553097"
+      }
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/hia-model-evaluation-freeze/original/original-src/trillionnium/target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "17fe652c3027f2a188099f13d96e9d03a8e64a44999452d142799bb8c7aa4b4a"
+      }
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/hia-model-evaluation-freeze/original/cargo-target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included"
+    },
+    {
+      "path": "ci-general-b-final-ubuntu-v6/qualification/hia-peer-lease-original/original-target",
+      "reason": "Cargo-generated intermediate cache; retained execution records, source snapshots and captured original-binaries outside this cache remain included",
+      "rustc_info": {
+        "bytes": 1074,
+        "sha256": "d0286014cc4714c76f5d3c6970922499b51dd844b0a68459848ef9cbd5553097"
+      }
+    }
+  ],
+  "original_execution_failures_preserved": true,
+  "python_bytecode_cache_omitted": true,
+  "schema": "trnm.ci-reference-retained-observation-scope.v1"
+}

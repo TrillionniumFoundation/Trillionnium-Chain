@@ -1,0 +1,2341 @@
+{
+  "actual_library_inputs": {
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/build/sha2-asm-5496e21e45cba969/out/libsha256.a": {
+      "bytes": 11036,
+      "sha256": "fffd7c8cf2b798a833d2be6647126dbc7dd6f901e000b57fd5d829e73bd7dd1b"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/build/sha2-asm-5496e21e45cba969/out/libsha512.a": {
+      "bytes": 16028,
+      "sha256": "7f5ba794061f48c76a4347ad9bf62b04ca06a635c55762c5e3affaa6713ddad6"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib": {
+      "bytes": 1605734,
+      "sha256": "0f4f45c5d21548c536e05181102dbddbec2a124d0914378e294b9ee560d4bf8e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libautocfg-374b6208e55aaac6.rlib": {
+      "bytes": 662612,
+      "sha256": "5dfbc38510a981cce558c26ca15c505c4e825173eef03c1c498f08f68f4af206"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libbitflags-7103a049596a7514.rlib": {
+      "bytes": 436578,
+      "sha256": "b6e32ec630b2dfa054f58f60d3bcb2427d6ab5aa7df8b3460eef061046c313a4"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libblock_buffer-64ce9fe680d284de.rlib": {
+      "bytes": 92908,
+      "sha256": "33d97bd124b78ef99b45ea738d8abde79b58bdf037a05ec1ba4931b1d70c3bf6"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libblock_buffer-a51d65522827928e.rlib": {
+      "bytes": 57716,
+      "sha256": "aec2af1695f365073379711da0add5487a722069d05a0dc5667c9a66f702a559"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcc-d2081db1f9729a6b.rlib": {
+      "bytes": 2787298,
+      "sha256": "4adcaa951905b91b01715acbee8eca21012339f298f6afe6ad8a7dc234db2c24"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcfg_if-595cd1fd9b5b1165.rlib": {
+      "bytes": 7126,
+      "sha256": "a0806d0cd23f75b4f72d46930ad4481d60553849b4aa79a4aa593ae82c2d11be"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcmov-e85548b64c7f9661.rlib": {
+      "bytes": 273810,
+      "sha256": "ccd15b9d36f2fcce311b41fbc441839557fd32834189d804bd2832b34f8d072f"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcpufeatures-1e28e54e372a8fe1.rlib": {
+      "bytes": 45712,
+      "sha256": "3661a39e29ec85e30dbade145af9a7ff2944b2f70fed4d218d06bd77d6dcc792"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcpufeatures-e124fef1b1d91f00.rlib": {
+      "bytes": 41088,
+      "sha256": "7bfda9f8030fd3edc10b53b05a543493d84ec60a36c43d41b20c00d3807f09fb"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcrypto_common-3dce03002813abfc.rlib": {
+      "bytes": 3815622,
+      "sha256": "6d871e7b5bec4f855f56e2688e00f304658e3f4d01eda0056f1a7a7284b0e27a"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcrypto_common-9d3784a8a7aec02f.rlib": {
+      "bytes": 35048,
+      "sha256": "ee07502d7bf238d9d30656e73a575a18dbb1d496084995dfbfc16366a8b4f7a7"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libctutils-84c33e04f1d65601.rlib": {
+      "bytes": 398746,
+      "sha256": "2b43382d77f844f4c31563b070924f3bfbee63b0111dc20bd8cd08daf67a6b5e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcurve25519_dalek-2a9d70ccc3f81c04.rlib": {
+      "bytes": 4331130,
+      "sha256": "ea622b588f052f88416710911cee326b86384b576e4e3d737a7d3ece79df11d6"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libcurve25519_dalek_derive-4493b637d20edfba.so": {
+      "bytes": 8018600,
+      "sha256": "771a3a757b26e18608e8f71bcdc73c0f8b1c1624c073dc978f8d73b02bc2cbb1"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libdigest-692de640041eed09.rlib": {
+      "bytes": 182926,
+      "sha256": "00224f489a57cd133e267780d26f1984f9bdb3a566a0d9c760079bbde1c04d41"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libdigest-703260779191e4e8.rlib": {
+      "bytes": 219918,
+      "sha256": "846b969deb885a09d02c63471b19f8d9f51659c9f4e949211d3cda15a10491ca"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libed25519-0481afb91b4bc2df.rlib": {
+      "bytes": 209252,
+      "sha256": "ed200658f68802f50c5c80806500d8da1f13a6dddf90818b21ced6ff8aca2597"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libed25519_dalek-6a167087b1b043eb.rlib": {
+      "bytes": 675960,
+      "sha256": "33beb81c78603e0254945935ec6aa9fd78bface311e5666f410cee8f0489d5df"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libfind_msvc_tools-c67de4483d55f240.rlib": {
+      "bytes": 313678,
+      "sha256": "5b5805fb3adf6dd7af81ba82bcc70e08341340534f1712d5f763d1858dec6fa8"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libforeign_types-a2bd76f48ebf9049.rlib": {
+      "bytes": 14628,
+      "sha256": "0715434efcc25f58c210e2e524ec0095c8a04a0d5ce21fa0d33aaa81b1e822bc"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libforeign_types_shared-4680065068a92ee0.rlib": {
+      "bytes": 7106,
+      "sha256": "052b04a9e8fa4d29cfb9f81e6c97420fac0f0e4567e38c6d5d8e77b2659dcd18"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libgeneric_array-069a0a1c486e4652.rlib": {
+      "bytes": 822188,
+      "sha256": "4dc5b2c5359b1b24037c772d2148c86f8d549657d360ed68843b5cfcc50e9c9b"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rlib": {
+      "bytes": 397170,
+      "sha256": "a0fc3ad1d60dc88de83be742e9cf82e6145b32504a34460415766762e6d98bc1"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libhybrid_array-369aaebf70233095.rlib": {
+      "bytes": 1848744,
+      "sha256": "50cefe309e9c65aa29be44b17a92daaa4c7462ceaa92556f99b72aa16adb5eaa"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libitoa-d62e748016f8bd79.rlib": {
+      "bytes": 201920,
+      "sha256": "5abf841536d16eac99404e7bed143000b105cecf69db7018f95fa7dd6a2d716a"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libkeccak-42cacb5189302fa7.rlib": {
+      "bytes": 68694,
+      "sha256": "807321b526af8084bdfcc4406f9543348b553748e979896f7d9911c276dd0bbe"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/liblibc-b1f611c28b7e9ae9.rlib": {
+      "bytes": 4038066,
+      "sha256": "8a61595380db95a8b5f3302e6ace35ef3e996384eff38c4b21defb6361e3fc7e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libmemchr-2d539f98a62b1a86.rlib": {
+      "bytes": 2580300,
+      "sha256": "90f18d3dd5483af9aecbf3d35e5ed4277abe445ecc36cc72ffdbd8951df44464"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libml_dsa-bb1d22e7c191d930.rlib": {
+      "bytes": 1166700,
+      "sha256": "9e5faab54f412dfc0c961c5f1c8526287cd45bb875d1ae3ee3216204513b9f53"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libmodule_lattice-6a6bbb954a272d59.rlib": {
+      "bytes": 199168,
+      "sha256": "3b62b0a9ef9f5c7c59319440dbf6ec7bf68f35bedf0038223cd6706dc80712c1"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libnum_traits-cacd8b1bc20088dd.rlib": {
+      "bytes": 1800102,
+      "sha256": "6268edf1d1ece4085b8ae573568c8735409fe03d4b64f036a8bc337812442fae"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libopenssl-2f1e5616b5d32a8f.rlib": {
+      "bytes": 12018552,
+      "sha256": "1624ca1cc6606bd6c73f7903af991bbc246a14cb69632934086fc6959b55af0e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libopenssl_macros-049fa96307f7b369.so": {
+      "bytes": 7575408,
+      "sha256": "da09af5b5ca976f5d73e33653e3de6ab64f2d72c879a11ed561f967a0470aec1"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libopenssl_sys-417e9a58319abc9a.rlib": {
+      "bytes": 20221402,
+      "sha256": "f53f7546ba00c37ebe3bc10a947df804a54a14ccec906a18e8577d2e6a1c7283"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libpkg_config-0a776c850d8d59e4.rlib": {
+      "bytes": 929996,
+      "sha256": "8848e270e672b865f8958c38b3b8a1a8c2b5be569ad46f16813288dce14058bf"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libproc_macro2-2d78e42288489a3b.rlib": {
+      "bytes": 1211584,
+      "sha256": "7fbee8cd9cf14b3a741acc7cd41d50b3666de7bc319fe9699448c53ff4ffdb0d"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libquote-18ed579c8635b8c4.rlib": {
+      "bytes": 491892,
+      "sha256": "dc7dfae628e7e6930ac481499550b584746c1f7d209fc03e9b60447693debf3a"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/librustc_version-357a8feac8491790.rlib": {
+      "bytes": 424882,
+      "sha256": "21eb60d2c9660559c56d2fc04c3c646579f2a425a753fa179194a7aea5e27f45"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsemver-123d4da949f89bf5.rlib": {
+      "bytes": 403438,
+      "sha256": "3008f6b419aefd2a51c0e9d321e608285c78a9753aab71db815e9795e23a292a"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde-9a8d1b937236b4c3.rlib": {
+      "bytes": 1150010,
+      "sha256": "96c7e7f3ca4f2a7f4100b512bb69a8fd48e99f2d0305235c45e9443767d22a8a"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_core-f8aaf1f9eab74305.rlib": {
+      "bytes": 5282162,
+      "sha256": "7f7cd1fa73e4056613e6d531434df7e09165fbd5afd14000f9e20e2c55bb8b24"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_derive-e8f8db02eb2ff987.so": {
+      "bytes": 8591552,
+      "sha256": "7307883dde7618654c4f9c51c3fc2a85abd16f8e6bb8f77a4458c8282cf98c22"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rlib": {
+      "bytes": 4454820,
+      "sha256": "b4627264b13ea6e9dfbc3b3bb069c8e6a8e60724268deafdd71ce68ce417942b"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsha2-265513c13f2a5037.rlib": {
+      "bytes": 2049556,
+      "sha256": "e54ecc42ecbd305e84a8b7e9cfe301a88a1f49952293df4c958e06cfb689cc0c"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsha2-fafdf068c84600ef.rlib": {
+      "bytes": 878176,
+      "sha256": "ad9cfe9a265596673da5df34832e4ede9295f47137779d880fe8dbbf9e9d1d8e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsha2_asm-43ecdc60feb97412.rlib": {
+      "bytes": 34132,
+      "sha256": "45616361dd15dd853707b61ef0490cdb3aa31aff5b3c14f06bcddaf2a114e98e"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libshake-f728c262fe0a14c7.rlib": {
+      "bytes": 31740,
+      "sha256": "2898316180c4f7fca9fdc349cf7b9a11e4bdbde9f1992b4fc5d0b31ee0b9f913"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libshlex-a7a282e15b9edeec.rlib": {
+      "bytes": 140056,
+      "sha256": "0ed1767e9eb222ca40f5df6bc972db8ab789348af69e459b224f2073a6078b87"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsignature-4257dfe00148b894.rlib": {
+      "bytes": 122192,
+      "sha256": "a00da7acb5153d721fbd6337948c66d41f9e5a19e41c84a259f5891415b948f6"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsponge_cursor-25fd3f456ebf7efd.rlib": {
+      "bytes": 54900,
+      "sha256": "e434cdff058a77ea3451e02dbc4a225b7b7e51cfbd8036a8a96423809eca9c42"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsubtle-3cdfed3f23d84bf7.rlib": {
+      "bytes": 129916,
+      "sha256": "909a7095de88a845d3a4760e28eae26158b2990e652a2130aa2da539582bd4a2"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsyn-0be3e529c12b2e9f.rlib": {
+      "bytes": 6109508,
+      "sha256": "4b8a5735506e1ae2b670aa69d330d9612d015bb107d48fb4751b9e40c0ba5648"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libsyn-ace3f7f942fc296e.rlib": {
+      "bytes": 8774492,
+      "sha256": "67cb90caf70fdfc74d8c646c8059fbeb8fdc77fd23ca09972a5c8587c8a79631"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libthiserror-640c6c535e074809.rlib": {
+      "bytes": 26964,
+      "sha256": "56dae2d22c41cf300a8cd4ddefddeec8fdb890799360fb7ff32a1cf90248ba97"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libthiserror_impl-6ad51fba017d321d.so": {
+      "bytes": 8538392,
+      "sha256": "c06eadb9bd75146a71b76a66ee69b6180544cfaced255ff3cca002eb0c880182"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_crypto_primitives-7a36d16c094de17b.rlib": {
+      "bytes": 28036578,
+      "sha256": "b12bfe1b5bb83dac6bd3a9e7557f886d7aeb6b73cd6135ac4aa197f95f1512b8"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_protocol-ee2da9c8262c9ea5.rlib": {
+      "bytes": 11649320,
+      "sha256": "e2079196c270d5006ef3c747b7b5a6d33249d940b0f41d832ca8c1fdcc6e8e38"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtypenum-9ff2fe8ae8246374.rlib": {
+      "bytes": 3663708,
+      "sha256": "24530190568f1d53e9d279c9c1818398e6b3d9760e57aa23ee97281f5c26cb44"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libunicode_ident-af7f0a76d4392b05.rlib": {
+      "bytes": 54516,
+      "sha256": "c085241924d95616379279e42bc37426a7dceafb524e9da18aa103008a2f9c3b"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libvcpkg-7bfcbd001e9a3e56.rlib": {
+      "bytes": 1348574,
+      "sha256": "f0aa9c2c648ddd8f4e14ee98579b6aed4c4b95a15fe63a8e22da87ca1265d8c2"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libversion_check-840764120b23b4cc.rlib": {
+      "bytes": 475544,
+      "sha256": "e5b9ba3e4180c0aceea8056b11646d1822e742b0e920287a453d433ab23ac186"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libzeroize-9917054cf4892abb.rlib": {
+      "bytes": 531606,
+      "sha256": "f6d61c459b68ae531586637a338edf66fda335ce8a6e222c647e9dc60113d4db"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libzmij-0e702112b516ef8a.rlib": {
+      "bytes": 652670,
+      "sha256": "874299174098e8ee4ec35affaae5b2ed5d5152863f4e97890ba77842d3746107"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/libtrnm_release_bundle.rlib": {
+      "bytes": 13651136,
+      "sha256": "d39562c3f0d5774271ae9b099503251efd9b20e021fd12587abe157f6c49a919"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.pfatltdB/install/lib/libcrypto.a": {
+      "bytes": 12442192,
+      "sha256": "4c4431d87dae4da47d72084388714316a0b28ed8d562886ae918f0327794eb5f"
+    },
+    "/home/qian-qi/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.pfatltdB/install/lib/libssl.a": {
+      "bytes": 2149026,
+      "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
+    }
+  },
+  "actual_rust_tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustdoc": {
+      "bytes": 13303096,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "sha256": "e5144902aed6cf94280eae3ad7708da5bdd3819b5281728af432d0e70231439c"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    }
+  },
+  "artifacts_after": "PASS",
+  "binaries": [
+    {
+      "binary": {
+        "bytes": 49878360,
+        "sha256": "651480ecf34575ebebbecb48a21244eac7221610cc7c5bc1a1a8353d72a4aac1"
+      },
+      "features": [
+        "default",
+        "pq-root-v3"
+      ],
+      "passed": 67,
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": true
+      },
+      "retained": "retained/00-trnm_release_bundle",
+      "roster": [
+        "content_v1::tests::complete_artifact_and_all_metadata_enter_the_strong_commitment",
+        "content_v1::tests::retained_file_reads_exact_bytes_and_refuses_partial_offset",
+        "content_v1::tests::short_long_wrong_locator_and_old_digest_wrapper_are_refused",
+        "pq_release::tests::activation_after_root_rotation_requires_current_manifest_quorum",
+        "pq_release::tests::activation_has_distinct_quorum_and_requires_current_published_manifest",
+        "pq_release::tests::activation_requires_live_current_generation_manifest",
+        "pq_release::tests::actual_mldsa_quorum_advances_only_verified_role",
+        "pq_release::tests::bootstrap_requires_out_of_band_pin_threshold_and_separate_keys",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_failed_or_missing_callback_never_retains_an_observation",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_public_accept_verification_and_one_checkpoint_advance",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_signature_failure_before_owner_time_failure",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_v0_content_and_exact_signed_message_binding",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_observation_is_bound_to_root_role_message_and_signature_bytes",
+        "pq_release::tests::bundle_quorum_tests::bundle_quorum_still_checks_current_owner_state_after_valid_signature",
+        "pq_release::tests::current_tests::current_activation_rechecks_publication_expiry_and_replacement",
+        "pq_release::tests::current_tests::current_bundle_check_requires_exact_role_content_and_independent_checkpoint",
+        "pq_release::tests::current_tests::current_check_after_rotation_and_recovery_requires_current_publisher_quorum",
+        "pq_release::tests::current_tests::current_check_rejects_replaced_content_and_rolled_back_owner_against_future_frontier",
+        "pq_release::tests::current_tests::current_check_uses_live_expiry_and_committed_clock_floor_without_mutating_it",
+        "pq_release::tests::duplicates_corruption_and_cross_role_signatures_never_count_as_quorum",
+        "pq_release::tests::existing_release_bundle_path_uses_real_pq_quorum_and_provenance_checks",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_binds_every_root_field_and_independent_pin",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_creates_independent_empty_state_and_fresh_time",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_keeps_historical_expiry_separate_from_current_use",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_never_reuses_a_quorum_or_signature_result",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_preserves_full_preparation_limits_and_error_order",
+        "pq_release::tests::initial_root_material_tests::initial_root_material_rotation_still_requires_both_quorums_and_retirement",
+        "pq_release::tests::live_event_quota_bounds_recovery_and_failed_updates_do_not_spend_it",
+        "pq_release::tests::old_content_requires_new_signed_rollback_and_versions_never_decrease",
+        "pq_release::tests::old_software_bundle_can_be_reapproved_after_root_rotation_only_by_current_quorum",
+        "pq_release::tests::quorum_preflight_tests::release_counts_lengths_and_bad_extra_signatures_still_fail_closed",
+        "pq_release::tests::quorum_preflight_tests::release_preflights_late_cache_pin_faults_before_invalid_first_signature",
+        "pq_release::tests::quorum_preflight_tests::release_preflights_late_duplicate_before_invalid_first_signature",
+        "pq_release::tests::quorum_preflight_tests::release_preflights_late_unknown_before_invalid_first_signature",
+        "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_counts_before_old_signature_math",
+        "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_duplicate_before_old_signature_math",
+        "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_unknown_before_old_signature_math",
+        "pq_release::tests::quorum_preflight_tests::rotation_still_verifies_every_extra_old_and_new_signature",
+        "pq_release::tests::quorum_preflight_tests::successful_release_rotation_and_recovery_preserve_complete_authority_state",
+        "pq_release::tests::recovery_requires_complete_ordered_history_and_bound_observation_times",
+        "pq_release::tests::recovery_retains_key_retirement_and_expired_root_cannot_authorize_content",
+        "pq_release::tests::retained_verifier_tests::retained_verifiers_recheck_each_actual_message_and_signature",
+        "pq_release::tests::retained_verifier_tests::retained_verifiers_recovery_rechecks_signatures_and_current_generation",
+        "pq_release::tests::retained_verifier_tests::retained_verifiers_require_current_role_membership_and_exact_spki",
+        "pq_release::tests::retained_verifier_tests::retained_verifiers_rotation_replaces_keys_only_after_both_quorums",
+        "pq_release::tests::retired_keys_cannot_be_reintroduced_even_with_valid_root_signatures",
+        "pq_release::tests::root_rotation_preserves_content_versions_and_refuses_skipped_generation",
+        "pq_release::tests::root_rotation_requires_old_and_new_quorums_not_candidate_self_authority",
+        "pq_release::tests::signed_message_binds_role_network_expiry_content_and_full_checkpoint",
+        "pq_release::tests::validated_root_tests::validated_root_keeps_public_encoding_and_owner_time_distinct",
+        "pq_release::tests::validated_root_tests::validated_root_rotation_keeps_clock_key_and_sequence_rejection_order",
+        "pq_release::tests::validated_root_tests::validated_root_rotation_retains_both_quorums_and_exact_checkpoint_message",
+        "pq_release::tests::validated_root_tests::validated_root_still_checks_all_keys_roles_and_original_error_precedence",
+        "root_recovery_v3::tests::native_v3_all_five_actions_require_real_fixed_dual_quorum",
+        "root_recovery_v3::tests::native_v3_bounded_intent_rejects_unbounded_material_before_hashing",
+        "root_recovery_v3::tests::native_v3_canonical_wire_rejects_aliases_truncation_and_unknown_action",
+        "root_recovery_v3::tests::native_v3_capacity_never_prunes_nonce_history",
+        "root_recovery_v3::tests::native_v3_current_intent_rechecks_rotation_revocation_and_expiry",
+        "root_recovery_v3::tests::native_v3_expired_recovery_keeps_both_current_quorums",
+        "root_recovery_v3::tests::native_v3_full_intent_scope_epoch_predecessor_and_time_are_bound",
+        "root_recovery_v3::tests::native_v3_nine_quorum_choices_share_semantic_operation",
+        "root_recovery_v3::tests::native_v3_nonce_and_revocations_survive_generation_change",
+        "root_recovery_v3::tests::native_v3_shared_budget_does_not_reset_between_old_and_successor",
+        "root_recovery_v3::tests::native_v3_successor_requires_every_separate_possession",
+        "root_recovery_v3::tests::native_v3_time_is_exclusive_unix_and_artifact_observations_are_exact",
+        "tests::exact_bundle_and_sbom_are_verified",
+        "tests::independent_build_comparison_uses_outputs_not_builder_identity"
+      ],
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_release_bundle",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/src/lib.rs",
+        "test": true
+      }
+    }
+  ],
+  "binary": {
+    "bytes": 35646496,
+    "sha256": "7fc0f463303cf2b479595a981997d9584a66ca64e091f7d3ebbb1ddadc84901a"
+  },
+  "cases": 8266,
+  "corpus": {
+    "bytes": 84243003,
+    "sha256": "67756e420507b47989c089b60d8639c3b09e116153b167fd4ee1c1e6f83d5a3a"
+  },
+  "doctests": 0,
+  "environment": {
+    "CARGO": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "CARGO_BUILD_JOBS": "8",
+    "CARGO_HOME": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target",
+    "OPENSSL_CONF": "/dev/null",
+    "OPENSSL_DIR": "/home/qian-qi/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.pfatltdB/install",
+    "OPENSSL_MODULES": "/home/qian-qi/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.pfatltdB/install/lib/ossl-modules",
+    "OPENSSL_STATIC": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TRNM_PQ_OPENSSL": "/home/qian-qi/trnm-hia-continuation-386149/provider/trnm-pq-provider-3.5.9.pfatltdB/install/bin/openssl",
+    "TRNM_PQ_OPENSSL_SHA256": "00b313b9f9d720f66c087e0a6d27c369cf542090f47d5d44c8cfc5d7fcade0d3",
+    "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
+  },
+  "environment_guard": {
+    "cargo_configuration": [],
+    "overrides": [],
+    "policy": "reject-unbound-rust-cargo-loader-v1"
+  },
+  "fault_injection": false,
+  "fresh_public_observer_compiled": true,
+  "full_original": "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/full-original",
+  "full_original_report": {
+    "bytes": 186805,
+    "sha256": "9387e8d42b0228d0389dd1174ff4b2e9781486e209d9bee6dddcce61c9cc893c"
+  },
+  "observations": {
+    "bytes": 7398258,
+    "sha256": "843bfd5b779d60d46e6bc4404d62869843d59b032a3f774ebba440d5fc4de88c"
+  },
+  "observer_source": {
+    "bytes": 10711,
+    "sha256": "a3d1fadb3a9a98dc7bd61dbfa88f57c0898a96a1bbb2f9ceb373f30340090aef"
+  },
+  "original_build_budget": {
+    "remaining_before_library_stage": 472.6724153680261,
+    "seconds": 480,
+    "stages": [
+      "original-build",
+      "original-library-build"
+    ]
+  },
+  "original_production_bytes_preserved": true,
+  "original_source": {
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    "PROJECT_BOUNDARY.json": {
+      "bytes": 2002,
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    "PROJECT_ID": {
+      "bytes": 19,
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    "config/pon/work-profile-v1.json": {
+      "bytes": 1596,
+      "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+    },
+    "config/portability-inventory-v1.json": {
+      "bytes": 30987,
+      "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/prepare_pq_provider.sh": {
+      "bytes": 8110,
+      "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "tests/fixtures/cpq1-content-v1/vectors.json": {
+      "bytes": 5079,
+      "sha256": "b295ac507b880840176e5dc836dbb1773c13f16f4c4a60c0c89a0c57905dda5e"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 341,
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1164,
+      "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/README.md": {
+      "bytes": 1384,
+      "sha256": "3cdc046026f6cb54a4f01d2e94b60b277f14337de86a81f8ee380cae8794d822"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_adversarial_cost.rs": {
+      "bytes": 3488,
+      "sha256": "0d091365566386c60d90cd69ef040aff0500bd396a7f94e70410b4aed72e9fd9"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_cost.rs": {
+      "bytes": 1722,
+      "sha256": "a6a7d58f5d3bbfabb63f4c0a9e9a14cc183f02d820b55999f376624180460cae"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_from_zero_filter_cost_v1.rs": {
+      "bytes": 15343,
+      "sha256": "78665546a09da49bc100da9357743781eae282379a6eae40f0e286d7cbbc8cde"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_maintenance_cost.rs": {
+      "bytes": 28108,
+      "sha256": "3310556fde267fdecbad1b2e8d0ff716a1ce536dbf755dee60a2124490bbf0c7"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_io.rs": {
+      "bytes": 5963,
+      "sha256": "1efb46c8d663829688a60084031186795ceaf4837e2167f417a27f159afc611d"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_locality_cost.rs": {
+      "bytes": 27944,
+      "sha256": "e697d084bd7ee9f3e847649044b311220756c26e63bdaae05686cb5f23336617"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_paired_io.rs": {
+      "bytes": 2806,
+      "sha256": "aed36ea1d2dc71b8b1f5c70af4781a937c00998dabb6d9848c049761411faaa4"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_prepared_cost.rs": {
+      "bytes": 3905,
+      "sha256": "9ac01ea460ec3e8c2280500c390faf918a93a73debc0a66ad55e0cd53c3519ab"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_producer_comparison.rs": {
+      "bytes": 17263,
+      "sha256": "c82c7a6c91cac154b4f229c8b318ca1778fd5d04eebc9de6dca23893cff49493"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_rejection_cost.rs": {
+      "bytes": 26180,
+      "sha256": "68582c646c39079cd0b85ed8317feb82ee5a9639775b8359b5c9410577ee6ec0"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_reused_cost.rs": {
+      "bytes": 26739,
+      "sha256": "9c361257f43d4a2dd1c37b5a5178b3dcdd28b0da41879410b282f14701e24aed"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_routed_int257_grouped.rs": {
+      "bytes": 41232,
+      "sha256": "1c29a290fffc5481b1980e19c13ef381e5caf9540af3787f227f2a145083d128"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_shared_material_v1.rs": {
+      "bytes": 50152,
+      "sha256": "313f7b83dfb36d3eb0b0061bc87001057d9cb05ce4dfea24b9e95b9350d3106c"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_tiled_io.rs": {
+      "bytes": 1527,
+      "sha256": "657ba21f36ca6b2efd229b1c0a019bbc59236a5c96e0b293d3d1a3d5fea5d1bb"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_native_winner_v2.rs": {
+      "bytes": 10535,
+      "sha256": "ee1a573012568b1f104d66f37ff08a083719d8745031c6904929899217e9d7d1"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_rank_batch_v5.rs": {
+      "bytes": 40837,
+      "sha256": "b4906b6782e7bbe28e80f0837bf638bd9ddbeed66926dcc15478ec529eaa2b03"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_zero_paired_lazy_v1.rs": {
+      "bytes": 18694,
+      "sha256": "758f2954bc572a45900c3e653438f6d763643e5c4acb1f0f0fbf84489ae8855e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_work.rs": {
+      "bytes": 2953,
+      "sha256": "af443df76b65018d287874d22866ce873e283a3ca3526d5be6f9508da5af517a"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_v1.rs": {
+      "bytes": 40448,
+      "sha256": "86cce1ac568a4542f37922ac88887f1e9a0c8071d233cd4be1fc0da19cf4364e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_verifier_v1.rs": {
+      "bytes": 17650,
+      "sha256": "e27598a342e73e100d9f801b9e040db45c46dd4f92bd900f73245ef270f076b8"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_io.rs": {
+      "bytes": 1495,
+      "sha256": "2377bbb748a67fb238c2d113799adce472e905465b5ac46372597ff7ab4dd0b3"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_io.rs": {
+      "bytes": 5395,
+      "sha256": "344f09d0a7112ac4c507d262b9b11391b892df74c24c06b67253b3272fa185cf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_locality_cost.rs": {
+      "bytes": 26758,
+      "sha256": "d3f620c89c05b20a845d0df0207af349efbb637d7e3fc40d3f0a0a69718017ae"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pq_message_oracle.rs": {
+      "bytes": 3938,
+      "sha256": "da7ff070555cb88c7ee88cc3b764611097c79db26a0c00960d9d8e7779b78227"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pq_parameter_bench.rs": {
+      "bytes": 18697,
+      "sha256": "8567e6a09d03fb7b63d73dedc1b0ae8bd77f25790af19a6c9d670974494336fb"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pq_profile_bench.rs": {
+      "bytes": 29053,
+      "sha256": "a4741b0179e52388dd4daeee30eaf82a1ef18b41a330b4806ab66102932a6a5a"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/pq_root_v3_cost_observation.rs": {
+      "bytes": 21222,
+      "sha256": "2af82ca049a155882b8577c32f45d7867ad24adf04dd0d42b8d960d58ecbb1fb"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/examples/support/w1_material.rs": {
+      "bytes": 7114,
+      "sha256": "ca6196f9067ea3ac86a2d743c13de9c9cac0715e4ae652654cdd6592a6d0cf9a"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/lib.rs": {
+      "bytes": 12112,
+      "sha256": "83fe52804bfbc593e2768c3a88764b532539deb8c9e866ee7305286491e16115"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/owned_ed25519.rs": {
+      "bytes": 2171,
+      "sha256": "cb2b365c7f9428cc0adca1deb38e3e627859fab3a8b45816d77370546fb2645d"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_grouped_fresh_seal_v0.rs": {
+      "bytes": 17866,
+      "sha256": "7763bd52066366b0f30c9b4bc314ae713fbcf9063abd651c48c5c495cdfcad29"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_routed_int257_grouped.rs": {
+      "bytes": 48908,
+      "sha256": "e9416457ee3df24cf5446ebffde6d7748a8eeff8f0f46e77b6ad9555e0ef6b0a"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
+      "bytes": 109952,
+      "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts.rs": {
+      "bytes": 13186,
+      "sha256": "b6f453410f588391b8a05427299f7e7c3b10d1972d2057620146cde5ca28fbb9"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/churn_controls.rs": {
+      "bytes": 5124,
+      "sha256": "d8e2d55c858925a749c97ea39d1c8935ef7767ae01436189d0e2fb587076e8c5"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/controls.rs": {
+      "bytes": 23186,
+      "sha256": "1e53a6aa598d0fcb23866253f5c89add025cdd0654d6e82570a761a2d253f7a5"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/full_limb_controls.rs": {
+      "bytes": 9812,
+      "sha256": "b418bcbac9261335b0296f46fed8644f2cdc11d3df368bee9b39f7909a357905"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/tests.rs": {
+      "bytes": 4167,
+      "sha256": "f93b72aa1b5dec2b991de6586214f274a7797f8a347d0444125101f0e52cee2f"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs": {
+      "bytes": 3747,
+      "sha256": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_one_zero.rs": {
+      "bytes": 16879,
+      "sha256": "214552a72056e7b0a87e90f0e094cb2668a54de18bcf82e3eddc1896ab0b0031"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero.rs": {
+      "bytes": 10436,
+      "sha256": "be1b375808d0923e3f938f1c4d23475a16bfe43bf665cb464d79d1dc9ef85f8f"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero_paired.rs": {
+      "bytes": 34628,
+      "sha256": "cb3d908e1a88e599d6f17b7678271cf9e93fe8b8dc973be30ff031abcc140b96"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts.rs": {
+      "bytes": 8795,
+      "sha256": "d3e10fd0b3f2ab50fbf95778bd38353a1c9da38f44cf6f558d309661f47606a2"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts/tests.rs": {
+      "bytes": 21981,
+      "sha256": "010410761dc0a71e03f32f43e82b09f808ee69cab860f5a708081ae661f6396e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/integer_paired.rs": {
+      "bytes": 5033,
+      "sha256": "fae34d70af6ac6fc61fb0e2e6f022df1548a333aaacd91eb83597e0174f41101"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt.rs": {
+      "bytes": 40347,
+      "sha256": "bc4c29d40d5d80ea13167e8d1c8294a110875742e419ce040bfd3e9dc553de71"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt/low_rank.rs": {
+      "bytes": 13599,
+      "sha256": "b167b51b07a6fbf186a1485c1f742de3df1007cb9794c364c7421d77e0afacb4"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/low_rank_prefix.rs": {
+      "bytes": 13950,
+      "sha256": "83007c8d1395ba38328f4546cb88da89786c7aa5e1048f76a7568787d28732c5"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_limb.rs": {
+      "bytes": 20390,
+      "sha256": "4dcb3b9280005cd022cb99c30752525406463d963419608b1532a7092198891d"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_periodic.rs": {
+      "bytes": 12611,
+      "sha256": "5fd27cac9ddad5c87a4623f25d2a97f488d16d8542d9402f59f621db33dfb9ac"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_prefix.rs": {
+      "bytes": 26429,
+      "sha256": "a88ab5bccbc7085fd0c4823e574a6dfe48b18c9d5d70493b817b97cf0a106899"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/paired_product.rs": {
+      "bytes": 15194,
+      "sha256": "3facd5578e8f57b88722e2c3c9c7a19b3d6c3427f9dad22648a13254656a9bab"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache.rs": {
+      "bytes": 30988,
+      "sha256": "2fecf9fc65b9d3557f1cd92e7da3132ddd66e1d014c6d6b6497f35bfc1e06022"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache_tests.rs": {
+      "bytes": 20358,
+      "sha256": "368a78996346f5e5005ba64da42cd85a4f906c25e2ae1bdc45f5e79d2b111a2e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/statement_boundaries.rs": {
+      "bytes": 5504,
+      "sha256": "4e03678b595de74ec6556c6b1db8c1ea2230dd0660d7c7a97a910c142bd1a496"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/structured.rs": {
+      "bytes": 22800,
+      "sha256": "a0535365dc141d15d6e22242352f554d5ada6d31a02cd627f2eb92135704556c"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts.rs": {
+      "bytes": 9625,
+      "sha256": "3c5dd05a1f7fd2cd90f92f310b7e708963895dd0965946e0006fa2dd2d5d3870"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts/tests.rs": {
+      "bytes": 15147,
+      "sha256": "69a7a12a240f4a71983a815b00c34058dca938f4392ff918a8b84d638c61b97f"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tests.rs": {
+      "bytes": 8563,
+      "sha256": "3b28edf202a2b7c7b42b12f2e07884d5e25593036fc74d2372900e294b73ee4c"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tuf.rs": {
+      "bytes": 7158,
+      "sha256": "f94910f4eefc7be98c0741a48140d59d3a638f4613fdc1e7d0f6f5137c3fca73"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs": {
+      "bytes": 19075,
+      "sha256": "2f775934937dc0997579ca43132c3a2aee262103ec66ca4a4be08d3b8f4f93f4"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth.rs": {
+      "bytes": 3525,
+      "sha256": "5d7cb197c4296777ac00708b6b260cf2ee27aac17b778b43bbd71b9009b708d9"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/profile_boundary_tests.rs": {
+      "bytes": 5018,
+      "sha256": "0a5a6950d30d998ea3f89e8698d3aae64dd1c0126fc5435a57c9ee57942f5dd5"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/tests.rs": {
+      "bytes": 4729,
+      "sha256": "b96ec0d04833d8c69faeb958a6ddb4c0b7881bfae92035d3ba739f095d8b7ac7"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs": {
+      "bytes": 11609,
+      "sha256": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs": {
+      "bytes": 23689,
+      "sha256": "59fd7fb334161fd869237cfe35765747a6b9f675f070e3e617a24d11de2fe2c7"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3/tests.rs": {
+      "bytes": 17768,
+      "sha256": "ddc79df2879c9ab011cbec1e6d3ad3945e5236dda69bee4f8b41a5343abb87f9"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task.rs": {
+      "bytes": 8198,
+      "sha256": "d2e08fc8bbd5527a67467ef39bdb7fc80dc17443242e240f3704d1d2f12b4c86"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/lifecycle_v2.rs": {
+      "bytes": 4044,
+      "sha256": "00e0c3ec2a9e51add5393a9b4ce6e6eb58de9d709fb63cd61d2a6b1681ef0a3e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v4.rs": {
+      "bytes": 6831,
+      "sha256": "e4162c548d62787437564e19a9dbfbf1df8af310b40464db52942742cdfec2a0"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v5.rs": {
+      "bytes": 8938,
+      "sha256": "9a78f1a2e4c3343e2c4885a95d9ab99eb1c25394f56fc9589cddf0fd9ebc936f"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/ed25519_rfc8032.rs": {
+      "bytes": 1764,
+      "sha256": "f59f0291ebce4672f85b8cb3219f77e61aa0186be29038c51dd621bb0165ac94"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/pq/tuf_tap21_mldsa65_v1.json": {
+      "bytes": 18941,
+      "sha256": "d56d1c460e0372e262fe4d0cfc4b255b9dc325eda93e512638bedbd3e18deef2"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/LICENSE": {
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/PROVENANCE.md": {
+      "bytes": 930,
+      "sha256": "08a767d23d13b73702d1df8dbc4692f2b35864de3f0cf31cd031d2e9595d87ad"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/wycheproof/mldsa_65_verify_test.json": {
+      "bytes": 1664284,
+      "sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/differential.py": {
+      "bytes": 8483,
+      "sha256": "c291315fca62f5149b99eec2dda8580d07bc2b3d9b9c65eab4bd890f11eb229e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/mldsa_native_differential.py": {
+      "bytes": 13166,
+      "sha256": "222395c704bc8b63ef47e196c1fc9e99b8735b51532307504777a92fb3217218"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/mldsa_native_oracle.c": {
+      "bytes": 3330,
+      "sha256": "2c8639b02cebb49e9eea8a079080b33913b808c10176784d07fbc75afb7233a6"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/test_mldsa_native_source.py": {
+      "bytes": 7074,
+      "sha256": "e68630ca453cb4edf96f7116904dad963efa3172c6a839fa7aafdb0811910813"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/test_tuf_sdk_source.py": {
+      "bytes": 2807,
+      "sha256": "fb4c5138114e735a98c09db2f7c62595b30c6d72c01f9203250cbafc4f0a17d4"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/tuf_sdk_differential.py": {
+      "bytes": 14735,
+      "sha256": "6d721cacaabe5fbbdc4608293247c6660fbcc573b1d307ffb77636b3c3cbf0ba"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs": {
+      "bytes": 7088,
+      "sha256": "ec5635368af81c3982298d45071efbf57e74963ff3fc66a09a55c9c84d4492c3"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs": {
+      "bytes": 15400,
+      "sha256": "3826964229379674be933f963b0860332ee19fc545143cdc40c4e92393b1fac7"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/qualified_task_lifecycle_v2.rs": {
+      "bytes": 7624,
+      "sha256": "da2d906d90f5f1a7ed80eff3368305a7275c52bcd80a6a9a4cbfd507901a2a2f"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/qualified_work_task.rs": {
+      "bytes": 9762,
+      "sha256": "8ad9579c1b96f319c46bd63acc4d1838e5b39609474bb8e1ecdc14192efc74bd"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs": {
+      "bytes": 6132,
+      "sha256": "ca4fcb7198dfcadf5ed0fa609594f7cb1e6104aeafe428fee57bfba169857052"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21_fixture.py": {
+      "bytes": 5185,
+      "sha256": "613dd8caf07fce84c6cda3ab05d39336e78281bf415b49bc1d061f777e57a9e7"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 157,
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 2458,
+      "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/w1_from_zero.rs": {
+      "bytes": 1035,
+      "sha256": "65a20cbd8ffdf5e4873b5c97768988dacc01369a0b584abd416c368709246b6a"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-protocol/README.md": {
+      "bytes": 915,
+      "sha256": "743dd4c144287cd74dc91df613c829df11854cda988fd37642f27f43db45829d"
+    },
+    "trillionnium/crates/trnm-protocol/examples/pon_wire.rs": {
+      "bytes": 1279,
+      "sha256": "2452de24afff42aaa72ac9a148d39bb0fe16e70f0547f33a3fae2ab8274260ad"
+    },
+    "trillionnium/crates/trnm-protocol/src/content_commitment.rs": {
+      "bytes": 9650,
+      "sha256": "1e85bb848addea4287ae4f8d5f26dcc1aece9919106dfd73c531ba0b96eeb5e1"
+    },
+    "trillionnium/crates/trnm-protocol/src/content_commitment/tests.rs": {
+      "bytes": 8022,
+      "sha256": "8ed765a896ea89891c921b216f4a5dd7c3ee89b8f4eb1a5b6b9e1d7e5eec5fe6"
+    },
+    "trillionnium/crates/trnm-protocol/src/crypto_profile.rs": {
+      "bytes": 41595,
+      "sha256": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a"
+    },
+    "trillionnium/crates/trnm-protocol/src/crypto_profile/tests.rs": {
+      "bytes": 59988,
+      "sha256": "600bb311882e1094c55826040b7d215f2f7b680bfcedab10678cdcb409a2ba27"
+    },
+    "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs": {
+      "bytes": 14038,
+      "sha256": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1"
+    },
+    "trillionnium/crates/trnm-protocol/src/integer_evolution_v3.rs": {
+      "bytes": 5249,
+      "sha256": "b16311bcbff7af586641931e1980e6886df6543fc6700251c3b44ec8a9adc305"
+    },
+    "trillionnium/crates/trnm-protocol/src/integer_factor_v2.rs": {
+      "bytes": 3284,
+      "sha256": "2300d2683378211e4e6d9e1720a6869eb2f1d30d35666f810cb6876613dccc38"
+    },
+    "trillionnium/crates/trnm-protocol/src/lib.rs": {
+      "bytes": 17379,
+      "sha256": "0ed69ce0a7e4868186038042708eb134633f7707c08e939e9eb6ff5b5c7ca844"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_growth.rs": {
+      "bytes": 3760,
+      "sha256": "37b8c818e6dd7341b25cd3c1e66a8b5fe0aecca2c60201272a9a2551db147d5f"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_state.rs": {
+      "bytes": 19189,
+      "sha256": "96af0abf3ced5c462c16c1daceb657cc86eb8bf9e4e48b6af4cd666926dfa9bb"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_state_bulk_tests.rs": {
+      "bytes": 12129,
+      "sha256": "c3e16e156883125f5b7e6f601a5bd8abff7ba7139457220d1cde5299ce800f89"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": {
+      "bytes": 32654,
+      "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs": {
+      "bytes": 21244,
+      "sha256": "8b18f12347a32c4ad55dae7c8fd7400144e0505fdd26ee7407362beafee7f0bb"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic/tests.rs": {
+      "bytes": 30536,
+      "sha256": "04d70da9048f5e85a6b580ccfdcf9bcd26576af802084af53bc37f70de71c647"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_legacy_profile.rs": {
+      "bytes": 1856,
+      "sha256": "5ba12e5b3bedcfcb2e495ef255ac4c4d457d27cbd9e6f90f8f839dda445fea75"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2.rs": {
+      "bytes": 26325,
+      "sha256": "025f9a45830d97583a454241b61a73ca6fee41fdadeafc771ca60a0169a0530f"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2/tests.rs": {
+      "bytes": 9944,
+      "sha256": "29c450985b2151b22a67e4863ea042cfdccc87bc4aba7646e43d1a5bb19aefdb"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_transaction.rs": {
+      "bytes": 6151,
+      "sha256": "1e5bb25a4d538374bd68b7409c32b7d6aa8e675e3ea172f9a708f36bd6e1c3e3"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task.rs": {
+      "bytes": 11950,
+      "sha256": "429d696b9d8438efc8e17733555a4f4913e6d19a96c86b2af411a85ab863ffc5"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v2.rs": {
+      "bytes": 10733,
+      "sha256": "a1ea641665dc38f8e4dc88d4d2c86358f0b8daa64ee56984e8ba36cd93cf5bd8"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v3.rs": {
+      "bytes": 1792,
+      "sha256": "312a344ce187b3e942b29e0675915600c85c4f8db72b25ae04e8dc5ae1188069"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v4.rs": {
+      "bytes": 459,
+      "sha256": "e84890971bb6416e56913fdac1c735a8437e0e67770e1076530cdf5e7f2b41b8"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v4.rs": {
+      "bytes": 12866,
+      "sha256": "aeb3429701913abe20cdead6a33b022548214a1796a48f40fdb85a953a903719"
+    },
+    "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v5.rs": {
+      "bytes": 13706,
+      "sha256": "002de1ce7bcfafa1c6d3dc540666311e8c8a2a973374f5c0f6a096c34ae643b4"
+    },
+    "trillionnium/crates/trnm-protocol/src/sha2_backend_tests.rs": {
+      "bytes": 2844,
+      "sha256": "b55c61c1be3be33e1ffa8d865416a0ac61e2270a41e953fbc51d48390d485379"
+    },
+    "trillionnium/crates/trnm-protocol/tests/fixtures/pq_transfer/public.der": {
+      "bytes": 1974,
+      "sha256": "0fb9557e08a03348d149977dcd9182af2981168a122107ea6a7e136c75774d61"
+    },
+    "trillionnium/crates/trnm-protocol/tests/integer_evolution_v3.rs": {
+      "bytes": 3615,
+      "sha256": "4056f533271873d6b8a4d1ea5aefa99f10ea4a8bf2d7fd8df2aff2410878aecd"
+    },
+    "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v2.rs": {
+      "bytes": 7353,
+      "sha256": "c02f0dc67d6ae82e823729c224d945dbf228cd8eaeca877d7821520efb763873"
+    },
+    "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v3.rs": {
+      "bytes": 5051,
+      "sha256": "d1d0d0e3909768035d4f9770ab94407ad871931cdd44dcd10e16118cac579eb6"
+    },
+    "trillionnium/crates/trnm-protocol/tests/qualified_work_task.rs": {
+      "bytes": 4606,
+      "sha256": "e6a79653acace6efc30ba289c0624fb3581f90d1267c4e8a427a44e2b41ea9f8"
+    },
+    "trillionnium/crates/trnm-protocol/tests/support/native_pq_accounts_fixture.rs": {
+      "bytes": 2236,
+      "sha256": "d460750af7794feb69d5563859938e79e9f4a2bb9991877ad560c280e351bee1"
+    },
+    "trillionnium/crates/trnm-protocol/tests/support/native_pq_fixture.rs": {
+      "bytes": 2531,
+      "sha256": "ec4b8732e4fa8dc151cad9679845213e3d47d7099d3feb4db885de1e5f55706d"
+    },
+    "trillionnium/crates/trnm-protocol/tests/support/native_pq_quota_fixture.rs": {
+      "bytes": 2496,
+      "sha256": "660d3efc76338a602240ed2e1062e5a9c91d370ecbc4a3a9039c076ed7f48b0f"
+    },
+    "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture.rs": {
+      "bytes": 6531,
+      "sha256": "f094d64efd1f64d01fc7362c54332f2cf14a284077513a779ac76c6b1739bcfa"
+    },
+    "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture_v5.rs": {
+      "bytes": 7659,
+      "sha256": "082efa18a67350bc7c5851a19f5c5ab1749ac35f94e8eb1f2254153add9dc707"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-release-bundle/README.md": {
+      "bytes": 541,
+      "sha256": "8446f6eec10c187aa1bc565437d5f73a16bd62da3846bd4458de38aed0e3e5ea"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/content_v1.rs": {
+      "bytes": 5453,
+      "sha256": "dd4755bab39ba4f60887f298b7616493c389c39e299aa1e05eb22d4573d0e3cc"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/content_v1/tests.rs": {
+      "bytes": 3992,
+      "sha256": "8661b99da563148371ef16f470ab6f112390755ebcf0fc09372e517fb3f100f1"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/lib.rs": {
+      "bytes": 21158,
+      "sha256": "e41410d1151ad6edf17cfa20cf2a592baf9fc23225b78d6596c838fa9445b5ce"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release.rs": {
+      "bytes": 32181,
+      "sha256": "eb17390e1d16fe7fa82c773c0ed81004374687469f6081a2ad5ce9bd7d87ac9b"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/bundle_quorum.rs": {
+      "bytes": 1732,
+      "sha256": "abfb3a53626e4f22c765490e4548474cdd5470ab6eeb5d536a6f4def18cb732f"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/bundle_quorum_tests.rs": {
+      "bytes": 7081,
+      "sha256": "5659681625a0a3700372e60cf976a7abc8c89c02fb4754cd94e99857861c63c8"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/current_tests.rs": {
+      "bytes": 7988,
+      "sha256": "fd42c630b92921e87e523466fc639c060ea27155734c8c8489b4f616203eaa1a"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/initial_root_material.rs": {
+      "bytes": 4281,
+      "sha256": "7f8db58272376287659bce0beb6386dd3070bc646190f11afffc70a8c8671c49"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/initial_root_material_tests.rs": {
+      "bytes": 12574,
+      "sha256": "2a3e912d54c4329b85e28c845d8214beb56cba5698ba959a6f4e8ea635082385"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/quorum_preflight_tests.rs": {
+      "bytes": 13012,
+      "sha256": "0791d81f9f0059ca5672d6c042dd9c9bb7d7f2b5403dafce35631bd0c3c1e34b"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/retained_verifier_tests.rs": {
+      "bytes": 8702,
+      "sha256": "98c02700b655abcadb3e27233bd288cc4c1d759999b3da6a51e90ce366b586e1"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/tests.rs": {
+      "bytes": 30314,
+      "sha256": "d07034b3a674a687135aa344e23ab8644dacefd9e1e587fbe76c07150ab0df6e"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/validated_root_tests.rs": {
+      "bytes": 4807,
+      "sha256": "260e8f0d2e659a3066b4c48346a9a1035ffbfae6a3f1b3061136005a54d0f04e"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/root_recovery_v3.rs": {
+      "bytes": 23998,
+      "sha256": "06caa4741b9289c20d4f7cfc7377ad16b64cb10f7ca98fc10fdd0424631b6438"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/root_recovery_v3_tests.rs": {
+      "bytes": 18409,
+      "sha256": "9b937bd40c87ef92b0c9ae03c9ec91c73d34307b0d44f6998c6369caddd2efa8"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 630,
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 594,
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 395,
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 254,
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 778,
+      "sha256": "05b11635ff95a711eb9280e25cb84dacd089be5eaa010ad1c1ab69098945c33e"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 208,
+      "sha256": "a95f3667a9d0db43221c535cd990ef2d237802c037e7b27154a2dfdc3f68cd32"
+    }
+  },
+  "package": {
+    "authors": [
+      "Trillionnium Contributors"
+    ],
+    "categories": [],
+    "default_run": null,
+    "dependencies": [
+      {
+        "features": [],
+        "kind": null,
+        "name": "openssl",
+        "optional": true,
+        "registry": null,
+        "rename": null,
+        "req": "=0.10.81",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "target": null,
+        "uses_default_features": true
+      },
+      {
+        "features": [],
+        "kind": null,
+        "name": "sha2",
+        "optional": false,
+        "registry": null,
+        "rename": null,
+        "req": "^0.10",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "target": null,
+        "uses_default_features": true
+      },
+      {
+        "features": [],
+        "kind": null,
+        "name": "trnm-crypto-primitives",
+        "optional": false,
+        "path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives",
+        "registry": null,
+        "rename": null,
+        "req": "=0.1.0",
+        "source": null,
+        "target": null,
+        "uses_default_features": true
+      },
+      {
+        "features": [],
+        "kind": null,
+        "name": "trnm-protocol",
+        "optional": false,
+        "path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol",
+        "registry": null,
+        "rename": null,
+        "req": "=0.1.0",
+        "source": null,
+        "target": null,
+        "uses_default_features": true
+      },
+      {
+        "features": [],
+        "kind": "dev",
+        "name": "zeroize",
+        "optional": false,
+        "registry": null,
+        "rename": null,
+        "req": "=1.9.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "target": null,
+        "uses_default_features": true
+      }
+    ],
+    "description": null,
+    "documentation": null,
+    "edition": "2021",
+    "features": {
+      "default": [],
+      "pq-root-v3": [
+        "trnm-crypto-primitives/pq-native-openssl",
+        "dep:openssl"
+      ]
+    },
+    "homepage": null,
+    "id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle#0.1.0",
+    "keywords": [],
+    "license": "MIT",
+    "license_file": null,
+    "links": null,
+    "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/Cargo.toml",
+    "metadata": {
+      "trnm": {
+        "consensus_authority": false,
+        "module": "M15",
+        "production_activation": false,
+        "profile": "portable-local-v2",
+        "role": "portable-component"
+      }
+    },
+    "name": "trnm-release-bundle",
+    "publish": [],
+    "readme": "README.md",
+    "repository": null,
+    "rust_version": null,
+    "source": null,
+    "targets": [
+      {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_release_bundle",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/src/lib.rs",
+        "test": true
+      }
+    ],
+    "version": "0.1.0"
+  },
+  "passed": 67,
+  "provider_environment": {
+    "bytes": 507,
+    "sha256": "7516530075cc8f20ae23fb34a998885dec289dc5cb34df6bb5b1ab5d252657c6"
+  },
+  "public_library_selection_stage": "original-library-build",
+  "release_test_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "repository": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+  "retained_library_inputs": {
+    "dependencies/libanyhow-e7c1d2086df2d66b.rlib": {
+      "bytes": 1605734,
+      "sha256": "0f4f45c5d21548c536e05181102dbddbec2a124d0914378e294b9ee560d4bf8e"
+    },
+    "dependencies/libautocfg-374b6208e55aaac6.rlib": {
+      "bytes": 662612,
+      "sha256": "5dfbc38510a981cce558c26ca15c505c4e825173eef03c1c498f08f68f4af206"
+    },
+    "dependencies/libbitflags-7103a049596a7514.rlib": {
+      "bytes": 436578,
+      "sha256": "b6e32ec630b2dfa054f58f60d3bcb2427d6ab5aa7df8b3460eef061046c313a4"
+    },
+    "dependencies/libblock_buffer-64ce9fe680d284de.rlib": {
+      "bytes": 92908,
+      "sha256": "33d97bd124b78ef99b45ea738d8abde79b58bdf037a05ec1ba4931b1d70c3bf6"
+    },
+    "dependencies/libblock_buffer-a51d65522827928e.rlib": {
+      "bytes": 57716,
+      "sha256": "aec2af1695f365073379711da0add5487a722069d05a0dc5667c9a66f702a559"
+    },
+    "dependencies/libcc-d2081db1f9729a6b.rlib": {
+      "bytes": 2787298,
+      "sha256": "4adcaa951905b91b01715acbee8eca21012339f298f6afe6ad8a7dc234db2c24"
+    },
+    "dependencies/libcfg_if-595cd1fd9b5b1165.rlib": {
+      "bytes": 7126,
+      "sha256": "a0806d0cd23f75b4f72d46930ad4481d60553849b4aa79a4aa593ae82c2d11be"
+    },
+    "dependencies/libcmov-e85548b64c7f9661.rlib": {
+      "bytes": 273810,
+      "sha256": "ccd15b9d36f2fcce311b41fbc441839557fd32834189d804bd2832b34f8d072f"
+    },
+    "dependencies/libcpufeatures-1e28e54e372a8fe1.rlib": {
+      "bytes": 45712,
+      "sha256": "3661a39e29ec85e30dbade145af9a7ff2944b2f70fed4d218d06bd77d6dcc792"
+    },
+    "dependencies/libcpufeatures-e124fef1b1d91f00.rlib": {
+      "bytes": 41088,
+      "sha256": "7bfda9f8030fd3edc10b53b05a543493d84ec60a36c43d41b20c00d3807f09fb"
+    },
+    "dependencies/libcrypto_common-3dce03002813abfc.rlib": {
+      "bytes": 3815622,
+      "sha256": "6d871e7b5bec4f855f56e2688e00f304658e3f4d01eda0056f1a7a7284b0e27a"
+    },
+    "dependencies/libcrypto_common-9d3784a8a7aec02f.rlib": {
+      "bytes": 35048,
+      "sha256": "ee07502d7bf238d9d30656e73a575a18dbb1d496084995dfbfc16366a8b4f7a7"
+    },
+    "dependencies/libctutils-84c33e04f1d65601.rlib": {
+      "bytes": 398746,
+      "sha256": "2b43382d77f844f4c31563b070924f3bfbee63b0111dc20bd8cd08daf67a6b5e"
+    },
+    "dependencies/libcurve25519_dalek-2a9d70ccc3f81c04.rlib": {
+      "bytes": 4331130,
+      "sha256": "ea622b588f052f88416710911cee326b86384b576e4e3d737a7d3ece79df11d6"
+    },
+    "dependencies/libcurve25519_dalek_derive-4493b637d20edfba.so": {
+      "bytes": 8018600,
+      "sha256": "771a3a757b26e18608e8f71bcdc73c0f8b1c1624c073dc978f8d73b02bc2cbb1"
+    },
+    "dependencies/libdigest-692de640041eed09.rlib": {
+      "bytes": 182926,
+      "sha256": "00224f489a57cd133e267780d26f1984f9bdb3a566a0d9c760079bbde1c04d41"
+    },
+    "dependencies/libdigest-703260779191e4e8.rlib": {
+      "bytes": 219918,
+      "sha256": "846b969deb885a09d02c63471b19f8d9f51659c9f4e949211d3cda15a10491ca"
+    },
+    "dependencies/libed25519-0481afb91b4bc2df.rlib": {
+      "bytes": 209252,
+      "sha256": "ed200658f68802f50c5c80806500d8da1f13a6dddf90818b21ced6ff8aca2597"
+    },
+    "dependencies/libed25519_dalek-6a167087b1b043eb.rlib": {
+      "bytes": 675960,
+      "sha256": "33beb81c78603e0254945935ec6aa9fd78bface311e5666f410cee8f0489d5df"
+    },
+    "dependencies/libfind_msvc_tools-c67de4483d55f240.rlib": {
+      "bytes": 313678,
+      "sha256": "5b5805fb3adf6dd7af81ba82bcc70e08341340534f1712d5f763d1858dec6fa8"
+    },
+    "dependencies/libforeign_types-a2bd76f48ebf9049.rlib": {
+      "bytes": 14628,
+      "sha256": "0715434efcc25f58c210e2e524ec0095c8a04a0d5ce21fa0d33aaa81b1e822bc"
+    },
+    "dependencies/libforeign_types_shared-4680065068a92ee0.rlib": {
+      "bytes": 7106,
+      "sha256": "052b04a9e8fa4d29cfb9f81e6c97420fac0f0e4567e38c6d5d8e77b2659dcd18"
+    },
+    "dependencies/libgeneric_array-069a0a1c486e4652.rlib": {
+      "bytes": 822188,
+      "sha256": "4dc5b2c5359b1b24037c772d2148c86f8d549657d360ed68843b5cfcc50e9c9b"
+    },
+    "dependencies/libhex-1558f6adc06e3fa8.rlib": {
+      "bytes": 397170,
+      "sha256": "a0fc3ad1d60dc88de83be742e9cf82e6145b32504a34460415766762e6d98bc1"
+    },
+    "dependencies/libhybrid_array-369aaebf70233095.rlib": {
+      "bytes": 1848744,
+      "sha256": "50cefe309e9c65aa29be44b17a92daaa4c7462ceaa92556f99b72aa16adb5eaa"
+    },
+    "dependencies/libitoa-d62e748016f8bd79.rlib": {
+      "bytes": 201920,
+      "sha256": "5abf841536d16eac99404e7bed143000b105cecf69db7018f95fa7dd6a2d716a"
+    },
+    "dependencies/libkeccak-42cacb5189302fa7.rlib": {
+      "bytes": 68694,
+      "sha256": "807321b526af8084bdfcc4406f9543348b553748e979896f7d9911c276dd0bbe"
+    },
+    "dependencies/liblibc-b1f611c28b7e9ae9.rlib": {
+      "bytes": 4038066,
+      "sha256": "8a61595380db95a8b5f3302e6ace35ef3e996384eff38c4b21defb6361e3fc7e"
+    },
+    "dependencies/libmemchr-2d539f98a62b1a86.rlib": {
+      "bytes": 2580300,
+      "sha256": "90f18d3dd5483af9aecbf3d35e5ed4277abe445ecc36cc72ffdbd8951df44464"
+    },
+    "dependencies/libml_dsa-bb1d22e7c191d930.rlib": {
+      "bytes": 1166700,
+      "sha256": "9e5faab54f412dfc0c961c5f1c8526287cd45bb875d1ae3ee3216204513b9f53"
+    },
+    "dependencies/libmodule_lattice-6a6bbb954a272d59.rlib": {
+      "bytes": 199168,
+      "sha256": "3b62b0a9ef9f5c7c59319440dbf6ec7bf68f35bedf0038223cd6706dc80712c1"
+    },
+    "dependencies/libnum_traits-cacd8b1bc20088dd.rlib": {
+      "bytes": 1800102,
+      "sha256": "6268edf1d1ece4085b8ae573568c8735409fe03d4b64f036a8bc337812442fae"
+    },
+    "dependencies/libopenssl-2f1e5616b5d32a8f.rlib": {
+      "bytes": 12018552,
+      "sha256": "1624ca1cc6606bd6c73f7903af991bbc246a14cb69632934086fc6959b55af0e"
+    },
+    "dependencies/libopenssl_macros-049fa96307f7b369.so": {
+      "bytes": 7575408,
+      "sha256": "da09af5b5ca976f5d73e33653e3de6ab64f2d72c879a11ed561f967a0470aec1"
+    },
+    "dependencies/libopenssl_sys-417e9a58319abc9a.rlib": {
+      "bytes": 20221402,
+      "sha256": "f53f7546ba00c37ebe3bc10a947df804a54a14ccec906a18e8577d2e6a1c7283"
+    },
+    "dependencies/libpkg_config-0a776c850d8d59e4.rlib": {
+      "bytes": 929996,
+      "sha256": "8848e270e672b865f8958c38b3b8a1a8c2b5be569ad46f16813288dce14058bf"
+    },
+    "dependencies/libproc_macro2-2d78e42288489a3b.rlib": {
+      "bytes": 1211584,
+      "sha256": "7fbee8cd9cf14b3a741acc7cd41d50b3666de7bc319fe9699448c53ff4ffdb0d"
+    },
+    "dependencies/libquote-18ed579c8635b8c4.rlib": {
+      "bytes": 491892,
+      "sha256": "dc7dfae628e7e6930ac481499550b584746c1f7d209fc03e9b60447693debf3a"
+    },
+    "dependencies/librustc_version-357a8feac8491790.rlib": {
+      "bytes": 424882,
+      "sha256": "21eb60d2c9660559c56d2fc04c3c646579f2a425a753fa179194a7aea5e27f45"
+    },
+    "dependencies/libsemver-123d4da949f89bf5.rlib": {
+      "bytes": 403438,
+      "sha256": "3008f6b419aefd2a51c0e9d321e608285c78a9753aab71db815e9795e23a292a"
+    },
+    "dependencies/libserde-9a8d1b937236b4c3.rlib": {
+      "bytes": 1150010,
+      "sha256": "96c7e7f3ca4f2a7f4100b512bb69a8fd48e99f2d0305235c45e9443767d22a8a"
+    },
+    "dependencies/libserde_core-f8aaf1f9eab74305.rlib": {
+      "bytes": 5282162,
+      "sha256": "7f7cd1fa73e4056613e6d531434df7e09165fbd5afd14000f9e20e2c55bb8b24"
+    },
+    "dependencies/libserde_derive-e8f8db02eb2ff987.so": {
+      "bytes": 8591552,
+      "sha256": "7307883dde7618654c4f9c51c3fc2a85abd16f8e6bb8f77a4458c8282cf98c22"
+    },
+    "dependencies/libserde_json-a91b3599af627e6f.rlib": {
+      "bytes": 4454820,
+      "sha256": "b4627264b13ea6e9dfbc3b3bb069c8e6a8e60724268deafdd71ce68ce417942b"
+    },
+    "dependencies/libsha2-265513c13f2a5037.rlib": {
+      "bytes": 2049556,
+      "sha256": "e54ecc42ecbd305e84a8b7e9cfe301a88a1f49952293df4c958e06cfb689cc0c"
+    },
+    "dependencies/libsha2-fafdf068c84600ef.rlib": {
+      "bytes": 878176,
+      "sha256": "ad9cfe9a265596673da5df34832e4ede9295f47137779d880fe8dbbf9e9d1d8e"
+    },
+    "dependencies/libsha2_asm-43ecdc60feb97412.rlib": {
+      "bytes": 34132,
+      "sha256": "45616361dd15dd853707b61ef0490cdb3aa31aff5b3c14f06bcddaf2a114e98e"
+    },
+    "dependencies/libshake-f728c262fe0a14c7.rlib": {
+      "bytes": 31740,
+      "sha256": "2898316180c4f7fca9fdc349cf7b9a11e4bdbde9f1992b4fc5d0b31ee0b9f913"
+    },
+    "dependencies/libshlex-a7a282e15b9edeec.rlib": {
+      "bytes": 140056,
+      "sha256": "0ed1767e9eb222ca40f5df6bc972db8ab789348af69e459b224f2073a6078b87"
+    },
+    "dependencies/libsignature-4257dfe00148b894.rlib": {
+      "bytes": 122192,
+      "sha256": "a00da7acb5153d721fbd6337948c66d41f9e5a19e41c84a259f5891415b948f6"
+    },
+    "dependencies/libsponge_cursor-25fd3f456ebf7efd.rlib": {
+      "bytes": 54900,
+      "sha256": "e434cdff058a77ea3451e02dbc4a225b7b7e51cfbd8036a8a96423809eca9c42"
+    },
+    "dependencies/libsubtle-3cdfed3f23d84bf7.rlib": {
+      "bytes": 129916,
+      "sha256": "909a7095de88a845d3a4760e28eae26158b2990e652a2130aa2da539582bd4a2"
+    },
+    "dependencies/libsyn-0be3e529c12b2e9f.rlib": {
+      "bytes": 6109508,
+      "sha256": "4b8a5735506e1ae2b670aa69d330d9612d015bb107d48fb4751b9e40c0ba5648"
+    },
+    "dependencies/libsyn-ace3f7f942fc296e.rlib": {
+      "bytes": 8774492,
+      "sha256": "67cb90caf70fdfc74d8c646c8059fbeb8fdc77fd23ca09972a5c8587c8a79631"
+    },
+    "dependencies/libthiserror-640c6c535e074809.rlib": {
+      "bytes": 26964,
+      "sha256": "56dae2d22c41cf300a8cd4ddefddeec8fdb890799360fb7ff32a1cf90248ba97"
+    },
+    "dependencies/libthiserror_impl-6ad51fba017d321d.so": {
+      "bytes": 8538392,
+      "sha256": "c06eadb9bd75146a71b76a66ee69b6180544cfaced255ff3cca002eb0c880182"
+    },
+    "dependencies/libtrnm_crypto_primitives-7a36d16c094de17b.rlib": {
+      "bytes": 28036578,
+      "sha256": "b12bfe1b5bb83dac6bd3a9e7557f886d7aeb6b73cd6135ac4aa197f95f1512b8"
+    },
+    "dependencies/libtrnm_protocol-ee2da9c8262c9ea5.rlib": {
+      "bytes": 11649320,
+      "sha256": "e2079196c270d5006ef3c747b7b5a6d33249d940b0f41d832ca8c1fdcc6e8e38"
+    },
+    "dependencies/libtrnm_release_bundle.rlib": {
+      "bytes": 13651136,
+      "sha256": "d39562c3f0d5774271ae9b099503251efd9b20e021fd12587abe157f6c49a919"
+    },
+    "dependencies/libtypenum-9ff2fe8ae8246374.rlib": {
+      "bytes": 3663708,
+      "sha256": "24530190568f1d53e9d279c9c1818398e6b3d9760e57aa23ee97281f5c26cb44"
+    },
+    "dependencies/libunicode_ident-af7f0a76d4392b05.rlib": {
+      "bytes": 54516,
+      "sha256": "c085241924d95616379279e42bc37426a7dceafb524e9da18aa103008a2f9c3b"
+    },
+    "dependencies/libvcpkg-7bfcbd001e9a3e56.rlib": {
+      "bytes": 1348574,
+      "sha256": "f0aa9c2c648ddd8f4e14ee98579b6aed4c4b95a15fe63a8e22da87ca1265d8c2"
+    },
+    "dependencies/libversion_check-840764120b23b4cc.rlib": {
+      "bytes": 475544,
+      "sha256": "e5b9ba3e4180c0aceea8056b11646d1822e742b0e920287a453d433ab23ac186"
+    },
+    "dependencies/libzeroize-9917054cf4892abb.rlib": {
+      "bytes": 531606,
+      "sha256": "f6d61c459b68ae531586637a338edf66fda335ce8a6e222c647e9dc60113d4db"
+    },
+    "dependencies/libzmij-0e702112b516ef8a.rlib": {
+      "bytes": 652670,
+      "sha256": "874299174098e8ee4ec35affaae5b2ed5d5152863f4e97890ba77842d3746107"
+    },
+    "native-dependencies/libcrypto.a": {
+      "bytes": 12442192,
+      "sha256": "4c4431d87dae4da47d72084388714316a0b28ed8d562886ae918f0327794eb5f"
+    },
+    "native-dependencies/libsha256.a": {
+      "bytes": 11036,
+      "sha256": "fffd7c8cf2b798a833d2be6647126dbc7dd6f901e000b57fd5d829e73bd7dd1b"
+    },
+    "native-dependencies/libsha512.a": {
+      "bytes": 16028,
+      "sha256": "7f5ba794061f48c76a4347ad9bf62b04ca06a635c55762c5e3affaa6713ddad6"
+    },
+    "native-dependencies/libssl.a": {
+      "bytes": 2149026,
+      "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
+    }
+  },
+  "schema": "trnm.pq-release-rotation-original.v1",
+  "seconds": 125.70452155696694,
+  "selected_artifact_bindings": {
+    "hex": {
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "files": {
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rlib": {
+          "bytes": 397170,
+          "sha256": "a0fc3ad1d60dc88de83be742e9cf82e6145b32504a34460415766762e6d98bc1"
+        }
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "hex",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/src/lib.rs",
+        "test": true
+      }
+    },
+    "serde_json": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "files": {
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rlib": {
+          "bytes": 4454820,
+          "sha256": "b4627264b13ea6e9dfbc3b3bb069c8e6a8e60724268deafdd71ce68ce417942b"
+        }
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "serde_json",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_crypto_primitives": {
+      "features": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "files": {
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_crypto_primitives-7a36d16c094de17b.rlib": {
+          "bytes": 28036578,
+          "sha256": "b12bfe1b5bb83dac6bd3a9e7557f886d7aeb6b73cd6135ac4aa197f95f1512b8"
+        }
+      },
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_crypto_primitives",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_protocol": {
+      "features": [],
+      "files": {
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_protocol-ee2da9c8262c9ea5.rlib": {
+          "bytes": 11649320,
+          "sha256": "e2079196c270d5006ef3c747b7b5a6d33249d940b0f41d832ca8c1fdcc6e8e38"
+        }
+      },
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_protocol",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_release_bundle": {
+      "features": [
+        "default",
+        "pq-root-v3"
+      ],
+      "files": {
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/libtrnm_release_bundle.rlib": {
+          "bytes": 13651136,
+          "sha256": "d39562c3f0d5774271ae9b099503251efd9b20e021fd12587abe157f6c49a919"
+        }
+      },
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_release_bundle",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/src/lib.rs",
+        "test": true
+      }
+    }
+  },
+  "selected_artifacts": {
+    "hex": {
+      "executable": null,
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "filenames": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rlib",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libhex-1558f6adc06e3fa8.rmeta"
+      ],
+      "fresh": true,
+      "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/Cargo.toml",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "hex",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/src/lib.rs",
+        "test": true
+      }
+    },
+    "serde_json": {
+      "executable": null,
+      "features": [
+        "default",
+        "std"
+      ],
+      "filenames": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rlib",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libserde_json-a91b3599af627e6f.rmeta"
+      ],
+      "fresh": true,
+      "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/Cargo.toml",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "serde_json",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/cargo-public-cache-v1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_crypto_primitives": {
+      "executable": null,
+      "features": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "filenames": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_crypto_primitives-7a36d16c094de17b.rlib",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_crypto_primitives-7a36d16c094de17b.rmeta"
+      ],
+      "fresh": true,
+      "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_crypto_primitives",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_protocol": {
+      "executable": null,
+      "features": [],
+      "filenames": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_protocol-ee2da9c8262c9ea5.rlib",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_protocol-ee2da9c8262c9ea5.rmeta"
+      ],
+      "fresh": true,
+      "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol/Cargo.toml",
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_protocol",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-protocol/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_release_bundle": {
+      "executable": null,
+      "features": [
+        "default",
+        "pq-root-v3"
+      ],
+      "filenames": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/libtrnm_release_bundle.rlib",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/libtrnm_release_bundle-e4b1f92f508165c9.rmeta"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "package_id": "path+file:///home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_release_bundle",
+        "src_path": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium/crates/trnm-release-bundle/src/lib.rs",
+        "test": true
+      }
+    }
+  },
+  "source_after": "PASS",
+  "stages": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+      "exit_code": 0,
+      "name": "preflight",
+      "seconds": 0.03197849402204156,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 169,
+        "sha256": "e8df8696d82ebe35f91cf2e5de6ef4840081129fb871698f6c2d6d34a334ef8e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "rustc-version",
+      "seconds": 0.11369246896356344,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--format-version=1"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "metadata",
+      "seconds": 0.21398629498435184,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 929491,
+        "sha256": "1982d9f84cb6740b7e9bae289c2e55d8249cc391fbb1e30a1bdfb44e024f0a38"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--all-targets",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "original-build",
+      "seconds": 7.326085206004791,
+      "stderr": {
+        "bytes": 427,
+        "sha256": "4e4734bd5051c689b6bd59f1dedd0e0c9ecdb48bbfeae05fbb9ab96da66eaf04"
+      },
+      "stdout": {
+        "bytes": 81804,
+        "sha256": "0750fe6face1d89441d1b1a69cd8002d26b40f46ebf777f03065ad34b013c211"
+      },
+      "timed_out": false,
+      "timeout_seconds": 480
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--profile",
+        "test",
+        "--lib",
+        "--message-format=json-render-diagnostics"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "original-library-build",
+      "seconds": 0.5645076970104128,
+      "stderr": {
+        "bytes": 217,
+        "sha256": "7cff1bc091c30541e62b6fba60e6c998ba8d26c4345a2c402f0a7bcb42370db6"
+      },
+      "stdout": {
+        "bytes": 81802,
+        "sha256": "2a5afd3924f9b6fe97d30eae0877a3b50c6266ade53c181efb51c1d64894d931"
+      },
+      "timed_out": false,
+      "timeout_seconds": 472.6724153680261
+    },
+    {
+      "argv": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/trnm_release_bundle-1486307adc0eb434",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "list-00",
+      "seconds": 0.003749410971067846,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6937,
+        "sha256": "e1bf4152cc727fa580448b1e2046347a3cbd6dc79785fcf06d73bc8c5af7838f"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target/debug/deps/trnm_release_bundle-1486307adc0eb434",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "test-00",
+      "seconds": 55.74733586102957,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7455,
+        "sha256": "ff213e3d1fbf384b07adabfa1c2b4a21c9e025579df61fb4a15f4a4164c29c92"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--doc"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "doctests",
+      "seconds": 0.11426605301676318,
+      "stderr": {
+        "bytes": 106,
+        "sha256": "a3563c26d890cefab32ea661e42e0746728bdbb9f0615a63bfa0c5b029be4691"
+      },
+      "stdout": {
+        "bytes": 113,
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "original-clippy",
+      "seconds": 2.968205781013239,
+      "stderr": {
+        "bytes": 426,
+        "sha256": "bd49c3350e8d5416d0b5c8b7ca34dcee6905f3f58f84a9431f9e0779c5c4bb86"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/hia/platform/pq_release_rotation/rust_reference.rs"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "observer-format",
+      "seconds": 0.015647650987375528,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "debug-assertions=yes",
+        "-C",
+        "overflow-checks=yes",
+        "-C",
+        "debuginfo=2",
+        "--crate-name",
+        "trnm_release_rotation_observer",
+        "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/hia/platform/pq_release_rotation/rust_reference.rs",
+        "-L",
+        "dependency=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies",
+        "-L",
+        "native=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/native-dependencies",
+        "--extern",
+        "trnm_release_bundle=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libtrnm_release_bundle.rlib",
+        "--extern",
+        "serde_json=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libserde_json-a91b3599af627e6f.rlib",
+        "--extern",
+        "hex=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libhex-1558f6adc06e3fa8.rlib",
+        "-o",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/original-public"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "observer-compile",
+      "seconds": 0.7146182280266657,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+        "--edition=2021",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "debug-assertions=yes",
+        "-C",
+        "overflow-checks=yes",
+        "-C",
+        "debuginfo=2",
+        "--crate-name",
+        "trnm_release_rotation_observer",
+        "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/hia/platform/pq_release_rotation/rust_reference.rs",
+        "-L",
+        "dependency=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies",
+        "-L",
+        "native=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/native-dependencies",
+        "--extern",
+        "trnm_release_bundle=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libtrnm_release_bundle.rlib",
+        "--extern",
+        "serde_json=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libserde_json-a91b3599af627e6f.rlib",
+        "--extern",
+        "hex=/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/dependencies/libhex-1558f6adc06e3fa8.rlib",
+        "--emit=metadata",
+        "-o",
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/observer-clippy.rmeta"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1/trillionnium",
+      "exit_code": 0,
+      "name": "observer-clippy",
+      "seconds": 0.1139367229770869,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1/original-public/original-public"
+      ],
+      "cwd": "/home/qian-qi/trnm-hia-continuation-386149/rotation-source-v1",
+      "exit_code": 0,
+      "name": "observer-execute",
+      "seconds": 54.747737441037316,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 84243003,
+        "sha256": "67756e420507b47989c089b60d8639c3b09e116153b167fd4ee1c1e6f83d5a3a"
+      },
+      "stdout": {
+        "bytes": 7398258,
+        "sha256": "843bfd5b779d60d46e6bc4404d62869843d59b032a3f774ebba440d5fc4de88c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240
+    }
+  ],
+  "status": "PASS",
+  "target": "/home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-original-v1/target",
+  "whole_workspace_tests": false
+}

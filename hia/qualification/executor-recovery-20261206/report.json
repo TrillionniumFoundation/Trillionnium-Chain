@@ -1,0 +1,145 @@
+{
+  "schema": "trnm.hia.executor-recovery-observation.v1",
+  "recorded_at": "2026-12-06 16:01:20 UTC",
+  "last_verified_remote_commit": "82316b1ee3c8de3b58df355c39105aabadfb4920",
+  "event": "Executor transport disconnected and recovery returned a new executor key. Fresh read-only calls confirmed the previous workspace and /tmp directories were absent.",
+  "unpublished_artifacts_survived": false,
+  "historical_observations_only": [
+    {
+      "slice": "RootState Normal final registered graph",
+      "semantic_status": "PASS",
+      "required_physical_control_status": "FAIL",
+      "overall_status": "FAIL",
+      "commands": 1144,
+      "successful_normal_applies": 128,
+      "original_signatures": 512,
+      "full_state_bytes": 102769,
+      "elapsed_seconds": 276.520950097,
+      "source_after": "PASS",
+      "native_sha256": "3967997b27ea2593dbbbd2cca67bd1abe2d7bbb534df93b585a33a4f65962d9f",
+      "source_set_sha256": "068f05a374170a0ef16742104e6ef9816d41ae1dd9a575c19c67a39c887d91d7"
+    },
+    {
+      "slice": "RootState Revoke",
+      "semantic_status": "PASS",
+      "required_physical_control_status": "FAIL",
+      "overall_status": "FAIL",
+      "commands": 490,
+      "successful_revoke_applies": 4,
+      "successful_normal_applies": 3,
+      "original_signatures": 28,
+      "full_state_bytes": 10633,
+      "elapsed_seconds": 47.855,
+      "source_after": "PASS",
+      "native_sha256": "7ea24f1ddc9d8b2196331961243cd0c261ed7e06b25ef672db695e50b66d31c4"
+    },
+    {
+      "slice": "Private row stream",
+      "semantic_status": "PASS",
+      "required_physical_control_status": "FAIL",
+      "overall_status": "FAIL",
+      "semantic_controls": 8,
+      "original_cases": 22,
+      "native_wire_requests": 832,
+      "guarded_calls": 7,
+      "full_value_bytes": 16777216,
+      "full_sqlite_reads": 2,
+      "successor_reads": 1,
+      "elapsed_seconds": 60.01,
+      "source_after": "PASS",
+      "native_sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+    },
+    {
+      "slice": "Normal replay against Revoke image",
+      "status": "UNFINISHED",
+      "last_observed_matched": 250,
+      "successful_normal_applies_at_last_observation": 0
+    }
+  ],
+  "qualification_transfer": false,
+  "rule": "These are prior conversation observations, not retained raw evidence. Restored code requires fresh builds, tests and source binding. Mandatory physical controls remain required.",
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false,
+  "restoration_status": "CANDIDATE_SOURCE_RESTORED_FRESH_QUALIFICATION_REQUIRED",
+  "source_checkpoint_acceptance": "NONE",
+  "registration": {
+    "kernels": 442,
+    "native_foundations": 119,
+    "hia_sources": 773,
+    "original_packages": 26,
+    "retired_original_packages": 0,
+    "open_whole_chain_gates": 9
+  },
+  "fresh_environment_receipt_sha256": "9418f0a15ed8e1fff5399e603da0b20e45fcf50083c1b53b4b70f4164b12bc2e",
+  "fresh_source_builds": {
+    "root_normal_revoke": {
+      "status": "BUILD_PASS",
+      "receipt": "root-normal-revoke-build.json",
+      "executable": {
+        "bytes": 585391,
+        "sha256": "7ea24f1ddc9d8b2196331961243cd0c261ed7e06b25ef672db695e50b66d31c4"
+      },
+      "source_set_sha256": "6fe90eef590a165ae2b2d742742cad111aefd02e50e44d6062cf21d01e08a8e3"
+    },
+    "private_row_stream": {
+      "status": "BUILD_PASS",
+      "receipt": "row-stream-build.json",
+      "executable": {
+        "bytes": 405008,
+        "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+      },
+      "source_set_sha256": "8edafdb6fd2843f37e8f37b1fe5952feb7badca54602ff88b31b09f6b867b2ac"
+    }
+  },
+  "fresh_source_integrity": {
+    "status": "PASS",
+    "methods": 58,
+    "elapsed_seconds": 72.337,
+    "log": "source-negative.txt"
+  },
+  "retained_current_files": [
+    {
+      "path": "environment.json",
+      "bytes": 4843,
+      "sha256": "9418f0a15ed8e1fff5399e603da0b20e45fcf50083c1b53b4b70f4164b12bc2e"
+    },
+    {
+      "path": "bootstrap.json",
+      "bytes": 110580,
+      "sha256": "5a704a8329f4cb962830630e9ae575707404312b8b18cd394c8ff984f589ef9e"
+    },
+    {
+      "path": "root-normal-revoke-build.json",
+      "bytes": 15833,
+      "sha256": "7a8b55945cb8194491ce86373962518b83948e2fa043fdba3d783a7ee23ec326"
+    },
+    {
+      "path": "root-normal-revoke-owner.elf",
+      "bytes": 585391,
+      "sha256": "7ea24f1ddc9d8b2196331961243cd0c261ed7e06b25ef672db695e50b66d31c4"
+    },
+    {
+      "path": "row-stream-build.json",
+      "bytes": 15316,
+      "sha256": "f7f357723d32a2fbde62e68f384b9c0dac34e072a17c650f8526837315461e3f"
+    },
+    {
+      "path": "row-stream-owner.elf",
+      "bytes": 405008,
+      "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+    },
+    {
+      "path": "source-negative.txt",
+      "bytes": 6520,
+      "sha256": "1c7fc42774cacbe034156057ae57a8783590b790c32bdab6890eecf42679dc15"
+    },
+    {
+      "path": "repository-check.txt",
+      "bytes": 307,
+      "sha256": "e55b7011b2e2e5f1326a42562b52a6cb82cd08bc670a0a6ece63f78b712d9b6e"
+    }
+  ],
+  "fresh_business_runtime_qualification": "NOT_RUN",
+  "full_qualification_passed": false
+}

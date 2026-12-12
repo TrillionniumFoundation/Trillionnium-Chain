@@ -1,0 +1,137 @@
+{
+  "all_4470_sources_match_final_execution": true,
+  "markdown_targets": [
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/ci-parent-adoption.json",
+      "target": "ci-parent-adoption.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/final-execution.json",
+      "target": "final-execution.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/actual-controls.json",
+      "target": "actual-controls.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/actual-build-validation.json",
+      "target": "actual-build-validation.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/final-source-map.json.xz",
+      "target": "final-source-map.json.xz"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/actual-close-source-proof.json",
+      "target": "actual-close-source-proof.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/source-coverage-review.md",
+      "target": "source-coverage-review.md"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/source-coverage-summary.json",
+      "target": "source-coverage-summary.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/coverage-review-binding.json",
+      "target": "coverage-review-binding.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/initial-eleven-execution.json",
+      "target": "initial-eleven-execution.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/archive.json",
+      "target": "archive.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-00",
+      "target": "execution-evidence.tar.xz.part-00"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-01",
+      "target": "execution-evidence.tar.xz.part-01"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-02",
+      "target": "execution-evidence.tar.xz.part-02"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-03",
+      "target": "execution-evidence.tar.xz.part-03"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-evidence.tar.xz",
+      "target": "supplementary-evidence.tar.xz"
+    },
+    {
+      "document": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/raw-evidence-manifest.json.xz",
+      "target": "raw-evidence-manifest.json.xz"
+    },
+    {
+      "document": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "hia/qualification/snapshot-late-sqlite-required-20261210/README.md",
+      "target": "../../hia/qualification/snapshot-late-sqlite-required-20261210/README.md"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/sqlite/README.md",
+      "resolved": "hia/tests/snapshot_sqlite_close_return_contract.json",
+      "target": "../../../../tests/snapshot_sqlite_close_return_contract.json"
+    }
+  ],
+  "only_one_reviewed_plan_pin_changed": true,
+  "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "parent_ci_seven_byte_identical_to_adopted_commit": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 484988,
+      "sha256": "1a98116aea9a78a68db49692c81fd5f05ff078f7b12cccbfc5156ac42e294846"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "0a7d2012fbe936b402a17d4582e3d9a6f7afad20a45ced3eb468ebb3a9920b97"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1481872,
+      "sha256": "c74e130409a9d12e500fc4f849036e440eeb01e129a893a74c9f1e429a5d2a7a"
+    },
+    "hia/platform/execution_state/rust_oracle.py": {
+      "bytes": 59569,
+      "sha256": "946fd96bbc3e9fe22179aef60766804789fd84738784cbce73b9e6c6552ee634"
+    },
+    "hia/platform/model_state_owner/build.py": {
+      "bytes": 9811,
+      "sha256": "f501c3fcd26b7ec56f324ef9b77453fa360d21a835efc1d88d2ed61976208dbb"
+    },
+    "hia/tests/oracles/settings_original_sources.json": {
+      "bytes": 2876,
+      "sha256": "2b9904e167d83da29b379d8f16d9013db3e603216265f3b5907d9dac0a0178bf"
+    },
+    "hia/tools/qualify_settings_original.py": {
+      "bytes": 17549,
+      "sha256": "5868aa3de9851fd723a88303edd958811bd48704d47fa1b87211d11344efa295"
+    }
+  },
+  "production_activation": false,
+  "status": "PASS",
+  "strict_requirements_and_full_pass_rule_unchanged": true,
+  "whole_chain_native": false
+}

@@ -1,0 +1,81 @@
+{
+  "cause": "Exact retained diff context includes whitespace-only context lines; two already qualified generator source files retain their original terminal blank line.",
+  "correction": "The two new storage-metadata files preserve raw evidence bytes and allow only blank-at-eof for the exact two generator filenames. All other source whitespace checks remain enabled.",
+  "original_failed_files": {
+    "deleted-paths.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "explicit-ignored-evidence-paths.json": {
+      "bytes": 729,
+      "sha256": "addbf929c515c433845053e95cb4347c649ccddcb8b1fdaa4510e4c6d4f2d4a6"
+    },
+    "failure.json": {
+      "bytes": 699,
+      "sha256": "2b3d220c51f763190c3a01652f19a1060501e6a416143bd489b68dbf602da6cd"
+    },
+    "head-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "head-before.stdout.raw": {
+      "bytes": 41,
+      "sha256": "f9bbf1f6a308c9b471bfd02075e4aff8162fc20e91eae98e354167e4ba51ecc7"
+    },
+    "markdown-local-links.json": {
+      "bytes": 4401,
+      "sha256": "bc46bfd24814ce3fc77ad94d69ac1377b48963bf95278ad8abad565ecd9d9837"
+    },
+    "preflight.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight.stdout.raw": {
+      "bytes": 157,
+      "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+    },
+    "selected-paths.json": {
+      "bytes": 26787,
+      "sha256": "a8a2819321166a1bae0ac1f531077900ad8f6299c89b626b7155809a870f4f81"
+    },
+    "stage-explicit-evidence.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage-explicit-evidence.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged-whitespace.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged-whitespace.stdout.raw": {
+      "bytes": 1688,
+      "sha256": "36692a819c184b2d222ae33216d8082898940d6368b17e7f8d817e629987eca8"
+    },
+    "stages.json": {
+      "bytes": 28946,
+      "sha256": "e11b9c4f4b3e3857c687e2bd3520797c35779729f960bd3e2c7542826a62e3d9"
+    },
+    "status-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status-before.stdout.raw": {
+      "bytes": 25536,
+      "sha256": "98f2cbbac387fc278f3799e06b8de01112f31f533b7da6dcf5100ff08d8a4b88"
+    }
+  },
+  "phase": "staged whitespace check",
+  "qualified_runtime_source_changed": false,
+  "status": "FAIL"
+}

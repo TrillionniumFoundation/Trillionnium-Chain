@@ -1,0 +1,21 @@
+{
+  "name": "workspace-clippy",
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--workspace",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 68.4911254159997,
+  "log": "/tmp/trnm-third-batch-workspace-clippy-retry.log",
+  "environment_overrides": {
+    "CARGO_BUILD_JOBS": "1"
+  },
+  "retry_reason": "Earlier parallel rustc process was terminated by signal 9; identical source and gate scope"
+}

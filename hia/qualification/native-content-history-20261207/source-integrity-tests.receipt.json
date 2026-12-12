@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_native_support",
+    "hia.tests.test_component_partition",
+    "hia.tests.test_migration_inventory"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 62.512043836000885,
+  "log": "/tmp/trnm-third-batch-integrity.log",
+  "base_commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922"
+}

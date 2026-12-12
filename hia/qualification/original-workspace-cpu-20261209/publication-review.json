@@ -1,0 +1,80 @@
+{
+  "schema": "trnm.original-workspace-cpu.publication-review.v1",
+  "status": "PASS",
+  "candidate": "739213430675f0df8c2bfb221ecd5d7e2f1fe978",
+  "tree": "7a9de3304711a9beaba354df49d735609c4d3444",
+  "rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "workflow_path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+  "workflow_sha256": "e3f948ec0e2823debaa11c6f8c32064ba6de53ace262f3b55b44af5eb21a9325",
+  "archive": {
+    "bytes": 346517,
+    "sha256": "36ab6190b0fcdb6f95b4faaeb8f813d61deddd4f0e5e06346d273f89fa368efa",
+    "members": 474,
+    "manifest_files_verified": 472,
+    "unlisted_members": [
+      "README.md"
+    ]
+  },
+  "exact_workflow_bodies": [
+    {
+      "stage": "build",
+      "sha256": "75bdbbfbdad0e55cff004dd82811d53996214a4dbfebe6ff9515d7e505e96e3a",
+      "job": "original-workspace-state-and-exit",
+      "step": "Build the original complete workspace in the unchanged test profile"
+    },
+    {
+      "stage": "growth_scale",
+      "sha256": "d294fd76e7fe361f15dd627dcfdeb23136e454b9c6809585c51f3db80188cfed",
+      "job": "original-workspace-state-and-exit",
+      "step": "Observe fixed touched owners across actual account and history growth"
+    },
+    {
+      "stage": "m06_binary_after",
+      "sha256": "5e895a97adbd1fede6419f7c91c36ac3c0f8e9fa3a6ab936f7f0db4e6563a30c",
+      "job": "original-workspace-state-and-exit",
+      "step": "Recheck the same M06 test ELF after success or failure"
+    },
+    {
+      "stage": "native_tests",
+      "sha256": "86295abc37320fec31e38456bb735f5552451b93017f6915c13e48cb3ca82092",
+      "job": "original-workspace-state-and-exit",
+      "step": "Execute both original test-profile CPU selectors and reactor-exit controls"
+    },
+    {
+      "stage": "node_binary_after",
+      "sha256": "aed7bf05503d83e68c86f1b3c2dd50e2d8a6227578cbbd17c28871d06da49136",
+      "job": "original-workspace-state-and-exit",
+      "step": "Recheck the same test ELF after success or failure"
+    },
+    {
+      "stage": "semantic_controls",
+      "sha256": "8f4083a848e59aec1bb357fe5535283a83653e53ca3e8f3b2c606ae2935a872a",
+      "job": "original-workspace-state-and-exit",
+      "step": "Execute selected arithmetic canonical and reorg semantic controls"
+    },
+    {
+      "stage": "source",
+      "sha256": "16d0037fa6f0b1d7b0b6b34b6943651b80dbc127710bd9766bbb02f351800360",
+      "job": "original-workspace-state-and-exit",
+      "step": "Verify unchanged source and original project boundary"
+    },
+    {
+      "stage": "source_after",
+      "sha256": "534377964fd5662927e3e6a2ffe72dad7545a8933e12060a82c944609806c1d4",
+      "job": "original-workspace-state-and-exit",
+      "step": "Reverify exact source after every outcome"
+    }
+  ],
+  "stage_streams_verified": 22,
+  "durable_job": "1a25e1816a8-10ced-a2c",
+  "reviewer_first_attempt": {
+    "status": "FAIL",
+    "reason": "reviewer incorrectly selected hia-native-migration.yml rather than the specified CPU workflow; no execution or report mismatch in the correct workflow",
+    "provisional_failure_file": "publication-review-v1-failure.json",
+    "provisional_failure_label_incorrect": true
+  },
+  "full_workspace_runtime_suite": false,
+  "github_hosted_execution": false,
+  "prospective_merge_execution": false,
+  "native_executable_bytes_in_archive": false
+}

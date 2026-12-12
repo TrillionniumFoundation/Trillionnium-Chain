@@ -1,0 +1,58 @@
+{
+  "additional_row_rs_not_added_to_producer_fence": true,
+  "license_metadata_copied_at_sealing_only": {
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/LICENSE": {
+      "bytes": 1067,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/LICENSE",
+      "sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/LICENSE": {
+      "bytes": 1067,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/LICENSE",
+      "sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
+    }
+  },
+  "sources": {
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c": {
+      "bytes": 9582521,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml": {
+      "bytes": 7544,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml",
+      "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/cache.rs": {
+      "bytes": 10263,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/cache.rs",
+      "sha256": "aabbbd6f1cb4b1961d1df4e60545def916a2564183a9c6fdf51257713523cca0"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs": {
+      "bytes": 14565,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs",
+      "sha256": "dbe6cb6561ffcd7a35bd4210648cfdadc0e500829b46363bf34ddec311b99e42"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs": {
+      "bytes": 88111,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs",
+      "sha256": "9eaedb45cb295a96c31c5dfeb82542fba472d3438ed69fb8b88d1f7c18bd0001"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs": {
+      "bytes": 8551,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs",
+      "sha256": "3ef19352ae332c93d53f5a86043b4c64b91514826c1f440a5fcbc7b6ebea806e"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs": {
+      "bytes": 48677,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs",
+      "sha256": "d92783eb909ec4eae6deb8b5df240861e1785325024b6754310fcd6023b0bbb2"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs": {
+      "bytes": 27024,
+      "capture": "snapshot-late-sql-v10/actual-runtime-dependency-sources/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs",
+      "sha256": "090ba0b99f970ac5845a6bb7f41758ec7775720ac5ff1c9b71dfeb1a70ee278a"
+    }
+  },
+  "status": "EXACT_FINAL_PRODUCER_DEPENDENCY_SOURCE_BYTES_PRESERVED"
+}

@@ -1,0 +1,127 @@
+{
+  "archive": {
+    "bytes": 4084232,
+    "format": "Concatenate declared parts in order to reconstruct the XZ tar; concatenation was compared byte-for-byte before recording.",
+    "parts": [
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/bench-unicode-integration-20261204.tar.xz.part01",
+        "sha256": "996c624bece19e21a5cb6fedf9fc7e60f177943dae006176ea898595392ccabd"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/bench-unicode-integration-20261204.tar.xz.part02",
+        "sha256": "366aa4a2e48bcff0b10be4f13e33a250ca6bc45bbbe4f314846eca955fa6a32d"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/bench-unicode-integration-20261204.tar.xz.part03",
+        "sha256": "fac9a30c4226085863393cc68794a1b9094fc7d3288ecebf80762796efdcf5f1"
+      },
+      {
+        "bytes": 938504,
+        "path": "hia/qualification/bench-unicode-integration-20261204.tar.xz.part04",
+        "sha256": "d3625fa965903266d2645ee39129975657d9cc799f57027719efaa3240d07ee1"
+      }
+    ],
+    "scope": "Complete fresh CLI and renderer execution artifacts, original executable, raw output, source fences, build receipts, 420-call journal, independent readback, exact development runner, current logs and earlier CLI logs.",
+    "sha256": "c32eb4e384824c918d3c98ef2580557d46be63f9769340f3d42cc18af316e180"
+  },
+  "base_commit": "0b7d4c5d3ffb3d4284923b0e3a8b743eabc04d11",
+  "full_qualification_source_inputs": 3485,
+  "full_qualification_source_set_sha256": "9ac862248ff1b1400da52a72342f165d8b547b6a9a1da9848e4940ae6addcadf",
+  "old_stack_can_be_removed": false,
+  "preserved_limits": [
+    "127-byte full argv token",
+    "17 tokens",
+    "Empty environment",
+    "Nonterminal renderer",
+    "Existing reader-high-water-v1 compatibility fence",
+    "Existing ASCII enum diagnostics",
+    "No new file effects"
+  ],
+  "prior_observations": [
+    {
+      "kind": "retained raw unittest logs",
+      "scope": "The first CLI run failed the unchanged 30-second git archive gate while missing partial-clone objects were fetched. Exact original objects were materialized and a later four-method CLI run passed in 22.266 seconds."
+    },
+    {
+      "kind": "tool transcript only; no original log file was saved",
+      "scope": "The independent renderer first rejected duplicate SSA names. After the names were corrected, an erroneous REFUSED expectation caused 260 assertion failures; the test was corrected to the actual existing ABI 0xFFFFFFFE. Four methods then passed in 1.604 seconds. These observations are not substituted for the new retained eight-method execution."
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm.hia.bench-unicode-integration-development.v1",
+  "scope": "Original Unicode invalid unsigned-number diagnostics within the admitted empty-environment, nonterminal Bench CLI; complete UTF-8/control validation before output publication.",
+  "source_inputs": {
+    "hia/components.json": "9bfec2e490bf440e80939dd2e472b2829732f220a52ff30066505a263efe4060",
+    "hia/src/bench/README.md": "7e9aa41ef9c18b2a0001a075ec553a769dcac241b2f2a670721aff2136d4913a",
+    "hia/src/bench/main_cli.hepta": "104ad9265837da4f98e191e566a63e21e6ebcce8abdabe966eace097ee0cba7f",
+    "hia/src/bench/main_diagnostics.hepta": "30c6b29341148ac5338f794d04543526ea81ccdeb21536467f2e6fd9f0c36c35",
+    "hia/tests/test_bench_main.py": "cd337fc7ac952d512691b5570c3043cdc9c712757feeec8f1287f688789dbbaa",
+    "hia/tests/test_bench_unicode_diagnostics.py": "85630f5ec97a484fe83e7933df3bdd7dab3fe9148d25d28322e097235b0e2846",
+    "hia/tools/qualify.py": "f94dedc59d14945daae4d6aca5c472e4498bb9cd9aab9bc502718d064f047d96"
+  },
+  "status": "DEVELOPMENT_PASS",
+  "validation": {
+    "actual_cli_processes": 1496,
+    "hosted_exact_commit_ci": "PENDING",
+    "independent_renderer_readback": {
+      "actual_module_sha256": "7bc9d75c2b19ba3d11d7d14e2b115173c8368dc5b9db1ab2f8e4537c053611eb",
+      "all_input_output_hashes_recomputed": true,
+      "complete_payload_and_unchanged_tail_verified": true,
+      "counts": {
+        "accepted": 160,
+        "actual_calls": 420,
+        "refused": 260
+      },
+      "scope": "Independent readback of retained actual renderer invocations; no additional native execution",
+      "status": "PASS"
+    },
+    "migration_inventory": {
+      "all_hia_source_files": 768,
+      "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+      "legacy_packages_accounted_for": 26,
+      "native_foundations": 117,
+      "native_source_units": 439,
+      "old_stack_can_be_removed": false,
+      "open_gates": [
+        "system-io",
+        "persistent-node",
+        "cryptography",
+        "node-integration",
+        "service-budget",
+        "cross-target",
+        "model-loop",
+        "consensus-research",
+        "retirement"
+      ],
+      "result": "PASS",
+      "retained_compiler_qualification": {
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "nested_checks": 5049,
+        "outer_checks": 11,
+        "wall_seconds": 154.807339324
+      },
+      "retired_packages": 0,
+      "whole_chain_native": false
+    },
+    "partition_controls": {
+      "methods": 2,
+      "seconds": 2.285,
+      "status": "PASS"
+    },
+    "renderer_actual_calls": {
+      "accepted": 160,
+      "attempted": 420,
+      "refused": 260,
+      "returned": 420
+    },
+    "source_fence_wall_seconds": 43.667178651000086,
+    "source_unchanged": true,
+    "unittest_methods": 8,
+    "unittest_wall_seconds": 42.704
+  },
+  "whole_bench_native_qualified": false,
+  "whole_chain_native": false
+}

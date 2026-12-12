@@ -1,0 +1,6 @@
+{
+  global:
+    trnm_worker_journal_log_append_event_v1;
+    trnm_worker_journal_log_append_progress_v1;
+  local: *;
+};

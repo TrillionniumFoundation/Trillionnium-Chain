@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.hia.generation-owner-v3-ready.v1",
+  "files": {
+    "hia/platform/generation_sqlite_owner_v3/README.md": "703db7aee0bdecbdeff1edebfd0f3f94414a49fb36615f046c89e918d7131983",
+    "hia/platform/generation_sqlite_owner_v3/append.hepta": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c",
+    "hia/platform/generation_sqlite_owner_v3/build.py": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b",
+    "hia/platform/generation_sqlite_owner_v3/carrier.c": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203",
+    "hia/platform/generation_sqlite_owner_v3/exports.map": "12d05dc8f39a0ea5213977248a60f8ff6171b97355ff65f62d5d79b2e1a467ca",
+    "hia/platform/generation_sqlite_owner_v3/fixture_host.py": "d4352b2aa4626cf0e8fb723b4886bd5ab332dfcef6511af6af13e65d52768d72",
+    "hia/platform/generation_sqlite_owner_v3/observer.c": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944",
+    "hia/platform/generation_sqlite_owner_v3/owner.hepta": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa",
+    "hia/tests/test_settlement_generation_sqlite_owner_v3.py": "faf47484658fc11801f5c966bb04cfe23edb6f8e420e107acba12bc626fc9426",
+    "hia/tests/rust_generation_sqlite_owner_v3_reference.rs": "6fee3cd014bb61627075fbe5620ed476791ddd577fda10b1207f0df0d0601e30"
+  },
+  "formal_tests": {
+    "status": "PASS",
+    "tests": 7,
+    "seconds": 91.548,
+    "log": "/tmp/generation-owner-v3-tests-first.log"
+  },
+  "functions": {
+    "owner": 76,
+    "append": 62
+  },
+  "operations": {
+    "owner": 4323,
+    "append": 3277
+  },
+  "whole_persistent_node_qualified": false,
+  "original_rust_owner_retired": false,
+  "held_write_with_full_readbacks_scoped": true,
+  "artifacts": {
+    "selfhost": {
+      "path": "/tmp/m12-sqlite-owner-e0aa4b-dev/v3-selfhost-first/generation-owner.so",
+      "sha256": "2d17cb8d5cc641d3e4827bfd283c99235f53fd63da2eb7a938e12d611bc6cb7b"
+    },
+    "direct": {
+      "path": "/tmp/m12-sqlite-owner-e0aa4b-dev/v3-direct-first/generation-owner.so",
+      "sha256": "0acd7c9ae24069646037e75fdbef98463bae60dc91fa1121502dc271c2b31c26"
+    }
+  }
+}

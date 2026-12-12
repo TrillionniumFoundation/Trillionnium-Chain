@@ -1,0 +1,124 @@
+{
+  "actual_full_input_bytes": [
+    67108864,
+    67108865
+  ],
+  "actual_same_buffer_native_pipeline_pairs": 137,
+  "all_failure_attempts_retained": true,
+  "archive": {
+    "bytes": 50006672,
+    "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4"
+  },
+  "capacity_calls": 30,
+  "clock_acquisition_replaced": false,
+  "differences": 0,
+  "direct_original_pairs": 24369,
+  "excluded": [],
+  "formal_v1_effective_status": "FAIL",
+  "full_independent_readbacks": 2,
+  "handoff": {
+    "bytes": 12661,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-handoff-v1/handoff.json",
+    "sha256": "07099cf614a5353aa58f838be5768a71b8782566125d3edc0ff96a7b876dbfbd"
+  },
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "internal_hardlinks": 830,
+  "logical_members": 1982,
+  "logical_regular_bytes": 543748249,
+  "manifest": {
+    "bytes": 2523,
+    "path": "worker-submission-decode-complete-v1.manifest.json",
+    "sha256": "c75553fc6bdfc16ed57cba09be5e9ae1db549db52457c813a01c07c170fe996a"
+  },
+  "member_manifest": {
+    "bytes": 37900,
+    "path": "worker-submission-decode-complete-v1.members.json.xz",
+    "sha256": "b16d79439bd957ebdb0288e22da741431aa87e27b2bfa974efe3efd045b2c1f7"
+  },
+  "offline_receipt_controls": 10,
+  "outer_error_context_composed": false,
+  "packaging_job": "1a2661e5f19-10ced-9dfc",
+  "packaging_runtime": {
+    "child.json": {
+      "bytes": 118,
+      "sha256": "c74a32ef655f2575237176db0511c0cca6c424da399d286e672a7fbc9f073e35"
+    },
+    "exit.json": {
+      "bytes": 501,
+      "sha256": "c1ae2838be257dfb72e2900bda7b9cbbfe2252c6bf23875f2b2f7a794cf14830"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "sha256": "79e9a2376eab4f7e57736539f53422d9c7cbfe86423f8ccfd609e7506aa4d1fe"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "sha256": "d9eb7cbfc25abdd67ebffc03d9f1fbb52bf223adddf4a5d6b028ea1eadceb912"
+    },
+    "launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "sha256": "1d31586a3a4eebb467ea66154cb03421f7e487f2736d49b68dcd48f1dfda6c3b"
+    },
+    "owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "request.json": {
+      "bytes": 1340,
+      "sha256": "b815a9877615331e9107b9a3e641352b603a5171e7dd789ac22906757a7eb734"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "sha256": "1d31586a3a4eebb467ea66154cb03421f7e487f2736d49b68dcd48f1dfda6c3b"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1065,
+      "sha256": "8d569ced97f1b493c05e61e47c592cf3c0e2015464308814885ad7fa65ed6666"
+    }
+  },
+  "parts": [
+    {
+      "bytes": 50006672,
+      "path": "worker-submission-decode-complete-v1.tar.xz.part-00",
+      "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4"
+    }
+  ],
+  "private_journal_io_replaced": false,
+  "production_activation": false,
+  "qualification": {
+    "bytes": 155565,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-full-tests-v2/qualification/qualification.json",
+    "sha256": "da360ecaf71666e0c13c68a558dcfd328f4d7487a326d78e1aa864965ba33c18"
+  },
+  "readback": {
+    "bytes": 1187,
+    "path": "readback.json",
+    "sha256": "ed921a0f39958a4b01ec31ca3c6a19e5ba14abe3fe01b13b8dcc7d82f5afaba6"
+  },
+  "rust_retired": false,
+  "schema": "trnm.complete-submission-record-decode-sealed-handoff.v1",
+  "selfhost_original_pairs": 24377,
+  "source_changes_in_shared_tree": false,
+  "source_files": 85,
+  "sources_unchanged": true,
+  "status": "PASS",
+  "template_construction_replaced": false,
+  "tests": 6,
+  "unique_regular_payloads": 704,
+  "unobserved_launches": [],
+  "utf8_str_precondition_checked": true,
+  "whole_worker_native": false
+}

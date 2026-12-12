@@ -807,6 +807,59 @@ fn checked_proof_inputs(
     })
 }
 
+#[cfg(feature = "w1-selfhost-transcript")]
+const _: () = assert!(N == 64 && R == 8);
+
+type TranscriptTile<'a, E> = Option<&'a mut dyn FnMut(&[u8; 768]) -> Result<[u8; 256], E>>;
+
+#[cfg(feature = "w1-selfhost-transcript")]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum W1SelfhostVerificationError<E> {
+    Relation(WorkError),
+    Cancelled(E),
+    Operational(trnm_w1_tile_bridge::TileFailure),
+}
+
+#[cfg(feature = "w1-selfhost-transcript")]
+enum W1Stop<E> {
+    Cancelled(E),
+    Operational(trnm_w1_tile_bridge::TileFailure),
+}
+
+/// Explicit development candidate. The existing verifier entrypoints retain
+/// the original Rust arithmetic even when this optional feature is present.
+#[cfg(feature = "w1-selfhost-transcript")]
+pub fn verify_w1_selfhost_with_progress<E>(
+    challenge: Hash,
+    expected_task: Hash,
+    target: Hash,
+    bytes: &[u8],
+    progress: &mut impl FnMut(VerificationProgress) -> Result<(), E>,
+) -> Result<VerifiedWork, W1SelfhostVerificationError<E>> {
+    let kernel = VerificationKernel::FullLimb;
+    let checked = checked_proof_inputs(challenge, expected_task, target, bytes, kernel)
+        .map_err(W1SelfhostVerificationError::Relation)?;
+    let mut native =
+        |frame: &[u8; 768]| trnm_w1_tile_bridge::tile(frame).map_err(W1Stop::Operational);
+    verify_checked_with_tile(
+        challenge,
+        bytes,
+        &mut |event| progress(event).map_err(W1Stop::Cancelled),
+        kernel,
+        checked,
+        Some(&mut native),
+    )
+    .map_err(|error| match error {
+        VerificationError::Relation(err) => W1SelfhostVerificationError::Relation(err),
+        VerificationError::Cancelled(W1Stop::Cancelled(err)) => {
+            W1SelfhostVerificationError::Cancelled(err)
+        }
+        VerificationError::Cancelled(W1Stop::Operational(err)) => {
+            W1SelfhostVerificationError::Operational(err)
+        }
+    })
+}
+
 fn verify_with_kernel<E>(
     challenge: Hash,
     expected_task: Hash,
@@ -827,6 +880,17 @@ fn verify_checked_with_kernel<E>(
     progress: &mut impl FnMut(VerificationProgress) -> Result<(), E>,
     kernel: VerificationKernel,
     checked: CheckedProofInputs,
+) -> Result<VerifiedWork, VerificationError<E>> {
+    verify_checked_with_tile(challenge, bytes, progress, kernel, checked, None)
+}
+
+fn verify_checked_with_tile<E>(
+    challenge: Hash,
+    bytes: &[u8],
+    progress: &mut impl FnMut(VerificationProgress) -> Result<(), E>,
+    kernel: VerificationKernel,
+    checked: CheckedProofInputs,
+    tile: TranscriptTile<'_, E>,
 ) -> Result<VerifiedWork, VerificationError<E>> {
     let CheckedProofInputs {
         matrices,
@@ -856,14 +920,9 @@ fn verify_checked_with_kernel<E>(
                 E,
             >(challenge, a, b, progress)?)
         }
-        VerificationKernel::FullLimb => {
-            ReplayedTranscript::Optimized(evaluate_transcript_kernel_with_progress::<
-                true,
-                false,
-                true,
-                E,
-            >(challenge, a, b, progress)?)
-        }
+        VerificationKernel::FullLimb => ReplayedTranscript::Optimized(
+            evaluate_transcript_with_tile::<true, false, true, E>(challenge, a, b, progress, tile)?,
+        ),
     };
     // PNW1 submits only a final digest: every transcript update is still replayed.
     // A mismatch skips product corrections; a matching digest is not yet VerifiedWork.
@@ -1025,6 +1084,23 @@ fn evaluate_transcript_kernel_with_progress<
     b: &[u32],
     progress: &mut impl FnMut(VerificationProgress) -> Result<(), E>,
 ) -> Result<OptimizedTranscriptEvaluation, VerificationError<E>> {
+    evaluate_transcript_with_tile::<LIMB_TRANSCRIPT, COLUMN_LIMB, FULL_LIMB, E>(
+        challenge, a, b, progress, None,
+    )
+}
+
+fn evaluate_transcript_with_tile<
+    const LIMB_TRANSCRIPT: bool,
+    const COLUMN_LIMB: bool,
+    const FULL_LIMB: bool,
+    E,
+>(
+    challenge: Hash,
+    a: &[u32],
+    b: &[u32],
+    progress: &mut impl FnMut(VerificationProgress) -> Result<(), E>,
+    mut tile: TranscriptTile<'_, E>,
+) -> Result<OptimizedTranscriptEvaluation, VerificationError<E>> {
     #[cfg(test)]
     ARITHMETIC_TRANSCRIPT_REPLAYS.with(|count| count.set(count.get() + 1));
     validate(a)?;
@@ -1069,41 +1145,60 @@ fn evaluate_transcript_kernel_with_progress<
                     inner: bk,
                 })
                 .map_err(VerificationError::Cancelled)?;
-                for i in 0..R {
-                    if COLUMN_LIMB {
-                        let left = (bi * R + i) * N + bk * R;
-                        let right = bk * R * N + bj * R;
-                        let row = column_limb_row(
-                            &ap[left..left + R],
-                            &bp[right..right + (R - 1) * N + R],
-                            &cells[i * R..(i + 1) * R],
-                        );
-                        cells[i * R..(i + 1) * R].copy_from_slice(&row);
-                        for (j, value) in row.iter().enumerate() {
-                            let pos = i * R + j;
-                            bytes[pos * 4..pos * 4 + 4].copy_from_slice(&value.to_le_bytes());
+                if let Some(native) = tile.as_deref_mut() {
+                    let mut frame = [0u8; 768];
+                    for row in 0..R {
+                        let left = (bi * R + row) * N + bk * R;
+                        let right = (bj * R + row) * N + bk * R;
+                        for k in 0..R {
+                            let at = (row * R + k) * 4;
+                            frame[at..at + 4].copy_from_slice(&ap[left + k].to_le_bytes());
+                            frame[256 + at..260 + at].copy_from_slice(&bt[right + k].to_le_bytes());
+                            frame[512 + at..516 + at]
+                                .copy_from_slice(&cells[row * R + k].to_le_bytes());
                         }
-                        continue;
                     }
-                    for j in 0..R {
-                        let pos = i * R + j;
-                        cells[pos] = if LIMB_TRANSCRIPT {
+                    bytes = native(&frame).map_err(VerificationError::Cancelled)?;
+                    for (cell, word) in cells.iter_mut().zip(bytes.chunks_exact(4)) {
+                        *cell = u32::from_le_bytes([word[0], word[1], word[2], word[3]]);
+                    }
+                } else {
+                    for i in 0..R {
+                        if COLUMN_LIMB {
                             let left = (bi * R + i) * N + bk * R;
-                            let right = (bj * R + j) * N + bk * R;
-                            maintenance_limb::dot8(
+                            let right = bk * R * N + bj * R;
+                            let row = column_limb_row(
                                 &ap[left..left + R],
-                                &bt[right..right + R],
-                                cells[pos],
-                            )
-                        } else {
-                            let mut sum = u128::from(cells[pos]);
-                            for k in bk * R..(bk + 1) * R {
-                                sum += u128::from(ap[(bi * R + i) * N + k])
-                                    * u128::from(bt[(bj * R + j) * N + k]);
+                                &bp[right..right + (R - 1) * N + R],
+                                &cells[i * R..(i + 1) * R],
+                            );
+                            cells[i * R..(i + 1) * R].copy_from_slice(&row);
+                            for (j, value) in row.iter().enumerate() {
+                                let pos = i * R + j;
+                                bytes[pos * 4..pos * 4 + 4].copy_from_slice(&value.to_le_bytes());
                             }
-                            producer_reduce(sum)
-                        };
-                        bytes[pos * 4..pos * 4 + 4].copy_from_slice(&cells[pos].to_le_bytes());
+                            continue;
+                        }
+                        for j in 0..R {
+                            let pos = i * R + j;
+                            cells[pos] = if LIMB_TRANSCRIPT {
+                                let left = (bi * R + i) * N + bk * R;
+                                let right = (bj * R + j) * N + bk * R;
+                                maintenance_limb::dot8(
+                                    &ap[left..left + R],
+                                    &bt[right..right + R],
+                                    cells[pos],
+                                )
+                            } else {
+                                let mut sum = u128::from(cells[pos]);
+                                for k in bk * R..(bk + 1) * R {
+                                    sum += u128::from(ap[(bi * R + i) * N + k])
+                                        * u128::from(bt[(bj * R + j) * N + k]);
+                                }
+                                producer_reduce(sum)
+                            };
+                            bytes[pos * 4..pos * 4 + 4].copy_from_slice(&cells[pos].to_le_bytes());
+                        }
                     }
                 }
                 transcript.update(bytes);

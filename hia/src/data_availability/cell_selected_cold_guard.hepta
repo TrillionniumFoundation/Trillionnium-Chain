@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_selected_cold_guard_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  min:usize = const() {"value":5}
+  fit:bool = compare.ge(n,min)
+  branch fit magic(input,n) bad()
+block magic(i:readbuf,mn:usize)
+  mi:usize = const() {"value":4}
+  mt:u8 = buffer.load(i,mi)
+  zs:usize = const() {"value":0}
+  is_magic:bool = call(i,zs) {"function":"scg_magic"}
+  branch is_magic mode(i,mn,mt) bad()
+block mode(b:readbuf,bn:usize,bt:u8)
+  p:u8 = const() {"value":1}
+  is_pins:bool = compare.eq(bt,p)
+  branch is_pins pins_shape(b,bn) snapshot_mode(b,bn,bt)
+block pins_shape(pi:readbuf,pn:usize)
+  size:usize = const() {"value":389}
+  correct:bool = compare.eq(pn,size)
+  first:usize = const() {"value":5}
+  branch correct pin_loop(pi,first) bad()
+block pin_loop(li:readbuf,lp:usize)
+  end:usize = const() {"value":197}
+  more:bool = compare.lt(lp,end)
+  branch more pin_nonzero(li,lp) pins_eq(li)
+block pin_nonzero(ni:readbuf,np:usize)
+  word:usize = const() {"value":32}
+  valid_pin:bool = call(ni,np,word) {"function":"scg_nonzero"}
+  following:usize = int.add.wrap(np,word)
+  branch valid_pin pin_loop(ni,following) zero_pin()
+block pins_eq(ei:readbuf)
+  left:usize = const() {"value":5}
+  right:usize = const() {"value":197}
+  width:usize = const() {"value":192}
+  equal:bool = call(ei,left,right,width) {"function":"scg_equal"}
+  branch equal good() mismatch()
+block snapshot_mode(si:readbuf,sn:usize,st:u8)
+  two:u8 = const() {"value":2}
+  is_snapshot:bool = compare.eq(st,two)
+  min_snapshot:usize = const() {"value":353}
+  max_snapshot:usize = const() {"value":481}
+  not_short:bool = compare.ge(sn,min_snapshot)
+  not_long:bool = compare.le(sn,max_snapshot)
+  valid_dim:bool = bool.and(not_short,not_long)
+  valid_mode:bool = bool.and(is_snapshot,valid_dim)
+  branch valid_mode snapshot_loan(si,sn) bad()
+block snapshot_loan(ki:readbuf,kn:usize)
+  p1:usize = const() {"value":5}
+  p2:usize = const() {"value":6}
+  a_raw:u8 = buffer.load(ki,p1)
+  e_raw:u8 = buffer.load(ki,p2)
+  a:usize = int.cast(a_raw) {"mode":"wrap"}
+  e:usize = int.cast(e_raw) {"mode":"wrap"}
+  start:usize = const() {"value":71}
+  next:usize = int.add.wrap(start,a)
+  bound:usize = int.add.wrap(next,e)
+  exact:bool = compare.eq(kn,bound)
+  short:usize = const() {"value":141}
+  long:usize = const() {"value":205}
+  al:bool = compare.eq(a,short)
+  ah:bool = compare.eq(a,long)
+  el:bool = compare.eq(e,short)
+  eh:bool = compare.eq(e,long)
+  av:bool = bool.or(al,ah)
+  ev:bool = bool.or(el,eh)
+  sizes:bool = bool.and(av,ev)
+  allowed:bool = bool.and(sizes,exact)
+  branch allowed snapshot_tags(ki,start,next,a,e,ah,eh) bad()
+block snapshot_tags(ti:readbuf,ta:usize,te:usize,tl:usize,tr:usize,ap:bool,ep:bool)
+  atag:bool = call(ti,ta,ap) {"function":"scg_snapshot"}
+  etag:bool = call(ti,te,ep) {"function":"scg_snapshot"}
+  tags:bool = bool.and(atag,etag)
+  branch tags snapshot_selected(ti,ta,te,tl,tr,ap) bad()
+block snapshot_selected(ci:readbuf,ca:usize,ce:usize,cl:usize,cr:usize,cp:bool)
+  same_extent:bool = compare.eq(cl,cr)
+  candidate:bool = bool.and(same_extent,cp)
+  branch candidate snapshot_eq(ci,ca,ce,cl) wrong_selection()
+block snapshot_eq(xi:readbuf,xa:usize,xe:usize,xl:usize)
+  match_snapshot:bool = call(xi,xa,xe,xl) {"function":"scg_equal"}
+  opt:usize = const() {"value":77}
+  selected_at:usize = int.add.wrap(xa,opt)
+  wanted_at:usize = const() {"value":7}
+  digest:usize = const() {"value":64}
+  match_choice:bool = call(xi,selected_at,wanted_at,digest) {"function":"scg_equal"}
+  both:bool = bool.and(match_snapshot,match_choice)
+  branch both good() wrong_selection()
+block good()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block zero_pin()
+  invalid_pin:u32 = const() {"value":10}
+  ret(invalid_pin)
+block mismatch()
+  wrong_pin:u32 = const() {"value":11}
+  ret(wrong_pin)
+block wrong_selection()
+  wrong_guard:u32 = const() {"value":20}
+  ret(wrong_guard)
+block bad()
+  malformed:u32 = const() {"value":256}
+  ret(malformed)
+end
+
+fn scg_magic(i:readbuf,p:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize)
+  k0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(p,k0)
+  b0:u8 = buffer.load(i,at0)
+  want0:u8 = const() {"value":83}
+  eq0:bool = compare.eq(b0,want0)
+  k1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(p,k1)
+  b1:u8 = buffer.load(i,at1)
+  want1:u8 = const() {"value":67}
+  eq1:bool = compare.eq(b1,want1)
+  k2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(p,k2)
+  b2:u8 = buffer.load(i,at2)
+  want2:u8 = const() {"value":71}
+  eq2:bool = compare.eq(b2,want2)
+  k3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(p,k3)
+  b3:u8 = buffer.load(i,at3)
+  want3:u8 = const() {"value":49}
+  eq3:bool = compare.eq(b3,want3)
+  x:bool = bool.and(eq0,eq1)
+  y:bool = bool.and(eq2,eq3)
+  magic:bool = bool.and(x,y)
+  ret(magic)
+end
+
+fn scg_snapshot(i:readbuf,p:usize,selected:bool) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize,selected:bool)
+  k0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(p,k0)
+  b0:u8 = buffer.load(i,at0)
+  want0:u8 = const() {"value":84}
+  eq0:bool = compare.eq(b0,want0)
+  k1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(p,k1)
+  b1:u8 = buffer.load(i,at1)
+  want1:u8 = const() {"value":65}
+  eq1:bool = compare.eq(b1,want1)
+  k2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(p,k2)
+  b2:u8 = buffer.load(i,at2)
+  want2:u8 = const() {"value":83}
+  eq2:bool = compare.eq(b2,want2)
+  k3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(p,k3)
+  b3:u8 = buffer.load(i,at3)
+  want3:u8 = const() {"value":49}
+  eq3:bool = compare.eq(b3,want3)
+  x:bool = bool.and(eq0,eq1)
+  y:bool = bool.and(eq2,eq3)
+  magic:bool = bool.and(x,y)
+  option:usize = const() {"value":76}
+  off:usize = int.add.wrap(p,option)
+  raw:u8 = buffer.load(i,off)
+  one:u8 = const() {"value":1}
+  zero:u8 = const() {"value":0}
+  flag:u8 = select(selected,one,zero)
+  right:bool = compare.eq(raw,flag)
+  valid:bool = bool.and(magic,right)
+  ret(valid)
+end
+
+fn scg_equal(i:readbuf,a:usize,b:usize,n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,b:usize,n:usize)
+  jump loop(i,a,b,n)
+block loop(li:readbuf,la:usize,lb:usize,ln:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done yes() byte(li,la,lb,ln)
+block byte(bi:readbuf,ba:usize,bb:usize,bn:usize)
+  x:u8 = buffer.load(bi,ba)
+  y:u8 = buffer.load(bi,bb)
+  same:bool = compare.eq(x,y)
+  one:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ba,one)
+  next_b:usize = int.add.wrap(bb,one)
+  left:usize = int.sub.wrap(bn,one)
+  branch same loop(bi,next_a,next_b,left) no()
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+block no()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end
+
+fn scg_nonzero(i:readbuf,a:usize,n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,n:usize)
+  jump loop(i,a,n)
+block loop(li:readbuf,la:usize,ln:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done no() byte(li,la,ln)
+block byte(bi:readbuf,ba:usize,bn:usize)
+  v:u8 = buffer.load(bi,ba)
+  z:u8 = const() {"value":0}
+  nonzero:bool = compare.ne(v,z)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  branch nonzero yes() loop(bi,next,left)
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+block no()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end

@@ -1,0 +1,267 @@
+{
+  "base_head": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "ci_groups": 37,
+  "controller_group": "general-worker",
+  "controller_tests_expected_from_parent": 5,
+  "expected_general_worker_test_count": 208,
+  "expected_hia_sources": 968,
+  "files": {
+    ".github/workflows/hia-native-migration.yml": {
+      "before": {
+        "bytes": 486394,
+        "sha256": "b720107bf6886039c9d298a5ce1a82ef0f46082a9ea2560d589ce7df2d9858e2"
+      },
+      "candidate": {
+        "bytes": 487168,
+        "sha256": "8814aad2c6379d0537aaef358f23f9b0d8f303273a424f543e9d9cd3ac31b1f8"
+      }
+    },
+    "config/hia-migration-v1.json": {
+      "before": {
+        "bytes": 571150,
+        "sha256": "18a3fd5abb77f2bc6e518287c6759eee96fe5f8cb408e13f2599e808caa81b0d"
+      },
+      "candidate": {
+        "bytes": 577378,
+        "sha256": "36fb0a6e4dc8c4710949fdc4a25b936b2f5daaf44be7227df1ad83c107475f12"
+      }
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "before": {
+        "bytes": 525351,
+        "sha256": "af298e1f0be231110d2f293837c457aa58873fd899a9e03df6ef5ba208613b17"
+      },
+      "candidate": {
+        "bytes": 525351,
+        "sha256": "541b75623e0863743b0f43c61e5fad43f0d16a5f8af8d792ca4fd905313d33c8"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "before": {
+        "bytes": 1492018,
+        "sha256": "c80e1e9219af01ddd4da54f64b1706855358612ce212ef05a1ef7b886ddafe87"
+      },
+      "candidate": {
+        "bytes": 1493961,
+        "sha256": "546370bad4b8cef0e5637632b26bed508abb257978482fbfbe3f19b0a818ba0c"
+      }
+    },
+    "hia/AUDIT.md": {
+      "before": {
+        "bytes": 121693,
+        "sha256": "3225ee23d4e8853d927a9b333711803ca787b9781de93b641fabfbf5c224fec4"
+      },
+      "candidate": {
+        "bytes": 123646,
+        "sha256": "75514af64baf5e74458ff446aaa12cd1bdfcd78434031b185c09ed5b4c4bd73b"
+      }
+    },
+    "hia/README.md": {
+      "before": {
+        "bytes": 85307,
+        "sha256": "bbbadf14c7a42635dfbe4aa66388964019be992b3a19f8e9bf21c9e1686d8c80"
+      },
+      "candidate": {
+        "bytes": 87260,
+        "sha256": "6c9b0a5abc0a5bf8b00c663a7d0c2db37beb43073f51c494971a74f207cae8cf"
+      }
+    },
+    "hia/tests/test_component_partition.py": {
+      "before": {
+        "bytes": 222712,
+        "sha256": "da1d6076770efd5d72ff62d195a74445bf4b36ef9b2c134be745577bc5259198"
+      },
+      "candidate": {
+        "bytes": 224303,
+        "sha256": "773e09af97dacc678d9c506d6370f8b6a2d65ae412c87ab794375941262f3735"
+      }
+    }
+  },
+  "final_candidate_integration_validation": "PENDING_PARENT_APPLY_AND_QUALIFIER_SOURCE_CAPTURE",
+  "foundations": 177,
+  "general_worker_budget_seconds": 1200,
+  "handoffs": {
+    "journal-ack-encode-handoff-v1": {
+      "handoff": {
+        "bytes": 12046,
+        "sha256": "6712accaac8327d9de0c6157ae295ddec3d60afaa5a8099e659fab557d6eceae"
+      },
+      "status": "QUALIFIED_FROZEN_SOURCE"
+    },
+    "journal-ack-set-handoff-v1": {
+      "handoff": {
+        "bytes": 18608,
+        "sha256": "92af2a1d934327a07737a028a58d81a78071ce4beac45312e9749a1c0791e10e"
+      },
+      "status": "ACTUAL_NATIVE_ACK_DECODE_SET_MEMBERSHIP_ORIGINAL_PASS"
+    },
+    "journal-ingress-pack-handoff-v2": {
+      "handoff": {
+        "bytes": 18504,
+        "sha256": "8aca956a05dc9eb94339aea7cc8e7d60f6bd78e4b5dfa22a361b11d1390d4347"
+      },
+      "status": "ACTUAL_NATIVE_PARSE_PLAN_PACK_ENCODE_COMPOSITION_PASS"
+    },
+    "journal-log-encode-handoff-v1": {
+      "handoff": {
+        "bytes": 12743,
+        "sha256": "66f73ac8668929e3df31afba542f4df1f9a37f5ca437dfc8c613a00f2ba95f43"
+      },
+      "status": "QUALIFIED_FROZEN_SOURCE"
+    },
+    "journal-submission-decode-handoff-v1": {
+      "handoff": {
+        "bytes": 12661,
+        "sha256": "07099cf614a5353aa58f838be5768a71b8782566125d3edc0ff96a7b876dbfbd"
+      },
+      "status": "QUALIFIED_FROZEN_SOURCE"
+    },
+    "journal-typed-read-handoff-v1": {
+      "handoff": {
+        "bytes": 5159,
+        "sha256": "079b2e8b6296e9b6c10f7c90a789ffddc4e51641d130727720be5f21c71afa1c"
+      },
+      "status": "ORDINARY_QUALIFICATION_PASS"
+    }
+  },
+  "kernels": 552,
+  "new_business_tests_collected": 31,
+  "new_ci_bindings": [
+    [
+      "test_worker_journal_ack_encode",
+      5,
+      "HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE",
+      "worker-journal-ack-encode"
+    ],
+    [
+      "test_worker_journal_log_encode",
+      6,
+      "HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE",
+      "worker-journal-log-encode"
+    ],
+    [
+      "test_worker_journal_submission_decode",
+      6,
+      "HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE",
+      "worker-journal-submission-decode"
+    ],
+    [
+      "test_worker_journal_typed_read",
+      6,
+      "TRNM_JOURNAL_TYPED_READ_EVIDENCE",
+      "worker-journal-typed-read"
+    ],
+    [
+      "test_worker_journal_ingress_pack",
+      4,
+      "HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE",
+      "worker-journal-ingress-pack"
+    ],
+    [
+      "test_worker_journal_ack_set",
+      4,
+      "HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE",
+      "worker-journal-ack-set"
+    ],
+    [
+      "test_worker_suite",
+      5,
+      "HIA_WORKER_SUITE_EVIDENCE",
+      "worker-suite-processes"
+    ]
+  ],
+  "new_hia_sources": [
+    "hia/platform/worker_journal_typed_read/emitter.hepta",
+    "hia/src/worker_agent/journal_ack_contains.hepta",
+    "hia/src/worker_agent/journal_ack_record_encode.hepta",
+    "hia/src/worker_agent/journal_ack_set.hepta",
+    "hia/src/worker_agent/journal_ingress_pack.hepta",
+    "hia/src/worker_agent/journal_log_record_encode.hepta",
+    "hia/src/worker_agent/journal_submission_record_decode.hepta"
+  ],
+  "new_includes_keys": [
+    "src/worker_agent/journal_ack_contains.hepta",
+    "src/worker_agent/journal_ack_record_encode.hepta",
+    "src/worker_agent/journal_ack_set.hepta",
+    "src/worker_agent/journal_ingress_pack.hepta",
+    "src/worker_agent/journal_log_record_encode.hepta",
+    "src/worker_agent/journal_submission_record_decode.hepta"
+  ],
+  "new_owner_files": 68,
+  "plan_blob": "2ccc1a24a0b917758902f9900f907ff03d0cf5f5",
+  "qualify_py_modified": false,
+  "real_new_module_collection": {
+    "test_worker_journal_ack_encode": {
+      "count": 5,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_actual_native_decoder_to_serializer_composition",
+        "hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_complete_provenance_and_independent_readback",
+        "hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_full_width_integers_strings_options_and_arena_orders",
+        "hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_live_capacity_refusals_and_full_output_domain",
+        "hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_original_serialization_matches_actual_direct_and_selfhost"
+      ]
+    },
+    "test_worker_journal_ack_set": {
+      "count": 4,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_ack_set.WorkerJournalAckSet.test_100000_actual_decodes_then_native_set_and_membership",
+        "hia.tests.test_worker_journal_ack_set.WorkerJournalAckSet.test_exact_status_unsigned_ids_and_duplicate_semantics",
+        "hia.tests.test_worker_journal_ack_set.WorkerJournalAckSet.test_owned_spans_and_complete_measurement",
+        "hia.tests.test_worker_journal_ack_set.WorkerJournalAckSet.test_seeded_projection_order_and_membership"
+      ]
+    },
+    "test_worker_journal_ingress_pack": {
+      "count": 4,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_ingress_pack.WorkerJournalIngressPack.test_actual_full_count_and_over_64m_typed_wire",
+        "hia.tests.test_worker_journal_ingress_pack.WorkerJournalIngressPack.test_complete_fields_through_actual_native_composition",
+        "hia.tests.test_worker_journal_ingress_pack.WorkerJournalIngressPack.test_multiline_order_and_empty_collections",
+        "hia.tests.test_worker_journal_ingress_pack.WorkerJournalIngressPack.test_owned_capacities_and_complete_container_admission"
+      ]
+    },
+    "test_worker_journal_log_encode": {
+      "count": 6,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_original_derived_types_match_actual_direct_and_selfhost",
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_string_fields_and_physical_arena_orders",
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_complete_provenance_and_independent_readback",
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_outputs_preserve_serialization_before_append_order",
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_u128_u64_signed_i32_and_optional_nonce",
+        "hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_short_live_buffers_and_private_refusal_precedence"
+      ]
+    },
+    "test_worker_journal_submission_decode": {
+      "count": 6,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_actual_full_domain_inputs_have_no_added_parser_cap",
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_actual_native_decoder_output_directly_enters_fresh_serializer",
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_complete_derived_records_match_actual_original",
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_complete_provenance_and_independent_readback",
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_full_width_fields_sequence_order_and_unbounded_ignored_values",
+        "hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode.test_short_live_buffers_and_str_precondition_preserve_outputs"
+      ]
+    },
+    "test_worker_journal_typed_read": {
+      "count": 6,
+      "group": "general-worker",
+      "test_ids": [
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_actual_c11_cpp17_owned_api",
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_complete_original_native_values_and_full_domain",
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_exact_constructor_components_and_object_storage",
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_ordinary_protocol_and_persistent_closed_types",
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_reader_precedence_and_first_typed_error",
+        "hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests.test_retained_complete_observations_and_scope"
+      ]
+    }
+  },
+  "runtime_native_tests_executed_in_this_metadata_task": false,
+  "seconds": 0.686186735983938,
+  "shared_source_modified": false,
+  "static_complete_inventory_union": "PASS",
+  "status": "METADATA_CANDIDATES_PREPARED_NOT_APPLIED"
+}

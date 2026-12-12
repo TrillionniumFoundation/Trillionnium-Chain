@@ -1,0 +1,205 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_intent_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  outcome:u32 = call(r,o,w) {"function":"gri_intent"}
+  ret(outcome)
+end
+
+fn gri_intent(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":647}
+  max:usize = const() {"value":131719}
+  low:bool = compare.ge(n,min)
+  high:bool = compare.le(n,max)
+  shape:bool = bool.and(low,high)
+  branch shape framing(r,o,n,min) bad()
+block framing(fr:readbuf,fo:mutbuf,fn0:usize,fmin:usize)
+  tag_at:usize = const() {"value":0}
+  prior_at:usize = const() {"value":345}
+  flags_at:usize = const() {"value":522}
+  count_at:usize = const() {"value":643}
+  tag:u8 = buffer.load(fr,tag_at)
+  prior:u8 = buffer.load(fr,prior_at)
+  flags:u8 = buffer.load(fr,flags_at)
+  count:u64 = call(fr,count_at) {"function":"gev2_read_u32"}
+  limit:u64 = const() {"value":4096}
+  count_ok:bool = compare.le(count,limit)
+  intent_tag:u8 = const() {"value":1}
+  tag_ok:bool = compare.eq(tag,intent_tag)
+  prior_ok:bool = compare.le(prior,intent_tag)
+  max_flags:u8 = const() {"value":127}
+  flags_ok:bool = compare.le(flags,max_flags)
+  first_ok:bool = bool.and(tag_ok,prior_ok)
+  last_ok:bool = bool.and(flags_ok,count_ok)
+  all_ok:bool = bool.and(first_ok,last_ok)
+  branch all_ok extent(fr,fo,fn0,fmin,count,prior,flags) bad()
+block extent(er:readbuf,eo:mutbuf,en:usize,ebase:usize,ec:u64,ep:u8,ef:u8)
+  item:u64 = const() {"value":32}
+  tail64:u64 = int.mul.wrap(ec,item)
+  tail:usize = int.cast(tail64) {"mode":"wrap"}
+  end:usize = int.add.wrap(ebase,tail)
+  exact:bool = compare.eq(en,end)
+  branch exact capacity(er,eo,en,ep,ef) bad()
+block capacity(cr:readbuf,co:mutbuf,cn:usize,cp:u8,cf:u8)
+  olen:usize = buffer.len(co)
+  out_min:usize = const() {"value":241}
+  room:bool = compare.ge(olen,out_min)
+  branch room config(cr,co,cn,cp,cf) short()
+block config(ar:readbuf,ao:mutbuf,an:usize,ap:u8,af:u8)
+  event_anchor:u64 = const() {"value":33}
+  config_at:u64 = const() {"value":249}
+  words:u64 = const() {"value":12}
+  matching:bool = call(ar,event_anchor,config_at,words) {"function":"gri_equal"}
+  branch matching prior(ar,ao,an,ap,af) context()
+block prior(pr:readbuf,po:mutbuf,pn:usize,pp:u8,pf:u8)
+  present:u8 = const() {"value":1}
+  have_prior:bool = compare.eq(pp,present)
+  branch have_prior new_anchor(pr,po,pn,pf) record(pr,po,pn,pf)
+block new_anchor(nr:readbuf,no:mutbuf,nn:usize,nf:u8)
+  event_gen_at:u64 = const() {"value":201}
+  prior_gen_at:u64 = const() {"value":514}
+  eg:u64 = call(nr,event_gen_at) {"function":"tr_read"}
+  pg:u64 = call(nr,prior_gen_at) {"function":"tr_read"}
+  newer:bool = compare.gt(eg,pg)
+  branch newer record(nr,no,nn,nf) same_anchor(nr,no,nn,nf)
+block same_anchor(sr:readbuf,so:mutbuf,sn:usize,sf:u8)
+  event_base:u64 = const() {"value":33}
+  prior_base:u64 = const() {"value":346}
+  anchor_words:u64 = const() {"value":22}
+  exact_prior:bool = call(sr,event_base,prior_base,anchor_words) {"function":"gri_equal"}
+  branch exact_prior record(sr,so,sn,sf) stale()
+block record(rr:readbuf,ro:mutbuf,rn:usize,rf:u8)
+  present_mask:u8 = const() {"value":1}
+  present_bits:u8 = bit.and(rf,present_mask)
+  have_record:bool = compare.eq(present_bits,present_mask)
+  event_id:u64 = const() {"value":1}
+  own_id:u64 = const() {"value":523}
+  key_words:u64 = const() {"value":4}
+  same_id:bool = call(rr,event_id,own_id,key_words) {"function":"gri_equal"}
+  found:bool = bool.and(have_record,same_id)
+  branch found domain(rr,ro,rn,rf) missing()
+block domain(dr:readbuf,do0:mutbuf,dn:usize,df:u8)
+  event_domain:u64 = const() {"value":209}
+  own_domain:u64 = const() {"value":555}
+  words_domain:u64 = const() {"value":4}
+  agree:bool = call(dr,event_domain,own_domain,words_domain) {"function":"gri_equal"}
+  branch agree original_deadline(dr,do0,dn,df) clock()
+block original_deadline(wr:readbuf,wo:mutbuf,wn:usize,wf:u8)
+  event_now_at:u64 = const() {"value":241}
+  winner_at:u64 = const() {"value":587}
+  deadline_at:u64 = const() {"value":595}
+  now:u64 = call(wr,event_now_at) {"function":"tr_read"}
+  winner:u64 = call(wr,winner_at) {"function":"tr_read"}
+  due:u64 = call(wr,deadline_at) {"function":"tr_read"}
+  lo:bool = compare.ge(now,winner)
+  hi:bool = compare.lt(now,due)
+  in_time:bool = bool.and(lo,hi)
+  branch in_time dispatch(wr,wo,wn,wf) deadline()
+block dispatch(gr:readbuf,go:mutbuf,gn:usize,gf:u8)
+  fence_mask:u8 = const() {"value":50}
+  state:u8 = bit.and(gf,fence_mask)
+  clear:u8 = const() {"value":0}
+  not_latched:bool = compare.eq(state,clear)
+  event_height_at:u64 = const() {"value":193}
+  chain_deadline_at:u64 = const() {"value":603}
+  event_height:u64 = call(gr,event_height_at) {"function":"tr_read"}
+  chain_deadline:u64 = call(gr,chain_deadline_at) {"function":"tr_read"}
+  chain_ok:bool = compare.lt(event_height,chain_deadline)
+  can_dispatch:bool = bool.and(not_latched,chain_ok)
+  first_op:usize = const() {"value":647}
+  branch can_dispatch scan(gr,go,gn,gf,first_op) fence()
+block scan(kr:readbuf,ko:mutbuf,kn:usize,kf:u8,ki:usize)
+  more:bool = compare.lt(ki,kn)
+  branch more contains(kr,ko,kn,kf,ki) publish(kr,ko,kf)
+block contains(tr:readbuf,to:mutbuf,tn:usize,tf:u8,ti:usize)
+  target:u64 = const() {"value":611}
+  at:u64 = int.cast(ti) {"mode":"wrap"}
+  op_words:u64 = const() {"value":4}
+  reused:bool = call(tr,target,at,op_words) {"function":"gri_equal"}
+  size:usize = const() {"value":32}
+  advance:usize = int.add.wrap(ti,size)
+  branch reused fence() scan(tr,to,tn,tf,advance)
+block publish(qr:readbuf,qo:mutbuf,qf:u8)
+  intent_bit:u8 = const() {"value":2}
+  updated:u8 = bit.or(qf,intent_bit)
+  zero_out:usize = const() {"value":0}
+  out_anchor:usize = const() {"value":1}
+  out_operation:usize = const() {"value":177}
+  out_record:usize = const() {"value":209}
+  anchor_base:usize = const() {"value":33}
+  operation_base:usize = const() {"value":611}
+  id_base:usize = const() {"value":1}
+  anchor_size:usize = const() {"value":176}
+  key_size:usize = const() {"value":32}
+  _ = buffer.store(qo,zero_out,updated)
+  _a:usize = call(qr,qo,anchor_base,out_anchor,anchor_size) {"function":"gri_copy"}
+  _op:usize = call(qr,qo,operation_base,out_operation,key_size) {"function":"gri_copy"}
+  _id:usize = call(qr,qo,id_base,out_record,key_size) {"function":"gri_copy"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block context()
+  err_context:u32 = const() {"value":1}
+  ret(err_context)
+block stale()
+  err_stale:u32 = const() {"value":2}
+  ret(err_stale)
+block missing()
+  err_missing:u32 = const() {"value":3}
+  ret(err_missing)
+block clock()
+  err_clock:u32 = const() {"value":4}
+  ret(err_clock)
+block deadline()
+  err_deadline:u32 = const() {"value":5}
+  ret(err_deadline)
+block fence()
+  err_fence:u32 = const() {"value":6}
+  ret(err_fence)
+block bad()
+  err_shape:u32 = const() {"value":101}
+  ret(err_shape)
+block short()
+  err_short:u32 = const() {"value":102}
+  ret(err_short)
+end
+
+fn gri_equal(r:readbuf,a:u64,b:u64,words:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,a:u64,b:u64,words:u64)
+  jump read_words(r,a,b,words)
+block read_words(rr:readbuf,ra:u64,rb:u64,rn:u64)
+  left:u64 = call(rr,ra) {"function":"tr_read"}
+  right:u64 = call(rr,rb) {"function":"tr_read"}
+  same:bool = compare.eq(left,right)
+  branch same advance(rr,ra,rb,rn) different()
+block advance(ar:readbuf,aa:u64,ab:u64,an:u64)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  nexta:u64 = int.add.wrap(aa,eight)
+  nextb:u64 = int.add.wrap(ab,eight)
+  remaining:u64 = int.sub.wrap(an,one)
+  done:bool = compare.eq(an,one)
+  branch done exact() read_words(ar,nexta,nextb,remaining)
+block exact()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block different()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn gri_copy(r:readbuf,o:mutbuf,a:usize,b:usize,n:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,a:usize,b:usize,n:usize)
+  jump bytes(r,o,a,b,n)
+block bytes(rr:readbuf,oo:mutbuf,ra:usize,rb:usize,rn:usize)
+  val:u8 = buffer.load(rr,ra)
+  _ = buffer.store(oo,rb,val)
+  one:usize = const() {"value":1}
+  nexta:usize = int.add.wrap(ra,one)
+  nextb:usize = int.add.wrap(rb,one)
+  remaining:usize = int.sub.wrap(rn,one)
+  done:bool = compare.eq(rn,one)
+  branch done finish(nextb) bytes(rr,oo,nexta,nextb,remaining)
+block finish(beyond:usize)
+  ret(beyond)
+end

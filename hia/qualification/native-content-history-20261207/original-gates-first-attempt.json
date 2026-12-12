@@ -1,0 +1,53 @@
+[
+  {
+    "name": "original-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-types",
+      "-p",
+      "trnm-verification-profiles",
+      "-p",
+      "trnm-mvcc-fee",
+      "-p",
+      "trnm-crypto-primitives",
+      "-p",
+      "trnm-protocol",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 90.10599956599981,
+    "log": "/tmp/trnm-third-batch-original-tests.log"
+  },
+  {
+    "name": "workspace-format",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 17.03267702500125,
+    "log": "/tmp/trnm-third-batch-workspace-format.log"
+  },
+  {
+    "name": "workspace-clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 101,
+    "wall_seconds": 74.12065678199906,
+    "log": "/tmp/trnm-third-batch-workspace-clippy.log"
+  }
+]

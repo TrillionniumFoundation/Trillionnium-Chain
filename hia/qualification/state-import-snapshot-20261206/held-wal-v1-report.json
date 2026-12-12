@@ -1,0 +1,64 @@
+{
+  "failure": "ValueError('Original SQL literal layout changed')",
+  "full_qualification_passed": false,
+  "full_snapshot_qualification": false,
+  "original_stream_full_gate_replaced": false,
+  "physical_qualified": false,
+  "physical_status": "NOT_EXECUTED_BY_THIS_SCOPED_QUALIFIER",
+  "production_node_qualified": false,
+  "rust_retirement_authorized": false,
+  "schema": "trnm.hia.snapshot-held-wal-qualification.v1",
+  "scope": "Only the held-WAL interleave control",
+  "source_error": null,
+  "status": "FAIL",
+  "strict_qualification": {
+    "controls": [
+      {
+        "id": "public-custody",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "held-wal-interleave",
+        "status": "FAIL"
+      },
+      {
+        "id": "native-arena-relocation",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "native-allocation-failure",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "late-sqlite-failure",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "guarded-carrier-lifetimes",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "negative-source-integrity",
+        "status": "NOT_EXECUTED"
+      },
+      {
+        "id": "existing-stream-full-gate",
+        "status": "NOT_EXECUTED"
+      }
+    ],
+    "missing_required_controls": [
+      "public-custody",
+      "held-wal-interleave",
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity",
+      "existing-stream-full-gate"
+    ],
+    "status": "FAIL"
+  },
+  "worker": null,
+  "worker_exit_code": null,
+  "worker_process": null
+}

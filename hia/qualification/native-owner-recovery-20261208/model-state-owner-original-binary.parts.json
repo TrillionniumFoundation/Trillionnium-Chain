@@ -1,0 +1,26 @@
+{
+  "archive_bytes": 16030928,
+  "archive_filename": "model-state-owner-original-binary.tar.xz",
+  "archive_git_blob_sha": "1f602f933a4443ecde135d8a5430eb060a10705f",
+  "archive_sha256": "73fce36e6b120d09de8a689dd279d031bd65d88d5be8ad0b08a49bc78ce5cb54",
+  "assembly": "concatenate exact parts in listed order without decoding or recompression",
+  "complete_archive_bytes_unchanged": true,
+  "parts": [
+    {
+      "bytes": 8060805,
+      "filename": "model-state-owner-original-binary.tar.xz.part-01",
+      "git_blob_sha": "7aec81e2d0ae63b92201b0a92be88e70be63b984",
+      "offset": 0,
+      "sha256": "ce1874e9e8d4e0fe88b6dd6686d0f3fcbe106b53f171fd0de12bdd5e120e0a2d"
+    },
+    {
+      "bytes": 7970123,
+      "filename": "model-state-owner-original-binary.tar.xz.part-02",
+      "git_blob_sha": "bba22f746571193618cf71af48484a8a43480510",
+      "offset": 8060805,
+      "sha256": "2c310257fb6f07580e83ee4934e0cc4c67c7f58dd14de15f0a15554229a03913"
+    }
+  ],
+  "reason": "bounded publication transport; complete original binary remains retained",
+  "schema": "trnm.hia.multipart-archive.v1"
+}

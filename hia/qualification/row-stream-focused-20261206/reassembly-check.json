@@ -1,0 +1,21 @@
+{
+  "schema": "trnm.hia.reassembly-command-observation.v1",
+  "argv": [
+    "python3",
+    "-B",
+    "hia/qualification/row-stream-focused-20261206/reassemble.py",
+    "--output",
+    "/tmp/trnm-archive-readback-1e67c7876368-oj6npweb/observations.tar.gz"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"bytes\": 40643778, \"git_blob_sha1\": \"cc72e12afb88a5920b9cc47cd8d5d76657215cb1\", \"parts\": 5, \"sha256\": \"fb065d181695ab0584da3981335a24f16f4cd61b7417c5d93edfe7a85671b10e\", \"status\": \"PASS\"}\n",
+  "stderr": "",
+  "reassembler_sha256": "bbe78b55747375f527594124628f790c44956cefae77ddc119ad0768c5772834",
+  "result": {
+    "bytes": 40643778,
+    "git_blob_sha1": "cc72e12afb88a5920b9cc47cd8d5d76657215cb1",
+    "parts": 5,
+    "sha256": "fb065d181695ab0584da3981335a24f16f4cd61b7417c5d93edfe7a85671b10e",
+    "status": "PASS"
+  }
+}

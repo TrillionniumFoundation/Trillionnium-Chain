@@ -1,0 +1,73 @@
+{
+  "artifact_bytes": 202064,
+  "artifact_sha256": "8195ad683d719646cdcdf5aeaa8826fca381082f819b6e75d3f4cc9dafb6d0ea",
+  "borrowed_entry_profile": "legacy-f0-private-buffers",
+  "chain_migration": {
+    "backend": "selfhost",
+    "composed_source_sha256": "cc378bc4ba5fcd3c4459de28fe6cc1f92ae8189173c3a3859fe600fda2c3a088",
+    "core_sha256": "7d205a2e6dd70c287cd2798e97003e15b9e21496bce43d18818e327a4d48481b",
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "path": "src/consensus/release_finality_load_segments.hepta",
+        "sha256": "c8a324f671f31390af6d86d2feb271d7a9562f15d08cde85033422a2824df90b"
+      },
+      {
+        "path": "components.json",
+        "sha256": "99a2946e242b8d6e85db684e67e17dfa8da94a9f275b83723afd08242bf2129b"
+      },
+      {
+        "path": "src/consensus/release_finality_load_exact.hepta",
+        "sha256": "daa3011de4e486731d6d83dc0462899e47c8eef0871c79c2f33c5b356dfbd11f"
+      },
+      {
+        "path": "src/codec/json_value_wire.hepta",
+        "sha256": "d4ed727df55c1261b50d58fb48134acef59365cc6bccf9ce52fd63dc6cc9f7f7"
+      },
+      {
+        "path": "src/codec/json_number.hepta",
+        "sha256": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd"
+      },
+      {
+        "path": "src/crypto/sha256_stream.hepta",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      {
+        "path": "src/math/binary64.hepta",
+        "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+      },
+      {
+        "path": "src/codec/json_primitives.hepta",
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      {
+        "path": "src/state/json_string.hepta",
+        "sha256": "cfc6dc4302db90b8e183532f7e46ee757850a719f194dbd08ce4581d5f835fbd"
+      }
+    ],
+    "source_sha256": "c8a324f671f31390af6d86d2feb271d7a9562f15d08cde85033422a2824df90b",
+    "toolchain_repository": "TrillionniumFoundation/Hepta",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "whole_chain_native": false
+  },
+  "claims": {
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "python_emitter_used": false,
+    "self_hosted": true,
+    "whole_native_delivery_qualified": false
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_wire_sha256": "e0a3851cf98f078a01a24cf42baaae0da5e891a6195213354f40621c28d6efbd",
+  "exports": [
+    "f0"
+  ],
+  "kind": "shared",
+  "object_sha256": "f7dae07939d0430245e9839dc4c2f57b53d894529d648304c273a5ba004a538c",
+  "ok": true,
+  "output": "/tmp/trnm-hia-native-1x1qju06/module.so",
+  "output_profile_selection": "selfhost_elf",
+  "schema": "trnm.hia.selfhost-build.v1",
+  "status": "native_emitted_not_executed"
+}

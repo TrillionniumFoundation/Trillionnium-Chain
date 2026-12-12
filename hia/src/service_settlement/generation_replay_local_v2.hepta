@@ -1,0 +1,291 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_local_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  outcome:u32 = call(r,o,w) {"function":"grl_apply"}
+  ret(outcome)
+end
+
+fn grl_apply(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":194}
+  max:usize = const() {"value":16513}
+  within_lo:bool = compare.ge(n,min)
+  within_hi:bool = compare.le(n,max)
+  shape:bool = bool.and(within_lo,within_hi)
+  branch shape frame(r,o,n) bad()
+block frame(fr:readbuf,fo:mutbuf,fn0:usize)
+  olen:usize = buffer.len(fo)
+  minimum:usize = const() {"value":9}
+  enough:bool = compare.ge(olen,minimum)
+  branch enough tag(fr,fo,fn0) short()
+block tag(tr:readbuf,to:mutbuf,tn:usize)
+  zero:usize = const() {"value":0}
+  flags:u8 = buffer.load(tr,zero)
+  maxflag:u8 = const() {"value":127}
+  flags_ok:bool = compare.le(flags,maxflag)
+  tag_at:usize = const() {"value":129}
+  op:u8 = buffer.load(tr,tag_at)
+  branch flags_ok dispatch(tr,to,tn,flags,op) bad()
+block dispatch(dr:readbuf,do0:mutbuf,dn:usize,df:u8,op0:u8)
+  bind:u8 = const() {"value":2}
+  is_bind:bool = compare.eq(op0,bind)
+  branch is_bind bind_shape(dr,do0,dn,df) branch_terminal(dr,do0,dn,df,op0)
+block branch_terminal(rr:readbuf,ro:mutbuf,rn:usize,rf:u8,rt:u8)
+  failure:u8 = const() {"value":4}
+  cancel:u8 = const() {"value":5}
+  is_failure:bool = compare.eq(rt,failure)
+  is_cancel:bool = compare.eq(rt,cancel)
+  branch is_failure failure_shape(rr,ro,rn,rf) cancel_shape(rr,ro,rn,rf,is_cancel)
+block bind_shape(br:readbuf,bo:mutbuf,bn:usize,bf:u8)
+  head:usize = const() {"value":262}
+  fits:bool = compare.ge(bn,head)
+  branch fits bind_extent(br,bo,bn,bf,head) bad()
+block bind_extent(er:readbuf,eo:mutbuf,en:usize,ef:u8,eh:usize)
+  len_at:usize = const() {"value":258}
+  bytes:usize = call(er,len_at) {"function":"grl_read32"}
+  end0:usize = int.add.wrap(eh,bytes)
+  exact:bool = compare.eq(end0,en)
+  branch exact bind_utf8(er,eo,ef,eh,bytes) bad()
+block bind_utf8(ur:readbuf,uo:mutbuf,uf:u8,uh:usize,ul:usize)
+  at:u64 = int.cast(uh) {"mode":"wrap"}
+  length:u64 = int.cast(ul) {"mode":"wrap"}
+  good:u64 = call(ur,at,length) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  utf_ok:bool = compare.eq(good,one)
+  branch utf_ok bind_record(ur,uo,uf,uh,ul) bad()
+block bind_record(brr:readbuf,bro:mutbuf,brf:u8,brh:usize,brl:usize)
+  known:bool = call(brr,brf) {"function":"grl_record"}
+  branch known bind_compare(brr,bro,brf,brh,brl) missing()
+block bind_compare(cr:readbuf,co:mutbuf,cf:u8,ch:usize,cl:usize)
+  expected:usize = const() {"value":33}
+  actual:usize = const() {"value":162}
+  width:usize = const() {"value":96}
+  same:bool = call(cr,expected,actual,width) {"function":"grl_equal"}
+  min_job:usize = const() {"value":1}
+  max_job:usize = const() {"value":512}
+  lo:bool = compare.ge(cl,min_job)
+  hi:bool = compare.le(cl,max_job)
+  within:bool = bool.and(lo,hi)
+  valid:bool = bool.and(same,within)
+  branch valid bind_controls(cr,co,cf,ch,cl) identity()
+block bind_controls(kr:readbuf,ko:mutbuf,kf:u8,kh:usize,kl:usize)
+  no_control:bool = call(kr,kh,kl) {"function":"grl_no_controls"}
+  branch no_control bind_replay(ko,kf,kl) identity()
+block bind_replay(jo:mutbuf,jf:u8,jlen:usize)
+  mask:u8 = const() {"value":6}
+  intent:u8 = const() {"value":2}
+  masked:u8 = bit.and(jf,mask)
+  allowed:bool = compare.eq(masked,intent)
+  flag:u8 = const() {"value":4}
+  start:usize = const() {"value":162}
+  prefix:usize = const() {"value":100}
+  bytes0:usize = int.add.wrap(jlen,prefix)
+  branch allowed publish(jo,jf,flag,start,bytes0) job_replay()
+block failure_shape(sr:readbuf,so:mutbuf,sn:usize,sf:u8)
+  least:usize = const() {"value":196}
+  enough_s:bool = compare.ge(sn,least)
+  branch enough_s failure_tags(sr,so,sn,sf) bad()
+block failure_tags(gr:readbuf,go:mutbuf,gn:usize,gf:u8)
+  kind_at:usize = const() {"value":162}
+  option_at:usize = const() {"value":195}
+  kind:u8 = buffer.load(gr,kind_at)
+  option:u8 = buffer.load(gr,option_at)
+  max_tag:u8 = const() {"value":3}
+  one_g:u8 = const() {"value":1}
+  some:bool = compare.eq(option,one_g)
+  opt_ok:bool = compare.le(option,one_g)
+  variant_ok:bool = compare.le(kind,max_tag)
+  no_payload:usize = const() {"value":196}
+  with_payload:usize = const() {"value":228}
+  want:usize = select(some,with_payload,no_payload)
+  exact_g:bool = compare.eq(want,gn)
+  good_tags:bool = bool.and(opt_ok,variant_ok)
+  good_g:bool = bool.and(good_tags,exact_g)
+  branch good_g failure_record(gr,go,gn,gf,kind,some) bad()
+block failure_record(pr:readbuf,po:mutbuf,pn:usize,pf:u8,pk:u8,ps:bool)
+  found:bool = call(pr,pf) {"function":"grl_record"}
+  branch found failure_replay(po,pn,pf,pk,ps) missing()
+block failure_replay(fo0:mutbuf,fn1:usize,ff:u8,fk:u8,fs:bool)
+  mask_f:u8 = const() {"value":26}
+  intent_f:u8 = const() {"value":2}
+  bits:u8 = bit.and(ff,mask_f)
+  ready:bool = compare.eq(bits,intent_f)
+  branch ready failure_resources(fo0,fn1,ff,fk,fs) terminal_replay()
+block failure_resources(qo:mutbuf,qn:usize,qf:u8,qk:u8,qs:bool)
+  unknown:u8 = const() {"value":2}
+  is_unknown:bool = compare.eq(qk,unknown)
+  invalid:bool = bool.and(is_unknown,qs)
+  flag_f:u8 = const() {"value":16}
+  from:usize = const() {"value":162}
+  rest:usize = int.sub.wrap(qn,from)
+  branch invalid full_reservation() publish(qo,qf,flag_f,from,rest)
+block cancel_shape(ar:readbuf,ao:mutbuf,an:usize,af:u8,ac:bool)
+  exact_at:usize = const() {"value":194}
+  exact_a:bool = compare.eq(an,exact_at)
+  valid_a:bool = bool.and(ac,exact_a)
+  branch valid_a cancel_record(ar,ao,af) bad()
+block cancel_record(vr:readbuf,vo:mutbuf,vf:u8)
+  known_v:bool = call(vr,vf) {"function":"grl_record"}
+  branch known_v cancel_replay(vo,vf) missing()
+block cancel_replay(yo:mutbuf,yf:u8)
+  mask_c:u8 = const() {"value":96}
+  zero_c:u8 = const() {"value":0}
+  hc:u8 = bit.and(yf,mask_c)
+  allowed_c:bool = compare.eq(hc,zero_c)
+  flag_c:u8 = const() {"value":32}
+  start_c:usize = const() {"value":162}
+  size_c:usize = const() {"value":32}
+  branch allowed_c publish(yo,yf,flag_c,start_c,size_c) cancel_late()
+block publish(oo:mutbuf,prior:u8,flag_o:u8,start_o:usize,bytes_o:usize)
+  next_o:u8 = bit.or(prior,flag_o)
+  flags_at:usize = const() {"value":0}
+  _ = buffer.store(oo,flags_at,next_o)
+  offset_at:usize = const() {"value":1}
+  len_out_at:usize = const() {"value":5}
+  _a:usize = call(oo,offset_at,start_o) {"function":"grl_put32"}
+  _b:usize = call(oo,len_out_at,bytes_o) {"function":"grl_put32"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block missing()
+  missing_rc:u32 = const() {"value":1}
+  ret(missing_rc)
+block identity()
+  identity_rc:u32 = const() {"value":2}
+  ret(identity_rc)
+block job_replay()
+  job_rc:u32 = const() {"value":3}
+  ret(job_rc)
+block terminal_replay()
+  failure_rc:u32 = const() {"value":4}
+  ret(failure_rc)
+block full_reservation()
+  charge_rc:u32 = const() {"value":5}
+  ret(charge_rc)
+block cancel_late()
+  cancel_rc:u32 = const() {"value":6}
+  ret(cancel_rc)
+block bad()
+  malformed_rc:u32 = const() {"value":101}
+  ret(malformed_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+end
+
+fn grl_record(r:readbuf,flags:u8) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,flags:u8)
+  one:u8 = const() {"value":1}
+  present_bits:u8 = bit.and(flags,one)
+  present:bool = compare.eq(present_bits,one)
+  left:usize = const() {"value":1}
+  right:usize = const() {"value":130}
+  count:usize = const() {"value":32}
+  same:bool = call(r,left,right,count) {"function":"grl_equal"}
+  found:bool = bool.and(present,same)
+  ret(found)
+end
+
+fn grl_equal(r:readbuf,l:usize,h:usize,n:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,l:usize,h:usize,n:usize)
+  zero:usize = const() {"value":0}
+  jump loop(r,l,h,n,zero)
+block loop(lr:readbuf,ll:usize,lh:usize,ln:usize,li:usize)
+  more:bool = compare.lt(li,ln)
+  branch more byte(lr,ll,lh,ln,li) yes()
+block byte(br:readbuf,bl:usize,bh:usize,bn:usize,bi:usize)
+  a:usize = int.add.wrap(bl,bi)
+  b:usize = int.add.wrap(bh,bi)
+  x:u8 = buffer.load(br,a)
+  y:u8 = buffer.load(br,b)
+  same:bool = compare.eq(x,y)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(bi,one)
+  branch same loop(br,bl,bh,bn,next) no()
+block no()
+  f:bool = const() {"value":false}
+  ret(f)
+block yes()
+  t:bool = const() {"value":true}
+  ret(t)
+end
+
+fn grl_no_controls(r:readbuf,start:usize,n:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,start:usize,n:usize)
+  end0:usize = int.add.wrap(start,n)
+  jump loop(r,start,end0)
+block loop(lr:readbuf,la:usize,le:usize)
+  more:bool = compare.lt(la,le)
+  branch more byte(lr,la,le) okay()
+block byte(br:readbuf,ba:usize,be:usize)
+  x:u8 = buffer.load(br,ba)
+  boundary:u8 = const() {"value":32}
+  del:u8 = const() {"value":127}
+  c2:u8 = const() {"value":194}
+  low:bool = compare.lt(x,boundary)
+  equal_del:bool = compare.eq(x,del)
+  invalid:bool = bool.or(low,equal_del)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ba,one)
+  lead:bool = compare.eq(x,c2)
+  branch invalid control() tail(br,next,be,lead)
+block tail(tr:readbuf,tn:usize,te:usize,tl:bool)
+  has:bool = compare.lt(tn,te)
+  inspect:bool = bool.and(has,tl)
+  branch inspect c1(tr,tn,te) loop(tr,tn,te)
+block c1(cr:readbuf,cn:usize,ce:usize)
+  next_byte:u8 = buffer.load(cr,cn)
+  limit:u8 = const() {"value":160}
+  low_c1:bool = compare.lt(next_byte,limit)
+  branch low_c1 control() loop(cr,cn,ce)
+block control()
+  bad_c:bool = const() {"value":false}
+  ret(bad_c)
+block okay()
+  good_c:bool = const() {"value":true}
+  ret(good_c)
+end
+
+fn grl_read32(r:readbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  zero:usize = const() {"value":0}
+  jump loop(r,at,zero,zero)
+block loop(lr:readbuf,la:usize,li:usize,lv:usize)
+  width:usize = const() {"value":4}
+  more:bool = compare.lt(li,width)
+  branch more read(lr,la,li,lv) done(lv)
+block read(rr:readbuf,ra:usize,ri:usize,rv:usize)
+  offset:usize = int.add.wrap(ra,ri)
+  x:u8 = buffer.load(rr,offset)
+  word:usize = int.cast(x) {"mode":"wrap"}
+  eight:usize = const() {"value":8}
+  shift:usize = int.mul.wrap(ri,eight)
+  bits:usize = int.shl.checked(word,shift)
+  sum:usize = bit.or(rv,bits)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ri,one)
+  jump loop(rr,ra,next,sum)
+block done(v:usize)
+  ret(v)
+end
+
+fn grl_put32(o:mutbuf,at:usize,v:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,v:usize)
+  zero:usize = const() {"value":0}
+  jump loop(o,at,v,zero)
+block loop(lo:mutbuf,la:usize,lv:usize,li:usize)
+  width:usize = const() {"value":4}
+  more:bool = compare.lt(li,width)
+  branch more write(lo,la,lv,li) done(la)
+block write(wo:mutbuf,wa:usize,wv:usize,wi:usize)
+  dst:usize = int.add.wrap(wa,wi)
+  b:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,dst,b)
+  eight:usize = const() {"value":8}
+  tail:usize = int.shr.checked(wv,eight)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(wi,one)
+  jump loop(wo,wa,tail,next)
+block done(a:usize)
+  ret(a)
+end

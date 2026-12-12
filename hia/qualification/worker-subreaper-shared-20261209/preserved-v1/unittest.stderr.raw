@@ -1,0 +1,27 @@
+setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_worker_subreaper_shared.py", line 16, in setUpClass
+    cls.proof=qualify(cls.output)
+              ~~~~~~~^^^^^^^^^^^^
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_subreaper_shared/qualify.py", line 213, in qualify
+    save_json(out/'qualification.json',proof);validate(out,negatives=False)
+                                              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_subreaper_shared/qualify.py", line 64, in validate
+    require_original(out/'original',original,executed/'original')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_subreaper_shared/verification.py", line 126, in require_original
+    require(checked.decode()==version,'Original compiler version execution differs')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_subreaper_shared/verification.py", line 13, in require
+    if not value:raise ValueError(message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Original compiler version execution differs
+
+----------------------------------------------------------------------
+Ran 0 tests in 5.650s
+
+FAILED (errors=1)

@@ -1,0 +1,71 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 41479304,
+    "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420"
+  },
+  "bytes": 41479304,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-evidence-package-v1/worker-ingress-record-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 27.427740199957043,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 239,
+  "maximum_part_bytes": 67108864,
+  "members": 1039,
+  "members_manifest": {
+    "bytes": 30160,
+    "path": "worker-ingress-record-complete-v1.members.json.xz",
+    "sha256": "904160b82797d1e7432dfb039c02882776bde2d374c59e90582855401b7afc54"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 287214845,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420",
+  "source_roots": [
+    "bootstrap-driver-v1.py",
+    "bootstrap-driver-v2.py",
+    "bootstrap-v1-fail",
+    "bootstrap-v2-pass",
+    "development-differential",
+    "development-differential-driver.py",
+    "formal-v1-pass",
+    "formal-wrapper-v1.py",
+    "generator-repair-v2.py",
+    "lane-admission",
+    "original-development-driver.py",
+    "original-development-probe",
+    "package-driver.py",
+    "qualified-handoff",
+    "runtime-records",
+    "strict-packager.py"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 41479304,
+      "path": "worker-ingress-record-complete-v1.tar.xz.part-00",
+      "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420"
+    }
+  ],
+  "unique_regular_payloads": 576,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

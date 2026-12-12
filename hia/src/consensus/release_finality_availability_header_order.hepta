@@ -1,0 +1,304 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_availability_header_order_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  available:usize = buffer.len(output)
+  size:usize = const() {"value":424}
+  enough:bool = compare.ge(available,size)
+  branch enough workspace(input,output,scratch) output_short()
+block workspace(wr:readbuf,wo:mutbuf,ww:mutbuf)
+  available_work:usize = buffer.len(ww)
+  work_size:usize = const() {"value":17088}
+  enough_work:bool = compare.ge(available_work,work_size)
+  branch enough_work allocate(wr,wo,ww) work_short()
+block allocate(ar:readbuf,ao:mutbuf,aw:mutbuf)
+  room:usize = const() {"value":24}
+  temporary:buffer,got:bool = buffer.try_new(room)
+  branch got load(ar,ao,aw,temporary) no_memory(temporary)
+block load(lr:readbuf,lo:mutbuf,lw:mutbuf,stage:buffer)
+  loaded:mutbuf = borrow.mut(stage)
+  load_code:u32 = call(lr,loaded,lw) {"function":"rlo_load_three"}
+  _ = loan.end(loaded)
+  _ = owner.drop(stage)
+  zero:u32 = const() {"value":0}
+  load_ok:bool = compare.eq(load_code,zero)
+  branch load_ok committee_buffer(lr,lo,lw) refused(load_code)
+block committee_buffer(br:readbuf,bo:mutbuf,bw:mutbuf)
+  b_at:u64 = const() {"value":8}
+  m_at:u64 = const() {"value":16}
+  b_len:u64 = call(br,b_at) {"function":"tr_read"}
+  m_len:u64 = call(br,m_at) {"function":"tr_read"}
+  header:u64 = const() {"value":32}
+  start64:u64 = int.add.checked(header,b_len)
+  start:usize = int.cast(start64) {"mode":"wrap"}
+  length:usize = int.cast(m_len) {"mode":"wrap"}
+  m_owner:buffer,m_got:bool = buffer.try_new(length)
+  branch m_got committee_copy(br,bo,bw,start,length,m_owner) no_memory(m_owner)
+block committee_copy(cr:readbuf,co:mutbuf,cw:mutbuf,cs:usize,cl:usize,cm:buffer)
+  target:mutbuf = borrow.mut(cm)
+  first:usize = const() {"value":0}
+  _ = buffer.copy_range(target,cr,first,cs,cl)
+  _ = loan.end(target)
+  committee:readbuf = borrow.read(cm)
+  status:u32 = call(committee,cw) {"function":"rcm_admit"}
+  _ = loan.end(committee)
+  _ = owner.drop(cm)
+  okay:u32 = const() {"value":0}
+  passed:bool = compare.eq(status,okay)
+  branch passed context_buffer(cr,co,cw,cs,cl) refused(status)
+block context_buffer(xr:readbuf,xo:mutbuf,xw:mutbuf,xs:usize,xl:usize)
+  c_at:u64 = const() {"value":24}
+  c_size64:u64 = call(xr,c_at) {"function":"tr_read"}
+  c_size:usize = int.cast(c_size64) {"mode":"wrap"}
+  c_start:usize = int.add.checked(xs,xl)
+  c_owner:buffer,c_room:bool = buffer.try_new(c_size)
+  branch c_room context_copy(xr,xo,xw,xs,xl,c_size,c_start,c_owner) no_memory(c_owner)
+block context_copy(yr:readbuf,yo:mutbuf,yw:mutbuf,ys:usize,yl:usize,yc:usize,yc_start:usize,owner_y:buffer)
+  draft:mutbuf = borrow.mut(owner_y)
+  first_y:usize = const() {"value":0}
+  _ = buffer.copy_range(draft,yr,first_y,yc_start,yc)
+  _ = loan.end(draft)
+  context:readbuf = borrow.read(owner_y)
+  final_code:u32 = call(context,yr,yw,ys,yl) {"function":"rct_validate"}
+  _ = loan.end(context)
+  _ = owner.drop(owner_y)
+  context_accepted:u32 = const() {"value":0}
+  valid:bool = compare.eq(final_code,context_accepted)
+  branch valid bundle(yr,yo,yw,yc_start,yc) refused(final_code)
+block bundle(br2:readbuf,bo2:mutbuf,bw2:mutbuf,bcs:usize,bcl:usize)
+  b_size_at:u64 = const() {"value":8}
+  b_size64:u64 = call(br2,b_size_at) {"function":"tr_read"}
+  b_size2:usize = int.cast(b_size64) {"mode":"wrap"}
+  b_owner:buffer,b_room:bool = buffer.try_new(b_size2)
+  branch b_room bundle_copy(br2,bo2,bw2,bcs,bcl,b_size2,b_owner) no_memory(b_owner)
+block bundle_copy(bcr:readbuf,bco:mutbuf,bcw:mutbuf,bccs:usize,bccl:usize,bcn:usize,bcb:buffer)
+  b_loan:mutbuf = borrow.mut(bcb)
+  b_start:usize = const() {"value":32}
+  zero_b:usize = const() {"value":0}
+  _ = buffer.copy_range(b_loan,bcr,zero_b,b_start,bcn)
+  _ = loan.end(b_loan)
+  b_read:readbuf = borrow.read(bcb)
+  code_b:u32 = call(b_read,bcr,bcw,bccs,bccl) {"function":"rah_bundle"}
+  _ = loan.end(b_read)
+  _ = owner.drop(bcb)
+  ok_b:u32 = const() {"value":0}
+  bound:bool = compare.eq(code_b,ok_b)
+  branch bound publish(bco,bcw,zero_b) refused(code_b)
+block publish(po:mutbuf,pw:mutbuf,at:usize)
+  source_start:u64 = const() {"value":16512}
+  at64:u64 = int.cast(at) {"mode":"wrap"}
+  source:u64 = int.add.checked(source_start,at64)
+  word:u64 = call(pw,source) {"function":"tr_get"}
+  wrote:u64 = call(po,at64,word) {"function":"tr_put"}
+  step:usize = const() {"value":8}
+  next:usize = int.add.checked(at,step)
+  limit:usize = const() {"value":424}
+  done:bool = compare.eq(next,limit)
+  branch done success() publish(po,pw,next)
+block no_memory(owner:buffer)
+  _ = owner.drop(owner)
+  exhausted:u32 = const() {"value":4}
+  ret(exhausted)
+block output_short()
+  short_out:u32 = const() {"value":2}
+  ret(short_out)
+block work_short()
+  short_work:u32 = const() {"value":3}
+  ret(short_work)
+block success()
+  published_code:u32 = const() {"value":0}
+  ret(published_code)
+block refused(code:u32)
+  ret(code)
+end
+
+fn rah_bundle(bundle:readbuf,raw:readbuf,w:mutbuf,cstart:usize,clen:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(bundle:readbuf,raw:readbuf,w:mutbuf,cstart:usize,clen:usize)
+  prior:u32 = call(bundle,raw,w,cstart,clen) {"function":"rst_bundle"}
+  zero:u32 = const() {"value":0}
+  prior_ok:bool = compare.eq(prior,zero)
+  branch prior_ok spans(bundle,w) refused(prior)
+block spans(br:readbuf,bw:mutbuf)
+  kind:u64 = const() {"value":2}
+  shape:u32 = call(br,bw,kind) {"function":"rjp_shape"}
+  pass:u32 = const() {"value":0}
+  shaped:bool = compare.eq(shape,pass)
+  branch shaped allocate(br,bw) refused(shape)
+block allocate(ar:readbuf,aw:mutbuf)
+  avail_at:u64 = const() {"value":16392}
+  begin:usize,end:usize = call(aw,avail_at) {"function":"rch_span"}
+  count:usize = int.sub.checked(end,begin)
+  owner:buffer,allocated:bool = buffer.try_new(count)
+  branch allocated project(ar,aw,begin,count,owner) no_memory(owner)
+block project(pr:readbuf,pw:mutbuf,ps:usize,pn:usize,po:buffer)
+  draft:mutbuf = borrow.mut(po)
+  zero_at:usize = const() {"value":0}
+  _ = buffer.copy_range(draft,pr,zero_at,ps,pn)
+  _ = loan.end(draft)
+  cert:readbuf = borrow.read(po)
+  result:u32 = call(cert,pw) {"function":"rah_certificate"}
+  _ = loan.end(cert)
+  _ = owner.drop(po)
+  ret(result)
+block refused(status:u32)
+  ret(status)
+block no_memory(no_owner:buffer)
+  _ = owner.drop(no_owner)
+  no_space:u32 = const() {"value":4}
+  ret(no_space)
+end
+
+fn rah_certificate(cert:readbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(cert:readbuf,w:mutbuf)
+  kind:u64 = const() {"value":5}
+  ok:u32 = const() {"value":0}
+  shape:u32 = call(cert,w,kind) {"function":"rjp_shape"}
+  shaped:bool = compare.eq(shape,ok)
+  branch shaped body_owner(cert,w) refused(shape)
+block body_owner(cr:readbuf,cw:mutbuf)
+  body_at:u64 = const() {"value":16392}
+  begin:usize,end:usize = call(cw,body_at) {"function":"rch_span"}
+  votes_at:u64 = const() {"value":16408}
+  votes_begin:usize,votes_end:usize = call(cw,votes_at) {"function":"rch_span"}
+  size:usize = int.sub.checked(end,begin)
+  owner:buffer,room:bool = buffer.try_new(size)
+  branch room body_copy(cr,cw,begin,size,votes_begin,votes_end,owner) no_memory(owner)
+block body_copy(br:readbuf,bw:mutbuf,bs:usize,bl:usize,v0:usize,v1:usize,bo:buffer)
+  temp:mutbuf = borrow.mut(bo)
+  dest:usize = const() {"value":0}
+  _ = buffer.copy_range(temp,br,dest,bs,bl)
+  _ = loan.end(temp)
+  held:readbuf = borrow.read(bo)
+  code:u32 = call(held,bw) {"function":"rah_body"}
+  _ = loan.end(held)
+  _ = owner.drop(bo)
+  zero:u32 = const() {"value":0}
+  accepted:bool = compare.eq(code,zero)
+  branch accepted count_votes(br,bw,v0,v1) refused(code)
+block count_votes(rr:readbuf,rw:mutbuf,vs:usize,ve:usize)
+  opener:u8 = buffer.load(rr,vs)
+  array:u8 = const() {"value":91}
+  is_array:bool = compare.eq(opener,array)
+  branch is_array array_open(rr,rw,vs,ve) vote_error()
+block array_open(ar:readbuf,aw:mutbuf,a0:usize,a1:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(a0,one)
+  last:usize = int.sub.checked(a1,one)
+  more:bool = compare.lt(next,last)
+  zero_n:u64 = const() {"value":0}
+  max_at:u64 = const() {"value":16568}
+  maximum:u64 = call(aw,max_at) {"function":"tr_get"}
+  branch more scan(ar,aw,next,last,zero_n,maximum) vote_error()
+block scan(sr:readbuf,sw:mutbuf,s0:usize,s1:usize,sc:u64,sm:u64)
+  room_count:bool = compare.lt(sc,sm)
+  branch room_count raw_span(sr,sw,s0,s1,sc,sm) vote_error()
+block raw_span(pr:readbuf,pw:mutbuf,p0:usize,p1:usize,pc:u64,pm:u64)
+  begin64:u64 = int.cast(p0) {"mode":"wrap"}
+  finish64:u64 = int.cast(p1) {"mode":"wrap"}
+  temp_at:u64 = const() {"value":0}
+  following:u64 = call(pr,begin64,finish64,pw,temp_at) {"function":"jv_parse"}
+  progress:bool = compare.gt(following,begin64)
+  within:bool = compare.le(following,finish64)
+  valid_span:bool = bool.and(progress,within)
+  branch valid_span tally(pr,pw,p1,pc,pm,following) internal_error()
+block tally(tr:readbuf,tw:mutbuf,t1:usize,tc:u64,tm:u64,tn:u64)
+  one_n:u64 = const() {"value":1}
+  count:u64 = int.add.checked(tc,one_n)
+  next_pos:usize = int.cast(tn) {"mode":"wrap"}
+  done:bool = compare.eq(next_pos,t1)
+  branch done threshold(tw,count) separator(tr,tw,next_pos,t1,count,tm)
+block separator(er:readbuf,ew:mutbuf,e0:usize,e1:usize,ec:u64,em:u64)
+  delim:u8 = buffer.load(er,e0)
+  comma:u8 = const() {"value":44}
+  valid_delim:bool = compare.eq(delim,comma)
+  one_pos:usize = const() {"value":1}
+  skip:usize = int.add.checked(e0,one_pos)
+  branch valid_delim scan(er,ew,skip,e1,ec,em) internal_error()
+block threshold(hwork:mutbuf,hcount:u64)
+  quorum_at:u64 = const() {"value":16560}
+  quorum:u64 = call(hwork,quorum_at) {"function":"tr_get"}
+  enough:bool = compare.ge(hcount,quorum)
+  branch enough accept(hwork,hcount) vote_error()
+block accept(ow:mutbuf,oc:u64)
+  dst:u64 = const() {"value":16928}
+  wrote:u64 = call(ow,dst,oc) {"function":"tr_put"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block refused(why:u32)
+  ret(why)
+block vote_error()
+  wrong:u32 = const() {"value":21}
+  ret(wrong)
+block internal_error()
+  invariant:u32 = const() {"value":5}
+  ret(invariant)
+block no_memory(no_owner:buffer)
+  _ = owner.drop(no_owner)
+  failure:u32 = const() {"value":4}
+  ret(failure)
+end
+
+fn rah_body(raw:readbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(raw:readbuf,w:mutbuf)
+  kind:u64 = const() {"value":4}
+  zero:u32 = const() {"value":0}
+  shape:u32 = call(raw,w,kind) {"function":"rjp_shape"}
+  shaped:bool = compare.eq(shape,zero)
+  branch shaped view(raw,w) refused(shape)
+block view(vr:readbuf,vw:mutbuf)
+  view_at:u64 = const() {"value":16440}
+  view_out:usize = const() {"value":16920}
+  min:u64 = const() {"value":0}
+  view_ok:bool = call(vr,vw,view_at,view_out,min) {"function":"rch_uint"}
+  branch view_ok phase(vr,vw) integer_error()
+block phase(pr:readbuf,pw:mutbuf)
+  phase_at:u64 = const() {"value":16408}
+  p0:usize,p1:usize = call(pw,phase_at) {"function":"rch_span"}
+  a:u64 = const() {"value":7089066488320385314}
+  b:u64 = const() {"value":37905039453289}
+  eight:usize = const() {"value":8}
+  six:usize = const() {"value":6}
+  ok_a:bool,after_a:usize = call(pr,p0,p1,a,eight) {"function":"rfsj_literal"}
+  ok_b:bool,after_b:usize = call(pr,after_a,p1,b,six) {"function":"rfsj_literal"}
+  exact:bool = compare.eq(after_b,p1)
+  pair:bool = bool.and(ok_a,ok_b)
+  phase_ok:bool = bool.and(pair,exact)
+  branch phase_ok context(pr,pw) certificate_error()
+block context(cr:readbuf,cw:mutbuf)
+  ctx_at:u64 = const() {"value":16392}
+  temp_ctx:usize = const() {"value":17000}
+  ctx_ok:bool = call(cr,cw,ctx_at,temp_ctx) {"function":"rct_hash_field"}
+  branch ctx_ok context_bind(cr,cw,temp_ctx) digest_error()
+block context_bind(cbr:readbuf,cbw:mutbuf,ctemp:usize)
+  actual_ctx:usize = const() {"value":16680}
+  ctx_eq:bool = call(cbw,actual_ctx,ctemp) {"function":"rct_equal32"}
+  branch ctx_eq statement(cbr,cbw) certificate_error()
+block statement(sr:readbuf,sw:mutbuf)
+  value_at:u64 = const() {"value":16424}
+  temp_s:usize = const() {"value":17032}
+  value_ok:bool = call(sr,sw,value_at,temp_s) {"function":"rct_hash_field"}
+  branch value_ok statement_bind(sw,temp_s) digest_error()
+block statement_bind(sbw:mutbuf,sbt:usize)
+  expected_stmt:usize = const() {"value":16888}
+  stmt_eq:bool = call(sbw,expected_stmt,sbt) {"function":"rct_equal32"}
+  branch stmt_eq require_zero(sbw) certificate_error()
+block require_zero(zw:mutbuf)
+  dst:u64 = const() {"value":16920}
+  actual_view:u64 = call(zw,dst) {"function":"tr_get"}
+  zero_view:u64 = const() {"value":0}
+  correct:bool = compare.eq(actual_view,zero_view)
+  branch correct accept() certificate_error()
+block accept()
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block refused(status:u32)
+  ret(status)
+block integer_error()
+  invalid_integer:u32 = const() {"value":16}
+  ret(invalid_integer)
+block digest_error()
+  invalid_digest:u32 = const() {"value":26}
+  ret(invalid_digest)
+block certificate_error()
+  refused_cert:u32 = const() {"value":20}
+  ret(refused_cert)
+end

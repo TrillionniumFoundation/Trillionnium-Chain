@@ -30,6 +30,80 @@ CONSOLIDATED_LOCAL_SOURCE_PINS = {
 }
 
 
+class CargoBuildInputControls(unittest.TestCase):
+    def test_effective_default_explicit_and_closed_build_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved = current.APPROVED_BUILD_MANIFEST
+            script = root / current.APPROVED_BUILD_SCRIPT
+            script.parent.mkdir(parents=True)
+            other = 'trillionnium/crates/trnm-protocol/Cargo.toml'
+            other_script = root / 'trillionnium/crates/trnm-protocol/build.rs'
+            other_script.parent.mkdir(parents=True)
+
+            def select(manifest, **package):
+                return current.local_build_script(root, manifest, {'package': package})
+
+            self.assertIsNone(select(other))
+            self.assertIsNone(select(other, build=False))
+            with self.assertRaisesRegex(current.AuditError, 'unreviewed build input'):
+                select(approved)
+            with self.assertRaisesRegex(current.AuditError, 'unreviewed build input'):
+                select(other, build=True)
+            script.write_text('fn main() {}\n')
+            for config in ({}, {'build': True}, {'build': 'build.rs'}):
+                self.assertEqual(select(approved, **config), current.APPROVED_BUILD_SCRIPT)
+            for config in ({'build': False}, {'build': 'other.rs'}):
+                with self.assertRaisesRegex(current.AuditError, 'unreviewed build input'):
+                    select(approved, **config)
+            for name in ('../build.rs', '/build.rs', './build.rs', 'a//b.rs', '', '.'):
+                with self.subTest(name=name), self.assertRaisesRegex(current.AuditError, 'noncanonical'):
+                    select(approved, build=name)
+            other_script.write_text('fn main() {}\n')
+            with self.assertRaisesRegex(current.AuditError, 'new unreviewed build input'):
+                select(other)
+            # Cargo doesn't discover a conventionally named file when disabled;
+            # local_closure still checks its unchanged absent_build_inputs roster.
+            self.assertIsNone(select(other, build=False))
+
+    def test_approved_build_script_must_be_pinned_and_no_config_appears(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / current.APPROVED_BUILD_MANIFEST
+            script = root / current.APPROVED_BUILD_SCRIPT
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('[package]\nname = "trnm-w1-tile-bridge"\nversion = "0.1.0"\n')
+            script.write_text('fn main() {}\n')
+            cfg = script.parent / '.cargo/config.toml'
+
+            def row(path):
+                body = path.read_bytes()
+                return {'path': path.relative_to(root).as_posix(), 'bytes': len(body),
+                        'sha256': hashlib.sha256(body).hexdigest()}
+
+            closure = {'files': [row(manifest)], 'crate_roots': [manifest.parent.relative_to(root).as_posix()],
+                       'entry_manifests': [current.APPROVED_BUILD_MANIFEST], 'literal_include_files': [],
+                       'absent_build_inputs': [cfg.relative_to(root).as_posix()], 'workspace_inputs': []}
+            contract = {'local_path_closure': closure}
+            with self.assertRaisesRegex(current.AuditError, 'missing from pinned inputs'):
+                current.local_closure(root, contract)
+            closure['files'].append(row(script))
+            inputs, edges = current.local_closure(root, contract)
+            self.assertIn(current.APPROVED_BUILD_SCRIPT, inputs)
+            self.assertEqual(edges, [])
+            script.write_text('fn test() {}\n')
+            with self.assertRaisesRegex(current.AuditError, 'current source pin differs'):
+                current.local_closure(root, contract)
+            script.write_text('fn main() { }\n')
+            with self.assertRaisesRegex(current.AuditError, 'nonregular or oversized current source'):
+                current.local_closure(root, contract)
+            script.write_text('fn main() {}\n')
+            cfg.parent.mkdir()
+            cfg.write_text('[build]\n')
+            with self.assertRaisesRegex(current.AuditError, 'new unreviewed build input'):
+                current.local_closure(root, contract)
+
+
 class CurrentImplementationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -88,14 +162,15 @@ class CurrentImplementationTests(unittest.TestCase):
         with self.assertRaisesRegex(self.audit.AuditError, 'input exceeds bound'):
             self.audit.build_report(current.ROOT)
 
-    def test_all_six_local_crates_and_literal_inputs_are_bound(self):
+    def test_all_seven_local_crates_and_literal_inputs_are_bound(self):
         result = self.report['local_path_closure']
-        self.assertEqual(result['source_files_checked'], 145)
+        self.assertEqual(result['source_files_checked'], 148)
         self.assertTrue(result['source_before_after_equal'])
         manifests = set(self.contract['local_path_closure']['entry_manifests'])
         manifests.update(row['target'] for row in result['path_edges'])
-        self.assertEqual(len(manifests), 6)
+        self.assertEqual(len(manifests), 7)
         names = {row['path'] for row in result['files']}
+        self.assertIn(current.APPROVED_BUILD_SCRIPT, names)
         self.assertIn('trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs', names)
         self.assertIn('trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs', names)
         self.assertIn('config/pon/work-profile-v1.json', names)
@@ -181,7 +256,7 @@ class CurrentImplementationTests(unittest.TestCase):
         pon_work = next(row for row in self.contract['project_files']
                         if row['path'] == 'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs')
         self.assertEqual((pon_work['bytes'], pon_work['sha256']),
-                         (106066, '7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e'))
+                         (109952, '4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d'))
         old, _ = self.audit.load_contract(current.ROOT)
         old_rows = {row['path']: row for row in old['project_files']}
         new_rows = {row['path']: row for row in self.contract['project_files']}

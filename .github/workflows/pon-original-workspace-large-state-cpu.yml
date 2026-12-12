@@ -145,7 +145,7 @@ jobs:
         finished = [row for row in rows if row.get("reason") == "build-finished"]
         assert len(finished) == 1 and finished[0]["success"] is True
         expected_features = {
-            "trnm-pon-node": ["default", "pq-native-openssl", "pq-root-v3"],
+            "trnm-pon-node": ["default", "hia-classical-auth-native", "pq-native-openssl", "pq-root-v3"],
             "trnm-mvcc-fee": ["default", "pq-native-openssl"],
         }
         selected = {}

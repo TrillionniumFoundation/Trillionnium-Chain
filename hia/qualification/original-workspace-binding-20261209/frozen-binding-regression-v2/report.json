@@ -1,0 +1,88 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_original_workspace_binding"
+  ],
+  "exit_code": 0,
+  "files": [
+    {
+      "before_sha256": "2ffb018a95736b78c6c8c11d083545b7805f90bcda976a67569296a1d2bfe518",
+      "bytes": 17031,
+      "path": "hia/tests/test_da_cell_adoption_transition.py",
+      "sha256": "1bf076bfc16736b118ffc766e8b509c521fee6b5e1421a4ae4fb72e33d1fd8d8"
+    },
+    {
+      "before_sha256": "fac870908f5160f135dc1bf14bb779d5e090ac3dab9c42b1301b62dc10c82ae8",
+      "bytes": 9543,
+      "path": "hia/tests/test_m15_protected_owner_binding.py",
+      "sha256": "544d51c5e89e7c1efa70ee049f616ddfc9a9534936082bf2411b9b103cf0ee40"
+    },
+    {
+      "before_sha256": "e06d7c5b6a586ddaad103ed49f187f07dda161493127f7366e8570fbfeca8f0f",
+      "bytes": 5933,
+      "path": "hia/tests/test_cell_model_artifact.py",
+      "sha256": "7425370485ddca398cde5fc7ca82e38e66444413840bd5d3af5efa1e0a30cf16"
+    },
+    {
+      "before_sha256": "02243c0e8dd6064c49a31fdf6643835ccf761f649658aeecaa3b3f7a3cc55a9e",
+      "bytes": 5167,
+      "path": "hia/tests/test_research_hepta_artifact_value.py",
+      "sha256": "4a21f2d7fbd1465ffddb57ab21de7135dea2121ae5a4b1e54d34ecb0f3117999"
+    },
+    {
+      "before_sha256": "610e259b89eac244474635ba2e77812744578b8fbf7e27fb10c45d8bae243560",
+      "bytes": 7366,
+      "path": "hia/tests/test_cell_runtime_files_plan.py",
+      "sha256": "32784acd1885ec9950add8ebf89561ef6f8f986180cf2765d07c672508dc301b"
+    },
+    {
+      "before_sha256": "62e6d19b5786c0abe4bb181b1f24d9f73d54abb8e359176783cd40e11c67e34a",
+      "bytes": 5726,
+      "path": "hia/tests/test_cell_runtime_files_root.py",
+      "sha256": "055c53e738858b6bcc6b649b17c94de1947d0aaf931962f6005a2b6b4d6c7226"
+    },
+    {
+      "before_sha256": "c6fc383100ea8b4a659154415619bfe4c41fc85397df982786827d997de2c1bf",
+      "bytes": 4981,
+      "path": "hia/tests/test_checkpoint_tile_policy_value.py",
+      "sha256": "4fe218551a0aa9b0f37d4c43ca8952dc9efc4e1f4a0f654f811415e19162b0ca"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 8615,
+      "path": "hia/tests/test_original_workspace_binding.py",
+      "sha256": "753aa1b04593a554af4c7a7b3c28f91ed71d13d2b8352c04d8a8da5d208b3b3e"
+    }
+  ],
+  "hosted_receiver_executed": false,
+  "native_qualifications_unchanged": true,
+  "previous_reports": {
+    "fixtures": {
+      "bytes": 5610,
+      "sha256": "7cddefd163917241e91947753b91e7613513ebfb7c9d82ef9cb40cf04dc0f71a",
+      "status": "PASS"
+    },
+    "value": {
+      "bytes": 6913,
+      "sha256": "026b0927789e37f752ce7eb18d9368729c1e2d85f3c443bafb4c8a117d33a9de",
+      "status": "FAIL"
+    }
+  },
+  "schema": "trnm.frozen-source-binding-regression.v2",
+  "seconds": 2.3678447431884706,
+  "source_after": "PASS",
+  "source_before": "PASS",
+  "status": "PASS",
+  "stderr": {
+    "bytes": 1125,
+    "sha256": "9967bb2ceb2c4c569cae883a064dbd2ff1a5f80c71a53da755d21bb4863c535b"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

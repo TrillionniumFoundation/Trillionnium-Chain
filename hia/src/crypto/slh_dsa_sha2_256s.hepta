@@ -1,0 +1,644 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_slh_dsa_sha2_256s
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  result:u32 = call(r,o,w) {"function":"slh_verify"}
+  ret(result)
+end
+
+fn slh_verify(entry_r:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_size:usize = buffer.len(entry_r)
+  entry_n:u64 = int.cast(entry_size) {"mode":"wrap"}
+  entry_head:u64 = const() {"value":32}
+  entry_max:u64 = const() {"value":62912}
+  entry_lo:bool = compare.le(entry_head,entry_n)
+  entry_hi:bool = compare.le(entry_n,entry_max)
+  entry_fits:bool = bool.and(entry_lo,entry_hi)
+  branch entry_fits frame(entry_r,entry_o,entry_w,entry_n) malformed()
+block frame(frame_r:readbuf,frame_o:mutbuf,frame_w:mutbuf,frame_n:u64)
+  frame_a:u64 = const() {"value":0}
+  frame_b:u64 = const() {"value":8}
+  frame_c:u64 = const() {"value":16}
+  frame_d:u64 = const() {"value":24}
+  frame_pk:u64 = call(frame_r,frame_a) {"function":"tr_read"}
+  frame_sig:u64 = call(frame_r,frame_b) {"function":"tr_read"}
+  frame_msg:u64 = call(frame_r,frame_c) {"function":"tr_read"}
+  frame_flags:u64 = call(frame_r,frame_d) {"function":"tr_read"}
+  frame_key_size:u64 = const() {"value":64}
+  frame_sig_size:u64 = const() {"value":29792}
+  frame_msg_cap:u64 = const() {"value":33024}
+  frame_ka:bool = compare.eq(frame_pk,frame_key_size)
+  frame_sa:bool = compare.eq(frame_sig,frame_sig_size)
+  frame_ma:bool = compare.le(frame_msg,frame_msg_cap)
+  frame_fa:bool = compare.eq(frame_flags,frame_a)
+  frame_ks:bool = bool.and(frame_ka,frame_sa)
+  frame_mf:bool = bool.and(frame_ma,frame_fa)
+  frame_good:bool = bool.and(frame_ks,frame_mf)
+  branch frame_good extent(frame_r,frame_o,frame_w,frame_n,frame_msg) malformed()
+block extent(extent_r:readbuf,extent_o:mutbuf,extent_w:mutbuf,extent_n:u64,extent_msg:u64)
+  extent_start:u64 = const() {"value":29888}
+  extent_expected:u64 = int.add.wrap(extent_start,extent_msg)
+  extent_exact:bool = compare.eq(extent_n,extent_expected)
+  branch extent_exact space(extent_r,extent_o,extent_w,extent_msg) malformed()
+block space(space_r:readbuf,space_o:mutbuf,space_w:mutbuf,space_msg:u64)
+  space_out_size:usize = buffer.len(space_o)
+  space_work_size:usize = buffer.len(space_w)
+  space_out_min:usize = const() {"value":32}
+  space_work_min:usize = const() {"value":136192}
+  space_a:bool = compare.le(space_out_min,space_out_size)
+  space_b:bool = compare.le(space_work_min,space_work_size)
+  space_enough:bool = bool.and(space_a,space_b)
+  branch space_enough initialize(space_r,space_o,space_w,space_msg) short()
+block initialize(initialize_r:readbuf,initialize_o:mutbuf,initialize_w:mutbuf,initialize_msg:u64)
+  initialize_source:u64 = const() {"value":32}
+  initialize_seed:u64 = const() {"value":132256}
+  initialize_width:u64 = const() {"value":32}
+  initialize_copy:u64 = call(initialize_r,initialize_w,initialize_source,initialize_seed,initialize_width) {"function":"slh_copy_in"}
+  initialize_padding:usize = const() {"value":132288}
+  initialize_padding_size:usize = const() {"value":96}
+  initialize_zero:u8 = const() {"value":0}
+  _ = buffer.fill_range(initialize_w,initialize_padding,initialize_padding_size,initialize_zero)
+  initialize_zeros:usize = const() {"value":135568}
+  initialize_zero_size:usize = const() {"value":8}
+  _ = buffer.fill_range(initialize_w,initialize_zeros,initialize_zero_size,initialize_zero)
+  initialize_digest:bool = call(initialize_r,initialize_w,initialize_msg) {"function":"slh_message_digest"}
+  branch initialize_digest indices(initialize_r,initialize_o,initialize_w) internal()
+block indices(indices_r:readbuf,indices_o:mutbuf,indices_w:mutbuf)
+  indices_tree_at:u64 = const() {"value":135479}
+  indices_seven:u64 = const() {"value":7}
+  indices_tree:u64 = call(indices_w,indices_tree_at,indices_seven) {"function":"slh_read_big_work"}
+  indices_leaf_at:usize = const() {"value":135486}
+  indices_leaf_byte:u8 = buffer.load(indices_w,indices_leaf_at)
+  indices_leaf:u64 = int.cast(indices_leaf_byte) {"mode":"wrap"}
+  indices_fors:bool = call(indices_r,indices_w,indices_tree,indices_leaf) {"function":"slh_fors"}
+  branch indices_fors tree(indices_r,indices_o,indices_w,indices_tree,indices_leaf) internal()
+block tree(tree_r:readbuf,tree_o:mutbuf,tree_w:mutbuf,tree_tree:u64,tree_leaf:u64)
+  tree_computed:bool = call(tree_r,tree_w,tree_tree,tree_leaf) {"function":"slh_hypertree"}
+  branch tree_computed verify(tree_r,tree_o,tree_w) internal()
+block verify(verify_r:readbuf,verify_o:mutbuf,verify_w:mutbuf)
+  verify_root:u64 = const() {"value":64}
+  verify_node:u64 = const() {"value":132480}
+  verify_width:u64 = const() {"value":32}
+  verify_exact:bool = call(verify_r,verify_w,verify_root,verify_node,verify_width) {"function":"slh_equal"}
+  branch verify_exact publish(verify_o,verify_w,verify_node,verify_width) rejected()
+block publish(publish_o:mutbuf,publish_w:mutbuf,publish_node:u64,publish_width:u64)
+  publish_zero:u64 = const() {"value":0}
+  publish_copied:u64 = call(publish_w,publish_o,publish_node,publish_zero,publish_width) {"function":"slh_copy_out"}
+  publish_code:u32 = const() {"value":0}
+  ret(publish_code)
+block rejected()
+  rejected_code:u32 = const() {"value":1}
+  ret(rejected_code)
+block malformed()
+  malformed_code:u32 = const() {"value":100}
+  ret(malformed_code)
+block short()
+  short_code:u32 = const() {"value":102}
+  ret(short_code)
+block internal()
+  internal_code:u32 = const() {"value":103}
+  ret(internal_code)
+end
+
+fn slh_message_digest(entry_r:readbuf,entry_w:mutbuf,entry_length:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_length:u64)
+  entry_init:u64 = call(entry_w) {"function":"s512_init"}
+  entry_random_at:u64 = const() {"value":96}
+  entry_key_at:u64 = const() {"value":32}
+  entry_n:u64 = const() {"value":32}
+  entry_pk_bytes:u64 = const() {"value":64}
+  entry_a:u64 = call(entry_r,entry_random_at,entry_n,entry_w) {"function":"s512_update"}
+  entry_b:u64 = call(entry_r,entry_key_at,entry_pk_bytes,entry_w) {"function":"s512_update"}
+  entry_pure_at:u64 = const() {"value":135568}
+  entry_pure_bytes:u64 = const() {"value":2}
+  entry_c:u64 = call(entry_w,entry_pure_at,entry_pure_bytes) {"function":"s512_update_work"}
+  entry_message_at:u64 = const() {"value":29888}
+  entry_d:u64 = call(entry_r,entry_message_at,entry_length,entry_w) {"function":"s512_update"}
+  entry_end:u64 = call(entry_w) {"function":"s512_final"}
+  entry_ab:u64 = bit.or(entry_init,entry_a)
+  entry_cd:u64 = bit.or(entry_b,entry_c)
+  entry_de:u64 = bit.or(entry_d,entry_end)
+  entry_abcd:u64 = bit.or(entry_ab,entry_cd)
+  entry_all:u64 = bit.or(entry_abcd,entry_de)
+  entry_zero:u64 = const() {"value":0}
+  entry_good:bool = compare.eq(entry_all,entry_zero)
+  branch entry_good mgf(entry_r,entry_w) bad()
+block mgf(mgf_r:readbuf,mgf_w:mutbuf)
+  mgf_digest:u64 = const() {"value":131168}
+  mgf_saved:u64 = const() {"value":135504}
+  mgf_hash_bytes:u64 = const() {"value":64}
+  mgf_copied:u64 = call(mgf_w,mgf_digest,mgf_saved,mgf_hash_bytes) {"function":"slh_copy_work"}
+  mgf_init:u64 = call(mgf_w) {"function":"s512_init"}
+  mgf_random_at:u64 = const() {"value":96}
+  mgf_key_at:u64 = const() {"value":32}
+  mgf_n:u64 = const() {"value":32}
+  mgf_a:u64 = call(mgf_r,mgf_random_at,mgf_n,mgf_w) {"function":"s512_update"}
+  mgf_b:u64 = call(mgf_r,mgf_key_at,mgf_n,mgf_w) {"function":"s512_update"}
+  mgf_c:u64 = call(mgf_w,mgf_saved,mgf_hash_bytes) {"function":"s512_update_work"}
+  mgf_counter_at:u64 = const() {"value":135568}
+  mgf_four:u64 = const() {"value":4}
+  mgf_d:u64 = call(mgf_w,mgf_counter_at,mgf_four) {"function":"s512_update_work"}
+  mgf_end:u64 = call(mgf_w) {"function":"s512_final"}
+  mgf_ab:u64 = bit.or(mgf_init,mgf_a)
+  mgf_cd:u64 = bit.or(mgf_b,mgf_c)
+  mgf_de:u64 = bit.or(mgf_d,mgf_end)
+  mgf_abcd:u64 = bit.or(mgf_ab,mgf_cd)
+  mgf_all:u64 = bit.or(mgf_abcd,mgf_de)
+  mgf_zero:u64 = const() {"value":0}
+  mgf_good:bool = compare.eq(mgf_all,mgf_zero)
+  branch mgf_good save(mgf_w) bad()
+block save(save_w:mutbuf)
+  save_digest:u64 = const() {"value":131168}
+  save_output:u64 = const() {"value":135440}
+  save_n:u64 = const() {"value":47}
+  save_copied:u64 = call(save_w,save_digest,save_output,save_n) {"function":"slh_copy_work"}
+  save_yes:bool = const() {"value":true}
+  ret(save_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end
+
+fn slh_address(entry_w:mutbuf,entry_layer:u64,entry_tree:u64,entry_kind:u64,entry_keypair:u64,entry_height:u64,entry_index:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_layer:u64,entry_tree:u64,entry_kind:u64,entry_keypair:u64,entry_height:u64,entry_index:u64)
+  entry_layer_at:usize = const() {"value":132384}
+  entry_kind_at:usize = const() {"value":132393}
+  entry_layer_byte:u8 = int.cast(entry_layer) {"mode":"wrap"}
+  entry_kind_byte:u8 = int.cast(entry_kind) {"mode":"wrap"}
+  _ = buffer.store(entry_w,entry_layer_at,entry_layer_byte)
+  _ = buffer.store(entry_w,entry_kind_at,entry_kind_byte)
+  entry_tree_at:u64 = const() {"value":132385}
+  entry_key_at:u64 = const() {"value":132394}
+  entry_height_at:u64 = const() {"value":132398}
+  entry_index_at:u64 = const() {"value":132402}
+  entry_eight:u64 = const() {"value":8}
+  entry_four:u64 = const() {"value":4}
+  entry_a:u64 = call(entry_w,entry_tree_at,entry_tree,entry_eight) {"function":"slh_write_big"}
+  entry_b:u64 = call(entry_w,entry_key_at,entry_keypair,entry_four) {"function":"slh_write_big"}
+  entry_c:u64 = call(entry_w,entry_height_at,entry_height,entry_four) {"function":"slh_write_big"}
+  entry_d:u64 = call(entry_w,entry_index_at,entry_index,entry_four) {"function":"slh_write_big"}
+  ret(entry_d)
+end
+
+fn slh_thash(entry_w:mutbuf,entry_source:u64,entry_length:u64,entry_sha256:bool) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_source:u64,entry_length:u64,entry_sha256:bool)
+  branch entry_sha256 f(entry_w,entry_source,entry_length) h(entry_w,entry_source,entry_length)
+block f(f_w:mutbuf,f_source:u64,f_length:u64)
+  f_init:u64 = call(f_w) {"function":"tr_sha_init"}
+  f_seed:u64 = const() {"value":132256}
+  f_padded:u64 = const() {"value":64}
+  f_address:u64 = const() {"value":132384}
+  f_addr_bytes:u64 = const() {"value":22}
+  f_a:u64 = call(f_w,f_seed,f_padded) {"function":"tr_sha_update_work"}
+  f_b:u64 = call(f_w,f_address,f_addr_bytes) {"function":"tr_sha_update_work"}
+  f_c:u64 = call(f_w,f_source,f_length) {"function":"tr_sha_update_work"}
+  f_final:u64 = call(f_w) {"function":"tr_sha_final"}
+  f_first:u64 = bit.or(f_init,f_a)
+  f_second:u64 = bit.or(f_b,f_c)
+  f_both:u64 = bit.or(f_first,f_second)
+  f_code:u64 = bit.or(f_both,f_final)
+  f_digest:u64 = const() {"value":1168}
+  jump result(f_w,f_code,f_digest)
+block h(h_w:mutbuf,h_source:u64,h_length:u64)
+  h_init:u64 = call(h_w) {"function":"s512_init"}
+  h_seed:u64 = const() {"value":132256}
+  h_padded:u64 = const() {"value":128}
+  h_address:u64 = const() {"value":132384}
+  h_addr_bytes:u64 = const() {"value":22}
+  h_a:u64 = call(h_w,h_seed,h_padded) {"function":"s512_update_work"}
+  h_b:u64 = call(h_w,h_address,h_addr_bytes) {"function":"s512_update_work"}
+  h_c:u64 = call(h_w,h_source,h_length) {"function":"s512_update_work"}
+  h_final:u64 = call(h_w) {"function":"s512_final"}
+  h_first:u64 = bit.or(h_init,h_a)
+  h_second:u64 = bit.or(h_b,h_c)
+  h_both:u64 = bit.or(h_first,h_second)
+  h_code:u64 = bit.or(h_both,h_final)
+  h_digest:u64 = const() {"value":131168}
+  jump result(h_w,h_code,h_digest)
+block result(result_w:mutbuf,result_code:u64,result_digest:u64)
+  result_zero:u64 = const() {"value":0}
+  result_good:bool = compare.eq(result_code,result_zero)
+  branch result_good save(result_w,result_digest) bad()
+block save(save_w:mutbuf,save_digest:u64)
+  save_target:u64 = const() {"value":132480}
+  save_width:u64 = const() {"value":32}
+  save_copied:u64 = call(save_w,save_digest,save_target,save_width) {"function":"slh_copy_work"}
+  save_yes:bool = const() {"value":true}
+  ret(save_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end
+
+fn slh_write_big(entry_w:mutbuf,entry_at:u64,entry_value:u64,entry_width:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_at:u64,entry_value:u64,entry_width:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_at,entry_value,entry_width,entry_zero)
+block loop(loop_w:mutbuf,loop_at:u64,loop_value:u64,loop_width:u64,loop_i:u64)
+  loop_more:bool = compare.lt(loop_i,loop_width)
+  branch loop_more byte(loop_w,loop_at,loop_value,loop_width,loop_i) done(loop_i)
+block byte(byte_w:mutbuf,byte_at:u64,byte_value:u64,byte_width:u64,byte_i:u64)
+  byte_one:u64 = const() {"value":1}
+  byte_eight:u64 = const() {"value":8}
+  byte_before:u64 = int.sub.wrap(byte_width,byte_one)
+  byte_remaining:u64 = int.sub.wrap(byte_before,byte_i)
+  byte_bits:u64 = int.mul.wrap(byte_remaining,byte_eight)
+  byte_raw:u64 = int.shr.checked(byte_value,byte_bits)
+  byte_octet:u8 = int.cast(byte_raw) {"mode":"wrap"}
+  byte_dest:u64 = int.add.wrap(byte_at,byte_i)
+  byte_index:usize = int.cast(byte_dest) {"mode":"wrap"}
+  _ = buffer.store(byte_w,byte_index,byte_octet)
+  byte_next:u64 = int.add.wrap(byte_i,byte_one)
+  jump loop(byte_w,byte_at,byte_value,byte_width,byte_next)
+block done(done_i:u64)
+  ret(done_i)
+end
+
+fn slh_read_big_work(entry_w:mutbuf,entry_at:u64,entry_width:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_at:u64,entry_width:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_at,entry_width,entry_zero,entry_zero)
+block loop(loop_w:mutbuf,loop_at:u64,loop_width:u64,loop_i:u64,loop_value:u64)
+  loop_more:bool = compare.lt(loop_i,loop_width)
+  branch loop_more byte(loop_w,loop_at,loop_width,loop_i,loop_value) done(loop_value)
+block byte(byte_w:mutbuf,byte_at:u64,byte_width:u64,byte_i:u64,byte_value:u64)
+  byte_from:u64 = int.add.wrap(byte_at,byte_i)
+  byte_index:usize = int.cast(byte_from) {"mode":"wrap"}
+  byte_octet:u8 = buffer.load(byte_w,byte_index)
+  byte_raw:u64 = int.cast(byte_octet) {"mode":"wrap"}
+  byte_eight:u64 = const() {"value":8}
+  byte_shifted:u64 = int.shl.checked(byte_value,byte_eight)
+  byte_combined:u64 = bit.or(byte_shifted,byte_raw)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_i,byte_one)
+  jump loop(byte_w,byte_at,byte_width,byte_next,byte_combined)
+block done(done_value:u64)
+  ret(done_value)
+end
+
+fn slh_copy_in(entry_r:readbuf,entry_w:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64)
+  entry_from:usize = int.cast(entry_source) {"mode":"wrap"}
+  entry_to:usize = int.cast(entry_target) {"mode":"wrap"}
+  entry_count:usize = int.cast(entry_length) {"mode":"wrap"}
+  _ = buffer.copy_range(entry_w,entry_r,entry_to,entry_from,entry_count)
+  ret(entry_length)
+end
+
+fn slh_copy_work(entry_w:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_source,entry_target,entry_length,entry_zero)
+block loop(loop_w:mutbuf,loop_source:u64,loop_target:u64,loop_length:u64,loop_i:u64)
+  loop_more:bool = compare.lt(loop_i,loop_length)
+  branch loop_more byte(loop_w,loop_source,loop_target,loop_length,loop_i) done(loop_i)
+block byte(byte_w:mutbuf,byte_source:u64,byte_target:u64,byte_length:u64,byte_i:u64)
+  byte_a:u64 = int.add.wrap(byte_source,byte_i)
+  byte_b:u64 = int.add.wrap(byte_target,byte_i)
+  byte_ai:usize = int.cast(byte_a) {"mode":"wrap"}
+  byte_bi:usize = int.cast(byte_b) {"mode":"wrap"}
+  byte_value:u8 = buffer.load(byte_w,byte_ai)
+  _ = buffer.store(byte_w,byte_bi,byte_value)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_i,byte_one)
+  jump loop(byte_w,byte_source,byte_target,byte_length,byte_next)
+block done(done_i:u64)
+  ret(done_i)
+end
+
+fn slh_copy_out(entry_w:mutbuf,entry_o:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_o:mutbuf,entry_source:u64,entry_target:u64,entry_length:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_o,entry_source,entry_target,entry_length,entry_zero)
+block loop(loop_w:mutbuf,loop_o:mutbuf,loop_source:u64,loop_target:u64,loop_length:u64,loop_i:u64)
+  loop_more:bool = compare.lt(loop_i,loop_length)
+  branch loop_more byte(loop_w,loop_o,loop_source,loop_target,loop_length,loop_i) done(loop_i)
+block byte(byte_w:mutbuf,byte_o:mutbuf,byte_source:u64,byte_target:u64,byte_length:u64,byte_i:u64)
+  byte_a:u64 = int.add.wrap(byte_source,byte_i)
+  byte_b:u64 = int.add.wrap(byte_target,byte_i)
+  byte_ai:usize = int.cast(byte_a) {"mode":"wrap"}
+  byte_bi:usize = int.cast(byte_b) {"mode":"wrap"}
+  byte_value:u8 = buffer.load(byte_w,byte_ai)
+  _ = buffer.store(byte_o,byte_bi,byte_value)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_i,byte_one)
+  jump loop(byte_w,byte_o,byte_source,byte_target,byte_length,byte_next)
+block done(done_i:u64)
+  ret(done_i)
+end
+
+fn slh_equal(entry_r:readbuf,entry_w:mutbuf,entry_a:u64,entry_b:u64,entry_width:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_a:u64,entry_b:u64,entry_width:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_r,entry_w,entry_a,entry_b,entry_width,entry_zero,entry_zero)
+block loop(loop_r:readbuf,loop_w:mutbuf,loop_a:u64,loop_b:u64,loop_width:u64,loop_i:u64,loop_diff:u64)
+  loop_more:bool = compare.lt(loop_i,loop_width)
+  branch loop_more byte(loop_r,loop_w,loop_a,loop_b,loop_width,loop_i,loop_diff) done(loop_diff)
+block byte(byte_r:readbuf,byte_w:mutbuf,byte_a:u64,byte_b:u64,byte_width:u64,byte_i:u64,byte_diff:u64)
+  byte_aa:u64 = int.add.wrap(byte_a,byte_i)
+  byte_bb:u64 = int.add.wrap(byte_b,byte_i)
+  byte_ai:usize = int.cast(byte_aa) {"mode":"wrap"}
+  byte_bi:usize = int.cast(byte_bb) {"mode":"wrap"}
+  byte_av:u8 = buffer.load(byte_r,byte_ai)
+  byte_bv:u8 = buffer.load(byte_w,byte_bi)
+  byte_ax:u64 = int.cast(byte_av) {"mode":"wrap"}
+  byte_bx:u64 = int.cast(byte_bv) {"mode":"wrap"}
+  byte_delta:u64 = bit.xor(byte_ax,byte_bx)
+  byte_combined:u64 = bit.or(byte_diff,byte_delta)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_i,byte_one)
+  jump loop(byte_r,byte_w,byte_a,byte_b,byte_width,byte_next,byte_combined)
+block done(done_diff:u64)
+  done_zero:u64 = const() {"value":0}
+  done_same:bool = compare.eq(done_diff,done_zero)
+  ret(done_same)
+end
+
+fn slh_base_bits(entry_w:mutbuf,entry_base:u64,entry_start:u64,entry_width:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_base:u64,entry_start:u64,entry_width:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_base,entry_start,entry_width,entry_zero,entry_zero)
+block loop(loop_w:mutbuf,loop_base:u64,loop_start:u64,loop_width:u64,loop_i:u64,loop_value:u64)
+  loop_more:bool = compare.lt(loop_i,loop_width)
+  branch loop_more bit(loop_w,loop_base,loop_start,loop_width,loop_i,loop_value) done(loop_value)
+block bit(bit_w:mutbuf,bit_base:u64,bit_start:u64,bit_width:u64,bit_i:u64,bit_value:u64)
+  bit_pos:u64 = int.add.wrap(bit_start,bit_i)
+  bit_three:u64 = const() {"value":3}
+  bit_seven:u64 = const() {"value":7}
+  bit_one:u64 = const() {"value":1}
+  bit_byte:u64 = int.shr.checked(bit_pos,bit_three)
+  bit_used:u64 = bit.and(bit_pos,bit_seven)
+  bit_shift:u64 = int.sub.wrap(bit_seven,bit_used)
+  bit_at:u64 = int.add.wrap(bit_base,bit_byte)
+  bit_index:usize = int.cast(bit_at) {"mode":"wrap"}
+  bit_octet:u8 = buffer.load(bit_w,bit_index)
+  bit_word:u64 = int.cast(bit_octet) {"mode":"wrap"}
+  bit_high:u64 = int.shr.checked(bit_word,bit_shift)
+  bit_selected:u64 = bit.and(bit_high,bit_one)
+  bit_shifted:u64 = int.shl.checked(bit_value,bit_one)
+  bit_result:u64 = bit.or(bit_shifted,bit_selected)
+  bit_next:u64 = int.add.wrap(bit_i,bit_one)
+  jump loop(bit_w,bit_base,bit_start,bit_width,bit_next,bit_result)
+block done(done_value:u64)
+  ret(done_value)
+end
+
+fn slh_auth(entry_r:readbuf,entry_w:mutbuf,entry_auth:u64,entry_levels:u64,entry_index:u64,entry_layer:u64,entry_tree:u64,entry_keypair:u64,entry_kind:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_auth:u64,entry_levels:u64,entry_index:u64,entry_layer:u64,entry_tree:u64,entry_keypair:u64,entry_kind:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_r,entry_w,entry_auth,entry_levels,entry_index,entry_layer,entry_tree,entry_keypair,entry_kind,entry_zero)
+block loop(loop_r:readbuf,loop_w:mutbuf,loop_auth:u64,loop_levels:u64,loop_index:u64,loop_layer:u64,loop_tree:u64,loop_keypair:u64,loop_kind:u64,loop_j:u64)
+  loop_more:bool = compare.lt(loop_j,loop_levels)
+  branch loop_more pair(loop_r,loop_w,loop_auth,loop_levels,loop_index,loop_layer,loop_tree,loop_keypair,loop_kind,loop_j) done()
+block pair(pair_r:readbuf,pair_w:mutbuf,pair_auth:u64,pair_levels:u64,pair_index:u64,pair_layer:u64,pair_tree:u64,pair_keypair:u64,pair_kind:u64,pair_j:u64)
+  pair_one:u64 = const() {"value":1}
+  pair_zero:u64 = const() {"value":0}
+  pair_parity:u64 = bit.and(pair_index,pair_one)
+  pair_left:bool = compare.eq(pair_parity,pair_zero)
+  pair_first:u64 = const() {"value":132416}
+  pair_second:u64 = const() {"value":132448}
+  pair_node_target:u64 = select(pair_left,pair_first,pair_second)
+  pair_auth_target:u64 = select(pair_left,pair_second,pair_first)
+  pair_node:u64 = const() {"value":132480}
+  pair_n:u64 = const() {"value":32}
+  pair_copy_node:u64 = call(pair_w,pair_node,pair_node_target,pair_n) {"function":"slh_copy_work"}
+  pair_copy_auth:u64 = call(pair_r,pair_w,pair_auth,pair_auth_target,pair_n) {"function":"slh_copy_in"}
+  pair_height:u64 = int.add.wrap(pair_j,pair_one)
+  pair_parent:u64 = int.shr.checked(pair_index,pair_one)
+  pair_address:u64 = call(pair_w,pair_layer,pair_tree,pair_kind,pair_keypair,pair_height,pair_parent) {"function":"slh_address"}
+  pair_width:u64 = const() {"value":64}
+  pair_h:bool = const() {"value":false}
+  pair_hashed:bool = call(pair_w,pair_first,pair_width,pair_h) {"function":"slh_thash"}
+  pair_next_auth:u64 = int.add.wrap(pair_auth,pair_n)
+  branch pair_hashed loop(pair_r,pair_w,pair_next_auth,pair_levels,pair_parent,pair_layer,pair_tree,pair_keypair,pair_kind,pair_height) bad()
+block done()
+  done_yes:bool = const() {"value":true}
+  ret(done_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end
+
+fn slh_fors(entry_r:readbuf,entry_w:mutbuf,entry_tree:u64,entry_leaf:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_tree:u64,entry_leaf:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_r,entry_w,entry_tree,entry_leaf,entry_zero)
+block loop(loop_r:readbuf,loop_w:mutbuf,loop_tree:u64,loop_leaf:u64,loop_i:u64)
+  loop_count:u64 = const() {"value":22}
+  loop_more:bool = compare.lt(loop_i,loop_count)
+  branch loop_more secret(loop_r,loop_w,loop_tree,loop_leaf,loop_i) roots(loop_w,loop_tree,loop_leaf)
+block secret(secret_r:readbuf,secret_w:mutbuf,secret_tree:u64,secret_leaf:u64,secret_i:u64)
+  secret_digest:u64 = const() {"value":135440}
+  secret_height:u64 = const() {"value":14}
+  secret_bit_start:u64 = int.mul.wrap(secret_i,secret_height)
+  secret_index:u64 = call(secret_w,secret_digest,secret_bit_start,secret_height) {"function":"slh_base_bits"}
+  secret_size:u64 = const() {"value":16384}
+  secret_tree_offset:u64 = int.mul.wrap(secret_i,secret_size)
+  secret_global:u64 = int.add.wrap(secret_tree_offset,secret_index)
+  secret_stride:u64 = const() {"value":480}
+  secret_offset:u64 = int.mul.wrap(secret_i,secret_stride)
+  secret_start:u64 = const() {"value":128}
+  secret_at:u64 = int.add.wrap(secret_start,secret_offset)
+  secret_node:u64 = const() {"value":132480}
+  secret_n:u64 = const() {"value":32}
+  secret_copied:u64 = call(secret_r,secret_w,secret_at,secret_node,secret_n) {"function":"slh_copy_in"}
+  secret_zero:u64 = const() {"value":0}
+  secret_kind:u64 = const() {"value":3}
+  secret_address:u64 = call(secret_w,secret_zero,secret_tree,secret_kind,secret_leaf,secret_zero,secret_global) {"function":"slh_address"}
+  secret_f:bool = const() {"value":true}
+  secret_hashed:bool = call(secret_w,secret_node,secret_n,secret_f) {"function":"slh_thash"}
+  secret_auth:u64 = int.add.wrap(secret_at,secret_n)
+  branch secret_hashed authentication(secret_r,secret_w,secret_tree,secret_leaf,secret_i,secret_auth,secret_global) bad()
+block authentication(authentication_r:readbuf,authentication_w:mutbuf,authentication_tree:u64,authentication_leaf:u64,authentication_i:u64,authentication_auth:u64,authentication_index:u64)
+  authentication_levels:u64 = const() {"value":14}
+  authentication_zero:u64 = const() {"value":0}
+  authentication_kind:u64 = const() {"value":3}
+  authentication_root:bool = call(authentication_r,authentication_w,authentication_auth,authentication_levels,authentication_index,authentication_zero,authentication_tree,authentication_leaf,authentication_kind) {"function":"slh_auth"}
+  branch authentication_root save(authentication_r,authentication_w,authentication_tree,authentication_leaf,authentication_i) bad()
+block save(save_r:readbuf,save_w:mutbuf,save_tree:u64,save_leaf:u64,save_i:u64)
+  save_n:u64 = const() {"value":32}
+  save_offset:u64 = int.mul.wrap(save_i,save_n)
+  save_roots:u64 = const() {"value":132512}
+  save_to:u64 = int.add.wrap(save_roots,save_offset)
+  save_node:u64 = const() {"value":132480}
+  save_copied:u64 = call(save_w,save_node,save_to,save_n) {"function":"slh_copy_work"}
+  save_one:u64 = const() {"value":1}
+  save_next:u64 = int.add.wrap(save_i,save_one)
+  jump loop(save_r,save_w,save_tree,save_leaf,save_next)
+block roots(roots_w:mutbuf,roots_tree:u64,roots_leaf:u64)
+  roots_zero:u64 = const() {"value":0}
+  roots_kind:u64 = const() {"value":4}
+  roots_address:u64 = call(roots_w,roots_zero,roots_tree,roots_kind,roots_leaf,roots_zero,roots_zero) {"function":"slh_address"}
+  roots_roots:u64 = const() {"value":132512}
+  roots_width:u64 = const() {"value":704}
+  roots_h:bool = const() {"value":false}
+  roots_hashed:bool = call(roots_w,roots_roots,roots_width,roots_h) {"function":"slh_thash"}
+  branch roots_hashed trace(roots_w) bad()
+block trace(trace_w:mutbuf)
+  trace_node:u64 = const() {"value":132480}
+  trace_trace:u64 = const() {"value":135600}
+  trace_n:u64 = const() {"value":32}
+  trace_saved:u64 = call(trace_w,trace_node,trace_trace,trace_n) {"function":"slh_copy_work"}
+  trace_yes:bool = const() {"value":true}
+  ret(trace_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end
+
+fn slh_digits(entry_w:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry_w:mutbuf)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_w,entry_zero,entry_zero)
+block loop(loop_w:mutbuf,loop_i:u64,loop_sum:u64)
+  loop_count:u64 = const() {"value":64}
+  loop_more:bool = compare.lt(loop_i,loop_count)
+  branch loop_more digit(loop_w,loop_i,loop_sum) checksum(loop_w,loop_sum)
+block digit(digit_w:mutbuf,digit_i:u64,digit_sum:u64)
+  digit_message:u64 = const() {"value":132480}
+  digit_width:u64 = const() {"value":4}
+  digit_start:u64 = int.mul.wrap(digit_i,digit_width)
+  digit_value:u64 = call(digit_w,digit_message,digit_start,digit_width) {"function":"slh_base_bits"}
+  digit_digits:u64 = const() {"value":135360}
+  digit_at:u64 = int.add.wrap(digit_digits,digit_i)
+  digit_dest:usize = int.cast(digit_at) {"mode":"wrap"}
+  digit_byte:u8 = int.cast(digit_value) {"mode":"wrap"}
+  _ = buffer.store(digit_w,digit_dest,digit_byte)
+  digit_fifteen:u64 = const() {"value":15}
+  digit_difference:u64 = int.sub.wrap(digit_fifteen,digit_value)
+  digit_total:u64 = int.add.wrap(digit_sum,digit_difference)
+  digit_one:u64 = const() {"value":1}
+  digit_next:u64 = int.add.wrap(digit_i,digit_one)
+  jump loop(digit_w,digit_next,digit_total)
+block checksum(checksum_w:mutbuf,checksum_sum:u64)
+  checksum_eight:u64 = const() {"value":8}
+  checksum_four:u64 = const() {"value":4}
+  checksum_mask:u64 = const() {"value":15}
+  checksum_top:u64 = int.shr.checked(checksum_sum,checksum_eight)
+  checksum_mid_word:u64 = int.shr.checked(checksum_sum,checksum_four)
+  checksum_mid:u64 = bit.and(checksum_mid_word,checksum_mask)
+  checksum_low:u64 = bit.and(checksum_sum,checksum_mask)
+  checksum_a:usize = const() {"value":135424}
+  checksum_b:usize = const() {"value":135425}
+  checksum_c:usize = const() {"value":135426}
+  checksum_av:u8 = int.cast(checksum_top) {"mode":"wrap"}
+  checksum_bv:u8 = int.cast(checksum_mid) {"mode":"wrap"}
+  checksum_cv:u8 = int.cast(checksum_low) {"mode":"wrap"}
+  _ = buffer.store(checksum_w,checksum_a,checksum_av)
+  _ = buffer.store(checksum_w,checksum_b,checksum_bv)
+  _ = buffer.store(checksum_w,checksum_c,checksum_cv)
+  ret(checksum_sum)
+end
+
+fn slh_wots(entry_r:readbuf,entry_w:mutbuf,entry_signature:u64,entry_layer:u64,entry_tree:u64,entry_leaf:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_signature:u64,entry_layer:u64,entry_tree:u64,entry_leaf:u64)
+  entry_digits:u64 = call(entry_w) {"function":"slh_digits"}
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_r,entry_w,entry_signature,entry_layer,entry_tree,entry_leaf,entry_zero)
+block loop(loop_r:readbuf,loop_w:mutbuf,loop_signature:u64,loop_layer:u64,loop_tree:u64,loop_leaf:u64,loop_i:u64)
+  loop_count:u64 = const() {"value":67}
+  loop_more:bool = compare.lt(loop_i,loop_count)
+  branch loop_more chain_start(loop_r,loop_w,loop_signature,loop_layer,loop_tree,loop_leaf,loop_i) compress(loop_w,loop_layer,loop_tree,loop_leaf)
+block chain_start(chain_start_r:readbuf,chain_start_w:mutbuf,chain_start_signature:u64,chain_start_layer:u64,chain_start_tree:u64,chain_start_leaf:u64,chain_start_i:u64)
+  chain_start_n:u64 = const() {"value":32}
+  chain_start_offset:u64 = int.mul.wrap(chain_start_i,chain_start_n)
+  chain_start_source:u64 = int.add.wrap(chain_start_signature,chain_start_offset)
+  chain_start_node:u64 = const() {"value":132480}
+  chain_start_copied:u64 = call(chain_start_r,chain_start_w,chain_start_source,chain_start_node,chain_start_n) {"function":"slh_copy_in"}
+  chain_start_digits:u64 = const() {"value":135360}
+  chain_start_at:u64 = int.add.wrap(chain_start_digits,chain_start_i)
+  chain_start_index:usize = int.cast(chain_start_at) {"mode":"wrap"}
+  chain_start_byte:u8 = buffer.load(chain_start_w,chain_start_index)
+  chain_start_j:u64 = int.cast(chain_start_byte) {"mode":"wrap"}
+  jump chain(chain_start_r,chain_start_w,chain_start_signature,chain_start_layer,chain_start_tree,chain_start_leaf,chain_start_i,chain_start_j)
+block chain(chain_r:readbuf,chain_w:mutbuf,chain_signature:u64,chain_layer:u64,chain_tree:u64,chain_leaf:u64,chain_i:u64,chain_j:u64)
+  chain_end:u64 = const() {"value":15}
+  chain_more:bool = compare.lt(chain_j,chain_end)
+  branch chain_more step(chain_r,chain_w,chain_signature,chain_layer,chain_tree,chain_leaf,chain_i,chain_j) save(chain_r,chain_w,chain_signature,chain_layer,chain_tree,chain_leaf,chain_i)
+block step(step_r:readbuf,step_w:mutbuf,step_signature:u64,step_layer:u64,step_tree:u64,step_leaf:u64,step_i:u64,step_j:u64)
+  step_kind:u64 = const() {"value":0}
+  step_address:u64 = call(step_w,step_layer,step_tree,step_kind,step_leaf,step_i,step_j) {"function":"slh_address"}
+  step_node:u64 = const() {"value":132480}
+  step_n:u64 = const() {"value":32}
+  step_f:bool = const() {"value":true}
+  step_hashed:bool = call(step_w,step_node,step_n,step_f) {"function":"slh_thash"}
+  step_one:u64 = const() {"value":1}
+  step_next:u64 = int.add.wrap(step_j,step_one)
+  branch step_hashed chain(step_r,step_w,step_signature,step_layer,step_tree,step_leaf,step_i,step_next) bad()
+block save(save_r:readbuf,save_w:mutbuf,save_signature:u64,save_layer:u64,save_tree:u64,save_leaf:u64,save_i:u64)
+  save_n:u64 = const() {"value":32}
+  save_offset:u64 = int.mul.wrap(save_i,save_n)
+  save_endpoints:u64 = const() {"value":133216}
+  save_target:u64 = int.add.wrap(save_endpoints,save_offset)
+  save_node:u64 = const() {"value":132480}
+  save_copied:u64 = call(save_w,save_node,save_target,save_n) {"function":"slh_copy_work"}
+  save_one:u64 = const() {"value":1}
+  save_next:u64 = int.add.wrap(save_i,save_one)
+  jump loop(save_r,save_w,save_signature,save_layer,save_tree,save_leaf,save_next)
+block compress(compress_w:mutbuf,compress_layer:u64,compress_tree:u64,compress_leaf:u64)
+  compress_kind:u64 = const() {"value":1}
+  compress_zero:u64 = const() {"value":0}
+  compress_address:u64 = call(compress_w,compress_layer,compress_tree,compress_kind,compress_leaf,compress_zero,compress_zero) {"function":"slh_address"}
+  compress_endpoints:u64 = const() {"value":133216}
+  compress_width:u64 = const() {"value":2144}
+  compress_h:bool = const() {"value":false}
+  compress_hashed:bool = call(compress_w,compress_endpoints,compress_width,compress_h) {"function":"slh_thash"}
+  branch compress_hashed trace(compress_w,compress_layer) bad()
+block trace(trace_w:mutbuf,trace_layer:u64)
+  trace_node:u64 = const() {"value":132480}
+  trace_n:u64 = const() {"value":32}
+  trace_offset:u64 = int.mul.wrap(trace_layer,trace_n)
+  trace_traces:u64 = const() {"value":135632}
+  trace_to:u64 = int.add.wrap(trace_traces,trace_offset)
+  trace_copied:u64 = call(trace_w,trace_node,trace_to,trace_n) {"function":"slh_copy_work"}
+  trace_yes:bool = const() {"value":true}
+  ret(trace_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end
+
+fn slh_hypertree(entry_r:readbuf,entry_w:mutbuf,entry_tree:u64,entry_leaf:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry_r:readbuf,entry_w:mutbuf,entry_tree:u64,entry_leaf:u64)
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_r,entry_w,entry_tree,entry_leaf,entry_zero)
+block loop(loop_r:readbuf,loop_w:mutbuf,loop_tree:u64,loop_leaf:u64,loop_layer:u64)
+  loop_count:u64 = const() {"value":8}
+  loop_more:bool = compare.lt(loop_layer,loop_count)
+  branch loop_more wots(loop_r,loop_w,loop_tree,loop_leaf,loop_layer) done()
+block wots(wots_r:readbuf,wots_w:mutbuf,wots_tree:u64,wots_leaf:u64,wots_layer:u64)
+  wots_base:u64 = const() {"value":10688}
+  wots_stride:u64 = const() {"value":2400}
+  wots_offset:u64 = int.mul.wrap(wots_layer,wots_stride)
+  wots_signature:u64 = int.add.wrap(wots_base,wots_offset)
+  wots_valid:bool = call(wots_r,wots_w,wots_signature,wots_layer,wots_tree,wots_leaf) {"function":"slh_wots"}
+  branch wots_valid authentication(wots_r,wots_w,wots_tree,wots_leaf,wots_layer,wots_signature) bad()
+block authentication(authentication_r:readbuf,authentication_w:mutbuf,authentication_tree:u64,authentication_leaf:u64,authentication_layer:u64,authentication_signature:u64)
+  authentication_wots_size:u64 = const() {"value":2144}
+  authentication_auth:u64 = int.add.wrap(authentication_signature,authentication_wots_size)
+  authentication_levels:u64 = const() {"value":8}
+  authentication_keypair:u64 = const() {"value":0}
+  authentication_kind:u64 = const() {"value":2}
+  authentication_root:bool = call(authentication_r,authentication_w,authentication_auth,authentication_levels,authentication_leaf,authentication_layer,authentication_tree,authentication_keypair,authentication_kind) {"function":"slh_auth"}
+  branch authentication_root trace(authentication_r,authentication_w,authentication_tree,authentication_layer) bad()
+block trace(trace_r:readbuf,trace_w:mutbuf,trace_tree:u64,trace_layer:u64)
+  trace_node:u64 = const() {"value":132480}
+  trace_n:u64 = const() {"value":32}
+  trace_offset:u64 = int.mul.wrap(trace_layer,trace_n)
+  trace_traces:u64 = const() {"value":135888}
+  trace_to:u64 = int.add.wrap(trace_traces,trace_offset)
+  trace_copied:u64 = call(trace_w,trace_node,trace_to,trace_n) {"function":"slh_copy_work"}
+  trace_mask:u64 = const() {"value":255}
+  trace_eight:u64 = const() {"value":8}
+  trace_leaf:u64 = bit.and(trace_tree,trace_mask)
+  trace_parent:u64 = int.shr.checked(trace_tree,trace_eight)
+  trace_one:u64 = const() {"value":1}
+  trace_next:u64 = int.add.wrap(trace_layer,trace_one)
+  jump loop(trace_r,trace_w,trace_parent,trace_leaf,trace_next)
+block done()
+  done_yes:bool = const() {"value":true}
+  ret(done_yes)
+block bad()
+  bad_no:bool = const() {"value":false}
+  ret(bad_no)
+end

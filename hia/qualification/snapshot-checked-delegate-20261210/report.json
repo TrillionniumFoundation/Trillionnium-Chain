@@ -1,0 +1,133 @@
+{
+  "archive": {
+    "bytes": 16362036,
+    "cargo_intermediate_target_excluded": true,
+    "regular_members": 859,
+    "remote_full_output": "/home/qq/trnm-hia-continuation-81b89/snapshot-entry-v4-full-five",
+    "sha256": "3875f9a52c8d1f6b5c7c555a8eb56b235e939372d88529e5c336273524a5b018"
+  },
+  "base_commit": "f21e8e106fc15ae2fd180fb54f99d3b1b34064ee",
+  "caller_contract": {
+    "buffers_and_public_abi_unchanged": true,
+    "checked_source": {
+      "bytes": 7506,
+      "sha256": "4ab153692b1afba195aa4ba90ec50e068096edf5327b04036fa96a38b802613f"
+    },
+    "coordinator_source": {
+      "bytes": 66294,
+      "sha256": "d43fb0e6981aa057994dfc32083d46c69a77c282b489423b3016c89d7c3c0cf5"
+    },
+    "coordinator_state_first_byte": 900000,
+    "new_mode_region": [
+      8960,
+      8968
+    ],
+    "new_receipt_region": [
+      8192,
+      8681
+    ],
+    "private_mem_bytes": 1048576,
+    "private_work_bytes": 1048576,
+    "validation": "Existing full original/native custody plus standalone checked digest and actual commit/ACK reconciliation passed"
+  },
+  "cargo_lock": {
+    "bytes": 42397,
+    "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+  },
+  "current_source_failure": {
+    "error": "ValueError('Original checked SQLite entry changed')",
+    "head": "f21e8e106fc15ae2fd180fb54f99d3b1b34064ee",
+    "sources": {
+      "hia/platform/state_import_snapshot/checked_scan.hepta": {
+        "bytes": 3778,
+        "sha256": "bed65850eabd0c1b4860cd7e17dc7c0a3825119e3df660640fc865a142bac383"
+      },
+      "hia/platform/state_import_snapshot/checked_scan_binding.json": {
+        "bytes": 396,
+        "sha256": "b635999d884d647a3e6cb2989d64174485056d84e81299d52ec37b73df209e8c"
+      },
+      "hia/platform/state_import_sqlite/checked_digest_scan.hepta": {
+        "bytes": 7506,
+        "sha256": "4ab153692b1afba195aa4ba90ec50e068096edf5327b04036fa96a38b802613f"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 1605,
+        "sha256": "2e429f9918800fb22703dce01a7d4502cf5de1565be4bb24e39eb55f532551c0"
+      }
+    },
+    "status": "REPRODUCED_BEFORE_CHANGE"
+  },
+  "reviewed_plan_blob_change": {
+    "after": "3a23e179678c720afc129c5d773f9cc19bb1975b",
+    "before": "114822afae082c07a52c46459ee85ee3d0c6c20e",
+    "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  },
+  "rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "schema": "trnm.hia.snapshot-checked-delegate-repair.v1",
+  "scope": {
+    "hosted_pass_claimed": false,
+    "original_packages": 26,
+    "production_activation": false,
+    "retired_packages": 0,
+    "whole_chain_gates_open": 9,
+    "whole_chain_native": false,
+    "whole_native_Node": false
+  },
+  "snapshot": {
+    "actual_original_calls": 21,
+    "controls": 12,
+    "elapsed_ns": 25898356444,
+    "missing_required_controls": [
+      "held-wal-interleave",
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity",
+      "existing-stream-full-gate"
+    ],
+    "native_public_calls": 132,
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "SEMANTIC_PASS",
+    "strict_status": "FAIL"
+  },
+  "status": "SCOPED_RUNTIME_AND_SOURCE_GATES_PASS",
+  "test_run": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_state_import_snapshot_owner",
+      "hia.tests.test_state_import_sqlite_checked_digest",
+      "hia.tests.test_state_import_sqlite_commit_ack"
+    ],
+    "elapsed_seconds": 67.13128340896219,
+    "exception": null,
+    "exit_code": 0,
+    "head": "f21e8e106fc15ae2fd180fb54f99d3b1b34064ee",
+    "rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+    "source_after_count": 6620,
+    "source_before_count": 6620,
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "tested_code": {
+    "hia/platform/state_import_snapshot/checked_scan.hepta": {
+      "bytes": 7526,
+      "sha256": "015b90e312056549d4699a383b8498d6f526639efc75bf0bcf4317f208516abd"
+    },
+    "hia/platform/state_import_snapshot/checked_scan_binding.json": {
+      "bytes": 396,
+      "sha256": "f02b78be44e6016975a7d2a11231cf80ad99d6986232b70b1966d8aba08e4eaf"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 4205,
+      "sha256": "ef5d9e3b192123cb6ee875e18ed3c1db9e53f6e430ff110ecbf8a8d02943b473"
+    }
+  }
+}

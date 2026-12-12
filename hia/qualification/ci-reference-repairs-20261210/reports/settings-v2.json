@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "argv": [
+    "python3",
+    "-B",
+    "hia/tools/qualify_settings_original.py",
+    "--output",
+    "/home/qq/trnm-hia-continuation-81b89/ci-settings-final-ubuntu-v2/qualification/hia-node-settings",
+    "--require-rust"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 410.52779170684516,
+  "source_equal": true,
+  "source_count": 4462,
+  "actual_settings_status": "PASS",
+  "actual_controls": 30,
+  "runtime_libc": "glibc 2.39",
+  "existing_pinned_compiler_used": true,
+  "compiler_bootstrap_reexecuted": false,
+  "hosted_CI_claimed": false,
+  "whole_job_deadline_claimed": false
+}

@@ -1,0 +1,77 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_sidecar_custody_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  size:usize = const() {"value":144}
+  exact:bool = compare.eq(n,size)
+  branch exact observe(r) bad()
+block observe(o:readbuf)
+  main:usize = const() {"value":0}
+  wal:usize = const() {"value":48}
+  shm:usize = const() {"value":96}
+  m:bool = call(o,main) {"function":"triad"}
+  a:bool = call(o,wal) {"function":"triad"}
+  b:bool = call(o,shm) {"function":"triad"}
+  ab:bool = bool.and(a,b)
+  all_ok:bool = bool.and(m,ab)
+  branch all_ok distinct(o,main,wal,shm) bad()
+block distinct(o_d:readbuf,m_d:usize,a_d:usize,b_d:usize)
+  x:bool = call(o_d,m_d,a_d) {"function":"different"}
+  y:bool = call(o_d,m_d,b_d) {"function":"different"}
+  z:bool = call(o_d,a_d,b_d) {"function":"different"}
+  xy:bool = bool.and(x,y)
+  yes:bool = bool.and(xy,z)
+  branch yes okay() bad()
+block okay()
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block bad()
+  refusal:u32 = const() {"value":100}
+  ret(refusal)
+end
+fn different(in_d:readbuf,left:usize,right:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(in_d:readbuf,left:usize,right:usize)
+  eight:usize = const() {"value":8}
+  l_inode:usize = int.add.wrap(left,eight)
+  r_inode:usize = int.add.wrap(right,eight)
+  ld:u64 = call(in_d,left) {"function":"load64"}
+  rd:u64 = call(in_d,right) {"function":"load64"}
+  li:u64 = call(in_d,l_inode) {"function":"load64"}
+  ri:u64 = call(in_d,r_inode) {"function":"load64"}
+  de:bool = compare.ne(ld,rd)
+  ino:bool = compare.ne(li,ri)
+  diff:bool = bool.or(de,ino)
+  ret(diff)
+end
+fn triad(ob:readbuf,base:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(ob:readbuf,base:usize)
+  off_zero:usize = const() {"value":0}
+  off_eight:usize = const() {"value":8}
+  off_sixteen:usize = const() {"value":16}
+  off_twenty_four:usize = const() {"value":24}
+  off_thirty_two:usize = const() {"value":32}
+  off_forty:usize = const() {"value":40}
+  zero:usize = int.add.wrap(base,off_zero)
+  eight:usize = int.add.wrap(base,off_eight)
+  sixteen:usize = int.add.wrap(base,off_sixteen)
+  twenty_four:usize = int.add.wrap(base,off_twenty_four)
+  thirty_two:usize = int.add.wrap(base,off_thirty_two)
+  forty:usize = int.add.wrap(base,off_forty)
+  held_dev:u64 = call(ob,zero) {"function":"load64"}
+  held_ino:u64 = call(ob,eight) {"function":"load64"}
+  actual_dev:u64 = call(ob,sixteen) {"function":"load64"}
+  actual_ino:u64 = call(ob,twenty_four) {"function":"load64"}
+  current_dev:u64 = call(ob,thirty_two) {"function":"load64"}
+  current_ino:u64 = call(ob,forty) {"function":"load64"}
+  d1:bool = compare.eq(held_dev,actual_dev)
+  d2:bool = compare.eq(held_dev,current_dev)
+  i1:bool = compare.eq(held_ino,actual_ino)
+  i2:bool = compare.eq(held_ino,current_ino)
+  zero_ino:u64 = const() {"value":0}
+  nonzero:bool = compare.ne(held_ino,zero_ino)
+  devices:bool = bool.and(d1,d2)
+  inodes:bool = bool.and(i1,i2)
+  match:bool = bool.and(devices,inodes)
+  valid:bool = bool.and(match,nonzero)
+  ret(valid)
+end

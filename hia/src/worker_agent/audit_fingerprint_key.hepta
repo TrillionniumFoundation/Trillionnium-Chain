@@ -1,0 +1,256 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_fingerprint_key_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  cap:usize = const() {"value":4096}
+  big:bool = compare.gt(n,cap)
+  zero:usize = const() {"value":0}
+  branch big malformed() leading(input,output,zero,n,zero)
+block leading(li:readbuf,lo:mutbuf,ls:usize,le:usize,ld:usize)
+  empty:bool = compare.eq(ls,le)
+  branch empty none() lead_nonempty(li,lo,ls,le,ld)
+block lead_nonempty(lni:readbuf,lno:mutbuf,lns:usize,lne:usize,lnd:usize)
+  width:usize = call(lni,lns,lne) {"function":"af_filler"}
+  z:usize = const() {"value":0}
+  skip:bool = compare.ne(width,z)
+  next:usize = int.add.wrap(lns,width)
+  branch skip leading(lni,lno,next,lne,lnd) trailing(lni,lno,lns,lne,lnd)
+block trailing(ti:readbuf,to:mutbuf,ts:usize,te:usize,td:usize)
+  one:usize = const() {"value":1}
+  start:usize = int.sub.wrap(te,one)
+  jump suffix(ti,to,ts,te,td,start,one)
+block suffix(si:readbuf,so:mutbuf,ss:usize,se:usize,sd:usize,sp:usize,sw:usize)
+  filler_width:usize = call(si,sp,se) {"function":"af_filler"}
+  yes:bool = compare.eq(filler_width,sw)
+  branch yes trailing(si,so,ss,sp,sd) suffix_next(si,so,ss,se,sd,sp,sw)
+block suffix_next(xi:readbuf,xo:mutbuf,xs:usize,xe:usize,xd:usize,xp:usize,xw:usize)
+  three:usize = const() {"value":3}
+  suffix_step:usize = const() {"value":1}
+  not_max:bool = compare.lt(xw,three)
+  not_start:bool = compare.gt(xp,xs)
+  room:bool = bool.and(not_max,not_start)
+  prior:usize = int.sub.wrap(xp,suffix_step)
+  wider:usize = int.add.wrap(xw,suffix_step)
+  branch room suffix(xi,xo,xs,xe,xd,prior,wider) peel(xi,xo,xs,xe,xd)
+block peel(pi:readbuf,po:mutbuf,ps:usize,pe:usize,pd:usize)
+  span:usize = int.sub.wrap(pe,ps)
+  d16:usize = const() {"value":16}
+  stopped:bool = compare.eq(pd,d16)
+  two:usize = const() {"value":2}
+  short:bool = compare.lt(span,two)
+  keep:bool = bool.or(stopped,short)
+  branch keep bounded(pi,po,ps,pe,span) outer(pi,po,ps,pe,pd,span)
+block outer(oi:readbuf,oo:mutbuf,os:usize,oe:usize,od:usize,on:usize)
+  quote_step:usize = const() {"value":1}
+  ol:usize = int.sub.wrap(oe,quote_step)
+  left:u8 = buffer.load(oi,os)
+  quote:bool = call(oi,os,ol) {"function":"af_quote"}
+  branch quote stripped(oi,oo,os,oe,od,quote_step) maybe_escaped(oi,oo,os,oe,od,on,left,ol)
+block maybe_escaped(ei:readbuf,eo:mutbuf,es:usize,ee:usize,ed:usize,en:usize,el:u8,er:usize)
+  four:usize = const() {"value":4}
+  slash:u8 = const() {"value":92}
+  pref:bool = compare.eq(el,slash)
+  escaped_room:bool = compare.ge(en,four)
+  possible:bool = bool.and(pref,escaped_room)
+  branch possible escaped(ei,eo,es,ee,ed,en,er) bounded(ei,eo,es,ee,en)
+block escaped(ei2:readbuf,eo2:mutbuf,es2:usize,ee2:usize,ed2:usize,en2:usize,er2:usize)
+  escaped_inner_step:usize = const() {"value":1}
+  escaped_width:usize = const() {"value":2}
+  slash2:u8 = const() {"value":92}
+  early:usize = int.add.wrap(es2,escaped_inner_step)
+  late:usize = int.sub.wrap(ee2,escaped_width)
+  suffix2:u8 = buffer.load(ei2,late)
+  matching:bool = call(ei2,early,er2) {"function":"af_quote"}
+  suffix_slash:bool = compare.eq(suffix2,slash2)
+  paired:bool = bool.and(suffix_slash,matching)
+  branch paired stripped(ei2,eo2,es2,ee2,ed2,escaped_width) bounded(ei2,eo2,es2,ee2,en2)
+block stripped(ri:readbuf,ro:mutbuf,rs:usize,re:usize,rd:usize,rw:usize)
+  depth_step:usize = const() {"value":1}
+  after_prefix:usize = int.add.wrap(rs,rw)
+  end_r:usize = int.sub.wrap(re,rw)
+  depth:usize = int.add.wrap(rd,depth_step)
+  jump leading(ri,ro,after_prefix,end_r,depth)
+block bounded(bi:readbuf,bo:mutbuf,bs:usize,be:usize,bn:usize)
+  c128:usize = const() {"value":128}
+  ok:bool = compare.le(bn,c128)
+  branch ok validate(bi,bo,bs,be,bn,bs) none()
+block validate(vi:readbuf,vo:mutbuf,vs:usize,ve:usize,vn:usize,at:usize)
+  byte:u8 = buffer.load(vi,at)
+  space:u8 = const() {"value":32}
+  tilde:u8 = const() {"value":126}
+  lo_v:bool = compare.ge(byte,space)
+  hi_v:bool = compare.le(byte,tilde)
+  ascii:bool = bool.and(lo_v,hi_v)
+  validate_step:usize = const() {"value":1}
+  next_validate_byte:usize = int.add.wrap(at,validate_step)
+  branch ascii valid_byte(vi,vo,vs,ve,vn,next_validate_byte) none()
+block valid_byte(vbi:readbuf,vbo:mutbuf,vbs:usize,vbe:usize,vbn:usize,vbp:usize)
+  done:bool = compare.eq(vbp,vbe)
+  branch done capacity(vbi,vbo,vbs,vbe,vbn) validate(vbi,vbo,vbs,vbe,vbn,vbp)
+block capacity(ci:readbuf,co:mutbuf,cs:usize,ce:usize,cn:usize)
+  output_length:usize = buffer.len(co)
+  enough:bool = compare.ge(output_length,cn)
+  destination_start:usize = const() {"value":0}
+  branch enough write(ci,co,cs,ce,destination_start,cn) short_output()
+block write(wi:readbuf,wo:mutbuf,wp:usize,we:usize,wa:usize,wn:usize)
+  value:u8 = buffer.load(wi,wp)
+  upper_a:u8 = const() {"value":65}
+  upper_z:u8 = const() {"value":90}
+  shift:u8 = const() {"value":32}
+  low:bool = compare.ge(value,upper_a)
+  high:bool = compare.le(value,upper_z)
+  upper:bool = bool.and(low,high)
+  shifted:u8 = int.add.wrap(value,shift)
+  out:u8 = select(upper,shifted,value)
+  _ = buffer.store(wo,wa,out)
+  write_step:usize = const() {"value":1}
+  p2:usize = int.add.wrap(wp,write_step)
+  a2:usize = int.add.wrap(wa,write_step)
+  write_done:bool = compare.eq(p2,we)
+  branch write_done count(wn) write(wi,wo,p2,we,a2,wn)
+block count(nbytes:usize)
+  result:u32 = int.cast(nbytes) {"mode":"wrap"}
+  ret(result)
+block none()
+  code:u32 = const() {"value":0}
+  ret(code)
+block malformed()
+  extent_code:u32 = const() {"value":256}
+  ret(extent_code)
+block short_output()
+  capacity_code:u32 = const() {"value":257}
+  ret(capacity_code)
+end
+fn af_quote(input:readbuf,lp:usize,rp:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,lp:usize,rp:usize)
+  l:u8 = buffer.load(input,lp)
+  r:u8 = buffer.load(input,rp)
+  q1:u8 = const() {"value":34}
+  q2:u8 = const() {"value":39}
+  q3:u8 = const() {"value":96}
+  is1:bool = compare.eq(l,q1)
+  is2:bool = compare.eq(l,q2)
+  is3:bool = compare.eq(l,q3)
+  either:bool = bool.or(is1,is2)
+  is_quote:bool = bool.or(either,is3)
+  matches:bool = compare.eq(l,r)
+  yes:bool = bool.and(is_quote,matches)
+  ret(yes)
+end
+fn af_filler(r:readbuf,p:usize,end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,end:usize)
+  byte:u8 = buffer.load(r,p)
+  space:u8 = const() {"value":32}
+  del:u8 = const() {"value":127}
+  low:bool = compare.le(byte,space)
+  ascii_del:bool = compare.eq(byte,del)
+  ascii_filler:bool = bool.or(low,ascii_del)
+  branch ascii_filler width1() ranges(r,p,end,byte)
+block ranges(rr:readbuf,rp:usize,re:usize,rb:u8)
+  n:usize = int.sub.wrap(re,rp)
+  two:usize = const() {"value":2}
+  room:bool = compare.ge(n,two)
+  first_multi:u8 = const() {"value":194}
+  multi:bool = compare.ge(rb,first_multi)
+  safe:bool = bool.and(room,multi)
+  branch safe pair(rr,rp,n,rb) zero()
+block pair(pr:readbuf,pp:usize,pn:usize,pb:u8)
+  one:usize = const() {"value":1}
+  pp1:usize = int.add.wrap(pp,one)
+  b1:u8 = buffer.load(pr,pp1)
+  u0:u32 = int.cast(pb) {"mode":"wrap"}
+  u1:u32 = int.cast(b1) {"mode":"wrap"}
+  base:u32 = const() {"value":256}
+  high:u32 = int.mul.wrap(u0,base)
+  packed:u32 = int.add.wrap(high,u1)
+  c1_or_nbsp_minimum:u32 = const() {"value":49792}
+  c1_or_nbsp_maximum:u32 = const() {"value":49824}
+  c1_or_nbsp_at_least:bool = compare.ge(packed,c1_or_nbsp_minimum)
+  c1_or_nbsp_at_most:bool = compare.le(packed,c1_or_nbsp_maximum)
+  c1_or_nbsp_matches:bool = bool.and(c1_or_nbsp_at_least,c1_or_nbsp_at_most)
+  soft_hyphen_minimum:u32 = const() {"value":49837}
+  soft_hyphen_matches:bool = compare.eq(packed,soft_hyphen_minimum)
+  any_p_through_soft_hyphen:bool = bool.or(c1_or_nbsp_matches,soft_hyphen_matches)
+  grapheme_joiner_minimum:u32 = const() {"value":52623}
+  grapheme_joiner_matches:bool = compare.eq(packed,grapheme_joiner_minimum)
+  any_p_through_grapheme_joiner:bool = bool.or(any_p_through_soft_hyphen,grapheme_joiner_matches)
+  arabic_letter_mark_minimum:u32 = const() {"value":55452}
+  arabic_letter_mark_matches:bool = compare.eq(packed,arabic_letter_mark_minimum)
+  any_p_through_arabic_letter_mark:bool = bool.or(any_p_through_grapheme_joiner,arabic_letter_mark_matches)
+  branch any_p_through_arabic_letter_mark width2() triple_room(pr,pp,pn,pb,packed)
+block triple_room(tr:readbuf,tp:usize,tn:usize,tb:u8,first:u32)
+  three:usize = const() {"value":3}
+  e1:u8 = const() {"value":225}
+  ef:u8 = const() {"value":239}
+  three_byte_lead_min:bool = compare.ge(tb,e1)
+  three_byte_lead_max:bool = compare.le(tb,ef)
+  in_range:bool = bool.and(three_byte_lead_min,three_byte_lead_max)
+  triple_room_ok:bool = compare.ge(tn,three)
+  can_read_three:bool = bool.and(in_range,triple_room_ok)
+  branch can_read_three triple(tr,tp,first) zero()
+block triple(qr:readbuf,qp:usize,qprev:u32)
+  third_byte_offset:usize = const() {"value":2}
+  at:usize = int.add.wrap(qp,third_byte_offset)
+  b:u8 = buffer.load(qr,at)
+  v:u32 = int.cast(b) {"mode":"wrap"}
+  third_byte_shift:u32 = const() {"value":256}
+  first_two_bytes:u32 = int.mul.wrap(qprev,third_byte_shift)
+  packed_triple:u32 = int.add.wrap(first_two_bytes,v)
+  ogham_space_minimum:u32 = const() {"value":14785152}
+  ogham_space_matches:bool = compare.eq(packed_triple,ogham_space_minimum)
+  mongolian_separator_minimum:u32 = const() {"value":14786702}
+  mongolian_separator_matches:bool = compare.eq(packed_triple,mongolian_separator_minimum)
+  any_q_through_mongolian_separator:bool = bool.or(ogham_space_matches,mongolian_separator_matches)
+  u2000_spaces_and_marks_minimum:u32 = const() {"value":14844032}
+  u2000_spaces_and_marks_maximum:u32 = const() {"value":14844047}
+  u2000_spaces_and_marks_at_least:bool = compare.ge(packed_triple,u2000_spaces_and_marks_minimum)
+  u2000_spaces_and_marks_at_most:bool = compare.le(packed_triple,u2000_spaces_and_marks_maximum)
+  u2000_spaces_and_marks_matches:bool = bool.and(u2000_spaces_and_marks_at_least,u2000_spaces_and_marks_at_most)
+  any_q_through_u2000_spaces_and_marks:bool = bool.or(any_q_through_mongolian_separator,u2000_spaces_and_marks_matches)
+  line_paragraph_separators_minimum:u32 = const() {"value":14844072}
+  line_paragraph_separators_maximum:u32 = const() {"value":14844073}
+  line_paragraph_separators_at_least:bool = compare.ge(packed_triple,line_paragraph_separators_minimum)
+  line_paragraph_separators_at_most:bool = compare.le(packed_triple,line_paragraph_separators_maximum)
+  line_paragraph_separators_matches:bool = bool.and(line_paragraph_separators_at_least,line_paragraph_separators_at_most)
+  any_q_through_line_paragraph_separators:bool = bool.or(any_q_through_u2000_spaces_and_marks,line_paragraph_separators_matches)
+  narrow_no_break_space_minimum:u32 = const() {"value":14844079}
+  narrow_no_break_space_matches:bool = compare.eq(packed_triple,narrow_no_break_space_minimum)
+  any_q_through_narrow_no_break_space:bool = bool.or(any_q_through_line_paragraph_separators,narrow_no_break_space_matches)
+  math_space_and_invisible_ops_minimum:u32 = const() {"value":14844319}
+  math_space_and_invisible_ops_maximum:u32 = const() {"value":14844324}
+  math_space_and_invisible_ops_at_least:bool = compare.ge(packed_triple,math_space_and_invisible_ops_minimum)
+  math_space_and_invisible_ops_at_most:bool = compare.le(packed_triple,math_space_and_invisible_ops_maximum)
+  math_space_and_invisible_ops_matches:bool = bool.and(math_space_and_invisible_ops_at_least,math_space_and_invisible_ops_at_most)
+  any_q_through_math_space_and_invisible_ops:bool = bool.or(any_q_through_narrow_no_break_space,math_space_and_invisible_ops_matches)
+  bidi_isolates_minimum:u32 = const() {"value":14844326}
+  bidi_isolates_maximum:u32 = const() {"value":14844329}
+  bidi_isolates_at_least:bool = compare.ge(packed_triple,bidi_isolates_minimum)
+  bidi_isolates_at_most:bool = compare.le(packed_triple,bidi_isolates_maximum)
+  bidi_isolates_matches:bool = bool.and(bidi_isolates_at_least,bidi_isolates_at_most)
+  any_q_through_bidi_isolates:bool = bool.or(any_q_through_math_space_and_invisible_ops,bidi_isolates_matches)
+  ideographic_space_minimum:u32 = const() {"value":14909568}
+  ideographic_space_matches:bool = compare.eq(packed_triple,ideographic_space_minimum)
+  any_q_through_ideographic_space:bool = bool.or(any_q_through_bidi_isolates,ideographic_space_matches)
+  variation_selectors_minimum:u32 = const() {"value":15710350}
+  variation_selectors_maximum:u32 = const() {"value":15710351}
+  variation_selectors_at_least:bool = compare.ge(packed_triple,variation_selectors_minimum)
+  variation_selectors_at_most:bool = compare.le(packed_triple,variation_selectors_maximum)
+  variation_selectors_matches:bool = bool.and(variation_selectors_at_least,variation_selectors_at_most)
+  any_q_through_variation_selectors:bool = bool.or(any_q_through_ideographic_space,variation_selectors_matches)
+  bom_minimum:u32 = const() {"value":15711167}
+  bom_matches:bool = compare.eq(packed_triple,bom_minimum)
+  any_q_through_bom:bool = bool.or(any_q_through_variation_selectors,bom_matches)
+  branch any_q_through_bom width3() zero()
+block width1()
+  answer:usize = const() {"value":1}
+  ret(answer)
+block width2()
+  answer_v2:usize = const() {"value":2}
+  ret(answer_v2)
+block width3()
+  answer_v2x:usize = const() {"value":3}
+  ret(answer_v2x)
+block zero()
+  answer_v2xx:usize = const() {"value":0}
+  ret(answer_v2xx)
+end

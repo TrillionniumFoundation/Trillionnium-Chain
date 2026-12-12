@@ -1,0 +1,126 @@
+{
+  "all_failure_attempts_retained": true,
+  "append_io_replaced": false,
+  "archive": {
+    "bytes": 34386424,
+    "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a"
+  },
+  "clock_acquisition_replaced": false,
+  "differences": 0,
+  "direct_original_pairs": 5890,
+  "excluded": [],
+  "full_independent_readbacks": 2,
+  "full_output_bytes": [
+    67108863,
+    67108864,
+    67108865
+  ],
+  "handoff": {
+    "bytes": 12743,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-log-encode-handoff-v1/handoff.json",
+    "sha256": "66f73ac8668929e3df31afba542f4df1f9a37f5ca437dfc8c613a00f2ba95f43"
+  },
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "internal_hardlinks": 234,
+  "logical_members": 1000,
+  "logical_regular_bytes": 262249287,
+  "manifest": {
+    "bytes": 2399,
+    "path": "worker-log-encode-complete-v1.manifest.json",
+    "sha256": "8af35e79cb192204a00ff3677b68f3bea2a065d74067210d094ecb76ab8bc438"
+  },
+  "member_manifest": {
+    "bytes": 28660,
+    "path": "worker-log-encode-complete-v1.members.json.xz",
+    "sha256": "3a80723b90b4ea4a989731382f138c817a01f9c70dff776169ce9559eb4cdb31"
+  },
+  "offline_receipt_controls": 9,
+  "ordinary_private_capacity_cases": 42,
+  "packaging_job": "1a265fa2b91-10ced-9c02",
+  "packaging_runtime": {
+    "child.json": {
+      "bytes": 118,
+      "sha256": "93333f2a0f5e6447f555e498977ede81f19be526cecb164b1c2912bb1538b269"
+    },
+    "exit.json": {
+      "bytes": 501,
+      "sha256": "d85c585a4aa4d09acc559a3050df7dfaf458f07c2f198f78a124a7f9b0910dcf"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "sha256": "e8726131957baa5a08a2af5255ff0e567e3f07e747189f1d40b218b5e9ed6a15"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "sha256": "cf3fce1256c93ed124782df91cbf28aa9ee1c10c6b9b9839b4a1379d0ea362ce"
+    },
+    "launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "sha256": "0c657a661ef5f8a54d19f4e92038c4a4759ba427e1acf7e513a745a76d6bbdd6"
+    },
+    "owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "request.json": {
+      "bytes": 1318,
+      "sha256": "8d8aa1181c1d67bdd9ce6c685367ad8dbbf18bbaec5a2a9094114ad673c01948"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "sha256": "0c657a661ef5f8a54d19f4e92038c4a4759ba427e1acf7e513a745a76d6bbdd6"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1020,
+      "sha256": "b2fb85b7580a2861d2494255ab69f2c5356e56b2a4e1723108e6148dcb501de3"
+    }
+  },
+  "parts": [
+    {
+      "bytes": 34386424,
+      "path": "worker-log-encode-complete-v1.tar.xz.part-00",
+      "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a"
+    }
+  ],
+  "production_activation": false,
+  "qualification": {
+    "bytes": 142282,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-log-encode-full-tests-v1/qualification/qualification.json",
+    "sha256": "3141d7a28d0747c52479fe9a4af99d26031ebbeb784a3e4eacc3a40488bd78b9"
+  },
+  "readback": {
+    "bytes": 1140,
+    "path": "readback.json",
+    "sha256": "3baeefd6f1112110dd8fcdfccd88380990baea9a6b8b8226da474515b191da35"
+  },
+  "record_kinds": {
+    "1": 1778,
+    "2": 1590,
+    "3": 2538
+  },
+  "rust_retired": false,
+  "schema": "trnm.complete-worker-log-record-encode-sealed-handoff.v1",
+  "selfhost_original_pairs": 5906,
+  "source_changes_in_shared_tree": false,
+  "source_files": 71,
+  "sources_unchanged": true,
+  "status": "PASS",
+  "template_construction_replaced": false,
+  "tests": 6,
+  "unique_regular_payloads": 543,
+  "unobserved_launches": [],
+  "whole_worker_native": false
+}

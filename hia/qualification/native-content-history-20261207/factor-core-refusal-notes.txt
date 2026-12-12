@@ -1,0 +1,14 @@
+Initial Core admission refused before native emission or execution:
+E_HIA_SSA: SSA value zero is defined more than once
+The two conflicting values were the index-zero entry and signed-zero numeric
+comparison inside ifc_apply. No backend or bound was changed.
+
+Second Core admission refused the same class before emission/execution:
+E_HIA_SSA: SSA value destination is defined more than once
+The normal byte position and candidate byte position shared a name. A complete
+textual SSA-name scan also found duplicate ck parameters in separate blocks of
+ifc_identity_part. Both names were disambiguated without changing behavior.
+
+Third Core admission refused a missing trap effect on ifc_decimal_width,
+whose decimal digit loop uses checked division. The function declaration was
+corrected; arithmetic, predicates, and bounds stayed unchanged.

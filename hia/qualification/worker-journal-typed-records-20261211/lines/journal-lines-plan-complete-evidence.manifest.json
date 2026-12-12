@@ -1,0 +1,61 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 1062628,
+    "sha256": "251dbd833ec81042394ebba6907dae46e0c6ffdcf69d6688bfb37b62ea1ffba9"
+  },
+  "bytes": 1062628,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-lines-plan-evidence-package-v1/journal-lines-plan-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 2.9422862348146737,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 1044,
+  "maximum_part_bytes": 67108864,
+  "members": 2195,
+  "members_manifest": {
+    "bytes": 41656,
+    "path": "journal-lines-plan-complete-evidence.members.json.xz",
+    "sha256": "b00b2295f91a3b1133a9084a9f81e69619a9ee152c96f9cdc0b3c2c2822abd67"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 151293179,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "251dbd833ec81042394ebba6907dae46e0c6ffdcf69d6688bfb37b62ea1ffba9",
+  "source_roots": [
+    "journal-lines-authoring-v1.json.gz",
+    "journal-lines-plan-handoff-v1",
+    "journal-lines-plan-tests-v1",
+    "runtime-frozen"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 1062628,
+      "path": "journal-lines-plan-complete-evidence.tar.xz.part-00",
+      "sha256": "251dbd833ec81042394ebba6907dae46e0c6ffdcf69d6688bfb37b62ea1ffba9"
+    }
+  ],
+  "unique_regular_payloads": 878,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

@@ -1,0 +1,15 @@
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 28, "branch": "feature/chain-hia-continuation-386149", "remote_policy_mutated": false}
+{"status": "PASS", "evidence": "/home/qq/trnm-hia-continuation-386149/pq-transition-v3-clean-source", "sources_before": 273, "sources_after": 270, "publishable_source_sha256": "8c76ec590051ee79f42cbacc867d2b1e35b236025475893375e03ad49b5e1497", "removed": [{"path": "hia/platform/pq_release_transition/qualification/.hepta-lock-5739ddd30ea5bea33c90d0aa", "identity": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "stat": {"device": 66306, "inode": 59659021, "mode": 384, "uid": 1000, "gid": 1000, "links": 1, "bytes": 0, "mtime_ns": 1796873822132876801, "ctime_ns": 1796873822132876801}, "flock_exclusive_nonblocking": true, "posix_lock_exclusive_nonblocking": true}, {"path": "hia/platform/pq_release_transition/qualification/.hepta-lock-c684001a8bbb03745e5d1662", "identity": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "stat": {"device": 66306, "inode": 59659018, "mode": 384, "uid": 1000, "gid": 1000, "links": 1, "bytes": 0, "mtime_ns": 1796873281140606206, "ctime_ns": 1796873281140606206}, "flock_exclusive_nonblocking": true, "posix_lock_exclusive_nonblocking": true}, {"path": "hia/platform/pq_release_transition/qualification/.hepta-lock-d59df34199f3a3fd2981c3bd", "identity": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "stat": {"device": 66306, "inode": 59659020, "mode": 384, "uid": 1000, "gid": 1000, "links": 1, "bytes": 0, "mtime_ns": 1796873287469958601, "ctime_ns": 1796873287469958601}, "flock_exclusive_nonblocking": true, "posix_lock_exclusive_nonblocking": true}], "v2_unchanged": true}
+{"stage": "preflight", "exit_code": 0, "seconds": 0.06501655280590057}
+{"stage": "rustc-version", "exit_code": 0, "seconds": 0.06411627028137445}
+{"stage": "metadata", "exit_code": 0, "seconds": 0.21464265184476972}
+{"stage": "original-build", "exit_code": 0, "seconds": 0.11479469202458858}
+{"stage": "original-library-build", "exit_code": 0, "seconds": 0.06399673782289028}
+{"stage": "list-00", "exit_code": 0, "seconds": 0.002095550298690796}
+{"stage": "test-00", "exit_code": 0, "seconds": 54.504410210996866}
+{"stage": "doctests", "exit_code": 0, "seconds": 0.1641635582782328}
+{"stage": "original-clippy", "exit_code": 0, "seconds": 0.1151108336634934}
+{"stage": "observer-format", "exit_code": 0, "seconds": 0.031745183281600475}
+{"stage": "observer-compile", "exit_code": 0, "seconds": 0.7149761510081589}
+{"stage": "observer-clippy", "exit_code": 0, "seconds": 0.11447574431076646}
+{"stage": "observer-execute", "exit_code": 0, "seconds": 6.924873884767294}

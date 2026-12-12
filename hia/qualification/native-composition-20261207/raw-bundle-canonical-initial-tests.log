@@ -1,0 +1,20 @@
+test_original_raw_phases_project_into_both_native_verifiers (hia.tests.test_release_finality_certificate_json.ReleaseFinalityCertificateJsonTests.test_original_raw_phases_project_into_both_native_verifiers) ... {"abi_controls": 2, "artifact_sha256": "b4be20f7a0e245d2e97dbcc2d74404f006e9de66b2a4db3cf7089a36203b5aa9", "backend": "selfhost", "dependencies": {"hex": "dc5c09bd83920cc7cf13b0e94712d1ba3d4425a57bbbbb9aae63e0307f78e369", "serde_json": "708dbd565b2d93553bc57cd5dc30a769efd5e2325ba70ff2257b0dd33bdea026", "sha2": "87ea045d8861ccfa95726225bf16d22efc8102f1ae02056163cab51328744a76", "trnm_crypto_primitives": "468f72cdd5a3be98abe5adc44ecaa258d1383bae53887b07452b281f9f665d6e"}, "original_cases": 36, "original_source": "007bbac58e920916ade05617a61163f1aca7112a2478ddfe4342208fa2b3f5e0"}
+{"abi_controls": 2, "artifact_sha256": "0c03b55ee845ace91b8223407b54126cb716df80185f945f06d4fce053d30ffa", "backend": "direct", "dependencies": {"hex": "dc5c09bd83920cc7cf13b0e94712d1ba3d4425a57bbbbb9aae63e0307f78e369", "serde_json": "708dbd565b2d93553bc57cd5dc30a769efd5e2325ba70ff2257b0dd33bdea026", "sha2": "87ea045d8861ccfa95726225bf16d22efc8102f1ae02056163cab51328744a76", "trnm_crypto_primitives": "468f72cdd5a3be98abe5adc44ecaa258d1383bae53887b07452b281f9f665d6e"}, "original_cases": 36, "original_source": "007bbac58e920916ade05617a61163f1aca7112a2478ddfe4342208fa2b3f5e0"}
+ok
+test_release_finality_bundle_spans (unittest.loader._FailedTest.test_release_finality_bundle_spans) ... ERROR
+
+======================================================================
+ERROR: test_release_finality_bundle_spans (unittest.loader._FailedTest.test_release_finality_bundle_spans)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_release_finality_bundle_spans
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'hia.tests.test_release_finality_bundle_spans'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.744s
+
+FAILED (errors=1)

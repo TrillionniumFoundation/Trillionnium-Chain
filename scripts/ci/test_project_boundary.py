@@ -7,6 +7,7 @@ is used. The same entry point is exercised in dev/audit/staged/push modes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[2]
 BRANCH = 'fix/chain-boundary-regression'
 HTTPS = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain'
 ORIGINS = (HTTPS, HTTPS + '.git', 'git@github.com:TrillionniumFoundation/Trillionnium-Chain.git')
+WORKFLOW = '.github/workflows/hia-native-migration.yml'
+SMALL_WORKFLOW = b'name: Boundary fixture\non: push\njobs: {}\n'
+PQ_CORPUS = 'config/pon/pq-cross-branch-corpus-v1.json'
+PQ_SOURCE = 'fixture-pq-source'
 
 
 class ProjectBoundaryTests(unittest.TestCase):
@@ -54,6 +59,9 @@ class ProjectBoundaryTests(unittest.TestCase):
                    '[package]\nname = "fixture"\nversion = "0.0.0"\n')
         self.write('config/portability-inventory-v1.json',
                    json.dumps({'packages': [{'package': 'fixture'}]}))
+        self.write(WORKFLOW, SMALL_WORKFLOW.decode('ascii'))
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        self.write_pq_manifest()
         self.git('init', '-b', BRANCH)
         self.git('config', 'user.name', 'Boundary regression fixture')
         self.git('config', 'user.email', 'boundary-regression@example.invalid')
@@ -75,6 +83,14 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def write_policy(self):
         self.write('PROJECT_BOUNDARY.json', json.dumps(self.policy))
+
+    def write_pq_manifest(self):
+        raw = (self.root / PQ_SOURCE).read_bytes()
+        oid = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        self.write(PQ_CORPUS, json.dumps({
+            'schema': 'trnm-pq-cross-branch-corpus-v1',
+            'pinned_blobs': {PQ_SOURCE: oid},
+        }))
 
     def git(self, *args):
         return subprocess.run(['git', *args], cwd=self.root, env=self.env,
@@ -100,6 +116,129 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn(reason, result.stderr)
         self.assertNotIn('"result": "PASS"', result.stdout)
+
+    def test_pq_pins_use_index_and_pushed_commit_not_worktree_repair(self):
+        self.write(PQ_SOURCE, 'changed current source\n')
+        self.write_pq_manifest()
+        self.passed(self.preflight('--staged'))
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('add', PQ_SOURCE)
+        self.rejected(self.preflight('--staged'), 'stale source ' + PQ_SOURCE)
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('commit', '-m', 'Fixture with stale current-source manifest')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('add', PQ_CORPUS)
+        self.passed(self.preflight('--staged'))
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('commit', '-m', 'Rebind reviewed current-source fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_pq_missing_linked_and_unmerged_sources_are_rejected(self):
+        for path in (PQ_SOURCE, PQ_CORPUS):
+            with self.subTest(path=path):
+                oid = self.git('rev-parse', 'HEAD:' + path)
+                self.git('rm', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / path).symlink_to('missing-target')
+                self.git('add', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.git('update-index', '--force-remove', path)
+                subprocess.run(['git', 'update-index', '--index-info'], cwd=self.root,
+                               env=self.env, text=True, input=f'100644 {oid} 2\t{path}\n',
+                               capture_output=True, check=True, timeout=10)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('reset', 'HEAD', '--', path)
+                (self.root / path).unlink()
+                self.git('checkout', '--', path)
+
+    def test_pq_push_rejects_missing_and_linked_committed_sources(self):
+        self.git('rm', PQ_SOURCE)
+        self.git('commit', '-m', 'Missing pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        why = 'missing, linked or unmerged source ' + PQ_SOURCE
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+        (self.root / PQ_SOURCE).unlink()
+        (self.root / PQ_SOURCE).symlink_to(PQ_CORPUS)
+        self.git('add', PQ_SOURCE)
+        self.git('commit', '-m', 'Linked pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+
+    def test_pq_manifest_rejects_ambiguous_and_invalid_source_pins(self):
+        original = (self.root / PQ_CORPUS).read_text()
+        manifest = json.loads(original)
+        oid = manifest['pinned_blobs'][PQ_SOURCE]
+        duplicate = original[:-1] + ', "pinned_blobs": {"' + PQ_SOURCE + '": "' + oid + '"}}'
+        for payload, why in (
+            (duplicate, 'duplicate corpus field'),
+            ('{"schema":"foreign","pinned_blobs":{}}', 'unexpected corpus schema'),
+            (json.dumps(dict(manifest, pinned_blobs={})), 'empty or malformed pinned source roster'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_SOURCE: 'not-an-object-id'})), 'malformed source identity'),
+            (json.dumps(dict(manifest, pinned_blobs={'../' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={'./' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_CORPUS: oid})), 'noncanonical pinned source path'),
+        ):
+            with self.subTest(reason=why):
+                self.write(PQ_CORPUS, payload)
+                self.git('add', PQ_CORPUS)
+                self.write(PQ_CORPUS, original)
+                self.rejected(self.preflight('--staged'), why)
+                self.passed(self.preflight('--push', updates=self.update()))
+
+    def write_pool_plan(self, body, extra_body=""):
+        path = "hia/src/crypto/sample.hepta"
+        manifest = "hia/platform/mempool_node/composition.json"
+        typed_header = "hia-asm.v1 hepta.hia.program.v8 fixture\n"
+        encoded = lambda data: {"bytes": len(data.encode()),
+                                "sha256": hashlib.sha256(data.encode()).hexdigest()}
+        self.write(path, typed_header + body + extra_body)
+        row = {"entries": [{"file": path, "function": "f0", "identity": encoded(body),
+                            "prefix_hex": typed_header.encode().hex()}],
+               "suffix_hex": "", "source": encoded(typed_header + body)}
+        self.write(manifest, json.dumps({"schema": "trnm.production-m05-fixed-composition.v1",
+                                         "image_order": ["ed"],
+                                         "images": {"ed": row, "linux_emitter": row}}))
+        return path, manifest
+
+    def test_pool_preflight_rejects_exact_stale_staged_and_push_blobs(self):
+        body = "fn f0() -> (u32) effects() entry(entry)\nblock entry()\n  ret()\nend\n"
+        path, plan = self.write_pool_plan(body)
+        self.git("add", path, plan)
+        self.passed(self.preflight("--staged"))
+        self.git("commit", "-m", "Add fixed source fixture")
+        base = self.git("rev-parse", "HEAD")
+        changed = body.replace("  ret()", "    ret()")
+        self.write_pool_plan(changed)
+        self.git("add", path)  # Hide an unstaged repaired plan from the check.
+        why = "stale function ed:f0"
+        self.rejected(self.preflight("--staged"), why)
+        self.git("commit", "-m", "Stale binding")
+        head = self.git("rev-parse", "HEAD")
+        self.rejected(self.preflight("--push", updates=self.update(old=base, sha=head)), why)
+        self.git("add", plan)
+        self.passed(self.preflight("--staged"))
+        self.git("commit", "-m", "Rebind fixed source")
+        head = self.git("rev-parse", "HEAD")
+        self.passed(self.preflight("--push", updates=self.update(old=base, sha=head)))
+
+    def test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob(self):
+        body = "fn f0() -> (u32) effects() entry(entry)\nblock entry()\n  ret()\nend\n"
+        extra = body.replace("f0", "unbound")
+        path, plan = self.write_pool_plan(body)
+        self.git("add", path, plan)
+        self.git("commit", "-m", "Add fixed source fixture")
+        self.write_pool_plan(body, extra)
+        self.git("add", path)
+        self.passed(self.preflight("--staged"))
+        (self.root / path).unlink()
+        (self.root / path).symlink_to(plan)
+        self.git("add", path)
+        self.rejected(self.preflight("--staged"), "linked or unmerged source")
 
     def test_checkout_https_without_suffix_audits_detached_head(self):
         self.git('checkout', '--detach', self.head)
@@ -178,6 +317,84 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.rejected(self.preflight('--staged'), 'activation changed')
         self.passed(self.preflight('--push', updates=self.update()))
 
+    def sized_workflow(self, size):
+        # The comment includes multibyte UTF-8 and trailing whitespace. The
+        # final carriage return and line feed must both count as committed bytes.
+        prefix = SMALL_WORKFLOW + '# 汉字 '.encode('utf-8')
+        tail = b' \r\n'
+        payload = prefix + b' ' * (size - len(prefix) - len(tail)) + tail
+        self.assertEqual(len(payload), size)
+        self.assertLess(len(payload.decode('utf-8')), size)
+        return payload
+
+    def test_workflow_cap_checks_index_and_head_not_the_worktree(self):
+        workflow = self.root / WORKFLOW
+        workflow.write_bytes(self.sized_workflow(490_000))
+        self.git('add', WORKFLOW)
+        self.assertEqual(self.git('cat-file', '-s', ':' + WORKFLOW), '490000')
+        workflow.write_bytes(self.sized_workflow(490_001))
+        self.passed(self.preflight('--staged'))
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('add', WORKFLOW)
+        workflow.write_bytes(SMALL_WORKFLOW)
+        self.rejected(self.preflight('--staged'), '490001 bytes outside 1..490000 in --staged source')
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('commit', '-m', 'Record over-cap workflow object')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.git('add', WORKFLOW)
+        self.passed(self.preflight('--staged'))
+        self.rejected(self.preflight('--push', updates=self.update()),
+                      '490001 bytes outside 1..490000 in --push source')
+        self.git('commit', '-m', 'Restore admitted workflow size')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_workflow_guard_rejects_empty_and_invalid_utf8(self):
+        workflow = self.root / WORKFLOW
+        for payload, error in (
+            (b'', '0 bytes outside 1..490000'),
+            (SMALL_WORKFLOW + b'# \xff\n', 'invalid UTF-8'),
+        ):
+            with self.subTest(error=error):
+                workflow.write_bytes(payload)
+                self.git('add', WORKFLOW)
+                self.rejected(self.preflight('--staged'), error)
+                self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_workflow_guard_rejects_missing_and_nonregular_git_entries(self):
+        workflow = self.root / WORKFLOW
+        expected = 'expected one regular workflow'
+        self.git('rm', WORKFLOW)
+        self.rejected(self.preflight('--staged'), expected)
+        self.git('commit', '-m', 'Fixture misses canonical workflow')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.write(WORKFLOW, SMALL_WORKFLOW.decode('ascii'))
+        self.rejected(self.preflight('--push', updates=self.update()), expected)
+        workflow.unlink()
+        workflow.symlink_to('other.yml')
+        self.git('add', WORKFLOW)
+        self.rejected(self.preflight('--staged'), expected)
+        self.git('commit', '-m', 'Fixture has symlink workflow')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), expected)
+
+    def test_workflow_guard_refuses_unmerged_index_entry(self):
+        oid = self.git('rev-parse', 'HEAD:' + WORKFLOW)
+        self.git('update-index', '--force-remove', WORKFLOW)
+        subprocess.run(['git', 'update-index', '--index-info'], cwd=self.root,
+                       env=self.env, text=True, input=f'100644 {oid} 2\t{WORKFLOW}\n',
+                       capture_output=True, check=True, timeout=10)
+        self.rejected(self.preflight('--staged'), 'expected one regular workflow')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_workflow_cap_does_not_apply_to_unrelated_workflows(self):
+        (self.root / '.github/workflows/fixture.yml').write_bytes(self.sized_workflow(490_001))
+        self.git('add', '.github/workflows/fixture.yml')
+        self.passed(self.preflight('--staged'))
+        self.git('commit', '-m', 'Unrelated workflow exceeds private HIA cap')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+
     def test_non_fast_forward_update_is_rejected(self):
         unrelated = self.git('commit-tree', self.git('rev-parse', 'HEAD^{tree}'),
                              '-m', 'Unrelated fixture history')
@@ -190,6 +407,14 @@ class ProjectBoundaryTests(unittest.TestCase):
             with self.subTest(sha=sha):
                 self.rejected(self.preflight('--push', updates=self.update(sha=sha)),
                               'only checked-out HEAD can be pushed')
+
+    def test_malformed_and_mixed_unchecked_push_updates_reject(self):
+        for record in ('not a push record\n', self.update().rstrip() + ' extra\n'):
+            with self.subTest(fields=len(record.split())):
+                self.rejected(self.preflight('--push', updates=self.update() + record),
+                              'project boundary failed')
+        self.rejected(self.preflight('--push', updates=self.update() + self.update(sha=self.old)),
+                      'only checked-out HEAD can be pushed')
 
     def test_new_branch_must_be_the_checked_out_continuation(self):
         self.passed(self.preflight('--push', updates=self.update(old='0' * 40)))

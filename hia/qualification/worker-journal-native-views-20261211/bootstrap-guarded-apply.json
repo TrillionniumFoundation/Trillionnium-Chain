@@ -1,0 +1,42 @@
+{
+  "changed_paths": {
+    "hia/tests/worker_suite_fixture_a.py": {
+      "after": "bff779a4773c300efb41be00e3939ea41408f0afa20a9574ad10b8e0042e6ee7",
+      "before": "b099189c3b5087a2377cab9c3d1695ded2e5197f5fc1657edfbecf65dc93e1ab",
+      "bytes": 3606
+    },
+    "hia/tools/WORKER_SUITE_PROCESSES.md": {
+      "after": "eea176ebabc5e81e90c4243d8432fd33a5dcb9fbc0a5b3456cbe401af478b59a",
+      "before": "d2e1a98d6221238929ccee54d4fd5789defe28cf469e1d12a97ca37f985bf5e9",
+      "bytes": 2722
+    },
+    "hia/tools/qualify.py": {
+      "after": "ad0cff8c8765a1253eda2b7049c34e6488f3ee0388f7c5e6f3657e38a6ea4fcd",
+      "before": "9c1ab1fbef4089514ce42a1ab25df63e1e04a35114dc130e376b039ec993ef36",
+      "bytes": 61059
+    }
+  },
+  "full_208_test_rerun_pending": true,
+  "global_inputs": 4769,
+  "guarded_source_paths": 83,
+  "head": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "original_review": {
+    "bytes": 31348,
+    "sha256": "9a69337acb7d6ed69bfebc1e5e59937b07dcd25d0fae47ea67c9f5a13f13b719"
+  },
+  "regression_report": {
+    "bytes": 23829,
+    "sha256": "7dfd6fd1eb7c44cbfb27a741ab2bf42ce6a46d8e995878286de5a46e3294494e"
+  },
+  "retained_v7_snapshot_receipt": {
+    "bytes": 474,
+    "sha256": "3e0ee4cb4f9469ec818e82d5adc357f1749d3bfceeeb732f390954cf5dcbeffd"
+  },
+  "status": "APPLIED_GUARDED_BOOTSTRAP_FIX",
+  "unchanged_input_set": true,
+  "updated_review": {
+    "bytes": 32072,
+    "sha256": "263990b527134ba679db4ee010f3b3f266174a5643d66dbf3783fb88e270f0e7"
+  },
+  "whole_chain_native": false
+}

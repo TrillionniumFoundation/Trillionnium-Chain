@@ -1,0 +1,488 @@
+{
+  "actual_status": "ACTUAL_RELOCATION_AND_RETRY_OBSERVED",
+  "elapsed_seconds": 32.69589289277792,
+  "failure": null,
+  "kernel_confirmed": [
+    {
+      "kernel_line": "mremap(0x7f1c72b84000, 65536, 131072, MREMAP_MAYMOVE) = 0x7f1c72699000",
+      "relocation": 0
+    },
+    {
+      "kernel_line": "mremap(0x7f1c72699000, 131072, 262144, MREMAP_MAYMOVE) = 0x7f1c72659000",
+      "relocation": 1
+    },
+    {
+      "kernel_line": "mremap(0x7f1c72659000, 262144, 33554432, MREMAP_MAYMOVE) = 0x7f1c70600000",
+      "relocation": 2
+    },
+    {
+      "kernel_line": "mremap(0x7f1c744e0000, 4096, 131072, MREMAP_MAYMOVE) = 0x7f1c72699000",
+      "relocation": 3
+    },
+    {
+      "kernel_line": "mremap(0x7f1c72699000, 131072, 33554432, MREMAP_MAYMOVE) = 0x7f1c6e600000",
+      "relocation": 4
+    }
+  ],
+  "native_objects_identical_to_v7": {
+    "coordinator-named.o": {
+      "bytes": 290896,
+      "sha256": "52642c858780d26abdd54a0a4c57f594f5cb38a97c163f6ea88420276ec7a6d2"
+    },
+    "provider.so": {
+      "bytes": 1972088,
+      "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+    },
+    "rows-named.o": {
+      "bytes": 331360,
+      "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+    },
+    "snapshot-driver-public.o": {
+      "bytes": 5496,
+      "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+    },
+    "state-import-snapshot.so": {
+      "bytes": 639624,
+      "sha256": "57bc079dfac6be7796970093f11a4f3b1cabeb14691cc752feb32378bf91426e"
+    }
+  },
+  "parent": "180da966de2f875953e57f05a47f9fd222135657",
+  "relocations": [
+    {
+      "actual_errno": 2,
+      "captured_command": {
+        "bytes": 106,
+        "sha256": "8abdd9b85b8f83ce587366bed23d85885ca3f16336fae14979dccce3904e1e4f"
+      },
+      "captured_command_file": "growth-000.captured-row.raw",
+      "coordinator_calls": 37,
+      "flags": 1,
+      "guard": {
+        "actual_return": 18446744073709551615,
+        "address": 139760160555008,
+        "bytes": 4096,
+        "created": false,
+        "errno": 17,
+        "existing_mapping_never_replaced": true,
+        "flags": 1048610
+      },
+      "index": 0,
+      "mapping_after_prefix": {
+        "bytes": 65536,
+        "sha256": "b79dd769f71578e49c9869bc5e92a2f522ddf94c82e7f76d59f698bfeef5436c"
+      },
+      "mapping_after_prefix_file": "growth-000.mapping-after-prefix.raw",
+      "mapping_before": {
+        "bytes": 65536,
+        "sha256": "b79dd769f71578e49c9869bc5e92a2f522ddf94c82e7f76d59f698bfeef5436c"
+      },
+      "mapping_before_file": "growth-000.mapping-before.raw",
+      "moved": true,
+      "new_address": 139760155332608,
+      "new_bytes": 131072,
+      "old_address": 139760160489472,
+      "old_bytes": 65536,
+      "owner_offsets_before": [
+        {
+          "data_offset": 4128,
+          "id": 1,
+          "kind": 2,
+          "owner_offset": 8256,
+          "pending_context_offset": 0,
+          "pending_row_offset": 0,
+          "received_bytes": 0
+        }
+      ],
+      "provider_calls": 30,
+      "region": "heap",
+      "retry_ns": 3931447545599572,
+      "retry_row_call": 7,
+      "retry_verified": true,
+      "row_arguments": [
+        1061223872,
+        106,
+        139760187080704,
+        4096,
+        139760160489472,
+        65536
+      ],
+      "row_calls": 7,
+      "row_dispatch": 2,
+      "sql_after": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "d3f2a0cfce36bc7851a5d35e7b897938fa007dd58379263dd75c525cedffba5d"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "0d62cd2c26317acf0dc37a0c06facf37ef6d6b778f495ecc5f7ba2bc0c1fffe0"
+        }
+      },
+      "sql_before": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "d3f2a0cfce36bc7851a5d35e7b897938fa007dd58379263dd75c525cedffba5d"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "0d62cd2c26317acf0dc37a0c06facf37ef6d6b778f495ecc5f7ba2bc0c1fffe0"
+        }
+      },
+      "syscall_after_ns": 3931447543582074,
+      "syscall_before_ns": 3931447543440269
+    },
+    {
+      "actual_errno": 2,
+      "captured_command": {
+        "bytes": 106,
+        "sha256": "9c2920324cf491f9d617ee170be368228e9d204df542cd0df0b0620cc461f8d6"
+      },
+      "captured_command_file": "growth-001.captured-row.raw",
+      "coordinator_calls": 44,
+      "flags": 1,
+      "guard": {
+        "actual_return": 18446744073709551615,
+        "address": 139760155463680,
+        "bytes": 4096,
+        "created": false,
+        "errno": 17,
+        "existing_mapping_never_replaced": true,
+        "flags": 1048610
+      },
+      "index": 1,
+      "mapping_after_prefix": {
+        "bytes": 131072,
+        "sha256": "6aa5df010b2cf5d3d158e13c1d41b8858b7991671775480d31ddbdf4f0325d52"
+      },
+      "mapping_after_prefix_file": "growth-001.mapping-after-prefix.raw",
+      "mapping_before": {
+        "bytes": 131072,
+        "sha256": "6aa5df010b2cf5d3d158e13c1d41b8858b7991671775480d31ddbdf4f0325d52"
+      },
+      "mapping_before_file": "growth-001.mapping-before.raw",
+      "moved": true,
+      "new_address": 139760155070464,
+      "new_bytes": 262144,
+      "old_address": 139760155332608,
+      "old_bytes": 131072,
+      "owner_offsets_before": [
+        {
+          "data_offset": 4128,
+          "id": 1,
+          "kind": 2,
+          "owner_offset": 8256,
+          "pending_context_offset": 0,
+          "pending_row_offset": 0,
+          "received_bytes": 0
+        }
+      ],
+      "provider_calls": 34,
+      "region": "heap",
+      "retry_ns": 3931447569338615,
+      "retry_row_call": 11,
+      "retry_verified": true,
+      "row_arguments": [
+        1061223872,
+        106,
+        139760187080704,
+        4096,
+        139760155332608,
+        131072
+      ],
+      "row_calls": 11,
+      "row_dispatch": 2,
+      "sql_after": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "c9fd09006f9076aa99a2ec82dfdde62558b9ffcb2274546fd489141160fcc0c8"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "7c9e8c3be061006e2e2749daf3f8b866e17454013c98d2a284c468a6c7d3147e"
+        }
+      },
+      "sql_before": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "c9fd09006f9076aa99a2ec82dfdde62558b9ffcb2274546fd489141160fcc0c8"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "7c9e8c3be061006e2e2749daf3f8b866e17454013c98d2a284c468a6c7d3147e"
+        }
+      },
+      "syscall_after_ns": 3931447567284488,
+      "syscall_before_ns": 3931447567147753
+    },
+    {
+      "actual_errno": 2,
+      "captured_command": {
+        "bytes": 106,
+        "sha256": "9e9a245cc3b4630817300ddae6bb5ec1796eb4a3d4c36e208b78cae2fb52f92a"
+      },
+      "captured_command_file": "growth-002.captured-row.raw",
+      "coordinator_calls": 61,
+      "flags": 1,
+      "guard": {
+        "actual_return": 139760155332608,
+        "address": 139760155332608,
+        "bytes": 4096,
+        "created": true,
+        "errno": 0,
+        "existing_mapping_never_replaced": true,
+        "flags": 1048610,
+        "release_code": 0
+      },
+      "index": 2,
+      "mapping_after_prefix": {
+        "bytes": 262144,
+        "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+      },
+      "mapping_after_prefix_file": "growth-002.mapping-after-prefix.raw",
+      "mapping_before": {
+        "bytes": 262144,
+        "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+      },
+      "mapping_before_file": "growth-002.mapping-before.raw",
+      "moved": true,
+      "new_address": 139760121151488,
+      "new_bytes": 33554432,
+      "old_address": 139760155070464,
+      "old_bytes": 262144,
+      "owner_offsets_before": [
+        {
+          "data_offset": 4128,
+          "id": 1,
+          "kind": 2,
+          "owner_offset": 8256,
+          "pending_context_offset": 0,
+          "pending_row_offset": 0,
+          "received_bytes": 0
+        }
+      ],
+      "provider_calls": 44,
+      "region": "heap",
+      "retry_ns": 3931454802534489,
+      "retry_row_call": 19,
+      "retry_verified": true,
+      "row_arguments": [
+        1061223872,
+        106,
+        139760187080704,
+        4096,
+        139760155070464,
+        262144
+      ],
+      "row_calls": 19,
+      "row_dispatch": 2,
+      "sql_after": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "220b9415ff9e0674f72c9f26ee81f97c30d7f8d7cf55b800efc9fa837f8da4ea"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8e46380ccf6d43446d4b5aabf8e40ad369ff156c12926830bf0b1265fdf48cc5"
+        }
+      },
+      "sql_before": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "220b9415ff9e0674f72c9f26ee81f97c30d7f8d7cf55b800efc9fa837f8da4ea"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8e46380ccf6d43446d4b5aabf8e40ad369ff156c12926830bf0b1265fdf48cc5"
+        }
+      },
+      "syscall_after_ns": 3931454800409955,
+      "syscall_before_ns": 3931454800178443
+    },
+    {
+      "actual_errno": 0,
+      "captured_command": {
+        "bytes": 64,
+        "sha256": "5c7179bbbe33bed23e88de815fe52c40cb5176b03ba79ece758c1e2da2dd7377"
+      },
+      "captured_command_file": "growth-003.captured-row.raw",
+      "coordinator_calls": 844,
+      "flags": 1,
+      "guard": {
+        "actual_return": 18446744073709551615,
+        "address": 139760187084800,
+        "bytes": 4096,
+        "created": false,
+        "errno": 17,
+        "existing_mapping_never_replaced": true,
+        "flags": 1048610
+      },
+      "index": 3,
+      "mapping_after_prefix": {
+        "bytes": 4096,
+        "sha256": "05fdaa650cae1b56b7681f79840a048fb2bc1248d3ac4e56f7906e87c669275d"
+      },
+      "mapping_after_prefix_file": "growth-003.mapping-after-prefix.raw",
+      "mapping_before": {
+        "bytes": 4096,
+        "sha256": "05fdaa650cae1b56b7681f79840a048fb2bc1248d3ac4e56f7906e87c669275d"
+      },
+      "mapping_before_file": "growth-003.mapping-before.raw",
+      "moved": true,
+      "new_address": 139760155332608,
+      "new_bytes": 131072,
+      "old_address": 139760187080704,
+      "old_bytes": 4096,
+      "owner_offsets_before": [
+        {
+          "data_offset": 4128,
+          "id": 8,
+          "kind": 4,
+          "owner_offset": 8256,
+          "pending_context_offset": 0,
+          "pending_row_offset": 0,
+          "received_bytes": 0
+        }
+      ],
+      "provider_calls": 562,
+      "region": "output",
+      "retry_ns": 3931459405693338,
+      "retry_row_call": 282,
+      "retry_verified": true,
+      "row_arguments": [
+        1063995744,
+        64,
+        139760187080704,
+        4096,
+        139760121151488,
+        33554432
+      ],
+      "row_calls": 282,
+      "row_dispatch": 3,
+      "sql_after": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "e86944288e5675b377ab72220a235f0925b50960952cd82ae4d8c763d9570aab"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+        }
+      },
+      "sql_before": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "e86944288e5675b377ab72220a235f0925b50960952cd82ae4d8c763d9570aab"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+        }
+      },
+      "syscall_after_ns": 3931459403543825,
+      "syscall_before_ns": 3931459395924116
+    },
+    {
+      "actual_errno": 0,
+      "captured_command": {
+        "bytes": 64,
+        "sha256": "28f1391d8902486692d92a5321b71c105750a9fdec3b86a840c4f81215a4aad0"
+      },
+      "captured_command_file": "growth-004.captured-row.raw",
+      "coordinator_calls": 850,
+      "flags": 1,
+      "guard": {
+        "actual_return": 18446744073709551615,
+        "address": 139760155463680,
+        "bytes": 4096,
+        "created": false,
+        "errno": 17,
+        "existing_mapping_never_replaced": true,
+        "flags": 1048610
+      },
+      "index": 4,
+      "mapping_after_prefix": {
+        "bytes": 131072,
+        "sha256": "90a3234ac3635c0d3ea1ca5829b355c8ee0ec3c487934c2e1f53dd2990f0e4ef"
+      },
+      "mapping_after_prefix_file": "growth-004.mapping-after-prefix.raw",
+      "mapping_before": {
+        "bytes": 131072,
+        "sha256": "90a3234ac3635c0d3ea1ca5829b355c8ee0ec3c487934c2e1f53dd2990f0e4ef"
+      },
+      "mapping_before_file": "growth-004.mapping-before.raw",
+      "moved": true,
+      "new_address": 139760087597056,
+      "new_bytes": 33554432,
+      "old_address": 139760155332608,
+      "old_bytes": 131072,
+      "owner_offsets_before": [
+        {
+          "data_offset": 4128,
+          "id": 8,
+          "kind": 4,
+          "owner_offset": 8256,
+          "pending_context_offset": 0,
+          "pending_row_offset": 0,
+          "received_bytes": 0
+        }
+      ],
+      "provider_calls": 562,
+      "region": "output",
+      "retry_ns": 3931459434470322,
+      "retry_row_call": 286,
+      "retry_verified": true,
+      "row_arguments": [
+        1063995744,
+        64,
+        139760155332608,
+        131072,
+        139760121151488,
+        33554432
+      ],
+      "row_calls": 286,
+      "row_dispatch": 3,
+      "sql_after": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "798884b6a0e5284579d8193ce18e8d4314c7ca274820606043480e4df32004e3"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+        }
+      },
+      "sql_before": {
+        "state": {
+          "bytes": 1048576,
+          "sha256": "798884b6a0e5284579d8193ce18e8d4314c7ca274820606043480e4df32004e3"
+        },
+        "work": {
+          "bytes": 1048576,
+          "sha256": "8f5b8abb0dbda0e01f21cab4ea89cee233417c0662c96f8db4df261c54dc74c1"
+        }
+      },
+      "syscall_after_ns": 3931459432465553,
+      "syscall_before_ns": 3931459432348877
+    }
+  ],
+  "source_count": 4458,
+  "source_equal": true,
+  "status": "PASS",
+  "strict_control_admitted": false,
+  "worker_summary": {
+    "actual_call_counts": {
+      "coordinator": 858,
+      "mremap": 5,
+      "provider": 562,
+      "rows": 288
+    },
+    "complete_original_rows": 6,
+    "failure": null,
+    "native_public_calls": 11,
+    "nonzero_pending_owner_observations_at_growth": 0,
+    "observer_errors": [],
+    "pending_owner_observations": 267,
+    "source_equal": true,
+    "worker_pid": 3348575
+  }
+}

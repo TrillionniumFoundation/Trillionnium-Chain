@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.replay-integrated-control.v1",
+  "status": "PASS",
+  "base": "71e0de9a042b26915f039737a4a0c42baaae0c44",
+  "scope": "four existing discovery/workflow/source controls on integrated worktree; separate from whole Worker committed-source qualification",
+  "selected_methods": 4,
+  "exit_code": 0,
+  "seconds": 1.6951016620005248,
+  "source_count": 4831,
+  "source_unchanged": true,
+  "source_sha256": "8cb9529c997fc9490b2b325e98e4b3f5892dd3c40561194625ef70a8f611af47",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition.ComponentPartitions.test_all_partitions_execute_every_fixture_exactly_once",
+    "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+    "hia.tests.test_component_partition.ComponentPartitions.test_native_owner_linker_and_build_metadata_are_source_bound",
+    "hia.tests.test_component_partition.ComponentReadback.test_new_owner_source_and_test_bytes_are_mandatory"
+  ]
+}

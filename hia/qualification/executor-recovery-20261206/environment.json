@@ -1,0 +1,110 @@
+{
+  "bootstrap_seconds": 9.108109244999923,
+  "business_qualification_replayed": false,
+  "cargo_metadata": {
+    "cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "elapsed_seconds": 0.17375354599994353,
+    "packages": 185,
+    "resolved_edges": 421,
+    "status": "PASS",
+    "workspace_members": 28
+  },
+  "compiler": {
+    "bytes": 673903,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "environment": {
+    "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+    "HIA_NATIVE_COMPILER": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/native-compiler",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/workspace/scratch/1e67c7876368/Hepta-toolchain",
+    "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+    "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+    "TRNM_HIA_SLH_PROVIDER_ENVIRONMENT": "/workspace/scratch/1e67c7876368/pq-provider-setup/provider.env",
+    "TRNM_HIA_SLH_PROVIDER_RECEIPT": "/workspace/scratch/1e67c7876368/pq-provider-setup/ci-observations/pq-provider/provider.json"
+  },
+  "freshly_reconstructed": true,
+  "full_upstream_cold_qualification": false,
+  "hepta_checkout_clean": true,
+  "hepta_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "openssl": {
+    "cli_sha256": "5d11dfcf719df71d8db591dbb116bc1d50734c89b0c626e3682c24fc6b48ed06",
+    "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "install_prefix": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install",
+    "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
+    "result": "PREPARED_AND_SMOKE_VERIFIED",
+    "source_archive_sha256_expected": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "version": "3.5.9"
+  },
+  "path_prepend": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin",
+  "records": {
+    "cargo-fetch-recovery.json": {
+      "bytes": 191,
+      "sha256": "43b28e4422d092a46785a8acfbc582e2e1f7500aa8fd365e9d1048502e96786f"
+    },
+    "cargo-metadata-recovery.json": {
+      "bytes": 227,
+      "sha256": "dadf8436e940e8be06804adee6bf86bce8f7588eb57768d7d649d33107dd7ae3"
+    },
+    "hia-bootstrap-chain/bootstrap.json": {
+      "bytes": 110580,
+      "sha256": "5a704a8329f4cb962830630e9ae575707404312b8b18cd394c8ff984f589ef9e"
+    },
+    "pq-provider-setup/binding-verified.json": {
+      "bytes": 2698,
+      "sha256": "7ca237baf90c37883bb6ad9b5035da0be900c8453da6b3d48cb737a4f91ad7a9"
+    },
+    "pq-provider-setup/ci-observations/pq-provider/provider.json": {
+      "bytes": 2924,
+      "sha256": "6f513b292901c93abe3fb3f60f1aba8f8e51d66b02cbd05f9a4d092790ae761d"
+    },
+    "recovered-revoke-sources/qualify_revoke.py": {
+      "bytes": 31314,
+      "sha256": "d0adf49a50448a22fc68a39bd5b4eeab9739544779b64c59fea232fe5fcdf84c"
+    },
+    "recovered-revoke-sources/test_root_v3_revoke.py": {
+      "bytes": 3573,
+      "sha256": "c82cbdcd46c96e7d719b41b4f1430c5132cada22338acf51d09bfaf73e3a4209"
+    },
+    "rust-toolchain-downloads/channel-rust-1.95.0.toml": {
+      "bytes": 848342,
+      "sha256": "821ff14e4c4a1cbe1e8915f35aff0a3fbbdf8d293ad48ab8f31e3b0440c581f9"
+    },
+    "rust-toolchain-downloads/installation.json": {
+      "bytes": 4359,
+      "sha256": "d4eab7cd675081d551ba23d1874d2da8f00826eadd41188c92d499a2a9c28a06"
+    }
+  },
+  "restored_test_sources_executed": false,
+  "rust_tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "path": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+      "version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "path": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo-clippy",
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb",
+      "version": "clippy 0.1.95 (59807616e1 2026-04-14)"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "path": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+      "version": "rustc 1.95.0 (59807616e 2026-04-14)"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "path": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c",
+      "version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)"
+    }
+  },
+  "schema": "task.hia-benign-environment-recovery.v1",
+  "standalone_exec_fixed_point": true,
+  "status": "PASS",
+  "syscall_control_replayed": false,
+  "whole_chain_native": false
+}

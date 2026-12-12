@@ -1,0 +1,168 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_next_nonce_projection_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  head:usize = const() {"value":33}
+  enough:bool = compare.ge(n,head)
+  branch enough shape(i,o,w,n,head) malformed()
+block shape(hi:readbuf,ho:mutbuf,hw:mutbuf,hn:usize,hh:usize)
+  count_at:usize = const() {"value":32}
+  raw:u8 = buffer.load(hi,count_at)
+  cap:u8 = const() {"value":128}
+  bounded:bool = compare.le(raw,cap)
+  r:usize = int.cast(raw) {"mode":"wrap"}
+  stride:usize = const() {"value":81}
+  rows:usize = int.mul.wrap(r,stride)
+  frame:usize = int.add.wrap(hh,rows)
+  exact:bool = compare.eq(hn,frame)
+  good:bool = bool.and(bounded,exact)
+  branch good capacity(hi,ho,hw,hh,hn) malformed()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf,cs:usize,ce:usize)
+  outsz:usize = buffer.len(co)
+  keysz:usize = buffer.len(cw)
+  req_out:usize = const() {"value":9}
+  req_key:usize = const() {"value":72}
+  out_ok:bool = compare.ge(outsz,req_out)
+  key_ok:bool = compare.ge(keysz,req_key)
+  fit:bool = bool.and(out_ok,key_ok)
+  branch fit start(ci,co,cw,cs,ce) insufficient()
+block start(si:readbuf,so:mutbuf,sw:mutbuf,ss:usize,se:usize)
+  k0:usize = const() {"value":0}
+  v0:u8 = const() {"value":97}
+  _ = buffer.store(sw,k0,v0)
+  k1:usize = const() {"value":1}
+  v1:u8 = const() {"value":99}
+  _ = buffer.store(sw,k1,v1)
+  k2:usize = const() {"value":2}
+  v2:u8 = const() {"value":99}
+  _ = buffer.store(sw,k2,v2)
+  k3:usize = const() {"value":3}
+  v3:u8 = const() {"value":111}
+  _ = buffer.store(sw,k3,v3)
+  k4:usize = const() {"value":4}
+  v4:u8 = const() {"value":117}
+  _ = buffer.store(sw,k4,v4)
+  k5:usize = const() {"value":5}
+  v5:u8 = const() {"value":110}
+  _ = buffer.store(sw,k5,v5)
+  k6:usize = const() {"value":6}
+  v6:u8 = const() {"value":116}
+  _ = buffer.store(sw,k6,v6)
+  k7:usize = const() {"value":7}
+  v7:u8 = const() {"value":58}
+  _ = buffer.store(sw,k7,v7)
+  mp:usize = const() {"value":0}
+  mt:usize = const() {"value":8}
+  jump encode(si,so,sw,ss,se,mp,mt)
+block encode(ei:readbuf,eo:mutbuf,ew:mutbuf,es:usize,ee:usize,ea:usize,et:usize)
+  b:u8 = buffer.load(ei,ea)
+  shift:u8 = const() {"value":4}
+  mask:u8 = const() {"value":15}
+  upper:u8 = int.shr.checked(b,shift)
+  lower:u8 = bit.and(b,mask)
+  ten:u8 = const() {"value":10}
+  digit:u8 = const() {"value":48}
+  alpha:u8 = const() {"value":87}
+  top_num:bool = compare.lt(upper,ten)
+  bot_num:bool = compare.lt(lower,ten)
+  top_base:u8 = select(top_num,digit,alpha)
+  bot_base:u8 = select(bot_num,digit,alpha)
+  a:u8 = int.add.wrap(top_base,upper)
+  d:u8 = int.add.wrap(bot_base,lower)
+  _ = buffer.store(ew,et,a)
+  one_e:usize = const() {"value":1}
+  two_e:usize = const() {"value":2}
+  sec:usize = int.add.wrap(et,one_e)
+  _ = buffer.store(ew,sec,d)
+  nxt_i:usize = int.add.wrap(ea,one_e)
+  nxt_o:usize = int.add.wrap(et,two_e)
+  all:usize = const() {"value":32}
+  done_e:bool = compare.eq(nxt_i,all)
+  branch done_e rows(ei,eo,ew,es,ee) encode(ei,eo,ew,es,ee,nxt_i,nxt_o)
+block rows(ri:readbuf,ro:mutbuf,rw:mutbuf,rp:usize,re:usize)
+  exhausted:bool = compare.eq(rp,re)
+  begin:usize = const() {"value":0}
+  branch exhausted absent(ro) compare(ri,ro,rw,rp,re,begin,rp)
+block compare(qi:readbuf,qo:mutbuf,qw:mutbuf,qp:usize,qe:usize,qa:usize,qb:usize)
+  width:usize = const() {"value":72}
+  done_q:bool = compare.eq(qa,width)
+  branch done_q found(qi,qo,qb) key_byte(qi,qo,qw,qp,qe,qa,qb)
+block key_byte(bi:readbuf,bo:mutbuf,bw:mutbuf,bp:usize,be:usize,ba:usize,bb:usize)
+  first:u8 = buffer.load(bw,ba)
+  second:u8 = buffer.load(bi,bb)
+  same:bool = compare.eq(first,second)
+  one_b:usize = const() {"value":1}
+  ba_next:usize = int.add.wrap(ba,one_b)
+  bb_next:usize = int.add.wrap(bb,one_b)
+  stride_b:usize = const() {"value":81}
+  bp_next:usize = int.add.wrap(bp,stride_b)
+  branch same compare(bi,bo,bw,bp,be,ba_next,bb_next) rows(bi,bo,bw,bp_next,be)
+block found(fi:readbuf,fo:mutbuf,tag_at:usize)
+  tag:u8 = buffer.load(fi,tag_at)
+  invalid:u8 = const() {"value":0}
+  typed:u8 = const() {"value":1}
+  bad_tag:bool = compare.gt(tag,typed)
+  branch bad_tag malformed() tag_choice(fi,fo,tag_at,tag,invalid)
+block tag_choice(ti:readbuf,to:mutbuf,ta:usize,tt:u8,tz:u8)
+  good_tag:bool = compare.ne(tt,tz)
+  step_t:usize = const() {"value":1}
+  end_t:usize = const() {"value":9}
+  begin_t:usize = int.add.wrap(ta,step_t)
+  finish_t:usize = int.add.wrap(ta,end_t)
+  zero_val:u64 = const() {"value":0}
+  branch good_tag value_loop(ti,to,begin_t,finish_t,zero_val,zero_val) state_nonce(to)
+block value_loop(vi:readbuf,vo:mutbuf,va:usize,ve:usize,vv:u64,vs:u64)
+  part:u8 = buffer.load(vi,va)
+  u:u64 = int.cast(part) {"mode":"wrap"}
+  piece:u64 = int.shl.checked(u,vs)
+  val:u64 = bit.or(vv,piece)
+  one_v:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  ix:usize = int.add.wrap(va,one_v)
+  sh:u64 = int.add.wrap(vs,eight)
+  last:bool = compare.eq(ix,ve)
+  branch last successor(vo,val) value_loop(vi,vo,ix,ve,val,sh)
+block successor(no:mutbuf,nv:u64)
+  limit:u64 = const() {"value":18446744073709551615}
+  over:bool = compare.eq(nv,limit)
+  one_n:u64 = const() {"value":1}
+  result:u64 = int.add.wrap(nv,one_n)
+  tag_n:u8 = const() {"value":0}
+  branch over overflow(no) emit(no,tag_n,result)
+block absent(ao:mutbuf)
+  ar:u64 = const() {"value":1}
+  absent_t:u8 = const() {"value":0}
+  jump emit(ao,absent_t,ar)
+block state_nonce(so2:mutbuf)
+  sr:u64 = const() {"value":0}
+  st:u8 = const() {"value":1}
+  jump emit(so2,st,sr)
+block overflow(oo:mutbuf)
+  ov:u64 = const() {"value":0}
+  ot:u8 = const() {"value":2}
+  jump emit(oo,ot,ov)
+block emit(wo:mutbuf,wt:u8,wv:u64)
+  z:usize = const() {"value":0}
+  first_at:usize = const() {"value":1}
+  _ = buffer.store(wo,z,wt)
+  jump put(wo,first_at,wv)
+block put(po:mutbuf,pa:usize,pv:u64)
+  pb:u8 = int.cast(pv) {"mode":"wrap"}
+  _ = buffer.store(po,pa,pb)
+  step_p:usize = const() {"value":1}
+  end_p:usize = const() {"value":9}
+  bits:u64 = const() {"value":8}
+  ptr:usize = int.add.wrap(pa,step_p)
+  rest:u64 = int.shr.checked(pv,bits)
+  wrote:bool = compare.eq(ptr,end_p)
+  branch wrote finish() put(po,ptr,rest)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block insufficient()
+  cap_err:u32 = const() {"value":2}
+  ret(cap_err)
+end

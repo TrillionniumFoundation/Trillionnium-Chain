@@ -1,0 +1,126 @@
+{
+  "entries": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "9a96dbd6d33b82542f6d27304b746bad1cc003b7d5c4540db70400abff6991a2"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1473431,
+      "sha256": "0eb6bbbce5c62ca59dc9be73e1047b92d067d58020628a84804602194cb6681c"
+    },
+    "hia/platform/state_import_snapshot/README.md": {
+      "bytes": 10010,
+      "sha256": "67657489c9603eb6fac380cdf7a975bd6ba066da1f905eca7b716c59e097cf10"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 11524,
+      "sha256": "f2bedd2cc1957819617f401cc9b434d0057be2e901cda99c1521685243ce88e7"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2509,
+      "sha256": "51b7eb90d962c486331177d8dbbd54ea24f90880a39482cfd049727a84057270"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/README.md": {
+      "bytes": 5781,
+      "sha256": "434e8a84a3195b13570c89a52c48afa8a407673b4961797be903307b2d337a5f"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/actual-build-validation.json": {
+      "bytes": 687,
+      "sha256": "737934a37eec2183105c9faaf8824e3e7562a4697547cdd69429a6b14f175a35"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/actual-controls.json": {
+      "bytes": 2092,
+      "sha256": "8fb88b08b11b8aecea7459983d9b346f136917e0edd5c3e2434908941776da2d"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/archive-compression.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/archive-readback-recovery.json": {
+      "bytes": 1175,
+      "sha256": "b6e7a6c9299f4be9048815c1f0443490ff088cd755b1271fda88dbb54f832c5c"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/archive-xz-test.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/archive-xz-test.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/archive.json": {
+      "bytes": 1335,
+      "sha256": "311cde14421010920e13c45d513b44a7cde140c4b71840ce9222ccfff240178b"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/candidate-sources.json": {
+      "bytes": 651,
+      "sha256": "fc46f2ce434f22f14c016a0b0801e462eff7c304ad9a8b8ec1830a35ed9e2034"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/final-source-map.json.xz": {
+      "bytes": 182308,
+      "sha256": "d6e78a6adcf041c9021e74250fcb731ebe0044786987e4587c8785aa7072b60b"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/independent-review.json": {
+      "bytes": 783,
+      "sha256": "4410f8390778e7496b9d4a6fdaa312331d787b7bca96eb79845d6c65acf5415c"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/initial-execution-summary.json": {
+      "bytes": 6029,
+      "sha256": "8bd88db2def784f45c81b621e477d6a71c0e5bfb52b972a9707928645d59110c"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/parent.json": {
+      "bytes": 2833,
+      "sha256": "881e7e94faea4ef5a2d52068bcd13e0d8daec20cd6f39218fc447a66d3ea740b"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/project-boundary.stderr.raw": {
+      "bytes": 4966,
+      "sha256": "b68be5b478e2298564f750db3aa3453bf547c0b6fb676d56385fed03a916d221"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/project-boundary.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/publication-gates.json": {
+      "bytes": 2797,
+      "sha256": "d86a821994da5549b7dd265167c81c4f66b8183a729dc7b2be7fd4525f5f9db5"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/raw-evidence-manifest.json.xz": {
+      "bytes": 79416,
+      "sha256": "f51682d1ecefab2c3e6812cbbe4d8030cf185ef8b1a5c06208d9ad3f4fd440cd"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/raw-evidence.tar.xz": {
+      "bytes": 12031092,
+      "sha256": "f142b6fff177551fb2e078bba06bc81d1039a36d2b72e46253bc5f4f3fcff714"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/report.json": {
+      "bytes": 6735,
+      "sha256": "c9ba239c1dd6991ac8b9792ecd3f2acb4388ea11f8c6ad5a11e800d53f344f5e"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/source-pin-change.json": {
+      "bytes": 340,
+      "sha256": "805cbcbcbe35a8d931bb167bd7a1a1c3c9b155f27e2388efa3723a8464f93b7b"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/staged-diff-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/staged-diff-before.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/staged-preflight-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-held-wal-required-20261210/staged-preflight-before.stdout.raw": {
+      "bytes": 170,
+      "sha256": "53cb5c4803dbf542f55b9d04a96f1e2cbf8d25378a1a69dfc922b98d45a2b8da"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 8822,
+      "sha256": "f717055e2e1c37bd53f327188e4533d7803e4dcf6dde3b57b21e0681ddff7739"
+    }
+  },
+  "parent": "cf35341120a150553eb33107bee5aa6028a4eb7e",
+  "self_entry_excluded": true
+}

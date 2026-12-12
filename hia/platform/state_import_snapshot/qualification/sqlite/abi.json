@@ -1,0 +1,80 @@
+{
+  "schema": "trnm.snapshot-sqlite-observer-abi.v2",
+  "qualification_only": true,
+  "wrapped_symbols": [
+    "sqlite3_open_v2",
+    "sqlite3_prepare_v2",
+    "sqlite3_prepare_v3",
+    "sqlite3_step",
+    "sqlite3_finalize",
+    "sqlite3_close",
+    "sqlite3_close_v2"
+  ],
+  "extra_provider_export": "trnm_snapshot_sql_observer_finish",
+  "magic": "SQLQ0002",
+  "record_bytes": 120,
+  "endian": "little",
+  "machine": "x86_64-linux-gnu",
+  "fields": [
+    "sequence",
+    "event",
+    "phase",
+    "mode",
+    "statement",
+    "database",
+    "code",
+    "system_errno",
+    "sql_bytes",
+    "live_statements",
+    "autocommit",
+    "progress_calls",
+    "faults",
+    "auxiliary"
+  ],
+  "events": {
+    "1": "prepare-v2",
+    "2": "prepare-v3",
+    "3": "step",
+    "4": "finalize",
+    "5": "close",
+    "6": "close-v2",
+    "7": "open-v2",
+    "8": "arm",
+    "9": "disarm",
+    "10": "progress",
+    "11": "start",
+    "12": "finish",
+    "13": "authorization"
+  },
+  "modes": [
+    "passive",
+    "commit-interrupt",
+    "commit-authorization-denied"
+  ],
+  "ordinary_fault_apis": {
+    "commit-interrupt": "sqlite3_progress_handler on the real live connection, N=1, a callback that only logs and returns nonzero once; disabled after the real sqlite3_step returns",
+    "commit-authorization-denied": "sqlite3_set_authorizer on the real live connection; callback returns SQLITE_DENY only for SQLite's own SQLITE_TRANSACTION/COMMIT authorization request; normal disabled authorizer restored immediately after real preparation"
+  },
+  "preservation": [
+    "exact original SQL pointer/length/flags/output slots",
+    "actual SQLite integer return",
+    "actual errno at the original call boundary",
+    "no statement/cursor/connection mutation except documented isolated fixture APIs",
+    "never inspect a finalized statement or successfully closed connection"
+  ],
+  "nonclaims": [
+    "No provider reply or SQLite return is fabricated",
+    "No private allocator/state modification",
+    "No illegal memory read/write probes",
+    "No full strict control admission from build or incomplete boundary coverage",
+    "No production API or provider object source modified"
+  ],
+  "documentation": {
+    "progress_handler": "https://www.sqlite.org/c3ref/progress_handler.html",
+    "finalize": "https://www.sqlite.org/c3ref/finalize.html",
+    "close": "https://www.sqlite.org/c3ref/close.html",
+    "authorizer": "https://www.sqlite.org/c3ref/set_authorizer.html"
+  },
+  "test_fixture_source": "hia/tests/snapshot_sqlite_observer.c",
+  "test_close_return_contract": "hia/tests/snapshot_sqlite_close_return_contract.json"
+}

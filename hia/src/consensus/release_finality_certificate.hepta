@@ -1,0 +1,262 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_certificate_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfc_verify_phase"}
+  ret(status)
+end
+
+fn rfc_verify_phase(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  min:usize = const() {"value":208}
+  max:usize = const() {"value":6832}
+  lo:bool = compare.ge(n,min)
+  hi:bool = compare.le(n,max)
+  bounded:bool = bool.and(lo,hi)
+  branch bounded header(input,output,scratch,n) frame_error()
+block header(r_h:readbuf,o_h:mutbuf,w_h:mutbuf,n_h:usize)
+  start:usize = const() {"value":0}
+  flags_at:usize = const() {"value":8}
+  magic:u64 = call(r_h,start) {"function":"rfv_read64"}
+  flags:u64 = call(r_h,flags_at) {"function":"rfv_read64"}
+  target:u64 = const() {"value":3544385890585824338}
+  flag_mask:u64 = const() {"value":257}
+  admitted:u64 = bit.and(flags,flag_mask)
+  magic_ok:bool = compare.eq(magic,target)
+  bits_ok:bool = compare.eq(flags,admitted)
+  valid:bool = bool.and(magic_ok,bits_ok)
+  branch valid counts(r_h,o_h,w_h,n_h,flags) frame_error()
+block counts(r_n:readbuf,o_n:mutbuf,w_n:mutbuf,n_n:usize,flags_n:u64)
+  threshold_at:usize = const() {"value":152}
+  roster_n_at:usize = const() {"value":160}
+  vote_n_at:usize = const() {"value":168}
+  max_count:u64 = const() {"value":32}
+  one:u64 = const() {"value":1}
+  quorum:u64 = call(r_n,threshold_at) {"function":"rfv_read64"}
+  members:u64 = call(r_n,roster_n_at) {"function":"rfv_read64"}
+  votes:u64 = call(r_n,vote_n_at) {"function":"rfv_read64"}
+  positive:bool = compare.ge(quorum,one)
+  usable:bool = compare.le(quorum,members)
+  bounded_members:bool = compare.le(members,max_count)
+  bounded_votes:bool = compare.le(votes,max_count)
+  good_q:bool = bool.and(positive,usable)
+  good_extents:bool = bool.and(bounded_members,bounded_votes)
+  okay:bool = bool.and(good_q,good_extents)
+  branch okay physical(r_n,o_n,w_n,n_n,flags_n,quorum,members,votes) frame_error()
+block physical(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,n_p:usize,flags_p:u64,q_p:u64,m_p:u64,v_p:u64)
+  member_width:u64 = const() {"value":32}
+  vote_width:u64 = const() {"value":176}
+  offset:u64 = const() {"value":176}
+  m_bytes:u64 = int.mul.checked(m_p,member_width)
+  v_bytes:u64 = int.mul.checked(v_p,vote_width)
+  vote_start:u64 = int.add.checked(m_bytes,offset)
+  full:u64 = int.add.checked(vote_start,v_bytes)
+  physical_n:u64 = int.cast(n_p) {"mode":"wrap"}
+  exact:bool = compare.eq(full,physical_n)
+  vstart:usize = int.cast(vote_start) {"mode":"wrap"}
+  branch exact enclosure(r_p,o_p,w_p,n_p,flags_p,q_p,m_p,v_p,vstart) frame_error()
+block enclosure(r_e:readbuf,o_e:mutbuf,w_e:mutbuf,n_e:usize,flags_e:u64,q_e:u64,m_e:u64,v_e:u64,start_e:usize)
+  one_e:u64 = const() {"value":1}
+  expect_mask:u64 = const() {"value":256}
+  head_view_at:usize = const() {"value":16}
+  expect_raw:u64 = bit.and(flags_e,expect_mask)
+  actual_phase:u64 = bit.and(flags_e,one_e)
+  commit:bool = compare.eq(expect_raw,expect_mask)
+  head:u32 = call(r_e,actual_phase,head_view_at,commit) {"function":"rfc_body"}
+  zero_status:u32 = const() {"value":0}
+  ok:bool = compare.eq(head,zero_status)
+  branch ok threshold(r_e,o_e,w_e,n_e,q_e,m_e,v_e,start_e,commit) refused(head)
+block threshold(r_t:readbuf,o_t:mutbuf,w_t:mutbuf,n_t:usize,q_t:u64,m_t:u64,v_t:u64,start_t:usize,commit_t:bool)
+  enough:bool = compare.ge(v_t,q_t)
+  within:bool = compare.le(v_t,m_t)
+  count_ok:bool = bool.and(enough,within)
+  branch count_ok roster(r_t,o_t,w_t,n_t,v_t,start_t,commit_t) vote_error()
+block roster(r_ro:readbuf,o_ro:mutbuf,w_ro:mutbuf,n_ro:usize,count_ro:u64,start_ro:usize,commit_ro:bool)
+  first_key:usize = const() {"value":176}
+  ordered:bool = call(r_ro,first_key,start_ro) {"function":"rfs_order"}
+  branch ordered scratch_gate(r_ro,o_ro,w_ro,n_ro,count_ro,start_ro,commit_ro) frame_error()
+block scratch_gate(r_w:readbuf,o_w:mutbuf,w_w:mutbuf,n_w:usize,count_w:u64,start_w:usize,commit_w:bool)
+  workspace:usize = const() {"value":140800}
+  available:usize = buffer.len(w_w)
+  enough_w:bool = compare.ge(available,workspace)
+  branch enough_w allocate(r_w,o_w,w_w,n_w,count_w,start_w,commit_w) short_scratch()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf,n_a:usize,count_a:u64,start_a:usize,commit_a:bool)
+  bytes:usize = const() {"value":288}
+  owner:buffer,allocated:bool = buffer.try_new(bytes)
+  branch allocated start(r_a,o_a,w_a,n_a,count_a,start_a,commit_a,owner) alloc_error(owner)
+block start(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:usize,count_s:u64,start_s:usize,commit_s:bool,owned_s:buffer)
+  mut_loan:mutbuf = borrow.mut(owned_s)
+  bytes_s:usize = const() {"value":64}
+  copy_at:usize = const() {"value":24}
+  _ids:usize = call(r_s,mut_loan,copy_at,copy_at,bytes_s) {"function":"rfc_copy"}
+  _ = loan.end(mut_loan)
+  at_view:usize = const() {"value":16}
+  view:u64 = call(r_s,at_view) {"function":"rfv_read64"}
+  zero_previous:usize = const() {"value":0}
+  jump walk(r_s,o_s,w_s,n_s,count_s,start_s,commit_s,owned_s,view,start_s,zero_previous)
+block walk(r_l:readbuf,o_l:mutbuf,w_l:mutbuf,end_l:usize,count_l:u64,roster_end_l:usize,commit_l:bool,owned_l:buffer,view_l:u64,cursor_l:usize,previous_l:usize)
+  more:bool = compare.lt(cursor_l,end_l)
+  branch more vote(r_l,o_l,w_l,end_l,count_l,roster_end_l,commit_l,owned_l,view_l,cursor_l,previous_l) done(o_l,owned_l,view_l,count_l)
+block vote(r_v:readbuf,o_v:mutbuf,w_v:mutbuf,end_v:usize,count_v:u64,roster_end_v:usize,commit_v:bool,owned_v:buffer,view_v:u64,cursor_v:usize,previous_v:usize)
+  status:u32 = call(r_v,roster_end_v,commit_v,view_v,cursor_v,previous_v) {"function":"rfc_vote"}
+  zero_v:u32 = const() {"value":0}
+  ok_v:bool = compare.eq(status,zero_v)
+  branch ok_v signature(r_v,o_v,w_v,end_v,count_v,roster_end_v,commit_v,owned_v,view_v,cursor_v) release_refusal(owned_v,status)
+block signature(r_sig:readbuf,o_sig:mutbuf,w_sig:mutbuf,end_sig:usize,count_sig:u64,roster_end_sig:usize,commit_sig:bool,owned_sig:buffer,view_sig:u64,cursor_sig:usize)
+  loan_w:mutbuf = borrow.mut(owned_sig)
+  key_relative:usize = const() {"value":80}
+  sig_relative:usize = const() {"value":112}
+  actual_key:usize = int.add.checked(cursor_sig,key_relative)
+  actual_sig:usize = int.add.checked(cursor_sig,sig_relative)
+  stage_key:usize = const() {"value":160}
+  stage_sig:usize = const() {"value":224}
+  key_size:usize = const() {"value":32}
+  sig_size:usize = const() {"value":64}
+  _copied_key:usize = call(r_sig,loan_w,actual_key,stage_key,key_size) {"function":"rfc_copy"}
+  _copied_sig:usize = call(r_sig,loan_w,actual_sig,stage_sig,sig_size) {"function":"rfc_copy"}
+  _ = loan.end(loan_w)
+  loan_r:readbuf = borrow.read(owned_sig)
+  raw_crypto:u32 = call(loan_r,w_sig,commit_sig,view_sig) {"function":"rfs_verifier"}
+  _ = loan.end(loan_r)
+  internal_old:u32 = const() {"value":3}
+  internal_new:u32 = const() {"value":5}
+  internal:bool = compare.eq(raw_crypto,internal_old)
+  checked:u32 = select(internal,internal_new,raw_crypto)
+  zero_sig:u32 = const() {"value":0}
+  verified:bool = compare.eq(checked,zero_sig)
+  size_sig:usize = const() {"value":176}
+  next_sig:usize = int.add.checked(cursor_sig,size_sig)
+  branch verified walk(r_sig,o_sig,w_sig,end_sig,count_sig,roster_end_sig,commit_sig,owned_sig,view_sig,next_sig,actual_key) release_refusal(owned_sig,checked)
+block done(o_d:mutbuf,owned_d:buffer,view_d:u64,count_d:u64)
+  _ = owner.drop(owned_d)
+  available_d:usize = buffer.len(o_d)
+  need_d:usize = const() {"value":16}
+  capacity:bool = compare.ge(available_d,need_d)
+  branch capacity publish(o_d,view_d,count_d) short_out()
+block publish(o_pub:mutbuf,view_pub:u64,count_pub:u64)
+  start_pub:usize = const() {"value":0}
+  width_pub:usize = const() {"value":8}
+  after_view:usize = call(o_pub,start_pub,view_pub,width_pub) {"function":"rfv_put"}
+  _after_count:usize = call(o_pub,after_view,count_pub,width_pub) {"function":"rfv_put"}
+  okay_pub:u32 = const() {"value":0}
+  ret(okay_pub)
+block release_refusal(owned_rf:buffer,code_rf:u32)
+  _ = owner.drop(owned_rf)
+  ret(code_rf)
+block refused(code_ref:u32)
+  ret(code_ref)
+block frame_error()
+  frame_code:u32 = const() {"value":1}
+  ret(frame_code)
+block short_out()
+  out_code:u32 = const() {"value":2}
+  ret(out_code)
+block short_scratch()
+  scratch_code:u32 = const() {"value":3}
+  ret(scratch_code)
+block alloc_error(owned_no:buffer)
+  _ = owner.drop(owned_no)
+  alloc_code:u32 = const() {"value":4}
+  ret(alloc_code)
+block vote_error()
+  vote_code:u32 = const() {"value":18}
+  ret(vote_code)
+end
+fn rfc_vote(r:readbuf,roster_end:usize,commit:bool,view:u64,current:usize,previous:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,roster_end:usize,commit:bool,view:u64,current:usize,previous:usize)
+  phase:u64 = call(r,current) {"function":"rfv_read64"}
+  one:u64 = const() {"value":1}
+  known:bool = compare.le(phase,one)
+  branch known bind(r,roster_end,commit,view,current,previous,phase) malformed()
+block bind(r_b:readbuf,roster_end_b:usize,commit_b:bool,view_b:u64,current_b:usize,previous_b:usize,phase_b:u64)
+  plus_view:usize = const() {"value":8}
+  view_at:usize = int.add.checked(current_b,plus_view)
+  body:u32 = call(r_b,phase_b,view_at,commit_b) {"function":"rfc_body"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(body,zero)
+  branch valid equality(r_b,roster_end_b,view_b,current_b,previous_b,view_at) pass_status(body)
+block equality(r_eq:readbuf,roster_end_eq:usize,view_eq:u64,current_eq:usize,previous_eq:usize,view_at_eq:usize)
+  actual_view:u64 = call(r_eq,view_at_eq) {"function":"rfv_read64"}
+  exact:bool = compare.eq(actual_view,view_eq)
+  branch exact member(r_eq,roster_end_eq,current_eq,previous_eq) denied()
+block member(r_m:readbuf,roster_end_m:usize,current_m:usize,previous_m:usize)
+  plus_key:usize = const() {"value":80}
+  signer:usize = int.add.checked(current_m,plus_key)
+  first_key:usize = const() {"value":176}
+  in_roster:bool = call(r_m,signer,first_key,roster_end_m) {"function":"rfs_member"}
+  branch in_roster order_gate(r_m,signer,previous_m) denied()
+block order_gate(r_g:readbuf,signer_g:usize,previous_g:usize)
+  zero_g:usize = const() {"value":0}
+  is_first:bool = compare.eq(previous_g,zero_g)
+  branch is_first success() order(r_g,signer_g,previous_g)
+block order(r_o:readbuf,signer_o:usize,previous_o:usize)
+  increasing:bool = call(r_o,previous_o,signer_o) {"function":"rfq_key_less"}
+  branch increasing success() denied()
+block pass_status(code:u32)
+  ret(code)
+block malformed()
+  frame:u32 = const() {"value":1}
+  ret(frame)
+block denied()
+  vote:u32 = const() {"value":18}
+  ret(vote)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn rfc_body(r:readbuf,phase:u64,at:usize,commit:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,phase:u64,at:usize,commit:bool)
+  view:u64 = call(r,at) {"function":"rfv_read64"}
+  upper:u64 = const() {"value":9223372036854775807}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  expected:u64 = select(commit,one,zero)
+  positive:bool = compare.ge(view,expected)
+  bounded:bool = compare.le(view,upper)
+  in_domain:bool = bool.and(positive,bounded)
+  branch in_domain bindings(r,phase,at,commit,view,expected) integer()
+block bindings(r_b:readbuf,phase_b:u64,at_b:usize,commit_b:bool,view_b:u64,expected_b:u64)
+  zero_b:u64 = const() {"value":0}
+  plus_context:usize = const() {"value":8}
+  plus_value:usize = const() {"value":40}
+  context:usize = int.add.checked(at_b,plus_context)
+  value:usize = int.add.checked(at_b,plus_value)
+  expected_ctx:usize = const() {"value":88}
+  expected_val:usize = const() {"value":120}
+  context_equal:bool = call(r_b,context,expected_ctx) {"function":"rfv_eq32"}
+  value_equal:bool = call(r_b,value,expected_val) {"function":"rfv_eq32"}
+  identities:bool = bool.and(context_equal,value_equal)
+  phase_equal:bool = compare.eq(phase_b,expected_b)
+  view_nil:bool = compare.eq(view_b,zero_b)
+  view_ok:bool = bool.or(view_nil,commit_b)
+  role:bool = bool.and(phase_equal,view_ok)
+  result:bool = bool.and(identities,role)
+  branch result good() certificate()
+block integer()
+  integer_code:u32 = const() {"value":16}
+  ret(integer_code)
+block certificate()
+  certificate_code:u32 = const() {"value":17}
+  ret(certificate_code)
+block good()
+  code_zero:u32 = const() {"value":0}
+  ret(code_zero)
+end
+fn rfc_copy(r:readbuf,w:mutbuf,a:usize,b:usize,n:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,a:usize,b:usize,n:usize)
+  zero:usize = const() {"value":0}
+  jump scan(r,w,a,b,n,zero)
+block scan(r_s:readbuf,w_s:mutbuf,a_s:usize,b_s:usize,n_s:usize,i:usize)
+  more:bool = compare.lt(i,n_s)
+  branch more visit(r_s,w_s,a_s,b_s,n_s,i) done(i)
+block visit(r_v:readbuf,w_v:mutbuf,a_v:usize,b_v:usize,n_v:usize,i_v:usize)
+  src:usize = int.add.checked(a_v,i_v)
+  dst:usize = int.add.checked(b_v,i_v)
+  byte:u8 = buffer.load(r_v,src)
+  _ = buffer.store(w_v,dst,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i_v,one)
+  jump scan(r_v,w_v,a_v,b_v,n_v,next)
+block done(copied:usize)
+  ret(copied)
+end

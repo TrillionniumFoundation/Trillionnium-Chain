@@ -1,0 +1,61 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 23884088,
+    "sha256": "5945cc4de0d914eb9e2efbe50ea75e1dd6b60e21d318c45b56e4e6e94fc4d64f"
+  },
+  "bytes": 23884088,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/source/hia/qualification/worker-journal-continuation-20261211/read-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 28.599586435128003,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 41630,
+  "maximum_part_bytes": 67108864,
+  "members": 53713,
+  "members_manifest": {
+    "bytes": 290400,
+    "path": "read-complete-evidence.members.json.xz",
+    "sha256": "3f2a85d80a9dd49610e71a5a5291037a0812d9e4c9d2b245848e3172ca34cfe4"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 30010168484,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "5945cc4de0d914eb9e2efbe50ea75e1dd6b60e21d318c45b56e4e6e94fc4d64f",
+  "source_roots": [
+    "packaging/package_evidence.py",
+    "packaging/read-run-receipts.json",
+    "packaging/read-source-manifest.json",
+    "read-qualification-v1",
+    "read-qualification-v2",
+    "read-run-receipts"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 23884088,
+      "path": "read-complete-evidence.tar.xz.part-00",
+      "sha256": "5945cc4de0d914eb9e2efbe50ea75e1dd6b60e21d318c45b56e4e6e94fc4d64f"
+    }
+  ],
+  "unique_regular_payloads": 1110,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

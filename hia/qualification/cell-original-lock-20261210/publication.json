@@ -1,0 +1,30 @@
+{
+  "base": "7ec76b45e214432e257071fdf86f6c3c1904b776",
+  "hosted_ci_accepted": false,
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "reviewed_source_pin": {
+    "after": "2a4f285a2b673ac5b642b29c2782c9f3f69123bd",
+    "before": "0f36d1e88808cc5ddd6c1d8ce33d054b5c9450f9",
+    "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  },
+  "runs": [
+    {
+      "directory": "hia/qualification/cell-original-lock-20261210/combined",
+      "elapsed_seconds": 80.84205529419705,
+      "report_sha256": "a7cbf9981c16e92734343d2d3949630b5a7fcf032342f477b1245c3c3fb45fca",
+      "source_count": 6618,
+      "source_manifest_sha256": "4eae0b66fb79c5ca1c43096d8b7641dc0558342a548dfe5d7165accdb802dab5",
+      "tests": 20
+    },
+    {
+      "directory": "hia/qualification/cell-original-lock-20261210/forward",
+      "elapsed_seconds": 86.16834586812183,
+      "report_sha256": "598d5a889ffa9d206c4e54c9f7b4fd718f5784884db91d1f971c7a01d5440b50",
+      "source_count": 6618,
+      "source_manifest_sha256": "4eae0b66fb79c5ca1c43096d8b7641dc0558342a548dfe5d7165accdb802dab5",
+      "tests": 1
+    }
+  ],
+  "schema": "trnm.cell-lock-publication.v1",
+  "whole_chain_native": false
+}

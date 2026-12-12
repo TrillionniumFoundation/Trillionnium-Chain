@@ -1,0 +1,196 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_fixed_node_init_marker_encode_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  input_len:usize = buffer.len(i)
+  output_len:usize = buffer.len(o)
+  exact:usize = const() {"value":96}
+  needed:usize = const() {"value":234}
+  right_extent:bool = compare.eq(input_len,exact)
+  enough:bool = compare.ge(output_len,needed)
+  valid:bool = bool.and(right_extent,enough)
+  branch valid emit(i,o) reject()
+block reject()
+  refusal:u32 = const() {"value":4294967294}
+  ret(refusal)
+block emit(input:readbuf,output:mutbuf)
+  i0:usize = const() {"value":0}
+  c0:u8 = const() {"value":123}
+  _ = buffer.store(output,i0,c0)
+  i1:usize = const() {"value":1}
+  c1:u8 = const() {"value":34}
+  _ = buffer.store(output,i1,c1)
+  i2:usize = const() {"value":2}
+  c2:u8 = const() {"value":103}
+  _ = buffer.store(output,i2,c2)
+  i3:usize = const() {"value":3}
+  c3:u8 = const() {"value":101}
+  _ = buffer.store(output,i3,c3)
+  i4:usize = const() {"value":4}
+  c4:u8 = const() {"value":110}
+  _ = buffer.store(output,i4,c4)
+  i5:usize = const() {"value":5}
+  c5:u8 = const() {"value":101}
+  _ = buffer.store(output,i5,c5)
+  i6:usize = const() {"value":6}
+  c6:u8 = const() {"value":115}
+  _ = buffer.store(output,i6,c6)
+  i7:usize = const() {"value":7}
+  c7:u8 = const() {"value":105}
+  _ = buffer.store(output,i7,c7)
+  i8:usize = const() {"value":8}
+  c8:u8 = const() {"value":115}
+  _ = buffer.store(output,i8,c8)
+  i9:usize = const() {"value":9}
+  c9:u8 = const() {"value":34}
+  _ = buffer.store(output,i9,c9)
+  i10:usize = const() {"value":10}
+  c10:u8 = const() {"value":58}
+  _ = buffer.store(output,i10,c10)
+  i11:usize = const() {"value":11}
+  c11:u8 = const() {"value":34}
+  _ = buffer.store(output,i11,c11)
+  i76:usize = const() {"value":76}
+  c76:u8 = const() {"value":34}
+  _ = buffer.store(output,i76,c76)
+  i77:usize = const() {"value":77}
+  c77:u8 = const() {"value":44}
+  _ = buffer.store(output,i77,c77)
+  i78:usize = const() {"value":78}
+  c78:u8 = const() {"value":34}
+  _ = buffer.store(output,i78,c78)
+  i79:usize = const() {"value":79}
+  c79:u8 = const() {"value":112}
+  _ = buffer.store(output,i79,c79)
+  i80:usize = const() {"value":80}
+  c80:u8 = const() {"value":97}
+  _ = buffer.store(output,i80,c80)
+  i81:usize = const() {"value":81}
+  c81:u8 = const() {"value":114}
+  _ = buffer.store(output,i81,c81)
+  i82:usize = const() {"value":82}
+  c82:u8 = const() {"value":97}
+  _ = buffer.store(output,i82,c82)
+  i83:usize = const() {"value":83}
+  c83:u8 = const() {"value":109}
+  _ = buffer.store(output,i83,c83)
+  i84:usize = const() {"value":84}
+  c84:u8 = const() {"value":101}
+  _ = buffer.store(output,i84,c84)
+  i85:usize = const() {"value":85}
+  c85:u8 = const() {"value":116}
+  _ = buffer.store(output,i85,c85)
+  i86:usize = const() {"value":86}
+  c86:u8 = const() {"value":101}
+  _ = buffer.store(output,i86,c86)
+  i87:usize = const() {"value":87}
+  c87:u8 = const() {"value":114}
+  _ = buffer.store(output,i87,c87)
+  i88:usize = const() {"value":88}
+  c88:u8 = const() {"value":115}
+  _ = buffer.store(output,i88,c88)
+  i89:usize = const() {"value":89}
+  c89:u8 = const() {"value":34}
+  _ = buffer.store(output,i89,c89)
+  i90:usize = const() {"value":90}
+  c90:u8 = const() {"value":58}
+  _ = buffer.store(output,i90,c90)
+  i91:usize = const() {"value":91}
+  c91:u8 = const() {"value":34}
+  _ = buffer.store(output,i91,c91)
+  i156:usize = const() {"value":156}
+  c156:u8 = const() {"value":34}
+  _ = buffer.store(output,i156,c156)
+  i157:usize = const() {"value":157}
+  c157:u8 = const() {"value":44}
+  _ = buffer.store(output,i157,c157)
+  i158:usize = const() {"value":158}
+  c158:u8 = const() {"value":34}
+  _ = buffer.store(output,i158,c158)
+  i159:usize = const() {"value":159}
+  c159:u8 = const() {"value":115}
+  _ = buffer.store(output,i159,c159)
+  i160:usize = const() {"value":160}
+  c160:u8 = const() {"value":99}
+  _ = buffer.store(output,i160,c160)
+  i161:usize = const() {"value":161}
+  c161:u8 = const() {"value":104}
+  _ = buffer.store(output,i161,c161)
+  i162:usize = const() {"value":162}
+  c162:u8 = const() {"value":101}
+  _ = buffer.store(output,i162,c162)
+  i163:usize = const() {"value":163}
+  c163:u8 = const() {"value":109}
+  _ = buffer.store(output,i163,c163)
+  i164:usize = const() {"value":164}
+  c164:u8 = const() {"value":97}
+  _ = buffer.store(output,i164,c164)
+  i165:usize = const() {"value":165}
+  c165:u8 = const() {"value":34}
+  _ = buffer.store(output,i165,c165)
+  i166:usize = const() {"value":166}
+  c166:u8 = const() {"value":58}
+  _ = buffer.store(output,i166,c166)
+  i167:usize = const() {"value":167}
+  c167:u8 = const() {"value":34}
+  _ = buffer.store(output,i167,c167)
+  i232:usize = const() {"value":232}
+  c232:u8 = const() {"value":34}
+  _ = buffer.store(output,i232,c232)
+  i233:usize = const() {"value":233}
+  c233:u8 = const() {"value":125}
+  _ = buffer.store(output,i233,c233)
+  a0:usize = const() {"value":0}
+  b0:usize = const() {"value":12}
+  span0:u32 = call(input,output,a0,b0) {"function":"emit_hash"}
+  a1:usize = const() {"value":32}
+  b1:usize = const() {"value":92}
+  span1:u32 = call(input,output,a1,b1) {"function":"emit_hash"}
+  a2:usize = const() {"value":64}
+  b2:usize = const() {"value":168}
+  span2:u32 = call(input,output,a2,b2) {"function":"emit_hash"}
+  length:u32 = const() {"value":234}
+  ret(length)
+end
+
+fn emit_hash(input:readbuf,output:mutbuf,src:usize,dst:usize) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,src:usize,dst:usize)
+  count:usize = const() {"value":32}
+  jump loop(input,output,src,dst,count)
+block loop(i:readbuf,o:mutbuf,x:usize,y:usize,left:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(left,zero)
+  branch done finish() emit_byte(i,o,x,y,left)
+block emit_byte(i0:readbuf,o0:mutbuf,x0:usize,y0:usize,left0:usize)
+  raw:u8 = buffer.load(i0,x0)
+  raw64:u64 = int.cast(raw) {"mode":"wrap"}
+  shift:u64 = const() {"value":4}
+  mask:u64 = const() {"value":15}
+  hi:u64 = int.shr.checked(raw64,shift)
+  lo:u64 = bit.and(raw64,mask)
+  hi_char:u8 = call(hi) {"function":"digit"}
+  lo_char:u8 = call(lo) {"function":"digit"}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  low_at:usize = int.add.checked(y0,one)
+  _ = buffer.store(o0,y0,hi_char)
+  _ = buffer.store(o0,low_at,lo_char)
+  next_i:usize = int.add.checked(x0,one)
+  next_o:usize = int.add.checked(y0,two)
+  remain:usize = int.sub.checked(left0,one)
+  jump loop(i0,o0,next_i,next_o,remain)
+block finish()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+end
+
+fn digit(n:u64) -> (u8) effects(read) entry(entry)
+block entry(n:u64)
+  divisor:u64 = const() {"value":10}
+  number:u64 = const() {"value":48}
+  letter:u64 = const() {"value":87}
+  numerical:bool = compare.lt(n,divisor)
+  base:u64 = select(numerical,number,letter)
+  value:u64 = int.add.wrap(base,n)
+  byte:u8 = int.cast(value) {"mode":"wrap"}
+  ret(byte)
+end

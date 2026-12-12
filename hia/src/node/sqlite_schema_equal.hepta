@@ -1,0 +1,192 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_sqlite_schema_equal_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  minimum:usize = const() {"value":2}
+  maximum:usize = const() {"value":16384}
+  lower:bool = compare.ge(n,minimum)
+  upper:bool = compare.le(n,maximum)
+  extent:bool = bool.and(lower,upper)
+  branch extent capacity(i,o,w,n,minimum) bad()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf,ce:usize,cp:usize)
+  scratch:usize = buffer.len(cw)
+  out:usize = buffer.len(co)
+  c0:usize = const() {"value":0}
+  c1:usize = const() {"value":1}
+  wt:bool = compare.ge(scratch,ce)
+  ot:bool = compare.ge(out,c1)
+  space:bool = bool.and(wt,ot)
+  branch space counts(ci,co,cw,ce,cp,c0,c1) short()
+block counts(di:readbuf,do:mutbuf,dw:mutbuf,de:usize,dp:usize,d0:usize,d1:usize)
+  left:u8 = buffer.load(di,d0)
+  right:u8 = buffer.load(di,d1)
+  vmax:u8 = const() {"value":32}
+  bounded_l:bool = compare.le(left,vmax)
+  bounded_r:bool = compare.le(right,vmax)
+  both:bool = bool.and(bounded_l,bounded_r)
+  branch both read_left(di,do,dw,de,dp,d0,left,right) bad()
+block read_left(li:readbuf,lo:mutbuf,lw:mutbuf,le:usize,lp:usize,l0:usize,ll:u8,lr:u8)
+  a_status:u32,a_next:usize,a_written:usize = call(li,lw,le,lp,l0,ll) {"function":"se_table"}
+  good:u32 = const() {"value":0}
+  ok:bool = compare.eq(a_status,good)
+  branch ok read_right(li,lo,lw,le,a_next,a_written,lr) bad()
+block read_right(ri:readbuf,ro:mutbuf,rw:mutbuf,re:usize,rp:usize,rl:usize,rr:u8)
+  b_status:u32,b_next:usize,b_written:usize = call(ri,rw,re,rp,rl,rr) {"function":"se_table"}
+  good_r:u32 = const() {"value":0}
+  bv:bool = compare.eq(b_status,good_r)
+  exact:bool = compare.eq(b_next,re)
+  both_r:bool = bool.and(bv,exact)
+  branch both_r size(ro,rw,rl,b_written) bad()
+block size(so:mutbuf,sw:mutbuf,sl:usize,se:usize)
+  span:usize = int.sub.wrap(se,sl)
+  equiv:bool = compare.eq(span,sl)
+  ss:usize = const() {"value":0}
+  branch equiv compare(sw,so,ss,sl,sl) unequal(so)
+block compare(qw:mutbuf,qo:mutbuf,qa:usize,qb:usize,qe:usize)
+  done:bool = compare.eq(qa,qe)
+  branch done equal(qo) byte(qw,qo,qa,qb,qe)
+block byte(bw:mutbuf,bo:mutbuf,ba:usize,bb:usize,be:usize)
+  x:u8 = buffer.load(bw,ba)
+  y:u8 = buffer.load(bw,bb)
+  ye:bool = compare.eq(x,y)
+  one_b:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ba,one_b)
+  next_b:usize = int.add.wrap(bb,one_b)
+  branch ye compare(bw,bo,next_a,next_b,be) unequal(bo)
+block equal(eo:mutbuf)
+  off_e:usize = const() {"value":0}
+  yes:u8 = const() {"value":1}
+  _ = buffer.store(eo,off_e,yes)
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block unequal(uo:mutbuf)
+  off_u:usize = const() {"value":0}
+  no:u8 = const() {"value":0}
+  _ = buffer.store(uo,off_u,no)
+  fail:u32 = const() {"value":0}
+  ret(fail)
+block bad()
+  malformed:u32 = const() {"value":1}
+  ret(malformed)
+block short()
+  insufficient:u32 = const() {"value":2}
+  ret(insufficient)
+end
+
+fn se_table(entry_i:readbuf,entry_w:mutbuf,entry_e:usize,entry_p:usize,entry_t:usize,entry_n:u8) -> (u32,usize,usize) effects(read,write,trap) entry(entry)
+block entry(entry_i:readbuf,entry_w:mutbuf,entry_e:usize,entry_p:usize,entry_t:usize,entry_n:u8)
+  jump loop(entry_i,entry_w,entry_e,entry_p,entry_t,entry_n)
+block loop(i:readbuf,w:mutbuf,end:usize,p:usize,t:usize,count:u8)
+  zero:u8 = const() {"value":0}
+  done:bool = compare.eq(count,zero)
+  branch done okay(p,t) guard(i,w,end,p,t,count)
+block guard(gi:readbuf,gw:mutbuf,ge:usize,gp:usize,gt:usize,gc:u8)
+  remaining:usize = int.sub.wrap(ge,gp)
+  h:usize = const() {"value":3}
+  enough:bool = compare.ge(remaining,h)
+  branch enough header(gi,gw,ge,gp,gt,gc,remaining,h) bad()
+block header(hi:readbuf,hw:mutbuf,he:usize,hp:usize,ht:usize,hc:u8,hr:usize,hh:usize)
+  o1:usize = const() {"value":1}
+  o2:usize = const() {"value":2}
+  p1:usize = int.add.wrap(hp,o1)
+  p2:usize = int.add.wrap(hp,o2)
+  k:u8 = buffer.load(hi,hp)
+  lo:u8 = buffer.load(hi,p1)
+  up:u8 = buffer.load(hi,p2)
+  kl:usize = int.cast(k) {"mode":"wrap"}
+  ll:usize = int.cast(lo) {"mode":"wrap"}
+  ul:usize = int.cast(up) {"mode":"wrap"}
+  scale:usize = const() {"value":256}
+  sh:usize = int.mul.wrap(ul,scale)
+  sql:usize = int.add.wrap(sh,ll)
+  payload:usize = int.sub.wrap(hr,hh)
+  row:usize = int.add.wrap(kl,sql)
+  mxk:usize = const() {"value":128}
+  mxs:usize = const() {"value":1024}
+  nonempty:bool = compare.ge(kl,o1)
+  kb:bool = compare.le(kl,mxk)
+  sb:bool = compare.le(sql,mxs)
+  rb:bool = compare.le(row,payload)
+  good_k:bool = bool.and(nonempty,kb)
+  good_s:bool = bool.and(sb,rb)
+  good:bool = bool.and(good_k,good_s)
+  key_begin:usize = int.add.wrap(hp,hh)
+  sql_begin:usize = int.add.wrap(key_begin,kl)
+  row_end:usize = int.add.wrap(sql_begin,sql)
+  branch good key(hi,hw,he,key_begin,ht,hc,sql_begin,row_end) bad()
+block key(ki:readbuf,kw:mutbuf,ke:usize,kp:usize,kt:usize,kc:u8,ks:usize,kr:usize)
+  key_b:u8 = buffer.load(ki,kp)
+  low:u8 = const() {"value":32}
+  high:u8 = const() {"value":126}
+  gl:bool = compare.ge(key_b,low)
+  gh:bool = compare.le(key_b,high)
+  ascii:bool = bool.and(gl,gh)
+  branch ascii key_out(ki,kw,ke,kp,kt,kc,ks,kr,key_b) bad()
+block key_out(xi:readbuf,xw:mutbuf,xe:usize,xp:usize,xt:usize,xc:u8,xs:usize,xr:usize,xb:u8)
+  _ = buffer.store(xw,xt,xb)
+  one:usize = const() {"value":1}
+  xp_next:usize = int.add.wrap(xp,one)
+  xt_next:usize = int.add.wrap(xt,one)
+  last:bool = compare.eq(xp_next,xs)
+  branch last separator(xi,xw,xe,xt_next,xc,xs,xr) key(xi,xw,xe,xp_next,xt_next,xc,xs,xr)
+block separator(mi:readbuf,mw:mutbuf,me:usize,mt:usize,mc:u8,ms:usize,mr:usize)
+  sep:u8 = const() {"value":0}
+  _ = buffer.store(mw,mt,sep)
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(mt,step)
+  clear:bool = const() {"value":false}
+  jump sql_loop(mi,mw,me,ms,next,mc,mr,clear,clear)
+block sql_loop(si:readbuf,sw:mutbuf,se:usize,sp:usize,st:usize,sc:u8,sr:usize,seen:bool,pending:bool)
+  s_done:bool = compare.eq(sp,sr)
+  branch s_done end_row(si,sw,se,st,sc,sr) classify(si,sw,se,sp,st,sc,sr,seen,pending)
+block classify(ai:readbuf,aw:mutbuf,ae:usize,ap:usize,at:usize,ac:u8,ar:usize,aa:bool,ab:bool)
+  byte_a:u8 = buffer.load(ai,ap)
+  s:u8 = const() {"value":32}
+  tab:u8 = const() {"value":9}
+  cr:u8 = const() {"value":13}
+  ge_tab:bool = compare.ge(byte_a,tab)
+  le_cr:bool = compare.le(byte_a,cr)
+  white_control:bool = bool.and(ge_tab,le_cr)
+  plain_space:bool = compare.eq(byte_a,s)
+  white:bool = bool.or(white_control,plain_space)
+  one_a:usize = const() {"value":1}
+  nxt:usize = int.add.wrap(ap,one_a)
+  branch white sql_loop(ai,aw,ae,nxt,at,ac,ar,aa,aa) printable(ai,aw,ae,nxt,at,ac,ar,ab,byte_a)
+block printable(pi:readbuf,pw:mutbuf,pe:usize,pp:usize,pt:usize,pc:u8,pr:usize,pb:bool,pv:u8)
+  min:u8 = const() {"value":33}
+  max:u8 = const() {"value":126}
+  gr:bool = compare.ge(pv,min)
+  le:bool = compare.le(pv,max)
+  valid:bool = bool.and(gr,le)
+  branch valid gap(pi,pw,pe,pp,pt,pc,pr,pb,pv) bad()
+block gap(yi:readbuf,yw:mutbuf,ye:usize,yp:usize,yt:usize,yc:u8,yr:usize,yb:bool,yv:u8)
+  branch yb insert_space(yi,yw,ye,yp,yt,yc,yr,yv) sql_out(yi,yw,ye,yp,yt,yc,yr,yv)
+block insert_space(zi:readbuf,zw:mutbuf,ze:usize,zp:usize,zt:usize,zc:u8,zr:usize,zv:u8)
+  space:u8 = const() {"value":32}
+  _ = buffer.store(zw,zt,space)
+  next_z:usize = const() {"value":1}
+  after_z:usize = int.add.wrap(zt,next_z)
+  jump sql_out(zi,zw,ze,zp,after_z,zc,zr,zv)
+block sql_out(vi:readbuf,vw:mutbuf,ve:usize,vp:usize,vt:usize,vc:u8,vr:usize,vv:u8)
+  _ = buffer.store(vw,vt,vv)
+  one_v:usize = const() {"value":1}
+  next_v:usize = int.add.wrap(vt,one_v)
+  yes:bool = const() {"value":true}
+  no:bool = const() {"value":false}
+  jump sql_loop(vi,vw,ve,vp,next_v,vc,vr,yes,no)
+block end_row(ni:readbuf,nw:mutbuf,ne:usize,nt:usize,nc:u8,nr:usize)
+  z0:u8 = const() {"value":0}
+  _ = buffer.store(nw,nt,z0)
+  step_n:usize = const() {"value":1}
+  next_n:usize = int.add.wrap(nt,step_n)
+  one_n:u8 = const() {"value":1}
+  remaining_n:u8 = int.sub.wrap(nc,one_n)
+  jump loop(ni,nw,ne,nr,next_n,remaining_n)
+block okay(p_ok:usize,t_ok:usize)
+  ok:u32 = const() {"value":0}
+  ret(ok,p_ok,t_ok)
+block bad()
+  bad_code:u32 = const() {"value":1}
+  null:usize = const() {"value":0}
+  ret(bad_code,null,null)
+end

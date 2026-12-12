@@ -1,0 +1,5 @@
+{
+  "error": "staged-whitespace failed: ",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/validate-fourth-batch-stage-v2.py\", line 112, in <module>\n    run(\"staged-whitespace\",[\"git\",\"diff\",\"--cached\",\"--check\"])\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/validate-fourth-batch-stage-v2.py\", line 22, in run\n    if p.returncode: raise RuntimeError(name+\" failed: \"+p.stderr.decode(errors=\"replace\")[-3000:])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: staged-whitespace failed: \n"
+}

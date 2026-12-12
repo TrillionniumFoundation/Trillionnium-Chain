@@ -1,0 +1,181 @@
+{
+  "schema": "trnm.hia.state-import-delta-owner-abi.v1",
+  "transport": "Existing sealed execution_state ELF: u64LE exact frame byte length, SVP00001, seven u64LE words (opcode, a, b, arg, key_length, data_length, reserved), data; key_length and reserved are zero",
+  "identity": "Process-endpoint-scoped, non-wrapping private owner serials; no raw pointers or caller verification flags",
+  "kinds": {
+    "1": "source-row builder",
+    "2": "target-row builder",
+    "3": "sealed source-row data",
+    "4": "sealed target-row data",
+    "5": "delta builder with internally checked typed header",
+    "6": "sealed complete pure-delta data"
+  },
+  "commands": {
+    "0": {
+      "name": "stats",
+      "data_bytes": 0,
+      "a": 0,
+      "b": 0,
+      "arg": 0
+    },
+    "1": {
+      "name": "source-row begin",
+      "definition": "Exact published state_import_rows command 1; expected count and untrusted source Merkle root",
+      "b": 0,
+      "arg": 0
+    },
+    "2": {
+      "name": "target-row begin",
+      "data": "u64LE expected actual row count",
+      "b": 0,
+      "arg": 0
+    },
+    "3": {
+      "name": "row append",
+      "definition": "Exact published source/target row append format, selected by private builder kind",
+      "a": "row builder",
+      "b": 0,
+      "arg": 0
+    },
+    "4": {
+      "name": "row seal",
+      "a": "row builder",
+      "data_bytes": 0,
+      "b": 0,
+      "arg": 0,
+      "result": "new sealed owner; previous serial consumed"
+    },
+    "5": {
+      "name": "clone sealed data",
+      "a": "kind 3, 4, or 6 only",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "result": "new owner sharing the same immutable private group"
+    },
+    "6": {
+      "name": "get complete target/source row",
+      "a": "kind 3 or 4 only",
+      "b": 0,
+      "arg": "zero-based row index",
+      "data_bytes": 0,
+      "output": "u64LE ns/key/value lengths, complete bytes, native canonical export-row digest32"
+    },
+    "7": {
+      "name": "row metadata",
+      "a": "kind 1..4 only",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "definition": "Exact published 136-byte state_import_rows metadata payload"
+    },
+    "8": {
+      "name": "drop owner",
+      "a": "any live private kind",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0
+    },
+    "10": {
+      "name": "delta begin",
+      "a": 0,
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 760,
+      "data": "source context240, target context240, plan32, schema32, base rows digest32, base application-root claim32, target rows digest32, target application-root claim32, u64BE base count, u64BE target count, delta root32, canonical delta digest32, u64BE operation count",
+      "result": "private mutable builder after actual native original-shaped header/context/hash validation"
+    },
+    "11": {
+      "name": "append complete delta entry",
+      "a": "kind 5",
+      "b": 0,
+      "arg": 0,
+      "data": "four u64LE fields (ns length, key length, value length, option tag), namespace/key/value bytes, operation digest32; tag 0 requires zero value length, tag 1 permits empty value",
+      "limits": "namespace 1..128, key 1..65536, value 0..16777216; at most 1000000 total entries",
+      "result": "actual new entry count"
+    },
+    "12": {
+      "name": "seal complete delta",
+      "a": "kind 5",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "result": "new kind 6 serial only after exact count and actual complete delta Merkle equality; builder consumed"
+    },
+    "13": {
+      "name": "delta metadata",
+      "a": "kind 5 or 6",
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "output": "five u64LE fields (expected count, actual count, complete payload byte count, present-entry count, sealed flag), actual sealed delta root32 or zero, exact privately retained header760; total 832 bytes",
+      "result": "private owner kind"
+    },
+    "14": {
+      "name": "get complete delta entry",
+      "a": "kind 6",
+      "b": 0,
+      "arg": "zero-based entry index",
+      "data_bytes": 0,
+      "output": "exact command-11 entry fields and complete bytes, including checked operation digest"
+    },
+    "15": {
+      "name": "untrusted complete data projection",
+      "a": "sealed target-row owner, kind 4",
+      "b": "sealed delta owner, kind 6",
+      "arg": 0,
+      "data_bytes": 480,
+      "data": "supplied raw source and target contexts, each exactly equal to the private delta header",
+      "result": "independent kind 4 target-row owner after actual count/digest checks; no finality, application-root or original apply-success assertion"
+    },
+    "26": {
+      "name": "orderly close",
+      "a": 0,
+      "b": 0,
+      "arg": 0,
+      "data_bytes": 0,
+      "result": "release every owner and verify allocated arena erasure before terminal success"
+    }
+  },
+  "statuses": {
+    "0": "data operation complete",
+    "64": "private malformed framing or unknown opcode",
+    "65": "stale or absent serial",
+    "67": "serial exhaustion",
+    "68": "wrong private kind or lifecycle",
+    "72": "private clone refcount exhaustion",
+    "80": "original invalid target/source row as specified by inherited row owner",
+    "81": "original source forbidden-authority row",
+    "82": "inherited row order failure",
+    "83": "builder expected-count mismatch/exhaustion",
+    "84": "inherited source Merkle mismatch",
+    "86": "row/entry index out of bounds",
+    "97": "original TargetRowsOutOfBounds",
+    "101": "original InvalidDeltaRow",
+    "103": "internal bounded header hashing refusal",
+    "109": "original RowsNotStrictlyOrdered for delta entries",
+    "112": "original DeltaRootMismatch",
+    "113": "original InvalidSourceCheckpointContext",
+    "114": "original InvalidIncrementalDelta",
+    "115": "original BaseStateMismatch data predicates",
+    "117": "original SourceCheckpointContextMismatch",
+    "119": "original TargetStateMismatch data predicates"
+  },
+  "native_dispatch": {
+    "1": "emit exact framed reply",
+    "2": "real private heap growth requested",
+    "3": "real output map growth requested",
+    "4": "close after exact reply",
+    "6": "terminal internal refusal"
+  },
+  "allocation_failure": "Actual kernel private-heap mremap ENOMEM emits SVPFAIL1 plus u64LE(72), exits naturally with 72 and issues no successful result",
+  "authority": {
+    "source_finality_verified": false,
+    "verified_source_checkpoint_issued": false,
+    "application_root_recomputed": false,
+    "original_apply_success_claimed": false,
+    "sqlite_or_node_write": false
+  },
+  "scratch": "At least 4096 private output/work bytes and 4096 private arena header bytes; mutable buffers must be disjoint from each other and input",
+  "qualification": "No lowered stream argument: actual 1000000-entry protocol maximum, 1000000 retained target rows, full maximum row fields, independent original source, guarded native controls, real relocation and real ENOMEM"
+}

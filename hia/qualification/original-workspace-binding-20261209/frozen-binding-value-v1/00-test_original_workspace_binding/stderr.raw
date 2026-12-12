@@ -1,0 +1,70 @@
+test_current_exact_tree_prepares_all_five_original_fixture_families (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_current_exact_tree_prepares_all_five_original_fixture_families) ... ok
+test_different_clean_committed_workspace_is_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_different_clean_committed_workspace_is_refused) ... ERROR
+test_old_pin_reproduces_the_refusal_before_fixture_output (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_old_pin_reproduces_the_refusal_before_fixture_output) ... ok
+test_original_m15_bodies_and_model_manifest_remain_independently_pinned (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_original_m15_bodies_and_model_manifest_remain_independently_pinned) ... ERROR
+test_unstaged_and_staged_original_source_changes_are_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_unstaged_and_staged_original_source_changes_are_refused) ... ERROR
+
+======================================================================
+ERROR: test_different_clean_committed_workspace_is_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_different_clean_committed_workspace_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 107, in test_different_clean_committed_workspace_is_refused
+    source = self.isolated_source(Path(temporary))
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 49, in isolated_source
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        ["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(source)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        capture_output=True, check=True, timeout=45,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '--quiet', '--shared', '--no-checkout', '/home/qq/trnm-hia-continuation-386149/source-thin', '/home/qq/trnm-hia-continuation-386149/frozen-binding-value-v1/tmp/trnm-original-head-change-jnmkzk84/source']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_original_m15_bodies_and_model_manifest_remain_independently_pinned (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_original_m15_bodies_and_model_manifest_remain_independently_pinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 131, in test_original_m15_bodies_and_model_manifest_remain_independently_pinned
+    source = self.isolated_source(Path(temporary))
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 49, in isolated_source
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        ["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(source)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        capture_output=True, check=True, timeout=45,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '--quiet', '--shared', '--no-checkout', '/home/qq/trnm-hia-continuation-386149/source-thin', '/home/qq/trnm-hia-continuation-386149/frozen-binding-value-v1/tmp/trnm-m15-original-change-2extqb_n/source']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_unstaged_and_staged_original_source_changes_are_refused (hia.tests.test_original_workspace_binding.OriginalWorkspaceBindingTests.test_unstaged_and_staged_original_source_changes_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 98, in test_unstaged_and_staged_original_source_changes_are_refused
+    source = self.isolated_source(Path(temporary))
+  File "/home/qq/trnm-hia-continuation-386149/source-thin/hia/tests/test_original_workspace_binding.py", line 49, in isolated_source
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        ["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(source)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        capture_output=True, check=True, timeout=45,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '--quiet', '--shared', '--no-checkout', '/home/qq/trnm-hia-continuation-386149/source-thin', '/home/qq/trnm-hia-continuation-386149/frozen-binding-value-v1/tmp/trnm-original-source-change-3winzpgg/source']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.082s
+
+FAILED (errors=3)

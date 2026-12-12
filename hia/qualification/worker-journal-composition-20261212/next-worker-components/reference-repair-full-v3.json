@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "e6d09e0ef663efc0c09f249cb88b8911f470f829bd2813479ac2bc10adc808cb",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_node_history_import_page_admission",
+    "hia.tests.test_sqlite_owner_stat_reference"
+  ],
+  "base": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "cargo_child_timeout_seconds": 160,
+  "exit_code": 0,
+  "failed_attempts_retained": [
+    "reference-repair-prep-v1",
+    "reference-repair-full-v1",
+    "reference-repair-full-v2"
+  ],
+  "production_activation": false,
+  "schema": "trnm.original-reference-repair-full-suite.v2",
+  "seconds": 23.810084916185588,
+  "source_count": 4805,
+  "source_unchanged": true,
+  "status": "PASS",
+  "tests_selected": 10
+}

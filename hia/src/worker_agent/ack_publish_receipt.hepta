@@ -1,0 +1,106 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_ack_publish_receipt_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  needed:usize = const() {"value":5}
+  minimum:usize = const() {"value":1}
+  max:usize = const() {"value":8193}
+  out_n:usize = buffer.len(output)
+  a:bool = compare.ge(n,minimum)
+  b:bool = compare.le(n,max)
+  c:bool = compare.ge(out_n,needed)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid route(input,output,n) refused()
+block route(ri:readbuf,ro:mutbuf,rn:usize)
+  rz:usize = const() {"value":0}
+  mode:u8 = buffer.load(ri,rz)
+  zero_mode:u8 = const() {"value":0}
+  prior_mode:u8 = const() {"value":1}
+  chooser:bool = compare.eq(mode,zero_mode)
+  trimmer:bool = compare.eq(mode,prior_mode)
+  branch chooser choose(ri,ro,rn) trim_gate(ri,ro,rn,trimmer)
+block choose(ci:readbuf,co:mutbuf,cn:usize)
+  expected:usize = const() {"value":7}
+  exact_size:bool = compare.eq(cn,expected)
+  branch exact_size tags(ci,co) refused()
+block tags(ti:readbuf,to:mutbuf)
+  a_at:usize = const() {"value":5}
+  b_at:usize = const() {"value":6}
+  current:u8 = buffer.load(ti,a_at)
+  previous:u8 = buffer.load(ti,b_at)
+  high:u8 = const() {"value":1}
+  a_ok:bool = compare.le(current,high)
+  b_ok:bool = compare.le(previous,high)
+  both:bool = bool.and(a_ok,b_ok)
+  branch both select_current(ti,to,current,previous) refused()
+block select_current(si:readbuf,so:mutbuf,sa:u8,sb:u8)
+  sone:u8 = const() {"value":1}
+  sz:u64 = const() {"value":0}
+  has_current:bool = compare.eq(sa,sone)
+  branch has_current write(so,sone,sz,sz) duplicate(si,so,sb)
+block duplicate(di:readbuf,do_:mutbuf,dp:u8)
+  d1:usize = const() {"value":1}
+  d4:usize = const() {"value":4}
+  rc:u64 = call(di,d1,d4) {"function":"worker_retry_read_le"}
+  nine:u64 = const() {"value":9}
+  same:bool = compare.eq(rc,nine)
+  p1:u8 = const() {"value":1}
+  exists:bool = compare.eq(dp,p1)
+  take:bool = bool.and(same,exists)
+  zero_tag:u8 = const() {"value":0}
+  need_prior:u8 = const() {"value":2}
+  action:u8 = select(take,need_prior,zero_tag)
+  dz:u64 = const() {"value":0}
+  jump write(do_,action,dz,dz)
+block trim_gate(gi:readbuf,go:mutbuf,gn:usize,gt:bool)
+  branch gt utf8(gi,go,gn) refused()
+block utf8(ui:readbuf,uo:mutbuf,un:usize)
+  ul:u64 = int.cast(un) {"mode":"wrap"}
+  u1:u64 = const() {"value":1}
+  uz:u64 = const() {"value":0}
+  remaining:u64 = int.sub.wrap(ul,u1)
+  inspected:u64 = call(ui,u1,remaining) {"function":"value_utf8"}
+  utf8_ok:bool = compare.eq(inspected,u1)
+  branch utf8_ok scan(ui,uo,ul,u1,ul,uz) refused()
+block scan(xi:readbuf,xo:mutbuf,xn:u64,xp:u64,xa:u64,xb:u64)
+  more:bool = compare.lt(xp,xn)
+  branch more classify(xi,xo,xn,xp,xa,xb) finish(xo,xa,xb)
+block classify(ki:readbuf,ko:mutbuf,kn:u64,kp:u64,ka:u64,kb:u64)
+  scalar:u64,next:u64 = call(ki,kp) {"function":"wr_char"}
+  ws:bool = call(scalar) {"function":"wr_space"}
+  ctrl:bool = call(scalar) {"function":"wr_control"}
+  fill:bool = call(scalar) {"function":"wr_filler"}
+  common:bool = bool.or(ws,ctrl)
+  skip:bool = bool.or(common,fill)
+  first:bool = compare.eq(ka,kn)
+  try_start:u64 = select(first,kp,ka)
+  left:u64 = select(skip,ka,try_start)
+  right:u64 = select(skip,kb,next)
+  jump scan(ki,ko,kn,next,left,right)
+block finish(fo:mutbuf,fa:u64,fb:u64)
+  nonblank:bool = compare.lt(fa,fb)
+  fz:u64 = const() {"value":0}
+  fz_tag:u8 = const() {"value":0}
+  branch nonblank selected(fo,fa,fb) write(fo,fz_tag,fz,fz)
+block selected(yo:mutbuf,ya:u64,yb:u64)
+  y1:u64 = const() {"value":1}
+  start:u64 = int.sub.wrap(ya,y1)
+  extent:u64 = int.sub.wrap(yb,ya)
+  span_tag:u8 = const() {"value":3}
+  jump write(yo,span_tag,start,extent)
+block write(wo:mutbuf,wt:u8,wr_start:u64,wn:u64)
+  wz:usize = const() {"value":0}
+  w1:u64 = const() {"value":1}
+  w3:u64 = const() {"value":3}
+  w2:u64 = const() {"value":2}
+  yes:bool = const() {"value":true}
+  _ = buffer.store(wo,wz,wt)
+  _start:u64 = call(wo,w1,wr_start,w2,yes) {"function":"wa_word"}
+  _count:u64 = call(wo,w3,wn,w2,yes) {"function":"wa_word"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block refused()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end

@@ -1,0 +1,210 @@
+{
+  "archive_sha256": "8660fc079b6055edaa1333a3b36d4f968d9ca02a36237165cedc4eb3223de3b8",
+  "artifact_check_exit": "1",
+  "build_exit": "0",
+  "build_finished": [
+    {
+      "reason": "build-finished",
+      "success": true
+    }
+  ],
+  "build_jsonl_sha256": "063cbd168516243ee84f37dc2b090055eef90c6df3a777a63d67eba564fbe696",
+  "selected": [
+    {
+      "executable": null,
+      "features": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/libtrnm_mvcc_fee-cd3a7c6d7ba8c945.rlib",
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/libtrnm_mvcc_fee-cd3a7c6d7ba8c945.rmeta"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "1",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_mvcc_fee",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee/src/lib.rs",
+        "test": true
+      }
+    },
+    {
+      "executable": null,
+      "features": [
+        "default",
+        "hia-classical-auth-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/libtrnm_pon_node-33f6f83f3ebfe431.rlib",
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/libtrnm_pon_node-33f6f83f3ebfe431.rmeta"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_pon_node",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "test": true
+      }
+    },
+    {
+      "executable": "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/ancestry_long_sync-fd651362758a3814",
+      "features": [
+        "default",
+        "hia-classical-auth-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/ancestry_long_sync-fd651362758a3814"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "bin"
+        ],
+        "doc": false,
+        "doctest": false,
+        "edition": "2021",
+        "kind": [
+          "test"
+        ],
+        "name": "ancestry_long_sync",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/tests/ancestry_long_sync.rs",
+        "test": true
+      }
+    },
+    {
+      "executable": "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/trnm_pon_node-07939d7a108f4dcf",
+      "features": [
+        "default",
+        "hia-classical-auth-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/trnm_pon_node-07939d7a108f4dcf"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_pon_node",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "test": true
+      }
+    },
+    {
+      "executable": "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/trnm_mvcc_fee-78257dcd0583ef9a",
+      "features": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "filenames": [
+        "/home/runner/work/_temp/target-original-workspace-test-cpu/debug/deps/trnm_mvcc_fee-78257dcd0583ef9a"
+      ],
+      "fresh": false,
+      "manifest_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "package_id": "path+file:///home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "1",
+        "overflow_checks": true,
+        "test": true
+      },
+      "reason": "compiler-artifact",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_mvcc_fee",
+        "src_path": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/trillionnium/crates/trnm-mvcc-fee/src/lib.rs",
+        "test": true
+      }
+    }
+  ],
+  "source_before": {
+    "base": null,
+    "candidate": "7f164fa54e46e382f321f8dacced8857af1bbbbe",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "7f164fa54e46e382f321f8dacced8857af1bbbbe",
+    "tested_tree": "307a5226d867a988fa97bb156dfbe8abf5255080",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 3629205027,
+    "tracked_entries": 44445,
+    "tracked_worktree_verified": true
+  }
+}

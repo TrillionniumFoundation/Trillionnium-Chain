@@ -1,0 +1,10 @@
+Retained release rotation evidence: /home/qian-qi/trnm-hia-continuation-386149/pq-rotation-full-v1
+test_actual_hia_compilation_and_strict_complete_retained_readback (hia.tests.test_pq_release_rotation.PqReleaseRotationTests.test_actual_hia_compilation_and_strict_complete_retained_readback) ... ok
+test_changed_sources_missing_executions_and_truncated_histories_refuse (hia.tests.test_pq_release_rotation.PqReleaseRotationTests.test_changed_sources_missing_executions_and_truncated_histories_refuse) ... ok
+test_complete_original_rotation_and_full_8192_event_recovery (hia.tests.test_pq_release_rotation.PqReleaseRotationTests.test_complete_original_rotation_and_full_8192_event_recovery) ... ok
+test_full_state_atomicity_c_callers_and_recovered_owner_lifetimes (hia.tests.test_pq_release_rotation.PqReleaseRotationTests.test_full_state_atomicity_c_callers_and_recovered_owner_lifetimes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 399.653s
+
+OK

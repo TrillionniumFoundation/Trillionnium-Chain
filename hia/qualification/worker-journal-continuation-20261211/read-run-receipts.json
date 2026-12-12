@@ -1,0 +1,169 @@
+{
+  "failed_attempts_preserved": true,
+  "runs": [
+    {
+      "actual_exit_receipt": {
+        "at_unix_ms": 1796989578864,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a264ec1431-10ced-8c74",
+        "launch_nonce": "694247b119f34c5792e4afc36de12d1e",
+        "log_bytes": {
+          "stderr": {
+            "seen": 2181,
+            "stored": 2181
+          },
+          "stdout": {
+            "seen": 183,
+            "stored": 183
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "actual_terminal_status": "FAIL",
+      "candidate_report_is_terminal_status": false,
+      "candidate_report_status": "PASS",
+      "job_id": "1a264ec1431-10ced-8c74",
+      "name": "read-qualification-v1",
+      "qualification_report": {
+        "bytes": 2679324,
+        "sha256": "e0f440f413d0f42b61b0c4dfc2c010b76597cb3a675e2241e0526178352354dd"
+      },
+      "qualification_scenarios_completed": 84,
+      "runtime_files": {
+        "child.json": {
+          "bytes": 117,
+          "sha256": "9e219943d4b5dbf8f3756c43734b3881432bc620b5ac6e82fb8be98004d95d75"
+        },
+        "exit.json": {
+          "bytes": 505,
+          "sha256": "520de5982e9913a8d7ef174d355ff6aff92e59a7b1dbb5a159a788281b833a0f"
+        },
+        "exit.witness.json": {
+          "bytes": 208,
+          "sha256": "9adc7d8cf4d080292618a95443e21d650fb56476b88b5c551fac4e22578975b6"
+        },
+        "launch.json": {
+          "bytes": 97,
+          "sha256": "5e734d6f0e6bb98b815b39d98b3b4a6b2acb25eff5bfc76c02505919bf50b634"
+        },
+        "request.json": {
+          "bytes": 1781,
+          "sha256": "3263c2bff20fa31fe3c49eb85bce5423c94e5cdcc929727b90b9b9ed428bec5e"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "a2a59c9a32b8832ef60871fd2b14010d3b753cb7f9886599510506c102f9d208"
+        },
+        "stderr.log": {
+          "bytes": 2181,
+          "sha256": "519a07367c33eb698ef84b13c38676c0a0752280e6a91206384d78f4a1584df1"
+        },
+        "stdout.log": {
+          "bytes": 183,
+          "sha256": "f291a89fbafea0312041ade58dbde44d4cd492acf285c32f89e20cb6d5381902"
+        }
+      },
+      "unittest_methods_run": 0,
+      "unittest_seconds": 54.736
+    },
+    {
+      "actual_exit_receipt": {
+        "at_unix_ms": 1796989876728,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a264efa753-10ced-8cd8",
+        "launch_nonce": "d565e92dab0176619607bea9ed9cbc49",
+        "log_bytes": {
+          "stderr": {
+            "seen": 732,
+            "stored": 732
+          },
+          "stdout": {
+            "seen": 183,
+            "stored": 183
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "actual_terminal_status": "PASS",
+      "candidate_report_is_terminal_status": false,
+      "candidate_report_status": "PASS",
+      "job_id": "1a264efa753-10ced-8cd8",
+      "name": "read-qualification-v2",
+      "qualification_report": {
+        "bytes": 2684238,
+        "sha256": "e6a7291dcfca5eaf72904386ce28489b0fa612f5450ec4be93d5035a9d7b2330"
+      },
+      "qualification_scenarios_completed": 84,
+      "runtime_files": {
+        "child.json": {
+          "bytes": 117,
+          "sha256": "1d142c6dc4ecf885b530abc8be79487cfbcc952f0ac68ceaa8f5e68fe9c4dde8"
+        },
+        "exit.json": {
+          "bytes": 503,
+          "sha256": "df717cac1172fd1de169c76fe46abcfc6fd726a0202893de1abd2ada6035b852"
+        },
+        "exit.witness.json": {
+          "bytes": 208,
+          "sha256": "57e7f17901faa82d457867a599694970b5585eae090b3f76efe8e7997c5fdb00"
+        },
+        "launch.json": {
+          "bytes": 97,
+          "sha256": "21909a8633eb35d7edcac84ffa3e01cf52bf2fc82cf5964b06f0c7f15f6ed976"
+        },
+        "request.json": {
+          "bytes": 1815,
+          "sha256": "48cad92b9860174700d9f33734b7a9d8c0ff020f478d1002a748374f62444497"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "0a7ec71b1261920e9d0406aafbecc9720461499d9f4d90991c7b2ed530e01755"
+        },
+        "stderr.log": {
+          "bytes": 732,
+          "sha256": "54fe7e967925b8a9966c4c7af993fdbf56131a34138337659bb0894527fcf804"
+        },
+        "stdout.log": {
+          "bytes": 183,
+          "sha256": "f291a89fbafea0312041ade58dbde44d4cd492acf285c32f89e20cb6d5381902"
+        }
+      },
+      "unittest_methods_run": 4,
+      "unittest_seconds": 118.408
+    }
+  ],
+  "schema": "trnm.worker-journal-read-run-receipts.v1",
+  "stale_pass_substitution": false
+}
