@@ -139,6 +139,16 @@ undo a completed publication.
 
 ## Transfer and discovery budgets
 
+The explicit [BEP52 peer profiles](CELL_BEP52_PEER_V1.md) are separate from the
+TCQ/TCS transports below. Current source includes the V1 pinned peer, storage
+binding/peer V2, bounded iterative IPv4 DHT lookup and a complete-release V2
+owner. Storage V2 preserves original TCM1 chunk identities while using 16 KiB
+BEP52 leaves. The complete-release owner admits at most 16 GiB and 4,096 original
+chunks across the complete TCV1 model/environment union; its one cumulative
+reservation and final actual-byte readback span all members. These component
+limits do not establish large-model WAN service, independent custody or the
+ordinary Hepta loading and FinalUse path.
+
 TCQ1/TCS1 remain the default one-request-per-connection profile. Optional
 `--scheduling rarest-first-v1` uses TCI1/TIS1 inventory pages of at most 256
 positions. The 43-byte query binds the pinned TCM1, start and count. Replies

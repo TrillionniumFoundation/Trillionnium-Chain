@@ -14,9 +14,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "trillionnium/crates/trnm-pon-node/src/"
 SOURCES = {
     "ingress/history_import.rs": "79c092cfd3cddec2c72553619669df5e13208e69f4e6bbead016f4d3571cf884",
-    "ingress.rs": "b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f",
+    "ingress.rs": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
     "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
 }
+# The current ingress adds the optional native authentication route. Its
+# MAX_FRAME and the original ensure/validate_page dependencies are byte-identical
+# to the previously pinned source. Keep that extracted comparator independently
+# fixed as well as the complete current files; a later full-file repin must not
+# silently change the original validator being compared.
+EXTRACTED_SHA256 = "e6d9164795436f424b37b4c093a8f049f8e70b977237d5d2cc2341027d91dc63"
 REFERENCE = Path(__file__).with_name("rust_history_import_page_reference.rs")
 
 
@@ -40,9 +46,12 @@ def exact_source():
             raise ValueError("Missing unique original validation dependency")
         return matches[0]
 
-    return (once("ingress.rs", rb"^const MAX_FRAME: usize = [^\n]+;\n")
-            + once("lib.rs", rb"^pub\(crate\) fn ensure\(.*?^}\n")
-            + once("ingress/history_import.rs", rb"^fn validate_page\(.*?^}\n"))
+    extracted = (once("ingress.rs", rb"^const MAX_FRAME: usize = [^\n]+;\n")
+                 + once("lib.rs", rb"^pub\(crate\) fn ensure\(.*?^}\n")
+                 + once("ingress/history_import.rs", rb"^fn validate_page\(.*?^}\n"))
+    if sha256(extracted).hexdigest() != EXTRACTED_SHA256:
+        raise ValueError("Frozen history validator dependency bytes changed")
+    return extracted
 
 
 def original(directory, frames):

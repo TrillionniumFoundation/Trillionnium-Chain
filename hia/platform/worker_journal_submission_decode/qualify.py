@@ -18,6 +18,7 @@ import time
 import traceback
 
 from . import build, original
+from hia.platform.qualification_preflight import COMMAND, require_audit
 from hia.platform.worker_journal_log_encode import build as serializer_build
 from .authoring import generate_parser
 from .qualification.cases import cases, record
@@ -415,7 +416,10 @@ def verify_observer(directory,name,proof,*,capacity=False):
 
 def verify(directory):
     directory=Path(directory);proof=load(directory/"qualification.json")
-    require(proof["schema"]=="trnm.complete-submission-record-qualification.v1"
+    require_audit(directory,prefix="preflight.")
+    require(load(directory/"preflight.command.json")==load(directory/"preflight.receipt.json"),
+            "Retained audit preflight command and receipt differ")
+    require(proof["schema"]=="trnm.complete-submission-record-qualification.v2"
             and proof["status"]=="COMPLETE_ORIGINAL_DIRECT_SELFHOST_PASS"
             and proof["source_before"]==proof["source_after"]
             and proof["original_graph_freshly_built"] is True
@@ -492,8 +496,9 @@ def qualify(directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
     started=time.monotonic();phase="preflight"
     try:
-        stdout,stderr,_=original.run(directory,"preflight",["bash","scripts/project-preflight.sh"],cwd=ROOT)
-        require(not stderr and json.loads(stdout)["result"]=="PASS","Project preflight differs")
+        _,_,preflight=original.run(directory,"preflight",COMMAND,cwd=ROOT,timeout=30)
+        original.save(directory/"preflight.receipt.json",preflight)
+        require_audit(directory,prefix="preflight.")
         before=sources()
         for name,expected in before.items():
             src=ROOT/name;dst=directory/"source"/name;dst.parent.mkdir(parents=True,exist_ok=True)
@@ -526,7 +531,7 @@ def qualify(directory):
         phase="offline-readback-controls"
         controls=negative_controls(directory)
         after=sources();require(before==after,"SubmissionRecord qualification inputs changed")
-        proof={"schema":"trnm.complete-submission-record-qualification.v1",
+        proof={"schema":"trnm.complete-submission-record-qualification.v2",
                "status":"COMPLETE_ORIGINAL_DIRECT_SELFHOST_PASS",
                "source_before":before,"source_after":after,
                "libraries":{name:original.identity(path) for name,path in libraries.items()},

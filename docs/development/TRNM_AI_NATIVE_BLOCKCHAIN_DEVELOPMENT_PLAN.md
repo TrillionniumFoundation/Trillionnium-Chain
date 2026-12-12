@@ -18226,3 +18226,49 @@ all prior failures are recorded in
 The exact original Rust subtree and Cargo.lock remain unchanged. This increment
 does not retire any Rust package, admit the full native node, activate consensus,
 or assert that the hosted workflow or all project gates have passed.
+
+### 2026-12-12 system audit: current source bindings and Worker qualification
+
+The audit fixes its HIA comparison at `529f8ebfef49fd0c82df925dd3e78c06f0a2b95e`
+and keeps main, the newer P2P candidate and the separate retained-panel research
+candidate distinct. The migration register still records 552 components, no
+completed Node integration, 26 unretired original packages and nine open gates.
+No implementation count is converted into a whole-system completion percentage.
+
+The current authority/effect register now binds the reviewed optional classical
+ingress adapter. Its historical anchors, 44-file roster, seven routes and false
+qualification fields remain unchanged. The History page comparator retains the
+complete current source locks and adds a separate digest over its byte-identical
+original dependencies, so a future whole-file repin cannot silently change the
+reference being compared. The focused source controls passed; this does not
+claim a new complete native History campaign.
+
+The retained general-Worker CI observations distinguish two preparation errors:
+resolved Rust proxy paths invoked the toolchain manager, and five qualification
+callers used development-branch preflight on a detached checkout. The workflow
+now reuses the existing fixed real-toolchain selector before Worker preparation.
+The five callers use the existing read-only audit command with its 30-second
+bound and strict retained-output reader. Original command files remain present;
+their receipt aliases must agree during independent readback. Native comparisons,
+source closures, resource gates and qualification flags are not bypassed.
+The five qualification envelopes use fresh V2 namespaces for this stricter
+retained-evidence contract; historical V1 bundles and their source readers are
+not rewritten or requalified.
+
+The additive [tail confidence planner](../../formal/throughput-v1/TAIL_CONFIDENCE_V1.md)
+uses exact rational checks for the zero-failure fixed-IID binomial case and a
+preallocated family error budget. Its 13 focused controls passed locally and are
+also included in the existing throughput evidence workflow. Zero
+failures in 100 units give a one-sided 95% upper endpoint near 2.9513%; a 1%
+limit needs 299 units, or 477 per metric for six equally allocated metrics at
+the same family error. These are conditional calculations, not measured public
+throughput. Independence, frozen sampling, complete outcomes, native execution
+and physical resource observations remain separately required. All outputs keep
+`HOLD_NO_GO`; the 100,000-trial planning bound does not override the 4 MiB input
+budget. Existing descriptive percentiles and acceptance thresholds are unchanged.
+
+The BT V1 documentation now distinguishes its original API from the implemented
+bounded iterative discovery and complete V2 release owner. It does not import
+the separate candidate's pipeline or libtorrent observations. Full public
+runtime, independent useful learning, lifetime consensus/PQ composition,
+independently administered durable storage and retirement remain open.
