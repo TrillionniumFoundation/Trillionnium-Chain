@@ -1,0 +1,17 @@
+{
+  "schema": "trnm.owner-integration-recovery.v1",
+  "base_commit": "40402c9f023cc0c143d13b297503746c79f7c8e1",
+  "unpublished_interrupted_commit": "19dc8ffe7896466bc707d9d9b9de95c77ef95d0b",
+  "interrupted_commit_complete": false,
+  "volatile_pre_reset_receipts_reused_as_current_pass": false,
+  "ack_and_automatic_source_restored_from_frozen_archives": true,
+  "manual_and_task_lock_source_reconstructed_then_freshly_built": true,
+  "complete_original_suites_rerun_on_current_commit": false,
+  "whole_worker_native": false,
+  "retirement_accepted": false,
+  "production_activation": false,
+  "remote_parser_commit": "b2d862bd339bac2fe3526c912c9955d225fbfb2b",
+  "remote_parser_tree": "02218b0cd1ca7273094ed33df65708df732035ba",
+  "local_parser_tree_identical_to_remote": true,
+  "remote_parser_commit_metadata_differs": true
+}

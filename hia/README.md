@@ -1,5 +1,26 @@
 # HIA native implementation
 
+## Complete Worker owners and task lifetime, 2026-12-12
+
+Four complete operations now have native ownership: [Ack append](platform/worker_journal_ack_append/README.md),
+[private automatic submission](platform/worker_private_automatic_submission/README.md),
+[typed manual submission](platform/worker_private_manual_submission/README.md) and
+[task locking](platform/worker_task_lock/README.md). Typed manual input retains its
+full original UTF-8 domain and builds both templates before reading the clock.
+The three submission entry points share one singleton and statx cache. Task lock
+release explicitly unlocks before closing, including retained duplicate handles.
+
+Fresh post-recovery observations include 468 Ack C/C++ calls, 712 typed manual
+HIA value calls, 234 native submission cases, five mixed mutex waits and 38
+native task-lock filesystem/lifetime cases. Full original suites on the final
+commit remain separate required gates. See the [complete evidence and recovery
+boundary](qualification/worker-owner-integration-20261212/README.md).
+
+Inventory: 558 kernels, 186 foundations and 988 HIA sources. All 26 original Rust
+packages remain; no retirement is admitted and all nine global gates stay open.
+The existing 37 CI groups and 1200-second Worker budget are unchanged.
+
+
 ## Private manual transaction and automatic new-record values, 2026-12-12
 
 The [private manual owner](platform/worker_private_manual_append/README.md)

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_migration_inventory",
+    "hia.tests.test_component_partition",
+    "hia.tests.test_worker_suite"
+  ],
+  "cwd": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+  "exit_code": 0,
+  "seconds": 158.67767150199506,
+  "stderr": {
+    "bytes": 17460,
+    "sha256": "ad64186b7d6a21afade6899bd2f822f96c19f0094f79de7a48e5c710ce89e095"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 1200
+}

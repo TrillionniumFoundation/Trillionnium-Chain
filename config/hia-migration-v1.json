@@ -6318,6 +6318,16 @@
       "tests": [
         "hia/tests/test_worker_automatic_submission_record.py"
       ]
+    },
+    {
+      "id": "worker-agent/task-lock-path",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA raw Unix task path with original parent and UTF-8 filename fallback, full u64 decimal, private framing and atomic refusal. Filesystem lifetime and exact original/runtime qualification remain separate.",
+      "source": "hia/src/worker_agent/task_lock_path.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_task_lock.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -10035,6 +10045,110 @@
         "hia/platform/worker_private_manual_append/rust_reference.rs",
         "hia/platform/worker_private_manual_append/worker_private_manual_append.h",
         "hia/tests/test_worker_private_manual_append.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ack-append",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original append_ack composition: actual clock acquisition, genuine HIA full AckRecord serialization and the unchanged ordinary native journal append transaction. Exact scoped ELF imports, linked instruction readback and ordinary C/C++ consumers are qualified locally; final committed-source original comparison remains a separate gate. Explicit clock refusal does not qualify original panic/unwind equivalence, complete Worker integration, other targets or retirement.",
+      "sources": [
+        "hia/platform/worker_journal_ack_append/append_shared_emitter.hepta",
+        "hia/platform/worker_journal_ack_append/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_ack_append/authoring/generate_append_shared.py",
+        "hia/platform/worker_journal_ack_append/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ack_append/build.py",
+        "hia/platform/worker_journal_ack_append/contract.py",
+        "hia/platform/worker_journal_ack_append/observe.c",
+        "hia/platform/worker_journal_ack_append/original.py",
+        "hia/platform/worker_journal_ack_append/qualify.py",
+        "hia/platform/worker_journal_ack_append/rust_reference.rs",
+        "hia/platform/worker_journal_ack_append/worker_journal_ack_append.h",
+        "hia/tests/test_worker_journal_ack_append.py"
+      ]
+    },
+    {
+      "id": "platform/worker-private-automatic-submission",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original private automatic submission transaction: genuine HIA argument admission, full retained-record replay, commitment before actual clock, complete new-record construction and original durable append order. The single final image shares the existing manual singleton, immutable File image and statx cache. Full 64 MiB and unbounded-row semantics remain unchanged; whole Worker integration, allocator/panic/unwind equivalence, other targets and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_private_automatic_submission/emitter.hepta",
+        "hia/platform/worker_private_automatic_submission/policy.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_private_automatic_submission/authoring/generate_emitter.py",
+        "hia/platform/worker_private_automatic_submission/authoring/generate_policy.py",
+        "hia/platform/worker_private_automatic_submission/build.py",
+        "hia/platform/worker_private_automatic_submission/cases.py",
+        "hia/platform/worker_private_automatic_submission/concurrency.py",
+        "hia/platform/worker_private_automatic_submission/contract.py",
+        "hia/platform/worker_private_automatic_submission/observe.py",
+        "hia/platform/worker_private_automatic_submission/original.py",
+        "hia/platform/worker_private_automatic_submission/qualification/caller.c",
+        "hia/platform/worker_private_automatic_submission/qualification/caller_common.h",
+        "hia/platform/worker_private_automatic_submission/qualification/reuse_client.c",
+        "hia/platform/worker_private_automatic_submission/qualification/thread_client.c",
+        "hia/platform/worker_private_automatic_submission/qualify.py",
+        "hia/platform/worker_private_automatic_submission/rust_reference.rs",
+        "hia/platform/worker_private_automatic_submission/worker_private_automatic_submission.h",
+        "hia/tests/test_worker_private_automatic_submission.py"
+      ]
+    },
+    {
+      "id": "platform/worker-private-manual-submission",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete typed manual append_submission: arbitrary original UTF-8 values and both templates before actual clock, complete SubmissionRecord JSON with nonce Some(task_id), then raw manual append. All three entry points share one singleton and statx cache. Fresh native-only and both-backend value observations pass; exact original comparison, whole Worker entry, allocator/panic/poison/unwind equivalence, other targets and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_private_manual_submission/emitter.hepta",
+        "hia/platform/worker_private_manual_submission/prepare.hepta",
+        "hia/platform/worker_private_manual_submission/record.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_private_manual_submission/authoring/generate_emitter.py",
+        "hia/platform/worker_private_manual_submission/authoring/generate_values.py",
+        "hia/platform/worker_private_manual_submission/build.py",
+        "hia/platform/worker_private_manual_submission/cases.py",
+        "hia/platform/worker_private_manual_submission/concurrency.py",
+        "hia/platform/worker_private_manual_submission/contract.py",
+        "hia/platform/worker_private_manual_submission/observe.py",
+        "hia/platform/worker_private_manual_submission/original.py",
+        "hia/platform/worker_private_manual_submission/qualification/caller.c",
+        "hia/platform/worker_private_manual_submission/qualification/caller_common.h",
+        "hia/platform/worker_private_manual_submission/qualification/reuse_client.c",
+        "hia/platform/worker_private_manual_submission/qualification/thread_client.c",
+        "hia/platform/worker_private_manual_submission/qualify.py",
+        "hia/platform/worker_private_manual_submission/rust_reference.rs",
+        "hia/platform/worker_private_manual_submission/value_qualification.py",
+        "hia/platform/worker_private_manual_submission/worker_private_manual_submission.h",
+        "hia/tests/test_worker_private_manual_submission.py"
+      ]
+    },
+    {
+      "id": "platform/worker-task-lock",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete task path, nonblocking native flock and explicit unlock before File release, including retained duplicate-descriptor behavior. Genuine HIA preserves raw Unix parent, UTF-8 filename fallback and full u64 formatting. Fresh native-only observations pass; exact original/runtime qualification, whole Worker entry, other targets and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_task_lock/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+        "hia/platform/worker_task_lock/authoring/generate_path.py",
+        "hia/platform/worker_task_lock/build.py",
+        "hia/platform/worker_task_lock/cases.py",
+        "hia/platform/worker_task_lock/contract.py",
+        "hia/platform/worker_task_lock/observe.py",
+        "hia/platform/worker_task_lock/original.py",
+        "hia/platform/worker_task_lock/qualification/reuse_client.c",
+        "hia/platform/worker_task_lock/qualify.py",
+        "hia/platform/worker_task_lock/rust_reference.rs",
+        "hia/platform/worker_task_lock/value_qualification.py",
+        "hia/platform/worker_task_lock/worker_task_lock.h",
+        "hia/tests/test_worker_task_lock.py"
       ]
     }
   ],

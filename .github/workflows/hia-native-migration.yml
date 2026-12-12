@@ -1860,6 +1860,10 @@ jobs:
           HIA_WORKER_AUTOMATIC_RECORD_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-record
           HIA_WORKER_CLOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-clock
           TRNM_PRIVATE_MANUAL_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-append
+          TRNM_PRIVATE_AUTOMATIC_SUBMISSION_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-submission
+          HIA_WORKER_JOURNAL_ACK_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-append
+          TRNM_PRIVATE_MANUAL_SUBMISSION_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-submission
+          HIA_WORKER_TASK_LOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-task-lock
           TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append
           TRNM_JOURNAL_STRING_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-runs
           TRNM_JOURNAL_STRING_DECODE_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-decode-runs

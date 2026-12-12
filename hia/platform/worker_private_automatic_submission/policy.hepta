@@ -1,0 +1,284 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_private_automatic_policy_v1
+fn f0(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:usize = buffer.len(v2)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":96}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 dispatch(v0,v1,v2) bad()
+block dispatch(v7:readbuf,v8:mutbuf,v9:mutbuf)
+  v10:u64 = const() {"value":0}
+  v11:u64 = call(v9,v10) {"function":"pa_mread"}
+  v12:u64 = const() {"value":0}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 admit(v7) capacity_kind(v7,v8,v9,v11)
+block admit(v14:readbuf)
+  v15:usize = buffer.len(v14)
+  v16:u64 = int.cast(v15) {"mode":"wrap"}
+  v17:u64 = const() {"value":48}
+  v18:bool = compare.ge(v16,v17)
+  branch v18 empty_history(v14) bad()
+block empty_history(v19:readbuf)
+  v20:u64 = const() {"value":40}
+  v21:u64 = call(v19,v20) {"function":"pa_read"}
+  v22:u64 = const() {"value":0}
+  v23:bool = compare.eq(v21,v22)
+  branch v23 good() bad()
+block capacity_kind(v24:readbuf,v25:mutbuf,v26:mutbuf,v27:u64)
+  v28:u64 = const() {"value":1}
+  v29:bool = compare.eq(v27,v28)
+  branch v29 capacity(v26) diagnostic_kind(v24,v25,v27)
+block capacity(v30:mutbuf)
+  v31:u64 = const() {"value":40}
+  v32:u64 = call(v30,v31) {"function":"pa_mread"}
+  v33:u64 = const() {"value":67108864}
+  v34:bool = compare.le(v32,v33)
+  branch v34 good() large()
+block diagnostic_kind(v35:readbuf,v36:mutbuf,v37:u64)
+  v38:u64 = const() {"value":2}
+  v39:bool = compare.eq(v37,v38)
+  v40:usize = buffer.len(v36)
+  v41:u64 = int.cast(v40) {"mode":"wrap"}
+  v42:u64 = const() {"value":16}
+  v43:bool = compare.ge(v41,v42)
+  v44:bool = bool.and(v39,v43)
+  branch v44 diagnostic(v35,v36) bad()
+block diagnostic(v45:readbuf,v46:mutbuf)
+  v47:u64 = call(v45,v46) {"function":"pa_utf8_diagnostic"}
+  v48:u32 = int.cast(v47) {"mode":"wrap"}
+  ret(v48)
+block good()
+  v49:u32 = const() {"value":0}
+  ret(v49)
+block large()
+  v50:u32 = const() {"value":4}
+  ret(v50)
+block bad()
+  v51:u32 = const() {"value":100}
+  ret(v51)
+end
+fn pa_read(v0:readbuf,v1:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:u64)
+  v2:u64 = const() {"value":0}
+  v3:u64 = const() {"value":0}
+  jump loop(v0,v1,v2,v3)
+block loop(v4:readbuf,v5:u64,v6:u64,v7:u64)
+  v8:u64 = const() {"value":8}
+  v9:bool = compare.eq(v6,v8)
+  branch v9 done(v7) byte(v4,v5,v6,v7)
+block byte(v10:readbuf,v11:u64,v12:u64,v13:u64)
+  v14:u64 = int.add.wrap(v11,v12)
+  v15:usize = int.cast(v14) {"mode":"wrap"}
+  v16:u8 = buffer.load(v10,v15)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":8}
+  v19:u64 = int.mul.wrap(v12,v18)
+  v20:u64 = int.shl.checked(v17,v19)
+  v21:u64 = bit.or(v13,v20)
+  v22:u64 = const() {"value":1}
+  v23:u64 = int.add.wrap(v12,v22)
+  jump loop(v10,v11,v23,v21)
+block done(v24:u64)
+  ret(v24)
+end
+fn pa_mread(v0:mutbuf,v1:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:mutbuf,v1:u64)
+  v2:u64 = const() {"value":0}
+  v3:u64 = const() {"value":0}
+  jump loop(v0,v1,v2,v3)
+block loop(v4:mutbuf,v5:u64,v6:u64,v7:u64)
+  v8:u64 = const() {"value":8}
+  v9:bool = compare.eq(v6,v8)
+  branch v9 done(v7) byte(v4,v5,v6,v7)
+block byte(v10:mutbuf,v11:u64,v12:u64,v13:u64)
+  v14:u64 = int.add.wrap(v11,v12)
+  v15:usize = int.cast(v14) {"mode":"wrap"}
+  v16:u8 = buffer.load(v10,v15)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":8}
+  v19:u64 = int.mul.wrap(v12,v18)
+  v20:u64 = int.shl.checked(v17,v19)
+  v21:u64 = bit.or(v13,v20)
+  v22:u64 = const() {"value":1}
+  v23:u64 = int.add.wrap(v12,v22)
+  jump loop(v10,v11,v23,v21)
+block done(v24:u64)
+  ret(v24)
+end
+fn pa_write(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:mutbuf,v1:u64,v2:u64)
+  v3:u64 = const() {"value":0}
+  jump loop(v0,v1,v2,v3)
+block loop(v4:mutbuf,v5:u64,v6:u64,v7:u64)
+  v8:u64 = const() {"value":8}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 done() byte(v4,v5,v6,v7)
+block byte(v10:mutbuf,v11:u64,v12:u64,v13:u64)
+  v14:u64 = const() {"value":8}
+  v15:u64 = int.mul.wrap(v13,v14)
+  v16:u64 = int.shr.checked(v12,v15)
+  v17:u64 = int.add.wrap(v11,v13)
+  v18:u8 = int.cast(v16) {"mode":"wrap"}
+  v19:usize = int.cast(v17) {"mode":"wrap"}
+  _ = buffer.store(v10,v19,v18)
+  v20:u64 = const() {"value":1}
+  v21:u64 = int.add.wrap(v13,v20)
+  jump loop(v10,v11,v12,v21)
+block done()
+  v22:u64 = const() {"value":0}
+  ret(v22)
+end
+fn pa_utf8_diagnostic(v0:readbuf,v1:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf)
+  v2:usize = buffer.len(v0)
+  v3:u64 = int.cast(v2) {"mode":"wrap"}
+  v4:u64 = const() {"value":0}
+  v5:u64 = const() {"value":0}
+  v6:u64 = const() {"value":0}
+  v7:u64 = const() {"value":0}
+  v8:u64 = const() {"value":0}
+  v9:u64 = const() {"value":0}
+  jump loop(v0,v1,v3,v4,v5,v6,v7,v8,v9)
+block loop(v10:readbuf,v11:mutbuf,v12:u64,v13:u64,v14:u64,v15:u64,v16:u64,v17:u64,v18:u64)
+  v19:bool = compare.eq(v13,v12)
+  branch v19 end(v11,v14,v17) byte(v10,v11,v12,v13,v14,v15,v16,v17,v18)
+block byte(v20:readbuf,v21:mutbuf,v22:u64,v23:u64,v24:u64,v25:u64,v26:u64,v27:u64,v28:u64)
+  v29:usize = int.cast(v23) {"mode":"wrap"}
+  v30:u8 = buffer.load(v20,v29)
+  v31:u64 = int.cast(v30) {"mode":"wrap"}
+  v32:u64 = const() {"value":0}
+  v33:bool = compare.ne(v24,v32)
+  branch v33 continuation(v20,v21,v22,v23,v24,v25,v26,v27,v28,v31) lead(v20,v21,v22,v23,v31)
+block continuation(v34:readbuf,v35:mutbuf,v36:u64,v37:u64,v38:u64,v39:u64,v40:u64,v41:u64,v42:u64,v43:u64)
+  v44:bool = compare.ge(v43,v39)
+  v45:bool = compare.le(v43,v40)
+  v46:bool = bool.and(v44,v45)
+  branch v46 consume(v34,v35,v36,v37,v38,v41,v42) invalid(v35,v41,v42)
+block consume(v47:readbuf,v48:mutbuf,v49:u64,v50:u64,v51:u64,v52:u64,v53:u64)
+  v54:u64 = const() {"value":1}
+  v55:u64 = int.add.wrap(v50,v54)
+  v56:u64 = const() {"value":1}
+  v57:u64 = int.sub.wrap(v51,v56)
+  v58:u64 = const() {"value":128}
+  v59:u64 = const() {"value":191}
+  v60:u64 = const() {"value":1}
+  v61:u64 = int.add.wrap(v53,v60)
+  jump loop(v47,v48,v49,v55,v57,v58,v59,v52,v61)
+block lead(v62:readbuf,v63:mutbuf,v64:u64,v65:u64,v66:u64)
+  v67:u64 = const() {"value":128}
+  v68:bool = compare.lt(v66,v67)
+  branch v68 ascii(v62,v63,v64,v65) multiple(v62,v63,v64,v65,v66)
+block ascii(v69:readbuf,v70:mutbuf,v71:u64,v72:u64)
+  v73:u64 = const() {"value":1}
+  v74:u64 = int.add.wrap(v72,v73)
+  v75:u64 = const() {"value":0}
+  v76:u64 = const() {"value":0}
+  v77:u64 = const() {"value":0}
+  v78:u64 = const() {"value":0}
+  v79:u64 = const() {"value":0}
+  jump loop(v69,v70,v71,v74,v75,v76,v77,v78,v79)
+block multiple(v80:readbuf,v81:mutbuf,v82:u64,v83:u64,v84:u64)
+  v85:u64,v86:u64,v87:u64 = call(v84) {"function":"pa_utf8_lead"}
+  v88:u64 = const() {"value":4}
+  v89:bool = compare.lt(v85,v88)
+  v90:u64 = const() {"value":1}
+  branch v89 multibyte(v80,v81,v82,v83,v85,v86,v87) invalid(v81,v83,v90)
+block multibyte(v91:readbuf,v92:mutbuf,v93:u64,v94:u64,v95:u64,v96:u64,v97:u64)
+  v98:u64 = const() {"value":1}
+  v99:u64 = int.add.wrap(v94,v98)
+  v100:u64 = const() {"value":1}
+  jump loop(v91,v92,v93,v99,v95,v96,v97,v94,v100)
+block end(v101:mutbuf,v102:u64,v103:u64)
+  v104:u64 = const() {"value":0}
+  v105:bool = compare.eq(v102,v104)
+  v106:u64 = const() {"value":0}
+  branch v105 valid() invalid(v101,v103,v106)
+block invalid(v107:mutbuf,v108:u64,v109:u64)
+  v110:u64 = const() {"value":0}
+  v111:u64 = call(v107,v110,v108) {"function":"pa_write"}
+  v112:u64 = const() {"value":8}
+  v113:u64 = call(v107,v112,v109) {"function":"pa_write"}
+  v114:u64 = const() {"value":1}
+  ret(v114)
+block valid()
+  v115:u64 = const() {"value":0}
+  ret(v115)
+end
+fn pa_utf8_lead(value:u64) -> (u64,u64,u64) effects(read,trap) entry(entry)
+block entry(value:u64)
+  low:u64 = const() {"value":194}
+  high:u64 = const() {"value":223}
+  above:bool = compare.ge(value,low)
+  below:bool = compare.le(value,high)
+  valid:bool = bool.and(above,below)
+  branch valid two() e0(value)
+block e0(e0_value:u64)
+  e0_byte:u64 = const() {"value":224}
+  e0_equal:bool = compare.eq(e0_value,e0_byte)
+  branch e0_equal three_e0() ed(e0_value)
+block ed(ed_value:u64)
+  ed_byte:u64 = const() {"value":237}
+  ed_equal:bool = compare.eq(ed_value,ed_byte)
+  branch ed_equal three_ed() three(ed_value)
+block three(three_value:u64)
+  three_low:u64 = const() {"value":225}
+  three_high:u64 = const() {"value":239}
+  three_above:bool = compare.ge(three_value,three_low)
+  three_below:bool = compare.le(three_value,three_high)
+  three_valid:bool = bool.and(three_above,three_below)
+  branch three_valid three_other() f0(three_value)
+block f0(f0_value:u64)
+  f0_byte:u64 = const() {"value":240}
+  f0_equal:bool = compare.eq(f0_value,f0_byte)
+  branch f0_equal four_f0() f4(f0_value)
+block f4(f4_value:u64)
+  f4_byte:u64 = const() {"value":244}
+  f4_equal:bool = compare.eq(f4_value,f4_byte)
+  branch f4_equal four_f4() four(f4_value)
+block four(four_value:u64)
+  four_low:u64 = const() {"value":241}
+  four_high:u64 = const() {"value":243}
+  four_above:bool = compare.ge(four_value,four_low)
+  four_below:bool = compare.le(four_value,four_high)
+  four_valid:bool = bool.and(four_above,four_below)
+  branch four_valid four_other() invalid()
+block two()
+  two_need:u64 = const() {"value":1}
+  two_low:u64 = const() {"value":128}
+  two_high:u64 = const() {"value":191}
+  ret(two_need,two_low,two_high)
+block three_e0()
+  three_e0_need:u64 = const() {"value":2}
+  three_e0_low:u64 = const() {"value":160}
+  three_e0_high:u64 = const() {"value":191}
+  ret(three_e0_need,three_e0_low,three_e0_high)
+block three_ed()
+  three_ed_need:u64 = const() {"value":2}
+  three_ed_low:u64 = const() {"value":128}
+  three_ed_high:u64 = const() {"value":159}
+  ret(three_ed_need,three_ed_low,three_ed_high)
+block three_other()
+  three_other_need:u64 = const() {"value":2}
+  three_other_low:u64 = const() {"value":128}
+  three_other_high:u64 = const() {"value":191}
+  ret(three_other_need,three_other_low,three_other_high)
+block four_f0()
+  four_f0_need:u64 = const() {"value":3}
+  four_f0_low:u64 = const() {"value":144}
+  four_f0_high:u64 = const() {"value":191}
+  ret(four_f0_need,four_f0_low,four_f0_high)
+block four_f4()
+  four_f4_need:u64 = const() {"value":3}
+  four_f4_low:u64 = const() {"value":128}
+  four_f4_high:u64 = const() {"value":143}
+  ret(four_f4_need,four_f4_low,four_f4_high)
+block four_other()
+  four_other_need:u64 = const() {"value":3}
+  four_other_low:u64 = const() {"value":128}
+  four_other_high:u64 = const() {"value":191}
+  ret(four_other_need,four_other_low,four_other_high)
+block invalid()
+  invalid_need:u64 = const() {"value":4}
+  invalid_zero:u64 = const() {"value":0}
+  ret(invalid_need,invalid_zero,invalid_zero)
+end

@@ -740,6 +740,10 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_journal_replace", 5, "HIA_WORKER_JOURNAL_REPLACE_EVIDENCE", "worker-journal-replace"),
             ("test_worker_journal_lines_plan", 4, "HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE", "worker-journal-lines-plan"),
             ("test_worker_journal_ack_encode", 5, "HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE", "worker-journal-ack-encode"),
+            ("test_worker_journal_ack_append", 7, "HIA_WORKER_JOURNAL_ACK_APPEND_EVIDENCE", "worker-journal-ack-append"),
+            ("test_worker_private_automatic_submission", 8, "TRNM_PRIVATE_AUTOMATIC_SUBMISSION_EVIDENCE", "worker-private-automatic-submission"),
+            ("test_worker_private_manual_submission", 8, "TRNM_PRIVATE_MANUAL_SUBMISSION_EVIDENCE", "worker-private-manual-submission"),
+            ("test_worker_task_lock", 6, "HIA_WORKER_TASK_LOCK_EVIDENCE", "worker-task-lock"),
             ("test_worker_journal_log_encode", 6, "HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE", "worker-journal-log-encode"),
             ("test_worker_journal_string_runs", 4, "TRNM_JOURNAL_STRING_RUNS_EVIDENCE", "worker-journal-string-runs"),
             ("test_worker_journal_string_decode_runs", 4, "TRNM_JOURNAL_STRING_DECODE_RUNS_EVIDENCE", "worker-journal-string-decode-runs"),
@@ -1090,6 +1094,10 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_AUTOMATIC_RECORD_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-record\n'
             '          HIA_WORKER_CLOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-clock\n'
             '          TRNM_PRIVATE_MANUAL_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-append\n'
+            '          TRNM_PRIVATE_AUTOMATIC_SUBMISSION_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-submission\n'
+            '          HIA_WORKER_JOURNAL_ACK_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-append\n'
+            '          TRNM_PRIVATE_MANUAL_SUBMISSION_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-submission\n'
+            '          HIA_WORKER_TASK_LOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-task-lock\n'
             '          TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append\n'
             '          TRNM_JOURNAL_STRING_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-runs\n'
             '          TRNM_JOURNAL_STRING_DECODE_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-decode-runs\n'

@@ -1,0 +1,227 @@
+{
+  "source_restore_only": true,
+  "files": [
+    {
+      "path": "hia/platform/worker_journal_ack_append/README.md",
+      "sha256": "b7893319ada6948882859f5f192a49b21722764c1863cb8026e7071634ac2c83",
+      "size": 4636,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/adapter_linux_x64.S",
+      "sha256": "623c61ffc4686ac2939be2dd4ebd9e7b2ecde5e1e6758cbe4080dbb40e7773cd",
+      "size": 3652,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/append_shared_emitter.hepta",
+      "sha256": "387ef0fc2e274ff9fc3f9147df02594a06a9202e09d87d99fc008475331cc0ec",
+      "size": 153350,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/authoring/generate_append_shared.py",
+      "sha256": "242da00390dc87d802d8e86b5dcb16c5571ac4eb81b140fc6397e9ae61baa0d0",
+      "size": 14855,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/authoring/generate_emitter.py",
+      "sha256": "4c1302d76b81d420f0a47612d2f5d2c3fb9e6dd9a1afa1124f0d6a09004ed44e",
+      "size": 3982,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/build.py",
+      "sha256": "888cdc6df7073d3e206181be8deb1262914fd8f1eed14de6712093ef192154fa",
+      "size": 14026,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/contract.py",
+      "sha256": "011875a999f3124c5191c1633072d8c546741f0e6af19f7ccdcdc7bd8c3381c4",
+      "size": 326,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/emitter.hepta",
+      "sha256": "32bf431dc53cba6ff08047f752e74b944031b13a5c7d4a1c9c8316712aad664b",
+      "size": 52955,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/observe.c",
+      "sha256": "28300623133a8530cc48f317b1818bac95424a59125c9d71995d9d3134c36379",
+      "size": 3227,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/original.py",
+      "sha256": "e4b4da129fd2f2edbd53c3abd2f4cce4b72dda22d806ecabfc109394817c242b",
+      "size": 4628,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/owned.map",
+      "sha256": "61d82f3298ea472e05c2b83949241c8ef6b93506382a87a0ffac0bc76d728dd3",
+      "size": 62,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/qualify.py",
+      "sha256": "6ca9c35a09977f69638dde6c15e3b6de8bf02af6d237847d4929672859f7fdea",
+      "size": 9350,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/rust_reference.rs",
+      "sha256": "b3dc63b4bd61d286d14e84a802dfb3dd35a3e11d5ad1e1e3866628f5bf9e52ab",
+      "size": 3664,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append/worker_journal_ack_append.h",
+      "sha256": "09e7047af22732896e915c6abe3bd0a3569f2d6ed6dc689cd40eee7d2d92ce4a",
+      "size": 834,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/tests/test_worker_journal_ack_append.py",
+      "sha256": "088a011242a119f451c829bc052660e5ec2805312214ba16424325b9974d57b3",
+      "size": 8625,
+      "archive": "worker-ack-append-frozen-v4/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/README.md",
+      "sha256": "ba4e3fbb658be1fb1eca41be1737bdabada8fb5c873fa9015da915000b13a938",
+      "size": 7593,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/adapter_linux_x64.S",
+      "sha256": "e201f715ecfe37ba72e554bc6560c29d338759d037e2fbd57fdaaf3468c299b0",
+      "size": 14689,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/authoring/generate_emitter.py",
+      "sha256": "3fd2776faad642fec57b0d7380bab869f95b46ba941fbd812436903c374baa9b",
+      "size": 4773,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/authoring/generate_policy.py",
+      "sha256": "ffa62b5e77b76a66870651dc49089663667f77f7ebae0a8a9fc98d7eefc402ef",
+      "size": 7669,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/build.py",
+      "sha256": "15282c94b68ed0df25ad2dec2700ca466276116d5b5d595ac238f61a840fb926",
+      "size": 11288,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/cases.py",
+      "sha256": "2728df53f72c1c5acf32902e1885b9f9d0526c01f71c82c6200625210b5dfe8e",
+      "size": 9690,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/concurrency.py",
+      "sha256": "9114da10cdd5513dd460f24bc75d7275d0a9fd3fb69370b37f8fb8ef58db2001",
+      "size": 16875,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/contract.py",
+      "sha256": "6460767d46172e294d7bc1f61a83bc4fbdbdc86e6ea6c39e1dcd5715218f3ee8",
+      "size": 10707,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/dependency-pins.json",
+      "sha256": "4964b8a49e86d9c14339f84604d274def66d2736e022c03df24d83fdcf6435b9",
+      "size": 9761,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/emitter.hepta",
+      "sha256": "2840c320e84c2b0c873197cee39168c397125d996cc34ed66858a53d5f0e518a",
+      "size": 136773,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/observe.py",
+      "sha256": "499e5ae8fa2d2bace5c39a0231baa272325b41e73ed4f677194d3f2e60ce0222",
+      "size": 11777,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/original.py",
+      "sha256": "e20fb99aa62ea157df96f89f80b56efc55d8fef6975540db8ba7bcc8a0120dd9",
+      "size": 9373,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/owned.map",
+      "sha256": "59e62dc21acc126b39f7beef37f7382b7ff4f1f2abcaf4635f921ae955770501",
+      "size": 152,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/policy.hepta",
+      "sha256": "af5c0b6ab6d724ca9ed43398bfb70324cd2848f40ba99e8b258ab74646069368",
+      "size": 10699,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/qualification/caller.c",
+      "sha256": "3e13a854d45bae9e2ffa2f14bf1adee4de359951c333dda1a92df9b44bc99147",
+      "size": 7342,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/qualification/caller_common.h",
+      "sha256": "bdc50ee643df7ef1305eba9948cd774264256853554844d4e1bd6beea340dd3f",
+      "size": 5515,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/qualification/reuse_client.c",
+      "sha256": "8fef8deceb89e8a784309606b05b7bc0b8fc266e788ad173bf6979af6a804f1d",
+      "size": 5124,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/qualification/thread_client.c",
+      "sha256": "2a7fa0fd52aa01e56ab18acddf4b7417c53248568c04395565e2e50d839e089a",
+      "size": 2775,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/qualify.py",
+      "sha256": "ab68ae5262b238c0fe7772fb8290a3847add84222d394ea192a275d58524ea5e",
+      "size": 20797,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/rust_reference.rs",
+      "sha256": "86a5b109d605e21d617fcdd78d7d853880290da7fb3c65a553f9521bf05fcd8e",
+      "size": 4520,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/platform/worker_private_automatic_submission/worker_private_automatic_submission.h",
+      "sha256": "e617a8a4e98b3848bcaf0e3eca3cdd4e506c27d6ed232ea5ec459310885c8dd3",
+      "size": 2406,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    },
+    {
+      "path": "hia/tests/test_worker_private_automatic_submission.py",
+      "sha256": "3854104280d692580b7e23ed783da1807f9a507600666035a5c105c445d2c148",
+      "size": 6426,
+      "archive": "private-automatic-final-dependencies-v1/source.tar.gz"
+    }
+  ]
+}
