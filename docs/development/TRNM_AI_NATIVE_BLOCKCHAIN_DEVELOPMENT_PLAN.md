@@ -18302,3 +18302,41 @@ bounded iterative discovery and complete V2 release owner. It does not import
 the separate candidate's pipeline or libtorrent observations. Full public
 runtime, independent useful learning, lifetime consensus/PQ composition,
 independently administered durable storage and retirement remain open.
+
+
+## 2026-12-12 — 两个当前 Cargo 图的 Serde 依赖与来源绑定候选
+
+在 5486e16b 基础的独立候选中，以实际 Cargo 1.95.0 最小更新主工作区和 fuzz 两图：
+serde／serde_core／serde_derive 1.0.229 → 1.0.230，serde_json 1.0.149 → 1.0.157；
+同步 fuzz 的精确版本声明。两个锁各仅四个 registry 包的版本与 checksum 改变，
+其余包记录、依赖边、features、原 Rust 源、deny 策略与 ignore 空集合保持不变。
+
+提交前的两个实际 locked metadata、两图 fmt／全目标全 feature strict Clippy、
+四个既有正常 Rust 用例及原 cargo-deny 0.20.2 的四类检查均通过，
+绑定 RustSec 9af89d8dc6de67777f9d58b78106c8add835ea2b；每图三条 JSON 公告及
+三条 yanked 拒绝消除。原 CI 入口对未提交／稀疏源码的拒绝单独保留，底层检查
+通过不改写为固定提交 CI 通过。工具、源输入、原失败与原始输出分别保留。
+固定提交的完整源门与原 CI 包装器须在审阅、提交后独立核对；这些提交前观察
+不替代全量 HIA／PQ／原生资格。
+
+四份 current-source 映射及其上层读取器／发布 corpus 绑定已审阅的新锁。
+root／joint 两份映射另修复 5486 内已存在、但仍指向 main 旧字节的 Node manifest
+当前 pin：差异仅为空的 hia-classical-auth-native feature 及其注释两行；默认
+feature 仍为空，依赖和既有 feature 边不变。这是已存在源的绑定修复，不是本轮
+新增 Cargo 代码，也不为这个 HIA feature 授予原生或生产资格。旧快照重建明确
+保留旧 manifest／lock 身份；当前锁的源码拒绝变体使用独立固定的新摘要。
+历史原始锁、原始解析器参考、签名域、持久业务 schema、源清单 roster、所有
+false／null 与 HOLD 资格不变；增加紧邻前一锁快照的拒绝控制。另显式补齐
+5486／PR1096 已审阅的五项 authority／BEP52／模型存储文档当前 blob，以及本
+计划继承的旧 corpus 索引。五份实际文件仍与 5486 逐字相同；这是继承索引
+修复，不是额外修改这些源文件。旧 HIA original
+对照若读取当前 Cargo.lock，仍会因其旧 pin 拒绝，必须显式分离历史参考或重新
+资格，不能批量重写其旧版本并把旧 PASS 继承为新解析器等价证明。本增量不
+关闭这项跨图资格边界，也不改变九项全项目门或授予部署／共识／模型有效性资格。
+本文件继续是唯一开发计划。
+
+
+
+### 2026-12-12 current dependency graph: selected proof descriptor readback
+
+The original proof-profile binding module retained one failure and one error because its exact-profile positive control and candidate workflow still named the preceding descriptor. This descriptor commits to the reviewed mapping contract and selected source pins. The current pin is 0a14e49ae0e35d280c4c1909e2995a80462cee63770339e3ec63cffe24e12aa2; the SDK, guest image, proof parameters and profile ID are unchanged. The historical ee72d9913bb7f32ab824f83c005b87779795e4ce451d00068b88b8154db9fac8 identity remains retained and is added to the existing wrong-current-descriptor refusal controls. The workflow still requires exactly one current pin. This source/profile binding maintenance grants no security or activation: the selected upstream-revoked profile remains HOLD, current proof use remains ineligible, all qualification flags and unknown lifetime terms remain unchanged, and the original failed observation remains retained separately.

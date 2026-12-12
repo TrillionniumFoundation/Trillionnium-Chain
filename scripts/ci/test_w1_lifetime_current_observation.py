@@ -85,7 +85,7 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         lock = next(row for row in self.contract['sources'] if row['path'] == 'trillionnium/Cargo.lock')
         self.assertEqual(lock['bytes'], 42397)
         self.assertEqual(lock['historical_sha256'], '05cce83ab22c3085ff18ba8107b28bed70349fa56176784eab033897c282216c')
-        self.assertEqual(lock['current_sha256'], '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
+        self.assertEqual(lock['current_sha256'], '3de92e6457a227f016af38f6141873c8da314477a74df9c99945e40a5cebc949')
         self.assertEqual(self.contract['sources'][7]['current_sha256'],
                          '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
         self.assertEqual(self.contract['sources'][7]['historical_sha256'],

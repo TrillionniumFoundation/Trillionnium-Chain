@@ -26,7 +26,7 @@ DEFAULT_MANIFEST = "config/pon/pq-root-dependency-register-v3.json"
 REVIEW_BASE = '5c04c60e463462d9df8884786e0d5bb32af08a64'
 MAX_BYTES = 1024 * 1024
 # Frozen after review of all declared files. No runtime regeneration is allowed.
-REVIEWED_SOURCE_SNAPSHOT_SHA256 = '493fce2ade11a1b64d420e3b557726d47012e417df8a1cea1a61b918fb98922b'
+REVIEWED_SOURCE_SNAPSHOT_SHA256 = 'f5486f1c9a7a0517e102b5dcce8a174a702ef0d3368a1bc29c34371b73bada4e'
 
 PY = "formal/pon-nakamoto-v1/"
 POLICY = PY + "pq_root_recovery_policy_v1.py"

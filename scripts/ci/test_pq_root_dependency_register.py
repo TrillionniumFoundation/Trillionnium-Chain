@@ -67,6 +67,8 @@ PRE_WORKER_WORKSPACE_MANIFEST_SHA256 = (
 
 # Exact preceding 975af9eb values; preserve its 45-input canonical identity.
 PREVIOUS_CURRENT_SOURCE_PINS = {
+    "trillionnium/crates/trnm-pon-node/Cargo.toml":
+        "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
     "trillionnium/Cargo.lock":
         "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml":
@@ -542,7 +544,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "493fce2ade11a1b64d420e3b557726d47012e417df8a1cea1a61b918fb98922b")
+                         "f5486f1c9a7a0517e102b5dcce8a174a702ef0d3368a1bc29c34371b73bada4e")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -577,8 +579,25 @@ class ReviewedSourceTests(ContractCase):
         self.write()
         self.inspect_refuses("review_base_revision")
 
+    def test_pre_dependency_update_snapshot_keeps_its_identity_but_is_refused(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+        )
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+        )
+        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+                         "493fce2ade11a1b64d420e3b557726d47012e417df8a1cea1a61b918fb98922b")
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
     def test_preceding_lock_snapshot_keeps_its_identity_but_is_refused(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+        )
         previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
             "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
         )
@@ -643,7 +662,7 @@ class ReviewedSourceTests(ContractCase):
         # The historical lock is pinned separately above; this mutation uses
         # the actual current lock, including the unrelated optional Worker entry.
         self.assertEqual(previous_sha256,
-                         "d716c109fb63c40eba1463ab535e1a7cffdb76f143fab6029d3dd1dc6905602f")
+                         "f155bbb247e2d8f05cdd17db1bcd9eaf2f0a0ceebe4ddfccbf248b5adccd21c9")
         self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
         self.data["source_files_sha256"][relative] = previous_sha256
         self.write()
