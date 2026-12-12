@@ -1,6 +1,7 @@
 """Fail-closed tests for the native compiler bootstrap admissions."""
 from __future__ import annotations
 
+import ast
 from collections import Counter
 import hashlib
 import json
@@ -93,7 +94,8 @@ COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4e
 BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_compiler.sh"
 POOL_BOOTSTRAP_HELPER = "scripts/ci/bootstrap_native_hia_pool_compiler.sh"
 ORIGINAL_RUST_INSTALL_HELPER = "scripts/ci/install_original_linux_rust_1_95.sh"
-ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node', 'native-components-general-worker'}
+ORIGINAL_RUST_INSTALL_JOBS = {'native-node-commitment', 'native-peer-lease-store', 'native-node-pool-original-m05', 'native-node-pool-original-node'}
+ORIGINAL_RUST_SELECT_JOBS = {"native-components-general-worker"}
 BOOTSTRAP = re.compile(
     r"(?ms)^ {10}python3(?: -B)? - \"\$RUNNER_TEMP/hia-bootstrap/bootstrap\.json\" \"\$GITHUB_ENV\" <<'PY'\n(?P<body>.*?)^ {10}PY$"
 )
@@ -285,25 +287,153 @@ class BootstrapGuards(unittest.TestCase):
             self.assertEqual(self.workflow_text.count(helper), len(jobs))
             subprocess.run(["bash", "-n", str(ROOT / helper)], check=True, timeout=8)
 
-        install_step = ("      - name: Install the explicitly selected original Rust compiler\n"
-                        f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
-        installed = Counter()
-        for i, header in enumerate(headers):
-            end = headers[i + 1].start() if i + 1 < len(headers) else len(self.workflow_text)
-            installed[header.group("job")] += self.workflow_text[header.end():end].count(install_step)
-        self.assertEqual(+installed, Counter(ORIGINAL_RUST_INSTALL_JOBS))
-        self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_INSTALL_HELPER), len(ORIGINAL_RUST_INSTALL_JOBS))
+        for title, expected in (
+            ("Install the explicitly selected original Rust compiler", ORIGINAL_RUST_INSTALL_JOBS),
+            ("Select the exact original Rust compiler binaries", ORIGINAL_RUST_SELECT_JOBS),
+        ):
+            install_step = (f"      - name: {title}\n"
+                            f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
+            installed = Counter()
+            for i, header in enumerate(headers):
+                end = headers[i + 1].start() if i + 1 < len(headers) else len(self.workflow_text)
+                installed[header.group("job")] += self.workflow_text[header.end():end].count(install_step)
+            self.assertEqual(+installed, Counter(expected))
+        self.assertEqual(self.workflow_text.count(ORIGINAL_RUST_INSTALL_HELPER),
+                         len(ORIGINAL_RUST_INSTALL_JOBS | ORIGINAL_RUST_SELECT_JOBS))
         subprocess.run(["bash", "-n", str(ROOT / ORIGINAL_RUST_INSTALL_HELPER)], check=True, timeout=8)
+
+    def test_worker_qualification_preflights_explicitly_use_read_only_audit(self):
+        # These artifact builders run on the exact detached CI checkout. Their
+        # audit admission must not request a development branch or alter the
+        # separate dev/staged/push gates tested by test_project_boundary.py.
+        sources = [f"hia/platform/worker_journal_{name}/qualify.py" for name in
+                   ("ack_decode", "ack_encode", "ingress_decode", "log_encode", "submission_decode")]
+        sources.append("hia/platform/worker_journal_ack_lookup/build.py")
+        for name in sources:
+            with self.subTest(source=name):
+                calls = []
+                for node in ast.walk(ast.parse((ROOT / name).read_text(encoding="utf-8"))):
+                    if not isinstance(node, ast.Call):
+                        continue
+                    for argument in node.args:
+                        if (isinstance(argument, ast.List) and len(argument.elts) >= 2
+                                and all(isinstance(item, ast.Constant) for item in argument.elts[:2])
+                                and [item.value for item in argument.elts[:2]] ==
+                                ["bash", "scripts/project-preflight.sh"]):
+                            calls.append(ast.literal_eval(argument))
+                self.assertEqual(calls, [["bash", "scripts/project-preflight.sh", "--audit"]])
+
+    def _assert_worker_original_rust_selection(self, text):
+        body = self._workflow_jobs(text)["native-components-general-worker"]
+        title = "      - name: Select the exact original Rust compiler binaries\n"
+        self.assertEqual(body.count(title), 1)
+        start = body.index(title)
+        end = body.index("      - name:", start + len(title))
+        step = body[start:end]
+        self.assertEqual(step, title + f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
+        self.assertLess(body.index("run: source " + BOOTSTRAP_HELPER), start)
+        for original in (
+            "run: source " + ORIGINAL_RUST_PREP,
+            "run: bash " + LOCKED_RUST_FETCH,
+            "qualify.py --require-rust-oracle --shard general-worker",
+            "run: bash scripts/ci/qualify_original_worker_display_cli.sh",
+        ):
+            self.assertLess(end, body.index(original))
+        return body, step
+
+    def test_worker_requires_exact_rust_selection_before_original_oracles(self):
+        body, step = self._assert_worker_original_rust_selection(self.workflow_text)
+        without = body.replace(step, "", 1)
+        late_marker = "      - name: Verify candidate sources remained unchanged\n"
+        for label, changed in (
+            ("missing", without),
+            ("late", without.replace(late_marker, step + late_marker, 1)),
+            ("optional", body.replace(step, step.replace("        run:", "        if: false\n        run:"), 1)),
+            ("shim-selection", body.replace(step, step.replace(ORIGINAL_RUST_INSTALL_HELPER,
+                                                               "scripts/ci/build_original_rust_component_policies.sh"), 1)),
+        ):
+            with self.subTest(change=label), self.assertRaises(AssertionError):
+                self._assert_worker_original_rust_selection(self.workflow_text.replace(body, changed, 1))
+
+    def test_exact_rust_helper_selects_real_binaries_before_rustup_shims(self):
+        # Fixture executables exercise the actual shell helper's PATH and
+        # failure control flow. They do not claim Rust compilation evidence.
+        with tempfile.TemporaryDirectory(prefix="exact original Rust selection ") as tmp:
+            root = Path(tmp)
+            shims, actual = root / "rustup shims", root / "toolchain binaries"
+            shims.mkdir()
+            actual.mkdir()
+            capture = root / "calls.jsonl"
+            rustup = shims / "rustup"
+            rustup.write_text(
+                f"#!{sys.executable}\n"
+                "import json, os, pathlib, sys\n"
+                "name=pathlib.Path(sys.argv[0]).name\n"
+                "with open(os.environ['CALL_CAPTURE'],'a') as stream: stream.write(json.dumps(['shim',name,*sys.argv[1:]])+'\\n')\n"
+                "if name != 'rustup': raise SystemExit(91)\n"
+                "if sys.argv[1:3] == ['toolchain','install']:\n"
+                " raise SystemExit(23 if os.environ.get('FAIL_INSTALL') == '1' else 0)\n"
+                "if sys.argv[1:3] != ['which','--toolchain']: raise SystemExit(92)\n"
+                "print(str(pathlib.Path(os.environ['EXACT_RUST_DIR']) / sys.argv[-1]))\n"
+            )
+            rustup.chmod(0o700)
+            for name in ("rustc", "cargo"):
+                (shims / name).symlink_to("rustup")
+                binary = actual / name
+                binary.write_text(
+                    f"#!{sys.executable}\n"
+                    "import json, os, pathlib, sys\n"
+                    "with open(os.environ['CALL_CAPTURE'],'a') as stream:\n"
+                    " stream.write(json.dumps(['actual',pathlib.Path(sys.argv[0]).name,*sys.argv[1:]])+'\\n')\n"
+                )
+                binary.chmod(0o700)
+            toolchain = "1.95.0-x86_64-unknown-linux-gnu"
+            for fail in (False, True):
+                with self.subTest(install_failure=fail):
+                    capture.write_text("")
+                    env_file, path_file = root / "github.env", root / "github.path"
+                    env_file.write_text("prior=kept\n")
+                    path_file.write_text("/prior/path\n")
+                    report = ("import json,os,pathlib,shutil; "
+                              "print(json.dumps({'rustc':str(pathlib.Path(shutil.which('rustc')).resolve()),"
+                              "'cargo':str(pathlib.Path(shutil.which('cargo')).resolve()),"
+                              "'toolchain':os.environ['RUSTUP_TOOLCHAIN']}))")
+                    result = subprocess.run(
+                        ["/bin/bash", "-c", 'source "$1"; "$2" -c "$3"', "helper",
+                         str(ROOT / ORIGINAL_RUST_INSTALL_HELPER), sys.executable, report],
+                        cwd=ROOT, capture_output=True, text=True, timeout=8,
+                        env={**os.environ, "PATH": str(shims) + ":/usr/bin:/bin",
+                             "GITHUB_ENV": str(env_file), "GITHUB_PATH": str(path_file),
+                             "RUSTUP_TOOLCHAIN": "unselected-fixture-toolchain",
+                             "CALL_CAPTURE": str(capture), "EXACT_RUST_DIR": str(actual),
+                             "FAIL_INSTALL": "1" if fail else "0"})
+                    expected = [["shim", "rustup", "toolchain", "install", toolchain, "--profile", "minimal"]]
+                    if not fail:
+                        expected += [["shim", "rustup", "which", "--toolchain", toolchain, name]
+                                     for name in ("rustc", "cargo")]
+                        expected += [["actual", name, "-Vv"] for name in ("rustc", "cargo")]
+                    self.assertEqual([json.loads(line) for line in capture.read_text().splitlines()], expected)
+                    self.assertEqual(result.returncode, 23 if fail else 0, result.stderr)
+                    if fail:
+                        self.assertEqual(result.stdout, "")
+                    else:
+                        self.assertEqual(json.loads(result.stdout), {
+                            "rustc": str(actual / "rustc"), "cargo": str(actual / "cargo"), "toolchain": toolchain})
+                    self.assertEqual(env_file.read_text(), "prior=kept\n" +
+                                     ("" if fail else f"RUSTUP_TOOLCHAIN={toolchain}\n"))
+                    self.assertEqual(path_file.read_text(), "/prior/path\n" +
+                                     ("" if fail else str(actual) + "\n"))
 
 
     def _assert_worker_original_toolchain(self, text):
         body = self._workflow_jobs(text)["native-components-general-worker"]
-        step = ("      - name: Install the explicitly selected original Rust compiler\n"
+        step = ("      - name: Select the exact original Rust compiler binaries\n"
                 f"        run: source {ORIGINAL_RUST_INSTALL_HELPER}\n")
         self.assertEqual(body.count(step), 1)
         self.assertNotIn("continue-on-error:", body)
         self.assertLess(body.index("run: source " + SOURCE_BIND_HELPER), body.index(step))
-        for successor in (BOOTSTRAP_HELPER, ORIGINAL_RUST_PREP, LOCKED_RUST_FETCH,
+        self.assertLess(body.index("run: source " + BOOTSTRAP_HELPER), body.index(step))
+        for successor in (ORIGINAL_RUST_PREP, LOCKED_RUST_FETCH,
                           "qualify.py --require-rust-oracle --shard general-worker"):
             self.assertLess(body.index(step), body.index(successor))
         return body, step
@@ -323,6 +453,7 @@ class BootstrapGuards(unittest.TestCase):
             with self.subTest(change_sha256=hashlib.sha256(changed.encode()).hexdigest()), \
                     self.assertRaises(AssertionError):
                 self._assert_worker_original_toolchain(self.workflow_text.replace(body, changed, 1))
+
 
     def _assert_relay_locked_fetch(self, text):
         body = self._workflow_jobs(text)["native-components-crypto-types"]

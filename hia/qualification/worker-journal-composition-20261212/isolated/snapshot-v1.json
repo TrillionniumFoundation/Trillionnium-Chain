@@ -1,0 +1,976 @@
+{
+  "build": {
+    "artifact": {
+      "bytes": 822984,
+      "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+    },
+    "digest_object": {
+      "bytes": 78672,
+      "sha256": "ffbc126f5f4bf8e52b05ea4d7226bca0204055716d6d45f64254939fbdcad9c8"
+    },
+    "genuine_hia_digest_and_record_business_code": true,
+    "owner_object": {
+      "bytes": 59080,
+      "sha256": "5629e0a93d62dd5af03d8eed527a0b443007fdb43dc7dc0031430b63601fc56f"
+    },
+    "reviewed_isa_ownership_and_abi_boundary": true,
+    "runtime_host_business_proxy": false,
+    "same_raw_owner_held_through_decode_and_hash": true,
+    "status": "PASS"
+  },
+  "candidate_source_inputs": {
+    "hia/platform/worker_journal_ingress_snapshot/README.md": {
+      "bytes": 7060,
+      "sha256": "750c2fd793f68d40626fed36109e30f4a680a626fcd1ff5d885015db39c6b88d"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/adapter_linux_x64.S": {
+      "bytes": 12560,
+      "sha256": "d568f63fc98a70d053c7a2299e565e8244d3bdfc83aa4e76f85de41868dcd9ea"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/authoring/compose_adapter.py": {
+      "bytes": 4083,
+      "sha256": "8f8ed63f73aef1313a8da147f5a61154cba1f79e481a9b4f788866e985d86c0f"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/authoring/generate_emitter.py": {
+      "bytes": 6844,
+      "sha256": "9039f1e5af5e0335f85c8f7e72ce25a7c58de8295fb4a6039fe4028471693b0a"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/build.py": {
+      "bytes": 10267,
+      "sha256": "97b4f3e9b74587de794a077ef731725e770a84d2ef45025a3d947a28f5ce151f"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/caller.c": {
+      "bytes": 5167,
+      "sha256": "1c6bc09ca57cb62912556fdef3c8e3dcef4c246cdd5a1fbf3972d689c7f8c5b4"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/contract.py": {
+      "bytes": 826,
+      "sha256": "d58f1e1a4cfff98431158f40e6f7f4ac62ada3f1e5fd172e24382fe9810caffb"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/emitter.hepta": {
+      "bytes": 114454,
+      "sha256": "513fcae8dbe579ef69ba28012d15356ac7cb4380cee511c37fd837fb2abc4833"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/native.py": {
+      "bytes": 11729,
+      "sha256": "b7896b5aa90445e8b7ce906cbb0beeb670a6e9d77d3c19dc4738c8872a9e6dfd"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/original.py": {
+      "bytes": 8539,
+      "sha256": "8f4e6ead0100f077d0684839e58c0c5819804324890e6e8f339a0f696414761e"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/owned.map": {
+      "bytes": 338,
+      "sha256": "fd4c1d98e192327f65efbcea7cd9c537ef2d55fcd6abc6f043750f64e1e72429"
+    },
+    "hia/platform/worker_journal_ingress_snapshot/worker_journal_ingress_snapshot.h": {
+      "bytes": 2045,
+      "sha256": "cb86704779903dbb5ddcaa8f81bb572101bcca32427bd6ef795ff78777469356"
+    },
+    "hia/tests/test_worker_journal_ingress_snapshot.py": {
+      "bytes": 17195,
+      "sha256": "b52280bbec68b7dcbbf4b0d32dfb192901eafc1b3e15277bcbdc796f77d64475"
+    }
+  },
+  "case_count": 97,
+  "consumers": [
+    {
+      "compile_argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/caller.c",
+        "-x",
+        "none",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native/owner.so",
+        "-Wl,-rpath,/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/consumers/c11-O0/consumer"
+      ],
+      "compiler": {
+        "bytes": 1305304,
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+      },
+      "complete_records": 2,
+      "executable": {
+        "bytes": 21584,
+        "sha256": "a36c759ad7af51a379472aa90a64d0a8d8ccc74915b2eeaf9a1511eaf0991f50"
+      },
+      "expected_original_payload": {
+        "bytes": 608,
+        "sha256": "90dc22e2124d1c32d92b7eb69cb0de547792c6c07723efeb99dce676734b7ecb"
+      },
+      "language": "c11",
+      "optimization": "O0",
+      "ordinary_public_calls": 10,
+      "product": {
+        "bytes": 822984,
+        "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+      },
+      "source": {
+        "bytes": 5167,
+        "sha256": "1c6bc09ca57cb62912556fdef3c8e3dcef4c246cdd5a1fbf3972d689c7f8c5b4"
+      },
+      "status": "PASS"
+    },
+    {
+      "compile_argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/caller.c",
+        "-x",
+        "none",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native/owner.so",
+        "-Wl,-rpath,/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/consumers/c11-O2/consumer"
+      ],
+      "compiler": {
+        "bytes": 1305304,
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+      },
+      "complete_records": 2,
+      "executable": {
+        "bytes": 17344,
+        "sha256": "2e6d62681e64acf9b75757c5ceec55f0055e6f428abf49a01279ded73836c002"
+      },
+      "expected_original_payload": {
+        "bytes": 608,
+        "sha256": "90dc22e2124d1c32d92b7eb69cb0de547792c6c07723efeb99dce676734b7ecb"
+      },
+      "language": "c11",
+      "optimization": "O2",
+      "ordinary_public_calls": 10,
+      "product": {
+        "bytes": 822984,
+        "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+      },
+      "source": {
+        "bytes": 5167,
+        "sha256": "1c6bc09ca57cb62912556fdef3c8e3dcef4c246cdd5a1fbf3972d689c7f8c5b4"
+      },
+      "status": "PASS"
+    },
+    {
+      "compile_argv": [
+        "/usr/bin/x86_64-linux-gnu-g++-15",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/caller.c",
+        "-x",
+        "none",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native/owner.so",
+        "-Wl,-rpath,/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/consumers/cpp17-O0/consumer"
+      ],
+      "compiler": {
+        "bytes": 1305304,
+        "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+        "sha256": "e6718f7e0c7d057c3ff77b550c603da9bc4030e3ede3c053705acce1293dbe4d"
+      },
+      "complete_records": 2,
+      "executable": {
+        "bytes": 21624,
+        "sha256": "384485fa74fb05ffa2b95326011165dd4845ed115f5b5bef42279adc7dcdda2c"
+      },
+      "expected_original_payload": {
+        "bytes": 608,
+        "sha256": "90dc22e2124d1c32d92b7eb69cb0de547792c6c07723efeb99dce676734b7ecb"
+      },
+      "language": "cpp17",
+      "optimization": "O0",
+      "ordinary_public_calls": 10,
+      "product": {
+        "bytes": 822984,
+        "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+      },
+      "source": {
+        "bytes": 5167,
+        "sha256": "1c6bc09ca57cb62912556fdef3c8e3dcef4c246cdd5a1fbf3972d689c7f8c5b4"
+      },
+      "status": "PASS"
+    },
+    {
+      "compile_argv": [
+        "/usr/bin/x86_64-linux-gnu-g++-15",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/caller.c",
+        "-x",
+        "none",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native/owner.so",
+        "-Wl,-rpath,/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/native",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/consumers/cpp17-O2/consumer"
+      ],
+      "compiler": {
+        "bytes": 1305304,
+        "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+        "sha256": "e6718f7e0c7d057c3ff77b550c603da9bc4030e3ede3c053705acce1293dbe4d"
+      },
+      "complete_records": 2,
+      "executable": {
+        "bytes": 17352,
+        "sha256": "8f1528fa874ee313014b6bd4f8a8bd21aaf350e9760e82beb3fe0ae5151a1cdb"
+      },
+      "expected_original_payload": {
+        "bytes": 608,
+        "sha256": "90dc22e2124d1c32d92b7eb69cb0de547792c6c07723efeb99dce676734b7ecb"
+      },
+      "language": "cpp17",
+      "optimization": "O2",
+      "ordinary_public_calls": 10,
+      "product": {
+        "bytes": 822984,
+        "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+      },
+      "source": {
+        "bytes": 5167,
+        "sha256": "1c6bc09ca57cb62912556fdef3c8e3dcef4c246cdd5a1fbf3972d689c7f8c5b4"
+      },
+      "status": "PASS"
+    }
+  ],
+  "full_domain": {
+    "full-ingress-exact64mib-100000-records": {
+      "native": {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/native.py"
+        ],
+        "binary": {
+          "bytes": 822984,
+          "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+        },
+        "exit_code": 0,
+        "seconds": 41.297187306918204,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 875,
+          "sha256": "de6571b0a97f8cc529ab387db09d3a43b30367918e60a4e7403608c1e406424a"
+        },
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "observation": {
+        "digest_hex": "de4f747efd9866f845d67ec03c824607c66321e99afd0b1a9914039bc1a17459",
+        "error_sha256": "a86ae948fe726827a125515b786e47059bd5c256eeeb72852b62e61b477af3c7",
+        "metadata": [
+          13845343855987287,
+          94009022,
+          2,
+          100000,
+          67108864,
+          100000,
+          160,
+          40,
+          4000160,
+          256,
+          67108864,
+          100000,
+          1,
+          276611072,
+          1025,
+          67108864,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinary_public_calls": 100006,
+        "owner_published": true,
+        "packing": {
+          "all_fields_and_owned_suffixes_equal": true,
+          "bytes": 62608880,
+          "calls": 2,
+          "direct_borrow_of_actual_snapshot": true,
+          "record_count": 100000,
+          "sha256": "db763c77b8917918dc5f1ed2e4ac8d2d6fff955b783251735d89cd0f1cf1a5a3"
+        },
+        "readonly": {
+          "complete_allocation_in_mapping": true,
+          "permissions": "r--p"
+        },
+        "record_calls": 100000,
+        "schema": "trnm.worker-journal-ingress-snapshot-observation.v1",
+        "status": 0,
+        "view_sha256": "5840ed11f39d7c8dceab1a4737b436575feeadef6682dae77db4ecd262fd23ea"
+      },
+      "stages": [
+        {
+          "seconds": 2.763001248240471e-05,
+          "stage": "start"
+        },
+        {
+          "seconds": 40.05479396507144,
+          "stage": "native-read-returned"
+        },
+        {
+          "seconds": 40.142577186226845,
+          "stage": "complete-view-validated"
+        },
+        {
+          "seconds": 40.33036088803783,
+          "stage": "all-public-records-observed"
+        },
+        {
+          "seconds": 40.580316082108766,
+          "stage": "native-pack-measured"
+        },
+        {
+          "seconds": 41.01743275905028,
+          "stage": "native-pack-emitted"
+        },
+        {
+          "seconds": 41.24045732617378,
+          "stage": "owner-released"
+        }
+      ]
+    },
+    "paired-ingress-exact64mib-100000-records": {
+      "comparison.json": {
+        "blob_bytes": 94009022,
+        "blob_sha256": "5840ed11f39d7c8dceab1a4737b436575feeadef6682dae77db4ecd262fd23ea",
+        "complete_values_bytes": 65008872,
+        "complete_values_sha256": "df0c22bfe6fb0961dbe069576386bf577bd9c6045dce2913d46fe99a487c9926",
+        "kind": 2,
+        "missing_path": false,
+        "ok": true,
+        "physical_lines": 100000,
+        "raw_bytes": 67108864,
+        "read_calls": 1025,
+        "records": 100000
+      },
+      "native": {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ingress_snapshot/native.py"
+        ],
+        "binary": {
+          "bytes": 822984,
+          "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+        },
+        "exit_code": 0,
+        "seconds": 40.8398329699412,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 875,
+          "sha256": "de6571b0a97f8cc529ab387db09d3a43b30367918e60a4e7403608c1e406424a"
+        },
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "observation": {
+        "digest_hex": "de4f747efd9866f845d67ec03c824607c66321e99afd0b1a9914039bc1a17459",
+        "error_sha256": "a86ae948fe726827a125515b786e47059bd5c256eeeb72852b62e61b477af3c7",
+        "metadata": [
+          13845343855987287,
+          94009022,
+          2,
+          100000,
+          67108864,
+          100000,
+          160,
+          40,
+          4000160,
+          256,
+          67108864,
+          100000,
+          1,
+          276611072,
+          1025,
+          67108864,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordinary_public_calls": 100006,
+        "owner_published": true,
+        "packing": {
+          "all_fields_and_owned_suffixes_equal": true,
+          "bytes": 62608880,
+          "calls": 2,
+          "direct_borrow_of_actual_snapshot": true,
+          "record_count": 100000,
+          "sha256": "db763c77b8917918dc5f1ed2e4ac8d2d6fff955b783251735d89cd0f1cf1a5a3"
+        },
+        "readonly": {
+          "complete_allocation_in_mapping": true,
+          "permissions": "r--p"
+        },
+        "record_calls": 100000,
+        "schema": "trnm.worker-journal-ingress-snapshot-observation.v1",
+        "status": 0,
+        "view_sha256": "5840ed11f39d7c8dceab1a4737b436575feeadef6682dae77db4ecd262fd23ea"
+      },
+      "original.receipt.json": {
+        "argv": [
+          "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/project/target/release/trnm-worker-journal-ingress-snapshot-original"
+        ],
+        "binary": {
+          "bytes": 761704,
+          "sha256": "09c87917d18cc20dd8988c55f86da8a15d467127b5ff396b7530356a75534ac5"
+        },
+        "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/cases/paired-ingress-exact64mib-100000-records",
+        "environment": {
+          "LC_ALL": "C"
+        },
+        "exit_code": 0,
+        "seconds": 0.2733765612356365,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdin": {
+          "bytes": 151,
+          "sha256": "fbb97c99090c4bd03499f045a1a0d751ee22fcf4126face5e02fc4ad045c64d3"
+        },
+        "stdout": {
+          "bytes": 65008936,
+          "sha256": "d02b38f9acac6088152b218d4881221a86bd8bd3ba3286db09e4f16da9d2b911"
+        },
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "stages": [
+        {
+          "seconds": 2.7640722692012787e-05,
+          "stage": "start"
+        },
+        {
+          "seconds": 39.81536995572969,
+          "stage": "native-read-returned"
+        },
+        {
+          "seconds": 39.90370241366327,
+          "stage": "complete-view-validated"
+        },
+        {
+          "seconds": 40.09091096697375,
+          "stage": "all-public-records-observed"
+        },
+        {
+          "seconds": 40.202113683801144,
+          "stage": "native-pack-measured"
+        },
+        {
+          "seconds": 40.640434466768056,
+          "stage": "native-pack-emitted"
+        },
+        {
+          "seconds": 40.78965679183602,
+          "stage": "owner-released"
+        }
+      ]
+    }
+  },
+  "historical_loader_hold_resolved": false,
+  "host": "ai395",
+  "methods": [
+    "test_actual_64mib_100000_decodes_and_native_pack",
+    "test_exact_native_source_and_component_objects",
+    "test_immutable_snapshot_outlives_path_and_file",
+    "test_raw_admission_and_later_typed_refusal_publish_no_owner",
+    "test_raw_digest_and_complete_typed_field_observations",
+    "test_c11_cpp17_public_owned_consumers",
+    "test_unchanged_original_snapshot_parity_including_full_domain"
+  ],
+  "original_receipts": {
+    "OriginalTypes.rs": {
+      "bytes": 2060,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/OriginalTypes.rs",
+      "sha256": "3312230d4cde4e330ccdb0fcdd1cb4c2384cd433ca47b4fa8dad8232a6bd5416"
+    },
+    "build.command.json": {
+      "bytes": 561,
+      "observation": {
+        "argv": [
+          "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "rustc",
+          "--offline",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/project/Cargo.toml",
+          "--",
+          "-Dwarnings"
+        ],
+        "exit_code": 0,
+        "seconds": 7.6968274912796915,
+        "stderr_sha256": "d6d12e15f07a358dc3b9f4e8308e9dd1d63bebcbdc9bf814b9344eb26caa66ee",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_seconds": 120
+      },
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/build.command.json",
+      "sha256": "1ed25a42e5eaac417f7aa216f81d93db953b61cfc66798bea62963d4e6de92ca"
+    },
+    "build.stderr.raw": {
+      "bytes": 1168,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/build.stderr.raw",
+      "sha256": "d6d12e15f07a358dc3b9f4e8308e9dd1d63bebcbdc9bf814b9344eb26caa66ee"
+    },
+    "build.stdout.raw": {
+      "bytes": 0,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/build.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "metadata.command.json": {
+      "bytes": 546,
+      "observation": {
+        "argv": [
+          "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--offline",
+          "--locked",
+          "--format-version=1",
+          "--manifest-path",
+          "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/project/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "seconds": 0.09636911330744624,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "91836726bfb8ddefcc380147c6643fd990b4d6466774ebebe36d7367d1bf29d5",
+        "timeout_seconds": 120
+      },
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/metadata.command.json",
+      "sha256": "ddf77b762905a5396b4d50e15200d3fefc4eea409c79b091f3d2d766a5969329"
+    },
+    "metadata.stderr.raw": {
+      "bytes": 0,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/metadata.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "metadata.stdout.raw": {
+      "bytes": 299768,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/metadata.stdout.raw",
+      "sha256": "91836726bfb8ddefcc380147c6643fd990b4d6466774ebebe36d7367d1bf29d5"
+    },
+    "original-main.rs": {
+      "bytes": 70819,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/original-main.rs",
+      "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+    },
+    "original-worker_journal.rs": {
+      "bytes": 11258,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/original-worker_journal.rs",
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "receipt.json": {
+      "bytes": 7672,
+      "observation": {
+        "artifact": {
+          "bytes": 761704,
+          "sha256": "09c87917d18cc20dd8988c55f86da8a15d467127b5ff396b7530356a75534ac5"
+        },
+        "commands": [
+          {
+            "argv": [
+              "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+              "metadata",
+              "--offline",
+              "--locked",
+              "--format-version=1",
+              "--manifest-path",
+              "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/project/Cargo.toml"
+            ],
+            "exit_code": 0,
+            "seconds": 0.09636911330744624,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "91836726bfb8ddefcc380147c6643fd990b4d6466774ebebe36d7367d1bf29d5",
+            "timeout_seconds": 120
+          },
+          {
+            "argv": [
+              "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+              "rustc",
+              "--offline",
+              "--locked",
+              "--release",
+              "--manifest-path",
+              "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/project/Cargo.toml",
+              "--",
+              "-Dwarnings"
+            ],
+            "exit_code": 0,
+            "seconds": 7.6968274912796915,
+            "stderr_sha256": "d6d12e15f07a358dc3b9f4e8308e9dd1d63bebcbdc9bf814b9344eb26caa66ee",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "timeout_seconds": 120
+          }
+        ],
+        "declarations": {
+          "IngressSnapshot": {
+            "bytes": 100,
+            "sha256": "079828bf14d4344ee4374926632e7259855d67216e0920cf888317afecdc712c"
+          },
+          "journal/check_named_file": {
+            "sha256": "e31890cb9f2f5316d9cd5be6fde047eaf7d1bccc07add4ec347b9365584a2118"
+          },
+          "journal/decode": {
+            "sha256": "25e9b1d72c2f244a008a0c5558b4bcb48d7780fde24aa8d8f9aad2ab2dfa6c4c"
+          },
+          "journal/lock_for_io": {
+            "sha256": "38288a870a305ea4e6420a883e2c80e28826d8d78eba86441ae780567e04e845"
+          },
+          "journal/open_regular": {
+            "sha256": "b75f629d2cb33250b405eefe54a062277ed237bb7daed45e7e103fa1f17cda99"
+          },
+          "journal/read": {
+            "sha256": "e6b11ce323112b4f34b7b61b02c864566b36e16010557caf752ec77bc57d0234"
+          },
+          "journal/read_locked": {
+            "sha256": "951f1a48346cc2f34c82cb22d9b7230814453941fd3beba563e38e4920a54165"
+          },
+          "journal/read_raw": {
+            "sha256": "5d6fecec242a4514f80f22e85d21c3c2ec8a92d156dc7be1c4921a5b5eefa2e6"
+          },
+          "journal/try_lock": {
+            "sha256": "62e099f781e712f52d26700588d2519505e752824610496630cd43e8399f138f"
+          },
+          "load_ingress_snapshot": {
+            "bytes": 258,
+            "sha256": "e201cf384cdf069f795d85adb5923b8cc9149964cb13ce88c5e338990f250c36"
+          }
+        },
+        "driver": {
+          "bytes": 9954,
+          "sha256": "c3398c03ddc2a869f115ca219455f45a373e39f0df4de0430b952f1de3877df4"
+        },
+        "environment_guard": {
+          "cargo_configuration": [],
+          "overrides": [],
+          "policy": "reject-unbound-rust-cargo-loader-v1"
+        },
+        "features": {
+          "anyhow": [
+            "default",
+            "std"
+          ],
+          "bitflags": [
+            "std"
+          ],
+          "block-buffer": [],
+          "cc": [],
+          "cfg-if": [],
+          "cpufeatures": [],
+          "crypto-common": [
+            "std"
+          ],
+          "digest": [
+            "alloc",
+            "block-buffer",
+            "core-api",
+            "default",
+            "std"
+          ],
+          "equivalent": [],
+          "errno": [
+            "std"
+          ],
+          "find-msvc-tools": [],
+          "foldhash": [],
+          "generic-array": [
+            "more_lengths"
+          ],
+          "getrandom": [
+            "sys_rng"
+          ],
+          "hashbrown": [],
+          "heck": [],
+          "hex": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "id-arena": [
+            "default",
+            "std"
+          ],
+          "indexmap": [
+            "default",
+            "serde",
+            "std"
+          ],
+          "itoa": [],
+          "leb128fmt": [],
+          "libc": [
+            "std"
+          ],
+          "linux-raw-sys": [
+            "auxvec",
+            "elf",
+            "errno",
+            "general",
+            "if_ether",
+            "ioctl",
+            "net",
+            "netlink",
+            "no_std",
+            "prctl",
+            "xdp"
+          ],
+          "log": [],
+          "memchr": [
+            "alloc",
+            "std"
+          ],
+          "prettyplease": [],
+          "proc-macro2": [
+            "default",
+            "proc-macro"
+          ],
+          "quote": [
+            "default",
+            "proc-macro"
+          ],
+          "r-efi": [],
+          "rand_core": [],
+          "rustix": [
+            "alloc",
+            "default",
+            "event",
+            "fs",
+            "net",
+            "process",
+            "rand",
+            "std",
+            "time"
+          ],
+          "semver": [],
+          "serde": [
+            "alloc",
+            "default",
+            "derive",
+            "serde_derive",
+            "std"
+          ],
+          "serde_core": [
+            "alloc",
+            "result",
+            "std"
+          ],
+          "serde_derive": [
+            "default"
+          ],
+          "serde_json": [
+            "default",
+            "std"
+          ],
+          "sha2": [
+            "asm",
+            "default",
+            "sha2-asm",
+            "std"
+          ],
+          "sha2-asm": [],
+          "shlex": [
+            "default",
+            "std"
+          ],
+          "syn": [
+            "clone-impls",
+            "derive",
+            "parsing",
+            "printing",
+            "proc-macro"
+          ],
+          "trnm-worker-journal-ingress-snapshot-original": [],
+          "typenum": [],
+          "unicode-ident": [],
+          "unicode-xid": [
+            "default"
+          ],
+          "version_check": [],
+          "wasip2": [],
+          "wasip3": [],
+          "wasm-encoder": [
+            "component-model",
+            "std",
+            "wasmparser"
+          ],
+          "wasm-metadata": [],
+          "wasmparser": [
+            "component-model",
+            "features",
+            "hash-collections",
+            "simd",
+            "std",
+            "validate"
+          ],
+          "windows-link": [],
+          "windows-sys": [
+            "Win32",
+            "Win32_Foundation",
+            "Win32_Networking",
+            "Win32_Networking_WinSock",
+            "Win32_System",
+            "Win32_System_Diagnostics",
+            "Win32_System_Diagnostics_Debug",
+            "default"
+          ],
+          "windows-targets": [],
+          "windows_aarch64_gnullvm": [],
+          "windows_aarch64_msvc": [],
+          "windows_i686_gnu": [],
+          "windows_i686_gnullvm": [],
+          "windows_i686_msvc": [],
+          "windows_x86_64_gnu": [],
+          "windows_x86_64_gnullvm": [],
+          "windows_x86_64_msvc": [],
+          "wit-bindgen": [
+            "async",
+            "std"
+          ],
+          "wit-bindgen-core": [],
+          "wit-bindgen-rust": [],
+          "wit-bindgen-rust-macro": [
+            "async"
+          ],
+          "wit-component": [],
+          "wit-parser": [
+            "decoding",
+            "default",
+            "serde",
+            "serde_json"
+          ],
+          "zmij": []
+        },
+        "full_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+        "original_journal_sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08",
+        "original_main_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+        "original_operation_bodies_unchanged": true,
+        "projected_journal": {
+          "bytes": 4935,
+          "sha256": "15beed15e3baae2c18a2b3b32c9837734dd706cff80054008b32fecdf6d52eec"
+        },
+        "projected_lock_sha256": "989a9b328f7e592362066ed019b98647967f5c1030834c54971bc946699f8c9e",
+        "schema": "trnm.worker-journal-ingress-snapshot-original.v1",
+        "sha2_profile_origin": {
+          "dependencies": [
+            "cfg-if 1.0.4",
+            "cpufeatures 0.2.17",
+            "digest 0.10.7",
+            "sha2-asm 0.6.4"
+          ],
+          "features": [
+            "asm",
+            "default",
+            "sha2-asm",
+            "std"
+          ],
+          "workspace_metadata_sha256": "b097317c3113aa9e930d57d1278e2f069f05bbc75f0afafbfbad71b0b46e8b11"
+        },
+        "status": "PASS",
+        "tools": {
+          "cargo": {
+            "bytes": 42185192,
+            "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "rustc": {
+            "bytes": 644784,
+            "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          }
+        },
+        "whole_original_workspace_tested": false,
+        "whole_worker_replaced": false
+      },
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/receipt.json",
+      "sha256": "c442ece3b0edb0b5311cd0efe07cedd1a5b7fb3ac77a532572688acbc474c4e1"
+    },
+    "rustc-version.raw": {
+      "bytes": 196,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/original/rustc-version.raw",
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    }
+  },
+  "paired_case_count": 48,
+  "process": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_worker_journal_ingress_snapshot"
+    ],
+    "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain",
+    "evidence": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence",
+    "exit_code": 0,
+    "seconds": 104.96136340824887,
+    "timed_out": false,
+    "timeout_seconds": 600,
+    "transferred_source_unchanged": true,
+    "unchanged_per_case_timeout_seconds": 60
+  },
+  "production_activation": false,
+  "raw_evidence": {
+    "ingress-pack-receipt.json": {
+      "bytes": 1913,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/ingress-pack-receipt.json",
+      "sha256": "89f5effa667beb300172e002f805e4a8443220ce5dd841fd5b9d73995fb94618"
+    },
+    "observations.json": {
+      "bytes": 138717,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/observations.json",
+      "sha256": "70f6cc78ee73c3df60d13502b162552d5362f2131140f4602592892e9ce0122f"
+    }
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.worker-journal-ingress-snapshot-isolated-readback.v1",
+  "scope": "isolated source overlays on 529f8ebfef49fd0c82df925dd3e78c06f0a2b95e; final integrated candidate not claimed",
+  "source_fence": {
+    "after": {
+      "bytes": 26589,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/qualification-source-after.json",
+      "sha256": "a4d38f846ef50ea110e5f9f1e53e01a80d5cebc91554c034c0116df84a804240"
+    },
+    "before": {
+      "bytes": 26589,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-full-v1-evidence/qualification-source-before.json",
+      "sha256": "a4d38f846ef50ea110e5f9f1e53e01a80d5cebc91554c034c0116df84a804240"
+    },
+    "count": 165,
+    "unchanged_through_readback": true
+  },
+  "terminal_log": {
+    "bytes": 1315,
+    "path": "/home/qq/work/trnm-hia-a73dad-20261212/logs/snapshot-full-v1.stderr",
+    "sha256": "8eec84f34c4f819034b150c5f59583f6ccf2a04ea96ff555cc613b58e8e66d42"
+  },
+  "whole_worker_native": false
+}

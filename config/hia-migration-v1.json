@@ -6268,6 +6268,16 @@
       "tests": [
         "hia/tests/test_worker_journal_ack_set.py"
       ]
+    },
+    {
+      "id": "worker-agent/workflow-templates",
+      "node_integration_complete": false,
+      "scope": "Complete genuine HIA commit/reveal display template construction, with exact ASCII safe-token policy, UTF-8 bytes, full u64 decimal values and atomic checked output measurement. Caller spans bound the domain; no fixed 64 KiB token ceiling. This component does not execute commands, authorize submissions or activate Worker/Node.",
+      "source": "hia/src/worker_agent/workflow_templates.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_workflow_templates.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -6385,7 +6395,8 @@
         "worker-agent/journal-submission-record-decode",
         "worker-agent/journal-ingress-pack",
         "worker-agent/journal-ack-set",
-        "worker-agent/journal-ack-contains"
+        "worker-agent/journal-ack-contains",
+        "worker-agent/workflow-templates"
       ],
       "legacy_path": "trillionnium/crates/trnm-worker-agent",
       "module": "M10",
@@ -9883,6 +9894,43 @@
         "hia/platform/worker_journal_typed_read/rust_reference.rs",
         "hia/platform/worker_journal_typed_read/verification.py",
         "hia/tests/test_worker_journal_typed_read.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ack-lookup",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete Linux x86-64 native load_acked/is_task_acked composition: complete typed Ack file decode precedes genuine HIA accepted filtering, unsigned sort/deduplication and membership. Publishes an immutable independent set and preserves original reader/typed errors. Allocation and ABI lifetime sequencing remain reviewed platform ISA; whole Worker/Node activation, allocator/unwind, historical loader holds and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_journal_ack_lookup/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_ack_lookup/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ack_lookup/build.py",
+        "hia/platform/worker_journal_ack_lookup/caller.c",
+        "hia/platform/worker_journal_ack_lookup/observe.py",
+        "hia/platform/worker_journal_ack_lookup/original.py",
+        "hia/platform/worker_journal_ack_lookup/rust_reference.rs",
+        "hia/tests/test_worker_journal_ack_lookup.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ingress-snapshot",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete Linux x86-64 ingress snapshot read composition: admitted raw reader, complete genuine HIA typed decode, then genuine HIA SHA-256 of the exact still-owned raw bytes. Publishes immutable records plus private digest, preserving existing typed-view packing contract and original error order. Allocation and ABI lifetime sequencing remain reviewed platform ISA; complete Worker/Node activation, allocator/unwind, historical loader holds and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_journal_ingress_snapshot/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_ingress_snapshot/authoring/compose_adapter.py",
+        "hia/platform/worker_journal_ingress_snapshot/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ingress_snapshot/build.py",
+        "hia/platform/worker_journal_ingress_snapshot/caller.c",
+        "hia/platform/worker_journal_ingress_snapshot/contract.py",
+        "hia/platform/worker_journal_ingress_snapshot/native.py",
+        "hia/platform/worker_journal_ingress_snapshot/original.py",
+        "hia/tests/test_worker_journal_ingress_snapshot.py"
       ]
     }
   ],

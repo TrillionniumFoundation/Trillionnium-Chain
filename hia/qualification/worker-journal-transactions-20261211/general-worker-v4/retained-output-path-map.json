@@ -1,0 +1,21 @@
+{
+  "schema": "trnm.retained-incomplete-output-path-map.v1",
+  "baseline_commit": "529f8ebfef49fd0c82df925dd3e78c06f0a2b95e",
+  "original_run": "general-worker-ubuntu2404-v4",
+  "original_terminal_outcome": "UNKNOWN",
+  "original_command_passed": false,
+  "original_terminal_receipt_available": false,
+  "source_check_available_at_original_finalization": false,
+  "original_relative_path": "host-source-after.json",
+  "retained_relative_path": "host-source-after.json.raw",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "payload_bytes_changed": false,
+  "historical_archive_members_changed": false,
+  "historical_reconciliation_changed": false,
+  "reason": "The failed producer left an empty output, not a JSON document. Preserve the original bytes as raw evidence without pretending a terminal source receipt exists.",
+  "reconciliation": "../general-worker-v4-reconciliation/report.json",
+  "baseline_ci_run": 48856391015,
+  "baseline_ci_job": 150251824532
+}

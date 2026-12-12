@@ -1814,10 +1814,10 @@ jobs:
             formal
       - name: Bind exact source and finite migration scope
         run: source scripts/ci/bind_native_component_source.sh
-      - name: Install the explicitly selected original Rust compiler
-        run: source scripts/ci/install_original_linux_rust_1_95.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
+      - name: Select the exact original Rust compiler binaries
+        run: source scripts/ci/install_original_linux_rust_1_95.sh
       - name: Compile the original Rust reference policies
         run: source scripts/ci/build_original_rust_component_policies.sh
       - name: Fetch the unchanged locked dependencies for every offline general reference
@@ -1850,6 +1850,9 @@ jobs:
           TRNM_JOURNAL_TYPED_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-typed-read
           HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-pack
           HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-set
+          HIA_WORKER_TEMPLATES_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-workflow-templates
+          TRNM_JOURNAL_ACK_LOOKUP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-lookup
+          TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail

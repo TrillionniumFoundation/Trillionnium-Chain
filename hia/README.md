@@ -1,5 +1,28 @@
 # HIA native implementation
 
+## Native snapshots, accepted-task queries and complete templates, 2026-12-12
+
+The ingress snapshot owner composes admitted raw reading, complete genuine HIA
+record decoding and genuine HIA SHA-256 in original order, holding the same raw
+allocation through the hash. Its immutable view preserves the ingress packer
+contract; a private digest remains independent of later file changes. The Ack
+owner composes complete typed file reading with HIA accepted filtering, unsigned
+sorting/deduplication and membership. Complete commit/reveal display strings now
+execute in HIA, including literals, full u64 decimals and exact token quoting,
+with checked measurement before writes and no fixed 64 KiB token cap.
+
+[Contracts and qualification observations](qualification/worker-journal-composition-20261212/README.md)
+separate isolated execution, original comparisons and full frozen-source
+acceptance. OS/allocation/ABI ownership remains an explicit reviewed ISA
+boundary. The 37 external CI groups, 1200-second general-worker budget, original
+tests and source-integrity gates remain intact. No Worker/Node is activated.
+
+Inventory: 553 kernels, 179 foundations, 971 HIA sources. All 26 original Rust
+packages remain, zero retirements are accepted, and all nine whole-project gates
+stay open. Full integration, allocator/unwind, independent loader, cross-target,
+service budget and model/consensus qualification remain separate work.
+
+
 ## Complete Worker journal serialization and typed reads, 2026-12-11
 
 Six new genuine HIA kernels complete AckRecord serialization, the three

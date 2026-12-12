@@ -114,6 +114,7 @@ def sources():
               ROOT / "hia/src/state/INTEGER_FACTOR_BINDING.md",
               ROOT / "hia/src/types/RELAY_AUTH_HISTORY.md"]
     paths += [ROOT / "hia/tools/WORKER_SUITE_PROCESSES.md"]
+    paths += [ROOT / "hia/src/worker_agent/workflow_templates.md"]
     paths += [
         ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
         ROOT / "hia/platform/worker_journal_log_encode/abi.md",
