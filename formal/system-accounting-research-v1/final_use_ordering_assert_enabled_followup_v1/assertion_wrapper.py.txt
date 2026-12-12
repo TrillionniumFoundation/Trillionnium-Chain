@@ -1,0 +1,5 @@
+import sys,json,runpy
+if sys.flags.optimize != 0 or not __debug__: raise RuntimeError('assertions must be enabled')
+print(json.dumps({'schema':'TRNM-EXPLICIT-PYTHON-ASSERTION-STATE1','optimize':sys.flags.optimize,'debug':__debug__,'isolated':sys.flags.isolated,'ignore_environment':sys.flags.ignore_environment,'no_user_site':sys.flags.no_user_site}),flush=True)
+sys.argv=sys.argv[1:]
+runpy.run_path(sys.argv[0],run_name='__main__')

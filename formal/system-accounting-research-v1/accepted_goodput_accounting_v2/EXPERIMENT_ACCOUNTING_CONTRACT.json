@@ -1,0 +1,103 @@
+{
+  "schema": "trnm-proposed-accepted-goodput-observation-contract-v2",
+  "status": "RESEARCH_INTERFACE_PROPOSAL_NOT_PROJECT_IMPLEMENTATION",
+  "semantic_identity": [
+    "protocol_security_profile_digest",
+    "program_or_model_root",
+    "input_digest",
+    "statement_work_id",
+    "acceptance_predicate_digest"
+  ],
+  "artifact_identity_is_not_semantic_reward_identity": true,
+  "initial_inventory": [
+    "artifact_hash",
+    "generation_owner",
+    "session_version",
+    "source_index_cell_id",
+    "validation_receipt",
+    "validity_scope"
+  ],
+  "attempt_terminal_states": [
+    "SUCCESS",
+    "FAILED",
+    "TIMED_OUT",
+    "CANCELLED",
+    "UNKNOWN",
+    "NOT_STARTED"
+  ],
+  "separate_numerators": [
+    "offered_effects",
+    "admitted_effects",
+    "attempts_started",
+    "fresh_artifacts",
+    "reused_artifacts",
+    "verified_artifacts",
+    "accepted_distinct_effects",
+    "ordered_effects",
+    "available_effects",
+    "loaded_effects",
+    "next_use_effects"
+  ],
+  "resource_ledger_fields": [
+    "physical_resource_id",
+    "unit",
+    "capacity_source_or_unknown",
+    "initial_stock",
+    "new_completed_required",
+    "new_completed_uncredited",
+    "failed_discarded",
+    "unfinished_consumed",
+    "unknown",
+    "initial_inflight_full_prefix_P0",
+    "terminal_inflight_full_prefix_PT"
+  ],
+  "invariants": [
+    "One selected semantic effect is credited at most once.",
+    "Required dependency closure and acceptance predicates are context-identical and complete.",
+    "Every consumed resource unit is in exactly one ledger term; a shared ancestor is charged once.",
+    "Demand adds on shared physical resources; stage labels do not replicate capacity.",
+    "Initial artifacts earn no fresh-generation credit.",
+    "Failed/unknown/cancelled costs are retained; unknown is not zero.",
+    "Cross-host intervals need bounded clock correspondence or a common observer.",
+    "Cold/warm inventories and stage/end-to-end rates are reported separately.",
+    "Window service plus initial inflight prefix equals completed-full-cost plus terminated-failure-full-cost plus terminal-inflight-full-prefix. Missing carry is unknown, not zero."
+  ],
+  "W1_next_experiment": {
+    "initial_inventory": "Original verified receipt0, run-01, with exact provenance and independent validation.",
+    "new_work": "Only explicitly missing indexes1..41; unknown requests never automatically replayed.",
+    "acceptance": "Exactly42 selected segments, ordered claims, full journal/program/image/input binding, original fullSDK verification and independent reread verification.",
+    "full_work_reward": 1,
+    "reverify_receipt0_new_proofs": 0,
+    "partial_count_is_full_reward": false,
+    "parallel_speedup_assumed": false
+  },
+  "weight_network_next_experiment": {
+    "fixed": [
+      "ModelRoot",
+      "encoding_manifest",
+      "initial_residency",
+      "next_use_identity"
+    ],
+    "events": [
+      "discovery",
+      "bytes_received",
+      "bytes_verified",
+      "loaded",
+      "next_use_completed"
+    ],
+    "cold_copy_bytes_counted": true,
+    "cache_hit_eliminates_local_IO": false
+  },
+  "qualification": {
+    "PoN13_obligations_closed": 0,
+    "native_cloud_proof_executed": false,
+    "production_authority": false
+  },
+  "window_boundaries": {
+    "source_window_may_cut_live_tasks": true,
+    "initial_inflight_credit_required": true,
+    "failure_full_cost_includes_pre_window_prefix_if_started_before_window": true,
+    "completed_initial_inventory_separate_from_inflight_credit": true,
+    "same_prefix_charged_twice": false
+  }
+}

@@ -18403,3 +18403,59 @@ real commit/tree. Original failures, old evidence owners, HOLD and every
 production/native qualification boundary remain in force. This entry records
 the bounded implementation and required acceptance sequence, not future
 Hosted, full-chain, quantum-security, or model-evolution success.
+
+## 2026-12-12 — Conditional system-accounting research and retained finite evidence
+
+Preserve the complete 1,362,792-byte plan at input C
+`af8b20c44b51415907fac52a4ac4ab39e7953e33` and append only this notice.
+The new [research directory](../../formal/system-accounting-research-v1/README_ZH.md)
+retains byte-identical finite research sources, actual output records and limited
+independent reviews. Publishing these records is not another execution and does
+not transfer their observations to the future publication commit.
+
+The accepted-goodput V2 derivation explicitly includes initial in-flight work
+P(0), distinct from completed initial inventory. Its new carry-in calculation
+observed 110 trajectories and 220 conservation equalities; the original V1
+calculation and the first V2 serialization failure remain retained. The resource
+inequality is necessary and conditional, not an implementation-independent PoN
+work lower bound, achievable throughput claim or real-network measurement.
+
+The independent fresh-evaluation reference fixes the candidate and sample size
+before each fresh sample and spends a summable error budget across rounds and
+layers. Its finite checks do not train or evaluate a model. In particular,
+finite samples cannot certify strictly zero population regression. Logical
+model-by-sample scoring units are not physical GPU-call counts. This reference
+does not replace the existing evaluation policy or weaken its rejection rules.
+
+The FinalUse reference distinguishes a real start from a completion and requires
+recipient-enforced atomic order with revocation and durable operation-ID
+deduplication. The finite observation covers 40,320 eight-event permutations,
+80,640 independent order-oracle comparisons and explicitly bounded volatile-view
+injections. A separate assertion-enabled follow-up records the actual child
+optimization/debug/isolation flags and reproduces the same finite counts in
+about 1.402 seconds; it resolves that specific observation gap without amending
+the original receipt or adding distinct cases. These are not real crashes,
+database durability tests, Byzantine
+consensus or post-quantum authentication. Commutation holds only in the stated
+observation projection, not for signed history bytes, revisions or global roots.
+The actual recipient, independent monotonic authority and complete provenance
+remain unimplemented assumptions of this reference.
+
+These additions do not change Cargo manifests or locks, native source, signed
+domains, persistent schemas, proof profiles, workflow budgets, source-reader
+implementations or activation state. The original native inventory remains at
+1,856 entries. The existing historical provider domain remains 2,676 paths plus
+its mandatory supplemental input. Only this already-reviewed plan row and the
+derived content-map digest require an actual staged-tree successor; all other
+30 reviewed rows and every non-map provider field must remain unchanged. New
+research files are bound separately by their complete publication manifest and
+are not silently inserted into the historical provider domain.
+
+Keep all qualification flags false or unknown as originally specified. Current
+W1, full Composite and Node acceptance, all-strategy work cost, real end-to-end
+model adoption, independent utility, durable Revoke/CURRENT/FinalUse, data
+availability and real accepted goodput retain their separate acceptance gates.
+No top-level blocker is closed by this publication. Run the unchanged project
+preflight and the required actual committed-source checks; preserve any refusal
+under its own source identity. Hosted/native/release qualification remains
+separate from the source-only publication.

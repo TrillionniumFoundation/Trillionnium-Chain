@@ -1,0 +1,57 @@
+{
+  "schema": "TRNM-FRESH-EVALUATION-ADOPTION-REFERENCE-FREEZE1",
+  "frozen_at_utc": "2026-12-12T09:50:33.430399+00:00",
+  "files": [
+    {
+      "path": "DERIVATION_ZH.md",
+      "bytes": 9156,
+      "sha256": "d06d8301340b47f8c6f7045119c2cbbe3ccc6b0915ca8559a7c0bd8fb2987b87"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.original.json",
+      "bytes": 4571,
+      "sha256": "c94a4e61a2e7ddd9486637e1af9a2e7a76b7a5d778a7989edbb352c8bb43a6dc"
+    },
+    {
+      "path": "PRIMARY_SOURCES.json",
+      "bytes": 731,
+      "sha256": "c395ebe851ff91cc1c84b5a1eee8ad8b7a6ca850247612914f7976099d047450"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 2826,
+      "sha256": "69ab09094ca97b4ec1d69a8f3f60f279030da00af06b94e5b0dd32c91f97efa6"
+    },
+    {
+      "path": "evaluate_fresh_sample_gate.py",
+      "bytes": 5096,
+      "sha256": "470dcdcf200cd66c8fcc84e9a51a83bd8f6ed5ad9a5b39c974348afcf4dd4360"
+    },
+    {
+      "path": "finite_gain.json",
+      "bytes": 5861,
+      "sha256": "11f7b23a7b318bd53a5c2a777bf9b3fde7daf3941dee52510ff4f6725d562ba0"
+    },
+    {
+      "path": "finite_regression.json",
+      "bytes": 23138,
+      "sha256": "6ad0a227097abb06fe6de1d9060a8e96002f587ac3d9f1155ac4a49abff90eea"
+    },
+    {
+      "path": "partial_error_budget.json",
+      "bytes": 321,
+      "sha256": "cc105c887fcb435484c9b2ecfe1800e62f56b4ee0bd5bed34cb64b61e00263ae"
+    },
+    {
+      "path": "sample_size_scenarios.csv",
+      "bytes": 1400,
+      "sha256": "f26c6147a835c3af70c4121ee663f58b1a3f8f7f4053cc4e472b4aa1ef2fb437"
+    }
+  ],
+  "model_evaluations": 0,
+  "training_runs": 0,
+  "existing_policy_modified": false,
+  "B08_closed": false,
+  "B13_closed": false,
+  "independent_review_no_must_fix_within_declared_scope": true
+}

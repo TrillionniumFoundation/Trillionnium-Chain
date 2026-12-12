@@ -1,0 +1,16 @@
+{
+  "schema": "trnm-accepted-goodput-finite-execution-receipt-v1",
+  "command": {
+    "cmd": "python3 -B /dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/accepted_goodput_accounting_v1/reference_model.py",
+    "max_output_tokens": 1000,
+    "yield_time_ms": 10000
+  },
+  "original_exec_result": {
+    "chunk_id": "10e352",
+    "wall_time_seconds": 0.322370303,
+    "exit_code": 0,
+    "original_token_count": 64,
+    "output": "{\"status\": \"FINITE_REFERENCE_CHECKS_COMPLETED\", \"source_sha256\": \"457baab07758a61ea3fd16fb7cb3664684074f154baaab3473ef796709a4d2dc\", \"ancestry_states\": 15426, \"retry_cases\": 144, \"population_traces\": 5219, \"mismatches\": 0, \"seconds\": 0.3793089009996038}\n"
+  },
+  "no_project_native_cloud_or_network": true
+}

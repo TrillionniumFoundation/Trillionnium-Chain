@@ -1,0 +1,60 @@
+{
+  "schema": "TRNM-FINAL-USE-ASSERTION-ENABLED-FOLLOWUP1",
+  "purpose": "Resolve missing recorded Python optimization state using a new explicitly isolated assertion-enabled execution; does not amend prior receipt.",
+  "started_at_utc": "2026-12-12T10:34:23.757173+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,json,runpy\nif sys.flags.optimize != 0 or not __debug__: raise RuntimeError('assertions must be enabled')\nprint(json.dumps({'schema':'TRNM-EXPLICIT-PYTHON-ASSERTION-STATE1','optimize':sys.flags.optimize,'debug':__debug__,'isolated':sys.flags.isolated,'ignore_environment':sys.flags.ignore_environment,'no_user_site':sys.flags.no_user_site}),flush=True)\nsys.argv=sys.argv[1:]\nrunpy.run_path(sys.argv[0],run_name='__main__')\n",
+    "/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/final_use_ordering_model_v1/check_ordering.py",
+    "/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/final_use_ordering_assert_enabled_followup_v1/RESULT.json"
+  ],
+  "child_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "source_bytes": 7852,
+  "source_sha256": "3178b25221d2bc3fc81d1d73e670049d616ce7ce91a906b0af59df06181cee56",
+  "source_unchanged": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "outer_wall_seconds": 1.4021781940027722,
+  "limits": {
+    "CPU_seconds": 15,
+    "AS_bytes": 536870912,
+    "wall_seconds": 20
+  },
+  "actual_child_assertion_state": {
+    "schema": "TRNM-EXPLICIT-PYTHON-ASSERTION-STATE1",
+    "optimize": 0,
+    "debug": true,
+    "isolated": 1,
+    "ignore_environment": 1,
+    "no_user_site": 1
+  },
+  "counts_equal_prior_observation": true,
+  "trace_distribution_equal_prior_observation": true,
+  "new_distinct_cases": 0,
+  "prior_assertion_state_retroactively_proven": false,
+  "model_or_project_or_network_runs": 0,
+  "top_level_blockers_closed": 0,
+  "streams": [
+    {
+      "path": "run.stdout",
+      "bytes": 1473,
+      "sha256": "ec05914f4e8ee5d4807bddfcf5f00177b0b8f9a637a23180d714034fd178db7f"
+    },
+    {
+      "path": "run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1462,
+      "sha256": "2e3aa74ccf4518e292408d474d57ed24f3e82884ab84876c9e0831859802dbc2"
+    }
+  ]
+}

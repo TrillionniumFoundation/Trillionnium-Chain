@@ -1,0 +1,36 @@
+{
+  "schema": "trnm-accepted-goodput-existing-inputs-v1",
+  "sources": [
+    {
+      "path": "inputs/weight_serving_METHOD_ZH.original.md",
+      "origin": "/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/weight_serving_bandwidth_model_v1/METHOD_ZH.md",
+      "bytes": 7795,
+      "sha256": "5cde78e9b6d7dcc4f7008097789d80e1dc05216000d3522f50770ebfdb9bd839",
+      "copy_byte_identical": true
+    },
+    {
+      "path": "inputs/weight_fault_domain_METHODOLOGY_ZH.original.md",
+      "origin": "/workspace/scratch/ccee9c268cd0/agent_notes/weight_fault_domain_model_v1/METHODOLOGY_ZH.md",
+      "bytes": 6170,
+      "sha256": "e7db07380313e8df05bc4766422471774f5224917455f2071f7305947937cd82",
+      "copy_byte_identical": true
+    },
+    {
+      "path": "inputs/receipt0_result.original.json",
+      "origin": "/workspace/scratch/ccee9c268cd0/agent_notes/w1_current310_receipt0_calibration_reconstructed_20261212_v1/predecessor/experiment/proofs/000/result.json",
+      "bytes": 1115,
+      "sha256": "106fb944a36ca07241f89d4d2e0ea148e1c39f278f1c76d9cf4a8cbbd2cdc568",
+      "copy_byte_identical": true
+    },
+    {
+      "path": "inputs/partial_outer_result.original.json",
+      "origin": "/workspace/scratch/ccee9c268cd0/agent_notes/w1_current310_receipt0_calibration_reconstructed_20261212_v1/predecessor/outer-result.json",
+      "bytes": 20619,
+      "sha256": "54ebcb871a5fd0b586bd5da83692ab08c4626c46596a2a4a224d82467af4bbbd",
+      "copy_byte_identical": true
+    }
+  ],
+  "previous_models_rerun": false,
+  "proof_or_native_executed_for_this_research": false,
+  "data_scope": "Two existing mathematical methods and the original single-segment/partial outer proof observations. No new provider access."
+}

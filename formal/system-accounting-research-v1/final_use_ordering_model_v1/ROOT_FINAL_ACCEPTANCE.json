@@ -1,0 +1,19 @@
+{
+  "schema": "TRNM-ROOT-FINAL-USE-FINITE-ACCEPTANCE1",
+  "reviewed_at_utc": "2026-12-12T10:23:23.340204+00:00",
+  "scope": "Conditional algebra, finite observed execution and read-only independent semantic review; no project or production closure",
+  "accepted": true,
+  "execution_rerun": false,
+  "source_and_raw_stream_hashes_checked": true,
+  "counts_match_independent_closed_form_checks": true,
+  "independent_review_sha256": "c891bf8cfe4306855d1434da7bc7295308fe6ece9989b457d4b405e5e01e5ca4",
+  "remaining_limits": [
+    "Python optimization flag/environment was not retained; assertion-based computation is conditional on assertions enabled.",
+    "Abstract knowledge-loss injections are not real crashes or durable-storage tests.",
+    "Observation projection omits history position and revision; signed histories are not commutative.",
+    "Recipient atomic start, durable deduplication, complete provenance and nonrollback authority remain assumptions."
+  ],
+  "top_level_blockers_closed": 0,
+  "current_proof_segments_verified": 1,
+  "expected_proof_segments": 42
+}

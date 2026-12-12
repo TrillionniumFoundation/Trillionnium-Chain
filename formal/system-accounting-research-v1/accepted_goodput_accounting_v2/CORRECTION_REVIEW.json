@@ -1,0 +1,19 @@
+{
+  "schema": "trnm-goodput-v2-correction-review-v1",
+  "predecessor_freeze_sha256": "9d7c40b02ea8b6b90fd1d418b7c9f8b7e4b1e0f187512aafb44000c11f990f92",
+  "findings_supplied_by": [
+    "Root",
+    "pon_audit"
+  ],
+  "corrected": [
+    "Explicit initial inflight full-prefix credit P(0) in conservation, throughput and backlog.",
+    "Failure and terminal pending costs include full lifetime prefix; completed stock and partial carry are disjoint.",
+    "Batch table is first-batch intrinsic fill only; lambda4 exceeds all shown service bounds and cannot mean persistent no-backlog.",
+    "Ratio requires positive total resource cost; empty classes use zero sums."
+  ],
+  "old_finite_results_rerun": false,
+  "new_finite_execution_attempts": 2,
+  "first_attempt": "JSON serialization failed; retained exact source and exit1 output.",
+  "second_attempt": "Only two exact-integer JSON fields cast; exit0 and complete110traces/220equalities.",
+  "qualification": false
+}
