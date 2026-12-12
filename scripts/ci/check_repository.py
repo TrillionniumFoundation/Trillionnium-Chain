@@ -3,6 +3,7 @@
 from __future__ import annotations
 import decimal,hashlib,json,math,pathlib,re,subprocess,sys,tomllib
 from urllib.parse import unquote,urlsplit
+from historical_raw_captures import is_bound_capture,validate as validate_historical_raw_captures
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 MODULES={f'M{i:02d}' for i in range(18)}
 FORBIDDEN_NAME=re.compile(r'poco|tendermint|cometbft|hotstuff|consensus-(?:core|types|crypto|safety|signer|sim)|order-finality|core-restart',re.I)
@@ -56,6 +57,12 @@ def load(path):
     return json.loads(path.read_text(),object_pairs_hook=unique,
                       parse_constant=reject_nonfinite_json_constant,
                       parse_float=parse_bounded_json_float)
+def check_json_source(root,path,raw_captures):
+    relative=path.relative_to(root).as_posix()
+    if is_bound_capture(root,relative,raw_captures):return
+    try:load(path)
+    except (ValueError,OSError) as error:
+        raise Invalid('invalid JSON '+relative+': '+str(error)) from error
 def no_promotion(value):
     if isinstance(value,dict):
         for key,item in value.items():
@@ -158,12 +165,13 @@ def check(root=ROOT):
         text=contained(root,row['technical_spec']).read_text()
         require('## Retired PoCO implementation reference' not in text,'legacy appendix restored')
     # Every current Markdown link, not just selected navigation, must resolve locally.
+    raw_captures=validate_historical_raw_captures(root)
     links=0;files=all_files(root)
     for p in files:
         relative=str(p.relative_to(root))
         if relative.startswith(('config/portability-inventory','scripts/ci/check_repository','scripts/ci/test_repository')):continue
         require(not FORBIDDEN_NAME.search(p.name),'retired filename '+relative)
-        if p.suffix=='.json':load(p)
+        if p.suffix=='.json':check_json_source(root,p,raw_captures)
         if p.suffix=='.toml':tomllib.loads(p.read_text())
         if p.suffix=='.md':
             text=re.sub(r'^```[^\n]*\n.*?^```[^\n]*$', '',p.read_text(),flags=re.M|re.S)
@@ -196,7 +204,7 @@ def check(root=ROOT):
     invariant_validate(root)
     from report_current_implementation import validate as current_validate
     current_validate(root)
-    return {'result':'PASS','workspace_packages':len(names),'rust_files':source_count,'local_links':links,'runtime_implemented':False,'activation':False,'normal_dependency_edges':sum(map(len,normal_graph.values()))}
+    return {'result':'PASS','workspace_packages':len(names),'rust_files':source_count,'local_links':links,'historical_raw_captures':len(raw_captures),'runtime_implemented':False,'activation':False,'normal_dependency_edges':sum(map(len,normal_graph.values()))}
 if __name__=='__main__':
     try:
         report=check();report['head']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()

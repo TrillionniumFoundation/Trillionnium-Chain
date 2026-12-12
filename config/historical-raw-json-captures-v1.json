@@ -1,0 +1,44 @@
+{
+  "schema": "trnm.historical-raw-json-captures.v1",
+  "purpose": "preserve-exact-failed-historical-output-only",
+  "runtime_qualification": false,
+  "production_activation": false,
+  "captures": [
+    {
+      "path": "hia/qualification/worker-journal-transactions-20261211/general-worker-v4/host-source-after.json",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capture_kind": "original-empty-host-source-after-output",
+      "source_head": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+      "supporting_files": {
+        "launch": {
+          "path": "hia/qualification/worker-journal-transactions-20261211/general-worker-v4/launch.json",
+          "bytes": 454,
+          "git_blob_sha1": "eef4720c82644c99e57f34556346ec83f809a655",
+          "sha256": "773bcf01eb32755e3577982d0b09aeae3cfef1419cb0169705a816ed09f6d2fb"
+        },
+        "stages": {
+          "path": "hia/qualification/worker-journal-transactions-20261211/general-worker-v4/stages.json",
+          "bytes": 2371,
+          "git_blob_sha1": "5965e204e843e27660b995dd1404b58558eda68b",
+          "sha256": "305995638566ab73a24ac9d3e2eed4a848d8169425dd5ecb5562d45f9afa6fb9"
+        },
+        "reconciliation": {
+          "path": "hia/qualification/worker-journal-transactions-20261211/general-worker-v4-reconciliation/report.json",
+          "bytes": 6677,
+          "git_blob_sha1": "8f441d64f91c334750730b3f7f0070add4982c4a",
+          "sha256": "7e1ae89dda4b0fca766c9acb9ab1be6cc0ccde1c932ca5395926d83e13737bb9"
+        }
+      },
+      "failure_stage": {
+        "name": "general-worker",
+        "exit_code": 120,
+        "timed_out": false,
+        "elapsed_seconds": 592.9327907809056
+      },
+      "reconciliation_status": "FAIL_COMMAND_INCOMPLETE_FINALIZATION",
+      "original_runtime_terminal_outcome": "UNKNOWN"
+    }
+  ]
+}

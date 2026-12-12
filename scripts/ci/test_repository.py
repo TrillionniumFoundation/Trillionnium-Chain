@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Negative boundary tests. A pass is not consensus or independent acceptance."""
 from __future__ import annotations
-import copy,json,pathlib,shutil,tempfile,unittest
-from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained
+import copy,hashlib,json,os,pathlib,shutil,tempfile,unittest
+from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained,check_json_source
+from historical_raw_captures import CaptureError,MANIFEST,validate as validate_historical_raw_captures
 
 class EvidenceBoundaryTests(unittest.TestCase):
     def test_current_claims_are_unactivated(self):
@@ -93,6 +94,103 @@ class EvidenceBoundaryTests(unittest.TestCase):
     def test_old_protocol_is_not_supported(self):
         inventory=json.loads((ROOT/'config/portability-inventory-v1.json').read_text())
         self.assertIs(inventory['old_protocol_compatibility'],False)
+
+class HistoricalRawCaptureTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='trnm-historical-raw-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root=pathlib.Path(self.temporary.name)
+        self.manifest=json.loads((ROOT/MANIFEST).read_bytes())
+        self.row=self.manifest['captures'][0]
+        self.paths=[MANIFEST,self.row['path'],*[d['path'] for d in self.row['supporting_files'].values()]]
+        for relative in self.paths:
+            path=self.root/relative
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes((ROOT/relative).read_bytes())
+    def test_original_failure_is_raw_and_is_not_rewritten_as_json(self):
+        captures=validate_historical_raw_captures(self.root)
+        path=self.root/self.row['path']
+        self.assertEqual(set(captures),{self.row['path']})
+        self.assertEqual(path.read_bytes(),b'')
+        with self.assertRaises(ValueError):load(path)
+        check_json_source(self.root,path,captures)
+        report=load(self.root/self.row['supporting_files']['reconciliation']['path'])
+        self.assertEqual(report['status'],'FAIL_COMMAND_INCOMPLETE_FINALIZATION')
+        self.assertEqual(report['original_runtime_terminal_outcome'],'UNKNOWN')
+        self.assertIs(report['full_group_pass'],False)
+    def test_every_original_and_supporting_file_is_required(self):
+        for relative in self.paths:
+            with self.subTest(path=relative):
+                path=self.root/relative;old=path.read_bytes();path.unlink()
+                try:
+                    with self.assertRaises(CaptureError):validate_historical_raw_captures(self.root)
+                finally:path.write_bytes(old)
+    def test_changed_bytes_cannot_be_reinterpreted_as_success(self):
+        for relative in self.paths:
+            with self.subTest(path=relative):
+                path=self.root/relative;old=path.read_bytes();path.write_bytes(b'{}\n')
+                try:
+                    with self.assertRaises(CaptureError):validate_historical_raw_captures(self.root)
+                finally:path.write_bytes(old)
+    def test_self_consistently_rehashed_manifest_cannot_extend_exceptions(self):
+        row=self.manifest['captures'][0]
+        data=b'{"fabricated":true}\n'
+        (self.root/row['path']).write_bytes(data)
+        row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
+                   git_blob_sha1=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data,usedforsecurity=False).hexdigest())
+        (self.root/MANIFEST).write_text(json.dumps(self.manifest,indent=2)+'\n')
+        with self.assertRaisesRegex(CaptureError,'unreviewed historical raw manifest'):
+            validate_historical_raw_captures(self.root)
+    def test_manifest_cannot_add_remove_or_duplicate_a_capture(self):
+        for kind in ('add','remove','duplicate-key'):
+            with self.subTest(case=kind):
+                data=copy.deepcopy(self.manifest)
+                if kind=='add':data['captures'].append(copy.deepcopy(data['captures'][0]))
+                elif kind=='remove':data['captures'].clear()
+                text=json.dumps(data,indent=2)+'\n'
+                if kind=='duplicate-key':text=text.replace('"runtime_qualification": false','"runtime_qualification": true, "runtime_qualification": false')
+                (self.root/MANIFEST).write_text(text)
+                with self.assertRaisesRegex(CaptureError,'unreviewed historical raw manifest'):
+                    validate_historical_raw_captures(self.root)
+    def test_regular_file_identity_is_required_for_every_bound_path(self):
+        for relative in self.paths:
+            with self.subTest(path=relative):
+                path=self.root/relative;old=path.read_bytes();target=path.with_name(path.name+'.original')
+                path.rename(target);path.symlink_to(target.name)
+                try:
+                    with self.assertRaises(CaptureError):validate_historical_raw_captures(self.root)
+                finally:path.unlink();target.rename(path)
+                self.assertEqual(path.read_bytes(),old)
+    def test_aliased_ancestor_is_not_an_original_capture(self):
+        directory=(self.root/self.row['path']).parent
+        target=directory.with_name(directory.name+'-original')
+        directory.rename(target);directory.symlink_to(target.name,target_is_directory=True)
+        with self.assertRaises(CaptureError):validate_historical_raw_captures(self.root)
+    def test_nonregular_capture_is_rejected_without_opening_a_fifo(self):
+        path=self.root/self.row['path'];path.unlink();os.mkfifo(path)
+        with self.assertRaises(CaptureError):validate_historical_raw_captures(self.root)
+    def test_capture_is_rechecked_when_scanned(self):
+        captures=validate_historical_raw_captures(self.root)
+        path=self.root/self.row['path'];path.write_bytes(b'{}')
+        with self.assertRaises(CaptureError):check_json_source(self.root,path,captures)
+    def test_unregistered_empty_truncated_or_nonfinite_json_is_rejected(self):
+        captures=validate_historical_raw_captures(self.root)
+        for relative in ('hia/qualification/unregistered.json','config/unregistered.json'):
+            path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True)
+            for data in (b'',b'{"partial":',b'{"value":NaN}',b'{"value":1e309}',b'{"value":1e-99999}'):
+                with self.subTest(path=relative,data=data):
+                    path.write_bytes(data)
+                    with self.assertRaisesRegex(Invalid,'invalid JSON '+relative):
+                        check_json_source(self.root,path,captures)
+    def test_similar_capture_path_does_not_inherit_the_exception(self):
+        captures=validate_historical_raw_captures(self.root)
+        path=(self.root/self.row['path']).with_name('host-source-after-copy.json')
+        path.write_bytes(b'')
+        with self.assertRaises(Invalid):check_json_source(self.root,path,captures)
+    def test_ordinary_strict_json_still_passes(self):
+        captures=validate_historical_raw_captures(self.root)
+        path=self.root/'ordinary.json';path.write_text('{"valid":true,"finite":1.25}\n')
+        check_json_source(self.root,path,captures)
 
 class DependencyTests(unittest.TestCase):
     def test_acyclic(self):graph_acyclic({'a':{'b'},'b':set()})
